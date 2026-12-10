@@ -18,3 +18,12 @@ The unit is negative log probability of each model's canonical tokenization in b
 The larger full-corpus comparison includes direct full-width exits for the most frequent 1,024 pieces and normalized group exits for the remaining 7,168. Adding log(32) to every group logit at initialization of neutral scores assigns all 8,192 symbols the same neutral probability. The related adaptive-softmax literature also allocates different capacity to rare and common symbols. [Full-corpus protocol](../research/extended/protocol.md) · [Adaptive softmax](https://proceedings.mlr.press/v70/grave17a.html) · [Hierarchical language models](https://proceedings.mlr.press/r5/morin05a.html) · [TinyStories paper](https://arxiv.org/abs/2305.07759)
 
 Use Python with CUDA-enabled PyTorch on one GPU. The repository's reproduction scripts verify the original corpus and model hashes. The smaller trial uses `python -m research.story.train` after data preparation. The larger trial keeps an atomic optimizer checkpoint every 1,024 steps. The same entry point resumes it. Choose an available GPU before starting the tmux session. [Full-corpus launcher](../deploy/train-stories.sh)
+
+```bash
+python -m pip install -r research/story-requirements.txt
+tmux new -s equisymbol
+export CUDA_VISIBLE_DEVICES=0
+bash deploy/train-stories.sh
+```
+
+The external controls are available through `python -m research.extended.external_assets` and `python -m research.extended.external_eval` after the primary run. The launcher reads the original 2.23 GB training file and stores the verified model inputs under `.local/`. Public receipts contain hashes and prediction costs. [Fresh test reservation](../research/extended/protocol.md) · [Counterfactual questions](../research/extended/probes.py)
