@@ -42,12 +42,15 @@ def wikipedia(folder):
             text = "".join(lines)
             if text.strip():
                 articles.append((text.strip().splitlines()[0],hashlib.sha256(text.encode()).hexdigest(),text))
-        for line in pq.read_table(path,columns=["text"])["text"].to_pylist():
-            if re.match(r"^\s*= [^=].*? =\s*$",line):
+        records = pq.read_table(path,columns=["text"])["text"].to_pylist()
+        for i, line in enumerate(records):
+            title = re.fullmatch(r" = [^=].*? = \n",line)
+            if title and 0<i<len(records)-1 and not records[i-1].strip() and not records[i+1].strip():
                 finish()
                 lines = []
             lines.append(line)
         finish()
+        assert len(articles) == (600 if split=="train" else 60)
         result["valid" if split=="validation" else split]=articles
     return result
 
