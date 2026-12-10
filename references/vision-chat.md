@@ -20,3 +20,7 @@ python -m research.vision_intake examples.jsonl notes.txt book.pdf
 ```
 
 A batch is divided into new training and development groups. Previous examples are mixed into later updates. Candidate and serving weights receive identical validation inputs. An accepted adapter is published atomically as `models/vision-chat/adapter.safetensors`. Every later round starts from the last accepted weights. Every result records its parent and corpus digests. Relative performance is measured against this specific predecessor. Each round can regress. The [training protocol](../research/vision-continual.md) describes the decision criteria, finite-alphabet probability law and upstream exposure limits.
+
+## Visual language
+
+The optical alphabet covers 134,307 of the 151,936 output rows. Each covered piece has an actual Noto Sans CJK image. A pooled shape vector contributes to input embeddings. On output, the decoder predicts a new 16 × 32 image at each step. Its spatial evidence also contributes to token probabilities. The ordinary chat transcript displays decoded tokens. For a locally trained checkpoint, **Predicted token shapes** displays the independent raster output, including its errors. Both pictures and text use the same decoder state. The alphabet and learning rules are in the [optical alphabet](../research/vision_alphabet.py) and [model implementation](../radial/vision_chat.py).

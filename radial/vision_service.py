@@ -96,7 +96,7 @@ def run():
             if cached is None or cached[0]!=weight:
                 cached=None
                 cached=(weight,VisionChat("cpu",PROMOTED if weight else None))
-            output=cached[1].generate(turns,images,request.max_tokens)
+            output=cached[1].generate(turns,images,request.max_tokens,pixels=weight is not None)
             return dict(**output,base="Qwen3-VL-2B-Instruct",adapter_sha256=weight,device="cpu")
         except (ValueError,UnidentifiedImageError,binascii.Error) as exc:
             raise HTTPException(422,str(exc)) from exc

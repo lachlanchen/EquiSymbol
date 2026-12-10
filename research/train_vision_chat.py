@@ -14,6 +14,7 @@ import torch
 from radial.vision_chat import VisionChat, PROMOTED
 from research.chat_assets import checksum
 from research.vision_data import WORK, atom, digest, rank
+from research.vision_printed_language import evaluate_pictures
 
 PUBLIC = Path("evidence/multimodal")
 ROOT = WORK / "rounds"
@@ -72,7 +73,8 @@ def evaluate(chat, rows, controls):
             if loss is None:
                 raise ValueError("Held prompt exceeds budget")
             bits = float(loss[0])/math.log(2)
-            record = dict(group=r["group"],task=domain,bits_per_token=bits,tokens=loss[1])
+            record = dict(group=r["group"],task=domain,bits_per_token=bits,tokens=loss[1],
+                          raster_counts=list(chat.last_raster_counts),pixel_bce=float(chat.last_pixel_loss))
             if image is not None or (controls and (domain=="translation" or i<3)):
                 limit = 40 if image is not None else 100
                 result = chat.answer(r["prompt"], image, limit)
@@ -88,7 +90,8 @@ def evaluate(chat, rows, controls):
     for task, cohort in families.items():
         sub = [v for v in out if v["task"]==task]
         scores = [v["score"] for v in sub if v.get("score") is not None]
-        by[task] = {"n":len(cohort),"bits":sum(v["bits_per_token"] for v in sub)/len(sub),
+        intersection,union,count = (sum(v["raster_counts"][i] for v in sub) for i in range(3))
+        by[task] = {"next_shape_iou":intersection/union if union else None,"visible_tokens":count,"n":len(cohort),"bits":sum(v["bits_per_token"] for v in sub)/len(sub),
                     "free_score_sum":float(sum(scores)),"scored":len(scores)}
     return {"domains":by,"rows":out}
 
@@ -119,7 +122,7 @@ def main(manifest):
     initial = checksum(PROMOTED) if PROMOTED.exists() else None
     startfile = work/"lineage.json"
     code = {path:checksum(Path(path)) for path in ("radial/vision_chat.py","research/train_vision_chat.py")}
-    bindings = dict(train=key,parent=initial,base=checksum(PUBLIC/"assets.json"),code=code,
+    bindings = dict(train=key,parent=initial,base=checksum(PUBLIC/"assets.json"),alphabet=checksum(Path("models/vision-chat/alphabet.json")),code=code,
                     intake_validation=(checksum(WORK/"intake"/(manifest.stem+".held.jsonl")) if manifest.parent.name=="queue" else None),
                     validation=checksum(WORK/"validation.jsonl"),test=checksum(WORK/"test.jsonl"))
     if startfile.exists() and json.loads(startfile.read_text()) != bindings:
@@ -141,6 +144,8 @@ def main(manifest):
         atom(prior,evaluate(chat,validation,False))
     if first_round and not (event/"test-before.json").exists():
         atom(event/"test-before.json",evaluate(chat,held,True))
+    if first_round and not (event/"printed-before.json").exists():
+        evaluate_pictures(chat,held,event/"printed-before.json",correctness)
     order=list(range(len(training)))
     if not first_round:
         replay=sorted(records(WORK/"train.jsonl"),key=lambda r:rank(key+r["group"]))
@@ -179,7 +184,7 @@ def main(manifest):
                 skipped+=1
                 continue
             loss,n=value
-            loss.backward()
+            (loss + .15 * chat.last_pixel_loss).backward()
             contributing+=1
             targets+=n
             logged.append(float(loss.detach()))
@@ -209,6 +214,10 @@ def main(manifest):
         decision["accepted"] = decision["accepted"] and decision["bits_delta"]["new_material"] < 0
     if first_round:
         atom(event/"test-after.json",evaluate(chat,held,True))
+        evaluate_pictures(chat,held,event/"printed-after.json",correctness)
+        chat.use_shapes(False)
+        atom(event/"test-without-shape-conditioning.json",evaluate(chat,held,False))
+        chat.use_shapes(True)
     result=dict(bindings=bindings,decision=decision,rows=len(order),skipped=skipped,steps=steps,targets=targets,
                 total_parameters=sum(p.numel() for p in chat.model.parameters()),
                 trainable_parameters=sum(p.numel() for p in trainable.values()),training_seconds=duration,
