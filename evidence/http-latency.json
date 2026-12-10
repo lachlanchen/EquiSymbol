@@ -1,0 +1,35 @@
+{
+  "health": {
+    "ready": true,
+    "weights_sha256": "3f49909186853993d55bd071d26d587863509d65c771e9d2a56a2d87de402946",
+    "device": "cpu"
+  },
+  "sequential": {
+    "/v1/next-token": {
+      "n": 50,
+      "median_ms": 1.2701055966317654,
+      "p95_ms": 2.103160135447979,
+      "request": {
+        "prompt": "import ",
+        "k": 5
+      },
+      "response_sha256": "0d610299c40a7887d49d7ac6802691e75fab8ff99f7c1132f0fecada10c0e8bc"
+    },
+    "/v1/completions": {
+      "n": 50,
+      "median_ms": 25.766571052372456,
+      "p95_ms": 65.10641146451235,
+      "request": {
+        "prompt": "def parse(",
+        "max_new_tokens": 32,
+        "seed": 341
+      },
+      "response_sha256": "e776ffe558912ba877c9561fc10dbee26cac144f59560156eb2a5bcb324e8bc1"
+    }
+  },
+  "burst_statuses": {
+    "200": 1,
+    "429": 7
+  },
+  "burst_requests": 8
+}
