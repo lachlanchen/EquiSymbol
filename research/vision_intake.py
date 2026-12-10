@@ -66,34 +66,68 @@ def register(paths):
         registry.mkdir(exist_ok=True)
         def key(prompt):
             return digest(" ".join(prompt.casefold().split()).encode())
-        def identity(prompt,image):
-            return key(prompt),image
-        held_text=set()
-        held_images=set()
-        held_groups=set()
-        for held in [WORK/"validation.jsonl",WORK/"test.jsonl",*sorted((WORK/"intake").glob("*.held.jsonl"))]:
+        pixels={}
+        def raster(source):
+            if source and source not in pixels:
+                pixels[source]=raster_id((registry/source).read_bytes())
+            return pixels.get(source)
+        # Older JSONL deliveries namespaced family IDs by file hash. Recover their
+        # stable declared family aliases when the original local source is available.
+        aliases={}
+        for receipt_path in (WORK/"intake").glob("*.json"):
+            for filename,source_hash in json.loads(receipt_path.read_text()).get("sources",{}).items():
+                file=Path(filename)
+                if file.suffix.lower()==".jsonl" and file.is_file() and digest(file.read_bytes())==source_hash:
+                    for line in file.read_text().splitlines():
+                        if line.strip():
+                            name=json.loads(line).get("group")
+                            if name is not None:
+                                old=digest((source_hash+"/"+str(name)).encode())
+                                aliases[old]=digest(("declared-family/"+str(name)).encode())
+        protected,trained,seen=set(),set(),set()
+        def signatures(prompt,shape,group):
+            return {("group",aliases.get(group,group)),
+                    ("image",shape) if shape else ("text",key(prompt))}
+        for held in [WORK/"validation.jsonl",WORK/"test.jsonl",*(WORK/"intake").glob("*.held.jsonl")]:
             for raw in held.read_text().splitlines():
                 r=json.loads(raw)
-                held_groups.add(r["group"])
-                if r.get("image"):
-                    held_images.add(raster_id((registry/r["image"]).read_bytes()))
-                else:
-                    held_text.add(key(r["prompt"]))
-        seen=set()
+                protected.update(signatures(r["prompt"],raster(r.get("image")),r["group"]))
         for manifest in [WORK/"train.jsonl",*queue.glob("*.jsonl")]:
             for line in manifest.read_text().splitlines():
                 r=json.loads(line)
-                seen.add(identity(r["prompt"],r.get("image")))
+                shape=raster(r.get("image"))
+                trained.update(signatures(r["prompt"],shape,r["group"]))
+                seen.add((key(r["prompt"]),shape))
         rows=[]
+        # Merge all families linked by identical decoded rasters or typed questions.
+        parents={}
+        def representative(item):
+            while parents.setdefault(item,item)!=item:
+                parents[item]=parents[parents[item]]
+                item=parents[item]
+            return item
         for path in paths:
             for prompt,answer,data,family in consume(path):
                 source=digest(data) if data else None
-                k=identity(prompt,source)
-                group=(digest((sources[str(path)]+"/"+str(family)).encode()) if family is not None
-                       else source or digest(json.dumps(k).encode()))
-                if group in held_groups or key(prompt) in held_text or k in seen or (data and raster_id(data) in held_images):
+                if source and source not in pixels:
+                    pixels[source]=raster_id(data)
+                shape=pixels.get(source)
+                input_key=("image",shape) if shape else ("text",key(prompt))
+                if family is None:
+                    group=source or key(prompt)
+                elif path.suffix.lower()==".jsonl":
+                    group=digest(("declared-family/"+str(family)).encode())
+                else:
+                    group=digest((sources[str(path)]+"/"+str(family)).encode())
+                gkey=("group",group)
+                left,right=representative(input_key),representative(gkey)
+                if left!=right:
+                    parents[max(left,right)]=min(left,right)
+                # Even duplicate rows establish group links for split exclusion.
+                exact=(key(prompt),shape)
+                if exact in seen:
                     continue
-                seen.add(k)
+                seen.add(exact)
                 if data and not (registry/source).exists():
                     image_file=registry/source
                     temp=image_file.with_suffix(".part")
@@ -101,22 +135,20 @@ def register(paths):
                     temp.replace(image_file)
                 rows.append(dict(task="new_material",prompt=prompt,answer=answer,image=source,
                                  group=group,source=sources[str(path)]))
+        blocked={representative(item) for item in protected if item in parents}
+        train_only={representative(item) for item in trained if item in parents}
+        rows=[r for r in rows if representative(("group",r["group"])) not in blocked]
+        rows.sort(key=lambda r:rank(r["group"]))
         if not rows:
             raise ValueError("No new matched training examples")
-        rows.sort(key=lambda r:rank(r["group"]))
-        if len(rows) < 2:
-            raise ValueError("Provide at least two distinct examples to reserve a new-material check")
-        # Group on source pixels when an image occurs with multiple questions.
-        families = sorted({r["group"] for r in rows},key=rank)
-        if len(families) < 2:
-            raise ValueError("A new batch needs at least two independent input groups")
-        hold = set(families[:min(24,max(1,len(families)//10))])
-        held = [r for r in rows if r["group"] in hold]
-        train = [r for r in rows if r["group"] not in hold]
-        held_shapes={r["image"] for r in held if r.get("image")}
-        train=[r for r in train if r.get("image") not in held_shapes]
-        if not train:
-            raise ValueError("Insufficient disjoint training groups")
+        groups={representative(("group",r["group"])) for r in rows}
+        eligible=sorted(groups-train_only,key=lambda g:rank(json.dumps(g)))
+        count=min(24,max(1,len(groups)//10))
+        hold=set(eligible[:min(count,len(groups)-1)])
+        if not hold:
+            raise ValueError("A new batch needs an independent, previously unseen validation group")
+        held=[r for r in rows if representative(("group",r["group"])) in hold]
+        train=[r for r in rows if representative(("group",r["group"])) not in hold]
         held_path = WORK/"intake"/(number+".held.jsonl")
         write_manifest(held_path,held)
         write_manifest(dest,train)
