@@ -1,0 +1,11 @@
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule &\multicolumn{2}{c}{SQuAD (128)}&\multicolumn{2}{c}{TyDi (128)}\\
+Head&Exact&F1 (\%)&Exact&F1 (\%)\\\midrule
+Flat pretrained base&58&55.09&45&53.30\\
+Bounded trained radial&57&54.74&45&52.63\\
+Bounded trained static&56&54.48&46&53.02\\
+Full trained radial&55&50.11&45&49.86\\\bottomrule
+\end{tabular}
+\captionof{table}{Unrestricted two-demonstration generation on 43 and 127 article clusters, respectively.}
+\end{center}
+Both panels passed the prespecified margin. In percentage points the radial-minus-base intervals were $[-2.46,0]$ for exact match and $[-1.57,0.52]$ for F1 on SQuAD. On TyDi they were $[0,0]$ and $[-2.01,0]$. The bounded shift changed six returned strings on SQuAD (one exact gain, two losses), and one on TyDi (no exact transition). The full shift changed 31 and 39 answers. Thus the comparable reading performance comes with small behavioral changes and two slightly lower F1 estimates. It provides evidence that a trained radial correction can preserve this base model's reading ability at the chosen tolerance.

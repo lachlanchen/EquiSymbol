@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,caption}
+\usepackage[margin=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\project}[2]{\href{https://github.com/lachlanchen/RadialSpacesLearning/blob/main/#1}{#2}}
+\makeatletter\let\TableInput\@@input\makeatother
+\title{When does a compact radial output match a flat language model?}
+\author{Radial Spaces Learning}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+An equidistant alphabet gives symbols the same identity distance while leaving their conditional probabilities free. We test a frequency shortlist and a shared group--slot predictor with low-dimensional token-specific corrections. Across three seeds on one RTX 4090 D, the 32,768-piece model uses 1.45 million trainable parameters. After 12 seconds of training its perplexity on 128 reserved Wikipedia articles is 302.25 against 352.43 for tied flat. After 1,000 updates the ratio is 1.006 (paired document interval 1.003--1.009). At 8,192 pieces it loses under both budgets. In reading experiments with a pretrained backbone, limiting the strength of a learned routing correction and forcing answers to be spans of the passage have different effects on generated answers.
+\end{abstract}
+\section{What geometry can guarantee}
+For $N$ symbols the centered basis $v_i=e_i-\mathbf1/N$ has $\lVert v_i-v_j\rVert_2=\sqrt2$ for $i\ne j$. Its Gram matrix has rank $N-1$. Storing an explicit Euclidean simplex can be expensive, although comparing integer labels implements its distance implicitly. Equal logits yield a uniform draw on a finite vocabulary. A normalized law covering every integer requires nonuniform masses, for example $1/[k(k+1)]$ on the positive enumeration indices. The \project{paper/radial-proofs.pdf}{proof companion} gives the constructions, rank conditions and counterexamples.
+
+For a predictive state $h$, a partition gives $p(i\mid h)=p(g(i)\mid h)p(i\mid h,g(i))$. Let $a_g$ be a reference symbol in group $g$. With conditional logits $b_i+u_h^\top v_i$ of dimension $k$, the matrix of conditional log odds against $a_g$, centered across contexts at a reference context, has rank at most $k$. Conversely, any such matrix of rank at most $k$ admits a factorization when the context and token vectors can be chosen freely. This relates representational capacity to lexical corrections. The learned vectors may acquire different distances.
+
+Frequency-dependent computation is established in adaptive softmax [1]. Log-probability rank constraints motivate richer output layers [2]. Our empirical question is whether adding an independent correction for each tail token earns back its cost in a model that also shares input embeddings, a causal copy mechanism and count tables.
+\newpage
+\section{Prediction on external documents}
+A width-96, three-layer causal Transformer reads at most 96 previous pieces. Frequent pieces occupy singleton root classes. Each remaining group holds up to 32 pieces. A tail piece has a group embedding and a rank-32 lexical vector added to a shared slot vector. Its projection contributes to the input. Its inner product with the projected state contributes to the conditional output logit. Training evaluates the observed tail group. The primary tied-flat control retains the original bounded readout. An uncapped tied-softmax and a frequency-ranked adaptive implementation measure sensitivity to that choice.
+
+We trained on CPython 3.12.8 or WikiText-2. Six candidate capacities and four controls were screened on validation in each of four tasks (40 fits). We froze the four choices, then trained each selected model and four controls with three new seeds (60 fits). Endpoints are 1,000 updates or the first 25-update boundary at or beyond 12 synchronized training seconds. Load and evaluation time are excluded. Each external cohort consists of 128 Django 5.1.4 files or 128 WikiText-103 articles, up to 16,384 UTF-8 bytes each. Hash ranking precedes scoring. English titles and exact texts seen in WikiText-2 were excluded. All three English vocabularies use the same articles.
+\begin{center}\small
+\begin{tabular}{llrrlrr}\toprule Task& Budget& Radial& Flat& Ratio [95\% interval]& Uncap.& Adapt.\\\midrule
+\TableInput radial-comparison-rows.tex 
+\bottomrule\end{tabular}
+\captionof{table}{External perplexities. The final two columns give ratios against uncapped flat and adaptive softmax. Small ratios favor radial. Each tokenizer has one additional document-boundary symbol.}
+\end{center}
+We exponentiate the paired loss difference per token, summing across documents and averaging over seeds. We resample whole documents 10,000 times. Parity requires an upper interval limit of at most 1.01. In the primary Python domain the fixed-update ratios for the three individual seeds were 1.013, 0.961 and 0.963. The first seed was designated for release before training. The pooled comparison favors radial although the released checkpoint individually trails its paired flat checkpoint. Document intervals condition on the three seeds.
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule &Radial parameters&Seconds/1k&Flat parameters&Seconds/1k\\\midrule
+\TableInput radial-resource-rows.tex 
+\bottomrule\end{tabular}
+\captionof{table}{Trainable parameters and mean training time across seeds. Static count tables, tokenizer storage and process memory add deployment costs.}
+\end{center}
+\newpage
+\section{From prediction to answering questions}
+\begin{center}
+\includegraphics[width=\linewidth]{radial-comparison.pdf}
+\captionof{figure}{Left, ratios on reserved articles or files. The solid line is equal perplexity and the dotted line is the 1\% margin. Right, free generation on 128 SQuAD questions for four heads on one pretrained backbone.}
+\end{center}
+The 32k lexical model attains nearly the same loss per update as tied flat and takes 8.33 versus 15.54 seconds per thousand updates. Its equal-time advantage is smaller against uncapped flat (ratio 0.927) and adaptive softmax (0.994). A symmetric causal cache with a horizon of 2,048 transitions changes the 32k time-budget ratio against equally adapted flat to 0.887 [0.884, 0.891]. The per-document ledgers also report a two-model mixture, which requires both sets of weights.
+
+On the first 100 examples in each of 67 BLiMP paradigms [3], the small 2k English model preferred the grammatical sentence in 3,594 of 6,700 pairs, against 3,597 for tied flat. Both Python models recovered zero of 73 complete held lines and four replacements per model compiled. These behavioral measures provide little evidence for improved syntax or complete-line generation.
+
+\paragraph{Pretrained passage reading.} Qwen3-0.6B [4] supplies the backbone and logits $s_i$. Partition the output by evidence in the passage, including a stop class and matches of up to three preceding answer tokens. A learned readout of six bounded shifts keeps the within-group odds and changes the root masses. At zero shift, group log-sum-exp followed by local conditional softmax recovers every flat probability. Computing those group masses from the base logits retains their vocabulary cost. The readout has 6,150 parameters on top of 596 million frozen parameters.
+
+We fit on 1,024 SQuAD training paragraphs and 5,629 supervised positions including stops. Fixed partitions and a rank-one residual use the same examples and training schedule. Peak allocated device memory was 8.12 GiB. Answers are generated greedily up to 24 tokens and scored by normalized exact match and best reference token F1 [5].
+\newpage
+\section{Generated answers and span extraction}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule Head&Exact /128&F1 (\%)&Hit limit&English pairs /32&Chinese pairs /32\\\midrule
+\TableInput radial-reading-rows.tex 
+\bottomrule\end{tabular}
+\captionof{table}{Free generation on SQuAD and synthetic badge assignments. A pair requires two correct answers after swapping the badge values between two people.}
+\end{center}
+The trained radial head gained 2.98 F1 points over the base on the first SQuAD panel. Its article-bootstrap interval includes zero. It produced fewer exact answers than both fixed partitions and the rank-one residual. The paired badge task tests entity binding under a change to the passage.
+
+A separate 4,096-paragraph fit compared two identical 132,314-parameter span networks differing in their normalization. Both model starts and up to 24 possible lengths. Global normalization compares all starts and lengths jointly. The conditional radial learner normalizes lengths independently at each start. The independent start/end comparator has 131,266 parameters. The three-point F1 noninferiority margin against global normalization was missed on both SQuAD and English TyDi GoldP [6].
+\begin{center}\small
+\begin{tabular}{lrr}\toprule Extractor& SQuAD (256)& TyDi (128)\\\midrule
+Conditional start and length&32 / 18.1&22 / 25.7\\
+Global span softmax&35 / 23.1&33 / 36.5\\
+Independent start and end&45 / 29.2&30 / 41.0\\
+Equal conditional/global mixture&35 / 22.1&31 / 35.2\\\bottomrule
+\end{tabular}
+\captionof{table}{Exact count / F1 percentage on previously unused paragraphs.}
+\end{center}
+A decoding-only trial used the earlier frozen adapters and two fixed demonstrations. Permitted continuations must form a contiguous substring of at most 24 passage tokens. An aligned reference was within that length on 128/128 SQuAD questions and 122/128 TyDi questions. Source words alone still permit a wrong answer. On one TyDi item the radial and static models returned different versions of Elizabeth's name and both received zero credit.
+\begin{center}\small
+\begin{tabular}{lrr}\toprule Two-demonstration decoder& SQuAD (128)& TyDi (128)\\\midrule
+Radial with span constraint&48 / 45.5&41 / 42.6\\
+Static partition with constraint&52 / 49.9&44 / 44.9\\
+Rank one with constraint&51 / 47.1&40 / 44.6\\
+Base with constraint&51 / 49.2&42 / 43.9\\
+Base with unrestricted vocabulary&58 / 55.1&45 / 47.4\\\bottomrule
+\end{tabular}
+\captionof{table}{Exact count / F1 percentage with the same demonstrations. The panels across decoder trials contain different questions.}
+\end{center}
+\newpage
+\section{Bounding the trained intervention}
+Multiplying the frozen radial shift by $1/16$ bounds each token correction by 0.25 nats. At a common prefix, two tokens whose base logits differ by more than 0.5 nats retain their relative order. Their shifts differ by at most 0.5. Once a selected token changes, later states can diverge. We kept the two demonstrations, allowed the entire vocabulary, and compared the base, the bounded radial and static partitions, and full radial shifts. The prospective rule required the lower 95\% limits for both exact match and F1 to exceed $-3$ points on each of two fresh panels.
+\input{radial-bounded-results}
+
+\paragraph{Interpretation.} Unrestricted conversation can use an exact hierarchical regrouping of the original Qwen logits. On six bilingual prompts all token streams agreed with flat decoding. Across 164 visited states the maximum absolute log-probability discrepancy was below $1.43\times10^{-14}$. Both routes also produced the same erroneous explanation of lunar phases. This checks the probability calculation and illustrates why content needs independent testing.
+
+The strongest scratch result concerns a short training budget on one device and a large vocabulary. The comparison omits fused flat kernels, long schedules and a second hardware platform. Hash and title exclusion cannot eliminate conceptual overlap between related articles. Follow-up QA panels exclude earlier questions and paragraphs but can share topics. These public benchmarks may have entered backbone pretraining. The intervals concern a single cohort and do not adjust for the whole experimental program. Larger training budgets, newly collected language tasks and hardware replication remain necessary for a general claim.
+\paragraph{Reproduction.} The \project{references/rerun.md}{reproduction guide} links model packages, source reservations, document losses and generated token IDs. The CPU next-token and on-demand passage services can run locally.
+\small
+\begin{thebibliography}{6}\setlength{\itemsep}{0pt}
+\bibitem{grave} E. Grave et al. \href{https://arxiv.org/abs/1609.04309}{Efficient softmax approximation for GPUs}. ICML, 2017.
+\bibitem{yang} Z. Yang et al. \href{https://arxiv.org/abs/1711.03953}{Breaking the Softmax Bottleneck}. ICLR, 2018.
+\bibitem{blimp} A. Warstadt et al. \href{https://aclanthology.org/2020.tacl-1.25/}{BLiMP}. TACL, 2020.
+\bibitem{qwen} Qwen Team. \href{https://huggingface.co/Qwen/Qwen3-0.6B}{Qwen3-0.6B model card and weights}.
+\bibitem{squad} P. Rajpurkar et al. \href{https://rajpurkar.github.io/SQuAD-explorer/}{SQuAD}. EMNLP, 2016.
+\bibitem{tydi} J. Clark et al. \href{https://aclanthology.org/2020.tacl-1.30/}{TyDi QA}. TACL, 2020.
+\end{thebibliography}
+\end{document}

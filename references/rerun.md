@@ -43,3 +43,52 @@ python -m research.completion .local/Python-3.12.8.tar.xz .local/flat --python31
 ```sh
 python tools/check_lean.py /path/to/mathlib4 /path/to/Yuniverse_Radial_ILM
 ```
+
+## Lexical radial checkpoints and single-GPU confirmation
+
+The executable English packages are `models/wiki32768-lexical-time` (12-second endpoint) and `models/wiki-lexical` (1,000 updates). Python uses `models/python-lexical` (1,000 updates). All are the preselected first seed. Each package contains its own tokenizer, two count tables, release hashes and safetensors. The 32k head has 1,454,045 trainable parameters. The API reads the `RADIAL_MODEL` environment variable at startup. The Python CLI accepts `--model`. English training data come from WikiText-2, derived from Wikipedia under CC BY-SA. [WikiText source](https://huggingface.co/datasets/Salesforce/wikitext) · [External scores and per-document raw losses](../evidence/parity/) · [Deployment check](../evidence/deployment-parity.json)
+
+For a full training rerun use a disposable checkout. The scorer authenticates **all** final fits, so it needs the locally generated weights for every seed and control, including the time endpoints. The three release checkpoints suffice for inference. The training driver resumes a run when its per-fit receipt already exists. In the disposable checkout move the shipped `evidence/parity` directory outside the checkout before starting. The input fetcher and source reservation will recreate it. Retain the old release for comparing source hashes. A different GPU or software stack can change the 12-second endpoint and measured result.
+
+~~~bash
+python -m pip install -r research/requirements.txt
+python tools/fetch_data.py
+python -m research.parity_sources
+export CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+python -m research.parity screen
+python -m research.parity_score
+python -m research.parity final
+python -m research.parity score
+python -m research.parity_recount
+python -m research.publication_tables
+~~~
+
+The fixed-update Python and English 2k models, together with the timed English 32k model, can be exported with `python -m research.export_parity python`, `python -m research.export_parity wiki` and `python -m research.export_parity wiki32768 --endpoint time`. The [sentence and completion protocol](../research/language-transfer-protocol.md) gives the BLiMP revision. The original BLiMP archive from the GitHub codeload tar.gz endpoint of alexwarstadt/blimp at that commit belongs at `.local/parity/blimp.tar.gz`. Use `python -m research.language_trial` in the environment with the release's Python 3.12 syntax checker. Its archive hash is checked before use.
+
+## Pretrained language and passage reading
+
+The backbone, head weights and prompt determine the result together. Run the commands below from the repository root. The asset downloader reuses the local Hugging Face cache when present. Training and scoring are serial single-device commands. To reproduce the registered token-level, span and two follow-up generation comparisons in a disposable checkout, run these stages in order.
+
+~~~bash
+python -m pip install -r research/requirements.txt -r research/reading-requirements.txt
+python -m research.chat_assets
+export CUDA_VISIBLE_DEVICES=0
+python -m research.reading_trial fit
+python -m research.reading_trial evaluate
+python -m research.reading_audit
+python -m research.span_trial fit
+python -m research.span_trial eval
+python -m research.constrained_trial
+python -m research.bounded_trial
+python -m research.reading_panel_recount
+~~~
+
+The TyDi reader fetches a pinned English-inclusive GoldP validation shard and selects English questions. Complete answer strings, token IDs or source offsets, stop reasons where applicable and paired scores accompany the released ledgers. The separate recount checks 3,840 follow-up answers and 144 interval estimates. [Dataset](https://huggingface.co/datasets/google-research-datasets/tydiqa) · [Recount](../evidence/reading/followup-recount.json)
+
+For local reading, install the [socket unit](../deploy/radial-reading.socket) and [service unit](../deploy/radial-reading.service.in) into the user systemd directory, substituting the absolute checkout and Python interpreter paths. Enable the socket with `systemctl --user enable --now radial-reading.socket`. It binds to loopback, restores the verified model on demand, serializes inference and retires after 90 seconds without a request. The measured unit uses two CPU threads, a 5 GiB memory ceiling and zero swap. The three POST routes are `/v1/bounded-answer`, `/v1/passage-answer` (original generated answer) and `/v1/span-answer` (conditional span). Start a general chat from the CLI with `python -m radial.chat 'What makes a rainbow?' --device cuda` on a free GPU. This exact readout uses the full base vocabulary.
+
+~~~bash
+curl -s http://127.0.0.1:8179/v1/bounded-answer -H 'Content-Type: application/json' -d '{"passage":"Mina received badge KT-72. Leo received badge MB-19.","question":"Which badge did Leo receive?"}'
+~~~
+
+[Experimental paper](../paper/radial-results.pdf) · [Proofs and counterexamples](../paper/radial-proofs.pdf) · [Original chat and material inventory](materials.md)

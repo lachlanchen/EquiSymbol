@@ -4,19 +4,11 @@
 
 # Radial Spaces Learning
 
-用于预测 Python 代码下一个词元的小型语言模型。径向输出层用组和共享槽位表示词元，因果 Transformer 将其预测与前文复制概率及两个训练计数表相结合。
+在单张 RTX 4090 D 上，32,768 词表的径向模型用 145 万个可训练参数，在固定 12 秒预算的外部英文测试上取得 302.25 困惑度，传统权重绑定输出层为 352.43。固定 1,000 次更新时，两者达到预设的 1% 持平标准。8,192 词表上传统方法仍然更好。
 
-在一张 RTX 4090 D 上训练。在 352,178 个测试位置上，径向模型有 274,117 个可学习参数，困惑度为 28.14；平坦模型有 451,237 个参数，困惑度为 24.91。CPU 重新加载后复现了径向模型的测试结果。
+另一个在 Qwen3-0.6B 上训练的阅读模型，在两组新问答上通过预设的 3 个百分点非劣界限，256 个回答中有 7 个发生改变。
 
-[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
-
-请在克隆的仓库中执行下列命令。服务在启动时加载一次权重。生成的 Python 代码可能有语法错误。
-
-```sh
-python -m pip install -r requirements.txt
-python -m radial.runtime 'from collections import ' --seed 341
-python -m uvicorn radial.api:app --host 127.0.0.1 --port 8178
-```
+[中文研究结果与运行命令](../references/radial-results.zh.md) · [实验论文](../paper/radial-results.pdf) · [数学证明集](../paper/radial-proofs.pdf) · [聊天逐条索引](../references/conversation.md) · [部署实测](../evidence/deployment-parity.json)
 
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lachlanchen)
 [![LazyingArt Support](https://img.shields.io/badge/LazyingArt-Support-0EA5E9?style=for-the-badge)](https://chat.lazying.art/donate)
