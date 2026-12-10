@@ -12,9 +12,10 @@ from research.chat_assets import checksum
 from research.story.train import write
 
 GUARDED_CLI = """
-import json, os, runpy, sys
+import json, os, runpy, site, sys
 from pathlib import Path
 bundle=Path.cwd().resolve()
+sys.path.insert(0,site.getusersitepackages())
 sys.path.insert(0,str(bundle))
 opened=set()
 def guard(event,args):
