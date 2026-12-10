@@ -23,7 +23,7 @@ onmessage=async({data})=>{
       const manifest=JSON.parse(new TextDecoder().decode(await asset("release.json")));
       const [weights,dict]=await Promise.all([verified("story.safetensors",manifest.files["story.safetensors"]),verified("codec.json",manifest.files["codec.json"])]);
       engine=new StoryEngine(weights,JSON.parse(new TextDecoder().decode(dict)),manifest.arm);
-      postMessage({type:"ready",step:manifest.step,params:manifest.parameters});
+      postMessage({type:"ready",step:manifest.step,params:manifest.parameters,weights:manifest.files["story.safetensors"]});
     }
     if(id!==active)return;
     const prompt=engine.encode(data.prompt);

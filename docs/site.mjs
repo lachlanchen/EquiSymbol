@@ -45,7 +45,7 @@ function newWorker(){
   worker.onerror=e=>{controls(false);status(e.message||"Worker failed",true);worker.terminate();worker=null;ready=false;};
   worker.onmessage=({data})=>{
     if(data.type==="loading")status(lang("正在下载并校验模型…","Downloading and verifying weights…"));
-    if(data.type==="ready"){ready=true;status(lang("模型已载入 · 正在读取开头","Model loaded · reading the prompt"));}
+    if(data.type==="ready"){ready=true;$("story").dataset.weights=data.weights;status(lang("模型已载入 · 正在读取开头","Model loaded · reading the prompt"));}
     if(data.type==="token"){
       count=data.count;$("story").textContent=data.text;$("counter").textContent=count+" tokens";law=data.root;groupIndex=data.group;wheel();
       $("wheelCaption").textContent=lang("模型的组概率 · 已选组 ","Predicted group mass · chosen ")+groupIndex;

@@ -56,6 +56,7 @@ def check(url,cdp,folder):
         tab.evaluate("window.scrollTo(0,0)")
         tab.screenshot(path=str(folder/"playground.png"))
         manifest=context.request.get(urljoin(url,"model/release.json"),headers={"Cache-Control":"no-cache"}).json()
+        assert tab.locator("#story").get_attribute("data-weights")==manifest["files"]["story.safetensors"]
         for name,digest in manifest["files"].items():
             asset=context.request.get(urljoin(url,"model/"+name)+"?version="+digest,timeout=90000)
             assert asset.ok and hashlib.sha256(asset.body()).hexdigest()==digest

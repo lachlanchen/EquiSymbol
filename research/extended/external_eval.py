@@ -134,7 +134,7 @@ def main():
             result["checks"][arm]=dict(spec=SPECS[arm],parameters=sum(p.numel() for p in model.net.parameters()),
                 stories=compare(original["arms"]["radial"][:n],rows[:n],stories),
                 wiki=compare(original["arms"]["radial"][2*n:],rows[n:],wiki),rows=rows)
-        results=[fact(model,encode,decode,bos,item) for item in cases()]
+        results=[fact(model,encode,decode,bos,eos,item) for item in cases()]
         result["facts"][arm]={"scores":by_task(results),"rows":results}
         del model
         torch.cuda.empty_cache()

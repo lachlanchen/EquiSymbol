@@ -119,7 +119,7 @@ def main():
     story.append(PageBreak())
     heading("Can the model track a changed fact?")
     para("Each of 48 pairs changes which object has a color, who receives a coin, where a button ends up, or which item stays dry. The same two possible answers apply before and after the edit. The model can either score the supplied alternatives or generate a first word with no choices visible. Scores below require both members of the pair to be correct.")
-    facts=other["facts"]
+    facts={**other["facts"],"capacity":budget["facts"]}
     table([["Model","Supplied pair / 48","Free pair / 48","Free words / 96"]]+
           [[name,str(facts[a]["scores"]["all"]["choice"]["both"]),str(facts[a]["scores"]["all"]["greedy"]["both"]),str(facts[a]["scores"]["all"]["greedy"]["individual"])] for a,name in arms if a in facts],
           [155,113,97,101])

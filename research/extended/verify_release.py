@@ -65,7 +65,8 @@ def main():
             drift.extend([abs(avg-original),*abs(ci-np.array(report["ci"]))])
     assert max(drift)<1e-9
     probe_rows=0
-    for arm,r in other["facts"].items():
+    assert cap["facts"]["probe_sha256"]==other["probe_sha256"]
+    for arm,r in {**other["facts"],"capacity":cap["facts"]}.items():
         assert len(r["rows"])==48
         both=word=0
         for expected,observed in zip(cases(),r["rows"]):
@@ -78,7 +79,7 @@ def main():
                 word+=ok;results.append(ok);probe_rows+=1
             both+=all(results)
         assert r["scores"]["all"]["greedy"]==dict(individual=word,both=both,first_miss=r["scores"]["all"]["greedy"]["first_miss"])
-    assert probe_rows==480
+    assert probe_rows==576
     polys=get(OUT/"factors.json")
     assert polys["max_relabel_logp_error"]==0 and polys["test_sha256"]==scores["test_sha256"]
     overlap=get(OUT/"overlap.json")

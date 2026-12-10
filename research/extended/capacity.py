@@ -11,7 +11,8 @@ import torch
 from radial.story import CONTEXT, generate
 from research.chat_assets import checksum
 from research.extended.data import OUT, ROOT
-from research.extended.external_eval import compare
+from research.extended.external_eval import by_task, compare, fact
+from research.extended.probes import cases, digest
 from research.extended.train import BATCH, SEED, STEPS
 from research.story.data import BOUNDARY, Codec, key
 from research.story.evaluate import PROMPTS, measure
@@ -99,7 +100,10 @@ def main():
     assert [hashlib.sha256(s.encode()).hexdigest() for s in texts+wiki]==original["ids"][:n]+original["ids"][2*n:]
     rows=measure(model,codec.encode,codec.decode,BOUNDARY,texts+wiki)
     answers=[dict(prompt=p,**generate(model,codec,p,23,100,.8)) for p in PROMPTS]
-    write(OUT/"capacity.json",dict(rows=rows,samples=answers,primary_test_sha256=checksum(OUT/"test.json"),
+    with torch.inference_mode():
+        probes=[fact(model,codec.encode,codec.decode,BOUNDARY,{BOUNDARY},item) for item in cases()]
+    write(OUT/"capacity.json",dict(rows=rows,samples=answers,
+          facts=dict(probe_sha256=digest(),rows=probes,scores=by_task(probes)),primary_test_sha256=checksum(OUT/"test.json"),
           stories=compare(original["arms"]["radial"][:n],rows[:n],texts),wiki=compare(original["arms"]["radial"][2*n:],rows[n:],wiki)))
 
 
