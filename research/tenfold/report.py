@@ -58,6 +58,15 @@ def main():
         f"在每种语言各 32 组的成对问答中，MiniMind 原模型的中文、英文两问均完整答对的组数分别为 {d['models']['teacher']['zh']['exact_pairs']}、{d['models']['teacher']['en']['exact_pairs']}；压缩模型为 {d['models']['final']['zh']['exact_pairs']}、{d['models']['final']['en']['exact_pairs']}。放宽到答案前缀匹配的结果见英文表。","",
         f"独立 Belebele 阅读题在 128 篇平行文章上轮换选项。压缩 MiniMind 英文、中文选择准确率为 {ext['final']['en']['rotated_accuracy']:.1%} 和 {ext['final']['zh']['rotated_accuracy']:.1%}；原模型分别为 {ext['teacher']['en']['rotated_accuracy']:.1%} 和 {ext['teacher']['zh']['rotated_accuracy']:.1%}。固定偏爱一个字母会得到 25%。","",
         "报告保留三次从零训练、传统 softmax、额外训练、蒸馏、双语外部阅读，以及原始回答、参数和时间。英文故事只覆盖一个合成语域。中英文实验只使用一个公开教师和一次恢复训练。",""]
+    dialogue_rows=read(dp+"measurements.json")
+    zh.extend(["## 固定开题的原始输出",""])
+    for arm,label in [("teacher","原 MiniMind"),("final","614 万参数压缩版")]:
+        example=dialogue_rows[arm]["samples"][0]
+        if arm=="teacher":zh.extend([f"问题：{example['prompt']}",""])
+        # Keep model-generated Markdown or HTML unexecutable in the report.
+        from html import escape
+        zh.extend([f"**{label}**（停止标志：{example['stop']}）","",
+                   "<pre>"+escape(example["text"])+"</pre>",""])
     zh.insert(5,f"仅计算注意力和前馈块，原模型存储 {parts['reference']['blocks']:,} 个独立参数，新主干存储 {parts['student']['blocks']:,} 个。新主干每次预测仍执行六个块。这个区别也体现在实测的 CPU 速度和权重文件大小中。")
     zh.insert(6,"")
     Path("references/tenfold.zh.md").write_text("\n".join(zh))
