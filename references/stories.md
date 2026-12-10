@@ -1,6 +1,6 @@
 # English story continuation
 
-Give EquiSymbol a short English opening. A browser worker checks the published weight and vocabulary digests, evaluates eight Transformer blocks, and samples one continuation token at a time. The wheel displays sums of predicted token probabilities in 256 groups. The page accepts up to 128 prompt tokens and can add up to 112. The seed and temperature control sampling. The Python entry point uses PyTorch and its own random-number generator. [Open the playground](https://lachlan.lazying.art/EquiSymbol/) · [CPU entry point](../radial/story_runtime.py)
+Give EquiSymbol a short English opening. A browser worker checks the published weight and vocabulary digests, evaluates eight Transformer blocks, and samples one continuation token at a time. The wheel displays sums of predicted token probabilities in 256 groups. The page accepts up to 128 prompt tokens and can add 112 tokens per click. A further click on the continuation button resumes the same story. The seed and temperature control sampling. The Python entry point uses PyTorch and its own random-number generator. [Open the playground](https://lachlan.lazying.art/EquiSymbol/) · [CPU entry point](../radial/story_runtime.py)
 
 ## First paired experiment
 
@@ -26,7 +26,7 @@ export CUDA_VISIBLE_DEVICES=0
 bash deploy/train-stories.sh
 ```
 
-The external controls are available through `python -m research.extended.external_assets` and `python -m research.extended.external_eval` after the primary run. The launcher reads the original 2.23 GB training file and stores the verified model inputs under `.local/`. Public receipts contain hashes and prediction costs. [Fresh test reservation](../research/extended/protocol.md) · [Counterfactual questions](../research/extended/probes.py)
+Add `--with-controls` to the launcher to run the six-checkpoint comparison, parameter-matched flat training and word-group decomposition serially on the selected GPU. The external controls are also available through `python -m research.extended.external_assets` and `python -m research.extended.external_eval` after the primary run. The launcher reads the original 2.23 GB training file and stores the verified model inputs under `.local/`. Public receipts contain hashes and prediction costs. [Fresh test reservation](../research/extended/protocol.md) · [Counterfactual questions](../research/extended/probes.py)
 
 ## Chinese and English conversation on the workstation
 
