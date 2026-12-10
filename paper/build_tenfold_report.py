@@ -69,6 +69,8 @@ def main():
         z=m[k]; probs=z["facts"]["all"]
         rows.append([label(k),f"{obs['arms'][k]['parameters']/1e6:.3f}",f"{z['stories']['bits_per_byte']:.4f}",f"{z['wiki']['bits_per_byte']:.3f}",f"{probs['choice']['both']}/48",f"{probs['greedy']['both']}/48"])
     table(["Checkpoint","M params","Story BPB","Wiki BPB","Choice pair","Free pair"],rows,[145,60,65,67,65,65])
+    seed_losses=[m[k]["stories"]["bits_per_byte"] for k in ("scratch","scratch2","scratch3")]
+    p(f"Across the three independent scratch initializations the held story loss ranged from {min(seed_losses):.4f} to {max(seed_losses):.4f} bits per byte. The same training blocks were used in all three. The matched flat comparison has one seed.",small)
     p(f"Selection used only development loss among the first scratch seed and its two 134,217,728-target continuations. The selected checkpoint was <b>{label(win)}</b>. For the first scratch seed, {fits['scratch']['seconds']/60:.2f} minutes elapsed in the training loop, including development and checkpointing. Peak allocator use was {fits['scratch']['peak']/2**20:.1f} MiB. This timing excludes corpus preparation and the separate comparison fits.")
     fig,ax=plt.subplots(figsize=(7,2.45))
     for k,c in [("scratch",teal),("scratch2","#75a6a8"),("scratch3","#97bdbc"),("flat","#b04a39")]:
