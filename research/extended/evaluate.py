@@ -78,10 +78,20 @@ def main():
     write(OUT/"test.json",dict(fit=checksum(OUT/"fit.json"),qwen_weights=WEIGHTS,
           ids=[hashlib.sha256(s.encode()).hexdigest() for s in texts],bytes=sizes,
           n_stories=n,n_wiki=len(wiki),arms=rows,samples=samples))
+    summarize_archive()
+
+
+def summarize_archive():
+    record=json.loads((OUT/"test.json").read_text())
+    assert record["fit"]==checksum(OUT/"fit.json")
+    assert record["qwen_weights"]==WEIGHTS
+    rows,sizes=record["arms"],record["bytes"]
+    n,w=record["n_stories"],record["n_wiki"]
+    assert all(len(r)==len(sizes)==len(record["ids"])==2*n+w for r in rows.values())
     order={}
     for a,v in rows.items():
         margin=[v[n+i]["bits"]-v[i]["bits"] for i in range(n)]
-        order[a]=dict(correct=sum(d>0 for d in margin),ties=sum(d==0 for d in margin),total=n)
+        order[a]=dict(correct=int(sum(d>0 for d in margin)),ties=int(sum(d==0 for d in margin)),total=n)
     write(OUT/"result.json",dict(test_sha256=checksum(OUT/"test.json"),order=order,
           stories=compare({a:r[:n] for a,r in rows.items()},sizes[:n]),
           wiki=compare({a:r[2*n:] for a,r in rows.items()},sizes[2*n:])))
@@ -89,4 +99,10 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    import argparse
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--summarize",action="store_true",help="Reduce the saved per-document measurements on CPU")
+    if cli.parse_args().summarize:
+        summarize_archive()
+    else:
+        main()
