@@ -20,9 +20,9 @@ def hierarchical_log_probs(logits, width=64):
 
 
 @torch.inference_mode()
-def complete(reader,prompt,route="hierarchical",limit=96):
+def complete_messages(reader,messages,route="hierarchical",limit=96):
     if not 1<=limit<=256:raise ValueError("Generation limit must be 1..256")
-    tokens=reader.tokenizer.apply_chat_template([{"role":"user","content":prompt}],tokenize=True,add_generation_prompt=True,enable_thinking=False)
+    tokens=reader.tokenizer.apply_chat_template(messages,tokenize=True,add_generation_prompt=True,enable_thinking=False)
     if len(tokens)>2048:raise ValueError("Prompt exceeds 2048 tokens")
     ids=torch.tensor([tokens],device=reader.device)
     cache=None
@@ -37,6 +37,10 @@ def complete(reader,prompt,route="hierarchical",limit=96):
         output.append(symbol)
         ids=torch.tensor([[symbol]],device=reader.device)
     return dict(text=reader.tokenizer.decode(output,skip_special_tokens=True),ids=output,stop="eos" if symbol in reader.stops else "length")
+
+
+def complete(reader,prompt,route="hierarchical",limit=96):
+    return complete_messages(reader,[{"role":"user","content":prompt}],route,limit)
 
 
 if __name__=="__main__":

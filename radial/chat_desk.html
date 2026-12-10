@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EquiSymbol · 本机对话</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:850px;padding:28px clamp(18px,5vw,64px);color:#20372d;background:#f7f5ee;font:16px/1.6 system-ui,sans-serif}
+header,form>div{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #c6cbbd;padding-bottom:17px}
+a{color:#2a6049}strong.brand{font:600 24px Georgia,serif}h1{font:500 clamp(34px,5vw,56px)/1.2 Georgia,"Noto Serif CJK SC",serif;margin:36px 0 10px}
+.note,#status{color:#4d6456}label{font-weight:600;display:block;margin:12px 0 5px}
+textarea{font:inherit;background:#fffdf7;color:inherit;border:1px solid #adb9a7;padding:10px;width:100%;resize:vertical;min-height:72px}
+button{cursor:pointer;color:#214b37;border:1px solid #bfc7b9;border-radius:4px;padding:8px 12px;background:transparent;font:inherit}
+button:disabled{opacity:.55;cursor:wait}button[type=submit]{background:#285b43;color:white}
+#turns article{border-top:1px solid #c6cbbd;padding:11px 0}#turns p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}
+#suggest{font-size:.9rem;margin:3px 0 7px}#status{font-size:.88rem;min-height:1.5em}small{color:#577063}
+</style><header><strong class="brand">✳ EquiSymbol</strong><a href="https://lachlan.lazying.art/EquiSymbol/">英文故事工作台 ↗</a></header>
+<h1>聊点什么？</h1><p class="note">本机运行开源 Qwen3-0.6B，等距符号读出保留原模型的预测分布。这里的中英文对话能力来自千问。英文故事工作台使用本项目从零训练的模型。</p>
+<section id="turns" aria-live="polite"></section><button type="button" id="suggest">试试：让月亮给一只小狐狸写两句话</button>
+<form><label for="message">你的消息</label><textarea id="message" required maxlength="8192"></textarea>
+<div><button type="submit" id="send">发送 ↗</button><button type="button" id="reset">清空对话</button></div></form><p id="status" role="status">消息在本机处理。</p>
+<script>
+const el=id=>document.getElementById(id);let messages=[];
+function append(role,text){const a=document.createElement("article"),l=document.createElement("small"),p=document.createElement("p");l.textContent=role==="user"?"你":"Qwen3-0.6B · 等距读出";p.textContent=text;a.append(l,p);el("turns").append(a);}
+el("suggest").onclick=()=>{el("message").value="让月亮给一只迷路的小狐狸写两句话。";el("message").focus();};
+el("reset").onclick=()=>{messages=[];el("turns").replaceChildren();el("status").textContent="对话已清空。";};
+document.querySelector("form").onsubmit=async e=>{
+ e.preventDefault();const question=el("message").value.trim();if(!question)return;
+ if(messages.length>=15){el("status").textContent="已到本轮对话上限，请清空后再开始。";return;}
+ const next=[...messages,{role:"user",content:question}];el("send").disabled=el("reset").disabled=true;
+ el("status").textContent="正在本机生成，首次使用需要载入权重…";
+ try{const response=await fetch("/v1/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:next})});
+ const a=await response.json();if(!response.ok)throw Error(typeof a.detail==="string"?a.detail:"请求无效");
+ append("user",question);append("assistant",a.text);messages=[...next,{role:"assistant",content:a.text}];el("message").value="";
+ el("status").textContent=a.tokens+" tokens · "+(a.stop==="eos"?"模型结束回答":"已到本轮长度上限");}
+ catch(err){el("status").textContent="请求失败："+err.message;}
+ finally{el("send").disabled=el("reset").disabled=false;}
+};</script></html>

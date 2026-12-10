@@ -27,3 +27,7 @@ bash deploy/train-stories.sh
 ```
 
 The external controls are available through `python -m research.extended.external_assets` and `python -m research.extended.external_eval` after the primary run. The launcher reads the original 2.23 GB training file and stores the verified model inputs under `.local/`. Public receipts contain hashes and prediction costs. [Fresh test reservation](../research/extended/protocol.md) · [Counterfactual questions](../research/extended/probes.py)
+
+## Chinese and English conversation on the workstation
+
+The local conversation page uses the existing socket-activated passage service and the verified Qwen3-0.6B weights. Its group-conditional readout preserves the pretrained next-token distribution up to floating-point rounding. Chat history stays in the open tab. The story playground runs the project's much smaller scratch-trained model. [Open local chat after starting the service](http://127.0.0.1:8179/) · [Socket installation and CLI](rerun.md) · [Readout implementation](../radial/chat.py)

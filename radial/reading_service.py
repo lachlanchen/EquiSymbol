@@ -4,8 +4,11 @@ from contextlib import asynccontextmanager
 import os
 import threading
 import time
+from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI,HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel,ConfigDict,Field
 import torch
 import uvicorn
@@ -18,6 +21,16 @@ class Question(BaseModel):
     model_config=ConfigDict(extra="forbid")
     passage:str=Field(min_length=1,max_length=8192)
     question:str=Field(min_length=1,max_length=1024)
+
+
+class Turn(BaseModel):
+    role: Literal["user","assistant"]
+    content: str=Field(min_length=1,max_length=8192)
+
+
+class Conversation(BaseModel):
+    messages: list[Turn]=Field(min_length=1,max_length=15)
+    max_tokens: int=Field(default=160,ge=1,le=256)
 
 
 def run():
@@ -45,16 +58,45 @@ def run():
     def health():
         return dict(ready=(release/"fit.json").is_file(),loaded=reader is not None,device="cpu")
 
+    def restored_reader():
+        nonlocal reader
+        if reader is None:
+            if checksum(CHECKPOINT/"model.safetensors")!=WEIGHTS:
+                raise RuntimeError("Qwen weight digest mismatch")
+            new=Reader()
+            new.restore(release)
+            reader=new
+        return reader
+
+    @app.get("/")
+    def desk():
+        return FileResponse(Path(__file__).parent/"chat_desk.html")
+
+    @app.post("/v1/chat")
+    def chat(request:Conversation):
+        nonlocal last
+        roles=[m.role for m in request.messages]
+        if roles[-1]!="user" or any(role!=("user" if i%2==0 else "assistant") for i,role in enumerate(roles)):
+            raise HTTPException(422,"Alternate user and assistant turns, ending with the user.")
+        if not work.acquire(blocking=False):
+            raise HTTPException(429,"Reader busy",headers={"Retry-After":"1"})
+        try:
+            from .chat import complete_messages
+            result=complete_messages(restored_reader(),[m.model_dump() for m in request.messages],limit=request.max_tokens)
+            return dict(text=result["text"],tokens=len(result["ids"]),stop=result["stop"],
+                        backbone="Qwen3-0.6B",route="exact-group-conditional",weight_sha256=WEIGHTS)
+        except ValueError as exc:
+            raise HTTPException(422,str(exc)) from exc
+        finally:
+            last=time.monotonic()
+            work.release()
+
     span_head=None
     def infer(request, mode="free"):
         nonlocal reader,last,span_head
         if not work.acquire(blocking=False):raise HTTPException(429,"Reader busy",headers={"Retry-After":"1"})
         try:
-            if reader is None:
-                if checksum(CHECKPOINT/"model.safetensors")!=WEIGHTS:raise RuntimeError("Base weights digest mismatch")
-                new=Reader()
-                new.restore(release)
-                reader=new
+            restored_reader()
             if mode == "bounded":
                 from .bounded import answer as bounded_answer
                 return bounded_answer(reader,request.passage,request.question) | {"fit_sha256": checksum(release/"fit.json")}
