@@ -75,26 +75,38 @@ def score_domain(domain,data):
             if enc.decode(ids)!=text: raise ValueError("Tokenizer failed roundtrip")
             docs.append(np.array([len(prior)-1,*ids,len(prior)-1],dtype=np.int64))
         positions=Positions(docs,[full],"cuda:0")
+        cache=document_cache(docs,positions.ar.device) if split=="external" else None
         ledger={}
         report={}
         for label in ("updates","time"):
             table={}
             for name in [cand,*CONTROLS]:
                 rows=[]
+                adapted=[]
                 for seed in (101,202,303):
                     prefix=f"fit-{domain}-{seed}-{name}"
                     model=model_for(name,prior).cuda()
                     model.load_state_dict(load_file(str(LOCAL/(prefix+"-"+label+".safetensors"))))
                     rows.append(evaluate(model,positions)["documents"])
+                    if cache is not None and name in (cand,"flat"):
+                        adapted.append(adapted_likelihood(model,positions,cache))
                     del model
                 table[name]=rows
+                if adapted: table[name+"+cache"]=adapted
+            if cache is not None:
+                table["two-model"]=protected(table[cand+"+cache"],table["flat+cache"])
             ledger[label]=table
             metrics={name:contrast(table[cand],table[name],[len(t.encode()) for t in texts]) for name in CONTROLS}
             means={}
             for name,rows in table.items():
                 a=np.asarray(rows)
                 means[name]=float(np.exp(a[:,:,1].sum()/a[:,:,0].sum()))
-            report[label]=dict(comparisons=metrics,perplexity=means)
+            online={}
+            if cache is not None:
+                for arm in (cand+"+cache","two-model"):
+                    for ctrl in ("flat","flat+cache"):
+                        online[arm+" vs "+ctrl]=contrast(table[arm],table[ctrl],sizes)
+            report[label]=dict(comparisons=metrics,perplexity=means,online=online)
         prefix=OUT/f"{domain}-{split}"
         write(prefix.with_suffix(".rows.json"),dict(documents=addresses,conditions=ledger))
         write(prefix.with_suffix(".json"),dict(candidate=cand,documents=len(texts),tokens=sum(len(a)-1 for a in docs),report=report,ledger=sha(prefix.with_suffix(".rows.json"))))
@@ -102,3 +114,43 @@ def score_domain(domain,data):
 
 if __name__=="__main__":
     select()
+
+
+def document_cache(docs,device):
+    from radial.document import Cache
+    rows=[]
+    for doc in docs:
+        cache=Cache()
+        for token,target in zip(doc[:-1].tolist(),doc[1:].tolist()):
+            rows.append(cache.coefficients(token,target))
+            cache.observe(token,target)
+    return torch.as_tensor(np.asarray(rows),device=device)
+
+
+@torch.inference_mode()
+def adapted_likelihood(model,positions,cache):
+    from radial.train import BATCH
+    result={}
+    model.eval()
+    for i in range(0,len(positions.windows),BATCH):
+        group=positions.windows[i:i+BATCH]
+        starts,lengths,_=zip(*group)
+        starts=torch.tensor(starts,device=positions.ar.device)
+        lengths=torch.tensor(lengths,device=positions.ar.device)
+        p=model.logp(*positions.get(starts,lengths)).double().exp()
+        coeff=cache[starts[:,None]+torch.minimum(positions.ar,lengths[:,None]-1)]
+        losses=-(coeff[:,:,0]*p+coeff[:,:,1]).log()
+        values=(losses*(positions.ar<lengths[:,None])).sum(-1).tolist()
+        for (_,n,idx),value in zip(group,values):
+            row=result.setdefault(idx,[0,0.])
+            row[0]+=n
+            row[1]+=value
+    return list(result.values())
+
+
+def protected(radial,flat):
+    a,b=np.asarray(radial),np.asarray(flat)
+    np.testing.assert_array_equal(a[:,:,0],b[:,:,0])
+    joint=math.log(2)-np.logaddexp(-a[:,:,1],-b[:,:,1])
+    assert np.all(joint<=np.minimum(a[:,:,1],b[:,:,1])+math.log(2)+1e-9)
+    return np.stack((a[:,:,0],joint),axis=-1).tolist()
