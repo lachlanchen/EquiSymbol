@@ -23,6 +23,7 @@ function wheel(){
 function status(text,err=false){$("status").textContent=text;$("status").className="status"+(err?" error":"");}
 function language(){
   document.documentElement.lang=en?"en":"zh-Hans";
+  $("chatLink").textContent=lang("本机对话 ↗","Local chat ↗");
   $("language").textContent=lang("English","中文");$("paper").textContent=lang("论文 ↗","Paper ↗");
   $("heading").textContent=lang("给故事写个开头。","Start a little story.");
   $("description").textContent=lang("一只狐狸、一把钥匙，或者一场意外的雨。写下第一句，让从零训练的英文小模型在你的浏览器里接着写。","A fox, a lost key, a sudden shower. Write the first line and let a small English model, trained from scratch, continue it in your browser.");
