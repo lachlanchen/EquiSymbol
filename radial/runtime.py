@@ -33,10 +33,15 @@ class Reader:
         self.encoder = Tokenizer.from_file(str(folder/"tokenizer.json"))
         cfg = json.loads((folder/"config.json").read_text())
         self.boundary = cfg["boundary"]
-        if cfg["format"] != 1 or self.boundary != self.encoder.get_vocab_size() or cfg["size"] != self.boundary+1:
+        if cfg["format"] not in (1,2) or self.boundary != self.encoder.get_vocab_size() or cfg["size"] != self.boundary+1:
             raise ValueError("Incompatible tokenizer or model format")
-        self.model = Model(cfg["size"],cfg["groups"],np.empty((cfg["size"],0),np.float32),
-                           cfg["prior"],cfg["width"],cfg["context"],cfg["layers"],"radial",True)
+        if cfg["format"]==2:
+            from .lexical import LexicalRadial
+            self.model=LexicalRadial(cfg["size"],cfg["groups"],cfg["prior"],cfg["width"],
+                                     cfg["context"],cfg["layers"],cfg["rank"])
+        else:
+            self.model=Model(cfg["size"],cfg["groups"],np.empty((cfg["size"],0),np.float32),
+                             cfg["prior"],cfg["width"],cfg["context"],cfg["layers"],"radial",True)
         self.model.load_state_dict(load_file(str(folder/"weights.safetensors")),strict=True)
         self.model.to(self.device).eval()
         self.tables = [SparseCounts.load(folder/f"memory{i}.npz") for i in (1,2)]
