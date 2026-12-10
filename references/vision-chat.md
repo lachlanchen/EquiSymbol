@@ -24,3 +24,6 @@ A batch is divided into new training and development groups. Previous examples a
 ## Visual language
 
 The optical alphabet covers 134,307 of the 151,936 output rows. Each covered piece has an actual Noto Sans CJK image. A pooled shape vector contributes to input embeddings. On output, the decoder predicts a new 16 × 32 image at each step. Its spatial evidence also contributes to token probabilities. The ordinary chat transcript displays decoded tokens. For a locally trained checkpoint, **Predicted token shapes** displays the independent raster output, including its errors. Both pictures and text use the same decoder state. The alphabet and learning rules are in the [optical alphabet](../research/vision_alphabet.py) and [model implementation](../radial/vision_chat.py).
+
+
+**Show symbol probabilities** records the lexical scores on each greedy step. The table gives the probability of the group of 64 rows, the probability of the emitted slot within that group, and their product. The interface checks that the recorded winners match the generated token IDs. This describes how the decoder selected the next token. Factual accuracy requires a separate check against the source.

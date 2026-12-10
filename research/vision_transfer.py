@@ -156,7 +156,9 @@ def main():
         del chat
         gc.collect()
         torch.cuda.empty_cache()
-    atom(PUBLIC/"result.json",dict(roster=checksum(PUBLIC/"roster.json"),models=summary))
+    atom(PUBLIC/"result.json",dict(roster=checksum(PUBLIC/"roster.json"),
+         protocol=checksum(Path("research/vision-transfer.md")),implementation=checksum(Path(__file__)),
+         calibration=checksum(Path("research/vision_ink_calibration.py")),models=summary))
 
 
 if __name__=="__main__":

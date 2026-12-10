@@ -120,7 +120,7 @@ def build():
     txt=[f"The optical update gave {hits(fit,'chart')}/24 correct chart answers and {hits(fit,'science')}/24 correct science answers. Exchanging the images within each domain gave {swap(fit,'chart')}/24 and {swap(fit,'science')}/24. Conventional attention adaptation gave {hits(control,'chart')}/24 and {hits(control,'science')}/24 on the intact images.",
          f"The optical minus conventional difference in macro reference bits per token was {ci('macro_bits')}. Mean differences in translation F2 were {ci('typed_f2')} for typed and {ci('printed_f2')} for pictured sentences. The paired intervals use 10,000 source resamples within domain. The update changed next-shape intersection-over-union from {iou(base):.3f} to {iou(fit):.3f} over visible tokens at supplied reference prefixes.",
          figure,
-         f"On the same {result['targets']:,} supervised tokens, the optical and conventional fits took {result['training_seconds']/60:.1f} and {conventional['training_seconds']/60:.1f} minutes. Peak allocated memory was {result['peak_allocated']/2**30:.2f} and {conventional['peak_allocated']/2**30:.2f} GiB, respectively. "]
+         f"On the same {result['targets']:,} supervised tokens, the optical and conventional fits took {result['training_seconds']/60:.1f} and {conventional['training_seconds']/60:.1f} minutes. Peak allocated memory over the full optical run and the conventional optimization interval was {result['peak_allocated']/2**30:.2f} and {conventional['peak_allocated']/2**30:.2f} GiB, respectively. "]
     if result.get("training_board_kwh") is not None and conventional.get("training_board_kwh") is not None:
         txt[-1]+=f"The GPU board meter recorded {result['training_board_kwh']:.3f} and {conventional['training_board_kwh']:.3f} kWh over the corresponding optimization intervals."
     txt.append("The original development rule "+("accepted this optical update for serving." if result["decision"]["accepted"] else "retained the preceding serving checkpoint."))
@@ -128,6 +128,11 @@ def build():
     for key,label in (("original","The original checkpoint"),("first_update","The optical update"),("serving","The checkpoint served after the additional book material")):
         m=transfer[key]; by=m["both_orders"]
         txt.append(f"{label} answered both orders of {by['eng_Latn']}/64 English and {by['zho_Hans']}/64 Chinese reading questions correctly. It reproduced {m['seal_entries']}/32 complete previously withheld seal dictionary entries and required {m['wiki_mean_bits']:.3f} mean bits per token on continuations of 32 withheld Wikipedia articles.")
+    ink=load(PUBLIC/"free-ink.json")
+    txt.append(f"On the first two pictured translations, nearest-neighbour reading of the raw pixel predictions recovered {ink['after']['hits']}/{ink['after']['visible']} visible emitted token IDs after adaptation, counting all exact minimum-distance ties. Before adaptation it recovered {ink['before']['hits']}/{ink['before']['visible']}. The text answer is decoded from the lexical IDs.")
+    inkpath=PUBLIC/"transfer/first_update.json"
+    calibration=load(inkpath)["ink"]
+    txt.append(f"Across {calibration['visible_tokens']:,} visible teacher-forced tokens, subtracting the analytic foreground-weight logit offset changed unweighted pixel loss from {calibration['raw']['bits_per_pixel']:.3f} to {calibration['corrected']['bits_per_pixel']:.3f} bits per pixel. The token distribution and emitted text used the original motor scores.")
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"

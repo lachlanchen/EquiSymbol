@@ -1,0 +1,67 @@
+{
+  "input": {
+    "messages": [
+      {
+        "role": "user",
+        "text": "用英文翻译“海水”。只输出译文。"
+      }
+    ],
+    "max_tokens": 18
+  },
+  "ordinary": {
+    "text": "sea water",
+    "ids": [
+      36441,
+      3015,
+      151645
+    ],
+    "stop": "eos",
+    "input_tokens": 19,
+    "base": "Qwen3-VL-2B-Instruct",
+    "adapter_sha256": null,
+    "device": "cpu"
+  },
+  "traced": {
+    "text": "sea water",
+    "ids": [
+      36441,
+      3015,
+      151645
+    ],
+    "stop": "eos",
+    "input_tokens": 19,
+    "symbol_probabilities": {
+      "status": "verified",
+      "rows": [
+        {
+          "token_id": 36441,
+          "group": 569,
+          "slot": 25,
+          "token_probability": 0.40567976236343384,
+          "group_probability": 0.40567976236343384,
+          "slot_given_group": 1.0
+        },
+        {
+          "token_id": 3015,
+          "group": 47,
+          "slot": 7,
+          "token_probability": 0.9987533688545227,
+          "group_probability": 0.9987533688545227,
+          "slot_given_group": 1.0
+        },
+        {
+          "token_id": 151645,
+          "group": 2369,
+          "slot": 29,
+          "token_probability": 0.9999961853027344,
+          "group_probability": 0.9999961853027344,
+          "slot_given_group": 1.0
+        }
+      ]
+    },
+    "base": "Qwen3-VL-2B-Instruct",
+    "adapter_sha256": null,
+    "device": "cpu"
+  },
+  "maximum_probability_error": 0.0
+}
