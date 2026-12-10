@@ -89,12 +89,12 @@ def prepare(domain, raw, enc=None, output=OUTPUT):
     return data,prior,groups,shuffled
 
 
-def fit(domain,arm,seed,prepared):
+def fit(domain,arm,seed,prepared,model_type=Model):
     data,prior,groups,shuffled=prepared
     mode="radial" if arm=="shuffled" else arm.split("_")[0]
     use_memory=not arm.endswith("_nomem")
     torch.manual_seed(seed)
-    model=Model(len(prior),shuffled if arm=="shuffled" else groups,np.empty((len(prior),0),np.float32),
+    model=model_type(len(prior),shuffled if arm=="shuffled" else groups,np.empty((len(prior),0),np.float32),
                 prior,WIDTH,LENGTH,LAYERS,mode,use_memory).cuda()
     rng=torch.Generator(device="cuda:0").manual_seed(seed+1)
     opt=torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.01)
