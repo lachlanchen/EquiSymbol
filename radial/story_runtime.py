@@ -21,6 +21,9 @@ def load(folder):
     arm=manifest["arm"]
     if arm=="common-exit":
         model=CommonExitLM(config["layout"])
+    elif arm in ("tenfold","tenfold-flat"):
+        from radial.tenfold import TenfoldLM
+        model=TenfoldLM(config["layout"],arm)
     elif arm=="capacity-flat":
         from radial.story_capacity import CapacityFlat
         model=CapacityFlat(config["layout"])
