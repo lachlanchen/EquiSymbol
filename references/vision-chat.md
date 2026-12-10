@@ -1,10 +1,10 @@
 # EquiSymbol Vision Chat
 
-EquiSymbol accepts free-form messages in English and Chinese, with up to four images in the conversation. A Qwen3-VL-2B-Instruct decoder generates the reply token by token. Each reply records the generated token IDs, stopping condition and local adapter SHA. CPU inference lets the workstation continue training on its RTX 4090 D. The workstation chat runs on loopback. [Open the local chat](http://127.0.0.1:8182/) · [Original Qwen model](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+EquiSymbol accepts free-form messages in English and Chinese, with up to four images in the conversation. A Qwen3-VL-2B-Instruct decoder generates the reply token by token. Each reply records the generated token IDs, stopping condition and local adapter SHA. **Live training** shows completed optimizer updates and examples from the running trainer. CPU inference lets the workstation continue training on its RTX 4090 D. The workstation chat runs on loopback. [Open the local chat](http://127.0.0.1:8182/) · [Original Qwen model](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
 
 ## Train and continue
 
-From this checkout, use Python with PyTorch, Transformers 4.57, torchvision, Pillow, requests, PyArrow, NumPy and safetensors. The local application also uses FastAPI, Pydantic and Uvicorn. Set `EQUISYMBOL_ILM_ROOT` when the ILM corpus is outside the checkout's parent directory or the adjacent ImagizedLanguageModel repository.
+From this checkout, use Python with PyTorch, Transformers 4.57, torchvision, Pillow, requests, PyArrow, NumPy and safetensors. Install the vision dependencies with `python -m pip install -r requirements-vision.txt` in the chosen PyTorch environment. The checked workstation pair was Torch 2.11.0 and torchvision 0.26.0. The local application uses FastAPI, Pydantic and Uvicorn. Set `EQUISYMBOL_ILM_ROOT` when the ILM corpus is outside the checkout's parent directory or the adjacent ImagizedLanguageModel repository.
 
 ```sh
 python -m research.multimodal_assets

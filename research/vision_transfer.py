@@ -21,6 +21,8 @@ from research.sweep import WIKI_PINS
 from research.vision_book_round import EVIDENCE, ZIP
 from research.vision_data import WORK, atom, digest
 from research.vision_owner import PROJECT_LOCK
+from research.vision_ink_calibration import calibration
+from research.train_vision_chat import records,load_image
 
 
 PUBLIC = Path("evidence/multimodal/transfer")
@@ -144,6 +146,7 @@ def main():
         torch.manual_seed(20261211)
         chat=VisionChat("cuda",path)
         result=assess(chat,cohorts)
+        result["ink"]=calibration(chat,records(WORK/"test.jsonl"),load_image)
         atom(out,result)
         seen[sha]=name
         summary[name]=dict(adapter=sha,record=checksum(out),
