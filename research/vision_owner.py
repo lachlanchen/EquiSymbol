@@ -11,6 +11,7 @@ import sys
 import time
 
 from research.vision_data import WORK, atom, digest
+from research.vision_local_files import local_splits_ready, verify_assets
 
 PROJECT_LOCK = ilm_root() / "artifacts/ilm_gpu0.lock"
 
@@ -30,12 +31,18 @@ def run():
     with (WORK/"owner.lock").open("a") as owner:
         fcntl.flock(owner,fcntl.LOCK_EX|fcntl.LOCK_NB)
         state=WORK/"owner.json"
-        while not Path("evidence/multimodal/assets.json").is_file():
+        assets=Path("evidence/multimodal/assets.json")
+        data=Path("evidence/multimodal/data.json")
+        if not verify_assets(WORK,assets):
             atom(state,dict(state="waiting_for_verified_downloads",pid=os.getpid()))
-            time.sleep(20)
-        if not Path("evidence/multimodal/data.json").exists():
+            subprocess.run([sys.executable,"-u","-m","research.multimodal_assets"],check=True)
+            if not verify_assets(WORK,assets):
+                raise RuntimeError("Incomplete local vision assets")
+        if not local_splits_ready(WORK,data):
             atom(state,dict(state="preparing_sources",pid=os.getpid()))
             subprocess.run([sys.executable,"-u","-m","research.vision_data"],check=True)
+            if not local_splits_ready(WORK,data):
+                raise RuntimeError("Incomplete local training splits")
         while True:
             manifests=[WORK/"train.jsonl",*sorted((WORK/"queue").glob("*.jsonl"),key=lambda p:(p.stat().st_mtime_ns,p.name))]
             for manifest in manifests:

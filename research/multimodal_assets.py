@@ -95,8 +95,16 @@ def acquire(item):
     return key,dict(repo=repo,revision=revision,files=rows)
 
 
-if __name__=="__main__":
+def download():
     with ThreadPoolExecutor(max_workers=3) as pool:
         assets=dict(pool.map(acquire,SOURCES.items()))
     dest=Path("evidence/multimodal/assets.json");dest.parent.mkdir(parents=True,exist_ok=True)
     write(dest,assets)
+
+
+if __name__=="__main__":
+    import fcntl
+    HOME.mkdir(parents=True,exist_ok=True)
+    with (HOME/"download.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        download()
