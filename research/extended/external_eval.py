@@ -110,7 +110,7 @@ def main():
         if len(wiki)==64:break
     import hashlib
     assert [hashlib.sha256(t.encode()).hexdigest() for t in stories+wiki]==original["ids"][:n]+original["ids"][2*n:]
-    result=dict(primary_test=checksum(OUT/"test.json"),probe_sha256=digest(),checks={},facts={})
+    result=dict(primary_test=checksum(OUT/"test.json"),probe_sha256=digest(),checks={},facts={},parameters={})
     for arm in ("radial","flat","qwen","qwen_base","published_8m"):
         if arm in ("radial","flat"):
             model,codec=load(ROOT/("final-"+arm))
@@ -126,6 +126,9 @@ def main():
                 assert checksum(folder/weight)==pin
             model=External(folder)
             encode,decode,bos,eos=model.encode,model.decode,model.bos,{model.eos,model.bos}
+        net=model.net if isinstance(model,External) else model
+        result["parameters"][arm]=sum(p.numel() for p in net.parameters())
+        del net
         if arm in SPECS:
             rows=measure(model,encode,decode,bos,stories+wiki)
             result["checks"][arm]=dict(spec=SPECS[arm],parameters=sum(p.numel() for p in model.net.parameters()),

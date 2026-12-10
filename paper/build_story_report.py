@@ -66,7 +66,7 @@ def main():
         if arm in fit["releases"]:return fit["releases"][arm]["parameters"]
         if arm=="capacity":return bfit["release"]["parameters"]
         if arm in other["checks"]:return other["checks"][arm]["parameters"]
-        return other["checks"]["qwen_base"]["parameters"]
+        return other["parameters"][arm]
     def footer(c,doc):
         c.setFillColor(colors.HexColor(muted));c.setFont("Sans",8)
         c.drawString(46,29,"EquiSymbol    /    Single-GPU language modeling")
@@ -132,6 +132,11 @@ def main():
     for i,r in enumerate(row["rows"]):
         para(escape(row["contexts"][i]),10,2)
         para("Expected "+escape(row["answers"][i])+"  ·  First generated word "+escape(r["first_word"] or "(empty)"),9,9,"Sans",13,green)
+    overlap=read(ext+"overlap.json")
+    lengths=sorted(r["longest"] for r in overlap["rows"])
+    para(f"An exact full-training search found a median longest verbatim span of {lengths[len(lengths)//2]} tokens per evaluation story. "
+         f"{overlap['below_half']}/512 stories had a longest shared span shorter than half their length. The witnesses and the "
+         "results of 192 brute-force checks are public. Semantic paraphrases are outside this test.",9,8,"Sans",13,muted)
     para("These authored prompts use 12 substitutions per pattern. The supplied score compares the probabilities of complete continuations including the final period. Free scoring reads the first generated word, allowing up to 12 tokens. A model can track a change yet produce a grammatical paraphrase that misses exact-word scoring. This diagnostic has no dialogue, instruction-following or human preference component.",9,6,"Sans",13,muted)
     story.append(PageBreak())
     heading("Reading the generated text")
