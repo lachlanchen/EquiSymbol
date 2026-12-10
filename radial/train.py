@@ -69,7 +69,7 @@ def evaluate(model, split):
     return dict(tokens=n, nll=avg, perplexity=math.exp(avg), documents=list(totals.values()))
 
 
-def run(archive, out, steps):
+def run(archive, out, steps, modes=("radial","flat"), evidence=Path("evidence")):
     if torch.cuda.device_count() != 1:
         raise RuntimeError("Expose exactly one GPU with CUDA_VISIBLE_DEVICES")
     torch.set_num_threads(2)
@@ -90,7 +90,8 @@ def run(archive, out, steps):
                 raise ValueError(f"Tokenizer changed {name}")
             ids[split].append(np.asarray([boundary, *seq, boundary], np.int64))
             manifest[split].append(dict(path=name, sha256=digest, tokens=len(seq)+1))
-    dump(Path("evidence/documents.json"), manifest)
+    evidence.mkdir(parents=True,exist_ok=True)
+    dump(evidence/"documents.json", manifest)
     tr = ids["train"]
     def memories(rows):
         return [SparseCounts.fit(rows, size, order) for order in (1, 2)]
@@ -110,7 +111,7 @@ def run(archive, out, steps):
                   gpu=torch.cuda.get_device_name(0),torch=torch.__version__,cuda=torch.version.cuda,
                   splits={s:{"files":len(rs),"positions":sum(len(a)-1 for a in rs)} for s,rs in ids.items()},
                   runs={})
-    for mode in ("radial","flat"):
+    for mode in modes:
         torch.manual_seed(SEED)
         model = Model(size,groups,np.empty((size,0),np.float32),counts,WIDTH,LENGTH,LAYERS,mode,True).to(device)
         rng = torch.Generator(device=device).manual_seed(SEED+1)
@@ -138,12 +139,13 @@ def run(archive, out, steps):
         torch.cuda.synchronize()
         seconds = time.perf_counter()-start
         valid, test = (evaluate(model,data[s]) for s in ("valid","test"))
-        if mode=="radial":
-            save_file({k:v.detach().cpu().contiguous() for k,v in model.state_dict().items()},str(out/"weights.safetensors"))
+        if mode=="radial" or modes==("flat",):
+            name = "weights.safetensors" if mode=="radial" else "flat.safetensors"
+            save_file({k:v.detach().cpu().contiguous() for k,v in model.state_dict().items()},str(out/name))
         report["runs"][mode] = dict(parameters=sum(p.numel() for p in model.parameters()),training_seconds=seconds,
                  peak_allocated_bytes=torch.cuda.max_memory_allocated(), checkpoints=losses,initial_validation=initial,
                  validation=valid,test=test)
-        dump(Path("evidence/gpu.json"),report)
+        dump(evidence/"gpu.json",report)
         print(mode,"held-out perplexity",test["perplexity"],flush=True)
     hashes = {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.iterdir()) if p.name in {"weights.safetensors","config.json","tokenizer.json","memory1.npz","memory2.npz"}}
     dump(out/"sha256.json",hashes)
@@ -154,5 +156,10 @@ if __name__ == "__main__":
     parser.add_argument("archive",type=Path)
     parser.add_argument("--out",type=Path,default=Path("model"))
     parser.add_argument("--steps",type=int,default=1500)
+    parser.add_argument("--flat-control-only",action="store_true")
     args=parser.parse_args()
-    run(args.archive,args.out,args.steps)
+    if args.flat_control_only:
+        if args.out.resolve()==Path("model").resolve():parser.error("Use a separate --out for the flat control")
+        run(args.archive,args.out,args.steps,("flat",),args.out/"evidence")
+    else:
+        run(args.archive,args.out,args.steps)
