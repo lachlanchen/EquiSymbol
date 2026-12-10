@@ -44,5 +44,5 @@ def replay(label):
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser()
-    ap.add_argument("label",choices=["original","trained"])
+    ap.add_argument("label",choices=["original","round-one","trained"])
     replay(ap.parse_args().label)
