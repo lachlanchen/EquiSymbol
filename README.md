@@ -1,6 +1,16 @@
+[English](README.md) · [العربية](i18n/README.ar.md) · [Español](i18n/README.es.md) · [Français](i18n/README.fr.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Tiếng Việt](i18n/README.vi.md) · [中文 (简体)](i18n/README.zh-Hans.md) · [中文（繁體）](i18n/README.zh-Hant.md) · [Deutsch](i18n/README.de.md) · [Русский](i18n/README.ru.md)
+
+[![LazyingArt](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
+
 # Radial Spaces Learning
 
-A finite radial language model for Python next-token prediction. The checkpoint, byte-level tokenizer, count tables and CPU inference service are included. Train or serve from the repository root.
+A small language model for Python next-token suggestions. The radial head represents a token by a group and a shared slot. A causal Transformer combines that distribution with prefix copying and two training-count tables.
+
+The release used one RTX 4090 D. On 352,178 held-out positions, the radial model reached 28.14 perplexity with 274,117 learned parameters. The matched flat model reached 24.91 with 451,237 parameters. A fresh CPU restore reproduced the radial test score.
+
+[API](references/rerun.md) · [Research protocol](research/protocol.md) · [Materials](references/materials.md) · [Conversation](references/conversation.md) · [GPU](evidence/gpu.json) · [CPU](evidence/cpu-replay.json) · [Citation](CITATION.cff)
+
+Run from the cloned repository. The API loads the bundled weights once. Sampled text can be invalid Python.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -8,4 +18,7 @@ python -m radial.runtime 'from collections import ' --seed 341
 python -m uvicorn radial.api:app --host 127.0.0.1 --port 8178
 ```
 
-On 352,178 held-out CPython positions the radial model reached 28.14 perplexity with 274,117 parameters. The matched flat head reached 24.91 with 451,237 parameters. A CPU restore reproduced the radial test loss. [GPU measurements](evidence/gpu.json) · [CPU replay](evidence/cpu-replay.json) · [Study protocol](research/protocol.md)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lachlanchen)
+[![LazyingArt Support](https://img.shields.io/badge/LazyingArt-Support-0EA5E9?style=for-the-badge)](https://chat.lazying.art/donate)
+[![PayPal Support](https://img.shields.io/badge/PayPal-Support-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/RongzhouChen)
+[![Stripe Support](https://img.shields.io/badge/Stripe-Support-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/aFadR8gIaflgfQV6T4fw400)
