@@ -1,0 +1,3 @@
+# Research report scope
+
+Produce a standalone empirical report for language-model researchers. Relate the hierarchical head and evidence mechanism to prior work on adaptive softmax, compositional embeddings, pointer mixtures and caching. Describe sequence-mixture regret in bits per document and prove the finite identities used in the evaluation. Include every registered arm, both budgets, seed variation and held-document uncertainty. Report the observed resource savings and quality trade-offs. Assess journal and conference relevance against the official criteria. Preserve the original papers as archived historical sources.
