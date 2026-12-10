@@ -17,6 +17,20 @@ from research.tenfold.data import OUT,WORK
 from research.tenfold.train import ROOT
 
 
+def interval_check(values,baseline,weights,seed,record):
+    weights=np.asarray(weights)
+    diff=np.asarray(values,dtype=float)-np.asarray(baseline,dtype=float)
+    rng=np.random.Generator(np.random.PCG64(seed))
+    replicates=[]
+    for _ in range(50):
+        batch=rng.choice(len(weights),size=(200,len(weights)),replace=True)
+        replicates.extend(np.sum(diff[batch],axis=1)/np.sum(weights[batch],axis=1))
+    ci=np.percentile(replicates,[2.5,97.5])
+    error=max(abs(diff.sum()/weights.sum()-record["delta"]),max(abs(ci-record["ci"])))
+    if error>1e-11:raise ValueError(f"Paired interval drift {error}")
+    return float(error)
+
+
 @torch.inference_mode()
 def main():
     torch.set_num_threads(1)
@@ -66,12 +80,38 @@ def main():
         denominator=sum(all_rows["bytes"][i] for i in index)
         levels[label]=dict(n=len(index),bpb={k:sum(all_rows["arms"][k]["documents"][i]["bits"] for i in index)/denominator for k in names})
     # A second reduction uses pair correctness from actual strings, not the stored grade flags.
+    errors=[]
     for name,row in all_rows["arms"].items():
         count=sum(all(b["first_word"].casefold()==q["answers"][i].casefold() for i,b in enumerate(q["rows"])) for q in row["facts"])
         assert count==results["models"][name]["facts"]["all"]["greedy"]["both"]
+        refrow=all_rows["arms"]["reference"]
+        def fact_values(x):
+            return [all(b["first_word"].casefold()==q["answers"][i].casefold() for i,b in enumerate(q["rows"])) for q in x["facts"]]
+        errors.append(interval_check(fact_values(row),fact_values(refrow),[1]*len(row["facts"]),20261212,results["models"][name]["free_pairs"]))
         for split,sl in [("stories",slice(0,n)),("wiki",slice(n,None))]:
             value=sum(e["bits"] for e in row["documents"][sl])/sum(all_rows["bytes"][sl])
             assert abs(value-results["models"][name][split]["bits_per_byte"])<1e-12
+            errors.append(interval_check([r["bits"] for r in row["documents"][sl]],[r["bits"] for r in refrow["documents"][sl]],all_rows["bytes"][sl],20261212,results["models"][name][split]))
+    dialogue_out=Path("evidence/tenfold-dialogue")
+    dlg=json.loads((dialogue_out/"measurements.json").read_text())
+    ds=json.loads((dialogue_out/"result.json").read_text())["models"]
+    for name,row in dlg.items():
+        for lang,docs_ in row["documents"].items():
+            reference=dlg["teacher"]
+            errors.append(interval_check([v["bits"] for v in docs_],[v["bits"] for v in reference["documents"][lang]],
+                                         [v["bytes"] for v in docs_],20261214,ds[name][lang]["likelihood"]))
+            def exact(x):
+                from research.tenfold.dialogue_eval import score_reply
+                return [all(score_reply(v["text"],v["answer"])["exact"] for v in pair["rows"]) for pair in x["questions"][lang]]
+            errors.append(interval_check(exact(row),exact(reference),[1]*len(row["questions"][lang]),20261214,ds[name][lang]["free"]))
+    ext=json.loads((OUT/"external-rows.json").read_text())
+    scores=json.loads((OUT/"external.json").read_text())["models"]
+    for name,row in ext.items():
+        for lang,qs in row.items():
+            def rotations(records):
+                return [sum(v["gold"]==v["choice"] for v in q["rotations"])/4 for q in records]
+            reference=ext["reference" if name in ("reference","micro") else "teacher"][lang]
+            errors.append(interval_check(rotations(qs),rotations(reference),[1]*len(qs),20261215,scores[name][lang]))
     # Count stored, independent scalars directly from the safetensors header.
     from safetensors import safe_open
     by_component={}
@@ -83,7 +123,7 @@ def main():
                 parts[component]=parts.get(component,0)+math.prod(f.get_slice(k).get_shape())
         assert sum(parts.values())==json.loads((folder/"release.json").read_text())["parameters"]
         by_component[arm]=parts
-    write(OUT/"recount.json",dict(parameters_by_component=by_component,result=checksum(OUT/"result.json"),cpu=cpu,fixture_queries=num,
+    write(OUT/"recount.json",dict(verified_intervals=len(errors),max_interval_drift=max(errors),parameters_by_component=by_component,result=checksum(OUT/"result.json"),cpu=cpu,fixture_queries=num,
           training_sha256=meta["train_sha256"],fully_covered=sum(r["length"]==r["longest"] for r in spans[:n]),
           repeated_spans=spans[:n],sample_spans={name:spans[n+4*i:n+4*(i+1)] for i,name in enumerate(names)},subsets=levels))
 
