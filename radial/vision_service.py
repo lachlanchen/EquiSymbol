@@ -75,6 +75,11 @@ def run():
     def home():
         return FileResponse(Path(__file__).with_name("vision_chat.html"))
 
+    @app.get("/v1/training")
+    def training_progress():
+        from radial.vision_progress import snapshot
+        return snapshot()
+
     @app.get("/healthz")
     def health():
         return {"assets_verified":receipt.is_file(),"device":"cpu","loaded":cached is not None}
