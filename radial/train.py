@@ -37,7 +37,7 @@ class Positions:
             windows.extend((offset+j, min(LENGTH, len(x)-j), k) for j in range(0, len(x), LENGTH))
             offset += len(x)
         self.columns = [torch.from_numpy(np.concatenate(parts)).to(device) for parts in zip(*columns)]
-        self.starts = torch.from_numpy(np.concatenate(starts)).to(device)
+        self.starts = torch.from_numpy(np.concatenate(starts) if starts else np.empty(0,dtype=np.int64)).to(device)
         self.windows = windows
         self.ar = torch.arange(LENGTH, device=device)
 
