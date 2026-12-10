@@ -39,7 +39,7 @@ def reserve():
             text=normalized(row)
             if text in texts or row["group"] in banned:
                 continue
-            if row["image"]:
+            if row.get("image"):
                 key=raster_id((WORK/"images"/row["image"]).read_bytes())
                 if key in digests:
                     continue
@@ -54,7 +54,7 @@ def reserve():
         fresh.extend(subset)
     target=ROOT/"fresh.jsonl"
     manifest=write_manifest(target,fresh)
-    selection=[{k:r[k] for k in ("task","group","image")} for r in fresh]
+    selection=[{k:r.get(k) for k in ("task","group","image")} for r in fresh]
     atom(root/"fresh-roster.json",dict(protocol=checksum(Path("research/vision-average.md")),manifest=manifest,sources=selection))
 
 
