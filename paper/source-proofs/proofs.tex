@@ -1,0 +1,250 @@
+\subsection*{S1. Logarithmic scoring, predictive sufficiency and representation}
+Let $\mathcal C$ and $\mathcal Y$ be finite, $p(c,y)$ a joint law, and $q(y\mid c)$ a candidate probability law. For any distributions $a,b$ with $b>0$ on the support of $a$, Gibbs' inequality is $\KL(a\|b)=\sum_i a_i\log_2(a_i/b_i)\ge0$. Indeed, from $\ln t\le t-1$,
+\[
+ -\sum_{i:a_i>0}a_i\ln(b_i/a_i)\ge\sum_{i:a_i>0}(a_i-b_i)\ge0.
+\]
+Equality holds exactly when $a=b$. If $b$ has a zero where $a>0$, the divergence is infinite and the inequality holds by convention. Consequently the expected cross entropy admits the decomposition
+\begin{equation}
+ \mathcal L(q\mid C)=\E[-\log_2 q(Y\mid C)]
+ =H(Y\mid C)+\sum_c p(c)\KL(p(\cdot\mid c)\|q(\cdot\mid c)).
+ \label{eq:ceproof}
+\end{equation}
+This establishes the optimality of the true conditional law under log scoring, without an assumption about neural network architecture.
+
+\begin{theorem}[Exact compression penalty]\label{thm:state}
+For $Z=f(C)$ deterministic, let $\mathcal L^*_Z$ and $\mathcal L^*_C$ denote the minimum expected log losses over all conditional distributions using $Z$ and $C$ respectively. Then
+\[
+ \mathcal L^*_Z-\mathcal L^*_C=I(Y;C\mid Z)
+ =\sum_c p(c)\KL\big(p(\cdot\mid c)\|p(\cdot\mid f(c))\big).
+\]
+The gap vanishes if and only if $p(y\mid C)=p(y\mid Z)$ almost surely. If the gap is at most $\eta$, then $I(C;Z)\ge I(Y;C)-\eta$.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:ceproof} gives $\mathcal L_C^*=H(Y\mid C)$ and $\mathcal L_Z^*=H(Y\mid Z)$. Since $Z$ is a function of $C$, $H(Y\mid C,Z)=H(Y\mid C)$, and their difference is the definition of conditional mutual information. Expanding the entropies gives the conditional KL expression. Nonnegativity and the equality condition follow from Gibbs' inequality on each positive-mass context. The mutual information chain rule gives $I(Y;C)=I(Y;Z)+I(Y;C\mid Z)$ because $I(Y;Z\mid C)=0$. Also $I(C;Z)=H(Z)$ for deterministic $f$, whereas $I(Y;Z)=H(Z)-H(Z\mid Y)\le H(Z)$. Combining these yields the bound. For a randomized encoder with $Y-C-Z$ Markov, the same result follows by data processing and conditional independence, but the deterministic entropy simplification is no longer available.
+\end{proof}
+
+\begin{theorem}[Coarsest exactly sufficient partition]\label{thm:minimal}
+Restrict $\mathcal C$ to positive-probability histories. Define $c\sim c'$ if $p(\cdot\mid c)=p(\cdot\mid c')$. Let $Z_*(c)$ denote the equivalence class of $c$. Then $Z_*$ is sufficient for $Y$ and every deterministic sufficient statistic $Z=f(C)$ admits a map $\psi$ such that $Z_*=\psi(Z)$ almost surely. In particular, $H(Z_*)\le H(Z)$, and $Z_*$ has no more classes than any such $Z$.
+\end{theorem}
+\begin{proof}
+Equality of vectors is reflexive, symmetric and transitive, so $\sim$ is an equivalence relation. In each class all conditional vectors equal a vector $v$. Averaging them with the conditional distribution of $C$ given its class again gives $v$. Hence the class conditional distribution agrees with the original, proving sufficiency by Theorem~\ref{thm:state}. Conversely, if $f$ is sufficient, any histories mapped to the same positive-mass value $z$ have conditional vector $p(\cdot\mid z)$; they therefore belong to the same equivalence class. Define $\psi(z)$ to be that class. Since $Z_*$ is a function of $Z$, the chain rule yields $H(Z)=H(Z_*)+H(Z\mid Z_*)\ge H(Z_*)$. The map is onto all represented classes, giving the cardinality statement. This establishes minimality among deterministic sufficient partitions for this particular law and task, not minimal neural parameter count.
+\end{proof}
+
+\begin{proposition}[Approximate state, model fitting and data loss]\label{thm:approx}
+For any fitted distribution $q(y\mid Z)$ and deterministic $Z$,
+\[
+ \mathcal L(q)-H(Y\mid C)
+ =I(Y;C\mid Z)+\E_Z\KL(p(Y\mid Z)\|q(Y\mid Z)).
+\]
+For base-two KL, $\E_C\|p(Y\mid C)-p(Y\mid Z)\|_{\TV}^2\le (\ln2)I(Y;C\mid Z)/2$.
+\end{proposition}
+\begin{proof}
+Use Eq.~\eqref{eq:ceproof} conditioned on $Z$, then Theorem~\ref{thm:state}. The second claim follows by applying Pinsker's inequality to each conditional pair (natural-log KL equals base-two KL times $\ln2$) and averaging. This is an average approximation guarantee; it cannot rule out a large error on a rare but important context. For a new task label, sufficiency must be checked again.
+\end{proof}
+
+\begin{theorem}[Closure of full predictive equivalence under updates]\label{thm:update}
+For a stochastic sequence over a finite alphabet, suppose two histories $c,c'$ induce the same conditional law for every finite future string, with the same notion of time/horizon. If $p(a\mid c)=p(a\mid c')>0$, their extended histories $ca,c'a$ also induce the same future-string laws. Thus the equivalence class of the full predictive law is updated consistently by the next observed symbol on positive-probability transitions.
+\end{theorem}
+\begin{proof}
+For any finite continuation $w$, the chain rule gives $p(w\mid ca)=p(aw\mid c)/p(a\mid c)$, and similarly for $c'a$. By hypothesis, numerator and denominator coincide for the two histories. Equality holds for every $w$, so the extended histories are equivalent. At finite horizon $k$, equality of all length-$k$ future laws implies only the corresponding equality of length-$k-1$ laws after an update, not exact closure at the original horizon. One-step sufficiency therefore cannot in general be iterated without extra conditions. For example, two histories can have the same distribution of the next symbol but different deterministic symbols two steps later.
+\end{proof}
+
+\begin{theorem}[Information preserved or added by visual rendering]\label{thm:visual}
+If $X=R(S)$ is deterministic, $I(Y;X)\le I(Y;S)$; equality holds when $R$ is injective on the support of $S$. More generally, for joint observations $(S,X)$,
+\[
+ I(Y;S,X)-I(Y;S)=I(Y;X\mid S)\ge0.
+\]
+\end{theorem}
+\begin{proof}
+Because $X$ is deterministic given $S$, $I(Y;X\mid S)=0$. Expand $I(Y;S,X)$ in the two orders to obtain $I(Y;S)=I(Y;X)+I(Y;S\mid X)$. The last term is nonnegative. If $R$ is injective on the support, $S$ is also a deterministic function of $X$; hence $I(Y;S\mid X)=0$. Without the deterministic assumption the mutual-information chain rule directly yields the second identity. In particular, if random fonts are sampled independently of the target conditional on $S$, they do not add target information beyond $S$ even though augmentation can improve learning. Physical acquisition or historical context can violate this conditional independence, which is an empirical question.
+\end{proof}
+
+\subsection*{S2. Exact finite identity, smooth paths and direct access}
+\begin{theorem}[Centered simplex and the Euclidean dimension bound]\label{thm:simplex}
+For $N\ge2$, the $N$ vectors $v_i=\sqrt{N/(N-1)}(e_i-\bm1/N)$ are unit vectors in the $(N-1)$-dimensional hyperplane perpendicular to $\bm1$. Their pairwise Gram entries are Eq.~\eqref{eq:kernel}, and for $i\ne j$, $\|v_i-v_j\|_2^2=2N/(N-1)$. Their Gram matrix has rank $N-1$. Any set of $N$ distinct, equally spaced Euclidean points in $\R^D$ requires $D\ge N-1$.
+\end{theorem}
+\begin{proof}
+Using $e_i^\top e_j=\delta_{ij}$ and $e_i^\top\bm1=1$, we get
+\[
+ \left(e_i-\frac{\bm1}{N}\right)^\top\left(e_j-\frac{\bm1}{N}\right)=\delta_{ij}-\frac1N.
+\]
+Multiplying by $N/(N-1)$ gives the stated Gram entries and unit diagonal. The squared distance is $2-2k(i,j)=2N/(N-1)$ for unequal labels. In matrix form $K=\frac{N}{N-1}(I-\bm1\bm1^\top/N)$. The expression in parentheses is the orthogonal projection onto $\bm1^\perp$: it vanishes on $\bm1$ and equals the identity on its orthogonal complement, giving rank $N-1$ and positive semidefiniteness. Equality is invariant under label permutations, so the kernel is invariant.
+
+For any other equidistant set $w_1,\ldots,w_N$ with common distance $c>0$, consider $u_i=w_i-w_N$ for $i=1,\dots,N-1$. They have norm $c$, and for $i\ne j$, polarization gives $u_i^\top u_j=c^2/2$. Their Gram matrix is $\frac{c^2}{2}(I+\bm1\bm1^\top)$ in dimension $N-1$. For nonzero $a$, its quadratic form is $c^2(\|a\|^2+(\sum_i a_i)^2)/2>0$. It is positive definite, so the $N-1$ vectors are independent, requiring $D\ge N-1$. The simplex reaches the bound. An implicit entry evaluator is not an explicit low-dimensional realization.
+\end{proof}
+
+\begin{theorem}[Star metric and smooth equidistant routing]\label{thm:star}
+On $\V\cup\{H\}$ define distance zero on equal states, $r>0$ between a leaf and $H$, and $2r$ between distinct leaves. This is a metric. In the simplex realization with unit vertices, for every distinct pair $i,j$ there is a $C^\infty$ curve via the origin, of length 2, with identical speed profile for every pair. Its abstract path cost is independent of label.
+\end{theorem}
+\begin{proof}
+The first three metric axioms follow directly. In a triangle with $x=y$ or $y=z$, the triangle inequality is equality; otherwise each leg is at least $r$ so their sum is at least $2r\ge d(x,z)$. This also proves the bound for leaves. For smooth paths, set $\eta(t)=e^{-1/t}$ for $t>0$ and $0$ otherwise. The function is $C^\infty$ with every derivative zero at 0: derivatives on $t>0$ are products of $e^{-1/t}$ with polynomials in $1/t$, each tending to zero. On $[0,1]$ define $s(t)=\eta(t)/(\eta(t)+\eta(1-t))$. This is smooth, equals 0 and 1 at the endpoints with all positive-order derivatives vanishing there, and increases monotonically since the odds $\eta(t)/\eta(1-t)$ increase. Define
+\[
+ \gamma_{ij}(t)=\begin{cases}[1-s(2t)]v_i,&0\le t\le1/2,\\s(2t-1)v_j,&1/2<t\le1.\end{cases}
+\]
+At $t=1/2$ both pieces and all derivatives agree at zero. Thus $\gamma$ is smooth; the derivative's norm on the first and second pieces is $2s'(2t)$ and $2s'(2t-1)$, respectively. Integrating the speed yields 1+1=2. This is a radial path in the embedding, not the straight Euclidean geodesic, whose length is the chord from Theorem~\ref{thm:simplex}. A unit-sphere alternative introduces an orthogonal hub axis $u$, uses $\cos(\pi s/2)v_i+\sin(\pi s/2)u$ and $\cos(\pi s/2)u+\sin(\pi s/2)v_j$ with $s$ rescaled on each half, and has arc length $\pi$ by the same integration; it uses one additional axis.
+\end{proof}
+
+\begin{proposition}[Discrete-output continuity is impossible except for constants]\label{thm:continuous}
+A continuous map from a connected domain to a finite discrete alphabet, or to the integers with their usual topology, is constant.
+\end{proposition}
+\begin{proof}
+Continuous images of connected sets are connected. Any subset of a discrete set containing more than one point is disconnected: separate one point from its complement. Hence the image is a singleton. A differentiable probability vector, not a nonconstant discrete-valued output, is the appropriate smooth interface. For a fixed width $L$, independent sigmoid logits define the smooth distribution on $\{0,\ldots,2^L-1\}$ discussed below.
+\end{proof}
+
+\begin{theorem}[Uniform direct destination sampling]\label{thm:routing}
+Let $J$ be uniform on $\{0,\ldots,N-2\}$ and fix $i\in\V$. The map $T_i(J)=J+\ind[J\ge i]$ is a bijection onto $\V\setminus\{i\}$. The conditional destination distribution is uniform, and a uniform draw over all $N$ states is possible independently of the origin.
+\end{theorem}
+\begin{proof}
+If $J<i$, the output is $J$ and lies in $[0,i-1]$. Otherwise it is $J+1\in[i+1,N-1]$. These ranges are disjoint and cover every value except $i$. The inverse for $j\ne i$ is $j$ for $j<i$ and $j-1$ for $j>i$, proving the bijection including endpoints. All preimages have mass $1/(N-1)$. A separate uniform draw $U\in\V$ gives the uniform reset. The arithmetic map requires a comparison and increment on a machine that can hold the addresses. Its time bound excludes uniform random-bit generation; the entropy of the desired distribution is $\log_2(N-1)$. At $N=2$ the distinct destination is deterministic. Exact uniform finite distributions need not be approximated by distant continuous activations.
+\end{proof}
+
+\begin{theorem}[Reset dynamics and contraction]\label{thm:reset}
+For a fixed probability vector $q$ and $0\le\alpha\le1$, $K=(1-\alpha)I+\alpha\bm1q^\top$ (row convention) is stochastic. The distribution $q$ is stationary and for any two probability rows $\mu,\nu$,
+\[
+ \mu K^t=q+(1-\alpha)^t(\mu-q),\qquad
+ \|\mu K^t-\nu K^t\|_{\TV}=(1-\alpha)^t\|\mu-\nu\|_{\TV}.
+\]
+When $\alpha>0$ it has unique stationary law and its mixing bound is independent of $N$ for a fixed error in total variation.
+\end{theorem}
+\begin{proof}
+Each row is a convex combination of normalized rows, proving stochasticity. For a probability row $\mu$, $\mu\bm1=1$ and $\mu K=(1-\alpha)\mu+\alpha q$. In particular $qK=q$. Subtract $q$ and iterate to get the first identity. Subtract the two affine recursions and use homogeneity of $\TV=\frac12\|\cdot\|_1$. A stationary row $s$ obeys $\alpha(s-q)=0$, giving uniqueness for positive $\alpha$. For $0<\alpha<1$, $t\ge\log(1/\delta)/[-\log(1-\alpha)]$ suffices for absolute TV error at most $\delta$, since initial TV is at most 1; for $\alpha=1$, one step suffices. At $\alpha=0$ every row is stationary. For a uniform leave-only kernel $K'=(1-\alpha)I+\frac{\alpha}{N-1}(\bm1\bm1^\top-I)$, the difference on the zero-sum subspace is multiplied by $1-\alpha N/(N-1)$, so contraction uses its absolute value. At $N=2,\alpha=1$ this kernel is periodic, not mixing. These results require fixed transition laws; they are not bounds on Transformer optimization.
+\end{proof}
+
+\begin{proposition}[Equivariance under relabeling and the finite probability constraint]\label{thm:permutation}
+Let $\sigma$ be a bijection of $\V$. If every table, address map, input and output distribution is co-permuted, the identity kernel, copy law and factored model are equivariant under this change of labels. A normalized uniform distribution on $N$ active symbols assigns each mass $1/N$; reserving $M$ additional equally accessible labels while retaining exact uniformity changes that mass to $1/(N+M)$.
+\end{proposition}
+\begin{proof}
+Since $\ind[\sigma(i)=\sigma(j)]=\ind[i=j]$, kernel entries and sums of attention weights for matching positions are unchanged after relabeling. Assign to $\sigma(i)$ the original address, feature row, prior and exception row of $i$, and keep codebooks/context weights fixed. The embeddings along the relabeled sequence are then identical, so the hidden states and factored address probabilities agree. Inverse address decoding simply relabels the outputs. The uniform mass calculation follows by summing $N$ or $N+M$ equal numbers to one. This is an exact equivariance of a fixed co-permuted system. Training from independently assigned addresses can change inductive biases; it is a separate empirical test. Inactive reserve symbols can be excluded from the active prior and masks, or included and charged probability mass, but cannot receive positive mass while being ignored in normalization.
+\end{proof}
+
+\subsection*{S3. The output bottleneck and the cost of grouping}
+\begin{theorem}[Exact excess loss of static within-group prediction]\label{thm:group}
+Let $G=g(Y)$ be a partition and $q(y\mid c)=a(g(y)\mid c)b(y\mid g(y))$, where $b(\cdot\mid g)$ is normalized on that group. For the true joint law,
+\begin{align*}
+ \mathcal L(q)-H(Y\mid C)={}&I(Y;C\mid G)+\E_C\KL(p(G\mid C)\|a(G\mid C))\\
+ &+\E_G\KL(p(Y\mid G)\|b(Y\mid G)).
+\end{align*}
+The minimum over unrestricted $a,b$ is $I(Y;C\mid G)$, attained by the respective true conditional laws.
+\end{theorem}
+\begin{proof}
+Expand $-\log_2q(Y\mid C)=-\log_2a(G\mid C)-\log_2b(Y\mid G)$. Taking expectation gives $H(G\mid C)+H(Y\mid G)$ plus the two KL errors by Eq.~\eqref{eq:ceproof}. Since $G$ is a function of $Y$, the chain rule gives $H(Y\mid C)=H(G\mid C)+H(Y\mid G,C)$. Subtraction yields $H(Y\mid G)-H(Y\mid G,C)=I(Y;C\mid G)$ plus the fitting terms. Gibbs' inequality proves optimality. The same argument with an unrestricted $b(Y\mid G,C)$ instead of $b(Y\mid G)$ removes the restriction cost entirely, because both fitted factors can equal the true conditional laws. A neural implementation with shared finite parameters need not attain these optima.
+\end{proof}
+
+\begin{theorem}[Predictive group merging and refinement]\label{thm:merge}
+Write $w_i=p(Y=i)$, $p_i=p(C\mid Y=i)$, and for a group $A$, $w_A=\sum_{i\in A}w_i$, $p_A=\sum_{i\in A}w_i p_i/w_A$. Ignore groups of zero mass. The restriction cost is
+\[
+ \Delta_g=\sum_A\sum_{i\in A}w_i\KL(p_i\|p_A)=I(Y;C)-I(G;C).
+\]
+Merging positive-mass groups $A,B$ increases $\Delta_g$ by $D_{A,B}$ in Eq.~\eqref{eq:merge}. If $G'$ refines $G$, then $\Delta_g-\Delta_{g'}=I(C;G'\mid G)$. Enabling unrestricted conditional local prediction only for one group $A$ saves $w_A I(Y;C\mid G=A)$ in the ideal optimum.
+\end{theorem}
+\begin{proof}
+Expand the conditional mutual information $I(Y;C\mid G)$ as an expected KL between $p(C\mid Y,G)=p(C\mid Y)$ and $p(C\mid G)$. This gives the weighted group sum. The identity $I(Y;C)=I(G;C)+I(Y;C\mid G)$ follows from the chain rule and determinism of $G$. To compute a merge, set $D=A\cup B$ and write for $i\in A$
+\[
+ \KL(p_i\|p_D)=\KL(p_i\|p_A)+\sum_c p_i(c)\log_2[p_A(c)/p_D(c)].
+\]
+Sum this with weights $w_i$; the second term becomes $w_A\KL(p_A\|p_D)$ because $\sum_{i\in A}w_i p_i=w_Ap_A$. Repeating for $B$ and subtracting the original costs proves the merge formula. If $G'$ refines $G$, $G$ is a function of $G'$ and $I(G';C)-I(G;C)=I(G';C\mid G)$. This is the saving. Finally the conditional information decomposes as $\Delta_g=\sum_A w_A I(Y;C\mid G=A)$. An unrestricted local decoder conditioned on $C$ in group $A$ eliminates precisely the corresponding entropy gap by Theorem~\ref{thm:group}. All changes are nonnegative; the merge cost is zero when the two group context laws coincide. This justifies a greedy search heuristic, not global optimality of greedy merges under balancing constraints.
+\end{proof}
+
+\begin{theorem}[Independent factorization loses conditional dependence]\label{thm:indep}
+For a joint distribution $p(g,r\mid c)$ on a product alphabet, the minimum expected KL to conditionally independent $a(g\mid c)b(r\mid c)$ equals $I(G;R\mid C)$. At each fixed context,
+\[
+ \KL(p(G,R\mid c)\|a(G\mid c)b(R\mid c))=I(G;R\mid C=c)
+ +\KL(p(G\mid c)\|a(G\mid c))+\KL(p(R\mid c)\|b(R\mid c)).
+\]
+\end{theorem}
+\begin{proof}
+For every positive cell insert and cancel $p(g\mid c)p(r\mid c)$ in the log ratio. The first resulting expectation is conditional mutual information; the other two marginalize over $r$ and $g$ to the displayed KL terms. Average over $c$, and set $a,b$ equal to the marginal laws to attain the minimum. In a ragged group layout, an independent product may additionally put mass on invalid pairs; normalizing after masking changes the independent model and the identity above no longer describes that masked family. For a full two-codebook grid, independent factors imply equality of cross-product odds for each rectangle. A conditional decoder does not impose that independence, although its capacity can be limited by parameter sharing.
+\end{proof}
+
+\begin{proposition}[Sigmoid codes, equal initialization and gradient magnitude]\label{thm:bits}
+For $N=2^L$, write a label $i$ as bits $b_1(i),\ldots,b_L(i)$ and define
+\[
+ q_z(i)=\prod_{k=1}^L\sigma(z_k)^{b_k(i)}[1-\sigma(z_k)]^{1-b_k(i)},\quad \sigma(z)=\frac1{1+e^{-z}}.
+\]
+This is a normalized smooth positive distribution for finite logits. At $z=0$, $q_z(i)=1/N$ for all $i$ and the natural-log loss gradient has norm $\sqrt L/2$ for every target. This does not imply pairwise equal geometry in the bit coordinates or arbitrary distribution expressivity.
+\end{proposition}
+\begin{proof}
+Summing over all bit strings factorizes into $\prod_k(\sigma(z_k)+1-\sigma(z_k))=1$. Sigmoid is $C^\infty$ on $\R$ and its derivative is $\sigma(1-\sigma)$. Differentiating the negative natural logarithm of the probability gives $\partial\ell_i/\partial z_k=\sigma(z_k)-b_k(i)$. At zero logits all components are $\pm1/2$, so their squared sum is $L/4$. Bit code distances instead depend on Hamming distance; e.g., with $L=2$, codes 00 and 01 differ in one bit, 00 and 11 in two. Independent bit probabilities restrict dependencies by Theorem~\ref{thm:indep} (iterated across bits). A flat softmax at uniform logits likewise has target-independent gradient norm $\sqrt{1-1/N}$ since its gradient is $\bm1/N-e_i$. Initial gradient fairness is therefore not unique to bit coding; hidden parameter gradients need not have equal norm. For arbitrary $N$ not a power of two, a ragged probability tree with leaf-count correction gives uniformity without allocating unused leaves, as shown next.
+\end{proof}
+
+\begin{theorem}[Exact conditional codebook normalization and complexity]\label{thm:factor}
+For a partition into nonempty groups of sizes $m_g$, let $a_g$ be a normalized root law and $b_{r\mid g}$ normalized within each group. The resulting law $q(i)=a_{g_i}b_{r_i\mid g_i}$ is normalized. If $a_g=m_g/N$ and $b_{r\mid g}=1/m_g$, it is exactly uniform. With $H$ singleton groups and $G$ equal groups of $R$ slots, $N=H+GR$, target probability evaluation and exact hierarchical sampling require at most $H+G+R$ candidate scores, as opposed to $N$ for dense flat normalization. If $G,R$ vary over positive reals with $GR=N-H$, the minimum candidate count is $H+2\sqrt{N-H}$.
+\end{theorem}
+\begin{proof}
+The address bijection allows the sum over labels to be reorganized as $\sum_g a_g\sum_r b_{r\mid g}=1$. Uniform initialization follows by multiplying $m_g/N$ and $1/m_g$. For an arbitrary prior $\pi$, the same proof applies to its marginal group masses and conditional slots, so zero residual recovers $\pi$. At target scoring, all root logits are required for the root normalizer, followed by at most $R$ slot logits in the target group. At sampling, sample one root then score only its slots. A singleton needs no slot softmax. The same idea extends to deeper trees: selecting each child with probability equal to its leaf count divided by the parent's leaf count gives a product telescoping to $1/N$ at each leaf. The AM--GM inequality gives $G+R\ge2\sqrt{GR}$ with equality at balance. Integer constraints may require ceilings or ragged groups. A dot product costs $O(d)$ and the shared modulation costs $O(d^2)$, so the neural interface costs $O(d(H+G+R)+d^2)$ for one target, excluding context and other experts. Enumerating every leaf probability still requires at least $\Omega(N)$ output work. This proof is a candidate-score bound, not a GPU timing theorem.
+\end{proof}
+
+\begin{proposition}[Lexical parameter accounting and representational limits]\label{thm:rank}
+For Eq.~\eqref{eq:embedding} and the tied generator in Eq.~\eqref{eq:q}, the trainable lexical scalars are $(K+R+E)d+fd+d^2+K+R+2$, excluding padding, position, context and copy. With two additive codebooks alone, every full-grid rectangle satisfies
+\[
+ e_{gr}-e_{gr'}-e_{g'r}+e_{g'r'}=0.
+\]
+For a flat dot-product softmax with shared bias $b_i$, the matrix of conditional log odds against a fixed reference label across finitely many contexts has rank at most $d+1$.
+\end{proposition}
+\begin{proof}
+The group and slot vectors cost $Kd+Rd$, sparse exception rows cost $Ed$, the visual projection costs $fd$, and the modulator costs $d^2$. Biases contribute $K+R$ and two scalar gains contribute 2. The codebook, address and feature indices are stored assets, not free model descriptions. Substitution of $e_{gr}=(A_g+B_r)/\sqrt2$ proves the rectangular identity by cancellation. With visual features and exceptions this equality need not hold. For flat scores $s_{ci}=h_c^\top e_i+b_i$, subtracting the log probability of reference label $j$ cancels the common log normalizer: $\log[p(i\mid c)/p(j\mid c)]=h_c^\top(e_i-e_j)+(b_i-b_j)$. The resulting context-by-label matrix is a product of matrices of inner dimension $d$ plus a rank-at-most-one row-constant term, proving the rank bound. This is a version of the softmax bottleneck;\cite{yang} the conditional factored scorer or a mixture can relax some restrictions but no universality follows at fixed width. Also, equal-probability initialization of a ragged tree need not yield equal total gradient norms across depths.
+\end{proof}
+
+\subsection*{S4. Prior residuals, copying and mixtures}
+\begin{theorem}[Bounded exponential residual and ranking protection]\label{thm:tilt}
+Let $p_0$ be strictly positive, $q_s(i)=p_0(i)e^{s_i}/Z_s$, $Z_s=\sum_jp_0(j)e^{s_j}$ and $|s_i|\le\kappa$. Then
+\[
+ e^{-2\kappa}p_0(i)\le q_s(i)\le e^{2\kappa}p_0(i),\qquad
+ \left|\ln\frac{q_s(i)}{q_s(j)}-\ln\frac{p_0(i)}{p_0(j)}\right|\le2\kappa.
+\]
+For a two-stage generator with such residuals separately on root and local probabilities, its individual log probability ratio relative to the base leaf prior is bounded by $4\kappa$. Pairwise log-odds perturbation is bounded by $2\kappa$ within one group and $6\kappa$ across different groups.
+\end{theorem}
+\begin{proof}
+The normalizer is a convex average of $e^{s_i}$, lying between $e^{-\kappa}$ and $e^\kappa$. Hence the probability ratio lies in $[e^{-2\kappa},e^{2\kappa}]$. In a two-candidate log odds difference, the normalizer cancels and only $s_i-s_j$ remains. Thus if $\ln[p_0(i)/p_0(j)]>2\kappa$, the one-stage prior ranking of this pair cannot reverse. For the two-stage generator the leaf probability is the product of its two factor probabilities. Adding their individual bounded log ratios proves the $4\kappa$ bound. If the candidates lie in the same group, root terms cancel, and the local odds bound applies. If they lie in different groups, the root odds change by at most $2\kappa$ and the two local log ratios each change by at most $2\kappa$, giving the $6\kappa$ bound. All statements hold for the generator alone; other mixture channels can override its preferences. The cap is a trade-off: for a uniform base prior the two-stage generator cannot assign a leaf probability larger than $\min(1,e^{4\kappa}/N)$. For $\kappa=2$ and $N=65,536$, this bound is about 0.0455; a fixed small cap may therefore obstruct confident correct predictions. A context-conditioned cap, a stronger base prior, or an uncapped ablation is essential before claiming predictive benefit.
+\end{proof}
+
+\begin{proposition}[Exact prior restoration and optimal correction]\label{thm:residual}
+For strictly positive $p_0(y\mid C)$ and strictly positive true $p(y\mid C)$, the unconstrained exponential correction $s^*(y,C)=\ln[p(y\mid C)/p_0(y\mid C)]$ restores the true law exactly. The natural-log derivative of $-\ln q_s(y)$ with respect to $s_i$ is $q_s(i)-\ind[i=y]$. Its Hessian is $\operatorname{diag}(q_s)-q_s q_s^\top$, positive semidefinite.
+\end{proposition}
+\begin{proof}
+Substitute $s^*$ into the tilt, which yields numerator $p(y\mid C)$ and normalizer 1. The zero correction recovers the prior by the same substitution. The loss is $-\ln p_0(y)-s_y+\ln\sum_jp_0(j)e^{s_j}$; differentiating gives the gradient and differentiating the normalized exponential probabilities gives the Hessian. For any vector $a$, its quadratic form is $\sum_i q_s(i)a_i^2-(\sum_i q_s(i)a_i)^2=\operatorname{Var}_{q_s}(a_i)\ge0$. The unrestricted logit correction is convex as a function of the score vector (not necessarily of network weights); the bounded neural parameterization changes the optimization and expressive range. With zero entries of the true law, exact recovery needs limiting negative-infinite scores, but a positive floor still ensures finite loss.
+\end{proof}
+
+\begin{theorem}[Count prior and posterior predictive interpolation]\label{thm:dirichlet}
+Fix a context type with multinomial parameter $\theta$ on $N$ categories and prior $\theta\sim\mathrm{Dirichlet}(\tau p_0)$ with $\tau>0$ and $p_0>0$. After counts $n_i$ of conditionally exchangeable draws, the posterior predictive distribution is
+\[
+ p_M(i)=\frac{n_i+\tau p_{0i}}{n+\tau},\qquad n=\sum_i n_i.
+\]
+If $n=0$, it equals $p_0$; otherwise it is the convex combination of $p_0$ and $n_i/n$ with respective weights $\tau/(n+\tau)$ and $n/(n+\tau)$.
+\end{theorem}
+\begin{proof}
+The prior density on the simplex is proportional to $\prod_i\theta_i^{\tau p_{0i}-1}$; the count likelihood is proportional to $\prod_i\theta_i^{n_i}$. Their product is the Dirichlet density with parameters $\alpha_i=n_i+\tau p_{0i}$. To predict the next categorical outcome, integrate $\theta_i$ under this posterior. The normalizer for parameters $\alpha$ is $B(\alpha)=\prod_i\Gamma(\alpha_i)/\Gamma(\sum_i\alpha_i)$. Its expectation is the ratio $B(\alpha+e_i)/B(\alpha)=\alpha_i/\sum_j\alpha_j$ by $\Gamma(a+1)=a\Gamma(a)$. Substitution gives the formula and the convex-combination identities. For the sparse local table, replace counts by retained counts within the particular group and $n$ by their sum. The result is normalized by construction, although selecting retained pairs changes the statistical interpretation and does not make truncated observations unbiased. If $p_0$ is estimated using the same counts, the simple prior interpretation requires additional justification; it remains a normalized smoothing rule.
+\end{proof}
+
+\begin{theorem}[Copy normalization, exploration floor and mixture scoring]\label{thm:copy}
+If $\sum_{u\le t}a_{tu}=1$ and $a_{tu}\ge0$, Eq.~\eqref{eq:copy} defines a probability distribution on $\V$. For normalized experts $q_k$ and nonnegative weights $w_k$ summing to one, Eq.~\eqref{eq:mixture} is normalized and bounded below by $\epsilon/N$ for $0<\epsilon<1$. A designated expert with $w_0\ge\omega$ satisfies
+\[
+ -\log_2P(i)\le-\log_2q_0(i)-\log_2[(1-\epsilon)\omega].
+\]
+All target log losses are at most $\log_2(N/\epsilon)$; exact sampling can be performed by drawing the expert then its label, including the uniform component.
+\end{theorem}
+\begin{proof}
+For each fixed prefix position exactly one symbol matches its ID, so $\sum_iP_{\rm copy}(i)=\sum_{u\le t}a_{tu}\sum_i\ind[x_u=i]=\sum_{u\le t}a_{tu}=1$. Nonnegativity is immediate. Summing Eq.~\eqref{eq:mixture} yields $(1-\epsilon)\sum_k w_k+\epsilon=1$. Every term is nonnegative, giving both lower bounds $P(i)\ge\epsilon/N$ and $P(i)\ge(1-\epsilon)\omega q_0(i)$. Apply the decreasing function $-\log_2$ to prove the loss bounds. If $q_0(i)=0$, its bound is interpreted as infinite and hence vacuous. By the law of total probability the stated two-stage sampling law is exactly the mixture. Scores formed from smooth logits, softmaxes, sigmoid gates and a strictly positive mixture are smooth in continuous scores (the discrete observed IDs and masks are fixed). Choosing the largest root and then the largest local probability is not in general a global maximum: root masses 0.6 and 0.4 with local probabilities $(0.5,0.5)$ and $(1)$ yield maximum leaves 0.3 versus 0.4. An exact global greedy decision must compare leaves or use valid bounds.
+\end{proof}
+
+\begin{theorem}[Sequential mixture regret to a fixed expert]\label{thm:mixture}
+Let $q_k(y_{1:T})=\prod_t q_k(y_t\mid y_{<t})$ be normalized autoregressive expert laws, with positive prior expert weights $w_k$ summing to one. The sequence mixture $Q(y_{1:T})=\sum_k w_k q_k(y_{1:T})$ has cumulative log loss at most $-\log_2q_k(y_{1:T})-\log_2 w_k$ for every expert. Its sequential conditionals equal the mixture with posterior weights based on past expert likelihoods.
+\end{theorem}
+\begin{proof}
+The total sequence law is normalized by linearity. For every $k$, $Q(y_{1:T})\ge w_kq_k(y_{1:T})$; take negative logs. On any history with positive mixture probability, define $w_{k,t}=w_kq_k(y_{<t})/\sum_lw_lq_l(y_{<t})$. Then
+\[
+ Q(y_t\mid y_{<t})=\frac{Q(y_{\le t})}{Q(y_{<t})}=\sum_k w_{k,t}q_k(y_t\mid y_{<t}).
+\]
+The product of the conditional mixture probabilities telescopes to the sequence law. This gives a total regret term $-\log_2 w_k$ rather than one per-token penalty, for fixed experts and the stated Bayesian gate. An arbitrary learned gate does not enjoy this bound, and a fixed per-token exploration floor alters the sequence law unless included as an expert in the appropriate construction. The guarantee is with respect to the best supplied expert, not the unknown true distribution or general reasoning quality.
+\end{proof}
+
+\subsection*{S5. Total description and limits of semantic compression}
+\begin{theorem}[Resource break-even and a counting lower bound]\label{thm:counting}
+Suppose two complete model descriptions have lengths $B_0,B_1$ bits and expected data-code lengths $T\ell_0,T\ell_1$ for $T$ evaluation symbols. With other costs fixed, the larger model $B_1>B_0$ has a shorter total description precisely when $T(\ell_0-\ell_1)>B_1-B_0$. Separately, a fixed decoder capable of exactly representing all $M^N$ deterministic mappings from $N$ identities to $M\ge2$ outcomes requires at least $\lceil N\log_2 M\rceil$ bits in a worst-case fixed-length description, or in a worst-case prefix-free description.
+\end{theorem}
+\begin{proof}
+Subtract the two total lengths: $(B_1+T\ell_1)-(B_0+T\ell_0)=B_1-B_0-T(\ell_0-\ell_1)$. Its sign gives the criterion. With varying resource costs add their weighted difference on the right side. If $\ell$ is a measured log loss rather than an actual encoded length, this is an ideal code-length comparison; arithmetic coding and a declared finite-precision model are needed for an operational MDL measurement.
+
+For the lower bound, independently choose one of $M$ outcomes for each of $N$ labels, producing $M^N$ distinguishable functions. A fixed decoder maps each codeword to at most one function. With $b$ fixed bits there are at most $2^b$ codewords, requiring $2^b\ge M^N$. For prefix-free variable-length codes of maximum length $b$, Kraft's inequality gives $1\ge\sum_{k=1}^{M^N}2^{-b_k}\ge M^N2^{-b}$, giving the same lower bound. Thus worst-case arbitrary semantic assignments cannot be encoded for free, even with an exact identity kernel or fixed glyph renderer; information in a mapping table, external memory, codebook or the decoder itself must count. This is not a lower bound on the number of unconstrained real-valued weights (which may hide arbitrary precision), and it does not rule out substantial compression of structured language distributions.
+\end{proof}
+

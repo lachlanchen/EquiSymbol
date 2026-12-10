@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}\usepackage{amsmath,amsthm,amssymb,mathtools,bm}
+\usepackage[margin=21mm]{geometry}\usepackage[hidelinks]{hyperref}\usepackage[expansion=false]{microtype}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\V}{\mathcal V}\newcommand{\TV}{\mathrm{TV}}\newcommand{\KL}{D_{\mathrm{KL}}}\newcommand{\sm}{\operatorname{softmax}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\ind}{\mathbf1}
+\setlength{\emergencystretch}{3em}
+\title{What can equal symbol distance guarantee?\\\large Proofs, counterexamples and conditions for a trainable radial readout}
+\author{Radial Spaces Learning}\date{}
+\begin{document}\maketitle
+An output code answers three separate questions. Can every symbol be named? Which distribution is neutral? Which symbol does a context make likely? This note gives exact answers to the first two and tests the capacity needed for the third. Distance is defined on identities. Training learns conditional probabilities and need not preserve distances between hidden states.
+
+\section{From an integer to an active alphabet}
+\begin{proposition}[A smooth random generator on a finite ordered support]
+For probabilities $p_1,\ldots,p_N$ summing to one, let $U$ be uniform on $[0,1)$ and return the first $j$ with $U<\sum_{i\le j}p_i$. This realizes every categorical law. If all logits agree, every leaf has probability $1/N$.
+\end{proposition}
+\begin{proof}The half-open interval assigned to $j$ has length $p_j$. Softmax is smooth in its finite logits, so the probabilities change smoothly; individual samples can jump when a threshold crosses $U$. A continuous deterministic map from an interval into the integers is constant by the intermediate value theorem. A sum of finitely many sigmoids can approximate a staircase on bounded input ranges but need not take exact integer values.\end{proof}
+
+\begin{proposition}[Countably many symbols]
+There is no uniform countably additive probability law on all integers. Every integer can nevertheless have positive probability under a single normalized law.
+\end{proposition}
+\begin{proof}A common mass $a>0$ exceeds unit total on a sufficiently large finite subset. If $a=0$, countable additivity gives zero total. For a construction, enumerate integers as $0,1,-1,2,-2,\ldots$ and give index $k\ge1$ mass $1/[k(k+1)]$. Telescoping gives unit sum. Another construction draws a positive bit length from a geometric distribution, then a binary integer with leading bit one and uniform remaining bits. The canonical encoding is unique, and the probability of every finite index is positive. Encoding the length explicitly (e.g. in unary) makes the stream prefix-free. Independent digit logits cannot realize every joint law: mass $1/2$ each on $00$ and $11$ gives fair marginals whose independent product also assigns mass to $01$ and $10$.\end{proof}
+
+\section{Exact capacity of conditional routing}
+\begin{theorem}[Rank of within-group log odds]
+Fix finitely many contexts and a partition of a finite alphabet. Take a strictly positive target law for every context and a reference leaf $a_g$ in each group. Stack one column per non-reference leaf in
+\[
+D_{c,(g,i)}=\ln p(i\mid c,g)-\ln p(a_g\mid c,g).
+\]
+Fix $c_0$ and set $D'_{c,j}=D_{c,j}-D_{c_0,j}$. An unrestricted root and within-group logits $b_{gi}+u_c^\top v_{gi}$ with $k$ shared context coordinates realize every specified row exactly if and only if $\rank D'\le k$.
+\end{theorem}
+\begin{proof}Subtracting anchor logits cancels each normalizer. Subtracting the reference context cancels all biases. The result factors with row $u_c-u_{c_0}$ and columns $v_{gi}-v_{ga_g}$, proving necessity. For sufficiency take any rank factorization $D'=UV^\top$, pad it to $k$ coordinates, set anchor vectors and biases to zero and set the other biases to $D_{c_0,j}$. All conditional odds match; normalization in each group fixes its full distribution. Choose root masses equal to the target group masses. The same proof applies to residual log odds after subtracting a frozen base's log odds. It assumes free context coordinates and independently assignable vectors. A particular Transformer or a tied input projection may impose stronger constraints.\end{proof}
+
+\begin{theorem}[Exact flat initialization and group intervention]
+For any nonempty partition (possibly chosen from the observed passage and prefix), let $s_i$ be finite base logits and $A_g=\ln\sum_{i\in g}e^{s_i}$. The group logits $A_g+d_g$ followed by local logits $s_i$ give the same categorical law as a single softmax on $s_i+d_{g(i)}$. At $d=0$ every finite sequence has its original probability. For fixed base, the token NLL gradient with respect to $d$ is the group cross-entropy gradient.
+\end{theorem}
+\begin{proof}The group numerator is $e^{d_g}\sum_{j\in g}e^{s_j}$. Multiplying by the local probability cancels the group sum. The remaining denominator is common to all leaves. Multiplying the resulting conditionals along a prefix proves the sequence statement. Token loss is the sum of group loss and the unmodified conditional loss. Differentiating gives predicted group mass minus the target-group indicator. A correction cannot change the odds of two leaves in the same group. Empty groups may be omitted. Computing the original base logits still incurs their full cost.\end{proof}
+
+\begin{theorem}[Best one-sided sparse correction, and when finite logits suffice]
+Let $q_i>0$, let $S$ be a proper subset, and allow increments $d_i\ge0$ only on $S$. Minimize $-\sum_i p_i\ln r_i$ for $r_i=q_i e^{d_i}/\sum_jq_j e^{d_j}$. If $p(S^c)>0$, the solution is
+\[
+r_i= a q_i\;(i\notin S),\qquad r_i=\max(p_i,a q_i)\;(i\in S),
+\quad \sum_i r_i=1 .
+\]
+\end{theorem}
+\begin{proof}The loss up to a constant is $\ln\sum_j q_j e^{d_j}-\sum_i p_i d_i$. Its gradient on $S$ is $r_i-p_i$. Its Hessian is the corresponding principal submatrix of $\operatorname{diag}(r)-rr^\top$, positive semidefinite by the variance identity. Its operator norm is at most $1/2$ by the row-sum bound $2r_i(1-r_i)$. Optimality therefore requires $r_i=p_i$ on positive increments and $r_i\ge p_i$ on zero increments. With $a$ the inverse normalizer these are exactly the displayed equations. The sum is continuous and strictly increasing in $a\ge0$ because $q(S^c)>0$. It starts below one and reaches at least one at $a=1$. Take $d_i=\ln(r_i/(a q_i))$ on $S$. When $p(S^c)=0$ the infimum can require diverging logits. For example $p=(1,0)$, $q=(1/2,1/2)$, $S=\{1\}$ has no finite optimum. An unqualified finite-parameter optimality claim would be false.\end{proof}
+
+\section{Which research proposals admit counterexamples?}
+For any two distinct normalized finite distributions, at least one symbol loses probability and another gains it. Consequently no changed predictor can guarantee strictly better log loss for every target. The document mixture bound in the appendix is a cumulative bound. It gives no corresponding per-question correctness bound. For example a correct label with base probability $.51$ can lose the modal decision after mixing with a predictor assigning it zero probability.
+
+Consider a fair, unobserved answer bit independent of all input. An isotropic latent vector independent of that bit satisfies a distribution-shape constraint and carries zero predictive information. A recursive computation using only that input and independent randomness likewise has accuracy at most $1/2$ by conditioning. Reweighting training samples can omit an entire input region, in which case two functions agreeing on all retained examples and disagreeing in that region have identical training evidence. These counterexamples address unconditional promises about predictive latents, recursion and curriculum sampling in the final conversation. Improvements on structured natural data remain empirical hypotheses. The experiments in the companion report isolate the output layer.
+
+\section{Original derivations and notation}
+The following eight sections reproduce Rongzhou Chen's two proof files from the supplied Radial-ILM v3 archive, in their original order. They contain 34 numbered results and their proofs. The six equations below restore the notation referenced from the original main text. Here $w_A$ denotes a group probability, $p_A$ its contextual distribution, $F_i$ a rendered feature vector and $\rho_i$ a lexical exception. The earlier machine checks cover particular algebraic statements. They are individually catalogued in the repository. This PDF also contains analytic proofs beyond those kernel checks.
+\input{source-proofs/notation}
+\input{source-proofs/proofs}
+\input{source-proofs/newproofs}
+\begin{thebibliography}{1}
+\bibitem{yang} Z. Yang, Z. Dai, R. Salakhutdinov and W. Cohen, Breaking the softmax bottleneck, ICLR (2018).
+\end{thebibliography}
+\end{document}

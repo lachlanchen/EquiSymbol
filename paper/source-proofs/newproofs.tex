@@ -1,0 +1,126 @@
+\subsection*{S6. Sparse conditional evidence and neural backoff}
+\begin{theorem}[Exact evidence refinement]\label{thm:evidence}
+Let $Q$ be a probability mass function on a finite set $\mathcal V$, let $c_i\ge0$ be retained counts in one context, and let $n=\sum_i c_i$. For $\tau>0$ and $0<\beta\le1$, define
+\begin{align*}
+\lambda(n,\tau)&=(1-\beta)\frac{n}{n+\tau},\\
+P_i&=(1-\lambda)Q_i+\lambda c_i/n \qquad(n>0),\\
+P_i&=Q_i\qquad(n=0).
+\end{align*}
+Then $P$ is normalized, $P_i\ge\beta Q_i$, and equivalently
+\[
+ P_i=\beta Q_i+(1-\beta)\frac{\tau Q_i+c_i}{n+\tau}.
+\]
+The expression is smooth in strictly positive $\tau$ and any smooth parameterization of $Q$; the identity holds even for an empty row. For a cascade of $J$ such updates with retention parameters $\beta_j$, followed by a uniform reserve $\epsilon$, the final law satisfies
+\[
+ P_i^{\rm final}\ge(1-\epsilon)\!\prod_{j=1}^{J}\beta_j\,Q_i+\epsilon/N.
+\]
+\end{theorem}
+\begin{proof}
+For $n>0$, the empirical measure $c_i/n$ is normalized, and $0\le\lambda\le1-\beta$. The two nonnegative mixture weights sum to one. Expansion yields the second expression, which also gives $Q$ at $n=0$. Its denominator is positive. Thus the refinement is a smooth rational function of $\tau$ (and $Q$), with derivatives obtained by the chain rule; no division by zero is required. The inequality $P_i\ge\beta Q_i$ follows from the coefficient of $Q_i$. Iterate this inequality, multiply by $1-\epsilon$, and add $\epsilon/N$. The worst additional negative log probability compared with $Q$ is at most $-\log_2[(1-\epsilon)\prod_j\beta_j]$ bits for an outcome with $Q_i>0$. This bound is pointwise, independent of vocabulary size, and may be loose. A learned gate cannot guarantee improvement on every outcome. In the implementation $\log\tau$ is clipped for numerical stability, giving a piecewise smooth rather than everywhere differentiable gate. A bounded smooth alternative is $\log\tau=a+b\tanh z$, with $a,b$ chosen for the desired positive range.
+\end{proof}
+
+\begin{proposition}[Gate gradient and evidence responsibility]\label{thm:gate}
+For $n>0$, write $z=\ln\tau$, $E_i=c_i/n$, $P_i=(1-\lambda)Q_i+\lambda E_i$, and assume $P_y>0$. Holding $Q$ and the counts fixed,
+\[
+\frac{\partial(-\ln P_y)}{\partial z}
+=\frac{\lambda\tau}{n+\tau}\frac{E_y-Q_y}{P_y}.
+\]
+Its absolute value is at most one. The derivative vanishes if $n=0$ or $E_y=Q_y$. For fixed $Q,E$ the loss $-\ln((1-\lambda)Q_y+\lambda E_y)$ is convex in $\lambda$ wherever its argument is positive.
+\end{proposition}
+\begin{proof}
+Differentiating $\lambda=(1-\beta)n/(n+e^z)$ gives $\lambda'=-\lambda\tau/(n+\tau)$. Hence $P_y'=(E_y-Q_y)\lambda'$ and the first assertion follows. Put $a=\lambda\tau/(n+\tau)$. If $E_y\ge Q_y$, then $a(E_y-Q_y)\le\lambda E_y\le P_y$. If $E_y<Q_y$, then $a\le1-\lambda$ because $a\le\tau/(n+\tau)\le1-\lambda$. Consequently $a(Q_y-E_y)\le(1-\lambda)Q_y\le P_y$. Divide by $P_y$. At $n=0$ the law is independent of the gate; at equality the two experts coincide at the scored symbol. For convexity, differentiate twice with respect to $\lambda$ to get $(E_y-Q_y)^2/P_y^2\ge0$. Thus validation of a constant gate is a convex one-dimensional problem for one stage; joint context-dependent and multi-stage neural optimization need not be convex. For a later mixture with fixed gate, differentiation of its log loss multiplies this derivative by the posterior contribution of the earlier law, a factor in $[0,1]$.
+\end{proof}
+
+\begin{theorem}[Pruning retained evidence has a computable variation bound]\label{thm:prune}
+Let $0\le c_i'\le c_i$, $n'=\sum_i c_i'$, $m=n-n'$, and let $P,P'$ be the evidence refinements of the same $Q$ with counts $c,c'$ and the same $\tau,\beta$. Then
+\[
+ \TV(P,P')\le(1-\beta)\frac{m}{n+\tau}.
+\]
+For a cascade with unchanged neural base and gate concentrations, the final total variation distance is bounded by the sum of the stagewise bounds, optionally tightened by the downstream retention coefficients.
+\end{theorem}
+\begin{proof}
+If $m=0$ the laws coincide. Otherwise let $D_i=(c_i-c_i')/m$ be the law of discarded evidence. Put $A=(\tau Q+c)/(\tau+n)$, $A'=(\tau Q+c')/(\tau+n')$ and $\delta=m/(\tau+n)$. Direct algebra gives
+\[
+ A=(1-\delta)A'+\delta D.
+\]
+Since $P=\beta Q+(1-\beta)A$ and similarly for $P'$, we have $P-P'=(1-\beta)\delta(D-A')$. The total variation distance between two laws is at most one. For two different neural bases with the same counts and concentration, the output difference is exactly $(1-\lambda)$ times their input difference. Apply the triangle inequality at each successive stage, first changing the input base and then the local counts. Induction gives the sum bound. This does not imply a small relative likelihood error at very rare outcomes: total variation bounds absolute probability error, not the ratio at an arbitrarily small atom. Pruning is therefore evaluated using held-out log loss as well as bytes.
+\end{proof}
+
+\begin{theorem}[Sparse exception oracle and its exact gain]\label{thm:exception}
+Fix a target law $p$ and strictly positive base law $q$ on $\mathcal V$. Let $S\subsetneq\mathcal V$ and consider all laws $r$ whose conditional distribution outside $S$ is fixed to $q(i\mid S^c)$, while probabilities on $S$ and total outside mass are free. Let $\pi_S$ be the partition of singletons in $S$ and the complement. Then a KL minimizer has
+\[
+ r_i^*=\begin{cases}p_i&i\in S,\\p(S^c)q_i/q(S^c)&i\notin S,\end{cases}
+\]
+with exact improvement
+\[
+ \KL(p\|q)-\KL(p\|r^*)=\KL(p_{\pi_S}\|q_{\pi_S}).
+\]
+For $i\notin S$ and $S\cup\{i\}\subsetneq\mathcal V$, the incremental gain from adding $i$ is
+\[
+ p(S^c)\,\KL\left(\operatorname{Bern}\frac{p_i}{p(S^c)}\middle\|\operatorname{Bern}\frac{q_i}{q(S^c)}\right),
+\]
+interpreted as zero when $p(S^c)=0$.
+\end{theorem}
+\begin{proof}
+Factor $p$ and $r$ by the partition. The KL chain rule, obtained by expanding the log ratio into the log ratio of cell masses and the within-cell ratio, gives
+\[
+ \KL(p\|r)=\KL(p_{\pi_S}\|r_{\pi_S})+p(S^c)\KL(p(\cdot\mid S^c)\|q(\cdot\mid S^c)).
+\]
+Singleton cells have zero conditional KL. The second term is fixed; the first is minimized at zero by selecting the true cell masses. Applying the same decomposition to $q$ gives the improvement. Refine the complement into $\{i\}$ and its remaining complement and apply the chain rule again. If its true mass vanishes, the conditional term is zero. The gain is nonnegative but depends on both laws and the chosen complement, so this is not a proof that a greedy sequence is globally optimal at a fixed exception budget. For context-dependent $p,q$, average the identity over contexts; empirical estimates require held-out calibration. An oracle does not know the target law and cannot be counted as an evaluated model.
+\end{proof}
+
+\begin{proposition}[Exact sparse exception inference]\label{thm:sparseinf}
+Given chosen nonnegative masses $u_i$ for $i\in S$ with $\sum_{i\in S}u_i\le1$, set $r_i=u_i$ on $S$ and $r_i=(1-\sum_Su)q_i/(1-\sum_S q_i)$ outside, assuming $q(S^c)>0$. Target likelihood requires only the $|S|$ base scores, one target score and a membership lookup, provided exact base target probabilities can be evaluated without a vocabulary scan. Exact sampling can first choose the exceptional or complement branch. In the latter branch, independent draws from $q$ rejected on $S$ have expected number $1/q(S^c)$ until acceptance.
+\end{proposition}
+\begin{proof}
+The explicit masses plus the complement mass sum to one. Each rejected independent draw occurs with probability $q(S)$; the chance that the first accepted draw equals $i\notin S$ is $\sum_{k\ge0}q(S)^kq_i=q_i/q(S^c)$. The number of draws has a geometric distribution. The target formula requires the outside normalizer $1-\sum_S q_i$ only, not every base probability. If $q(S^c)\ge\rho>0$ the expected rejection overhead is bounded by $1/\rho$. If most base mass lies on $S$, complement sampling can be expensive; this must be measured. The executed model instead uses nonnegative empirical refinements (Theorem~\ref{thm:evidence}), avoiding rejection. The exception oracle is a principled extension for rare-symbol capacity allocation, not a claimed neural result.
+\end{proof}
+
+\subsection*{S7. Expressivity, equal access and robustness}
+\begin{theorem}[Hierarchical distillation separates root and conditional errors]\label{thm:distill}
+Let $p,q$ be target/teacher and student laws on the same finite symbols, with $q>0$. Let $G=g(Y)$ be a partition. Then
+\begin{align*}
+\KL(p\|q)={}&\KL(p_G\|q_G)\\
+ &+\sum_g p_G(g)\KL(p(\cdot\mid g)\|q(\cdot\mid g)).
+\end{align*}
+If student and teacher are autoregressive, the joint sequence KL is the sum of these root and slot KL terms averaged under teacher histories.
+\end{theorem}
+\begin{proof}
+On a positive-mass cell, $p_i=p_G(g)p(i\mid g)$ and similarly for $q$. Substitute into the log ratio and sum over each cell; the group log ratio factors out and the within-cell log ratios are weighted by $p_G(g)$. Zero-mass cells contribute zero. For a sequence, factor the joint probability into products of conditionals, take the logarithm, and average; the expectation at position $t$ is over histories drawn from the teacher, not necessarily those in a test corpus. Apply the first decomposition at each history. This provides an exact objective for diagnosing a teacher-to-student compression error. It does not say that the teacher is the true language law or that distilling it is sufficient to improve reasoning.
+\end{proof}
+
+\begin{proposition}[Quantization or score approximation has a log-loss certificate]\label{thm:quant}
+If score vectors $s,\tilde s$ on the same valid support satisfy $\|s-\tilde s\|_\infty\le\eta$ in natural-log units, their softmax laws obey $e^{-2\eta}\le \tilde q_i/q_i\le e^{2\eta}$. In a hierarchical decoder the exponent becomes $2\sum_j\eta_j$ along the selected path. A mixture with unchanged nonnegative weights and unchanged additional experts preserves the same multiplicative bound. Hence its change in negative log probability is at most $2\sum_j\eta_j$ nats.
+\end{proposition}
+\begin{proof}
+Each exponential changes by a factor between $e^{-\eta}$ and $e^\eta$, so its sum changes within the same bounds. Divide numerator and denominator. For a product of conditional probabilities multiply ratios. If $a q_i\le\tilde q_i\le b q_i$ with $a\le1\le b$, then adding the same nonnegative expert contribution $c_i$ to both scaled laws preserves the inequalities, as does multiplication by a common nonnegative weight. Taking logs gives the loss certificate. Masked invalid positions must stay masked, and the bound concerns score perturbations conditional on the same hidden state; changing the entire hidden computation can alter gates and scores and requires separate bounds. No claim of a global network quantization guarantee follows merely from a small weight error.
+\end{proof}
+
+\begin{proposition}[Balanced initialization equalizes logit-gradient length, not optimizer distance]\label{thm:fairgrad}
+For $N=GR$ with equal-size cells, uniform root and slot scores, the target categorical negative log likelihood has squared gradient norm $1-1/G+1-1/R$ in the concatenated root and selected-slot logit coordinates, independent of target identity. For unequal cell sizes $r_g$, leaf-uniform probabilities require root mass $r_g/N$, and the squared norm generally depends on $g$.
+\end{proposition}
+\begin{proof}
+For a softmax target $j$ the gradient of natural-log cross entropy in logits is $p-e_j$, so $\|p-e_j\|^2=\|p\|^2+1-2p_j$. A uniform $K$-way decision has squared norm $1-1/K$. The root and selected slot are separate logit coordinates and their squared norms add. At a leaf-uniform ragged root the root term becomes $\sum_g(r_g/N)^2+1-2r_g/N$, and the slot term is $1-1/r_g$. A singleton's slot term is zero. For shared network parameters the parameter gradient additionally depends on the Jacobian of the logits; equal logit norms do not imply equal optimizer distances, sample complexity or learning accuracy. The executed models start from a training unigram prior, not a uniform full predictive distribution. Their uniform initialization is separately checked using a uniform prior.
+\end{proof}
+
+\begin{proposition}[Expected candidate cost and allocation by frequency]\label{thm:cost}
+For $G$ root cells of sizes $r_g$, an exact target scorer that evaluates all root logits and only the target's local logits computes $G+\sum_g p_G(g)r_g$ candidate scores in expectation, counting even a size-one local decision; implementations can omit singleton scores. For a fixed multiset of cell sizes, the minimum of this expression over assignments of labels of known masses $p_i$ is achieved by assigning the largest masses to the smallest available cell sizes.
+\end{proposition}
+\begin{proof}
+The realized score count is $G+r_{g(y)}$, so expectation gives the formula. Each size-$r$ cell provides $r$ positions of identical cost $r$. If $p_i>p_j$ but $i$ occupies a larger-cost position than $j$, exchanging them changes expected cost by $(p_i-p_j)(r_{g(j)}-r_{g(i)})<0$. Repeated exchanges produce an ordered assignment and no remaining inversion can reduce cost further, which is the rearrangement inequality. Prediction quality is not constrained in this argument; predictive grouping may trade cost against dependence and shared-feature fit. The executed padded implementation always computes $G+R$ candidate scores even for singleton targets, so the expectation formula is an optimization bound rather than a claim about its measured throughput.
+\end{proof}
+
+\subsection*{S8. Deployment without modifying the original language model}
+\begin{proposition}[Constraint-preserving frozen-model adaptation]\label{thm:adapter}
+Let a pretrained model supply finite logits on a nonempty allowed set $A$ and $-\infty$ on the other labels. Normalize the logits on $A$, restrict every sparse count row to $A$ and renormalize using its retained total. Applying Theorem~\ref{thm:evidence} produces a normalized distribution on $A$, with no mass on forbidden labels and exact restoration when no valid evidence is retained. If $P\ne Q$, some outcomes have $P_i<Q_i$; no nontrivial normalized update can improve the log score for every possible outcome.
+\end{proposition}
+\begin{proof}
+The restricted base and each nonempty empirical row are probability laws on $A$, extended by zero outside it. Theorem~\ref{thm:evidence} therefore gives a normalized mixture with the same support restriction. The no-evidence case follows from $n=0$. If $P_i\ge Q_i$ for all $i$, summing yields equality of their sums, forcing equality at every atom. Contraposition proves the last claim. The adapter preserves explicit hard masks applied before it; top-$k$/top-$p$, temperature or further constraints after the adapter change the final sampling law. The implementation must use the exact tokenizer and address map of the existing model. It requires no parameter updates but adds count memory, lookups and a normalization of logits already produced by the host. It cannot remove the host's dense vocabulary projection, nor does it guarantee better semantic answers.
+\end{proof}
+
+\begin{corollary}[A document-level conservative wrapper]\label{thm:safe}
+If $Q$ is a frozen base sequence predictor and $P$ its adapted sequence predictor, the sequence mixture $M=(Q+P)/2$ has total log loss on every finite document no more than one bit greater than either expert. The online prediction rule updates expert weights using only previously observed symbols.
+\end{corollary}
+\begin{proof}
+This is Theorem~\ref{thm:mixture} with two weights $1/2$. At the beginning of each document reset the two weights to $1/2$, and update after each scored symbol. The guarantee is per document, not per token; for $D$ separately reset documents the bound against one fixed expert is $D$ bits. Using entire document likelihoods to compute the mixture score by log-sum-exp is algebraically identical to online sequential evaluation, not selection of an expert using the future. An autoregressive generator can sample the document expert at the beginning or update posterior weights along the generated prefix. The bound does not imply lower loss than both experts, or a quality guarantee in free generation.
+\end{proof}

@@ -35,3 +35,17 @@ This turn-by-turn index follows the public conversation in its original order. H
 | 29 | Assistant | Describes v4 predictive sufficiency, Bayesian routing, bounded online evidence, comparisons on transferred sources and reversible coding. Lists separate v4 source and checkpoint attachments. |
 | 30 | User | Shares three lines of related research on recursive language models, representation learning and sampling-based fine-tuning. |
 | 31 | Assistant | Relates those proposals to adaptive computation and predictive representations, and outlines a recursive predictive radial model as a research direction. |
+
+### 从聊天提问到可检验的命题
+
+| 原对话轮次 | 数学问题或实证问题 | 可复核的答案 |
+|---|---|---|
+| 1–6 | 平滑输出整数，能否让任意整数等概率出现 | 连通域上的连续整数值函数恒定；有限集合可严格均匀，无限可数集合可全支持。见证明集第 1 节。 |
+| 7–12 | 如何让不同符号都能从中心等距到达 | 单纯形、星形度量、跳过当前符号的精确采样、重置链的收缩率见附录 S2。有限维欧氏空间最多容纳维数加一的等距点。 |
+| 13–17 | 等距能否降低预测成本和参数量 | 附录 S3–S4 给出分组的信息代价及参数计数，第 2 节给出条件对数优势矩阵所需的最小秩。预测性能按实际训练与测试报告。 |
+| 18–23 | 何为最小充分表示；视觉、复制和计数能增加什么 | 附录 S1、S3–S7 给出压缩损失、条件互信息、混合似然和剪枝界。命题逐一列有假设与证明。 |
+| 24–27 | 署名、归档与下载 | 属于原始资料的交付记录。材料清单列出已核对的版本和校验值。 |
+| 28–29 | 稀疏修正的最优解；是否能保证不损失语言能力 | 第 2 节给出单侧修正的凸优化证明及边界反例；文档混合的单比特界适用于累积对数损失。v4 附件中未显示的命题无法逐条核对。 |
+| 30–31 | 递归、预测表征和采样课程一定提高语言能力吗 | 第 3 节分别给出反例。这三项是实证研究问题，未在本次训练中联合验证。 |
+
+[完整证明集及原稿中的 34 个结果](../paper/radial-proofs.pdf) · [逐条 Lean 审计](../evidence/formal-audit.json) · [有限算例](../evidence/radial-geometry.json)
