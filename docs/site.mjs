@@ -2,6 +2,7 @@ const $=id=>document.getElementById(id);
 let en=false, worker, busy=false, ready=false, count=0, groupIndex=-1, law=Array(256).fill(1/256);
 const presets=["The little fox found a key under the snow.","Mia opened her umbrella. Inside it was","On the moon, a small mouse planted a seed."];
 const lang=(a,b)=>en?b:a;
+let comparisonData;
 function wheel(){
   const canvas=$("wheel"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
   ctx.clearRect(0,0,w,h);
@@ -31,6 +32,7 @@ function language(){
   $("downloadHint").textContent=lang("首次使用会下载模型，之后在本地计算。","First use downloads the weights. Generation runs on this device.");
   $("foot").textContent=lang("等距身份编码 · 按上下文学习概率","Equidistant identities · learned probabilities");$("evidence").textContent=lang("训练与测试记录 ↗","Training and evaluation ↗");
   document.querySelectorAll("[data-preset]").forEach((b,i)=>b.textContent=lang(["狐狸与钥匙","伞里的秘密","月亮上的种子"][i],["Fox & key","Umbrella","Moon seed"][i]));
+  showComparison();
   if(!busy && !count)status(lang("等待你的第一句","Ready for an opening line"));
 }
 function controls(on){
@@ -64,4 +66,41 @@ $("stop").onclick=()=>{if(worker){worker.terminate();worker=null;ready=false;}co
 $("temp").oninput=()=>{$("tempValue").textContent=Number($("temp").value).toFixed(2);};
 $("language").onclick=()=>{en=!en;language();};
 document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{$("prompt").value=presets[Number(b.dataset.preset)];$("prompt").focus();});
+function node(tag,text){
+  const element=document.createElement(tag);
+  element.textContent=text;
+  return element;
+}
+function showComparison(){
+  $("comparisonHeading").textContent=lang("同一个开头，三个模型","One opening, three models");
+  $("sampleLabel").textContent=lang("选择开头","Choose an opening");
+  $("rawScores").textContent=lang("实验原始数据 ↗","Original measurements ↗");
+  if(!comparisonData)return;
+  const d=comparisonData;
+  const names=[["radial","EquiSymbol"],["flat",lang("传统 softmax","Tied flat softmax")],["qwen","Qwen3-0.6B"]];
+  $("compareNote").textContent=lang("以下是同一组固定开头的实测续写。三个模型均使用温度 0.8 和种子 23。下表是每个 UTF-8 字节的预测损失，数值越低越好。","Recorded continuations from the same openings, each sampled at temperature 0.8 with seed 23. The table reports prediction loss in bits per UTF-8 byte. Lower is better.");
+  const choice=$("samplePrompt");
+  if(!choice.options.length)d.samples.forEach((s,i)=>choice.add(new Option(s.prompt,String(i))));
+  const answers=d.samples[choice.selectedIndex].answers;
+  $("samples").replaceChildren(...names.map(([key,label])=>{
+    const card=document.createElement("article");
+    card.append(node("h3",label),node("p",answers[key]));return card;
+  }));
+  const table=$("scores");
+  table.replaceChildren();
+  const row=table.insertRow();
+  row.append(node("th",lang("测试文本","Test text")),...names.map(([,s])=>node("th",s)));
+  for(const [set,label] of [["stories","TinyStories × "+d.n_stories],["wiki","WikiText × "+d.n_wiki]]){
+    const r=table.insertRow();
+    r.append(node("th",label),...names.map(([key])=>node("td",d.scores[set][key].toFixed(3))));
+  }
+}
+$("samplePrompt").onchange=showComparison;
+fetch("./comparison.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>{
+  comparisonData=d;
+  $("modelName").textContent="EquiSymbol / "+(d.parameters/1e6).toFixed(1)+"M";
+  $("rawScores").href="https://github.com/lachlanchen/EquiSymbol/tree/main/"+d.source;
+  $("evidence").href=$("rawScores").href;
+  showComparison();
+}).catch(()=>{$("comparison").hidden=true;});
 language();wheel();
