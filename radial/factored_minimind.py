@@ -85,20 +85,30 @@ class FactoredMiniMind(nn.Module):
 
 
 @torch.inference_mode()
-def reply(model,tok,prompt,limit,teacher=False):
-    text=tok.apply_chat_template([{"role":"user","content":prompt}],tokenize=False,
+def complete_messages(model,tok,messages,limit,teacher=False):
+    text=tok.apply_chat_template(messages,tokenize=False,
                                  add_generation_prompt=True,open_thinking=False)
-    prefix=tok.encode(text,add_special_tokens=False)[-256:]
+    encoded=tok.encode(text,add_special_tokens=False)
+    prefix=encoded[-256:]
     ids=prefix.copy()
     device=next(model.parameters()).device
+    stop="limit"
     for _ in range(limit):
         x=torch.tensor([ids],device=device)
         logits=model(x,use_cache=False,logits_to_keep=1).logits if teacher else model(x)
         token=int(logits[0,-1].argmax())
         if token==tok.eos_token_id:
-            return tok.decode(ids[len(prefix):],clean_up_tokenization_spaces=False),"eos"
+            stop="eos"
+            break
         ids.append(token)
-    return tok.decode(ids[len(prefix):],clean_up_tokenization_spaces=False),"limit"
+    output=ids[len(prefix):]
+    return dict(text=tok.decode(output,clean_up_tokenization_spaces=False),tokens=len(output),stop=stop,
+                prompt_tokens=len(encoded),truncated=len(encoded)>len(prefix))
+
+
+def reply(model,tok,prompt,limit,teacher=False):
+    result=complete_messages(model,tok,[{"role":"user","content":prompt}],limit,teacher)
+    return result["text"],result["stop"]
 
 
 def main():

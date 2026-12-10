@@ -74,7 +74,14 @@ def save(model,folder,step):
     for name in ("tokenizer.json","tokenizer_config.json"):
         shutil.copyfile(Path("../minimind/model")/name,folder/name)
     shutil.copyfile(Path("../minimind/LICENSE"),folder/"LICENSE.upstream")
-    files={n:checksum(folder/n) for n in ("model.safetensors","tokenizer.json","tokenizer_config.json","LICENSE.upstream")}
+    (folder/"NOTICE.txt").write_text(
+        "MiniMind-3 factored research checkpoint, modified by the EquiSymbol project.\n"
+        "Original MiniMind code and tokenizer: https://github.com/jingyaogong/minimind, Apache-2.0.\n"
+        "Original full-SFT weights: https://huggingface.co/jingyaogong/minimind-3-pytorch (edba70ec), Apache-2.0.\n"
+        "Recovery data: https://huggingface.co/datasets/jingyaogong/minimind_dataset (312afb4f). "
+        "The dataset card lists Apache-2.0 and CC BY-NC 2.0. The compressed release contains no publisher conversation files.\n"
+    )
+    files={n:checksum(folder/n) for n in ("model.safetensors","tokenizer.json","tokenizer_config.json","LICENSE.upstream","NOTICE.txt")}
     release=dict(parameters=sum(p.numel() for p in model.parameters()),files=files,step=step,
                  teacher_sha256=MINIMIND_WEIGHT)
     write(folder/"release.json",release)
