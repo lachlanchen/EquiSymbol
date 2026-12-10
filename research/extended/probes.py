@@ -18,7 +18,7 @@ def cases():
         pairs=[
           ("color",c,d,lambda c,d:f"{a} painted the {x} {c} and the {y} {d}. The color of the {x} was"),
           ("recipient",b,a,lambda b,a:f"{a} and {b} met at the park. {a} gave a coin to {b} as a present. The coin now belonged to"),
-          ("destination",v,u,lambda v,u:f"The {x} was moved from the {u} to the {v}. At the end, the {x} was in the"),
+          ("destination",v,u,lambda v,u:f"The button was moved from the {u} to the {v}. At the end, the button was in the"),
           ("negation",y,x,lambda y,x:f"The {x} got wet in the rain, but the {y} did not. The one that stayed dry was the")]
         for task,gold,foil,make in pairs:
             left,right=make(gold,foil),make(foil,gold)
