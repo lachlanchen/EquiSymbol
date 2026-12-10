@@ -8,14 +8,13 @@ from radial.identity import Alphabet
 
 
 def sparse(p,q,s):
-    active=set(s)
-    while True:
-        outside=[i for i in range(len(q)) if i not in active]
-        a=(1-sum(p[i] for i in active))/sum(q[i] for i in outside)
-        keep={i for i in active if p[i]>a*q[i]}
-        if keep==active:
-            return [p[i] if i in active else a*q[i] for i in range(len(p))]
-        active=keep
+    active=set()
+    a=Q(1)
+    for i in sorted(s,key=lambda j:p[j]/q[j],reverse=True):
+        if p[i]<=a*q[i]:break
+        active.add(i)
+        a=(1-sum(p[j] for j in active))/(1-sum(q[j] for j in active))
+    return [p[i] if i in active else a*q[i] for i in range(len(p))]
 
 
 def run():
