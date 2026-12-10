@@ -68,25 +68,43 @@ def main():
     assert cap["facts"]["probe_sha256"]==other["probe_sha256"]
     for arm,r in {**other["facts"],"capacity":cap["facts"]}.items():
         assert len(r["rows"])==48
-        both=word=0
+        recounted={}
         for expected,observed in zip(cases(),r["rows"]):
             assert all(expected[k]==observed[k] for k in expected)
-            results=[]
+            choice=[]
+            free=[]
             for j,record in enumerate(observed["rows"]):
-                assert (record["bits"][j]<record["bits"][1-j])==record["choice_correct"]
-                ok=record["first_word"].casefold()==expected["answers"][j].casefold()
-                assert ok==record["greedy_correct"]
-                word+=ok;results.append(ok);probe_rows+=1
-            both+=all(results)
-        assert r["scores"]["all"]["greedy"]==dict(individual=word,both=both,first_miss=r["scores"]["all"]["greedy"]["first_miss"])
+                choice.append(record["bits"][j]<record["bits"][1-j])
+                free.append(record["first_word"].casefold()==expected["answers"][j].casefold())
+                assert choice[-1]==record["choice_correct"] and free[-1]==record["greedy_correct"]
+                assert record["tie"]==(record["bits"][0]==record["bits"][1])
+                probe_rows+=1
+            for task in ("all",observed["task"]):
+                summary=recounted.setdefault(task,{"pairs":0,"ties":0})
+                summary["pairs"]+=1
+                summary["ties"]+=sum(row["tie"] for row in observed["rows"])
+                for method,hits in (("choice",choice),("greedy",free)):
+                    mode=summary.setdefault(method,{"individual":0,"both":0,"first_miss":None})
+                    mode["individual"]+=sum(hits)
+                    mode["both"]+=all(hits)
+                    if not all(hits) and mode["first_miss"] is None:
+                        mode["first_miss"]=observed["id"]
+        assert recounted==r["scores"]
     assert probe_rows==576
+    visual=get(OUT/"playground.json")
+    assert visual["runs"][0]["output"]==visual["runs"][1]["output"]
+    if visual["continuation"]:
+        assert visual["continuation"]["output"].startswith(visual["runs"][0]["output"])
+    assert visual["screenshot"]==checksum(OUT/"playground.png")
+    local_chat=get(OUT/"local-chat.json")["turns"]
+    assert len(local_chat)==2 and all(v["text"] and v["weight_sha256"]==data["qwen_weights"] for v in local_chat)
     polys=get(OUT/"factors.json")
     assert polys["max_relabel_logp_error"]==0 and polys["test_sha256"]==scores["test_sha256"]
     overlap=get(OUT/"overlap.json")
     assert [r["id"] for r in overlap["rows"]]==corpus["panels"]["test"]
     assert all(0<=r["longest"]<=r["tokens"] for r in overlap["rows"])
     paths=[OUT/(k+".json") for k in ("corpus","fit","test","result","external","capacity-fit","capacity",
-                "factors","overlap","sample-overlap","browser-parity","playground","lean")]
+                "factors","overlap","sample-overlap","browser-parity","playground","lean","local-chat","downloads")]
     paths += [Path("docs/comparison.json"),Path("docs/model/release.json"),Path("paper/equisymbol-stories.pdf")]
     write(OUT/"verification.json",dict(held_stories=n,articles=w,pairs_recounted=10,probe_answers=probe_rows,
           max_aggregate_drift=float(max(drift)),web_weights=manifest["files"]["story.safetensors"],
