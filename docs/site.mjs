@@ -29,7 +29,7 @@ function language(){
   $("description").textContent=lang("一只狐狸、一把钥匙，或者一场意外的雨。写下第一句，让从零训练的英文小模型在你的浏览器里接着写。","A fox, a lost key, a sudden shower. Write the first line and let a small English model, trained from scratch, continue it in your browser.");
   $("wheelCaption").textContent=groupIndex<0?lang("256 组符号 · 初始均匀示意","256 symbol groups · uniform illustration"):lang("模型的组概率 · 已选组 ","Predicted group mass · chosen ")+groupIndex;
   $("promptLabel").textContent=lang("英文故事开头","Your opening line");$("outputLabel").textContent=lang("模型手稿","The manuscript");
-  $("generate").textContent=lang("开始续写 ↗","Continue story ↗");$("stop").textContent=lang("停止","Stop");$("seedLabel").textContent=lang("种子","Seed");$("tempLabel").textContent=lang("采样温度","Temperature");
+  $("resume").textContent=lang("再写一段 ↗","Write another paragraph ↗");$("generate").textContent=lang("开始续写 ↗","Continue story ↗");$("stop").textContent=lang("停止","Stop");$("seedLabel").textContent=lang("种子","Seed");$("tempLabel").textContent=lang("采样温度","Temperature");
   $("downloadHint").textContent=lang("首次使用会下载模型，之后在本地计算。","First use downloads the weights. Generation runs on this device.");
   $("foot").textContent=lang("等距身份编码 · 按上下文学习概率","Equidistant identities · learned probabilities");$("evidence").textContent=lang("训练与测试记录 ↗","Training and evaluation ↗");
   document.querySelectorAll("[data-preset]").forEach((b,i)=>b.textContent=lang(["狐狸与钥匙","伞里的秘密","月亮上的种子"][i],["Fox & key","Umbrella","Moon seed"][i]));
@@ -37,7 +37,7 @@ function language(){
   if(!busy && !count)status(lang("等待你的第一句","Ready for an opening line"));
 }
 function controls(on){
-  busy=on;$("generate").disabled=on;$("stop").hidden=!on;$("prompt").disabled=on;
+  busy=on;$("temp").disabled=on;$("seed").disabled=on;if(on)$("resume").hidden=true;$("generate").disabled=on;$("stop").hidden=!on;$("prompt").disabled=on;
   document.querySelectorAll("[data-preset]").forEach(b=>b.disabled=on);
 }
 function newWorker(){
@@ -51,7 +51,7 @@ function newWorker(){
       $("wheelCaption").textContent=lang("模型的组概率 · 已选组 ","Predicted group mass · chosen ")+groupIndex;
       status(lang("正在本地生成","Generating on this device"));
     }
-    if(data.type==="done"){controls(false);status(data.reason==="eos"?lang("模型已结束故事","Model emitted end of story"):lang("已到本轮长度上限","Generation limit reached"));}
+    if(data.type==="done"){controls(false);$("resume").hidden=data.reason!=="limit";status(data.reason==="eos"?lang("模型已结束故事","Model emitted end of story"):lang("已到本轮长度上限","Generation limit reached"));}
     if(data.type==="error"){controls(false);status(data.message,true);}
   };
 }
@@ -63,10 +63,19 @@ $("generate").onclick=()=>{
   if(!worker)newWorker();
   worker.postMessage({action:"start",prompt,temperature:$("temp").value,seed:Number($("seed").value)});
 };
+$("resume").onclick=()=>{
+  if(busy || !worker)return;
+  controls(true);
+  status(lang("正在接着写…","Continuing the story…"));
+  worker.postMessage({action:"continue"});
+};
+for(const id of ["prompt","seed","temp"]){
+  $(id).addEventListener("input",()=>{$("resume").hidden=true;});
+}
 $("stop").onclick=()=>{if(worker){worker.terminate();worker=null;ready=false;}controls(false);status(lang("已停止","Stopped"));};
 $("temp").oninput=()=>{$("tempValue").textContent=Number($("temp").value).toFixed(2);};
 $("language").onclick=()=>{en=!en;language();};
-document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{$("prompt").value=presets[Number(b.dataset.preset)];$("prompt").focus();});
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{$("resume").hidden=true;$("prompt").value=presets[Number(b.dataset.preset)];$("prompt").focus();});
 function node(tag,text){
   const element=document.createElement(tag);
   element.textContent=text;

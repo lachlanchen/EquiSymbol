@@ -1,5 +1,5 @@
 import {StoryEngine,sampler,choose} from "./engine.mjs";
-let engine, active=0;
+let engine, draft, active=0;
 const yieldFrame=()=>new Promise(resolve=>setTimeout(resolve,0));
 async function asset(name,pin){
   const url=new URL("./model/"+name,import.meta.url);
@@ -26,9 +26,15 @@ onmessage=async({data})=>{
       postMessage({type:"ready",step:manifest.step,params:manifest.parameters,weights:manifest.files["story.safetensors"]});
     }
     if(id!==active)return;
-    const prompt=engine.encode(data.prompt);
-    if(prompt.length>128)throw Error("开头最多 128 个词元 / Maximum 128 prompt tokens");
-    const history=[256,...prompt],out=[], temperature=Number(data.temperature), rng=sampler(data.seed);
+    if(data.action==="start"){
+      const prompt=engine.encode(data.prompt);
+      if(prompt.length>128)throw Error("开头最多 128 个词元 / Maximum 128 prompt tokens");
+      draft={prompt:[256,...prompt],out:[],temperature:Number(data.temperature),rng:sampler(data.seed)};
+    }
+    if(!draft)throw Error("Start a story before continuing it");
+    const {out,temperature,rng}=draft;
+    // Keep the original token IDs. The last 144 positions leave room for 112 new steps.
+    const history=[...draft.prompt,...out].slice(-144);
     let hidden,reason="limit";
     for(let pos=0;pos<history.length;pos++){
       if(id!==active)return;
@@ -45,5 +51,6 @@ onmessage=async({data})=>{
       await yieldFrame();
     }
     postMessage({type:"done",reason,count:out.length});
+    if(reason==="eos")draft=null;
   }catch(err){postMessage({type:"error",message:String(err.message||err)});}
 };

@@ -53,6 +53,16 @@ def check(url,cdp,folder):
         tab.locator("#generate").click()
         tab.wait_for_function('!document.querySelector("#generate").disabled',timeout=120000)
         assert tab.locator("#story").inner_text()==runs[0]["output"]
+        continuation=None
+        if status=="已到本轮长度上限":
+            initial=tab.locator("#story").inner_text()
+            tab.locator("#resume").click()
+            tab.wait_for_function('!document.querySelector("#generate").disabled',timeout=120000)
+            whole=tab.locator("#story").inner_text()
+            assert whole.startswith(initial)
+            end=tab.locator("#status").inner_text()
+            assert len(whole)>len(initial) or end=="模型已结束故事"
+            continuation=dict(output=whole,status=end,count=tab.locator("#counter").inner_text())
         tab.evaluate("window.scrollTo(0,0)")
         tab.screenshot(path=str(folder/"playground.png"))
         manifest=context.request.get(urljoin(url,"model/release.json"),headers={"Cache-Control":"no-cache"}).json()
@@ -63,7 +73,7 @@ def check(url,cdp,folder):
         receipt=dict(url=url,arm=manifest["arm"],parameters=manifest["parameters"],step=manifest["step"],
            weights_sha256=manifest["files"]["story.safetensors"],browser=browser.version,
            prompt=PROMPT,runs=runs,temperature=.8,seed=23,mobile_width=390,same_after_cancel=True,
-           screenshot=hashlib.sha256((folder/"playground.png").read_bytes()).hexdigest())
+           continuation=continuation,screenshot=hashlib.sha256((folder/"playground.png").read_bytes()).hexdigest())
         (folder/"playground.json").write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n")
 
 
