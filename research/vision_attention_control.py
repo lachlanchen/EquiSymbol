@@ -149,5 +149,5 @@ def run():
 
 if __name__=="__main__":
     with PROJECT_LOCK.open("a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        fcntl.flock(lock,fcntl.LOCK_EX)
         run()
