@@ -58,6 +58,10 @@ def score_domain(domain,data):
                 for label,endpoint in fit["endpoints"].items():
                     assert sha(LOCAL/(prefix+"-"+label+".safetensors"))==endpoint["weights"]
     _,_,enc,prior,full,raw = data
+    corpus_dir="sweep" if domain in ("python","wiki") else "scale"
+    tokenizer_pin=json.loads(Path(f"evidence/{corpus_dir}/{domain}-corpus.json").read_text())["tokenizer_sha256"]
+    import hashlib
+    if hashlib.sha256(enc.to_str().encode()).hexdigest()!=tokenizer_pin:raise ValueError("Tokenizer differs from training corpus release")
     panel=json.loads((OUT/"reservation.json").read_text())["panels"]["python" if domain=="python" else "wiki"]
     names, external, sizes = [],[],[]
     for row in panel:
@@ -86,7 +90,11 @@ def score_domain(domain,data):
                 for seed in (101,202,303):
                     prefix=f"fit-{domain}-{seed}-{name}"
                     model=model_for(name,prior).cuda()
-                    model.load_state_dict(load_file(str(LOCAL/(prefix+"-"+label+".safetensors"))))
+                    state=load_file(str(LOCAL/(prefix+"-"+label+".safetensors")))
+                    for key in ("address","inverse","logprior","root_prior","slot_prior","frequency_rank"):
+                        if key in state and not torch.equal(state[key],model.state_dict()[key].cpu()):
+                            raise ValueError("Training vocabulary mismatch in "+prefix+" "+key)
+                    model.load_state_dict(state)
                     rows.append(evaluate(model,positions)["documents"])
                     if cache is not None and name in (cand,"flat"):
                         adapted.append(adapted_likelihood(model,positions,cache))
