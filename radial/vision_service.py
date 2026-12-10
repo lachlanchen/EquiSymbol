@@ -26,6 +26,7 @@ class Turn(BaseModel):
 class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
+    symbol_probabilities: bool = False
 
 
 def materialize(turns):
@@ -101,7 +102,11 @@ def run():
             if cached is None or cached[0]!=weight:
                 cached=None
                 cached=(weight,VisionChat("cpu",PROMOTED if weight else None))
-            output=cached[1].generate(turns,images,request.max_tokens,pixels=weight is not None)
+            from radial.vision_symbol_trace import align, record_decisions
+            with record_decisions(cached[1].model.lm_head,request.symbol_probabilities) as trace:
+                output=cached[1].generate(turns,images,request.max_tokens,pixels=weight is not None)
+            if request.symbol_probabilities:
+                output["symbol_probabilities"]=align(trace,output["ids"])
             return dict(**output,base="Qwen3-VL-2B-Instruct",adapter_sha256=weight,device="cpu")
         except (ValueError,UnidentifiedImageError,binascii.Error) as exc:
             raise HTTPException(422,str(exc)) from exc
