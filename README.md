@@ -46,6 +46,8 @@ python -m pip install -r requirements.txt
 python -m radial.story_runtime "The little fox found a key under the snow." --seed 23
 ```
 
+The full-size CPU model reuses attention keys and values while generating. On 16 story prompts, median request time fell from 3.09 seconds to 0.59 seconds. Both decoders produced the same 1,022 tokens and stop decisions. Use `--decoder full` to run the original path. [Timing, memory and window limits](references/continuation-efficiency.md)
+
 ## Theory and sources
 
 [PDF](paper/radial-proofs.pdf) · [ChatGPT](references/conversation.md) · [Archives](references/materials.md) · [API](references/rerun.md) · [CITATION.cff](CITATION.cff)

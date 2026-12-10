@@ -40,12 +40,21 @@ def main():
     cli.add_argument("--seed",type=int,default=23)
     cli.add_argument("--max-tokens",type=int,default=100)
     cli.add_argument("--temperature",type=float,default=.8)
+    cli.add_argument("--decoder", choices=("auto", "full", "cached"), default="auto",
+                     help="Reuse attention keys and values for the full-size common-exit model")
     a=cli.parse_args()
     if a.max_tokens<=0 or a.temperature<=0:
         cli.error("temperature and max-tokens must be positive")
     torch.set_num_threads(2)
     model,codec=load(a.model)
-    continuation=generate(model,codec,a.prompt,a.seed,a.max_tokens,a.temperature)
+    supported = model.arm == "common-exit" and model.pos.weight.device.type == "cpu"
+    if a.decoder == "cached" and not supported:
+        cli.error("The cached decoder requires the full-size common-exit CPU model")
+    decoder = generate
+    if supported and a.decoder != "full":
+        from radial.story_cache import generate_cached
+        decoder = generate_cached
+    continuation=decoder(model,codec,a.prompt,a.seed,a.max_tokens,a.temperature)
     print(a.prompt+continuation["text"])
 
 
