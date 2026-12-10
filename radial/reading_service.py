@@ -29,7 +29,7 @@ class Turn(BaseModel):
 
 
 class Conversation(BaseModel):
-    backend: Literal["qwen","factored"]="qwen"
+    backend: Literal["qwen","factored","compact-general"]="qwen"
     messages: list[Turn]=Field(min_length=1,max_length=15)
     max_tokens: int=Field(default=160,ge=1,le=256)
 
@@ -39,6 +39,7 @@ def run():
     work=threading.Lock()
     reader=None
     factored=None
+    general=None
     release=RELEASE
     last=time.monotonic()
 
@@ -76,13 +77,31 @@ def run():
 
     @app.post("/v1/chat")
     def chat(request:Conversation):
-        nonlocal last,factored
+        nonlocal last,factored,general
         roles=[m.role for m in request.messages]
         if roles[-1]!="user" or any(role!=("user" if i%2==0 else "assistant") for i,role in enumerate(roles)):
             raise HTTPException(422,"Alternate user and assistant turns, ending with the user.")
         if not work.acquire(blocking=False):
             raise HTTPException(429,"Reader busy",headers={"Retry-After":"1"})
         try:
+            if request.backend=="compact-general":
+                import json
+                from .compact_general import CompactGeneral, RELEASE
+                folder=RELEASE
+                if not (folder/"release.json").is_file():
+                    folder=Path(".local/compact-general/preview")
+                if not (folder/"release.json").is_file():
+                    raise HTTPException(503,"No trained dialogue checkpoint is available")
+                manifest=json.loads((folder/"release.json").read_text())
+                digest=manifest["files"]["model.safetensors"]
+                if general is None or general[0]!=digest:
+                    net,tok=CompactGeneral.load(folder)
+                    general=(digest,net,tok)
+                digest,net,tok=general
+                result=net.chat(tok,[m.model_dump() for m in request.messages],request.max_tokens)
+                return dict(**result,tokens=len(result["ids"]),route="compact-general",
+                            backbone="MiniMind student with glyph input and learned group/slot readout",
+                            weight_sha256=digest,step=manifest["step"],phase=manifest["phase"])
             if request.backend=="factored":
                 from .factored_minimind import FactoredMiniMind, complete_messages as compact_reply
                 folder=Path(__file__).resolve().parents[1]/"models/minimind-factored"
