@@ -1,0 +1,22 @@
+# EquiSymbol Vision Chat
+
+EquiSymbol accepts free-form messages in English and Chinese, with up to four images in the conversation. A Qwen3-VL-2B-Instruct decoder generates the reply token by token. Each reply records the generated token IDs, stopping condition and local adapter SHA. CPU inference lets the workstation continue training on its RTX 4090 D. The workstation chat runs on loopback. [Open the local chat](http://127.0.0.1:8182/) · [Original Qwen model](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+
+## Train and continue
+
+From this checkout, use Python with PyTorch, Transformers 4.57, torchvision, Pillow, requests, PyArrow, NumPy and safetensors. The local application also uses FastAPI, Pydantic and Uvicorn. Set `EQUISYMBOL_ILM_ROOT` when the ILM corpus is outside the checkout's parent directory or the adjacent ImagizedLanguageModel repository.
+
+```sh
+python -m research.multimodal_assets
+./deploy/train-vision.sh
+```
+
+The trainer prepares the initial charts, illustrated science questions, English–Chinese translation pairs and English/Chinese dialogue. After an interruption the same command restores optimizer state and parameters from the most recent saved update. The terminal window is named `equisymbol-train:vision-continual`. When the queue is empty, it releases CUDA. Installed service definitions are under `deploy/`. The default service files use a checkout in `~/ProjectsLFS/RadialSpacesLearning` and the Python interpreter at `~/miniconda3/bin/python`.
+
+To supply additional material, pass local files to the intake command. Each JSONL row has a `prompt`, an `answer` and an optional `image` path relative to the JSONL. Plain text yields passage-continuation targets. PDF text blocks yield cropped page images paired with the embedded text. A scanned PDF with no text layer needs a separate transcription. PDF intake uses PyMuPDF. Training material, optimizer state and private development rows stay under `.local/multimodal/`.
+
+```sh
+python -m research.vision_intake examples.jsonl notes.txt book.pdf
+```
+
+A batch is divided into new training and development groups. Previous examples are mixed into later updates. Candidate and serving weights receive identical validation inputs. An accepted adapter is published atomically as `models/vision-chat/adapter.safetensors`. Every later round starts from the last accepted weights. Every result records its parent and corpus digests. Relative performance is measured against this specific predecessor. Each round can regress. The [training protocol](../research/vision-continual.md) describes the decision criteria, finite-alphabet probability law and upstream exposure limits.

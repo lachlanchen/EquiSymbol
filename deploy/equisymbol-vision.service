@@ -1,0 +1,15 @@
+[Unit]
+Description=EquiSymbol multimodal chat
+Requires=equisymbol-vision.socket
+[Service]
+Type=simple
+WorkingDirectory=%h/ProjectsLFS/RadialSpacesLearning
+ExecStart=%h/miniconda3/bin/python -m radial.vision_service
+Environment=CUDA_VISIBLE_DEVICES=
+Environment=OMP_NUM_THREADS=4
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=TOKENIZERS_PARALLELISM=false
+MemoryMax=12G
+MemorySwapMax=0
+CPUQuota=400%
+NoNewPrivileges=true

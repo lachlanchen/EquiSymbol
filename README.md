@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## Multimodal chat and continual training
+
+Train one bilingual vision and language model on a single GPU, supply additional documents and examples, and inspect the generated tokens behind each reply. [Local chat and training instructions](references/vision-chat.md) · [Model architecture and evaluation](research/vision-continual.md)
+
 ## Write a story
 
 Give the model an English opening line. The browser downloads the trained weights, samples the next words on your device and displays the probability of each symbol group. Change the seed to hear another ending.
