@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage[T1]{fontenc}\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\makeatletter\renewcommand{\@noticestring}{Research manuscript.}\makeatother
+\title{A grouped lexical and physical readout for continual bilingual adaptation}
+\author{EquiSymbol research manuscript}
+\begin{document}\maketitle\input{measurements}
+\begin{abstract}
+We augment the output law of an image-capable decoder with a group correction, a shared within-group correction and a learned compatibility with the shape of each wordpiece. The new readout reduces to the original categorical law at initialization. We show which log-odds contrasts the additive corrections preserve and when optical evidence can change them. The complete update trains 888,497 parameters, including low-rank attention adapters, on one RTX 4090 D. Across \trainrows{} authentic supervised examples the system receives both typed and pictured language. Held pictured translation changes from \printedbase{} to \printedfit{} mean character F2. We report actual free responses, reading under reversed choices, teacher-forced mask overlap and resource use. The acceptance criterion and measured results apply to one update of an existing pretrained model.
+\end{abstract}
+\section{Model}
+Index a vocabulary of $V=151{,}936$ rows by $(g,s)$, where $s\in\{1,\ldots,64\}$. An equidistant identity representation assigns the centered basis $e_i-\mathbf{1}/V$ to token $i$. The squared distance between distinct labels is two. Contextual logit preferences and separately learned visual similarities are free to vary~\cite{ilm}. Let $z_{gs}$ denote the original lexical score, $a_g,b_s$ the learned corrections, $f_{gs}\in\mathbb R^{32}$ the physical code and $q$ the average of predicted pixel logits on a four-by-eight grid. We use
+\[
+ u_{gs}=z_{gs}+a_g+b_s+\gamma\langle q,f_{gs}\rangle/\sqrt{32}.
+\]
+The same fixed physical features inform a trainable input projection. When a token has no independently visible representation, its optical code is zero. The lexical row remains available.
+
+\paragraph{Normalization and initialization.}
+Define $v_{gs}=u_{gs}-a_g$ and $L_g=\log\sum_s e^{v_{gs}}$. Then
+$P(g,s)=\operatorname{softmax}(a+L)_g\operatorname{softmax}(v_{g\cdot})_s$.
+Indeed, the common factor $e^{L_g}$ cancels in the product, leaving $e^{u_{gs}}/\sum_{h,t}e^{u_{ht}}$. At equal logits each row has probability $1/V$. For two symbols this becomes the logistic function of the logit difference. With zero group, slot, input and optical-gain corrections and zero-initialized attention updates, the original decoder supplies the entire initial lexical law.
+
+\paragraph{A constraint on the interaction.}
+For a fixed hidden state define $D(z)=z_{gs}+z_{ht}-z_{gt}-z_{hs}$. The partition function cancels in $D(\log P)$. The group terms and the slot terms also cancel. Hence
+\[
+D(\log P)-D(z)=\gamma\langle q, f_{gs}+f_{ht}-f_{gt}-f_{hs}\rangle/\sqrt{32}.
+\]
+The optical term can change an odds contrast invisible to the two additive biases. A nonzero signed code difference and a nonorthogonal predicted shape are required. This identity establishes representational capacity at a fixed state. Learned attention and input projections can separately change that state.
+
+\section{Learning and compute}
+We retain a frozen Qwen3-VL-2B-Instruct backbone~\cite{qwen} and attach rank-eight updates to the query and value projections of its last eight text blocks~\cite{lora}. The attention updates contain 458,752 parameters. The group/slot path uses 35,888, visual token input 65,536, the pixel motor 328,320, and its gain one. Two float32 Adam moment arrays for the trainable parameters use 7,107,976 bytes. A full optical projection uses 32 multiply--accumulates per lexical row against 2,048 for the original projection. This operation count excludes vocabulary normalization, attention, input processing and memory traffic.
+
+For a training target we minimize next-token cross-entropy plus 0.15 times foreground-weighted pixel cross-entropy on representable targets. The weight on foreground is three. The pixel head sees the prefix before the corresponding token is selected. Several plausible next shapes can contribute to a single prediction. Each initial training example is processed once; later versions mix new material with earlier training examples and retain the preceding adapter unless validation criteria pass. Source and adapter digests identify every round.
+
+\section{Evaluation}
+\input{summarytable}
+\input{resultparagraph}
+The data use official chart, science and translation splits~\cite{chart,science}; dialogue groups are reserved by prompt. Each test domain has 24 sources. We record uncensored greedy output up to the stated generation cap. Each chart prediction is scored as a whole answer with five per cent relative tolerance for numeric values. Science responses use the whole choice letter. The translation measure uses character n-gram F2 up to order six. All reading and rendering comparisons reuse the same inputs across arms. No hidden answer index is available at inference.
+
+\section{Controls and limits}
+The compact MiniMind-derived comparison~\cite{minimind} trains all 6.18M parameters for 9,086 updates and averages six late snapshots. The Puro-2B recipe motivated the averaging control~\cite{puro}. In 64 paired-order Belebele questions per language~\cite{belebele}, the trained compact model passes both presentations on 0 English and 2 Chinese sources; the 0.6B Qwen control passes 13 and 16. Domain-specific gains in reference likelihood can therefore overstate free answering competence. Adjusting fewer than a million parameters in the main model reduces optimizer storage. The full visual and text backbone remains necessary for inference. The within-checkpoint intervention measures reliance on the learned shape contributions. The conventional attention-only fit controls for supervised data and update count when comparing the complete methods. One font, a single seed and possible upstream exposure limit inference to broader settings.
+\input{sources}
+\end{document}
