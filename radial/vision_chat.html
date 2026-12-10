@@ -13,6 +13,7 @@ async function showTraining(){if(!el('training').open||document.hidden)return;
 try{const res=await fetch('/v1/training',{cache:'no-store'});if(!res.ok)throw new Error();
 const s=await res.json(),p=s.progress;let label=phases[s.phase]||s.phase;
 if(p.steps!==undefined)label+=' · '+p.steps.toLocaleString()+' optimizer updates · '+p.rows.toLocaleString()+' / '+p.total.toLocaleString()+' examples';
+if(s.study){label=s.study.label;if(s.study.steps!==undefined)label+=' · '+s.study.steps.toLocaleString()+' optimizer updates · '+s.study.rows.toLocaleString()+' / '+s.study.total.toLocaleString()+' examples'}
 if(s.completed.length)label+=' · '+s.completed.filter(x=>x.accepted).length+' of '+s.completed.length+' completed rounds accepted for chat';
 el('progress').textContent=label}catch(e){el('progress').textContent='Training status unavailable'}}
 el('training').ontoggle=showTraining;setInterval(showTraining,15000);

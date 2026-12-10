@@ -1,6 +1,7 @@
 """Read atomic training receipts for the local chat without loading any model."""
 import fcntl
 import json
+import os
 import re
 from pathlib import Path
 
@@ -22,6 +23,46 @@ def live_owner(work):
     except FileNotFoundError:
         pass
     return False
+
+
+def study_process(lock_path, proc=Path("/proc")):
+    try:
+        file = lock_path.stat()
+        address = (os.major(file.st_dev), os.minor(file.st_dev), file.st_ino)
+        for line in (proc/"locks").read_text().splitlines():
+            parts = line.split()
+            if len(parts) < 6 or parts[1:4] != ["FLOCK", "ADVISORY", "WRITE"]:
+                continue
+            major, minor, inode = parts[5].split(":")
+            if (int(major, 16), int(minor, 16), int(inode)) != address:
+                continue
+            command = (proc/parts[4]/"cmdline").read_bytes().split(b"\x00")
+            if b"-m" in command:
+                return command[command.index(b"-m")+1].decode()
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def current_study(work, public):
+    from research.vision_paths import ilm_root
+    try:
+        module = study_process(ilm_root()/"artifacts/ilm_gpu0.lock")
+    except FileNotFoundError:
+        return None
+    labels = {"research.vision_average_score": "Evaluating five averaged checkpoints",
+              "research.vision_transfer": "Checking bilingual reading and unseen book pages",
+              "research.vision_attention_control": "Training and evaluating the conventional comparison",
+              "research.vision_readout_cost": "Measuring supervised readout cost",
+              "research.vision_batch_study": "Checking batched gradients and training speed"}
+    if module not in labels:
+        return None
+    status = {"label": labels[module]}
+    folder = {"research.vision_attention_control":"attention-control", "research.vision_batch_study":"batched"}.get(module)
+    if folder:
+        progress = read_receipt(work/folder/"progress.json")
+        if progress:
+            status.update(rows=progress["pos"], steps=progress["steps"], total=read_receipt(public/"data.json")["train"]["n"])
+    return status
 
 
 def snapshot(work=Path(".local/multimodal"), public=Path("evidence/multimodal")):
@@ -46,4 +87,4 @@ def snapshot(work=Path(".local/multimodal"), public=Path("evidence/multimodal"))
         if data:
             rounds.append(dict(manifest=data["bindings"]["train"],accepted=data["decision"]["accepted"],
                                steps=data["steps"],targets=data["targets"]))
-    return dict(phase=phase, progress=info, completed=rounds)
+    return dict(phase=phase, progress=info, completed=rounds, study=current_study(work,public) if active else None)
