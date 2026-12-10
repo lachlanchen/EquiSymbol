@@ -105,6 +105,10 @@ def build():
     (PAPER/"summarytable.tex").write_text("\n".join(table+[r"\bottomrule\end{tabular}\end{center}",
         "Mean reference bits per token, averaged over the 24 held sources in each domain. Shapes off disables the input and output optical contributions after training."])+"\n")
     contrasts=compare(fit,control,pf,pc)
+    parity=dict(loss=bool(contrasts["macro_bits"][2]<=.05),
+                pictured_translation=bool(contrasts["printed_f2"][1]>=-.03),
+                visual_answers=bool(contrasts["visual_accuracy"][1]>=-1/48))
+    tied=all(parity.values())
     def ci(metric):
         est,lo,hi=contrasts[metric]
         return f"{est:+.3f} [{lo:+.3f}, {hi:+.3f}]"
@@ -121,6 +125,7 @@ def build():
          f"The optical minus conventional difference in macro reference bits per token was {ci('macro_bits')}. Mean differences in translation F2 were {ci('typed_f2')} for typed and {ci('printed_f2')} for pictured sentences. The paired intervals use 10,000 source resamples within domain. The update changed next-shape intersection-over-union from {iou(base):.3f} to {iou(fit):.3f} over visible tokens at supplied reference prefixes.",
          figure,
          f"On the same {result['targets']:,} supervised tokens, the optical and conventional fits took {result['training_seconds']/60:.1f} and {conventional['training_seconds']/60:.1f} minutes. Peak allocated memory over the full optical run and the conventional optimization interval was {result['peak_allocated']/2**30:.2f} and {conventional['peak_allocated']/2**30:.2f} GiB, respectively. "]
+    txt.append("The three registered near-parity bounds "+("were satisfied." if tied else "were not jointly satisfied.")+f" The optical minus conventional visual answer accuracy difference was {ci('visual_accuracy')}.")
     if result.get("training_board_kwh") is not None and conventional.get("training_board_kwh") is not None:
         txt[-1]+=f"The GPU board meter recorded {result['training_board_kwh']:.3f} and {conventional['training_board_kwh']:.3f} kWh over the corresponding optimization intervals."
     txt.append("The original development rule "+("accepted this optical update for serving." if result["decision"]["accepted"] else "retained the preceding serving checkpoint."))
@@ -157,7 +162,7 @@ def build():
             raise RuntimeError("Unresolved manuscript reference")
         shutil.copyfile(scratch/(name+".pdf"),PAPER/(name+".pdf"))
     evidence=dict(round_one=sha(directory/"result.json"),attention_control=sha(control_path/"result.json"),
-                  transfer=sha(PUBLIC/"transfer/result.json"),optical_minus_attention=contrasts,
+                  transfer=sha(PUBLIC/"transfer/result.json"),optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
                   files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png")})
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
