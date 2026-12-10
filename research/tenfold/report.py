@@ -15,6 +15,7 @@ def main():
     sel=s["selected"]; sw=s["models"][sel]; ref=s["models"]["reference"]
     scratch=read(sp+"scratch-fit.json"); end=read(sp+sel+"-fit.json")
     def ci(x):return f"{x['delta']:+.4f} [{x['ci'][0]:+.4f}, {x['ci'][1]:+.4f}]"
+    parts=audit["parameters_by_component"]
     p=raw["arms"][sel]["parameters"]; full=raw["arms"]["reference"]["parameters"]
     n=df["final"]["parameters"]; old=df["teacher_parameters"]
     nm={"scratch":"scratch, seed 1","scratch2":"scratch, seed 2","scratch3":"scratch, seed 3","flat":"factorized flat",
@@ -57,6 +58,8 @@ def main():
         f"在每种语言各 32 组的成对问答中，MiniMind 原模型的中文、英文两问均完整答对的组数分别为 {d['models']['teacher']['zh']['exact_pairs']}、{d['models']['teacher']['en']['exact_pairs']}；压缩模型为 {d['models']['final']['zh']['exact_pairs']}、{d['models']['final']['en']['exact_pairs']}。放宽到答案前缀匹配的结果见英文表。","",
         f"独立 Belebele 阅读题在 128 篇平行文章上轮换选项。压缩 MiniMind 英文、中文选择准确率为 {ext['final']['en']['rotated_accuracy']:.1%} 和 {ext['final']['zh']['rotated_accuracy']:.1%}；原模型分别为 {ext['teacher']['en']['rotated_accuracy']:.1%} 和 {ext['teacher']['zh']['rotated_accuracy']:.1%}。固定偏爱一个字母会得到 25%。","",
         "报告保留三次从零训练、传统 softmax、额外训练、蒸馏、双语外部阅读，以及原始回答、参数和时间。英文故事只覆盖一个合成语域。中英文实验只使用一个公开教师和一次恢复训练。",""]
+    zh.insert(5,f"仅计算注意力和前馈块，原模型存储 {parts['reference']['blocks']:,} 个独立参数，新主干存储 {parts['student']['blocks']:,} 个。新主干每次预测仍执行六个块。这个区别也体现在实测的 CPU 速度和权重文件大小中。")
+    zh.insert(6,"")
     Path("references/tenfold.zh.md").write_text("\n".join(zh))
     card=["# MiniMind-3 factored dialogue control","",f"An independently runnable {n:,}-parameter student of the {old:,}-parameter MiniMind-3 full-SFT model. Its output geometry is the original MiniMind vocabulary. The EquiSymbol story backbone is evaluated separately.","",
           "Run from the repository root with `python -m radial.factored_minimind \"What color is the sky?\"`. The tokenizer, tied factors and normalization weights are included here. The upstream data card lists Apache-2.0 and CC BY-NC 2.0 for the recovery corpus. See [source attribution](NOTICE.txt). Greedy generation uses the most recent 256 prompt tokens. Release SHA-256 digests in `release.json` are verified on every restore.","",
