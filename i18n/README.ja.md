@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## GPU 1枚で学習する中英対話モデル
+
+EquiSymbol は語の断片の字形を読み、次のトークンを選ぶ前にその画素を予測します。ローカルの対話画面でテキストや画像を入力し、実際に生成されたトークンの確率を確認できます。 [対話と学習](../references/vision-chat.md) · [データと参考資料](../references/training-materials.md)
+
 [EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
 
 ## 物語を書く

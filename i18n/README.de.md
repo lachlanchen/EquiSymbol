@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## Zweisprachiger Chat auf einer GPU
+
+EquiSymbol passt einen chinesisch-englischen Decoder auf einer GPU an. Er liest die Form von Wortteilen und sagt Pixel für den nächsten Wortteil voraus. Der lokale Chat verarbeitet Text und Bilder und zeigt die Wahrscheinlichkeiten der ausgegebenen Symbole. [Chat und Training](../references/vision-chat.md) · [Daten und Quellen](../references/training-materials.md)
+
 [EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
 
 ## Eine Geschichte schreiben

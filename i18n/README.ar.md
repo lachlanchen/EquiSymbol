@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## محادثة ثنائية اللغة على بطاقة رسومية واحدة
+
+يكيّف EquiSymbol نموذجًا للصينية والإنجليزية يقرأ شكل أجزاء الكلمات ويتنبأ ببكسلات الجزء التالي قبل اختياره. تقبل واجهة المحادثة المحلية النصوص والصور وتعرض احتمالات الرموز التي ولّدها النموذج. [المحادثة والتدريب](../references/vision-chat.md) · [البيانات والمراجع](../references/training-materials.md)
+
 [EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
 
 ## اكتب قصة

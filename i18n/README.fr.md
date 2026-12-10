@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## Dialogue bilingue sur un seul GPU
+
+EquiSymbol adapte un décodeur chinois–anglais qui lit la forme des fragments de mots et prédit leurs pixels avant de choisir le fragment suivant. Le dialogue local accepte du texte et des images et affiche les probabilités des symboles générés. [Dialogue et entraînement](../references/vision-chat.md) · [Données et références](../references/training-materials.md)
+
 [EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
 
 ## Écrire une histoire

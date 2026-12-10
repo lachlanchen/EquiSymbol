@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## GPU 한 장으로 학습하는 중국어·영어 대화 모델
+
+EquiSymbol은 단어 조각의 모양을 읽고 다음 토큰을 선택하기 전에 그 픽셀을 예측합니다. 로컬 채팅에서 텍스트와 이미지를 입력하고 실제로 생성한 토큰의 확률을 확인할 수 있습니다. [채팅과 학습](../references/vision-chat.md) · [데이터와 참고 자료](../references/training-materials.md)
+
 [EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
 
 ## 이야기 쓰기

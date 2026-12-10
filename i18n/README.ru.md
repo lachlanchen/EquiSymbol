@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## Двуязычная модель на одном GPU
+
+EquiSymbol адаптирует китайско-английский декодер, который читает начертание частей слов и предсказывает пиксели перед выбором следующего токена. Локальный чат принимает текст и изображения и показывает вероятности сгенерированных токенов. [Чат и обучение](../references/vision-chat.md) · [Данные и источники](../references/training-materials.md)
+
 [EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
 
 ## Написать рассказ

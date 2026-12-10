@@ -6,11 +6,11 @@
 
 ## Multimodal chat and continual training
 
-Train one bilingual vision and language model on a single GPU, supply additional documents and examples, and inspect the generated tokens behind each reply. [Local chat and training instructions](references/vision-chat.md) · [Model architecture and evaluation](research/vision-continual.md) · [Training material and references](references/training-materials.md)
+EquiSymbol adapts a bilingual Qwen3-VL decoder on one GPU. A trainable projection reads the shapes of wordpieces, and a second head predicts a small image before each new token is chosen. The local chat accepts your own text and images. Each reply can display the probabilities assigned to its actual tokens and, for a trained adapter, the raw predicted ink. [Chat and training instructions](references/vision-chat.md) · [Architecture](research/vision-continual.md) · [Sources and references](references/training-materials.md)
 
-## Write a story
+## Earlier browser story experiment
 
-Give the model an English opening line. The browser downloads the trained weights, samples the next words on your device and displays the probability of each symbol group. Change the seed to hear another ending.
+Give the compact story model an English opening line. The browser downloads the trained weights, samples the next words on your device and displays the probability of each symbol group. Change the seed to hear another ending.
 
 **[Open the story desk](https://lachlan.lazying.art/EquiSymbol/)** · [Results, costs and limitations](references/full-stories.md)
 
@@ -27,7 +27,7 @@ Give the model an English opening line. The browser downloads the trained weight
 
 [Full study](references/full-stories.md) · [PDF](paper/equisymbol-stories.pdf)
 
-## Tenfold compression
+## Earlier whole-model compression results
 
 [Run EquiSymbol Micro in your browser](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [Research report](paper/tenfold.pdf) · [Try record reading](https://lachlan.lazying.art/EquiSymbol/records/) · [English results](references/tenfold.md) · [中文结果](references/tenfold.zh.md)
 

@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## 單卡中英文視覺語言模型
+
+EquiSymbol 用一張顯示卡調整同一個中英文模型。模型讀取輸入詞元的字形，並在選擇下一個詞元前預測像素。聊天頁支援自由提問和上傳圖片，也可查看實際輸出詞元的分組機率。 [聊天與訓練](../references/vision-chat.md) · [資料與參考文獻](../references/training-materials.md)
+
 [EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf) · [中英文完整实验结果](../references/tenfold.zh.md)
 
 ## 寫一個故事

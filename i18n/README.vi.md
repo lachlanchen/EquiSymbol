@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## Trò chuyện song ngữ trên một GPU
+
+EquiSymbol tinh chỉnh một bộ giải mã tiếng Trung và tiếng Anh. Mô hình đọc hình dạng của các mảnh từ và dự đoán điểm ảnh trước khi chọn mảnh tiếp theo. Giao diện cục bộ nhận văn bản, hình ảnh và hiển thị xác suất của các ký hiệu đã sinh. [Trò chuyện và huấn luyện](../references/vision-chat.md) · [Dữ liệu và tài liệu tham khảo](../references/training-materials.md)
+
 [EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
 
 ## Viết một câu chuyện
