@@ -1,0 +1,15 @@
+[Unit]
+Description=On-demand CPU passage reader
+Requires=radial-reading.socket
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT@
+ExecStart=@PYTHON@ -m radial.reading_service
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=TOKENIZERS_PARALLELISM=false
+Environment=CUDA_VISIBLE_DEVICES=
+MemoryMax=5G
+MemorySwapMax=0
+CPUQuota=200%
+NoNewPrivileges=true
