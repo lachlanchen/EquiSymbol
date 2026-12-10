@@ -135,6 +135,14 @@ def build():
     inkpath=PUBLIC/"transfer/first_update.json"
     calibration=load(inkpath)["ink"]
     txt.append(f"Across {calibration['visible_tokens']:,} visible teacher-forced tokens, subtracting the analytic foreground-weight logit offset changed unweighted pixel loss from {calibration['raw']['bits_per_pixel']:.3f} to {calibration['corrected']['bits_per_pixel']:.3f} bits per pixel. The token distribution and emitted text used the original motor scores.")
+    cluster=PUBLIC/"readout-cost.json"
+    if cluster.exists():
+        measurement=load(cluster)
+        successful=[r for r in measurement["rows"] if r["status"]=="complete"]
+        if successful:
+            speed=[r["full_over_answer"] for r in successful]
+            drift=max(r["relative_l2_gradient"] for r in successful)
+            txt.append(f"Projecting only supervised answer states changed median forward-and-backward time by a full-to-restricted ratio of {min(speed):.2f} to {max(speed):.2f} across {len(successful)} matched training requests. The largest relative gradient difference under BF16 computation was {drift:.4f}. Input preprocessing was excluded from both timings.")
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
