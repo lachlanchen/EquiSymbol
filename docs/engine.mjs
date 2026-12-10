@@ -58,7 +58,9 @@ function gelu(x){
 }
 
 export class StoryEngine {
-  constructor(bytes,codec){
+  constructor(bytes,codec,arm='radial'){
+    if (!['radial','common-exit'].includes(arm)) throw Error('Unsupported model layout');
+    this.common=arm==='common-exit'?1024:0;
     this.w=tensors(bytes);
     this.layout=codec.layout;
     this.words=codec.words;
@@ -93,9 +95,15 @@ export class StoryEngine {
   }
   embedding(id){
     if(this.emb.has(id))return this.emb.get(id);
-    const w=this.w, a=this.address[id],g=a>>5,s=a%32;
-    const u=w.code.subarray(a*R,(a+1)*R).map((v,j)=>v+w.slot[s*R+j]);
-    const x=linear(u,w["proj.weight"]).map((v,j)=>v+w["root.weight"][g*D+j]);
+    const w=this.w, a=this.address[id];
+    if(a<this.common){
+      const direct=w["root.weight"].subarray(a*D,(a+1)*D);
+      this.emb.set(id,direct);
+      return direct;
+    }
+    const tail=a-this.common, group=this.common+(tail>>5), slot=tail%32;
+    const u=w.code.subarray(tail*R,(tail+1)*R).map((v,j)=>v+w.slot[slot*R+j]);
+    const x=linear(u,w["proj.weight"]).map((v,j)=>v+w["root.weight"][group*D+j]);
     this.emb.set(id,x);
     return x;
   }
@@ -131,18 +139,26 @@ export class StoryEngine {
     return norm(x,w["norm.weight"],w["norm.bias"]);
   }
   distribution(x){
-    const w=this.w,root=softmax(linear(x,w["root.weight"],w.root_bias)),q=new Float32Array(R);
+    const w=this.w,scores=linear(x,w["root.weight"],w.root_bias),q=new Float32Array(R);
+    if(this.common) for(let i=this.common;i<scores.length;i++)scores[i]+=Math.log(32);
+    const exits=softmax(scores),root=new Float32Array(256);
     for(let j=0;j<R;j++){
       let sum=0;
       for(let i=0;i<D;i++)sum+=x[i]*w["proj.weight"][i*R+j];
       q[j]=sum;
     }
     const shared=linear(q,w.slot), local=linear(q,w.code,w.local_bias),prob=new Float32Array(8192);
-    for(let g=0;g<256;g++){
+    for(let a=0;a<this.common;a++){
+      prob[this.layout[a]]=exits[a];
+      root[a>>5]+=exits[a];
+    }
+    for(let g=0;g<(8192-this.common)/32;g++){
       const l=local.subarray(g*32,g*32+32);
       for(let s=0;s<32;s++)l[s]+=shared[s];
       const p=softmax(l);
-      for(let s=0;s<32;s++)prob[this.layout[g*32+s]]=root[g]*p[s];
+      const mass=exits[this.common+g];
+      root[(this.common>>5)+g]=mass;
+      for(let s=0;s<32;s++)prob[this.layout[this.common+g*32+s]]=mass*p[s];
     }
     return {root,prob};
   }
