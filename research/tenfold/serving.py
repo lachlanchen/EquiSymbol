@@ -1,6 +1,5 @@
 """Single-thread CPU restore and greedy throughput of the shipped models."""
 import argparse
-import hashlib
 import json
 import os
 import resource
