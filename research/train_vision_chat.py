@@ -76,7 +76,7 @@ def evaluate(chat, rows, controls):
             bits = float(loss[0])/math.log(2)
             record = dict(group=r["group"],task=domain,bits_per_token=bits,tokens=loss[1],
                           raster_counts=list(chat.last_raster_counts),pixel_bce=float(chat.last_pixel_loss))
-            if image is not None or (controls and (domain=="translation" or i<3)):
+            if image is not None or domain=="translation" or (controls and i<3):
                 limit = 40 if image is not None else 100
                 result = chat.answer(r["prompt"], image, limit)
                 record["free"] = result
@@ -143,6 +143,9 @@ def main(manifest):
     prior=score_dir/"development-before.json"
     if not prior.exists():
         atom(prior,evaluate(chat,validation,False))
+    printed_dev=score_dir/"printed-development-before.json"
+    if not printed_dev.exists():
+        evaluate_pictures(chat,validation,printed_dev,correctness)
     if first_round and not (event/"test-before.json").exists():
         atom(event/"test-before.json",evaluate(chat,held,True))
     if first_round and not (event/"printed-before.json").exists():
@@ -216,6 +219,14 @@ def main(manifest):
     after=evaluate(chat,validation,False)
     atom(score_dir/"development-after.json",after)
     decision=accepted(json.loads(prior.read_text())["domains"],after["domains"])
+    printed_after=score_dir/"printed-development-after.json"
+    evaluate_pictures(chat,validation,printed_after,correctness)
+    previous_dev=json.loads(prior.read_text())["domains"]
+    typed_delta=(after["domains"]["translation"]["free_score_sum"]-previous_dev["translation"]["free_score_sum"])/previous_dev["translation"]["scored"]
+    printed_delta=json.loads(printed_after.read_text())["mean_chrf"]-json.loads(printed_dev.read_text())["mean_chrf"]
+    pixel_gain=sum(after["domains"][k]["next_shape_iou"]-previous_dev[k]["next_shape_iou"] for k in previous_dev)/len(previous_dev)
+    decision.update(typed_chrf_change=typed_delta,printed_chrf_change=printed_delta,next_shape_iou_change=pixel_gain)
+    decision["accepted"] = decision["accepted"] and min(typed_delta,printed_delta)>=-.03 and (not first_round or pixel_gain>0)
     if not first_round:
         decision["accepted"] = decision["accepted"] and decision["bits_delta"]["new_material"] < 0
     if first_round:
