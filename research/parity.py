@@ -131,6 +131,7 @@ def main():
                     path=OUT/f"fit-{domain}-{seed}-{name}.json"
                     if not path.exists():train(name,seed,data,path,False)
         else:
+            from research.parity_score import score_domain
             score_domain(domain,data)
         del data
         torch.cuda.empty_cache()
