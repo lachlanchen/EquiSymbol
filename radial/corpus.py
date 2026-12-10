@@ -36,11 +36,11 @@ def documents(archive):
     return result
 
 
-def fit_tokenizer(rows):
+def fit_tokenizer(rows, vocab_size=2048):
     enc = Tokenizer(models.BPE())
     enc.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     enc.decoder = decoders.ByteLevel()
-    trainer = trainers.BpeTrainer(vocab_size=2048, show_progress=False,
+    trainer = trainers.BpeTrainer(vocab_size=vocab_size, show_progress=False,
                                   initial_alphabet=pre_tokenizers.ByteLevel.alphabet())
     enc.train_from_iterator((text for _, _, text in rows), trainer=trainer)
     return enc

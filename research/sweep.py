@@ -55,8 +55,9 @@ def wikipedia(folder):
     return result
 
 
-def prepare(domain, raw):
-    enc = Tokenizer.from_file("model/tokenizer.json") if domain=="python" else fit_tokenizer(raw["train"])
+def prepare(domain, raw, enc=None, output=OUTPUT):
+    if enc is None:
+        enc = Tokenizer.from_file("model/tokenizer.json") if domain=="python" else fit_tokenizer(raw["train"])
     boundary = enc.get_vocab_size()
     n = boundary+1
     sequences, manifest = {},{}
@@ -83,7 +84,7 @@ def prepare(domain, raw):
     tail=ranked[32:]
     random.Random(114).shuffle(tail)
     shuffled=groups[:32]+[tail[i:i+32] for i in range(0,len(tail),32)]
-    write(OUTPUT/f"{domain}-corpus.json",dict(splits=manifest,tokenizer_sha256=hashlib.sha256(enc.to_str().encode()).hexdigest(),
+    write(output/f"{domain}-corpus.json",dict(splits=manifest,tokenizer_sha256=hashlib.sha256(enc.to_str().encode()).hexdigest(),
                                                memory_resident_array_bytes=sum(t.nbytes for t in full)))
     return data,prior,groups,shuffled
 
