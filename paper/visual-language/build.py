@@ -127,12 +127,28 @@ def build():
          f"On the same {result['targets']:,} supervised tokens, the optical and conventional fits took {result['training_seconds']/60:.1f} and {conventional['training_seconds']/60:.1f} minutes. Peak allocated memory over the full optical run and the conventional optimization interval was {result['peak_allocated']/2**30:.2f} and {conventional['peak_allocated']/2**30:.2f} GiB, respectively. "]
     txt.append("The three registered near-parity bounds "+("were satisfied." if tied else "were not jointly satisfied.")+f" The optical minus conventional visual answer accuracy difference was {ci('visual_accuracy')}.")
     if result.get("training_board_kwh") is not None and conventional.get("training_board_kwh") is not None:
-        txt[-1]+=f"The GPU board meter recorded {result['training_board_kwh']:.3f} and {conventional['training_board_kwh']:.3f} kWh over the corresponding optimization intervals."
+        txt[-1]+=f" The GPU board meter recorded {result['training_board_kwh']:.3f} and {conventional['training_board_kwh']:.3f} kWh over the corresponding optimization intervals."
     txt.append("The original development rule "+("accepted this optical update for serving." if result["decision"]["accepted"] else "retained the preceding serving checkpoint."))
+    book_candidates = [p for p in (PUBLIC/"rounds").glob("*/result.json")
+                       if load(p)["bindings"]["parent"] == result["candidate"]]
+    book = load(next(p for p in book_candidates
+                     if p.parent.name == "7587d89bbd94bed4fa289785256a4ec1ecb702d42bfbd45c928c907059be3334"))
+    book_source = load(PUBLIC/"book-sources.json")
+    book_decision = book["decision"]
+    book_effect = book_decision["bits_delta"]["new_material"]
+    txt.append(f"A second delivery paired {book_source['seal_examples']:,} photographed headings from the 1873 Kyoto edition of the Shuowen with transcribed entries and sampled {book_source['wiki_examples']:,} WikiText-2 passages. Of the 2,048 examples, 28 were held for validation. The second fit completed {book['steps']:,} updates on {book['rows']:,} presentations including replay. Its new-material validation loss changed by {book_effect:+.3f} bits per token. The previously specified joint retention rule " + ("accepted the new weights." if book_decision["accepted"] else "retained the first optical checkpoint.") + r" Source images and articles were grouped before splitting~\cite{seal,wiki}.")
+    average = load(PUBLIC/"average/result.json")
+    def fresh_loss(label):
+        d = load(PUBLIC/"average"/(label+"-fresh.json"))["domains"]
+        return sum(r["bits"] for r in d.values()) / len(d)
+    txt.append(f"On a second disjoint panel of 120 sources, macro reference loss was {fresh_loss('original'):.3f} bits per token for the original backbone, {fresh_loss('last'):.3f} after the final update, and {fresh_loss('average'):.3f} for the arithmetic mean of five late checkpoints. The averaged checkpoint " + ("passed" if average["qualified"] else "missed") + " the joint development and fresh-panel criteria.")
     transfer=load(PUBLIC/"transfer/result.json")["models"]
-    for key,label in (("original","The original checkpoint"),("first_update","The optical update"),("serving","The checkpoint served after the additional book material")):
-        m=transfer[key]; by=m["both_orders"]
-        txt.append(f"{label} answered both orders of {by['eng_Latn']}/64 English and {by['zho_Hans']}/64 Chinese reading questions correctly. It reproduced {m['seal_entries']}/32 complete previously withheld seal dictionary entries and required {m['wiki_mean_bits']:.3f} mean bits per token on continuations of 32 withheld Wikipedia articles.")
+    for key,label in (("original","The original checkpoint"),("first_update","The first optical update"),("serving","The later serving checkpoint")):
+        m=transfer[key]
+        if m.get("same_as"):
+            continue
+        by=m["both_orders"]
+        txt.append(f"{label} answered both orders of {by['eng_Latn']}/64 English and {by['zho_Hans']}/64 Chinese reading questions correctly. On 32 other seal headings, {m['seal_heads']} answers began with the correct headword and {m['seal_entries']} reproduced the complete entry. On continuations from 32 withheld Wikipedia articles, mean reference loss was {m['wiki_mean_bits']:.3f} bits per token.")
     if not (PUBLIC/"free-ink.json").is_file():
         subprocess.run([sys.executable,"-m","research.vision_free_ink"],cwd=REPO,check=True)
     ink=load(PUBLIC/"free-ink.json")
@@ -162,7 +178,7 @@ def build():
             raise RuntimeError("Unresolved manuscript reference")
         shutil.copyfile(scratch/(name+".pdf"),PAPER/(name+".pdf"))
     evidence=dict(round_one=sha(directory/"result.json"),attention_control=sha(control_path/"result.json"),
-                  transfer=sha(PUBLIC/"transfer/result.json"),optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
+                  transfer=sha(PUBLIC/"transfer/result.json"),late_average=sha(PUBLIC/"average/result.json"),book_round=book["candidate"],optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
                   files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png")})
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
