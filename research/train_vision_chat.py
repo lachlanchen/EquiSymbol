@@ -15,6 +15,7 @@ from radial.vision_chat import VisionChat, PROMOTED
 from research.chat_assets import checksum
 from research.vision_data import WORK, atom, digest, rank
 from research.vision_printed_language import evaluate_pictures
+from research import vision_energy
 
 PUBLIC = Path("evidence/multimodal")
 ROOT = WORK / "rounds"
@@ -153,20 +154,24 @@ def main(manifest):
         order=sorted(range(len(training)),key=lambda i:rank(key+str(i)))
     checkpoint=work/"state.pt"
     pos,steps,targets,elapsed,skipped=0,0,0,0.,0
+    previous_mj=0
     if checkpoint.exists():
         state=torch.load(checkpoint,weights_only=True,map_location="cpu")
         with torch.no_grad():
             for k,v in state["weights"].items():
                 trainable[k].copy_(v)
+        previous_mj=state["board_mj"]
         optimizer.load_state_dict(state["optimizer"])
         torch.set_rng_state(state["rng"])
         torch.cuda.set_rng_state(state["cuda_rng"])
         pos,steps,targets,elapsed,skipped=(state[k] for k in ("pos","steps","targets","elapsed","skipped"))
+    power_start=vision_energy.snapshot()
     tic=time.monotonic()
     def save():
         tmp=checkpoint.with_suffix(".tmp")
         torch.save(dict(pos=pos,steps=steps,targets=targets,skipped=skipped,elapsed=elapsed+time.monotonic()-tic,
                         weights={k:v.detach().cpu() for k,v in trainable.items()},optimizer=optimizer.state_dict(),
+                        board_mj=vision_energy.cumulative(previous_mj,power_start),
                         rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state()),tmp)
         tmp.replace(checkpoint)
     print(json.dumps(dict(start=pos,examples=len(order),total_parameters=sum(p.numel() for p in chat.model.parameters()),
@@ -205,6 +210,7 @@ def main(manifest):
         if steps%100==0 or pos==len(order):
             save()
     duration=elapsed+time.monotonic()-tic
+    energy_mj=vision_energy.cumulative(previous_mj,power_start)
     candidate=work/"candidate.safetensors"
     chat.save(candidate)
     after=evaluate(chat,validation,False)
@@ -221,6 +227,7 @@ def main(manifest):
     result=dict(bindings=bindings,decision=decision,rows=len(order),skipped=skipped,steps=steps,targets=targets,
                 total_parameters=sum(p.numel() for p in chat.model.parameters()),
                 trainable_parameters=sum(p.numel() for p in trainable.values()),training_seconds=duration,
+                training_board_kwh=energy_mj/3.6e9 if energy_mj is not None else None,
                 peak_allocated=torch.cuda.max_memory_allocated(),gpu=torch.cuda.get_device_name(),candidate=checksum(candidate))
     # A stable decision record permits idempotent recovery if interrupted during promotion.
     atom(work/"completed.json",result)
