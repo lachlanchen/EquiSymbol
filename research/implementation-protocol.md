@@ -1,0 +1,5 @@
+# Implementation controls at 32,768 pieces
+
+The first comparison uses the archived rank-eight implementation, which expands the input codebook to hidden width before computing output logits. Its adaptive comparator also receives tokenizer IDs in native order, while the radial head is frequency-ranked. These are material implementation choices at the largest vocabulary. This follow-up was designed after inspecting the small-vocabulary results and the ongoing scaling runs.
+
+On WikiText-2 at 32,768 pieces, repeat all three registered seeds and both existing budgets for (1) the same rank-eight parameterization, associating the linear products in the cheap order, and (2) the same adaptive architecture and cutoffs, mapping targets to decreasing training frequency. Preserve the shared inputs, counts, causal copy evidence, training opportunities and parameter counts. Compare with the original radial, tied flat and original implementations using the identical paired held-article recount. Report floating-point fixture error before fitting. Use one GPU sequentially. Both results are implementation sensitivity analyses.
