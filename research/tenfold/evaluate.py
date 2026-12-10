@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 import time
@@ -25,7 +26,8 @@ from research.tenfold.train import JOBS, ROOT
 SEED = 20261212
 MINIMIND_CODE = "858008eb98da4428f78053a1cc4d3a3bd5973629"
 MINIMIND_WEIGHT = "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0"
-MINIMIND_PATH = Path("../ImagizedLanguageModel/artifacts/minimind_reference/full_sft_768.pth")
+MINIMIND_PATH = Path(os.environ.get("EQUISYMBOL_MINIMIND_WEIGHTS",
+    "../ImagizedLanguageModel/artifacts/minimind_reference/full_sft_768.pth"))
 
 
 class MiniMind(torch.nn.Module):
