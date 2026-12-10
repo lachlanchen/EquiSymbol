@@ -6,7 +6,7 @@
 
 ## Multimodal chat and continual training
 
-Train one bilingual vision and language model on a single GPU, supply additional documents and examples, and inspect the generated tokens behind each reply. [Local chat and training instructions](references/vision-chat.md) · [Model architecture and evaluation](research/vision-continual.md)
+Train one bilingual vision and language model on a single GPU, supply additional documents and examples, and inspect the generated tokens behind each reply. [Local chat and training instructions](references/vision-chat.md) · [Model architecture and evaluation](research/vision-continual.md) · [Training material and references](references/training-materials.md)
 
 ## Write a story
 

@@ -26,6 +26,11 @@ def replay(label):
         res=requests.post("http://127.0.0.1:8182/v1/chat",json={"messages":[item],"max_tokens":75},timeout=240)
         res.raise_for_status()
         output=res.json()
+        current=output.get("adapter_sha256")
+        if (label=="original")!=(current is None):
+            raise ValueError("Serving checkpoint disagrees with the requested replay label")
+        if cases and current!=cases[0]["output"]["adapter_sha256"]:
+            raise ValueError("Serving checkpoint changed during replay")
         raw=output.pop("predicted_ink_png",None)
         if raw:
             data=base64.b64decode(raw,validate=True)

@@ -128,6 +128,8 @@ def build():
     for key,label in (("original","The original checkpoint"),("first_update","The optical update"),("serving","The checkpoint served after the additional book material")):
         m=transfer[key]; by=m["both_orders"]
         txt.append(f"{label} answered both orders of {by['eng_Latn']}/64 English and {by['zho_Hans']}/64 Chinese reading questions correctly. It reproduced {m['seal_entries']}/32 complete previously withheld seal dictionary entries and required {m['wiki_mean_bits']:.3f} mean bits per token on continuations of 32 withheld Wikipedia articles.")
+    if not (PUBLIC/"free-ink.json").is_file():
+        subprocess.run([sys.executable,"-m","research.vision_free_ink"],cwd=REPO,check=True)
     ink=load(PUBLIC/"free-ink.json")
     txt.append(f"On the first two pictured translations, nearest-neighbour reading of the raw pixel predictions recovered {ink['after']['hits']}/{ink['after']['visible']} visible emitted token IDs after adaptation, counting all exact minimum-distance ties. Before adaptation it recovered {ink['before']['hits']}/{ink['before']['visible']}. The text answer is decoded from the lexical IDs.")
     inkpath=PUBLIC/"transfer/first_update.json"
