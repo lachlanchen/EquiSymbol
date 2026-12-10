@@ -1,5 +1,5 @@
 // CPU inference on the actual half-precision safetensors. Accumulation uses JS numbers.
-const D = 384, R = 64, C = 256, H = 6;
+const C = 256;
 const encoder = new TextEncoder(), decoder = new TextDecoder();
 
 export function tensors(bytes) {
@@ -59,8 +59,12 @@ function gelu(x){
 
 export class StoryEngine {
   constructor(bytes,codec,arm='radial'){
-    if (!['radial','common-exit'].includes(arm)) throw Error('Unsupported model layout');
-    this.common=arm==='common-exit'?1024:0;
+    if (!['radial','common-exit','tenfold'].includes(arm)) throw Error('Unsupported model layout');
+    this.micro=arm==='tenfold';
+    this.common=arm==='radial'?0:1024;
+    this.width=this.micro?192:384;
+    this.rank=this.micro?32:64;
+    const D=this.width;
     this.w=tensors(bytes);
     this.layout=codec.layout;
     this.words=codec.words;
@@ -68,8 +72,8 @@ export class StoryEngine {
     this.address=new Uint16Array(8192);
     this.layout.forEach((id,i)=>this.address[id]=i);
     this.emb=new Map();
-    this.layers=Array.from({length:8},(_,i)=>{
-      const name="blocks."+i+".", w=this.w;
+    this.layers=Array.from({length:this.micro?6:8},(_,i)=>{
+      const name="blocks."+(this.micro?i%2:i)+".", w=this.w;
       return {ln:w[name+"ln.weight"],lb:w[name+"ln.bias"],qkv:w[name+"qkv.weight"],qb:w[name+"qkv.bias"],
         proj:w[name+"proj.weight"],pb:w[name+"proj.bias"],ln2:w[name+"ln2.weight"],lb2:w[name+"ln2.bias"],
         up:w[name+"ff.0.weight"],ub:w[name+"ff.0.bias"],down:w[name+"ff.2.weight"],db:w[name+"ff.2.bias"],
@@ -95,7 +99,7 @@ export class StoryEngine {
   }
   embedding(id){
     if(this.emb.has(id))return this.emb.get(id);
-    const w=this.w, a=this.address[id];
+    const w=this.w, a=this.address[id], D=this.width, R=this.rank;
     if(a<this.common){
       const direct=w["root.weight"].subarray(a*D,(a+1)*D);
       this.emb.set(id,direct);
@@ -109,9 +113,12 @@ export class StoryEngine {
   }
   forward(id,pos){
     if(pos>=C)throw Error("Context too long");
-    const w=this.w;
+    const w=this.w, D=this.width, H=D/64;
     let x=this.embedding(id).map((v,j)=>v+w["pos.weight"][pos*D+j]);
-    for(const l of this.layers){
+    for(const [level,l] of this.layers.entries()){
+      if(this.micro){
+        for(let j=0;j<D;j++)x[j]+=w["depth.weight"][level*D+j];
+      }
       const z=linear(norm(x,l.ln,l.lb),l.qkv,l.qb);
       l.keys.set(z.subarray(D,2*D),pos*D); l.values.set(z.subarray(2*D),pos*D);
       const att=new Float32Array(D);
@@ -139,6 +146,7 @@ export class StoryEngine {
     return norm(x,w["norm.weight"],w["norm.bias"]);
   }
   distribution(x){
+    const D=this.width,R=this.rank;
     const w=this.w,scores=linear(x,w["root.weight"],w.root_bias),q=new Float32Array(R);
     if(this.common) for(let i=this.common;i<scores.length;i++)scores[i]+=Math.log(32);
     const exits=softmax(scores),root=new Float32Array(256);

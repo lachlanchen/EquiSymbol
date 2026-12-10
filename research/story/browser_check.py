@@ -6,12 +6,10 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from safetensors.torch import load_file
 
-from radial.story import StoryLM
-from radial.story_common import CommonExitLM
+from radial.story_runtime import load
 from research.chat_assets import checksum
-from research.story.data import BOUNDARY, Codec
+from research.story.data import BOUNDARY
 from research.story.train import write
 
 PROMPTS = ["", "The little fox found a key under the snow.", "Mia opened her umbrella. Inside it was",
@@ -24,10 +22,7 @@ def run(folder, output):
     manifest=json.loads((folder/"release.json").read_text())
     for f,pin in manifest["files"].items():
         assert checksum(folder/f)==pin
-    cfg=json.loads((folder/"codec.json").read_text())
-    codec=Codec(cfg["words"])
-    model=CommonExitLM(cfg["layout"]) if manifest["arm"]=="common-exit" else StoryLM(cfg["layout"])
-    model.load_state_dict(load_file(str(folder/"story.safetensors")))
+    model,codec=load(folder)
     model.eval()
     script="research/story/browser_check.mjs"
     browser=json.loads(subprocess.check_output(["node",script,str(folder),json.dumps(PROMPTS)]))

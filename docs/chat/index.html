@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EquiSymbol · 本机千问对话</title>
 <link rel="stylesheet" href="../site.css"><style>article{max-width:680px;margin:50px auto 80px}article h1{font-size:clamp(38px,6vw,64px)}article p{font-size:1.04rem;line-height:1.75}article .actions a{background:#295b45;color:#fff;padding:13px 19px;border-radius:3px}article .actions{margin:26px 0}article pre{background:#eeefe5;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}article a{text-decoration:underline}</style></head>
 <body><header class="nav"><a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span>EquiSymbol</a><nav><a href="../">故事工作台 ↗</a><a href="https://github.com/lachlanchen/EquiSymbol">GitHub ↗</a></nav></header>
-<main><article><h1>本机千问对话</h1><p>这张桌面用开源 Qwen3-0.6B 回答中英文问题。EquiSymbol 把输出概率分解为选组与组内选择。模型权重、对话历史和生成过程都留在本机。</p>
-<div class="actions"><a href="http://127.0.0.1:8179/">打开本机对话 ↗</a></div>
-<p>在研究工作站上可直接打开。在其他设备上，先从仓库根目录运行下面的命令。首次准备会下载依赖和千问权重。</p>
+<main><article><h1>本机模型对话</h1><p>这张桌面用开源 Qwen3-0.6B 回答中英文问题。EquiSymbol 把输出概率分解为选组与组内选择。模型权重、对话历史和生成过程都留在本机。</p>
+<div class="actions"><a href="http://127.0.0.1:8179/">打开千问 ↗</a> <a href="http://127.0.0.1:8179/?model=factored">打开 6.14M MiniMind ↗</a></div>
+<p>MiniMind 对照版使用本项目经低秩分解和蒸馏得到的完整小模型。<a href="https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/tenfold-dialogue">查看中英文测试结果</a>。</p><p>在研究工作站上可直接打开。在其他设备上，先从仓库根目录运行下面的命令。首次准备会下载依赖和千问权重。</p>
 <pre><code>python -m pip install -r research/reading-requirements.txt
 python -m research.chat_assets
 python -m radial.reading_service</code></pre>

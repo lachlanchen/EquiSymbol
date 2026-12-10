@@ -10,13 +10,19 @@ button:disabled{opacity:.55;cursor:wait}button[type=submit]{background:#285b43;c
 #turns article{border-top:1px solid #c6cbbd;padding:11px 0}#turns p{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0}
 #suggest{font-size:.9rem;margin:3px 0 7px}#status{font-size:.88rem;min-height:1.5em}small{color:#577063}
 </style><header><strong class="brand">✳ EquiSymbol</strong><a href="https://lachlan.lazying.art/EquiSymbol/">英文故事工作台 ↗</a></header>
-<h1>聊点什么？</h1><p class="note">本机运行开源 Qwen3-0.6B，等距符号读出保留原模型的预测分布。这里的中英文对话能力来自千问。英文故事工作台使用本项目从零训练的模型。</p>
+<h1>聊点什么？</h1><p id="note" class="note">本机运行开源 Qwen3-0.6B，等距符号读出保留原模型的预测分布。这里的中英文对话能力来自千问。英文故事工作台使用本项目从零训练的模型。</p>
+<nav><a id="switch" href="?model=factored">试用压缩 MiniMind ↗</a></nav>
 <section id="turns" aria-live="polite"></section><button type="button" id="suggest">试试：让月亮给一只小狐狸写两句话</button>
 <form><label for="message">你的消息</label><textarea id="message" required maxlength="8192"></textarea>
 <div><button type="submit" id="send">发送 ↗</button><button type="button" id="reset">清空对话</button></div></form><p id="status" role="status">消息在本机处理。</p>
 <script>
 const el=id=>document.getElementById(id);let messages=[];
-function append(role,text){const a=document.createElement("article"),l=document.createElement("small"),p=document.createElement("p");l.textContent=role==="user"?"你":"Qwen3-0.6B · 等距读出";p.textContent=text;a.append(l,p);el("turns").append(a);}
+const compact=new URLSearchParams(location.search).get("model")==="factored";
+if(compact){
+ document.getElementById("note").textContent="本机运行 614 万参数的 MiniMind-3 压缩实验模型。中英文回答由已训练的小模型实时生成，网页会显示它何时结束回答。";
+ document.getElementById("switch").href="?model=qwen";document.getElementById("switch").textContent="切换到 Qwen3-0.6B ↗";
+}
+function append(role,text){const a=document.createElement("article"),l=document.createElement("small"),p=document.createElement("p");l.textContent=role==="user"?"你":compact?"MiniMind-3 · 6.14M":"Qwen3-0.6B · 等距读出";p.textContent=text;a.append(l,p);el("turns").append(a);}
 el("suggest").onclick=()=>{el("message").value="让月亮给一只迷路的小狐狸写两句话。";el("message").focus();};
 el("reset").onclick=()=>{messages=[];el("turns").replaceChildren();el("status").textContent="对话已清空。";};
 document.querySelector("form").onsubmit=async e=>{
@@ -24,10 +30,10 @@ document.querySelector("form").onsubmit=async e=>{
  if(messages.length>=15){el("status").textContent="已到本轮对话上限，请清空后再开始。";return;}
  const next=[...messages,{role:"user",content:question}];el("send").disabled=el("reset").disabled=true;
  el("status").textContent="正在本机生成，首次使用需要载入权重…";
- try{const response=await fetch("/v1/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:next})});
+ try{const response=await fetch("/v1/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:next,backend:compact?"factored":"qwen"})});
  const a=await response.json();if(!response.ok)throw Error(typeof a.detail==="string"?a.detail:"请求无效");
- append("user",question);append("assistant",a.text);messages=[...next,{role:"assistant",content:a.text}];el("message").value="";
- el("status").textContent=a.tokens+" tokens · "+(a.stop==="eos"?"模型结束回答":"已到本轮长度上限");}
+ append("user",question);append("assistant",a.text||"（模型已结束，未输出文字）");if(a.text)messages=[...next,{role:"assistant",content:a.text}];el("message").value="";
+ el("status").textContent=a.tokens+" tokens · "+(a.stop==="eos"?"模型结束回答":"已到本轮长度上限")+(a.truncated?" · 使用最近 256 个输入词元":"");}
  catch(err){el("status").textContent="请求失败："+err.message;}
  finally{el("send").disabled=el("reset").disabled=false;}
 };</script></html>

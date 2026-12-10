@@ -29,6 +29,7 @@ class Turn(BaseModel):
 
 
 class Conversation(BaseModel):
+    backend: Literal["qwen","factored"]="qwen"
     messages: list[Turn]=Field(min_length=1,max_length=15)
     max_tokens: int=Field(default=160,ge=1,le=256)
 
@@ -37,6 +38,7 @@ def run():
     torch.set_num_threads(2)
     work=threading.Lock()
     reader=None
+    factored=None
     release=RELEASE
     last=time.monotonic()
 
@@ -74,13 +76,26 @@ def run():
 
     @app.post("/v1/chat")
     def chat(request:Conversation):
-        nonlocal last
+        nonlocal last,factored
         roles=[m.role for m in request.messages]
         if roles[-1]!="user" or any(role!=("user" if i%2==0 else "assistant") for i,role in enumerate(roles)):
             raise HTTPException(422,"Alternate user and assistant turns, ending with the user.")
         if not work.acquire(blocking=False):
             raise HTTPException(429,"Reader busy",headers={"Retry-After":"1"})
         try:
+            if request.backend=="factored":
+                from .factored_minimind import FactoredMiniMind, complete_messages as compact_reply
+                folder=Path(__file__).resolve().parents[1]/"models/minimind-factored"
+                if not (folder/"release.json").is_file():
+                    raise HTTPException(503,"Compressed checkpoint unavailable")
+                if factored is None:
+                    import json
+                    model,tokenizer=FactoredMiniMind.load(folder)
+                    weight=json.loads((folder/"release.json").read_text())["files"]["model.safetensors"]
+                    factored=(model,tokenizer,weight)
+                model,tokenizer,weight=factored
+                result=compact_reply(model,tokenizer,[m.model_dump() for m in request.messages],request.max_tokens)
+                return dict(**result,backbone="MiniMind-3 / 6.14M",route="factored",weight_sha256=weight)
             from .chat import complete_messages
             result=complete_messages(restored_reader(),[m.model_dump() for m in request.messages],limit=request.max_tokens)
             return dict(text=result["text"],tokens=len(result["ids"]),stop=result["stop"],

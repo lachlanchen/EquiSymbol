@@ -2,7 +2,8 @@ import {StoryEngine,sampler,choose} from "./engine.mjs";
 let engine, draft, active=0;
 const yieldFrame=()=>new Promise(resolve=>setTimeout(resolve,0));
 async function asset(name,pin){
-  const url=new URL("./model/"+name,import.meta.url);
+  const micro=new URL(import.meta.url).searchParams.get("model")==="micro";
+  const url=new URL((micro?"./micro/model/":"./model/")+name,import.meta.url);
   if(pin)url.searchParams.set("version",pin);
   const r=await fetch(url,{cache:pin?"default":"no-cache"});
   if(!r.ok)throw Error("Model download failed ("+r.status+")");

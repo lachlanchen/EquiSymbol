@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id);
+const micro=new URLSearchParams(location.search).get("model")==="micro";
 let en=false, worker, busy=false, ready=false, count=0, groupIndex=-1, law=Array(256).fill(1/256);
 const presets=["The little fox found a key under the snow.","Mia opened her umbrella. Inside it was","On the moon, a small mouse planted a seed."];
 const lang=(a,b)=>en?b:a;
@@ -23,6 +24,9 @@ function wheel(){
 function status(text,err=false){$("status").textContent=text;$("status").className="status"+(err?" error":"");}
 function language(){
   document.documentElement.lang=en?"en":"zh-Hans";
+  $("switchModel").textContent=micro?lang("10.54M 版","10.54M edition"):lang("1.03M 版","1.03M edition");
+  $("switchModel").href=micro?"./":"?model=micro";
+  if(micro)$("paper").href="https://github.com/lachlanchen/EquiSymbol/blob/main/paper/tenfold.pdf";
   $("chatLink").textContent=lang("本机对话 ↗","Local chat ↗");
   $("language").textContent=lang("English","中文");$("paper").textContent=lang("论文 ↗","Paper ↗");
   $("heading").textContent=lang("给故事写个开头。","Start a little story.");
@@ -41,7 +45,9 @@ function controls(on){
   document.querySelectorAll("[data-preset]").forEach(b=>b.disabled=on);
 }
 function newWorker(){
-  worker=new Worker(new URL("./worker.mjs?v=55c1d75f3596",import.meta.url),{type:"module"});
+  const workerUrl=new URL("./worker.mjs?v=tenfold1",import.meta.url);
+  if(micro)workerUrl.searchParams.set("model","micro");
+  worker=new Worker(workerUrl,{type:"module"});
   worker.onerror=e=>{controls(false);status(e.message||"Worker failed",true);worker.terminate();worker=null;ready=false;};
   worker.onmessage=({data})=>{
     if(data.type==="loading")status(lang("正在下载并校验模型…","Downloading and verifying weights…"));
@@ -87,7 +93,7 @@ function showComparison(){
   $("rawScores").textContent=lang("实验原始数据 ↗","Original measurements ↗");
   if(!comparisonData)return;
   const d=comparisonData;
-  const names=[["radial","EquiSymbol"],["flat",lang("传统 softmax","Tied flat softmax")],["qwen","Qwen3-0.6B"]];
+  const names=micro?[["micro","EquiSymbol Micro"],["reference","EquiSymbol 10.54M"],["minimind","MiniMind-3 63.91M"]]:[["radial","EquiSymbol"],["flat",lang("传统 softmax","Tied flat softmax")],["qwen","Qwen3-0.6B"]];
   $("compareNote").textContent=lang("以下是同一组固定开头的实测续写。三个模型均使用温度 0.8 和种子 23。下表是每个 UTF-8 字节的预测损失，数值越低越好。","Recorded continuations from the same openings, each sampled at temperature 0.8 with seed 23. The table reports prediction loss in bits per UTF-8 byte. Lower is better.");
   const choice=$("samplePrompt");
   if(!choice.options.length)d.samples.forEach((s,i)=>choice.add(new Option(s.prompt,String(i))));
@@ -106,9 +112,9 @@ function showComparison(){
   }
 }
 $("samplePrompt").onchange=showComparison;
-fetch("./comparison.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>{
+fetch(micro?"./micro/comparison.json":"./comparison.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(d=>{
   comparisonData=d;
-  $("modelName").textContent="EquiSymbol / "+(d.parameters/1e6).toFixed(1)+"M";
+  $("modelName").textContent=(micro?"EquiSymbol Micro / ":"EquiSymbol / ")+(d.parameters/1e6).toFixed(2)+"M";
   $("rawScores").href="https://github.com/lachlanchen/EquiSymbol/tree/main/"+d.source;
   $("evidence").href=$("rawScores").href;
   showComparison();
