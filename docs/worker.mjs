@@ -1,0 +1,47 @@
+import {StoryEngine,sampler,choose} from "./engine.mjs";
+let engine, active=0;
+const yieldFrame=()=>new Promise(resolve=>setTimeout(resolve,0));
+async function asset(name){
+  const r=await fetch(new URL("./model/"+name,import.meta.url));
+  if(!r.ok)throw Error("Model download failed ("+r.status+")");
+  return r.arrayBuffer();
+}
+async function verified(name,pin){
+  const bytes=await asset(name);
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
+  if(hash!==pin)throw Error("Checkpoint digest mismatch; reload this page");
+  return bytes;
+}
+onmessage=async({data})=>{
+  if(data.action==="stop"){active++;return;}
+  const id=++active;
+  try{
+    if(!engine){
+      postMessage({type:"loading"});
+      const manifest=JSON.parse(new TextDecoder().decode(await asset("release.json")));
+      const [weights,dict]=await Promise.all([verified("story.safetensors",manifest.files["story.safetensors"]),verified("codec.json",manifest.files["codec.json"])]);
+      engine=new StoryEngine(weights,JSON.parse(new TextDecoder().decode(dict)));
+      postMessage({type:"ready",step:manifest.step,params:manifest.parameters});
+    }
+    if(id!==active)return;
+    const prompt=engine.encode(data.prompt);
+    if(prompt.length>128)throw Error("开头最多 128 个词元 / Maximum 128 prompt tokens");
+    const history=[256,...prompt],out=[], temperature=Number(data.temperature), rng=sampler(data.seed);
+    let hidden,reason="limit";
+    for(let pos=0;pos<history.length;pos++){
+      if(id!==active)return;
+      hidden=engine.forward(history[pos],pos);
+      if(pos%8===0)await yieldFrame();
+    }
+    for(let i=0;i<112;i++){
+      if(id!==active)return;
+      const {root,prob}=engine.distribution(hidden),token=choose(prob,temperature,rng);
+      if(token===256){reason="eos";break;}
+      out.push(token);
+      postMessage({type:"token",text:engine.decode(out),count:out.length,root:Array.from(root),group:engine.address[token]>>5});
+      hidden=engine.forward(token,history.length+i);
+      await yieldFrame();
+    }
+    postMessage({type:"done",reason,count:out.length});
+  }catch(err){postMessage({type:"error",message:String(err.message||err)});}
+};
