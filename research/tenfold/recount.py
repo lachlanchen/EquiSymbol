@@ -72,7 +72,18 @@ def main():
         for split,sl in [("stories",slice(0,n)),("wiki",slice(n,None))]:
             value=sum(e["bits"] for e in row["documents"][sl])/sum(all_rows["bytes"][sl])
             assert abs(value-results["models"][name][split]["bits_per_byte"])<1e-12
-    write(OUT/"recount.json",dict(result=checksum(OUT/"result.json"),cpu=cpu,fixture_queries=num,
+    # Count stored, independent scalars directly from the safetensors header.
+    from safetensors import safe_open
+    by_component={}
+    for arm,folder in [("reference",Path("docs/model")),("student",WORK/results["selected"]),("flat",WORK/"flat")]:
+        parts={}
+        with safe_open(folder/"story.safetensors",framework="np") as f:
+            for k in f.keys():
+                component=k.split(".")[0]
+                parts[component]=parts.get(component,0)+math.prod(f.get_slice(k).get_shape())
+        assert sum(parts.values())==json.loads((folder/"release.json").read_text())["parameters"]
+        by_component[arm]=parts
+    write(OUT/"recount.json",dict(parameters_by_component=by_component,result=checksum(OUT/"result.json"),cpu=cpu,fixture_queries=num,
           training_sha256=meta["train_sha256"],fully_covered=sum(r["length"]==r["longest"] for r in spans[:n]),
           repeated_spans=spans[:n],sample_spans={name:spans[n+4*i:n+4*(i+1)] for i,name in enumerate(names)},subsets=levels))
 
