@@ -91,6 +91,7 @@ def main():
          f"{interval(ci('flat'))} and {interval(ci('capacity'))} bits/byte. The prespecified practical margin is +0.05. "
          f"Against Qwen3-0.6B the interval is {interval(ci('qwen'))}. Intervals resample complete stories, "
          "with 10,000 draws. They describe text sampling at one training seed. Training-seed variability and human judgments of story quality remain open.")
+    para(f"The compact model saved {bit('capacity','stories')-bit('radial','stories'):.4f} bits/byte against the size-matched flat head. With equal block capacity the flat model saved {bit('radial','stories')-bit('flat','stories'):.4f} bits/byte. Both scratch comparisons meet the stated margin. How the word table and Transformer divide the parameter budget matters for this result.")
     story.append(PageBreak())
     heading("What changed during training")
     para(f"The complete V2 GPT-4 TinyStories file yielded {corpus['training_stories']:,} distinct training stories after duplicate exclusion. "

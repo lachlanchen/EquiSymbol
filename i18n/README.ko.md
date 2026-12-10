@@ -8,7 +8,20 @@
 
 영어로 첫 문장을 써 보세요. 브라우저가 학습된 가중치를 내려받아 기기에서 이야기를 이어 씁니다. 그림에는 기호 그룹의 확률이 표시됩니다. 난수 시드를 바꾸면 다른 결말을 읽을 수 있습니다.
 
-**[이야기 작업실 열기](https://lachlan.lazying.art/EquiSymbol/)** · [결과와 비용 및 한계](../references/stories.md)
+**[이야기 작업실 열기](https://lachlan.lazying.art/EquiSymbol/)** · [결과와 비용 및 한계](../references/full-stories.md)
+
+[![모델 열기](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**단일 GPU 평가** · bits / UTF-8 byte ↓
+
+| 모델 | 영어 이야기 (512) | 위키백과 (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Softmax, 같은 블록 | 0.443 | 3.770 |
+| Softmax, 비슷한 매개변수 수 | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[연구 결과](../references/full-stories.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## 모델의 원리
 
@@ -18,7 +31,7 @@ EquiSymbol은 유한한 알파벳의 기호마다 거리가 같은 식별 코드
 
 영어 이야기에서 자체 학습한 방사형 모델, 기존 출력층 및 공개 Qwen3-0.6B 모델을 같은 UTF-8 문장으로 평가했습니다. 이전 위키백과 및 Python 실험에는 세 가지 시드를 사용했습니다. 별도 독해 어댑터는 동결한 Qwen을 사용합니다.
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## CPU에서 실행
 

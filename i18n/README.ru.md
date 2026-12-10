@@ -8,7 +8,20 @@
 
 Введите первое предложение на английском. Браузер загрузит веса и продолжит текст на вашем устройстве. График показывает вероятности групп символов. Измените начальное число, чтобы получить другую концовку.
 
-**[Открыть мастерскую](https://lachlan.lazying.art/EquiSymbol/)** · [Результаты, затраты и ограничения](../references/stories.md)
+**[Открыть мастерскую](https://lachlan.lazying.art/EquiSymbol/)** · [Результаты, затраты и ограничения](../references/full-stories.md)
+
+[![Открыть модель](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**Результаты на одной видеокарте** · bits / UTF-8 byte ↓
+
+| Модель | Английские рассказы (512) | Википедия (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Softmax, те же блоки | 0.443 | 3.770 |
+| Softmax, близкое число параметров | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[Полное исследование](../references/full-stories.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## Как устроена модель
 
@@ -18,7 +31,7 @@ EquiSymbol задаёт равноудалённые коды конечного
 
 На английских рассказах сравниваются радиальная модель, плоская модель и открытая Qwen3-0.6B. Все получают одни и те же тексты UTF-8. Предыдущие эксперименты с Википедией и Python включают три случайных зерна. Адаптер для чтения использует замороженную Qwen.
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## Запуск на CPU
 

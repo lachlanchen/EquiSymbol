@@ -8,7 +8,20 @@
 
 Nhập câu mở đầu bằng tiếng Anh. Trình duyệt tải trọng số đã huấn luyện và viết tiếp ngay trên thiết bị của bạn. Biểu đồ thể hiện xác suất của từng nhóm ký hiệu. Đổi hạt giống ngẫu nhiên để đọc một kết thúc khác.
 
-**[Mở bàn viết truyện](https://lachlan.lazying.art/EquiSymbol/)** · [Kết quả, chi phí và giới hạn](../references/stories.md)
+**[Mở bàn viết truyện](https://lachlan.lazying.art/EquiSymbol/)** · [Kết quả, chi phí và giới hạn](../references/full-stories.md)
+
+[![Mở mô hình](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**Kết quả trên một GPU** · bits / UTF-8 byte ↓
+
+| Mô hình | Truyện tiếng Anh (512) | Wikipedia (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Softmax, cùng khối | 0.443 | 3.770 |
+| Softmax, cùng quy mô | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[Nghiên cứu đầy đủ](../references/full-stories.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## Mô hình hoạt động thế nào
 
@@ -18,7 +31,7 @@ EquiSymbol gán mã định danh cách đều cho một bảng chữ cái hữu 
 
 Trên truyện tiếng Anh, chúng tôi so sánh mô hình xuyên tâm, mô hình phẳng và Qwen3-0.6B bằng cùng văn bản UTF-8. Các thí nghiệm Wikipedia và Python trước đây dùng ba hạt giống. Bộ thích nghi đọc hiểu dùng một mô hình Qwen cố định.
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## Chạy trên CPU
 

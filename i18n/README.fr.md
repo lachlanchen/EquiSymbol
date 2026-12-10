@@ -8,7 +8,20 @@
 
 Donnez la première phrase en anglais. Le navigateur télécharge les poids et produit la suite sur votre appareil. Le graphique indique la probabilité de chaque groupe de symboles. Changez la graine pour lire une autre fin.
 
-**[Ouvrir l’atelier](https://lachlan.lazying.art/EquiSymbol/)** · [Résultats, coûts et limites](../references/stories.md)
+**[Ouvrir l’atelier](https://lachlan.lazying.art/EquiSymbol/)** · [Résultats, coûts et limites](../references/full-stories.md)
+
+[![Ouvrir le modèle](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**Résultats sur un GPU** · bits / UTF-8 byte ↓
+
+| Modèle | Contes en anglais (512) | Wikipédia (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Softmax, mêmes blocs | 0.443 | 3.770 |
+| Softmax, taille comparable | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[Étude complète](../references/full-stories.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## Fonctionnement
 
@@ -18,7 +31,7 @@ EquiSymbol attribue à chaque symbole d’un alphabet fini une identité équidi
 
 L’étude compare les continuations en anglais du modèle radial, du témoin plat et de Qwen3-0.6B sur le même texte UTF-8. Les expériences antérieures sur Wikipédia et Python comprennent trois graines. L’adaptateur de lecture utilise un modèle Qwen gelé.
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## Exécuter sur CPU
 

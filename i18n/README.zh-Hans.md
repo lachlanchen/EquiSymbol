@@ -8,7 +8,20 @@
 
 输入一句英文开头。浏览器下载真实权重，在你的设备上逐词续写，同时显示每组符号的概率。换一个种子，可以读到另一个结局。
 
-**[打开故事工作台](https://lachlan.lazying.art/EquiSymbol/)** · [结果、成本与局限](../references/stories.md)
+**[打开故事工作台](https://lachlan.lazying.art/EquiSymbol/)** · [结果、成本与局限](../references/full-stories.zh.md)
+
+[![打开训练后的模型](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**单卡实测** · bits / UTF-8 byte ↓
+
+| 模型 | 英文故事 (512) | 百科片段 (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| 传统 softmax，相同主干 | 0.443 | 3.770 |
+| 传统 softmax，相近参数量 | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[完整研究](../references/full-stories.zh.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## 模型原理
 
@@ -18,7 +31,7 @@ EquiSymbol（等距符号）给有限字母表中的每个符号一个等距身�
 
 单卡故事实验比较了英文续写的三种方案：自己训练的径向模型、相同数据的传统输出层、开源 Qwen3-0.6B。三者按同一段 UTF-8 文本评分。此前的百科和 Python 实验包含三个随机种子。另一个阅读适配器使用冻结的千问底座。
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## 在本机 CPU 上运行
 

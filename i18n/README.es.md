@@ -8,7 +8,20 @@
 
 Escribe la primera frase en inglés. El navegador descarga los pesos y genera la continuación en tu equipo. El gráfico muestra la probabilidad de cada grupo. Cambia la semilla para obtener otro final.
 
-**[Abrir el taller de cuentos](https://lachlan.lazying.art/EquiSymbol/)** · [Resultados, costes y limitaciones](../references/stories.md)
+**[Abrir el taller de cuentos](https://lachlan.lazying.art/EquiSymbol/)** · [Resultados, costes y limitaciones](../references/full-stories.md)
+
+[![Abrir el modelo](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**Resultados en una GPU** · bits / UTF-8 byte ↓
+
+| Modelo | Cuentos en inglés (512) | Wikipedia (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Softmax, mismos bloques | 0.443 | 3.770 |
+| Softmax, tamaño equivalente | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[Estudio completo](../references/full-stories.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## Cómo funciona
 
@@ -18,7 +31,7 @@ EquiSymbol asigna identidades equidistantes a un alfabeto finito y parte de una 
 
 El estudio de cuentos compara la generación en inglés con la salida plana y con Qwen3-0.6B sobre los mismos bytes UTF-8. Los ensayos anteriores en Wikipedia y Python incluyen tres semillas. El adaptador de lectura usa un Qwen congelado.
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## Ejecutar en CPU
 

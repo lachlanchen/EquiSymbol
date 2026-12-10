@@ -8,7 +8,20 @@
 
 英語で最初の一文を入力してください。ブラウザーが学習済みの重みを読み込み、手元の端末で続きを生成します。図には記号グループの予測確率が現れます。乱数の種を変えると別の結末を読めます。
 
-**[物語の作業台を開く](https://lachlan.lazying.art/EquiSymbol/)** · [結果・計算費用・限界](../references/stories.md)
+**[物語の作業台を開く](https://lachlan.lazying.art/EquiSymbol/)** · [結果・計算費用・限界](../references/full-stories.md)
+
+[![モデルを開く](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**GPU 1枚での評価** · bits / UTF-8 byte ↓
+
+| モデル | 英語の物語 (512) | Wikipedia (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Softmax・同じブロック | 0.443 | 3.770 |
+| Softmax・同程度のパラメータ数 | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[研究報告](../references/full-stories.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## モデルの仕組み
 
@@ -18,7 +31,7 @@ EquiSymbol は有限のアルファベットの各記号に等距離の識別符
 
 英語の物語を対象に、独自の径方向モデル、通常の出力層、公開モデル Qwen3-0.6B の予測を同一の UTF-8 本文で評価しました。先行する Wikipedia と Python の実験は三つの乱数種を使用しています。読解用アダプターは固定した Qwen を利用します。
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## CPU で実行
 

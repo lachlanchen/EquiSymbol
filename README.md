@@ -8,7 +8,20 @@
 
 Give the model an English opening line. The browser downloads the trained weights, samples the next words on your device and displays the probability of each symbol group. Change the seed to hear another ending.
 
-**[Open the story desk](https://lachlan.lazying.art/EquiSymbol/)** · [Results, costs and limitations](references/stories.md)
+**[Open the story desk](https://lachlan.lazying.art/EquiSymbol/)** · [Results, costs and limitations](references/full-stories.md)
+
+[![View the trained model](evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**Single-GPU story results** · bits / UTF-8 byte ↓
+
+| Model | English stories (512) | Wikipedia prefixes (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Tied flat, same blocks | 0.443 | 3.770 |
+| Tied flat, matched size | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[Full study](references/full-stories.md) · [PDF](paper/equisymbol-stories.pdf)
 
 ## How the model works
 
@@ -18,7 +31,7 @@ EquiSymbol gives a finite alphabet an equidistant identity code and a uniform ne
 
 The single-GPU story study compares English continuations against the matched traditional head and open Qwen3-0.6B. Each model is scored on the same UTF-8 text. The earlier Wikipedia and Python studies include three seeds. The passage-reading adapter uses a frozen Qwen backbone.
 
-[TinyStories](evidence/story/result.json) · [WikiText-2 / Python](paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](references/radial-results.zh.md)
+[TinyStories](evidence/extended/result.json) · [WikiText-2 / Python](paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](references/radial-results.zh.md)
 
 ## Run on your CPU
 

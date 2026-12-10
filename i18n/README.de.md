@@ -8,7 +8,20 @@
 
 Gib einen englischen Anfang ein. Der Browser lädt die Gewichte und schreibt auf deinem Gerät weiter. Die Grafik zeigt die Wahrscheinlichkeit jeder Symbolgruppe. Ein anderer Startwert ergibt eine andere Fortsetzung.
 
-**[Schreibwerkstatt öffnen](https://lachlan.lazying.art/EquiSymbol/)** · [Ergebnisse, Kosten und Grenzen](../references/stories.md)
+**[Schreibwerkstatt öffnen](https://lachlan.lazying.art/EquiSymbol/)** · [Ergebnisse, Kosten und Grenzen](../references/full-stories.md)
+
+[![Modell öffnen](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**Ergebnisse auf einer GPU** · bits / UTF-8 byte ↓
+
+| Modell | Englische Geschichten (512) | Wikipedia (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Softmax, gleiche Blöcke | 0.443 | 3.770 |
+| Softmax, gleiche Modellgröße | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[Vollständige Studie](../references/full-stories.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## Funktionsweise
 
@@ -18,7 +31,7 @@ EquiSymbol gibt den Zeichen eines endlichen Alphabets äquidistante Identitäten
 
 Der Erzählversuch bewertet das Radialmodell, das flache Vergleichsmodell und Qwen3-0.6B anhand derselben englischen UTF-8-Texte. Frühere Versuche mit Wikipedia und Python verwenden drei Startwerte. Der Leseadapter verwendet ein eingefrorenes Qwen-Modell.
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## Auf der CPU ausführen
 

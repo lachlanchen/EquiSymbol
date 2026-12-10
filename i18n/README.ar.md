@@ -8,7 +8,20 @@
 
 اكتب أول جملة بالإنجليزية. ينزّل المتصفح الأوزان المدرّبة ويكتب بقية القصة على جهازك. يعرض الرسم احتمال كل مجموعة من الرموز، ويمكنك تغيير البذرة لقراءة نهاية أخرى.
 
-**[افتح ورشة القصص](https://lachlan.lazying.art/EquiSymbol/)** · [النتائج والتكلفة والحدود](../references/stories.md)
+**[افتح ورشة القصص](https://lachlan.lazying.art/EquiSymbol/)** · [النتائج والتكلفة والحدود](../references/full-stories.md)
+
+[![عرض النموذج](../evidence/extended/playground.png)](https://lachlan.lazying.art/EquiSymbol/)
+
+**نتائج بطاقة واحدة** · bits / UTF-8 byte ↓
+
+| النموذج | القصص الإنجليزية (512) | مقتطفات ويكيبيديا (60) |
+|---|---:|---:|
+| EquiSymbol | 0.447 | 3.634 |
+| Softmax بنفس البنية | 0.443 | 3.770 |
+| Softmax بعدد معاملات مماثل | 0.459 | 3.739 |
+| Qwen3-0.6B | 0.763 | 1.157 |
+
+[الدراسة](../references/full-stories.md) · [PDF](../paper/equisymbol-stories.pdf)
 
 ## كيف يعمل النموذج
 
@@ -18,7 +31,7 @@
 
 نقارن إكمال القصص الإنجليزية باستخدام النموذج الشعاعي والإخراج المسطح ونموذج Qwen3-0.6B المفتوح على نصوص UTF-8 نفسها. شملت تجارب ويكيبيديا وبايثون السابقة ثلاث بذور عشوائية. يستخدم محوّل فهم المقروء نموذج Qwen ثابت الأوزان.
 
-[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+[TinyStories](../evidence/extended/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
 
 ## التشغيل على المعالج المركزي
 
