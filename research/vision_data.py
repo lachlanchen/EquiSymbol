@@ -129,6 +129,23 @@ def write_manifest(path, rows):
     return {"n": len(rows), "sha256": digest(path.read_bytes()), "domains": dict(Counter(r["task"] for r in rows))}
 
 
+def picture_training_sentences(rows):
+    from research.vision_printed_language import render
+    pictures = 0
+    for row in rows:
+        if row["task"] != "translation" or int(rank("printed/" + row["group"])[0], 16) >= 8:
+            continue
+        prompt, sentence = row["prompt"].split("\n", 1)
+        buffer = io.BytesIO()
+        render(sentence).save(buffer, format="PNG")
+        data = buffer.getvalue()
+        group = digest(data)
+        (WORK / "images" / group).write_bytes(data)
+        row.update(image=group, prompt=prompt, source_form="printed_sentence")
+        pictures += 1
+    return pictures
+
+
 def unique_rasters(all_sets):
     # Publisher PNG and JPEG encodings can differ despite identical image content.
     seen = set()
@@ -170,8 +187,10 @@ def prepare():
     # Exclude the exact same whole prompt across folds (even if alternate upstream image encodings exist).
     held_text = {" ".join(r["prompt"].casefold().split()) for s in ("validation", "test") for r in all_sets[s]}
     all_sets["train"] = [r for r in all_sets["train"] if " ".join(r["prompt"].casefold().split()) not in held_text]
+    picture_training_sentences(all_sets["train"])
     unique_rasters(all_sets)
     receipts = {s: write_manifest(WORK / (s + ".jsonl"), rows) for s, rows in all_sets.items()}
+    receipts["printed_translation_training_images"] = sum(r.get("source_form")=="printed_sentence" for r in all_sets["train"])
     atom(Path("evidence/multimodal/data.json"), receipts)
     print(json.dumps(receipts), flush=True)
 
