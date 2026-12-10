@@ -1,0 +1,67 @@
+const $=id=>document.getElementById(id);
+let en=false, worker, busy=false, ready=false, count=0, groupIndex=-1, law=Array(256).fill(1/256);
+const presets=["The little fox found a key under the snow.","Mia opened her umbrella. Inside it was","On the moon, a small mouse planted a seed."];
+const lang=(a,b)=>en?b:a;
+function wheel(){
+  const canvas=$("wheel"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  const x=w/2,y=h/2,peak=Math.max(...law);
+  ctx.strokeStyle="#c5cbba";ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,58,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<law.length;i++){
+    const angle=i*Math.PI*2/256-Math.PI/2,cs=Math.cos(angle),sn=Math.sin(angle);
+    const radius=58+29*Math.sqrt(law[i]/peak);
+    ctx.strokeStyle=i===groupIndex?"#ac432f":ready?"#456952":"#798e76";ctx.lineWidth=i===groupIndex?3:1;
+    ctx.beginPath();ctx.moveTo(x+cs*60,y+sn*60);ctx.lineTo(x+cs*radius,y+sn*radius);ctx.stroke();
+  }
+  ctx.fillStyle="#a83e28";ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
+  if(groupIndex>=0){
+    const a=groupIndex*Math.PI*2/256-Math.PI/2;
+    ctx.strokeStyle="#aa4d36";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*58,y+Math.sin(a)*58);ctx.stroke();
+  }
+}
+function status(text,err=false){$("status").textContent=text;$("status").className="status"+(err?" error":"");}
+function language(){
+  document.documentElement.lang=en?"en":"zh-Hans";
+  $("language").textContent=lang("English","中文");$("paper").textContent=lang("论文 ↗","Paper ↗");
+  $("heading").textContent=lang("给故事写个开头。","Start a little story.");
+  $("description").textContent=lang("一只狐狸、一把钥匙，或者一场意外的雨。写下第一句，让从零训练的英文小模型在你的浏览器里接着写。","A fox, a lost key, a sudden shower. Write the first line and let a small English model, trained from scratch, continue it in your browser.");
+  $("wheelCaption").textContent=groupIndex<0?lang("256 组符号 · 初始均匀示意","256 symbol groups · uniform illustration"):lang("模型的组概率 · 已选组 ","Predicted group mass · chosen ")+groupIndex;
+  $("promptLabel").textContent=lang("英文故事开头","Your opening line");$("outputLabel").textContent=lang("模型手稿","The manuscript");
+  $("generate").textContent=lang("开始续写 ↗","Continue story ↗");$("stop").textContent=lang("停止","Stop");$("seedLabel").textContent=lang("种子","Seed");$("tempLabel").textContent=lang("采样温度","Temperature");
+  $("downloadHint").textContent=lang("首次使用会下载模型，之后在本地计算。","First use downloads the weights. Generation runs on this device.");
+  $("foot").textContent=lang("等距身份编码 · 按上下文学习概率","Equidistant identities · learned probabilities");$("evidence").textContent=lang("训练与测试记录 ↗","Training and evaluation ↗");
+  document.querySelectorAll("[data-preset]").forEach((b,i)=>b.textContent=lang(["狐狸与钥匙","伞里的秘密","月亮上的种子"][i],["Fox & key","Umbrella","Moon seed"][i]));
+  if(!busy && !count)status(lang("等待你的第一句","Ready for an opening line"));
+}
+function controls(on){
+  busy=on;$("generate").disabled=on;$("stop").hidden=!on;$("prompt").disabled=on;
+  document.querySelectorAll("[data-preset]").forEach(b=>b.disabled=on);
+}
+function newWorker(){
+  worker=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
+  worker.onerror=e=>{controls(false);status(e.message||"Worker failed",true);worker.terminate();worker=null;ready=false;};
+  worker.onmessage=({data})=>{
+    if(data.type==="loading")status(lang("正在下载并校验模型…","Downloading and verifying weights…"));
+    if(data.type==="ready"){ready=true;status(lang("模型已载入 · 正在读取开头","Model loaded · reading the prompt"));}
+    if(data.type==="token"){
+      count=data.count;$("story").textContent=data.text;$("counter").textContent=count+" tokens";law=data.root;groupIndex=data.group;wheel();
+      $("wheelCaption").textContent=lang("模型的组概率 · 已选组 ","Predicted group mass · chosen ")+groupIndex;
+      status(lang("正在本地生成","Generating on this device"));
+    }
+    if(data.type==="done"){controls(false);status(data.reason==="eos"?lang("模型已结束故事","Model emitted end of story"):lang("已到本轮长度上限","Generation limit reached"));}
+    if(data.type==="error"){controls(false);status(data.message,true);}
+  };
+}
+$("generate").onclick=()=>{
+  const prompt=$("prompt").value;
+  if(!prompt.trim()){status(lang("请先输入一句英文。","Enter an opening line."),true);return;}
+  if(!$("seed").checkValidity()||!$("seed").value){status(lang("请输入有效的正整数种子。","Enter a valid positive seed."),true);return;}
+  controls(true);count=0;$("echo").textContent=prompt;$("story").textContent="";$("counter").textContent="0 tokens";status(lang("正在读取开头…","Reading the prompt…"));
+  if(!worker)newWorker();
+  worker.postMessage({action:"start",prompt,temperature:$("temp").value,seed:Number($("seed").value)});
+};
+$("stop").onclick=()=>{if(worker){worker.terminate();worker=null;ready=false;}controls(false);status(lang("已停止","Stopped"));};
+$("temp").oninput=()=>{$("tempValue").textContent=Number($("temp").value).toFixed(2);};
+$("language").onclick=()=>{en=!en;language();};
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{$("prompt").value=presets[Number(b.dataset.preset)];$("prompt").focus();});
+language();wheel();
