@@ -46,6 +46,8 @@ def main():
          'python -m radial.factored_minimind "请用一句话描述秋天。" --model models/minimind-factored','```',"",
          "[Story registration](../research/tenfold/protocol.md) · [Dialogue registration](../research/tenfold/minimind-protocol.md) · [External reading registration](../research/tenfold/belebele-protocol.md) · [All checkpoint hashes](../evidence/tenfold/downloads.json) · [Training data and restrictions](../evidence/tenfold-dialogue/data.json) · [Original MiniMind](https://github.com/jingyaogong/minimind)","",
          "Cross-layer weight sharing, factorized embeddings, adaptive output layers and teacher distillation have published precedents. The evidence here is a controlled single-GPU test at two fixed parameter budgets. Model quality outside the measured domains and acceptance by a publication venue remain open.",""]
+    from research.tenfold.ledger_report import section
+    hh.extend(section())
     Path("references/tenfold.md").write_text("\n".join(hh))
     zh=["# 总参数降到十分之一以后","","[试用 103 万参数续写模型](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [完整实验报告](../paper/tenfold.pdf) · [逐模型数据](tenfold.md)","",
         f"自研模型从 {full:,} 减到 {p:,} 个参数，缩小 {full/p:.2f} 倍；两个独立的注意力块交替执行六次。压缩 MiniMind 的对照实验从 {old:,} 减到 {n:,} 个参数，缩小 {old/n:.2f} 倍。两个小模型推理时都只加载自己的权重。","",
@@ -69,6 +71,7 @@ def main():
                    "<pre>"+escape(example["text"])+"</pre>",""])
     zh.insert(5,f"仅计算注意力和前馈块，原模型存储 {parts['reference']['blocks']:,} 个独立参数，新主干存储 {parts['student']['blocks']:,} 个。新主干每次预测仍执行六个块。这个区别也体现在实测的 CPU 速度和权重文件大小中。")
     zh.insert(6,"")
+    zh.extend(section(chinese=True))
     Path("references/tenfold.zh.md").write_text("\n".join(zh))
     card=["# MiniMind-3 factored dialogue control","",f"An independently runnable {n:,}-parameter student of the {old:,}-parameter MiniMind-3 full-SFT model. Its output geometry is the original MiniMind vocabulary. The EquiSymbol story backbone is evaluated separately.","",
           "Run from the repository root with `python -m radial.factored_minimind \"What color is the sky?\"`. The tokenizer, tied factors and normalization weights are included here. The upstream data card lists Apache-2.0 and CC BY-NC 2.0 for the recovery corpus. See [source attribution](NOTICE.txt). Greedy generation uses the most recent 256 prompt tokens. Release SHA-256 digests in `release.json` are verified on every restore.","",

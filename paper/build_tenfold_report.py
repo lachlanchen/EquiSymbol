@@ -126,6 +126,22 @@ def main():
         p(f"{desc} change from its own reference in mean rotation accuracy: English {interval(en)}, Chinese {interval(zh)}. Intervals are over matched passages.",small)
     p("Bandarkar et al., The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants (ACL 2024). Source revision c8e56b6f. The identifier and all rotated predictions for each passage are in evidence/tenfold/external-rows.json. The study did not adapt any model using this benchmark.",small)
     flow.append(PageBreak())
+    heading("Reading two-object records after matched adaptation")
+    rec=read("evidence/tenfold-ledger/result.json")
+    p("The original story models each scored zero of 48 on free counterfactual recall. We registered a separate intervention using the two final story checkpoints. Four of every five updates trained on English records about colors, locations and recipients. The fifth rehearsed stories. Each model received the same 8,192 updates of 32 examples. All parameters were trainable. Each checkpoint generates freely over all 8,192 tokens.")
+    p("A family holds a pair of names and a pair of objects. We excluded the 128 evaluation families from adaptation. Each of the three tasks uses one familiar form and a fourth, previously unused wording per task. A pair earns credit only for two correct free answers, each followed by the model's end symbol. The two examples exchange the relevant values while asking the same question.")
+    rows=[]
+    for level,v in rec["levels"].items():
+        for task in ("color","location","recipient"):
+            rows.append([level,task,f"{v['counts']['small'][task]}/128",f"{v['counts']['large'][task]}/128"])
+    table(["Wording","Question","1.03M reader","10.54M reader"],rows,[130,106,115,112])
+    for level,v in rec["levels"].items():
+        total=[sum(v["counts"][name].values()) for name in ("small","large")]
+        p(f"{level.title()} wording: {total[0]}/384 small and {total[1]}/384 large. The 95% interval for the paired difference was [{100*v['ci'][0]:+.2f}, {100*v['ci'][1]:+.2f}] percentage points. The registered test {'passed' if v['passed'] else 'failed'}.")
+    p("The prespecified requirements were at least 90% pairs correct overall for each model, at least 85% per task for the student and a lower interval of at least -5 percentage points. Intervals resample families. The corpus is procedural; vocabulary, number of entities and possible questions are limited.")
+    st=rec['fresh_story_bpb']
+    p(f"On 256 further unused stories the small model moved from {st['small_before']:.4f} to {st['small_after']:.4f} bits/byte, and the large one from {st['large_before']:.4f} to {st['large_after']:.4f}. These measurements quantify the effect of task adaptation on continuation.")
+    flow.append(PageBreak())
     heading("Deployment, interpretation and reproduction")
     rows=[]
     for k,n in [("micro","EquiSymbol Micro"),("reference","Story reference"),("factored","Recovered MiniMind"),("teacher","MiniMind-3")]:
