@@ -41,7 +41,7 @@ function controls(on){
   document.querySelectorAll("[data-preset]").forEach(b=>b.disabled=on);
 }
 function newWorker(){
-  worker=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
+  worker=new Worker(new URL("./worker.mjs?v=55c1d75f3596",import.meta.url),{type:"module"});
   worker.onerror=e=>{controls(false);status(e.message||"Worker failed",true);worker.terminate();worker=null;ready=false;};
   worker.onmessage=({data})=>{
     if(data.type==="loading")status(lang("正在下载并校验模型…","Downloading and verifying weights…"));
