@@ -8,7 +8,7 @@
 
 RTX 4090 D 한 장으로 훈련했습니다. 테스트 위치 352,178개에서 매개변수 274,117개의 방사형 모델은 퍼플렉서티 28.14, 매개변수 451,237개의 평면 모델은 24.91을 기록했습니다. CPU에서 방사형 모델의 점수를 재현했습니다.
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 복제한 저장소에서 실행하세요. API는 시작할 때 가중치를 한 번 불러옵니다. 생성된 파이썬 코드에 문법 오류가 있을 수 있습니다.
 

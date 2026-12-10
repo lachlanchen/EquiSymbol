@@ -8,7 +8,7 @@ Mô hình ngôn ngữ nhỏ gợi ý token tiếp theo cho mã Python. Đầu ra
 
 Mô hình được huấn luyện trên một RTX 4090 D. Ở 352.178 vị trí kiểm thử, mô hình hướng tâm có độ rối 28,14 với 274.117 tham số, mô hình phẳng đạt 24,91 với 451.237 tham số. Chạy trên CPU đã tái lập kết quả của mô hình hướng tâm.
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 Chạy các lệnh từ thư mục kho đã sao chép. API nạp trọng số một lần. Mã Python sinh ra có thể sai cú pháp.
 

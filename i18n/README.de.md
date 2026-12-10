@@ -8,7 +8,7 @@ Ein kleines Sprachmodell für Vorschläge zum nächsten Token in Python-Code. De
 
 Das Training lief auf einer RTX 4090 D. Bei 352.178 Testpositionen erreichte das radiale Modell mit 274.117 Parametern eine Perplexität von 28,14. Das flache Modell mit 451.237 Parametern erreichte 24,91. Eine CPU-Auswertung bestätigte das radiale Ergebnis.
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 Die Befehle im geklonten Repository ausführen. Der Dienst lädt die Gewichte beim Start. Generierter Python-Code kann Syntaxfehler enthalten.
 

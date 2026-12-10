@@ -8,7 +8,7 @@
 
 Обучение прошло на одной RTX 4090 D. На 352 178 тестовых позициях перплексия радиальной модели с 274 117 параметрами составила 28,14, плоской модели с 451 237 параметрами — 24,91. Запуск на CPU воспроизвёл результат радиальной модели.
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 Запускайте команды из клонированного репозитория. Сервис загружает веса один раз при запуске. Сгенерированный код Python может содержать синтаксические ошибки.
 

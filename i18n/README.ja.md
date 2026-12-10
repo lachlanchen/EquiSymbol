@@ -8,7 +8,7 @@ Python コードの次のトークンを提案する小規模言語モデルで�
 
 RTX 4090 D 1枚で学習しました。テストの 352,178 箇所で、274,117 パラメータの放射型モデルのパープレキシティは 28.14、451,237 パラメータの平坦なモデルは 24.91 でした。CPU でも放射型モデルの評価値を再現しました。
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 クローンしたリポジトリで実行してください。API は起動時に重みを読み込みます。生成したコードには構文エラーが含まれることがあります。
 

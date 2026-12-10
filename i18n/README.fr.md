@@ -8,7 +8,7 @@ Petit modèle de langue pour suggérer le prochain jeton de code Python. La têt
 
 L’entraînement a utilisé une RTX 4090 D. Sur 352 178 positions de test, la perplexité atteint 28,14 pour le modèle radial à 274 117 paramètres et 24,91 pour le modèle plat à 451 237 paramètres. Une exécution sur processeur a reproduit le score radial.
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 Exécutez ces commandes depuis le dépôt cloné. Le service charge les poids une seule fois. Le texte produit peut contenir du code Python invalide.
 

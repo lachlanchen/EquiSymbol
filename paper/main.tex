@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,geometry}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\geometry{margin=0.91in,top=0.76in,bottom=0.79in}
+\definecolor{teal}{HTML}{006A60}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Radial Spaces Learning}\rhead{\small Single-GPU language modeling}
+\cfoot{\small\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.50em}
+\newcommand{\repo}{https://github.com/lachlanchen/RadialSpacesLearning}
+\newcommand{\heading}[1]{\bigskip{\large\bfseries #1}\par}
+\newcommand{\tabnote}[1]{{\small #1\par}}
+\input{small.tex}\input{large.tex}\input{paired.tex}\input{transfer.tex}
+\begin{document}
+{\raggedright\LARGE\bfseries Vocabulary sharing trades prediction accuracy for a smaller language model\par}
+{\large A single-GPU comparison of hierarchical outputs and causal count memory\par}
+{\small Radial Spaces Learning project \hfill December 2026}
+
+\heading{Abstract}
+An output head that identifies a token by its group and its position within that group can reuse parameters across an entire vocabulary. How much prediction accuracy does that sharing cost under a fixed training budget? We trained four output parameterizations on CPython and WikiText-2, varied vocabulary size from 2,048 to 32,768 pieces, and ablated grouping and training counts. Across both training budgets and all four corpus--vocabulary combinations, tied flat softmax assigned higher likelihood to held-out text. At 32,768 pieces on WikiText-2, the shared head used 367,237 learned parameters against 3,431,077 for tied flat softmax. It trained at 305,000 versus 147,000 target tokens per second but cost an additional 0.021 bits per byte at equal training time (paired document interval 0.018--0.025). Frequency-ranked adaptive softmax reached a lower loss at comparable throughput with 4.23 million parameters. On transfer from Python to Go and English, a bounded document cache improved both flat and shared heads. A first-order cache recovered essentially all of the shared head's ensemble improvement. We release the weights, a CPU inference endpoint, document-level losses and a runnable comparison on one GPU.
+
+\heading{What does equal access to symbols buy?}
+On a finite vocabulary, the vertices of a regular simplex are equidistant. Any symbol can be reached in one categorical draw. Those properties specify neither a predictive distribution nor the parameters needed to estimate one from text. The proposal tested here gives each token a unique pair $(g,s)$ and reuses the same slot parameters across groups. Most rare tokens can then have distinct probabilities without a full embedding vector per token. Capacity lost to sharing can matter even if every token is reachable. A flat softmax already assigns positive mass to every finite logit.
+
+Hierarchical output classifiers and frequency-dependent capacity are established methods \cite{grave,baevski}. A sum of codebook entries can compress word embeddings \cite{shu}. A causal pointer can recover tokens that have appeared in the context \cite{merity}, and a cache can use a longer document history \cite{cache}. We test the contribution of the group/slot choice with copying and count access held fixed. A second experiment asks whether the benefit of new document evidence depends on this choice of head.
+
+\tabnote{\href{\repo}{Code, protocols and complete numerical records} \quad
+\href{\repo/tree/main/model}{Deployable weights} \quad
+\href{\repo/tree/main/evidence}{Per-document evidence}}
+\newpage
+\section*{Predictor and evaluation}
+Let $g(y)$ index the group of token $y$ and $s(y)$ its valid slot. The input embedding is $(a_{g(y)}+b_{s(y)})/\sqrt{2}$. At a given hidden state $h$, the generative probability is
+\[
+ q(y\mid h)=q_G(g(y)\mid h)\,q_S(s(y)\mid h,g(y)).
+\]
+The root and local logits start from smoothed training frequencies. A learned group-dependent modulation changes the hidden vector for the slot classifier. Each local softmax normalizes over the slots present in its group, so summing the joint over all valid tokens gives one. The 32 most frequent types each have their own group, and the remainder are assigned in frequency order to groups of up to 32. The random-group control permutes only those tail assignments.
+
+A learned gate mixes this generator with a causal attention pointer on the preceding tokens. Two sparse tables then interpolate the predicted probability with relative continuation counts after the last one and two tokens. Each interpolation weight is $0.95\,N/(N+\tau(h))$, where $N$ is the retained context total and $\tau$ is positive. A final $10^{-4}$ uniform component preserves coverage. Table cells require at least two occurrences. During training, a file or article queries counts from the opposite half of the training documents. Validation and test queries use the complete training tables. Every principal head has access to the same counts and causal pointer. No visual input is used.
+
+\heading{Training and held-out decisions}
+CPython 3.12.8 contributes 566 training, 80 validation and 74 test files after filtering the standard library, removing exact duplicates and hashing each file's contents. WikiText-2 raw supplies its official 600/60/60 article splits. A byte-level BPE tokenizer fitted on each training partition round-trips every scored text. Each vocabulary also has a document-boundary ID. We score every target once in nonoverlapping 96-position windows, ending with a boundary decision. Bits per byte sums these log losses, including the boundary, and divides by original UTF-8 bytes (1,017,022 test bytes for CPython and 1,287,656 for WikiText). This denominator permits comparison across tokenizers. Larger tokens can expose more text per training update.
+
+All heads use three causal layers, width 96 and four attention heads. A batch contains 24 windows. Matching seeds match windows at each update. AdamW uses a 40-step warm-up to 0.002 and gradient clipping at one. We measure after 1,000 updates and at the first synchronized 25-update boundary reaching 12 training seconds. The timer excludes initialization, kernel warm-up, validation and test. The two readings of a fit are correlated. Three seeds (101, 202, 303) run in rotated arm order on one RTX 4090 D. Exact step counts, elapsed times and peak allocations accompany each record.
+
+There are 42 fits at 2,048 pieces, 24 fits at the two larger vocabularies, and six later implementation controls at 32,768 pieces. The CPython split had been inspected in a separate deployment pilot. The scale protocol followed that pilot and preceded the larger-vocabulary fits. The implementation controls followed inspection of the main comparison. Intervals use 10,000 paired document resamples after averaging differences over the three seeds. They describe uncertainty across test documents conditional on these fits. Each document keeps its byte weight. Seed-level contrasts are reported separately on page~4.
+\newpage
+\section*{Vocabulary size, throughput and test loss}
+\begin{center}\includegraphics[width=.96\linewidth]{scaling.pdf}\end{center}
+\tabnote{\textbf{Figure 1.} WikiText-2 test loss at the time endpoint and measured training throughput over the first 1,000 updates. Points average three fits. The original rank and adaptive implementations are shown. Article identities and their byte denominator are common to all vocabulary sizes.}
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{CPython} & \multicolumn{2}{c}{WikiText-2}\\
+Head at 2,048 pieces & Updates & Time & Updates & Time\\\midrule
+\smallrows\bottomrule\end{tabular}
+\end{center}
+\tabnote{\textbf{Table 1.} Mean test bits per original byte. Lower values mean shorter predictive codes. All seven arms retain the causal pointer.}
+
+At the fixed update count, removing the sparse tables raised radial loss by 0.439 bits/byte on CPython and 0.600 on WikiText. The corresponding increases for the tied flat head were 0.089 and 0.283. The tables occupied 7.93 and 10.05 MB of resident arrays, respectively, on top of learned parameters. At the CPython time endpoint the flat head without tables performed better than its table-backed version. The fixed-step benefit of tables therefore depends on how much training their lookup leaves time for. Randomizing tail groups changed radial loss little compared with removing counts.
+
+At 32,768 pieces, the radial model used 89.3\% fewer learned parameters than tied flat. Its throughput advantage narrowed the fixed-update loss gap from 0.054 to 0.021 bits/byte at the time endpoint. It also used less peak GPU memory in this implementation. A frequency-ranked adaptive classifier, which computes only the required cluster for target scoring, achieved lower loss at a similar training rate. Table~2 separates the benefit of factorization from two implementation choices that affect cost. A fused cross-entropy implementation can also reduce dense-head workspace \cite{cce}. The memory comparison here is specific to the recorded kernels.
+\newpage
+\section*{Implementation costs and uncertainty}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Head, WikiText 32K & Parameters & Updates & Time & k tokens/s & MiB\\\midrule
+\largerows\bottomrule\end{tabular}
+\end{center}
+\tabnote{\textbf{Table 2.} Mean bits/byte at each endpoint. Speed is the mean for the first 1,000 updates. MiB is the largest peak GPU tensor allocation over the three fixed-update runs, including cached input arrays used by training. Driver allocations and host RAM are separate resources.}
+
+The rank-eight control projects token embeddings up to width 96 and forms a dense score vector. Associating the two linear maps in the other order projects each hidden state down to eight dimensions first. The algebraically equivalent score products agreed to $3.6\times10^{-15}$ in a double-precision fixture. Both implementations still materialize the full logits. Consequently, both remained near 1.6 GiB of allocated GPU memory. Frequency ordering the target IDs of adaptive softmax improved time-budget loss from 1.770 to 1.759 bits/byte and reduced peak allocation. It retained the same input indices and parameter count as its native-ID counterpart. In these runs the choice that minimized learned storage differed from the choice that minimized test loss.
+
+\begin{center}\small
+\begin{tabular}{llrll}\toprule
+Condition & Budget & Mean & 95\% interval & Three seed differences\\\midrule
+\pairedrows\bottomrule\end{tabular}
+\end{center}
+\tabnote{\textbf{Table 3.} Paired radial minus tied-flat test loss in bits/byte. Positive differences favor tied flat. Resampling uses whole documents and shared indices for all arms. The two budgets share training trajectories.}
+
+In each of the 24 individual seed comparisons in Table 3, the shared head paid a positive predictive cost. At the largest vocabulary the fitted sparse tables used another 9.19 MB of resident arrays for each memory-enabled head. Table 2 thus supports a claim about trainable parameters and GPU workspace on this system. The full deployed footprint also includes the counts, tokenizer and runtime libraries. Neither the fixed-update nor the time endpoint measures fully converged performance.
+\newpage
+\section*{What transfers with a document cache?}
+The separate 1,500-update Python pilot supplies a frozen neural predictor for transfer. We score prefixes of up to 8,192 original bytes from 64 hash-selected Go 1.23.4 library files and all 60 WikiText test articles. Inputs use the Python tokenizer. Every document starts with empty counts. After scoring the next token $y$ with probability $q(y)$, its transition enters a queue of 2,048 past transitions. Each context expert uses
+\[
+ p_j(y)=\frac{c_j(y)+16q(y)}{N_j+16},\qquad j\in\{1,2\}.
+\]
+A fixed-share ensemble \cite{share} mixes $q,p_1,p_2$, updates expert weights by Bayes' rule after each observed token, and redistributes $1/256$ of total mass uniformly. A final sequence-level mixture $M=(Q+A)/2$ of base and adaptive laws satisfies
+$-\log_2 M(x)\leq\min(-\log_2 Q(x),-\log_2 A(x))+1$ for every document. The bound controls regret against those two constituents. It gives no advantage guarantee over the individual cache experts. A finite three-symbol fixture exhaustively checks normalization of all six predictors on 729 histories.
+
+\begin{center}\small
+\begin{tabular}{llrrrrrr}\toprule
+Base & Source & Base only & Cache 1 & Cache 2 & Uniform & Adaptive & Protected\\\midrule
+\transferrows\bottomrule\end{tabular}
+\end{center}
+\tabnote{\textbf{Table 4.} Bits per byte over 352,539 Go and 451,039 WikiText bytes. Each cache backs off to the base on that row. The protected predictor is the sequence mixture. The unigram base uses training frequencies only.}
+
+For radial, the document cache mixture saved 1.224 bits/byte on Go (95\% interval 1.086--1.367) and 0.842 on WikiText (0.796--0.890). Against the uniform ensemble, adaptive weighting saved 0.108 and 0.061 bits/byte. Against the single first-order cache, adaptive minus cache loss was $-0.00023$ on Go ($-0.00224$ to $+0.00104$) and $+0.00094$ on WikiText ($+0.00071$ to $+0.00115$). Matching the experiment with a tied-flat checkpoint and a neural-free unigram base also improved their predictions. A source of transferable information is document-local repetition. The extra benefit of learning to switch among cache orders was small relative to that information.
+
+\heading{Deployment check}
+A fresh CPU restore of the released radial pilot scored 28.139 perplexity on all 352,178 held-out Python positions. The matched flat pilot scored 24.912. At up to 16 sampled positions per test file the top five contained the next token 711/1,184 times, versus 118 for the training unigram. A warmed loopback service answered a fixed top-five query in 1.27 ms median and a fixed 32-token-limited completion in 25.77 ms median over 50 requests each. In an eight-request simultaneous burst, one request was admitted and seven received retryable busy responses. The top suggestion after \texttt{import} followed by a space was \texttt{queue}. A sampled continuation from that same prefix produced fragments of a character mapping. In a separate matched line-completion test, one original statement was selected per eligible test file. With the original indentation and 32 sampled tokens, neither model reproduced any of the 73 reference lines. Radial returned 28 nonempty, noncomment first lines, and only three substitutions yielded a file that compiled under CPython 3.12. Flat yielded two compiling substitutions. A fixed \texttt{pass} compiled in all 73. One compiling radial suggestion replaced a codec return statement with the expression \texttt{[3]}. Compilation alone gives no evidence of functional correctness.
+\newpage
+\section*{Interpretation and reproducibility}
+A shared group and slot reduced learned table size enough to make short-budget training substantially faster than the dense tied output at the largest vocabulary. Its held-out predictions remained weaker than tied flat under every paired primary comparison. Adaptive softmax offered better predictions at a similar throughput, with a much larger parameter count. A device whose binding constraint is model storage could therefore lead to a different choice from a device constrained mainly by training time. Cross-fitted counts account for much of the radial model's small-corpus performance. The independent transfer study localizes most of the benefit of longer history to a single document-cache order.
+
+The data span two training domains and two transfer sources, a single small backbone, short training runs, and one device. A hash split removes exact duplicate CPython files, but related files in the same library can share code. Test windows reset positional context every 96 targets. A sliding-context user can see different predictions. Shared test articles also make vocabulary comparisons dependent. Hyperparameters were fixed across heads, so sensitivity to separate tuning is open. No result establishes a benefit at foundation-model scale, general-purpose reasoning, or a novel theorem about symbolic intelligence. Geometric reachability and statistical generalization remain distinct.
+
+\heading{Reproduction and source materials}
+The repository provides \href{\repo/blob/main/references/rerun.md}{commands}, pinned source digests, original document counts, conditional bootstrap differences, and separate raw measurements for the deployment and research fits. The \href{\repo/blob/main/references/materials.md}{archive audit} accounts for 725 members and the original v3 numerical checks. On the requested Lean/mathlib 4.19 release, one of four distinct original proof files compiled. Repairs to proof tactics yielded checked versions of the other three with the original statements. All four study identities compiled, and \href{\repo/blob/main/evidence/formal-audit.json}{per-declaration axiom reports} cover the original and maintained sources. The public conversation also described later v4 files. The available archive covered v3. The document-cache experiment implements the described probability mechanism independently. Source data are CPython 3.12.8, WikiText-2 raw and Go 1.23.4. The executable study, tables and inference probes were prepared with AI assistance.
+
+\small
+\begin{thebibliography}{8}\setlength{\itemsep}{0.10em}\setlength{\parskip}{0pt}
+\bibitem{grave} E. Grave et al. \href{https://proceedings.mlr.press/v70/grave17a.html}{Efficient softmax approximation for GPUs}. ICML, 2017.
+\bibitem{baevski} A. Baevski and M. Auli. \href{https://openreview.net/forum?id=ByxZX20qFQ}{Adaptive input representations for neural language modeling}. ICLR, 2019.
+\bibitem{shu} R. Shu and H. Nakayama. \href{https://arxiv.org/abs/1711.01068}{Compressing word embeddings via deep compositional code learning}. ICLR, 2018.
+\bibitem{merity} S. Merity et al. \href{https://arxiv.org/abs/1609.07843}{Pointer sentinel mixture models}. ICLR, 2017.
+\bibitem{cache} E. Grave, A. Joulin and N. Usunier. \href{https://arxiv.org/abs/1612.04426}{Improving neural language models with a continuous cache}. ICLR, 2017.
+\bibitem{share} M. Herbster and M. K. Warmuth. \href{https://mwarmuth.bitbucket.io/pubs/J39.pdf}{Tracking the best expert}. Machine Learning, 1998.
+\bibitem{cce} E. Wijmans et al. \href{https://machinelearning.apple.com/research/cut-your-losses}{Cut your losses in large-vocabulary language models}. ICLR, 2025.
+\end{thebibliography}
+\end{document}

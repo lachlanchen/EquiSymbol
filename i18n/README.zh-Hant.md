@@ -8,7 +8,7 @@
 
 在一張 RTX 4090 D 上訓練。在 352,178 個測試位置上，徑向模型有 274,117 個可學習參數，困惑度為 28.14；平坦模型有 451,237 個參數，困惑度為 24.91。以 CPU 重新載入後重現了徑向模型的測試結果。
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 請在複製的儲存庫中執行以下指令。服務啟動時載入一次權重。產生的 Python 程式碼可能含有語法錯誤。
 

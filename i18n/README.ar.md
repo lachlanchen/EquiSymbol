@@ -8,7 +8,7 @@
 
 دُرّب النموذج على بطاقة RTX 4090 D واحدة. في 352,178 موضع اختبار بلغ الارتباك 28.14 للنموذج الشعاعي ذي 274,117 معاملاً و24.91 للنموذج المسطح ذي 451,237 معاملاً. أعاد التشغيل على المعالج المركزي إنتاج النتيجة.
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 نفّذ الأوامر من المستودع المستنسخ. تحمّل الخدمة الأوزان مرة واحدة. قد تكون الشيفرة المولّدة غير صالحة.
 

@@ -8,7 +8,7 @@
 
 在一张 RTX 4090 D 上训练。在 352,178 个测试位置上，径向模型有 274,117 个可学习参数，困惑度为 28.14；平坦模型有 451,237 个参数，困惑度为 24.91。CPU 重新加载后复现了径向模型的测试结果。
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 请在克隆的仓库中执行下列命令。服务在启动时加载一次权重。生成的 Python 代码可能有语法错误。
 

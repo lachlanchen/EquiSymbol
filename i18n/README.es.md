@@ -8,7 +8,7 @@ Modelo de lenguaje pequeño para sugerir el siguiente token de Python. La salida
 
 Se entrenó con una RTX 4090 D. En 352.178 posiciones de prueba, el modelo radial obtuvo una perplejidad de 28,14 con 274.117 parámetros. El modelo plano obtuvo 24,91 con 451.237. La ejecución en CPU reprodujo el resultado radial.
 
-[API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
 
 Ejecute los comandos desde el repositorio clonado. El servicio carga los pesos una vez. El texto generado puede ser código Python inválido.
 

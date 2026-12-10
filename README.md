@@ -8,7 +8,9 @@ A small language model for Python next-token suggestions. The radial head repres
 
 The release used one RTX 4090 D. On 352,178 held-out positions, the radial model reached 28.14 perplexity with 274,117 learned parameters. The matched flat model reached 24.91 with 451,237 parameters. A fresh CPU restore reproduced the radial test score.
 
-[API](references/rerun.md) · [Research protocol](research/protocol.md) · [Materials](references/materials.md) · [Conversation](references/conversation.md) · [GPU](evidence/gpu.json) · [CPU](evidence/cpu-replay.json) · [Citation](CITATION.cff)
+[Research paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [API](references/rerun.md) · [Research protocol](research/protocol.md) · [Materials](references/materials.md) · [Conversation](references/conversation.md) · [GPU](evidence/gpu.json) · [CPU](evidence/cpu-replay.json) · [Citation](CITATION.cff)
+
+Across 72 controlled GPU fits, the trade-off was clearest at 32,768 vocabulary pieces on WikiText-2. Radial used 89% fewer learned parameters than tied flat and trained at 305k versus 147k target tokens/s. At equal time it cost 0.0215 additional bits per byte. Frequency-ranked adaptive softmax reached 1.759 bits/byte against 1.833 for radial. On 73 held-out Python line completions, radial recovered zero exact lines and three replacements compiled. [Study data](evidence/study.json) · [Implementation controls](evidence/implementation-summary.json) · [Line-completion results](evidence/completion.json)
 
 Run from the cloned repository. The API loads the bundled weights once. Sampled text can be invalid Python.
 
