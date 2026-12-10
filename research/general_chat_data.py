@@ -42,7 +42,7 @@ def turns(group,conversation):
         history.append(dict(role=role,content=text))
 
 
-def prep(root):
+def prep(root, compact=False):
     from random import Random
     WORK.mkdir(parents=True,exist_ok=True)
     PUBLIC.mkdir(parents=True,exist_ok=True)
@@ -72,10 +72,10 @@ def prep(root):
                 yield ("alpaca_"+lang,key(prompt),[dict(role="user",content=prompt)],d["output"])
         for g,conversation in cross(paths["cross_train"]).items():
             yield from turns("train/"+g,conversation)
-    tok=AutoTokenizer.from_pretrained(CHECKPOINT,local_files_only=True)
+    tok=AutoTokenizer.from_pretrained(Path("models/minimind-factored") if compact else CHECKPOINT,local_files_only=True)
     # Derive exact role wrappers from the release; no textual system message.
     def template(messages):
-        return tok.apply_chat_template(messages,tokenize=False,add_generation_prompt=True,enable_thinking=False)
+        return tok.apply_chat_template(messages,tokenize=False,add_generation_prompt=True,enable_thinking=False,open_thinking=False)
     counts=Counter()
     for split,records in [("dev",panels["dev"]),("test",panels["test"]),("train",training())]:
         seen=set(); index=[]; pending=[]
@@ -114,4 +114,9 @@ def prep(root):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("source",type=Path);prep(p.parse_args().source)
+    p=argparse.ArgumentParser();p.add_argument("source",type=Path);p.add_argument("--compact",action="store_true")
+    a=p.parse_args()
+    if a.compact:
+        WORK=Path(".local/compact-general")
+        PUBLIC=Path("evidence/compact-general")
+    prep(a.source,a.compact)
