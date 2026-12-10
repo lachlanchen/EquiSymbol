@@ -1,0 +1,9 @@
+# EquiSymbol Story
+
+A 10,543,072-parameter English continuation model trained from scratch on one NVIDIA RTX 4090 D. The decoder has eight 384-wide Transformer blocks, six attention heads, 256 positions, 1,024 direct token exits and 224 groups of 32 conditional exits. Inputs and targets use the same 8,192-entry lossless word/byte codec. The public browser performs inference on the user's device. [Live model](https://lachlan.lazying.art/EquiSymbol/)
+
+The training pool contains 2,717,494 distinct TinyStories V2 GPT-4 stories. The final step is fixed at 65,536, for 536,870,912 target tokens. Checkpoint weights are stored in FP16. Python and browser inference use higher-precision accumulation. Both weights and codec are bound by SHA-256 in release.json. TinyStories is synthetic English children's fiction. Its publisher provides the source dataset under CDLA-Sharing-1.0. [Dataset and terms](https://huggingface.co/datasets/roneneldan/TinyStories) · [Exact data revision](../../evidence/extended/corpus.json)
+
+On 512 reserved stories the model used 0.4469 bits per UTF-8 byte, compared with 0.4434 for a tied flat head with the same Transformer blocks and 0.7630 for the published Qwen3-0.6B in raw continuation mode. On 60 Wikipedia prefixes the scores were 3.6338, 3.7699 and 1.1565. The Qwen comparator uses separate pretrained weights. Human preferences and general dialogue ability have not been evaluated for the story model. [Paired measurements](../../evidence/extended/result.json) · [Earlier fixed-budget study](../../references/stories.md)
+
+Run from a cloned repository with `python -m radial.story_runtime "On the moon, a small mouse planted a seed." --seed 23`. The browser has a 128-token prompt limit and a 112-token continuation limit. The browser and Python use separate seeded sampling implementations. Six test prefixes compare the complete next-token distribution on both runtimes. [Parity record](../../evidence/extended/browser-parity.json)
