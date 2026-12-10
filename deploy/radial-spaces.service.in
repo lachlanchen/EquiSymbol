@@ -6,6 +6,7 @@ After=network.target
 Type=simple
 WorkingDirectory=@PROJECT@
 ExecStart=@PYTHON@ -m uvicorn radial.api:app --host 127.0.0.1 --port 8178 --workers 1 --no-access-log --limit-concurrency 16
+Environment=RADIAL_MODEL=@PROJECT@/models/python-lexical
 Environment=RADIAL_DEVICE=cpu
 Environment=OMP_NUM_THREADS=1
 Environment=OPENBLAS_NUM_THREADS=1

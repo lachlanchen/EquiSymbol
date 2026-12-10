@@ -44,8 +44,7 @@ def main():
         for split,bank in (("squad" if task=="span" else "dev",dev),("tydi",tydi)):
             file=Path("evidence",task,split+".json")
             d=json.loads(file.read_text())
-            key="summary"
-            stats=d[key] if task=="constrained" else d[key]["arms"]
+            stats=d["summary"] if task=="constrained" else d["summary"]["arms"]
             arms=list(stats)
             ctrls={"span":["radial","global","independent"],"constrained":["base","free","fixed","lowrank"],"bounded":["base"]}[task]
             checks=0

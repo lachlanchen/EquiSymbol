@@ -2,7 +2,6 @@
 import asyncio
 from contextlib import asynccontextmanager
 import os
-from pathlib import Path
 import threading
 import time
 
@@ -47,7 +46,7 @@ def run():
         return dict(ready=(release/"fit.json").is_file(),loaded=reader is not None,device="cpu")
 
     span_head=None
-    def infer(request,span=False):
+    def infer(request, mode="free"):
         nonlocal reader,last,span_head
         if not work.acquire(blocking=False):raise HTTPException(429,"Reader busy",headers={"Retry-After":"1"})
         try:
@@ -56,7 +55,10 @@ def run():
                 new=Reader()
                 new.restore(release)
                 reader=new
-            if span:
+            if mode == "bounded":
+                from .bounded import answer as bounded_answer
+                return bounded_answer(reader,request.passage,request.question) | {"fit_sha256": checksum(release/"fit.json")}
+            if mode == "span":
                 from .span import RELEASE as span_release, SpanHead, encode, feature_batch, batch_features, extract
                 from safetensors.torch import load_file
                 import json
@@ -85,7 +87,11 @@ def run():
 
     @app.post("/v1/span-answer")
     def span_answer(request:Question):
-        return infer(request,span=True)
+        return infer(request, mode="span")
+
+    @app.post("/v1/bounded-answer")
+    def bounded(request:Question):
+        return infer(request, mode="bounded")
 
     listen_fds=int(os.environ.get("LISTEN_FDS","0"))
     cfg=uvicorn.Config(app,fd=3 if listen_fds else None,host="127.0.0.1",port=8179,access_log=False)
