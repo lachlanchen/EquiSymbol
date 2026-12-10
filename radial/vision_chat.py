@@ -219,8 +219,10 @@ class VisionChat:
             canvas.save(buf,format="PNG")
             extra["predicted_ink_png"]=base64.b64encode(buf.getvalue()).decode("ascii")
         head.frames=[]
+        stops = self.model.generation_config.eos_token_id
+        stops = {stops} if isinstance(stops,int) else set(stops)
         return {**extra,"text": tok.decode(ids, skip_special_tokens=True), "ids": ids,
-                "stop": "eos" if ids and ids[-1] == tok.eos_token_id else "limit",
+                "stop": "eos" if ids and ids[-1] in stops else "limit",
                 "input_tokens": inputs["input_ids"].shape[1]}
 
     def answer(self, prompt, image=None, limit=160):
