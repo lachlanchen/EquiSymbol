@@ -1,6 +1,6 @@
 # Research materials
 
-The [original release asset](https://github.com/lachlanchen/RadialSpacesLearning/releases/tag/source-archive-2026-12-08) contains one complete radial archive. Its SHA-256 is `22f35ec6085ff1cdb6e317a181ba7836c3a4e2288847ca164d068de2d9d8c013`. The combined research bundles and the partial download contain matching copies of the radial files. The Git submodule carries the trained deployment model and the audit manifests.
+The [original release asset](https://github.com/lachlanchen/EquiSymbol/releases/tag/source-archive-2026-12-08) contains one complete radial archive. Its SHA-256 is `22f35ec6085ff1cdb6e317a181ba7836c3a4e2288847ca164d068de2d9d8c013`. The combined research bundles and the partial download contain matching copies of the radial files. The Git submodule carries the trained deployment model and the audit manifests.
 
 | Archive directory | Material |
 |---|---|

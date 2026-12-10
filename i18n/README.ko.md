@@ -1,24 +1,47 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-[![LazyingArt](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
+[![LazyingArt banner](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
 
-# Radial Spaces Learning
+# EquiSymbol
 
-파이썬 코드의 다음 토큰을 제안하는 소형 언어 모델입니다. 방사형 출력층은 토큰을 그룹과 공유 슬롯으로 표현합니다. 인과적 트랜스포머는 이 분포를 앞 문맥의 복사 확률 및 두 빈도표와 결합합니다.
+## 이야기 쓰기
 
-RTX 4090 D 한 장으로 훈련했습니다. 테스트 위치 352,178개에서 매개변수 274,117개의 방사형 모델은 퍼플렉서티 28.14, 매개변수 451,237개의 평면 모델은 24.91을 기록했습니다. CPU에서 방사형 모델의 점수를 재현했습니다.
+영어로 첫 문장을 써 보세요. 브라우저가 학습된 가중치를 내려받아 기기에서 이야기를 이어 씁니다. 그림에는 기호 그룹의 확률이 표시됩니다. 난수 시드를 바꾸면 다른 결말을 읽을 수 있습니다.
 
-[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+**[이야기 작업실 열기](https://lachlan.lazying.art/EquiSymbol/)** · [결과와 비용 및 한계](../references/stories.md)
 
-복제한 저장소에서 실행하세요. API는 시작할 때 가중치를 한 번 불러옵니다. 생성된 파이썬 코드에 문법 오류가 있을 수 있습니다.
+## 모델의 원리
 
-```sh
+EquiSymbol은 유한한 알파벳의 기호마다 거리가 같은 식별 코드를 주고 중립 상태에서 균등 확률을 부여합니다. 인과적 Transformer가 문맥에 따라 다음 단어의 확률을 학습합니다. 작은 출력층은 그룹과 그 안의 기호를 선택하며 평탄한 소프트맥스 대조군은 같은 GPU와 훈련 예시를 사용합니다.
+
+## 실험
+
+영어 이야기에서 자체 학습한 방사형 모델, 기존 출력층 및 공개 Qwen3-0.6B 모델을 같은 UTF-8 문장으로 평가했습니다. 이전 위키백과 및 Python 실험에는 세 가지 시드를 사용했습니다. 별도 독해 어댑터는 동결한 Qwen을 사용합니다.
+
+[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+
+## CPU에서 실행
+
+```bash
 python -m pip install -r requirements.txt
-python -m radial.runtime 'from collections import ' --seed 341
-python -m uvicorn radial.api:app --host 127.0.0.1 --port 8178
+python -m radial.story_runtime "The little fox found a key under the snow." --seed 23
 ```
 
+## 이론과 자료
+
+[PDF](../paper/radial-proofs.pdf) · [ChatGPT](../references/conversation.md) · [Archives](../references/materials.md) · [API](../references/rerun.md) · [CITATION.cff](../CITATION.cff)
+
+```bibtex
+@software{chen_equisymbol,
+  author = {Chen, Rongzhou},
+  title = {EquiSymbol},
+  url = {https://github.com/lachlanchen/EquiSymbol}
+}
+```
+
+<!-- support:start -->
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lachlanchen)
 [![LazyingArt Support](https://img.shields.io/badge/LazyingArt-Support-0EA5E9?style=for-the-badge)](https://chat.lazying.art/donate)
 [![PayPal Support](https://img.shields.io/badge/PayPal-Support-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/RongzhouChen)
 [![Stripe Support](https://img.shields.io/badge/Stripe-Support-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/aFadR8gIaflgfQV6T4fw400)
+<!-- support:end -->

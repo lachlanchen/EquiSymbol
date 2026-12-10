@@ -1,24 +1,47 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-[![LazyingArt](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
+[![LazyingArt banner](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
 
-# Radial Spaces Learning
+# EquiSymbol
 
-نموذج لغوي صغير لاقتراح الرمز التالي في شيفرة بايثون. يمثّل الرأس الشعاعي الرمز بمجموعة وخانة مشتركة، ويجمع المحوّل السببي تنبؤه مع النسخ من السياق وجدولين للتكرارات.
+## اكتب قصة
 
-دُرّب النموذج على بطاقة RTX 4090 D واحدة. في 352,178 موضع اختبار بلغ الارتباك 28.14 للنموذج الشعاعي ذي 274,117 معاملاً و24.91 للنموذج المسطح ذي 451,237 معاملاً. أعاد التشغيل على المعالج المركزي إنتاج النتيجة.
+اكتب أول جملة بالإنجليزية. ينزّل المتصفح الأوزان المدرّبة ويكتب بقية القصة على جهازك. يعرض الرسم احتمال كل مجموعة من الرموز، ويمكنك تغيير البذرة لقراءة نهاية أخرى.
 
-[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+**[افتح ورشة القصص](https://lachlan.lazying.art/EquiSymbol/)** · [النتائج والتكلفة والحدود](../references/stories.md)
 
-نفّذ الأوامر من المستودع المستنسخ. تحمّل الخدمة الأوزان مرة واحدة. قد تكون الشيفرة المولّدة غير صالحة.
+## كيف يعمل النموذج
 
-```sh
+يمنح EquiSymbol رموز الأبجدية المحدودة هويات متساوية المسافة وتوزيعاً محايداً منتظماً. يتعلم المحوّل السببي احتمالات الكلمات حسب السياق. تختار طبقة الإخراج المدمجة مجموعة ثم رمزاً منها. يتدرب النموذج التقليدي ذو الإخراج المسطح على الأمثلة نفسها وعلى بطاقة الرسوم نفسها.
+
+## التجارب
+
+نقارن إكمال القصص الإنجليزية باستخدام النموذج الشعاعي والإخراج المسطح ونموذج Qwen3-0.6B المفتوح على نصوص UTF-8 نفسها. شملت تجارب ويكيبيديا وبايثون السابقة ثلاث بذور عشوائية. يستخدم محوّل فهم المقروء نموذج Qwen ثابت الأوزان.
+
+[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+
+## التشغيل على المعالج المركزي
+
+```bash
 python -m pip install -r requirements.txt
-python -m radial.runtime 'from collections import ' --seed 341
-python -m uvicorn radial.api:app --host 127.0.0.1 --port 8178
+python -m radial.story_runtime "The little fox found a key under the snow." --seed 23
 ```
 
+## النظرية والمصادر
+
+[PDF](../paper/radial-proofs.pdf) · [ChatGPT](../references/conversation.md) · [Archives](../references/materials.md) · [API](../references/rerun.md) · [CITATION.cff](../CITATION.cff)
+
+```bibtex
+@software{chen_equisymbol,
+  author = {Chen, Rongzhou},
+  title = {EquiSymbol},
+  url = {https://github.com/lachlanchen/EquiSymbol}
+}
+```
+
+<!-- support:start -->
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lachlanchen)
 [![LazyingArt Support](https://img.shields.io/badge/LazyingArt-Support-0EA5E9?style=for-the-badge)](https://chat.lazying.art/donate)
 [![PayPal Support](https://img.shields.io/badge/PayPal-Support-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/RongzhouChen)
 [![Stripe Support](https://img.shields.io/badge/Stripe-Support-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/aFadR8gIaflgfQV6T4fw400)
+<!-- support:end -->

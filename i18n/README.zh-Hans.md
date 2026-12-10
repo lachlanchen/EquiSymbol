@@ -1,16 +1,47 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-[![LazyingArt](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
+[![LazyingArt banner](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
 
-# Radial Spaces Learning
+# EquiSymbol
 
-在单张 RTX 4090 D 上，32,768 词表的径向模型用 145 万个可训练参数，在固定 12 秒预算的外部英文测试上取得 302.25 困惑度，传统权重绑定输出层为 352.43。固定 1,000 次更新时，两者达到预设的 1% 持平标准。8,192 词表上传统方法仍然更好。
+## 写一个故事
 
-另一个在 Qwen3-0.6B 上训练的阅读模型，在两组新问答上通过预设的 3 个百分点非劣界限，256 个回答中有 7 个发生改变。
+输入一句英文开头。浏览器下载真实权重，在你的设备上逐词续写，同时显示每组符号的概率。换一个种子，可以读到另一个结局。
 
-[中文研究结果与运行命令](../references/radial-results.zh.md) · [实验论文](../paper/radial-results.pdf) · [数学证明集](../paper/radial-proofs.pdf) · [聊天逐条索引](../references/conversation.md) · [部署实测](../evidence/deployment-parity.json)
+**[打开故事工作台](https://lachlan.lazying.art/EquiSymbol/)** · [结果、成本与局限](../references/stories.md)
 
+## 模型原理
+
+EquiSymbol（等距符号）给有限字母表中的每个符号一个等距身份编码，中性状态对所有符号赋予相同概率。因果 Transformer 从上下文中学会偏好某些词。紧凑输出层把预测分为选组和组内选择，传统对照用相同的训练样本和显卡。
+
+## 实验
+
+单卡故事实验比较了英文续写的三种方案：自己训练的径向模型、相同数据的传统输出层、开源 Qwen3-0.6B。三者按同一段 UTF-8 文本评分。此前的百科和 Python 实验包含三个随机种子。另一个阅读适配器使用冻结的千问底座。
+
+[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+
+## 在本机 CPU 上运行
+
+```bash
+python -m pip install -r requirements.txt
+python -m radial.story_runtime "The little fox found a key under the snow." --seed 23
+```
+
+## 数学与研究材料
+
+[PDF](../paper/radial-proofs.pdf) · [ChatGPT](../references/conversation.md) · [Archives](../references/materials.md) · [API](../references/rerun.md) · [CITATION.cff](../CITATION.cff)
+
+```bibtex
+@software{chen_equisymbol,
+  author = {Chen, Rongzhou},
+  title = {EquiSymbol},
+  url = {https://github.com/lachlanchen/EquiSymbol}
+}
+```
+
+<!-- support:start -->
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lachlanchen)
 [![LazyingArt Support](https://img.shields.io/badge/LazyingArt-Support-0EA5E9?style=for-the-badge)](https://chat.lazying.art/donate)
 [![PayPal Support](https://img.shields.io/badge/PayPal-Support-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/RongzhouChen)
 [![Stripe Support](https://img.shields.io/badge/Stripe-Support-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/aFadR8gIaflgfQV6T4fw400)
+<!-- support:end -->

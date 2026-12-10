@@ -1,24 +1,47 @@
 [English](../README.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Tiếng Việt](README.vi.md) · [中文 (简体)](README.zh-Hans.md) · [中文（繁體）](README.zh-Hant.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-[![LazyingArt](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
+[![LazyingArt banner](https://lazying.art/media/brand/lazyingart-intro.gif)](https://lazying.art)
 
-# Radial Spaces Learning
+# EquiSymbol
 
-Petit modèle de langue pour suggérer le prochain jeton de code Python. La tête radiale représente chaque jeton par un groupe et une position partagée. Le transformeur causal combine cette distribution avec la copie du préfixe et deux tables de fréquences.
+## Écrire une histoire
 
-L’entraînement a utilisé une RTX 4090 D. Sur 352 178 positions de test, la perplexité atteint 28,14 pour le modèle radial à 274 117 paramètres et 24,91 pour le modèle plat à 451 237 paramètres. Une exécution sur processeur a reproduit le score radial.
+Donnez la première phrase en anglais. Le navigateur télécharge les poids et produit la suite sur votre appareil. Le graphique indique la probabilité de chaque groupe de symboles. Changez la graine pour lire une autre fin.
 
-[PDF](../paper/main.pdf) · [API](../references/rerun.md) · [Research protocol](../research/protocol.md) · [Materials](../references/materials.md) · [Conversation](../references/conversation.md) · [GPU](../evidence/gpu.json) · [CPU](../evidence/cpu-replay.json) · [Citation](../CITATION.cff)
+**[Ouvrir l’atelier](https://lachlan.lazying.art/EquiSymbol/)** · [Résultats, coûts et limites](../references/stories.md)
 
-Exécutez ces commandes depuis le dépôt cloné. Le service charge les poids une seule fois. Le texte produit peut contenir du code Python invalide.
+## Fonctionnement
 
-```sh
+EquiSymbol attribue à chaque symbole d’un alphabet fini une identité équidistante et une probabilité neutre uniforme. Un Transformer causal apprend les probabilités selon le contexte. La tête compacte choisit un groupe puis un symbole. Le témoin à softmax plat utilise les mêmes exemples sur le même GPU.
+
+## Expériences
+
+L’étude compare les continuations en anglais du modèle radial, du témoin plat et de Qwen3-0.6B sur le même texte UTF-8. Les expériences antérieures sur Wikipédia et Python comprennent trois graines. L’adaptateur de lecture utilise un modèle Qwen gelé.
+
+[TinyStories](../evidence/story/result.json) · [WikiText-2 / Python](../paper/radial-results.pdf) · [Qwen / SQuAD / TyDi](../references/radial-results.zh.md)
+
+## Exécuter sur CPU
+
+```bash
 python -m pip install -r requirements.txt
-python -m radial.runtime 'from collections import ' --seed 341
-python -m uvicorn radial.api:app --host 127.0.0.1 --port 8178
+python -m radial.story_runtime "The little fox found a key under the snow." --seed 23
 ```
 
+## Théorie et sources
+
+[PDF](../paper/radial-proofs.pdf) · [ChatGPT](../references/conversation.md) · [Archives](../references/materials.md) · [API](../references/rerun.md) · [CITATION.cff](../CITATION.cff)
+
+```bibtex
+@software{chen_equisymbol,
+  author = {Chen, Rongzhou},
+  title = {EquiSymbol},
+  url = {https://github.com/lachlanchen/EquiSymbol}
+}
+```
+
+<!-- support:start -->
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/lachlanchen)
 [![LazyingArt Support](https://img.shields.io/badge/LazyingArt-Support-0EA5E9?style=for-the-badge)](https://chat.lazying.art/donate)
 [![PayPal Support](https://img.shields.io/badge/PayPal-Support-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/RongzhouChen)
 [![Stripe Support](https://img.shields.io/badge/Stripe-Support-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/aFadR8gIaflgfQV6T4fw400)
+<!-- support:end -->
