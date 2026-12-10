@@ -4,6 +4,8 @@
 
 # EquiSymbol
 
+[EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
+
 ## Escribe un cuento
 
 Escribe la primera frase en inglés. El navegador descarga los pesos y genera la continuación en tu equipo. El gráfico muestra la probabilidad de cada grupo. Cambia la semilla para obtener otro final.

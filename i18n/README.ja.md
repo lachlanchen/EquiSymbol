@@ -4,6 +4,8 @@
 
 # EquiSymbol
 
+[EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
+
 ## 物語を書く
 
 英語で最初の一文を入力してください。ブラウザーが学習済みの重みを読み込み、手元の端末で続きを生成します。図には記号グループの予測確率が現れます。乱数の種を変えると別の結末を読めます。

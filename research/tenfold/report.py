@@ -57,7 +57,7 @@ def main():
         f"| 64 段 MiniMind 中文对话，bits/byte ↓ | {d['models']['teacher']['zh']['bpb']:.4f} | {d['models']['final']['zh']['bpb']:.4f} |",
         f"| 64 段 MiniMind 英文对话，bits/byte ↓ | {d['models']['teacher']['en']['bpb']:.4f} | {d['models']['final']['en']['bpb']:.4f} |","",
         f"自研续写模型的第一个随机种子在一张 RTX 4090 D 上训练了 {scratch['seconds']/60:.2f} 分钟，预测了 536,870,912 个词元。部署版按开发集选定。留出故事相对原模型多用的 bits/byte 为 {ci(sw['stories'])}，方括号是按整篇重采样的 95% 区间。预设上限为 +0.010。原模型和学生均在 8192 个符号上产生归一化概率。","",
-        f"在每种语言各 32 组的成对问答中，MiniMind 原模型的中文、英文两问均完整答对的组数分别为 {d['models']['teacher']['zh']['exact_pairs']}、{d['models']['teacher']['en']['exact_pairs']}；压缩模型为 {d['models']['final']['zh']['exact_pairs']}、{d['models']['final']['en']['exact_pairs']}。放宽到答案前缀匹配的结果见英文表。","",
+        f"在每种语言各 32 组的成对问答中，MiniMind 原模型的中文、英文两问均完整答对的组数分别为 {d['models']['teacher']['zh']['exact_pairs']}、{d['models']['teacher']['en']['exact_pairs']}；压缩模型为 {d['models']['final']['zh']['exact_pairs']}、{d['models']['final']['en']['exact_pairs']}。完整回答与前缀匹配的计数见论文双语对照表。","",
         f"独立 Belebele 阅读题在 128 篇平行文章上轮换选项。压缩 MiniMind 英文、中文选择准确率为 {ext['final']['en']['rotated_accuracy']:.1%} 和 {ext['final']['zh']['rotated_accuracy']:.1%}；原模型分别为 {ext['teacher']['en']['rotated_accuracy']:.1%} 和 {ext['teacher']['zh']['rotated_accuracy']:.1%}。固定偏爱一个字母会得到 25%。","",
         "报告保留三次从零训练、传统 softmax、额外训练、蒸馏、双语外部阅读，以及原始回答、参数和时间。英文故事只覆盖一个合成语域。中英文实验只使用一个公开教师和一次恢复训练。",""]
     dialogue_rows=read(dp+"measurements.json")

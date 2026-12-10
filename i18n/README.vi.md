@@ -4,6 +4,8 @@
 
 # EquiSymbol
 
+[EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
+
 ## Viết một câu chuyện
 
 Nhập câu mở đầu bằng tiếng Anh. Trình duyệt tải trọng số đã huấn luyện và viết tiếp ngay trên thiết bị của bạn. Biểu đồ thể hiện xác suất của từng nhóm ký hiệu. Đổi hạt giống ngẫu nhiên để đọc một kết thúc khác.

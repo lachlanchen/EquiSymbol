@@ -55,11 +55,15 @@ def main():
     p("A shared-depth story model and a low-rank bilingual dialogue model",sub)
     p(f"Two experiments measure a tenfold constraint on the entire independently deployable network. A {own:,}-parameter English story model uses two causal blocks six times. A separate {tiny:,}-parameter model factors the projections of a {teacher:,}-parameter MiniMind-3 dialogue teacher. We evaluate source likelihood and free answers separately, and publish successful and failed cases from each comparison.")
     p(f"<b>Results.</b> On {a['n_stories']} new TinyStories documents the development-selected story model used {sel['stories']['bits_per_byte']:.4f} bits per byte, versus {base['stories']['bits_per_byte']:.4f} for its reference. The paired excess was {interval(sel['stories'])}. Free responses recovered both members of {sel['facts']['all']['greedy']['both']}/48 counterfactual pairs versus {base['facts']['all']['greedy']['both']}/48. The recovered MiniMind answered both members of {b['models']['final']['zh']['exact_pairs']}/32 Chinese and {b['models']['final']['en']['exact_pairs']}/32 English pairs under a strict complete-answer score.")
-    heading("Two denominators, two endpoints")
+    ledger=read("evidence/tenfold-ledger/result.json")["levels"]
+    familiar=sum(ledger["familiar"]["counts"]["small"].values())
+    changed=sum(ledger["unseen"]["counts"]["small"].values())
+    p(f"In a subsequent registered adaptation, the two models both answered both sides of {familiar}/384 pairs in a trained record format with new entity combinations. With unseen wording the small model reached {changed}/384 versus 384/384. The confidence interval crossed the prespecified five-percentage-point noninferiority margin. The parameter saving can preserve useful structured behavior while broader language quality still declines.")
+    heading("Parameter budgets and primary endpoints")
     table(["Study","Reference","Student","Reduction","Evidence"],[
         ["English story writing",f"{feat:,}",f"{own:,}",f"{feat/own:.2f}×","512 held stories, 48 paired facts"],
         ["Bilingual dialogue",f"{teacher:,}",f"{tiny:,}",f"{teacher/tiny:.2f}×","128 held replies, 64 paired questions"]],[110,75,71,64,145])
-    p("Each model must fit within one tenth of its own reference's learned scalars. The story study requires a paired 95% upper bound of +0.010 bits/byte or less and a lower bound of −5 percentage points or better on both-correct free answers. The dialogue study applies both criteria per language plus at least 50% correct pairs. All intervals resample documents or complete question pairs (10,000 replicates).")
+    p("Each model must fit within one tenth of its own reference's learned scalars. The story study requires a 95% paired-interval upper bound of +0.010 bits/byte or less and a lower bound of −5 percentage points or better on both-correct free answers. The dialogue study applies both criteria per language plus at least 50% correct pairs. All intervals resample documents or complete question pairs (10,000 replicates).")
     p("Domain and model access matter. The story model learns English continuations from synthetic books. MiniMind already received multilingual pretraining and instruction tuning. A raw story opening and a templated user message exercise different interfaces. The same-domain study and the direct MiniMind compression each compare like interfaces.",small)
     flow.append(PageBreak())
     heading("English story learning")
@@ -139,6 +143,14 @@ def main():
         total=[sum(v["counts"][name].values()) for name in ("small","large")]
         p(f"{level.title()} wording: {total[0]}/384 small and {total[1]}/384 large. The 95% interval for the paired difference was [{100*v['ci'][0]:+.2f}, {100*v['ci'][1]:+.2f}] percentage points. The registered test {'passed' if v['passed'] else 'failed'}.")
     p("The prespecified requirements were at least 90% pairs correct overall for each model, at least 85% per task for the student and a lower interval of at least -5 percentage points. Intervals resample families. The corpus is procedural; vocabulary, number of entities and possible questions are limited.")
+    source=read("evidence/tenfold-ledger/pairs.json")
+    answers=read("evidence/tenfold-ledger/small-answers.json")
+    good=next(i for i,row in enumerate(source) if row["small"] and row["large"])
+    bad=next(i for i,row in enumerate(source) if not row["small"] and row["large"])
+    for i,k in [(good,"First joint success"),(bad,"First loss against the large reader")]:
+        x=source[i]
+        first=x["records"][0][0].replace("\nQuestion: "," ").removesuffix("\nAnswer:")
+        p(f"<b>{k}.</b> {escape(first)} After swapping the values, the expected answer changes from {x['records'][0][1]} to {x['records'][1][1]}. Micro emitted {answers[2*i]['text'].strip()} and {answers[2*i+1]['text'].strip()}.",small)
     st=rec['fresh_story_bpb']
     p(f"On 256 further unused stories the small model moved from {st['small_before']:.4f} to {st['small_after']:.4f} bits/byte, and the large one from {st['large_before']:.4f} to {st['large_after']:.4f}. These measurements quantify the effect of task adaptation on continuation.")
     flow.append(PageBreak())
@@ -152,7 +164,7 @@ def main():
     p("Scope",sub)
     p("Three initializations estimate first-stage seed sensitivity for the story model. Only one seed received each continuation and trained the matched factorized-flat comparator. The dialogue compression uses one teacher, rank allocation, recovery budget and training seed. Its teacher may have used the publisher's evaluation text. Bootstrap intervals quantify variation over the measured examples. Independent corpora, broader tasks and ratings by independent human readers would be needed for claims about general usefulness.")
     p("Reproducibility and related work",sub)
-    p("EquiSymbol repository: github.com/lachlanchen/EquiSymbol. The research/tenfold directory contains both prospective protocols and runnable sources. evidence/tenfold and evidence/tenfold-dialogue contain full measurements, generated answers, trained-state hashes and fit logs. The public playground and CPU commands restore the released weights. The Lean 4.19 file research/formal/TenfoldTilt.lean checks three finite perturbation lemmas.",small)
+    p("EquiSymbol repository: github.com/lachlanchen/EquiSymbol. The research/tenfold directory contains the prospective protocols and runnable sources. evidence/tenfold and evidence/tenfold-dialogue contain full measurements, generated answers, trained-state hashes and fit logs. The public playground and CPU commands restore the released weights. The Lean 4.19 file research/formal/TenfoldTilt.lean checks three finite perturbation lemmas.",small)
     p("Dehghani et al., Universal Transformers (ICLR 2019, arXiv:1807.03819). Lan et al., ALBERT (ICLR 2020, arXiv:1909.11942). Grave et al., Efficient softmax approximation for GPUs (ICML 2017, arXiv:1609.04309). Hinton et al., Distilling the Knowledge in a Neural Network (2015, arXiv:1503.02531). Eldan and Li, TinyStories (2023, arXiv:2305.07759). MiniMind-3 official code 858008eb, published weights edba70ec, data 312afb4f. The controls evaluate parameter sharing, factorization and distillation as established techniques.",small)
     def footer(c,doc):
         c.setFillColor(colors.HexColor(gray));c.setFont("Helvetica",8);c.drawString(53,33,"EquiSymbol   /   Tenfold parameter study");c.drawRightString(A4[0]-52,33,str(doc.page))

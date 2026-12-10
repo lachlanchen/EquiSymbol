@@ -4,6 +4,8 @@
 
 # EquiSymbol
 
+[EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf) · [中英文完整实验结果](../references/tenfold.zh.md)
+
 ## 写一个故事
 
 输入一句英文开头。浏览器下载真实权重，在你的设备上逐词续写，同时显示每组符号的概率。换一个种子，可以读到另一个结局。

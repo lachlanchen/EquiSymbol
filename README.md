@@ -23,6 +23,12 @@ Give the model an English opening line. The browser downloads the trained weight
 
 [Full study](references/full-stories.md) · [PDF](paper/equisymbol-stories.pdf)
 
+## Tenfold compression
+
+[Run EquiSymbol Micro in your browser](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [Research report](paper/tenfold.pdf) · [Try record reading](https://lachlan.lazying.art/EquiSymbol/records/) · [English results](references/tenfold.md) · [中文结果](references/tenfold.zh.md)
+
+The independently trained micro backbone stores 1,030,752 parameters (10.23× fewer than the 10.54M reference). On 512 new stories it uses 0.6443 bits per UTF-8 byte versus 0.4619 for the reference. Its registered joint near-parity criterion **failed**. The [6.14M MiniMind dialogue control](models/minimind-factored/README.md) has separate bilingual recovery, free-answer and external-reading results.
+
 ## How the model works
 
 EquiSymbol gives a finite alphabet an equidistant identity code and a uniform neutral distribution. A causal Transformer learns nonuniform probabilities from context. Our compact heads factor a prediction into group and local choices. A tied flat softmax receives the same training examples on the same GPU.

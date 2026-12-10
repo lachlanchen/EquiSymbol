@@ -4,6 +4,8 @@
 
 # EquiSymbol
 
+[EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
+
 ## اكتب قصة
 
 اكتب أول جملة بالإنجليزية. ينزّل المتصفح الأوزان المدرّبة ويكتب بقية القصة على جهازك. يعرض الرسم احتمال كل مجموعة من الرموز، ويمكنك تغيير البذرة لقراءة نهاية أخرى.

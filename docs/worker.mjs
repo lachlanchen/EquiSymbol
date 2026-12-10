@@ -1,9 +1,11 @@
 import {StoryEngine,sampler,choose} from "./engine.mjs";
 let engine, draft, active=0;
+const edition=new URL(import.meta.url).searchParams.get("model");
+const recordReader=edition==="records";
 const yieldFrame=()=>new Promise(resolve=>setTimeout(resolve,0));
 async function asset(name,pin){
-  const micro=new URL(import.meta.url).searchParams.get("model")==="micro";
-  const url=new URL((micro?"./micro/model/":"./model/")+name,import.meta.url);
+  const micro=edition==="micro";
+  const url=new URL((recordReader?"./records/model/":micro?"./micro/model/":"./model/")+name,import.meta.url);
   if(pin)url.searchParams.set("version",pin);
   const r=await fetch(url,{cache:pin?"default":"no-cache"});
   if(!r.ok)throw Error("Model download failed ("+r.status+")");
@@ -29,22 +31,23 @@ onmessage=async({data})=>{
     if(id!==active)return;
     if(data.action==="start"){
       const prompt=engine.encode(data.prompt);
-      if(prompt.length>128)throw Error("开头最多 128 个词元 / Maximum 128 prompt tokens");
+      if(recordReader && prompt.length>247)throw Error("Maximum 247 prompt tokens");
+      if(!recordReader && prompt.length>128)throw Error("开头最多 128 个词元 / Maximum 128 prompt tokens");
       draft={prompt:[256,...prompt],out:[],temperature:Number(data.temperature),rng:sampler(data.seed)};
     }
     if(!draft)throw Error("Start a story before continuing it");
     const {out,temperature,rng}=draft;
     // Keep the original token IDs. The last 144 positions leave room for 112 new steps.
-    const history=[...draft.prompt,...out].slice(-144);
+    const history=[...draft.prompt,...out].slice(recordReader?-248:-144);
     let hidden,reason="limit";
     for(let pos=0;pos<history.length;pos++){
       if(id!==active)return;
       hidden=engine.forward(history[pos],pos);
       if(pos%8===0)await yieldFrame();
     }
-    for(let i=0;i<112;i++){
+    for(let i=0;i<(recordReader?8:112);i++){
       if(id!==active)return;
-      const {root,prob}=engine.distribution(hidden),token=choose(prob,temperature,rng);
+      const {root,prob}=engine.distribution(hidden),token=recordReader?prob.indexOf(Math.max(...prob)):choose(prob,temperature,rng);
       if(token===256){reason="eos";break;}
       out.push(token);
       postMessage({type:"token",text:engine.decode(out),count:out.length,root:Array.from(root),group:engine.address[token]>>5});

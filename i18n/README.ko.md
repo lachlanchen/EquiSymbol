@@ -4,6 +4,8 @@
 
 # EquiSymbol
 
+[EquiSymbol Micro · 1.03M](https://lachlan.lazying.art/EquiSymbol/?model=micro) · [MiniMind · 6.14M](../models/minimind-factored/README.md) · [PDF](../paper/tenfold.pdf)
+
 ## 이야기 쓰기
 
 영어로 첫 문장을 써 보세요. 브라우저가 학습된 가중치를 내려받아 기기에서 이야기를 이어 씁니다. 그림에는 기호 그룹의 확률이 표시됩니다. 난수 시드를 바꾸면 다른 결말을 읽을 수 있습니다.

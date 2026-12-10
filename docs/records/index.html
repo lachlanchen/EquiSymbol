@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EquiSymbol · 记录问答</title><link rel="stylesheet" href="../site.css"><link rel="icon" href="data:,"></head>
+<body><header class="nav"><a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span>EquiSymbol</a><nav><a href="../?model=micro">故事续写</a><a href="https://github.com/lachlanchen/EquiSymbol/blob/main/references/tenfold.zh.md">实验结果 ↗</a></nav></header>
+<main><section class="hero"><div class="intro"><p class="lab">EquiSymbol Micro / 1.03M</p><h1>读一条记录。</h1><p class="desc">用英文写下两件物品的颜色、位置或收件人，再问其中一件。你可以交换两条事实，看答案是否跟着变。</p></div></section>
+<section class="work"><div class="compose"><label class="label" for="record">英文记录</label><textarea id="record" rows="3">Alice put the key in the bag. Ben put the cup in the box.</textarea>
+<label class="label" for="question">问题</label><textarea id="question" rows="2">Where was the key?</textarea>
+<div class="presets"><button type="button" data-i="0">位置</button><button type="button" data-i="1">颜色</button><button type="button" data-i="2">收件人</button></div>
+<div class="actions"><button id="generate" type="button">读取并回答 ↗</button></div><p class="hint">模型在你的浏览器内运行。它用英文记录训练，可以自行决定回答哪个词以及何时停止。</p></div>
+<div class="reader"><div class="readerTitle"><h2>模型回答</h2><span id="counter"></span></div><div class="output" id="output" aria-live="polite"><span id="story"></span></div><div class="status" id="status" role="status">等待输入</div></div></section></main>
+<script type="module" src="./records.mjs"></script></body></html>
