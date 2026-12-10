@@ -21,6 +21,9 @@ def load(folder):
     arm=manifest["arm"]
     if arm=="common-exit":
         model=CommonExitLM(config["layout"])
+    elif arm=="capacity-flat":
+        from radial.story_capacity import CapacityFlat
+        model=CapacityFlat(config["layout"])
     else:
         model=StoryLM(config["layout"],arm)
     model.load_state_dict(load_file(str(folder/"story.safetensors")))

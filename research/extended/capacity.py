@@ -7,9 +7,8 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from torch import nn
 
-from radial.story import CONTEXT, WIDTH, StoryLM, generate
+from radial.story import CONTEXT, generate
 from research.chat_assets import checksum
 from research.extended.data import OUT, ROOT
 from research.extended.external_eval import compare
@@ -19,15 +18,7 @@ from research.story.evaluate import PROMPTS, measure
 from research.story.train import development, release, write
 from research.sweep import wikipedia
 
-INNER=416
-
-
-class CapacityFlat(StoryLM):
-    def __init__(self,layout):
-        super().__init__(layout,"flat")
-        for block in self.blocks:
-            block.ff=nn.Sequential(nn.Linear(WIDTH,INNER),nn.GELU(),nn.Linear(INNER,WIDTH))
-        self.arm="flat"  # Parent's tied-flat loss and inference kernels.
+from radial.story_capacity import CapacityFlat
 
 
 def main():
@@ -37,7 +28,7 @@ def main():
     meta=json.loads((OUT/"corpus.json").read_text())
     assert meta["train_sha256"]==checksum(ROOT/"train.u16") and meta["codec_sha256"]==checksum(ROOT/"codec.json")
     pins={p:checksum(Path(p)) for p in ["research/extended/capacity.py","research/extended/capacity-protocol.md",
-          "research/extended/train.py","radial/story.py","radial/block.py","evidence/extended/corpus.json"]}
+          "research/extended/train.py","radial/story.py","radial/story_capacity.py","radial/block.py","evidence/extended/corpus.json"]}
     cfg=json.loads((ROOT/"codec.json").read_text())
     codec=Codec(cfg["words"])
     dev=json.loads((ROOT/"dev.json").read_text())
