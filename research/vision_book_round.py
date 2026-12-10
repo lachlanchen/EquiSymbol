@@ -38,17 +38,24 @@ def build():
             if not dest.exists():
                 dest.write_bytes(data)
             rows.append(dict(prompt="请辨认这个小篆字，并给出《说文解字》的原文。",image="../images/"+r["source"],
-                             answer=r["head"]+"。"+r["text"]))
+                             answer=r["head"]+"。"+r["text"],group="seal/"+r["group"]))
     from research.sweep import WIKI_PINS
     file=Path(".local/wiki/train-00000-of-00001.parquet")
     if digest(file.read_bytes())!=WIKI_PINS["train"]:
         raise ValueError("Original WikiText training shard changed")
     lines=pq.read_table(file,columns=["text"]).column(0).to_pylist()
-    candidates=sorted({line.strip() for line in lines if 350<=len(line.strip())<=850},key=rank)
-    for text in candidates[:1024]:
+    import re
+    candidates={}
+    title="opening"
+    for line in lines:
+        if re.fullmatch(r" = [^=].*? = \n",line):
+            title=line.strip()
+        if 350<=len(line.strip())<=850:
+            candidates.setdefault(line.strip(),title)
+    for text in sorted(candidates,key=rank)[:1024]:
         i=text.find(" ",len(text)//2)
         if i>=0:
-            rows.append(dict(prompt="Continue this passage.\n"+text[:i], answer=text[i:].strip()))
+            rows.append(dict(prompt="Continue this passage.\n"+text[:i], answer=text[i:].strip(),group="wiki/"+digest(candidates[text].encode())))
     manifest=dst/"supplement.jsonl"
     tmp=manifest.with_suffix(".tmp")
     tmp.write_text("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in rows))
