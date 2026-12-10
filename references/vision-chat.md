@@ -1,6 +1,6 @@
 # EquiSymbol Vision Chat
 
-EquiSymbol accepts free-form messages in English and Chinese, with up to four images in the conversation. A Qwen3-VL-2B-Instruct decoder generates the reply token by token. Each reply records the generated token IDs, stopping condition and local adapter SHA. **Live training** shows completed optimizer updates and examples from the running trainer. CPU inference lets the workstation continue training on its RTX 4090 D. The workstation chat runs on loopback. [Open the local chat](http://127.0.0.1:8182/) · [Original Qwen model](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+EquiSymbol accepts free-form messages in English and Chinese, with up to four images in the conversation. A Qwen3-VL-2B-Instruct decoder generates the reply token by token. Each reply records the generated token IDs, stopping condition and local adapter SHA. **Live training** shows completed optimizer updates and examples from the running trainer. The local service uses CPU while the trainer owns the card. With the workstation service configuration, a request can lease idle GPU 0. The GPU worker exits after returning the answer and releases its weights and CUDA context. Generation details record which device computed each reply. The workstation chat runs on loopback. [Open the local chat](http://127.0.0.1:8182/) · [Original Qwen model](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
 
 ## Train and continue
 

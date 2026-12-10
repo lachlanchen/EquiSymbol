@@ -4,6 +4,9 @@ import base64
 import binascii
 import io
 import os
+import json
+import subprocess
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 import threading
@@ -53,6 +56,35 @@ def materialize(turns):
     return messages,images
 
 
+def generate_reply(chat, turns, images, request, weight, device):
+    from radial.vision_symbol_trace import align, record_decisions
+    with record_decisions(chat.model.lm_head, request.symbol_probabilities) as trace:
+        output = chat.generate(turns, images, request.max_tokens, pixels=weight is not None)
+    if request.symbol_probabilities:
+        output["symbol_probabilities"] = align(trace, output["ids"])
+    return dict(**output, base="Qwen3-VL-2B-Instruct", adapter_sha256=weight, device=device)
+
+
+def gpu_worker():
+    import torch
+    from radial.vision_chat import VisionChat, PROMOTED
+    from radial.vision_device import adapter_snapshot
+    request = ChatRequest.model_validate_json(sys.stdin.buffer.read())
+    turns, images = materialize(request.messages)
+    if torch.cuda.device_count() != 1:
+        raise RuntimeError("A chat worker needs exactly one leased GPU")
+    torch.set_num_threads(2)
+    try:
+        with adapter_snapshot(PROMOTED) as (weight, source):
+            result = generate_reply(VisionChat("cuda", source), turns, images, request, weight, "cuda")
+    except torch.cuda.OutOfMemoryError:
+        sys.exit(75)
+    except ValueError as exc:
+        print(json.dumps({"detail": str(exc)}))
+        sys.exit(76)
+    print(json.dumps(result, ensure_ascii=False))
+
+
 def run():
     lock=threading.Lock()
     last=time.monotonic()
@@ -83,7 +115,7 @@ def run():
 
     @app.get("/healthz")
     def health():
-        return {"assets_verified":receipt.is_file(),"device":"cpu","loaded":cached is not None}
+        return {"assets_verified":receipt.is_file(),"device":"idle-gpu-or-cpu" if os.getenv("EQUISYMBOL_CHAT_GPU_INDEX") else "cpu","loaded":cached is not None}
 
     @app.post("/v1/chat")
     def chat(request: ChatRequest):
@@ -93,21 +125,31 @@ def run():
         if not lock.acquire(blocking=False):
             raise HTTPException(429,"Another reply is being generated.")
         try:
-            from radial.vision_chat import VisionChat,PROMOTED
-            from research.chat_assets import checksum
+            from radial.vision_device import adapter_snapshot, idle_gpu
+            turns, images = materialize(request.messages)
+            with idle_gpu() as uuid:
+                if uuid:
+                    # A short-lived process releases the CUDA context and all device memory
+                    # before the shared lock can be obtained by the continual trainer.
+                    cached = None
+                    env = dict(os.environ, CUDA_VISIBLE_DEVICES=uuid)
+                    proc = subprocess.run([sys.executable, "-m", "radial.vision_service", "--gpu-worker"],
+                                          input=request.model_dump_json(), capture_output=True, text=True, env=env)
+                    if proc.returncode == 0:
+                        return json.loads(proc.stdout)
+                    if proc.returncode == 76:
+                        raise ValueError(json.loads(proc.stdout)["detail"])
+                    if proc.returncode != 75:
+                        print(proc.stderr[-2000:], file=sys.stderr, flush=True)
+                        raise HTTPException(503, "The leased GPU could not complete this request.")
+            from radial.vision_chat import VisionChat, PROMOTED
             import torch
             torch.set_num_threads(4)
-            turns,images=materialize(request.messages)
-            weight=checksum(PROMOTED) if PROMOTED.is_file() else None
-            if cached is None or cached[0]!=weight:
-                cached=None
-                cached=(weight,VisionChat("cpu",PROMOTED if weight else None))
-            from radial.vision_symbol_trace import align, record_decisions
-            with record_decisions(cached[1].model.lm_head,request.symbol_probabilities) as trace:
-                output=cached[1].generate(turns,images,request.max_tokens,pixels=weight is not None)
-            if request.symbol_probabilities:
-                output["symbol_probabilities"]=align(trace,output["ids"])
-            return dict(**output,base="Qwen3-VL-2B-Instruct",adapter_sha256=weight,device="cpu")
+            with adapter_snapshot(PROMOTED) as (weight, source):
+                if cached is None or cached[0] != weight:
+                    cached = None
+                    cached = (weight, VisionChat("cpu", source))
+            return generate_reply(cached[1], turns, images, request, weight, "cpu")
         except (ValueError,UnidentifiedImageError,binascii.Error) as exc:
             raise HTTPException(422,str(exc)) from exc
         finally:
@@ -118,4 +160,7 @@ def run():
     server.run()
 
 if __name__=="__main__":
-    run()
+    if sys.argv[1:] == ["--gpu-worker"]:
+        gpu_worker()
+    else:
+        run()

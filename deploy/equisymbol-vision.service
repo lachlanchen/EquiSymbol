@@ -5,6 +5,7 @@ Requires=equisymbol-vision.socket
 Type=simple
 WorkingDirectory=%h/ProjectsLFS/RadialSpacesLearning
 ExecStart=%h/miniconda3/bin/python -m radial.vision_service
+Environment=EQUISYMBOL_CHAT_GPU_INDEX=0
 Environment=CUDA_VISIBLE_DEVICES=
 Environment=OMP_NUM_THREADS=4
 Environment=OPENBLAS_NUM_THREADS=1
