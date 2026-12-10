@@ -9,15 +9,15 @@ from research.parity import OUT, LOCAL, sha, prepared, partition
 from radial.train import WIDTH, LENGTH, LAYERS,dump
 
 
-def export(domain):
+def export(domain,endpoint="updates"):
     selector=json.loads((OUT/"selection.json").read_text())["choices"][domain]
     scores=json.loads((OUT/(domain+"-external.json")).read_text())
-    if not scores["report"]["updates"]["comparisons"]["flat"]["parity"]:raise ValueError("Compact checkpoint missed fresh-data criterion")
+    if not scores["report"][endpoint]["comparisons"]["flat"]["parity"]:raise ValueError("Compact checkpoint missed fresh-data criterion")
     prefix=f"fit-{domain}-101-{selector}"
-    state=LOCAL/(prefix+"-updates.safetensors")
-    expected=json.loads((OUT/(prefix+".json")).read_text())["endpoints"]["updates"]["weights"]
+    state=LOCAL/(prefix+"-"+endpoint+".safetensors")
+    expected=json.loads((OUT/(prefix+".json")).read_text())["endpoints"][endpoint]["weights"]
     if sha(state)!=expected:raise ValueError("Checkpoint digest mismatch")
-    folder=Path("models")/(domain+"-lexical")
+    folder=Path("models")/(domain+"-lexical"+("-time" if endpoint=="time" else ""))
     folder.mkdir(parents=True,exist_ok=True)
     shortlist,rank=map(int,selector[3:].split("x"))
     if domain=="python":
@@ -43,4 +43,6 @@ def export(domain):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("domain")
-    export(parser.parse_args().domain)
+    parser.add_argument("--endpoint", choices=("time","updates"),default="updates")
+    args=parser.parse_args()
+    export(args.domain,args.endpoint)
