@@ -1,0 +1,291 @@
+{
+  "scope": "Reused English reading panel, 32 articles with two questions per article.",
+  "bindings_sha256": {
+    "4b565a9d9b1f993e90a2b79f07752af58e424b1c:models/native-glyph/release.json": "2c1a8f7b3fa5e1777366f66471e7cfae009029cf8750a2b2697b9bcd9c508676",
+    "evidence/native-balanced-v1/selection.json": "d9b02e63e51706d28a4f435b06fd8f0a97d4b3f5bb7ddb85e0752594415978ae",
+    "evidence/native-balanced-v1/fit.json": "7bfe4974f7e07edc4041b9846d32430a099b0a51826d29092b731e3642a5145d",
+    "evidence/native-parallel-v1/selection.json": "3de9b360ead892d2236068bd15647b6f3dfac072c6e9033c2cf6a364629634ab",
+    "evidence/native-glyph-v1/source-copy/selection.json": "98c5cfc20179a4d33c8e8821724de6b55e31ba39cd8ac0e31223429aa1aa5969",
+    "evidence/native-glyph-v1/source-copy/data.json": "8fb059216fc9f26e9fc8be5005682316f13275c9766e7b84ffd30c92d5977ced",
+    ".local/native-glyph-v1/source-copy/held.json": "e329efbc39a688d9fdf5c912849acba59e25eaacd9283404c5f606ed9de9b986",
+    "evidence/native-glyph-v1/source-copy/parent-answers.jsonl.gz": "ef6bc817a8a0daf1a8371a5cb482d648a812156bc9e21b62e57d62b1456932d0",
+    "evidence/native-parallel-v1/article-answers.jsonl.gz": "cf3c8fb2eb4377af61b20745c912429bb9fcf68c40854085033f93c2035e4240",
+    "evidence/native-balanced-v1/article-answers.jsonl.gz": "0b694c0af58cb933a8028ff0bc667e5a21c100ee997ec496a690e9804313b92c"
+  },
+  "definitions": {
+    "containment": "Entire nonempty reply, stripped at ends, case-sensitive substring of shown passage.",
+    "length": "Whitespace-separated words and archived generated token IDs excluding EOS.",
+    "f1": "Published eos-gated best-reference multiset F1; English tokens are word-like runs (NFKC and casefold).",
+    "exact": "Published EOS-gated best-reference equality after lowercasing and removing ASCII punctuation, articles and excess whitespace.",
+    "exchange": "Same English question, registered donor passage; original answer remains the scoring target."
+  },
+  "checkpoints": {
+    "conversation_parent": {
+      "weights": "8b9698e1873494db230dd361ccb7d53ebd22cce1493c0076dfefe8e72a127952",
+      "original": {
+        "published_scores": {
+          "articles": 32,
+          "questions": 64,
+          "both": 0,
+          "exact": 0,
+          "f1": 0.002403846153846154
+        },
+        "words": {
+          "mean": 38.390625,
+          "median": 38.5,
+          "max": 63
+        },
+        "output_ids": {
+          "mean": 62.1875,
+          "median": 64.0,
+          "max": 64
+        },
+        "stops": {
+          "limit": 61,
+          "eos": 3
+        },
+        "whole_reply_in_shown_passage": 0,
+        "share_whole_reply_in_shown_passage": 0,
+        "whole_reply_in_shown_passage_by_stop": {}
+      },
+      "exchanged": {
+        "published_scores": {
+          "articles": 32,
+          "questions": 64,
+          "both": 0,
+          "exact": 0,
+          "f1": 0.002232142857142857
+        },
+        "words": {
+          "mean": 38.171875,
+          "median": 39.5,
+          "max": 63
+        },
+        "output_ids": {
+          "mean": 60.953125,
+          "median": 64.0,
+          "max": 64
+        },
+        "stops": {
+          "limit": 59,
+          "eos": 5
+        },
+        "whole_reply_in_shown_passage": 0,
+        "share_whole_reply_in_shown_passage": 0,
+        "whole_reply_in_shown_passage_by_stop": {}
+      },
+      "changed_text_on_exchange": 63,
+      "exchange_reply_contained_in_recipient_passage": 0
+    },
+    "unaveraged_bilingual": {
+      "weights": "08f1bffb9346e789245d90a8936922483c57dac6314fe64e94388e6b593a2af7",
+      "original": {
+        "published_scores": {
+          "articles": 32,
+          "questions": 64,
+          "both": 2,
+          "exact": 15,
+          "f1": 0.29482247735924205
+        },
+        "words": {
+          "mean": 3.4375,
+          "median": 2.0,
+          "max": 15
+        },
+        "output_ids": {
+          "mean": 7.921875,
+          "median": 6.0,
+          "max": 25
+        },
+        "stops": {
+          "eos": 64
+        },
+        "whole_reply_in_shown_passage": 57,
+        "share_whole_reply_in_shown_passage": 0.890625,
+        "whole_reply_in_shown_passage_by_stop": {
+          "eos": 57
+        }
+      },
+      "exchanged": {
+        "published_scores": {
+          "articles": 32,
+          "questions": 64,
+          "both": 0,
+          "exact": 0,
+          "f1": 0.03860917665265491
+        },
+        "words": {
+          "mean": 3.625,
+          "median": 2.0,
+          "max": 17
+        },
+        "output_ids": {
+          "mean": 8.421875,
+          "median": 4.5,
+          "max": 44
+        },
+        "stops": {
+          "eos": 64
+        },
+        "whole_reply_in_shown_passage": 53,
+        "share_whole_reply_in_shown_passage": 0.828125,
+        "whole_reply_in_shown_passage_by_stop": {
+          "eos": 53
+        }
+      },
+      "changed_text_on_exchange": 64,
+      "exchange_reply_contained_in_recipient_passage": 1
+    },
+    "released_midpoint": {
+      "weights": "f7ce6494cd6907b65d86ef8ccd2a96dde48bfa470550133f3e5bb4dbbda9d341",
+      "original": {
+        "published_scores": {
+          "articles": 32,
+          "questions": 64,
+          "both": 0,
+          "exact": 0,
+          "f1": 0.06061921808292661
+        },
+        "words": {
+          "mean": 15.734375,
+          "median": 11.0,
+          "max": 61
+        },
+        "output_ids": {
+          "mean": 27.78125,
+          "median": 20.0,
+          "max": 64
+        },
+        "stops": {
+          "eos": 49,
+          "limit": 15
+        },
+        "whole_reply_in_shown_passage": 16,
+        "share_whole_reply_in_shown_passage": 0.25,
+        "whole_reply_in_shown_passage_by_stop": {
+          "eos": 16
+        }
+      },
+      "exchanged": {
+        "published_scores": {
+          "articles": 32,
+          "questions": 64,
+          "both": 0,
+          "exact": 0,
+          "f1": 0.03494593796903579
+        },
+        "words": {
+          "mean": 13.015625,
+          "median": 10.5,
+          "max": 40
+        },
+        "output_ids": {
+          "mean": 25.9375,
+          "median": 20.5,
+          "max": 64
+        },
+        "stops": {
+          "eos": 51,
+          "limit": 13
+        },
+        "whole_reply_in_shown_passage": 14,
+        "share_whole_reply_in_shown_passage": 0.21875,
+        "whole_reply_in_shown_passage_by_stop": {
+          "eos": 14
+        }
+      },
+      "changed_text_on_exchange": 64,
+      "exchange_reply_contained_in_recipient_passage": 0
+    }
+  },
+  "original_exact_transitions": {
+    "conversation_parent_to_unaveraged": {
+      "gains": 15,
+      "losses": 0
+    },
+    "unaveraged_to_midpoint": {
+      "gains": 0,
+      "losses": 15,
+      "both_exact": 0,
+      "neither_exact": 49
+    },
+    "derivation": "Zero exact at both ends of the three-checkpoint sequence fixes the paired counts."
+  },
+  "original_containment_transitions": {
+    "neither": 7,
+    "midpoint_only": 0,
+    "bilingual_only": 41,
+    "both": 16
+  },
+  "midpoint_longer_in_output_ids": 48,
+  "first_archive_case": {
+    "ordinal_1based": 1,
+    "article": "Chloroplast",
+    "source": "00999dbf157bf9c78ed8d35172549894650da0db953953c96370d92ea468d819",
+    "id": "en/5729784b1d046914007794cd",
+    "question": "What gets the Z-ring in the right place?",
+    "replies": {
+      "unaveraged_bilingual": {
+        "original": {
+          "text": " the chloroplast",
+          "stop": "eos",
+          "source": "00999dbf157bf9c78ed8d35172549894650da0db953953c96370d92ea468d819"
+        },
+        "exchanged": {
+          "text": " the owner",
+          "stop": "eos",
+          "source": "027805232a864d0d5770440178123f88e322a2e31b4769d117e33aa0548dbc03"
+        }
+      },
+      "released_midpoint": {
+        "original": {
+          "text": "The MinD government has a majority of the chloroplast, preventing Z-ring, and forming filaments.",
+          "stop": "eos",
+          "source": "00999dbf157bf9c78ed8d35172549894650da0db953953c96370d92ea468d819"
+        },
+        "exchanged": {
+          "text": "The owner produces a list of requirements for a项目, giving an overall view of the project's goals.",
+          "stop": "eos",
+          "source": "027805232a864d0d5770440178123f88e322a2e31b4769d117e33aa0548dbc03"
+        }
+      }
+    }
+  },
+  "source_attested_example": {
+    "ordinal_1based": 9,
+    "article": "Rhine",
+    "source": "00d2d3fc45bd00d5a69a8f4243734a8798c287cba9a26322ca7b72530dd20b91",
+    "id": "en/57300911947a6a140053cfba",
+    "question": "Who threw gold into the Rhine, according to legend?",
+    "replies": {
+      "unaveraged_bilingual": {
+        "original": {
+          "text": " Hagen",
+          "stop": "eos",
+          "source": "00d2d3fc45bd00d5a69a8f4243734a8798c287cba9a26322ca7b72530dd20b91"
+        },
+        "exchanged": {
+          "text": " Australia and Canada",
+          "stop": "eos",
+          "source": "072618a367bb45636c4c04df228866605b623ef9510a00a5124c43eecf45cd51"
+        }
+      },
+      "released_midpoint": {
+        "original": {
+          "text": "The Rhine",
+          "stop": "eos",
+          "source": "00d2d3fc45bd00d5a69a8f4243734a8798c287cba9a26322ca7b72530dd20b91"
+        },
+        "exchanged": {
+          "text": "Australia and Canada",
+          "stop": "eos",
+          "source": "072618a367bb45636c4c04df228866605b623ef9510a00a5124c43eecf45cd51"
+        }
+      }
+    },
+    "source_excerpt": "Kriemhild's golden treasure, which was thrown into the Rhine by Hagen."
+  },
+  "selection": "The 0.5 weight average passed reading retention against the conversation parent, which had zero English exact. Full bilingual training had failed the Chinese OpenAssistant retention criterion.",
+  "interpretation": "The midpoint emitted longer, less often extractive answers and hit the decoding limit more often. Passage exchange changed every reply for both checkpoints. Passage dependence persists while exact span selection degrades.",
+  "limits": "Previously used retention articles. Source containment includes incorrect spans. The archived aggregates establish the exact transitions but do not identify all lost question IDs or apportion losses between stopping and wording. Outputs do not identify the internal mechanism. Only archived inputs were projected; no new reference scores, models or inference."
+}
