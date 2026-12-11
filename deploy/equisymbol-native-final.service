@@ -1,0 +1,16 @@
+[Unit]
+Description=Verify the selected independent EquiSymbol model on public questions and in WebAssembly
+After=equisymbol-native-parallel.service equisymbol-native-results.service
+ConditionPathExists=%h/ProjectsLFS/RadialSpacesLearning/.local/native-glyph-v1/parallel/selection.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ProjectsLFS/RadialSpacesLearning
+ExecStart=%h/ProjectsLFS/RadialSpacesLearning/deploy/verify-native-release.sh
+Nice=10
+CPUQuota=100%
+MemoryMax=3G
+MemorySwapMax=0
+TimeoutStartSec=infinity
+Restart=on-failure
+RestartSec=90

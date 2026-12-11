@@ -1,6 +1,7 @@
 [Unit]
 Description=Train the selected native visual model on complete bilingual sentence pairs
 After=equisymbol-native-copy.service
+OnSuccess=equisymbol-native-final.service
 ConditionPathExists=%h/ProjectsLFS/RadialSpacesLearning/.local/native-glyph-v1/source-copy/selection.json
 StartLimitIntervalSec=900
 StartLimitBurst=3
