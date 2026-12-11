@@ -1,0 +1,74 @@
+{
+  "base": {
+    "complete": true,
+    "stopped_by_signal": false,
+    "step": 184140,
+    "targets": 739407064,
+    "domains": {
+      "pretraining": 678813696,
+      "dialogue": 27800289,
+      "cmrc": 4232522,
+      "formation": 4096106,
+      "numeric_ocr": 1767369,
+      "translation": 5930123,
+      "books": 12215485,
+      "charts": 513234,
+      "science": 220944,
+      "duan": 3817296
+    },
+    "active_seconds": 6033.430108873174
+  },
+  "parameters": 21053056,
+  "dialogue": {
+    "conditional_loss_pass": true,
+    "by_domain": {
+      "crosswoz": true,
+      "oasst_en": true
+    },
+    "base": {
+      "oasst_en": 4.220867846161127,
+      "oasst_zh": 3.7030242589803843,
+      "crosswoz": 3.940615978091955
+    },
+    "candidate": {
+      "oasst_en": 3.219237493351102,
+      "oasst_zh": 4.94922137260437,
+      "crosswoz": 0.9818713876011316
+    },
+    "weights": "8b9698e1873494db230dd361ccb7d53ebd22cce1493c0076dfefe8e72a127952",
+    "parent": "e4d0ed291c26f197a0899b22764422a166918adbca861f25de4e90ececbff7cf",
+    "steps": 12000,
+    "targets": 24829840
+  },
+  "human": {
+    "oasst_en": {
+      "held_trees": 64,
+      "base_nats": 4.220867846161127,
+      "candidate_nats": 3.219237493351102,
+      "paired_delta_ci95": [
+        -1.2115854328498243,
+        -0.8063061062246561
+      ]
+    },
+    "oasst_zh": {
+      "held_trees": 13,
+      "base_nats": 3.7030242589803843,
+      "candidate_nats": 4.94922137260437,
+      "paired_delta_ci95": [
+        0.7619092647845928,
+        1.6939035259760344
+      ]
+    },
+    "crosswoz": {
+      "held_trees": 64,
+      "base_nats": 3.940615978091955,
+      "candidate_nats": 0.9818713876011316,
+      "paired_delta_ci95": [
+        -3.225245393600926,
+        -2.698608715579758
+      ]
+    }
+  },
+  "selected": "candidate",
+  "selected_weights": "8b9698e1873494db230dd361ccb7d53ebd22cce1493c0076dfefe8e72a127952"
+}
