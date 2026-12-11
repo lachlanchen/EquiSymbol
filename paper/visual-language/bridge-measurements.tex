@@ -1,0 +1,24 @@
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+Correct responses & Stock & Previous & Image connection \\ \midrule
+Numeric table (/96) & 88 & 62 & 80 \\
+Pictured span (/32) & 10 & 15 & 16 \\
+Both timetable turns (/31) & 0 & 2 & 13 \\
+\bottomrule\end{tabular}\end{center}
+The update missed the registered joint release criterion. Its paired numerical difference against stock had a 95\% interval of -14.6 to -3.1 percentage points. The training loop used 57,128 target tokens in 125.5 seconds. At fixed hidden states on 151 visible generated token positions, the mean foreground overlap per passage was 0.420 with the starting motor and 0.422 after training. This measures agreement with the token atlas.
+
+A subsequent registered comparison multiplied only the four visual residual outputs by one half. The coefficient was identical for every source. The next source-disjoint set of questions used new pictured passages, tables and trips from the same underlying collections. The midpoint missed the specified accuracy and retention criteria. Its numerical difference from stock had a 95\% interval of -3.8 to +2.5 percentage points.
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Further sources & Stock & Previous & Full & Half \\ \midrule
+Numeric table (/160) & 135 & 106 & 124 & 134 \\
+Pictured span (/32) & 11 & 17 & 14 & 13 \\
+Both timetable turns (/28) & 0 & 1 & 15 & 0 \\
+\bottomrule\end{tabular}\end{center}
+
+Among 192 further training images, full strength alone answered 28 correctly and half strength alone answered 13 correctly. Only those disagreements trained a balanced logistic classifier of image intensity profiles and spatial ink density. The classifier chooses a single strength for each request. We evaluated it on additional images with the same document formats, retaining a single decoder. All 260 one- or two-turn episodes matched the selected fixed strength, including token IDs and stopping. The classifier met the five specified paired accuracy and retention criteria. The 64 CMRC passages came from the public development set. Routes were excluded from training, and all held trips were new; the question pattern and document design recurred across splits.
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule
+New sources & Stock & Previous & Full & Half & Learned \\ \midrule
+Numeric table (/160) & 142 & 93 & 128 & 141 & 141 \\
+CMRC span (/64) & 29 & 47 & 45 & 40 & 45 \\
+Both timetable turns (/28) & 0 & 1 & 10 & 0 & 10 \\
+Additional XQuAD span (/8) & 4 & 5 & 5 & 4 & 5 \\
+\bottomrule\end{tabular}\end{center}

@@ -76,6 +76,75 @@ def example(directory,printed):
     out.save(PAPER/"next-token-ink.png")
 
 
+def bridge_measurements():
+    root = REPO / "evidence/vision-bridge-v1"
+    fit = load(root / "fit.json")
+    scores = load(root / "result.json")
+    ink = load(root / "ink.json")
+    columns = []
+    for task, label in (("math", "Numeric table (/96)"), ("reading", "Pictured span (/32)"),
+                        ("bus", "Both timetable turns (/31)")):
+        values = [scores["arms"][a]["correct"][task] for a in ("stock", "previous", "bridge")]
+        columns.append(label + " & " + " & ".join(map(str, values)) + r" \\")
+    decision = "passed" if scores["qualified"] else "missed"
+    ci = scores["comparisons"]["math"]["stock"]["ci95"]
+    table = [r"\begin{center}\small\begin{tabular}{lrrr}\toprule",
+             r"Correct responses & Stock & Previous & Image connection \\ \midrule",
+             *columns, r"\bottomrule\end{tabular}\end{center}"]
+    text = (f"The update {decision} the registered joint release criterion. Its paired numerical difference "
+            f"against stock had a 95\\% interval of {ci[0]*100:+.1f} to {ci[1]*100:+.1f} percentage points. "
+            f"The training loop used {fit['target_tokens']:,} target tokens in {fit['loop_seconds']:.1f} seconds. "
+            f"At fixed hidden states on {ink['visible']} visible generated token positions, the mean foreground "
+            f"overlap per passage was {ink['mean']['initial']:.3f} with the starting motor and "
+            f"{ink['mean']['trained']:.3f} after training. This measures agreement with the token atlas.")
+    second = load(REPO / "evidence/vision-bridge-midpoint-v1/result.json")
+    more = [r"\begin{center}\small\begin{tabular}{lrrrr}\toprule",
+            r"Further sources & Stock & Previous & Full & Half \\ \midrule"]
+    for task, label in (("math", "Numeric table"), ("reading", "Pictured span"), ("bus", "Both timetable turns")):
+        counts = [second["arms"][a]["correct"][task] for a in ("stock","previous","bridge","midpoint")]
+        more.append(f"{label} (/{second['counts'][task]}) & " + " & ".join(map(str, counts)) + r" \\")
+    more.append(r"\bottomrule\end{tabular}\end{center}")
+    margin = second["comparisons"]["math"]["stock"]["ci95"]
+    interpolation = ("A subsequent registered comparison multiplied only the four visual residual outputs by "
+                     "one half. The coefficient was identical for every source. The next source-disjoint set of "
+                     "questions used new pictured passages, tables and trips from the same underlying collections. "
+                     "The midpoint " + ("passed" if second["qualified"] else "missed") +
+                     " the specified accuracy and retention criteria. Its numerical difference from stock had a "
+                     f"95\\% interval of {margin[0]*100:+.1f} to {margin[1]*100:+.1f} percentage points.")
+    adaptive = load(REPO / "evidence/learned-visual-strength-v1/result.json")
+    gate_fit = load(REPO / "evidence/learned-visual-strength-v1/fit.json")
+    audit = load(REPO / "evidence/learned-visual-strength-v1/audit.json")
+    if audit["result"] != sha(REPO / "evidence/learned-visual-strength-v1/result.json"):
+        raise ValueError("Unverified visual strength results")
+    third = [r"\begin{center}\small\begin{tabular}{lrrrrr}\toprule",
+             r"New sources & Stock & Previous & Full & Half & Learned \\ \midrule"]
+    for task, label in (("math","Numeric table"),("reading","CMRC span"),("bus","Both timetable turns"),
+                        ("xquad","Additional XQuAD span")):
+        counts = [adaptive["correct"][a][task] for a in ("stock","previous","bridge","midpoint","adaptive")]
+        third.append(f"{label} (/{adaptive['counts'][task]}) & " + " & ".join(map(str,counts)) + r" \\")
+    third.append(r"\bottomrule\end{tabular}\end{center}")
+    gate_text = (f"Among 192 further training images, full strength alone answered {gate_fit['full_wins']} "
+                 f"correctly and half strength alone answered {gate_fit['half_wins']} correctly. Only those "
+                 "disagreements trained a balanced logistic classifier of image intensity profiles and spatial "
+                 "ink density. The classifier chooses a single strength for each request. We evaluated it on "
+                 "additional images with the same document formats, retaining a single decoder. All "
+                 f"{audit['matched_native_episodes']} one- or two-turn episodes matched the selected fixed strength, "
+                 "including token IDs and stopping. The classifier "
+                 + ("met" if adaptive["qualified"] else "missed") +
+                 " the five specified paired accuracy and retention criteria. The 64 CMRC passages came from "
+                 "the public development set. Routes were excluded from training, and all held trips were new; "
+                 "the question pattern and document design recurred across splits.")
+    (PAPER / "strength-abstract.tex").write_text(
+        f"A decision learned from pictured training documents gave {adaptive['correct']['adaptive']['math']}"
+        f"/{adaptive['counts']['math']} correct numerical answers and completed both turns on "
+        f"{adaptive['correct']['adaptive']['bus']}/{adaptive['counts']['bus']} timetables. "
+        f"The unmodified backbone scored {adaptive['correct']['stock']['math']} and "
+        f"{adaptive['correct']['stock']['bus']} on those tasks.\n")
+    (PAPER / "bridge-measurements.tex").write_text("\n".join(table) + "\n" + text + "\n\n"
+                                                + interpolation + "\n" + "\n".join(more) + "\n\n"
+                                                + gate_text + "\n" + "\n".join(third) + "\n")
+
+
 def build():
     data=load(PUBLIC/"data.json")
     directory=PUBLIC/"rounds"/data["train"]["sha256"]
@@ -352,6 +421,7 @@ def build():
             + f"There were {reading['wins']} paired gains and {reading['losses']} losses (95\% interval [{ci[0]:.1f}, {ci[1]:.1f}] percentage points). "
             + f"On stripped pages {new['missing']['abstains']}/{fresh} acknowledged missing evidence. On the earlier 44-page question it gave {new['canonical']['joint']} joint answers. "
             + f"The continuation retained {new['bilingual']['joint']}/24 complete bilingual pairs. No further depictions were available under the family exclusions. The comparison combines additional optimization with training-question diversity.")
+    bridge_measurements()
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
@@ -393,6 +463,14 @@ def build():
         "table-reasoning-v1/long-answers.json", "table-reasoning-v1/general-retention.json",
         "visual-residual-v1/freeze.json", "visual-residual-v1/result.json",
         "visual-residual-v1/desk/result.json", "visual-residual-v1/desk/conversation.png",
+        "vision-bridge-v1/data.json", "vision-bridge-v1/fit.json", "vision-bridge-v1/result.json",
+        "vision-bridge-v1/freeze.json", "vision-bridge-v1/ink.json", "vision-bridge-v1/audit.json",
+        "vision-bridge-v1/merger-norms.json", "vision-bridge-midpoint-v1/result.json",
+        "vision-bridge-midpoint-v1/freeze.json", "vision-bridge-midpoint-v1/audit.json",
+        "learned-visual-strength-v1/fit.json", "learned-visual-strength-v1/result.json",
+        "learned-visual-strength-v1/held-freeze.json", "learned-visual-strength-v1/audit.json",
+        "learned-visual-strength-v1/desk/result.json", "learned-visual-strength-v1/desk/arithmetic.json",
+        "learned-visual-strength-v1/character/result.json",
     )
     evidence["external_general_questions"] = {name: sha(external / name) for name in reports}
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")

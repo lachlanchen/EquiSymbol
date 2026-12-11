@@ -34,7 +34,7 @@ class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
     symbol_probabilities: bool = False
-    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview", "published_long_vision", "human_dialogue_preview", "visual_residual_preview"] = "general"
+    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview", "published_long_vision", "human_dialogue_preview", "visual_residual_preview", "adaptive_bridge"] = "general"
 
 
 def materialize(turns):
@@ -68,6 +68,9 @@ def generate_reply(chat, turns, images, request, weight, device):
     if request.symbol_probabilities:
         output["symbol_probabilities"] = align(trace, output["ids"])
     effective = output.get("evidence", {}).get("adapter", weight)
+    if request.reader == "adaptive_bridge":
+        output["conditioning"] = "adaptive_visual_strength" if images else "stock_text"
+        output["strength_model_sha256"] = chat.strength_digest
     if request.reader == "visual_residual_preview":
         output["conditioning"] = "image_residual" if images else "stock_text"
     return dict(**output, base="Qwen3-VL-2B-Instruct", adapter_sha256=effective, device=device)
@@ -78,6 +81,19 @@ def selected_adapter(request):
     from radial.vision_chat import PROMOTED
     from radial.vision_device import adapter_snapshot
     from radial.vision_evidence_serving import configuration
+    if request.reader == "adaptive_bridge":
+        root = Path("evidence/learned-visual-strength-v1")
+        try:
+            qualified = json.loads((root/"result.json").read_bytes())["qualified"]
+            freeze = json.loads((root/"held-freeze.json").read_bytes())
+        except (ValueError, OSError, KeyError, TypeError) as err:
+            raise CheckpointUnavailable("Visual strength results could not be loaded.") from err
+        with adapter_snapshot(PROMOTED.parent/"controls/vision-bridge.safetensors") as (weight, source), \
+             adapter_snapshot(PROMOTED.parent/"controls/learned-visual-strength.json") as (gate, gate_source):
+            if qualified is not True or not source or not gate_source or weight != freeze.get("bridge") or gate != freeze.get("gate"):
+                raise CheckpointUnavailable("Visual model files could not be authenticated.")
+            yield weight, (source, gate_source), "adaptive-v1/" + gate
+        return
     if request.reader in {"human_dialogue_preview","visual_residual_preview"}:
         visual = request.reader == "visual_residual_preview"
         receipt_path = Path("evidence/table-reasoning-v1/fit.json") if visual else Path("evidence/dialogue-stage-v1/training.json")
@@ -144,6 +160,12 @@ def selected_adapter(request):
 
 
 def restore_reader(device, source, bundle):
+    if isinstance(bundle, str) and bundle.startswith("adaptive-v1/"):
+        from radial.visual_strength import AdaptiveBridgeChat
+        bridge, gate = source
+        chat = AdaptiveBridgeChat(device, checkpoint=bridge, gate_path=gate)
+        chat.strength_digest = bundle.split("/",1)[1]
+        return chat
     if bundle == "visual-residual-v1":
         from radial.visual_residual import VisualResidualChat
         return VisualResidualChat(device, Path("models/vision-chat/controls/natural-formation.safetensors"), source)

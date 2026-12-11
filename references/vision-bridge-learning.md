@@ -61,3 +61,50 @@ Against stock the midpoint gained 3 numeric answers and lost 4. Its paired 95% d
 A secondary scoring check allowed extra times in explanations and credited the final departure–arrival pair when both replies stopped naturally. In model order (stock, previous, full bridge, half bridge) the counts were 0, 4, 16, 0 of 28. The recount independently verified 992 responses, 140 source trips and 9 paired intervals. [Timetable scoring sensitivity](../evidence/vision-bridge-midpoint-v1/answer-format.json) · [First discrepancies and original pictures](../evidence/vision-bridge-midpoint-v1/examples.json)
 
 The CLI option `--architecture bridge-midpoint` restores this configuration. [First reserved numeric question](../evidence/vision-bridge-midpoint-v1/demo/input.png) · [Fresh CLI reply and token IDs](../evidence/vision-bridge-midpoint-v1/demo/reply.json) · [Native predicted ink](../evidence/vision-bridge-midpoint-v1/demo/output.png)
+
+### Choosing the visual weight from the page
+
+A small classifier learns from cases where changing the strength changes whether the answer is correct. Each of 192 additional training images received both settings, with greedy free generation in each condition. On 28 images only full strength answered correctly and on 13 only half strength did. The remaining 151 gave the classifier no target. Fitting a balanced logistic regression used the 41 disagreements and one contrast-and-margin variant per image. The 626 coefficients including the intercept read local ink density, horizontal and vertical profiles, and the ink bounding box aspect ratio. The classifier has no access to a prompt, answer, source ID, or dataset label at inference. The four rank-32 connections share its decision. Text-only requests retain the original decoder. [Protocol](../evidence/learned-visual-strength-v1/protocol.md) · [All calibration outcomes](../evidence/learned-visual-strength-v1/fit.json)
+
+For picture features $x$, the fitted decision is $a(x)=1$ if $w^Tx+b>0$, and $a(x)=1/2$ otherwise. Each image projection becomes $Wh+a(x)UDh$. This changes only the additive correction; both settings use identical language and vision backbone weights. For a request containing several pictures the gate averages their layout features. The measured panels contain one picture per conversation.
+
+The calibration signal was concentrated by document type. On maths, full strength alone succeeded on two tables and half strength alone on 13. The four informative Chinese passages and all 22 informative timetables favoured full strength. A format-sensitive classifier can therefore improve scores even without learning which individual arithmetic operations are difficult.
+
+| New pictures | Stock Qwen | Previous table adapter | Full strength | Half strength | Learned strength |
+|---|---:|---:|---:|---:|---:|
+| Numeric tables (/160) | 142 | 93 | 128 | 141 | 141 |
+| Pictured CMRC passages (/64) | 29 | 47 | 45 | 40 | 45 |
+| Timetables, both turns (/28) | 0 | 1 | 10 | 0 | 10 |
+| Pictured XQuAD passages (/8) | 4 | 5 | 5 | 4 | 5 |
+
+Numeric tables come from TabMWP’s official test sample. The 64 CMRC development passages exclude every normalized official training passage; prior project evaluation exposure is unknown. The 28 timetable pictures have 140 trips absent from all earlier panels; their route IDs were excluded from training. Questions use the same boarding-margin pattern as training. The eight remaining XQuAD passages provide a descriptive check. The five models received identical batches within each comparison, with up to 512 generated tokens on tables and timetables and 64 on pictured passages. Every follow-up used the model’s actual first reply. [Source roster](../evidence/learned-visual-strength-v1/sources.json) · [Full outputs and decoding times](../evidence/learned-visual-strength-v1/held-freeze.json)
+
+| Learned strength minus control | Gains | Losses | Difference, percentage points (paired 95% interval) |
+|---|---:|---:|---:|
+| Numeric tables vs Previous table adapter | 56 | 8 | +30.0 (+21.2, +38.8) |
+| Numeric tables vs Stock Qwen | 7 | 8 | -0.6 (-5.6, +4.4) |
+| Timetables, both turns vs Stock Qwen | 10 | 0 | +35.7 (+17.9, +53.6) |
+| Timetables, both turns vs Full strength | 0 | 0 | +0.0 (+0.0, +0.0) |
+| Pictured CMRC passages vs Full strength | 0 | 0 | +0.0 (+0.0, +0.0) |
+
+The learned decision met the five registered comparison criteria. The margins for retaining accuracy were ten percentage points. These bootstrap intervals describe variation across the sampled cases in the given document formats. The study did not test photographed material, unfamiliar timetable designs or the pretrained backbone’s prior exposure. [Counts, intervals and per-case outcomes](../evidence/learned-visual-strength-v1/result.json)
+
+The classifier chose full strength on 14/160 numeric tables, 64/64 pictured cmrc passages, 28/28 timetables, both turns, 7/8 pictured xquad passages. Altering margin and contrast changed 5 of 260 decisions. This tests the decision alone. The original pictures supplied all reported answers.
+
+On one CPU core, five passes over 260 already-decoded images had a median decision cost of 1.09 ms per image. The serialized decision weighs 16,207 bytes. On all 260 held episodes the selected fixed-strength model and the adaptive model returned identical token IDs, text and stops. The independent audit decoded and scored 480 calibration and 1,440 held replies against the original references. [Token, timing and interval recount](../evidence/learned-visual-strength-v1/audit.json)
+
+Each timed held pass included one model restore, the text-only probe and 288 free replies on one card. Stock Qwen used 298.3 seconds for 61,018 emitted tokens; the adaptive model used 170.1 seconds for 29,994. These are observed single sequential passes, sensitive to output length and batching.
+
+Run the trained model on an image with the ordinary inference command.
+
+```bash
+python -m research.chat_long_vision "Read this table and explain your answer." \
+  --image table.png --architecture bridge-adaptive --device cuda \
+  --limit 512 --ink predicted-ink.png
+```
+
+[First held numeric image](../evidence/learned-visual-strength-v1/demo/input.png) · [Original singleton reply and stop](../evidence/learned-visual-strength-v1/demo/reply.json) · [Actual predicted ink](../evidence/learned-visual-strength-v1/demo/bridge-adaptive.png)
+
+The first entry in the earlier character-formation panel was 遞. Its specialist recovered 辵 as semantic and 虒 as phonetic and identified seal script. The same user question and the original complete and stripped pictures were also given to the document reader, with a 96-token limit. The document reader called 鹿 the form component on the complete picture and introduced 又 when the dictionary clause was removed. Both replies reached the 96-token limit. The specialist had explicitly acknowledged the missing clause. This is a previously published example outside the new scores. [Both raw answers, pixel digests and stops](../evidence/learned-visual-strength-v1/character/result.json)
+
+In the browser, the first reserved numerical table asked for the price difference between two signed items. The model read 6,047 and 2,896 and gave 3,151. On the first reserved timetable, route 101, it picked departures at 21:30 and 22:25. The first eligible departures were 21:00 and 22:00. Both runs used the same model. The timetable follow-up included the first reply and the original picture. [Numerical screenshot](../evidence/learned-visual-strength-v1/desk/arithmetic.png) · [Timetable screenshot](../evidence/learned-visual-strength-v1/desk/conversation.png) · [Timetable answers and references](../evidence/learned-visual-strength-v1/desk/result.json)
