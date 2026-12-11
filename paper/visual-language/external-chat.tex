@@ -1,0 +1,33 @@
+The extended run used 7,966,385 trainable parameters in a system of 2,135,498,417, including the pretrained backbone. We sampled external sources by identifier, excluded local training matches, and asked all models the same questions with greedy decoding. Forty of the 120 Chinese reading questions were repeated with the passage supplied exclusively as a typeset image. The public evaluation corpora may have occurred during backbone pretraining~\cite{externalchat}.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Correct responses & Stock & Step 3,000 & Step 5,760 & Half residual\\
+\midrule
+Chinese passage span (/120) & 49 & 64 & 60 & 63\\
+Pictured passage span (/40) & 11 & 20 & 19 & 21\\
+Arithmetic final numeric line (/100) & 25 & 11 & 18 & 30\\
+Arithmetic final number (/100) & 59 & 51 & 49 & 64\\
+Science label alone (/120) & 1 & 48 & 49 & 5\\
+Science choice identified (/120) & 95 & 97 & 100 & 95\\
+\bottomrule
+\end{tabular}
+\end{center}
+The half-strength model scaled each language residual once at its output and retained the complete visual merger. Relative to step 3,000 it gained 19 percentage points on the strict arithmetic measure (paired 95\% interval 8 to 30), and lost 35.8 points on science label-only compliance. The retrospective choice-content analysis accepted a label accompanied by its matching full option. For the stock model, recognizing that wording changed the score from one answer to 95. Strict scores and content scores measure different aspects of a useful reply.
+
+A further 256 updates used 768 distinct human conversation trees plus visual-curriculum replay~\cite{humanqa}. On 46 held follow-up replies (4,891 tokens), full-history loss fell from 2.309 to 2.285 bits per token. Equal weighting by conversation yielded a mean saving of 0.033 bits per token (95\% interval 0.023 to 0.045). The official IFEval checkers credited 33/64 strict prompts before and after training, versus 42/64 for stock. The updated model reached its 512-token reply cap on 28/64 prompts. An independent interactive example gave it a pictured timetable and two passenger arrival times. It read times printed in the table but twice selected a departure that violated the boarding margin.
+
+
+\paragraph{Which bus can the passenger board?}
+We trained the dialogue checkpoint on pictured timetables derived from the published MBTA schedule for 4 November 2026, numeric TabMWP training examples and human conversation replay~\cite{tableqa,humanqa}. A passenger gave an arrival time and a minimum boarding margin, then changed the arrival time after seeing the model's first reply. All 32 evaluation route IDs were excluded from training. An independent reading of the archive reproduced the departure and arrival times of all 160 held trips and the answers to all 64 passenger situations. It also reproduced all 120 numeric answers from the official TabMWP test sample. The 512 updates used 74,316 supervised tokens and took 97.3 seconds in the training loop on one RTX 4090 D, with 8.40 GiB peak allocated memory.
+
+With 64 tokens per reply, the trained model selected the correct departure and arrival on both turns for 5/32 routes. The conversation parent and the stock model each succeeded on 0/32. With an exchanged timetable the trained model dropped to 0/32. The paired 95\% interval against either parent was $+3.1$ to $+28.1$ percentage points. On the pictured numeric questions it scored 71/120 against 64/120 for the conversation parent. The stock model exhausted that budget on 119 of 120 numeric questions. In a secondary run with 512 tokens and batches of 12, numeric scores were 107, 75 and 69 for stock, the dialogue parent and the trained table reader. The table reader gained three numeric answers and lost 41 against stock (paired 95\% interval $-40.8$ to $-22.5$ percentage points). On the same 32 bus routes the three systems scored zero, zero and six. The table reader produced 2,061 tokens across these 184 replies against 55,301 for stock. Its shorter replies improved timetable completion and impaired mathematical accuracy.
+
+\paragraph{Preserving text generation.}
+In a conversation containing an image the decoder applies its trained residuals throughout generation, including steps that reuse the past cache. In a text-only conversation each adapted projection $Wh+UDh$ returns $Wh$, as do the corresponding embedding and lexical readout. Induction over the common greedy token and cache yields the original text trajectory. On six alternating singleton requests the first-step logits were equal across the entire vocabulary and every generated token and stop matched its corresponding parent. On 48 further Chinese passages presented as images, the resulting model gave 22 exact answers against 17 for stock (eight gains, three losses; paired 95\% interval $-2.1$ to $+22.9$ points). The 7.97 million learned parameters supplement a 2.14-billion-parameter deployment. The experiments measure the cost of adaptation and give no evidence of a tenfold reduction in total parameters.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=.84\linewidth]{../../evidence/visual-residual-v1/desk/conversation.png}
+\caption{A two-turn browser conversation with the image-conditioned model. Route 70 was selected as the first route with both answers correct in the earlier 64-token batch. In a new singleton session the model again chose 19:53 (arrival 20:36) for a passenger reaching the stop at 19:18. With the same seven-minute boarding margin and an updated arrival of 19:48 it chose 20:23 (arrival 21:06). On route 712 the model listed several trips, including an ineligible departure. In numeric table item 8018 it gave 4,767 for a difference of 4,727 listeners.}
+\end{figure}

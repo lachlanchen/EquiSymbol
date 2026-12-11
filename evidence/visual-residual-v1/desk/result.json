@@ -1,0 +1,101 @@
+{
+  "checkpoint": "f0aa6d86d8498ff1da0f67f21570c5ff2522dcd227af1e0047bcfe2bb59f9dde",
+  "selection": "First both-correct route in the frozen 64-token batch; live singleton at 256 tokens.",
+  "route": "70",
+  "id": "70/1/86944/730/78477629",
+  "source": "660cbf1939cb3066da27bdf0289e893a864283cbb8bf524d8141588cb3f0d54d",
+  "expected": [
+    "19:53 → 20:36",
+    "20:23 → 21:06"
+  ],
+  "source_zoom_verified": true,
+  "turns": [
+    {
+      "conditioning": "image_residual",
+      "prompt": "我在 19:18 到站，必须至少提前 7 分钟候车。图中第一趟能坐上的车几点发车、几点到终点？",
+      "reply": "19:53 → 20:36",
+      "stop": "eos",
+      "ids": [
+        16,
+        24,
+        25,
+        20,
+        18,
+        11397,
+        220,
+        17,
+        15,
+        25,
+        18,
+        21,
+        151645
+      ],
+      "device": "cuda",
+      "wall_seconds": 6.518742778338492
+    },
+    {
+      "conditioning": "image_residual",
+      "prompt": "保持刚才的候车要求，我改成 19:48 到站。请重新给出最早可乘班次的发车和到达时间。",
+      "reply": "20:23 → 21:06",
+      "stop": "eos",
+      "ids": [
+        17,
+        15,
+        25,
+        17,
+        18,
+        11397,
+        220,
+        17,
+        16,
+        25,
+        15,
+        21,
+        151645
+      ],
+      "device": "cuda",
+      "wall_seconds": 9.347547113895416
+    }
+  ],
+  "translation": {
+    "conditioning": "stock_text",
+    "prompt": "请译成自然的英文：请把蓝色文件夹留在二楼前台，我明早九点来取。",
+    "reply": "Please leave the blue folder on the front desk on the second floor. I'll come to pick it up at 9 a.m. tomorrow.",
+    "stop": "eos",
+    "ids": [
+      5501,
+      5274,
+      279,
+      6303,
+      8527,
+      389,
+      279,
+      4065,
+      18010,
+      389,
+      279,
+      2086,
+      6422,
+      13,
+      358,
+      3278,
+      2525,
+      311,
+      3735,
+      432,
+      705,
+      518,
+      220,
+      24,
+      264,
+      744,
+      13,
+      16577,
+      13,
+      151645
+    ],
+    "device": "cuda",
+    "wall_seconds": 7.715694393962622
+  },
+  "screenshot": "0f42231cb54726a6936e16ac3fbf6c2cc295be7d6391b1f1614843ca51b802cb"
+}

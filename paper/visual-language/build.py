@@ -385,6 +385,16 @@ def build():
         evidence["formation_views"] = {f:sha(formation/f) for f in ("fit.json","repeat-fit.json","source-audit.json","results.json","view-control.json")}
     if (transfer / "results.json").exists():
         evidence["formation_question_transfer"] = {f:sha(transfer/f) for f in ("reservation.json","fit.json","results.json")}
+    external = REPO / "evidence"
+    reports = (
+        "public-qa-v1/freeze.json", "public-qa-v1/scores.json", "public-qa-v1/arc-content.json",
+        "dialogue-stage-v1/training.json", "dialogue-stage-v1/likelihood.json", "dialogue-stage-v1/ifeval-grades.json",
+        "table-reasoning-v1/fit.json", "table-reasoning-v1/scores.json", "table-reasoning-v1/source-recount.json",
+        "table-reasoning-v1/long-answers.json", "table-reasoning-v1/general-retention.json",
+        "visual-residual-v1/freeze.json", "visual-residual-v1/result.json",
+        "visual-residual-v1/desk/result.json", "visual-residual-v1/desk/conversation.png",
+    )
+    evidence["external_general_questions"] = {name: sha(external / name) for name in reports}
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
 

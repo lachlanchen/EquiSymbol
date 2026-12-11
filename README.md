@@ -18,6 +18,12 @@ The optional bilingual reader learned from 803 pictured entries. On 24 different
 
 ## Multimodal chat and continual training
 
+**Try your own translated message or upload a pictured passage.** The visual chat runs a single Qwen3-VL-2B backbone. Text-only conversations retain its original language generation. Attaching an image activates a visual update trained on pictured reading, dialogue, schedules and tables. On 48 additional Chinese passages it answered 22 questions exactly, versus 17 for the original backbone. At a 512-token limit it answered both turns correctly on 6/32 unseen bus routes. It lost accuracy on pictured arithmetic, with 69/120 correct against 107/120 for stock. [Open the chat on lachlanserver](http://127.0.0.1:8182/?model=visual) · [Run the notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb) · [Full evaluation, including errors](references/visual-residual-serving.md)
+
+The chat below shows the first route selected from the successful short-budget cases. Given a seven-minute boarding margin, changing the arrival time from 19:18 to 19:48 changes the earliest usable departure from 19:53 to 20:23. Both replies were freely generated in the browser. [Inspect the original timetable](evidence/visual-residual-v1/desk/source.png)
+
+[![Actual two-turn chat about the pictured MBTA route 70 timetable](evidence/visual-residual-v1/desk/conversation.png)](evidence/visual-residual-v1/desk/result.json)
+
 One visual decoder is undergoing extended training on 991,511 eligible records from translation, dialogue, pictured reading, historical dictionaries, charts, science and books. The workstation serves the development-selected checkpoint in a separate preview. [Training method, screenshot and evaluation](research/long-vision-training.md) · [Open the preview on lachlanserver](http://127.0.0.1:8182/?model=training)
 On a pictured 休 entry, update 3,000 recovered the head and the clause “从人依木”. On 32 reserved heads it gave both fields on two intact pages. The screenshot shows the actual response. [Checkpoint and paired results](research/long-vision-training.md#first-checkpoint-after-adding-the-formation-clauses)
 

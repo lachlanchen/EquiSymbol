@@ -68,6 +68,8 @@ def generate_reply(chat, turns, images, request, weight, device):
     if request.symbol_probabilities:
         output["symbol_probabilities"] = align(trace, output["ids"])
     effective = output.get("evidence", {}).get("adapter", weight)
+    if request.reader == "visual_residual_preview":
+        output["conditioning"] = "image_residual" if images else "stock_text"
     return dict(**output, base="Qwen3-VL-2B-Instruct", adapter_sha256=effective, device=device)
 
 
