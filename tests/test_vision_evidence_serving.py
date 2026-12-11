@@ -19,3 +19,10 @@ def test_evidence_configuration_is_bound_to_both_parent_and_artifact(tmp_path,mo
     config.write_text("updated")
     with pytest.raises(ValueError,match="changed"):
         serving.configuration("a")
+
+
+def test_oversized_page_is_rejected_before_evidence_forward():
+    import torch
+    from radial.vision_evidence import state_feature
+    with pytest.raises(ValueError,match="4096-token"):
+        state_feature(None,{"input_ids":torch.zeros((1,4097),dtype=torch.long)})

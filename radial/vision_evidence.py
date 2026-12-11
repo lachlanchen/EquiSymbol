@@ -16,6 +16,8 @@ ACTIVE = Path("models/vision-chat/page-evidence.json")
 @torch.inference_mode()
 def state_feature(chat, inputs):
     # Read the last question state before any reply token exists.
+    if inputs["input_ids"].shape[-1] > 4096:
+        raise ValueError("Conversation exceeds the 4096-token serving budget")
     state=chat.model.model(**inputs,use_cache=False).last_hidden_state[0,-1].float()
     return torch.nn.functional.normalize(state,dim=0).cpu().numpy()
 
