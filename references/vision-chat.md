@@ -4,6 +4,8 @@ EquiSymbol accepts free-form messages in English and Chinese, with up to four im
 
 On lachlanserver, both links open in a browser. The direct chat accepts new prompts. The desktop link shows the same application in the shared review window. [Local chat](http://127.0.0.1:8182/) · [Live noVNC desktop](http://127.0.0.1:6178/vnc.html?autoconnect=1&resize=scale&path=websockify)
 
+For a Chinese reading question, attach a page and ask in your own words. Follow-up messages in the same conversation can use that image. The current model answered both questions exactly on 38 of 64 reserved pages, compared with 15 before the latest update. [Evaluation and examples](paired-page-reading.md)
+
 ## Run the accepted checkpoint
 
 From a Linux checkout, install the environment and start the normal chat API. The serving installer downloads the pinned Qwen backbone and verifies it against the published hashes. The adapter and typeset alphabet ship with this repository. Open the local address printed by the server.

@@ -284,6 +284,36 @@ def build():
                    f"Across 16 additional dictionary families it reproduced {utility['additional_book_equal']} original responses, "
                    f"and it reproduced {utility['text_equal']}/160 text-only responses. The additional families had supplied training "
                    "material to the page residual and were held out of classifier fitting. Upstream pretraining exposure is unknown.")
+    paired_reading = PUBLIC / "paired-reading/decision.json"
+    if paired_reading.exists():
+        paired_study = load(paired_reading)
+        released, updated = (paired_study["counts"][k]["all"] for k in ("released","paired"))
+        train = load(paired_reading.parent/"fit.json")
+        txt.append(r"\subsection*{Two natural questions about the same page}")
+        txt.append(f"Each of {train['families']:,} Chinese training passages supplied two authentic questions with "
+                   f"distinct answer spans, evenly split between CMRC and DRCD~\\cite{{cmrc,drcd}}. The same image was "
+                   f"shown with each unmodified question. A single graphics card trained the reading residual on "
+                   f"{train['rows']:,} presentations in {train['seconds']/60:.1f} minutes. Both evidence classifiers "
+                   "used one multimodal state to select the residual before free generation.")
+        lo, hi = paired_study["paired"]["exact"]["ci"]
+        txt.append(f"Across 64 further development articles, exact span matches changed from {released['exact']} "
+                   f"to {updated['exact']} out of 128, a paired 95\\% interval of {100*lo:+.1f} to {100*hi:+.1f} percentage "
+                   f"points for the difference. Both questions were exact on {released['both']} and {updated['both']} pages. "
+                   f"On the first natural question per page, a single masked model reader credited {released['whole']} "
+                   f"and {updated['whole']} complete facts, allowing longer answers and checking added details against the "
+                   f"passage. Exchanged-page evidence refusals changed from {released['decline']} to {updated['decline']} "
+                   f"out of 64. The registered release criteria were " + ("met." if paired_study["accepted"] else "missed.") +
+                   " Both tests used re-typeset pages of published texts. Upstream exposure is unknown.")
+        layouts = [load(paired_reading.parent / (arm + "-layout.json"))["counts"]
+                   for arm in ("released", "paired")]
+        middle = paired_study["paired"]["whole"]["ci"]
+        txt.append(f"The paired interval for the change in complete meaning was {100*middle[0]:+.1f} to "
+                   f"{100*middle[1]:+.1f} percentage points. On a separately specified subset of 32 first "
+                   f"questions with a second typeface and line width, exact matches increased from "
+                   f"{layouts[0]['serif']['exact']} to {layouts[1]['serif']['exact']}. With the image omitted "
+                   f"the previous system gave {layouts[0]['no_page']['exact']} exact answers on those questions. "
+                   f"The updated system reproduced {paired_study['books_identical']} of 24 earlier book replies "
+                   f"token for token and answered {paired_study['chart_science']} of 48 chart and science questions correctly.")
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
@@ -304,7 +334,7 @@ def build():
     for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path),("reading_pairs",paired_path),("conventional_batching",attention_timing),("int8",storage_path),("reference_books",book_path),("formation_review",meaning_path),("pictured_review",pictured_path),("lossless",exact_path),("native",native_path),("deterministic",deterministic_path)):
         if path.exists():
             evidence[name]=sha(path)
-    for cohort in ("grounded-pages", "page-evidence", "page-utility"):
+    for cohort in ("grounded-pages", "page-evidence", "page-utility", "paired-reading"):
         decision = PUBLIC / cohort / "decision.json"
         if decision.exists():
             evidence[cohort] = sha(decision)
