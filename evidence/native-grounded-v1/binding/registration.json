@@ -1,0 +1,27 @@
+{
+  "study": "Retrospective diagnosis on the previously evaluated 64 article pairs. Both checkpoints and all free outputs are frozen. No new generation, fitting or deployment criterion.",
+  "bindings": {
+    ".local/native-glyph-v1/source-copy/held.json": "e329efbc39a688d9fdf5c912849acba59e25eaacd9283404c5f606ed9de9b986",
+    "evidence/native-glyph-v1/source-copy/data.json": "8fb059216fc9f26e9fc8be5005682316f13275c9766e7b84ffd30c92d5977ced",
+    "evidence/native-grounded-v1/old-reading/result.json": "980d9449fb46cd6923a463920a9bd4dd20baf3c590f7850735e2d55a055cfc26",
+    "evidence/native-grounded-v1/old-reading/answers.jsonl.gz": "7e0de2df89b030022076fc80fde21e0106ef09d8564f0f597989955c71aa7aec",
+    "evidence/native-balanced-v1/article-answers.jsonl.gz": "0b694c0af58cb933a8028ff0bc667e5a21c100ee997ec496a690e9804313b92c",
+    "evidence/native-balanced-v1/selection.json": "d9b02e63e51706d28a4f435b06fd8f0a97d4b3f5bb7ddb85e0752594415978ae",
+    "evidence/native-grounded-v1/retention/result.json": "d260d141876ad7832a9d929a36160fb2fc3a7c9ad444b0995c505f3118cffe96",
+    "models/native-glyph/tokenizer.json": "d98595c6aef70d95f72748582fb9b4f53d76dd58c1ae1dd702ad7c84e1caf5e4",
+    "radial/native_glyph.py": "bab189f4008a956a5b74851812410caafa8f3f1f173e74b6e5f0567bba99cede",
+    "radial/native_chat.py": "0c1bcce74a8ddad44162b022d9a4140cf6a5cab26fd6968c60081e007c80526c",
+    "research/native_copy_data.py": "04fa70dd755a62b2295ef9e93eb8a2c10f27aa6f2005eb48b798e6442a284de1",
+    "research/assess_native_copy.py": "80ba5923ab3ee9da62c35d754f1956c7148d6143f7ce5d189b335273392c618b",
+    "research/public_qa_score.py": "b08b844d16e6826de634f614003bb1159cef81992337f2c4fa635b6aa17b8594",
+    ".local/native-glyph-v1/balanced/terminal/model.safetensors": "f7ce6494cd6907b65d86ef8ccd2a96dde48bfa470550133f3e5bb4dbbda9d341",
+    ".local/native-glyph-v1/balanced/terminal/release.json": "93a8696edc952b677fc160ba748ef29841d9edbd0443d03ffc6165c6d4b18fee",
+    ".local/native-glyph-v1/grounded/terminal/model.safetensors": "80333a087ae1c19190cefd97c9c031e8e629e410a9c208e7a0c77ed20cbf9a00",
+    ".local/native-glyph-v1/grounded/terminal/release.json": "ce723058849d953da640af985be1d71818a7ea1dac676dd9b0a073aa474dc255"
+  },
+  "sample": "Exactly two stored questions per article in original roster order, 32 articles per language. Only original passages and original-view archived free answers. Four teacher-forced cells per article and model.",
+  "inputs": "Use the registered reading_request and original native chat prefix. Each target uses the first stored authentic answer; use a leading space for the English answer as in the enrolled training codec and append EOS. Score each entire target including EOS conditioning on original passage and one question. Score every fitting cell without truncation; log any missing cell or invalid/ambiguous encoding. Only compare complete matrices with distinct encoded alternatives. Keep all rows and free-output classifications including excluded matrices.",
+  "measurement": "Use the ordinary evaluated model.hidden and model.distribution. Retain each native token log probability, sum in binary64 natural log units. Reference answer lengths need no normalization. Assignment margin L00+L11-L01-L10, positive correct, negative reversed. Absolute margin <=1e-6 nats is a tie. Record exact zero, both sums, row-wise independent reference preference, and per-answer contrasts holding wording fixed. Additive row or column offsets cancel. Reconstruct margins independently by removing both row and column effects.",
+  "free": "Use existing study normalized exact plus EOS over every authentic alternative. For wrong outputs record separately whole nonempty stripped output occurs verbatim in the original passage (case sensitive, no other transformation), companion reference match (both literal and original normalized criterion), failure to stop, and overlaps. Report both free hits per article and joint assignment/free contingency, all articles, both models and languages. Describe first-address gains/misses and distinguish a supplied two-answer choice from free production.",
+  "resources": "One CPU, at most 3 GiB, MemorySwapMax=0, CPU only. Preserve all matrices and source/reply bindings."
+}
