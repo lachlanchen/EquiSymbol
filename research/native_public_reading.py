@@ -60,13 +60,14 @@ def cases(folder):
     return weights,meta["answers"],selected
 
 
-def replay(folder,destination):
+def replay(folder,destination,reading_checkpoint=False):
     weights,answers,chosen=cases(folder)
     destination.mkdir(parents=True,exist_ok=True);receipts={}
     with sync_playwright() as pw:
         browser=pw.chromium.connect_over_cdp("http://127.0.0.1:9478")
         tab=next(p for c in browser.contexts for p in c.pages if p.url.startswith(SITE))
-        tab.goto(SITE+"?reading="+weights[:16],wait_until="domcontentloaded")
+        url = SITE + ("?checkpoint=reading&" if reading_checkpoint else "?") + "reading=" + weights[:16]
+        tab.goto(url,wait_until="domcontentloaded")
         for tag in sorted(chosen, key=lambda name: (name == "zh-gain", name)):
             page,q,row,old,swapped=chosen[tag]
             tab.locator("#clear").click()
@@ -88,11 +89,12 @@ def replay(folder,destination):
                 source=page["key"],request_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                 generated=actual,stop=row["stop"],parent=old["text"],exchanged=swapped["text"] if swapped else None,
                 screenshot=sha(screenshot))
-    put(destination/"result.json",dict(weights=weights,archive=answers,selection="first source-dependent exact gain and first miss in each language",cases=receipts))
+    put(destination/"result.json",dict(url=url,weights=weights,archive=answers,selection="first source-dependent exact gain and first miss in each language",cases=receipts))
     print({k:(r["question"],r["generated"]) for k,r in receipts.items()},flush=True)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder",type=Path);p.add_argument("destination",type=Path)
-    args=p.parse_args();replay(args.folder,args.destination)
+    p.add_argument("--reading-checkpoint", action="store_true")
+    args=p.parse_args();replay(args.folder,args.destination,args.reading_checkpoint)

@@ -1,0 +1,135 @@
+{
+  "weights": "80333a087ae1c19190cefd97c9c031e8e629e410a9c208e7a0c77ed20cbf9a00",
+  "parent": "f7ce6494cd6907b65d86ef8ccd2a96dde48bfa470550133f3e5bb4dbbda9d341",
+  "panel": "e329efbc39a688d9fdf5c912849acba59e25eaacd9283404c5f606ed9de9b986",
+  "receipt": {
+    "weights": "80333a087ae1c19190cefd97c9c031e8e629e410a9c208e7a0c77ed20cbf9a00",
+    "answers": "7e0de2df89b030022076fc80fde21e0106ef09d8564f0f597989955c71aa7aec",
+    "rows": 256,
+    "seconds": 96.6050040628761
+  },
+  "baseline": {
+    "en": {
+      "original": {
+        "articles": 32,
+        "questions": 64,
+        "both": 0,
+        "exact": 0,
+        "f1": 0.06061921808292661
+      },
+      "exchanged": {
+        "articles": 32,
+        "questions": 64,
+        "both": 0,
+        "exact": 0,
+        "f1": 0.03494593796903579
+      }
+    },
+    "zh": {
+      "original": {
+        "articles": 32,
+        "questions": 64,
+        "both": 2,
+        "exact": 12,
+        "f1": 0.33315342308227297
+      },
+      "exchanged": {
+        "articles": 32,
+        "questions": 64,
+        "both": 0,
+        "exact": 0,
+        "f1": 0.09128812830989458
+      }
+    }
+  },
+  "candidate": {
+    "en": {
+      "original": {
+        "articles": 32,
+        "questions": 64,
+        "both": 5,
+        "exact": 19,
+        "f1": 0.3695310459556783
+      },
+      "exchanged": {
+        "articles": 32,
+        "questions": 64,
+        "both": 0,
+        "exact": 0,
+        "f1": 0.03250470594220595
+      }
+    },
+    "zh": {
+      "original": {
+        "articles": 32,
+        "questions": 64,
+        "both": 3,
+        "exact": 15,
+        "f1": 0.4175764567593949
+      },
+      "exchanged": {
+        "articles": 32,
+        "questions": 64,
+        "both": 0,
+        "exact": 0,
+        "f1": 0.06261012099656554
+      }
+    }
+  },
+  "examples": {
+    "en-miss": {
+      "id": "en/5729784b1d046914007794cd",
+      "key": "00999dbf157bf9c78ed8d35172549894650da0db953953c96370d92ea468d819",
+      "source": "Chloroplast",
+      "question": "What gets the Z-ring in the right place?",
+      "references": [
+        "The Min system",
+        "Min system"
+      ],
+      "actual": " MinD",
+      "parent": "The MinD government has a majority of the chloroplast, preventing Z-ring, and forming filaments.",
+      "stop": "eos",
+      "exchanged": " the owner"
+    },
+    "en-gain": {
+      "id": "en/56dfad0a7aa994140058dfca",
+      "key": "00b6d66d33342d07385e98b4336ea91f16919bb0138bf061397ffecf678a64c7",
+      "source": "Nikola_Tesla",
+      "question": "What did Tesla claim to perfect while at the exchange?",
+      "references": [
+        "a telephone repeater or amplifier"
+      ],
+      "actual": " a telephone repeater or amplifier",
+      "parent": "The Budapest Telephone Exchange was functional and Tesla, which was also done by the Central Telegraph Office instead.",
+      "stop": "eos",
+      "exchanged": " a number of their allies to Temüjin"
+    },
+    "zh-miss": {
+      "id": "zh/DEV_1525_QUERY_0",
+      "key": "02060b0daaaa588a79bd7e5a98bd5cd3c9838d65c2d93198f5724dff9aa01e26",
+      "source": "零食物语",
+      "question": "零食物语专门销售哪个国家的零食？",
+      "references": [
+        "日本"
+      ],
+      "actual": "2004年",
+      "parent": "上海、北京、顺德等",
+      "stop": "eos",
+      "exchanged": "美国"
+    },
+    "zh-gain": {
+      "id": "zh/DEV_433_QUERY_1",
+      "key": "0bc0264aa727f990c8f58bfd91a2f2124646ea463c51657a96db32f65e2c3381",
+      "source": "一吨碳挑战",
+      "question": "加国政府由自由党主政的2003年至2006年间，通过多少经费来挹注为此计划？",
+      "references": [
+        "4亿5000万加元"
+      ],
+      "actual": "4亿5000万加元",
+      "parent": "4亿5000万加元的经费",
+      "stop": "eos",
+      "exchanged": "10人"
+    }
+  },
+  "scope": "Repeated evaluation on previously tested articles"
+}

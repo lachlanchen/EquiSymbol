@@ -12,7 +12,9 @@ async function bytes(url, sha) {
   return b;
 }
 async function load() {
-  const r=await fetch(new URL("./checkpoint.json",import.meta.url),{cache:"no-cache"});
+  const useReading = new URL(import.meta.url).searchParams.get("checkpoint") === "reading";
+  const filename = useReading ? "./checkpoint-reading.json" : "./checkpoint.json";
+  const r=await fetch(new URL(filename,import.meta.url),{cache:"no-cache"});
   if (!r.ok) throw Error("Missing native release");
   const manifest=await r.json();
   if (!/^[a-f0-9]{40}$/.test(manifest.revision)) throw Error("Invalid release revision");

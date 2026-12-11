@@ -2,6 +2,12 @@ const $=id=>document.getElementById(id);
 const element=(tag,text)=>{const node=document.createElement(tag); node.textContent=text; return node;};
 let worker, picture=null, url="", messages=[], busy=false, last=null;
 
+const readingCheckpoint = new URLSearchParams(location.search).get("checkpoint") === "reading";
+if (readingCheckpoint) {
+  document.querySelector("h1").textContent = "视觉对话 · 阅读实验版";
+  document.querySelector(".intro").textContent = "粘贴一段原文，再问一个能从文中回答的问题。本页使用第 265,386 步的实验权重，在你的浏览器中生成回答。";
+}
+
 function status(s) { $("status").textContent=s; }
 function attachment(file) {
   if (url) URL.revokeObjectURL(url);
@@ -47,7 +53,9 @@ function fail(msg) {
 }
 function getWorker() {
   if (worker) return worker;
-  worker=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
+  const workerUrl = new URL("./worker.mjs", import.meta.url);
+  if (readingCheckpoint) workerUrl.searchParams.set("checkpoint", "reading");
+  worker = new Worker(workerUrl, {type:"module"});
   worker.onerror=e=>{worker?.terminate();worker=null;fail(e.message||"计算失败，请检查网络和浏览器。");};
   worker.onmessage=({data})=>{
     if (data.kind==="loading") status("正在加载并校验模型权重…");
