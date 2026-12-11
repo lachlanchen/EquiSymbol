@@ -20,6 +20,16 @@ RUN = Path(".local/native-glyph-v1")
 def restore(folder=None):
     live = RUN/"checkpoint.json"
     decision = RUN/"dialogue/preferred.json"
+    reading = RUN/"source-copy/selection.json"
+    if folder is None and reading.exists() and decision.exists():
+        candidate = json.loads(reading.read_bytes())
+        choice = json.loads(decision.read_bytes())
+        predecessor = choice["candidate"] if choice["preferred"]=="candidate" else choice["parent"]
+        if candidate["qualified"] and candidate["parent"]==predecessor:
+            folder = RUN/"source-copy/terminal"
+            signed = json.loads((folder/"release.json").read_bytes())
+            if signed["weights"]!=candidate["weights"] or signed["parent"]!=predecessor:
+                raise ValueError("Source reading checkpoint binding failed")
     if folder is None and decision.is_file():
         choice = json.loads(decision.read_bytes())
         if choice["preferred"] == "candidate":
@@ -43,7 +53,11 @@ def restore(folder=None):
     if (header.get("model")!="EquiSymbol Native Glyph LM" or header.get("initialization")!="random"
         or int(header["step"])!=receipt["step"]):
         raise ValueError("Checkpoint metadata differs from its release")
-    model = NativeGlyphLM()
+    if receipt.get("source_copy_rank"):
+        from radial.native_copy import NativeCopyLM
+        model = NativeCopyLM(rank=receipt["source_copy_rank"])
+    else:
+        model = NativeGlyphLM()
     model.load_state_dict(load(blob),strict=True)
     return model.eval(),codec(),receipt
 

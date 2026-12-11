@@ -18,7 +18,10 @@ def generate_cached(model, tok, messages, picture=None, limit=64):
         im = image_tensor(picture)[None].to(device)
         visual = model.patch(im.float()/255).flatten(2).transpose(1,2) + model.image_pos
     cache=[]
+    pointer=getattr(model,"copy_head",None)
+    memory=None
     def hidden(tokens, position):
+        nonlocal memory
         prefill = position==0
         x=torch.tensor([tokens],device=device)
         h=model.words(x)+model.pos(torch.arange(position,position+len(tokens),device=device))
@@ -39,18 +42,31 @@ def generate_cached(model, tok, messages, picture=None, limit=64):
             attn=F.scaled_dot_product_attention(q,k,v,is_causal=prefill)
             h=h+layer.proj(attn.transpose(1,2).reshape(b,t,d))
             h=h+layer.ff(layer.ln2(h))
+        if pointer is not None and memory is None:
+            states=model.norm(h[:,-len(tokens):])
+            memory=pointer.memory(states,x,torch.tensor([len(tokens)],device=device))
+            return states[:,-1]
         return model.norm(h[:,-1])
     h=hidden(ids,0)
     output,tiles,trace=[],[],[]
     for i in range(limit):
-        logp=model.distribution(h)[0]
-        token=int(logp.argmax())
+        if pointer is None:
+            logp=model.distribution(h)[0]
+            token=int(logp.argmax())
+        else:
+            probabilities,copied,gate=pointer.generation(model,h,memory)
+            token=int(probabilities[0].argmax())
         if token==EOS:
             break
         group,slot=divmod(token,64)
-        group_logp=model.root(h).float().log_softmax(-1)[0,group]
-        trace.append(dict(token=token,group=group,slot=slot,p_group=float(group_logp.exp()),
-                          p_slot_given_group=float((logp[token]-group_logp).exp())))
+        if pointer is None:
+            group_logp=model.root(h).float().log_softmax(-1)[0,group]
+            factors=dict(p_group=float(group_logp.exp()),p_slot_given_group=float((logp[token]-group_logp).exp()))
+        else:
+            group_mass=probabilities[0].view(100,64)[group].sum()
+            factors=dict(p_group=float(group_mass),p_slot_given_group=float(probabilities[0,token]/group_mass),
+                         p_copy=float(gate[0]),p_copy_given_token=float(copied[0,token]/probabilities[0,token]))
+        trace.append(dict(token=token,group=group,slot=slot,**factors))
         tiles.append((255*model.ink_head(h).sigmoid()).round().to(torch.uint8).cpu().numpy().reshape(8,16))
         output.append(token)
         ids.append(token)

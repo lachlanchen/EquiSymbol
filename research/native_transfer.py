@@ -85,10 +85,14 @@ def measure(folder, dest):
     panel=read(RUN/"transfer.json")
     receipt=read(folder/"release.json")
     assert sha(folder/"model.safetensors")==receipt["weights"]
-    model=NativeGlyphLM()
-    model.load_state_dict(load_file(str(folder/"model.safetensors")),strict=True)
-    model.eval()
-    tok=codec()
+    if receipt.get("source_copy_rank"):
+        from radial.native_chat import restore
+        model,tok,_=restore(folder)
+    else:
+        model=NativeGlyphLM()
+        model.load_state_dict(load_file(str(folder/"model.safetensors")),strict=True)
+        model.eval()
+        tok=codec()
     def answer(prompt,picture,limit):
         reply,_=model.reply(tok,[("user",prompt)],picture,limit)
         return reply

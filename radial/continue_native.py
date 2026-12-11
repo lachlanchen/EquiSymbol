@@ -44,7 +44,8 @@ def export(run, model, parent, step, targets, validation, device):
     tmp.replace(weights)
     save_json(checkpoint / "release.json", dict(weights=file_sha(weights), step=current,
               parent=parent["weights"], targets=parent["targets"]+targets,
-              local_steps=step, local_target_tokens=targets, validation=scores))
+              local_steps=step, local_target_tokens=targets, validation=scores,
+              source_copy_rank=getattr(getattr(model,"copy_head",None),"rank",None)))
     return scores
 
 
