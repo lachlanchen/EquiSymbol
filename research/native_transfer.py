@@ -135,10 +135,14 @@ def capture(step,folder):
         raise ValueError(f"Expected step {step}, got {receipt['step']}")
     folder.mkdir(parents=True,exist_ok=True)
     target=folder/"model.safetensors"
-    os.link(RUN/"preview.safetensors",target)
-    if sha(target)!=receipt["weights"]:
-        target.unlink()
-        raise ValueError("Checkpoint switched while capturing")
+    if target.exists():
+        if sha(target)!=receipt["weights"]:
+            raise ValueError("The existing snapshot belongs to another checkpoint")
+    else:
+        os.link(RUN/"preview.safetensors",target)
+        if sha(target)!=receipt["weights"]:
+            target.unlink()
+            raise ValueError("Checkpoint switched while capturing")
     put(folder/"release.json",{k:receipt[k] for k in ("step","weights","targets","domains","active_seconds")})
 
 

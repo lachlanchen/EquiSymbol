@@ -1,6 +1,5 @@
 """Bind the final checkpoint assessments and choose the locally preferred chat state."""
 from pathlib import Path
-import os
 
 from research.native_dialogue_data import WORK
 from research.native_glyph_data import RUN,put,read,sha
@@ -13,6 +12,9 @@ def finish():
     if not (base/"release.json").is_file():
         capture(read(RUN/"exit.json")["step"],base)
     for name,folder in (("base",base),("candidate",WORK/"terminal")):
+        expected = result["parent" if name=="base" else "weights"]
+        if read(folder/"release.json")["weights"]!=expected or sha(folder/"model.safetensors")!=expected:
+            raise ValueError("The assessed conversation weights differ from the terminal checkpoint")
         dest=WORK/(name+"-transfer.json")
         if not dest.is_file():
             measure(folder,dest)
