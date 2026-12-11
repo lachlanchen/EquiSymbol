@@ -8,9 +8,9 @@
 
 EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. The same model reads text and pictures, generates a token sequence and predicts an ink tile at each step. Its training pool includes 339 million Chinese and English pretraining tokens plus supervised visual and language tasks. The public chat downloads the native checkpoint and generates answers on your device. The workstation also serves the latest local training checkpoint. [Model, commands and measurements](models/native-glyph/README.md) · [Chat in your browser with the trained weights](https://lachlan.lazying.art/EquiSymbol/chat/) · [Python notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)
 
-[![EquiSymbol Native reading an uploaded numeral in the public browser](evidence/native-glyph-v1/browser-94000/desk-first-development.png)](https://lachlan.lazying.art/EquiSymbol/chat/)
+[![EquiSymbol Native reading an uploaded numeral in the public browser](evidence/native-glyph-v1/browser-184140/desk-first-development.png)](https://lachlan.lazying.art/EquiSymbol/chat/)
 
-The two fixed uploads elicited `483` for a three-digit image and `6030` for an image of `6037` in a different typeface. Both replies match Python inference from the same 94,000-update checkpoint. [Original public browser records](evidence/native-glyph-v1/browser-94000/public-desk.json)
+After 184,140 updates on one RTX 4090 D, the browser model read a three-digit image as `483` and an image of `6037` in a different typeface as `8056`. Its generated token sequences on six pictured and conversational inputs matched Python. [Actual public browser replies](evidence/native-glyph-v1/browser-184140/public-desk.json) · [Training and held language loss](evidence/native-glyph-v1/terminal/base-fit.json)
 
 On the pictured dictionary entry for 洼, the edition gives 水 as the meaning component and 圭 as the sound component. The 94,000-update model instead answered 足 and 卒. On the full ARC-Challenge science test it selected the right answer on 249 of 1,172 questions with length normalization (21.2%, against 25.0% expected for uniform guesses). [Actual pictured reply](evidence/native-glyph-v1/browser-94000/public-character.json) · [All science scores](evidence/native-glyph-v1/arc-challenge/step-94000/result.json)
 
