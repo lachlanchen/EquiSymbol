@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## 시각 언어 모델
+
+EquiSymbol Native는 RTX 4090 D 한 장으로 처음부터 학습한 2,105만 매개변수 모델입니다. 브라우저에서 글과 이미지를 읽습니다. 새 지문에서 정확히 맞힌 답은 영어 64문항 중 5개에서 14개로, 중국어 64문항 중 4개에서 7개로 늘었습니다. 중국어 개선 폭의 신뢰구간에는 0이 포함됩니다. [채팅 열기](https://lachlan.lazying.art/EquiSymbol/chat/) · [평가 결과](../evidence/native-grounded-v1/reading/result.json)
+
 ## GPU 한 장으로 학습하는 중국어·영어 대화 모델
 
 EquiSymbol은 단어 조각의 모양을 읽고 다음 토큰을 선택하기 전에 그 픽셀을 예측합니다. 로컬 채팅에서 텍스트와 이미지를 입력하고 실제로 생성한 토큰의 확률을 확인할 수 있습니다. [채팅과 학습](../references/vision-chat.md) · [데이터와 참고 자료](../references/training-materials.md)

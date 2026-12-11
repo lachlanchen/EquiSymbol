@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## Mô hình ngôn ngữ thị giác
+
+EquiSymbol Native có 21,05 triệu tham số, được huấn luyện từ đầu trên một RTX 4090 D và đọc văn bản cùng hình ảnh trong trình duyệt. Trên các bài đọc mới, số câu trả lời khớp chính xác tăng từ 5 lên 14 trên 64 câu tiếng Anh và từ 4 lên 7 trên 64 câu tiếng Trung. Khoảng tin cậy của mức tăng trong tiếng Trung bao gồm 0. [Mở trò chuyện](https://lachlan.lazying.art/EquiSymbol/chat/) · [Kết quả](../evidence/native-grounded-v1/reading/result.json)
+
 ## Trò chuyện song ngữ trên một GPU
 
 EquiSymbol tinh chỉnh một bộ giải mã tiếng Trung và tiếng Anh. Mô hình đọc hình dạng của các mảnh từ và dự đoán điểm ảnh trước khi chọn mảnh tiếp theo. Giao diện cục bộ nhận văn bản, hình ảnh và hiển thị xác suất của các ký hiệu đã sinh. [Trò chuyện và huấn luyện](../references/vision-chat.md) · [Dữ liệu và tài liệu tham khảo](../references/training-materials.md)

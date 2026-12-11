@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## Modèle de langage visuel
+
+Entraîné de zéro sur une RTX 4090 D, EquiSymbol Native lit le texte et les images dans le navigateur avec 21,05 millions de paramètres. Sur de nouveaux articles, les réponses exactes sont passées de 5 à 14 sur 64 en anglais et de 4 à 7 sur 64 en chinois. En chinois, l’intervalle de confiance du gain comprend zéro. [Ouvrir le chat](https://lachlan.lazying.art/EquiSymbol/chat/) · [Résultats](../evidence/native-grounded-v1/reading/result.json)
+
 ## Dialogue bilingue sur un seul GPU
 
 EquiSymbol adapte un décodeur chinois–anglais qui lit la forme des fragments de mots et prédit leurs pixels avant de choisir le fragment suivant. Le dialogue local accepte du texte et des images et affiche les probabilités des symboles générés. [Dialogue et entraînement](../references/vision-chat.md) · [Données et références](../references/training-materials.md)

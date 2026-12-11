@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## 視覚言語モデル
+
+EquiSymbol Native は、RTX 4090 D 1枚でゼロから学習した約2,105万パラメータのモデルです。ブラウザー上で文章と画像を読み取ります。新しい記事による評価では、完全一致の回答が英語で64問中5問から14問、中国語で64問中4問から7問になりました。中国語の改善幅の信頼区間にはゼロが含まれます。 [チャットを開く](https://lachlan.lazying.art/EquiSymbol/chat/) · [評価結果](../evidence/native-grounded-v1/reading/result.json)
+
 ## GPU 1枚で学習する中英対話モデル
 
 EquiSymbol は語の断片の字形を読み、次のトークンを選ぶ前にその画素を予測します。ローカルの対話画面でテキストや画像を入力し、実際に生成されたトークンの確率を確認できます。 [対話と学習](../references/vision-chat.md) · [データと参考資料](../references/training-materials.md)

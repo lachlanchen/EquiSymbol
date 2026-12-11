@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## Visuelles Sprachmodell
+
+EquiSymbol Native wurde von Grund auf auf einer RTX 4090 D trainiert. Das Modell mit 21,05 Millionen Parametern liest Text und Bilder direkt im Browser. Auf neuen Artikeln stieg die Zahl exakt beantworteter Fragen im Englischen von 5 auf 14 von 64 und im Chinesischen von 4 auf 7 von 64. Das Konfidenzintervall für den chinesischen Zuwachs schließt null ein. [Chat öffnen](https://lachlan.lazying.art/EquiSymbol/chat/) · [Ergebnisse](../evidence/native-grounded-v1/reading/result.json)
+
 ## Zweisprachiger Chat auf einer GPU
 
 EquiSymbol passt einen chinesisch-englischen Decoder auf einer GPU an. Er liest die Form von Wortteilen und sagt Pixel für den nächsten Wortteil voraus. Der lokale Chat verarbeitet Text und Bilder und zeigt die Wahrscheinlichkeiten der ausgegebenen Symbole. [Chat und Training](../references/vision-chat.md) · [Daten und Quellen](../references/training-materials.md)
