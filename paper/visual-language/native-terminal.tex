@@ -1,0 +1,23 @@
+\paragraph{End-to-end native training and transfer.}
+The base run completed 184,140 updates and 739,407,064 supervised token positions, including repeated exposure. The run took 1.68 hours on one RTX 4090 D. Subsequent stages examined human conversation, source copying and complete bilingual examples. The retained checkpoint came from the fixed midpoint of the conversation and bilingual checkpoints at 250,344 cumulative updates.
+
+Before the subsequent bilingual test, 12,000 updates on human conversation changed mean reference loss from 4.22 to 3.22 nats per token on 64 held English conversation trees and from 3.94 to 0.98 on 64 held Chinese travel dialogues. On 13 general Chinese conversation trees, loss rose from 3.70 to 4.95. In the first fixed travel-dialogue example the requested admission price was 40 yuan. The model answered that admission was free.
+
+On all 1,172 ARC-Challenge test questions, the released model selected 258 correct alternatives with character-length normalization. Removing the question gave 298 correct. Uniform guessing has an expected accuracy of 25.0\%. On the free-generation ARC subset it returned the exact option on 0/120 questions. It answered 0/100 arithmetic and 3/120 Chinese text-reading questions exactly. On photographed Chinese passages it answered 0/40 exactly. The exposure audit above applies to interpreting the reading panel.
+
+The final training intervention used both translation directions of 867,244 English--Chinese pairs. The source check retained 64 OPUS-100 and 64 FLORES-101 pairs after comparison with training records. The table gives mean sentence character $F_2$ from free generation and the paired change interval. Both languages use the same model. Each source was available in full within the registered window.
+\begin{center}\small\begin{tabular}{llrrl}\toprule
+Collection & Target & Before & After & 95\% change interval \\ \midrule
+OPUS & English & 0.217 & 0.443 & [+0.184, +0.269] \\
+OPUS & Chinese & 0.075 & 0.227 & [+0.113, +0.193] \\
+FLORES & English & 0.158 & 0.280 & [+0.096, +0.147] \\
+FLORES & Chinese & 0.038 & 0.096 & [+0.043, +0.075] \\
+\bottomrule\end{tabular}\end{center}
+The source-copy intervention missed its paired article-reading and transfer criteria. The bilingual continuation missed its translation and retention criteria. These comparisons were used to select the released checkpoint. ARC was scored separately.
+
+The full update increased loss on general Chinese conversation by 0.186 nats per token, above the registered 0.15 allowance. We then fixed one arithmetic midpoint between the two checkpoints. Its float32 mean was rounded to bfloat16 before inference. We excluded both sides of every prior translation test pair, screened the remaining sentences against training and evaluated the new reserve in both directions.
+On 64 fresh OPUS pairs, the mean character $F_2$ changes into Chinese and English were +0.071 and +0.071, respectively.
+On 64 fresh FLORES pairs, the mean character $F_2$ changes into Chinese and English were +0.026 and +0.024, respectively.
+The midpoint met the prospective joint criterion. Its visual, dialogue and article retention measures reuse the earlier development panels.
+On 64 English questions about previously unseen articles, the midpoint gave 0 exact answers. With the passage exchanged, it gave 0 exact answers to the same questions.
+On 64 Chinese questions about previously unseen articles, the midpoint gave 12 exact answers. With the passage exchanged, it gave 0 exact answers to the same questions.
