@@ -27,6 +27,9 @@ def collect():
         copy_atomic(directory/"model.safetensors",ASSETS/"model.safetensors")
         write(ASSETS/"release.json",dict(**info,stage="parallel",selection=sha(PUBLIC/"selection.json"),tokenizer=sha(ASSETS/"tokenizer.json")))
 
+    from research.collect_native_midpoint import collect as collect_midpoint
+    collect_midpoint()
+
 
 if __name__=="__main__":
     with (RUN/"collection.lock").open("a+") as lock:

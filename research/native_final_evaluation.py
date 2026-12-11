@@ -15,9 +15,16 @@ def verify_or_score():
     if sha(ASSETS / "model.safetensors") != weights:
         raise ValueError("Installed checkpoint differs from the release")
     bilingual = read(RUN / "parallel/selection.json")
-    if weights != (bilingual["weights"] if bilingual["qualified"] else bilingual["parent"]):
+    expected=bilingual["weights"] if bilingual["qualified"] else bilingual["parent"]
+    midpoint_path=Path("evidence/native-balanced-v1/selection.json")
+    if midpoint_path.exists():
+        midpoint=read(midpoint_path)
+        if midpoint["qualified"]:
+            expected=midpoint["weights"]
+    if weights != expected:
         raise ValueError("Installed checkpoint differs from final comparison")
-    science = PUBLIC / "arc-challenge" / ("step-" + str(selected["step"]))
+    key = ("midpoint-" if selected["stage"]=="balanced" else "")+str(selected["step"])
+    science = PUBLIC / "arc-challenge" / (key if selected["stage"]=="balanced" else "step-"+key)
     if not (science / "result.json").exists():
         science_questions(ASSETS, science)
     arc = read(science / "result.json")
@@ -35,7 +42,7 @@ def verify_or_score():
     screen = PUBLIC / "source-copy/public-source-exposure.json"
     if general == candidates[-1]:
         recount(general, screen)
-    browser = PUBLIC / ("browser-" + str(selected["step"]))
+    browser = PUBLIC / ("browser-" + key)
     browser.mkdir(parents=True,exist_ok=True)
     if not (browser/"parity.json").exists():
         compare(ASSETS, browser/"parity.json")
@@ -45,6 +52,8 @@ def verify_or_score():
              browser/"parity.json", PUBLIC/"terminal/training.json", PUBLIC/"terminal/crosswoz-examples.json",
              PUBLIC/"source-copy/selection.json",
              Path("evidence/native-parallel-v1/selection.json")]
+    if midpoint_path.exists():
+        paths.append(midpoint_path)
     put(PUBLIC/"terminal/release-evaluation.json",dict(weights=weights,step=selected["step"],stage=selected["stage"],
         bindings={str(p):sha(p) for p in paths},science=arc["scores"]["all"],questions=answers["tasks"]))
     print("Selected native release checked",selected["stage"],selected["step"],weights,flush=True)

@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 py="${EQUISYMBOL_PYTHON:-$HOME/miniconda3/bin/python}"
-read -r step weights < <("$py" - <<'PY'
+read -r step weights stage < <("$py" - <<'PY'
 import hashlib,json
 from pathlib import Path
 p=Path("models/native-glyph")
@@ -13,14 +13,18 @@ if hashlib.sha256((p/"model.safetensors").read_bytes()).hexdigest() != state["we
 for path, expected in evaluation["bindings"].items():
     if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=expected:
         raise SystemExit(f"Release evidence changed: {path}")
-print(state["step"],state["weights"])
+print(state["step"],state["weights"],state["stage"])
 PY
 )
 [[ "$(git branch --show-current)" == main ]]
+key="$step"
+arc="step-$step"
+if [[ "$stage" == balanced ]]; then key="midpoint-$step"; arc="$key"; fi
 files=(models/native-glyph/model.safetensors models/native-glyph/release.json
     evidence/native-glyph-v1/terminal evidence/native-glyph-v1/source-copy
-    evidence/native-glyph-v1/arc-challenge/step-"$step"
-    evidence/native-glyph-v1/browser-"$step"/parity.json evidence/native-parallel-v1)
+    evidence/native-glyph-v1/arc-challenge/"$arc"
+    evidence/native-glyph-v1/browser-"$key"/parity.json evidence/native-parallel-v1)
+if [[ -f evidence/native-balanced-v1/selection.json ]]; then files+=(evidence/native-balanced-v1); fi
 git add -- "${files[@]}"
 if ! git diff --cached --quiet -- "${files[@]}"; then
     git commit --only -m "feat(model): publish evaluated native checkpoint at $step updates" -- "${files[@]}"

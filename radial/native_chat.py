@@ -22,6 +22,16 @@ def restore(folder=None):
     decision = RUN/"dialogue/preferred.json"
     reading = RUN/"source-copy/selection.json"
     bilingual = RUN/"parallel/selection.json"
+    balanced = RUN/"balanced/selection.json"
+    if folder is None and balanced.is_file():
+        blend = json.loads(balanced.read_bytes())
+        if blend["qualified"]:
+            older = json.loads(bilingual.read_bytes())
+            folder = RUN/"balanced/terminal"
+            signed = json.loads((folder/"release.json").read_bytes())
+            if (signed["weights"]!=blend["weights"] or signed["parent"]!=older["parent"]
+                or signed["bilingual"]!=older["weights"] or signed["coefficient"]!=.5):
+                raise ValueError("Midpoint checkpoint binding failed")
     if folder is None and bilingual.is_file():
         final = json.loads(bilingual.read_bytes())
         if final["qualified"]:
