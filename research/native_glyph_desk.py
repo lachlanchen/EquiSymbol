@@ -1,20 +1,26 @@
 """Submit a fixed new picture in the visible native chat and retain its actual reply."""
+import argparse
 import base64
-import io
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 from research.native_transfer import serif
-from research.native_glyph_data import OCR_PROMPT, RUN, PUBLIC, put, read, sha
+from research.native_glyph_data import OCR_PROMPT, RUN, PUBLIC, number_image, put, read, sha
 
 
-def replay():
-    dest=PUBLIC/"desk"
+def replay(development=False):
+    dest=PUBLIC/("desk-first-development" if development else "desk")
     dest.mkdir(parents=True,exist_ok=True)
-    n=read(RUN/"transfer.json")["numbers"][0]
+    if (dest/"reply.json").exists():
+        raise FileExistsError(f"The recorded browser example already exists in {dest}")
     path=dest/"number.png"
-    serif(n,0).save(path)
+    if development:
+        n=read(RUN/"dev-00000000.json")["ocr"][0]["target"]
+        number_image(n,0).save(path)
+    else:
+        n=read(RUN/"transfer.json")["numbers"][0]
+        serif(n,0).save(path)
     with sync_playwright() as pw:
         browser=pw.chromium.connect_over_cdp("http://127.0.0.1:9478")
         tab=next(p for c in browser.contexts for p in c.pages if p.url.startswith("http://127.0.0.1:8182/"))
@@ -41,4 +47,6 @@ def replay():
 
 
 if __name__=="__main__":
-    replay()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--development",action="store_true",help="Use the first original development picture")
+    replay(parser.parse_args().development)

@@ -32,4 +32,6 @@ The default CPU decoder reuses attention keys and values. On eight fixed prompts
 
 The screenshot uses the first preselected four-digit transfer image. At step 11,000 the reader answered “895” for “6037”. [Browser request and output hashes](../../evidence/native-glyph-v1/desk/reply.json)
 
+A second browser check used the first three-digit image in the original development order. At step 40,000 the model returned `483` for that image and stopped. It read 29/32 numbers across the complete development panel at that step. These numbers had been excluded from numeric training. The two development typefaces occurred in training. [Browser screenshot](../../evidence/native-glyph-v1/desk-first-development/chat.png) · [Submitted image and returned symbols](../../evidence/native-glyph-v1/desk-first-development/reply.json)
+
 A separate human-dialogue stage begins after the base run reaches its terminal checkpoint. It has 52,151 training replies in 8,869 conversations and 4,736 validation replies in 700 separate conversations. The registered comparisons include source-conditioned answer likelihood and retention of free reading and translation. [Data and split counts](../../evidence/native-glyph-v1/dialogue-data.json) · [Decision criteria](../../evidence/native-glyph-v1/dialogue-protocol.md)
