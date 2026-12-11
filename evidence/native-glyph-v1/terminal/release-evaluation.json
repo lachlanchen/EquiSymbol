@@ -1,39 +1,40 @@
 {
-  "weights": "8b9698e1873494db230dd361ccb7d53ebd22cce1493c0076dfefe8e72a127952",
-  "step": 196140,
-  "stage": "candidate",
+  "weights": "f7ce6494cd6907b65d86ef8ccd2a96dde48bfa470550133f3e5bb4dbbda9d341",
+  "step": 250344,
+  "stage": "balanced",
   "bindings": {
-    "models/native-glyph/release.json": "654cfc730ea58844470bc3809a80f93a77beb50fa7c0ac8e18d071f7955d844c",
-    "evidence/native-glyph-v1/arc-challenge/step-196140/result.json": "c1d0b59ebfe5d137a771f8857000393e8d3ffa4732471e79e090f155f4ebff7f",
-    "evidence/native-glyph-v1/terminal/public-qa-candidate/result.json": "8563e7947181bca7fadca68dcbc22aade4ab9ee72eb66f93382e84ff25486d0e",
-    "evidence/native-glyph-v1/terminal/public-qa-candidate/exposure-scores.json": "1e9eb112d39fc810c4ee4c4cce26b99c87db1abeb5a202a194faed6b51aa5fe6",
-    "evidence/native-glyph-v1/browser-196140/parity.json": "4da16a88470641ac20da0d0084a55595b48f22940f8a568449d50397a05f95dd",
+    "models/native-glyph/release.json": "2c1a8f7b3fa5e1777366f66471e7cfae009029cf8750a2b2697b9bcd9c508676",
+    "evidence/native-glyph-v1/arc-challenge/midpoint-250344/result.json": "91049241583ccc0b78da64bf43254b78c0566d76fc9fdec296f0e8e820f11ffd",
+    "evidence/native-glyph-v1/terminal/public-qa-selected/result.json": "db652b20f3c56ff3a41ee62c39db39a033f6947ce41e58d7a4fd3ac134199a97",
+    "evidence/native-glyph-v1/terminal/public-qa-selected/exposure-scores.json": "707c3c863b936eaeac2c71f175226516707695cc53fbe3f5a50fbf115ddd8a22",
+    "evidence/native-glyph-v1/browser-midpoint-250344/parity.json": "31ead3488c57e6d2b1775e75f63bc82e1fdd4e9952d903aae658ac0394c758be",
     "evidence/native-glyph-v1/terminal/training.json": "8e3dcf66175138f38a21d5136031c6b5d2070c7a5602875787d41af67edcc5d3",
     "evidence/native-glyph-v1/terminal/crosswoz-examples.json": "e037e59680a7c3b156e4dc37dfb36fea640668f05604a16eaba9e1387a9ccc60",
     "evidence/native-glyph-v1/source-copy/selection.json": "98c5cfc20179a4d33c8e8821724de6b55e31ba39cd8ac0e31223429aa1aa5969",
-    "evidence/native-parallel-v1/selection.json": "3de9b360ead892d2236068bd15647b6f3dfac072c6e9033c2cf6a364629634ab"
+    "evidence/native-parallel-v1/selection.json": "3de9b360ead892d2236068bd15647b6f3dfac072c6e9033c2cf6a364629634ab",
+    "evidence/native-balanced-v1/selection.json": "d9b02e63e51706d28a4f435b06fd8f0a97d4b3f5bb7ddb85e0752594415978ae"
   },
   "science": {
     "n": 1172,
     "chance": 0.25015642775881686,
     "accuracy": {
-      "correct": 213,
-      "without_question": 256,
-      "gains": 43,
-      "losses": 86,
+      "correct": 215,
+      "without_question": 239,
+      "gains": 39,
+      "losses": 63,
       "paired_delta_ci95": [
-        -0.05546075085324232,
-        -0.017918088737201365
+        -0.03754266211604096,
+        -0.0034129692832764505
       ]
     },
     "normalized": {
-      "correct": 275,
+      "correct": 258,
       "without_question": 298,
-      "gains": 54,
-      "losses": 77,
+      "gains": 46,
+      "losses": 86,
       "paired_delta_ci95": [
-        -0.038417235494880526,
-        -0.0008532423208191126
+        -0.052901023890784986,
+        -0.015358361774744027
       ]
     }
   },
@@ -41,29 +42,29 @@
     "mgsm": {
       "n": 100,
       "exact": 0,
-      "eos": 58,
+      "eos": 38,
       "cropped": 0,
       "last_number_correct": 0.0
     },
     "arc": {
       "n": 120,
       "exact": 0,
-      "eos": 0,
+      "eos": 6,
       "cropped": 0
     },
     "xquad_image": {
       "n": 40,
       "exact": 0,
-      "eos": 26,
+      "eos": 34,
       "cropped": 0,
-      "character_f1": 0.002631578947368421
+      "character_f1": 0.0026494565217391303
     },
     "xquad": {
       "n": 120,
-      "exact": 0,
-      "eos": 59,
+      "exact": 3,
+      "eos": 104,
       "cropped": 5,
-      "character_f1": 0.03444459932685887
+      "character_f1": 0.14014684768061064
     }
   }
 }
