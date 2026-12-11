@@ -2,11 +2,12 @@
 
 import argparse
 import fcntl
+import multiprocessing
 import os
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -181,7 +182,11 @@ def fit(repeated=False):
     )
 
 
-def evaluate(repeated=False, include_control=False):
+def evaluate_on_device(arms, i):
+    torch.set_num_threads(1)
+    torch.cuda.set_device(i)
+    torch.cuda.set_per_process_memory_fraction(0.45, i)
+    torch.manual_seed(61211)
     rows = read(DATA / "test.json")
     if (
         checksum(DATA / "test.json") != read(REPORT / "reservation.json")["test"]
@@ -265,22 +270,26 @@ def evaluate(repeated=False, include_control=False):
         atom(REPORT / (arm + ".json"), out)
         print("evaluated", arm, len(out), flush=True)
 
-    # Keep one model per device. The preceding general reader may own extra evaluation state.
+    for arm in arms:
+        compare(arm, i)
+
+
+def evaluate(repeated=False, include_control=False):
     if repeated:
-        compare("repeat", 0)
+        evaluate_on_device(["repeat"], 0)
         return
-    with ThreadPoolExecutor(2) as ex:
-
-        def candidate_arm():
-            compare("candidate", 0)
-            if include_control:
-                compare("repeat", 0)
-
-        a = ex.submit(candidate_arm)
-        b = ex.submit(compare, "bilingual", 1)
-        b.result()
-        compare("general", 1)
-        a.result()
+    # Transformers uses process-wide default-device contexts during model restoration.
+    with ProcessPoolExecutor(
+        2, mp_context=multiprocessing.get_context("spawn")
+    ) as workers:
+        a = workers.submit(
+            evaluate_on_device,
+            ["candidate", "repeat"] if include_control else ["candidate"],
+            0,
+        )
+        b = workers.submit(evaluate_on_device, ["bilingual", "general"], 1)
+        for future in (a, b):
+            future.result()
 
 
 if __name__ == "__main__":
