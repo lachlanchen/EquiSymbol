@@ -30,7 +30,7 @@ class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
     symbol_probabilities: bool = False
-    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview", "published_long_vision"] = "general"
+    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview", "published_long_vision", "human_dialogue_preview"] = "general"
 
 
 def materialize(turns):
@@ -72,6 +72,13 @@ def selected_adapter(request):
     from radial.vision_chat import PROMOTED
     from radial.vision_device import adapter_snapshot
     from radial.vision_evidence_serving import configuration
+    if request.reader == "human_dialogue_preview":
+        receipt = json.loads(Path("evidence/dialogue-stage-v1/training.json").read_bytes())
+        with adapter_snapshot(PROMOTED.parent / "controls/human-dialogue.safetensors") as (weight, source):
+            if not source or weight != receipt["checkpoint"]:
+                raise ValueError("The verified dialogue checkpoint is unavailable.")
+            yield weight, source, "long-vision-v1"
+        return
     if request.reader == "published_long_vision":
         published = json.loads(Path("evidence/multimodal/long-vision/checkpoint.json").read_bytes())
         with adapter_snapshot(PROMOTED.parent / "controls/long-vision-3000.safetensors") as (weight, source):

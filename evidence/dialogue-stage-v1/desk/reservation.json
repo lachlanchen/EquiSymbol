@@ -1,0 +1,18 @@
+{
+  "image": "6ec170b0d8f1e1cb5a3e20862060c3f8914b96fe2b608dbb217b82bff67635a3",
+  "prompts": [
+    "请读这张接驳车时刻表。我在14:12到榕桥站，乘车要至少提前3分钟到站。去青石馆，最早能赶上哪一班？只写出发时间。",
+    "如果我改为14:19到站，其他条件不变，最早能乘哪一班？请给出出发和到达时间。"
+  ],
+  "expected_times": [
+    [
+      "14:18"
+    ],
+    [
+      "14:27",
+      "14:44"
+    ]
+  ],
+  "rule": "Extract distinct HH:MM times in reply order. Full credit requires precisely the expected times and a natural stop.",
+  "split": "New demonstration only, two dependent turns on one authored table."
+}
