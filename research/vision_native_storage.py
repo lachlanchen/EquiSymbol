@@ -1,3 +1,4 @@
+import argparse
 import fcntl
 import gc
 import json
@@ -16,10 +17,10 @@ from research.vision_exact_replay import sample, training
 from research.vision_paths import gpu_lock
 
 
-def main():
+def main(reproducible=False):
     parent = PUBLIC / "exact-storage/result.json"
     prior = json.loads(parent.read_text())
-    root = PUBLIC / "native-storage"
+    root = PUBLIC / ("deterministic-storage" if reproducible else "native-storage")
     root.mkdir(exist_ok=True)
     if (root/"result.json").exists():
         return
@@ -27,11 +28,22 @@ def main():
         raise ValueError("Expected the recorded initial gradient discrepancy")
     torch.set_num_threads(2)
     train, held = [records(WORK / (name+".jsonl")) for name in ("train","test")]
+    if reproducible:
+        previous = json.loads((PUBLIC / "native-storage/result.json").read_text())
+        if previous["baseline_repeats"]:
+            raise ValueError("Expected the documented ordinary BF16 drift")
+        torch.use_deterministic_algorithms(True)
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cuda.enable_flash_sdp(False)
+        torch.backends.cuda.enable_mem_efficient_sdp(False)
+        torch.backends.cuda.enable_cudnn_sdp(False)
+        torch.backends.cuda.enable_math_sdp(True)
     runs = {}
-    for arm in ("bf16","native"):
+    arms = ("bf16", "bf16-repeat", "native") if reproducible else ("bf16", "native")
+    for arm in arms:
         torch.manual_seed(20261211)
         start = time.perf_counter()
-        chat = VisionChat("cuda",PROMOTED) if arm=="bf16" else load_native("cuda",PROMOTED,verify=True)
+        chat = VisionChat("cuda",PROMOTED) if arm!="native" else load_native("cuda",PROMOTED,verify=True)
         torch.cuda.synchronize()
         restore = time.perf_counter()-start
         result = dict(restore_s=restore, resident_bytes=resident_bytes(chat), packing=getattr(chat,"packing",None),
@@ -45,11 +57,12 @@ def main():
     a, b = runs["bf16"], runs["native"]
     u, v = a["training"]["steps"], b["training"]["steps"]
     equal = [all(x[k]==y[k] for k in x if k!="seconds") for x,y in zip(u,v)]
-    old=json.loads((parent.parent/"bf16.json").read_text())
+    old = runs["bf16-repeat"] if reproducible else json.loads((parent.parent/"bf16.json").read_text())
     baseline_repeats=all(all(x[k]==y[k] for k in x if k!="seconds") for x,y in zip(u,old["training"]["steps"]))
+    baseline_repeats = baseline_repeats and a["answers"] == old["answers"]
     parity = a["answers"]==b["answers"]
     lower = b["training"]["peak"] < a["training"]["peak"]
-    result = dict(weights=prior["weights"], prior=checksum(parent), model=checksum(Path("radial/vision_lossless_native.py")),
+    result = dict(weights=prior["weights"], deterministic=reproducible, prior=checksum(parent), model=checksum(Path("radial/vision_lossless_native.py")),
                   codec=checksum(Path("radial/vision_lossless.py")), cuda=checksum(Path("radial/vision_lossless_cuda.py")),
                   checker=checksum(Path(__file__)), protocol=checksum(Path("research/vision-native-storage.md")),
                   packing=b["packing"], steps_equal=equal, baseline_repeats=baseline_repeats, free_and_score_parity=parity,
@@ -62,6 +75,9 @@ def main():
 
 
 if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--deterministic", action="store_true")
+    args = parser.parse_args()
     with gpu_lock().open("a") as lease:
         fcntl.flock(lease,fcntl.LOCK_EX)
-        main()
+        main(args.deterministic)
