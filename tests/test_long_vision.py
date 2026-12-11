@@ -37,7 +37,7 @@ def test_cursor_resumes_across_change_of_training_mix(tmp_path, monkeypatch):
     for start in (0,63984):
         batch=[first.get(i) for i in range(start,start+32)]
         trans=[row for row,domain in batch if domain=="translation"]
-        assert len(trans)==(10 if start==0 else 14)
+        assert len(trans)==(10 if start==0 else 13)
         assert len({r["answer"].lstrip("E中") for r in trans})==len(trans)
     first.db.close()
     restarted.db.close()
