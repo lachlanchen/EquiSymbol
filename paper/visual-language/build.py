@@ -195,7 +195,7 @@ def build():
         models=study["models"]
         txt.append("We halved the residual scales of the book update and retained its trained pixel motor. In the independent test split, the number of conversion items answered numerically in both languages was "
                    + ", ".join(str(models[k]["test"]["numeric_both"]) for k in ("original","book","half"))
-                   + " out of 16 for the original, book and half-strength models, respectively. On short free answers across 24 held bilingual XQuAD articles, their mean span F1 values were "
+                   + " out of 16 for the original, book and half-strength models, respectively. On short free answers across 24 held bilingual XQuAD articles~\\cite{xquad}, their mean span F1 values were "
                    + ", ".join(f"{models[k]['test']['xquad_f1']:.3f}" for k in ("original","book","half"))
                    + ". The fixed rule "+("accepted the half-strength checkpoint." if study["promoted"] else "retained the book checkpoint."))
     example(directory,pf)

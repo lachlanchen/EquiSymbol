@@ -2,6 +2,8 @@
 
 EquiSymbol accepts free-form messages in English and Chinese, with up to four images in the conversation. A Qwen3-VL-2B-Instruct decoder generates the reply token by token. Each reply records the generated token IDs, stopping condition and local adapter SHA. **Live training** shows completed optimizer updates and examples from the running trainer. The local service uses CPU while the trainer owns the card. With the workstation service configuration, a request can lease idle GPU 0. The GPU worker exits after returning the answer and releases its weights and CUDA context. Generation details record which device computed each reply. The workstation chat runs on loopback. [Open the local chat](http://127.0.0.1:8182/) · [Original Qwen model](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
 
+On lachlanserver, both links open in a browser. The direct chat accepts new prompts. The desktop link shows the same application in the shared review window. [Local chat](http://127.0.0.1:8182/) · [Live noVNC desktop](http://127.0.0.1:6178/vnc.html?autoconnect=1&resize=scale&path=websockify)
+
 ## Run the accepted checkpoint
 
 From a Linux checkout, install the environment and start the normal chat API. The serving installer downloads the pinned Qwen backbone and verifies it against the published hashes. The adapter and typeset alphabet ship with this repository. Open the local address printed by the server.
