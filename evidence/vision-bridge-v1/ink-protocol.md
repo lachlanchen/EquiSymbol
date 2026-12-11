@@ -1,0 +1,5 @@
+# Does the independently optimized motor predict token shapes?
+
+Keep the first 16 of the 32 reserved pictured Chinese passages in their original order. Use the new model's frozen, freely generated IDs (including its own mistakes), recompute the hidden state for each prefix and score the old and trained motors on identical hidden states and emitted IDs. Use the existing vocabulary atlas and exclude empty reference tiles from foreground IoU. Threshold the 16-by-32 motor at zero logits and the grayscale reference at half intensity. Count visible tiles, means per passage, the paired 10,000-resample interval and the overlap on exact same-bitmaps. This measures prediction of a glyph for a selected token. A many-character or non-renderable piece can limit legibility.
+
+Run a fresh public CLI for the first enrolled pictured reading question and verify its source, actual typed answer, EOS or cap, and raw canvas bytes (one native frame per generated token). The singleton can differ from its archived batch. Keep its actual output. These diagnostic results do not affect the registered three-task release decision.
