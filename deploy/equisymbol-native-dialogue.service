@@ -1,0 +1,18 @@
+[Unit]
+Description=Train and assess the native conversation continuation
+After=equisymbol-native-glyph.service
+ConditionPathExists=%h/ProjectsLFS/RadialSpacesLearning/.local/native-glyph-v1/exit.json
+ConditionPathExists=!%h/ProjectsLFS/RadialSpacesLearning/.local/native-glyph-v1/dialogue/preferred.json
+StartLimitIntervalSec=300
+StartLimitBurst=3
+[Service]
+Type=simple
+WorkingDirectory=%h/ProjectsLFS/RadialSpacesLearning
+ExecCondition=%h/miniconda3/bin/python -c "import json,sys;sys.exit(0 if json.load(open('.local/native-glyph-v1/exit.json'))['complete'] else 1)"
+ExecStart=%h/ProjectsLFS/RadialSpacesLearning/deploy/run-native-dialogue.sh
+MemoryMax=8G
+MemorySwapMax=0
+CPUQuota=250%
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=180
