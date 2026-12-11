@@ -7,10 +7,10 @@ from pathlib import Path
 import shutil
 
 from research.chat_assets import checksum
-from research.vision_data import WORK, atom
+from research.vision_data import WORK, atom, digest, write_manifest
 from research.vision_formation_pages import PRIVATE as OLD, PUBLIC as OLD_PUBLIC
-from research.vision_grounded_data import LOCAL, OUT, PARENT, RUN, STAGE, load
-from research.vision_paths import gpu_lock
+from research.vision_grounded_data import CMRC, LOCAL, OUT, PARENT, RUN, STAGE, load
+from research.vision_paths import gpu_lock, ilm_root
 from research.vision_reference_books import OUT as PRIOR
 
 GRADES={"whole","partial","wrong","declined"}
@@ -89,6 +89,25 @@ def decide():
     return result,training
 
 
+def protect_articles():
+    from research.vision_reference_books import normalize
+    qa=load(ilm_root()/"data/raw/cmrc2018/cmrc2018_dev.json")
+    titles={q["id"]:a["title"] for a in qa["data"] for p in a["paragraphs"] for q in p["qas"]}
+    reserved=[]
+    for file,receipt,field in (("articles.json","preparation.json","held_sha"),("natural.json","natural-sources.json","data")):
+        if checksum(RUN/file)!=load(OUT/receipt)[field]:
+            raise ValueError("Article reservation differs")
+        for row in load(RUN/file):
+            title=normalize(titles[row["address"]])
+            if digest(("cmrc/"+title).encode())!=row["group"]:
+                raise ValueError("Original article family differs")
+            family=digest(("declared-family/cmrc/"+title).encode())
+            question=row["prompt"].removeprefix(CMRC)
+            reserved.append(dict(task="new_material",group=family,prompt=question,image=row["image"]))
+            reserved.extend(dict(task="new_material",group=family,prompt=q) for q in (question,CMRC+question))
+    return write_manifest(WORK/"intake/grounded-evaluation.held.jsonl",reserved)
+
+
 def publish():
     result,training=decide()
     key=training["bindings"]["train"]
@@ -97,6 +116,7 @@ def publish():
     live=Path("models/vision-chat/adapter.safetensors")
     if checksum(src)!=result["candidate"] or checksum(live) not in (PARENT,result["candidate"]):
         raise ValueError("The fitted candidate or predecessor changed")
+    protect_articles()
     if result["accepted"]:
         target=live
     else:
