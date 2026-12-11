@@ -145,7 +145,52 @@ def bridge_measurements():
                                                 + gate_text + "\n" + "\n".join(third) + "\n")
 
 
+def character_measurements():
+    root = REPO / "evidence/character-chat-v2"
+    result, audit = load(root/"result.json"), load(root/"audit.json")
+    if audit["result"] != sha(root/"result.json"):
+        raise ValueError("Character recount differs from the evaluated system")
+    fit = load(root/"fit.json")
+    a = result["totals"]["fresh"]["candidate"]
+    b = result["totals"]["fresh"]["incumbent"]
+    lo, hi = [100 * z for z in result["paired"]["interval"]]
+    clear = audit["explicit_missing"]["fresh"]["candidate"]
+    paragraph = (
+        "Two learned decisions use the page layout and question to select historical reading weights on one shared decoder. "
+        "An initial character-fragment classifier intercepted an unrelated English translation request on all 66 dictionary images. "
+        f"Its replacement used separate English words and Chinese character fragments, {fit['positive']} formation questions "
+        f"and {fit['negative']:,} ordinary training requests. The generative weights were held fixed. "
+        "The independent test comprised 32 further headword families from the same edition, each shown with its explanation present and removed. "
+        "A paired success required both directional component roles, all listed script categories and natural stopping on the full page, "
+        "plus an acknowledgement of insufficient evidence without an asserted decomposition on the stripped page. "
+        f"Successes rose from {b['both']}/32 to {a['both']}/32 (paired family-bootstrap 95\\% interval "
+        f"for the increase {lo:.1f} to {hi:.1f} percentage points). The new model gave {a['full']}/32 complete full-page answers. "
+        f"On stripped pages {a['missing']}/32 met the registered abstention rule, of which {clear} explicitly named the missing evidence or analysis. "
+        f"All {audit['distractor_checks']:,} unrelated-question checks on dictionary pictures kept the ordinary document reader. "
+        "Seven singleton controls, including both turns of a timetable conversation, reproduced the earlier tokens, stopping decisions and predicted pixels. "
+        "The dictionary targets use conventional phrasings. These measurements cover reading one edition on a familiar layout. "
+        "Historical dating and cross-edition interpretation remain unmeasured."
+    )
+    practice = REPO/"evidence/character-reader-practice"
+    update, fitted, witness = [load(practice/name) for name in ("result.json","fit.json","audit.json")]
+    if witness["result"] != sha(practice/"result.json"):
+        raise ValueError("Unverified paired practice results")
+    a, b = [update["totals"]["fresh"][key] for key in ("updated","released")]
+    low, high = [v*100 for v in update["paired"]["interval"]]
+    paragraph += (
+        f"\n\nWe then updated the {fitted['trainable']:,} character parameters on 768 additional headword families, "
+        "pairing each complete page with a version lacking its source explanation. Half of the training families showed multiple script categories. "
+        f"One card carried out {fitted['updates']} updates on {fitted['supervised_tokens']:,} supervised tokens. "
+        f"On a further 48 reserved families, complete full-page answers changed from {b['full']} to {a['full']}, "
+        f"missing-page acknowledgements from {b['missing']} to {a['missing']}, and paired successes from {b['both']} to {a['both']}. "
+        f"The paired 95\\% interval for the change was {low:.1f} to {high:.1f} percentage points. "
+        + ("The updated weights passed the prospective release criteria." if update["qualified"] else
+           "The update missed the prospective release criteria, so the previous weights remained in service."))
+    (PAPER/"character-measurements.tex").write_text(paragraph+"\n")
+
+
 def build():
+    character_measurements()
     data=load(PUBLIC/"data.json")
     directory=PUBLIC/"rounds"/data["train"]["sha256"]
     result=load(directory/"result.json")
@@ -471,6 +516,9 @@ def build():
         "learned-visual-strength-v1/held-freeze.json", "learned-visual-strength-v1/audit.json",
         "learned-visual-strength-v1/desk/result.json", "learned-visual-strength-v1/desk/arithmetic.json",
         "learned-visual-strength-v1/character/result.json",
+        "character-chat-v1/result.json", "character-chat-v2/result.json", "character-chat-v2/audit.json",
+        "character-chat-v2/desk/replay.json", "character-reader-practice/result.json",
+        "character-reader-practice/fit.json", "character-reader-practice/audit.json", "character-reader-practice/desk/gain/replay.json",
     )
     evidence["external_general_questions"] = {name: sha(external / name) for name in reports}
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
