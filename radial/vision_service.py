@@ -290,9 +290,24 @@ def run():
         native = Path(".local/native-glyph-v1")
         owner = read_receipt(native/"owner.json")
         progress = read_receipt(native/"progress.json")
-        active = any(study_process(gpu_lock().with_name(f"ilm_gpu{i}.lock")) ==
-                     "research.train_native_glyph" for i in (0,1))
-        return dict(active=active, step=progress.get("step"), targets=progress.get("targets"),
+        modules = {study_process(gpu_lock().with_name(f"ilm_gpu{i}.lock")) for i in (0, 1)}
+        exit_record = read_receipt(native/"exit.json")
+        stage = "Pretraining"
+        active = "research.train_native_glyph" in modules
+        step = progress.get("step", 0)
+        targets = progress.get("targets", 0)
+        if exit_record.get("complete"):
+            step, targets = exit_record["step"], exit_record["targets"]
+            continuation = read_receipt(native/"dialogue/progress.json")
+            step += continuation.get("step", 0)
+            targets += continuation.get("targets", 0)
+            active = "research.train_native_dialogue" in modules
+            stage = "Dialogue training" if active or continuation else "Pretraining complete"
+            if read_receipt(native/"dialogue/decision.json"):
+                stage = "Evaluating checkpoints"
+            if read_receipt(native/"dialogue/preferred.json"):
+                stage = "Training complete"
+        return dict(active=active, stage=stage, step=step, targets=targets,
                     parameters=owner.get("parameters"), max_steps=owner.get("max_steps"))
 
     @app.get("/v1/training")

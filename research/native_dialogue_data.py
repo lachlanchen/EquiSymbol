@@ -102,7 +102,8 @@ def build():
     if groups["dev"] & groups["train"]:
         raise ValueError("Held conversation trees occur in training")
     put(PUBLIC/"dialogue-data.json",dict(revision=UPSTREAM,counts=numbers,files=bindings,
-        sources={**{s:t[1] for s,t in OASST.items()},**{k:sha(raw_root()/f"crosswoz/{k}.json.zip") for k in ("train","val")}},
+        sources=dict(openassistant={s:t[1] for s,t in OASST.items()},
+                     crosswoz={k:sha(raw_root()/f"crosswoz/{k}.json.zip") for k in ("train","val")}),
         protocol=sha(PUBLIC/"dialogue-protocol.md")))
 
 
