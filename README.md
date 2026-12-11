@@ -8,6 +8,8 @@
 
 EquiSymbol adapts a bilingual Qwen3-VL decoder on one GPU. A trainable projection reads the shapes of wordpieces, and a second head predicts a small image before each new token is chosen. The local chat accepts your own text and images. Each reply can display the probabilities assigned to its actual tokens and, for a trained adapter, the raw predicted ink. [Chat and training instructions](references/vision-chat.md) · [Architecture](research/vision-continual.md) · [Sources and references](references/training-materials.md)
 
+[Nature-style manuscript](paper/visual-language/nature.pdf) · [NeurIPS-style manuscript](paper/visual-language/neurips.pdf) · [Weights and measured capabilities](models/vision-chat/README.md)
+
 ## Earlier browser story experiment
 
 Give the compact story model an English opening line. The browser downloads the trained weights, samples the next words on your device and displays the probability of each symbol group. Change the seed to hear another ending.

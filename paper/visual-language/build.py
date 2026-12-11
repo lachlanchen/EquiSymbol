@@ -1,6 +1,7 @@
 """Rebuild both articles from the completed single-GPU comparison and original pixels."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -198,6 +199,35 @@ def build():
                    + " out of 16 for the original, book and half-strength models, respectively. On short free answers across 24 held bilingual XQuAD articles~\\cite{xquad}, their mean span F1 values were "
                    + ", ".join(f"{models[k]['test']['xquad_f1']:.3f}" for k in ("original","book","half"))
                    + ". The fixed rule "+("accepted the half-strength checkpoint." if study["promoted"] else "retained the book checkpoint."))
+    paired_path=PUBLIC/"retention/paired-articles.json"
+    if paired_path.exists():
+        rr=load(paired_path)["comparisons"]["test"]
+        lo,hi=rr["paired_interval"]
+        relaxed=rr["last_number_both"]
+        txt.append(f"Resampling the 24 bilingual test articles together gave an exploratory book-minus-original span F1 difference of {rr['f1_delta']:+.3f} (95\\% interval {lo:+.3f} to {hi:+.3f}). The numeric task required a bare number. Counting the last numeric literal even in a longer reply gave {relaxed['original']}/16 original and {relaxed['book']}/16 book answers correct in both languages.")
+    attention_timing=PUBLIC/"batched/attention-timing.json"
+    if attention_timing.exists():
+        timing=load(attention_timing)
+        txt.append(f"On the same eight training groups, conventional attention alone was {timing['conventional_serial_over_batched']:.2f} times faster with batching. With batching on both sides, the optical forward and backward steps took {timing['batched_optical_over_conventional']:.2f} times as long as conventional attention. This eight-group timing excludes optimizer steps.")
+    storage_path=PUBLIC/"weight-storage/result.json"
+    if storage_path.exists():
+        store=load(storage_path)
+        full,compact=[store["resources"][k] for k in ("original","int8")]
+        x=store["contrasts"]["primary"]["printed_f2"]
+        txt.append(f"Storing the book model's frozen text matrices as eight-bit rowwise codes reduced resident tensor bytes from {full['resident_bytes']/1e9:.2f} to {compact['resident_bytes']/1e9:.2f} GB. The allocated peak on eight real Adam updates fell from {full['training']['peak_allocated']/1e9:.2f} to {compact['training']['peak_allocated']/1e9:.2f} GB, with a time ratio of {store['training_time_ratio']:.2f}. Visual exact accuracy matched on both 48-question panels. The primary pictured translation difference was {x[0]:+.3f} [{x[1]:+.3f}, {x[2]:+.3f}]. The second panel passed all three margins; the first missed the translation requirement.")
+    book_path=PUBLIC/"reference-books/decision.json"
+    if book_path.exists():
+        further=load(book_path)
+        before=further["metrics"]["parent"]; after=further["metrics"]["candidate"]
+        p=before["formation"]; q=after["formation"]
+        book_inputs=load(PUBLIC/"reference-books/preparation.json")["training_counts"]
+        txt.append(f"A further update used {book_inputs['formation']} source-addressed descriptions of character formation from a supplied oracle-bone dictionary, {book_inputs['seal']:,} Kyoto heads and {book_inputs['cmrc']:,} Chinese reading articles. A separate 24-family test asked for an explanation with a different question wording. Mean reference loss moved from {p['bits']:.3f} to {q['bits']:.3f} bits per token and free-answer character F2 from {p['f2']:.3f} to {q['f2']:.3f}. Overlap measures the wording of the answer. Independently established historical accuracy would require expert review. The registered deployment rule "+("accepted" if further["accepted"] else "rejected")+r" this update. Source-family separation and question provenance are recorded in the data receipt~\cite{oraclebook,cmrc}.")
+    exact_path=PUBLIC/"exact-storage/result.json"
+    if exact_path.exists():
+        cert=load(exact_path)
+        a,b=[load(PUBLIC/"exact-storage"/(k+".json")) for k in ("bf16","exact")]
+        txt.append(f"Packing the original BF16 exponent bits preserved all {cert['packing']['verified_weights']:,} frozen text weights. The exact and conventional storage paths "+("agreed" if cert["training_parity"] and cert["free_and_score_parity"] else "differed")+" on the complete eight-update optimizer replay and six end-to-end generation checks. "
+                   + f"The training peak changed from {a['training']['peak']/1e9:.2f} to {b['training']['peak']/1e9:.2f} GB; the measured packed-to-original time ratio was {cert['seconds_ratio']:.2f}."+r" Earlier compression work also exploits the distribution of BF16 exponents~\cite{zipnn}.")
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
@@ -206,7 +236,8 @@ def build():
         cmd=["pdflatex","-halt-on-error","-interaction=nonstopmode",f"-output-directory={scratch}",name+".tex"]
         for _ in range(2):
             with (scratch/(name+"-stdout.txt")).open("w") as log:
-                subprocess.run(cmd,cwd=PAPER,stdout=log,stderr=subprocess.STDOUT,check=True)
+                subprocess.run(cmd,cwd=PAPER,stdout=log,stderr=subprocess.STDOUT,check=True,
+                               env={**os.environ,"SOURCE_DATE_EPOCH":"1796947200","FORCE_SOURCE_DATE":"1","TZ":"UTC"})
         log=(scratch/(name+".log")).read_text(errors="replace")
         if "undefined references" in log or "undefined citations" in log:
             raise RuntimeError("Unresolved manuscript reference")
@@ -214,7 +245,7 @@ def build():
     evidence=dict(round_one=sha(directory/"result.json"),attention_control=sha(control_path/"result.json"),
                   transfer=sha(PUBLIC/"transfer/result.json"),late_average=sha(PUBLIC/"average/result.json"),book_round=book["candidate"],optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
                   files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png","held-seals.png")})
-    for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path)):
+    for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path),("reading_pairs",paired_path),("conventional_batching",attention_timing),("int8",storage_path),("reference_books",book_path),("lossless",exact_path)):
         if path.exists():
             evidence[name]=sha(path)
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
