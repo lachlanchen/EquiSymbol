@@ -30,7 +30,7 @@ class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
     symbol_probabilities: bool = False
-    reader: Literal["general", "bilingual_entry", "formation_entry"] = "general"
+    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview"] = "general"
 
 
 def materialize(turns):
@@ -72,6 +72,19 @@ def selected_adapter(request):
     from radial.vision_chat import PROMOTED
     from radial.vision_device import adapter_snapshot
     from radial.vision_evidence_serving import configuration
+    if request.reader == "training_preview":
+        from research.long_vision_data import RUN
+        marker = RUN / "best.json"
+        if not marker.is_file():
+            raise ValueError("No validated training checkpoint is available yet.")
+        record = json.loads(marker.read_bytes())
+        directory = RUN / f"step-{int(record['step']):08d}"
+        expected = json.loads((directory / "state.json").read_bytes())["weights"]
+        with adapter_snapshot(directory / "model.safetensors") as (weight, source):
+            if weight != expected or not source:
+                raise ValueError("Training checkpoint changed during restore. Retry the request.")
+            yield weight, source, "long-vision-v1"
+        return
     if request.reader == "general":
         with adapter_snapshot(PROMOTED) as (weight, source):
             yield weight, source, configuration(weight)
@@ -104,9 +117,16 @@ def selected_adapter(request):
         yield weight, source, None
 
 
+def restore_reader(device, source, bundle):
+    if bundle == "long-vision-v1":
+        from radial.long_vision import LongVisionChat
+        return LongVisionChat(device, Path("models/vision-chat/controls/natural-formation.safetensors"), source)
+    from radial.vision_evidence_serving import restore
+    return restore(device, source, bundle)
+
+
 def gpu_worker():
     import torch
-    from radial.vision_evidence_serving import restore
     request = ChatRequest.model_validate_json(sys.stdin.buffer.read())
     turns, images = materialize(request.messages)
     if torch.cuda.device_count() != 1:
@@ -114,7 +134,7 @@ def gpu_worker():
     torch.set_num_threads(2)
     try:
         with selected_adapter(request) as (weight, source, bundle):
-            result = generate_reply(restore("cuda", source, bundle), turns, images, request, weight, "cuda")
+            result = generate_reply(restore_reader("cuda", source, bundle), turns, images, request, weight, "cuda")
     except torch.cuda.OutOfMemoryError:
         sys.exit(75)
     except ValueError as exc:
@@ -190,14 +210,13 @@ def run():
                     if proc.returncode != 75:
                         print(proc.stderr[-2000:], file=sys.stderr, flush=True)
                         raise HTTPException(503, "The leased GPU could not complete this request.")
-            from radial.vision_evidence_serving import restore
             import torch
             torch.set_num_threads(4)
             with selected_adapter(request) as (weight, source, bundle):
                 key = (weight, bundle)
                 if cached is None or cached[0] != key:
                     cached = None
-                    cached = (key, restore("cpu", source, bundle))
+                    cached = (key, restore_reader("cpu", source, bundle))
             return generate_reply(cached[1], turns, images, request, weight, "cpu")
         except (ValueError,UnidentifiedImageError,binascii.Error) as exc:
             raise HTTPException(422,str(exc)) from exc

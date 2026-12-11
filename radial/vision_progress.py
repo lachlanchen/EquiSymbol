@@ -45,6 +45,15 @@ def study_process(lock_path, proc=Path("/proc")):
 
 def current_study(work, public):
     from research.vision_paths import gpu_lock
+    long_dir = work/"long-vision-v1"
+    owner = read_receipt(long_dir/"owner.json")
+    if owner and study_process(gpu_lock().with_name(f"ilm_gpu{owner['gpu']}.lock")) == "research.train_long_vision":
+        progress = read_receipt(long_dir/"progress.json")
+        best = read_receipt(long_dir/"best.json")
+        return dict(label="Training the visual language model", steps=progress.get("step", 0),
+                    rows=sum(progress.get("domains", {}).values()), total=owner["max_steps"] * owner["batch"],
+                    target_tokens=progress.get("supervised_tokens", 0), gpu=owner["gpu"],
+                    best_dev_nats=best.get("loss"), budget_seconds=owner["max_active_seconds"])
     stage = work/"reference-book-stage"/".local/multimodal"
     for study, folder, label in (
         ("reference-books", "reference-book-stage", "Training on dictionary entries and reading questions"),
@@ -108,4 +117,4 @@ def snapshot(work=Path(".local/multimodal"), public=Path("evidence/multimodal"))
         if data:
             rounds.append(dict(manifest=data["bindings"]["train"],accepted=data["decision"]["accepted"],
                                steps=data["steps"],targets=data["targets"]))
-    return dict(phase=phase, progress=info, completed=rounds, study=current_study(work,public) if active else None)
+    return dict(phase=phase, progress=info, completed=rounds, study=current_study(work,public))
