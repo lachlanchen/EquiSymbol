@@ -19,9 +19,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def scan(raw):
-    manifest = read(ilm_root() / "artifacts/e66b_like_text/B/manifest.json")
-    reservation = read(OUT / "reservation.json")
+def panel_matcher(reservation):
     if sha(WORK / "inputs.json") != reservation["inputs"]:
         raise ValueError("Published question panel changed")
     if sha(RUN / "transfer.json") != read(PUBLIC / "transfer-reservation.json")["roster"]:
@@ -51,6 +49,13 @@ def scan(raw):
     for pattern, addresses in patterns.items():
         machine.add_word(pattern, addresses)
     machine.make_automaton()
+    return machine, patterns
+
+
+def scan(raw):
+    manifest = read(ilm_root() / "artifacts/e66b_like_text/B/manifest.json")
+    reservation = read(OUT / "reservation.json")
+    machine, patterns = panel_matcher(reservation)
     hits = defaultdict(set)
     counts = Counter()
     def check(source, text):

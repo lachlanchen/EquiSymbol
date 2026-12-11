@@ -19,6 +19,6 @@ if "$py" -c 'import json,sys; sys.exit(0 if json.load(open(".local/native-glyph-
     if [[ ! -f "$run/public-qa/result.json" ]]; then
         "$py" -u -m research.native_public_qa "$run/terminal" "$run/public-qa"
     fi
-    "$py" -u -m research.native_public_qa_screened "$run/public-qa"
+    "$py" -u -m research.native_public_qa_screened "$run/public-qa" --reading-screen evidence/native-glyph-v1/source-copy/public-source-exposure.json
     "$py" -u -m research.collect_native_copy
 fi
