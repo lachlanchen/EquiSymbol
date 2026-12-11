@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+## Native visual language model
+
+EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. The same model reads text and pictures, generates a token sequence and predicts an ink tile at each step. Its training pool includes 339 million Chinese and English pretraining tokens plus supervised visual and language tasks. The workstation chat displays the checkpoint and its actual free response. [Model, commands and measurements](models/native-glyph/README.md) · [Open on the training workstation](http://127.0.0.1:8182/?model=native)
+
+## Historical glyph models and pretrained-backbone comparisons
+
 **[Try the historical glyph model in your browser](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [Chat with text or images on your own Colab runtime](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb)
 
 Type a character or upload modern ink. The browser draws six historical forms with a trained 877,910-parameter model. Compare its predictions with actual catalogue specimens underneath, then open the source page to inspect the evidence. On 128 reserved families, the compact head scored 0.260 ink overlap versus 0.261 for the 2.39M-parameter head. [Measurements and limitations](references/historical-glyph.md) [Explore the sourced component links for 清](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=清)

@@ -1,0 +1,35 @@
+# EquiSymbol Native Glyph LM
+
+A 21,053,056-parameter visual language model trained from a random initialization on one RTX 4090 D. One transformer reads text and projected image patches. Its output gives a probability for each of 6,400 tokens and predicts a small grayscale ink tile at each decoding step. Text and image questions use the same weights.
+
+## Run the checkpoint
+
+From the repository root, run the following commands with the project dependencies installed.
+
+```bash
+python -m radial.native_chat 'Why does rain fall?' --limit 64
+python -m radial.native_chat 'Read the number in the image.' --image page.png --ink answer.png
+python -m radial.vision_service
+```
+
+The browser accepts typed questions and one picture per conversation. The answer panel displays the actual generation, predicted ink, stopping reason and checkpoint step. On the training workstation it uses the latest fully written native checkpoint. Other installations use the portable checkpoint distributed here. [Open local chat](http://127.0.0.1:8182/?model=native)
+
+## Architecture and training
+
+Eight causal transformer blocks use a width of 512. A learned linear projection reads a token's 16 × 8 glyph template alongside its token embedding. A 16 × 16 strided convolution encodes an uploaded grayscale picture on a 384 × 160 canvas. The autoregressive head predicts one of 100 groups and one of 64 slots within that group. A group-specific rank-32 correction lets the slot probabilities depend on the group. At zero hidden state the group and slot probabilities are uniform, yielding probability 1/6400 per token. Training changes both factors with context. All neural weights, including the language backbone, image projection, and output, receive gradients. MiniMind2 supplied the tokenizer vocabulary and text corpus. The program restores zero upstream neural parameters.
+
+The training source includes 339,389,076 Chinese and English pretraining tokens. The supervised mixture includes dialogue, parallel translations, book passages, pictured dictionary entries, charts, science questions and printed numbers. Development data and training data have separate manifests. Some instruction datasets include synthetic examples. The public datasets retain their original terms. [Source inventory](../../evidence/native-glyph-v1/sources.json) · [Training design](../../evidence/native-glyph-v1/protocol.md) · [Tokenizer attribution](NOTICE.txt)
+
+The training launcher binds one card by its physical UUID. Optimizer state, source-code digests and a deterministic batch cursor allow exact continuation of the schedule. A checkpoint is written on a graceful stop. Prepared sources are private local inputs. On a workstation with these sources, run `python -m research.native_glyph_data` to verify them and build the glyph table, then `deploy/run-native-glyph.sh` to train. Development records and the optimizer reside under `.local/native-glyph-v1/`.
+
+## Early checkpoint
+
+The portable checkpoint at update 10,000 had seen 40,179,846 target tokens. Its next-token loss on 16,384 reserved text targets fell from 9.090 to 3.920 nats. Its greedy reader returned 15/32 complete held three-digit numbers in familiar typefaces, versus zero against the cyclically exchanged labels. The same checkpoint returned 0/32 complete four-digit numbers in an unfamiliar serif typeface. It missed both component roles on all 16 intact Duan pages. On the translation sample it returned zero exact sentences in either direction, with mean character F2 of 0.012 into Chinese and 0.137 into English. These results limit its use as a general assistant. [Frozen generations](../../evidence/native-glyph-v1/transfer-10000.json) · [Development history](../../evidence/native-glyph-v1/development/)
+
+The default CPU decoder reuses attention keys and values. On eight fixed prompts, including six pictures, all tokens, stop decisions and output pixels matched full-prefix decoding. One CPU thread took 2.27 seconds with reuse and 13.30 seconds with full-prefix decoding over the eight requests. Each response can expose the chosen token's group probability and conditional slot probability. [Paired times and outputs](../../evidence/native-glyph-v1/decode-parity.json)
+
+![Native chat returning its checkpoint, generated text and ink for a held image](../../evidence/native-glyph-v1/desk/chat.png)
+
+The screenshot uses the first preselected four-digit transfer image. At step 11,000 the reader answered “895” for “6037”. [Browser request and output hashes](../../evidence/native-glyph-v1/desk/reply.json)
+
+A separate human-dialogue stage begins after the base run reaches its terminal checkpoint. It has 52,151 training replies in 8,869 conversations and 4,736 validation replies in 700 separate conversations. The registered comparisons include source-conditioned answer likelihood and retention of free reading and translation. [Data and split counts](../../evidence/native-glyph-v1/dialogue-data.json) · [Decision criteria](../../evidence/native-glyph-v1/dialogue-protocol.md)
