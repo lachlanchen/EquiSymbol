@@ -91,15 +91,15 @@ def reserve():
     atom(PUBLIC/"reservation.json",receipt)
 
 
-def training():
-    reg=load(PUBLIC/"reservation.json")
+def training(public=PUBLIC,private=PRIVATE,config=CONFIG):
+    reg=load(public/"reservation.json")
     if checksum(PROMOTED)!=PARENT or checksum(SPECIALIST)!=reg["specialist"]:
         raise ValueError("Wrong language models")
     chat=VisionChat("cuda",SPECIALIST)
     arrays={}
     start=monotonic()
     for name in ("fit","calibration"):
-        path=PRIVATE/(name+".json")
+        path=private/(name+".json")
         if checksum(path)!=reg["files"][name]:
             raise ValueError("Source projection changed")
         X,y=[],[]
@@ -109,38 +109,51 @@ def training():
             X.append(feature); y.append(r["label"])
         arrays[name]=np.asarray(X,np.float64),np.asarray(y)
         print("extracted",name,len(y),flush=True)
+    np.savez_compressed(private/"frozen-features.npz", **{name:values[0] for name,values in arrays.items()})
     x,y=arrays["fit"]
     solver=LogisticRegression(C=20,class_weight="balanced",solver="liblinear",random_state=20261220,max_iter=1000).fit(x,y)
     features,labels=arrays["calibration"]
     scores=solver.decision_function(features)
     candidates=[np.nextafter(scores.max(),np.inf),*np.unique(scores)]
-    legal=[float(t) for t in candidates if ((scores>=t)&(labels==0)).sum()<=int(.01*(labels==0).sum())]
+    calibration=load(private/"calibration.json")
+    ordinary=np.array(["genuine_book" not in r for r in calibration]) & (labels==0)
+    protected=np.array([r.get("genuine_book",False) for r in calibration])
+    legal=[float(t) for t in candidates if ((scores>=t)&ordinary).sum()<=int(.01*ordinary.sum())
+           and not (scores[protected]>=t).any()]
     threshold=max(legal,key=lambda t:(int(((scores>=t)&(labels==1)).sum()),float(t)))
-    atom(CONFIG,dict(parent=PARENT,specialist=reg["specialist"],reservation=checksum(PUBLIC/"reservation.json"),
+    atom(config,dict(parent=PARENT,specialist=reg["specialist"],reservation=checksum(public/"reservation.json"),
         coefficients=solver.coef_[0].tolist(),bias=float(solver.intercept_[0]),threshold=threshold))
     def stat(f,y):
         predictions=solver.decision_function(f)>=threshold
         return dict(positive=int(y.sum()),negative=int((1-y).sum()),true_switch=int((predictions & (y==1)).sum()),
                     false_switch=int((predictions & (y==0)).sum()))
-    atom(PUBLIC/"fit.json",dict(config=checksum(CONFIG),runtime=checksum(Path("radial/vision_evidence.py")),implementation=checksum(Path(__file__)),
+    atom(public/"fit.json",dict(config=checksum(config),runtime=checksum(Path("radial/vision_evidence.py")),implementation=checksum(Path(__file__)),
         training=stat(x,y),calibration=stat(features,labels),parameters=features.shape[1]+1,
         seconds=monotonic()-start,peak_allocated=torch.cuda.max_memory_allocated()))
-    print("learned evidence layer",load(PUBLIC/"fit.json")["calibration"],flush=True)
+    print("learned evidence layer",load(public/"fit.json")["calibration"],flush=True)
 
 
-def evaluate():
-    reg=load(PUBLIC/"reservation.json")
-    cases=load(PRIVATE/"test.json")
-    if checksum(PRIVATE/"test.json")!=reg["files"]["test"] or checksum(CONFIG)!=load(PUBLIC/"fit.json")["config"]:
+def evaluate(public=PUBLIC,private=PRIVATE,config=CONFIG):
+    reg=load(public/"reservation.json")
+    cases=load(private/"test.json")
+    if checksum(private/"test.json")!=reg["files"]["test"] or checksum(config)!=load(public/"fit.json")["config"]:
         raise ValueError("Changed test or fitted evidence layer")
     timings={}
     for name in ("parent","fitted"):
         t=monotonic()
-        chat=VisionChat("cuda",PROMOTED) if name=="parent" else EvidenceChat("cuda",PROMOTED,CONFIG)
+        chat=VisionChat("cuda",PROMOTED) if name=="parent" else EvidenceChat("cuda",PROMOTED,config)
         restored=monotonic()
         responses=article_outputs(chat,cases)
         timings[name]=dict(restore=restored-t,requests=monotonic()-restored,n=2*len(cases))
-        atom(PRIVATE/(name+"-answers.json"),responses)
+        atom(private/(name+"-answers.json"),responses)
+        additional=private/"book-check.json"
+        if additional.exists():
+            if checksum(additional)!=reg["files"]["book-check"]:raise ValueError("Additional book addresses changed")
+            checks=[]
+            for r in load(additional):
+                a=chat.answer(r["prompt"],picture(WORK/"images"/r["image"],r["image"]),144)
+                checks.append(dict(group=r["group"],input=r["image"],output=a))
+            atom(private/(name+"-additional.json"),checks)
         if name=="fitted":
             # Use actual integrated responses on the same original book images and prompts.
             ref=load(OLD_PAGES/"outputs.json")
@@ -150,7 +163,7 @@ def evaluate():
                 key=r["input"]
                 a=chat.answer(r["prompt"],picture(OLD_PAGES/(key+".png"),key),144)
                 checks.append(dict(head=r["head"],input=key,output=a))
-            atom(PRIVATE/"book-answers.json",checks)
+            atom(private/"book-answers.json",checks)
             from research.vision_printed_language import evaluate_pictures
             from research.train_vision_chat import correctness
             dev=rows(WORK/"validation.jsonl")
@@ -162,18 +175,20 @@ def evaluate():
                     score=correctness(r["task"],a["text"],r["answer"])
                     old=next(z for z in original["rows"] if z["group"]==r["group"])
                     visual.append(dict(group=r["group"],before=old["score"],after=score,switched=a["evidence"]["selected"]))
-            atom(PRIVATE/"visual.json",visual)
-            evaluate_pictures(chat,dev,PRIVATE/"printed.json",correctness)
+            atom(private/"visual.json",visual)
+            evaluate_pictures(chat,dev,private/"printed.json",correctness)
             from research.vision_retention_data import panel
             from research.vision_retention_score import write_responses
             ds,_=panel()
-            write_responses(chat,ds,PRIVATE/"text.json")
+            write_responses(chat,ds,private/"text.json")
         del chat
         gc.collect()
         torch.cuda.empty_cache()
     files=("parent-answers.json","fitted-answers.json","book-answers.json","visual.json","printed.json","text.json")
-    atom(PUBLIC/"freeze.json",dict(config=checksum(CONFIG),source=checksum(PUBLIC/"reservation.json"),
-         files={f:checksum(PRIVATE/f) for f in files},timings=timings))
+    if (private/"book-check.json").exists():
+        files+=("parent-additional.json","fitted-additional.json")
+    atom(public/"freeze.json",dict(config=checksum(config),source=checksum(public/"reservation.json"),
+         files={f:checksum(private/f) for f in files},timings=timings))
     print("fresh output freeze",flush=True)
 
 

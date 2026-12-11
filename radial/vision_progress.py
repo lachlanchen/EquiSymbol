@@ -61,7 +61,8 @@ def current_study(work, public):
         module = study_process(gpu_lock())
     except FileNotFoundError:
         return None
-    labels = {"research.vision_page_evidence": "Learning and testing visual evidence selection",
+    labels = {"research.vision_page_utility": "Training and evaluating dictionary-calibrated page selection",
+              "research.vision_page_evidence": "Learning and testing visual evidence selection",
               "research.vision_grounded_evaluation": "Measuring held page answers and general language retention",
               "research.vision_average_score": "Evaluating five averaged checkpoints",
               "research.vision_transfer": "Checking bilingual reading and unseen book pages",

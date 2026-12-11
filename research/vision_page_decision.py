@@ -18,15 +18,15 @@ from research.vision_retention_score import BOOK
 from research.vision_page_evidence import CONFIG,PRIVATE,PUBLIC
 
 
-def sources():
-    freeze=load(PUBLIC/"freeze.json")
+def sources(public=PUBLIC,private=PRIVATE,config=CONFIG):
+    freeze=load(public/"freeze.json")
     for f,key in freeze["files"].items():
-        if checksum(PRIVATE/f)!=key:raise ValueError("A frozen reply ledger changed")
-    reg=load(PUBLIC/"reservation.json")
-    if checksum(PRIVATE/"test.json")!=reg["files"]["test"] or checksum(CONFIG)!=freeze["config"]:
+        if checksum(private/f)!=key:raise ValueError("A frozen reply ledger changed")
+    reg=load(public/"reservation.json")
+    if checksum(private/"test.json")!=reg["files"]["test"] or checksum(config)!=freeze["config"]:
         raise ValueError("Test or model digest changed")
-    cases=load(PRIVATE/"test.json")
-    systems={name:load(PRIVATE/(name+"-answers.json")) for name in ("parent","fitted")}
+    cases=load(private/"test.json")
+    systems={name:load(private/(name+"-answers.json")) for name in ("parent","fitted")}
     return cases,systems
 
 
@@ -34,8 +34,8 @@ def ticket(r,a):
     return digest(json.dumps([r["address"],a["text"],a["stop"]],ensure_ascii=False).encode())[:16]
 
 
-def mask():
-    cases,systems=sources()
+def mask(public=PUBLIC,private=PRIVATE,config=CONFIG):
+    cases,systems=sources(public,private,config)
     cards={}
     for answers in systems.values():
         for r,o in zip(cases,answers,strict=True):
@@ -43,14 +43,14 @@ def mask():
             if (r["group"],r["donor"])!=(o["group"],a["source"]):raise ValueError("Donor differs")
             k=ticket(r,a)
             cards[k]=dict(ticket=k,question=r["prompt"].split("\n")[-1],reply=a["text"],stop=a["stop"])
-    atom(PRIVATE/"cards.json",[cards[k] for k in sorted(cards)])
+    atom(private/"cards.json",[cards[k] for k in sorted(cards)])
     print(len(cards),"masked wrong-page answers")
 
 
-def decisions():
-    cases,systems=sources()
-    ballot=load(PRIVATE/"ballot.json")
-    if set(ballot)!={r["ticket"] for r in load(PRIVATE/"cards.json")} or not set(ballot.values())<={0,1}:
+def decisions(public=PUBLIC,private=PRIVATE,config=CONFIG):
+    cases,systems=sources(public,private,config)
+    ballot=load(private/"ballot.json")
+    if set(ballot)!={r["ticket"] for r in load(private/"cards.json")} or not set(ballot.values())<={0,1}:
         raise ValueError("Review incomplete")
     tables={}
     for name,answers in systems.items():
@@ -90,16 +90,16 @@ def decisions():
             if key in lookup and lookup[key]!=grade:raise ValueError("Duplicate ballot disagreement")
             lookup[key]=grade
     book=[]
-    for r in load(PRIVATE/"book-answers.json"):
+    for r in load(private/"book-answers.json"):
         o=r["output"]
         key=(r["head"],r["input"],o["text"],tuple(o["ids"]),o["stop"])
         book.append(dict(head=r["head"],source=r["input"],grade=lookup[key],route=o["evidence"]["selected"]))
     if len(book)!=24:raise ValueError("Incomplete book ledger")
     book_counts=dict(Counter(r["grade"] for r in book))
-    v=load(PRIVATE/"visual.json")
+    v=load(private/"visual.json")
     vp=[int(sum(r[s] for r in v)) for s in ("before","after")]
-    printed=[load(path)["mean_chrf"] for path in (WORK/"rounds"/BOOK/"printed-development-after.json",PRIVATE/"printed.json")]
-    orig=load(Path("evidence/multimodal/retention/book.json")); new=load(PRIVATE/"text.json")
+    printed=[load(path)["mean_chrf"] for path in (WORK/"rounds"/BOOK/"printed-development-after.json",private/"printed.json")]
+    orig=load(Path("evidence/multimodal/retention/book.json")); new=load(private/"text.json")
     same=sum((a["id"],a["lang"],a["output"]["ids"],a["output"]["stop"])==
              (b["id"],b["lang"],b["output"]["ids"],b["output"]["stop"]) for a,b in zip(orig["rows"],new["rows"],strict=True))
     if len(orig["rows"])!=160:raise ValueError("Incorrect text coverage")
@@ -107,24 +107,31 @@ def decisions():
               matched_exact=c["exact"]>=p["exact"],matched_f1=c["f1"]>=p["f1"]-.02,
               book=book_counts.get("whole",0)>=11,visual=vp[1]>=vp[0]-1,translation=printed[1]>=printed[0]-.03,
               text=same==160)
+    additional_equal=None
+    if (private/"book-check.json").exists():
+        prior,latest=[load(private/(name+"-additional.json")) for name in ("parent","fitted")]
+        additional_equal=sum((a["group"],a["input"],a["output"]["ids"],a["output"]["stop"])==
+                             (b["group"],b["input"],b["output"]["ids"],b["output"]["stop"]) for a,b in zip(prior,latest,strict=True))
+        if len(prior)!=16:raise ValueError("Wrong additional book cohort")
+        gates["additional_books"]=additional_equal>=15
     accepted=all(gates.values())
-    outcome=dict(accepted=accepted,gates=gates,freeze=checksum(PUBLIC/"freeze.json"),fit=checksum(PUBLIC/"fit.json"),
-        sources=checksum(PUBLIC/"reservation.json"),ballot=ballot,packet=checksum(PRIVATE/"cards.json"),
+    outcome=dict(accepted=accepted,additional_book_equal=additional_equal,gates=gates,freeze=checksum(public/"freeze.json"),fit=checksum(public/"fit.json"),
+        sources=checksum(public/"reservation.json"),ballot=ballot,packet=checksum(private/"cards.json"),
         articles=tables,paired=contrasts,book_counts=book_counts,books=book,chart_science=vp,
-        printed_f2=printed,text_equal=same,text_total=160,timings=load(PUBLIC/"freeze.json")["timings"])
-    atom(PUBLIC/"decision.json",outcome)
+        printed_f2=printed,text_equal=same,text_total=160,timings=load(public/"freeze.json")["timings"])
+    atom(public/"decision.json",outcome)
     print(json.dumps({k:outcome[k] for k in ("accepted","gates","paired","book_counts","chart_science","printed_f2","text_equal")},ensure_ascii=False))
     return outcome
 
 
-def release():
-    outcome=decisions()
+def release(public=PUBLIC,private=PRIVATE,config=CONFIG):
+    outcome=decisions(public,private,config)
     if checksum(Path("models/vision-chat/adapter.safetensors"))!=PARENT:
         raise ValueError("Serving parent changed")
     if outcome["accepted"]:
-        atom(Path("models/vision-chat/page-evidence.json"),dict(parent=PARENT,config=checksum(CONFIG),
-             decision=checksum(PUBLIC/"decision.json")))
-    cases,_=sources()
+        atom(Path("models/vision-chat/page-evidence.json"),dict(parent=PARENT,config=checksum(config),config_file=config.name,
+             decision=checksum(public/"decision.json")))
+    cases,_=sources(public,private,config)
     qa=load(ilm_root()/"data/raw/cmrc2018/cmrc2018_dev.json")
     titles={q["id"]:normalize(a["title"]) for a in qa["data"] for p in a["paragraphs"] for q in p["qas"]}
     held=[]
@@ -134,16 +141,23 @@ def release():
         held.extend([dict(task="new_material",group=group,prompt=question,image=r["image"]),
                      dict(task="new_material",group=group,prompt=question),
                      dict(task="new_material",group=group,prompt=CMRC+question)])
-    write_manifest(WORK/"intake/page-evidence-held.held.jsonl",held)
+    write_manifest(WORK/"intake"/(public.name+"-held.held.jsonl"),held)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("action",choices=["mask","decision","publish"])
-    action=p.parse_args().action
-    if action=="mask":mask()
-    elif action=="decision":decisions()
+    p.add_argument("--utility",action="store_true")
+    opts=p.parse_args()
+    if opts.utility:
+        from research import vision_page_utility as study
+        params=(study.PUBLIC,study.PRIVATE,study.CONFIG)
+    else:
+        params=(PUBLIC,PRIVATE,CONFIG)
+    action=opts.action
+    if action=="mask":mask(*params)
+    elif action=="decision":decisions(*params)
     else:
         with gpu_lock().open("a") as f:
             fcntl.flock(f,fcntl.LOCK_EX)
-            release()
+            release(*params)
