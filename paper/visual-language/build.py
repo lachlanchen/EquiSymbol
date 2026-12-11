@@ -221,7 +221,29 @@ def build():
         before=further["metrics"]["parent"]; after=further["metrics"]["candidate"]
         p=before["formation"]; q=after["formation"]
         book_inputs=load(PUBLIC/"reference-books/preparation.json")["training_counts"]
+        txt.append(r"\subsection*{Learning character formation from a reference book}")
         txt.append(f"A further update used {book_inputs['formation']} source-addressed descriptions of character formation from a supplied oracle-bone dictionary, {book_inputs['seal']:,} Kyoto heads and {book_inputs['cmrc']:,} Chinese reading articles. A separate 24-family test asked for an explanation with a different question wording. Mean reference loss moved from {p['bits']:.3f} to {q['bits']:.3f} bits per token and free-answer character F2 from {p['f2']:.3f} to {q['f2']:.3f}. Overlap measures the wording of the answer. Independently established historical accuracy would require expert review. The registered deployment rule "+("accepted" if further["accepted"] else "rejected")+r" this update. Source-family separation and question provenance are recorded in the data receipt~\cite{oraclebook,cmrc}.")
+        table = [r"\begin{center}\small\begin{tabular}{lrr}\toprule",
+                 r"Held task & Prior book update & Further update\\\midrule"]
+        external = further["transfer"]
+        for label, a, b in [
+            ("XQuAD test span F1", f"{before['reading']['test']['xquad_f1']:.3f}",
+             f"{after['reading']['test']['xquad_f1']:.3f}"),
+            ("Test conversions correct in both languages", str(before["reading"]["test"]["numeric_both"])+"/16",
+             str(after["reading"]["test"]["numeric_both"])+"/16"),
+            ("English reading in both option orders", str(transfer["serving"]["both_orders"]["eng_Latn"])+"/64", str(external["belebele"]["eng_Latn"])+"/64"),
+            ("Chinese reading in both option orders", str(transfer["serving"]["both_orders"]["zho_Hans"])+"/64", str(external["belebele"]["zho_Hans"])+"/64"),
+            ("Correct photographed seal headings", str(transfer["serving"]["seal_heads"])+"/32", str(external["heads"])+"/32"),
+            ("Complete photographed seal entries", str(transfer["serving"]["seal_entries"])+"/32", str(external["entries"])+"/32")]:
+            table.append(f"{label} & {a} & {b}" + r"\\")
+        txt.append("\n".join(table+[r"\bottomrule\end{tabular}\end{center}"]))
+    meaning_path = PUBLIC / "reference-books/meaning.json"
+    if meaning_path.exists():
+        review = load(meaning_path)
+        if review["source"] != sha(book_path):
+            raise ValueError("Formation review does not match the reported predictions")
+        counts = review["counts"]
+        txt.append(f"One model reader familiar with the study design compared each anonymously presented reply with the corresponding book entry. The prior and further updates earned whole credit on {counts['parent'].get('whole',0)}/24 and {counts['candidate'].get('whole',0)}/24 explanations. There were {review['gains']} gains and {review['losses']} losses. The paired 95\\% family interval for the change in whole credit was {100*review['interval'][0]:+.1f} to {100*review['interval'][1]:+.1f} percentage points. These votes measure agreement with one edition. The study had no independent palaeographer.")
     exact_path=PUBLIC/"exact-storage/result.json"
     if exact_path.exists():
         cert=load(exact_path)
@@ -245,7 +267,7 @@ def build():
     evidence=dict(round_one=sha(directory/"result.json"),attention_control=sha(control_path/"result.json"),
                   transfer=sha(PUBLIC/"transfer/result.json"),late_average=sha(PUBLIC/"average/result.json"),book_round=book["candidate"],optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
                   files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png","held-seals.png")})
-    for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path),("reading_pairs",paired_path),("conventional_batching",attention_timing),("int8",storage_path),("reference_books",book_path),("lossless",exact_path)):
+    for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path),("reading_pairs",paired_path),("conventional_batching",attention_timing),("int8",storage_path),("reference_books",book_path),("formation_review",meaning_path),("lossless",exact_path)):
         if path.exists():
             evidence[name]=sha(path)
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
