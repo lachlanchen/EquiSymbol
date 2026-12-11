@@ -27,9 +27,10 @@ def marked(text, counts, colour, location):
                 ticket=bool({"ticket","tickets"} & words))
 
 
-def dialogue(device):
+def dialogue(device, keep_checkpoint=False):
     weights = hashlib.sha256(Path("models/vision-chat/adapter.safetensors").read_bytes()).hexdigest()
-    path = OUT / ("dialogue-"+device+".json")
+    stem = f"dialogue-{weights[:12]}" if keep_checkpoint else "dialogue"
+    path = OUT / f"{stem}-{device}.json"
     if path.exists():
         existing=json.loads(path.read_text())
         if existing["weights"] != weights:
@@ -73,4 +74,7 @@ def dialogue(device):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("device",choices=["cpu","cuda"])
-    dialogue(parser.parse_args().device)
+    parser.add_argument("--keep-checkpoint", action="store_true",
+                        help="Keep this deployment's results alongside earlier checkpoints.")
+    args = parser.parse_args()
+    dialogue(args.device, args.keep_checkpoint)
