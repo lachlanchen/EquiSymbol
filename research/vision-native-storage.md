@@ -1,0 +1,5 @@
+# Native backward with exact BF16 storage
+
+The first exact-encoding implementation reconstructed all 1,409,286,144 frozen weights and reproduced both the scores and the six free responses. Its handwritten input adjoint gave different optimizer states on the first of eight updates. Preserve that trial.
+
+Run the same two-arm comparison with the same seed, checkpoint, original training groups, six free responses and full score records. Change only the backward path. Run the original linear operation in its normal autograd graph. Inside its saved-tensor hooks replace a saved view of the frozen matrix with its shape, strides and offset. On backward recover the same view of its bit-exact decoded matrix, then let the original operation perform its own derivative. Keep unchanged the 100% checks on weight bits, free answers, scores, gradients, moments and learned parameters over all eight updates. Require lower allocated training peak. Record the cost of decoding each saved matrix. The result describes the measured checkpoint, GPU and implementation.
