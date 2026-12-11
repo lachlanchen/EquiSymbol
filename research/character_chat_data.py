@@ -82,8 +82,7 @@ def fit():
         strength=sha(CHOICE.with_name("learned-visual-strength.json")),protocol=sha(OUT/"protocol.md")))
 
 
-def prepare(out=OUT, local=LOCAL, questions=TEST_QUESTIONS, prior=()):
-    followup = bool(prior)
+def dictionary_pool(prior):
     old=read(PRIVATE/"test.json")+read(DATA/"test.json")
     blocked={FAMILY(r["head"]) for r in read(PRIVATE/"train.json")+old+read(FOLDER/"rows.json")}
     blocked.update(FAMILY(r["head"]) for r in prior)
@@ -101,7 +100,10 @@ def prepare(out=OUT, local=LOCAL, questions=TEST_QUESTIONS, prior=()):
                 continue
             pool.setdefault(g,dict(head=head,quote=entry["text"],xu_id=entry["id"],catalogue_fit=d["fit"] is not None,
                 labels=[LABELS[int(i)] for i in sorted(d["forms"])],**analysis))
-    fresh=sorted(pool.values(),key=lambda r:rank(("character-chat-v2/" if followup else "character-chat/")+FAMILY(r["head"])))[:32]
+    return desk, pool
+
+
+def render_pages(fresh, desk, questions):
     if fresh:
         with sync_playwright() as pw:
             browser=pw.chromium.connect_over_cdp("http://127.0.0.1:9478")
@@ -118,6 +120,13 @@ def prepare(out=OUT, local=LOCAL, questions=TEST_QUESTIONS, prior=()):
                             return page({head,data,ink:Uint8Array.from(atob(data.ink),c=>c.charCodeAt(0))}).toDataURL().split(',')[1]}""",[r["head"],d])
                         r[view]=store(base64.b64decode(raw,validate=True))
             finally:tab.close()
+
+
+def prepare(out=OUT, local=LOCAL, questions=TEST_QUESTIONS, prior=()):
+    followup = bool(prior)
+    desk, pool = dictionary_pool(prior)
+    fresh=sorted(pool.values(),key=lambda r:rank(("character-chat-v2/" if followup else "character-chat/")+FAMILY(r["head"])))[:32]
+    render_pages(fresh, desk, questions)
     cohorts={"fresh":fresh,"original":[read(PRIVATE/"test.json")[0]]}
     if len(fresh)<12:
         cohorts["transfer"]=[dict(r,prompt=TEST_QUESTIONS[i%4]) for i,r in enumerate(read(PRIVATE/"test.json")[1:])]
