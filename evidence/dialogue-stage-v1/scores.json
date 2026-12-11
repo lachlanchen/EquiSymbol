@@ -1,0 +1,296 @@
+{
+  "freeze": "1f521d554f25458c8cb9671ca58fed59996dff92069ed503bd0f3a90683a900f",
+  "ifeval": {
+    "trained5760": {
+      "n": 64,
+      "strict": 33,
+      "loose": 34,
+      "stopped_strict": 25,
+      "instructions": 105,
+      "instructions_correct": 72,
+      "caps": 21
+    },
+    "stock": {
+      "n": 64,
+      "strict": 42,
+      "loose": 43,
+      "stopped_strict": 32,
+      "instructions": 105,
+      "instructions_correct": 80,
+      "caps": 20
+    },
+    "dialogue": {
+      "n": 64,
+      "strict": 33,
+      "loose": 34,
+      "stopped_strict": 23,
+      "instructions": 105,
+      "instructions_correct": 66,
+      "caps": 28
+    }
+  },
+  "contrasts": {
+    "stock": {
+      "strict": {
+        "gains": 3,
+        "losses": 12,
+        "mean": -0.140625,
+        "ci95": [
+          -0.25,
+          -0.03125
+        ]
+      },
+      "stopped": {
+        "gains": 4,
+        "losses": 13,
+        "mean": -0.140625,
+        "ci95": [
+          -0.265625,
+          -0.015625
+        ]
+      }
+    },
+    "trained5760": {
+      "strict": {
+        "gains": 5,
+        "losses": 5,
+        "mean": 0.0,
+        "ci95": [
+          -0.09375,
+          0.09375
+        ]
+      },
+      "stopped": {
+        "gains": 4,
+        "losses": 6,
+        "mean": -0.03125,
+        "ci95": [
+          -0.125,
+          0.0625
+        ]
+      }
+    }
+  },
+  "held_replies": {
+    "trained5760": {
+      "target_tokens": 4891,
+      "conversations": 46,
+      "full_bits_per_token": 2.30851822135998,
+      "last_bits_per_token": 2.8073878951552937,
+      "full_minus_last_family": {
+        "mean": -0.574355033856441,
+        "ci95": [
+          -0.8292849952483562,
+          -0.3545661274046291
+        ]
+      }
+    },
+    "stock": {
+      "target_tokens": 4891,
+      "conversations": 46,
+      "full_bits_per_token": 2.8881247771005447,
+      "last_bits_per_token": 3.387596955455641,
+      "full_minus_last_family": {
+        "mean": -0.5654368787122978,
+        "ci95": [
+          -0.8347325369732024,
+          -0.3392918724676072
+        ]
+      }
+    },
+    "dialogue": {
+      "target_tokens": 4891,
+      "conversations": 46,
+      "full_bits_per_token": 2.2849159088758344,
+      "last_bits_per_token": 2.781415193791916,
+      "full_minus_last_family": {
+        "mean": -0.578497692067323,
+        "ci95": [
+          -0.8340909271413841,
+          -0.36057626691038985
+        ]
+      }
+    }
+  },
+  "full_reply_change": {
+    "mean": -0.033092068802149946,
+    "ci95": [
+      -0.04450607557883996,
+      -0.022687405416178873
+    ]
+  },
+  "external_replay": {
+    "mgsm": {
+      "n": 100,
+      "correct": 15,
+      "comparisons": {
+        "stock": {
+          "gains": 6,
+          "losses": 16,
+          "mean": -0.1,
+          "ci95": [
+            -0.19,
+            -0.01
+          ]
+        },
+        "release3000": {
+          "gains": 8,
+          "losses": 4,
+          "mean": 0.04,
+          "ci95": [
+            -0.03,
+            0.11
+          ]
+        },
+        "trained5760": {
+          "gains": 5,
+          "losses": 8,
+          "mean": -0.03,
+          "ci95": [
+            -0.1,
+            0.04
+          ]
+        },
+        "half5760": {
+          "gains": 6,
+          "losses": 21,
+          "mean": -0.15,
+          "ci95": [
+            -0.25,
+            -0.05
+          ]
+        }
+      },
+      "last_number_correct": 0.48
+    },
+    "arc": {
+      "n": 120,
+      "correct": 51,
+      "comparisons": {
+        "stock": {
+          "gains": 50,
+          "losses": 0,
+          "mean": 0.4166666666666667,
+          "ci95": [
+            0.3333333333333333,
+            0.5
+          ]
+        },
+        "release3000": {
+          "gains": 6,
+          "losses": 3,
+          "mean": 0.025,
+          "ci95": [
+            -0.025,
+            0.075
+          ]
+        },
+        "trained5760": {
+          "gains": 5,
+          "losses": 3,
+          "mean": 0.016666666666666666,
+          "ci95": [
+            -0.025,
+            0.058333333333333334
+          ]
+        },
+        "half5760": {
+          "gains": 46,
+          "losses": 0,
+          "mean": 0.38333333333333336,
+          "ci95": [
+            0.3,
+            0.4666666666666667
+          ]
+        }
+      }
+    },
+    "xquad_image": {
+      "n": 40,
+      "correct": 20,
+      "comparisons": {
+        "stock": {
+          "gains": 10,
+          "losses": 1,
+          "mean": 0.225,
+          "ci95": [
+            0.075,
+            0.375
+          ]
+        },
+        "release3000": {
+          "gains": 2,
+          "losses": 2,
+          "mean": 0.0,
+          "ci95": [
+            -0.1,
+            0.1
+          ]
+        },
+        "trained5760": {
+          "gains": 1,
+          "losses": 0,
+          "mean": 0.025,
+          "ci95": [
+            0.0,
+            0.075
+          ]
+        },
+        "half5760": {
+          "gains": 2,
+          "losses": 3,
+          "mean": -0.025,
+          "ci95": [
+            -0.125,
+            0.075
+          ]
+        }
+      },
+      "character_f1": 0.7412187755937756
+    },
+    "xquad": {
+      "n": 120,
+      "correct": 60,
+      "comparisons": {
+        "stock": {
+          "gains": 18,
+          "losses": 7,
+          "mean": 0.09166666666666666,
+          "ci95": [
+            0.008333333333333333,
+            0.175
+          ]
+        },
+        "release3000": {
+          "gains": 4,
+          "losses": 8,
+          "mean": -0.03333333333333333,
+          "ci95": [
+            -0.09166666666666666,
+            0.016666666666666666
+          ]
+        },
+        "trained5760": {
+          "gains": 1,
+          "losses": 1,
+          "mean": 0.0,
+          "ci95": [
+            -0.025,
+            0.025
+          ]
+        },
+        "half5760": {
+          "gains": 6,
+          "losses": 9,
+          "mean": -0.025,
+          "ci95": [
+            -0.09166666666666666,
+            0.03333333333333333
+          ]
+        }
+      },
+      "character_f1": 0.7558697521052099
+    }
+  },
+  "deployment_gate": false
+}

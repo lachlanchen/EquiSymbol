@@ -153,10 +153,7 @@ def screen(rows):
             check(para,str(p))
     return dict(matches=matched, records=counts, files=sources)
 
-def main():
-    rows=data()
-    audit=screen(rows)
-    write(OUT/"overlap.json",audit)
+def materialize_inputs(rows, audit):
     prompts, answers = [], {}
     for task,limit in [("mgsm",100),("arc",120),("xquad",120)]:
         pool=sorted((r for r in rows if r["task"]==task and r["id"] not in audit["matches"]),key=lambda r:rank(r["id"]))
@@ -181,6 +178,14 @@ def main():
             prompts.append(dict(id=key,task=task,prompt=prompt))
     write(WORK/"inputs.json",prompts)
     write(WORK/"references.json",answers)
+    return prompts
+
+
+def main():
+    rows=data()
+    audit=screen(rows)
+    write(OUT/"overlap.json",audit)
+    prompts=materialize_inputs(rows, audit)
     write(OUT/"reservation.json",dict(source_files=FILES,font=sha(FONT),inputs=sha(WORK/"inputs.json"),references=sha(WORK/"references.json"),
           overlap=sha(OUT/"overlap.json"),ids=[r["id"] for r in prompts],counts=Counter(r["task"] for r in prompts),
           valid_screen_pool=Counter(r["task"] for r in rows if r["id"] not in audit["matches"])))

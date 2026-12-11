@@ -1,5 +1,6 @@
 """A two-turn user-interface check on an invented, freshly rendered timetable."""
 import argparse
+import time
 import base64
 import io
 import json
@@ -51,6 +52,7 @@ def run():
         rows=[]
         for i,prompt in enumerate(PROMPTS):
             if i:tab.locator("#question").fill(prompt)
+            started=time.monotonic()
             with tab.expect_response(lambda res:res.url.endswith("/v1/chat") and res.request.method=="POST",timeout=240000) as wait:
                 tab.locator("#send").click()
             response=wait.value
@@ -64,7 +66,7 @@ def run():
             assert r["text"].strip() in tab.locator("article.assistant").nth(i).inner_text()
             times=list(dict.fromkeys(re.findall(r'(?<![0-9])[0-9]{1,2}[:：][0-9]{2}(?![0-9])',r["text"])))
             times=[s.replace("：",":") for s in times]
-            rows.append(dict(answer=r["text"],ids=r["ids"],stop=r["stop"],times=times,correct=times==EXPECTED[i] and r["stop"]=="eos",device=r["device"]))
+            rows.append(dict(answer=r["text"],ids=r["ids"],stop=r["stop"],times=times,correct=times==EXPECTED[i] and r["stop"]=="eos",device=r["device"],elapsed_seconds=time.monotonic()-started))
             (OUT/f"ink-{i+1}.png").write_bytes(base64.b64decode(r["predicted_ink_png"],validate=True))
         tab.screenshot(path=str(OUT/"conversation.png"))
         write(OUT/"result.json",dict(reservation=sha(OUT/"reservation.json"),checkpoint=expected,

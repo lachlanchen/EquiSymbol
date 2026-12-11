@@ -20,6 +20,10 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 import uvicorn
 
 
+class CheckpointUnavailable(RuntimeError):
+    """The selected, published weights cannot be authenticated."""
+
+
 class Turn(BaseModel):
     role: Literal["user", "assistant"]
     text: str = Field(max_length=12000)
@@ -73,10 +77,13 @@ def selected_adapter(request):
     from radial.vision_device import adapter_snapshot
     from radial.vision_evidence_serving import configuration
     if request.reader == "human_dialogue_preview":
-        receipt = json.loads(Path("evidence/dialogue-stage-v1/training.json").read_bytes())
+        try:
+            expected = json.loads(Path("evidence/dialogue-stage-v1/training.json").read_bytes())["checkpoint"]
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise CheckpointUnavailable("The dialogue checkpoint receipt is unavailable.") from exc
         with adapter_snapshot(PROMOTED.parent / "controls/human-dialogue.safetensors") as (weight, source):
-            if not source or weight != receipt["checkpoint"]:
-                raise ValueError("The verified dialogue checkpoint is unavailable.")
+            if not source or weight != expected:
+                raise CheckpointUnavailable("The verified dialogue checkpoint is unavailable.")
             yield weight, source, "long-vision-v1"
         return
     if request.reader == "published_long_vision":
@@ -149,6 +156,9 @@ def gpu_worker():
     try:
         with selected_adapter(request) as (weight, source, bundle):
             result = generate_reply(restore_reader("cuda", source, bundle), turns, images, request, weight, "cuda")
+    except CheckpointUnavailable as exc:
+        print(json.dumps({"detail": str(exc)}))
+        sys.exit(77)
     except torch.cuda.OutOfMemoryError:
         sys.exit(75)
     except ValueError as exc:
@@ -219,6 +229,8 @@ def run():
                                           input=request.model_dump_json(), capture_output=True, text=True, env=env)
                     if proc.returncode == 0:
                         return json.loads(proc.stdout)
+                    if proc.returncode == 77:
+                        raise CheckpointUnavailable(json.loads(proc.stdout)["detail"])
                     if proc.returncode == 76:
                         raise ValueError(json.loads(proc.stdout)["detail"])
                     if proc.returncode != 75:
@@ -232,6 +244,8 @@ def run():
                     cached = None
                     cached = (key, restore_reader("cpu", source, bundle))
             return generate_reply(cached[1], turns, images, request, weight, "cpu")
+        except CheckpointUnavailable as exc:
+            raise HTTPException(503,str(exc)) from exc
         except (ValueError,UnidentifiedImageError,binascii.Error) as exc:
             raise HTTPException(422,str(exc)) from exc
         finally:
