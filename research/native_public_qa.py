@@ -19,7 +19,7 @@ from research.public_qa_score import grade
 CAPS = {"mgsm": 256, "arc": 16, "xquad": 64, "xquad_image": 64}
 
 
-def evaluate(checkpoint, out):
+def generate(checkpoint, out):
     reservation = json.loads((OUT / "reservation.json").read_bytes())
     inputs = WORK / "inputs.json"
     if sha(inputs) != reservation["inputs"]:
@@ -53,7 +53,22 @@ def evaluate(checkpoint, out):
     tmp = archive.with_suffix(".tmp")
     tmp.write_bytes(gzip.compress(payload.encode(), mtime=0))
     tmp.replace(archive)
-    answers_sha = sha(archive)
+    return dict(step=state["step"], weights=state["weights"], inputs=reservation["inputs"],
+                references=reservation["references"], answers=sha(archive), caps=CAPS,
+                seconds=seconds, scorer=sha(Path(__file__).with_name("public_qa_score.py")))
+
+
+def score_generated(out, emission):
+    reservation = json.loads((OUT / "reservation.json").read_bytes())
+    archive = out / "answers.jsonl.gz"
+    if (emission["inputs"] != reservation["inputs"] or emission["references"] != reservation["references"]
+            or sha(archive) != emission["answers"]
+            or emission["scorer"] != sha(Path(__file__).with_name("public_qa_score.py"))):
+        raise ValueError("Frozen public QA answers or scorer changed")
+    with gzip.open(archive, "rt", encoding="utf-8") as stream:
+        records = list(map(json.loads, stream))
+    if [r["id"] for r in records] != reservation["ids"]:
+        raise ValueError("Frozen answer order differs from the reservation")
     refs_path = WORK / "references.json"
     if sha(refs_path) != reservation["references"]:
         raise ValueError("Reference digest differs")
@@ -69,11 +84,15 @@ def evaluate(checkpoint, out):
         for key in ("character_f1", "last_number_correct"):
             if key in rows[0]:
                 tasks[task][key] = sum(r[key] for r in rows) / len(rows)
-    result = dict(step=state["step"], weights=state["weights"], inputs=reservation["inputs"],
-                  references=reservation["references"], answers=answers_sha, caps=CAPS, tasks=tasks,
-                  seconds=seconds, scorer=sha(Path(__file__).with_name("public_qa_score.py")))
+    result = dict(step=emission["step"], weights=emission["weights"], inputs=emission["inputs"],
+                  references=emission["references"], answers=emission["answers"], caps=emission["caps"],
+                  tasks=tasks, seconds=emission["seconds"], scorer=emission["scorer"])
     write(out / "result.json", result)
     print(json.dumps(result, ensure_ascii=False), flush=True)
+
+
+def evaluate(checkpoint, out):
+    score_generated(out, generate(checkpoint, out))
 
 
 if __name__ == "__main__":
