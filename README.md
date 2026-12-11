@@ -8,6 +8,10 @@
 
 EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. The same model reads text and pictures, generates a token sequence and predicts an ink tile at each step. Its training pool includes 339 million Chinese and English pretraining tokens plus supervised visual and language tasks. The public chat downloads the native checkpoint and generates answers on your device. The workstation also serves the latest local training checkpoint. [Model, commands and measurements](models/native-glyph/README.md) · [Chat in your browser with the trained weights](https://lachlan.lazying.art/EquiSymbol/chat/) · [Python notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)
 
+[![EquiSymbol Native reading an uploaded numeral in the public browser](evidence/native-glyph-v1/browser-94000/desk-first-development.png)](https://lachlan.lazying.art/EquiSymbol/chat/)
+
+The two fixed uploads elicited `483` for a three-digit image and `6030` for an image of `6037` in a different typeface. Both replies match Python inference from the same 94,000-update checkpoint. [Original public browser records](evidence/native-glyph-v1/browser-94000/public-desk.json)
+
 ## Historical glyph models and pretrained-backbone comparisons
 
 **[Try the historical glyph model in your browser](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [Chat with text or images on your own Colab runtime](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)
