@@ -64,7 +64,20 @@ def live():
         out.append(dict(id=q["id"],question=q["prompt"],gold=q["answers"],previous=old["text"],answer=rec["text"],
                    trace=len(rec["symbol_probabilities"]["rows"]),ids=rec["ids"],device=rec["device"],route=rec["evidence"],
                    stop=rec["stop"],ink=digest(base64.b64decode(rec["predicted_ink_png"]))))
-    atom(PUBLIC/"http.json",dict(selection=reason,decision=checksum(PUBLIC/"decision.json"),source=r["image"],outputs=out))
+    # Reuse the first generated answer as conversation history, with one original image.
+    messages=[dict(role="user",text=out[0]["question"],image=base64.b64encode(img).decode()),
+              dict(role="assistant",text=out[0]["answer"]),dict(role="user",text=out[1]["question"])]
+    req=requests.post("http://127.0.0.1:8182/v1/chat",json=dict(messages=messages,max_tokens=64,symbol_probabilities=True),timeout=180)
+    req.raise_for_status()
+    follow=req.json()
+    if follow["evidence"]["bundle"]!=checksum(ROUTER) or follow["symbol_probabilities"]["status"]!="verified":
+        raise ValueError("Conversation used a different serving bundle or missing token trace")
+    from research.vision_retention_data import comparison
+    f1,exact=comparison(follow["text"],out[1]["gold"],"zh")
+    continuation=dict(question=out[1]["question"],answer=follow["text"],ids=follow["ids"],stop=follow["stop"],
+        exact=exact,f1=f1,device=follow["device"],route=follow["evidence"],ink=digest(base64.b64decode(follow["predicted_ink_png"])))
+    atom(PUBLIC/"http.json",dict(selection=reason,decision=checksum(PUBLIC/"decision.json"),source=r["image"],
+         outputs=out,second_turn=continuation))
     print([(r["question"],r["previous"],r["answer"]) for r in out])
 
 
