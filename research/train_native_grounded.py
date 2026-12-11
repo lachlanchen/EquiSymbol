@@ -1,6 +1,7 @@
 """Train the last four native decoder blocks on complete article answers and matched rehearsal."""
 from collections import Counter
 import fcntl
+import hashlib
 import math
 import os
 from pathlib import Path
@@ -64,8 +65,11 @@ def source_bindings():
     if sha(DB) != read(base)["database"]:
         raise ValueError("Base image and text source changed")
     text_manifest = TEXT / "manifest.json"
-    if sha(TEXT/"train_tokens.npy") != read(text_manifest)["sha256"]["train_tokens"]:
+    array = np.load(TEXT/"train_tokens.npy", mmap_mode="r")
+    if hashlib.sha256(memoryview(array)).hexdigest() != read(text_manifest)["sha256"]["train_tokens"]:
         raise ValueError("Pretraining array differs")
+    if sha(PICTURED/"train.json") != read(base)["pairs"]:
+        raise ValueError("Pictured supervision differs")
     paths.extend((base, text_manifest, PICTURED/"train.json"))
     return {str(p): sha(p) for p in paths}
 
