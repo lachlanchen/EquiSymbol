@@ -1,0 +1,66 @@
+"""Compare the existing production decoder with and without the displayed evidence."""
+import argparse
+import fcntl
+import hashlib
+import json
+from pathlib import Path
+from PIL import Image
+from research.chat_assets import checksum
+from research.historical_glyph_data import WORK,PUBLIC
+from research.vision_data import atom
+from research.vision_paths import gpu_lock
+
+QUESTION="请解释「{}」的早期字形怎样构成，资料收录了哪些类别。无法确定之处请说明。"
+DESK="http://127.0.0.1:8182/glyphs/"
+
+
+def sources():
+    from playwright.sync_api import sync_playwright
+    pool=[]
+    for p in Path("docs/glyphs/sources").glob("*.json"):
+        for c,d in json.loads(p.read_bytes()).items():
+            if d["fit"] is False and d.get("origin","").startswith(("Pictogram","Ideogram","Compound","Phono-semantic")) and d.get("shuowen") and len(d["forms"])>=2:
+                pool.append((c,d))
+    pool.sort(key=lambda pair:hashlib.sha256(("equihistory-text/"+pair[0]).encode()).hexdigest())
+    with sync_playwright() as pw:
+        chrome=pw.chromium.connect_over_cdp("http://127.0.0.1:9478")
+        context=chrome.contexts[0]
+        tab=next((t for t in context.pages if t.url.startswith(DESK)),None) or context.new_page()
+        tab.goto(DESK); tab.bring_to_front(); tab.locator("#study").wait_for()
+        cases=[]
+        for char,d in pool[:12]:
+            tab.locator("#head").fill(char);tab.locator("#run").click()
+            tab.wait_for_function("c=>document.querySelector('#title').textContent===c",arg=char)
+            path=WORK/(char+".png")
+            with tab.expect_download() as info:tab.locator("#download").click()
+            info.value.save_as(path)
+            cases.append(dict(head=char,image=checksum(path),question=QUESTION.format(char),categories=list(d["forms"])))
+        atom(PUBLIC/"reading-sources.json",dict(cases=cases,eligible=len(pool)))
+
+
+def predict():
+    import torch
+    from radial.vision_chat import PROMOTED
+    from radial.vision_evidence_serving import configuration,restore
+    with gpu_lock().open("a") as lease:
+        fcntl.flock(lease,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        torch.set_num_threads(2)
+        assert torch.cuda.device_count()==1
+        weight=checksum(PROMOTED)
+        net=restore("cuda",PROMOTED,configuration(weight))
+        out=[];cards={}
+        for row in json.loads((PUBLIC/"reading-sources.json").read_bytes())["cases"]:
+            c=row["head"];p=WORK/(c+".png"); assert checksum(p)==row["image"]
+            with Image.open(p) as im:
+                for source,img in (("pictured",im.convert("RGB")),("closed",None)):
+                    reply=net.answer(row["question"],img,224)
+                    key=hashlib.sha256((c+"\0"+reply["text"]).encode()).hexdigest()
+                    cards[key]=dict(head=c,text=reply["text"])
+                    out.append(dict(card=key,arm=source,head=c,ids=reply["ids"],stop=reply["stop"],text=reply["text"]))
+        atom(PUBLIC/"reading-outputs.json",dict(rows=out,weights=weight,config=net.bundle))
+        atom(WORK/"reading-cards.json",{k:cards[k] for k in sorted(cards)})
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser();parser.add_argument("action",choices=("sources","predict"))
+    {"sources":sources,"predict":predict}[parser.parse_args().action]()
