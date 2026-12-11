@@ -9,6 +9,13 @@ from PIL import Image, ImageOps
 from research.vision_data import WORK, atom, digest, rank, write_manifest
 
 
+BOOK_RESERVATION = Path("evidence/multimodal/reference-books/intake-exclusions.json")
+
+
+def normalized_key(text):
+    return digest(" ".join(text.casefold().split()).encode())
+
+
 def raster_id(data):
     with Image.open(io.BytesIO(data)) as raw:
         im = ImageOps.exif_transpose(raw).convert("RGB")
@@ -64,8 +71,10 @@ def register(paths):
             return dest
         registry=WORK/"images"
         registry.mkdir(exist_ok=True)
-        def key(prompt):
-            return digest(" ".join(prompt.casefold().split()).encode())
+        key = normalized_key
+        edition = json.loads(BOOK_RESERVATION.read_text()) if BOOK_RESERVATION.exists() else {}
+        reserved_questions = set(edition.get("questions", []))
+        reserved_answers = set(edition.get("answers", []))
         pixels={}
         def raster(source):
             if source and source not in pixels:
@@ -88,6 +97,7 @@ def register(paths):
         def signatures(prompt,shape,group):
             return {("group",aliases.get(group,group)),
                     ("image",shape) if shape else ("text",key(prompt))}
+        protected.update(("group", value) for value in edition.get("families", []))
         for held in [WORK/"validation.jsonl",WORK/"test.jsonl",*(WORK/"intake").glob("*.held.jsonl")]:
             for raw in held.read_text().splitlines():
                 r=json.loads(raw)
@@ -123,6 +133,8 @@ def register(paths):
                 left,right=representative(input_key),representative(gkey)
                 if left!=right:
                     parents[max(left,right)]=min(left,right)
+                if key(prompt) in reserved_questions or key(answer) in reserved_answers:
+                    protected.add(gkey)
                 # Even duplicate rows establish group links for split exclusion.
                 exact=(key(prompt),shape)
                 if exact in seen:

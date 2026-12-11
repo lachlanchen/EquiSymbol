@@ -38,3 +38,23 @@ def test_group_connected_to_held_pixels_is_blocked_across_encodings(tmp_path,mon
     second.write_text("\n".join(map(json.dumps,extra)))
     more=intake.register([second])
     assert "distinct request" not in more.read_text()+(work/"intake"/(more.stem+".held.jsonl")).read_text()
+
+
+def test_reserved_book_wording_excludes_the_entire_new_source_family(tmp_path, monkeypatch):
+    work = tmp_path / "state"
+    work.mkdir()
+    monkeypatch.setattr(intake, "WORK", work)
+    for name in ("train", "validation", "test"):
+        (work / (name + ".jsonl")).write_text("")
+    receipt = tmp_path / "exclusions.json"
+    receipt.write_text(json.dumps(dict(answers=[intake.normalized_key("Reserved wording.")])))
+    monkeypatch.setattr(intake, "BOOK_RESERVATION", receipt)
+    rows = [dict(group="book family", prompt="different prompt", answer="RESERVED  wording."),
+            dict(group="book family", prompt="sibling", answer="a")]
+    rows.extend(dict(group=str(i), prompt=f"good {i}", answer="ordinary") for i in range(4))
+    source = tmp_path / "input.jsonl"
+    source.write_text("\n".join(map(json.dumps, rows)))
+    manifest = intake.register([source])
+    held = work / "intake" / (manifest.stem + ".held.jsonl")
+    assert {json.loads(s)["prompt"] for s in (manifest.read_text() + held.read_text()).splitlines()} == {
+        f"good {i}" for i in range(4)}
