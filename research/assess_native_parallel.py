@@ -142,7 +142,7 @@ def evaluate():
     retention={k:visual["totals"][k]["exact"]>=prior["totals"][k]["exact"]-1 for k in ("duan_full","duan_partial","unseen_font")}
     for lang in ("en","zh"):
         before=baseline["metrics"][arm][lang]["original"];after=articles[lang]["original"]
-        retention["reading_"+lang]=after["exact"]>=before["exact"]-1 and after["f1"]>=before["f1"]-.02
+        retention["reading_"+lang]=bool(after["exact"]>=before["exact"]-1 and after["f1"]>=before["f1"]-.02)
     general={}
     for arm_name,folder,expected in (("parent",parent,pin),("candidate",WORK/"terminal",fit["weights"])):
         dest=WORK/(arm_name+"-general.json")

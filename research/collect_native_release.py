@@ -75,8 +75,10 @@ def collect():
 
 
 if __name__=="__main__":
+    from research.collect_native_parallel import collect as collect_parallel
     from research.collect_native_copy import collect_reader
     with (RUN/"collection.lock").open("a+") as f:
         fcntl.flock(f,fcntl.LOCK_EX)
         collect()
         collect_reader()
+        collect_parallel()

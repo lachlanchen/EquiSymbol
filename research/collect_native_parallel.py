@@ -8,6 +8,8 @@ from research.native_parallel_data import PUBLIC,RUN,WORK,read,sha,write
 
 
 def collect():
+    if not (WORK/"selection.json").exists():
+        return
     result=read(WORK/"selection.json");fit=read(WORK/"fit.json")
     if result["fit"]!=sha(WORK/"fit.json") or result["parent"]!=fit["parent"] or fit["weights"]!=result["weights"]:
         raise ValueError("Bilingual fit or selection changed")
