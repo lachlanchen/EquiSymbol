@@ -1,0 +1,7 @@
+# Native checkpoint transfer
+
+Evaluate the portable, round-to-bfloat16 checkpoint from update 10,000 and the final checkpoint. Register this evaluation during training, before either checkpoint exists. The ordinary development loss and the repeated 32-number development panel have already been inspected. These additional results never alter the scheduled training batches.
+
+Use the first 32 four-digit strings in a separate salted hash order among the numbers excluded from numeric training. Render each string with DejaVu Serif, a typeface excluded from numeric training, and a small change of position. Score EOS plus exact digits against its own and the cyclically next picture's label. The question is identical across all images. Also measure exact edit distance and publish the first success and error.
+
+Read the first 16 reserved Duan headwords in their original reservation order, both intact and abbreviated pages, and score component roles, script list and EOS. Report instances where a retained definition is incorrectly declared absent. For translation, hash-rank the paired FLORES-101 development sentences, exclude any row where either complete normalized side appears in the supervised translation bank, then use the first 16 in each direction. Score free continuations with per-sentence character n-gram F2 averaged over n=1 to 6; both sides are whitespace-normalized. The general pretraining corpus may contain unknown overlaps. Keep original generations and both failed and successful examples. All free outputs use the same decoder.
