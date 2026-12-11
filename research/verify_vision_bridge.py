@@ -23,10 +23,13 @@ def minutes(s):
     return 60*int(h)+int(m)
 
 
-def original_time_answers():
-    cases = read(LOCAL/"bus.json")
+def original_time_answers(cases=None, previously_used=None):
+    if cases is None:
+        cases = read(LOCAL/"bus.json")
+    if previously_used is None:
+        previously_used = read(TABLE/"test-bus.json")
     trips = {r[2] for case in cases for r in case["times"]}
-    seen_before = {row[2] for c in read(TABLE/"test-bus.json") for row in c["times"]}
+    seen_before = {row[2] for c in previously_used for row in c["times"]}
     assert not seen_before & trips and len(trips)==5*len(cases)
     stops = defaultdict(list)
     with ZipFile(TABLE/"archived.zip") as z, z.open("stop_times.txt") as f:
