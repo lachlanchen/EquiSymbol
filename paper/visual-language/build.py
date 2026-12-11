@@ -319,6 +319,39 @@ def build():
         if sha(PAPER / "historical-mountain.png") != load(history / "public-browser.json")["manuscript_grid"]:
             raise ValueError("Historical specimen figure differs from the public browser capture")
         txt.append(r"\input{historical-glyph}")
+    formation = history / "formation-views"
+    if (formation / "view-control.json").is_file():
+        decision = load(formation / "results.json")
+        controls = load(formation / "view-control.json")["contrasts"]
+        fit = load(formation / "fit.json")
+        audit = load(formation / "source-audit.json")
+        tested = decision["n"]
+        arms = decision["totals"]
+        candidate = arms["candidate"]
+        joint = controls["full_joint"]
+        bounds = [100*x for x in joint["interval"]]
+        txt.append(r"\paragraph{Two views of a character entry.} "
+            + rf"We adapted the bilingual reader on {audit['train_records']:,} pictured requests across {audit['train_families']:,} head families in {fit['seconds']:.0f} seconds on two RTX 4090 D devices. "
+            + r"The generative objective supervises the same answer from two views preserving the cited entry, an application of positive-view selection studied for representation alignment~\cite{platonic}. "
+            + f"The second view changed the input pixels on {audit['distinct_second_views']} of 1,090 pairs. An equal-update control repeated the complete page. "
+            + f"On {tested} held heads, direction of both components or the edition's depiction together with all listed categories scored {candidate['full']['joint']} for the paired views, {joint['repeat']} for repeated pages, {arms['bilingual']['full']['joint']} for the previous bilingual reader and {arms['general']['full']['joint']} for the general reader. "
+            + f"The paired-view difference from repetition had a 95\% head-bootstrap interval of [{bounds[0]:.1f}, {bounds[1]:.1f}] percentage points. "
+            + f"Exchanging entire pages gave {candidate['exchanged']['joint']}/{tested} against the original recipients. Removing the written evidence elicited an explicit uncertainty response on {candidate['missing']['abstains']}/{tested}. "
+            + f"On the original 24 bilingual requests the adapted reader recovered {decision['retention']['joint']} complete Chinese--English pairs. "
+            + f"All {tested} families were held out of this continuation, although {audit['inherited_kyoto_training_heads']} heads occurred in an earlier Kyoto training roster. "
+            + "The scoring rule accepts explicit role bindings and edition wording. Historical accuracy outside these entries and general conversation require separate evaluation.")
+    transfer = history / "natural-formation"
+    if (transfer / "results.json").exists():
+        reading = load(transfer / "results.json")
+        fresh = reading["n"]
+        new = reading["arms"]["natural"]
+        parent_answers = reading["arms"]["parent"]
+        ci = [100*x for x in reading["interval"]]
+        txt.append(r"\paragraph{Transfer to new questions.} "
+            + f"A further continuation used the same images and target answers with 12 alternative training questions. On {fresh} additional compound heads, four unseen question wordings elicited both fields on {new['full']['joint']} pages versus {parent_answers['full']['joint']} for the preceding model. "
+            + f"There were {reading['wins']} paired gains and {reading['losses']} losses (95\% interval [{ci[0]:.1f}, {ci[1]:.1f}] percentage points). "
+            + f"On stripped pages {new['missing']['abstains']}/{fresh} acknowledged missing evidence. On the earlier 44-page question it gave {new['canonical']['joint']} joint answers. "
+            + f"The continuation retained {new['bilingual']['joint']}/24 complete bilingual pairs. No further depictions were available under the family exclusions. The comparison combines additional optimization with training-question diversity.")
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
@@ -348,6 +381,10 @@ def build():
             ("evaluation.json", "compact-fit.json", "public-browser.json", "reading-review.json", "dual-review.json")}
         if (history / "bilingual/result.json").is_file():
             evidence["historical_glyph"]["bilingual/result.json"] = sha(history / "bilingual/result.json")
+    if (formation/"view-control.json").is_file():
+        evidence["formation_views"] = {f:sha(formation/f) for f in ("fit.json","repeat-fit.json","source-audit.json","results.json","view-control.json")}
+    if (transfer / "results.json").exists():
+        evidence["formation_question_transfer"] = {f:sha(transfer/f) for f in ("reservation.json","fit.json","results.json")}
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
 

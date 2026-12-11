@@ -8,7 +8,9 @@
 
 Type a character or upload modern ink. The browser draws six historical forms with a trained 877,910-parameter model. Compare its predictions with actual catalogue specimens underneath, then open the source page to inspect the evidence. On 128 reserved families, the compact head scored 0.260 ink overlap versus 0.261 for the 2.39M-parameter head. [Measurements and limitations](references/historical-glyph.md) [Explore the sourced component links for 清](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=清)
 
-On the workstation, the pictured formation reader explains the roles stated in the book and lists the script categories shown. It answered both fields on 29 of 44 held pages. [Trial, output examples and prior exposure](references/formation-views-result.md) · [Book sources and paper comparisons](references/paired-views-sources.md)
+On the workstation, the pictured formation reader explains the roles stated in the book and lists the script categories shown. With natural questions it answered both fields on 16 of 24 new phonetic compounds, up from seven, and retained 29 of 44 on the earlier question. [Trial, output examples and prior exposure](references/formation-views-result.md) · [Book sources and paper comparisons](references/paired-views-sources.md)
+
+[![Live formation reader answering about 遞, with its predicted ink](evidence/multimodal/historical-glyph/natural-formation/hit-desk.png)](references/formation-views-result.md)
 
 The optional bilingual reader learned from 803 pictured entries. On 24 different characters it returned the complete Shuowen wording and a listed English gloss for nine, up from zero with the previous chat. In the capture below it reads 雀 and gives *sparrow*. It misread one character in the opening for 絡. The public browser runs the glyph head; the full chat runs on your own GPU or CPU. [Paired replies](references/historical-glyph.md#bilingual-dictionary-reading)
 
