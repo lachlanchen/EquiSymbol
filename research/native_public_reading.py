@@ -14,22 +14,33 @@ from research.public_qa_score import grade
 
 
 def cases(folder):
-    selection=read(folder/"selection.json");weights=selection["weights"]
-    meta=selection["article_replies"];archive=folder/"article-answers.jsonl.gz"
-    if meta["weights"]!=weights or sha(archive)!=meta["answers"]:
+    grounded = folder/"old-reading/result.json"
+    if grounded.is_file():
+        selection = read(grounded)
+        weights, meta = selection["weights"], selection["receipt"]
+        archive = grounded.parent/"answers.jsonl.gz"
+        previous = Path("evidence/native-balanced-v1")
+        parent_meta = read(previous/"selection.json")["article_replies"]
+        parent_path = previous/"article-answers.jsonl.gz"
+    else:
+        selection = read(folder/"selection.json")
+        weights, meta = selection["weights"], selection["article_replies"]
+        archive = folder/"article-answers.jsonl.gz"
+        original = read(READING/"selection.json")
+        parent_arm = "reader" if original["qualified"] else "parent"
+        parent_meta = original["outputs"][parent_arm]
+        parent_path = READING/(parent_arm+"-answers.jsonl.gz")
+    if meta["weights"] != weights or sha(archive) != meta["answers"]:
         raise ValueError("Reading outputs differ from selection")
-    panel=read(READING/"held.json")
-    if sha(READING/"held.json")!=read(Path("evidence/native-glyph-v1/source-copy/data.json"))["files"]["held.json"]:
+    if parent_meta["weights"] != selection["parent"] or sha(parent_path) != parent_meta["answers"]:
+        raise ValueError("Parent reading records differ")
+    panel = read(READING/"held.json")
+    if sha(READING/"held.json") != read(Path("evidence/native-glyph-v1/source-copy/data.json"))["files"]["held.json"]:
         raise ValueError("Held article panel differs")
     def load_answers(path):
         return {(r["id"],r["view"]):r for r in map(json.loads,gzip.decompress(path.read_bytes()).splitlines())}
-    observed=load_answers(archive)
-    original=read(READING/"selection.json")
-    parent_arm="reader" if original["qualified"] else "parent"
-    parent_path=READING/(parent_arm+"-answers.jsonl.gz")
-    if original["outputs"][parent_arm]["weights"]!=selection["parent"] or sha(parent_path)!=original["outputs"][parent_arm]["answers"]:
-        raise ValueError("Parent reading records differ")
-    parent=load_answers(parent_path)
+    observed = load_answers(archive)
+    parent = load_answers(parent_path)
     selected={}
     for page in panel:
         for question in page["questions"]:
