@@ -35,3 +35,16 @@ The screenshot uses the first preselected four-digit transfer image. At step 11,
 A second browser check used the first three-digit image in the original development order. At step 40,000 the model returned `483` for that image and stopped. It read 29/32 numbers across the complete development panel at that step. These numbers had been excluded from numeric training. The two development typefaces occurred in training. [Browser screenshot](../../evidence/native-glyph-v1/desk-first-development/chat.png) · [Submitted image and returned symbols](../../evidence/native-glyph-v1/desk-first-development/reply.json)
 
 A separate human-dialogue stage begins after the base run reaches its terminal checkpoint. It has 52,151 training replies in 8,869 conversations and 4,736 validation replies in 700 separate conversations. The registered comparisons include source-conditioned answer likelihood and retention of free reading and translation. [Data and split counts](../../evidence/native-glyph-v1/dialogue-data.json) · [Decision criteria](../../evidence/native-glyph-v1/dialogue-protocol.md)
+
+## Train on additional material
+
+The public continuation command trains all 21,053,056 parameters. Supply UTF-8 JSONL files with separate training and validation sources. Each line can contain a `text` document, or alternating `messages` with `role` and `content` ending in an assistant response. An optional `image` path is relative to the JSONL file. An optional `group` identifies the original book, article or dialogue so the loader can reject shared groups across splits. Longer documents and responses are divided into consecutive target windows. Every target token contributes to training, including the end of the original document or answer.
+
+```bash
+python -m radial.continue_native --train train.jsonl --validation dev.jsonl \
+  --output runs/my-material --device cuda:0 --updates 2000
+python -m radial.native_chat 'What does this page say?' --image page.png \
+  --checkpoint runs/my-material/checkpoint
+```
+
+The trainer keeps the optimizer, source hashes and completed step in the output directory. Rerun the same command with a larger total update count to continue, or use the exported checkpoint as `--initial` for a new collection. The exported model reports loss on up to 64 fixed validation windows, measured after weight serialization. Text, images, labels and generated weights stay on the machine running the command.
