@@ -25,7 +25,7 @@ For a fixed hidden state define $D(z)=z_{gs}+z_{ht}-z_{gt}-z_{hs}$. The partitio
 \[
 D(\log P)-D(z)=\gamma\langle q, f_{gs}+f_{ht}-f_{gt}-f_{hs}\rangle/\sqrt{32}.
 \]
-The optical term can change an odds contrast invisible to the two additive biases. A nonzero signed code difference and a nonorthogonal predicted shape are required. This identity establishes representational capacity at a fixed state. Learned attention and input projections can separately change that state.
+The optical term can change an odds contrast invisible to the two additive biases. A nonzero signed code difference and a nonorthogonal predicted shape are required. This identity establishes representational capacity at a fixed state. Learned attention and input projections can separately change that state. The identity describes exact arithmetic. The deployed projections round their intermediate logits to BF16. Computing the full lexical normalization still visits the vocabulary.
 
 \section{Learning and compute}
 We retain a frozen Qwen3-VL-2B-Instruct backbone~\cite{qwen} and attach rank-eight updates to the query and value projections of its last eight text blocks~\cite{lora}. The attention updates contain 458,752 parameters. The group/slot path uses 35,888, visual token input 65,536, the pixel motor 328,320, and its gain one. Two float32 Adam moment arrays for the trainable parameters use 7,107,976 bytes. A full optical projection uses 32 multiply--accumulates per lexical row against 2,048 for the original projection. This operation count excludes vocabulary normalization, attention, input processing and memory traffic.

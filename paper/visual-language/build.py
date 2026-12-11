@@ -149,6 +149,12 @@ def build():
             continue
         by=m["both_orders"]
         txt.append(f"{label} answered both orders of {by['eng_Latn']}/64 English and {by['zho_Hans']}/64 Chinese reading questions correctly. On 32 other seal headings, {m['seal_heads']} answers began with the correct headword and {m['seal_entries']} reproduced the complete entry. On continuations from 32 withheld Wikipedia articles, mean reference loss was {m['wiki_mean_bits']:.3f} bits per token.")
+    from research.vision_seal_examples import draw
+    draw()
+    txt.append(r"""\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{held-seals.png}
+\caption{The first incorrect and first correct headwords in the 32-source held roster. The model read each original printed seal in isolation and generated its entry. On the second crop it identified the headword and reproduced the final component formula, while changing the opening definition. The upper and lower text on each row show the edition and the generated response. Images from the Kyoto collection, CODH Seal Character Dataset, CC BY-SA 4.0~\cite{seal}.}
+\end{figure}""")
     if not (PUBLIC/"free-ink.json").is_file():
         subprocess.run([sys.executable,"-m","research.vision_free_ink"],cwd=REPO,check=True)
     ink=load(PUBLIC/"free-ink.json")
@@ -179,7 +185,7 @@ def build():
         shutil.copyfile(scratch/(name+".pdf"),PAPER/(name+".pdf"))
     evidence=dict(round_one=sha(directory/"result.json"),attention_control=sha(control_path/"result.json"),
                   transfer=sha(PUBLIC/"transfer/result.json"),late_average=sha(PUBLIC/"average/result.json"),book_round=book["candidate"],optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
-                  files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png")})
+                  files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png","held-seals.png")})
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
 
