@@ -109,6 +109,11 @@ def build():
                 pictured_translation=bool(contrasts["printed_f2"][1]>=-.03),
                 visual_answers=bool(contrasts["visual_accuracy"][1]>=-1/48))
     tied=all(parity.values())
+    delta=contrasts["macro_bits"]
+    macros.extend([r"\newcommand{\matchedloss}{"+f"{delta[0]:+.3f}"+r"}",
+                   r"\newcommand{\qualitydecision}{"+("met" if tied else "missed")+r"}"])
+    (PAPER/"measurements.tex").write_text("\n".join(macros)+"\n")
+
     def ci(metric):
         est,lo,hi=contrasts[metric]
         return f"{est:+.3f} [{lo:+.3f}, {hi:+.3f}]"
@@ -143,12 +148,14 @@ def build():
         return sum(r["bits"] for r in d.values()) / len(d)
     txt.append(f"On a second disjoint panel of 120 sources, macro reference loss was {fresh_loss('original'):.3f} bits per token for the original backbone, {fresh_loss('last'):.3f} after the final update, and {fresh_loss('average'):.3f} for the arithmetic mean of five late checkpoints. The averaged checkpoint " + ("passed" if average["qualified"] else "missed") + " the joint development and fresh-panel criteria.")
     transfer=load(PUBLIC/"transfer/result.json")["models"]
-    for key,label in (("original","The original checkpoint"),("first_update","The first optical update"),("serving","The later serving checkpoint")):
+    transfer_table=[r"\begin{center}\small\begin{tabular}{lrrrrr}\toprule",
+                    r"Checkpoint & English & Chinese & Heads & Entries & Wiki bits/token\\\midrule"]
+    for key,label in (("original","Original"),("first_update","First optical"),("serving","Book update")):
         m=transfer[key]
-        if m.get("same_as"):
-            continue
         by=m["both_orders"]
-        txt.append(f"{label} answered both orders of {by['eng_Latn']}/64 English and {by['zho_Hans']}/64 Chinese reading questions correctly. On 32 other seal headings, {m['seal_heads']} answers began with the correct headword and {m['seal_entries']} reproduced the complete entry. On continuations from 32 withheld Wikipedia articles, mean reference loss was {m['wiki_mean_bits']:.3f} bits per token.")
+        transfer_table.append(f"{label} & {by['eng_Latn']}/64 & {by['zho_Hans']}/64 & {m['seal_heads']}/32 & {m['seal_entries']}/32 & {m['wiki_mean_bits']:.3f}"+r"\\")
+    txt.extend(["Each Belebele source was presented in both option orders. Both answers had to be correct. We also asked for a free headword and entry from each unseen printed seal, and scored continuations from 32 withheld Wikipedia articles.",
+                "\n".join(transfer_table+[r"\bottomrule\end{tabular}\end{center}"])])
     reading = load(PUBLIC/"transfer/paired-reading.json")["results"]["serving"]["bilingual"]
     txt.append(f"Across both languages, requiring both option orders gave the book update a {100*reading['delta']:.1f} percentage-point advantage over the original checkpoint (exploratory 95\\% interval {100*reading['interval'][0]:.1f} to {100*reading['interval'][1]:.1f}, resampling the 64 bilingual sources together). In a free unit-conversion question the book model gave 100 metres per kilometre. The original checkpoint gave 1,000.")
     from research.vision_seal_examples import draw
@@ -172,6 +179,25 @@ def build():
             speed=[r["full_over_answer"] for r in successful]
             drift=max(r["relative_l2_gradient"] for r in successful)
             txt.append(f"Projecting only supervised answer states changed median forward-and-backward time by a full-to-restricted ratio of {min(speed):.2f} to {max(speed):.2f} across {len(successful)} matched training requests. The largest relative gradient difference under BF16 computation was {drift:.4f}. Input preprocessing was excluded from both timings.")
+    batch_path=PUBLIC/"batched/preflight.json"
+    if batch_path.exists():
+        probe=load(batch_path)
+        txt.append(f"Within the original four-example optimizer groups, we right-padded independent histories, gathered the supervised answer states and projected them together. On the first eight training groups at the fitted optical checkpoint, serial divided by batched elapsed time was {probe['serial_over_batched']:.2f}. The minimum cosine between full trainable gradient vectors was {min(r['cosine'] for r in probe['rows']):.5f}. The preflight " + ("qualified for a full matched pass." if probe["passed"] else "missed the prespecified threshold for a full matched pass."))
+    batch_full=PUBLIC/"batched/result.json"
+    if batch_full.exists():
+        run=load(batch_full)
+        r=run["comparisons"]["optical_serial"]
+        c=run["comparisons"]["attention_only"]
+        txt.append(f"The batched optical fit processed all {run['targets']:,} supervised tokens in {run['training_seconds']/60:.1f} minutes, a {r['serial_over_batched']:.2f}-fold speed ratio versus serial optical training. Relative to serial attention-only training the time ratio was {c['serial_over_batched']:.2f}. The batched fit " + ("met" if c["near_parity"] else "missed") + " the three registered quality margins against the attention-only comparator. Both architectures can use batching; these timings compare the measured implementations.")
+    retention_path=PUBLIC/"retention/result.json"
+    if retention_path.exists():
+        study=load(retention_path)
+        models=study["models"]
+        txt.append("We halved the residual scales of the book update and retained its trained pixel motor. In the independent test split, the number of conversion items answered numerically in both languages was "
+                   + ", ".join(str(models[k]["test"]["numeric_both"]) for k in ("original","book","half"))
+                   + " out of 16 for the original, book and half-strength models, respectively. On short free answers across 24 held bilingual XQuAD articles, their mean span F1 values were "
+                   + ", ".join(f"{models[k]['test']['xquad_f1']:.3f}" for k in ("original","book","half"))
+                   + ". The fixed rule "+("accepted the half-strength checkpoint." if study["promoted"] else "retained the book checkpoint."))
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
@@ -188,6 +214,9 @@ def build():
     evidence=dict(round_one=sha(directory/"result.json"),attention_control=sha(control_path/"result.json"),
                   transfer=sha(PUBLIC/"transfer/result.json"),late_average=sha(PUBLIC/"average/result.json"),book_round=book["candidate"],optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
                   files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png","held-seals.png")})
+    for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path)):
+        if path.exists():
+            evidence[name]=sha(path)
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
 
