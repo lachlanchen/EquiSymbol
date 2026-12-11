@@ -1,0 +1,21 @@
+\paragraph{Passage-conditioned answers in English and Chinese.}
+
+On the earlier English retention panel, weight averaging reduced exact answers from 15 to 0 out of 64. Complete replies occurred verbatim in the passage on 57 and 16 questions, respectively. Natural stops fell from 64 to 49. Exchanging the passage changed 64/64 midpoint replies.
+
+We trained the last four of eight decoder blocks (8,411,136 of 21,053,056 parameters) on complete passages and short answers, including the end token. There were 160,422 English and 80,224 Chinese question presentations. Reading updates alternated with dialogue, translation, text and image rehearsal, which penalized divergence from the frozen midpoint. The fit took 459.8 seconds on one RTX 4090 D for 15,042 updates and 20,791,569 supervised target positions. On the reused article panel this checkpoint answered 19/64 English and 15/64 Chinese questions exactly.
+
+The fresh English panel used 32 MLQA development articles. Earlier tests had used every SQuAD development title. The Chinese panel comprised 27 CJRC legal documents, 4 CMRC articles and 1 MLQA article from the official development sets~\cite{mlqa,cjrc,cmrc}. We selected one legal document per previously unseen cause of action. The pooled Chinese score therefore measures chiefly judicial reading. We screened document families, passages and questions for prior use. Each document supplied two questions. Both checkpoints answered each freely with its original passage and with a different passage lacking the reference answers. Exact credit required a normalized reference match and a natural stop. The table reports exact matches and paired changes in percentage points (pp). Language-level intervals resample documents.
+
+\begin{center}\small\begin{tabular}{lrrrrl}\toprule
+ & \multicolumn{2}{c}{Original} & \multicolumn{2}{c}{Exchanged} & Original change \\
+Panel & Midpoint & Updated & Midpoint & Updated & pp [95\% CI] \\ \midrule
+English MLQA & 5/64 & 14/64 & 0/64 & 0/64 & +14.1 [+6.25, +21.875] \\
+Chinese total & 4/64 & 7/64 & 0/64 & 0/64 & +4.7 [-1.5625, +10.938] \\
+\quad CJRC & 4/54 & 5/54 & 0/54 & 0/54 & +1.9 \\
+\quad CMRC & 0/8 & 1/8 & 0/8 & 0/8 & +12.5 \\
+\quad MLQA & 0/2 & 1/2 & 0/2 & 0/2 & +50.0 \\
+\bottomrule\end{tabular}\end{center}
+
+The updated reader answered both questions on 1 of 32 English documents and 1 of 32 Chinese documents. The English exact-match gain cleared the prespecified five-point margin and its interval excluded zero. The Chinese gain was uncertain. On the previously evaluated retention panels, 11 of 11 limits held across translation in both directions, reference loss on general text and dialogue, and reading from images. The checkpoint at update 265,386 qualified under the joint criteria.
+
+On reused benchmarks, length-normalized ARC-Challenge scores rose from 258 to 270 of 1,172 (298 for both without the question) and exact Chinese XQuAD text answers from 3 to 5 of 120, while the updated model scored 0/100 on MGSM and 0/40 on pictured XQuAD.

@@ -194,6 +194,12 @@ def build():
     native_figure()
     from native_terminal import build as native_terminal_section
     native_terminal_evidence = native_terminal_section(REPO)
+    from native_grounded import build as grounded_section
+    grounded_evidence = None
+    if (REPO/"evidence/native-grounded-v1/decision.json").is_file():
+        grounded_evidence = grounded_section(REPO, PAPER)
+    elif (PAPER/"native-grounded.tex").exists():
+        raise ValueError("Generated passage-reading section has no terminal decision")
     character_measurements()
     data=load(PUBLIC/"data.json")
     directory=PUBLIC/"rounds"/data["train"]["sha256"]
@@ -527,6 +533,9 @@ def build():
     if native_terminal_evidence:
         evidence["independent_native_release"] = native_terminal_evidence
         evidence["files"]["native-terminal.tex"] = sha(PAPER/"native-terminal.tex")
+    if grounded_evidence:
+        evidence["native_grounded"] = grounded_evidence
+        evidence["files"]["native-grounded.tex"] = sha(PAPER/"native-grounded.tex")
     evidence["external_general_questions"] = {name: sha(external / name) for name in reports}
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
