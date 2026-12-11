@@ -106,6 +106,11 @@ def run():
         task.cancel()
 
     app=FastAPI(title="EquiSymbol Vision Chat",lifespan=lifespan)
+    from fastapi.staticfiles import StaticFiles
+    desk = Path(__file__).resolve().parents[1] / "docs/glyphs"
+    if desk.is_dir():
+        app.mount("/glyphs", StaticFiles(directory=desk, html=True), name="glyphs")
+
     @app.get("/")
     def home():
         return FileResponse(Path(__file__).with_name("vision_chat.html"))

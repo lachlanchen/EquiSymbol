@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>字形研读室 · EquiSymbol</title><link rel="stylesheet" href="desk.css"></head>
+<body><header><a href="../">EquiSymbol</a><nav><a href="https://github.com/lachlanchen/EquiSymbol">GitHub</a><a href="sources.html">馆藏来源</a></nav></header>
+<main><h1>字形研读室</h1><p class="intro">输入一个汉字，或上传单个现代字形，查看模型预测的六类历史字形。</p>
+<form id="choose"><label>研读的汉字 <input id="head" value="山" autocomplete="off" aria-label="研读的汉字"></label><label class="upload">上传字形<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="run">生成字形</button></form>
+<div id="status" role="status"></div>
+<section id="study" hidden><div class="subject"><canvas id="modern" width="32" height="32" aria-label="模型的现代字形输入"></canvas><div><h2 id="title"></h2><div id="definition"></div></div></div>
+<div class="scroll"><div id="grid"></div></div>
+<p class="note">上行为模型生成，下行为 EVOBC 收录的实例。栏目表示资料分类，实际年代可有重叠。预测图不能用于给文物断代。</p>
+<section id="reading"><h2>字书与构形</h2><p id="book"></p><p id="origin"></p><a id="wikilink" rel="noreferrer" target="_blank">查阅 Wiktionary 原条目 ↗</a></section>
+<div class="actions"><button type="button" id="download">下载带出处的资料页</button><a id="chatlink" href="http://127.0.0.1:8182/">打开已安装的本机视觉对话 ↗</a></div>
+</section>
+<section id="chat" hidden><h2>向视觉模型提问</h2><p class="note">首问附上资料页。后续提问沿用同一张图。</p><div id="turns"></div><form id="ask"><textarea id="question" aria-label="你的问题" placeholder="问这个字的构形、含义或英文译法" required></textarea><button>发送</button></form></section>
+</main><footer><span>EquiSymbol · 字形实验</span><a href="https://github.com/lachlanchen/EquiSymbol/blob/main/references/historical-glyph.md">模型与测量 ↗</a></footer>
+<script type="module" src="desk.mjs"></script></body></html>
