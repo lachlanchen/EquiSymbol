@@ -34,6 +34,20 @@ On an initial 12 held families, the decoder read the entire set of source catego
 
 All 192 output images from 32 typed inputs and six categories agreed pixel for pixel between the exported browser kernel and PyTorch. A separate public-site check submitted both typed 山 and uploaded ink for 休. The historical catalogue weights and specimens are available under CC BY-NC-SA 4.0; source text and fonts carry their respective notices. [Browser replay](../evidence/multimodal/historical-glyph/browser-kernel.json) · [Typed and uploaded examples](../evidence/multimodal/historical-glyph/public-browser.json) · [Licences](../docs/glyphs/licenses.txt)
 
+## Bilingual dictionary reading
+
+Choose **读字书原文与英译** in the GPU or CPU chat to ask the same vision–language backbone for an edition reading. Only 888,497 parameters were updated. A single pass through 803 pictured source entries comprised 201 updates and 21,229 supervised tokens. On 24 other families we changed the wording of the request, kept the reference visible on the page, and compared the previous general chat with the fitted reader. Neither complete edition field of any of the 24 sources occurred as an entire field in training. Each score below counts a free reply containing the requested wording. The English criterion accepts any one complete comma- or semicolon-delimited dictionary gloss. This measures presence, so additional wrong material can still occur. One model seed and public-source pretraining limit generalization. [Protocol](../research/historical-bilingual-reading.md) · [Outputs and token IDs](../evidence/multimodal/historical-glyph/bilingual/outputs.json)
+
+| Reading task, 24 unseen families | Previous chat | Fitted reader | Fitted reader with a different picture |
+|---|---:|---:|---:|
+| Complete Shuowen field | 4 | 9 | 0 |
+| At least one listed English gloss | 8 | 22 | 0 |
+| Both in the same reply | 0 | 9 | 0 |
+
+The paired difference on both fields was +37.5 percentage points (descriptive 95% family-bootstrap interval +20.8 to +58.3). All 24 fitted matched-page replies ended at EOS. In the normal browser interface, the model returned “依人小鳥也。从小、隹。讀與爵同。” and “sparrow” for 雀. The screenshot uses the first joint success in test order whose complete English field consists of one word. On 絡 its English wording was correct but it substituted 渥 for 漚. The source, model digest, complete output tokens and stopping condition were verified against the saved test run. [Actual screenshot](../evidence/multimodal/historical-glyph/bilingual/browser.png) · [Independent score replay](../evidence/multimodal/historical-glyph/bilingual/recount.json)
+
+The adaptation took 71.5 seconds from the start of the optimization loop through weight saving. Its peak allocated GPU memory was 7.47 GB and the whole-board counter increased by 17.47 kJ (0.00485 kWh). Preparing the book pages, restoring the pretrained model, evaluating it, and running the host have additional costs. The cost of that measured GPU electricity at a tariff of *p* per kWh is 0.00485 × *p*. The pretrained decoder is a separate investment. [Fit and resource receipt](../evidence/multimodal/historical-glyph/bilingual/fit.json)
+
 ## Training another checkpoint
 
 From the training checkout, the six pinned EVOBC parquet shards live in the adjacent ILM-Etym data tree. The preparation tool requires PyArrow, OpenCC, fontTools and Noto Sans CJK. The original reservation and its specimen fingerprints are preserved in the repository. With those same sources, reconstruct the input tensors and train a candidate into a fresh directory. The GPU visibility setting should name the one card available to this project.

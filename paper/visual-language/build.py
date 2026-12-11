@@ -314,6 +314,11 @@ def build():
                    f"the previous system gave {layouts[0]['no_page']['exact']} exact answers on those questions. "
                    f"The updated system reproduced {paired_study['books_identical']} of 24 earlier book replies "
                    f"token for token and answered {paired_study['chart_science']} of 48 chart and science questions correctly.")
+    history = PUBLIC / "historical-glyph"
+    if (history / "dual-review.json").is_file():
+        if sha(PAPER / "historical-mountain.png") != load(history / "public-browser.json")["manuscript_grid"]:
+            raise ValueError("Historical specimen figure differs from the public browser capture")
+        txt.append(r"\input{historical-glyph}")
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
@@ -338,6 +343,11 @@ def build():
         decision = PUBLIC / cohort / "decision.json"
         if decision.exists():
             evidence[cohort] = sha(decision)
+    if (history / "dual-review.json").is_file():
+        evidence["historical_glyph"] = {name:sha(history / name) for name in
+            ("evaluation.json", "compact-fit.json", "public-browser.json", "reading-review.json", "dual-review.json")}
+        if (history / "bilingual/result.json").is_file():
+            evidence["historical_glyph"]["bilingual/result.json"] = sha(history / "bilingual/result.json")
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
 

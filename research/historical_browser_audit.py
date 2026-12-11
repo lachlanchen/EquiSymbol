@@ -87,6 +87,10 @@ def run(public):
         dest = Path("evidence/multimodal/historical-glyph") / (
             "web.png" if public else "chat.png"
         )
+        if public:
+            grid = Path("paper/visual-language/historical-mountain.png")
+            page.locator("#grid").screenshot(path=str(grid))
+            result["manuscript_grid"] = hashlib.sha256(grid.read_bytes()).hexdigest()
         page.screenshot(path=str(dest), full_page=True)
         result["screenshot"] = hashlib.sha256(dest.read_bytes()).hexdigest()
         atom(

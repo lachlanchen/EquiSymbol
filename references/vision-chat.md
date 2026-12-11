@@ -6,6 +6,8 @@ On lachlanserver, both links open in a browser. The direct chat accepts new prom
 
 For a Chinese reading question, attach a page and ask in your own words. Follow-up messages in the same conversation can use that image. The current model answered both questions exactly on 38 of 64 reserved pages, compared with 15 before the latest update. [Evaluation and examples](paired-page-reading.md)
 
+[Open the character desk](https://lachlan.lazying.art/EquiSymbol/glyphs/) for local browser glyph inference. For language generation, visitors can run [the Colab notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb), or use their own installed service. Open the service’s `/glyphs/` page and choose **读字书原文与英译** for a pictured bilingual source. The general chat supports arbitrary text prompts and images. [Bilingual evaluation](historical-glyph.md#bilingual-dictionary-reading)
+
 ## Run the accepted checkpoint
 
 From a Linux checkout, install the environment and start the normal chat API. The serving installer downloads the pinned Qwen backbone and verifies it against the published hashes. The adapter and typeset alphabet ship with this repository. Open the local address printed by the server.
