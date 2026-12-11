@@ -26,7 +26,8 @@ def build(root):
     packing = load(root / "evidence/native-parallel-v1/packing-check.json")
     reading = load(native / "source-copy/selection.json")
     choice = {"base":"base training", "candidate":"human conversation",
-              "source-copy":"source copying", "parallel":"bilingual continuation"}[score["stage"]]
+              "source-copy":"source copying", "parallel":"bilingual continuation",
+              "balanced":"the fixed midpoint of the conversation and bilingual checkpoints"}[score["stage"]]
     human = base["human"]
     cross, english, chinese = [human[k] for k in ("crosswoz","oasst_en","oasst_zh")]
     test = score["science"]
@@ -74,5 +75,26 @@ def build(root):
                  " its paired article-reading and transfer criteria. The bilingual continuation "+
                  ("met" if parallel["qualified"] else "missed")+" its translation and retention criteria. "
                  "These comparisons were used to select the released checkpoint. ARC was scored separately."])
+    balanced_path=root/"evidence/native-balanced-v1/selection.json"
+    if balanced_path.is_file():
+        result=load(balanced_path)
+        chinese_change=parallel["general"]["candidate"]["means"]["oasst_zh"]-parallel["general"]["parent"]["means"]["oasst_zh"]
+        text.extend(["",f"The full update increased loss on general Chinese conversation by {chinese_change:.3f} nats "
+                    "per token, above the registered 0.15 allowance. We then fixed one arithmetic midpoint "
+                    "between the two checkpoints. Its float32 mean was rounded to bfloat16 before inference. "
+                    "We excluded both sides of every prior translation test pair, screened the remaining "
+                    "sentences against training and evaluated the new reserve in both directions."])
+        for corpus,label in (("opus","OPUS"),("flores","FLORES")):
+            changes=[result["paired"][corpus+"/"+lang] for lang in ("zh","en")]
+            counts=result["translation"]["midpoint"][corpus+"/zh"]["n"]
+            text.append(f"On {counts} fresh {label} pairs, the mean character $F_2$ changes into Chinese and English "
+                        f"were {changes[0]['delta']:+.3f} and {changes[1]['delta']:+.3f}, respectively.")
+        text.append("The midpoint "+("met" if result["qualified"] else "missed")+" the prospective joint criterion. "
+                    "Its visual, dialogue and article retention measures reuse the earlier development panels.")
+        for lang,label in (("en","English"),("zh","Chinese")):
+            original=result["articles"][lang]["original"];swap=result["articles"][lang]["exchanged"]
+            text.append(f"On {original['questions']} {label} questions about previously unseen articles, "
+                        f"the midpoint gave {original['exact']} exact answers. With the passage exchanged, "
+                        f"it gave {swap['exact']} exact answers to the same questions.")
     (Path(__file__).parent / "native-terminal.tex").write_text("\n".join(text)+"\n")
     return digest(evaluation)
