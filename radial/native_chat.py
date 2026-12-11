@@ -23,6 +23,17 @@ def restore(folder=None):
     reading = RUN/"source-copy/selection.json"
     bilingual = RUN/"parallel/selection.json"
     balanced = RUN/"balanced/selection.json"
+    deployed = ASSETS/"release.json"
+    if folder is None and deployed.is_file():
+        release = json.loads(deployed.read_bytes())
+        if release.get("stage") == "grounded":
+            selection = Path(__file__).resolve().parents[1]/"evidence/native-grounded-v1/decision.json"
+            decision_bytes = selection.read_bytes()
+            decision_record = json.loads(decision_bytes)
+            if (hashlib.sha256(decision_bytes).hexdigest() != release["selection"]
+                    or not decision_record["qualified"] or decision_record["weights"] != release["weights"]):
+                raise ValueError("Grounded model differs from the release decision")
+            folder = ASSETS
     if folder is None and balanced.is_file():
         blend = json.loads(balanced.read_bytes())
         if blend["qualified"]:

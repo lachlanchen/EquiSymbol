@@ -324,6 +324,15 @@ def run():
             targets+=extra.get("targets",0)
             active="research.train_native_parallel" in modules
             stage="Bilingual training" if active else "Evaluating bilingual model"
+        if "research.train_native_grounded" in modules:
+            grounded = read_receipt(native/"grounded/progress.json")
+            parent = read_receipt(native/"balanced/terminal/release.json")
+            goal = read_receipt(native/"grounded/owner.json")
+            if parent and goal:
+                return dict(active=True, stage="Grounded reading training",
+                            step=parent["step"]+grounded.get("step", 0),
+                            targets=parent["targets"]+grounded.get("targets", 0),
+                            parameters=owner.get("parameters"), max_steps=parent["step"]+goal["steps"])
         # Show the deployed model's lineage once training closes. The earlier
         # source-copy trial used a separate branch of the same base model.
         if not active and (not owner or read_receipt(parallel/"selection.json")):
