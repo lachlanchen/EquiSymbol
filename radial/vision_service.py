@@ -34,7 +34,7 @@ class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
     symbol_probabilities: bool = False
-    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview", "published_long_vision", "human_dialogue_preview"] = "general"
+    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview", "published_long_vision", "human_dialogue_preview", "visual_residual_preview"] = "general"
 
 
 def materialize(turns):
@@ -76,15 +76,18 @@ def selected_adapter(request):
     from radial.vision_chat import PROMOTED
     from radial.vision_device import adapter_snapshot
     from radial.vision_evidence_serving import configuration
-    if request.reader == "human_dialogue_preview":
+    if request.reader in {"human_dialogue_preview","visual_residual_preview"}:
+        visual = request.reader == "visual_residual_preview"
+        receipt_path = Path("evidence/table-reasoning-v1/fit.json") if visual else Path("evidence/dialogue-stage-v1/training.json")
+        filename = "pictured-table.safetensors" if visual else "human-dialogue.safetensors"
         try:
-            expected = json.loads(Path("evidence/dialogue-stage-v1/training.json").read_bytes())["checkpoint"]
+            expected = json.loads(receipt_path.read_bytes())["checkpoint"]
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            raise CheckpointUnavailable("The dialogue checkpoint receipt is unavailable.") from exc
-        with adapter_snapshot(PROMOTED.parent / "controls/human-dialogue.safetensors") as (weight, source):
+            raise CheckpointUnavailable("The selected checkpoint receipt is unavailable.") from exc
+        with adapter_snapshot(PROMOTED.parent / "controls" / filename) as (weight, source):
             if not source or weight != expected:
-                raise CheckpointUnavailable("The verified dialogue checkpoint is unavailable.")
-            yield weight, source, "long-vision-v1"
+                raise CheckpointUnavailable("The selected checkpoint weights could not be verified.")
+            yield weight, source, "visual-residual-v1" if visual else "long-vision-v1"
         return
     if request.reader == "published_long_vision":
         published = json.loads(Path("evidence/multimodal/long-vision/checkpoint.json").read_bytes())
@@ -139,6 +142,9 @@ def selected_adapter(request):
 
 
 def restore_reader(device, source, bundle):
+    if bundle == "visual-residual-v1":
+        from radial.visual_residual import VisualResidualChat
+        return VisualResidualChat(device, Path("models/vision-chat/controls/natural-formation.safetensors"), source)
     if bundle == "long-vision-v1":
         from radial.long_vision import LongVisionChat
         return LongVisionChat(device, Path("models/vision-chat/controls/natural-formation.safetensors"), source)

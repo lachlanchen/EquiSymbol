@@ -26,7 +26,7 @@ def retrieve(path,url,digest):
         raise ValueError(f"Retrieved bytes do not match the registered release: {path.name}")
     tmp.replace(path)
 
-def main(with_fit):
+def main(with_fit,with_tables=False):
     for name,digest in FILES.items():
         url=MGSM+name if name.startswith("mgsm") else XQUAD+name if name.startswith("xquad") else ARC
         retrieve(RAW/name,url,digest)
@@ -60,7 +60,15 @@ def main(with_fit):
         base=f'https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/{d["dataset_revision"]}/data/'
         for name,suffix in [("train","b42a775f407cee45"),("validation","134b8fd0c89408b6")]:
             retrieve(LOCAL/name,base+f"{name}-00000-of-00001-{suffix}.parquet",d[name])
+    if with_tables:
+        from research.table_reasoning_data import PINS,ROOT
+        base="https://raw.githubusercontent.com/lupantech/PromptPG/5a1a52214521590b075f545b76a4f5ce666345e3/data/tabmwp/"
+        urls={"archived.zip":"https://cdn.mbtace.com/archive/20261103.zip",
+              "train.json":base+"problems_train.json","test1k.json":base+"problems_test1k.json"}
+        for name,url in urls.items():
+            retrieve(ROOT/name,url,PINS[name])
     print("Verified the 380 original requests, reference answers, two training snapshots and the official instruction checkers.")
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--conversation-data",action="store_true");main(p.parse_args().conversation_data)
+    p=argparse.ArgumentParser();p.add_argument("--conversation-data",action="store_true");p.add_argument("--tables",action="store_true")
+    args=p.parse_args();main(args.conversation_data,args.tables)
