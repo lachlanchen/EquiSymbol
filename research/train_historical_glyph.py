@@ -2,6 +2,7 @@
 import fcntl
 import json
 import time
+from pathlib import Path
 import numpy as np
 import torch
 from torch.nn import functional as F
@@ -13,9 +14,17 @@ from research.vision_paths import gpu_lock
 from research.vision_data import atom
 
 
-def main(compact=False):
+def main(compact=False, run_dir=None):
     with gpu_lock().open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        modes = ("compact",) if compact else ("symbols", "binary")
+        if run_dir:
+            run_dir.mkdir(parents=True, exist_ok=False)
+        weights_dir = run_dir or MODEL
+        receipt_dir = run_dir or PUBLIC
+        receipt_file = receipt_dir / ("compact-fit.json" if compact else "fit.json")
+        if receipt_file.exists() or any((weights_dir / (mode + ".safetensors")).exists() for mode in modes):
+            raise FileExistsError("Choose a fresh --run-dir to keep the existing fitted weights and receipts.")
         assert torch.cuda.device_count()==1
         torch.set_num_threads(2)
         torch.set_float32_matmul_precision("high")
@@ -28,9 +37,9 @@ def main(compact=False):
             x=torch.from_numpy(bank["inputs"][train]).cuda().float()/255
             target=torch.from_numpy(np.unpackbits(bank["targets"][train],axis=1).reshape(-1,32,32)).cuda()
         stages=torch.tensor([r["stage"] for r in rows if r["fit"]],device="cuda")
-        MODEL.mkdir(exist_ok=True,parents=True)
+        weights_dir.mkdir(exist_ok=True,parents=True)
         receipt={}
-        for mode in (("compact",) if compact else ("symbols","binary")):
+        for mode in modes:
             torch.manual_seed(20261211)
             model=GlyphHead(mode).cuda()
             opt=torch.optim.AdamW(model.parameters(),lr=.0015,weight_decay=.001,fused=True)
@@ -52,13 +61,13 @@ def main(compact=False):
                     if time.monotonic()-start>900 or not torch.isfinite(loss):
                         raise RuntimeError("Fit resource or numeric limit")
             torch.cuda.synchronize()
-            path=MODEL/(mode+".safetensors")
+            path=weights_dir/(mode+".safetensors")
             save_file({k:v.contiguous().cpu() for k,v in model.state_dict().items()},str(path))
             receipt[mode]=dict(steps=step+1,examples=(step+1)*64,seconds=time.monotonic()-start,
                 weights=checksum(path),parameters=sum(p.numel() for p in model.parameters()),
                 peak_allocated=torch.cuda.max_memory_allocated(),final_batch_loss=float(loss))
             del model,opt,logits,loss,labels
-        atom(PUBLIC/("compact-fit.json" if compact else "fit.json"),dict(arms=receipt,train_pairs=len(x),reservation=checksum(PUBLIC/"reservation.json"),
+        atom(receipt_file,dict(arms=receipt,train_pairs=len(x),reservation=checksum(PUBLIC/"reservation.json"),
              gpu=torch.cuda.get_device_name(),protocol=checksum(__import__('pathlib').Path("research/vision-historical-glyph.md"))))
         print(receipt,flush=True)
 
@@ -67,4 +76,6 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--compact",action="store_true")
-    main(parser.parse_args().compact)
+    parser.add_argument("--run-dir",type=Path,help="New directory for candidate weights and the fit receipt")
+    args=parser.parse_args()
+    main(args.compact,args.run_dir)

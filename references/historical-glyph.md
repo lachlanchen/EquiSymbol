@@ -33,3 +33,14 @@ The named catalogue has 10,878 entries. It can supply source specimens, the firs
 On an initial 12 held families, the decoder read the entire set of source categories on eight pages, versus zero without the page. Neither input produced a fully supported formation explanation. On a second disjoint 12, giving the decoder the displayed source text together with the same picture increased correct category sets from 6 to 9. Both conditions earned two complete explanations. One model reviewer familiar with the experiment judged anonymous outputs before joining the conditions. The sample is small and upstream exposure to these public texts is unknown. The image-only presentation remains the default for free questions. [First evaluation](../evidence/multimodal/historical-glyph/reading-review.json) · [Second evaluation](../evidence/multimodal/historical-glyph/dual-review.json) · [Original answers](../evidence/multimodal/historical-glyph/dual-outputs.json)
 
 All 192 output images from 32 typed inputs and six categories agreed pixel for pixel between the exported browser kernel and PyTorch. A separate public-site check submitted both typed 山 and uploaded ink for 休. The historical catalogue weights and specimens are available under CC BY-NC-SA 4.0; source text and fonts carry their respective notices. [Browser replay](../evidence/multimodal/historical-glyph/browser-kernel.json) · [Typed and uploaded examples](../evidence/multimodal/historical-glyph/public-browser.json) · [Licences](../docs/glyphs/licenses.txt)
+
+## Training another checkpoint
+
+From the training checkout, the six pinned EVOBC parquet shards live in the adjacent ILM-Etym data tree. The preparation tool requires PyArrow, OpenCC, fontTools and Noto Sans CJK. The original reservation and its specimen fingerprints are preserved in the repository. With those same sources, reconstruct the input tensors and train a candidate into a fresh directory. The GPU visibility setting should name the one card available to this project.
+
+```sh
+python -m research.historical_glyph_data
+python -m research.train_historical_glyph --compact --run-dir .local/multimodal/experiments/compact-replay
+```
+
+The general chat has a separate resumable intake for new readings, book pages and bilingual examples. Each delivery compares its candidate against the current adapter. [Data formats and continual training](vision-chat.md)
