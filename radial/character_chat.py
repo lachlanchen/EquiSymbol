@@ -44,6 +44,14 @@ class DomainChoice:
         return self.margin("intent",fragments(text))>0 and all(self.margin("layout",layout(im))>0 for im in images)
 
 
+def load_choice(path):
+    state = json.loads(Path(path).read_bytes())
+    if "terms" in state:
+        from radial.formation_intent import FormationChoice
+        return FormationChoice(state)
+    return DomainChoice(state)
+
+
 class Switch(nn.Module):
     def __init__(self, document, character):
         super().__init__()
@@ -75,7 +83,7 @@ class InkSwitch(Switch):
 class CharacterDocumentChat(AdaptiveBridgeChat):
     def __init__(self, device, checkpoint, gate_path, specialist_path, choice_path):
         super().__init__(device,checkpoint,gate_path)
-        self.choice = DomainChoice(json.loads(Path(choice_path).read_bytes()))
+        self.choice = load_choice(choice_path)
         weights = load_file(str(specialist_path))
         def specialist(module, prefix):
             for name,p in module.named_parameters():

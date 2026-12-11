@@ -1,4 +1,5 @@
 """Replay free character answers and the ordinary chat controls on the same decoder."""
+import argparse
 import base64
 import fcntl
 import gc
@@ -11,7 +12,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from radial.character_chat import CharacterDocumentChat, DomainChoice
+from radial.character_chat import CharacterDocumentChat, load_choice
 from radial.vision_chat import VisionChat
 from radial.visual_strength import AdaptiveBridgeChat, GATE
 from research.character_chat_data import CHOICE, DISTRACTIONS, LOCAL, OUT
@@ -39,16 +40,16 @@ def ask(chat, messages, pictures, limit, save=None):
     return result
 
 
-def load_model(arm):
+def load_model(arm, choice_path):
     if arm == "candidate":
-        return CharacterDocumentChat("cuda", BRIDGE, GATE, SPECIALIST, CHOICE)
+        return CharacterDocumentChat("cuda", BRIDGE, GATE, SPECIALIST, choice_path)
     if arm == "incumbent":
         return AdaptiveBridgeChat("cuda", BRIDGE)
     return VisionChat("cuda", SPECIALIST)
 
 
-def check_routes(roster):
-    choice = DomainChoice(read(CHOICE))
+def check_routes(roster, choice_path, distractors):
+    choice = load_choice(choice_path)
     checks = []
     for task, rows in sources("held").items():
         for row in rows:
@@ -61,7 +62,7 @@ def check_routes(roster):
             for view in ("full", "missing"):
                 with Image.open(row[view]) as im:
                     distractions.append(dict(head=row["head"], view=view,
-                        modes=[choice.choose(turns(q), [im]) for q in DISTRACTIONS]))
+                        modes=[choice.choose(turns(q), [im]) for q in distractors]))
     return dict(general=checks, distractions=distractions)
 
 
@@ -83,22 +84,22 @@ def control_replies(chat, original):
     return outputs
 
 
-def run():
-    reservation = read(OUT/"reservation.json")
-    fit = read(OUT/"fit.json")
-    assert sha(LOCAL/"roster.json") == reservation["roster"] and sha(OUT/"fit.json") == reservation["fit"]
-    assert all(sha(path)==fit[key] for key,path in (("choice",CHOICE),("specialist",SPECIALIST),
+def run(out, local, choice_path, distractors):
+    reservation = read(out/"reservation.json")
+    fit = read(out/"fit.json")
+    assert sha(local/"roster.json") == reservation["roster"] and sha(out/"fit.json") == reservation["fit"]
+    assert all(sha(path)==fit[key] for key,path in (("choice",choice_path),("specialist",SPECIALIST),
                                                      ("bridge",BRIDGE),("strength",GATE)))
-    roster = read(LOCAL/"roster.json")
-    write(OUT/"routes.json", check_routes(roster))
+    roster = read(local/"roster.json")
+    write(out/"routes.json", check_routes(roster,choice_path,distractors))
     for arm in ARMS:
-        path = OUT/(arm+".json")
+        path = out/(arm+".json")
         if path.exists():
             raise FileExistsError(path)
         start = time.monotonic()
-        chat = load_model(arm)
+        chat = load_model(arm,choice_path)
         results = []
-        for group in ("original","fresh","transfer"):
+        for group in ("original","fresh","prior","transfer"):
             if group not in roster or (arm == "specialist" and group != "original"):
                 continue
             for i,row in enumerate(roster[group]):
@@ -107,7 +108,7 @@ def run():
                     assert digest == reservation["pages"][group][i][view]
                     with Image.open(row[view]) as im:
                         reply = ask(chat, turns(row["prompt"]), [im.convert("RGB")], 96,
-                            OUT/"examples"/(arm+"-"+view+".png") if group=="original" else None)
+                            out/"examples"/(arm+"-"+view+".png") if group=="original" else None)
                     results.append(dict(group=group, head=row["head"], view=view, page=digest, **reply))
                 if (i+1)%8==0:
                     print(arm, group, i+1, flush=True)
@@ -118,7 +119,7 @@ def run():
         gc.collect()
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats()
-    write(OUT/"freeze.json", dict(files={name:sha(OUT/name) for name in
+    write(out/"freeze.json", dict(files={name:sha(out/name) for name in
         ["reservation.json","fit.json","routes.json"]+[arm+".json" for arm in ARMS]},
         runtime=sha("radial/character_chat.py"), runner=sha(__file__)))
 
@@ -127,15 +128,15 @@ def effective(a):
     return tuple(a[k] for k in ("ids","text","ink","stop","input_tokens"))
 
 
-def score():
-    frozen=read(OUT/"freeze.json")
-    assert all(sha(OUT/name)==digest for name,digest in frozen["files"].items())
-    roster=read(LOCAL/"roster.json")
+def score(out,local):
+    frozen=read(out/"freeze.json")
+    assert all(sha(out/name)==digest for name,digest in frozen["files"].items())
+    roster=read(local/"roster.json")
     rows={}
     totals={}
     marks=[]
     for arm in ARMS:
-        rows[arm]=read(OUT/(arm+".json"))
+        rows[arm]=read(out/(arm+".json"))
         indexed={(r["group"],r["head"],r["view"]):r for r in rows[arm]["answers"]}
         for group, cases in roster.items():
             if arm=="specialist" and group!="original":
@@ -159,21 +160,30 @@ def score():
     controls={k:effective(r)==effective(rows["incumbent"]["controls"][k]) for k,r in rows["candidate"]["controls"].items()}
     direct=all(effective(a)==effective(b) for a,b in zip(rows["specialist"]["answers"],
         [r for r in rows["candidate"]["answers"] if r["group"]=="original"],strict=True))
-    routes=read(OUT/"routes.json")
+    routes=read(out/"routes.json")
     failures={key:sum(sum(r["modes"]) for r in cases) for key,cases in routes.items()}
     qualified=bool(totals["original"]["candidate"]["both"] and ci[0]>0 and direct and all(controls.values()) and not any(failures.values()))
-    write(OUT/"grades.json",marks)
+    write(out/"grades.json",marks)
     result=dict(qualified=qualified,totals=totals,paired=dict(n=len(d),gains=int(sum(d>0)),losses=int(sum(d<0)),
         difference=float(d.mean()),interval=ci.tolist()),controls=controls,specialist_identical=direct,route_errors=failures,
-        assets={k:read(OUT/"fit.json")[k] for k in ("choice","specialist","strength","bridge")},
-        freeze=sha(OUT/"freeze.json"),grades=sha(OUT/"grades.json"))
-    write(OUT/"result.json",result)
+        assets={k:read(out/"fit.json")[k] for k in ("choice","specialist","strength","bridge")},
+        freeze=sha(out/"freeze.json"),grades=sha(out/"grades.json"))
+    write(out/"result.json",result)
     print(result,flush=True)
 
 
 if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--round",type=int,choices=(1,2),default=1)
+    if parser.parse_args().round == 2:
+        from research import character_chat_refit as trial
+        from research.character_chat_prompts import UNRELATED
+        out, local, choice_path = trial.OUT, trial.LOCAL, trial.CHOICE
+        distractors = DISTRACTIONS + UNRELATED
+    else:
+        out, local, choice_path, distractors = OUT, LOCAL, CHOICE, DISTRACTIONS
     with gpu_lock().open("a+") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         with torch.inference_mode():
-            run()
-    score()
+            run(out,local,choice_path,distractors)
+    score(out,local)

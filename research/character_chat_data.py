@@ -82,9 +82,11 @@ def fit():
         strength=sha(CHOICE.with_name("learned-visual-strength.json")),protocol=sha(OUT/"protocol.md")))
 
 
-def prepare():
+def prepare(out=OUT, local=LOCAL, questions=TEST_QUESTIONS, prior=()):
+    followup = bool(prior)
     old=read(PRIVATE/"test.json")+read(DATA/"test.json")
     blocked={FAMILY(r["head"]) for r in read(PRIVATE/"train.json")+old+read(FOLDER/"rows.json")}
+    blocked.update(FAMILY(r["head"]) for r in prior)
     # Keep the concurrently trained model's own diagnostic and adaptation families separate.
     dated=Path(".local/multimodal/long-vision-v1/edition-clauses")
     for f in ("development.json","train.json"):
@@ -99,7 +101,7 @@ def prepare():
                 continue
             pool.setdefault(g,dict(head=head,quote=entry["text"],xu_id=entry["id"],catalogue_fit=d["fit"] is not None,
                 labels=[LABELS[int(i)] for i in sorted(d["forms"])],**analysis))
-    fresh=sorted(pool.values(),key=lambda r:rank("character-chat/"+FAMILY(r["head"])))[:32]
+    fresh=sorted(pool.values(),key=lambda r:rank(("character-chat-v2/" if followup else "character-chat/")+FAMILY(r["head"])))[:32]
     if fresh:
         with sync_playwright() as pw:
             browser=pw.chromium.connect_over_cdp("http://127.0.0.1:9478")
@@ -107,7 +109,7 @@ def prepare():
             try:
                 tab.goto("http://127.0.0.1:8182/glyphs/");tab.locator("#study").wait_for()
                 for i,r in enumerate(fresh):
-                    r["prompt"]=TEST_QUESTIONS[i%len(TEST_QUESTIONS)]
+                    r["prompt"]=questions[i%len(questions)]
                     for view in ("full","missing"):
                         d=dict(desk[r["head"]])
                         if view=="missing":d.update(origin="",definition="",shuowen=[])
@@ -119,11 +121,17 @@ def prepare():
     cohorts={"fresh":fresh,"original":[read(PRIVATE/"test.json")[0]]}
     if len(fresh)<12:
         cohorts["transfer"]=[dict(r,prompt=TEST_QUESTIONS[i%4]) for i,r in enumerate(read(PRIVATE/"test.json")[1:])]
-    write(LOCAL/"roster.json",cohorts)
-    write(OUT/"reservation.json",dict(eligible=len(pool),admitted={k:len(v) for k,v in cohorts.items()},
-        old_catalogue_fit=sum(r["catalogue_fit"] for r in fresh),roster=sha(LOCAL/"roster.json"),
+    if followup:
+        cohorts["prior"]=prior
+    write(local/"roster.json",cohorts)
+    source = dict(eligible=len(pool),admitted={k:len(v) for k,v in cohorts.items()},
+        old_catalogue_fit=sum(r["catalogue_fit"] for r in fresh),roster=sha(local/"roster.json"),
         pages={k:[dict(head=r["head"],question=r["prompt"],full=sha(r["full"]),missing=sha(r["missing"])) for r in v] for k,v in cohorts.items()},
-        fit=sha(OUT/"fit.json"),source=sha(__file__)))
+        source=sha(__file__))
+    if followup:
+        write(out/"source-reservation.json",source)
+    else:
+        write(out/"reservation.json",dict(**source,fit=sha(out/"fit.json")))
 
 
 if __name__=="__main__":
