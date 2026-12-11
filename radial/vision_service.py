@@ -101,9 +101,14 @@ def run():
                 if not lock.locked() and time.monotonic()-last>120:
                     server.should_exit=True
                     return
+        if os.getenv("LISTEN_FDS") != "1":
+            yield
+            return
         task=asyncio.create_task(retire())
-        yield
-        task.cancel()
+        try:
+            yield
+        finally:
+            task.cancel()
 
     app=FastAPI(title="EquiSymbol Vision Chat",lifespan=lifespan)
     from fastapi.staticfiles import StaticFiles

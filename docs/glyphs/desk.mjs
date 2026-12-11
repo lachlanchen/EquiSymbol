@@ -1,6 +1,13 @@
 const $=id=>document.getElementById(id);
 const labels=["甲骨文","金文","春秋文字","战国文字","篆书","隶书"];
-const local=["localhost","127.0.0.1"].includes(location.hostname) && location.port==="8182";
+async function hasChat() {
+  if (location.hostname === "lachlan.lazying.art" || location.hostname.endsWith(".github.io")) return false;
+  try {
+    const response = await fetch("../healthz", {signal: AbortSignal.timeout(5000)});
+    return response.ok && (await response.json()).assets_verified === true;
+  } catch { return false; }
+}
+const local = await hasChat();
 const worker=new Worker("./worker.mjs",{type:"module"});
 const pending=new Map();let serial=0,current=null,turns=[];
 worker.onmessage=({data})=>{const cb=pending.get(data.id);if(cb){pending.delete(data.id);data.error?cb.reject(Error(data.error)):cb.resolve(data)}};
@@ -54,9 +61,9 @@ async function study(e){e?.preventDefault();const head=$("head").value.trim(),fi
   }catch(e){$("status").textContent=e.message;$("study").hidden=true;$("chat").hidden=true;current=null}
   finally{$("run").disabled=false}
 }
-function page(s){
+export function page(s){
   const blocks=[s.data?.definition&&"Unihan: "+s.data.definition,...(s.data?.shuowen||[]).slice(0,1).map(r=>"《说文解字》卷"+r[1]+"："+r[2]),s.data?.origin&&"Wiktionary: "+s.data.origin].filter(Boolean);
-  const c=canvas(920,850),ctx=c.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="black";ctx.font="bold 36px sans-serif";ctx.fillText(s.head||"上传的字形",25,56);paint($("modern"),s.ink,1);ctx.drawImage($("modern"),810,12,64,64);ctx.font="22px sans-serif";
+  const c=canvas(920,Math.max(850,360+blocks.reduce((n,t)=>n+48+34*Math.ceil(Array.from(t).length/27),0))),ctx=c.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="black";ctx.font="bold 36px sans-serif";ctx.fillText(s.head||"上传的字形",25,56);ctx.drawImage(paint(canvas(32,32),s.ink,1),810,12,64,64);ctx.font="22px sans-serif";
   ctx.fillText("EVOBC 馆藏实例 · 各栏分别标注资料类别",25,100);
   let count=0;
   for(let i=0;i<6;i++){const f=s.data?.forms[i];if(!f)continue;const x=25+count++*145;ctx.font="20px sans-serif";ctx.fillText(labels[i],x,142);ctx.drawImage(paint(canvas(64,64),unpack(decode(f[1])),255),x,158,112,112)}
