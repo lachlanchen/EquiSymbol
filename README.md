@@ -19,6 +19,10 @@ The optional bilingual reader learned from 803 pictured entries. On 24 different
 ## Multimodal chat and continual training
 
 One visual decoder is undergoing extended training on 991,511 eligible records from translation, dialogue, pictured reading, historical dictionaries, charts, science and books. The workstation serves the development-selected checkpoint in a separate preview. [Training method, screenshot and evaluation](research/long-vision-training.md) · [Open the preview on lachlanserver](http://127.0.0.1:8182/?model=training)
+On a pictured 休 entry, update 3,000 recovered the head and the clause “从人依木”. On 32 reserved heads it gave both fields on two intact pages. The screenshot shows the actual response. [Checkpoint and paired results](research/long-vision-training.md#first-checkpoint-after-adding-the-formation-clauses)
+
+[![The step-3,000 model reads the 休 entry in the workstation chat](evidence/multimodal/long-vision/pictured-result.png)](research/long-vision-training.md#first-checkpoint-after-adding-the-formation-clauses)
+
 
 
 EquiSymbol adapts a bilingual Qwen3-VL decoder on one GPU. A trainable projection reads the shapes of wordpieces, and a second head predicts a small image before each new token is chosen. The local chat accepts your own text and images. Each reply can display the probabilities assigned to its actual tokens and, for a trained adapter, the raw predicted ink. [Chat and training instructions](references/vision-chat.md) · [Architecture](research/vision-continual.md) · [Sources and references](references/training-materials.md)

@@ -61,3 +61,21 @@ python -m research.chat_long_vision "图上的文字是什么意思？" \
 On the first three development science questions the initial model gave three correct letters and the step-2,000 model gave one. Both checkpoints answered all three development chart questions exactly. We therefore reserved an additional 64 science images and 64 chart images to check free answers after the fit. The check removes decoded RGB duplicates of earlier training, validation and test pictures before selecting by hash. Stock, initial and selected weights answer the same 128 prompts. The report uses case- and whitespace-normalized exact responses and paired differences. It runs after the 208-input comparison. Eligibility also requires a decrease of at most five points on each visual task against both comparators. The additional check was designed after the development failures and before access to its model outputs. [Visual retention reservation](../evidence/multimodal/long-vision/retention.json)
 
 On the RTX 4090 D, steps 2,576 through 2,704 took 54.84 seconds for 512 examples and 19,352 supervised answer tokens, or 9.34 examples and 353 answer tokens per second. Prompt and image tokens are additional. The physical board counter advanced by 9.07 kJ during that interval and includes other processes on the board. This window covers training between development evaluations. [Timing and energy counters](../evidence/multimodal/long-vision/throughput.json)
+
+### First checkpoint after adding the formation clauses
+
+At step 3,000 the model had received 12,000 examples and 465,426 supervised answer tokens. Between steps 2,000 and 3,000 it received 250 examples from the new supplement and 3,750 from the other training streams. The comparison measures the joint effect of continued training and the new examples.
+
+| Free answer on the 32 reserved heads | Step 2,000 | Step 3,000 |
+|---|---:|---:|
+| Names the head on the intact page | 2 | 8 |
+| Reproduces the construction clause on the intact page | 3 | 4 |
+| Names the head and gives the clause on the intact page | 0 | 2 |
+| Names the head and abstains on the page with the passage removed | 0 | 3 |
+| Succeeds on both views of the same head | 0 | 1 |
+
+All three paired intervals for complete answers include zero. On the separate 休 example, the same input and question first elicited 息 as the head and later produced “字头是「休」。《说文》原文说「从人依木」。” The response correctly identifies the character and quotes the edition. It leaves the requested modern paraphrase unwritten. [Paired developmental measurements](../evidence/multimodal/long-vision/first-stage-comparison.json) · [Both original replies and the checkpoint digest](../evidence/multimodal/long-vision/checkpoint.json)
+
+[![Actual workstation reply to the pictured 休 entry at update 3,000](../evidence/multimodal/long-vision/pictured-result.png)](http://127.0.0.1:8182/?model=3000)
+
+The 31.9 MB adapter restores the research checkpoint on top of the existing backbone. [Download the checkpoint](../models/vision-chat/controls/long-vision-3000.safetensors) · [Chat with these exact weights on lachlanserver](http://127.0.0.1:8182/?model=3000)
