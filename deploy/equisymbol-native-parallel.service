@@ -1,0 +1,17 @@
+[Unit]
+Description=Train the selected native visual model on complete bilingual sentence pairs
+After=equisymbol-native-copy.service
+ConditionPathExists=%h/ProjectsLFS/RadialSpacesLearning/.local/native-glyph-v1/source-copy/selection.json
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/ProjectsLFS/RadialSpacesLearning
+ExecStart=%h/ProjectsLFS/RadialSpacesLearning/deploy/run-native-parallel.sh
+MemoryMax=8G
+MemorySwapMax=0
+CPUQuota=200%
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=180

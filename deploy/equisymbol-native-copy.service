@@ -1,6 +1,7 @@
 [Unit]
 Description=Learn and evaluate source-conditioned reading with the native model
 After=equisymbol-native-dialogue.service
+OnSuccess=equisymbol-native-parallel.service
 ConditionPathExists=%h/ProjectsLFS/RadialSpacesLearning/.local/native-glyph-v1/dialogue/preferred.json
 StartLimitIntervalSec=900
 StartLimitBurst=3

@@ -317,6 +317,15 @@ def run():
                     stage = "Reading training" if learning else "Evaluating reading"
                 if read_receipt(reader/"selection.json"):
                     stage = "Training complete"
+        parallel = native/"parallel"
+        if read_receipt(parallel/"owner.json"):
+            extra=read_receipt(parallel/"progress.json")
+            step+=extra.get("step",0)
+            targets+=extra.get("targets",0)
+            active="research.train_native_parallel" in modules
+            stage="Bilingual training" if active else "Evaluating bilingual model"
+            if read_receipt(parallel/"selection.json"):
+                stage="Training complete"
         return dict(active=active, stage=stage, step=step, targets=targets,
                     parameters=owner.get("parameters"), max_steps=owner.get("max_steps"))
 

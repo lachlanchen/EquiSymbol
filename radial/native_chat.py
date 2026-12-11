@@ -21,6 +21,16 @@ def restore(folder=None):
     live = RUN/"checkpoint.json"
     decision = RUN/"dialogue/preferred.json"
     reading = RUN/"source-copy/selection.json"
+    bilingual = RUN/"parallel/selection.json"
+    if folder is None and bilingual.is_file():
+        final = json.loads(bilingual.read_bytes())
+        if final["qualified"]:
+            previous = json.loads(reading.read_bytes())
+            predecessor = previous["weights"] if previous["qualified"] else previous["parent"]
+            folder = RUN/"parallel/terminal"
+            signed = json.loads((folder/"release.json").read_bytes())
+            if final["parent"] != predecessor or signed["parent"] != predecessor or signed["weights"] != final["weights"]:
+                raise ValueError("Bilingual checkpoint binding failed")
     if folder is None and reading.exists() and decision.exists():
         candidate = json.loads(reading.read_bytes())
         choice = json.loads(decision.read_bytes())
