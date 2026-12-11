@@ -80,8 +80,8 @@ def run():
         print(corpus, split, len(selected), flush=True)
         for i, row in enumerate(selected):
             answers = [norm(a) for q in row["questions"] for a in q["answers"]]
-            other = next(s for j in range(1,len(selected)) if
-                         all(a not in norm((s := selected[(i+j)%len(selected)])["context"]) for a in answers))
+            candidates = (selected[(i+j) % len(selected)] for j in range(1,len(selected)))
+            other = next(s for s in candidates if all(a not in norm(s["context"]) for a in answers))
             row["donor"] = other["image"]
         for row in selected:
             del row["context"]

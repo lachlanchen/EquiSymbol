@@ -4,8 +4,7 @@ import json
 from pathlib import Path
 from PIL import Image
 
-from radial.vision_evidence import EvidenceChat
-from radial.vision_evidence_serving import ACTIVE, CONFIG, config_path
+from radial.vision_evidence_serving import ACTIVE, CONFIG, config_path, from_configuration
 from radial.vision_chat import PROMOTED
 
 
@@ -25,7 +24,7 @@ def main():
     import torch
     torch.set_num_threads(2)
     config=args.configuration or (config_path(json.loads(ACTIVE.read_text())) if ACTIVE.exists() else CONFIG)
-    value=EvidenceChat(args.device,args.parent,config).answer(args.question,image,args.max_tokens)
+    value=from_configuration(args.device,args.parent,config).answer(args.question,image,args.max_tokens)
     print(json.dumps(value,ensure_ascii=False))
 
 

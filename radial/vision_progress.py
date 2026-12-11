@@ -61,7 +61,13 @@ def current_study(work, public):
         module = study_process(gpu_lock())
     except FileNotFoundError:
         return None
-    labels = {"research.vision_page_utility": "Training and evaluating dictionary-calibrated page selection",
+    if module == "research.train_paired_reading":
+        progress = read_receipt(work/"paired-reading/progress.json")
+        count = read_receipt(public/"paired-reading/reservation.json").get("articles", {}).get("train", 0)
+        return dict(label="Training on paired Chinese reading questions", rows=progress.get("rows", 0),
+                    steps=progress.get("steps", 0), total=2 * count)
+    labels = {"research.vision_paired_eval": "Checking natural Chinese questions and evidence retention",
+              "research.vision_page_utility": "Training and evaluating dictionary-calibrated page selection",
               "research.vision_page_evidence": "Learning and testing visual evidence selection",
               "research.vision_grounded_evaluation": "Measuring held page answers and general language retention",
               "research.vision_average_score": "Evaluating five averaged checkpoints",
