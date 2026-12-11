@@ -12,6 +12,8 @@ EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. 
 
 The two fixed uploads elicited `483` for a three-digit image and `6030` for an image of `6037` in a different typeface. Both replies match Python inference from the same 94,000-update checkpoint. [Original public browser records](evidence/native-glyph-v1/browser-94000/public-desk.json)
 
+On the pictured dictionary entry for 洼, the edition gives 水 as the meaning component and 圭 as the sound component. The 94,000-update model instead answered 足 and 卒. On the full ARC-Challenge science test it selected the right answer on 249 of 1,172 questions with length normalization (21.2%, against 25.0% expected for uniform guesses). [Actual pictured reply](evidence/native-glyph-v1/browser-94000/public-character.json) · [All science scores](evidence/native-glyph-v1/arc-challenge/step-94000/result.json)
+
 ## Historical glyph models and pretrained-backbone comparisons
 
 **[Try the historical glyph model in your browser](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [Chat with text or images on your own Colab runtime](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)

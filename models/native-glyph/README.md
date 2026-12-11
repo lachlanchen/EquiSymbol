@@ -6,6 +6,8 @@ A 21,053,056-parameter visual language model trained from a random initializatio
 
 The public chat downloads the authenticated release and generates answers in a WebAssembly worker on the visitor's device. It accepts typed conversation and an attached picture. The character desk can pass its displayed source page as the image. On six English, Chinese, multi-turn and pictured inputs, the 94,000-update browser implementation matched every Python-generated token and stop decision. The first held three-digit image produced `483`. On the different-typeface image of `6037` the same checkpoint returned `6030`. One predicted ink intensity differed by one grayscale level over the six complete responses. [Open native chat](https://lachlan.lazying.art/EquiSymbol/chat/) · [Paired responses and pixel errors](../../evidence/native-glyph-v1/browser-94000/parity.json)
 
+On the pictured dictionary entry for 洼, the edition gives 水 as the meaning component and 圭 as the sound component. The 94,000-update model instead answered 足 and 卒. On the full ARC-Challenge science test it selected the right answer on 249 of 1,172 questions with length normalization (21.2%, against 25.0% expected for uniform guesses). [Actual pictured reply](../../evidence/native-glyph-v1/browser-94000/public-character.json) · [All science scores](../../evidence/native-glyph-v1/arc-challenge/step-94000/result.json)
+
 From the repository root, run the following commands with the project dependencies installed.
 
 ```bash
