@@ -1,0 +1,68 @@
+"""Build the independent native training section from the selected checkpoint and grades."""
+import hashlib
+import json
+from pathlib import Path
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def build(root):
+    native = root / "evidence/native-glyph-v1"
+    evaluation = native / "terminal/release-evaluation.json"
+    if not evaluation.exists():
+        return None
+    score = load(evaluation)
+    for name, expected in score["bindings"].items():
+        if digest(root/name) != expected:
+            raise ValueError(f"Native result differs for {name}")
+    base = load(native / "terminal/training.json")
+    parallel = load(root / "evidence/native-parallel-v1/selection.json")
+    packing = load(root / "evidence/native-parallel-v1/packing-check.json")
+    reading = load(native / "source-copy/selection.json")
+    choice = {"base":"base training", "candidate":"human conversation",
+              "source-copy":"source copying", "parallel":"bilingual continuation"}[score["stage"]]
+    test = score["science"]
+    science = test["normalized"]
+    questions = score["questions"]
+    q = lambda name: f"{questions[name]['exact']}/{questions[name]['n']}"
+    text = [
+        r"\paragraph{End-to-end native training and transfer.}",
+        f"The base run completed {base['base']['step']:,} updates and {base['base']['targets']:,} supervised "
+        f"token positions, including repeated exposure. The run took {base['base']['active_seconds']/3600:.2f} "
+        f"hours on one RTX 4090 D. Subsequent stages examined human conversation, source copying and "
+        f"complete bilingual examples. The retained checkpoint came from {choice} at {score['step']:,} cumulative updates.",
+        "",
+        f"On all {test['n']:,} ARC-Challenge test questions, the released model selected "
+        f"{science['correct']} correct alternatives with character-length normalization. Removing the question "
+        f"gave {science['without_question']} correct. Uniform guessing has an expected accuracy of "
+        f"{100*test['chance']:.1f}\\%. Under free generation it returned the exact option on {q('arc')} separate "
+        f"panel responses and answered {q('mgsm')} arithmetic and {q('xquad')} Chinese text-reading questions "
+        f"exactly. On photographed Chinese passages it answered {q('xquad_image')} exactly. The exposure "
+        "audit above applies to interpreting the reading panel.",
+        "",
+        f"The final training intervention used both translation directions of {packing['rows']:,} English--Chinese "
+        "pairs. The source check retained 64 OPUS-100 and 64 FLORES-101 pairs after comparison with training "
+        "records. The table gives mean sentence character $F_2$ from free generation and the paired change interval. "
+        "Both languages use the same model. Each source was available in full within the registered window.",
+        r"\begin{center}\small\begin{tabular}{llrrl}\toprule",
+        r"Collection & Target & Before & After & 95\% change interval \\ \midrule",
+    ]
+    for corpus, label in (("opus","OPUS"),("flores","FLORES")):
+        for language, target in (("en","English"),("zh","Chinese")):
+            tag = f"{corpus}/{language}"
+            before, after = [parallel["translation"][arm][tag]["chrf"] for arm in ("parent","candidate")]
+            low,high = parallel["paired"][tag]["ci95"]
+            text.append(f"{label} & {target} & {before:.3f} & {after:.3f} & [{low:+.3f}, {high:+.3f}] " + r"\\")
+    text.extend([r"\bottomrule\end{tabular}\end{center}",
+                 "The source-copy intervention "+("met" if reading["qualified"] else "missed")+
+                 " its paired article-reading and transfer criteria. The bilingual continuation "+
+                 ("met" if parallel["qualified"] else "missed")+" its translation and retention criteria. "
+                 "These comparisons were used to select the released checkpoint. ARC was scored separately."])
+    (Path(__file__).parent / "native-terminal.tex").write_text("\n".join(text)+"\n")
+    return digest(evaluation)

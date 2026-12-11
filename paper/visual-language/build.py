@@ -192,6 +192,8 @@ def character_measurements():
 def build():
     from native_figure import build as native_figure
     native_figure()
+    from native_terminal import build as native_terminal_section
+    native_terminal_evidence = native_terminal_section(REPO)
     character_measurements()
     data=load(PUBLIC/"data.json")
     directory=PUBLIC/"rounds"/data["train"]["sha256"]
@@ -522,6 +524,9 @@ def build():
         "character-chat-v2/desk/replay.json", "character-reader-practice/result.json",
         "character-reader-practice/fit.json", "character-reader-practice/audit.json", "character-reader-practice/desk/gain/replay.json",
     )
+    if native_terminal_evidence:
+        evidence["independent_native_release"] = native_terminal_evidence
+        evidence["files"]["native-terminal.tex"] = sha(PAPER/"native-terminal.tex")
     evidence["external_general_questions"] = {name: sha(external / name) for name in reports}
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
