@@ -324,8 +324,15 @@ def run():
             targets+=extra.get("targets",0)
             active="research.train_native_parallel" in modules
             stage="Bilingual training" if active else "Evaluating bilingual model"
-            if read_receipt(parallel/"selection.json"):
-                stage="Training complete"
+        # Show the deployed model's lineage once training closes. The earlier
+        # source-copy trial used a separate branch of the same base model.
+        if not active and (not owner or read_receipt(parallel/"selection.json")):
+            from radial.native_glyph import ASSETS
+            released = read_receipt(ASSETS / "release.json")
+            if released:
+                step = released["step"]
+                targets = released["targets"]
+                stage = "Released checkpoint"
         return dict(active=active, stage=stage, step=step, targets=targets,
                     parameters=owner.get("parameters"), max_steps=owner.get("max_steps"))
 
