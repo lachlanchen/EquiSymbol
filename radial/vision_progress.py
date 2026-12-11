@@ -46,18 +46,23 @@ def study_process(lock_path, proc=Path("/proc")):
 def current_study(work, public):
     from research.vision_paths import gpu_lock
     stage = work/"reference-book-stage"/".local/multimodal"
-    if study_process(stage/"rounds/training.lock") == "research.train_vision_chat":
-        key = read_receipt(public/"reference-books/preparation.json").get("train", {}).get("sha256")
-        progress = read_receipt(stage/"rounds"/key/"progress.json") if key else {}
-        return dict(label="Training on dictionary entries and reading questions",
-                    **{k:progress[k] for k in ("rows","total","steps","seconds") if k in progress})
+    for study, folder, label in (
+        ("reference-books", "reference-book-stage", "Training on dictionary entries and reading questions"),
+        ("grounded-pages", "grounded-page-stage", "Training on pictured articles and dictionary entries"),
+    ):
+        training = work/folder/".local/multimodal"/"rounds"
+        if study_process(training/"training.lock") == "research.train_vision_chat":
+            key = read_receipt(public/study/"preparation.json").get("train", {}).get("sha256")
+            progress = read_receipt(training/key/"progress.json") if key else {}
+            return dict(label=label, **{k:progress[k] for k in ("rows","total","steps","seconds") if k in progress})
     if study_process(stage/"reference-books/evaluation.lock") == "research.vision_reference_evaluation":
         return dict(label="Checking book explanations and bilingual reading before promotion")
     try:
         module = study_process(gpu_lock())
     except FileNotFoundError:
         return None
-    labels = {"research.vision_average_score": "Evaluating five averaged checkpoints",
+    labels = {"research.vision_grounded_evaluation": "Measuring held page answers and general language retention",
+              "research.vision_average_score": "Evaluating five averaged checkpoints",
               "research.vision_transfer": "Checking bilingual reading and unseen book pages",
               "research.vision_attention_control": "Training and evaluating the conventional comparison",
               "research.vision_readout_cost": "Measuring supervised readout cost",
