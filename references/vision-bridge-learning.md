@@ -45,3 +45,19 @@ The smaller update gained 22 numeric answers and lost four against the previous 
 On a price comparison between an ice-cream truck and a funnel-cake stand (TabMWP 23953), the previous adapter answered 1,154. The new model worked through the difference and answered 154, matching the table. In Chinese reading, a drought question asked how many regions were affected. The new model answered that the plants all died; the previous model returned the requested quantity. [First gains and losses in registered source order, with original replies and pictures](../evidence/vision-bridge-v1/examples.json)
 
 For the first 16 pictured passages we compared both painters on the same hidden states and 151 visible generated token positions. Mean glyph foreground overlap per passage changed from 0.420 to 0.422 (paired difference interval −0.003 to +0.007). A fresh CLI call on the first picture reproduced all tokens in the batch reply. It wrote the battle name with a middle dot where the edition used a bullet, which the exact-span scorer marks as a miss. [Original pictured question](../evidence/vision-bridge-v1/demo/input.png) · [Actual predicted glyphs](../evidence/vision-bridge-v1/demo/output.png) · [Token IDs and reference](../evidence/vision-bridge-v1/demo/reply.json) · [Motor measurements](../evidence/vision-bridge-v1/ink.json)
+
+### Half-strength visual correction
+
+The next comparison used one fixed coefficient of 0.5 on the four fitted visual corrections. Every page receives the same coefficient. Inference restores the same 4.46 MB checkpoint and halves its four up-projection matrices in memory. The nonlinear decoder means that halving the update does not imply halfway accuracy. We tested another 160 pictured numeric tables, 32 pictured Chinese passages and two questions on each of 28 disjoint five-trip windows. Four of the original routes had no further eligible window. The panel reused the source collections and its sources were held out of these updates. [Registered comparison](../evidence/vision-bridge-midpoint-v1/protocol.md)
+
+| Correct responses | Stock Qwen | Previous table adapter | Full bridge | Half bridge |
+|---|---:|---:|---:|---:|
+| Numeric table | 135/160 | 106/160 | 124/160 | 134/160 |
+| Pictured Chinese passage | 11/32 | 17/32 | 14/32 | 13/32 |
+| Both timetable answers | 0/28 | 1/28 | 15/28 | 0/28 |
+
+Against stock the midpoint gained 3 numeric answers and lost 4. Its paired 95% difference interval was -3.8 to +2.5 percentage points. The midpoint missed the registered joint criterion. [All counts and paired intervals](../evidence/vision-bridge-midpoint-v1/result.json) · [Token-level and source recount](../evidence/vision-bridge-midpoint-v1/audit.json)
+
+A secondary scoring check allowed extra times in explanations and credited the final departure–arrival pair when both replies stopped naturally. In model order (stock, previous, full bridge, half bridge) the counts were 0, 4, 16, 0 of 28. The recount independently verified 992 responses, 140 source trips and 9 paired intervals. [Timetable scoring sensitivity](../evidence/vision-bridge-midpoint-v1/answer-format.json) · [First discrepancies and original pictures](../evidence/vision-bridge-midpoint-v1/examples.json)
+
+The CLI option `--architecture bridge-midpoint` restores this configuration. [First reserved numeric question](../evidence/vision-bridge-midpoint-v1/demo/input.png) · [Fresh CLI reply and token IDs](../evidence/vision-bridge-midpoint-v1/demo/reply.json) · [Native predicted ink](../evidence/vision-bridge-midpoint-v1/demo/output.png)
