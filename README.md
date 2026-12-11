@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+**[Try the historical glyph model in your browser](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [Chat with text or images on your own Colab runtime](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb)
+
+Type a character or upload modern ink. The browser draws six historical forms with a trained 877,910-parameter model. Compare its predictions with actual catalogue specimens underneath, then open the source page to inspect the evidence. On 128 reserved families, the compact head scored 0.260 ink overlap versus 0.261 for the 2.39M-parameter head. [Measurements and limitations](references/historical-glyph.md)
+
+[![Live desk showing six predictions for 山 and the corresponding historical specimens](evidence/multimodal/historical-glyph/web.png)](https://lachlan.lazying.art/EquiSymbol/glyphs/)
+
 ## Multimodal chat and continual training
 
 EquiSymbol adapts a bilingual Qwen3-VL decoder on one GPU. A trainable projection reads the shapes of wordpieces, and a second head predicts a small image before each new token is chosen. The local chat accepts your own text and images. Each reply can display the probabilities assigned to its actual tokens and, for a trained adapter, the raw predicted ink. [Chat and training instructions](references/vision-chat.md) · [Architecture](research/vision-continual.md) · [Sources and references](references/training-materials.md)

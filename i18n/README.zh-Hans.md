@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+**[打开字形研读室，直接体验](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [在自己的 Colab 上用文字或图片对话](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb)
+
+输入一个汉字，或上传一张现代字形图片。浏览器里的 87.8 万参数模型会画出六类古文字预测；下方有对应的馆藏实例，可以逐栏核对。在训练未见的 128 个字族上，它与真实笔画的平均交并比为 0.260，239 万参数版本为 0.261。[模型、数学与实测限制](../references/historical-glyph.md)
+
+[![真实浏览器中的山字预测和对应的六种馆藏字形](../evidence/multimodal/historical-glyph/web.png)](https://lachlan.lazying.art/EquiSymbol/glyphs/)
+
 ## 单卡中英文视觉语言模型
 
 EquiSymbol 在一张显卡上适配同一个中英文模型。模型读取输入词元的字形，并在选择下一个词元前预测它的像素。聊天页支持自由提问和上传图片，还能查看实际生成词元的分组概率。 [聊天与训练](../references/vision-chat.md) · [数据和参考资料](../references/training-materials.md)
