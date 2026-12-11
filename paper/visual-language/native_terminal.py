@@ -27,6 +27,8 @@ def build(root):
     reading = load(native / "source-copy/selection.json")
     choice = {"base":"base training", "candidate":"human conversation",
               "source-copy":"source copying", "parallel":"bilingual continuation"}[score["stage"]]
+    human = base["human"]
+    cross, english, chinese = [human[k] for k in ("crosswoz","oasst_en","oasst_zh")]
     test = score["science"]
     science = test["normalized"]
     questions = score["questions"]
@@ -37,6 +39,14 @@ def build(root):
         f"token positions, including repeated exposure. The run took {base['base']['active_seconds']/3600:.2f} "
         f"hours on one RTX 4090 D. Subsequent stages examined human conversation, source copying and "
         f"complete bilingual examples. The retained checkpoint came from {choice} at {score['step']:,} cumulative updates.",
+        "",
+        f"Before the subsequent bilingual test, 12,000 updates on human conversation changed mean reference "
+        f"loss from {english['base_nats']:.2f} to {english['candidate_nats']:.2f} nats per token on "
+        f"{english['held_trees']} held English conversation trees and from {cross['base_nats']:.2f} to "
+        f"{cross['candidate_nats']:.2f} on {cross['held_trees']} held Chinese travel dialogues. On "
+        f"{chinese['held_trees']} general Chinese conversation trees, loss rose from {chinese['base_nats']:.2f} "
+        f"to {chinese['candidate_nats']:.2f}. In the first fixed travel-dialogue example the requested "
+        "admission price was 40 yuan. The model answered that admission was free.",
         "",
         f"On all {test['n']:,} ARC-Challenge test questions, the released model selected "
         f"{science['correct']} correct alternatives with character-length normalization. Removing the question "

@@ -42,7 +42,8 @@ def verify_or_score():
     if read(browser/"parity.json")["weights"] != weights:
         raise ValueError("Browser parity tested a different release")
     paths = [Path("models/native-glyph/release.json"), science/"result.json", general/"result.json", general/"exposure-scores.json",
-             browser/"parity.json", PUBLIC/"terminal/training.json",PUBLIC/"source-copy/selection.json",
+             browser/"parity.json", PUBLIC/"terminal/training.json", PUBLIC/"terminal/crosswoz-examples.json",
+             PUBLIC/"source-copy/selection.json",
              Path("evidence/native-parallel-v1/selection.json")]
     put(PUBLIC/"terminal/release-evaluation.json",dict(weights=weights,step=selected["step"],stage=selected["stage"],
         bindings={str(p):sha(p) for p in paths},science=arc["scores"]["all"],questions=answers["tasks"]))
