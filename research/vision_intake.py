@@ -58,7 +58,7 @@ def consume(path):
         raise ValueError(f"Unsupported source extension {path.suffix}")
 
 
-def register(paths):
+def register(paths, weight_storage="bf16"):
     import fcntl
     queue=WORK/"queue"
     queue.mkdir(parents=True,exist_ok=True)
@@ -163,11 +163,17 @@ def register(paths):
         train=[r for r in rows if representative(("group",r["group"])) not in hold]
         held_path = WORK/"intake"/(number+".held.jsonl")
         write_manifest(held_path,held)
-        write_manifest(dest,train)
-        atom(WORK/"intake"/(number+".json"),dict(sources=sources,examples=len(rows),manifest=digest(dest.read_bytes())))
+        # The running trainer can discover the manifest as soon as it is renamed.
+        pending = dest.with_suffix(".pending")
+        written = write_manifest(pending, train)
+        atom(WORK/"intake"/(number+".json"),dict(sources=sources,examples=len(rows),manifest=written["sha256"],
+                                                weight_storage=weight_storage))
+        pending.replace(dest)
         return dest
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("materials",type=Path,nargs="+")
-    print(register(parser.parse_args().materials))
+    parser.add_argument("--weight-storage", choices=("bf16", "deterministic-bf16", "deterministic-packed"), default="bf16")
+    args = parser.parse_args()
+    print(register(args.materials, args.weight_storage))

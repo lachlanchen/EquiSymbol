@@ -43,3 +43,13 @@ The optical alphabet covers 134,307 of the 151,936 output rows. Each covered pie
 
 
 **Show symbol probabilities** records the lexical scores on each greedy step. The table gives the probability of the group of 64 rows, the probability of the emitted slot within that group, and their product. The interface checks that the recorded winners match the generated token IDs. This describes how the decoder selected the next token. Factual accuracy requires a separate check against the source.
+
+### Lower-memory training
+
+The running trainer can store the frozen text matrices in a lossless BF16 representation for a new delivery. Submit the incoming files with the storage choice. Each round records its setting alongside the data digest.
+
+```sh
+python -m research.vision_intake --weight-storage deterministic-packed examples.jsonl
+```
+
+This mode uses deterministic math attention, preserves each BF16 parameter bit and restores each frozen matrix for forward and backward. On the measured eight-update replay it reduced the allocated training peak from 5.88 to 5.20 GB against deterministic BF16. All eight sets of gradients, Adam moments and updated weights, plus six end-to-end free generations and their scores, matched. The packed steps took 1.60 times as long. Use `deterministic-bf16` for the corresponding unpacked calculation. The default `bf16` uses ordinary attention. These modes share a trainable adapter format. [Complete paired records](../evidence/multimodal/deterministic-storage/result.json)

@@ -21,6 +21,9 @@ def prepare(destination):
              "evidence/multimodal/assets.json","evidence/multimodal/data.json",
              ".local/multimodal/base",".local/multimodal/images",
              *[".local/multimodal/"+split+".jsonl" for split in ("train","validation","test")]]
+    verified_storage = "evidence/multimodal/deterministic-storage/result.json"
+    if (ORIGIN/verified_storage).is_file():
+        sources.append(verified_storage)
     data=json.loads((ORIGIN/"evidence/multimodal/data.json").read_text())
     for split in ("train","validation","test"):
         if checksum(ORIGIN/".local/multimodal"/(split+".jsonl"))!=data[split]["sha256"]:

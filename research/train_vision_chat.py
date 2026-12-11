@@ -104,7 +104,13 @@ def accepted(before, after):
             "bits_delta":deltas,"visual_hit_change":hits}
 
 
-def main(manifest):
+def main(manifest, weight_storage=None):
+    from research.vision_training_storage import configure, restore, logical_parameters
+    delivery = WORK / "intake" / (manifest.stem + ".json")
+    if weight_storage is None and manifest.parent.name == "queue" and delivery.is_file():
+        weight_storage = json.loads(delivery.read_text()).get("weight_storage")
+    weight_storage = weight_storage or "bf16"
+    storage = configure(weight_storage, PUBLIC / "deterministic-storage/result.json")
     if not torch.cuda.is_available() or torch.cuda.device_count()!=1:
         raise RuntimeError("Expose exactly one CUDA device")
     torch.manual_seed(20261211)
@@ -126,11 +132,13 @@ def main(manifest):
     bindings = dict(train=key,parent=initial,base=checksum(PUBLIC/"assets.json"),alphabet=checksum(Path("models/vision-chat/alphabet.json")),code=code,
                     intake_validation=(checksum(WORK/"intake"/(manifest.stem+".held.jsonl")) if manifest.parent.name=="queue" else None),
                     validation=checksum(WORK/"validation.jsonl"),test=checksum(WORK/"test.jsonl"))
+    bindings.update(storage)
     if startfile.exists() and json.loads(startfile.read_text()) != bindings:
         # A crash after promotion may leave an already committed terminal result.
         raise ValueError("Round inputs or previous serving checkpoint changed")
     atom(startfile,bindings)
-    chat=VisionChat("cuda",PROMOTED if initial else None)
+    chat = restore(weight_storage, PROMOTED if initial else None)
+    parameter_count = logical_parameters(chat)
     trainable=chat.trainable()
     optimizer=torch.optim.AdamW(trainable.values(),lr=4e-5,weight_decay=.01)
     validation=records(WORK/"validation.jsonl")
@@ -177,7 +185,7 @@ def main(manifest):
                         board_mj=vision_energy.cumulative(previous_mj,power_start),
                         rng=torch.get_rng_state(),cuda_rng=torch.cuda.get_rng_state()),tmp)
         tmp.replace(checkpoint)
-    print(json.dumps(dict(start=pos,examples=len(order),total_parameters=sum(p.numel() for p in chat.model.parameters()),
+    print(json.dumps(dict(start=pos,examples=len(order),total_parameters=parameter_count,
                           trainable_parameters=sum(p.numel() for p in trainable.values()),device=torch.cuda.get_device_name())),flush=True)
     # Frozen backbone has no active dropout. Eval mode preserves identical teacher and serving semantics.
     while pos < len(order):
@@ -236,7 +244,7 @@ def main(manifest):
         atom(event/"test-without-shape-conditioning.json",evaluate(chat,held,False))
         chat.use_shapes(True)
     result=dict(bindings=bindings,decision=decision,rows=len(order),skipped=skipped,steps=steps,targets=targets,
-                total_parameters=sum(p.numel() for p in chat.model.parameters()),
+                total_parameters=parameter_count,
                 trainable_parameters=sum(p.numel() for p in trainable.values()),training_seconds=duration,
                 training_board_kwh=energy_mj/3.6e9 if energy_mj is not None else None,
                 peak_allocated=torch.cuda.max_memory_allocated(),gpu=torch.cuda.get_device_name(),candidate=checksum(candidate))
@@ -264,6 +272,8 @@ def finish(event,work,result):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--manifest",type=Path,default=WORK/"train.jsonl")
+    from research.vision_training_storage import MODES
+    p.add_argument("--weight-storage", choices=MODES, help="Override the incoming round's storage method")
     args=p.parse_args()
     ROOT.mkdir(exist_ok=True,parents=True)
     with (ROOT/"training.lock").open("a") as lock:
@@ -275,4 +285,4 @@ if __name__=="__main__":
         if result.exists() and not (event/"result.json").exists():
             finish(event,work,json.loads(result.read_text()))
         else:
-            main(args.manifest)
+            main(args.manifest, args.weight_storage)
