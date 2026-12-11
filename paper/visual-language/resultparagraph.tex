@@ -47,3 +47,25 @@ Resampling the 24 bilingual test articles together gave an exploratory book-minu
 On the same eight training groups, conventional attention alone was 1.65 times faster with batching. With batching on both sides, the optical forward and backward steps took 1.52 times as long as conventional attention. This eight-group timing excludes optimizer steps.
 
 Storing the book model's frozen text matrices as eight-bit rowwise codes reduced resident tensor bytes from 4.35 to 2.94 GB. The allocated peak on eight real Adam updates fell from 5.58 to 4.17 GB, with a time ratio of 1.17. Visual exact accuracy matched on both 48-question panels. The primary pictured translation difference was -0.013 [-0.037, +0.001]. The second panel passed all three margins; the first missed the translation requirement.
+
+\subsection*{Learning character formation from a reference book}
+
+A further update used 190 source-addressed descriptions of character formation from a supplied oracle-bone dictionary, 4,523 Kyoto heads and 2,369 Chinese reading articles. A separate 24-family test asked for an explanation with a different question wording. Mean reference loss moved from 5.159 to 4.947 bits per token and free-answer character F2 from 0.032 to 0.043. Overlap measures the wording of the answer. Independently established historical accuracy would require expert review. The registered deployment rule rejected this update. Source-family separation and question provenance are recorded in the data receipt~\cite{oraclebook,cmrc}.
+
+\begin{center}\small\begin{tabular}{lrr}\toprule
+Held task & Prior book update & Further update\\\midrule
+XQuAD test span F1 & 0.846 & 0.871\\
+Test conversions correct in both languages & 15/16 & 15/16\\
+English reading in both option orders & 55/64 & 54/64\\
+Chinese reading in both option orders & 46/64 & 45/64\\
+Correct photographed seal headings & 2/32 & 5/32\\
+Complete photographed seal entries & 0/32 & 0/32\\
+\bottomrule\end{tabular}\end{center}
+
+One model reader familiar with the study design compared each anonymously presented reply with the corresponding book entry. The prior and further updates earned whole credit on 0/24 and 0/24 explanations. There were 0 gains and 0 losses. The paired 95\% family interval for the change in whole credit was +0.0 to +0.0 percentage points. These votes measure agreement with one edition. The study had no independent palaeographer.
+
+We then gave the deployed model re-typeset entry images from the same local EPUB. Each request asked for a brief supported explanation, with permission to acknowledge missing evidence. The corresponding entry earned 11/24 whole answers and 9/24 partials. A different entry and no image each earned zero whole answers. The model declined 23/24 exchanged entries. The correct page gained 11 complete explanations and lost 0 against the exchanged page (paired family interval 25.0 to 66.7 percentage points). One masked model reader graded all conditions. The experiment measures reading an explicit explanation. The early-glyph outlines encoded with the EPUB's unavailable substitution font were represented by squares.
+
+Packing the original BF16 exponent bits preserved all 1,409,286,144 frozen text weights. The exact and conventional storage paths matched on the six generations and their supplied-reference scores. Optimizer states differed in the eight-update replay. The training peak changed from 5.58 to 4.88 GB; the measured packed-to-original time ratio was 1.47. Earlier compression work also exploits the distribution of BF16 exponents~\cite{zipnn}.
+
+Two ordinary uncompressed runs also produced different optimizer states. With deterministic PyTorch operations, math attention and the native linear adjoint, the uncompressed repeats agreed. Packed storage reproduced 8/8 complete optimizer steps of its matched control. Allocated peaks were 5.88 and 5.20 GB for the conventional and packed runs, respectively, and packed training took 1.60 times as long. All six sets of free outputs and scores matched.

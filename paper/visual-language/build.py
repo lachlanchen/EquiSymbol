@@ -244,12 +244,24 @@ def build():
             raise ValueError("Formation review does not match the reported predictions")
         counts = review["counts"]
         txt.append(f"One model reader familiar with the study design compared each anonymously presented reply with the corresponding book entry. The prior and further updates earned whole credit on {counts['parent'].get('whole',0)}/24 and {counts['candidate'].get('whole',0)}/24 explanations. There were {review['gains']} gains and {review['losses']} losses. The paired 95\\% family interval for the change in whole credit was {100*review['interval'][0]:+.1f} to {100*review['interval'][1]:+.1f} percentage points. These votes measure agreement with one edition. The study had no independent palaeographer.")
+    pictured_path = PUBLIC / "reference-books/pictured/meaning.json"
+    if pictured_path.exists():
+        pic = load(pictured_path)
+        votes = pic["counts"]
+        txt.append(f"We then gave the deployed model re-typeset entry images from the same local EPUB. Each request asked for a brief supported explanation, with permission to acknowledge missing evidence. The corresponding entry earned {votes['page']['whole']}/24 whole answers and {votes['page']['partial']}/24 partials. A different entry and no image each earned zero whole answers. The model declined {votes['exchanged']['declined']}/24 exchanged entries. The correct page gained {pic['gains']} complete explanations and lost {pic['losses']} against the exchanged page (paired family interval {100*pic['interval'][0]:.1f} to {100*pic['interval'][1]:.1f} percentage points). One masked model reader graded all conditions. The experiment measures reading an explicit explanation. The early-glyph outlines encoded with the EPUB's unavailable substitution font were represented by squares.")
     exact_path=PUBLIC/"exact-storage/result.json"
     if exact_path.exists():
         cert=load(exact_path)
         a,b=[load(PUBLIC/"exact-storage"/(k+".json")) for k in ("bf16","exact")]
-        txt.append(f"Packing the original BF16 exponent bits preserved all {cert['packing']['verified_weights']:,} frozen text weights. The exact and conventional storage paths "+("agreed" if cert["training_parity"] and cert["free_and_score_parity"] else "differed")+" on the complete eight-update optimizer replay and six end-to-end generation checks. "
+        txt.append(f"Packing the original BF16 exponent bits preserved all {cert['packing']['verified_weights']:,} frozen text weights. The exact and conventional storage paths "+"matched on the six generations and their supplied-reference scores. Optimizer states differed in the eight-update replay. "
                    + f"The training peak changed from {a['training']['peak']/1e9:.2f} to {b['training']['peak']/1e9:.2f} GB; the measured packed-to-original time ratio was {cert['seconds_ratio']:.2f}."+r" Earlier compression work also exploits the distribution of BF16 exponents~\cite{zipnn}.")
+    native_path = PUBLIC / "native-storage/result.json"
+    deterministic_path = PUBLIC / "deterministic-storage/result.json"
+    if native_path.exists() and deterministic_path.exists():
+        rep = load(deterministic_path)
+        copies = [load(deterministic_path.parent / (r+".json")) for r in ("bf16", "native")]
+        p0,p1 = [r["training"]["peak"]/1e9 for r in copies]
+        txt.append(f"Two ordinary uncompressed runs also produced different optimizer states. With deterministic PyTorch operations, math attention and the native linear adjoint, the uncompressed repeats " + ("agreed" if rep["baseline_repeats"] else "differed") + f". Packed storage reproduced {sum(rep['steps_equal'])}/8 complete optimizer steps of its matched control. Allocated peaks were {p0:.2f} and {p1:.2f} GB for the conventional and packed runs, respectively, and packed training took {rep['seconds_ratio']:.2f} times as long. All six sets of free outputs and scores " + ("matched." if rep["free_and_score_parity"] else "differed between the two paths."))
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
@@ -267,7 +279,7 @@ def build():
     evidence=dict(round_one=sha(directory/"result.json"),attention_control=sha(control_path/"result.json"),
                   transfer=sha(PUBLIC/"transfer/result.json"),late_average=sha(PUBLIC/"average/result.json"),book_round=book["candidate"],optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
                   files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png","held-seals.png")})
-    for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path),("reading_pairs",paired_path),("conventional_batching",attention_timing),("int8",storage_path),("reference_books",book_path),("formation_review",meaning_path),("lossless",exact_path)):
+    for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path),("reading_pairs",paired_path),("conventional_batching",attention_timing),("int8",storage_path),("reference_books",book_path),("formation_review",meaning_path),("pictured_review",pictured_path),("lossless",exact_path),("native",native_path),("deterministic",deterministic_path)):
         if path.exists():
             evidence[name]=sha(path)
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")

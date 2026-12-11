@@ -1,6 +1,6 @@
 # Reading a pictured explanation of a Chinese character
 
-EquiSymbol can take a page image and a question in the ordinary chat. On one photographed oracle form it identified 休 and subsequently gave the wrong component analysis. Reading an explicit explanation from an image is a different task. We evaluated both on the same deployed weights. [Oracle-form chat](../evidence/multimodal/http/character.json) · [Local chat and image upload](vision-chat.md)
+EquiSymbol can take a page image and a question in the ordinary chat. On an oracle form from the CUHK database it identified 休 and subsequently gave the wrong component analysis. Reading an explicit explanation from an image is a different task. We evaluated both on the same deployed weights. [Oracle-form chat](../evidence/multimodal/http/character.json) · [Local chat and image upload](vision-chat.md)
 
 We reserved 24 families from Atsushi Ochiai's 《甲骨文小字典》. Each head and its labeled formation field had a verified address in the local EPUB. The questions and held answers were excluded from the local book fit. Upstream exposure in the pretrained decoder is unknown. We re-typeset the head and surrounding entry fields as an image. The EPUB's historical-glyph substitution font was unavailable. A hollow square marks each such span. The readable historical explanation remains in the printed Chinese text. These are page excerpts rendered for this experiment. [Source addresses and image hashes](../evidence/multimodal/reference-books/pictured/sources.json) · [Input procedure](../research/vision_formation_pages.py)
 
