@@ -1,11 +1,21 @@
-<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EquiSymbol · 本机千问对话</title>
-<link rel="stylesheet" href="../site.css"><style>article{max-width:680px;margin:50px auto 80px}article h1{font-size:clamp(38px,6vw,64px)}article p{font-size:1.04rem;line-height:1.75}article .actions a{background:#295b45;color:#fff;padding:13px 19px;border-radius:3px}article .actions{margin:26px 0}article pre{background:#eeefe5;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}article a{text-decoration:underline}</style></head>
-<body><header class="nav"><a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span>EquiSymbol</a><nav><a href="../">故事工作台 ↗</a><a href="https://github.com/lachlanchen/EquiSymbol">GitHub ↗</a></nav></header>
-<main><article><h1>本机模型对话</h1><p>这张桌面用开源 Qwen3-0.6B 回答中英文问题。EquiSymbol 把输出概率分解为选组与组内选择。模型权重、对话历史和生成过程都留在本机。</p>
-<div class="actions"><a href="http://127.0.0.1:8179/">打开千问 ↗</a> <a href="http://127.0.0.1:8179/?model=factored">打开 6.14M MiniMind ↗</a></div>
-<p>MiniMind 对照版使用本项目经低秩分解和蒸馏得到的完整小模型。<a href="https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/tenfold-dialogue">查看中英文测试结果</a>。</p><p>在研究工作站上可直接打开。在其他设备上，先从仓库根目录运行下面的命令。首次准备会下载依赖和千问权重。</p>
-<pre><code>python -m pip install -r research/reading-requirements.txt
-python -m research.chat_assets
-python -m radial.reading_service</code></pre>
-<p><a href="../">英文故事工作台</a>在浏览器内运行我们从零训练的模型。它在所有设备上都可以直接打开。</p>
-</article></main></body></html>
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EquiSymbol Native · 视觉对话</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="./native/chat.css">
+</head><body>
+<header class="nav"><a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span> EquiSymbol</a>
+<nav><a href="../glyphs/">字形研读室</a><a href="https://github.com/lachlanchen/EquiSymbol/tree/main/models/native-glyph">模型说明 ↗</a></nav></header>
+<main class="chat">
+<h1>视觉对话</h1>
+<p class="intro">EquiSymbol Native 在你的浏览器里读图、读文字并生成回答。首次提问会下载约 41 MiB 权重。模型仍可能读错字或解释错字源。</p>
+<div class="actions"><button type="button" id="clear">新对话</button><span id="status" role="status">就绪</span></div>
+<section id="thread" aria-label="对话记录"></section>
+<form id="composer"><label for="question">你的问题</label>
+<textarea id="question" required maxlength="12000" rows="3" placeholder="输入中文或英文问题…" autocomplete="off"></textarea>
+<div id="attachment" hidden><img id="preview" alt="随问题发送的图片"><button id="remove" type="button">移除图片</button></div>
+<div class="toolbar"><label class="file"><span>＋ 添加图片</span><input type="file" id="picture" accept="image/png,image/jpeg,image/webp"></label>
+<label class="limit">最长输出 <select id="limit"><option>32</option><option selected>64</option><option>128</option><option>256</option></select> 词元</label>
+<button type="button" id="stop" hidden>停止</button><button id="send" type="submit">发送 ↗</button></div></form>
+<p class="details">问题和图片保留在此设备。<a href="https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb">用 Python 运行相同的权重 ↗</a></p>
+</main><script type="module" src="./native/chat.mjs"></script></body></html>

@@ -95,6 +95,10 @@ export function page(s){
 }
 $("choose").onsubmit=study;
 $("file").onchange=()=>{if($("file").files[0])$("head").value=""};
+$("chatlink").onclick=event=>{
+  try { sessionStorage.setItem("equisymbol-native-page",page(current).toDataURL("image/png")); }
+  catch (error) { event.preventDefault(); $("status").textContent="图片暂存失败，可以下载资料页后在对话页上传。"; }
+};
 $("download").onclick=()=>{const a=document.createElement("a");a.href=page(current).toDataURL();a.download=(current.head||"glyph")+"-sources.png";a.click()};
 $("mode").onchange=()=>{
   turns=[];$("turns").replaceChildren();$("withparts").checked=false;$("withparts").disabled=false;

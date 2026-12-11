@@ -6,7 +6,7 @@
 
 ## Native visual language model
 
-EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. The same model reads text and pictures, generates a token sequence and predicts an ink tile at each step. Its training pool includes 339 million Chinese and English pretraining tokens plus supervised visual and language tasks. The workstation chat displays the checkpoint and its actual free response. [Model, commands and measurements](models/native-glyph/README.md) · [Open on the training workstation](http://127.0.0.1:8182/?model=native)
+EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. The same model reads text and pictures, generates a token sequence and predicts an ink tile at each step. Its training pool includes 339 million Chinese and English pretraining tokens plus supervised visual and language tasks. The public chat downloads the native checkpoint and generates answers on your device. The workstation also serves the latest local training checkpoint. [Model, commands and measurements](models/native-glyph/README.md) · [Chat in your browser with the trained weights](https://lachlan.lazying.art/EquiSymbol/chat/) · [Python notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)
 
 ## Historical glyph models and pretrained-backbone comparisons
 
@@ -14,7 +14,7 @@ EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. 
 
 Type a character or upload modern ink. The browser draws six historical forms with a trained 877,910-parameter model. Compare its predictions with actual catalogue specimens underneath, then open the source page to inspect the evidence. On 128 reserved families, the compact head scored 0.260 ink overlap versus 0.261 for the 2.39M-parameter head. [Measurements and limitations](references/historical-glyph.md) [Explore the sourced component links for 清](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=清)
 
-On the workstation, the pictured formation reader explains the roles stated in the book and lists the script categories shown. With natural questions it answered both fields on 16 of 24 new phonetic compounds, up from seven, and retained 29 of 44 on the earlier question. [Trial, output examples and prior exposure](references/formation-views-result.md) · [Book sources and paper comparisons](references/paired-views-sources.md)
+In a separate Qwen-backbone experiment, the pictured formation reader explains the roles stated in the book and lists the script categories shown. With natural questions it answered both fields on 16 of 24 new phonetic compounds, up from seven, and retained 29 of 44 on the earlier question. [Trial, output examples and prior exposure](references/formation-views-result.md) · [Book sources and paper comparisons](references/paired-views-sources.md)
 
 [![Live formation reader answering about 遞, with its predicted ink](evidence/multimodal/historical-glyph/natural-formation/hit-desk.png)](references/formation-views-result.md)
 
@@ -34,7 +34,7 @@ The character reader was trained on one RTX 4090 D with complete dictionary page
 
 [![The adaptive model reads two prices from the first reserved table and subtracts them in the workstation chat](evidence/learned-visual-strength-v1/desk/arithmetic.png)](evidence/learned-visual-strength-v1/desk/arithmetic.json)
 
-**Try your own translated message or upload a pictured passage.** The visual chat runs a single Qwen3-VL-2B backbone. Text-only conversations retain its original language generation. Attaching an image activates a visual update trained on pictured reading, dialogue, schedules and tables. On 48 additional Chinese passages it answered 22 questions exactly, versus 17 for the original backbone. At a 512-token limit it answered both turns correctly on 6/32 unseen bus routes. It lost accuracy on pictured arithmetic, with 69/120 correct against 107/120 for stock. [Open the chat on lachlanserver](http://127.0.0.1:8182/?model=visual) · [Run the notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb) · [Full evaluation, including errors](references/visual-residual-serving.md)
+The earlier visual-chat comparison used a Qwen3-VL-2B backbone. Text-only conversations retain its original language generation. Attaching an image activates a visual update trained on pictured reading, dialogue, schedules and tables. On 48 additional Chinese passages it answered 22 questions exactly, versus 17 for the original backbone. At a 512-token limit it answered both turns correctly on 6/32 unseen bus routes. It lost accuracy on pictured arithmetic, with 69/120 correct against 107/120 for stock. [Open the chat on lachlanserver](http://127.0.0.1:8182/?model=visual) · [Run the notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb) · [Full evaluation, including errors](references/visual-residual-serving.md)
 
 The chat below shows the first route selected from the successful short-budget cases. Given a seven-minute boarding margin, changing the arrival time from 19:18 to 19:48 changes the earliest usable departure from 19:53 to 20:23. Both replies were freely generated in the browser. [Inspect the original timetable](evidence/visual-residual-v1/desk/source.png)
 
@@ -47,7 +47,7 @@ On a pictured 休 entry, update 3,000 recovered the head and the clause “从�
 
 
 
-EquiSymbol adapts a bilingual Qwen3-VL decoder on one GPU. A trainable projection reads the shapes of wordpieces, and a second head predicts a small image before each new token is chosen. The local chat accepts your own text and images. Each reply can display the probabilities assigned to its actual tokens and, for a trained adapter, the raw predicted ink. [Chat and training instructions](references/vision-chat.md) · [Architecture](research/vision-continual.md) · [Sources and references](references/training-materials.md)
+The earlier adaptation study trained an update to a bilingual Qwen3-VL decoder on one GPU. A trainable projection reads the shapes of wordpieces, and a second head predicts a small image before each new token is chosen. The local chat accepts your own text and images. Each reply can display the probabilities assigned to its actual tokens and, for a trained adapter, the raw predicted ink. [Chat and training instructions](references/vision-chat.md) · [Architecture](research/vision-continual.md) · [Sources and references](references/training-materials.md)
 
 A page-reading update trained on 3,072 natural questions increased exact answers from 58 to 99 out of 128 on 64 held articles. Complete first answers changed from 56 to 57 of 64 in a masked model assessment. [Reading results and real two-turn chat](references/paired-page-reading.md)
 

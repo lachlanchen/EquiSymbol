@@ -4,6 +4,8 @@ A 21,053,056-parameter visual language model trained from a random initializatio
 
 ## Run the checkpoint
 
+The public chat downloads the authenticated release and generates answers in a WebAssembly worker on the visitor's device. It accepts typed conversation and an attached picture. The character desk can pass its displayed source page as the image. On six English, Chinese, multi-turn and pictured inputs, the 94,000-update browser implementation matched every Python-generated token and stop decision. The first held three-digit image produced `483`. On the different-typeface image of `6037` the same checkpoint returned `6030`. One predicted ink intensity differed by one grayscale level over the six complete responses. [Open native chat](https://lachlan.lazying.art/EquiSymbol/chat/) · [Paired responses and pixel errors](../../evidence/native-glyph-v1/browser-94000/parity.json)
+
 From the repository root, run the following commands with the project dependencies installed.
 
 ```bash
@@ -24,7 +26,7 @@ The training launcher binds one card by its physical UUID. Optimizer state, sour
 
 ## Early checkpoint
 
-The portable checkpoint at update 10,000 had seen 40,179,846 target tokens. Its next-token loss on 16,384 reserved text targets fell from 9.090 to 3.920 nats. Its greedy reader returned 15/32 complete held three-digit numbers in familiar typefaces, versus zero against the cyclically exchanged labels. The same checkpoint returned 0/32 complete four-digit numbers in an unfamiliar serif typeface. It missed both component roles on all 16 intact Duan pages. On the translation sample it returned zero exact sentences in either direction, with mean character F2 of 0.012 into Chinese and 0.137 into English. These results limit its use as a general assistant. [Frozen generations](../../evidence/native-glyph-v1/transfer-10000.json) · [Development history](../../evidence/native-glyph-v1/development/)
+The early checkpoint at update 10,000 had seen 40,179,846 target tokens. Its next-token loss on 16,384 reserved text targets fell from 9.090 to 3.920 nats. Its greedy reader returned 15/32 complete held three-digit numbers in familiar typefaces, versus zero against the cyclically exchanged labels. The same checkpoint returned 0/32 complete four-digit numbers in an unfamiliar serif typeface. It missed both component roles on all 16 intact Duan pages. On the translation sample it returned zero exact sentences in either direction, with mean character F2 of 0.012 into Chinese and 0.137 into English. These results limit its use as a general assistant. [Frozen generations](../../evidence/native-glyph-v1/transfer-10000.json) · [Development history](../../evidence/native-glyph-v1/development/)
 
 The default CPU decoder reuses attention keys and values. On eight fixed prompts, including six pictures, all tokens, stop decisions and output pixels matched full-prefix decoding. One CPU thread took 2.27 seconds with reuse and 13.30 seconds with full-prefix decoding over the eight requests. Each response can expose the chosen token's group probability and conditional slot probability. [Paired times and outputs](../../evidence/native-glyph-v1/decode-parity.json)
 
