@@ -1,0 +1,347 @@
+{
+  "comparison": "Descriptive comparison on previously used benchmarks; independent of release selection.",
+  "candidate": "80333a087ae1c19190cefd97c9c031e8e629e410a9c208e7a0c77ed20cbf9a00",
+  "midpoint": "f7ce6494cd6907b65d86ef8ccd2a96dde48bfa470550133f3e5bb4dbbda9d341",
+  "step": 265386,
+  "grounded_fit_sha256": "c42299ea30e90e8d38d862ff36b9ba6eaf9b5f2ad87cc9a7c22a587723c44f71",
+  "midpoint_bindings": {
+    "evidence/native-glyph-v1/arc-challenge/midpoint-250344/result.json": "91049241583ccc0b78da64bf43254b78c0566d76fc9fdec296f0e8e820f11ffd",
+    "evidence/native-glyph-v1/terminal/public-qa-selected/result.json": "db652b20f3c56ff3a41ee62c39db39a033f6947ce41e58d7a4fd3ac134199a97",
+    "evidence/native-glyph-v1/terminal/public-qa-selected/exposure-scores.json": "707c3c863b936eaeac2c71f175226516707695cc53fbe3f5a50fbf115ddd8a22",
+    "evidence/public-qa-v1/reservation.json": "56b194daf95b2194364ef97660633d9a5ae2c0acbcd1c379a9eea04dc96b9e12",
+    "evidence/native-glyph-v1/arc-challenge/midpoint-250344/likelihoods.jsonl.gz": "759d406ef0f23d1854a88dcd9df1689139dae5b49fb1d0e7420258ca04fc7456",
+    "evidence/native-glyph-v1/terminal/public-qa-selected/answers.jsonl.gz": "15f392cdaea5682ba3c91fd0d227ab260dadf1ab9386db46c3734933b186b436",
+    "evidence/native-glyph-v1/arc-challenge/roster.json": "944f8f53ad6a3ae3b562c183e6e7cebf787141d3fefe7b94a444c14b4ac7a76c",
+    "evidence/native-glyph-v1/question-exposure.json": "3ae9ce4a11ee73519e843a8d9587456a514f4b0accf31b669dd917df6084f48f",
+    "evidence/native-glyph-v1/source-copy/public-source-exposure.json": "58ad10e6b35ab2ed51bdb3c5c35325cd91738539b5cd537439692c44c8af0046",
+    "research/public_qa_score.py": "b08b844d16e6826de634f614003bb1159cef81992337f2c4fa635b6aa17b8594"
+  },
+  "implementation_sha256": {
+    "grounded_general": "e23d8010bb230ac1acfa8675bb69bbdbab73991a33208c1908a0aef5308e7964",
+    "native_arc": "b17a25b56583b89163de88f8251b590b4a5aa15e95cf27123dade2980d788c7e",
+    "native_public_qa": "adfe680ae22f320aaa660be1fd93a3736bc75e149dc72b1e719153fbf81b34b1",
+    "native_public_qa_screened": "42700797f5616c8c3921824330baf21ef387a393411aa95e9b15cce2a944c944",
+    "public_qa_score": "b08b844d16e6826de634f614003bb1159cef81992337f2c4fa635b6aa17b8594"
+  },
+  "arc": {
+    "all": {
+      "accuracy": {
+        "question": {
+          "n": 1172,
+          "midpoint": 215,
+          "candidate": 221,
+          "gains": 32,
+          "losses": 26
+        },
+        "empty": {
+          "n": 1172,
+          "midpoint": 239,
+          "candidate": 236,
+          "gains": 24,
+          "losses": 27
+        }
+      },
+      "normalized": {
+        "question": {
+          "n": 1172,
+          "midpoint": 258,
+          "candidate": 270,
+          "gains": 39,
+          "losses": 27
+        },
+        "empty": {
+          "n": 1172,
+          "midpoint": 298,
+          "candidate": 298,
+          "gains": 26,
+          "losses": 26
+        }
+      }
+    },
+    "no_full_question_match": {
+      "accuracy": {
+        "question": {
+          "n": 1170,
+          "midpoint": 215,
+          "candidate": 221,
+          "gains": 32,
+          "losses": 26
+        },
+        "empty": {
+          "n": 1170,
+          "midpoint": 239,
+          "candidate": 236,
+          "gains": 24,
+          "losses": 27
+        }
+      },
+      "normalized": {
+        "question": {
+          "n": 1170,
+          "midpoint": 258,
+          "candidate": 270,
+          "gains": 39,
+          "losses": 27
+        },
+        "empty": {
+          "n": 1170,
+          "midpoint": 298,
+          "candidate": 298,
+          "gains": 26,
+          "losses": 26
+        }
+      }
+    },
+    "full_question_match": {
+      "accuracy": {
+        "question": {
+          "n": 2,
+          "midpoint": 0,
+          "candidate": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "empty": {
+          "n": 2,
+          "midpoint": 0,
+          "candidate": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "normalized": {
+        "question": {
+          "n": 2,
+          "midpoint": 0,
+          "candidate": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "empty": {
+          "n": 2,
+          "midpoint": 0,
+          "candidate": 0,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "qa": {
+    "mgsm": {
+      "all": {
+        "n": 100,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "unmatched": {
+        "n": 100,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "no_exact_question_match": {
+        "n": 100,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "arc": {
+      "all": {
+        "n": 120,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "unmatched": {
+        "n": 120,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "no_exact_question_match": {
+        "n": 120,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "xquad_image": {
+      "all": {
+        "n": 40,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "unmatched": {
+        "n": 11,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "no_exact_question_match": {
+        "n": 35,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "source_match": {
+        "n": 29,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "other_field_match_only": {
+        "n": 24,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "exact_question_match": {
+        "n": 5,
+        "midpoint": 0,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "xquad": {
+      "all": {
+        "n": 120,
+        "midpoint": 3,
+        "candidate": 5,
+        "gains": 4,
+        "losses": 2
+      },
+      "unmatched": {
+        "n": 40,
+        "midpoint": 1,
+        "candidate": 1,
+        "gains": 1,
+        "losses": 1
+      },
+      "no_exact_question_match": {
+        "n": 105,
+        "midpoint": 2,
+        "candidate": 5,
+        "gains": 4,
+        "losses": 1
+      },
+      "source_match": {
+        "n": 80,
+        "midpoint": 2,
+        "candidate": 4,
+        "gains": 3,
+        "losses": 1
+      },
+      "other_field_match_only": {
+        "n": 65,
+        "midpoint": 1,
+        "candidate": 4,
+        "gains": 3,
+        "losses": 0
+      },
+      "exact_question_match": {
+        "n": 15,
+        "midpoint": 1,
+        "candidate": 0,
+        "gains": 0,
+        "losses": 1
+      }
+    }
+  },
+  "qa_tasks": {
+    "midpoint": {
+      "mgsm": {
+        "n": 100,
+        "exact": 0,
+        "eos": 38,
+        "cropped": 0,
+        "last_number_correct": 0.0
+      },
+      "arc": {
+        "n": 120,
+        "exact": 0,
+        "eos": 6,
+        "cropped": 0
+      },
+      "xquad_image": {
+        "n": 40,
+        "exact": 0,
+        "eos": 34,
+        "cropped": 0,
+        "character_f1": 0.0026494565217391303
+      },
+      "xquad": {
+        "n": 120,
+        "exact": 3,
+        "eos": 104,
+        "cropped": 5,
+        "character_f1": 0.14014684768061064
+      }
+    },
+    "candidate": {
+      "mgsm": {
+        "n": 100,
+        "exact": 0,
+        "eos": 31,
+        "cropped": 0,
+        "last_number_correct": 0.0
+      },
+      "arc": {
+        "n": 120,
+        "exact": 0,
+        "eos": 33,
+        "cropped": 0
+      },
+      "xquad_image": {
+        "n": 40,
+        "exact": 0,
+        "eos": 39,
+        "cropped": 0,
+        "character_f1": 0.002441077441077441
+      },
+      "xquad": {
+        "n": 120,
+        "exact": 5,
+        "eos": 116,
+        "cropped": 5,
+        "character_f1": 0.18540473228715965
+      }
+    }
+  },
+  "strata": "Historical exact normalized substring screens. QA source_match includes questions, aliases or passages; exact_question_match uses the question field alone. An image inherits its text ID's flags. Missing strata have zero members. Coverage is limited to screened training sources.",
+  "resources": {
+    "cpu": [
+      11
+    ],
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "memory_max_bytes": 3221225472,
+    "swap_max_bytes": 0,
+    "cgroup_peak_bytes": 689844224
+  },
+  "outputs": {
+    "arc/likelihoods.jsonl.gz": "e077854eec2d13d4bf0561230079b015f339fb163da9cc13aeb79a8536199c42",
+    "arc/result.json": "211a8d4a325291b80e88237c14091fdb78d745451db457fdb15923af85dd335c",
+    "qa/answers.jsonl.gz": "25fda3dba0585dc60bcf14db6b296afc649904cbc9e580b96fe1579aabac210f",
+    "qa/emission.json": "f428703d9cae254fc6ed1c049cc28fd697c04f817f97dcbd30a655fb5ad4ec65",
+    "qa/exposure-scores.json": "9626746a28d01e0399bf181f28a794b2b3a806910470b24f52e7cfd5190aca8b",
+    "qa/result.json": "601468a338a25ac04e55b9812cfd6b80cf125274e691f93c80a739f8be8e09c5"
+  }
+}
