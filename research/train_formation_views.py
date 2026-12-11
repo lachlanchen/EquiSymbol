@@ -61,19 +61,30 @@ def board_energy(i):
 
 
 def fit(repeated=False):
-    registration = read(REPORT / "reservation.json")
-    if (
-        checksum(DATA / "train.json") != registration["train"]
-        or checksum(PARENT) != read(REPORT.parent / "bilingual/fit.json")["weights"]
-    ):
-        raise ValueError("Training data or parent changed")
     weight = (
         WEIGHT.with_name("formation-full-repeat.safetensors") if repeated else WEIGHT
     )
-    receipt_path = REPORT / ("repeat-fit.json" if repeated else "fit.json")
+    train_registered(
+        DATA,
+        REPORT,
+        PARENT,
+        weight,
+        read(REPORT.parent / "bilingual/fit.json")["weights"],
+        repeated,
+    )
+
+
+def train_registered(data, report, parent, weight, parent_digest, repeated=False):
+    registration = read(report / "reservation.json")
+    if (
+        checksum(data / "train.json") != registration["train"]
+        or checksum(parent) != parent_digest
+    ):
+        raise ValueError("Training data or parent changed")
+    receipt_path = report / ("repeat-fit.json" if repeated else "fit.json")
     if weight.exists() or receipt_path.exists():
         raise FileExistsError("Terminal adapter already exists")
-    rows = read(DATA / "train.json")
+    rows = read(data / "train.json")
     if repeated:
         full = {r["head"]: r["path"] for r in rows if r["source"] == "desk-full"}
         replaced = 0
@@ -85,7 +96,7 @@ def fit(repeated=False):
             raise ValueError("Source-view substitution changed")
     start = time.monotonic()
     counters = [board_energy(i) for i in range(2)]
-    models = [VisionChat("cuda:" + str(i), PARENT) for i in range(2)]
+    models = [VisionChat("cuda:" + str(i), parent) for i in range(2)]
     names = list(models[0].trainable())
     params = [list(net.trainable().values()) for net in models]
     if names != list(models[1].trainable()) or not torch.equal(
@@ -161,8 +172,8 @@ def fit(repeated=False):
         dict(
             weights=checksum(weight),
             repeated_full=repeated,
-            parent=checksum(PARENT),
-            reservation=checksum(REPORT / "reservation.json"),
+            parent=checksum(parent),
+            reservation=checksum(report / "reservation.json"),
             examples=examples,
             supervised_tokens=tokens,
             updates=step,
