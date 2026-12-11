@@ -62,12 +62,14 @@ def generate_reply(chat, turns, images, request, weight, device):
         output = chat.generate(turns, images, request.max_tokens, pixels=weight is not None)
     if request.symbol_probabilities:
         output["symbol_probabilities"] = align(trace, output["ids"])
-    return dict(**output, base="Qwen3-VL-2B-Instruct", adapter_sha256=weight, device=device)
+    effective = output.get("evidence", {}).get("adapter", weight)
+    return dict(**output, base="Qwen3-VL-2B-Instruct", adapter_sha256=effective, device=device)
 
 
 def gpu_worker():
     import torch
-    from radial.vision_chat import VisionChat, PROMOTED
+    from radial.vision_chat import PROMOTED
+    from radial.vision_evidence_serving import configuration, restore
     from radial.vision_device import adapter_snapshot
     request = ChatRequest.model_validate_json(sys.stdin.buffer.read())
     turns, images = materialize(request.messages)
@@ -76,7 +78,7 @@ def gpu_worker():
     torch.set_num_threads(2)
     try:
         with adapter_snapshot(PROMOTED) as (weight, source):
-            result = generate_reply(VisionChat("cuda", source), turns, images, request, weight, "cuda")
+            result = generate_reply(restore("cuda", source, configuration(weight)), turns, images, request, weight, "cuda")
     except torch.cuda.OutOfMemoryError:
         sys.exit(75)
     except ValueError as exc:
@@ -142,13 +144,16 @@ def run():
                     if proc.returncode != 75:
                         print(proc.stderr[-2000:], file=sys.stderr, flush=True)
                         raise HTTPException(503, "The leased GPU could not complete this request.")
-            from radial.vision_chat import VisionChat, PROMOTED
+            from radial.vision_chat import PROMOTED
+            from radial.vision_evidence_serving import configuration, restore
             import torch
             torch.set_num_threads(4)
             with adapter_snapshot(PROMOTED) as (weight, source):
-                if cached is None or cached[0] != weight:
+                bundle = configuration(weight)
+                key = (weight, bundle)
+                if cached is None or cached[0] != key:
                     cached = None
-                    cached = (weight, VisionChat("cpu", source))
+                    cached = (key, restore("cpu", source, bundle))
             return generate_reply(cached[1], turns, images, request, weight, "cpu")
         except (ValueError,UnidentifiedImageError,binascii.Error) as exc:
             raise HTTPException(422,str(exc)) from exc
