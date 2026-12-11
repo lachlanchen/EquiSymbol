@@ -1,5 +1,5 @@
-\paragraph{End-to-end native training and transfer.}
-The base run completed 184,140 updates and 739,407,064 supervised token positions, including repeated exposure. The run took 1.68 hours on one RTX 4090 D. Subsequent stages examined human conversation, source copying and complete bilingual examples. The retained checkpoint came from the fixed midpoint of the conversation and bilingual checkpoints at 250,344 cumulative updates.
+\paragraph{Native training and transfer.}
+The base model saw 739,407,064 target positions over 184,140 updates, including repeats. Training took 1.68 hours on one RTX 4090 D. Subsequent stages examined human conversation, source copying and complete bilingual examples. The retained checkpoint came from the fixed midpoint of the conversation and bilingual checkpoints at 250,344 cumulative updates.
 
 Before the subsequent bilingual test, 12,000 updates on human conversation changed mean reference loss from 4.22 to 3.22 nats per token on 64 held English conversation trees and from 3.94 to 0.98 on 64 held Chinese travel dialogues. On 13 general Chinese conversation trees, loss rose from 3.70 to 4.95. In the first fixed travel-dialogue example the requested admission price was 40 yuan. The model answered that admission was free.
 

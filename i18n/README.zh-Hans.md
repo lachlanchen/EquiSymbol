@@ -8,6 +8,10 @@
 
 EquiSymbol Native 的 2,105 万个神经网络参数全部从随机初始化开始训练。文字和图片进入同一个解码器，模型逐步预测下一个符号和它的墨迹。训练语料包括 3.39 亿个中英文预训练词元，也包括图文问答、翻译和字书条目。工作站聊天页展示真实输出和检查点步数。[模型说明与运行方法](../models/native-glyph/README.md) · [直接在浏览器中运行自训权重](https://lachlan.lazying.art/EquiSymbol/chat/) · [Python 笔记本](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)
 
+公开权重来自一张 RTX 4090 D 上的 250,344 次参数更新。新的 128 对中英测试句在 OPUS-100 和 FLORES-101 两个数据集、两个翻译方向上的字符 F2 均有提升。给模型一篇关于零食物语的文章，问创办年份，它答对了“1997年”；换掉文章，它答“18世纪”。问零食来自哪个国家，它给了几个城市名，原文答案是日本。发布模型在中英文各 64 道文章题上分别答对 12 道和 0 道，在 16 张未参加这项训练的完整字书页面上也没有给出一次完全正确的字源解释。[浏览器实测回答](../evidence/native-balanced-v1/public-reading/result.json) · [全部测量](../evidence/native-balanced-v1/selection.json)
+
+[![浏览器自训模型阅读零食物语原文并回答创办年份](../evidence/native-balanced-v1/public-reading/zh-gain.png)](https://lachlan.lazying.art/EquiSymbol/chat/)
+
 ## 历史字形模型与预训练骨干对照实验
 
 **[打开字形研读室，直接体验](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [在自己的 Colab 上用文字或图片对话](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)

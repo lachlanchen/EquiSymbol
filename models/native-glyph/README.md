@@ -2,6 +2,23 @@
 
 A 21,053,056-parameter visual language model trained from a random initialization on one RTX 4090 D. One transformer reads text and projected image patches. Its output gives a probability for each of 6,400 tokens and predicts a small grayscale ink tile at each decoding step. Text and image questions use the same weights.
 
+## Current release
+
+The released weights incorporate 250,344 cumulative training updates and 849,633,726 predicted token positions, including repeated exposures. We trained all model weights starting from random initialization. The final export is the arithmetic midpoint of two checkpoints from that training trajectory. Inference evaluates a single decoder. The 42,935,144-byte safetensors file has SHA-256 `f7ce6494cd6907b65d86ef8ccd2a96dde48bfa470550133f3e5bb4dbbda9d341`. [Trained weights](model.safetensors) · [Release record](release.json) · [Independent browser/Python comparisons](../../evidence/native-glyph-v1/browser-midpoint-250344/parity.json)
+
+| Fresh translations, 64 pairs per collection | Conversation checkpoint | Released checkpoint |
+| --- | ---: | ---: |
+| OPUS-100 into Chinese | 0.066 | 0.138 |
+| OPUS-100 into English | 0.196 | 0.267 |
+| FLORES-101 into Chinese | 0.048 | 0.074 |
+| FLORES-101 into English | 0.169 | 0.193 |
+
+These numbers are mean sentence character F2 on free generation. All four paired 95% bootstrap intervals for the change exclude zero; all 256 translations differ from the complete reference. Mean reference loss on 13 general Chinese conversation trees moved from 4.95 to 4.81 nats per token. The dialogue and vision panels had been used previously. [New translation panel](../../evidence/native-balanced-v1/data.json) · [All four intervals and retention measures](../../evidence/native-balanced-v1/selection.json)
+
+On 32 English and 32 Chinese held articles, with two questions each, this model generated 0/64 and 12/64 exact answers. Exchanging the passages yielded zero in both languages. The full bilingual training checkpoint generated 15/64 in each language and exceeded the allowed general Chinese dialogue loss. Both checkpoints can be downloaded for independent use. The released model gave zero complete explanations on 16 intact pictured dictionary entries. On ARC-Challenge it selected the correct option on 258/1,172 science questions with length normalization. [Article answers](../../evidence/native-balanced-v1/article-answers.jsonl.gz) · [Pictured dictionary checks](../../evidence/native-balanced-v1/transfer.json) · [Science scores](../../evidence/native-glyph-v1/arc-challenge/midpoint-250344/result.json) · [Bilingual checkpoint and instructions](https://github.com/lachlanchen/EquiSymbol/releases/tag/native-bilingual-250344)
+
+On the live site, the model gave the founding year “1997年” from the CMRC passage about 零食物语. Swapping the passage changed its answer to “18世纪”. Its first miss on that article named Chinese cities when the question asked for Japan. There were no exact English gains to display; the first English miss is included. On an original picture of the dictionary entry for 洼 it read the meaning component 水, but supplied 央 for the printed phonetic 圭. [Browser article replies and screenshots](../../evidence/native-balanced-v1/public-reading/result.json) · [Dictionary page and actual reply](../../evidence/native-glyph-v1/browser-midpoint-250344/public-character.json) · [SQuAD source](https://rajpurkar.github.io/SQuAD-explorer/) · [CMRC 2018 source](https://github.com/ymcui/cmrc2018)
+
 ## Run the checkpoint
 
 The public chat downloads the authenticated release and generates answers in a WebAssembly worker on the visitor's device. It accepts typed conversation and an attached picture. The character desk can pass its displayed source page as the image. On six English, Chinese, multi-turn and pictured inputs, the 94,000-update browser implementation matched every Python-generated token and stop decision. The first held three-digit image produced `483`. On the different-typeface image of `6037` the same checkpoint returned `6030`. One predicted ink intensity differed by one grayscale level over the six complete responses. [Open native chat](https://lachlan.lazying.art/EquiSymbol/chat/) · [Paired responses and pixel errors](../../evidence/native-glyph-v1/browser-94000/parity.json)

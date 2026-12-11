@@ -4,6 +4,10 @@
 
 # EquiSymbol
 
+## 從零訓練的 EquiSymbol Native
+
+這個中英文視覺語言模型有 2,105 萬個參數，權重來自一張 RTX 4090 D 上的 250,344 次參數更新。聊天頁直接在瀏覽器運行模型，可輸入文字或上傳圖片。在新的 128 對中英測試句上，兩個資料集、兩個翻譯方向的字元 F2 均有提升。在中英文各 64 道文章題上，發布模型分別答對 12 道和 0 道。在 16 張完整字書頁面上，它仍未給出一次完全正確的字源解釋。[開啟自訓模型](https://lachlan.lazying.art/EquiSymbol/chat/) · [瀏覽器實測回答](../evidence/native-balanced-v1/public-reading/result.json) · [完整測量](../evidence/native-balanced-v1/selection.json)
+
 ## 單卡中英文視覺語言模型
 
 EquiSymbol 用一張顯示卡調整同一個中英文模型。模型讀取輸入詞元的字形，並在選擇下一個詞元前預測像素。聊天頁支援自由提問和上傳圖片，也可查看實際輸出詞元的分組機率。 [聊天與訓練](../references/vision-chat.md) · [資料與參考文獻](../references/training-materials.md)

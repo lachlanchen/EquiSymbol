@@ -35,9 +35,9 @@ def build(root):
     questions = score["questions"]
     q = lambda name: f"{questions[name]['exact']}/{questions[name]['n']}"
     text = [
-        r"\paragraph{End-to-end native training and transfer.}",
-        f"The base run completed {base['base']['step']:,} updates and {base['base']['targets']:,} supervised "
-        f"token positions, including repeated exposure. The run took {base['base']['active_seconds']/3600:.2f} "
+        r"\paragraph{Native training and transfer.}",
+        f"The base model saw {base['base']['targets']:,} target "
+        f"positions over {base['base']['step']:,} updates, including repeats. Training took {base['base']['active_seconds']/3600:.2f} "
         f"hours on one RTX 4090 D. Subsequent stages examined human conversation, source copying and "
         f"complete bilingual examples. The retained checkpoint came from {choice} at {score['step']:,} cumulative updates.",
         "",
