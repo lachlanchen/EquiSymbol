@@ -1,0 +1,16 @@
+[Unit]
+Description=Learn and evaluate source-conditioned reading with the native model
+After=equisymbol-native-dialogue.service
+ConditionPathExists=%h/ProjectsLFS/RadialSpacesLearning/.local/native-glyph-v1/dialogue/preferred.json
+StartLimitIntervalSec=900
+StartLimitBurst=3
+[Service]
+Type=simple
+WorkingDirectory=%h/ProjectsLFS/RadialSpacesLearning
+ExecStart=%h/ProjectsLFS/RadialSpacesLearning/deploy/run-native-copy.sh
+MemoryMax=6G
+MemorySwapMax=0
+CPUQuota=200%
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=180

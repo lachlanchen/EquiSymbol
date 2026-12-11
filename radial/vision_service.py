@@ -307,6 +307,16 @@ def run():
                 stage = "Evaluating checkpoints"
             if read_receipt(native/"dialogue/preferred.json"):
                 stage = "Training complete"
+                reader = native/"source-copy"
+                extra = read_receipt(reader/"progress.json")
+                learning = "research.train_native_copy" in modules
+                if extra or learning:
+                    step += extra.get("step",0)
+                    targets += extra.get("targets",0)
+                    active = learning
+                    stage = "Reading training" if learning else "Evaluating reading"
+                if read_receipt(reader/"selection.json"):
+                    stage = "Training complete"
         return dict(active=active, stage=stage, step=step, targets=targets,
                     parameters=owner.get("parameters"), max_steps=owner.get("max_steps"))
 

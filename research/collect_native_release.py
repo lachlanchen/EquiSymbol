@@ -1,5 +1,5 @@
 """Collect independently reloadable terminal weights and measured native results."""
-import json
+import fcntl
 import os
 from pathlib import Path
 import shutil
@@ -75,4 +75,8 @@ def collect():
 
 
 if __name__=="__main__":
-    collect()
+    from research.collect_native_copy import collect_reader
+    with (RUN/"collection.lock").open("a+") as f:
+        fcntl.flock(f,fcntl.LOCK_EX)
+        collect()
+        collect_reader()
