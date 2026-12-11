@@ -6,7 +6,7 @@
 
 **[打开字形研读室，直接体验](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [在自己的 Colab 上用文字或图片对话](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb)
 
-输入一个汉字，或上传一张现代字形图片。浏览器里的 87.8 万参数模型会画出六类古文字预测；下方有对应的馆藏实例，可以逐栏核对。在训练未见的 128 个字族上，它与真实笔画的平均交并比为 0.260，239 万参数版本为 0.261。[模型、数学与实测限制](../references/historical-glyph.md)
+输入一个汉字，或上传一张现代字形图片。浏览器里的 87.8 万参数模型会画出六类古文字预测；下方有对应的馆藏实例，可以逐栏核对。在训练未见的 128 个字族上，它与真实笔画的平均交并比为 0.260，239 万参数版本为 0.261。[模型、数学与实测限制](../references/historical-glyph.md) · [从「清」追到声符和意符](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=清)
 
 在另一个字书阅读任务上，模型用 803 张资料页继续训练。在 24 个留出字中，同时给全《说文》原文和至少一个英文释义的从 0 个增到 9 个。下面是真实对话截图；它把「雀」译作 *sparrow*，也会把「絡」释文里的「漚」错读成「渥」。公开浏览器运行字形模型，完整问答在自己的计算环境中运行。[配对评测与原始回答](../references/historical-glyph.md#bilingual-dictionary-reading)
 

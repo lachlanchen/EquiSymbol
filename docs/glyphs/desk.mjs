@@ -34,6 +34,17 @@ function norm(c){
 async function upload(f){if(f.size>8e6)throw Error("图片须小于 8 MB");const b=await createImageBitmap(f);try{const s=Math.min(1,800/Math.max(b.width,b.height)),c=canvas(Math.max(1,Math.round(b.width*s)),Math.max(1,Math.round(b.height*s)));c.getContext("2d").drawImage(b,0,0,c.width,c.height);return norm(c)}finally{b.close()}}
 function typed(c){const p=canvas(100,100),ctx=p.getContext("2d");ctx.fillStyle="white";ctx.fillRect(0,0,100,100);ctx.font='66px "Noto Sans CJK SC",sans-serif';ctx.fillStyle="black";ctx.fillText(c,10,78);return norm(p)}
 function elem(tag,t){const e=document.createElement(tag);e.textContent=t;return e}
+let graph;
+async function parts(head, data) {
+  const entry = data?.shuowen?.[0];
+  if (!entry) return [];
+  graph ??= fetch("./components.json").then(r => {
+    if (!r.ok) throw Error("无法读取构件索引");
+    return r.json();
+  }).catch(err => { graph = null; throw err; });
+  const item = (await graph).items[head];
+  return item && item[0] === entry[0] ? item[1] : [];
+}
 function show(s){
   const d=s.data; $("study").hidden=false;$("chat").hidden=!local;$("chatlink").hidden=local;
   paint($("modern"),s.ink,1);$("title").textContent=s.head||"上传字形";$("definition").textContent=d?.definition?"Unihan · "+d.definition:"";
@@ -45,6 +56,16 @@ function show(s){
       else if(d?.forms[i]){cell.title=d.forms[i][0];cell.append(paint(canvas(64,64),unpack(decode(d.forms[i][1])),255))}
       else cell.textContent="无记录";grid.append(cell);}
   }
+  const edges = $("edges"); edges.replaceChildren();
+  for (const [part, role] of s.parts) {
+    const link = elem("a", part+" · "+role);
+    link.href = "?char="+encodeURIComponent(part);
+    edges.append(link,document.createTextNode("　"));
+  }
+  $("parts").hidden = !s.parts.length;
+  $("enclose").hidden = !s.parts.length;
+  $("withparts").checked = false;
+  $("withparts").disabled = false;
   const entry=d?.shuowen?.[0];$("book").textContent=entry?"《说文解字》卷"+entry[1]+" · "+entry[2]:"";
   $("origin").textContent=d?.origin?"Wiktionary · "+d.origin:"";$("reading").hidden=!entry&&!d?.origin;
   $("wikilink").href="https://en.wiktionary.org/wiki/"+encodeURIComponent(s.head)+"#Glyph_origin";
@@ -57,7 +78,8 @@ async function study(e){e?.preventDefault();const head=$("head").value.trim(),fi
     if(head){const r=await fetch("./sources/"+(head.codePointAt(0)%128)+".json");if(!r.ok)throw Error("馆藏索引暂时无法读取");data=(await r.json())[head]??null;}
     const ink=file?await upload(file):data?decode(data.ink):typed(head);
     const result=await new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});worker.postMessage({id,ink})});
-    current={head,data,file:!!file,ink,...result};turns=[];$("turns").replaceChildren();show(current);
+    const components=await parts(head,data).catch(()=>[]);
+    current={head,data,file:!!file,ink,parts:components,...result};turns=[];$("turns").replaceChildren();show(current);
   }catch(e){$("status").textContent=e.message;$("study").hidden=true;$("chat").hidden=true;current=null}
   finally{$("run").disabled=false}
 }
@@ -74,14 +96,21 @@ export function page(s){
 $("choose").onsubmit=study;
 $("file").onchange=()=>{if($("file").files[0])$("head").value=""};
 $("download").onclick=()=>{const a=document.createElement("a");a.href=page(current).toDataURL();a.download=(current.head||"glyph")+"-sources.png";a.click()};
-$("mode").onchange=()=>{turns=[];$("turns").replaceChildren()};
+$("mode").onchange=()=>{turns=[];$("turns").replaceChildren();$("withparts").disabled=false};
 $("ask").onsubmit=async e=>{e.preventDefault();const q=$("question").value.trim();if(!local||!q||!current)return;
   const button=e.submitter;button.disabled=true;$("run").disabled=true;$("mode").disabled=true;
-  const entry={role:"user",text:q};if(!turns.length)entry.image=page(current).toDataURL("image/png").split(",")[1];
+  const entry={role:"user",text:q};if(!turns.length){
+    entry.image=page(current).toDataURL("image/png").split(",")[1];
+    if($("withparts").checked && current.parts.length){
+      const fields=current.parts.map(([part,role])=>part+"（"+role+"）").join("、");
+      entry.text="附图所引《说文》条目构件标注："+fields+"。\n"+q;
+    }
+  }
+  $("withparts").disabled=true;
   const status=elem("p","正在生成回答…");$("turns").append(status);
   try{const r=await fetch("/v1/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[...turns,entry],reader:$("mode").value,max_tokens:224})});
     const answer=await r.json();if(!r.ok)throw Error(answer.detail||"生成失败");
     turns.push(entry,{role:"assistant",text:answer.text});status.textContent=q;$("turns").append(elem("p",answer.text));$("question").value="";
-  }catch(err){status.textContent=err.message}finally{button.disabled=false;$("run").disabled=false;$("mode").disabled=false}};
+  }catch(err){status.textContent=err.message;$("withparts").disabled=turns.length>0}finally{button.disabled=false;$("run").disabled=false;$("mode").disabled=false}};
 const initial=new URLSearchParams(location.search).get("char");if(initial)$("head").value=initial;
 study();
