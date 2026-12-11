@@ -41,8 +41,8 @@ def build(root):
         f"On all {test['n']:,} ARC-Challenge test questions, the released model selected "
         f"{science['correct']} correct alternatives with character-length normalization. Removing the question "
         f"gave {science['without_question']} correct. Uniform guessing has an expected accuracy of "
-        f"{100*test['chance']:.1f}\\%. Under free generation it returned the exact option on {q('arc')} separate "
-        f"panel responses and answered {q('mgsm')} arithmetic and {q('xquad')} Chinese text-reading questions "
+        f"{100*test['chance']:.1f}\\%. On the free-generation ARC subset it returned the exact option on "
+        f"{q('arc')} questions. It answered {q('mgsm')} arithmetic and {q('xquad')} Chinese text-reading questions "
         f"exactly. On photographed Chinese passages it answered {q('xquad_image')} exactly. The exposure "
         "audit above applies to interpreting the reading panel.",
         "",
