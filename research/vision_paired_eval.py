@@ -59,6 +59,8 @@ def run(name):
                 visual.append(dict(group=r["group"],score=correctness(r["task"],reply["text"],r["answer"]),route=reply["evidence"]["selected"]))
         evaluate_pictures(chat,dev,PRIVATE/"printed.json",correctness)
         atom(PRIVATE/"retention.json",dict(books=retained,visual=visual,printed=load(PRIVATE/"printed.json")["mean_chrf"]))
+    from research.vision_paired_layout import evaluate as evaluate_layout
+    evaluate_layout(chat,name)
     del chat
     gc.collect()
     torch.cuda.empty_cache()
@@ -72,9 +74,9 @@ def main():
     if load(PUBLIC/"gate.json")["weights"]!=checksum(ROUTER):
         raise ValueError("Gate changed after calibration")
     for arm in ("released","paired"):
-        if not (PRIVATE/(arm+".json")).exists() or (arm=="paired" and not (PRIVATE/"retention.json").exists()):
+        if not (PUBLIC/(arm+"-layout.json")).exists() or not (PRIVATE/(arm+".json")).exists() or (arm=="paired" and not (PRIVATE/"retention.json").exists()):
             run(arm)
-    files=("released.json","paired.json","retention.json","printed.json")
+    files=("released.json","paired.json","retention.json","printed.json","released-layout.json","paired-layout.json")
     atom(PUBLIC/"freeze.json",dict(files={f:checksum(PRIVATE/f) for f in files},
         timings={arm:load(PRIVATE/(arm+".json"))["seconds"] for arm in ("released","paired")},
         reservation=checksum(PUBLIC/"reservation.json"),fit=checksum(PUBLIC/"fit.json"),gate=checksum(PUBLIC/"gate.json"),
