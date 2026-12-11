@@ -39,7 +39,8 @@ def check(directory):
             actual=section.locator("p").first.inner_text()
             meta=section.locator(".meta")
             binding=meta.get_attribute("title")
-            if binding!=parity["weights"] or actual!=expected[name]["text"] or "自然结束" not in meta.inner_text():
+            expected_stop="自然结束" if expected[name]["stop"]=="eos" else "达到长度上限"
+            if binding!=parity["weights"] or actual!=expected[name]["text"] or expected_stop not in meta.inner_text():
                 raise ValueError((name,binding,actual,meta.inner_text(),expected[name]["text"]))
             section.locator("summary").click()
             canvas=section.locator("canvas")

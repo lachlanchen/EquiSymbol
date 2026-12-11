@@ -40,7 +40,7 @@ def compare(checkpoint, destination):
     add("translation",[("user","Translate into English: 明天一起去图书馆。")])
     add("two-turn",[("user","What does water freeze into?"),("assistant","Ice."),("user","请用中文回答。")])
     for key in ("desk-first-development","desk"):
-        add(key,[("user",OCR_PROMPT)],PUBLIC/key/"number.png",12)
+        add(key,[("user",OCR_PROMPT)],PUBLIC/key/"number.png",32)
     strings=["A\t\n C", "今 天， 好。", "It’s 90%! I'm here.","é e\u0301 ١٢٣ 👋🏽", "  a   \r\n",
              "x<|im_end|>y", "A"*60, "你好吗", "▁end,\n\n", "𠮷野家"]
     scratch=Path(".local/native-glyph-v1")
