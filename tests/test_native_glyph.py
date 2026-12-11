@@ -53,3 +53,18 @@ def test_permuted_pretraining_stream_covers_blocks():
         torch.testing.assert_close(x+1,y)
         starts.extend((x[:,0]//WINDOW).tolist())
     assert sorted(starts)==list(range(source.blocks))
+
+
+def test_native_incremental_decoder_matches_full_windows():
+    from radial.native_decode import generate_cached
+    from radial.native_glyph import codec
+    tok=codec()
+    model=NativeGlyphLM(Config(width=32,layers=2,heads=4,rank=8,context=16)).eval()
+    for picture in (None,Image.new("L",(70,50),80)):
+        for question in ("Hi","A long prompt "*12):
+            turns=[("user",question)]
+            old,original=model.reply(tok,turns,picture,10)
+            new,ink=generate_cached(model,tok,turns,picture,10)
+            assert all(old[k]==new[k] for k in ("ids","text","stop"))
+            np.testing.assert_allclose(np.asarray(ink),np.asarray(original),atol=1)
+            assert all(r["group"]*64+r["slot"]==i for r,i in zip(new["symbols"],new["ids"],strict=True))

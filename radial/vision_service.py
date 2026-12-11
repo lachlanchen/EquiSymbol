@@ -283,6 +283,18 @@ def run():
         file = "native_chat.html" if model in (None,"native") else "vision_chat.html"
         return FileResponse(Path(__file__).with_name(file))
 
+    @app.get("/v1/native-training")
+    def native_training():
+        from radial.vision_progress import read_receipt, study_process
+        from research.vision_paths import gpu_lock
+        native = Path(".local/native-glyph-v1")
+        owner = read_receipt(native/"owner.json")
+        progress = read_receipt(native/"progress.json")
+        active = any(study_process(gpu_lock().with_name(f"ilm_gpu{i}.lock")) ==
+                     "research.train_native_glyph" for i in (0,1))
+        return dict(active=active, step=progress.get("step"), targets=progress.get("targets"),
+                    parameters=owner.get("parameters"), max_steps=owner.get("max_steps"))
+
     @app.get("/v1/training")
     def training_progress():
         from radial.vision_progress import snapshot

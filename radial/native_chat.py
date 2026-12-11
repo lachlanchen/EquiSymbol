@@ -12,14 +12,25 @@ import torch
 from safetensors.torch import load
 
 from radial.native_glyph import ASSETS, NativeGlyphLM, codec
+from radial.native_decode import generate_cached
 
 RUN = Path(".local/native-glyph-v1")
 
 
-def restore():
+def restore(folder=None):
     live = RUN/"checkpoint.json"
-    source = live if live.is_file() else ASSETS/"release.json"
-    weights = RUN/"preview.safetensors" if live.is_file() else ASSETS/"model.safetensors"
+    decision = RUN/"dialogue/preferred.json"
+    if folder is None and decision.is_file():
+        choice = json.loads(decision.read_bytes())
+        if choice["preferred"] == "candidate":
+            folder = RUN/"dialogue/terminal"
+            signed = json.loads((folder/"release.json").read_bytes())
+            if signed["weights"]!=choice["candidate"] or signed["parent"]!=choice["parent"]:
+                raise ValueError("Conversation checkpoint binding failed")
+    use_live = folder is None and live.is_file()
+    directory = Path(folder) if folder is not None else ASSETS
+    source = live if use_live else directory/"release.json"
+    weights = RUN/"preview.safetensors" if use_live else directory/"model.safetensors"
     for _ in range(2):
         receipt = json.loads(source.read_bytes())
         blob = weights.read_bytes()
@@ -37,10 +48,10 @@ def restore():
     return model.eval(),codec(),receipt
 
 
-def generate(messages,picture,limit):
+def generate(messages,picture,limit,folder=None):
     torch.set_num_threads(2)
-    model,tok,receipt = restore()
-    out,strip = model.reply(tok,messages,picture,limit)
+    model,tok,receipt = restore(folder)
+    out,strip = generate_cached(model,tok,messages,picture,limit)
     encoded=io.BytesIO()
     strip.save(encoded,format="PNG")
     return dict(**out,base="EquiSymbol Native Glyph LM",step=receipt["step"],
@@ -53,13 +64,14 @@ if __name__=="__main__":
     p.add_argument("question")
     p.add_argument("--image",type=Path)
     p.add_argument("--ink",type=Path)
+    p.add_argument("--checkpoint",type=Path)
     p.add_argument("--limit",type=int,default=64)
     a=p.parse_args()
     picture=None
     if a.image:
         with Image.open(a.image) as im:
             picture=im.convert("L")
-    result=generate([("user",a.question)],picture,a.limit)
+    result=generate([("user",a.question)],picture,a.limit,a.checkpoint)
     ink=base64.b64decode(result.pop("predicted_ink_png"))
     if a.ink:
         a.ink.write_bytes(ink)
