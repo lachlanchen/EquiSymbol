@@ -12,7 +12,7 @@ def main():
     from research.long_vision_data import RUN, checksum
     parser=argparse.ArgumentParser()
     parser.add_argument("prompt")
-    parser.add_argument("--architecture", choices=("long", "bridge"), default="long")
+    parser.add_argument("--architecture", choices=("long", "bridge", "bridge-midpoint"), default="long")
     parser.add_argument("--image", type=Path)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--device", default="cpu")
@@ -20,7 +20,7 @@ def main():
     parser.add_argument("--ink", type=Path)
     args=parser.parse_args()
     weights=args.checkpoint
-    if args.architecture == "bridge" and weights is None:
+    if args.architecture in ("bridge", "bridge-midpoint") and weights is None:
         weights = Path("models/vision-chat/controls/vision-bridge.safetensors")
         expected = json.loads(Path("evidence/vision-bridge-v1/fit.json").read_bytes())["checkpoint"]
         if checksum(weights) != expected:
@@ -30,7 +30,10 @@ def main():
         weights=RUN/best["directory"]/"model.safetensors"
         if checksum(weights)!=json.loads((weights.parent/"state.json").read_bytes())["weights"]:
             raise RuntimeError("Selected checkpoint failed its digest check")
-    if args.architecture == "bridge":
+    if args.architecture == "bridge-midpoint":
+        from radial.vision_bridge_midpoint import MidpointBridgeChat
+        chat = MidpointBridgeChat(args.device, checkpoint=weights)
+    elif args.architecture == "bridge":
         from radial.vision_bridge import VisionBridgeChat
         chat = VisionBridgeChat(args.device, checkpoint=weights)
     else:
@@ -45,6 +48,8 @@ def main():
     result=chat.generate([{"role":"user","content":content}],pictures,args.limit,pixels=args.ink is not None)
     if args.ink is not None:
         args.ink.write_bytes(base64.b64decode(result.pop("predicted_ink_png"),validate=True))
+    if args.architecture in ("bridge", "bridge-midpoint"):
+        result["visual_strength"] = 0.5 if args.architecture == "bridge-midpoint" else 1.0
     print(json.dumps(dict(checkpoint=checksum(weights),**result),ensure_ascii=False))
 
 
