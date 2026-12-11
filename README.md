@@ -8,6 +8,8 @@
 
 EquiSymbol adapts a bilingual Qwen3-VL decoder on one GPU. A trainable projection reads the shapes of wordpieces, and a second head predicts a small image before each new token is chosen. The local chat accepts your own text and images. Each reply can display the probabilities assigned to its actual tokens and, for a trained adapter, the raw predicted ink. [Chat and training instructions](references/vision-chat.md) · [Architecture](research/vision-continual.md) · [Sources and references](references/training-materials.md)
 
+On 32 further Chinese articles, the updated chat answered the correct page exactly and acknowledged an unrelated page on 13 questions, up from six. Both versions answered 14 matching pages exactly. [Paired results and live example](references/grounded-page-training.md)
+
 On 24 reserved Chinese character families, a masked model reader credited 11 complete explanations when the model saw the matching dictionary entry and zero with an exchanged entry. Deterministic training reproduced eight full optimizer updates while reducing peak GPU allocation from 5.88 to 5.20 GB. The packed updates took 1.60 times as long. [Book questions and actual responses](references/formation-reading.md) · [Training measurements](evidence/multimodal/deterministic-storage/result.json)
 
 [Nature-style manuscript](paper/visual-language/nature.pdf) · [NeurIPS-style manuscript](paper/visual-language/neurips.pdf) · [Weights and measured capabilities](models/vision-chat/README.md)

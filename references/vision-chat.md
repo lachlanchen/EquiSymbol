@@ -44,6 +44,10 @@ The optical alphabet covers 134,307 of the 151,936 output rows. Each covered pie
 
 **Show symbol probabilities** records the lexical scores on each greedy step. The table gives the probability of the group of 64 rows, the probability of the emitted slot within that group, and their product. The interface checks that the recorded winners match the generated token IDs. This describes how the decoder selected the next token. Factual accuracy requires a separate check against the source.
 
+### Answering from a page
+
+Upload the page and ask a question in the normal chat. On image requests, **Generation details** identifies the selected adapter and the measured classifier score. Every reply is decoded from the model. The first newly correct pair in the 32-article evaluation was reproduced through the ordinary chat. [Page training and live example](grounded-page-training.md) · [Token and pixel record](../evidence/multimodal/page-utility/http.json)
+
 ### Lower-memory training
 
 The running trainer can store the frozen text matrices in a lossless BF16 representation for a new delivery. Submit the incoming files with the storage choice. Each round records its setting alongside the data digest.

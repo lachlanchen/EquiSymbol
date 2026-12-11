@@ -8,6 +8,8 @@
 
 EquiSymbol 在一张显卡上适配同一个中英文模型。模型读取输入词元的字形，并在选择下一个词元前预测它的像素。聊天页支持自由提问和上传图片，还能查看实际生成词元的分组概率。 [聊天与训练](../references/vision-chat.md) · [数据和参考资料](../references/training-materials.md)
 
+在另外 32 篇中文文章上，同时做到「给对页答对、换错页指出依据不足」的问题从 6 道增加到 13 道。给正确页时，两个版本均有 14 道与参考答案完全匹配。[配对结果和实际聊天记录](../references/grounded-page-training.md)
+
 在预留的 24 个汉字字族上，一位不知道输入条件的模型评审给正确词条图片下的 11 个回答评为完整。换成其他词条，完整回答为 0 个。确定性训练用压缩权重逐位复现了 8 次完整更新，显存峰值从 5.88 GB 降至 5.20 GB，耗时为原来的 1.60 倍。[原书问答及实例](../references/formation-reading.md) · [训练实测](../evidence/multimodal/deterministic-storage/result.json)
 
 [Nature 风格论文](../paper/visual-language/nature.pdf) · [NeurIPS 风格论文](../paper/visual-language/neurips.pdf) · [模型权重与实测结果](../models/vision-chat/README.md)

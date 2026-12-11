@@ -248,7 +248,7 @@ def build():
     if pictured_path.exists():
         pic = load(pictured_path)
         votes = pic["counts"]
-        txt.append(f"We then gave the deployed model re-typeset entry images from the same local EPUB. Each request asked for a brief supported explanation, with permission to acknowledge missing evidence. The corresponding entry earned {votes['page']['whole']}/24 whole answers and {votes['page']['partial']}/24 partials. A different entry and no image each earned zero whole answers. The model declined {votes['exchanged']['declined']}/24 exchanged entries. The correct page gained {pic['gains']} complete explanations and lost {pic['losses']} against the exchanged page (paired family interval {100*pic['interval'][0]:.1f} to {100*pic['interval'][1]:.1f} percentage points). One masked model reader graded all conditions. The experiment measures reading an explicit explanation. The early-glyph outlines encoded with the EPUB's unavailable substitution font were represented by squares.")
+        txt.append(f"We then gave the book checkpoint re-typeset entry images from the same local EPUB. Each request asked for a brief supported explanation, with permission to acknowledge missing evidence. The corresponding entry earned {votes['page']['whole']}/24 whole answers and {votes['page']['partial']}/24 partials. A different entry and no image each earned zero whole answers. The model declined {votes['exchanged']['declined']}/24 exchanged entries. The correct page gained {pic['gains']} complete explanations and lost {pic['losses']} against the exchanged page (paired family interval {100*pic['interval'][0]:.1f} to {100*pic['interval'][1]:.1f} percentage points). One masked model reader graded all conditions. The experiment measures reading an explicit explanation. The early-glyph outlines encoded with the EPUB's unavailable substitution font were represented by squares.")
     exact_path=PUBLIC/"exact-storage/result.json"
     if exact_path.exists():
         cert=load(exact_path)
@@ -262,6 +262,28 @@ def build():
         copies = [load(deterministic_path.parent / (r+".json")) for r in ("bf16", "native")]
         p0,p1 = [r["training"]["peak"]/1e9 for r in copies]
         txt.append(f"Two ordinary uncompressed runs also produced different optimizer states. With deterministic PyTorch operations, math attention and the native linear adjoint, the uncompressed repeats " + ("agreed" if rep["baseline_repeats"] else "differed") + f". Packed storage reproduced {sum(rep['steps_equal'])}/8 complete optimizer steps of its matched control. Allocated peaks were {p0:.2f} and {p1:.2f} GB for the conventional and packed runs, respectively, and packed training took {rep['seconds_ratio']:.2f} times as long. All six sets of free outputs and scores " + ("matched." if rep["free_and_score_parity"] else "differed between the two paths."))
+    utility_path = PUBLIC / "page-utility/decision.json"
+    if utility_path.exists():
+        utility = load(utility_path)
+        parent, fitted = (utility["articles"][arm] for arm in ("parent", "fitted"))
+        low, high = utility["paired"]["joint"]["ci"]
+        txt.append(r"\subsection*{Answering from the right page}")
+        txt.append("We continued training the visual residual for 437 updates on 1,746 pictured and text presentations. "
+                   "This improved detection of exchanged Chinese article pages, but on the first 32 new articles "
+                   "exact matched-page answers fell from 19 to 16. Complete dictionary explanations fell from 11 to 7 of 24. "
+                   "A 2,049-parameter logistic classifier could select either learned residual using the last hidden state "
+                   "of the pictured question. On a second set of 32 articles it raised joint successes from 9 to 14, "
+                   "while complete dictionary explanations fell to 6. We then trained the classifier to retain the earlier "
+                   "residual on dictionary pages and calibrated the threshold on 496 requests before testing 32 further articles.")
+        txt.append(f"For the same question, joint success required an exact answer with the matching page and an explicit "
+                   f"acknowledgement of missing evidence with an unrelated page. One model reader graded exchanged-page replies "
+                   f"with model identity masked. Joint successes changed from {parent['joint']} to {fitted['joint']} of 32 "
+                   f"(paired 95\\% bootstrap interval for the difference {100*low:+.1f} to {100*high:+.1f} percentage points). "
+                   f"Exact matched-page answers changed from {parent['exact']} to {fitted['exact']}. The final selector yielded "
+                   f"{utility['book_counts'].get('whole', 0)}/24 complete explanations on the previous dictionary set. "
+                   f"Across 16 additional dictionary families it reproduced {utility['additional_book_equal']} original responses, "
+                   f"and it reproduced {utility['text_equal']}/160 text-only responses. The additional families had supplied training "
+                   "material to the page residual and were held out of classifier fitting. Upstream pretraining exposure is unknown.")
     example(directory,pf)
     (PAPER/"resultparagraph.tex").write_text("\n\n".join(txt)+"\n")
     scratch=REPO/".local/multimodal/paper-build"
@@ -282,6 +304,10 @@ def build():
     for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path),("reading_pairs",paired_path),("conventional_batching",attention_timing),("int8",storage_path),("reference_books",book_path),("formation_review",meaning_path),("pictured_review",pictured_path),("lossless",exact_path),("native",native_path),("deterministic",deterministic_path)):
         if path.exists():
             evidence[name]=sha(path)
+    for cohort in ("grounded-pages", "page-evidence", "page-utility"):
+        decision = PUBLIC / cohort / "decision.json"
+        if decision.exists():
+            evidence[cohort] = sha(decision)
     (PAPER/"evidence.json").write_text(json.dumps(evidence,indent=2)+"\n")
 
 
