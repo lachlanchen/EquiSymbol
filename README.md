@@ -22,6 +22,8 @@ An experiment training only the image connection and a separate glyph painter up
 
 On a further 160 pictured arithmetic questions the learned visual strength answered 141 correctly, compared with 142 for the original backbone. On 28 two-turn timetable conversations it completed 10 against 0 for the backbone. A 626-parameter decision chooses the strength of four image connections. The evaluation covers familiar document formats. [Actual replies and comparison](references/vision-bridge-learning.md#choosing-the-visual-weight-from-the-page)
 
+On the pictured 遞 entry the same chat identified 辵 as the meaning component and 虒 as the sound component. Removing the explanation elicited an explicit acknowledgement of missing evidence. Across 32 further headword families the model answered both views correctly on 6/32, up from 0/32. [Try the two source pictures and inspect the actual replies](references/character-document-chat.md)
+
 [Open adaptive document chat on lachlanserver](http://127.0.0.1:8182/?model=adaptive) · [Try it in a Colab runtime](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb) · [First held timetable, including both errors](evidence/learned-visual-strength-v1/desk/result.json)
 
 [![The adaptive model reads two prices from the first reserved table and subtracts them in the workstation chat](evidence/learned-visual-strength-v1/desk/arithmetic.png)](evidence/learned-visual-strength-v1/desk/arithmetic.json)

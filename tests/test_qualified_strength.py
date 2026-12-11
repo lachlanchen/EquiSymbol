@@ -30,3 +30,31 @@ def test_adaptive_checkpoint_requires_both_assets_and_passed_evaluation(tmp_path
     gate.write_bytes(b"different classifier")
     with pytest.raises(CheckpointUnavailable), selected_adapter(req):
         pass
+
+
+def test_character_bundle_requires_matching_fit_and_retains_failed_parent(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    parent = Path("evidence/learned-visual-strength-v1")
+    release = Path("evidence/character-chat-v2/result.json")
+    folder = Path("models/vision-chat/controls")
+    for directory in (parent, release.parent, folder):
+        directory.mkdir(parents=True)
+    names = dict(bridge="vision-bridge.safetensors", strength="learned-visual-strength.json",
+                 specialist="natural-formation.safetensors", choice="word-aware-character-request.json")
+    pins = {}
+    for key, name in names.items():
+        (folder/name).write_bytes(name.encode())
+        pins[key] = hashlib.sha256(name.encode()).hexdigest()
+    (parent/"result.json").write_text(json.dumps(dict(qualified=True)))
+    (parent/"held-freeze.json").write_text(json.dumps(dict(bridge=pins["bridge"],gate=pins["strength"])))
+    req = ChatRequest(messages=[dict(role="user",text="Read")],reader="adaptive_bridge")
+    release.write_text(json.dumps(dict(qualified=False)))
+    with selected_adapter(req) as (_, _, bundle):
+        assert bundle.startswith("adaptive-v1/")
+    release.write_text(json.dumps(dict(qualified=True,assets=pins)))
+    with selected_adapter(req) as (_, paths, bundle):
+        assert bundle.split("/")[1:]==[pins[k] for k in ("strength","specialist","choice")]
+        assert [p.read_text() for p in paths]==list(names.values())
+    (folder/names["choice"]).write_bytes(b"replaced")
+    with pytest.raises(CheckpointUnavailable), selected_adapter(req):
+        pass

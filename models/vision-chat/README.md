@@ -1,5 +1,7 @@
 # EquiSymbol Vision Chat
 
+Document chat can select the historical reading weights from the picture and the latest question on the same decoder. On 32 independently reserved headword families it explained eight complete pages and acknowledged missing evidence on 27 stripped pages. Six families met both criteria. [Uploadable examples, controls and limits](../../references/character-document-chat.md)
+
 On a further 160 pictured arithmetic questions the learned visual strength answered 141 correctly, compared with 142 for the original backbone. On 28 two-turn timetable conversations it completed 10 against 0 for the backbone. A 626-parameter decision chooses the strength of four image connections. The evaluation covers familiar document formats. [Actual replies and comparison](../../references/vision-bridge-learning.md#choosing-the-visual-weight-from-the-page)
 
 The **isolated visual bridge** freezes the original language decoder. It learns 786,432 visual-connection parameters and 328,320 independent token-painting parameters. On additional held inputs it answered 80/96 pictured numerical questions and both turns on 13/31 timetables, versus 62/96 and 2/31 for the previous update. Stock answered 88/96 numeric questions. The trained correction and painter can be restored together with `python -m research.chat_long_vision --architecture bridge`. [CLI, data, actual outputs and limitations](../../references/vision-bridge-learning.md)

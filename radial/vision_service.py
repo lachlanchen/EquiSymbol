@@ -7,7 +7,7 @@ import os
 import json
 import subprocess
 import sys
-from contextlib import asynccontextmanager, contextmanager
+from contextlib import ExitStack, asynccontextmanager, contextmanager
 from pathlib import Path
 import threading
 import time
@@ -71,6 +71,11 @@ def generate_reply(chat, turns, images, request, weight, device):
     if request.reader == "adaptive_bridge":
         output["conditioning"] = "adaptive_visual_strength" if images else "stock_text"
         output["strength_model_sha256"] = chat.strength_digest
+        if hasattr(chat, "choice_digest"):
+            output["choice_sha256"] = chat.choice_digest
+            if output["reading_mode"] == "character_formation":
+                output["conditioning"] = "character_formation"
+                effective = chat.specialist_digest
     if request.reader == "visual_residual_preview":
         output["conditioning"] = "image_residual" if images else "stock_text"
     return dict(**output, base="Qwen3-VL-2B-Instruct", adapter_sha256=effective, device=device)
@@ -92,6 +97,29 @@ def selected_adapter(request):
              adapter_snapshot(PROMOTED.parent/"controls/learned-visual-strength.json") as (gate, gate_source):
             if qualified is not True or not source or not gate_source or weight != freeze.get("bridge") or gate != freeze.get("gate"):
                 raise CheckpointUnavailable("Visual model files could not be authenticated.")
+            release = Path("evidence/character-chat-v2/result.json")
+            if release.is_file():
+                with ExitStack() as handles:
+                    try:
+                        result = json.loads(release.read_bytes())
+                        passed = result["qualified"]
+                        if type(passed) is not bool:
+                            raise ValueError("Invalid release decision")
+                        if passed:
+                            pins = result["assets"]
+                            if pins["bridge"] != weight or pins["strength"] != gate:
+                                raise ValueError("Parent document weights differ")
+                            controls = PROMOTED.parent/"controls"
+                            special, spec_path = handles.enter_context(adapter_snapshot(controls/"natural-formation.safetensors"))
+                            choice, choice_path = handles.enter_context(adapter_snapshot(controls/"word-aware-character-request.json"))
+                            if not spec_path or not choice_path or special != pins["specialist"] or choice != pins["choice"]:
+                                raise ValueError("Character reader weights differ")
+                    except (ValueError, KeyError, TypeError, OSError) as err:
+                        raise CheckpointUnavailable("Character model files could not be authenticated.") from err
+                    if passed:
+                        sources = (source, gate_source, spec_path, choice_path)
+                        yield weight, sources, "/".join(("character-document-v2", gate, special, choice))
+                        return
             yield weight, (source, gate_source), "adaptive-v1/" + gate
         return
     if request.reader in {"human_dialogue_preview","visual_residual_preview"}:
@@ -160,6 +188,11 @@ def selected_adapter(request):
 
 
 def restore_reader(device, source, bundle):
+    if isinstance(bundle, str) and bundle.startswith("character-document-v2/"):
+        from radial.character_chat import CharacterDocumentChat
+        chat = CharacterDocumentChat(device, *source)
+        _, chat.strength_digest, chat.specialist_digest, chat.choice_digest = bundle.split("/")
+        return chat
     if isinstance(bundle, str) and bundle.startswith("adaptive-v1/"):
         from radial.visual_strength import AdaptiveBridgeChat
         bridge, gate = source
