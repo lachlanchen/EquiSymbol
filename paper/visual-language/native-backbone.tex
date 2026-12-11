@@ -1,0 +1,48 @@
+The experiment with an independently trained backbone used eight causal transformer
+blocks of width 512, with 21,053,056 parameters initialized at random. MiniMind
+supplied the tokenizer and the underlying bilingual text~\cite{minimind}.
+For a vocabulary item indexed by group $g$ and slot $s$, the decoder learns
+$p(g,s\mid h)=p(g\mid h)p(s\mid g,h)$. Every one of the 6,400 items has
+probability $1/6400$ at $h=0$. The two conditional laws can assign different
+probabilities once a question or an image has been read. The vocabulary readout
+uses 305,152 weights, compared with 3,276,800 for an untied, bias-free dense
+readout on the same hidden state. Replacing that dense head changes the total
+from 24,024,704 to 21,053,056 parameters. Tying input and output embeddings
+would change this accounting. Comparable language quality would require a
+trained, otherwise matched dense control.
+
+The model reads a grayscale image through $16\times16$ pixel patches. For
+text, a learned projection of the visible token shape accompanies the token
+embedding. The same decoder selects the next token and predicts an $8\times16$
+grayscale tile. Training interleaves contiguous 256-token blocks of Chinese
+and English text with dialogue, translation, pictured material and transcription.
+On a fixed development panel the token loss decreased from \NativeInitialLoss{}
+to \NativeLastLoss{} nats at update \NativeLastStep{}. Figure~\ref{fig:native-reader}
+shows how that change related to reading previously excluded numerals.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.96\linewidth]{native-development.pdf}
+\caption{Development of the independently initialized reader. Each point uses
+the same 16,384 reference tokens or 32 held three-digit strings in two training
+typefaces. At right are the actual inputs and the model's decoded replies for
+the first image in each of two reserved panels. The four-digit panel also
+changes the typeface. The exemplars come from the two indicated browser checkpoints.}
+\label{fig:native-reader}
+\end{figure}
+
+At 10,000 updates the model transcribed 15/32 three-digit strings in familiar
+typefaces and 0/32 four-digit strings in an excluded serif typeface. None of
+16 intact pictured dictionary entries elicited both the required formation
+analysis and script evidence. On 16 FLORES sentence pairs in each direction,
+mean character $F_2$ was 0.012 into Chinese and 0.137 into English. At update
+79,000 the model inspected a pictured entry whose edition identifies water
+as the semantic component and a different component as the phonetic. It
+identified both incorrectly. The free answer came from the native checkpoint.
+
+On 380 published questions at update 10,000 the reader answered 5/120
+ARC-Challenge items, 0/100 MGSM items and 0/120 text or 0/40 pictured Chinese
+XQuAD items exactly~\cite{externalchat}. Exact normalized source strings for
+80/120 XQuAD items occurred in pretraining. The 40 unmatched text items and
+11 unmatched pictured items also yielded zero exact answers. Transfer to
+general questions is therefore assessed separately from transcription.
+\IfFileExists{native-terminal.tex}{\input{native-terminal}}{}

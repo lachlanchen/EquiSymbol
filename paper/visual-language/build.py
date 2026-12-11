@@ -190,6 +190,8 @@ def character_measurements():
 
 
 def build():
+    from native_figure import build as native_figure
+    native_figure()
     character_measurements()
     data=load(PUBLIC/"data.json")
     directory=PUBLIC/"rounds"/data["train"]["sha256"]
@@ -483,7 +485,7 @@ def build():
         shutil.copyfile(scratch/(name+".pdf"),PAPER/(name+".pdf"))
     evidence=dict(round_one=sha(directory/"result.json"),attention_control=sha(control_path/"result.json"),
                   transfer=sha(PUBLIC/"transfer/result.json"),late_average=sha(PUBLIC/"average/result.json"),book_round=book["candidate"],optical_minus_attention=contrasts,near_parity=parity,all_near_parity=tied,
-                  files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png","held-seals.png")})
+                  files={f:sha(PAPER/f) for f in ("nature.pdf","neurips.pdf","next-token-ink.png","held-seals.png","native-development.pdf","native-values.tex")})
     for name,path in (("readout",cluster),("batched_preflight",batch_path),("batched_fit",batch_full),("retention",retention_path),("reading_pairs",paired_path),("conventional_batching",attention_timing),("int8",storage_path),("reference_books",book_path),("formation_review",meaning_path),("pictured_review",pictured_path),("lossless",exact_path),("native",native_path),("deterministic",deterministic_path)):
         if path.exists():
             evidence[name]=sha(path)
