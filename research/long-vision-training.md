@@ -44,3 +44,16 @@ tmux select-window -t equisymbol-train:long-vision
 ```
 
 To reproduce the preparation on another installation with the addressed data, run `python -m research.long_vision_data` and then `python -m research.long_vision_review reserve` with the glyph desk browser available. The latter writes the original image inputs and the reservation. Run `deploy/run-long-vision.sh` with the intended physical GPU index in `EQUISYMBOL_TRAIN_GPU`. The launcher reads the corresponding physical UUID and the trainer holds the shared GPU lock. [Trainer](train_long_vision.py) · [Paired final evaluation](long_vision_review.py)
+
+### Reading an unfamiliar formation clause
+
+On a pictured 休 entry the early checkpoint said the passage was absent. The card visibly reads “息止也。从人依木。” The earlier formation corpus selected particular phonetic compounds and depictions. It contained zero training records headed 休. We used this observation to add original entries with a construction clause beginning 从 or 從 that fell outside those selection patterns. A clause copied from the edition and its head supervise the response. The model receives only the page and question at inference. [Original response and checkpoint](../evidence/multimodal/long-vision/first-visual-miss.json)
+
+The supplement reserves 32 further families in intact and passage-removed pairs, excludes 休 and the terminal comparison families, and adds 305 labelled pages from 254 other families. A portion of the original formation positions changes to these pages after step 2,000. The optimizer moments, broad-task stream and parameter count carry across this change. The paired reading check requires both the correct head and the normalized edition clause on an intact page, or the head and an abstention when the passage is absent. This deliberately strict check may miss a good paraphrase. Results identify performance on the two views separately. [Supplement reservation](../evidence/multimodal/long-vision/edition-clauses.json)
+
+To talk to the most recent saved weights, select **Training preview · latest saved weights**. The web reply includes the SHA-256 digest. The same checkpoint can also write its predicted ink to a PNG from the command line. [Latest checkpoint on lachlanserver](http://127.0.0.1:8182/?model=latest)
+
+```bash
+python -m research.chat_long_vision "图上的文字是什么意思？" \
+    --image entry.png --checkpoint path/to/model.safetensors --ink reply.png
+```

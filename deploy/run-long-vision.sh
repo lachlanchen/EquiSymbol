@@ -15,7 +15,9 @@ if [[ ! -f "$run/data.json" ]]; then
     "$py" -m research.long_vision_data
 fi
 if ! "$py" -c 'import json,sys;from pathlib import Path;p=Path(sys.argv[1]);sys.exit(not(p.is_file() and json.loads(p.read_bytes())["complete"]))' "$run/exit.json"; then
-    "$py" -u -m research.train_long_vision --gpu "$gpu"
+    curriculum=()
+    if [[ -f "$run/edition-clauses/seal.json" ]]; then curriculum+=(--edition-clauses); fi
+    "$py" -u -m research.train_long_vision --gpu "$gpu" "${curriculum[@]}"
 fi
 if "$py" -c 'import json,sys;sys.exit(not json.load(open(sys.argv[1]))["complete"])' "$run/exit.json"; then
     "$py" -u -m research.long_vision_review assess --gpu "$gpu"

@@ -82,7 +82,7 @@ def validate(chat, step):
     return result
 
 
-def train(gpu):
+def train(gpu, edition_clauses=False):
     from radial.vision_batch import example, backward_group
     torch.set_num_threads(2)
     torch.manual_seed(SEED)
@@ -96,6 +96,11 @@ def train(gpu):
             Path("research/long_vision_data.py"), Path("radial/vision_batch.py"),
             Path("radial/vision_chat.py"), RUN / "data.json", PARENT,
             Path(".local/multimodal/base/model.safetensors"), Path("models/vision-chat/alphabet.npz")]}
+    if edition_clauses:
+        from research.formation_clauses import DIR, evaluate
+        from research.long_vision_curriculum import EditionStream, compatible_prior
+        for path in [DIR/"seal.json", Path("research/formation_clauses.py"), Path("research/long_vision_curriculum.py")]:
+            pins[str(path)] = checksum(path)
     latest = RUN / "latest.json"
     state = dict(step=0, cursor=0, targets=0, active_seconds=0., domains={}, skipped=0)
     checkpoint = None
@@ -103,7 +108,13 @@ def train(gpu):
         checkpoint = RUN / json.loads(latest.read_text())["directory"]
         state = json.loads((checkpoint / "state.json").read_text())
         if state["pins"] != pins:
-            raise RuntimeError("Resume inputs changed")
+            if not edition_clauses or not compatible_prior(state["pins"], pins, Path(__file__)):
+                raise RuntimeError("Resume inputs changed")
+            state["curriculum_parent"] = checksum(checkpoint/"state.json")
+            state["edition_start"] = max(2000, state["step"])
+            json_out(RUN/"curriculum-handoff.json", dict(step=state["step"], cursor=state["cursor"],
+                     parent_state=state["curriculum_parent"], parent_optimizer=state["optimizer"],
+                     start=state["edition_start"], old_pins=state["pins"], new_pins=pins))
         if any(checksum(checkpoint/f)!=state[k] for f,k in [("model.safetensors","weights"),("optimizer.pt","optimizer")]):
             raise RuntimeError("Incomplete checkpoint")
     state["pins"] = pins
@@ -113,6 +124,9 @@ def train(gpu):
     if checkpoint:
         opt.load_state_dict(torch.load(checkpoint/"optimizer.pt", map_location=device, weights_only=True))
     stream = Stream()
+    if edition_clauses:
+        start = state.setdefault("edition_start", 2000)
+        stream = EditionStream(stream, max(start*BATCH, state["cursor"]) if state["step"]==start else start*BATCH)
     counts = Counter(state["domains"])
     receipt = dict(gpu=gpu, pid=os.getpid(), resumed_step=state["step"], trainable=sum(p.numel() for p in params),
                    total=sum(p.numel() for p in chat.model.parameters()), time=time.time(), max_steps=MAX_STEPS,
@@ -137,6 +151,8 @@ def train(gpu):
         snapshot(chat, opt, state)
     if state["step"] in (0,64) or state["step"] % EVAL_INTERVAL == 0:
         assess()
+    if edition_clauses and state["step"]==start and not (DIR/f"dev-{start:08d}.json").is_file():
+        evaluate(chat,start)
     while state["step"] < MAX_STEPS and state["active_seconds"] < MAX_SECONDS and not HALT:
         step = state["step"]+1
         progress = min(1., max((step-256)/(MAX_STEPS-256), state["active_seconds"]/MAX_SECONDS))
@@ -171,10 +187,13 @@ def train(gpu):
                 print(json.dumps(record), file=out)
             print("training",step,state["cursor"],state["targets"],round(loss/n,4),flush=True)
         end = step==MAX_STEPS or state["active_seconds"]>=MAX_SECONDS
-        if step in (16,64) or step%REST_INTERVAL==0 or step%EVAL_INTERVAL==0 or HALT or end:
+        clause_review = edition_clauses and (step in (start, start+1000) or (step>start and step%10000==0))
+        if clause_review or step in (16,64) or step%REST_INTERVAL==0 or step%EVAL_INTERVAL==0 or HALT or end:
             snapshot(chat,opt,state)
         if step==64 or step%EVAL_INTERVAL==0 or end:
             assess()
+        if clause_review:
+            evaluate(chat,step)
     json_out(RUN / "exit.json", dict(step=state["step"], stopped_by_signal=HALT,
                                      complete=not HALT, targets=state["targets"], time=time.time()))
 
@@ -182,11 +201,12 @@ def train(gpu):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--gpu", type=int, required=True)
+    parser.add_argument("--edition-clauses", action="store_true")
     args=parser.parse_args()
     lock=gpu_lock().with_name(f"ilm_gpu{args.gpu}.lock")
     with lock.open("a") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        train(args.gpu)
+        train(args.gpu,args.edition_clauses)
 
 
 if __name__ == "__main__":

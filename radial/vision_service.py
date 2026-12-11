@@ -30,7 +30,7 @@ class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
     symbol_probabilities: bool = False
-    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview"] = "general"
+    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview"] = "general"
 
 
 def materialize(turns):
@@ -72,11 +72,11 @@ def selected_adapter(request):
     from radial.vision_chat import PROMOTED
     from radial.vision_device import adapter_snapshot
     from radial.vision_evidence_serving import configuration
-    if request.reader == "training_preview":
+    if request.reader in {"training_preview", "latest_preview"}:
         from research.long_vision_data import RUN
-        marker = RUN / "best.json"
+        marker = RUN / ("best.json" if request.reader == "training_preview" else "latest.json")
         if not marker.is_file():
-            raise ValueError("No validated training checkpoint is available yet.")
+            raise ValueError("No saved training checkpoint is available yet.")
         record = json.loads(marker.read_bytes())
         directory = RUN / f"step-{int(record['step']):08d}"
         expected = json.loads((directory / "state.json").read_bytes())["weights"]
