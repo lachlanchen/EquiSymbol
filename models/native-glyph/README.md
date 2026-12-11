@@ -8,6 +8,8 @@ The public chat downloads the authenticated release and generates answers in a W
 
 On the pictured dictionary entry for 洼, the edition gives 水 as the meaning component and 圭 as the sound component. The 94,000-update model instead answered 足 and 卒. On the full ARC-Challenge science test it selected the right answer on 249 of 1,172 questions with length normalization (21.2%, against 25.0% expected for uniform guesses). [Actual pictured reply](../../evidence/native-glyph-v1/browser-94000/public-character.json) · [All science scores](../../evidence/native-glyph-v1/arc-challenge/step-94000/result.json)
 
+At 184,140 updates the released backbone read the semantic component 水 on the pictured entry for 洼, but gave 湯 for its phonetic component. The edition gives 圭. On 16 intact held entries the model produced zero fully correct formation-and-script answers. [Original terminal browser reply](../../evidence/native-glyph-v1/browser-184140/public-character.json)
+
 From the repository root, run the following commands with the project dependencies installed.
 
 ```bash
