@@ -1,5 +1,7 @@
 """Replay native translation and reading on source-disjoint sentences and articles."""
 from collections import defaultdict
+import argparse
+import fcntl
 import gzip
 import json
 from pathlib import Path
@@ -33,6 +35,31 @@ def emit(directory, archive, panel):
     temp.write_bytes(gzip.compress("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in results).encode(),mtime=0))
     temp.replace(archive)
     return dict(weights=state["weights"],answers=sha(archive),rows=len(results),seconds=time.monotonic()-start)
+
+
+def emissions(name, directory, weights, panel):
+    if sha(directory/"model.safetensors")!=weights:
+        raise ValueError("Translation model differs")
+    archive=WORK/(name+"-translations.jsonl.gz")
+    record=WORK/(name+"-inference.json")
+    with (WORK/(name+"-inference.lock")).open("a+") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if not record.is_file():
+            write(record,emit(directory,archive,panel))
+        metadata=read(record)
+        if metadata["weights"]!=weights or sha(archive)!=metadata["answers"] or metadata["rows"]!=len(panel)*2:
+            raise ValueError("Translation output closure differs")
+    return archive,metadata
+
+
+def freeze_parent():
+    torch.set_num_threads(1)
+    parent,weights=parent_folder()
+    prep=read(PUBLIC/"data.json")
+    if read(WORK/"owner.json")["parent"]!=weights or sha(WORK/"held.json")!=prep["files"]["held.json"]:
+        raise ValueError("Bilingual run inputs differ")
+    _,meta=emissions("parent",parent,weights,read(WORK/"held.json"))
+    print("Frozen original parent translations",meta["rows"],meta["weights"],flush=True)
 
 
 def scores(archive, panel):
@@ -90,15 +117,7 @@ def evaluate():
     panel=read(WORK/"held.json")
     results={}; per={}; timings={}
     for name,directory,weights in (("parent",parent,pin),("candidate",WORK/"terminal",fit["weights"])):
-        if sha(directory/"model.safetensors")!=weights:
-            raise ValueError("Checkpoint content changed")
-        arc=WORK/(name+"-translations.jsonl.gz")
-        record=WORK/(name+"-inference.json")
-        if not record.is_file():
-            write(record,emit(directory,arc,panel))
-        meta=read(record)
-        if meta["weights"]!=weights or sha(arc)!=meta["answers"] or meta["rows"]!=len(panel)*2:
-            raise ValueError("Translation output closure differs")
+        arc,meta=emissions(name,directory,weights,panel)
         timings[name]=meta
         results[name],per[name]=scores(arc,panel)
     intervals={}
@@ -169,4 +188,9 @@ def evaluate():
 
 
 if __name__=="__main__":
-    evaluate()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--freeze-parent",action="store_true")
+    if parser.parse_args().freeze_parent:
+        freeze_parent()
+    else:
+        evaluate()
