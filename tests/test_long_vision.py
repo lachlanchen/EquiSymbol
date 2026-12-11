@@ -66,3 +66,45 @@ def test_reserved_formation_requires_head_and_visible_evidence():
     row["absent"]=True
     assert grade(row,"休。图中没有释文，无法据此回答。")["correct"]
     assert not grade(row,"休。虽然没有原文，但从人依木。")["correct"]
+
+
+def test_completed_run_runs_all_three_final_comparisons_on_cpu_fixture(tmp_path, monkeypatch):
+    from pathlib import Path
+    from radial import long_vision, vision_chat
+    from research import long_vision_review as review
+
+    monkeypatch.setattr(review, "RUN", tmp_path)
+    monkeypatch.setattr(review, "gpu_lock", lambda: tmp_path/"gpu.lock")
+    monkeypatch.setattr(review, "image", lambda _: None)
+
+    class Reader:
+        def __init__(self, *args):
+            self.selected = len(args)==3 and args[2] is not None
+
+        def use_shapes(self, enabled):
+            assert enabled is False
+
+        def answer(self, prompt, pic, limit):
+            return dict(text="river" if self.selected else "stream", stop="eos")
+
+        def loss(self, prompt, pic, target):
+            return torch.tensor(1.), 1
+
+    monkeypatch.setattr(vision_chat, "VisionChat", Reader)
+    monkeypatch.setattr(long_vision, "LongVisionChat", Reader)
+    folder = tmp_path/"review"
+    ckpt = tmp_path/"step-00002000"
+    folder.mkdir(); ckpt.mkdir()
+    data.json_out(tmp_path/"data.json", {"fixture":True})
+    data.json_out(tmp_path/"exit.json", {"complete":True})
+    data.json_out(tmp_path/"best.json", {"directory":ckpt.name,"step":2000})
+    (ckpt/"model.safetensors").write_bytes(b"synthetic")
+    data.json_out(ckpt/"state.json", {"weights":data.checksum(ckpt/"model.safetensors")})
+    data.json_out(folder/"rows.json", [{"task":"translation","group":"water","prompt":"translate","answer":"river"}])
+    data.json_out(folder/"reservation.json",
+                  dict(data=data.checksum(tmp_path/"data.json"),rows=data.checksum(folder/"rows.json"),
+                       source_code=data.checksum(Path(review.__file__)),counts={"translation":1}))
+    review.assess(1)
+    result=json.loads((folder/"result.json").read_bytes())
+    assert result["eligible_for_review"] and result["means"]["selected"]["translation"]==1
+    assert set(result["means"])=={"initial","stock","selected"}
