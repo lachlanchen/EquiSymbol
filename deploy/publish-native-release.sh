@@ -27,11 +27,13 @@ if ! git diff --cached --quiet -- "${files[@]}"; then
 fi
 git push origin main
 # A retry can reuse a published immutable pin even if main advanced since then.
-if ! "$py" - "$weights" <<'PY'
-import json,sys
+if ! "$py" - <<'PY'
+import hashlib,json,sys
 from pathlib import Path
 release=json.loads(Path("docs/chat/native/checkpoint.json").read_bytes())
-sys.exit(0 if release["files"]["model.safetensors"]==sys.argv[1] else 1)
+assets=Path("models/native-glyph")
+files=("model.safetensors","release.json","tokenizer.json")
+sys.exit(0 if all(release["files"].get(k)==hashlib.sha256((assets/k).read_bytes()).hexdigest() for k in files) else 1)
 PY
 then
     "$py" -m research.pin_browser_native
