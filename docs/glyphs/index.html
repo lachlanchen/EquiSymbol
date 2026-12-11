@@ -9,6 +9,6 @@
 <section id="reading"><h2>字书与构形</h2><p id="book"></p><p id="origin"></p><a id="wikilink" rel="noreferrer" target="_blank">查阅 Wiktionary 原条目 ↗</a></section>
 <div class="actions"><button type="button" id="download">下载带出处的资料页</button><a id="chatlink" href="https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb">在自己的 Colab 运行视觉对话 ↗</a></div>
 </section>
-<section id="chat" hidden><h2>向视觉模型提问</h2><p class="note">首问附上资料页。后续提问沿用同一张图。</p><div id="turns"></div><form id="ask"><textarea id="question" aria-label="你的问题" placeholder="问这个字的构形、含义或英文译法" required></textarea><button>发送</button></form></section>
+<section id="chat" hidden><h2>向视觉模型提问</h2><p class="note">首问附上资料页。后续提问沿用同一张图。</p><label>回答方式 <select id="mode"><option value="general">自由对话</option><option value="bilingual_entry">读字书原文与英译</option></select></label><div id="turns"></div><form id="ask"><textarea id="question" aria-label="你的问题" placeholder="问这个字的构形、含义或英文译法" required></textarea><button>发送</button></form></section>
 </main><footer><span>EquiSymbol · 字形实验</span><a href="https://github.com/lachlanchen/EquiSymbol/blob/main/references/historical-glyph.md">模型与测量 ↗</a></footer>
 <script type="module" src="desk.mjs"></script></body></html>

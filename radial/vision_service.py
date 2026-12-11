@@ -7,7 +7,7 @@ import os
 import json
 import subprocess
 import sys
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 import threading
 import time
@@ -30,6 +30,7 @@ class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
     symbol_probabilities: bool = False
+    reader: Literal["general", "bilingual_entry"] = "general"
 
 
 def materialize(turns):
@@ -66,19 +67,39 @@ def generate_reply(chat, turns, images, request, weight, device):
     return dict(**output, base="Qwen3-VL-2B-Instruct", adapter_sha256=effective, device=device)
 
 
+@contextmanager
+def selected_adapter(request):
+    from radial.vision_chat import PROMOTED
+    from radial.vision_device import adapter_snapshot
+    from radial.vision_evidence_serving import configuration
+    if request.reader == "general":
+        with adapter_snapshot(PROMOTED) as (weight, source):
+            yield weight, source, configuration(weight)
+        return
+    if not any(turn.image for turn in request.messages):
+        raise ValueError("The bilingual entry reader requires a pictured source.")
+    files = Path("evidence/multimodal/historical-glyph/bilingual")
+    decision = json.loads((files / "result.json").read_bytes())
+    from research.chat_assets import checksum
+    if decision.get("fit_sha256") != checksum(files / "fit.json"):
+        raise ValueError("The bilingual reading result belongs to another fit.")
+    with adapter_snapshot(PROMOTED.parent / "controls" / "historical-bilingual.safetensors") as (weight, source):
+        if decision.get("accepted") is not True or weight is None or weight != decision["weights"]:
+            raise ValueError("The qualified bilingual entry reader is unavailable.")
+        yield weight, source, None
+
+
 def gpu_worker():
     import torch
-    from radial.vision_chat import PROMOTED
-    from radial.vision_evidence_serving import configuration, restore
-    from radial.vision_device import adapter_snapshot
+    from radial.vision_evidence_serving import restore
     request = ChatRequest.model_validate_json(sys.stdin.buffer.read())
     turns, images = materialize(request.messages)
     if torch.cuda.device_count() != 1:
         raise RuntimeError("A chat worker needs exactly one leased GPU")
     torch.set_num_threads(2)
     try:
-        with adapter_snapshot(PROMOTED) as (weight, source):
-            result = generate_reply(restore("cuda", source, configuration(weight)), turns, images, request, weight, "cuda")
+        with selected_adapter(request) as (weight, source, bundle):
+            result = generate_reply(restore("cuda", source, bundle), turns, images, request, weight, "cuda")
     except torch.cuda.OutOfMemoryError:
         sys.exit(75)
     except ValueError as exc:
@@ -137,7 +158,7 @@ def run():
         if not lock.acquire(blocking=False):
             raise HTTPException(429,"Another reply is being generated.")
         try:
-            from radial.vision_device import adapter_snapshot, idle_gpu
+            from radial.vision_device import idle_gpu
             turns, images = materialize(request.messages)
             with idle_gpu() as uuid:
                 if uuid:
@@ -154,12 +175,10 @@ def run():
                     if proc.returncode != 75:
                         print(proc.stderr[-2000:], file=sys.stderr, flush=True)
                         raise HTTPException(503, "The leased GPU could not complete this request.")
-            from radial.vision_chat import PROMOTED
-            from radial.vision_evidence_serving import configuration, restore
+            from radial.vision_evidence_serving import restore
             import torch
             torch.set_num_threads(4)
-            with adapter_snapshot(PROMOTED) as (weight, source):
-                bundle = configuration(weight)
+            with selected_adapter(request) as (weight, source, bundle):
                 key = (weight, bundle)
                 if cached is None or cached[0] != key:
                     cached = None

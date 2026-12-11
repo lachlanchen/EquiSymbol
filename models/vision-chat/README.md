@@ -1,5 +1,7 @@
 # EquiSymbol Vision Chat
 
+The optional pictured bilingual entry reader uses the same base and a 3.56 MB residual. Choose **读字书原文与英译** in the character desk. On 24 held families, 22 replies contained an English gloss and nine also contained the full Chinese opening. Cyclically exchanging the pages gave zero joint hits. [Checkpoint and fit](../../evidence/multimodal/historical-glyph/bilingual/fit.json) · [Browser replay](../../evidence/multimodal/historical-glyph/bilingual/browser.json) · [Scope and examples](../../references/historical-glyph.md#bilingual-dictionary-reading)
+
 A Qwen3-VL-2B-Instruct decoder accepts a conversation and optional images. The local update learns from printed wordpieces at the input and predicts a 16 × 32 ink image before selecting each next piece. Text answers are decoded from the generated token IDs. The chat can also show the predicted pixels and the measured group and slot probabilities. [Workstation chat and training instructions](../../references/vision-chat.md)
 
 The deployed chat uses one pretrained backbone, three alternative trained residuals and two learned selectors. A question about a matching Chinese article can select the new reading residual. Its 768 updates improved exact answers from 58/128 to 99/128. First-question complete meaning rose from 56/64 to 57/64. [Evaluation and visible conversation](../../references/paired-page-reading.md) · [Active configuration](page-evidence.json)

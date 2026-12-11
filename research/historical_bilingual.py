@@ -278,6 +278,8 @@ def score(rows):
             n=len(rows),
             overlap=overlap,
             grades=answers,
+            weights=read(REPORT / "fit.json")["weights"],
+            fit_sha256=checksum(REPORT / "fit.json"),
             accepted=n >= 4 + totals["released"]["matched"]["both"]
             and n > totals["fitted"]["exchanged"]["both"],
             outputs=checksum(REPORT / "outputs.json"),

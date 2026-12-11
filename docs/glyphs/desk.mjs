@@ -74,13 +74,14 @@ export function page(s){
 $("choose").onsubmit=study;
 $("file").onchange=()=>{if($("file").files[0])$("head").value=""};
 $("download").onclick=()=>{const a=document.createElement("a");a.href=page(current).toDataURL();a.download=(current.head||"glyph")+"-sources.png";a.click()};
+$("mode").onchange=()=>{turns=[];$("turns").replaceChildren()};
 $("ask").onsubmit=async e=>{e.preventDefault();const q=$("question").value.trim();if(!local||!q||!current)return;
-  const button=e.submitter;button.disabled=true;$("run").disabled=true;
+  const button=e.submitter;button.disabled=true;$("run").disabled=true;$("mode").disabled=true;
   const entry={role:"user",text:q};if(!turns.length)entry.image=page(current).toDataURL("image/png").split(",")[1];
   const status=elem("p","正在生成回答…");$("turns").append(status);
-  try{const r=await fetch("/v1/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[...turns,entry],max_tokens:224})});
+  try{const r=await fetch("/v1/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[...turns,entry],reader:$("mode").value,max_tokens:224})});
     const answer=await r.json();if(!r.ok)throw Error(answer.detail||"生成失败");
     turns.push(entry,{role:"assistant",text:answer.text});status.textContent=q;$("turns").append(elem("p",answer.text));$("question").value="";
-  }catch(err){status.textContent=err.message}finally{button.disabled=false;$("run").disabled=false}};
+  }catch(err){status.textContent=err.message}finally{button.disabled=false;$("run").disabled=false;$("mode").disabled=false}};
 const initial=new URLSearchParams(location.search).get("char");if(initial)$("head").value=initial;
 study();
