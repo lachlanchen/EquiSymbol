@@ -332,7 +332,10 @@ def run():
             if released:
                 step = released["step"]
                 targets = released["targets"]
-                stage = "Released checkpoint"
+                return dict(active=False, stage="Released checkpoint", step=step, targets=targets,
+                            parameters=(owner.get("parameters") or read_receipt(Path(
+                                "evidence/native-glyph-v1/terminal/training.json")).get("parameters")),
+                            max_steps=step)
         return dict(active=active, stage=stage, step=step, targets=targets,
                     parameters=owner.get("parameters"), max_steps=owner.get("max_steps"))
 
