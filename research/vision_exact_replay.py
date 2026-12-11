@@ -17,7 +17,7 @@ from research.vision_printed_language import render
 
 
 def tensor_hash(t):
-    return digest(t.detach().contiguous().view(torch.uint8).cpu().numpy().tobytes())
+    return digest(t.detach().reshape(-1).contiguous().view(torch.uint8).cpu().numpy().tobytes())
 
 
 def sample(chat,held):
