@@ -51,3 +51,17 @@ def test_cached_copy_generation_and_reported_probabilities_match_direct_prefix()
         assert 0<=s["p_copy_given_token"]<=1
         ids=torch.cat([ids,torch.tensor([[s["token"]]])],dim=1)
         p,_,_=model.copy_head.generation(model,model.hidden(ids)[:,-1],memory)
+
+
+def test_gate_and_attention_gradients_match_responsibilities():
+    logits=torch.tensor([.8,.1,-.4],dtype=torch.float64,requires_grad=True)
+    gate_logit=torch.tensor(-.3,dtype=torch.float64,requires_grad=True)
+    attn=logits.softmax(0)
+    g=gate_logit.sigmoid()
+    matches=torch.tensor([1.,0.,1.],dtype=g.dtype)
+    copy=(matches*attn).sum()
+    mass=(1-g)*.14+g*copy
+    (-mass.log()).backward()
+    resp=g*copy/mass
+    torch.testing.assert_close(gate_logit.grad,g-resp)
+    torch.testing.assert_close(logits.grad,resp*(attn-matches*attn/copy))

@@ -1,0 +1,11 @@
+# Output probabilities and parameter counts
+
+For hidden state $h$, the native decoder assigns token $y$ to a unique group $k$ and slot $s$. Its probability is $G(k\mid h)L(s\mid k,h)$. Summing over slots gives $G(k\mid h)$, and summing over groups gives one. The two bias-free readouts and the bilinear correction have zero logits when $h=0$, so each of the 6,400 tokens has probability $1/6400$ at that state.
+
+The native token head has $512(100+64+32)+100\cdot64\cdot32=305{,}152$ learned parameters. An untied dense 512-by-6,400 output matrix has 3,276,800. This is a 10.74-fold reduction for the output parameters. Replacing only that head changes the whole model from 24,024,704 to 21,053,056 parameters, a reduction of 12.37%. A conventional model can also tie its input and output embeddings. These parameter calculations provide no measured accuracy comparison.
+
+Let $a_i$ be normalized attention on supplied positions, $u_i$ their token IDs, $C_y=\sum_{i:u_i=y}a_i$ and $P_y$ the original native generation probability. With gate $g=\sigma(b)$ the output law is $M_y=(1-g)P_y+gC_y$. Every index has one token ID, so $\sum_y C_y=1$, including when the same token occurs several times. Hence $\sum_y M_y=1$. With no available source position the implementation sets $g=0$. At finite gate logit and finite native logits, every vocabulary token has positive mathematical probability. Uniform probability applies to the neutral native head. A visible input supplies additional evidence in the copy mixture.
+
+The posterior fraction of an observed token's probability attributable to the input is $r_y=gC_y/M_y$. For a fixed target, differentiation of $-\log M_y$ gives $\partial_b(-\log M_y)=g-r_y$. When $C_y>0$, differentiation with respect to the source attention logit at $i$ gives $r_y[a_i-\mathbf{1}_{u_i=y}a_i/C_y]$. If $C_y=0$, this attention gradient is zero. Thus the learning signal pools repeated source occurrences and still trains the gate on absent words.
+
+Two bias-free 512-by-96 projections and a 512-to-one affine gate add 98,817 parameters. The combined model has 21,151,873. Each decoding step can report the actual group probability, conditional slot probability, copy gate and posterior copy fraction. Attribution to this computational route measures where probability entered the output law. It does not identify a passage as factually correct.
