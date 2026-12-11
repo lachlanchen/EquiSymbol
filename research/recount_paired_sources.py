@@ -26,6 +26,7 @@ def main():
         questions=set()
         images=set()
         counts=Counter()
+        stripped_sibling_overlap=0
         for corpus,files in FILES.items():
             original=root/files[int(name=="test")]
             assert checksum(original)==spec["sources"][files[int(name=="test")]]
@@ -48,12 +49,14 @@ def main():
                     ids.add(q["id"])
                     questions.add(literal(q["question"]))
                 assert len(pair)==2
+                stripped_sibling_overlap+=int(any(a in b or b in a for a in pair[0] for b in pair[1]))
                 counts[corpus]+=1
                 titles.add(literal(title))
                 passages.add(literal(para["context"]))
                 images.add(r["image"])
         inventories[name]=dict(titles=titles,passages=passages,questions=questions,images=images)
-        splits[name]=dict(pages=counts,question_ids=len(ids),unique_images=len(images),normalized_questions=len(questions))
+        splits[name]=dict(pages=counts,question_ids=len(ids),unique_images=len(images),normalized_questions=len(questions),
+                          punctuation_stripped_sibling_overlap=stripped_sibling_overlap)
     overlaps={}
     for a,b in combinations(inventories,2):
         overlaps[a+"/"+b]={k:len(v & inventories[b][k]) for k,v in inventories[a].items()}
