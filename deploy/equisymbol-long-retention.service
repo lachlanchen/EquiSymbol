@@ -1,0 +1,19 @@
+[Unit]
+Description=Compare free science and chart answers after the long visual run
+ConditionPathExists=%h/ProjectsLFS/RadialSpacesLearning/.local/multimodal/long-vision-v1/review/result.json
+ConditionPathExists=!%h/ProjectsLFS/RadialSpacesLearning/.local/multimodal/long-vision-v1/retention/result.json
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/ProjectsLFS/RadialSpacesLearning
+ExecStart=/bin/bash -ec 'export CUDA_VISIBLE_DEVICES=$(nvidia-smi -i 1 --query-gpu=uuid --format=csv,noheader); exec "$HOME/miniconda3/bin/python" -m research.long_vision_retention assess'
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=TOKENIZERS_PARALLELISM=false
+CPUQuota=350%
+MemoryMax=16G
+MemorySwapMax=0
+Restart=on-failure
+RestartSec=90

@@ -57,3 +57,5 @@ To talk to the most recent saved weights, select **Training preview · latest sa
 python -m research.chat_long_vision "图上的文字是什么意思？" \
     --image entry.png --checkpoint path/to/model.safetensors --ink reply.png
 ```
+
+On the first three development science questions the initial model gave three correct letters and the step-2,000 model gave one. Both checkpoints answered all three development chart questions exactly. We therefore reserved an additional 64 science images and 64 chart images to check free answers after the fit. The check removes decoded RGB duplicates of earlier training, validation and test pictures before selecting by hash. Stock, initial and selected weights answer the same 128 prompts. The report uses case- and whitespace-normalized exact responses and paired differences. It runs after the 208-input comparison. Eligibility also requires a decrease of at most five points on each visual task against both comparators. The additional check was designed after the development failures and before access to its model outputs. [Visual retention reservation](../evidence/multimodal/long-vision/retention.json)
