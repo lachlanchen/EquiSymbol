@@ -35,7 +35,7 @@ class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
     symbol_probabilities: bool = False
-    reader: Literal["general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview", "published_long_vision", "human_dialogue_preview", "visual_residual_preview", "adaptive_bridge"] = "general"
+    reader: Literal["native", "general", "bilingual_entry", "formation_entry", "training_preview", "latest_preview", "published_long_vision", "human_dialogue_preview", "visual_residual_preview", "adaptive_bridge"] = "native"
 
 
 def materialize(turns):
@@ -279,8 +279,9 @@ def run():
         app.mount("/glyphs", StaticFiles(directory=desk, html=True), name="glyphs")
 
     @app.get("/")
-    def home():
-        return FileResponse(Path(__file__).with_name("vision_chat.html"))
+    def home(model: str | None = None):
+        file = "native_chat.html" if model in (None,"native") else "vision_chat.html"
+        return FileResponse(Path(__file__).with_name(file))
 
     @app.get("/v1/training")
     def training_progress():
@@ -294,13 +295,22 @@ def run():
     @app.post("/v1/chat")
     def chat(request: ChatRequest):
         nonlocal cached,last
-        if not receipt.is_file():
+        if request.reader != "native" and not receipt.is_file():
             raise HTTPException(503,"The original weights and data are still downloading.")
         if not lock.acquire(blocking=False):
             raise HTTPException(429,"Another reply is being generated.")
         try:
             from radial.vision_device import idle_gpu
             turns, images = materialize(request.messages)
+            if request.reader == "native":
+                if len(images)>1:
+                    raise ValueError("Attach one image per native conversation")
+                from radial.native_chat import generate
+                cached = None
+                try:
+                    return generate([(t.role,t.text) for t in request.messages], images[0] if images else None, min(request.max_tokens,256))
+                except FileNotFoundError as err:
+                    raise CheckpointUnavailable("The native checkpoint is unavailable.") from err
             with idle_gpu() as uuid:
                 if uuid:
                     # A short-lived process releases the CUDA context and all device memory
