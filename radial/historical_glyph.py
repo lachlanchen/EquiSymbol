@@ -55,27 +55,36 @@ def symbols(x):
 class GlyphHead(nn.Module):
     def __init__(self, mode="symbols"):
         super().__init__()
-        if mode not in ("symbols", "binary"):
+        if mode not in ("symbols", "binary", "compact"):
             raise ValueError(mode)
         self.mode = mode
-        self.encoder = nn.Sequential(nn.Flatten(), nn.Linear(1024, 512), nn.LayerNorm(512), nn.GELU(),
-                                     nn.Linear(512, 512), nn.LayerNorm(512), nn.GELU())
-        self.stages = nn.Embedding(len(STAGES), 1024)
-        self.project = nn.Linear(512, 16*16*12)
-        self.refine = nn.Sequential(nn.Conv2d(16, 48, 3, padding=1), nn.GELU(),
+        width = 256 if mode=="compact" else 512
+        self.channels = 8 if mode=="compact" else 12
+        self.encoder = nn.Sequential(nn.Flatten(), nn.Linear(1024, width), nn.LayerNorm(width), nn.GELU(),
+                                     nn.Linear(width, width), nn.LayerNorm(width), nn.GELU())
+        self.stages = nn.Embedding(len(STAGES), width*2)
+        self.project = nn.Linear(width, 16*16*self.channels)
+        self.refine = nn.Sequential(nn.Conv2d(self.channels+4, 48, 3, padding=1), nn.GELU(),
                                     nn.Conv2d(48, 32, 3, padding=1), nn.GELU())
-        self.out = nn.Conv2d(32, 16 if mode=="symbols" else 4, 1)
+        self.out = nn.Conv2d(32, {"symbols":16,"binary":4,"compact":6}[mode], 1)
+        if mode == "compact":
+            codes = torch.arange(16)
+            spin = torch.stack([2*((codes >> i) & 1)-1 for i in range(4)], dim=1)
+            horizontal = spin[:,0]*spin[:,1]+spin[:,2]*spin[:,3]
+            vertical = spin[:,0]*spin[:,2]+spin[:,1]*spin[:,3]
+            self.register_buffer("basis", torch.column_stack((spin,horizontal,vertical)).float()[:,:,None,None])
 
     def forward(self, ink, stage):
         h = self.encoder(ink)
         scale, shift = self.stages(stage).chunk(2, dim=1)
-        spatial = self.project(h*(1+scale)+shift).reshape(-1, 12, 16, 16)
+        spatial = self.project(h*(1+scale)+shift).reshape(-1, self.channels, 16, 16)
         skip = F.pixel_unshuffle(ink.unsqueeze(1), 2)
-        return self.out(self.refine(torch.cat((spatial, skip), dim=1)))
+        fields = self.out(self.refine(torch.cat((spatial, skip), dim=1)))
+        return F.conv2d(fields,self.basis) if self.mode=="compact" else fields
 
     def draw(self, ink, stage):
         logits = self(ink, stage)
-        if self.mode == "symbols":
+        if self.mode != "binary":
             codes = logits.argmax(1)
             bits = torch.stack([(codes >> k) & 1 for k in range(4)], dim=1)
         else:

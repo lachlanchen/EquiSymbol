@@ -13,7 +13,7 @@ from research.vision_paths import gpu_lock
 from research.vision_data import atom
 
 
-def main():
+def main(compact=False):
     with gpu_lock().open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         assert torch.cuda.device_count()==1
@@ -30,12 +30,12 @@ def main():
         stages=torch.tensor([r["stage"] for r in rows if r["fit"]],device="cuda")
         MODEL.mkdir(exist_ok=True,parents=True)
         receipt={}
-        for mode in ("symbols","binary"):
+        for mode in (("compact",) if compact else ("symbols","binary")):
             torch.manual_seed(20261211)
             model=GlyphHead(mode).cuda()
             opt=torch.optim.AdamW(model.parameters(),lr=.0015,weight_decay=.001,fused=True)
             gen=torch.Generator(device="cuda").manual_seed(2391)
-            labels=symbols(target) if mode=="symbols" else tiles(target).float()
+            labels=symbols(target) if mode!="binary" else tiles(target).float()
             torch.cuda.reset_peak_memory_stats()
             start=time.monotonic()
             for step in range(3000):
@@ -43,7 +43,7 @@ def main():
                 lr=.00025+(.0015-.00025)*(1+np.cos(np.pi*step/3000))/2
                 opt.param_groups[0]["lr"]=lr
                 logits=model(x[ix],stages[ix])
-                loss=F.cross_entropy(logits,labels[ix]) if mode=="symbols" else F.binary_cross_entropy_with_logits(logits,labels[ix])
+                loss=F.cross_entropy(logits,labels[ix]) if mode!="binary" else F.binary_cross_entropy_with_logits(logits,labels[ix])
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
                 opt.step()
@@ -58,10 +58,13 @@ def main():
                 weights=checksum(path),parameters=sum(p.numel() for p in model.parameters()),
                 peak_allocated=torch.cuda.max_memory_allocated(),final_batch_loss=float(loss))
             del model,opt,logits,loss,labels
-        atom(PUBLIC/"fit.json",dict(arms=receipt,train_pairs=len(x),reservation=checksum(PUBLIC/"reservation.json"),
+        atom(PUBLIC/("compact-fit.json" if compact else "fit.json"),dict(arms=receipt,train_pairs=len(x),reservation=checksum(PUBLIC/"reservation.json"),
              gpu=torch.cuda.get_device_name(),protocol=checksum(__import__('pathlib').Path("research/vision-historical-glyph.md"))))
         print(receipt,flush=True)
 
 
 if __name__=="__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--compact",action="store_true")
+    main(parser.parse_args().compact)
