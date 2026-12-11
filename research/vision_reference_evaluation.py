@@ -1,4 +1,5 @@
 """Measure the staged update and promote one checkpoint after source and retention checks."""
+import fcntl
 import gc
 import json
 import math
@@ -117,4 +118,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    with (LOCAL/"reference-books/evaluation.lock").open("a") as lease:
+        fcntl.flock(lease,fcntl.LOCK_EX)
+        main()

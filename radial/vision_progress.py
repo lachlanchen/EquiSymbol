@@ -45,6 +45,14 @@ def study_process(lock_path, proc=Path("/proc")):
 
 def current_study(work, public):
     from research.vision_paths import gpu_lock
+    stage = work/"reference-book-stage"/".local/multimodal"
+    if study_process(stage/"rounds/training.lock") == "research.train_vision_chat":
+        key = read_receipt(public/"reference-books/preparation.json").get("train", {}).get("sha256")
+        progress = read_receipt(stage/"rounds"/key/"progress.json") if key else {}
+        return dict(label="Training on dictionary entries and reading questions",
+                    **{k:progress[k] for k in ("rows","total","steps","seconds") if k in progress})
+    if study_process(stage/"reference-books/evaluation.lock") == "research.vision_reference_evaluation":
+        return dict(label="Checking book explanations and bilingual reading before promotion")
     try:
         module = study_process(gpu_lock())
     except FileNotFoundError:
