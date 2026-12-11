@@ -10,7 +10,7 @@ EquiSymbol Native 的 2,105 万个神经网络参数全部从随机初始化开�
 
 ## 历史字形模型与预训练骨干对照实验
 
-**[打开字形研读室，直接体验](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [在自己的 Colab 上用文字或图片对话](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb)
+**[打开字形研读室，直接体验](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [在自己的 Colab 上用文字或图片对话](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)
 
 输入一个汉字，或上传一张现代字形图片。浏览器里的 87.8 万参数模型会画出六类古文字预测；下方有对应的馆藏实例，可以逐栏核对。在训练未见的 128 个字族上，它与真实笔画的平均交并比为 0.260，239 万参数版本为 0.261。[模型、数学与实测限制](../references/historical-glyph.md) · [从「清」追到声符和意符](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=清)
 

@@ -10,7 +10,7 @@ EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. 
 
 ## Historical glyph models and pretrained-backbone comparisons
 
-**[Try the historical glyph model in your browser](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [Chat with text or images on your own Colab runtime](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Vision_Chat.ipynb)
+**[Try the historical glyph model in your browser](https://lachlan.lazying.art/EquiSymbol/glyphs/)** · [Chat with text or images on your own Colab runtime](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)
 
 Type a character or upload modern ink. The browser draws six historical forms with a trained 877,910-parameter model. Compare its predictions with actual catalogue specimens underneath, then open the source page to inspect the evidence. On 128 reserved families, the compact head scored 0.260 ink overlap versus 0.261 for the 2.39M-parameter head. [Measurements and limitations](references/historical-glyph.md) [Explore the sourced component links for 清](https://lachlan.lazying.art/EquiSymbol/glyphs/?char=清)
 
@@ -40,7 +40,7 @@ The chat below shows the first route selected from the successful short-budget c
 
 [![Actual two-turn chat about the pictured MBTA route 70 timetable](evidence/visual-residual-v1/desk/conversation.png)](evidence/visual-residual-v1/desk/result.json)
 
-One visual decoder is undergoing extended training on 991,511 eligible records from translation, dialogue, pictured reading, historical dictionaries, charts, science and books. The workstation serves the development-selected checkpoint in a separate preview. [Training method, screenshot and evaluation](research/long-vision-training.md) · [Open the preview on lachlanserver](http://127.0.0.1:8182/?model=training)
+An earlier Qwen-based decoder trained on a mixture drawn from 991,511 eligible records from translation, dialogue, pictured reading, historical dictionaries, charts, science and books. The workstation serves the development-selected checkpoint in a separate preview. [Training method, screenshot and evaluation](research/long-vision-training.md) · [Open the preview on lachlanserver](http://127.0.0.1:8182/?model=training)
 On a pictured 休 entry, update 3,000 recovered the head and the clause “从人依木”. On 32 reserved heads it gave both fields on two intact pages. The screenshot shows the actual response. [Checkpoint and paired results](research/long-vision-training.md#first-checkpoint-after-adding-the-formation-clauses)
 
 [![The step-3,000 model reads the 休 entry in the workstation chat](evidence/multimodal/long-vision/pictured-result.png)](research/long-vision-training.md#first-checkpoint-after-adding-the-formation-clauses)
