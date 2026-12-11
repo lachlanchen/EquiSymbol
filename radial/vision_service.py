@@ -30,7 +30,7 @@ class ChatRequest(BaseModel):
     messages: list[Turn] = Field(min_length=1,max_length=31)
     max_tokens: int = Field(default=160, ge=1, le=512)
     symbol_probabilities: bool = False
-    reader: Literal["general", "bilingual_entry"] = "general"
+    reader: Literal["general", "bilingual_entry", "formation_entry"] = "general"
 
 
 def materialize(turns):
@@ -77,15 +77,30 @@ def selected_adapter(request):
             yield weight, source, configuration(weight)
         return
     if not any(turn.image for turn in request.messages):
-        raise ValueError("The bilingual entry reader requires a pictured source.")
-    files = Path("evidence/multimodal/historical-glyph/bilingual")
-    decision = json.loads((files / "result.json").read_bytes())
+        raise ValueError("The entry reader requires a pictured source.")
     from research.chat_assets import checksum
-    if decision.get("fit_sha256") != checksum(files / "fit.json"):
-        raise ValueError("The bilingual reading result belongs to another fit.")
-    with adapter_snapshot(PROMOTED.parent / "controls" / "historical-bilingual.safetensors") as (weight, source):
-        if decision.get("accepted") is not True or weight is None or weight != decision["weights"]:
-            raise ValueError("The qualified bilingual entry reader is unavailable.")
+    root = Path("evidence/multimodal/historical-glyph")
+    if request.reader == "formation_entry":
+        files = root / "formation-views"
+        decision = json.loads((files / "results.json").read_bytes())
+        fit = json.loads((files / "fit.json").read_bytes())
+        approved = decision["specialist_qualified"] and decision["weights"] == fit["weights"]
+        asset = "formation-views.safetensors"
+        natural = root / "natural-formation"
+        if (natural / "results.json").is_file():
+            transfer = json.loads((natural / "results.json").read_bytes())
+            if approved and transfer["replace"]:
+                approved = transfer["fit"] == checksum(natural / "fit.json")
+                decision = transfer
+                asset = "natural-formation.safetensors"
+    else:
+        files = root / "bilingual"
+        decision = json.loads((files / "result.json").read_bytes())
+        approved = decision["accepted"] and decision["fit_sha256"] == checksum(files / "fit.json")
+        asset = "historical-bilingual.safetensors"
+    with adapter_snapshot(PROMOTED.parent / "controls" / asset) as (weight, source):
+        if not approved or weight is None or weight != decision["weights"]:
+            raise ValueError("The qualified entry reader is unavailable.")
         yield weight, source, None
 
 

@@ -110,7 +110,13 @@ $("ask").onsubmit=async e=>{e.preventDefault();const q=$("question").value.trim(
   const status=elem("p","正在生成回答…");$("turns").append(status);
   try{const r=await fetch("/v1/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[...turns,entry],reader:$("mode").value,max_tokens:224})});
     const answer=await r.json();if(!r.ok)throw Error(answer.detail||"生成失败");
-    turns.push(entry,{role:"assistant",text:answer.text});status.textContent=q;$("turns").append(elem("p",answer.text));$("question").value="";
+    turns.push(entry,{role:"assistant",text:answer.text});status.textContent=q;$("turns").append(elem("p",answer.text));
+    if(answer.predicted_ink_png){
+      const detail=document.createElement("details"), summary=elem("summary","查看模型逐步生成的字形");
+      const ink=new Image();ink.alt="模型在各次输出时预测的像素，按从左至右、从上至下排列";
+      ink.src="data:image/png;base64,"+answer.predicted_ink_png;
+      ink.style.maxWidth="100%";detail.append(summary,ink);$("turns").append(detail);
+    }$("question").value="";
   }catch(err){status.textContent=err.message;$("withparts").disabled=turns.length>0}finally{button.disabled=false;$("run").disabled=false;$("mode").disabled=false}};
 const initial=new URLSearchParams(location.search).get("char");if(initial)$("head").value=initial;
 study();
