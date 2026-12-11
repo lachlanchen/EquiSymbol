@@ -2,6 +2,18 @@
 
 EquiSymbol accepts free-form messages in English and Chinese, with up to four images in the conversation. A Qwen3-VL-2B-Instruct decoder generates the reply token by token. Each reply records the generated token IDs, stopping condition and local adapter SHA. **Live training** shows completed optimizer updates and examples from the running trainer. The local service uses CPU while the trainer owns the card. With the workstation service configuration, a request can lease idle GPU 0. The GPU worker exits after returning the answer and releases its weights and CUDA context. Generation details record which device computed each reply. The workstation chat runs on loopback. [Open the local chat](http://127.0.0.1:8182/) · [Original Qwen model](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
 
+## Run the accepted checkpoint
+
+From a Linux checkout, install the environment and start the normal chat API. The serving installer downloads the pinned Qwen backbone and verifies it against the published hashes. The adapter and typeset alphabet ship with this repository. Open the local address printed by the server.
+
+```sh
+python -m pip install -r requirements-vision.txt
+python -m research.multimodal_assets --serve-only
+python -m radial.vision_service
+```
+
+The checked workstation uses the supplied socket-activated service. To allow GPU leasing when starting the server manually, set `EQUISYMBOL_CHAT_GPU_INDEX=0`. When the card is busy, the same checkpoint answers on CPU.
+
 ## Train and continue
 
 From this checkout, use Python with PyTorch, Transformers 4.57, torchvision, Pillow, requests, PyArrow, NumPy and safetensors. Install the vision dependencies with `python -m pip install -r requirements-vision.txt` in the chosen PyTorch environment. The checked workstation pair was Torch 2.11.0 and torchvision 0.26.0. The local application uses FastAPI, Pydantic and Uvicorn. Set `EQUISYMBOL_ILM_ROOT` when the ILM corpus is outside the checkout's parent directory or the adjacent ImagizedLanguageModel repository.
@@ -11,7 +23,9 @@ python -m research.multimodal_assets
 ./deploy/train-vision.sh
 ```
 
-The trainer prepares the initial charts, illustrated science questions, English–Chinese translation pairs and English/Chinese dialogue. After an interruption the same command restores optimizer state and parameters from the most recent saved update. The terminal window is named `equisymbol-train:vision-continual`. When the queue is empty, it releases CUDA. Installed service definitions are under `deploy/`. The default service files use a checkout in `~/ProjectsLFS/RadialSpacesLearning` and the Python interpreter at `~/miniconda3/bin/python`.
+On a standalone checkout the trainer installs the pinned OPUS-100, Dolly and GPT-4 Chinese Alpaca files under `.local/multimodal/raw/`. An adjacent ILM checkout reuses its verified corpus copies. The trainer prepares the initial charts, illustrated science questions, English–Chinese translation pairs and English/Chinese dialogue. After an interruption the same command restores optimizer state and parameters from the most recent saved update. The terminal window is named `equisymbol-train:vision-continual`. When the queue is empty, it releases CUDA. Installed service definitions are under `deploy/`. The default service files use a checkout in `~/ProjectsLFS/RadialSpacesLearning` and the Python interpreter at `~/miniconda3/bin/python`.
+
+To reproduce the original 3,824-update comparison from the unadapted backbone, use `python -m research.vision_reproduce .local/primary-replay` after preparing the training data. The replay shares verified input files and writes its own optimizer state, candidate weights and evaluation files in the destination. Use `--prepare-only` to check the paths without starting a fit.
 
 To supply additional material, pass local files to the intake command. Each JSONL row has a `prompt`, an `answer` and an optional `image` path relative to the JSONL. Plain text yields passage-continuation targets. PDF text blocks yield cropped page images paired with the embedded text. A scanned PDF with no text layer needs a separate transcription. PDF intake uses PyMuPDF. Training material, optimizer state and private development rows stay under `.local/multimodal/`.
 

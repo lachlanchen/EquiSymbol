@@ -44,9 +44,9 @@ def idle_gpu(index=None, lock_path=None):
         yield None
         return
     if lock_path is None:
-        from research.vision_paths import ilm_root
+        from research.vision_paths import gpu_lock
         try:
-            lock_path = ilm_root() / "artifacts/ilm_gpu0.lock"
+            lock_path = gpu_lock()
         except FileNotFoundError:
             yield None
             return

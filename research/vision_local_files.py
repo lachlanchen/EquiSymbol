@@ -20,11 +20,14 @@ def local_splits_ready(work, receipt):
 def verify_assets(work, receipt):
     if not receipt.is_file():
         return False
-    for category,source in json.loads(receipt.read_text()).items():
-        for record in source["files"]:
-            path=work/category/Path(record["file"]).name
-            if not path.is_file():
-                return False
-            if path.stat().st_size!=record["bytes"] or checksum(path)!=record["sha256"]:
-                raise ValueError(f"Local {category} asset differs from the pinned release: {path.name}")
+    return all(verify_category(work,key,entry) for key,entry in json.loads(receipt.read_text()).items())
+
+
+def verify_category(work, category, source):
+    for record in source["files"]:
+        path=work/category/Path(record["file"]).name
+        if not path.is_file():
+            return False
+        if path.stat().st_size!=record["bytes"] or checksum(path)!=record["sha256"]:
+            raise ValueError(f"Local {category} asset differs from the pinned release: {path.name}")
     return True

@@ -149,6 +149,8 @@ def build():
             continue
         by=m["both_orders"]
         txt.append(f"{label} answered both orders of {by['eng_Latn']}/64 English and {by['zho_Hans']}/64 Chinese reading questions correctly. On 32 other seal headings, {m['seal_heads']} answers began with the correct headword and {m['seal_entries']} reproduced the complete entry. On continuations from 32 withheld Wikipedia articles, mean reference loss was {m['wiki_mean_bits']:.3f} bits per token.")
+    reading = load(PUBLIC/"transfer/paired-reading.json")["results"]["serving"]["bilingual"]
+    txt.append(f"Across both languages, requiring both option orders gave the book update a {100*reading['delta']:.1f} percentage-point advantage over the original checkpoint (exploratory 95\\% interval {100*reading['interval'][0]:.1f} to {100*reading['interval'][1]:.1f}, resampling the 64 bilingual sources together). In a free unit-conversion question the book model gave 100 metres per kilometre. The original checkpoint gave 1,000.")
     from research.vision_seal_examples import draw
     draw()
     txt.append(r"""\begin{figure}[ht]\centering

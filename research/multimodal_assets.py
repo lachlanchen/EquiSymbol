@@ -104,7 +104,20 @@ def download():
 
 if __name__=="__main__":
     import fcntl
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--serve-only",action="store_true",help="Install just the pinned visual-language backbone")
+    args=parser.parse_args()
     HOME.mkdir(parents=True,exist_ok=True)
     with (HOME/"download.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
-        download()
+        if args.serve_only:
+            receipt=Path("evidence/multimodal/assets.json")
+            expected=json.loads(receipt.read_text())["base"]
+            from research.vision_local_files import verify_category
+            if not verify_category(HOME,"base",expected):
+                _,actual=acquire(("base",SOURCES["base"]))
+                if actual!=expected:
+                    raise ValueError("Backbone differs from the published model")
+        else:
+            download()

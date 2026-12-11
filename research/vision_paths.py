@@ -10,3 +10,23 @@ def ilm_root():
         if (p/"docs/first-imagized-language-model-goal.md").is_file():
             return p
     raise FileNotFoundError("Set EQUISYMBOL_ILM_ROOT to the ILM checkout containing the source corpora")
+
+
+def raw_root():
+    try:
+        return ilm_root() / "data/raw"
+    except FileNotFoundError:
+        if os.environ.get("EQUISYMBOL_ILM_ROOT"):
+            raise
+        return Path(".local/multimodal/raw")
+
+
+def gpu_lock():
+    try:
+        folder = ilm_root() / "artifacts"
+    except FileNotFoundError:
+        if os.environ.get("EQUISYMBOL_ILM_ROOT"):
+            raise
+        folder = Path(".local/multimodal")
+    folder.mkdir(parents=True,exist_ok=True)
+    return folder / "ilm_gpu0.lock"

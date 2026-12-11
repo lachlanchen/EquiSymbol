@@ -44,9 +44,9 @@ def study_process(lock_path, proc=Path("/proc")):
 
 
 def current_study(work, public):
-    from research.vision_paths import ilm_root
+    from research.vision_paths import gpu_lock
     try:
-        module = study_process(ilm_root()/"artifacts/ilm_gpu0.lock")
+        module = study_process(gpu_lock())
     except FileNotFoundError:
         return None
     labels = {"research.vision_average_score": "Evaluating five averaged checkpoints",

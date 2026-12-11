@@ -5,13 +5,13 @@ import io
 import json
 from collections import Counter
 from pathlib import Path
-from research.vision_paths import ilm_root
+from research.vision_paths import raw_root
 
 import pyarrow.parquet as pq
 from PIL import Image
 
 WORK = Path(".local/multimodal")
-RAW = ilm_root() / "data/raw"
+RAW = raw_root()
 SEED = "equisymbol-vision-20261211/"
 TRAIN_LIMITS = {"chart": 4096, "science": 3072, "translation": 4096, "dialogue_en": 2048, "dialogue_zh": 2048}
 

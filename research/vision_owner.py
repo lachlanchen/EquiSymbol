@@ -5,7 +5,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
-from research.vision_paths import ilm_root
+from research.vision_paths import gpu_lock
 import subprocess
 import sys
 import time
@@ -13,7 +13,7 @@ import time
 from research.vision_data import WORK, atom, digest
 from research.vision_local_files import local_splits_ready, verify_assets
 
-PROJECT_LOCK = ilm_root() / "artifacts/ilm_gpu0.lock"
+PROJECT_LOCK = gpu_lock()
 
 
 def launch(manifest):
@@ -40,6 +40,8 @@ def run():
                 raise RuntimeError("Incomplete local vision assets")
         if not local_splits_ready(WORK,data):
             atom(state,dict(state="preparing_sources",pid=os.getpid()))
+            from research.vision_text_assets import acquire_text
+            acquire_text()
             subprocess.run([sys.executable,"-u","-m","research.vision_data"],check=True)
             if not local_splits_ready(WORK,data):
                 raise RuntimeError("Incomplete local training splits")
