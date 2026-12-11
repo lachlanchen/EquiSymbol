@@ -2,6 +2,7 @@
 import asyncio
 import base64
 import binascii
+import hashlib
 import io
 import os
 import json
@@ -81,6 +82,23 @@ def generate_reply(chat, turns, images, request, weight, device):
     return dict(**output, base="Qwen3-VL-2B-Instruct", adapter_sha256=effective, device=device)
 
 
+def character_weights(release, parent_assets):
+    promotion = Path("evidence/character-reader-practice/promotion.json")
+    if not promotion.is_file():
+        return "natural-formation.safetensors", parent_assets["specialist"]
+    receipt = json.loads(promotion.read_bytes())
+    scored = promotion.with_name("result.json").read_bytes()
+    audit = json.loads(promotion.with_name("audit.json").read_bytes())
+    if (receipt["previous"] != hashlib.sha256(release.read_bytes()).hexdigest()
+        or receipt["result"] != hashlib.sha256(scored).hexdigest() or receipt["result"] != audit["result"]):
+        raise ValueError("Character training result differs from the approved release")
+    decision = json.loads(scored)
+    assets = decision["assets"]
+    if decision["qualified"] is not True or assets != dict(parent_assets, specialist=receipt["weights"]):
+        raise ValueError("Character training result does not qualify")
+    return "paired-character.safetensors", assets["specialist"]
+
+
 @contextmanager
 def selected_adapter(request):
     from radial.vision_chat import PROMOTED
@@ -110,9 +128,10 @@ def selected_adapter(request):
                             if pins["bridge"] != weight or pins["strength"] != gate:
                                 raise ValueError("Parent document weights differ")
                             controls = PROMOTED.parent/"controls"
-                            special, spec_path = handles.enter_context(adapter_snapshot(controls/"natural-formation.safetensors"))
+                            filename, expected = character_weights(release, pins)
+                            special, spec_path = handles.enter_context(adapter_snapshot(controls/filename))
                             choice, choice_path = handles.enter_context(adapter_snapshot(controls/"word-aware-character-request.json"))
-                            if not spec_path or not choice_path or special != pins["specialist"] or choice != pins["choice"]:
+                            if not spec_path or not choice_path or special != expected or choice != pins["choice"]:
                                 raise ValueError("Character reader weights differ")
                     except (ValueError, KeyError, TypeError, OSError) as err:
                         raise CheckpointUnavailable("Character model files could not be authenticated.") from err

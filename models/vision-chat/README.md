@@ -1,6 +1,6 @@
 # EquiSymbol Vision Chat
 
-Document chat can select the historical reading weights from the picture and the latest question on the same decoder. On 32 independently reserved headword families it explained eight complete pages and acknowledged missing evidence on 27 stripped pages. Six families met both criteria. [Uploadable examples, controls and limits](../../references/character-document-chat.md)
+Document chat selects historical reading weights from the picture and question on the same decoder. On 48 new families the latest adapter explained 30 complete pages and recognized missing evidence on 40 stripped pages. Both answers passed for 25 families against 16 for the previous weights. [Uploadable examples, controls and limits](../../references/character-document-chat.md)
 
 On a further 160 pictured arithmetic questions the learned visual strength answered 141 correctly, compared with 142 for the original backbone. On 28 two-turn timetable conversations it completed 10 against 0 for the backbone. A 626-parameter decision chooses the strength of four image connections. The evaluation covers familiar document formats. [Actual replies and comparison](../../references/vision-bridge-learning.md#choosing-the-visual-weight-from-the-page)
 

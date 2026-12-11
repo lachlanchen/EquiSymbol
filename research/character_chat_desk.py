@@ -8,13 +8,12 @@ from research.public_qa_data import sha, write
 from research.vision_bridge_data import read
 
 
-def main():
-    result=read(OUT/"result.json")
-    assert result["qualified"] and result["specialist_identical"]
-    row=read(LOCAL/"roster.json")["original"][0]
-    batch={r["view"]:r for r in read(OUT/"candidate.json")["answers"] if r["group"]=="original"}
-    dest=OUT/"desk"
-    dest.mkdir(exist_ok=True)
+def replay(out, local, arm, group, head, dest):
+    result=read(out/"result.json")
+    assert result["qualified"]
+    row=next(r for r in read(local/"roster.json")[group] if r["head"]==head)
+    batch={r["view"]:r for r in read(out/(arm+".json"))["answers"] if r["group"]==group and r["head"]==head}
+    dest.mkdir(parents=True,exist_ok=True)
     records={}
     with sync_playwright() as pw:
         browser=pw.chromium.connect_over_cdp("http://127.0.0.1:9478")
@@ -52,8 +51,16 @@ def main():
             tab.screenshot(path=str(dest/(view+".png")),full_page=True)
             records[view]=dict(**data,ink=sha(ink),source=sha(source),screenshot=sha(dest/(view+".png")))
     write(dest/"replay.json",dict(head=row["head"],prompt=row["prompt"],edition=row["xu_id"],
-        result=sha(OUT/"result.json"),replies=records))
+        result=sha(out/"result.json"),replies=records))
 
 
 if __name__=="__main__":
-    main()
+    from research import character_practice_data as practice
+    if (practice.OUT/"promotion.json").is_file():
+        audit=read(practice.OUT/"audit.json")
+        replay(practice.OUT,practice.LOCAL,"updated","fresh",audit["examples"]["first_gain"]["head"],practice.OUT/"desk/gain")
+        original=read(practice.LOCAL/"roster.json")["original"][0]
+        replay(practice.OUT,practice.LOCAL,"updated","original",original["head"],practice.OUT/"desk")
+    else:
+        original=read(LOCAL/"roster.json")["original"][0]
+        replay(OUT,LOCAL,"candidate","original",original["head"],OUT/"desk")

@@ -58,3 +58,23 @@ def test_character_bundle_requires_matching_fit_and_retains_failed_parent(tmp_pa
     (folder/names["choice"]).write_bytes(b"replaced")
     with pytest.raises(CheckpointUnavailable), selected_adapter(req):
         pass
+
+
+def test_practiced_character_release_binds_previous_and_current_scores(tmp_path,monkeypatch):
+    from radial.vision_service import character_weights
+    monkeypatch.chdir(tmp_path)
+    root=Path("evidence/character-reader-practice")
+    root.mkdir(parents=True)
+    parent=tmp_path/"parent.json"
+    parent.write_text('{"qualified":true}')
+    pins=dict(bridge="bridge",strength="strength",choice="choice",specialist="original")
+    assert character_weights(parent,pins)==("natural-formation.safetensors","original")
+    current=root/"result.json"
+    current.write_text(json.dumps(dict(qualified=True,assets=dict(pins,specialist="trained"))))
+    digest=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
+    (root/"promotion.json").write_text(json.dumps(dict(previous=digest(parent),result=digest(current),weights="trained")))
+    (root/"audit.json").write_text(json.dumps(dict(result=digest(current))))
+    assert character_weights(parent,pins)==("paired-character.safetensors","trained")
+    current.write_text("{}")
+    with pytest.raises(ValueError):
+        character_weights(parent,pins)
