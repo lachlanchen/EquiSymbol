@@ -63,7 +63,7 @@ function show(s){
     edges.append(link,document.createTextNode("　"));
   }
   $("parts").hidden = !s.parts.length;
-  $("enclose").hidden = !s.parts.length;
+  $("enclose").hidden = !s.parts.length || $("mode").value==="native";
   $("withparts").checked = false;
   $("withparts").disabled = false;
   const entry=d?.shuowen?.[0];$("book").textContent=entry?"《说文解字》卷"+entry[1]+" · "+entry[2]:"";
@@ -96,12 +96,15 @@ export function page(s){
 $("choose").onsubmit=study;
 $("file").onchange=()=>{if($("file").files[0])$("head").value=""};
 $("download").onclick=()=>{const a=document.createElement("a");a.href=page(current).toDataURL();a.download=(current.head||"glyph")+"-sources.png";a.click()};
-$("mode").onchange=()=>{turns=[];$("turns").replaceChildren();$("withparts").disabled=false};
+$("mode").onchange=()=>{
+  turns=[];$("turns").replaceChildren();$("withparts").checked=false;$("withparts").disabled=false;
+  $("enclose").hidden=!current?.parts.length || $("mode").value==="native";
+};
 $("ask").onsubmit=async e=>{e.preventDefault();const q=$("question").value.trim();if(!local||!q||!current)return;
   const button=e.submitter;button.disabled=true;$("run").disabled=true;$("mode").disabled=true;
   const entry={role:"user",text:q};if(!turns.length){
     entry.image=page(current).toDataURL("image/png").split(",")[1];
-    if($("withparts").checked && current.parts.length){
+    if($("mode").value!=="native" && $("withparts").checked && current.parts.length){
       const fields=current.parts.map(([part,role])=>part+"（"+role+"）").join("、");
       entry.text="附图所引《说文》条目构件标注："+fields+"。\n"+q;
     }
