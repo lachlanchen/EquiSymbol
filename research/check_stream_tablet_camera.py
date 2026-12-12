@@ -10,13 +10,14 @@ from research.emit_stream_material import LOCAL
 from research.stream_exam_kit import save_rows
 from research.stream_localization import pairing, overlap
 
-RECORDS = LOCAL / "cpu.jsonl.gz"
-
 from radial.stream_tablet_camera import Tablet, QUALIFIED, CLASSIFICATION
 from research.emit_stream_clay_order import pictures, PIN, FREEZE, STREAM, MODES, recover, array
 from research.emit_stream_material import ROWS, FREEZE as ROUTES, PUBLIC
 from research.stream_exam_kit import load_rows
 from research.stream_rubbings import cpu, receipt, verify, write, sha
+
+
+RECORDS = LOCAL / "cpu.jsonl.gz"
 
 
 def run(freeze):
