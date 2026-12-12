@@ -94,3 +94,48 @@ def test_damaged_rank_and_invalid_mode(lens):
     ):
         with pytest.raises(ValueError):
             restore(lens, broken)
+
+
+def test_automatic_policy_can_be_audited_after_projection(lens):
+    from threading import RLock
+    from types import SimpleNamespace as NS
+    from PIL import Image
+    from radial.stream_capture import Capture
+    from radial.stream_uncoded import KeepInk
+    from radial.stream_unified import Query
+
+    agent = NS(
+        guard=RLock(),
+        joint=lens.joint,
+        model=NS(camera=NS(reader=NS(emit=lambda x, source: NS(text=x)))),
+    )
+    policy = KeepInk(agent, 0.90)
+    im = Image.new("RGBA", (13, 16), (26, 43, 85, 22))
+    first = Capture(NS(sign=NS(score=0.89)), lens.inspect("天").visual, "camera", im, im)
+    second = replace(first, view=NS(sign=NS(score=0.90)))
+    q = Query(first, second, (("甲", "乙"),), ({}, {"foo": 1}))
+    r, review = policy.apply(q)
+    assert r.question is second and r.history == q.history and r.carriers[1] == q.carriers[1]
+    assert r.seen.view.text == "\ufffc" and r.seen.folio.cells[0].rgba == im.tobytes()
+    assert not review[0].assigned and review[1].assigned
+    assert r.carriers[0]["objects"] == ((0, 0),)
+    with pytest.raises(ValueError, match="verified stream"):
+        policy.apply(replace(q, carriers=({},)))
+
+
+def test_browser_exports_author_choices_separately(lens):
+    from types import SimpleNamespace as NS
+    from radial.stream_desk import Desk, packet
+    from radial.stream_exchange import loads
+    from base64 import b64decode
+
+    agent = NS(joint=lens.joint, model=NS())
+    desk = Desk(agent, {"id": "fixture"}, books=False, outlines=lens)
+    stream = packet(lens.joint, Folio.typed("水⽔ΑАA", lens.joint.alphabet.spelling.tiles))
+    replies = []
+    desk.handle(dict(op="spellings", input=dict(eqg=stream["eqg"])), replies.append)
+    desk.handle(dict(op="unpack", eqh=replies[0]["eqh"]), replies.append)
+    assert replies[1]["info"] == replies[0]["info"] and replies[0]["info"]["choice_bits"] == 7
+    a = loads(b64decode(replies[1]["eqg"]), lens.joint)
+    assert lens.joint.read(a).cells.project() == "\ufffc" * 5
+    assert replies[1]["spelling"] == stream["eqg"]

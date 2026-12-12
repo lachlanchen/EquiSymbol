@@ -117,6 +117,7 @@ function controls() {
     "enableBias",
     "optics",
     "outlines",
+    "signs",
     "biasStep",
     "increase",
     "occurrence",
@@ -200,6 +201,8 @@ async function api(url, payload) {
 async function stream(payload, onEvent = () => {}) {
   if (model?.desk?.outlines && ["generate", "inspect"].includes(payload.op))
     payload = { ...payload, project_outlines: $("outlines").value === "exact" };
+  if (model?.desk?.keep_ink != null && ["generate", "inspect"].includes(payload.op))
+    payload = { ...payload, keep_ink: $("signs").value === "careful" };
   const r = await api("/api/glyph", { ...payload, bundle: model.bundle });
   const reader = r.body.getReader(),
     encoder = new TextDecoder();
@@ -352,6 +355,7 @@ function modeText() {
 }
 function options() {
   visible("outlineMode", model?.desk?.outlines);
+  visible("signMode", model?.desk?.keep_ink != null);
   const current = route();
   $("route").replaceChildren();
   const opt = (k, label) => $("route").add(new Option(label, k));
@@ -476,7 +480,7 @@ $("question").onkeydown = (e) => {
     if (!$("submit").disabled) $("submit").click();
   }
 };
-async function srcOpen(form, name, mime = "image/png", preserve = false, known = null) {
+async function srcOpen(form, name, mime = "image/png", preserve = false, known = null, spelling = null) {
   $("enableBias").checked = false;
   const old = $("question").value;
   if (isPhoto() && form.eqg) $("route").value = model.desk.partner ? "assisted" : "native";
@@ -484,7 +488,7 @@ async function srcOpen(form, name, mime = "image/png", preserve = false, known =
   clearInput();
   clearResult();
   chat = [];
-  source = { ...form, name, url: form.image ? "data:" + mime + ";base64," + form.image : null };
+  source = { ...form, spelling, name, url: form.image ? "data:" + mime + ";base64," + form.image : null };
   $("question").value = preserve && (dialogue() || mixed() || isPhoto()) ? old : "";
   initTab("read");
   update();
@@ -533,6 +537,13 @@ function upload(f) {
       clearQuestion();
       $("question").value = await f.text();
       update();
+      return;
+    }
+    if (/\.eqh$/i.test(f.name)) {
+      if (!model?.desk?.outlines)
+        throw Error(t("请先装入字形索引。", "The outline inventory is unavailable."));
+      const saved = await stream({ op: "unpack", eqh: await readFile(f) });
+      await srcOpen({ eqg: saved.eqg }, f.name, "", true, null, saved);
       return;
     }
     const form = await loadBlob(f);
@@ -587,12 +598,15 @@ document.addEventListener("paste", (e) => {
 });
 $("rawCuts").onclick = () => input?.untouched && download64(input.untouched, "raw.eqg");
 $("enableBias").onchange = controls;
-$("outlines").onchange = $("optics").onchange = () => {
-  clearInput();
-  clearResult();
-  controls();
-  if (source && !$("inspect").disabled) $("inspect").click();
-};
+$("signs").onchange =
+  $("outlines").onchange =
+  $("optics").onchange =
+    () => {
+      clearInput();
+      clearResult();
+      controls();
+      if (source && !$("inspect").disabled) $("inspect").click();
+    };
 function material() {
   return {
     capture: cameraMode(),
@@ -699,6 +713,52 @@ function forms(wire, id) {
     bar.append(button(t("转为逐字图像", "Render as images"), () => view("isolated"), "inline"));
   if (wire.outlines?.unambiguous)
     bar.append(button(t("取唯一读法", "Use exact readings"), () => view("reading"), "inline"));
+  const attached = id === "inForms" ? source?.spelling : null;
+  if (attached) {
+    dest.append(
+      el(
+        "p",
+        t(
+          "文件另存了作者的读法。这里显示的是原图，选择信息占 " + attached.info.choice_bits + " 位。",
+          "The file also carries the author's reading. These are the pictures. Saved choices use " +
+            attached.info.choice_bits +
+            " bits.",
+        ),
+      ),
+    );
+    const use = button(
+      t("采用保存的读法", "Apply saved spelling"),
+      () =>
+        wrap(() => srcOpen({ eqg: attached.spelling }, t("作者保存的读法", "Saved spelling"), "", true)),
+      "inline",
+    );
+    use.dataset.action = "resolve";
+    bar.append(use);
+  } else {
+    const save = button(
+      t("字形与读法 .eqh", "Save shapes + spelling .eqh"),
+      () =>
+        wrap(async () => {
+          const ans = await stream({ op: "spellings", input: asFile(wire) });
+          download64(ans.eqh, id === "inForms" ? "input.eqh" : "answer.eqh");
+          dest.querySelector(".savedBits")?.remove();
+          const note = el(
+            "span",
+            t(
+              "已打包逐字图像。读法选择占 " + ans.info.choice_bits + " 位，文件头和校验另计。",
+              "Glyphs saved. Spelling choices use " +
+                ans.info.choice_bits +
+                " bits plus header and checksum.",
+            ),
+            "note savedBits",
+          );
+          dest.append(note);
+        }),
+      "inline",
+    );
+    save.dataset.action = "spellings";
+    bar.append(save);
+  }
   if (id === "inForms") {
     bar.append(
       button(
@@ -748,7 +808,12 @@ function showInput(wire) {
   txt("inSummary", labelCells(wire) + " · " + num(wire.addresses.length) + t(" 个地址", " addresses"));
   let problem = "";
   visible("rawCuts", Boolean(wire.untouched));
-  if (wire.intervention)
+  if (wire.sign_policy?.some((d) => !d.assigned))
+    problem = t(
+      "古文字的读法把握不足。图形仍在字形流里，没有指定文字。",
+      "Uncertain historical sign. The drawing remains in the stream without an assigned character.",
+    );
+  else if (wire.intervention)
     problem = t(
       "图形已替换，图注仍取自原书。",
       "The drawings were edited. The printed captions are unchanged.",
@@ -768,7 +833,9 @@ function showInput(wire) {
   visible("readWarning", problem);
   txt("readWarning", problem);
   let line = wire.estimate;
-  if (wire.outlines?.cells) line = t("读入模型的字符", "Characters sent to the reader") + "\n" + line;
+  if (wire.sign_policy?.some((d) => !d.assigned && d.position === "input")) line = "";
+  else if (wire.outlines?.cells)
+    line = t("读入模型的字符", "Characters sent to the reader") + "\n" + line;
   else if (wire.book) line = t("模型推测的标题和时期", "Optical hypotheses") + "\n" + line;
   else if (line && (wire.kind === "camera" || wire.sign)) line = t("试读", "Reading") + "\n" + line;
   else line = "";
@@ -815,6 +882,7 @@ function showInput(wire) {
       outlines: wire.outlines || undefined,
       bytes_per_word: wire.word_bytes,
       reading: wire.sign || undefined,
+      sign_policy: wire.sign_policy || undefined,
       sight: wire.sight || undefined,
     },
     null,

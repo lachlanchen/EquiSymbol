@@ -342,6 +342,7 @@ class Desk(Studio):
         context=None,
         atlas=None,
         outlines=None,
+        keep_ink=None,
         writers=None,
         sight=None,
         extensions=None,
@@ -352,6 +353,7 @@ class Desk(Studio):
         self.samples = {}
         self.context = context
         self.outlines = outlines
+        self.keep_ink = keep_ink
         self.atlas = atlas
         self.writers = writers or {}
         self.sight = sight
@@ -377,6 +379,7 @@ class Desk(Studio):
             context=self.context is not None,
             atlas=self.atlas is not None,
             outlines=self.outlines is not None,
+            keep_ink=self.keep_ink.threshold if self.keep_ink else None,
             writers=list(self.writers),
             sight=self.sight is not None,
             extensions=self.extensions,
@@ -491,6 +494,33 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work in ("spellings", "unpack"):
+            # Only an explicit .eqh import can supply prior choices.
+            if self.outlines is None:
+                raise ValueError("Install the matching font inventory first")
+            from .stream_aliases import export, restore
+
+            if work == "spellings":
+                inp = mark(a, obj["input"])
+                if not isinstance(inp, Tape):
+                    raise ValueError("Choose a visual stream")
+                original = a.joint.read(inp).cells
+                if sum(max(4096, g.width * g.height) for g in original.cells) > MAX_AREA:
+                    raise ValueError("Use a shorter frame")
+                item = export(self.outlines, original)
+                payload = item.archive()
+                if len(payload) > OUT:
+                    raise ValueError("Use the Python interface for large files")
+                send(dict(event="rank", info=item.stats(), eqh=b64(payload)))
+            else:
+                item = restore(self.outlines, decode(obj["eqh"]))
+                bounded(item.original)
+                bounded(item.displayed.visual)
+                raw, marked = item.displayed.archive(), dumps(item.lexical)
+                if max(len(raw), len(marked)) > OUT:
+                    raise ValueError("Use the Python interface for large files")
+                send(dict(event="rank", info=item.stats(), eqg=b64(raw), spelling=b64(marked)))
+            return
         if work == "outlines":
             if self.outlines is None:
                 raise ValueError("No outline inventory attached")
@@ -575,6 +605,12 @@ class Desk(Studio):
             q = exposure.query
         else:
             raise ValueError("Unavailable camera mode")
+        decisions = ()
+        conserve = obj.get("keep_ink", self.keep_ink is not None)
+        if not isinstance(conserve, bool) or (conserve and self.keep_ink is None):
+            raise ValueError("Unavailable sign policy")
+        if conserve:
+            q, decisions = self.keep_ink.apply(q)
         edited = None
         if obj.get("values") is not None:
             if not isinstance(q.seen, Plate) or (
@@ -590,6 +626,8 @@ class Desk(Studio):
             if len(edited) != len(q.seen.folio):
                 raise ValueError("Incorrect size for this column")
         info = self.inspect_stream(q, edited)
+        if decisions:
+            info["sign_policy"] = [asdict(e) for e in decisions]
         if readback is not None:
             info.update(attach_readings(packet(a.joint, readback.visual), readback))
         if exposure is not None:
@@ -695,6 +733,7 @@ def main():
     cli.add_argument(
         "--inline", nargs="?", const="print", help="Printed page detector or a contrast release SHA"
     )
+    cli.add_argument("--keep-ink", action="store_true", help="Retain doubtful isolated sign readings as images")
     cli.add_argument("--context", help="Contextual recognition fit SHA from this backbone")
     cli.add_argument("--locator", nargs=2, metavar=("FILE", "SHA"), help="Optional tablet sign detector")
     p = cli.parse_args()
@@ -715,6 +754,12 @@ def main():
 
             outlines = Visible.load(a.joint)
             extensions["outlines"] = OUTLINES
+        keep_ink = None
+        if p.keep_ink:
+            from .stream_uncoded import KeepInk, PIN as SIGN_CUT
+
+            keep_ink = KeepInk.attach(a, card)
+            extensions["keep_ink"] = SIGN_CUT
         sight = None
         context = None
         if p.mixed:
@@ -749,6 +794,7 @@ def main():
             books=not p.without_books,
             plates=p.local_plates,
             outlines=outlines,
+            keep_ink=keep_ink,
             writers=writers,
             extensions=extensions,
             sight=sight,

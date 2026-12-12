@@ -69,7 +69,7 @@
                 <button id="reset" class="quiet" data-en="Clear">清空</button>
               </div>
             </div>
-            <input type="file" id="file" hidden accept="image/*,.eqg,.txt" />
+            <input type="file" id="file" hidden accept="image/*,.eqg,.eqh,.txt" />
             <div class="pad">
               <div id="drop">
                 <div id="sourceBlock" hidden>
@@ -162,6 +162,15 @@
                     <select id="outlines">
                       <option value="exact" data-en="Exact only" selected>仅唯一匹配</option>
                       <option value="raw" data-en="Keep pictures">保留原图</option>
+                    </select></label
+                  >
+                  <label id="signMode" hidden
+                    ><span data-en="Historical signs">古文字试读</span>
+                    <select id="signs">
+                      <option value="careful" data-en="Keep uncertain images" selected>
+                        存疑时保留原图
+                      </option>
+                      <option value="first" data-en="Show more readings">显示更多读法</option>
                     </select></label
                   >
                   <label id="printMode" hidden
