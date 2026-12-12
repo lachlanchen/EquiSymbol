@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "int8": {
+      "tests": [
+        {
+          "step": 8192,
+          "size": true,
+          "loss": true,
+          "agreement": true,
+          "speed": true
+        },
+        {
+          "step": 32768,
+          "size": true,
+          "loss": true,
+          "agreement": true,
+          "speed": true
+        }
+      ],
+      "passes": true
+    },
+    "mixed": {
+      "tests": [
+        {
+          "step": 8192,
+          "size": true,
+          "loss": true,
+          "agreement": true,
+          "speed": true
+        },
+        {
+          "step": 32768,
+          "size": true,
+          "loss": false,
+          "agreement": false,
+          "speed": true
+        }
+      ],
+      "passes": false
+    }
+  },
+  "selected": "int8",
+  "inputs": {
+    "evidence/stream-v1/precision/8192.json": "fa0799f7d14a4901c39ad1b8a1ff2861e9ed49d1249a7f38b164d2c03785f069",
+    "evidence/stream-v1/precision/32768.json": "ebc6562eb70300ed5a03f68694c58a9e398f7ca8be84bda39db837819e576ecf"
+  }
+}
