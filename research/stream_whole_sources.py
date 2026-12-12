@@ -167,7 +167,7 @@ def prepare(pin):
         outline = ImageDraw.Draw(normalized)
         for box in p["hits"]:
             a, b, x, y = box["box"]
-            outline.rectangle((a - 644, b, x - 645, y - 1), outline="red", width=2)
+            outline.rectangle((a - 630, b, x - 631, y - 1), outline="red", width=2)
         k = q["ordinal"]
         if k % 8 == 0:
             sheet = Image.new("RGB", (8 * 180, 710), "white")
