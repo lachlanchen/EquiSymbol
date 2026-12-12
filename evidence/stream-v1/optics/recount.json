@@ -1,0 +1,123 @@
+{
+  "inputs": {
+    "evidence/stream-v1/optics/joint.json": "6f12ee3e9098b70adc54055de817687eb6b8d9237b17fd549e86fc2babdb53a1",
+    "evidence/stream-v1/optics/steady.json": "c61dc1e08b78bb2c82abdad5be8e70ebe1fa41dcd27133ba862aca820813f430",
+    "evidence/stream-v1/optics/books.json": "a7800816733137a8f312b23ffe15cb8786f0ecd6ad1c6dcd8e5561b88213e388",
+    "evidence/stream-v1/optics/series.json": "ee7be932c61243a4e4b9f28e45813a424434257c01ad1db403ca476af1621960",
+    "evidence/stream-v1/optics/short.json": "a135c7d20f632b0eddb4356076412209b9df93834df60c3d5663c3a3ee5c1b2b",
+    "evidence/stream-v1/optics/forms-audit.json": "38bff572b1794be6396382dedf4383a2cbb808fcbda6d9e7d64538396b2b6982",
+    "evidence/stream-v1/optical-lock.json": "fbb2e9f7d7414d94ca16c5a7ec75b3169d54a50eb67dba64419718ef85ef0341",
+    "research/verify_stream_optics.py": "5284aafd6ae32088bfbb206d9c9bd458a13d29c1cea63b55e3a403761314f77c",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed"
+  },
+  "verified": {
+    "lines": {
+      "joint/clean": {
+        "raw": 472,
+        "exact": 529,
+        "errors": 1302,
+        "characters": 17521,
+        "raw_errors": 1748,
+        "raw_len": 19973,
+        "examples": 717,
+        "orientation": 717,
+        "lines": 912,
+        "median_seconds": 0.05359838902950287
+      },
+      "joint/altered": {
+        "raw": 224,
+        "exact": 274,
+        "errors": 6013,
+        "characters": 17521,
+        "raw_errors": 7136,
+        "raw_len": 19973,
+        "examples": 717,
+        "orientation": 551,
+        "lines": 1017,
+        "median_seconds": 0.0535478200763464
+      },
+      "joint/known": {
+        "raw": 232,
+        "exact": 275,
+        "errors": 2995,
+        "characters": 17521,
+        "raw_errors": 3875,
+        "raw_len": 19973,
+        "examples": 717,
+        "orientation": 716,
+        "lines": 1221,
+        "median_seconds": 0.13190185092389584
+      },
+      "steady/clean": {
+        "raw": 472,
+        "exact": 529,
+        "errors": 1302,
+        "characters": 17521,
+        "raw_errors": 1748,
+        "raw_len": 19973,
+        "examples": 717,
+        "orientation": 717,
+        "lines": 911,
+        "median_seconds": 0.06341626681387424,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "steady/altered": {
+        "raw": 424,
+        "exact": 467,
+        "errors": 1681,
+        "characters": 17521,
+        "raw_errors": 2164,
+        "raw_len": 19973,
+        "examples": 717,
+        "orientation": 686,
+        "lines": 909,
+        "median_seconds": 0.13939455337822437,
+        "interval": [
+          0.23430962343096234,
+          0.30404463040446306
+        ]
+      }
+    },
+    "books": {
+      "typeset": 180,
+      "pages": 149,
+      "lines": 12575,
+      "anchors": 413,
+      "area": 322,
+      "anywhere": 336,
+      "area_exchanged": 0,
+      "anywhere_exchanged": 7
+    },
+    "strips": {
+      "cases": 540,
+      "n": 2025,
+      "actual": 208,
+      "previous": 0,
+      "changed": 493,
+      "distance": 678,
+      "previous_distance": 3745,
+      "exchange": 0,
+      "exchange_distance": 2631,
+      "attempt": 493,
+      "emitted": 2129,
+      "covered": 1861,
+      "right_positions": 1451,
+      "localized": 489,
+      "correct_axis": 493,
+      "interval": [
+        0.34444444444444444,
+        0.42592592592592593
+      ]
+    },
+    "signs": {
+      "clean": 15299,
+      "capture": 3553
+    }
+  },
+  "run": "909eb7e9fc554041a5538661afe7450a",
+  "seconds": 8.921130688861012,
+  "peak_kib": 776460
+}
