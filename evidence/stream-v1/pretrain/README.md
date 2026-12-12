@@ -25,3 +25,17 @@ After the [benchmark screen](../data-split.md) and per-source filters, a second 
 The [schedule](mixture.json) specifies all 11,534,336 windows in two mixtures. Each window predicts 1,024 positions. At the end of a collection it wraps back to the beginning. Within the first mixture, the gap between successive starting positions in a sorted circular traversal is at most 1,024 in every collection. Thus every retained token is predicted at least once. The [replay](coverage.json) rebuilt a second view of the filtered streams and checked 2,831,050 input and target tokens, including the boundaries where duplicates had been cut. It recounted all 5.97 billion positions. The 4,096 full-width symbols account for 88.35% of them.
 
 The [code](../../../research/stream_mixture.py) verifies both the original [shards](../corpus-sources.json) and the [supplement](../extra-sources.json). On a machine with the verified source partitions, use `python -m research.stream_mixture` once and `python -m research.check_stream_mixture` for the independent traversal. The first command refuses to overwrite a completed schedule.
+
+## Further training at fixed size
+
+After 90,112 updates and 11,811,160,064 target tokens, the [two-card fit](result.json) finished in 47,632 s at 247,966 targets/s. The two RTX 4090 D board counters advanced by 7.82 kWh together. The measurement includes other activity on both boards and omits the rest of the workstation. Peak allocated memory reported by the training processes was 8.57 and 8.25 GB.
+
+The [CPU replay](replay.json) independently scored the exported 79,524,480-parameter model at steps 57,344 and 90,112 on the same 386 validation windows. Each export contains 6,758,400 embedding and readout parameters. Equal weighting of the 13 sources reduced loss from 2.3060 to 2.1867 nats per token. The paired saving was 0.1193 [0.1152, 0.1235] nats. Loss fell in 385 windows. The largest absolute deviation of a source mean from the training evaluation was 0.00089 nats after rounding up.
+
+| Positions in the replay | Count | Loss at 57,344 | Loss at 90,112 | Top one at 57,344 | Top one at 90,112 |
+|---|---:|---:|---:|---:|---:|
+| All, equal position weights | 395,264 | 2.1510 | 2.0463 | 55.07% | 56.73% |
+| Full-width entries | 342,184 | 1.9084 | 1.8191 | 57.87% | 59.39% |
+| Lower-rank entries | 53,080 | 3.7150 | 3.5104 | 37.04% | 39.55% |
+
+The two earliest-book windows carry the same combined weight as the 32 windows in each larger source under the first calculation. The [paired intervals](replay.md) describe windows used in model development. Documents may recur. Both checkpoints use the same rank allocation, so the comparison estimates the change with further training. Free generation requires a separate test. The single-core replay took 3,351 s with 3.53 GB peak memory and zero swap.
