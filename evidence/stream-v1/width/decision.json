@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "evidence/stream-v1/width/8192.json": "e18a6552e403f2589d5e0ffda8cef28dd7bc92665e7ba4ff3db909a4972cd1e9",
+    "evidence/stream-v1/width/32768.json": "8e9f9b1f87b4ac2ff092633c95f8e7cba6cda56e66715ac80cd5b5fa7948d61c"
+  },
+  "checks": [
+    {
+      "arm": "delete-1664",
+      "parameters": 77558400,
+      "worst_mean": 0.02324885142388721,
+      "worst_source": 0.04242589777150929,
+      "qualifies": true
+    },
+    {
+      "arm": "ridge-1664",
+      "parameters": 77558400,
+      "worst_mean": 0.020870394504542054,
+      "worst_source": 0.04117647734785468,
+      "qualifies": true
+    },
+    {
+      "arm": "delete-1600",
+      "parameters": 75592320,
+      "worst_mean": 0.051874182588034085,
+      "worst_source": 0.07756316110281425,
+      "qualifies": false
+    },
+    {
+      "arm": "ridge-1600",
+      "parameters": 75592320,
+      "worst_mean": 0.04500872784272189,
+      "worst_source": 0.0710778524395046,
+      "qualifies": false
+    },
+    {
+      "arm": "delete-1472",
+      "parameters": 71660160,
+      "worst_mean": 0.130028113574193,
+      "worst_source": 0.17646709268232197,
+      "qualifies": false
+    },
+    {
+      "arm": "ridge-1472",
+      "parameters": 71660160,
+      "worst_mean": 0.1097805415517221,
+      "worst_source": 0.15372820332215742,
+      "qualifies": false
+    },
+    {
+      "arm": "delete-1344",
+      "parameters": 67728000,
+      "worst_mean": 0.24556263554198676,
+      "worst_source": 0.3269764702137419,
+      "qualifies": false
+    },
+    {
+      "arm": "ridge-1344",
+      "parameters": 67728000,
+      "worst_mean": 0.2011476479856973,
+      "worst_source": 0.27582354629731753,
+      "qualifies": false
+    }
+  ],
+  "selected": "ridge-1664"
+}
