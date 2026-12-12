@@ -13,3 +13,9 @@ The two configurations each represent 86,454,753 learned scalars, including the 
 The first training crop on CDLI tablet P239304 also survived an unlabelled round trip through the geometric frame with every RGBA byte intact. Its text projection has one object marker and three native addresses. The sender supplied a false hint. The receiver ignored that hint. Neither the shape's meaning nor the ability to name it follows from this check.
 
 [Replay with input hashes](replay.json) · [CPU audit](../../../research/check_stream_interface.py) · [optional partner protocol](../partner-plan.md). The local models and original source material are needed for reproduction.
+
+## Parallel decoding
+
+[Grouped generation](../../../radial/stream_batch.py) gives each prompt its own rotary origin, causal attention, eligible copy positions, UTF-8 state and stopping rule. Padding cannot provide a syllable or a key. At every step a grouped visual relay reconstructs the actual next input from its spelling and equal-symbol factors. The grouped and serial paths can round differently.
+
+The [one-core check](batch.json) at update 32,768 comprised one document prefix from each of 13 collections plus the four original preview prefixes. It compared all hidden states in each prefix and then generated up to 32 new symbols. All 17 responses and stops agreed. The maximum initial score change was 0.0000391 and the largest change in selected log probability was 0.0000131. The 17 independent calls took 28.83 seconds together. One grouped call took 5.85 seconds, a factor of 4.93 in throughput for this mix. These timings exclude loading and describe this CPU run only.
