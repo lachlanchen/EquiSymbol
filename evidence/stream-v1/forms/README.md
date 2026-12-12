@@ -15,3 +15,16 @@ For each page, the [word comparison](../forms-plan.md) counts each occurrence on
 The [decision](decision.json) selects suppression followed by local observation. Mean F1 rose by 18.27 points against the original path, with a paired page interval of 15.48 to 21.18 points. The first improved form, 0000971160, went from one to 45 matches among 140 printed words. On the first loss, 0001463448, the count fell from 15 to 14 among 95. All 149 diagnostic forms met the size conditions. One of 728 control lines also qualified, remaining incorrect on every path. The 156 original book pages and 180 layout images followed their previous routes.
 
 A majority of word occurrences still failed. The first page shows ordinary Latin letters confused with less frequent symbols, split lines and extra marks. More work on recognition and the positioning of small print is warranted. These development comparisons and the [predeclared criteria](../forms-recovery-plan.md) support selection within this experiment only.
+
+## Recognizing the small print
+
+Increasing [layout resolution](detail-choice.json) improved mean F1 across these sheets from 46.2% to 49.7%. Knowing where a word begins still leaves a transcription problem. In a [diagnostic](words.json) with the annotated word boxes supplied, the standard reader recovered 12,293 out of 22,090 words. A restriction to printable Latin symbols raised that count to 12,815.
+
+A [small recurrent layer](../../../radial/glyph_stencil.py) now reads two levels of the existing convolution. It proposes a transcription of a whole line and can defer to the multilingual classifier. We reserved the [30 pages with smallest image hashes](internal.json) before fitting it. The [feature set](features.json) combines 119 forms with reduced-size print from the existing training collection. The [fit](stencil.json) used 228,898 additional parameters, 65,566 examples per pass, 12 passes and 12,187 updates in 2,713 seconds on one CPU core.
+
+| Automatically observed development pages | Previous F1 | Recurrent F1 | Previous spatial recall | Recurrent spatial recall |
+|---|---:|---:|---:|---:|
+| 119 used for fitting | 49.4% | 64.6% | 51.1% | 66.3% |
+| 30 reserved for validation | 50.9% | 66.1% | 52.4% | 67.1% |
+
+All 30 validation forms improved in [paired comparison](stencil-choice.json). The mean F1 gain was 15.2 percentage points with a 95% page interval of 12.9 to 17.6. On the first of these forms, 0000989556, the model recovered 161 of 237 words, up from 102. Median inference time for these 30 was 2.19 seconds per page. One of the 728 earlier line images met the small-print conditions and remained incorrect. No original book or typeset page changed routes. The [selection rule](../readout-plan.md) retains the additional readout. Earlier geometry decisions used all 149 forms. An independent transfer comparison requires the separate 50 test forms.
