@@ -1,0 +1,167 @@
+{
+  "inputs": {
+    "evidence/stream-v1/focus-plan.md": "3be9f4458e0c4944e515cd46c01db3dd42eb9720e061b2e3ffc4b09123fc1eef",
+    "evidence/stream-v1/chat/episodes.json": "cb75a8d640afd143a96e5316396815f6c60e1992ed434d0e2e8031bb373da91b",
+    "research/stream_focus_data.py": "e7fd4b091fb97e2cca9fa4c9bbc93118d7e1e01fb768bd36ebd1ca123898504d",
+    "research/stream_episodes.py": "68d80221ac669cca9b2bb9e9b32a3134ecdd87e6f4d69b7309cb6d957ae0a327",
+    "research/stream_reading.py": "3afc04a47c3959c38d2a8bb53f8975bc1350ec9914fd2e5cec78eacdbaa667be",
+    "research/stream_turns.py": "935ce74d69bb6f3ce6d49dd7220673956e691b3fcfaeda9d0494e70c0d086876",
+    "evidence/stream-v1/chat/spans.json": "494d0ee922489f52b582cfeba07ce170e3a37ed06644c15d9563e76ebf911a00",
+    "evidence/stream-v1/chat/passage.json": "6ca09a8291c77c730b6eff5d09afa26407ceacc704b2d7dbad91b6486e4b5844",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed"
+  },
+  "official_dev": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "counts": {
+    "squad/verified": 92542,
+    "squad/eligible": 73828,
+    "squad/reserved": 18690,
+    "squad/length": 24,
+    "squad/repeated_or_contact": 8,
+    "search/verified": 8918,
+    "search/length": 6079,
+    "search/eligible": 1972,
+    "search/filter": 101,
+    "search/target_or_query": 766,
+    "zhidao/verified": 36077,
+    "zhidao/length": 28509,
+    "zhidao/target_or_query": 4845,
+    "zhidao/eligible": 2641,
+    "zhidao/filter": 81,
+    "zhidao/reserved": 1
+  },
+  "splits": {
+    "fit": {
+      "en": {
+        "n": 4096,
+        "groups": 328,
+        "pages": 328,
+        "min_tokens": 1040,
+        "median_tokens": 8974.0,
+        "max_tokens": 20847
+      },
+      "zh": {
+        "n": 4096,
+        "groups": 4092,
+        "pages": 4029,
+        "min_tokens": 1025,
+        "median_tokens": 1623.0,
+        "max_tokens": 21641
+      },
+      "squad": {
+        "n": 4096,
+        "groups": 328,
+        "pages": 328,
+        "min_tokens": 1040,
+        "median_tokens": 8974.0,
+        "max_tokens": 20847
+      },
+      "zhidao": {
+        "n": 2343,
+        "groups": 2343,
+        "pages": 2286,
+        "min_tokens": 1025,
+        "median_tokens": 1590.0,
+        "max_tokens": 20765
+      },
+      "search": {
+        "n": 1753,
+        "groups": 1752,
+        "pages": 1743,
+        "min_tokens": 1025,
+        "median_tokens": 1679.0,
+        "max_tokens": 21641
+      }
+    },
+    "internal": {
+      "en": {
+        "n": 320,
+        "groups": 23,
+        "pages": 23,
+        "min_tokens": 3071,
+        "median_tokens": 8478.0,
+        "max_tokens": 17187
+      },
+      "zh": {
+        "n": 290,
+        "groups": 290,
+        "pages": 290,
+        "min_tokens": 1028,
+        "median_tokens": 1565.0,
+        "max_tokens": 12137
+      },
+      "squad": {
+        "n": 320,
+        "groups": 23,
+        "pages": 23,
+        "min_tokens": 3071,
+        "median_tokens": 8478.0,
+        "max_tokens": 17187
+      },
+      "zhidao": {
+        "n": 180,
+        "groups": 180,
+        "pages": 180,
+        "min_tokens": 1028,
+        "median_tokens": 1568.0,
+        "max_tokens": 11996
+      },
+      "search": {
+        "n": 110,
+        "groups": 110,
+        "pages": 110,
+        "min_tokens": 1029,
+        "median_tokens": 1556.5,
+        "max_tokens": 12137
+      }
+    },
+    "assessment": {
+      "en": {
+        "n": 768,
+        "groups": 48,
+        "pages": 48,
+        "min_tokens": 3449,
+        "median_tokens": 7864.5,
+        "max_tokens": 22084
+      },
+      "zh": {
+        "n": 8,
+        "groups": 8,
+        "pages": 8,
+        "min_tokens": 1071,
+        "median_tokens": 1775.0,
+        "max_tokens": 2804
+      },
+      "squad": {
+        "n": 768,
+        "groups": 48,
+        "pages": 48,
+        "min_tokens": 3449,
+        "median_tokens": 7864.5,
+        "max_tokens": 22084
+      },
+      "zhidao": {
+        "n": 5,
+        "groups": 5,
+        "pages": 5,
+        "min_tokens": 1151,
+        "median_tokens": 1498.0,
+        "max_tokens": 2804
+      },
+      "search": {
+        "n": 3,
+        "groups": 3,
+        "pages": 3,
+        "min_tokens": 1071,
+        "median_tokens": 2052.0,
+        "max_tokens": 2618
+      }
+    }
+  },
+  "packed": {
+    "fit": "2343a782bede15f395ed82699c10da98af4aa2620c76c89fb75492af889c9aa7",
+    "internal": "0197583cf813d8d5d47b0a1adec4fa0009c4a704ccb34f8505cf012e2a049526",
+    "assessment": "ce6b2176fda1ce9bd3c6d541ae2225cd265d6a7f5a779be149d18af71e402e5c"
+  },
+  "seconds": 274.6127496063709,
+  "invocation": "447c536133c74ceb968746a18810e2c3"
+}
