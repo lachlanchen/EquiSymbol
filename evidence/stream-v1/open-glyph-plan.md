@@ -12,3 +12,7 @@ Use manual sign boxes in [Dencker et al.](https://doi.org/10.1371/journal.pone.0
 * Keep the Tibetan, Chinese, alphabetic or cuneiform identity of a sign optional in the format. Repeated readings must not merge separate locations. Reserve a separate namespace for model controls. The output may be a pure image with lossless individual cells and a secondary projection to text. No evaluation annotation is allowed in the caller for an unmarked image.
 
 The open source trial requires at least 16 compatible test tablets. Below that threshold retain only descriptive results. Inspect training and development geometry only before fitting. Specify the implementation, resource limit, visual teacher control and stopping decision before the new training. The main language trainer keeps both GPUs until completion.
+
+### Source-format note before any prediction
+
+The count of 39 training identifiers beginning with P includes P336663b. Only 38 have the exact catalog form P and six digits. Exclude the suffixed identifier with its 53 training boxes rather than assuming a mapping to the primary composite. A further 214 training annotations have explicit global coordinates but segment index −1. Count their individual rectangles as annotated areas. No numbered test tablet uses segment −1. The official test enrollment is unchanged.
