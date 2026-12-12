@@ -13,3 +13,9 @@ Keep a single instance of any final assistant prompt across tasks in each partit
 ## Checks
 
 Audit the two partitions by rereading their indexes and original offsets. Keep the compact row maps and development keys local. Record each issue separately, hash every output, and report counts for each task before scheduling. Retain all available source classes after these restrictions. An incorrect symbol flag, a gap in a file, or a shared family or prefix across the final partitions invalidates the export. No weights are changed by this step. Use one CPU, 6 GiB of memory, zero swap and a 90-minute time limit per pass.
+
+### Small-family correction before training
+
+The first admission pass stopped before producing a training map. All 1,998 Everyday Conversations episodes begin with just four normalized user requests. The rule above would have moved all 1,998 to development. The check requiring representation of every task in both sets caught the empty training group. No generation or optimization had run on these episodes.
+
+For any task with at most four families and no existing development family, take one lowest-digest family and keep the remainder eligible for training. Apply all other exclusions unchanged. This affects Everyday Conversations only. A single held opening is an internal diagnostic, with no claim about the distribution of dialogue starts. Retain the failed setup's digest `346d8f69b9b08164a4f081ad3dc6c198f5e11d73585cbaddf8b0195a32c370d0` and the reason for the correction.
