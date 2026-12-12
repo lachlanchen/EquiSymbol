@@ -1,0 +1,287 @@
+{
+  "inputs": {
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/research/check_stream_spelling.py": "5bb91e057999b3fc8c837257a735446538491ad9a9b63775e7716456fa2c0c47",
+    "evidence/stream-v1/forms/internal.json": "3f63099a436c8de932462a1d561fe5c27d0a938cb478dc037d63481b2f831fd9",
+    "evidence/stream-v1/spelling-plan.md": "74ee9bd9ee256fa947dce048b533103d74523cdba505289289deeeb1954b216d",
+    "evidence/stream-v1/forms/letter-prior.json": "e44a737fe51eea770c047171008a984944e55f13d50006b0347d539fecfdd7b5",
+    "evidence/stream-v1/forms/stencil-choice.json": "cedfdc4def853048a5cda6e1fbb2602a37dae157f5d29cc2b8d12d8c3d833dc9",
+    "evidence/stream-v1/forms/stencil.json": "02e1b5acee41fbbd4bd963d68f266fc4bb7f4410c30bd9f5443532e09cbeb543",
+    "evidence/stream-v1/forms/training-stencil.json": "6d175c832fd84d33d4e593a5e24ff40f7c6901bdbcc2eb4f24b70635c53fb8b2",
+    "radial/glyph_prefix.py": "c5858724b42dbfa4a07e6f54b717f130862614596120b214d80ff4c23a7a65d3",
+    "tests/test_glyph_prefix.py": "408c231ee14f6030a2d6eb4bbdae0763e56994d855f9201183349a8fb2131329",
+    "research/stream_forms.py": "e6582b757aec3a6957dec811e31a8f4317863c7f9ca025d4aed18e5cf51b1251"
+  },
+  "max_prior_drift": 1.799999999996249e-06,
+  "results": {
+    "greedy": {
+      "metrics": {
+        "pages": 30,
+        "mean": {
+          "precision": 0.6427250180336102,
+          "recall": 0.6821021537692779,
+          "f1": 0.6609295724092223,
+          "spatial_recall": 0.6714981677655861,
+          "ink": 0.059473692532443966,
+          "lines": 58.333333333333336,
+          "wrong": 0.10348190853221066
+        },
+        "micro": {
+          "precision": 0.6343756833588454,
+          "recall": 0.677170868347339,
+          "f1": 0.6550750818561589,
+          "spatial_recall": 0.6661998132586368,
+          "order": 0.9921203438395415
+        },
+        "total": {
+          "hits": 2901,
+          "emitted": 4573,
+          "expected": 4284,
+          "spatial": 2854,
+          "order_ok": 9695,
+          "order_pairs": 9772,
+          "lines": 1750,
+          "vertical": 0
+        },
+        "directions": {
+          "0": 30
+        },
+        "f1_over_wrong": {
+          "mean": 0.5574476638770117,
+          "interval": [
+            0.5117176687342427,
+            0.6048276126376679
+          ]
+        },
+        "f1": {
+          "mean": 0.6609295724092225,
+          "interval": [
+            0.6133431738910229,
+            0.7083393891665943
+          ]
+        },
+        "median_seconds": 2.9533912828192115
+      },
+      "raw": "e2a21dbc5dc71991c2f470487ee3cab08d1ed19c618859f57600763e876c6555",
+      "ledger": "74e52ea28bca288604df804a01f1a2bea2ef07a041292c28ad3486b6ec1b9dec",
+      "controls": {
+        "line": {
+          "n": 728,
+          "eligible": 1,
+          "delta": 0,
+          "changed": 0
+        },
+        "original": {
+          "n": 156
+        },
+        "typeset": {
+          "n": 180
+        }
+      },
+      "delta": {
+        "f1": {
+          "mean": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "spatial_recall": {
+          "mean": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "qualified": false,
+      "better": 0,
+      "worse": 0
+    },
+    "beam": {
+      "metrics": {
+        "pages": 30,
+        "mean": {
+          "precision": 0.643323605167534,
+          "recall": 0.6840930426276486,
+          "f1": 0.6621499198977517,
+          "spatial_recall": 0.6734737992281963,
+          "ink": 0.059473692532443966,
+          "lines": 58.733333333333334,
+          "wrong": 0.10400058600058733
+        },
+        "micro": {
+          "precision": 0.6355303360977739,
+          "recall": 0.6797385620915033,
+          "f1": 0.656891495601173,
+          "spatial_recall": 0.6685340802987861,
+          "order": 0.9921316165951359
+        },
+        "total": {
+          "hits": 2912,
+          "emitted": 4582,
+          "expected": 4284,
+          "spatial": 2864,
+          "order_ok": 9709,
+          "order_pairs": 9786,
+          "lines": 1762,
+          "vertical": 0
+        },
+        "directions": {
+          "0": 30
+        },
+        "f1_over_wrong": {
+          "mean": 0.5581493338971643,
+          "interval": [
+            0.5130041286184812,
+            0.6051209628568219
+          ]
+        },
+        "f1": {
+          "mean": 0.6621499198977517,
+          "interval": [
+            0.6145990734205801,
+            0.7094108044201587
+          ]
+        },
+        "median_seconds": 2.840718721970916
+      },
+      "raw": "926af157fa956385198a864bda871fd7608264eeab309e1f3ac70ba460035b4c",
+      "ledger": "bf529713c0ddde8a2f255875ff2773e0e8e080bf406880914b61ddb245d8f249",
+      "controls": {
+        "line": {
+          "n": 728,
+          "eligible": 1,
+          "delta": 0,
+          "changed": 0
+        },
+        "original": {
+          "n": 156
+        },
+        "typeset": {
+          "n": 180
+        }
+      },
+      "delta": {
+        "f1": {
+          "mean": 0.0012203474885291831,
+          "interval": [
+            -0.0002965222890512646,
+            0.0028336838414190412
+          ]
+        },
+        "spatial_recall": {
+          "mean": 0.0019756314626101167,
+          "interval": [
+            0.0006902268760907511,
+            0.0035101346026439493
+          ]
+        }
+      },
+      "qualified": false,
+      "better": 11,
+      "worse": 7
+    },
+    "spelling": {
+      "metrics": {
+        "pages": 30,
+        "mean": {
+          "precision": 0.6610678483660953,
+          "recall": 0.7021288206668552,
+          "f1": 0.6800695863368522,
+          "spatial_recall": 0.6920310339322903,
+          "ink": 0.059473692532443966,
+          "lines": 58.63333333333333,
+          "wrong": 0.10503548686913926
+        },
+        "micro": {
+          "precision": 0.6534761696545693,
+          "recall": 0.6977124183006536,
+          "f1": 0.6748701738541432,
+          "spatial_recall": 0.6869747899159664,
+          "order": 0.9923146022557141
+        },
+        "total": {
+          "hits": 2989,
+          "emitted": 4574,
+          "expected": 4284,
+          "spatial": 2943,
+          "order_ok": 9942,
+          "order_pairs": 10019,
+          "lines": 1759,
+          "vertical": 0
+        },
+        "directions": {
+          "0": 30
+        },
+        "f1_over_wrong": {
+          "mean": 0.5750340994677131,
+          "interval": [
+            0.5304740664353707,
+            0.621417737690019
+          ]
+        },
+        "f1": {
+          "mean": 0.6800695863368522,
+          "interval": [
+            0.6334834274183179,
+            0.7263092988679647
+          ]
+        },
+        "median_seconds": 3.062935837544501
+      },
+      "raw": "7d30b0d5c18a4701ea1b7ef65f3fd195039e8b71b981e5ccb55f18c6de84e5b2",
+      "ledger": "c9d1afac34abe8d4c245de227515f48cc53789601179c2ff96c31673c74faf46",
+      "controls": {
+        "line": {
+          "n": 728,
+          "eligible": 1,
+          "delta": 0,
+          "changed": 0
+        },
+        "original": {
+          "n": 156
+        },
+        "typeset": {
+          "n": 180
+        }
+      },
+      "delta": {
+        "f1": {
+          "mean": 0.019140013927629863,
+          "interval": [
+            0.013667250201284108,
+            0.024766165362209522
+          ]
+        },
+        "spatial_recall": {
+          "mean": 0.02053286616670415,
+          "interval": [
+            0.014619856887017354,
+            0.02667082635493941
+          ]
+        }
+      },
+      "qualified": true,
+      "better": 25,
+      "worse": 0,
+      "versus_beam": {
+        "f1": {
+          "mean": 0.017919666439100684,
+          "interval": [
+            0.012651624335913098,
+            0.02334757913452657
+          ]
+        },
+        "spatial_recall": {
+          "mean": 0.018557234704094032,
+          "interval": [
+            0.012968905914999522,
+            0.024351356520471226
+          ]
+        }
+      }
+    }
+  },
+  "selected": "spelling",
+  "seconds": 265.844200251624
+}

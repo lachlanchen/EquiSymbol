@@ -28,3 +28,15 @@ A [small recurrent layer](../../../radial/glyph_stencil.py) now reads two levels
 | 30 reserved for validation | 50.9% | 66.1% | 52.4% | 67.1% |
 
 All 30 validation forms improved in [paired comparison](stencil-choice.json). The mean F1 gain was 15.2 percentage points with a 95% page interval of 12.9 to 17.6. On the first of these forms, 0000989556, the model recovered 161 of 237 words, up from 102. Median inference time for these 30 was 2.19 seconds per page. One of the 728 earlier line images met the small-print conditions and remained incorrect. No original book or typeset page changed routes. The [selection rule](../readout-plan.md) retains the additional readout. Earlier geometry decisions used all 149 forms. An independent transfer comparison requires the separate 50 test forms.
+
+## When two readings nearly tie
+
+A [prefix decoder](../../../radial/glyph_prefix.py) keeps eight candidate strings, combines retained alignments of each, and records placements along the strongest retained path. An optional [531,441-byte table](letter-prior.json) scores the next Latin letter or word boundary from the previous three letters. It saw 22,229,813 letters from the training windows of English Wikipedia. It stores no word list. The table cannot recover characters excluded by the visual search.
+
+| Path through the same frozen features | Mean F1 | Mean spatial recall | Median seconds |
+|---|---:|---:|---:|
+| Best symbol at each frame | 66.09% | 67.15% | 2.95 |
+| Eight candidate strings | 66.21% | 67.35% | 2.84 |
+| Eight candidates and a letter prior | 68.01% | 69.20% | 3.06 |
+
+On the same 30 validation images, the [paired change](prefix.json) with the table was +1.91 points against the frame decoder (95% interval +1.37 to +2.48) and +1.79 points against search alone (+1.27 to +2.33). The table improved 25 images and tied five. These are development comparisons under the [registered rule](../spelling-plan.md). Timings are from a separate interleaved run of the three decoders. No line or book control changed text. A replay initially stopped on a confidence difference. New and original code in the same process agreed on that image. On the full replay all earlier greedy texts, boxes, frame intervals, IDs and grades agreed, with a maximum confidence difference of 0.0000018 across processes. [Alignment tests](../../../tests/test_glyph_prefix.py) enumerate small examples, including a repeated letter and a reversal of the frame-wise prediction.
