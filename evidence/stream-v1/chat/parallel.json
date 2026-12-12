@@ -1,0 +1,148 @@
+{
+  "inputs": {
+    "evidence/stream-v1/chat-data-plan.md": "918c8bf89481b0a054609919d7bbbfb8922858ce4f4d6bf908fc929fe2312aaf",
+    "evidence/stream-v1/language-reservation.json": "ce9750d473bf9cea746924a9a3ef83fe6eeaaff630d6d7ec2b5c48ec6e6857e7",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_dialogue.py": "fbf4ae0241e309abfa5b81b3564ef874effe9e28473687fb02980fd5d187de24",
+    "research/stream_turns.py": "935ce74d69bb6f3ce6d49dd7220673956e691b3fcfaeda9d0494e70c0d086876",
+    "research/stream_filter.py": "ac5caa2b2ed904daab977ac04bcd756f97daed9b73aae35285ffc833a20d2a03",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/news_commentary/v18.en-zh.tsv.gz": "47288c33b6b3f6c2494da0bda3c66e5ff2ba5891a1b2334a309ec4275255543b",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/ted2020/en-zh_cn.txt.zip": "f1a4e205458d67318d1eee31121c5350b3748caa2bca654a6b52a4a69e8d6202",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/opus100-en-zh/train.parquet": "e48b522a92493526c39bb9417a5ece77cf406b07c59797bc652072b296914dd9",
+    "research/stream_parallel.py": "f3cf769f85b42d8aa21d77c69bc6c579a357d5f08ee42ec63f3378ef104f8723"
+  },
+  "counts": {
+    "news/addresses": 373736,
+    "news/language": 4731,
+    "news/empty or invalid": 12667,
+    "news/contact or markup": 62,
+    "news/length mismatch": 381,
+    "news/repeated side": 1205,
+    "news/repetition": 31,
+    "news/held-boolq": 1,
+    "news/held-mlqa-en": 15,
+    "news/overlong": 2,
+    "news/held-arc": 1,
+    "news/held-c3-m": 2,
+    "ted/addresses": 402919,
+    "ted/length mismatch": 1261,
+    "ted/empty or invalid": 3827,
+    "ted/repeated side": 10099,
+    "ted/repetition": 86,
+    "ted/language": 2240,
+    "ted/contact or markup": 32,
+    "ted/held-mlqa-en": 40,
+    "ted/token limit": 12,
+    "ted/overlong": 17,
+    "ted/held-c3-m": 4,
+    "ted/held-arc": 15,
+    "ted/held-exact": 2,
+    "opus/addresses": 1000000,
+    "opus/repeated side": 140273,
+    "opus/language": 59148,
+    "opus/contact or markup": 2641,
+    "opus/length mismatch": 11495,
+    "opus/held-mlqa-en": 977,
+    "opus/overlong": 291,
+    "opus/repetition": 144,
+    "opus/token limit": 83,
+    "opus/held-boolq": 2,
+    "opus/empty or invalid": 9,
+    "opus/held-arc": 1,
+    "opus/held-c3-d": 1
+  },
+  "groups": {
+    "news": {
+      "added": {
+        "fit": {
+          "positions": 61622253,
+          "supervised": 27156102,
+          "episodes": 707770,
+          "queries": 0,
+          "answers": 707770,
+          "images": 0,
+          "sources": 0,
+          "families": 353885
+        },
+        "dev": {
+          "positions": 130626,
+          "supervised": 57382,
+          "episodes": 1506,
+          "queries": 0,
+          "answers": 1506,
+          "images": 0,
+          "sources": 0,
+          "families": 753
+        }
+      },
+      "removed": {}
+    },
+    "ted": {
+      "added": {
+        "fit": {
+          "positions": 52515021,
+          "supervised": 22282244,
+          "episodes": 769008,
+          "queries": 0,
+          "answers": 769008,
+          "images": 0,
+          "sources": 0,
+          "families": 384504
+        },
+        "dev": {
+          "positions": 104685,
+          "supervised": 44118,
+          "episodes": 1560,
+          "queries": 0,
+          "answers": 1560,
+          "images": 0,
+          "sources": 0,
+          "families": 780
+        }
+      },
+      "removed": {}
+    },
+    "opus": {
+      "added": {
+        "fit": {
+          "positions": 117493215,
+          "supervised": 50642651,
+          "episodes": 1566692,
+          "queries": 0,
+          "answers": 1566692,
+          "images": 0,
+          "sources": 0,
+          "families": 783346
+        },
+        "dev": {
+          "positions": 233765,
+          "supervised": 100141,
+          "episodes": 3178,
+          "queries": 0,
+          "answers": 3178,
+          "images": 0,
+          "sources": 0,
+          "families": 1589
+        }
+      },
+      "removed": {}
+    }
+  },
+  "files": {
+    "news/dev.idx": "5acca0e047ff791164ce1afaf48ac1ca4cee50b59a772c3e2fd71a1cd0be9d5a",
+    "news/dev.u16": "d694ba5003055bf14ae00b43ab823560dd5761080f5074eda1d4cc5137015200",
+    "news/fit.idx": "2c2956a205765873f00d2aa44b185ed94d6bf361f8882377e8a3cc6fc9f2dbcd",
+    "news/fit.u16": "8f79829f601ea2c92537136c26ac9f4343d4d722a36df8c9b56b725e7a4c4f66",
+    "opus/dev.idx": "b7138c43892ce04ede045a940e484273b99ff9bf43c8e9f612d1cd13a9dc90a5",
+    "opus/dev.u16": "340f1eef4fa19b920eef2920df74815f281796478e6c445e2a6f1509a700d639",
+    "opus/fit.idx": "54f778e0b6c78bffe4cee140f7b5614fe0142c2b3656cad0c381a79540b73b32",
+    "opus/fit.u16": "34b207d49a79d84a49683e6afd7adfeba44e228ee6e15e4cd670242b84db42f8",
+    "ted/dev.idx": "5215b5918adb11cdda8ea2ef2f3f685aeeb587b91f0ad923b861706b855de966",
+    "ted/dev.u16": "5dd13f5a05e0318fbf83f9810cf329b84ac4754eef3787b5932037fbaacfc470",
+    "ted/fit.idx": "70787274f55aa6e11469256284c20a76cccb319551a3582b7234537a08816b4d",
+    "ted/fit.u16": "b0ff6096d187fc64a2530c79ab5dac35a1cf511513e930f5de520791aa9c8e2c"
+  },
+  "alphabet": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+  "seconds": 645.5230990266427
+}

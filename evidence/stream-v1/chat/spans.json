@@ -1,0 +1,231 @@
+{
+  "inputs": {
+    "evidence/stream-v1/chat-data-plan.md": "918c8bf89481b0a054609919d7bbbfb8922858ce4f4d6bf908fc929fe2312aaf",
+    "evidence/stream-v1/language-reservation.json": "ce9750d473bf9cea746924a9a3ef83fe6eeaaff630d6d7ec2b5c48ec6e6857e7",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_dialogue.py": "fbf4ae0241e309abfa5b81b3564ef874effe9e28473687fb02980fd5d187de24",
+    "research/stream_turns.py": "935ce74d69bb6f3ce6d49dd7220673956e691b3fcfaeda9d0494e70c0d086876",
+    "research/stream_filter.py": "ac5caa2b2ed904daab977ac04bcd756f97daed9b73aae35285ffc833a20d2a03",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "research/stream_reading.py": "3afc04a47c3959c38d2a8bb53f8975bc1350ec9914fd2e5cec78eacdbaa667be",
+    "research/native_copy_data.py": "04fa70dd755a62b2295ef9e93eb8a2c10f27aa6f2005eb48b798e6442a284de1",
+    "research/stream_instructions.py": "9829649e634c7cbf634140f8861846e5d15756bc0b35d85060f4bc5a38aec145",
+    ".local/squad/train-v1.1.json": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/cmrc2018/cmrc2018_train.json": "5497aa2f81908e31d6b0e27d99b1f90ab63a8f58fa92fffe5d17cf62eba0c212",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/coqa/train-official.json": "b0fdb2bc1bd38dd3ca2ce5fa2ac3e02c6288ac914f241ac409a655ffb6619fa6"
+  },
+  "counts": {
+    "squad/candidates": 87599,
+    "squad/held-mlqa-en": 4813,
+    "squad/held-boolq": 58,
+    "squad/held-xquad-en": 9,
+    "squad/missing field": 5,
+    "cmrc/candidates": 10142,
+    "cmrc/held-mlqa-zh": 56,
+    "cmrc/contact or identity": 2,
+    "coqa/questions": 108647,
+    "coqa/held-mlqa-en": 1101,
+    "coqa/held-xquad-en": 7,
+    "coqa/held-boolq": 33,
+    "coqa/story too long": 17,
+    "coqa/held-source-copy": 3,
+    "coqa/held-arc": 2
+  },
+  "groups": {
+    "squad": {
+      "added": {
+        "fit": {
+          "positions": 18695658,
+          "supervised": 609454,
+          "episodes": 82662,
+          "queries": 0,
+          "answers": 82662,
+          "images": 0,
+          "sources": 0,
+          "families": 442
+        }
+      },
+      "removed": {
+        "repeated input": 24,
+        "of which conflicting replies": 24,
+        "duplicate episode": 23,
+        "length": 5
+      }
+    },
+    "squad-doc": {
+      "added": {
+        "fit": {
+          "positions": 18377680,
+          "supervised": 609324,
+          "episodes": 82653,
+          "queries": 0,
+          "answers": 82653,
+          "images": 55013,
+          "sources": 27640,
+          "families": 442
+        }
+      },
+      "removed": {
+        "repeated input": 29,
+        "of which conflicting replies": 29,
+        "duplicate episode": 27,
+        "length": 5
+      }
+    },
+    "squad-follow": {
+      "added": {
+        "fit": {
+          "positions": 5388198,
+          "supervised": 566342,
+          "episodes": 18098,
+          "queries": 0,
+          "answers": 76333,
+          "images": 8994,
+          "sources": 9104,
+          "families": 442
+        }
+      },
+      "removed": {
+        "length": 2
+      }
+    },
+    "cmrc": {
+      "added": {
+        "fit": {
+          "positions": 5350707,
+          "supervised": 196474,
+          "episodes": 10030,
+          "queries": 0,
+          "answers": 10030,
+          "images": 0,
+          "sources": 0,
+          "families": 2383
+        },
+        "dev": {
+          "positions": 7359,
+          "supervised": 470,
+          "episodes": 14,
+          "queries": 0,
+          "answers": 14,
+          "images": 0,
+          "sources": 0,
+          "families": 4
+        }
+      },
+      "removed": {
+        "length": 40
+      }
+    },
+    "cmrc-doc": {
+      "added": {
+        "fit": {
+          "positions": 5308304,
+          "supervised": 196311,
+          "episodes": 10030,
+          "queries": 0,
+          "answers": 10030,
+          "images": 6660,
+          "sources": 3370,
+          "families": 2384
+        },
+        "dev": {
+          "positions": 7346,
+          "supervised": 470,
+          "episodes": 14,
+          "queries": 0,
+          "answers": 14,
+          "images": 12,
+          "sources": 2,
+          "families": 4
+        }
+      },
+      "removed": {
+        "length": 40
+      }
+    },
+    "cmrc-follow": {
+      "added": {
+        "fit": {
+          "positions": 1384491,
+          "supervised": 178588,
+          "episodes": 2202,
+          "queries": 0,
+          "answers": 9366,
+          "images": 1094,
+          "sources": 1108,
+          "families": 2202
+        },
+        "dev": {
+          "positions": 2753,
+          "supervised": 470,
+          "episodes": 4,
+          "queries": 0,
+          "answers": 14,
+          "images": 1,
+          "sources": 3,
+          "families": 4
+        }
+      },
+      "removed": {
+        "length": 145
+      }
+    },
+    "coqa": {
+      "added": {
+        "fit": {
+          "positions": 3992366,
+          "supervised": 494921,
+          "episodes": 6033,
+          "queries": 0,
+          "answers": 88936,
+          "images": 3050,
+          "sources": 2983,
+          "families": 6033
+        },
+        "dev": {
+          "positions": 2316,
+          "supervised": 336,
+          "episodes": 3,
+          "queries": 0,
+          "answers": 56,
+          "images": 3,
+          "sources": 0,
+          "families": 3
+        }
+      },
+      "removed": {}
+    }
+  },
+  "files": {
+    "cmrc/dev.idx": "5e2a4f7a282212bea2843c1c8bf432134de8568d1f7844827883c7b7945a6b3c",
+    "cmrc/dev.u16": "1ec1bf9d16bd42012f21a4f86581b4b4acb23942458781652050ac9e9dd27aae",
+    "cmrc/fit.idx": "ec2143130878d3f00c54479bdf9ba14cc111fd25c8f1fb875126827b4ac29a0c",
+    "cmrc/fit.u16": "8afb11077668f7ee39d7daff17b34fa8004fd1c23745699118a51b557a4b3854",
+    "cmrc-doc/dev.idx": "0895245b677283fc2d5b0f014ccf78e3d99911ab99025e9105bbd6d4ad4be464",
+    "cmrc-doc/dev.u16": "bc6b913f930c27f70ffd1fe7a9274b0a54c6d3d697e4cbf7383c753ef17b58bd",
+    "cmrc-doc/fit.idx": "6488e16c74ef478c46841e4d8bd851d4526697b22830438fdbe903e1b3261a94",
+    "cmrc-doc/fit.u16": "f26d1baa560d1699da091e7eaaaa21968dd6a45333e425625cbfc231535216d5",
+    "cmrc-follow/dev.idx": "7f2c2663edbb5ae2898cc2f9fc5f56d71aa810862d308288d8b3a0ed83081131",
+    "cmrc-follow/dev.u16": "eb9aba05ecd6d6174e1ec3be595208e9e778984d50ee2a82b3ecd00f48dc7e08",
+    "cmrc-follow/fit.idx": "c2a004315135db3a3d8e19206894833322c01fdb9684e47c478cf2cd36831558",
+    "cmrc-follow/fit.u16": "a41fae22d54b3d7c9e032f2c959fb6e0f1ca8e109c4a2acaa379679fe46044b7",
+    "coqa/dev.idx": "1093376db24f1151f6331773e1128f17eab87f13c53765aa085c6cd791d3c1b3",
+    "coqa/dev.u16": "9c0e51ba5c73eb8fc3b0171d4dd82a322ea7dbbe39220559e5ca7996d73c81ce",
+    "coqa/fit.idx": "54a2c3f2e1ab403a9d13a219678fe897bce57d23f204e695234154e59da4d67b",
+    "coqa/fit.u16": "1f7482d6808f26e4c05e6fdd961a0e5ebca30d258d4fa09341cc9c3cbdbd7c17",
+    "squad/dev.idx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "squad/dev.u16": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "squad/fit.idx": "79c407dbd1fc8b86520321e2f7dcb03cdc48acc53a544d7f53da03852c8f25e4",
+    "squad/fit.u16": "47a2e8784d28ee0908f4fac215d2f7f8e77d8c91e1422dbd19269fddcce5eba4",
+    "squad-doc/dev.idx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "squad-doc/dev.u16": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "squad-doc/fit.idx": "4eff4d9c8ff695adb48f0b22caf571d2c85c3ecb04b30eefd28547d96415ffc8",
+    "squad-doc/fit.u16": "04adae827091e975b54e65fb9bcbf06344165dd8d66b41f4745fb7d1d817e7e3",
+    "squad-follow/dev.idx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "squad-follow/dev.u16": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "squad-follow/fit.idx": "5a376234de120cbaa3133d396145799c1ea033f942bfd919fff10c77c52c1b19",
+    "squad-follow/fit.u16": "0395a22e6770738ca6f8aa179620849a0e11cb024e487f62318a7e85f4743233"
+  },
+  "alphabet": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+  "seconds": 106.12378711812198
+}

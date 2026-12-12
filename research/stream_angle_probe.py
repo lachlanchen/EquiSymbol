@@ -99,7 +99,7 @@ def main():
         by[kind][condition].update(values)
         totals[condition].update(values)
         rows.append(dict(id=i,source=key,condition=condition,kind=kind,tilt=tilt,predicted=stream.text,
-                         whole=line,known=known,latency=latency,**values))
+                         strip_read=line,known=known,latency=latency,**values))
         if len(rows)%1000==0:
             print('measured',len(rows),time.monotonic()-t,flush=True)
     for mode in ('clean','augmented'):
