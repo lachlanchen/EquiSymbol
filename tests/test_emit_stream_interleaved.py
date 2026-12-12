@@ -59,6 +59,7 @@ def test_pairing_and_pixel_mass():
         scores.append(join(j, entry, images, target, real, nearest))
     assert not nearest
     out = dashboard(exact)
+    assert out["token_bound"]["total"] == 2 and out["token_bound"]["maximum"] == 2
     assert not out["admitted"]
     assert out["changes"]["all"]["hand"]["visual"]["both"] == 2
     assert out["scores"]["all"]["hand.different"]["arms"]["parent"]["whole"] == 2

@@ -228,6 +228,41 @@ def changes(items, variant1, variant2):
     return out
 
 
+def ceiling(rows):
+    """Best possible hits from an input token sequence alone, on this panel."""
+    items = defaultdict(list)
+    for r in rows:
+        if r["task"] == "hand" and r["variant"] == "different":
+            if len(r["selected"]) != 1 or len(r["objects"]) != 17 or r["mixed"]:
+                raise ValueError("Expected an eight-way legend with unique query")
+            items[r["ordinary"]].append(r)
+    results = []
+    for g in items.values():
+        # Only the visible table position could provide this unencoded answer.
+        ids = [r["objects"].index(r["selected"][0]) for r in g]
+        count = Counter(ids)
+        if set(count) - set(range(1, 16, 2)):
+            raise ValueError("A supposed correspondence uses a key as a value")
+        blind = max(count.values())
+        matches = {a: sum(t["scores"][a]["whole"] for t in g) for a in NAMES}
+        sizes = {a: len({tuple(t["scores"][a]["ids"]) for t in g}) for a in NAMES}
+        if any(matches[a] > blind and sizes[a] == 1 for a in NAMES):
+            raise ValueError("Contradiction with anonymous-address ceiling")
+        results.append(
+            dict(
+                language=g[0]["lang"],
+                n=len(ids),
+                row_counts=[count[2 * j + 1] for j in range(8)],
+                maximum=blind,
+                matches=matches,
+                distinct_action_strings=sizes,
+            )
+        )
+    return dict(
+        total=sum(r["n"] for r in results), maximum=sum(r["maximum"] for r in results), groups=results
+    )
+
+
 def dashboard(rows):
     output = {}
     interventions = {}
@@ -269,6 +304,7 @@ def dashboard(rows):
         )
     counts = Counter(r["label"]["size"] for r in rows if r["task"] == "reading")
     return dict(
+        token_bound=ceiling(rows),
         scores=output,
         changes=interventions,
         field=field,
