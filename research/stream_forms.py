@@ -157,7 +157,8 @@ def collect(part,name,model,pins):
             field=ink_field(im)
         frame.update(name=address,png=hashlib.sha256(pic).hexdigest(),shape=field.shape,
                      elapsed=elapsed,ink=float(np.mean(field>.38)))
-        outputs.append(frame)
+        # Model alignment coordinates can carry NumPy scalar types.
+        outputs.append(orjson.loads(orjson.dumps(frame,option=orjson.OPT_SERIALIZE_NUMPY)))
         labels.append(label)
         if i%20==19:
             print('images',len(outputs),round(time.monotonic()-start,1),flush=True)
