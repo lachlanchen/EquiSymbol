@@ -107,27 +107,27 @@ def main(pin):
                             )
                         if len(set(wanted)) < len(wanted):
                             typed[k]["repeat"] += int(success)
-                    for k, l in compared:
-                        diff[k + "/" + l] += int(res[k]["indices"] != res[l]["indices"])
-                    for k, l in active:
-                        code = hits[k] - hits[l]
-                        transitions[k, l][code] += 1
-                        tag = f"{k}/{l}/{code}"
+                    for k, control in compared:
+                        diff[k + "/" + control] += int(res[k]["indices"] != res[control]["indices"])
+                    for k, control in active:
+                        code = hits[k] - hits[control]
+                        transitions[k, control][code] += 1
+                        tag = f"{k}/{control}/{code}"
                         if code and tag not in changes:
                             changes[tag] = dict(
                                 index=i,
                                 source=src["png"],
                                 prompt=q["prompt"],
                                 candidate=res[k].get("image"),
-                                control=res[l].get("image"),
+                                control=res[control].get("image"),
                             )
         for k, v in body.items():
             assert unique[k] == v["results"]["all"]["n"]
             assert totals[k] == v["results"]["all"]["exact"]
             for tag in ("named", "column", "repeat"):
                 assert typed[k][tag] == v["results"].get(tag, {}).get("exact", 0)
-        for (k, l), freq in transitions.items():
-            s = summary["panels"][part]["comparisons"][k + "-" + l]["all"]
+        for (k, control), freq in transitions.items():
+            s = summary["panels"][part]["comparisons"][k + "-" + control]["all"]
             assert freq[1] == s["win"] and freq[-1] == s["loss"]
         out[part] = dict(
             graded=sum(unique.values()),
