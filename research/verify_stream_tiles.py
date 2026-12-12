@@ -30,7 +30,8 @@ TARGET=DIR/'replay.json'
 
 
 def inputs():
-    return {str(p):sha(p) for p in (CARD,PRE,ALPHA,LOCK,DIR/'inventory.json',ROOT/'tiles-plan.md',
+    return {str(Path(p).resolve().relative_to(Path.cwd().resolve())):sha(p)
+            for p in (CARD,PRE,ALPHA,LOCK,DIR/'inventory.json',ROOT/'tiles-plan.md',
             HOME/'palette.bin', HOME/'manifest.json', 'research/verify_stream_tiles.py',
             'radial/stream_raster.py','radial/stream_agent.py','radial/stream_codec.py',
             'radial/ink_model.py','radial/stream_release.py','radial/stream_decoding.py',
