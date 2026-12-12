@@ -1,0 +1,26 @@
+# Can local evidence for print veto a mistaken crop?
+
+The [first detector](../README.md) frequently retained ordinary printed characters as pictures. A review of the first false crops on the **already used** Chinese material showed letters, enclosing punctuation, typeset numerals and section heads. Automatic placement needs a check before it can divert those glyphs from ordinary language processing.
+
+## A second learned test
+
+Keep the released centre and size model fixed. Propose boxes down to a .01 centre score. This increases recall and exposes more false crops to a separate local network. Teach it to distinguish a composed picture from surrounding typeset ink. Preserve native pixel pitch inside each candidate. Include edge brightness, the evidence for interpolation near strokes, the candidate mask and a little contiguous context. Keep no recognizer labels, code-point lookup, per-book or per-face selection. One threshold for every page. A binarized, blurred or printed copy may erase the relevant texture. Include the earlier binary and alternate type tests.
+
+Build synthetic training patches from the **training** literature and art banks already used by the centre model plus the English Wikipedia training stream. Represent Chinese, punctuation and Latin print in several faces and two renderers, with some mild capture degradation. Insert drawings or lettering from a different raster, including examples with compression artifacts and different degrees of resampling. Hard negatives include mistakes of the actual centre model on known type. The check receives no target books in training. Retain the last weights after at most 4,096 batches of size 48. Limit the verifier to 80,000 parameters. Allow one low-priority CPU core, 4 GiB RAM, zero swap, at most 90 minutes to train. Smoke and numerical tests precede the full run. No GPU use.
+
+Combine the verifier's log odds with one half the log odds of the centre. Select the highest F1 on the **original 30 development layouts**, breaking ties by fewer false detections and then a higher threshold. Keep the original detector and an exchanged-layout comparison. Recount the unmodified testing rules from the Chinese [protocol](../plan.md), labelled as a repeated diagnostic. This book cannot establish new transfer.
+
+## Different works and writing systems
+
+Select paragraphs using the illustrated digital editions of six works from the [Project Gutenberg collection](https://www.gutenberg.org/MIRRORS.ALL), accessed via the Kent mirror. Source qualification examined HTML layout and image sizes, without applying the detector.
+
+* [Mesopotamian Archaeology](https://www.gutenberg.org/ebooks/45229)
+* [The Rosetta Stone](https://www.gutenberg.org/ebooks/48649)
+* [In the Path of the Alphabet](https://www.gutenberg.org/ebooks/51422)
+* [A Primer of Mayan Hieroglyphics](https://www.gutenberg.org/ebooks/57540)
+* [Illustrated History of Ancient Literature](https://www.gutenberg.org/ebooks/67687)
+* [A Guide to the Egyptian Collections in the British Museum](https://www.gutenberg.org/ebooks/76000)
+
+In DOM order take each paragraph with at least 20 characters under BeautifulSoup get_text(strip=True) and at least one original image satisfying the previous size rule (maximum side 88, aspect ratio strictly between 1/4 and 3). Keep additional images as distractors. Keep actual wording with whitespace collapsed, no alt text. Assign a distinct text-only paragraph of the same book closest in visible length, then nearest in paragraph index, then earliest. Use the full paragraphs. Use the same two-paint layout check as for Chinese paragraphs, with a 32-pixel serif body, 32 em wide, and one em of height per image. Divide excessively tall pages along blank rows for computation only, keeping coordinates in the original. Measure the unresized raster plane. Ignore no failed pages. The target is the publisher's use of a small image, including separators, hieroglyphs and variants of print. No reading or translation of those symbols is assumed. Bind sources and their opaque page numbers before either emission. Retain text, images, models and individual layouts locally.
+
+Assess both readers unchanged. Rotate the delivered boxes to the next other paragraph of the same positive or negative class across the six books, avoiding any matching picture. For each reader measure one-to-one IoU ≥1/2, F1, recall with clean ink, exact order on positives and false crops on negatives. Verify exact original pixel return on every proposal kept, separately from localisation accuracy. Bootstrap whole books in sorted numeric order with NumPy PCG64(20261227), 10,000 draws and percentile intervals. Distinct works are few. Require at least 15 positive paragraphs across five books, 32 qualifying images and no shared raster with training insertions. Require F1 ≥.80, strictly positive lower limits versus the first detector and exchange, and ≤10% marked negatives before a recommendation for this source type. Preserve every unsuccessful condition. One CPU core, 5 GiB RAM, zero swap and up to 90 minutes each for preparation, inference and scoring. Preserve the separate opt-in visual layer if these requirements fail and retain ordinary page capture as the default.
