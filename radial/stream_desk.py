@@ -340,6 +340,7 @@ class Desk(Studio):
         books=True,
         plates=False,
         context=None,
+        inscriptions=None,
         atlas=None,
         outlines=None,
         keep_ink=None,
@@ -352,6 +353,7 @@ class Desk(Studio):
         self.pens = {k: Illustrator.attach(agent, head=k) for k in ("full", "search")} if books else {}
         self.samples = {}
         self.context = context
+        self.inscriptions = inscriptions
         self.outlines = outlines
         self.keep_ink = keep_ink
         self.atlas = atlas
@@ -411,6 +413,26 @@ class Desk(Studio):
             wire=query.carriers[0],
             sign=asdict(c.view.sign) if getattr(c.view, "sign", None) else None,
         )
+        # Context ranks have no path back into the model's request or the
+        # picture data. They are an optional reading of an incomplete text.
+        if (
+            self.inscriptions is not None
+            and 0 < a["unique"] <= 32
+            and a["known"]
+            and a["cells"] <= 2048
+            and not isinstance(c, Plate)
+            and edited is None
+            and a["text"].count("\n") + a["text"].count("\r") < 1024
+        ):
+            from .stream_sign_readings import read_signs
+
+            guesses = read_signs(self.inscriptions, self.agent.joint, c.folio)
+            for g in guesses:
+                if g["answers"]:
+                    words = "".join(z["letter"] for z in g["answers"])
+                    layer = self.agent.joint.alphabet.spelling.render(words.encode("utf8"))
+                    g["choices"] = packet(self.agent.joint, layer, detail=False)["eqg"]
+            a["inscriptions"] = [g for g in guesses if g["answers"]]
         return a
 
     def complete(self, response, name):
@@ -758,6 +780,11 @@ def main():
     cli.add_argument(
         "--keep-ink", action="store_true", help="Retain doubtful isolated sign readings as images"
     )
+    cli.add_argument(
+        "--inscriptions",
+        action="store_true",
+        help="Separate rankings for unlabelled signs in early Chinese",
+    )
     cli.add_argument("--context", help="Contextual recognition fit SHA from this backbone")
     cli.add_argument("--locator", nargs=2, metavar=("FILE", "SHA"), help="Optional tablet sign detector")
     p = cli.parse_args()
@@ -796,6 +823,12 @@ def main():
 
             writers["mixed-partner"] = PartnerWriter.attach(a, p.mixed_partner)
             extensions["mixed-partner"] = p.mixed_partner
+        inscriptions = None
+        if p.inscriptions:
+            from .stream_sign_readings import RecurrentSign, PIN as bronze_pin, WEIGHTS
+
+            inscriptions = RecurrentSign.load(WEIGHTS, bronze_pin)
+            extensions["inscriptions"] = bronze_pin
         if p.script:
             from .stream_script_switch import Switch
             from .stream_sight import Sight
@@ -837,6 +870,7 @@ def main():
             extensions=extensions,
             sight=sight,
             context=context,
+            inscriptions=inscriptions,
         )
         with Loopback(app, p.port) as server:
             print("ready", server.server_address, app.status()["fingerprint"], flush=True)

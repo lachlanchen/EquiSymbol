@@ -871,8 +871,40 @@ function forms(wire, id) {
   dest.append(bar);
 }
 
+function inscriptionGuesses(wire) {
+  const list = $("signRows");
+  list.replaceChildren();
+  const groups = wire.inscriptions ?? [];
+  visible("inscriptions", groups.length > 0);
+  txt("signCount", t("铭文候选读法", "Possible inscription readings") + " · " + num(groups.length));
+  groups.forEach((item, index) => {
+    const row = el("div", "", "spread details");
+    const first = item.positions[0];
+    const tap = button("", () => edit(wire, first), "tile image");
+    tap.title = item.positions.map((j) => "#" + (j + 1)).join(" ");
+    if (wire.items[first].src) {
+      const im = el("img");
+      im.alt = "#" + (first + 1);
+      im.src = picData(wire.items[first].src);
+      tap.append(im);
+    } else tap.textContent = "#" + (first + 1);
+    row.append(tap);
+    const readings = el("strong", item.answers.map((v) => v.letter).join(" "));
+    readings.title =
+      t("与首选的对数分差", "Log score relative to first choice") +
+      "\n" +
+      item.answers.map((v) => v.letter + "  " + v.log_gap.toFixed(2)).join("\n");
+    row.append(readings);
+    row.append(el("span", num(item.distinct_windows) + t(" 处上下文", " contexts"), "note"));
+    row.append(
+      button(".eqg", () => download64(item.choices, "candidates-" + (index + 1) + ".eqg"), "inline"),
+    );
+    list.append(row);
+  });
+}
 function showInput(wire) {
   forms(wire, "inForms");
+  inscriptionGuesses(wire);
   const gallery = $("inPictures");
   gallery.replaceChildren();
   visible(
