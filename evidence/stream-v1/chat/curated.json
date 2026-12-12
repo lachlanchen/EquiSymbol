@@ -1,0 +1,435 @@
+{
+  "inputs": {
+    "evidence/stream-v1/chat-data-plan.md": "918c8bf89481b0a054609919d7bbbfb8922858ce4f4d6bf908fc929fe2312aaf",
+    "evidence/stream-v1/language-reservation.json": "ce9750d473bf9cea746924a9a3ef83fe6eeaaff630d6d7ec2b5c48ec6e6857e7",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_dialogue.py": "fbf4ae0241e309abfa5b81b3564ef874effe9e28473687fb02980fd5d187de24",
+    "research/stream_turns.py": "935ce74d69bb6f3ce6d49dd7220673956e691b3fcfaeda9d0494e70c0d086876",
+    "research/stream_filter.py": "ac5caa2b2ed904daab977ac04bcd756f97daed9b73aae35285ffc833a20d2a03",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "evidence/stream-v1/corpus-sources.json": "abd91ab6a74d0b753c85cf55bf4ad58e70d6967f8d0390ce489eb3d2d3bf2103",
+    "evidence/stream-v1/chat/sources.json": "d6e827d8eb445f4ff394a91401a3b21607f411e7a77e5651e1ea0e6218c797d7",
+    "evidence/native-glyph-v1/dialogue-data.json": "84e5fc22751c5a1c53ca15248cda0df0d8f427af3b1a896ed7873b8352f92314",
+    "research/stream_instructions.py": "9829649e634c7cbf634140f8861846e5d15756bc0b35d85060f4bc5a38aec145",
+    ".local/native-glyph-v1/oasst1/validation-00000-of-00001-134b8fd0c89408b6.parquet": "24002597bb13a7edd42d92f773762f25e285f72c31a70449393d0ded1dc7b416",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/crosswoz/val.json.zip": "b2b717990f6f0a1c98daaf5dc465e61d42f7de69c0d31e88e674275b1f34c94c",
+    ".local/stream-v1/corpus/assistant/data/train-00000-of-00001-88ba0162028a73fc.parquet": "9638227b41b0a4fb69afa5d5c4b52e3fb6abfd56c9870d81bae32c9981e769b1",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/crosswoz/train.json.zip": "b81f6a0845011bb4593d21dd58e2d76af4dd5d52e300ecc68cb8dee17ccc3cf8",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/databricks_dolly_15k/databricks-dolly-15k.jsonl": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+    ".local/stream-v1/corpus/cqia/COIG-CQIA-full.jsonl": "f2a6a758362b7fa5d5c29c9ae0946f2fbf8c9318b6fb48c0e62f8b774d8ff518",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/alpaca_en.json": "2eddafc6b977608d778aaab8dfc7e50e547b3af9826dfb9e909d9fc362e4a419",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/alpaca_zh.json": "6fcb98c6d79691d1f9a88ef513335da9124e7fdeef5103343f5d9f9a6e8f4903",
+    ".local/stream-v1/corpus/coig/exam_instructions.jsonl": "32ad25498eb592c7948299a3e66915f4917752949658a147cf7567af5541362b",
+    ".local/stream-v1/corpus/coig/translated_instructions.jsonl": "3c013e188bdb2233d1f4fb7913f9476b18d34346bf1cae0d352945b9d1c6b28b",
+    ".local/stream-v1/corpus/instructions/data/everyday-conversations/train-00000-of-00001.parquet": "32eec6e30ae3110302a70285a272088bd4f228026935dd8cb3efab90f9efb0f0"
+  },
+  "counts": {
+    "assistant/candidates": 8892,
+    "crosswoz/candidates": 5000,
+    "dolly/candidates": 15011,
+    "cqia-reviewed/candidates": 11708,
+    "cqia-human/candidates": 31968,
+    "alpaca-en/candidates": 52002,
+    "alpaca-zh/candidates": 48818,
+    "coig-exam/candidates": 62530,
+    "coig-translated/candidates": 66858,
+    "everyday-conversations/candidates": 2260
+  },
+  "groups": {
+    "assistant": {
+      "added": {
+        "fit": {
+          "positions": 2979966,
+          "supervised": 1963864,
+          "episodes": 7717,
+          "queries": 0,
+          "answers": 7717,
+          "images": 0,
+          "sources": 0,
+          "families": 5167
+        },
+        "dev": {
+          "positions": 1813,
+          "supervised": 1605,
+          "episodes": 6,
+          "queries": 0,
+          "answers": 6,
+          "images": 0,
+          "sources": 0,
+          "families": 6
+        }
+      },
+      "removed": {
+        "unreviewed, prior tree, language, or lower rank": 113221,
+        "long history": 347,
+        "incomplete reviewed path": 6462,
+        "loop": 209,
+        "identity or contact": 313,
+        "held-mlqa-en": 27,
+        "invalid turns or length": 157,
+        "repeated input": 98,
+        "of which conflicting replies": 98,
+        "old openassistant prompt": 11,
+        "held-boolq": 3,
+        "held-arc": 2,
+        "malformed": 2
+      }
+    },
+    "crosswoz": {
+      "added": {
+        "fit": {
+          "positions": 2331721,
+          "supervised": 1081268,
+          "episodes": 4933,
+          "queries": 0,
+          "answers": 41527,
+          "images": 0,
+          "sources": 0,
+          "families": 4849
+        },
+        "dev": {
+          "positions": 5450,
+          "supervised": 2502,
+          "episodes": 13,
+          "queries": 0,
+          "answers": 100,
+          "images": 0,
+          "sources": 0,
+          "families": 12
+        }
+      },
+      "removed": {
+        "later pair too long": 35,
+        "identity or contact": 54,
+        "crosswoz validation history": 12
+      }
+    },
+    "dolly": {
+      "added": {
+        "fit": {
+          "positions": 2613408,
+          "supervised": 1252606,
+          "episodes": 14287,
+          "queries": 0,
+          "answers": 14287,
+          "images": 0,
+          "sources": 0,
+          "families": 14256
+        },
+        "dev": {
+          "positions": 6662,
+          "supervised": 3325,
+          "episodes": 32,
+          "queries": 0,
+          "answers": 32,
+          "images": 0,
+          "sources": 0,
+          "families": 32
+        }
+      },
+      "removed": {
+        "invalid turns or length": 266,
+        "old openassistant prompt": 9,
+        "identity or contact": 44,
+        "held-mlqa-en": 146,
+        "held-arc": 3,
+        "repeated input": 165,
+        "of which conflicting replies": 165,
+        "held-boolq": 28,
+        "missing or very long": 8,
+        "duplicate episode": 14,
+        "malformed": 3,
+        "loop": 4,
+        "held-xquad-en": 1,
+        "held-arc-easy": 1
+      }
+    },
+    "cqia-reviewed": {
+      "added": {
+        "fit": {
+          "positions": 4084951,
+          "supervised": 3453013,
+          "episodes": 7747,
+          "queries": 0,
+          "answers": 7747,
+          "images": 0,
+          "sources": 0,
+          "families": 7717
+        },
+        "dev": {
+          "positions": 7834,
+          "supervised": 6684,
+          "episodes": 17,
+          "queries": 0,
+          "answers": 17,
+          "images": 0,
+          "sources": 0,
+          "families": 17
+        }
+      },
+      "removed": {
+        "explicitly generated CQIA response": 1018,
+        "invalid turns or length": 3122,
+        "identity or contact": 27,
+        "repeated input": 132,
+        "of which conflicting replies": 132,
+        "loop": 37,
+        "missing or very long": 2,
+        "duplicate episode": 615,
+        "held-c3-m": 1,
+        "malformed": 8
+      }
+    },
+    "cqia-human": {
+      "added": {
+        "fit": {
+          "positions": 7885471,
+          "supervised": 6199630,
+          "episodes": 18313,
+          "queries": 0,
+          "answers": 18313,
+          "images": 0,
+          "sources": 0,
+          "families": 18231
+        },
+        "dev": {
+          "positions": 10695,
+          "supervised": 8873,
+          "episodes": 27,
+          "queries": 0,
+          "answers": 27,
+          "images": 0,
+          "sources": 0,
+          "families": 27
+        }
+      },
+      "removed": {
+        "explicitly generated CQIA response": 1018,
+        "invalid turns or length": 13051,
+        "identity or contact": 54,
+        "loop": 342,
+        "malformed": 15,
+        "held-c3-m": 49,
+        "duplicate episode": 40,
+        "repeated input": 47,
+        "of which conflicting replies": 47,
+        "missing or very long": 5,
+        "held-mlqa-en": 1,
+        "held-c3-d": 7,
+        "held-xquad-zh": 17
+      }
+    },
+    "alpaca-en": {
+      "added": {
+        "fit": {
+          "positions": 4668680,
+          "supervised": 3393977,
+          "episodes": 51442,
+          "queries": 0,
+          "answers": 51442,
+          "images": 0,
+          "sources": 0,
+          "families": 51442
+        },
+        "dev": {
+          "positions": 9108,
+          "supervised": 6644,
+          "episodes": 106,
+          "queries": 0,
+          "answers": 106,
+          "images": 0,
+          "sources": 0,
+          "families": 106
+        }
+      },
+      "removed": {
+        "loop": 289,
+        "missing or very long": 28,
+        "held-arc-easy": 4,
+        "identity or contact": 70,
+        "held-mlqa-en": 48,
+        "held-arc": 5,
+        "invalid turns or length": 2,
+        "held-hellaswag": 2,
+        "malformed": 2,
+        "held-boolq": 3,
+        "old openassistant prompt": 1
+      }
+    },
+    "alpaca-zh": {
+      "added": {
+        "fit": {
+          "positions": 11006682,
+          "supervised": 9850948,
+          "episodes": 47291,
+          "queries": 0,
+          "answers": 47291,
+          "images": 0,
+          "sources": 0,
+          "families": 47275
+        },
+        "dev": {
+          "positions": 25291,
+          "supervised": 22929,
+          "episodes": 102,
+          "queries": 0,
+          "answers": 102,
+          "images": 0,
+          "sources": 0,
+          "families": 102
+        }
+      },
+      "removed": {
+        "identity or contact": 712,
+        "loop": 529,
+        "held-c3-m": 57,
+        "repeated input": 120,
+        "of which conflicting replies": 120,
+        "held-mlqa-zh": 7
+      }
+    },
+    "coig-exam": {
+      "added": {
+        "fit": {
+          "positions": 16875708,
+          "supervised": 5259161,
+          "episodes": 56815,
+          "queries": 0,
+          "answers": 56815,
+          "images": 0,
+          "sources": 0,
+          "families": 44594
+        },
+        "dev": {
+          "positions": 28522,
+          "supervised": 10149,
+          "episodes": 92,
+          "queries": 0,
+          "answers": 92,
+          "images": 0,
+          "sources": 0,
+          "families": 70
+        }
+      },
+      "removed": {
+        "invalid turns or length": 3147,
+        "duplicate episode": 1275,
+        "missing material": 1002,
+        "held-c3-m": 137,
+        "repeated input": 959,
+        "of which conflicting replies": 959,
+        "loop": 59,
+        "held-mlqa-en": 3,
+        "malformed": 17,
+        "identity or contact": 26
+      }
+    },
+    "coig-translated": {
+      "added": {
+        "fit": {
+          "positions": 8462006,
+          "supervised": 827636,
+          "episodes": 65175,
+          "queries": 0,
+          "answers": 65175,
+          "images": 0,
+          "sources": 0,
+          "families": 65169
+        },
+        "dev": {
+          "positions": 15029,
+          "supervised": 1525,
+          "episodes": 118,
+          "queries": 0,
+          "answers": 118,
+          "images": 0,
+          "sources": 0,
+          "families": 118
+        }
+      },
+      "removed": {
+        "missing or very long": 1147,
+        "identity or contact": 135,
+        "held-mlqa-zh": 32,
+        "invalid turns or length": 68,
+        "loop": 54,
+        "held-c3-m": 93,
+        "held-boolq": 17,
+        "malformed": 3,
+        "repeated input": 1,
+        "of which conflicting replies": 1,
+        "duplicate episode": 3,
+        "held-c3-d": 1,
+        "held-arc-easy": 2,
+        "held-xquad-en": 2,
+        "held-arc": 2,
+        "held-mlqa-en": 5
+      }
+    },
+    "everyday-conversations": {
+      "added": {
+        "fit": {
+          "positions": 384393,
+          "supervised": 251389,
+          "episodes": 1998,
+          "queries": 0,
+          "answers": 7827,
+          "images": 0,
+          "sources": 0,
+          "families": 4
+        }
+      },
+      "removed": {
+        "invalid turns or length": 251,
+        "held-arc": 1,
+        "held-mlqa-en": 8,
+        "held-arc-easy": 1,
+        "held-boolq": 1
+      }
+    }
+  },
+  "files": {
+    "alpaca-en/dev.idx": "406ace8fbe37655762cc2a821a70174071c5323fae5ee203e0898700227b9213",
+    "alpaca-en/dev.u16": "8be3d0c208c9c690d5d9275e0fddbfdb5dcc7c814559ee04693f5e93cdba55ad",
+    "alpaca-en/fit.idx": "cdfacb09f3845a89ef144a97698e5793906f7917e341ccdd1d29e3182545b9d3",
+    "alpaca-en/fit.u16": "294d0089186dcbdeaad064ca1c1060886629e2d96bc5daa9d2002ec833d7dacf",
+    "alpaca-zh/dev.idx": "9496ea50efc06e3c6f8fd0257f4827371cb04386c0dc2c125298cd8d6e8afaa4",
+    "alpaca-zh/dev.u16": "ab1462f2b0f92afe131ce626645cb3c99f23854f863cb60befbcf5f6973289fc",
+    "alpaca-zh/fit.idx": "cdf0527c51fc58d9c995d6586cec9b04e2293a38bdc80e3ecda86805dc5720ae",
+    "alpaca-zh/fit.u16": "c222e94511571cb1ff4899ade8e0fd03da3fd3ff24541a2cb07f6517693a91bf",
+    "assistant/dev.idx": "06c4517b88f6c9c95dc44c663eea04f826cf9b7d55657f9669c419034db206a5",
+    "assistant/dev.u16": "69e03431e2bd69d1c31fa4008e0da05993a033c9f527bf7e35e2ef3a071da8fb",
+    "assistant/fit.idx": "4dca7baa0a0ab7c14a369797d99b83e763bc76455555554d98c8041d09903282",
+    "assistant/fit.u16": "93aa8aaeab84f555f65c24b48e8fb7a144597cbea717838a4d6bebe5ce2aa57a",
+    "coig-exam/dev.idx": "42368f7d8f89ae20b1847b2417df4c2a57dcf785daf5b66fae71482bac40c646",
+    "coig-exam/dev.u16": "61eac0192a3e7568f3a24553515eaf0b1f679667639e50f88d3ef1628003300a",
+    "coig-exam/fit.idx": "ed9d0d81f1fbeaf79253b35e8b40d318c74d62259065dacf79efd67478e2a107",
+    "coig-exam/fit.u16": "ff33144287a156a6b7ff303efb724a853308ffca2747cd852e731554be7eee5e",
+    "coig-translated/dev.idx": "3740476076d00c9b33e23d1b42ea374f521958ad1f71843a2be474312d8b7347",
+    "coig-translated/dev.u16": "3c03c4450c0b3dd96dbe7853397eaf8192a5ab2916be44c35bf0c9d7abeb99dd",
+    "coig-translated/fit.idx": "be7b938b72619cc22a1c661cedb21562d282dc1358666e99d6cbc536aa6f2f54",
+    "coig-translated/fit.u16": "73a51b75d3a74d1cb5c058fe88d07a00f4523bb128bdad9ea48f6a90e35ee642",
+    "cqia-human/dev.idx": "63115e90474852911bc3774d4b05057dc7eb748f3e0525802c7532c66ff1ecf9",
+    "cqia-human/dev.u16": "a45dac9218493af8370876ea1b243a7d04eb0c2a4629a4e997f9760a2a2c295d",
+    "cqia-human/fit.idx": "9cd91ecc108b702c63777f71763dbd19bf530404b35678a7e62ad458100b9ba0",
+    "cqia-human/fit.u16": "da92a25e750e8c9902a4b1460a8097f6d1cc1cd144f9a6f3994d49c52c3f5e9c",
+    "cqia-reviewed/dev.idx": "bcbe0b6e179dfe8e161cc1192763e3c8b2a56cce069d7b3a992f9cde01545bd7",
+    "cqia-reviewed/dev.u16": "744746b3c1fbe885d54294b0ef767ee032ee210874199af4bdbbe74892a74f83",
+    "cqia-reviewed/fit.idx": "b8afc9aeae491f677c60601189cb9e2291132af64f2c1fc2a2601dbca788211d",
+    "cqia-reviewed/fit.u16": "333eac4b500d285d7d84f60f8bab84b6367689193baba3ff910d10564ea44833",
+    "crosswoz/dev.idx": "62b3e76e6570c16e75961c251b7dd83c686b6b04c086e93f278e2c22b48ee630",
+    "crosswoz/dev.u16": "30610193be7fccc51634e472c926b6315c7fbb4319386f652668f5a1fd1de981",
+    "crosswoz/fit.idx": "a3c155028251b6b03c2dd2eb90d1255f5cd5f3b4283fc20b20a042fbd17be890",
+    "crosswoz/fit.u16": "f1ee2fc5839f7901b56802f6d51ddcb6c74d0929c41cbf9218fedf18174ecffe",
+    "dolly/dev.idx": "b950c3bfede8ae4b5d911f53720cd95d76cab79a9f7c35a4b117415a1113f7e7",
+    "dolly/dev.u16": "0ae13c0351856de21b30d1e98fe7ab49b3cc79b6ade32a7d45a350b775f1e5be",
+    "dolly/fit.idx": "7d2dc37b65919b8d27e8ac0c72926c57851371934ad11df259ad3004a7112baa",
+    "dolly/fit.u16": "cf4437964d84e9044bf3dfddaa4f8c524d43e6fcb2033439f2ac74d87d1ded06",
+    "everyday-conversations/dev.idx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "everyday-conversations/dev.u16": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "everyday-conversations/fit.idx": "af713284f4619d766d4142b9e4b16784bfedd21b722c13d5026b6a5e997b3c4b",
+    "everyday-conversations/fit.u16": "522d9ead2557959b44e7115898fd63a0d754434d1546006a872aa5b34f4aed8a"
+  },
+  "alphabet": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+  "seconds": 210.26339489221573
+}
