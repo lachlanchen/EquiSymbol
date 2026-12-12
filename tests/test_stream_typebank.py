@@ -1,0 +1,97 @@
+"""A real reader is tested later. These checks concern the visual carrier."""
+
+from dataclasses import replace
+from hashlib import sha256
+
+import numpy as np
+import pytest
+from PIL import Image
+import torch
+
+from radial.stream_folio import Glyph, Folio
+from radial.stream_typebank import Table, Matcher, Encoder, pair, rectangle, compile_bank
+from research.stream_print_bank import paint, fit_index, NOVEL
+
+
+def noisy(i):
+    a = np.random.default_rng(i).integers(0, 256, (43 + i, 46, 4), dtype=np.uint8)
+    return Glyph.from_image(Image.fromarray(a))
+
+
+def test_no_name():
+    torch.manual_seed(14)
+    net = Encoder().eval()
+    reader = Matcher(net)
+    a, b, c = map(noisy, (1, 2, 3))
+    demo = (Folio((a, a)), Folio((b,)), Folio((c, c)))
+    original = Folio((replace(c, text="甲"), replace(b, suggested="甲"), replace(a, text="乙"), c))
+    result = reader.reference(demo, original)
+    assert result.selected.project() == "\ufffc" * 4
+    assert result.query == original
+    assert result.selected == Folio((c, b, a, c))
+    assert result.decision.addresses == (2, 1, 0, 2)
+    assert min(result.decision.leads) > 0
+    other = reader.reference(demo[::-1], original.strip_labels())
+    assert other.decision.addresses == (0, 1, 2, 0)
+    assert other.selected == result.selected
+    assert result.decision.bank != other.decision.bank
+    replacement = reader.reference(demo, original, values=Folio((b, c, a)))
+    assert replacement.selected == Folio((a, c, b, a))
+    assert replacement.decision == result.decision
+    empty = reader.reference(demo, Folio(()))
+    assert empty.decision.packet == b""
+    assert empty.selected == Folio(())
+
+
+def test_correction_binding_and_ties():
+    keys = torch.eye(128)[:4]
+    keys[3] = keys[1]
+    table = Table(keys)
+    reply = table.predict(keys)
+    assert reply.addresses == (0, 1, 2, 1)
+    assert reply.leads[-1] == reply.leads[1] == 0
+    assert (
+        table.recover(replace(reply, packet=bytes([reply.packet[0] ^ 1]) + reply.packet[1:]))
+        == reply.addresses
+    )
+    with pytest.raises(ValueError):
+        Table(keys.roll(1, 0)).recover(reply)
+    with pytest.raises(ValueError):
+        Table(keys * 0.0)
+    with pytest.raises(ValueError):
+        table.predict(keys * np.nan)
+
+
+def test_merged_norms():
+    x = np.zeros((3, 48, 48), np.uint8)
+    x[0, 0, 0] = 13
+    x[1, 0, 0] = 100
+    x[2, 1, 0] = 140
+    points = compile_bank(None, x, [0, 1, 0], 2, chunk=1)
+    assert torch.allclose(points[:, 0], torch.tensor([0.5**0.5, 1.0]))
+    with pytest.raises(ValueError):
+        compile_bank(None, x, [1, 1, 1], 2)
+
+
+def test_polarity_and_rules():
+    img = np.full((24, 20), 255, np.uint8)
+    img[5:12, 4:9] = 0
+    img[:, 0] = 0
+    a = pair(Glyph.from_image(Image.fromarray(img)))
+    b = pair(Glyph.from_image(Image.fromarray(255 - img)))
+    assert all(np.array_equal(x, y) for x, y in zip(a, b))
+    assert not np.array_equal(*a)
+    assert np.array_equal(a[1], paint(255 - img[5:12, 4:9]))
+    assert not rectangle(np.zeros((21, 1)), True).any()
+
+
+def test_no_conflicted_masks():
+    x = np.arange(5, dtype=np.uint8).reshape(5, 1, 1)
+    y = np.arange(NOVEL - 1, NOVEL + 4, dtype="i4")
+    seen = {
+        sha256(c).hexdigest(): ("ambiguous" if i == 3 else "support", int(y[i])) for i, c in enumerate(x)
+    }
+    ids, cls, names = fit_index(x, y, None, seen)
+    assert ids.tolist() == [1, 2, 4]
+    assert cls.tolist() == [0, 1, 2]
+    assert names.tolist() == [NOVEL, NOVEL + 1, NOVEL + 3]
