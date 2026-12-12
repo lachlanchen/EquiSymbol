@@ -1,0 +1,331 @@
+{
+  "freeze": "466a454d4bdb5180b61cdefe68e969e529edca37072b43e38674dafef9890ec2",
+  "code": "9b9f7620e50cc1822e58fc1539cb86a8c66e979a8f9cc9582e1c24358386f262",
+  "inputs": {
+    "heji": 985,
+    "huadong": 164,
+    "control": 723,
+    "transfer": 1217,
+    "additional": 540,
+    "clay": 30,
+    "charts": 48,
+    "columns": 96
+  },
+  "replay": {
+    "heji": {
+      "localization": {
+        "references": 9252,
+        "proposals": 8290,
+        "matched": 7094,
+        "precision": 0.855729794933655,
+        "recall": 0.7667531344574147,
+        "f1": 0.8088017329836963,
+        "exact": 160
+      },
+      "drawing": {
+        "pieces": 985,
+        "returned_pages": 934,
+        "sites": 9252,
+        "proposed": 8290,
+        "matched": 7094,
+        "soft_f1": {
+          "brush": 0.4899556219043477,
+          "threshold": 0.37678825658974807,
+          "exchange": 0.274894646397422
+        },
+        "gain": {
+          "threshold": {
+            "gain": 0.11316736531459964,
+            "ci": [
+              0.10948943113028184,
+              0.11685110738025196
+            ]
+          },
+          "exchange": {
+            "gain": 0.2150609755069257,
+            "ci": [
+              0.20866311261765788,
+              0.22149650955612463
+            ]
+          }
+        },
+        "accepted": true,
+        "mean_on_all": 0.46448343706474643,
+        "mean_given_match": 0.6057796390926182,
+        "supplied_given_match": 0.6359316962762859
+      },
+      "drift": {
+        "different_boxes": 45,
+        "aligned": 7526,
+        "different_drawings": 0,
+        "different_pixels": 0,
+        "exchange_only": 233,
+        "unaligned": 764
+      }
+    },
+    "huadong": {
+      "localization": {
+        "references": 7645,
+        "proposals": 7604,
+        "matched": 5129,
+        "precision": 0.6745134139926354,
+        "recall": 0.6708960104643558,
+        "f1": 0.6726998491704375,
+        "exact": 0
+      },
+      "drawing": {
+        "pieces": 164,
+        "returned_pages": 162,
+        "sites": 7645,
+        "proposed": 7604,
+        "matched": 5129,
+        "soft_f1": {
+          "brush": 0.3578748173351283,
+          "threshold": 0.3006068107420039,
+          "exchange": 0.22762152975841876
+        },
+        "gain": {
+          "threshold": {
+            "gain": 0.05726800659312442,
+            "ci": [
+              0.05317205788084655,
+              0.06140746397067145
+            ]
+          },
+          "exchange": {
+            "gain": 0.13025328757670956,
+            "ci": [
+              0.1223215188268983,
+              0.13828506012376202
+            ]
+          }
+        },
+        "accepted": true,
+        "mean_on_all": 0.35691517917222837,
+        "mean_given_match": 0.5319977665766593,
+        "supplied_given_match": 0.554674023624388
+      },
+      "drift": {
+        "different_boxes": 40,
+        "unaligned": 3024,
+        "aligned": 4580,
+        "different_drawings": 0,
+        "different_pixels": 0,
+        "exchange_only": 6
+      }
+    }
+  },
+  "routing": {
+    "heji": {
+      "inputs": 985,
+      "gate": 963,
+      "accepted": 934,
+      "unique_inputs": 985,
+      "roles": {
+        "heji": {
+          "n": 985,
+          "positive": 934
+        }
+      },
+      "prior_scores": 985,
+      "different": 320,
+      "maximum_score_drift": 8.474914547917933e-08,
+      "median_seconds": 0.8399097779765725,
+      "median_draw": 0.07940766680985689,
+      "median_probe": 0.8508884254842997
+    },
+    "huadong": {
+      "inputs": 164,
+      "gate": 162,
+      "accepted": 162,
+      "unique_inputs": 164,
+      "roles": {
+        "huadong": {
+          "n": 164,
+          "positive": 162
+        }
+      },
+      "prior_scores": 164,
+      "different": 89,
+      "maximum_score_drift": 7.963813963840494e-08,
+      "median_seconds": 6.308904881589115,
+      "median_draw": 0.36465723160654306,
+      "median_probe": 6.433742797933519
+    },
+    "control": {
+      "inputs": 723,
+      "gate": 0,
+      "accepted": 0,
+      "unique_inputs": 723,
+      "roles": {
+        "ancient": {
+          "n": 96,
+          "positive": 0
+        },
+        "control": {
+          "n": 204,
+          "positive": 0
+        },
+        "new": {
+          "n": 67,
+          "positive": 0
+        },
+        "other": {
+          "n": 278,
+          "positive": 0
+        },
+        "tablet": {
+          "n": 30,
+          "positive": 0
+        },
+        "test": {
+          "n": 48,
+          "positive": 0
+        }
+      },
+      "prior_scores": 723,
+      "different": 413,
+      "maximum_score_drift": 4.858663783835482e-05,
+      "median_seconds": null,
+      "median_draw": null,
+      "median_probe": 0.01666850410401821
+    },
+    "transfer": {
+      "inputs": 1217,
+      "gate": 2,
+      "accepted": 1,
+      "unique_inputs": 1217,
+      "roles": {
+        "ancient": {
+          "n": 48,
+          "positive": 0
+        },
+        "ayto": {
+          "n": 33,
+          "positive": 0
+        },
+        "books": {
+          "n": 384,
+          "positive": 1
+        },
+        "new": {
+          "n": 32,
+          "positive": 0
+        },
+        "strips": {
+          "n": 540,
+          "positive": 0
+        },
+        "typeset": {
+          "n": 180,
+          "positive": 0
+        }
+      },
+      "prior_scores": 1217,
+      "different": 796,
+      "maximum_score_drift": 0.00036322438780089783,
+      "median_seconds": 4.923514282330871,
+      "median_draw": 0.3595043979585171,
+      "median_probe": 0.016069527715444565
+    },
+    "additional": {
+      "inputs": 540,
+      "gate": 0,
+      "accepted": 0,
+      "unique_inputs": 540,
+      "roles": {
+        "evobc": {
+          "n": 180,
+          "positive": 0
+        },
+        "hanziyuan": {
+          "n": 180,
+          "positive": 0
+        },
+        "obimd": {
+          "n": 180,
+          "positive": 0
+        }
+      },
+      "prior_scores": 540,
+      "different": 23,
+      "maximum_score_drift": 9.71062303669612e-05,
+      "median_seconds": null,
+      "median_draw": null,
+      "median_probe": 0.013974150642752647
+    },
+    "clay": {
+      "inputs": 30,
+      "gate": 0,
+      "accepted": 0,
+      "unique_inputs": 30,
+      "roles": {
+        "tablet": {
+          "n": 30,
+          "positive": 0
+        }
+      },
+      "prior_scores": 0,
+      "different": 0,
+      "maximum_score_drift": null,
+      "median_seconds": null,
+      "median_draw": null,
+      "median_probe": 0.03482668660581112
+    },
+    "charts": {
+      "inputs": 48,
+      "gate": 0,
+      "accepted": 0,
+      "unique_inputs": 48,
+      "roles": {
+        "chart": {
+          "n": 48,
+          "positive": 0
+        }
+      },
+      "prior_scores": 0,
+      "different": 0,
+      "maximum_score_drift": null,
+      "median_seconds": null,
+      "median_draw": null,
+      "median_probe": 0.01416170783340931
+    },
+    "columns": {
+      "inputs": 96,
+      "gate": 0,
+      "accepted": 0,
+      "unique_inputs": 96,
+      "roles": {
+        "vertical": {
+          "n": 96,
+          "positive": 0
+        }
+      },
+      "prior_scores": 0,
+      "different": 0,
+      "maximum_score_drift": null,
+      "median_seconds": null,
+      "median_draw": null,
+      "median_probe": 0.016495803371071815
+    }
+  },
+  "unexpected": 1,
+  "protected": true,
+  "automatic": true,
+  "assets": {
+    ".local/stream-v1/tracing/whole/media/strips/gate.json": 14537,
+    ".local/stream-v1/tracing/whole/camera.json": 136,
+    ".local/stream-v1/tracing/whole/camera.safetensors": 4053544,
+    ".local/stream-v1/tracing/brush.safetensors": 4290712
+  },
+  "asset_bytes": 8358929,
+  "torch": "2.11.0+cu130",
+  "ledger": "b4a9795844d5beda90fc69eb42ee6e0b08b1df53161f80c29711782cbd5279ef",
+  "cost": {
+    "peak_bytes": 1133690880,
+    "swap_bytes": 0,
+    "seconds": 67.30284363031387,
+    "cpu_seconds": 69.29615677,
+    "cpu": 1
+  }
+}
