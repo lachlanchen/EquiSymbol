@@ -57,6 +57,23 @@ def compare(slots, images):
     alignment = F.cosine_similarity(reference, z)
     diff = (z - reference).abs()
     delta = float((other - z).abs().max())
+    # Matched control for the earlier failed bf16 check. Use the same weights,
+    # inputs, kernel and layout, changing only the point of rounding.
+    layout = torch.tensor([[1, 2, 2]], device=z.device)
+    phase = slots.visual.rot_pos_emb(layout).reshape(1, 4, 1, -1)
+    phase = torch.cat((phase, phase), -1).float()
+    legacy = Individual(slots.visual)
+    legacy.rotation = (phase.cos(), phase.sin())
+    prior = legacy(images)
+    previous = F.cosine_similarity(reference, prior)
+    print(
+        "first 32 visual checks before and after",
+        float(previous.min()),
+        float(alignment.min()),
+        float(diff.max()),
+        delta,
+        flush=True,
+    )
     if alignment.min().item() < 0.999 or delta != 0.0:
         raise RuntimeError(("visual context drift", alignment.min().item(), diff.max().item(), delta))
     return dict(
@@ -64,6 +81,10 @@ def compare(slots, images):
         pixels=discrepancy,
         max_error=float(diff.max()),
         min_cos=float(alignment.min()),
+        previous_min_cos=float(previous.min()),
+        previous_max_error=float((reference - prior).abs().max()),
+        exact_coordinates=int((z == reference).sum()),
+        coordinates=z.numel(),
         mean_cos=float(alignment.mean()),
         permutation_drift=delta,
     )

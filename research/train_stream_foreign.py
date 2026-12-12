@@ -31,7 +31,7 @@ from research.stream_mixed_material import TASKS
 
 ADMIT = PUBLIC / "preflight.json"
 TRAINING = "2849e51c95a9b1a7968b1871a1a6c47ba1334c31e1c96c3c87d031dd7e26d19e"
-FORMS = PUBLIC / "cpu.json"
+FORMS = PUBLIC / "cpu-v2.json"
 BATCH = 32
 BLOCK = 4096
 SEED = 417209

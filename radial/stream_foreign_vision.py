@@ -41,8 +41,12 @@ class Individual:
         layout = torch.tensor([[1, 2, 2]], device=self.like.device)
         self.position = visual.fast_pos_embed_interpolate(layout).reshape(1, 4, -1)
         phase = visual.rot_pos_emb(layout).reshape(1, 4, 1, -1)
-        phase = torch.cat((phase, phase), -1).float()
-        self.rotation = (phase.cos(), phase.sin())
+        # Qwen3-VL evaluates the phase functions in the visual encoder's
+        # storage dtype. Only the resulting rotation coefficients are
+        # promoted for the multiply. Reordering this rounding changes
+        # the features of small glyphs in bfloat16.
+        phase = torch.cat((phase, phase), -1)
+        self.rotation = (phase.cos().float(), phase.sin().float())
 
     @torch.inference_mode()
     def __call__(self, ink):
