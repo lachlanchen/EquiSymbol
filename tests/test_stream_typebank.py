@@ -119,3 +119,44 @@ def test_training_pipeline():
     loss.backward()
     assert loss > 0 and 0 <= rate <= 1 and vectors.grad.abs().sum() > 0
     assert all(p.grad is not None and p.grad.isfinite().all() for p in net.parameters())
+
+
+def test_addresses_and_intervention():
+    from research.check_stream_typebank import compare
+    from research.emit_stream_typebank import exposed, replay
+    from radial.stream_folio import Folio
+
+    keys = torch.eye(4)
+    bank = Table(keys)
+    names = "马一三二"
+    xy = keys[[2, 0]]
+    original = Folio((noisy(5), noisy(3)))
+    record = exposed(bank, names, original, "joint", xy)
+    assert record["words"] == "三马"
+    assert replay(bank, names, record) == (2, 0)
+    with pytest.raises(ValueError):
+        replay(bank, names, dict(record, words="三三"))
+    fake = {
+        "learned": {"values": [2, 0, 0], "margin": [1.0, 1.0, 1.0]},
+        "raw": {"values": [2, 1, 1], "margin": [1.0, 1.0, 1.0]},
+        "moved": {"values": [3, 1, 1], "margin": [1.0, 1.0, 1.0]},
+    }
+    result = compare(fake, np.array([2, 0, 0]), np.array([0, 1, 0]), 4)
+    assert result["move"]["followed"] == 3
+    assert result["gain"] == 0.5 and result["identities"] == 2 and not result["pass_transfer"]
+
+
+def test_matched_books():
+    from research.grade_stream_typebank import common, report
+
+    r = common("abc", "0012", "a03")
+    assert r["neither"] == 2 and r["rescued"] == 1 and r["ctc_extra"] == 1
+    labels = ["字形", "刻字", "一人", "水"]
+    mock = [
+        dict(ordinal=i, group=str(i // 2), image=str(i), ctc=y[1:], old="", index=y)
+        for i, y in enumerate(labels)
+    ]
+    scores, rows = report(mock, labels)
+    assert len(rows) == len(labels) and scores["strict_gain"]
+    assert scores["positions"]["both"] == 3
+    assert scores["tests"]["ctc"]["ci"][0] == 0.5
