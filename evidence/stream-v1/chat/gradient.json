@@ -1,0 +1,68 @@
+{
+  "inputs": {
+    "tests/test_stream_objective.py": "69daa0efdbefa0bad32e2c2ebd920e1f44e65b7745f013e070f50aa82ef37486",
+    "evidence/stream-v1/packed-plan.md": "7b48d8733e4cf93a04983278033651a24567a38d6ed677a1139ca14321cbda1b",
+    "research/verify_stream_loss.py": "10bb02d932a9c12ed5616cdb01bb5a9a72be13d40ad7cdddbab491624ab17aa4",
+    "research/stream_address_kernels.py": "6fcf46bf4bfb258fd885bbd714ed2cc8c0bffc22c60830d8845180479a378e64",
+    "research/stream_kernels.py": "85524656a1c79f85466eb30159991675fbe8bb0e1c4f45ae0adb3e499f0940b6",
+    "research/stream_objective.py": "71ba3e392919ec62efa4b626d7bd0c8359933b573a0e8371dd9c1526cbb83812",
+    "radial/stream_language.py": "3f19c1914f0e0ca6f431246ccfa6853e147fc235bcd244cdd2ab4148b0fedde2",
+    "radial/stream_pointer.py": "77a89990f44af70de0130f46685de21996baf8d79e0f5c6762847aa22d912366",
+    "research/stream_packs.py": "080beec6235cb8177973aaa528e1fb461f54a0d1e59984cb8b01d9afdf185953"
+  },
+  "independent": {
+    "ordinary": {
+      "parameters": 22,
+      "loss_error": 1.7763568394002505e-15,
+      "grad_error": 2.983724378680108e-16
+    },
+    "address": {
+      "parameters": 26,
+      "loss_error": 1.7763568394002505e-15,
+      "grad_error": 1.5265566588595902e-16
+    }
+  },
+  "interpreter": [
+    {
+      "seed": 794,
+      "episodes": [
+        3,
+        69,
+        17,
+        151,
+        16
+      ],
+      "scores": 4194304,
+      "ordinary_cost": 9.5367431640625e-07,
+      "marginal_cost": 3.814697265625e-06,
+      "max_derivative": {
+        "h": 3.5762786865234375e-07,
+        "W": 3.814697265625e-06,
+        "query": 3.5762786865234375e-07,
+        "key": 2.980232238769531e-07,
+        "gate": 1.1920928955078125e-06
+      }
+    },
+    {
+      "seed": 795,
+      "episodes": [
+        3,
+        69,
+        17,
+        151,
+        16
+      ],
+      "scores": 4194304,
+      "ordinary_cost": 1.9073486328125e-06,
+      "marginal_cost": 3.337860107421875e-06,
+      "max_derivative": {
+        "h": 8.344650268554688e-07,
+        "W": 4.291534423828125e-06,
+        "query": 7.748603820800781e-07,
+        "key": 6.556510925292969e-07,
+        "gate": 1.5497207641601562e-06
+      }
+    }
+  ],
+  "seconds": 7.320254533551633
+}
