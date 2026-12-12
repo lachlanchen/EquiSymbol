@@ -1,0 +1,327 @@
+{
+  "inputs": {
+    "evidence/stream-v1/chat-data-plan.md": "918c8bf89481b0a054609919d7bbbfb8922858ce4f4d6bf908fc929fe2312aaf",
+    "evidence/stream-v1/language-reservation.json": "ce9750d473bf9cea746924a9a3ef83fe6eeaaff630d6d7ec2b5c48ec6e6857e7",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_dialogue.py": "fbf4ae0241e309abfa5b81b3564ef874effe9e28473687fb02980fd5d187de24",
+    "research/stream_turns.py": "935ce74d69bb6f3ce6d49dd7220673956e691b3fcfaeda9d0494e70c0d086876",
+    "research/stream_filter.py": "ac5caa2b2ed904daab977ac04bcd756f97daed9b73aae35285ffc833a20d2a03",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "evidence/stream-v1/chat-skills-plan.md": "743a53573eed9ea5c448888b63aed40a6baa4214379d18a09f1685a040213acc",
+    "evidence/stream-v1/chat/qa-sources.json": "657914a42dc6e766a0458c0e33e6763ab26b553e6435b0ef2d6579ebd0bda204",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/research/stream_scholar.py": "2860ce4e57d663b1e16348ca36d4dbc6d163d7551ce1c3ef7817441b480b2c30",
+    "research/stream_instructions.py": "9829649e634c7cbf634140f8861846e5d15756bc0b35d85060f4bc5a38aec145",
+    ".local/stream-v1/corpus/supervised/arithmetic/main/train-00000-of-00001.parquet": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+    ".local/stream-v1/corpus/supervised/science/ARC-Easy/train-00000-of-00001.parquet": "b315db8a4be597dc7daa50a4e70d48dd7c990c32085629e6ccd8c926beaa80b5",
+    ".local/stream-v1/corpus/supervised/science/ARC-Challenge/train-00000-of-00001.parquet": "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+    ".local/stream-v1/corpus/supervised/boolean/data/train-00000-of-00001.parquet": "4f028e992c0bd4df30b9f056f4946b64f5c23028034ff0ed5ea467d8538cc623",
+    ".local/stream-v1/corpus/supervised/continuation/data/train-00000-of-00001.parquet": "cacb12587faa63d7f723a72d61d12bfa94b140446f5a6a0a2e1c6906ab88bf02",
+    ".local/stream-v1/corpus/supervised/everyday/data/train-00000-of-00001.parquet": "19644360954006d06e9ad3df07bddb34f8535c081b831d48f604603c713ac167",
+    ".local/stream-v1/corpus/supervised/book/main/train-00000-of-00001.parquet": "98148f8a54e62eb862346a75192d5fb824d6cbb68f2f59aecd793d39ecb5cd8b",
+    ".local/stream-v1/corpus/supervised/chinese/c3/train-00000-of-00001.parquet": "03c0c92fcb9b88b127a2d57d674c1f246beebdaeba80c68728a7d1755b83c22a"
+  },
+  "counts": {
+    "arithmetic/originals": 7473,
+    "arithmetic/admitted originals": 7447,
+    "arithmetic/loop": 4,
+    "arithmetic/identity or contact": 2,
+    "science-arc-easy/originals": 2251,
+    "science-arc-easy/admitted originals": 2233,
+    "science-arc-challenge/originals": 1119,
+    "science-arc-challenge/admitted originals": 1108,
+    "boolean/originals": 9427,
+    "boolean/admitted originals": 7616,
+    "boolean/identity or contact": 2,
+    "continuation/originals": 39905,
+    "continuation/admitted originals": 39803,
+    "continuation/identity or contact": 12,
+    "everyday/originals": 11679,
+    "everyday/admitted originals": 11665,
+    "book/originals": 4957,
+    "book/admitted originals": 4948,
+    "book/loop": 1,
+    "chinese/originals": 11869,
+    "chinese/admitted originals": 9359,
+    "chinese/identity or contact": 72
+  },
+  "groups": {
+    "arithmetic": {
+      "added": {
+        "fit": {
+          "positions": 1934603,
+          "supervised": 800564,
+          "episodes": 14870,
+          "queries": 0,
+          "answers": 14870,
+          "images": 0,
+          "sources": 0,
+          "families": 7438
+        },
+        "dev": {
+          "positions": 2430,
+          "supervised": 1170,
+          "episodes": 18,
+          "queries": 0,
+          "answers": 18,
+          "images": 0,
+          "sources": 0,
+          "families": 9
+        }
+      },
+      "removed": {
+        "held-mlqa-en": 52
+      }
+    },
+    "science-arc-easy": {
+      "added": {
+        "fit": {
+          "positions": 423782,
+          "supervised": 33179,
+          "episodes": 6200,
+          "queries": 0,
+          "answers": 6200,
+          "images": 0,
+          "sources": 0,
+          "families": 2221
+        },
+        "dev": {
+          "positions": 1123,
+          "supervised": 98,
+          "episodes": 19,
+          "queries": 0,
+          "answers": 19,
+          "images": 0,
+          "sources": 0,
+          "families": 7
+        }
+      },
+      "removed": {
+        "held-arc-easy": 39,
+        "held-arc": 13,
+        "repeated input": 4,
+        "of which conflicting replies": 4
+      }
+    },
+    "science-arc-challenge": {
+      "added": {
+        "fit": {
+          "positions": 240045,
+          "supervised": 19817,
+          "episodes": 3139,
+          "queries": 0,
+          "answers": 3139,
+          "images": 0,
+          "sources": 0,
+          "families": 1106
+        },
+        "dev": {
+          "positions": 112,
+          "supervised": 10,
+          "episodes": 3,
+          "queries": 0,
+          "answers": 3,
+          "images": 0,
+          "sources": 0,
+          "families": 1
+        }
+      },
+      "removed": {
+        "held-arc": 19,
+        "held-arc-easy": 12,
+        "duplicate episode": 1
+      }
+    },
+    "boolean": {
+      "added": {
+        "fit": {
+          "positions": 2653795,
+          "supervised": 39840,
+          "episodes": 15198,
+          "queries": 0,
+          "answers": 15198,
+          "images": 3814,
+          "sources": 3785,
+          "families": 6874
+        },
+        "dev": {
+          "positions": 6099,
+          "supervised": 98,
+          "episodes": 34,
+          "queries": 0,
+          "answers": 34,
+          "images": 8,
+          "sources": 9,
+          "families": 13
+        }
+      },
+      "removed": {
+        "held-boolq": 3502,
+        "held-mlqa-en": 114,
+        "length": 2,
+        "held-xquad-en": 2
+      }
+    },
+    "continuation": {
+      "added": {
+        "fit": {
+          "positions": 24208604,
+          "supervised": 2966378,
+          "episodes": 119083,
+          "queries": 0,
+          "answers": 119083,
+          "images": 0,
+          "sources": 0,
+          "families": 32074
+        },
+        "dev": {
+          "positions": 54509,
+          "supervised": 6558,
+          "episodes": 261,
+          "queries": 0,
+          "answers": 261,
+          "images": 0,
+          "sources": 0,
+          "families": 70
+        }
+      },
+      "removed": {
+        "held-hellaswag": 280,
+        "repeated input": 5,
+        "of which conflicting replies": 5,
+        "duplicate episode": 30,
+        "held-mlqa-en": 34,
+        "held-arc": 2,
+        "malformed": 8
+      }
+    },
+    "everyday": {
+      "added": {
+        "fit": {
+          "positions": 3215708,
+          "supervised": 174702,
+          "episodes": 45232,
+          "queries": 0,
+          "answers": 45232,
+          "images": 2617,
+          "sources": 2500,
+          "families": 11572
+        },
+        "dev": {
+          "positions": 6336,
+          "supervised": 349,
+          "episodes": 85,
+          "queries": 0,
+          "answers": 85,
+          "images": 4,
+          "sources": 5,
+          "families": 22
+        }
+      },
+      "removed": {
+        "held-arc": 23,
+        "duplicate episode": 54,
+        "held-mlqa-en": 35,
+        "held-arc-easy": 7,
+        "repeated input": 16,
+        "of which conflicting replies": 16
+      }
+    },
+    "book": {
+      "added": {
+        "fit": {
+          "positions": 605370,
+          "supervised": 39371,
+          "episodes": 9869,
+          "queries": 0,
+          "answers": 9869,
+          "images": 0,
+          "sources": 0,
+          "families": 4808
+        },
+        "dev": {
+          "positions": 1365,
+          "supervised": 83,
+          "episodes": 24,
+          "queries": 0,
+          "answers": 24,
+          "images": 0,
+          "sources": 0,
+          "families": 12
+        }
+      },
+      "removed": {
+        "held-arc": 8,
+        "held-mlqa-en": 2,
+        "held-arc-easy": 2,
+        "duplicate episode": 2
+      }
+    },
+    "chinese": {
+      "added": {
+        "fit": {
+          "positions": 8231263,
+          "supervised": 133058,
+          "episodes": 28017,
+          "queries": 0,
+          "answers": 28017,
+          "images": 5402,
+          "sources": 5430,
+          "families": 6034
+        },
+        "dev": {
+          "positions": 3598,
+          "supervised": 122,
+          "episodes": 36,
+          "queries": 0,
+          "answers": 36,
+          "images": 7,
+          "sources": 4,
+          "families": 12
+        }
+      },
+      "removed": {
+        "held-c3-d": 3294,
+        "held-c3-m": 3958,
+        "repeated input": 1,
+        "of which conflicting replies": 1,
+        "length": 214
+      }
+    }
+  },
+  "files": {
+    "arithmetic/dev.idx": "3644086dcf8b322c7f4c3067be48be33d6378470aae28816eaefb9300645ffce",
+    "arithmetic/dev.u16": "8752326f7bbdbc66321da8765a937591c24f6bb1b7ade6623de23f9ec0e1bfa3",
+    "arithmetic/fit.idx": "a105ad8e99fa682352a65c81b2c57cfb489f6e0eed17f6f2636c6e99f6712ff8",
+    "arithmetic/fit.u16": "3f74ed879e33faf9eab9794a48c508b3377a74c029f8b7173fa2dcb8fbf62dd3",
+    "book/dev.idx": "c107b54d021b1f5de9a58f72de327f255f6b8ee7c912326bb259d3f59d904a22",
+    "book/dev.u16": "2fc98eeb1bf6607a097b28e415a827bd5dddbaf189ab6a9b66fa74bf22116709",
+    "book/fit.idx": "ebf99e017597e1f46d18d4d29d7b84e4ea03bf8e4fe27a33a7d0df02dbbef1e3",
+    "book/fit.u16": "ac2180cfde5e8f15117c39cbdbc3c1d7257dcbe36491e9fa50fc8c0f2d558116",
+    "boolean/dev.idx": "260434421d9063332b05f1340bc696b1709ef7489d2b67bf6d634ca96078923d",
+    "boolean/dev.u16": "93f60a2e0bce8dc4f89ad37dffccd2fcb4031c39ba97c1ba4289b1d09e45ea31",
+    "boolean/fit.idx": "cdda2ccb5f17cf49b21d885982f3933561de6b50f95e746609ff4936a070ae50",
+    "boolean/fit.u16": "80400a883c6f15d1d4d599090ce0bfe666c1ea675133dfb9048c6b8d6447017f",
+    "chinese/dev.idx": "f6b3875bb3f59e3f4414a09c7f08d603ca6d11b7045a0df33a51c971844dda32",
+    "chinese/dev.u16": "ab972bf7373f9cf318f02c716a60cf2d42dc75a134e68a0f7bde09b469337f51",
+    "chinese/fit.idx": "25fcc5b86af889e61158320648f598dbd4dbd066e299927fb02e8d85a930a148",
+    "chinese/fit.u16": "5481ede7a85e6a6b7b2a0878435bd9c9d3d7b62752a9f3be7a050d7aebf629d8",
+    "continuation/dev.idx": "54a0b2c9c52d73631556a2c330bd372244cf301e94877d18c3c6ae0c8be605fc",
+    "continuation/dev.u16": "1ff36f68198bb0b713134759a22a0ea47b257fdac58db17910f2698daa329e21",
+    "continuation/fit.idx": "635eed171a7123a13351b11fff8e98346432804b3f8d3af2bb776959473556eb",
+    "continuation/fit.u16": "96cad2b244f40da12bbc2a5a2da6d0e45a5ccc33e78e48fee78d846eeadac9df",
+    "everyday/dev.idx": "548e91c119e8592574edae1d47e7286180ce5d3c30861060bcc55705748f49ab",
+    "everyday/dev.u16": "5ca1d18f263e778afe95cc2d614195bd2fe6084633fbc6b604567d9280d14a22",
+    "everyday/fit.idx": "b6b06a0430e0cbdfb05854e638b80186980a17bfe6f58dbd51c2123526fb7f3d",
+    "everyday/fit.u16": "79b5c55721c50862de2bad1cc019f62093a99cd0489a9352d7d2b410258c0991",
+    "science-arc-challenge/dev.idx": "d714f88be2d044b3599b30caa498989da8d771dae75a7e2336643eff42d59469",
+    "science-arc-challenge/dev.u16": "9831b802a6297528e3975dc72f4a4034ac4f27ebdff372a1c5c3988c3a95f3e2",
+    "science-arc-challenge/fit.idx": "8f9ad97877ba12201b4a9acd46b8288439f4632eb71fc9b6c8f8683d01446349",
+    "science-arc-challenge/fit.u16": "c4aac8b5b2decb6f50b45a1c48fbbdc09589d0bb7691bd2245acb865b455bd0e",
+    "science-arc-easy/dev.idx": "6644566fc9f8da5a213a64dccb98c3bb8d49ea1a0d9635b0e050954c92c6f6ac",
+    "science-arc-easy/dev.u16": "20011d51744a9069ed3cbed61104dfee7263593938fa404b6ff576b2c81ad38a",
+    "science-arc-easy/fit.idx": "51c2c2e2384d39ce16a51b9f96974ed4d63a928687930494831e3236ffd8ff50",
+    "science-arc-easy/fit.u16": "be7f29e552ec45be8d82778e964ee37bb311b25fed502c73a5738b61c335fcff"
+  },
+  "alphabet": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+  "seconds": 99.69027964398265
+}
