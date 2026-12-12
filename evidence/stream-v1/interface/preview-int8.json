@@ -1,0 +1,92 @@
+{
+  "format": "equisymbol-stream/3-cpu",
+  "level": "experimental",
+  "mode": "continuation",
+  "assets": {
+    "vision": "models/glyph-stream/vision.json",
+    "sign": ".local/stream-v1/heritage/script.json",
+    "stencil": ".local/stream-v1/forms/stencil/small-print.safetensors",
+    "prior": ".local/stream-v1/forms/letter-prior.int8",
+    "palette": "models/glyph-stream/tiles/manifest.json",
+    "locator": "models/glyph-stream/packet.safetensors"
+  },
+  "bindings": {
+    ".local/stream-v1/forms/letter-prior.int8": "b592e3b0729670a2e87f1ea8fa11907fa24528d1f7ca49e0a7694fcf8bc0bfca",
+    ".local/stream-v1/forms/stencil/small-print.safetensors": "e5d4ef617e800f57b0b8a271598953800f958cb86a9d75d700ee8b09afbb2ec6",
+    ".local/stream-v1/heritage/alphabet.json": "7c8231d65ac82b995d7dffc9987b12d96df7da377e6ce8e899996bac32c676f0",
+    ".local/stream-v1/heritage/isolation.json": "5203a289adf6bb4645017ec75b98d78b5eb52cf83563cb161dc2bda331c3d8e2",
+    ".local/stream-v1/heritage/isolation.safetensors": "7b9f182f7095ec51bf745936bd119080657b899385b1ff932f477dc6c880cec7",
+    ".local/stream-v1/heritage/script.json": "01ef5e0065170d85a2e8c5a1d3adc950a72c65930769cf13a70b372342e000b0",
+    ".local/stream-v1/heritage/script.safetensors": "659e38fa938fa7ea24e55d43c39f1cc8d45a70b6230be10d13d86ec463fa05a1",
+    ".local/stream-v1/heritage/sign.json": "d9e73ddd9772f16ef073a9d68f0dc682cabf9771f7c595877bc6afb03d804185",
+    ".local/stream-v1/heritage/sign.safetensors": "74e7db588116a90a8f281caebad00a296974b2276f721ab37950d181e69f9a5e",
+    "models/glyph-stream/alphabet.json": "5ddb21927679bc151ff218a8829e09d0a01c39fc9469d184e03328ea60a80ed2",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "models/glyph-stream/compass.safetensors": "7cbe115628ce21ad8f93ffc6f52c0d2abf92a2afeba9dcdf93a9d9d5bf2b8baa",
+    "models/glyph-stream/layout.safetensors": "fdd0cdbf297c4513fcbc5fb3ce010f25a11a76e4bd8c233f5b5605e5560efc74",
+    "models/glyph-stream/line.safetensors": "22f0fef1bdcae8dfe21b9ce917068132c9b1a00f02abcf37400376fe03c29a63",
+    "models/glyph-stream/vision.json": "00ab6f347b47706eb9110b7a3eb75f75dbbca7a5af790f121a992c0dcd6a68ff",
+    "models/glyph-stream/packet.safetensors": "c1da3b4b4d1e66664a5356d7314dc2b8a5a2f85dd456e14306ef9947a1dc577b",
+    "models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "models/glyph-stream/tiles/palette.bin": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+    ".local/stream-v1/precision/8192-int8.safetensors": "a723e32f37d58697e4bb8f7869b2c869225bb69a8f6db456f4ad9bc2441cd115"
+  },
+  "language": {
+    "config": {
+      "width": 640,
+      "heads": 10,
+      "kv": 5,
+      "hidden": 1728,
+      "depth": 16,
+      "context": 1024,
+      "vocabulary": 16384,
+      "tail": 12288,
+      "tail_rank": 320,
+      "repeat": 0,
+      "base": 10000.0
+    },
+    "file": ".local/stream-v1/precision/8192-int8.safetensors"
+  },
+  "parameters": 86454753,
+  "components": {
+    "language": 79524480,
+    "address": 0,
+    "locator": 7008,
+    "camera": 6923265
+  },
+  "selector": "packet",
+  "camera": "steady",
+  "weights_step": 8192,
+  "library": {
+    "file": ".local/stream-v1/shelf/fit.db",
+    "index": "d165b387117109033e8dcb1bb377d1e95a0411c1e81798d67808c5d69732d2b4",
+    "pictures": ".local/stream-v1/heritage/fit.bits",
+    "tiles": "3c9270e18dd66b0e4b41e0b7f4c75b562f4ae7052133ac51eaa37006f5b9c804",
+    "partition": "fit",
+    "counts": {
+      "total": 1029608,
+      "indexed": 1019380,
+      "unheaded": 10154,
+      "invalid_title": 74,
+      "pages": 484756,
+      "tokens": 35025538,
+      "sections": 985423,
+      "pictured_heads": 12468,
+      "pictures": 24308,
+      "facts": 2069273,
+      "truncated": 6124,
+      "missing_values": 6
+    }
+  },
+  "evidence": {
+    "optical-lock.json": "fbb2e9f7d7414d94ca16c5a7ec75b3169d54a50eb67dba64419718ef85ef0341",
+    "optics/recount.json": "90b830c2648c30904a5186e9a92e34cb3ee5f1047c434b93f694e071d515a8a3",
+    "tiles/replay.json": "bcec5eef3968f50dd1634f347c512d728dff8dfe2b88ce3b7bee6430b5b84fb1",
+    "focus/bindings/result.json": "3f9f253ae499f9bc096f8e609ea9ef6d09f227180aa7c549f5218a9a59b923ef",
+    "focus/bindings/fit.json": "7354f302aae4fbfcbc988514d9b44898f8fba9c1b5972ffa9557706921727141",
+    "focus/bindings/recount.json": "dc3c68142ac2c38b009c5fa0247d0770dafd0d8966b8b6fd449b708074fd1330"
+  },
+  "weight_bytes": 116907720,
+  "parent_language": "53efc326def333e6efbaf28eed2f7ad0bfa34b7015ab0a5e1f21a4e124a7dd9f",
+  "reference": "801ea2a03bb5b0243d4fd244fae727d638da44bace2d44f32a3c23c38462015c"
+}
