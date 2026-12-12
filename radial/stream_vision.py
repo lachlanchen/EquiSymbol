@@ -14,7 +14,8 @@ from torch import nn
 import torch
 
 from radial.glyph_line import GlyphLine
-from radial.glyph_layout import Bands, locate
+from radial.glyph_layout import Bands
+from radial.glyph_page import page_regions,joined_text
 from radial.glyph_pixels import Region,read_strips,ink_field,whole_line
 from radial.stream_codec import StreamCodec
 
@@ -75,7 +76,7 @@ def line_record(region,answer):
 def infer_regions(layout,ink):
     if not np.any(ink):
         return []
-    items=locate(layout,ink)
+    items=page_regions(layout,ink)
     if not items:
         items=[whole_line(ink)]
     if len(items)>1024:
@@ -148,4 +149,4 @@ class StreamVision(nn.Module):
         if self.training:
             raise RuntimeError("Use eval() before reading a page")
         rows=self.optical(ink_field(image_from(value)))
-        return self.emit("\n".join(row.text for row in rows),"image",rows)
+        return self.emit(joined_text(rows),"image",rows)

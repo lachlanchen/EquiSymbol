@@ -16,7 +16,7 @@ from research.stream_whole_dev import assess,save
 def restore(choice):
     layout,line=Bands(),GlyphLine()
     pins={x:sha(x) for x in ["radial/stream_vision.py","radial/glyph_pixels.py","radial/glyph_layout.py",
-        "radial/glyph_line.py","radial/stream_codec.py","research/stream_probe.py",
+        "radial/glyph_line.py","radial/glyph_page.py","radial/stream_codec.py","research/stream_probe.py",
         "research/stream_whole_dev.py","research/stream_read_dev.py","evidence/stream-v1/optical-panel.json"]}
     for head,kind in [(layout,"layout"),(line,choice)]:
         path=ROOT/kind/"model.safetensors"
