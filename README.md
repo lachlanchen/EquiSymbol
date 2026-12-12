@@ -10,7 +10,7 @@ The new research model learns from scratch. A camera inside the model finds prin
 
 [![EquiSymbol reading a Chinese line and repeating itself in the early continuation test](evidence/stream-v1/preview/studio.png)](evidence/stream-v1/preview/browser.json)
 
-[Image reader](models/glyph-stream/) · [Training design](evidence/stream-v1/corpus-plan.md) · [Parameters and equal distances](evidence/stream-v1/symbol/README.md) · [Book and glyph sources](evidence/stream-v1/shelf/README.md) · [Scanned forms](evidence/stream-v1/forms/README.md)
+**[Edit a glyph and send the pixels back](evidence/stream-v1/pixels/README.md)** · [Passage selection](evidence/stream-v1/focus/bindings/README.md) · [Image reader](models/glyph-stream/) · [Training design](evidence/stream-v1/corpus-plan.md) · [Parameters and equal distances](evidence/stream-v1/symbol/README.md) · [Book and glyph sources](evidence/stream-v1/shelf/README.md) · [Scanned forms](evidence/stream-v1/forms/README.md)
 
 ## Public visual language model
 
