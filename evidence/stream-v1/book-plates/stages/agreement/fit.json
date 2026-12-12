@@ -1,0 +1,824 @@
+{
+  "bindings": {
+    "evidence/stream-v1/optical-lock.json": "fbb2e9f7d7414d94ca16c5a7ec75b3169d54a50eb67dba64419718ef85ef0341",
+    "radial/stream_letter.py": "738336d058745ed72e4c9325c45027d564f6c9e3d631c85bc76e69ba35ad6aa8",
+    "radial/stream_imprint.py": "e86bc96749d6c6cd95043f8a1864842892d6a76ef421057e799a260cd608f32b",
+    "radial/stream_print_label.py": "dcbd6dbb78ecbc6ce4fb19d7a6cf38f4cfb7c284926108434cd0821b99c0da53",
+    "research/read_stream_caption.py": "6db0f479a9d8f06893376d16ae6ab958c6c8c98855b1ede4788f500ff817f8e0",
+    "tests/test_stream_imprint.py": "96059697764731c500e0bfe6faf86354adf4d0d8e53a19fa3d174257db583a41",
+    "tests/test_stream_print_label.py": "69a886fe52a0a8ee78105f9425f17de3113fbeb6fefaa23e701078d6f15bfbe4",
+    "evidence/stream-v1/book-plates/stages/open/design.md": "91fc3fb0d1f7d3a0e79ea329c211cb7c19240431be49ebe0a41dee43f93df56e",
+    "evidence/stream-v1/book-plates/stages/result.json": "eaf9aecefe6c008f18d4017fad9d9ae3f2c8a12b38b5dbb89abb7bd1b4931340",
+    "evidence/stream-v1/book-plates/stages/freeze.json": "fa71a35cca914d10f2dd9270f1c8b271585e43064c90ba482fdb3d14f592aaf4",
+    "evidence/stream-v1/book-plates/stages/fit.json": "14b5d908b6af9f5a3b78cbd73010945529c1703f842b3fcf3d47eb550304a0d2",
+    "evidence/stream-v1/book-plates/stages/agreement/verifier.md": "2883bc8ffe71670825b22bc26182464f76e8f9184537596f36dfab96b8c58c8e",
+    "evidence/stream-v1/book-plates/stages/agreement/study.md": "5cbf09083fa4a5a76969460f2639b7bb2df8265a85db50eb981ad8995e445730",
+    "evidence/stream-v1/book-plates/stages/agreement/reference.json": "5b89d8be8432d068008a2dc974bbfe69da864d03085be69814892d370317430d",
+    "evidence/stream-v1/book-plates/stages/open/settings.json": "343824a61ca31a034758f79eb9caaff7b1fcdc5a71af6b8bdfa9143c4e0cda8a",
+    "research/train_stream_agreement.py": "658ba14e00fd9d109826ab6f895792ccec3abcc98b818fffbee1e734a4bd9a2a",
+    "tests/test_stream_agreement.py": "532b3f43b5e60d78a01fc744bca60998b365fe79e9f737facebdfed193cafc3a",
+    "radial/stream_agreement.py": "a9a81aea0eb9e5529feddef477896a6f41f1fe6a918f7b7ebfa1fc6501da0cfe"
+  },
+  "seed": 41878,
+  "training": 1868,
+  "method": "BFGS",
+  "recovered_from": {
+    "revision": "7274e0a",
+    "original_run": "59ec61fc869a4f2ba05af0d3410a37fb",
+    "cpu_seconds": 54.093,
+    "status": "L-BFGS-B reached 500 iterations after completing the optical feature extraction"
+  },
+  "parameters": 69,
+  "training_hits": 1396,
+  "development": 108,
+  "features": "85618150c54136da77cca27ed872590f8ac200f4dff200480168f01e7ea9713e",
+  "model": "9adbce34349c9427ae81b05b94b58986a488e5aa984097e7ee57f8e21f4ce712",
+  "bytes": 5482,
+  "tests": [
+    {
+      "penalty": 0.03,
+      "threshold": 0.7,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 104,
+        "wrong": 4,
+        "utility": 84
+      },
+      "withheld": {
+        "correct": 96,
+        "wrong": 4,
+        "utility": 76
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.8,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 105,
+        "wrong": 3,
+        "utility": 90
+      },
+      "withheld": {
+        "correct": 96,
+        "wrong": 3,
+        "utility": 81
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.85,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 105,
+        "wrong": 3,
+        "utility": 90
+      },
+      "withheld": {
+        "correct": 96,
+        "wrong": 3,
+        "utility": 81
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.9,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 95,
+        "wrong": 2,
+        "utility": 85
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.93,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 94,
+        "wrong": 2,
+        "utility": 84
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.95,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.97,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.98,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 92,
+        "wrong": 1,
+        "utility": 87
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.99,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 91,
+        "wrong": 1,
+        "utility": 86
+      }
+    },
+    {
+      "penalty": 0.03,
+      "threshold": 0.995,
+      "fit": {
+        "loss": 279.2543909916846,
+        "steps": 134,
+        "gradient": 1.3919857039955471e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 90,
+        "wrong": 1,
+        "utility": 85
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.7,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 103,
+        "wrong": 5,
+        "utility": 78
+      },
+      "withheld": {
+        "correct": 96,
+        "wrong": 5,
+        "utility": 71
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.8,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 105,
+        "wrong": 3,
+        "utility": 90
+      },
+      "withheld": {
+        "correct": 96,
+        "wrong": 3,
+        "utility": 81
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.85,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 105,
+        "wrong": 3,
+        "utility": 90
+      },
+      "withheld": {
+        "correct": 96,
+        "wrong": 3,
+        "utility": 81
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.9,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 94,
+        "wrong": 2,
+        "utility": 84
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.93,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 94,
+        "wrong": 2,
+        "utility": 84
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.95,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.97,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.98,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 92,
+        "wrong": 1,
+        "utility": 87
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.99,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 90,
+        "wrong": 1,
+        "utility": 85
+      }
+    },
+    {
+      "penalty": 0.3,
+      "threshold": 0.995,
+      "fit": {
+        "loss": 292.82461080113916,
+        "steps": 74,
+        "gradient": 5.624648880769335e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 90,
+        "wrong": 1,
+        "utility": 85
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.7,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 103,
+        "wrong": 5,
+        "utility": 78
+      },
+      "withheld": {
+        "correct": 96,
+        "wrong": 5,
+        "utility": 71
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.8,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 105,
+        "wrong": 3,
+        "utility": 90
+      },
+      "withheld": {
+        "correct": 95,
+        "wrong": 3,
+        "utility": 80
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.85,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 95,
+        "wrong": 2,
+        "utility": 85
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.9,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 94,
+        "wrong": 2,
+        "utility": 84
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.93,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.95,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.97,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.98,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 92,
+        "wrong": 2,
+        "utility": 82
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.99,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 89,
+        "wrong": 1,
+        "utility": 84
+      }
+    },
+    {
+      "penalty": 3.0,
+      "threshold": 0.995,
+      "fit": {
+        "loss": 316.6450468426097,
+        "steps": 64,
+        "gradient": 4.141520536850192e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 84,
+        "wrong": 1,
+        "utility": 79
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.7,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 103,
+        "wrong": 5,
+        "utility": 78
+      },
+      "withheld": {
+        "correct": 96,
+        "wrong": 5,
+        "utility": 71
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.8,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 95,
+        "wrong": 2,
+        "utility": 85
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.85,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 95,
+        "wrong": 2,
+        "utility": 85
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.9,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.93,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.95,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 93,
+        "wrong": 2,
+        "utility": 83
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.97,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 106,
+        "wrong": 2,
+        "utility": 96
+      },
+      "withheld": {
+        "correct": 91,
+        "wrong": 2,
+        "utility": 81
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.98,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 87,
+        "wrong": 1,
+        "utility": 82
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.99,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 80,
+        "wrong": 1,
+        "utility": 75
+      }
+    },
+    {
+      "penalty": 30.0,
+      "threshold": 0.995,
+      "fit": {
+        "loss": 358.3807013919623,
+        "steps": 75,
+        "gradient": 2.7545605878494683e-06
+      },
+      "ordinary": {
+        "correct": 107,
+        "wrong": 1,
+        "utility": 102
+      },
+      "withheld": {
+        "correct": 72,
+        "wrong": 1,
+        "utility": 67
+      }
+    }
+  ],
+  "choice": {
+    "penalty": 0.3,
+    "threshold": 0.98,
+    "fit": {
+      "loss": 292.82461080113916,
+      "steps": 74,
+      "gradient": 5.624648880769335e-06
+    },
+    "ordinary": {
+      "correct": 107,
+      "wrong": 1,
+      "utility": 102
+    },
+    "withheld": {
+      "correct": 92,
+      "wrong": 1,
+      "utility": 87
+    }
+  },
+  "cost": {
+    "elapsed": 0.18572388030588627,
+    "cpu": 0.18571325299999986,
+    "peak_kib": 690064,
+    "run": "530bacf82f04469588aa1d5a09933b92"
+  }
+}
