@@ -1,0 +1,946 @@
+{
+  "inputs": {
+    "evidence/stream-v1/adaptation-plan.md": "b6531fe68177aadd38d7a46376ba522283807351ec6477a237c52c73a1f90753",
+    "evidence/stream-v1/chat/episodes.json": "cb75a8d640afd143a96e5316396815f6c60e1992ed434d0e2e8031bb373da91b",
+    "evidence/stream-v1/chat/audit.json": "984ae6aea582fbff1159fe52ab10175cc12db3716a28fb8384fe2276cdea6a9e",
+    "research/stream_assistant_order.py": "38bc929f1d694dc3dbf35ec894427f0d78d755f4001e23164a99ee83f8d0062a",
+    "research/stream_episodes.py": "68d80221ac669cca9b2bb9e9b32a3134ecdd87e6f4d69b7309cb6d957ae0a327",
+    "evidence/stream-v1/address-plan.md": "074b0290783809be803be1fb2240bca263fb2f83e5a10a9121eb8a3417a9329a",
+    "evidence/stream-v1/pretrain/mixture.json": "2bfb5ccbd70a3afcc8498bc792006c90ac34a37284b61a5232d864c895ecc71a",
+    "research/stream_mixture.py": "f3caabddf40d9c86ee330a788e32ccfb27a08a3f8a88ded7b876529dbe2a2aa6"
+  },
+  "example_map": "66631cd704f282a38c563856fbf6369ecb860fed8cd46bb03d164d9e81f9ab9b",
+  "seed": 183117,
+  "pack": 16384,
+  "accumulation": 4,
+  "context": 1024,
+  "stages": {
+    "shared": {
+      "groups": {
+        "spans/cmrc": {
+          "times": 3.0,
+          "episodes": 30090,
+          "distinct": 10030,
+          "source": 10030,
+          "positions": 16022031,
+          "labels": 589422
+        },
+        "spans/cmrc-doc": {
+          "times": 3.0,
+          "episodes": 30090,
+          "distinct": 10030,
+          "source": 10030,
+          "positions": 15894822,
+          "labels": 588933
+        },
+        "spans/cmrc-follow": {
+          "times": 3.0,
+          "episodes": 6606,
+          "distinct": 2202,
+          "source": 2202,
+          "positions": 4146867,
+          "labels": 535764
+        },
+        "spans/coqa": {
+          "times": 2.0,
+          "episodes": 12064,
+          "distinct": 6032,
+          "source": 6032,
+          "positions": 7971350,
+          "labels": 989674
+        },
+        "spans/squad": {
+          "times": 2.0,
+          "episodes": 163978,
+          "distinct": 81989,
+          "source": 81989,
+          "positions": 36960758,
+          "labels": 1211386
+        },
+        "spans/squad-doc": {
+          "times": 2.0,
+          "episodes": 163960,
+          "distinct": 81980,
+          "source": 81980,
+          "positions": 36330270,
+          "labels": 1211126
+        },
+        "spans/squad-follow": {
+          "times": 2.0,
+          "episodes": 35946,
+          "distinct": 17973,
+          "source": 17973,
+          "positions": 10673982,
+          "labels": 1126792
+        },
+        "passage/dureader-search": {
+          "times": 1.5,
+          "episodes": 94621,
+          "distinct": 63081,
+          "source": 63081,
+          "positions": 26133337,
+          "labels": 7311605
+        },
+        "passage/dureader-zhidao": {
+          "times": 1.5,
+          "episodes": 138450,
+          "distinct": 92300,
+          "source": 92300,
+          "positions": 38330497,
+          "labels": 10442899
+        },
+        "shelf/absent-entry": {
+          "times": 1.5,
+          "episodes": 33951,
+          "distinct": 22634,
+          "source": 22634,
+          "positions": 1525659,
+          "labels": 833050
+        },
+        "shelf/absent-field": {
+          "times": 1.5,
+          "episodes": 13985,
+          "distinct": 9323,
+          "source": 9323,
+          "positions": 2251314,
+          "labels": 337795
+        },
+        "shelf/affix": {
+          "times": 2.0,
+          "episodes": 11230,
+          "distinct": 5615,
+          "source": 5615,
+          "positions": 2032404,
+          "labels": 270812
+        },
+        "shelf/books": {
+          "times": 2.0,
+          "episodes": 17126,
+          "distinct": 8563,
+          "source": 8563,
+          "positions": 6774502,
+          "labels": 1705736
+        },
+        "shelf/han-history": {
+          "times": 2.5,
+          "episodes": 73885,
+          "distinct": 29554,
+          "source": 29554,
+          "positions": 33377812,
+          "labels": 7918611
+        },
+        "shelf/han-reading": {
+          "times": 1.7,
+          "episodes": 238365,
+          "distinct": 140215,
+          "source": 140215,
+          "positions": 62262648,
+          "labels": 3697130
+        },
+        "shelf/morphology": {
+          "times": 1.15,
+          "episodes": 462431,
+          "distinct": 402114,
+          "source": 402114,
+          "positions": 52956049,
+          "labels": 7643897
+        },
+        "shelf/origin": {
+          "times": 1.15,
+          "episodes": 401218,
+          "distinct": 348885,
+          "source": 348885,
+          "positions": 49433452,
+          "labels": 11388646
+        },
+        "shelf/origin-long": {
+          "times": 1.5,
+          "episodes": 70999,
+          "distinct": 47333,
+          "source": 47333,
+          "positions": 10464686,
+          "labels": 3473847
+        },
+        "shelf/reading-follow": {
+          "times": 1.5,
+          "episodes": 82025,
+          "distinct": 54683,
+          "source": 54683,
+          "positions": 16205340,
+          "labels": 2090771
+        },
+        "shelf/word-meaning": {
+          "times": 1.15,
+          "episodes": 119141,
+          "distinct": 103601,
+          "source": 103601,
+          "positions": 7873426,
+          "labels": 2331899
+        },
+        "transducer/original-ink": {
+          "times": 6.0,
+          "episodes": 55236,
+          "distinct": 9206,
+          "source": 9206,
+          "positions": 1867140,
+          "labels": 627834
+        },
+        "pictures/read-news": {
+          "times": 1.75,
+          "episodes": 130428,
+          "distinct": 74530,
+          "source": 74530,
+          "positions": 12327855,
+          "labels": 5568071
+        },
+        "pictures/read-opus": {
+          "times": 1.75,
+          "episodes": 287651,
+          "distinct": 164372,
+          "source": 164372,
+          "positions": 23476119,
+          "labels": 10325968
+        },
+        "pictures/read-ted": {
+          "times": 1.75,
+          "episodes": 142368,
+          "distinct": 81353,
+          "source": 81353,
+          "positions": 10662550,
+          "labels": 4603470
+        },
+        "parallel/news": {
+          "times": 1.08,
+          "episodes": 764392,
+          "distinct": 707770,
+          "source": 707770,
+          "positions": 65808785,
+          "labels": 29341221
+        },
+        "parallel/opus": {
+          "times": 1.08,
+          "episodes": 1692027,
+          "distinct": 1566692,
+          "source": 1566692,
+          "positions": 125186303,
+          "labels": 54688055
+        },
+        "parallel/ted": {
+          "times": 1.08,
+          "episodes": 830529,
+          "distinct": 769008,
+          "source": 769008,
+          "positions": 55890429,
+          "labels": 24068708
+        },
+        "numbers/product": {
+          "times": 2.2,
+          "episodes": 431770,
+          "distinct": 196259,
+          "source": 196259,
+          "positions": 13899257,
+          "labels": 7031844
+        },
+        "numbers/sum": {
+          "times": 2.2,
+          "episodes": 844646,
+          "distinct": 383930,
+          "source": 383930,
+          "positions": 26382683,
+          "labels": 13050841
+        },
+        "scholar/arithmetic": {
+          "times": 2.0,
+          "episodes": 19332,
+          "distinct": 9666,
+          "source": 9666,
+          "positions": 2065908,
+          "labels": 552416
+        },
+        "scholar/book": {
+          "times": 2.0,
+          "episodes": 19738,
+          "distinct": 9869,
+          "source": 9869,
+          "positions": 1191002,
+          "labels": 78742
+        },
+        "scholar/boolean": {
+          "times": 2.2,
+          "episodes": 33436,
+          "distinct": 15198,
+          "source": 15198,
+          "positions": 5804774,
+          "labels": 87658
+        },
+        "scholar/chinese": {
+          "times": 2.2,
+          "episodes": 61637,
+          "distinct": 28017,
+          "source": 28017,
+          "positions": 18046502,
+          "labels": 292897
+        },
+        "scholar/continuation": {
+          "times": 1.55,
+          "episodes": 184579,
+          "distinct": 119083,
+          "source": 119083,
+          "positions": 37339976,
+          "labels": 4600305
+        },
+        "scholar/everyday": {
+          "times": 1.55,
+          "episodes": 70108,
+          "distinct": 45231,
+          "source": 45231,
+          "positions": 4907049,
+          "labels": 270885
+        },
+        "scholar/science-arc-challenge": {
+          "times": 2.0,
+          "episodes": 6256,
+          "distinct": 3128,
+          "source": 3128,
+          "positions": 472290,
+          "labels": 39468
+        },
+        "scholar/science-arc-easy": {
+          "times": 2.0,
+          "episodes": 12396,
+          "distinct": 6198,
+          "source": 6198,
+          "positions": 835072,
+          "labels": 66322
+        },
+        "curated/alpaca-en": {
+          "times": 1.35,
+          "episodes": 69424,
+          "distinct": 51425,
+          "source": 51425,
+          "positions": 6223516,
+          "labels": 4573107
+        },
+        "curated/alpaca-zh": {
+          "times": 1.35,
+          "episodes": 63840,
+          "distinct": 47289,
+          "source": 47289,
+          "positions": 14790293,
+          "labels": 13294606
+        },
+        "curated/assistant": {
+          "times": 2.0,
+          "episodes": 15392,
+          "distinct": 7696,
+          "source": 7696,
+          "positions": 5938108,
+          "labels": 3922284
+        },
+        "curated/coig-exam": {
+          "times": 1.35,
+          "episodes": 76266,
+          "distinct": 56493,
+          "source": 56493,
+          "positions": 22602319,
+          "labels": 7023554
+        },
+        "curated/coig-translated": {
+          "times": 1.35,
+          "episodes": 87986,
+          "distinct": 65175,
+          "source": 65175,
+          "positions": 11322996,
+          "labels": 1115973
+        },
+        "curated/cqia-human": {
+          "times": 1.65,
+          "episodes": 29685,
+          "distinct": 17991,
+          "source": 17991,
+          "positions": 12799112,
+          "labels": 10133415
+        },
+        "curated/cqia-reviewed": {
+          "times": 1.65,
+          "episodes": 12773,
+          "distinct": 7741,
+          "source": 7741,
+          "positions": 6731202,
+          "labels": 5699928
+        },
+        "curated/crosswoz": {
+          "times": 1.8,
+          "episodes": 8879,
+          "distinct": 4933,
+          "source": 4933,
+          "positions": 4187714,
+          "labels": 1946712
+        },
+        "curated/dolly": {
+          "times": 1.8,
+          "episodes": 25679,
+          "distinct": 14266,
+          "source": 14266,
+          "positions": 4680118,
+          "labels": 2259499
+        },
+        "curated/everyday-conversations": {
+          "times": 2.0,
+          "episodes": 3322,
+          "distinct": 1661,
+          "source": 1661,
+          "positions": 636776,
+          "labels": 417624
+        },
+        "conversation/belle": {
+          "times": 1.0,
+          "episodes": 814561,
+          "distinct": 814561,
+          "source": 814561,
+          "positions": 308503799,
+          "labels": 266161433
+        },
+        "instruct/metamathqa-50k": {
+          "times": 1.4,
+          "episodes": 40599,
+          "distinct": 28999,
+          "source": 28999,
+          "positions": 11843753,
+          "labels": 8921353
+        },
+        "instruct/smol-constraints": {
+          "times": 1.5,
+          "episodes": 47647,
+          "distinct": 31765,
+          "source": 31765,
+          "positions": 11380707,
+          "labels": 7231775
+        },
+        "instruct/smol-magpie-ultra": {
+          "times": 1.0,
+          "episodes": 242213,
+          "distinct": 242213,
+          "source": 242213,
+          "positions": 179562702,
+          "labels": 151992509
+        },
+        "instruct/smol-rewrite": {
+          "times": 1.35,
+          "episodes": 71856,
+          "distinct": 53227,
+          "source": 53227,
+          "positions": 27306938,
+          "labels": 11998549
+        },
+        "instruct/smol-summarize": {
+          "times": 1.35,
+          "episodes": 104178,
+          "distinct": 77169,
+          "source": 77169,
+          "positions": 33434675,
+          "labels": 6936950
+        }
+      },
+      "packs": 100524,
+      "steps": 25131,
+      "dialogue_positions": 1505729628,
+      "training_positions": 1626187868,
+      "rehearsal_positions": 120458240,
+      "rehearsal_blocks": {
+        "early-books": 794,
+        "minimind": 7780,
+        "wikipedia-en": 6168,
+        "wikipedia-zh": 17188,
+        "cosmopedia": 7234,
+        "csg": 14239,
+        "fineweb": 19647,
+        "stories": 7542,
+        "library": 2226,
+        "finemath": 8239,
+        "more-wiki": 5390,
+        "more-csg": 14065,
+        "textbooks": 7123
+      },
+      "labels": 845082011,
+      "allocated": 1646985216,
+      "occupancy": 0.9873724743865582,
+      "plain_distinct": 117450,
+      "min_labels": 25246,
+      "weighted": 711636130.0749129,
+      "files": {
+        "order": "1ea064d67cfd5c20965573e8d650cf1ac1f1bfeb128d21ea67744a8111053d8f",
+        "where": "e06ccaf107cfe620f877fb302e40065be80cb877f887cd1a62797f7e53b879ce",
+        "replay": "d349dce405a61884113a89054f4492881b8c271a640f4435970c4ec714e7a456",
+        "denominator": "f9344bb149a49320c1996bd7699cc7494d1bb8d7ef046808de40bccddf45bf87",
+        "used": "96a95ccb696a9f7d00e255b65e5d1b9c14b1c0d89491d89e91be11a8ba6a13e8",
+        "labels": "cae17777798327c994f85e10eab2ad88ad8d62b94bf395e3678154751b2e01c0"
+      },
+      "seed": 183117
+    },
+    "matched": {
+      "groups": {
+        "spans/cmrc": {
+          "times": 1.5,
+          "episodes": 15045,
+          "distinct": 10030,
+          "source": 10030,
+          "positions": 8009857,
+          "labels": 294246
+        },
+        "spans/cmrc-doc": {
+          "times": 1.5,
+          "episodes": 15045,
+          "distinct": 10030,
+          "source": 10030,
+          "positions": 7954131,
+          "labels": 293624
+        },
+        "spans/cmrc-follow": {
+          "times": 1.5,
+          "episodes": 3303,
+          "distinct": 2202,
+          "source": 2202,
+          "positions": 2070927,
+          "labels": 267557
+        },
+        "spans/coqa": {
+          "times": 1.25,
+          "episodes": 7540,
+          "distinct": 6032,
+          "source": 6032,
+          "positions": 4984159,
+          "labels": 621533
+        },
+        "spans/squad": {
+          "times": 1.25,
+          "episodes": 102486,
+          "distinct": 81989,
+          "source": 81989,
+          "positions": 23107012,
+          "labels": 756202
+        },
+        "spans/squad-doc": {
+          "times": 1.25,
+          "episodes": 102475,
+          "distinct": 81980,
+          "source": 81980,
+          "positions": 22711447,
+          "labels": 757222
+        },
+        "spans/squad-follow": {
+          "times": 1.25,
+          "episodes": 22466,
+          "distinct": 17973,
+          "source": 17973,
+          "positions": 6678509,
+          "labels": 703547
+        },
+        "passage/dureader-search": {
+          "times": 0.55,
+          "episodes": 34695,
+          "distinct": 34695,
+          "source": 63081,
+          "positions": 9588107,
+          "labels": 2679746
+        },
+        "passage/dureader-zhidao": {
+          "times": 0.55,
+          "episodes": 50765,
+          "distinct": 50765,
+          "source": 92300,
+          "positions": 14034498,
+          "labels": 3842430
+        },
+        "shelf/absent-entry": {
+          "times": 0.75,
+          "episodes": 16976,
+          "distinct": 16976,
+          "source": 22634,
+          "positions": 763523,
+          "labels": 416932
+        },
+        "shelf/absent-field": {
+          "times": 0.75,
+          "episodes": 6992,
+          "distinct": 6992,
+          "source": 9323,
+          "positions": 1126549,
+          "labels": 168763
+        },
+        "shelf/affix": {
+          "times": 1.25,
+          "episodes": 7019,
+          "distinct": 5615,
+          "source": 5615,
+          "positions": 1272249,
+          "labels": 168579
+        },
+        "shelf/books": {
+          "times": 1.4,
+          "episodes": 11988,
+          "distinct": 8563,
+          "source": 8563,
+          "positions": 4754285,
+          "labels": 1197960
+        },
+        "shelf/han-history": {
+          "times": 1.5,
+          "episodes": 44331,
+          "distinct": 29554,
+          "source": 29554,
+          "positions": 20023561,
+          "labels": 4750243
+        },
+        "shelf/han-reading": {
+          "times": 1.0,
+          "episodes": 140215,
+          "distinct": 140215,
+          "source": 140215,
+          "positions": 36640750,
+          "labels": 2176476
+        },
+        "shelf/morphology": {
+          "times": 0.45,
+          "episodes": 180951,
+          "distinct": 180951,
+          "source": 402114,
+          "positions": 20712800,
+          "labels": 2992331
+        },
+        "shelf/origin": {
+          "times": 0.45,
+          "episodes": 156998,
+          "distinct": 156998,
+          "source": 348885,
+          "positions": 19324956,
+          "labels": 4449099
+        },
+        "shelf/origin-long": {
+          "times": 0.85,
+          "episodes": 40233,
+          "distinct": 40233,
+          "source": 47333,
+          "positions": 5926813,
+          "labels": 1967221
+        },
+        "shelf/reading-follow": {
+          "times": 0.8,
+          "episodes": 43746,
+          "distinct": 43746,
+          "source": 54683,
+          "positions": 8639052,
+          "labels": 1112478
+        },
+        "shelf/word-meaning": {
+          "times": 0.45,
+          "episodes": 46620,
+          "distinct": 46620,
+          "source": 103601,
+          "positions": 3084520,
+          "labels": 913942
+        },
+        "transducer/original-ink": {
+          "times": 4.0,
+          "episodes": 36824,
+          "distinct": 9206,
+          "source": 9206,
+          "positions": 1244760,
+          "labels": 418556
+        },
+        "pictures/read-news": {
+          "times": 0.95,
+          "episodes": 70804,
+          "distinct": 70804,
+          "source": 74530,
+          "positions": 6697333,
+          "labels": 3026179
+        },
+        "pictures/read-opus": {
+          "times": 0.95,
+          "episodes": 156153,
+          "distinct": 156153,
+          "source": 164372,
+          "positions": 12736175,
+          "labels": 5602243
+        },
+        "pictures/read-ted": {
+          "times": 0.95,
+          "episodes": 77285,
+          "distinct": 77285,
+          "source": 81353,
+          "positions": 5788343,
+          "labels": 2498820
+        },
+        "parallel/news": {
+          "times": 0.36,
+          "episodes": 254797,
+          "distinct": 254797,
+          "source": 707770,
+          "positions": 21948818,
+          "labels": 9780742
+        },
+        "parallel/opus": {
+          "times": 0.36,
+          "episodes": 564009,
+          "distinct": 564009,
+          "source": 1566692,
+          "positions": 41703695,
+          "labels": 18220681
+        },
+        "parallel/ted": {
+          "times": 0.36,
+          "episodes": 276843,
+          "distinct": 276843,
+          "source": 769008,
+          "positions": 18600556,
+          "labels": 8008349
+        },
+        "numbers/product": {
+          "times": 1.1,
+          "episodes": 215885,
+          "distinct": 196259,
+          "source": 196259,
+          "positions": 6949681,
+          "labels": 3516236
+        },
+        "numbers/sum": {
+          "times": 1.1,
+          "episodes": 422323,
+          "distinct": 383930,
+          "source": 383930,
+          "positions": 13185981,
+          "labels": 6519748
+        },
+        "scholar/arithmetic": {
+          "times": 1.15,
+          "episodes": 11116,
+          "distinct": 9666,
+          "source": 9666,
+          "positions": 1187365,
+          "labels": 316980
+        },
+        "scholar/book": {
+          "times": 1.0,
+          "episodes": 9869,
+          "distinct": 9869,
+          "source": 9869,
+          "positions": 595501,
+          "labels": 39371
+        },
+        "scholar/boolean": {
+          "times": 1.0,
+          "episodes": 15198,
+          "distinct": 15198,
+          "source": 15198,
+          "positions": 2638597,
+          "labels": 39840
+        },
+        "scholar/chinese": {
+          "times": 1.1,
+          "episodes": 30819,
+          "distinct": 28017,
+          "source": 28017,
+          "positions": 9011485,
+          "labels": 146212
+        },
+        "scholar/continuation": {
+          "times": 0.72,
+          "episodes": 85740,
+          "distinct": 85740,
+          "source": 119083,
+          "positions": 17378241,
+          "labels": 2138604
+        },
+        "scholar/everyday": {
+          "times": 0.72,
+          "episodes": 32566,
+          "distinct": 32566,
+          "source": 45231,
+          "positions": 2288456,
+          "labels": 126063
+        },
+        "scholar/science-arc-challenge": {
+          "times": 1.0,
+          "episodes": 3128,
+          "distinct": 3128,
+          "source": 3128,
+          "positions": 236145,
+          "labels": 19734
+        },
+        "scholar/science-arc-easy": {
+          "times": 1.0,
+          "episodes": 6198,
+          "distinct": 6198,
+          "source": 6198,
+          "positions": 417536,
+          "labels": 33161
+        },
+        "curated/alpaca-en": {
+          "times": 0.7,
+          "episodes": 35998,
+          "distinct": 35998,
+          "source": 51425,
+          "positions": 3223165,
+          "labels": 2367622
+        },
+        "curated/alpaca-zh": {
+          "times": 0.7,
+          "episodes": 33102,
+          "distinct": 33102,
+          "source": 47289,
+          "positions": 7695303,
+          "labels": 6919847
+        },
+        "curated/assistant": {
+          "times": 1.0,
+          "episodes": 7696,
+          "distinct": 7696,
+          "source": 7696,
+          "positions": 2969054,
+          "labels": 1961142
+        },
+        "curated/coig-exam": {
+          "times": 0.7,
+          "episodes": 39545,
+          "distinct": 39545,
+          "source": 56493,
+          "positions": 11734009,
+          "labels": 3650824
+        },
+        "curated/coig-translated": {
+          "times": 0.7,
+          "episodes": 45622,
+          "distinct": 45622,
+          "source": 65175,
+          "positions": 5898656,
+          "labels": 577678
+        },
+        "curated/cqia-human": {
+          "times": 0.85,
+          "episodes": 15292,
+          "distinct": 15292,
+          "source": 17991,
+          "positions": 6591555,
+          "labels": 5215983
+        },
+        "curated/cqia-reviewed": {
+          "times": 0.85,
+          "episodes": 6580,
+          "distinct": 6580,
+          "source": 7741,
+          "positions": 3448991,
+          "labels": 2921339
+        },
+        "curated/crosswoz": {
+          "times": 1.0,
+          "episodes": 4933,
+          "distinct": 4933,
+          "source": 4933,
+          "positions": 2326788,
+          "labels": 1081268
+        },
+        "curated/dolly": {
+          "times": 1.0,
+          "episodes": 14266,
+          "distinct": 14266,
+          "source": 14266,
+          "positions": 2597235,
+          "labels": 1250975
+        },
+        "curated/everyday-conversations": {
+          "times": 1.0,
+          "episodes": 1661,
+          "distinct": 1661,
+          "source": 1661,
+          "positions": 318388,
+          "labels": 208812
+        },
+        "conversation/belle": {
+          "times": 0.09,
+          "episodes": 73310,
+          "distinct": 73310,
+          "source": 814561,
+          "positions": 27812862,
+          "labels": 24008472
+        },
+        "instruct/metamathqa-50k": {
+          "times": 0.75,
+          "episodes": 21749,
+          "distinct": 21749,
+          "source": 28999,
+          "positions": 6345413,
+          "labels": 4779584
+        },
+        "instruct/smol-constraints": {
+          "times": 0.5,
+          "episodes": 15882,
+          "distinct": 15882,
+          "source": 31765,
+          "positions": 3791923,
+          "labels": 2403111
+        },
+        "instruct/smol-magpie-ultra": {
+          "times": 0.12,
+          "episodes": 29066,
+          "distinct": 29066,
+          "source": 242213,
+          "positions": 21549223,
+          "labels": 18232407
+        },
+        "instruct/smol-rewrite": {
+          "times": 0.5,
+          "episodes": 26614,
+          "distinct": 26614,
+          "source": 53227,
+          "positions": 10104859,
+          "labels": 4441896
+        },
+        "instruct/smol-summarize": {
+          "times": 0.5,
+          "episodes": 38584,
+          "distinct": 38584,
+          "source": 77169,
+          "positions": 12358105,
+          "labels": 2562843
+        }
+      },
+      "packs": 34184,
+      "steps": 8546,
+      "dialogue_positions": 512781902,
+      "training_positions": 553804366,
+      "rehearsal_positions": 41022464,
+      "rehearsal_blocks": {
+        "early-books": 260,
+        "minimind": 2635,
+        "wikipedia-en": 2065,
+        "wikipedia-zh": 5765,
+        "cosmopedia": 2354,
+        "csg": 4778,
+        "fineweb": 6806,
+        "stories": 2700,
+        "library": 707,
+        "finemath": 2797,
+        "more-wiki": 1881,
+        "more-csg": 4930,
+        "textbooks": 2383
+      },
+      "labels": 214587917,
+      "allocated": 560070656,
+      "occupancy": 0.9888116080839628,
+      "plain_distinct": 40038,
+      "min_labels": 18226,
+      "weighted": 222891690.28124228,
+      "files": {
+        "order": "a1020b71aebaca0c8bd7dffef884b383dacc6acb5c164d739e701b1407536651",
+        "where": "50eec7786bdd4638de69fa46c208042972ede5afe6465ed4dd309625273cb6d6",
+        "replay": "435f4083ae6d7ead56d8fe398a93e12b030365e810e7feb1e809ebca88aca0f0",
+        "denominator": "1158c0336800f94f4843b0783d8e2b1f54b2eea0f61a8f847f79c5ebc10718f3",
+        "used": "63ec0f5b01c147756660412ff63bfbdde8c4379412d48935a6d0400e1f5302d9",
+        "labels": "fa388139202e1305803ab45f207d01ecd1ec07e4bcdb850a18e17170b7bc6598"
+      },
+      "seed": 183118
+    }
+  },
+  "seconds": 27.683209251612425
+}
