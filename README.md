@@ -6,9 +6,11 @@
 
 ## One stream for images, text and symbol codes
 
-The new research model learns from scratch. A camera inside the model finds printed lines, estimates their orientation and emits the same symbols as typed text. The language model has 79.52 million parameters. Its first billion training positions produced fluent fragments and conspicuous mistakes. In the [local browser test](evidence/stream-v1/preview/README.md), the model read “汉字的演变经历了” correctly. It continued with “一个漫长的历史过程。” and began to repeat itself. All four pictures, an edited sequence of IDs and a deliberately damaged binary stream ran through the real decoder.
+EquiSymbol can keep a drawing in a sentence even when the drawing has no character code. The model takes typed text, a scan or an editable stream of glyphs. The [local workspace](evidence/stream-v1/desk/README.md) exposes that stream at both ends. In a browser test we changed the drawing under a printed caption. The chart reader selected the same position and returned every pixel of the new drawing.
 
-[![EquiSymbol reading a Chinese line and repeating itself in the early continuation test](evidence/stream-v1/preview/studio.png)](evidence/stream-v1/preview/browser.json)
+[![An unencoded symbol inside a Chinese sentence in the EquiSymbol editor](evidence/stream-v1/desk/intervention.png)](evidence/stream-v1/desk/browser.json)
+
+On 64 additional scans, a [trained picture selector](evidence/stream-v1/whole/README.md) returned the exact sequence of original forms on 1,242 of 1,536 new questions. The earlier question weights with the same decoder did better on these questions at 1,319. The separate 79.52M language backbone learns from scratch. At update 57,344, it still [repeated the text placeholder](evidence/stream-v1/desk/bytes.json) for a drawing in free continuation. This research build uses private training assets. The smaller public model below runs in a browser.
 
 **[Edit a glyph and send the pixels back](evidence/stream-v1/pixels/README.md)** · [Passage selection](evidence/stream-v1/focus/bindings/README.md) · [Image reader](models/glyph-stream/) · [Training design](evidence/stream-v1/corpus-plan.md) · [Parameters and equal distances](evidence/stream-v1/symbol/README.md) · [Book and glyph sources](evidence/stream-v1/shelf/README.md) · [Scanned forms](evidence/stream-v1/forms/README.md)
 

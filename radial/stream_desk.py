@@ -1,0 +1,509 @@
+"""Local visual workbench. Requests contain all user state and leave no server-side history."""
+
+from __future__ import annotations
+import argparse
+from base64 import b64encode, b64decode
+from dataclasses import asdict, replace
+import hashlib
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+import time
+from urllib.parse import urlsplit
+
+import cv2
+import orjson
+from PIL import UnidentifiedImageError
+import torch
+
+from .stream_book_camera import Plate
+from .stream_codec import READ
+from .stream_engine import HERE
+from .stream_drawing import Memory
+from .stream_exchange import loads, dumps
+from .stream_folio import Folio, Glyph, png
+from .stream_illustrator import Illustrator
+from .stream_studio import Studio, StudioHandler, pack_page, MAX_BODY, unpack_value, SITE
+from .stream_tape import Tape
+from .stream_unified import Model
+from .stream_vision import image_from
+
+PIN = "91abe75244f636ac4a00fb33b2d82d43582efc7c8e2e7c288cec99d8adbf7ddc"
+DEFAULT = HERE / "evidence/stream-v1/desk/model.json"
+FOLDER = Path(__file__).parent / "desk"
+UI = {
+    "/": ("text/html; charset=utf-8", FOLDER / "index.html"),
+    "/desk.css": ("text/css; charset=utf-8", FOLDER / "desk.css"),
+    "/desk.js": ("text/javascript; charset=utf-8", FOLDER / "desk.js"),
+    "/tools": ("text/html; charset=utf-8", SITE / "index.html"),
+}
+PRIVATE_SAMPLES = (
+    "1575168096098a1363f27e229fa3ef00230fc1ac0e027800077d161a76838168",
+    "30117722a5677850119ae20710f86c1ec47b74bf6f5b9360a4ea39ff647a4ef7",
+)
+MAX_AREA = 16_000_000
+OUT = 13_500_000
+
+
+def b64(data):
+    return b64encode(data).decode("ascii")
+
+
+def decode(raw):
+    if not isinstance(raw, str) or len(raw) > MAX_BODY:
+        raise ValueError("Malformed binary value")
+    return b64decode(raw, validate=True)
+
+
+def require_int(v, lo, hi):
+    if isinstance(v, bool) or not isinstance(v, int) or not lo <= v <= hi:
+        raise ValueError(f"Expected an integer between {lo} and {hi}")
+    return v
+
+
+def bounded(f):
+    if len(f) > 16368 or sum(g.width * g.height for g in f.cells) > MAX_AREA:
+        raise ValueError("Split the image or glyph stream")
+    return f
+
+
+def packet(joint, visual, *, detail=True):
+    """A replayable file plus a small visual preview. Only exact spellings yield text."""
+    f = bounded(visual)
+    tape = joint.encode(f)
+    read = joint.read(tape)
+    payload = dumps(tape)
+    original = read.cells
+    if original.strip_labels() != f.strip_labels():
+        raise RuntimeError("Lost a glyph")
+    if len(payload) > OUT:
+        raise ValueError("Use a smaller scan or the Python API")
+    rows = []
+    budget = 0
+    for i, (cell, metadata) in enumerate(zip(original.cells, f.cells, strict=True)):
+        new = cell.text is None
+        item = dict(text=cell.text)
+        if detail:
+            item.update(
+                box=metadata.box,
+                suggested=metadata.suggested,
+                method=metadata.method,
+                line=metadata.line,
+                score=metadata.confidence,
+            )
+        if new:
+            budget += cell.width * cell.height
+            if budget <= 1_000_000 and i < 512:
+                item.update(src=b64(png(cell.original())))
+            item.update(size=[cell.width, cell.height], digest=cell.digest)
+        rows.append(item)
+    n = min(384, len(f))
+    # Preview the output from the recovered pixels, without retyping it in a browser font.
+    strip = original.take(range(n)).canvas(columns=16, side=44) if n else None
+    return dict(
+        items=rows,
+        cells=len(f),
+        known=len(f) - len(read.objects),
+        objects=read.objects,
+        unique=len(tape.bank),
+        addresses=read.addresses,
+        word_bytes=joint.code.stride,
+        fingerprint=original.fingerprint,
+        text=original.project(),
+        eqg=b64(payload),
+        sampled=n,
+        preview=b64(png(strip)) if n else None,
+    )
+
+
+def mark(agent, value):
+    if isinstance(value, dict) and set(value) == {"eqg"}:
+        return loads(decode(value["eqg"]), agent.joint, pixels=MAX_AREA)
+    if isinstance(value, dict) and set(value) == {"glyph"}:
+        img = image_from(decode(value["glyph"]))
+        if img.width * img.height > MAX_AREA:
+            raise ValueError("Large glyph")
+        return Folio((Glyph.from_image(img),))
+    if not isinstance(value, dict) or set(value) not in ({"text"}, {"image"}):
+        raise ValueError("Expected text, scan or a portable glyph stream")
+    result = unpack_value(value)
+    if isinstance(result, str) and len(result) > 16368:
+        raise ValueError("Use less than 16,369 characters")
+    return result
+
+
+def alter(agent, obj):
+    """Accept positions and real content only. Never accept proposed character labels."""
+    current = mark(agent, obj["input"])
+    if not isinstance(current, Tape):
+        raise ValueError("Supply the actual mixed file to edit it")
+    f = agent.joint.read(current).cells
+    op = obj["op"]
+    i = require_int(obj.get("index"), 0, len(f) if op == "insert" else len(f) - 1)
+    ids = list(range(len(f)))
+    if op == "remove":
+        ids.pop(i)
+    elif op == "repeat":
+        ids.insert(i, i)
+    elif op == "swap":
+        j = require_int(obj.get("second"), 0, len(f) - 1)
+        ids[i], ids[j] = ids[j], ids[i]
+    elif op in ("insert", "replace"):
+        extra = agent.camera(mark(agent, obj["addition"])).folio
+        if not extra:
+            raise ValueError("Missing new glyph")
+        return bounded(Folio((*f.cells[:i], *extra.cells, *f.cells[i + (op == "replace") :])))
+    else:
+        raise ValueError("Unknown intervention")
+    return bounded(f.take(ids))
+
+
+def tick(channel, send, native):
+    """An incremental readback from the real address stream. Discard incomplete
+    UTF-8 only for the transient preview. The final wire carries every byte."""
+    raw = bytearray()
+    visiting = False
+    count = 0
+
+    def notify(step):
+        nonlocal visiting, count
+        value = step.token if native else step.action
+        count += 1
+        if value < len(channel.alphabet.words):
+            raw.extend(channel.alphabet.words[value])
+        elif native and value == READ:
+            visiting = True
+            raw.clear()
+        if count % 3 == 1 or value >= len(channel.alphabet.words):
+            send(
+                dict(
+                    event="piece",
+                    length=count,
+                    text=raw.decode("utf8", errors="ignore"),
+                    lookup=visiting,
+                )
+            )
+        if visiting and value >= len(channel.alphabet.words) and value != READ:
+            visiting = False
+            raw.clear()
+
+    return notify
+
+
+def replace_column(bound, cells):
+    """Freeze the optical keys of a real photographed column and change only its visual values.
+
+    Both the lookup and the lossless output dereference the changed bank. No user
+    image inherits a location, a spelling or evidence credit from the original.
+    """
+    old = bound.memory
+    if old is None or len(cells) != len(old.source):
+        raise ValueError("Keep the number of glyphs in the photograph")
+    new = Memory(cells.strip_labels(), old.indices, old.raw[2:, 2:], order=old.order)
+    if not torch.equal(new.raw, old.raw):
+        raise RuntimeError("Unexpected change in the optical keys")
+    return replace(bound, memory=new)
+
+
+def picture_trace(answer, edited):
+    record = answer.receipt()
+    if edited is None:
+        return record
+    original = answer.page.folio
+    record["intervention"] = dict(
+        keys_from=original.fingerprint,
+        values_from=edited.fingerprint,
+        changed=[
+            i
+            for i, (o, e) in enumerate(zip(original.cells, edited.cells, strict=True))
+            if o.digest != e.digest
+        ],
+    )
+    for entry in record["evidence"]:
+        j = entry["index"]
+        if entry["pixels"] != edited.cells[j].digest:
+            raise RuntimeError("Output outside the edited bank")
+        if j in record["intervention"]["changed"]:
+            entry["box"] = None
+            entry["origin"] = "edit"
+    return record
+
+
+class Desk(Studio):
+    def __init__(self, agent, card, *, books=True, plates=False, context=None, atlas=None):
+        super().__init__(agent.model, card)
+        self.agent = agent
+        self.pens = {k: Illustrator.attach(agent, head=k) for k in ("full", "search")} if books else {}
+        self.samples = {}
+        self.context = context
+        self.atlas = atlas
+        if plates:
+            for n, sha in enumerate(PRIVATE_SAMPLES):
+                file = HERE / ".local/stream-v1/book-plates/inputs" / (sha + ".png")
+                raw = file.read_bytes()
+                if hashlib.sha256(raw).hexdigest() != sha:
+                    raise ValueError("Changed local plate")
+                self.samples[f"/plates/{n+1}"] = raw
+
+    def status(self):
+        stock = super().status()
+        agent = self.agent
+        stock["desk"] = dict(
+            books=bool(self.pens),
+            samples=list(self.samples),
+            context=self.context is not None,
+            atlas=self.atlas is not None,
+            basis=agent.basis,
+            partner=None
+            if agent.partner is None
+            else dict(
+                model="Qwen3-VL-2B-Instruct",
+                parameters=sum(p.numel() for p in agent.partner.net.parameters()),
+            ),
+            selectors={
+                name: sum(p.numel() for p in pen.pointer.net.parameters())
+                for name, pen in self.pens.items()
+            },
+            ink=182583 if self.pens else 0,
+            vocabulary=agent.joint.vocab,
+        )
+        return stock
+
+    def inspect_stream(self, query, edited=None):
+        c = query.seen
+        a = packet(self.agent.joint, c.folio if edited is None else edited)
+        if edited is not None:
+            a["intervention"] = dict(original=c.folio.fingerprint)
+        a.update(
+            estimate=c.view.text,
+            kind=c.kind,
+            book=c.audit() if isinstance(c, Plate) else None,
+            wire=query.carriers[0],
+            sign=asdict(c.view.sign) if getattr(c.view, "sign", None) else None,
+        )
+        return a
+
+    def complete(self, response, name):
+        page = response.visit.page if response.visit else None
+        return dict(
+            generator=response.generator,
+            raw=response.output.text,
+            status=response.output.stop,
+            reading=response.projection,
+            choice=name,
+            output=packet(self.agent.joint, response.visual),
+            citations=pack_page(self.model.shelf, page) if page is not None else None,
+            trace=response.receipt(trace=True),
+        )
+
+    def generate(self, q, obj, send, edited=None):
+        a = self.agent
+        route = obj.get("route", "native")
+        if route in self.pens:
+            if q.question is None:
+                raise ValueError("Ask a question about the page")
+            reader = self.pens[route]
+            p = reader.bind(q.seen) if isinstance(q.seen, Plate) else None
+            if p is None or p.memory is None:
+                raise ValueError("No supported form column on this page")
+            if edited is not None:
+                p = replace_column(p, edited)
+            r = p.ask(q.question.folio)
+            return dict(
+                generator="EquiSymbol · " + route,
+                raw=None,
+                reading=r.projection,
+                status=r.status,
+                trace=picture_trace(r, edited),
+                choice=route,
+                output=packet(a.joint, r.visual),
+            )
+        if route == "context" and self.context is not None:
+            reader, weights = self.context
+            result = reader.read(q.seen.folio, weights)
+            return dict(
+                generator="EquiSymbol · context",
+                raw=result.proposed,
+                reading=result.proposed,
+                status="hypothesis",
+                choice=route,
+                output=packet(a.joint, result.visual),
+                trace=dict(
+                    index=result.index,
+                    chosen=result.character,
+                    weights=weights,
+                    alternatives=result.alternatives,
+                    factors=asdict(result.factors),
+                ),
+            )
+        limit = require_int(obj.get("limit", 128), 1, 512)
+        can_read = obj.get("references", True)
+        temp = obj.get("temperature", 0.0)
+        if not isinstance(can_read, bool) or type(temp) not in (int, float) or not 0 <= temp <= 1.2:
+            raise ValueError("Invalid decoding settings")
+        if route == "native":
+            notify = tick(a.channel, send, True)
+            r = a.native(q, limit=limit, can_read=can_read, notify=notify, temperature=temp)
+        elif route in ("assisted", "partner") and a.partner is not None:
+            notify = tick(a.partner.channel, send, False)
+            r = a.assisted(
+                q,
+                stock=route == "partner",
+                limit=limit,
+                can_read=can_read,
+                notify=notify,
+                temperature=temp,
+            )
+        else:
+            raise ValueError("Unavailable reader")
+        return self.complete(r, route)
+
+    def handle(self, obj, send):
+        t = time.perf_counter()
+        work = obj["op"]
+        a = self.agent
+        if work == "file":
+            tape = mark(a, obj["input"])
+            if not isinstance(tape, Tape):
+                raise ValueError("Mixed file required")
+            folio = a.joint.read(tape).cells
+            pages = list(map(b64, folio.pages(columns=16)))
+            if sum(map(len, pages)) > 2 * MAX_BODY:
+                raise ValueError("Export large files with the Python API")
+            send(dict(event="pages", pages=pages))
+            return
+        if work == "cell":
+            tape = mark(a, obj["input"])
+            if not isinstance(tape, Tape):
+                raise ValueError("Mixed file required")
+            folio = a.joint.read(tape).cells
+            i = require_int(obj.get("index"), 0, len(folio) - 1)
+            cell = folio.cells[i]
+            send(
+                dict(
+                    event="cell",
+                    index=i,
+                    data=b64(png(cell.original())),
+                    sha=cell.digest,
+                    value=packet(a.joint, folio.take([i])),
+                )
+            )
+            return
+        if work in ("insert", "replace", "repeat", "remove", "swap"):
+            edited = alter(a, obj)
+            send(dict(event="surface", data=packet(a.joint, edited)))
+            return
+        if work not in ("inspect", "generate"):
+            raise ValueError("Unknown operation")
+        raw = mark(a, obj["input"])
+        other = mark(a, obj["question"]) if obj.get("question") is not None else None
+        q = a.see(raw, other, history=obj.get("history", []))
+        edited = None
+        if obj.get("values") is not None:
+            if not isinstance(q.seen, Plate) or (
+                work == "generate" and obj.get("route") not in self.pens
+            ):
+                raise ValueError("Use the chart reader with the original photograph")
+            override = mark(a, obj["values"])
+            if not isinstance(override, Tape):
+                raise ValueError("Mixed file required")
+            edited = a.joint.read(override).cells
+            if len(edited) != len(q.seen.folio):
+                raise ValueError("Incorrect size for this column")
+        info = self.inspect_stream(q, edited)
+        s = time.perf_counter()
+        send(dict(event="surface", data=info, capture=s - t))
+        if work == "generate":
+            result = self.generate(q, obj, send, edited)
+            z = time.perf_counter()
+            send(dict(event="result", **result, capture=s - t, seconds=z - s, total=z - t))
+
+
+class Handler(StudioHandler):
+    def do_GET(self):
+        p = urlsplit(self.path).path
+        if not self.allowed():
+            return self.response({"error": "Loopback only"}, 403)
+        if p in UI:
+            mime, file = UI[p]
+            payload = file.read_bytes()
+        elif p in self.server.app.samples:
+            payload = self.server.app.samples[p]
+            mime = "image/png"
+        else:
+            return super().do_GET()
+        self.headers_for(mime, 200, len(payload))
+        self.wfile.write(payload)
+
+    def do_POST(self):
+        if self.path != "/api/glyph":
+            return super().do_POST()
+        if not self.allowed():
+            return self.response({"error": "Loopback only"}, 403)
+        if self.headers.get_content_type() != "application/json" or self.headers.get(
+            "Transfer-Encoding"
+        ):
+            return self.response({"error": "Expected JSON"}, 415)
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            n = 0
+        if not 1 <= n <= MAX_BODY:
+            return self.response({"error": "Use a smaller input"}, 413)
+        app = self.server.app
+        if not app.busy.acquire(blocking=False):
+            return self.response({"error": "The model is busy"}, 409)
+        try:
+            self.connection.settimeout(60)
+            self.headers_for("application/x-ndjson; charset=utf-8")
+            obj = orjson.loads(self.rfile.read(n))
+            if not isinstance(obj, dict):
+                raise ValueError("Invalid request")
+            if obj.get("bundle", app.signature) != app.signature:
+                raise ValueError("Model changed. Reload this tab.")
+            app.handle(obj, self.event)
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+            pass
+        except Exception as exc:
+            msg = (
+                str(exc)[:200]
+                if isinstance(exc, (ValueError, UnidentifiedImageError))
+                else "Model operation failed"
+            )
+            self.event(dict(event="error", error=msg))
+        finally:
+            app.busy.release()
+
+
+class Loopback(ThreadingHTTPServer):
+    def __init__(self, app, port):
+        self.app = app
+        super().__init__(("127.0.0.1", port), Handler)
+
+
+def main():
+    cli = argparse.ArgumentParser(description="Local EquiSymbol glyph desk")
+    cli.add_argument("--port", type=int, default=8180)
+    cli.add_argument("--card", type=Path, default=DEFAULT)
+    cli.add_argument("--sha", default=PIN)
+    cli.add_argument("--local-plates", action="store_true")
+    cli.add_argument("--without-books", action="store_true")
+    cli.add_argument("--partner", choices=["cuda", "cpu"])
+    cli.add_argument("--threads", type=int, default=1)
+    p = cli.parse_args()
+    if not (1024 <= p.port <= 65535 and 1 <= p.threads <= 8):
+        cli.error("Use a non-privileged port and 1 to 8 CPU threads")
+    torch.set_num_threads(p.threads)
+    cv2.setNumThreads(1)
+    opts = {"device": p.partner} if p.partner else None
+    a, card = Model.load(p.card, expected=p.sha, books=not p.without_books, partner=opts)
+    try:
+        app = Desk(a, card, books=not p.without_books, plates=p.local_plates)
+        with Loopback(app, p.port) as server:
+            print("ready", server.server_address, app.status()["fingerprint"], flush=True)
+            server.serve_forever()
+    finally:
+        a.close()
+
+
+if __name__ == "__main__":
+    main()

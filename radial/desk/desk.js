@@ -1,0 +1,1188 @@
+"use strict";
+
+const byId = (id) => document.getElementById(id),
+  $ = byId,
+  all = (sel) => [...document.querySelectorAll(sel)];
+const visible = (id, yes) => ($(id).hidden = !yes),
+  txt = (id, value) => ($(id).textContent = value ?? "");
+const el = (tag, s = "", cls = "") => {
+  const e = document.createElement(tag);
+  e.textContent = s;
+  if (cls) e.className = cls;
+  return e;
+};
+let english = localStorage.getItem("eq-language") === "en";
+const t = (zh, en) => (english ? en : zh);
+const num = (value) => Number(value).toLocaleString(english ? "en" : "zh-Hans"),
+  million = (n) => (n / 1e6).toFixed(1) + "M";
+const picData = (data) => "data:image/png;base64," + data;
+function bytes64(s) {
+  return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+}
+function download(data, name, type = "application/octet-stream") {
+  const a = el("a"),
+    u = URL.createObjectURL(new Blob([data], { type }));
+  a.download = name;
+  a.href = u;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+}
+const download64 = (value, name, type) => download(bytes64(value), name, type);
+const asFile = (obj) => ({ eqg: obj.eqg });
+const display = (id, data) => ($(id).textContent = JSON.stringify(data, null, 2));
+const translate = () => {
+  for (const e of all("[data-en]")) {
+    if (e.dataset.zh === undefined) e.dataset.zh = e.textContent;
+    e.textContent = t(e.dataset.zh, e.dataset.en);
+  }
+  document.documentElement.lang = t("zh-Hans", "en");
+  document.title = t("EquiSymbol · 字形工作台", "EquiSymbol · Glyph workspace");
+  txt("locale", t("English", "中文"));
+  $("newText").placeholder = t("文字", "Text");
+  $("entry").placeholder = t("输入一个字、单词或词缀", "Character, word or affix");
+};
+let busyGenerating = false;
+let model = null,
+  source = null,
+  scanAsk = null,
+  input = null,
+  result = null,
+  busy = false;
+let chat = [],
+  tab = "read",
+  currentReference,
+  sampleNumber = 0;
+function alertMessage(msg) {
+  visible("alert", Boolean(msg));
+  txt("alert", msg);
+  if (msg && $("editor").open) txt("editorHelp", msg);
+}
+function button(s, fn, cls = "") {
+  const e = el("button", s, cls);
+  e.type = "button";
+  e.onclick = fn;
+  return e;
+}
+function initTab(key) {
+  tab = key;
+  for (const v of all("[data-tab]")) {
+    const name = v.dataset.tab;
+    if (name === key) v.setAttribute("aria-current", "page");
+    else v.removeAttribute("aria-current");
+    visible(name, name === key);
+  }
+  if (key === "train") refresh();
+  if (key === "library") $("entry").focus();
+}
+for (const e of all("[data-tab]")) e.onclick = () => initTab(e.dataset.tab);
+const route = () => $("route").value;
+const isPhoto = () => ["full", "search"].includes(route());
+const dialogue = () =>
+  route() === "native" ? model.mode === "dialogue" : ["assisted", "partner"].includes(route());
+const labelCells = (meta) =>
+  t(
+    num(meta.cells) + " 格 · " + num(meta.objects.length) + " 格原图",
+    num(meta.cells) + " cells · " + num(meta.objects.length) + " picture slots",
+  );
+function controls() {
+  const available = model && !busy,
+    text = $("question").value.trim();
+  for (const id of [
+    "file",
+    "qfile",
+    "art",
+    "route",
+    "question",
+    "inspect",
+    "reset",
+    "open",
+    "entry",
+    "findSubmit",
+    "forget",
+    "qfilePick",
+    "qfileName",
+    "locale",
+    "limit",
+    "temp",
+    "tools",
+    "restart",
+  ]) {
+    if ($(id)) $(id).disabled = !available;
+  }
+  for (const b of all(
+    "#examples button, #hints button, #editor button:not(#closeEdit), #sources button,#citations button",
+  ))
+    b.disabled = !available;
+  $("inspect").disabled = !available || !(source || text);
+  $("submit").disabled =
+    !available ||
+    !(source || text) ||
+    (isPhoto() && !(source && (text || scanAsk))) ||
+    (route() === "native" && model.mode === "continuation" && source && (text || scanAsk)) ||
+    (route() === "context" && (!source || text || scanAsk));
+  $("copyOutput").disabled = !result?.output.cells || busy;
+  $("outputPixels").disabled = !result?.output.cells || busy;
+  $("inputPixels").disabled = !input?.cells || busy;
+  $("outImage").disabled = !result?.output.cells || busy;
+  $("download").disabled = !result || busy;
+  $("inputFile").disabled = !input || busy;
+  $("sendBack").disabled = !result?.output.cells || busy;
+  $("restart").hidden = !dialogue() || !chat.length;
+  $("edit").disabled = !input?.cells || busy;
+  $("tools").disabled = !available || !dialogue() || route() === "partner";
+  if (!busy && model)
+    txt(
+      "action",
+      isPhoto()
+        ? t("选取字形", "Select")
+        : route() === "context"
+          ? t("试读", "Read")
+          : dialogue()
+            ? t("提问", "Ask")
+            : t("续写", "Continue"),
+    );
+}
+async function wrap(fn) {
+  if (busy) return;
+  busy = true;
+  controls();
+  alertMessage("");
+  try {
+    return await fn();
+  } catch (e) {
+    alertMessage(String(e.message || e));
+  } finally {
+    busy = false;
+    busyGenerating = false;
+    controls();
+    $("answer").classList.remove("streaming");
+  }
+}
+async function api(url, payload) {
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!r.ok) {
+    let error;
+    try {
+      error = (await r.json()).error;
+    } catch {}
+    throw Error(error || "HTTP " + r.status);
+  }
+  return r;
+}
+async function stream(payload, onEvent = () => {}) {
+  const r = await api("/api/glyph", { ...payload, bundle: model.bundle });
+  const reader = r.body.getReader(),
+    encoder = new TextDecoder();
+  let stash = "",
+    last = null;
+  for (;;) {
+    const q = await reader.read();
+    stash += encoder.decode(q.value, { stream: !q.done });
+    let p;
+    while ((p = stash.indexOf("\n")) >= 0) {
+      const chunk = JSON.parse(stash.slice(0, p));
+      stash = stash.slice(p + 1);
+      if (chunk.event === "error") throw Error(chunk.error);
+      onEvent(chunk);
+      last = chunk;
+    }
+    if (q.done) break;
+  }
+  if (stash || !last || (payload.op === "generate" && last.event !== "result"))
+    throw Error(t("模型连接中断", "Incomplete response"));
+  return last;
+}
+function readFile(file) {
+  if (!file || !file.size || file.size > 13_500_000)
+    throw Error(t("文件大小须在 1 B 至 13.5 MB 之间。", "Choose a file up to 13.5 MB."));
+  return new Promise((yes, no) => {
+    const r = new FileReader();
+    r.onload = () => yes(r.result.split(",")[1]);
+    r.onerror = () => no(Error("File read failed"));
+    r.readAsDataURL(file);
+  });
+}
+const isCodeFile = (f) => /\.eqg$/i.test(f.name);
+async function loadBlob(file) {
+  const data = await readFile(file);
+  if (isCodeFile(file)) return { eqg: data };
+  if (!file.type.startsWith("image/"))
+    throw Error(t("请选图片或 .eqg 文件。", "Choose an image or .eqg file."));
+  return { image: data };
+}
+function clearQuestion() {
+  scanAsk = null;
+  $("question").readOnly = false;
+  visible("qfileName", false);
+  $("qfile").value = "";
+}
+function clearInput() {
+  input = null;
+  visible("inputEmpty", true);
+  visible("inputWire", false);
+  $("inTiles").replaceChildren();
+  $("rawIn").open = false;
+}
+function clearResult() {
+  result = null;
+  visible("rest", true);
+  visible("produced", false);
+  visible("outWire", false);
+  txt("answer", "");
+  txt("timing", model ? "SHA-256  " + model.fingerprint.slice(0, 13) : "");
+  $("answer").classList.remove("streaming");
+  $("citations").open = false;
+  $("rawOut").open = false;
+  txt("resultNotice", "");
+  visible("resultNotice", false);
+}
+function reset() {
+  if (busy) return;
+  source = null;
+  clearQuestion();
+  clearInput();
+  clearResult();
+  $("question").value = "";
+  chat = [];
+  alertMessage("");
+  update();
+  $("question").focus();
+}
+function sourceUI() {
+  visible("sourceBlock", source);
+  visible("examples", !source);
+  visible("attachment", source && route() !== "context" && (isPhoto() || dialogue()));
+  if (source) {
+    txt("fileLabel", source.name);
+    txt(
+      "srcSize",
+      source.eqg
+        ? t("字形文件", "Glyph file")
+        : t("自动分割 · 点图查看", "Automatic reading · Open original"),
+    );
+    visible("fileIcon", source.eqg);
+    visible("scanPreview", !source.eqg);
+    if (source.eqg) $("scanPreview").removeAttribute("src");
+    else $("scanPreview").src = source.url;
+  }
+  const q = $("question");
+  const prefixOnly = route() === "native" && model.mode === "continuation";
+  q.hidden = Boolean(source && (prefixOnly || route() === "context"));
+  q.placeholder = source
+    ? t("输入有关图片或材料的问题", "Ask about this image or passage")
+    : prefixOnly
+      ? t("写一个开头，或拖入一张图片", "Type a beginning or drop a picture")
+      : isPhoto()
+        ? t("拖入一页带字形图的书页，再输入问题", "Drop a chart and ask for one or more forms")
+        : t("写下问题，也可以粘贴图片", "Ask a question or paste an image");
+  q.rows = source ? 2 : 4;
+}
+function modeText() {
+  const options = {
+    native:
+      model.mode === "continuation"
+        ? t(
+            "基础模型续写输入内容。尚未训练对话。",
+            "This base checkpoint continues a passage. Chat training is pending.",
+          )
+        : t(
+            "自训模型读取字形和文字，回答可能有误。",
+            "Our own language model reads the glyphs. Check factual claims.",
+          ),
+    full: t(
+      "拍下整页，输入问题。模型从书上选出原图。",
+      "Ask for a form on a full chart. The answer contains original crops.",
+    ),
+    search: t(
+      "同一个选图方法，使用第一轮问题训练的权重。",
+      "The same picture decoder with the earlier question weights.",
+    ),
+    assisted: t(
+      "本地字形流与资料库给千问提供证据，千问生成回答。",
+      "EquiSymbol supplies glyphs and sources. Qwen generates the answer.",
+    ),
+    partner: t(
+      "千问直接读原图和提问，不接入本地资料。",
+      "Qwen reads the source directly with no local library.",
+    ),
+    context: t(
+      "用前后文试读一个无编码的字形，原图保留。",
+      "Infer a reading for one uncoded sign from its neighbours. The image stays intact.",
+    ),
+  };
+  txt("modeHint", options[route()]);
+}
+function options() {
+  const current = route();
+  $("route").replaceChildren();
+  const opt = (k, label) => $("route").add(new Option(label, k));
+  opt(
+    "native",
+    model.mode === "continuation" ? t("本地续写", "Local continuation") : t("本地对话", "Local chat"),
+  );
+  if (model.desk.partner) {
+    opt("assisted", t("字形 + 千问", "Glyphs + Qwen"));
+    opt("partner", t("仅千问", "Qwen alone"));
+  }
+  if (model.desk.books) {
+    opt("full", t("书页选图", "Chart reader"));
+    opt("search", t("书页选图 · 早期权重", "Chart reader · Earlier"));
+  }
+  if (model.desk.context) opt("context", t("上下文识字", "Context reader"));
+  if ([...$("route").options].some((o) => o.value === current)) $("route").value = current;
+  else if (model.desk.partner) $("route").value = "assisted";
+}
+function examples() {
+  const e = $("examples");
+  e.replaceChildren();
+  const name = t("试一试", "Try");
+  e.append(el("span", name));
+  if (!isPhoto() && route() !== "context") {
+    const samples = dialogue()
+      ? [t("山字的演变", "Forms of 山"), t("词源", "Word origin")]
+      : [t("汉字", "Chinese"), t("月亮", "Moon")];
+    const prompts = dialogue()
+      ? [
+          t(
+            "山字有哪些历史字形？请展示原图并说明出处。",
+            "How was 山 written in earlier scripts? Show the original forms and name the sources.",
+          ),
+          t("telephone 这个词是怎么构成的？", "What is the origin of the word telephone?"),
+        ]
+      : ["汉字的演变经历了", "The moon shines at night and"];
+    samples.forEach((s, i) =>
+      e.append(
+        button(s, () => {
+          $("question").value = prompts[i];
+          clearInput();
+          controls();
+          $("question").focus();
+        }),
+      ),
+    );
+  }
+  if (model.desk.samples.length && route() !== "context") {
+    e.append(button(t("本地书页", "Book scan"), () => openPlate()));
+  }
+  if (route() === "context")
+    e.append(el("span", t("请从字形编辑器插入一张原图。", "Insert an image in a stream using Edit.")));
+}
+function update() {
+  if (!model) return;
+  modeText();
+  sourceUI();
+  examples();
+  $("params").hidden = isPhoto() || route() === "context";
+  const n = model.language;
+  txt("slug", "LOCAL   /   " + million(n) + "   /   STEP " + num(model.step));
+  txt(
+    "modelInfo",
+    t("当前权重", "Active weights") +
+      "  " +
+      model.fingerprint.slice(0, 13) +
+      "  ·  " +
+      t("数据留在本机", "Local processing") +
+      "  ·  " +
+      t("模型与字形模块", "Backbone and camera") +
+      " " +
+      million(
+        model.parameters +
+          model.desk.ink +
+          Object.values(model.desk.selectors).reduce((a, b) => a + b, 0),
+      ) +
+      (model.desk.partner
+        ? "  +  Qwen3-VL  " + (model.desk.partner.parameters / 1e9).toFixed(2) + "B"
+        : ""),
+  );
+  visible("old", true);
+  txt("liveText", t("本地运行", "Local model"));
+  controls();
+}
+function fresh() {
+  chat = [];
+  clearResult();
+  alertMessage("");
+  update();
+}
+$("route").onchange = () => {
+  if (scanAsk) clearQuestion();
+  if (source?.swap && !isPhoto()) {
+    asSource(input);
+    return;
+  }
+  if (source && (route() === "context" || (!dialogue() && !isPhoto()))) $("question").value = "";
+  fresh();
+};
+$("restart").onclick = () => {
+  fresh();
+  $("question").value = "";
+  if (!source) clearInput();
+  controls();
+  $("question").focus();
+};
+$("reset").onclick = reset;
+$("question").oninput = () => {
+  if (!source) clearInput();
+  controls();
+};
+$("question").onkeydown = (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    if (!$("submit").disabled) $("submit").click();
+  }
+};
+async function srcOpen(form, name, mime = "image/png", preserve = false, known = null) {
+  const old = $("question").value;
+  if (isPhoto() && form.eqg) $("route").value = model.desk.partner ? "assisted" : "native";
+  clearQuestion();
+  clearInput();
+  clearResult();
+  chat = [];
+  source = { ...form, name, url: form.image ? "data:" + mime + ";base64," + form.image : null };
+  $("question").value = preserve && (dialogue() || isPhoto()) ? old : "";
+  initTab("read");
+  update();
+  if (known)
+    return showInput({
+      items: known.items,
+      cells: known.cells,
+      known: known.known,
+      objects: known.objects,
+      unique: known.unique,
+      addresses: known.addresses,
+      word_bytes: known.word_bytes,
+      fingerprint: known.fingerprint,
+      text: known.text,
+      eqg: known.eqg,
+      sampled: known.sampled,
+      preview: known.preview,
+      kind: "folio",
+    });
+  const r = await stream({ op: "inspect", input: form });
+  showInput(r.data);
+}
+async function openPlate() {
+  return wrap(async () => {
+    const url = model.desk.samples[sampleNumber++ % model.desk.samples.length];
+    const data = await fetch(url);
+    if (!data.ok) throw Error(t("无法打开书页", "Scan unavailable"));
+    $("route").value = "full";
+    await srcOpen(
+      { image: await readFile(await data.blob()) },
+      t("本机书页", "Local book scan") + " " + url.split("/").at(-1),
+    );
+    $("question").focus();
+  });
+}
+function upload(f) {
+  if (!f) return;
+  wrap(async () => {
+    if (/\.txt$/i.test(f.name)) {
+      if (isPhoto()) $("route").value = model.desk.partner ? "assisted" : "native";
+      if (f.size > 65536) throw Error("64 KB");
+      source = null;
+      chat = [];
+      clearInput();
+      clearResult();
+      clearQuestion();
+      $("question").value = await f.text();
+      update();
+      return;
+    }
+    const form = await loadBlob(f);
+    await srcOpen(form, f.name, f.type, true);
+  });
+}
+$("open").onclick = () => $("file").click();
+$("file").onchange = (e) => {
+  upload(e.target.files[0]);
+  e.target.value = "";
+};
+$("forget").onclick = () => {
+  source = null;
+  clearQuestion();
+  clearInput();
+  clearResult();
+  chat = [];
+  update();
+};
+$("qfilePick").onclick = () => $("qfile").click();
+$("qfile").onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  wrap(async () => {
+    scanAsk = await loadBlob(f);
+    $("question").value = "";
+    $("question").readOnly = true;
+    txt("qfileName", f.name + " ×");
+    visible("qfileName", true);
+  });
+};
+$("qfileName").onclick = () => {
+  clearQuestion();
+  controls();
+};
+$("showScan").onclick = () =>
+  source.image ? viewer(source.name, source.image, source.url) : edit(input);
+for (const ev of ["dragover", "dragenter", "dragleave", "drop"]) {
+  $("drop").addEventListener(ev, (e) => {
+    e.preventDefault();
+    $("drop").classList.toggle("drag", ev === "dragover" || ev === "dragenter");
+    if (ev === "drop") upload(e.dataTransfer.files[0]);
+  });
+}
+document.addEventListener("paste", (e) => {
+  if (tab !== "read" || busy || $("editor").open || $("viewer").open) return;
+  const f = [...e.clipboardData.files].find((f) => f.type.startsWith("image/"));
+  if (f) {
+    e.preventDefault();
+    upload(f);
+  }
+});
+function material() {
+  return { input: primary(), values: source?.swap ? asFile(source.swap) : undefined };
+}
+function primary() {
+  return source
+    ? source.eqg
+      ? { eqg: source.eqg }
+      : { image: source.image }
+    : { text: $("question").value };
+}
+$("inspect").onclick = () =>
+  wrap(async () => showInput((await stream({ op: "inspect", ...material() })).data));
+function tiles(id, wire, onPick, active = -1) {
+  const list = $(id);
+  list.replaceChildren();
+  const labels = new Map((wire.book?.labels || []).map((x) => [x.index, x.whole]));
+  const max = id === "editStrip" ? Math.min(256, wire.cells) : Math.min(96, wire.cells);
+  const start = active < 0 ? 0 : Math.max(0, Math.min(active - 80, wire.cells - max));
+  for (let i = start; i < start + max; i++) {
+    const it = wire.items[i],
+      value = it.text;
+    const cell = button("", () => onPick(i), "tile" + (value == null ? " image" : ""));
+    cell.title = "#" + (i + 1) + (it.box ? " · " + it.box.join(", ") : "");
+    if (value != null) cell.textContent = value === "\n" ? "↵" : value === " " ? "␣" : value;
+    else if (it.src) {
+      const img = el("img");
+      img.src = picData(it.src);
+      img.alt = "G" + (i + 1);
+      cell.append(img);
+    } else cell.textContent = "G" + (i + 1);
+    if (labels.get(i)) {
+      cell.classList.add("withLabel");
+      cell.append(el("small", labels.get(i)));
+    }
+    if (i === active) cell.classList.add("active");
+    list.append(cell);
+  }
+  if (max < wire.cells)
+    list.append(button("… " + num(wire.cells - max), () => onPick((start + max) % wire.cells), "chip"));
+  if (active >= 0) list.querySelector(".active")?.scrollIntoView({ block: "nearest", inline: "center" });
+}
+function showInput(wire) {
+  input = wire;
+  visible("inputWire", true);
+  visible("inputEmpty", false);
+  if (source) txt("srcSize", labelCells(wire));
+  txt("inSummary", labelCells(wire) + " · " + num(wire.addresses.length) + t(" 个地址", " addresses"));
+  let problem = "";
+  if (wire.intervention)
+    problem = t(
+      "图形已替换，图注仍取自原书。",
+      "The drawings were edited. The printed captions are unchanged.",
+    );
+  else if (wire.kind === "folio" && wire.objects.length && route() === "native")
+    problem = t(
+      "文字分支只在这些位置读到占位符，原图仍保存在字形流中。",
+      "The text branch sees placeholders at picture slots. The stream retains the original pixels.",
+    );
+  visible("readWarning", problem);
+  txt("readWarning", problem);
+  let line = wire.estimate;
+  if (wire.book) line = t("模型推测的标题和时期", "Optical hypotheses") + "\n" + line;
+  else if (line && (wire.kind === "camera" || wire.sign)) line = t("试读", "Reading") + "\n" + line;
+  else line = "";
+  visible("recognition", line);
+  txt("recognition", line);
+  tiles("inTiles", wire, (i) => edit(wire, i));
+  $("rawIn").querySelector("pre").textContent = JSON.stringify(
+    {
+      sha256: wire.fingerprint,
+      addresses: wire.addresses,
+      variable: wire.objects,
+      bytes_per_word: wire.word_bytes,
+      reading: wire.sign || undefined,
+    },
+    null,
+    2,
+  );
+  if (
+    wire.book &&
+    source &&
+    (model.mode === "continuation" || !model.desk.partner) &&
+    route() === "native" &&
+    !busyGenerating
+  ) {
+    $("route").value = "full";
+    update();
+  }
+  controls();
+}
+const textWaiting = () => t("模型正在读取…", "Reading the input…");
+function showHistory() {
+  const lane = $("conversation");
+  lane.replaceChildren();
+  for (const [q, a] of chat) {
+    const turn = el("details");
+    turn.append(el("summary", q), el("p", q), el("p", a));
+    lane.append(turn);
+  }
+  lane.scrollTop = lane.scrollHeight;
+}
+function responseText(r) {
+  const a = $("answer");
+  a.replaceChildren();
+  let run = "";
+  function flush() {
+    if (run) {
+      a.append(document.createTextNode(run));
+      run = "";
+    }
+  }
+  r.output.items.forEach((item, i) => {
+    if (item.text != null) {
+      run += item.text;
+      return;
+    }
+    flush();
+    const b = button("", () => edit(r.output, i));
+    b.setAttribute("aria-label", t("打开原始字形 ", "Open original glyph ") + (i + 1));
+    if (item.src) {
+      const im = el("img");
+      im.src = picData(item.src);
+      im.alt = "G" + (i + 1);
+      b.append(im);
+    } else b.textContent = "[G" + (i + 1) + "]";
+    a.append(b);
+  });
+  flush();
+}
+function answerView(r) {
+  result = r;
+  $("answer").classList.remove("streaming");
+  visible("rest", false);
+  visible("produced", true);
+  visible("outWire", true);
+  txt("sourceName", r.generator);
+  responseText(r);
+  let warning = "";
+  const status = {
+    cap: t("达到上限", "Length cap"),
+    eos: t("自然结束", "End of sequence"),
+    context: t("上下文已满", "Window full"),
+    selected: t("选取原图", "Selected"),
+    empty: t("空答", "Empty"),
+    unresolved: t("搜索未定", "Unresolved"),
+    hypothesis: t("推测", "Hypothesis"),
+  };
+  if (!r.output.cells) warning = t("模型没有返回字形。", "The model returned no glyphs.");
+  if (r.choice === "context") warning = t("建议读法", "Proposed reading") + "  " + r.raw;
+  if (r.trace.intervention)
+    warning = t("输出依据换图后的字形流。", "This response uses the edited stream.");
+  if (r.output.items.some((it) => it.text === "\ufffc"))
+    warning = t(
+      "模型写出了占位符，未能指向图片。",
+      "The model emitted an object marker without an image address.",
+    );
+  if (r.trace.valid_utf8 === false)
+    warning = t(
+      "停在不完整的字节上，保留末尾字形。",
+      "Incomplete final character. Its byte marks are preserved.",
+    );
+  if (r.trace.projection?.unresolved?.length)
+    warning = t("存在未能解析的图片引用。", "One or more image references could not be resolved.");
+  visible("resultNotice", warning);
+  txt("resultNotice", warning);
+  txt(
+    "timing",
+    (status[r.status] || r.status) +
+      " · " +
+      (1000 * r.capture).toFixed(0) +
+      t(" ms 读取", " ms input") +
+      " · " +
+      r.seconds.toFixed(3) +
+      t(" s 输出", " s reply"),
+  );
+  txt("outSummary", labelCells(r.output));
+  tiles("outTiles", r.output, (i) => edit(r.output, i));
+  visible("citations", r.citations);
+  if (r.citations) reference($("citations").querySelector("div"), r.citations);
+  visible("plain", r.raw != null);
+  txt("plain", r.raw);
+  $("rawOut").querySelector("pre").textContent = JSON.stringify(r.trace, null, 2);
+  $("outImage").disabled = !r.output.cells;
+  controls();
+}
+$("submit").onclick = () =>
+  wrap(async () => {
+    busyGenerating = true;
+    const s = $("question").value;
+    const question = source ? scanAsk || (s.trim() ? { text: s } : null) : null;
+    const conversation = dialogue();
+    const ask = {
+      op: "generate",
+      ...material(),
+      route: route(),
+      question,
+      limit: +$("limit").value,
+      temperature: +$("temp").value,
+      references: $("tools").checked,
+      history: conversation ? chat.slice(-8) : [],
+    };
+    clearResult();
+    showHistory();
+    visible("rest", false);
+    visible("produced", true);
+    txt("action", t("运行中", "Running"));
+    txt("sourceName", textWaiting());
+    $("answer").classList.add("streaming");
+    try {
+      const r = await stream(ask, (row) => {
+        if (row.event === "surface") {
+          showInput(row.data);
+          txt("sourceName", t("正在生成…", "Generating…"));
+        }
+        if (row.event === "piece") {
+          txt("answer", row.text);
+          txt(
+            "sourceName",
+            (row.lookup ? t("检索", "Lookup") : t("已生成", "Decoding")) + " · " + row.length,
+          );
+        }
+      });
+      answerView(r);
+      if (conversation && r.raw && s.trim() && !scanAsk && s.length <= 8192 && r.reading.length <= 8192) {
+        chat.push([s, r.reading]);
+        if (chat.length > 8) chat.shift();
+        $("question").select();
+      }
+    } catch (e) {
+      txt("sourceName", t("请求未完成", "Request incomplete"));
+      txt("answer", "");
+      throw e;
+    }
+  });
+
+function openOne(b64, name) {
+  if (isPhoto()) $("route").value = model.desk.partner ? "assisted" : "native";
+  return srcOpen({ image: b64 }, name);
+}
+function viewer(name, b64, url) {
+  txt("picName", name);
+  $("large").src = url || picData(b64);
+  $("viewer").showModal();
+  $("picSave").onclick = () => {
+    const a = el("a");
+    a.href = $("large").src;
+    a.download = url ? name : "glyph.png";
+    a.click();
+  };
+  $("picUse").hidden = Boolean(url);
+  $("picUse").onclick = () => {
+    $("viewer").close();
+    wrap(() => openOne(b64, name));
+  };
+}
+$("closePic").onclick = () => $("viewer").close();
+let working = null,
+  at = -1,
+  undo = [],
+  zoomed = null;
+async function focusCell(i) {
+  if (!working?.cells) return;
+  const j = Math.max(0, Math.min(i, working.cells - 1));
+  const w = working;
+  const snap = await stream({ op: "cell", input: asFile(w), index: j });
+  if (working !== w) return;
+  zoomed = snap;
+  at = j;
+  txt("editTitle", t("字形", "Glyph") + " " + (j + 1) + " / " + working.cells);
+  $("zoom").src = picData(snap.data);
+  txt("zoomInfo", "SHA-256 " + snap.sha.slice(0, 20));
+  tiles("editStrip", working, (k) => wrap(() => focusCell(k)), j);
+  $("newText").value = "";
+  txt(
+    "editorHelp",
+    t(
+      "一张插入的图片占一格，原始像素随文件保存。",
+      "An inserted image occupies one cell. Its original pixels travel with the file.",
+    ),
+  );
+  visible("undo", undo.length);
+  visible("rebind", editingInput && source?.image && input?.book && working.cells === input.cells);
+}
+let editingInput = false;
+function edit(wire, i = 0) {
+  if (!wire?.cells) return;
+  wrap(async () => {
+    editingInput = wire === input;
+    working = wire;
+    undo = [];
+    await focusCell(i);
+    $("editor").showModal();
+  });
+}
+function change(op, detail = {}) {
+  return wrap(async () => {
+    const it = { op, input: asFile(working), index: at, ...detail };
+    const data = (await stream(it)).data;
+    if (data.cells === 0)
+      throw Error(t("最后一个字形可替换，不能删除。", "Replace the final glyph instead of deleting it."));
+    undo.push([working, at]);
+    if (undo.length > 4) undo.shift();
+    working = data;
+    await focusCell(it.second ?? it.index);
+  });
+}
+function place(addition) {
+  const verb = $("verb").value;
+  return change(verb === "replace" ? "replace" : "insert", {
+    addition,
+    index: at + Number(verb === "after"),
+  });
+}
+$("prev").onclick = () => {
+  if (at > 0) change("swap", { second: at - 1 });
+};
+$("next").onclick = () => {
+  if (at + 1 < working.cells) change("swap", { second: at + 1 });
+};
+$("remove").onclick = () => change("remove");
+$("repeat").onclick = () => change("repeat");
+$("undo").onclick = () =>
+  wrap(async () => {
+    if (undo.length) {
+      [working, at] = undo.pop();
+      await focusCell(at);
+    }
+  });
+$("write").onclick = () => {
+  if ($("newText").value) place({ text: $("newText").value });
+};
+$("draw").onclick = () => $("art").click();
+$("art").onchange = async (e) => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  try {
+    await place({ glyph: await readFile(f) });
+  } catch (err) {
+    txt("editorHelp", err.message);
+  }
+};
+$("getGlyph").onclick = () => download64(zoomed.data, "glyph-" + (at + 1) + ".png", "image/png");
+$("closeEdit").onclick = () => $("editor").close();
+$("editor").onclose = () => {
+  undo = [];
+  alertMessage("");
+};
+function asSource(wire, label = t("字形流", "Glyph stream")) {
+  return wrap(() => srcOpen(asFile(wire), label, "", false, wire));
+}
+$("useGlyph").onclick = () => {
+  $("editor").close();
+  // Submit the image as a new unmarked photograph, including a possible unknown sign.
+  wrap(() => openOne(zoomed.data, t("原始字形", "Original glyph")));
+};
+$("attach").onclick = () => {
+  $("editor").close();
+  wrap(async () => {
+    const r = await stream({ op: "inspect", input: primary(), values: asFile(working) });
+    if (!isPhoto()) $("route").value = "full";
+    source.swap = working;
+    fresh();
+    showInput(r.data);
+    $("question").focus();
+  });
+};
+$("apply").onclick = () => {
+  $("editor").close();
+  asSource(working);
+};
+$("edit").onclick = () => edit(input);
+$("sendBack").onclick = () => asSource(result.output, t("模型输出", "Model response"));
+function openPixels(wire) {
+  if (!wire?.preview) return;
+  const note =
+    t("字形像素 · 缩放预览", "Glyph pixels · Scaled preview") + " " + wire.sampled + " / " + wire.cells;
+  viewer(note, wire.preview, picData(wire.preview));
+  $("picSave").onclick = () => download64(wire.preview, "preview.png", "image/png");
+}
+$("inputPixels").onclick = () => openPixels(input);
+$("outputPixels").onclick = () => openPixels(result.output);
+$("copyOutput").onclick = async () => {
+  try {
+    if (result.output.objects.length) {
+      const images = await stream({ op: "file", input: asFile(result.output) });
+      if (images.pages.length !== 1) {
+        alertMessage(t("多页回答请下载 .eqg 文件。", "Download .eqg for multi-page answers."));
+        return;
+      }
+      const image = new Blob([bytes64(images.pages[0])], { type: "image/png" });
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": image })]);
+    } else await navigator.clipboard.writeText(result.reading);
+    const item = $("copyOutput").querySelector("span"),
+      was = item.textContent;
+    item.textContent = result.output.objects.length
+      ? t("已复制图像", "Copied PNG")
+      : t("已复制", "Copied");
+    setTimeout(() => (item.textContent = was), 950);
+  } catch {
+    alertMessage(t("浏览器未允许复制。", "Clipboard unavailable."));
+  }
+};
+$("inputFile").onclick = () => download64(input.eqg, "input.eqg");
+$("outFile").onclick = () => download64(result.output.eqg, "answer.eqg");
+$("outImage").onclick = () =>
+  wrap(async () => {
+    const rr = await stream({ op: "file", input: asFile(result.output) });
+    rr.pages.forEach((s, j) => download64(s, "answer-" + (j + 1) + ".png", "image/png"));
+  });
+$("download").onclick = () => {
+  const doc = {
+    model: model.fingerprint,
+    reader: result.generator,
+    bundle: model.bundle,
+    choice: result.choice,
+    stop: result.status,
+    seconds: result.seconds,
+    input: result.trace.details?.visual_inputs || result.trace.source,
+    output: result.output.fingerprint,
+    record: result.trace,
+  };
+  download(JSON.stringify(doc, null, 2), "reading.json", "application/json");
+};
+
+const STAGES = {
+  oracle: ["甲骨文", "Oracle bone"],
+  bronze: ["金文", "Bronze"],
+  spring_autumn: ["春秋", "Spring and Autumn"],
+  warring_states: ["战国", "Warring States"],
+  seal: ["篆书", "Seal script"],
+  clerical: ["隶书", "Clerical"],
+  liushutong: ["六书通", "Liushutong"],
+};
+function reference(parent, data) {
+  parent.replaceChildren();
+  if (!data) {
+    parent.append(
+      el("p", t("训练资料没有这个完整词条。", "No exact entry in the training collection."), "subtle"),
+    );
+    return;
+  }
+  const panel = el("div", "", "entry");
+  const first = el("div", "", "entryHead");
+  first.append(el("h2", data.head), el("div", data.sections.length + t(" 条记录", " records"), "note"));
+  panel.append(first);
+  if (data.images.length) {
+    const block = el("div", "", "sourceList");
+    data.images.forEach((item) => {
+      const cat = STAGES[item.stage],
+        label = cat ? t(...cat) : item.stage;
+      const b = button("", () => viewer(label + " · " + item.source, item.png), "picButton");
+      const img = el("img");
+      img.src = picData(item.png);
+      img.alt = label;
+      b.append(img, el("span", label), el("small", item.source));
+      b.title = (item.sha || "").slice(0, 18);
+      block.append(b);
+    });
+    panel.append(block);
+    panel.append(
+      el(
+        "p",
+        t(
+          "图片来自标出的文献。六书通是书名，各图代表所收字形。",
+          "Liushutong names the compilation that supplies a form. Its title gives no date for the drawing.",
+        ),
+        "note",
+      ),
+    );
+  }
+  data.sections.forEach((s, i) => {
+    const det = el("details"),
+      summary = el("summary", "[" + (i + 1) + "] " + s.title);
+    det.append(summary);
+    det.open = i === 0;
+    for (const [k, v] of Object.entries(s.facts)) {
+      const row = el("div", "", "fact");
+      row.append(el("b", k), el("p", String(v)));
+      det.append(row);
+    }
+    let location = s.location;
+    if (location && typeof location !== "string") location = JSON.stringify(location);
+    det.append(
+      el(
+        "p",
+        [s.source, location, s.abridged ? t("节选", "Excerpt") : ""].filter(Boolean).join(" · "),
+        "note",
+      ),
+    );
+    panel.append(det);
+  });
+  parent.append(panel);
+}
+function find(head) {
+  if (!head.trim()) return;
+  wrap(async () => {
+    $("entry").value = head;
+    const response = await api("/api/reference", { head });
+    currentReference = await response.json();
+    reference($("sources"), currentReference);
+  });
+}
+$("find").onsubmit = (e) => {
+  e.preventDefault();
+  find($("entry").value);
+};
+function stats() {
+  const s = model.library;
+  txt(
+    "stats",
+    num(s?.pages || 0) +
+      t(" 个词条", " HEADWORDS") +
+      "   /   " +
+      num(s?.pictures || 0) +
+      t(" 张字形图", " GLYPH IMAGES"),
+  );
+  const hints = $("hints");
+  hints.replaceChildren();
+  ["山", "人", "日", "telephone", "geography", "-less"].forEach((head) =>
+    hints.append(button(head, () => find(head))),
+  );
+}
+function plot(train) {
+  const { step, total, tokens, target, rate, evaluation, updated } = train;
+  const n = $("trainStatus");
+  n.replaceChildren();
+  for (const [label, v] of [
+    [t("完成比例", "Progress"), ((step * 100) / total).toFixed(2) + "%"],
+    [t("训练步数", "Updates"), num(step)],
+    [t("已训练词元", "Tokens seen"), (tokens / 1e9).toFixed(3) + "B"],
+    [t("日志速度 · 词元/秒", "Logged tokens/s"), num(Math.round(rate))],
+  ]) {
+    const part = el("div");
+    part.append(el("div", label, "note"), el("h3", v));
+    n.append(part);
+  }
+  $("meter").value = step / total;
+  txt("asof", t("最近记录 ", "Last recorded ") + new Date(updated * 1000).toLocaleString());
+  if (!evaluation?.length) return;
+  const canv = $("plot"),
+    c = canv.getContext("2d"),
+    w = canv.width,
+    h = canv.height;
+  const ax = 75,
+    ay = 28,
+    ww = w - ax - 40,
+    hh = h - ay - 53,
+    x = (s) => ax + (ww * s) / total;
+  const v = evaluation.map((e) => e.loss),
+    high = Math.max(...v),
+    low = Math.min(...v);
+  if (high === low) return;
+  const y = (q) => ay + (hh * (high - q)) / (high - low);
+  c.clearRect(0, 0, w, h);
+  c.fillStyle = "#68776d";
+  c.font = "19px monospace";
+  c.textAlign = "right";
+  for (let i = 0; i <= 4; i++) {
+    const m = low + ((high - low) * i) / 4;
+    c.fillText(m.toFixed(2), ax - 12, y(m) + 6);
+    c.strokeStyle = "#dbe2d9";
+    c.lineWidth = 1.4;
+    c.beginPath();
+    c.moveTo(ax, y(m));
+    c.lineTo(ax + ww, y(m));
+    c.stroke();
+  }
+  c.textAlign = "center";
+  for (let i = 0; i <= 4; i++) {
+    const s = (total * i) / 4;
+    c.fillText(Math.round(s / 1000) + "k", x(s), ay + hh + 31);
+  }
+  c.beginPath();
+  for (const dot of evaluation) c.lineTo(x(dot.step), y(dot.loss));
+  c.lineWidth = 3;
+  c.strokeStyle = "#22644c";
+  c.stroke();
+  for (const dot of evaluation) {
+    c.fillStyle = "#195644";
+    c.beginPath();
+    c.arc(x(dot.step), y(dot.loss), 3.3, 0, Math.PI * 2);
+    c.fill();
+  }
+  txt(
+    "legend",
+    t("平均验证损失", "Mean validation loss") +
+      "  " +
+      v.at(-1).toFixed(5) +
+      " · " +
+      t("计划", "Target") +
+      " " +
+      num(target) +
+      t(" 个词元 · 含重复", " tokens including repeats"),
+  );
+  txt("corpora", train.sources.join("  ·  "));
+}
+async function refresh() {
+  try {
+    const r = await fetch("/api/model");
+    if (!r.ok) throw Error(t("模型服务未响应", "Model unavailable"));
+    const data = await r.json();
+    if (model && model.bundle !== data.bundle) {
+      alertMessage(t("模型已更新，请刷新页面。", "The model has changed. Reload the page."));
+      return;
+    }
+    const first = !model;
+    model = data;
+    document.body.classList.add("online");
+    if (first) {
+      options();
+      update();
+      clearResult();
+      stats();
+    }
+    if (model.training) plot(model.training);
+  } catch (e) {
+    document.body.classList.remove("online");
+    txt("liveText", t("连接中断", "Offline"));
+    alertMessage(e.message);
+  }
+}
+$("locale").onclick = () => {
+  english = !english;
+  localStorage.setItem("eq-language", english ? "en" : "zh");
+  translate();
+  if (model) {
+    options();
+    update();
+    stats();
+    if (input) showInput(input);
+    if (result) answerView(result);
+    if (currentReference !== undefined) reference($("sources"), currentReference);
+    if (model.training) plot(model.training);
+  }
+};
+translate();
+refresh();
+setInterval(() => {
+  if (tab === "train" && !document.hidden) refresh();
+}, 18000);

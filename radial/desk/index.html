@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EquiSymbol · 字形工作台</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/desk.css" />
+    <script src="/desk.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16m-8-8h16" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2" />
+        <path d="M15 5V3H4v13h1" />
+      </symbol>
+      <symbol id="scan" viewBox="0 0 24 24">
+        <path d="M8 4H4v4m0 8v4h4m8 0h4v-4m0-8V4h-4M1 12h22" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5m-14 5v5h18v-5" /></symbol>
+      <symbol id="photo" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="18" rx="3" />
+        <circle cx="8" cy="9" r="2" />
+        <path d="m4 19 5-5 3 2 5-6 5 5" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="container bar">
+        <a href="/" class="wordmark"
+          ><img alt="" src="/mark.svg" width="33" height="33" /><b>EquiSymbol</b></a
+        >
+        <nav>
+          <button data-tab="read" aria-current="page" data-en="Workspace">工作台</button
+          ><button data-tab="library" data-en="Sources">资料索引</button
+          ><button data-tab="train" data-en="Training">训练</button>
+        </nav>
+        <div class="live">
+          <span class="light"></span><span id="liveText" data-en="Opening model">正在载入</span>
+        </div>
+        <button id="locale">English</button>
+      </div>
+    </header>
+    <main class="container">
+      <div id="alert" role="alert" hidden></div>
+      <section id="read">
+        <div class="intro">
+          <div>
+            <div class="eyebrow" id="slug">EQUISYMBOL</div>
+            <h1 id="title" data-en="Words in pictures">读字，也读字形</h1>
+          </div>
+          <div class="switcher">
+            <label for="route" data-en="Model">模型</label>
+            <select id="route" disabled>
+              <option>EquiSymbol</option>
+            </select>
+            <div id="modeHint"></div>
+          </div>
+        </div>
+        <div class="columns">
+          <article id="left">
+            <div class="heading">
+              <h2><span class="count">01</span><span data-en="Input">输入</span></h2>
+              <div class="tools">
+                <button id="open" class="inline">
+                  <svg><use href="#plus" /></svg><span data-en="Scan or file">图片或文件</span>
+                </button>
+                <button id="reset" class="quiet" data-en="Clear">清空</button>
+              </div>
+            </div>
+            <input type="file" id="file" hidden accept="image/*,.eqg,.txt" />
+            <div class="pad">
+              <div id="drop">
+                <div id="sourceBlock" hidden>
+                  <button id="showScan">
+                    <img alt="" id="scanPreview" /><span id="fileIcon" hidden>eqg</span>
+                  </button>
+                  <div class="sourceText">
+                    <strong id="fileLabel"></strong>
+                    <div class="note" id="srcSize"></div>
+                  </div>
+                  <button id="forget" class="iconbtn" aria-label="Remove">×</button>
+                </div>
+                <textarea
+                  id="question"
+                  rows="4"
+                  placeholder="输入文字，或把图片拖到这里"
+                  spellcheck="false"
+                ></textarea>
+                <div id="examples" class="suggest"></div>
+                <div id="attachment" class="spread" hidden>
+                  <button id="qfilePick" class="inline">
+                    <svg><use href="#photo" /></svg
+                    ><span data-en="Question image">用图片提问</span></button
+                  ><button id="qfileName" hidden></button>
+                </div>
+                <input id="qfile" type="file" accept="image/*,.eqg" hidden />
+              </div>
+              <div class="spread mid">
+                <h3 data-en="Glyph stream">中间字形流</h3>
+                <div class="tools">
+                  <button id="inputFile" class="inline" disabled>
+                    <svg><use href="#down" /></svg>.eqg
+                  </button>
+                  <button id="inspect" class="inline">
+                    <svg><use href="#scan" /></svg><span data-en="Read">读取</span>
+                  </button>
+                </div>
+              </div>
+              <div
+                id="inputEmpty"
+                class="subtle"
+                data-en="Inspect the pixels, replace a cell or insert a new drawing."
+              >
+                读取后可以查看原图、替换或插入一个字形。
+              </div>
+              <div id="inputWire" hidden>
+                <div class="tiles" id="inTiles"></div>
+                <div class="spread details">
+                  <div id="inSummary" class="note"></div>
+                  <div class="tools">
+                    <button id="inputPixels" data-en="Pixels">像素</button
+                    ><button id="edit" data-en="Edit stream">编辑字形</button>
+                  </div>
+                </div>
+                <div id="readWarning" class="subtle" hidden></div>
+                <div id="recognition" class="quote" hidden></div>
+                <details id="rawIn">
+                  <summary data-en="Visual addresses">字形地址</summary>
+                  <pre></pre>
+                </details>
+              </div>
+            </div>
+            <div class="deck">
+              <details id="params">
+                <summary data-en="Generation settings">生成设置</summary>
+                <div class="options">
+                  <label
+                    ><span data-en="Maximum output">输出上限</span
+                    ><select id="limit">
+                      <option>32</option>
+                      <option>64</option>
+                      <option selected>128</option>
+                      <option>256</option>
+                      <option>512</option>
+                    </select></label
+                  >
+                  <label
+                    ><span data-en="Temperature">温度</span
+                    ><select id="temp">
+                      <option value="0">0</option>
+                      <option>0.3</option>
+                      <option>0.7</option>
+                      <option>1.0</option>
+                    </select></label
+                  >
+                  <label
+                    ><span data-en="Allow dictionary">允许查资料</span
+                    ><input type="checkbox" id="tools" checked
+                  /></label>
+                </div>
+              </details>
+              <div class="spread">
+                <button class="quiet" id="restart" data-en="New chat" hidden>新对话</button>
+                <span class="note mono" id="hint">Ctrl ↵</span>
+                <button id="submit" class="primary" disabled>
+                  <span id="action" data-en="Run">运行</span><svg><use href="#arrow" /></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article id="view">
+            <div class="heading">
+              <h2><span class="count">02</span><span data-en="Response">模型输出</span></h2>
+              <div class="tools">
+                <button id="copyOutput" class="inline" disabled>
+                  <svg><use href="#copy" /></svg><span data-en="Copy">复制</span></button
+                ><button id="sendBack" disabled data-en="Use as input">用作输入</button>
+              </div>
+            </div>
+            <div id="rest" aria-live="polite">
+              <svg viewBox="0 0 176 64" id="diagram" aria-hidden="true">
+                <rect x="1" y="5" width="54" height="54" rx="9" />
+                <path d="M28 5v54M1 32h54M63 32h50m-5-5 5 5-5 5M148 5v54m-27-27h54" />
+                <rect x="121" y="5" width="54" height="54" rx="9" />
+                <g class="draw">
+                  <path
+                    d="M14 27h28v10c-3 13-16 15-28 8zm14-13v33m-9-13h16m99-13h29m-7-6h-17m-6 20h29m-14-14v17m-9 9 18-17"
+                  />
+                </g>
+              </svg>
+              <h3 data-en="Your response will appear here">等待模型输出</h3>
+              <p data-en="A drawing can stay in the reply even when it has no character code.">
+                没有编码的图形，也可以直接出现在回答里。
+              </p>
+            </div>
+            <div class="pad" id="produced" hidden>
+              <div id="conversation"></div>
+              <div class="label" id="sourceName"></div>
+              <div id="answer" class="reply" aria-live="polite"></div>
+              <div id="resultNotice" class="subtle" hidden></div>
+              <div id="outWire" hidden>
+                <div class="spread mid">
+                  <h3 data-en="Output glyphs">输出字形流</h3>
+                  <div class="tools">
+                    <button id="outImage" class="inline">
+                      <svg><use href="#down" /></svg> PNG</button
+                    ><button id="outFile" class="inline">
+                      <svg><use href="#down" /></svg> .eqg
+                    </button>
+                  </div>
+                </div>
+                <div id="outTiles" class="tiles"></div>
+                <div class="spread details">
+                  <div id="outSummary" class="note"></div>
+                  <button id="outputPixels" data-en="Pixels">像素</button>
+                </div>
+                <details id="citations" hidden>
+                  <summary data-en="Evidence consulted">查询到的资料</summary>
+                  <div></div>
+                </details>
+                <details id="rawOut">
+                  <summary data-en="Original output and addresses">原始输出与地址</summary>
+                  <div id="plain" class="quote"></div>
+                  <pre></pre>
+                </details>
+              </div>
+            </div>
+            <div id="provenance" class="spread">
+              <span class="note" id="timing"></span
+              ><button id="download" disabled data-en="Download record">下载记录</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="library" hidden>
+        <div class="intro">
+          <div>
+            <div id="stats" class="eyebrow"></div>
+            <h1 data-en="Reference library">资料索引</h1>
+          </div>
+          <p
+            data-en="Find an exact entry in the training collection. A source entry is separate from a generated answer."
+          >
+            按完整词条查阅训练资料。这里显示原始记录，与模型生成的回答分开。
+          </p>
+        </div>
+        <article class="shelf">
+          <form id="find">
+            <input id="entry" maxlength="96" placeholder="输入一个字、单词或词缀" required /><button
+              id="findSubmit"
+              class="primary"
+              data-en="Look up"
+            >
+              查阅
+            </button>
+          </form>
+          <div id="hints" class="suggest"></div>
+          <div id="sources"></div>
+        </article>
+      </section>
+      <section id="train" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">EQUISYMBOL · BASE</div>
+            <h1 data-en="Training log">预训练记录</h1>
+          </div>
+          <p data-en="The plot uses saved validation measurements. The reader runs a fixed checkpoint.">
+            曲线取自已保存的验证记录。网页使用固定的模型快照。
+          </p>
+        </div>
+        <article class="shelf">
+          <div id="trainStatus" class="stats"></div>
+          <progress id="meter" max="1"></progress>
+          <div class="spread mid">
+            <h3 data-en="Next-token loss · nats">下一个词元的损失 · 纳特</h3>
+            <div class="note" id="asof"></div>
+          </div>
+          <canvas width="1360" height="334" id="plot"></canvas>
+          <div id="legend" class="note"></div>
+          <div id="corpora"></div>
+        </article>
+      </section>
+      <footer>
+        <div class="note" id="modelInfo"></div>
+        <a id="old" href="/tools" data-en="Code tools">编码工具</a>
+      </footer>
+    </main>
+    <dialog id="editor">
+      <div class="heading">
+        <h2 id="editTitle"></h2>
+        <button id="closeEdit" class="iconbtn" aria-label="Close">×</button>
+      </div>
+      <div class="pad">
+        <div id="zoomBox"><img id="zoom" alt="" /></div>
+        <div class="spread">
+          <span class="note" id="zoomInfo"></span
+          ><button id="getGlyph" data-en="Save original PNG">保存原图</button>
+        </div>
+        <div id="editStrip" class="tiles"></div>
+        <div class="tools" id="reorder">
+          <button id="prev" data-en="Move left">左移</button
+          ><button id="next" data-en="Move right">右移</button
+          ><button id="repeat" data-en="Duplicate">复制一格</button
+          ><button id="remove" data-en="Remove">移除</button>
+        </div>
+        <div id="editorBar">
+          <select id="verb">
+            <option value="replace" data-en="Replace">替换</option>
+            <option value="insert" data-en="Insert before">前插</option>
+            <option value="after" data-en="Insert after">后插</option>
+          </select>
+          <input id="newText" type="text" maxlength="512" placeholder="文字" /><button
+            id="write"
+            data-en="Apply"
+          >
+            确定
+          </button>
+          <button id="draw" data-en="Use image">用图片</button
+          ><input type="file" hidden id="art" accept="image/*" />
+        </div>
+        <p id="editorHelp" class="note"></p>
+        <div id="rebind" class="spread" hidden>
+          <span data-en="Keep the printed captions and replace the pictures at the same positions."
+            >保留书上原有图注，按当前位置换图。</span
+          ><button id="attach" data-en="Rebind pictures">换图后提问</button>
+        </div>
+        <div class="spread">
+          <button id="undo" hidden data-en="Undo">撤销上一步</button
+          ><button id="useGlyph" data-en="Open as source">单独作为输入</button
+          ><button id="apply" class="primary" data-en="Use this stream">使用字形流</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="viewer">
+      <div class="heading">
+        <h2 id="picName"></h2>
+        <button id="closePic" class="iconbtn" aria-label="Close">×</button>
+      </div>
+      <div class="pad">
+        <img id="large" alt="" />
+        <div class="spread">
+          <button id="picSave" data-en="Save PNG">保存原图</button
+          ><button id="picUse" class="primary" data-en="Open as input">用作输入</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
