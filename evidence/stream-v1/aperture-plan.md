@@ -1,0 +1,7 @@
+# What happens when the only text is a short group?
+
+Lighting correction still left 403 of 1,024 single Han characters unread or misread on simulated captures. Diagnose the source on every distinct modern image in the same development sample. Compare the current complete reading to a single foreground strip at the input angle and to the strip after undoing the simulated tilt. The latter has access to a known transformation. It cannot serve as a model output. Count changes in orientation, line count, and exact case-sensitive strings.
+
+If using the known angle on a single strip improves the degraded result over the automatic path, test marginalizing modest tilt on compact inputs only. Supply no reader with the correct tilt, number of characters, script or transcription. Use original measured CTC event paths and include the blank probability in sequence scores. Use the original undisturbed path on full sheets. Require at least 3 points more exact on degraded modern inputs, at most 0.5 points lost on untouched modern inputs or on either historical view, no reduction in aggregate development line or page accuracy and a CPU median below 110 ms on the short print controls. If the probe or comparison fails, retain lighting correction alone.
+
+Use one low-priority CPU core with a 4 GiB cap and no swap for up to 45 minutes per pass. Reserve the final test until the reader, thresholds and image dimensions are fixed.
