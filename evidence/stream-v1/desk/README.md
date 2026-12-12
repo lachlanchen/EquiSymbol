@@ -43,3 +43,13 @@ Select **Generation settings → Page reader → Automatic** and open a scan. Th
 An [actual browser check](inline.json) uses the first standard page of the new six-book evaluation. The unprojected file has 1,004 cells and the mixed file has 1,000. A [pixel replay](../../../research/check_stream_sight.py) mapped each of the ten returned pictures to its exact original rectangle. The order of the mixed positions and the exported pictures agrees. The geometric detector put a crop across two lines in third position. Alignment to the recognized text placed it ninth. The page contained four real drawings. Preservation of pixels establishes neither complete detection nor the correct reading order.
 
 When fitted visual word attachments are available, **Mixed writing** exposes the actual image gate and the per-occurrence mass at every output step. Repeated pictures share an output word. Select a position to adjust its relative log weight at one step and rerun the decoder. A change is recorded in the output trace. Larger image scores within the branch cannot force the model to choose a picture when it prefers a lexical answer. The two [integration fixtures](../../../tests/test_stream_sight.py) use controlled scores.
+
+## Preserve doubtful readings and compare the neighbouring text
+
+```sh
+python -m radial.stream_desk --outlines --keep-ink --context bd81b55a3a6dfe5eae12494470c3065a601c365a0973672a6e265c4de53433ad
+```
+
+The [confidence rule](../heritage/selective/README.md) can leave a low-scoring isolated sign as a drawing. Under **Generation settings** the original proposal remains available. Its score is a classifier output and can be wrong. **Context reader** takes a stream or image frame with one uncoded sign between known characters. The [fixed model](../contextual/README.md) displays a reading separately. Open the output details for the visual, prefix and suffix scores. The output download still contains the original sign.
+
+Try the [visually identical letters](../impressions/ranks/README.md) to compare **Use saved spelling** with optical recognition. A PNG preserves the framed image. An `.eqg` preserves the stream in its own vocabulary. An `.eqh` can also supply choices for ambiguous letters. [Actual browser downloads](reading.json) were [read back independently](../../../research/check_stream_desk_reading.py) in Python.

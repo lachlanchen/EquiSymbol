@@ -786,7 +786,15 @@ def main():
             if p.sha != PIN:
                 raise ValueError("Use the context reader with its original checkpoint")
             c = checked(HERE / "evidence/stream-v1/contextual/fit.json", p.context)
-            context = (Context.attach(a), tuple(c["weights"]["full"]))
+            # The print/isolation tests wrap the frozen historical classifier.
+            # Reuse its original weights and label order for optical logits.
+            eye = a.model.camera.reader.sign.checked.detector
+            if a.basis != "direct":
+                raise ValueError("Context calibration requires the full precision model")
+            context = (
+                Context(a.model.language, eye.encoder, eye.letters, a.joint),
+                tuple(c["weights"]["full"]),
+            )
             extensions["context"] = p.context
         app = Desk(
             a,
