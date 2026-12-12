@@ -10,6 +10,10 @@ EquiSymbol can keep a drawing in a sentence even when the drawing has no charact
 
 [![An unencoded symbol inside a Chinese sentence in the EquiSymbol editor](evidence/stream-v1/desk/intervention.png)](evidence/stream-v1/desk/browser.json)
 
+[![Three uncommon signs, two identical water forms and three visually identical letters](evidence/stream-v1/impressions/ink-only.png)](evidence/stream-v1/impressions/README.md)
+
+In this [downloadable image stream](evidence/stream-v1/impressions/ink-only.eqg), the first three signs have unique readings in the installed typefaces. The last three look alike in Latin, Greek and Cyrillic. The reader preserves their pictures and shows the alternatives. This [outline layer](evidence/stream-v1/impressions/README.md) gives 94,976 previously escaped characters a reversible visible form, without adding learned weights.
+
 On 64 additional scans, a [trained picture selector](evidence/stream-v1/whole/README.md) returned the exact sequence of original forms on 1,242 of 1,536 new questions. The earlier question weights with the same decoder did better on these questions at 1,319. The separate 79.52M language backbone learns from scratch. At update 57,344, it still [repeated the text placeholder](evidence/stream-v1/desk/bytes.json) for a drawing in free continuation. This research build uses private training assets. The smaller public model below runs in a browser.
 
 **[Edit a glyph and send the pixels back](evidence/stream-v1/pixels/README.md)** · [Passage selection](evidence/stream-v1/focus/bindings/README.md) · [Image reader](models/glyph-stream/) · [Training design](evidence/stream-v1/corpus-plan.md) · [Parameters and equal distances](evidence/stream-v1/symbol/README.md) · [Book and glyph sources](evidence/stream-v1/shelf/README.md) · [Scanned forms](evidence/stream-v1/forms/README.md)

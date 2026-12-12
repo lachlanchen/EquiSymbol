@@ -85,3 +85,55 @@ def test_digest_is_not_a_class(viewer, monkeypatch):
     monkeypatch.setattr(stream_outlines, "fingerprint", lambda _: key)
     assert eyes.matches(accurate) == ("𒈗",)
     assert not eyes.matches(changed)
+
+
+def test_desk_roundtrip_from_files(viewer):
+    from types import SimpleNamespace
+    from radial.stream_desk import Desk, b64, mark, read_outline, decode
+
+    app = Desk(
+        SimpleNamespace(joint=viewer.joint, model=SimpleNamespace()), {}, books=False, outlines=viewer
+    )
+    seq = "𓁹𒀭𡚾A水"
+    s = viewer.inspect(seq)
+    events = []
+    app.handle(dict(op="outlines", input=dict(eqg=b64(s.archive())), view="isolated"), events.append)
+    wire = events[-1]["data"]
+    assert wire["outlines"]["unambiguous"] == 3
+    assert wire["outlines"]["cells"] == 5
+    combined = viewer.inspect(decode(wire["eqg"]))
+    for source in [combined.framed(), mark(app.agent, {"eqg": wire["eqg"]}), combined.visual]:
+        text, f = read_outline(viewer, source)
+        assert text.project() == seq[:3] + "\ufffc" * 2
+        assert f.visual.fingerprint == wire["fingerprint"]
+    app.handle(dict(op="outlines", input=dict(eqg=wire["eqg"]), view="reading"), events.append)
+    assert events[-1]["data"]["objects"] == ((3, 0), (4, 1))
+
+
+def test_desk_paper_scan_is_not_a_frame(viewer):
+    from radial.stream_folio import png
+    from radial.stream_desk import read_outline
+
+    file = png(viewer.eyes.isolated("𓁹").original())
+    projection, ink = read_outline(viewer, file)
+    assert ink.visual.cells[0].rgba == viewer.eyes.isolated("𓁹").rgba
+    assert projection.project() == "𓁹"
+    assert read_outline(viewer, "Oxford") == ("Oxford", None)
+
+
+def test_unframed_row(viewer):
+    from radial.stream_unframed import detect
+    from radial.stream_folio import png
+    from PIL import Image
+
+    row = Image.new("RGBA", (3 * 64, 64), (25, 40, 75, 93))
+    row.paste(viewer.eyes.isolated("𓁹").original(), (0, 0))
+    assert detect(viewer.eyes, row) is None
+    row.paste(viewer.eyes.isolated("𓁹").original(), (128, 0))
+    assert detect(viewer.eyes, row) is None
+    row.paste(viewer.eyes.isolated("𒀭").original(), (128, 0))
+    detected = detect(viewer.eyes, png(row))
+    assert detected.evidence == (0, 2)
+    assert viewer.inspect(detected.folio).reading.project() == "𓁹\ufffc𒀭"
+    assert detected.folio.cells[1].rgba == bytes((25, 40, 75, 93)) * 4096
+    assert detect(viewer.eyes, row.resize((96, 32))) is None

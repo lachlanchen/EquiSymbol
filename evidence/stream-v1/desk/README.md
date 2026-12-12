@@ -12,6 +12,8 @@ The [application](../../../radial/stream_desk.py) listens on the loopback interf
 python -m radial.stream_desk
 ```
 
+On a machine with the matched fonts, add `--outlines` for [visible historical characters and ambiguous readings](../impressions/README.md). The browser exports the original ink and can project uniquely identified characters back to words. Turn off this projection to keep all enlarged outlines as images.
+
 Open [the workspace](http://127.0.0.1:8180/) on the host running the server. Type a line and select **Read**. You can also drop a photo or paste a screenshot. **Pixels** previews the original cells at display scale. Click a cell to inspect it, save the full raster, change its position or replace it. **Use this stream** makes it the next input. Text-only replies copy as text. Mixed replies offer a PNG to the clipboard. Keep a file for exact recovery because clipboard software can change colours or alpha.
 
 * **.eqg** stores the balanced address words and the original RGBA bytes once per distinct image. Reading the file requires the same symbol vocabulary. Text hypotheses and book labels stay outside it.

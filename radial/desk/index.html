@@ -125,6 +125,7 @@
                     ><button id="edit" data-en="Edit stream">编辑字形</button>
                   </div>
                 </div>
+                <div id="inForms" class="forms" hidden></div>
                 <div id="imagesOnly" hidden>
                   <div class="spread details">
                     <span class="note" data-en="Pictures in reading order">按阅读顺序保留的图片</span>
@@ -154,6 +155,13 @@
                       <option selected>128</option>
                       <option>256</option>
                       <option>512</option>
+                    </select></label
+                  >
+                  <label id="outlineMode" hidden
+                    ><span data-en="Font view">字形转写</span>
+                    <select id="outlines">
+                      <option value="exact" data-en="Exact only" selected>仅唯一匹配</option>
+                      <option value="raw" data-en="Keep pictures">保留原图</option>
                     </select></label
                   >
                   <label id="printMode" hidden
@@ -275,6 +283,7 @@
                   <div id="outSummary" class="note"></div>
                   <button id="outputPixels" data-en="Pixels">像素</button>
                 </div>
+                <div id="outForms" class="forms" hidden></div>
                 <details id="citations" hidden>
                   <summary data-en="Evidence consulted">查询到的资料</summary>
                   <div></div>

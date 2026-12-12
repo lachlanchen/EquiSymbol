@@ -116,6 +116,7 @@ function controls() {
     "restart",
     "enableBias",
     "optics",
+    "outlines",
     "biasStep",
     "increase",
     "occurrence",
@@ -128,7 +129,8 @@ function controls() {
     "#examples button, #hints button, #editor button:not(#closeEdit), #sources button,#citations button",
   ))
     b.disabled = !available;
-  for (const b of all("#slotScores button, #justImages, #inPictures button")) b.disabled = !available;
+  for (const b of all("#slotScores button, #justImages, #inPictures button, .forms button"))
+    b.disabled = !available;
   $("inspect").disabled = !available || !(source || text);
   $("submit").disabled =
     !available ||
@@ -196,6 +198,8 @@ async function api(url, payload) {
   return r;
 }
 async function stream(payload, onEvent = () => {}) {
+  if (model?.desk?.outlines && ["generate", "inspect"].includes(payload.op))
+    payload = { ...payload, project_outlines: $("outlines").value === "exact" };
   const r = await api("/api/glyph", { ...payload, bundle: model.bundle });
   const reader = r.body.getReader(),
     encoder = new TextDecoder();
@@ -347,6 +351,7 @@ function modeText() {
   txt("modeHint", options[route()]);
 }
 function options() {
+  visible("outlineMode", model?.desk?.outlines);
   const current = route();
   $("route").replaceChildren();
   const opt = (k, label) => $("route").add(new Option(label, k));
@@ -483,7 +488,7 @@ async function srcOpen(form, name, mime = "image/png", preserve = false, known =
   $("question").value = preserve && (dialogue() || mixed() || isPhoto()) ? old : "";
   initTab("read");
   update();
-  if (known)
+  if (known && !model?.desk?.outlines)
     return showInput({
       items: known.items,
       cells: known.cells,
@@ -582,7 +587,7 @@ document.addEventListener("paste", (e) => {
 });
 $("rawCuts").onclick = () => input?.untouched && download64(input.untouched, "raw.eqg");
 $("enableBias").onchange = controls;
-$("optics").onchange = () => {
+$("outlines").onchange = $("optics").onchange = () => {
   clearInput();
   clearResult();
   controls();
@@ -638,12 +643,88 @@ $("justImages").onclick = () =>
     const v = await stream({ op: "pictures", input: asFile(input) });
     await srcOpen(asFile(v.data), t("原图字形流", "Image stream"), "", true, v.data);
   });
+function forms(wire, id) {
+  const dest = $(id);
+  dest.replaceChildren();
+  visible(id, model?.desk?.outlines && wire?.cells);
+  if (dest.hidden) return;
+  const rows = wire.outlines?.candidates ?? [];
+  const ambiguous = rows.filter(([i, v]) => v.length > 1);
+  if (rows.length) {
+    const k = rows.length - ambiguous.length;
+    dest.append(
+      el(
+        "span",
+        t(
+          "可唯一转写的扩展字形 " + k + " / " + rows.length,
+          k + " / " + rows.length + " exact, unique readings",
+        ),
+        "note",
+      ),
+    );
+    if (ambiguous.length) {
+      const variants = ambiguous
+        .slice(0, 12)
+        .map(
+          ([i, v]) =>
+            "#" +
+            (i + 1) +
+            "  " +
+            v
+              .map((c) => c + " U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0"))
+              .join(" / "),
+        )
+        .join("\n");
+      dest.append(
+        el(
+          "p",
+          t(
+            "多种编码共用一个字形，原图已保留。",
+            "Multiple codes share the same glyph. The picture stays intact.",
+          ),
+        ),
+      );
+      dest.append(el("pre", variants + (ambiguous.length > 12 ? "\n…" : "")));
+    }
+  }
+  const view = (mode) =>
+    wrap(async () => {
+      const data = await stream({ op: "outlines", input: asFile(wire), view: mode });
+      const label =
+        mode === "isolated" ? t("图像字形流", "Glyph images") : t("唯一读法", "Unique readings");
+      await srcOpen(asFile(data.data), label, "", false, null);
+    });
+  const bar = el("div", "", "formTools");
+  if (wire.items.some((item) => item.text?.trim()))
+    bar.append(button(t("转为逐字图像", "Render as images"), () => view("isolated"), "inline"));
+  if (wire.outlines?.unambiguous)
+    bar.append(button(t("取唯一读法", "Use exact readings"), () => view("reading"), "inline"));
+  if (id === "inForms") {
+    bar.append(
+      button(
+        t("导出图像流", "Export PNG"),
+        () =>
+          wrap(async () => {
+            const reply = await stream({ op: "file", input: asFile(wire) });
+            reply.pages.forEach((p, n) => download64(p, "glyphs-" + (n + 1) + ".png", "image/png"));
+          }),
+        "inline",
+      ),
+    );
+  }
+  dest.append(bar);
+}
+
 function showInput(wire) {
+  forms(wire, "inForms");
   const gallery = $("inPictures");
   gallery.replaceChildren();
   visible(
     "imagesOnly",
-    wire.objects.length > 0 && wire.cells > wire.objects.length && wire.objects.length <= 128,
+    wire.objects.length > 0 &&
+      wire.cells > wire.objects.length &&
+      wire.objects.length <= 128 &&
+      !wire.outlines?.cells,
   );
   if (!$("imagesOnly").hidden) {
     for (const [i] of wire.objects) {
@@ -672,6 +753,7 @@ function showInput(wire) {
       "图形已替换，图注仍取自原书。",
       "The drawings were edited. The printed captions are unchanged.",
     );
+  else if (wire.outlines?.cells) problem = "";
   else if (wire.sight?.[0]) {
     let n = wire.sight[0].picture_positions.length;
     problem = t(
@@ -686,17 +768,51 @@ function showInput(wire) {
   visible("readWarning", problem);
   txt("readWarning", problem);
   let line = wire.estimate;
-  if (wire.book) line = t("模型推测的标题和时期", "Optical hypotheses") + "\n" + line;
+  if (wire.outlines?.cells) line = t("读入模型的字符", "Characters sent to the reader") + "\n" + line;
+  else if (wire.book) line = t("模型推测的标题和时期", "Optical hypotheses") + "\n" + line;
   else if (line && (wire.kind === "camera" || wire.sign)) line = t("试读", "Reading") + "\n" + line;
   else line = "";
   visible("recognition", line);
   txt("recognition", line);
+  if (wire.outlines?.cells) {
+    const dest = $("recognition");
+    const unique = new Set(wire.outlines.candidates.filter(([i, v]) => v.length === 1).map(([i]) => i));
+    const masked = wire.objects.length > unique.size;
+    dest.replaceChildren(
+      el(
+        "div",
+        masked
+          ? t(
+              "转写结果 · 绿框中的字形保留为图，文字分支只读到占位符",
+              "Reading · Framed pictures enter the text branch as placeholders",
+            )
+          : t("读入模型的字符", "Characters sent to the reader"),
+        "note",
+      ),
+    );
+    const pictures = new Map(wire.objects);
+    for (const [i, c] of Array.from(wire.estimate).entries()) {
+      const item = wire.items[i];
+      if (c === "\ufffc" && pictures.has(i) && !unique.has(i)) {
+        const detail = el("span", "", "pendingGlyph");
+        detail.title = t("仅有图像", "Picture only") + " · #" + (i + 1);
+        if (item?.src) {
+          const im = el("img");
+          im.src = picData(item.src);
+          im.alt = detail.title;
+          detail.append(im);
+        } else detail.textContent = "#" + (i + 1);
+        dest.append(detail);
+      } else dest.append(document.createTextNode(c));
+    }
+  }
   tiles("inTiles", wire, (i) => edit(wire, i));
   $("rawIn").querySelector("pre").textContent = JSON.stringify(
     {
       sha256: wire.fingerprint,
       addresses: wire.addresses,
       variable: wire.objects,
+      outlines: wire.outlines || undefined,
       bytes_per_word: wire.word_bytes,
       reading: wire.sign || undefined,
       sight: wire.sight || undefined,
@@ -809,6 +925,7 @@ function responseText(r) {
 }
 function answerView(r) {
   result = r;
+  forms(r.output, "outForms");
   $("answer").classList.remove("streaming");
   visible("rest", false);
   visible("produced", true);

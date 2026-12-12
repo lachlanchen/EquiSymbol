@@ -120,6 +120,56 @@ def packet(joint, visual, *, detail=True):
     )
 
 
+def projected(lens, original, *, pure=False, all_letters=False):
+    info = lens.inspect(original)
+    if pure or all_letters:
+        printed = lens.eyes.display(lens.joint, info.visual, pure=pure, all_letters=all_letters)
+        info = lens.inspect(bounded(printed))
+    return info
+
+
+def read_outline(lens, raw):
+    """Use the exact alphabet only on its own printed cells."""
+    from .stream_folio import NotFolio
+
+    if isinstance(raw, str):
+        if all(c in lens.joint.alphabet.spelling.tiles.table for c in raw):
+            return raw, None
+        # Bound the number of enlarged cells before allocating the projection.
+        if (
+            1024 * len(raw) + 3072 * sum(c not in lens.joint.alphabet.spelling.tiles.table for c in raw)
+            > MAX_AREA
+        ):
+            return raw, None
+    elif isinstance(raw, bytes) and raw.startswith(b"\x89PNG"):
+        try:
+            raw = bounded(Folio.read(raw))
+        except NotFolio:
+            from .stream_unframed import detect
+
+            row = detect(lens.eyes, raw)
+            if row is None:
+                return raw, None
+            raw = row.folio
+    elif not isinstance(raw, (Tape, Folio)):
+        return raw, None
+    f = projected(lens, raw)
+    if not f.projection.hits:
+        return raw, None
+    return bounded(f.reading), f
+
+
+def attach_readings(wire, view):
+    wire["outlines"] = {
+        "reading": view.reading.project(),
+        "cells": len(view.projection.hits),
+        "unambiguous": sum(1 for _, v in view.projection.hits if len(v) == 1),
+        "candidates": view.projection.hits,
+        "letters": view.lexical.surface_hash,
+    }
+    return wire
+
+
 def mark(agent, value):
     if isinstance(value, dict) and set(value) == {"eqg"}:
         return loads(decode(value["eqg"]), agent.joint, pixels=MAX_AREA)
@@ -291,6 +341,7 @@ class Desk(Studio):
         plates=False,
         context=None,
         atlas=None,
+        outlines=None,
         writers=None,
         sight=None,
         extensions=None,
@@ -300,6 +351,7 @@ class Desk(Studio):
         self.pens = {k: Illustrator.attach(agent, head=k) for k in ("full", "search")} if books else {}
         self.samples = {}
         self.context = context
+        self.outlines = outlines
         self.atlas = atlas
         self.writers = writers or {}
         self.sight = sight
@@ -324,6 +376,7 @@ class Desk(Studio):
             samples=list(self.samples),
             context=self.context is not None,
             atlas=self.atlas is not None,
+            outlines=self.outlines is not None,
             writers=list(self.writers),
             sight=self.sight is not None,
             extensions=self.extensions,
@@ -438,6 +491,24 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work == "outlines":
+            if self.outlines is None:
+                raise ValueError("No outline inventory attached")
+            source = mark(a, obj["input"])
+            mode = obj.get("view", "expanded")
+            if not isinstance(source, Tape) or mode not in ("isolated", "expanded", "reading"):
+                raise ValueError("Supply the original glyph file and select a view")
+            stream = a.joint.read(source).cells
+            if mode != "reading":
+                if sum(max(4096, g.height * g.width) for g in stream.cells) > MAX_AREA:
+                    raise ValueError("Use a shorter stream for the isolated view")
+                stream = self.outlines.eyes.display(
+                    a.joint, stream, pure=mode == "isolated", all_letters=mode == "isolated"
+                )
+            view = projected(self.outlines, bounded(stream))
+            rendered = view.reading if mode == "reading" else view.visual
+            send(dict(event="surface", data=attach_readings(packet(a.joint, rendered), view)))
+            return
         if work == "file":
             tape = mark(a, obj["input"])
             if not isinstance(tape, Tape):
@@ -483,6 +554,14 @@ class Desk(Studio):
             raise ValueError("Unknown operation")
         raw = mark(a, obj["input"])
         other = mark(a, obj["question"]) if obj.get("question") is not None else None
+        readback = None
+        apply_ink = obj.get("project_outlines", self.outlines is not None)
+        if not isinstance(apply_ink, bool) or (apply_ink and self.outlines is None):
+            raise ValueError("Invalid font projection")
+        if apply_ink:
+            raw, readback = read_outline(self.outlines, raw)
+            if other is not None:
+                other, _ = read_outline(self.outlines, other)
         policy = obj.get(
             "capture", "auto" if obj.get("route") in self.writers and self.sight is not None else "raw"
         )
@@ -511,6 +590,8 @@ class Desk(Studio):
             if len(edited) != len(q.seen.folio):
                 raise ValueError("Incorrect size for this column")
         info = self.inspect_stream(q, edited)
+        if readback is not None:
+            info.update(attach_readings(packet(a.joint, readback.visual), readback))
         if exposure is not None:
             info["sight"] = exposure.audit()
             if exposure.lines[0] is not None:
@@ -519,6 +600,16 @@ class Desk(Studio):
         send(dict(event="surface", data=info, capture=s - t))
         if work == "generate":
             result = self.generate(q, obj, send, edited)
+            if apply_ink and result["output"].get("items"):
+                out = result["output"]
+                allowed = a.joint.alphabet.spelling.tiles.table
+                if any(r["text"] is not None and r["text"] not in allowed for r in out["items"]):
+                    initial = a.joint.read(loads(decode(out["eqg"]), a.joint)).cells
+                    ink = self.outlines.eyes.display(a.joint, initial)
+                    if ink.fingerprint != initial.fingerprint:
+                        shown = projected(self.outlines, ink)
+                        result["canonical_output"] = out["fingerprint"]
+                        result["output"] = attach_readings(packet(a.joint, ink), shown)
             z = time.perf_counter()
             send(dict(event="result", **result, capture=s - t, seconds=z - s, total=z - t))
 
@@ -591,6 +682,11 @@ def main():
     cli.add_argument("--card", type=Path, default=DEFAULT)
     cli.add_argument("--sha", default=PIN)
     cli.add_argument("--local-plates", action="store_true")
+    cli.add_argument(
+        "--outlines",
+        action="store_true",
+        help="Render and read exact fonts outside the compact alphabet",
+    )
     cli.add_argument("--without-books", action="store_true")
     cli.add_argument("--partner", choices=["cuda", "cpu"])
     cli.add_argument("--threads", type=int, default=1)
@@ -613,6 +709,12 @@ def main():
     try:
         writers = {}
         extensions = {}
+        outlines = None
+        if p.outlines:
+            from .stream_visible import Visible, PIN as OUTLINES
+
+            outlines = Visible.load(a.joint)
+            extensions["outlines"] = OUTLINES
         sight = None
         context = None
         if p.mixed:
@@ -646,6 +748,7 @@ def main():
             card,
             books=not p.without_books,
             plates=p.local_plates,
+            outlines=outlines,
             writers=writers,
             extensions=extensions,
             sight=sight,
