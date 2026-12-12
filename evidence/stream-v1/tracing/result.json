@@ -1,0 +1,421 @@
+{
+  "freeze": "240872afcd3b0cd62e5bb70ab1e4835eea5e48cb36b543b67f29367853896f72",
+  "input": "83e3b5a91f8a8468a5d25950fe4c9fa813a059962b362dd18f2612f4cfb7a9fd",
+  "training_targets": 77001,
+  "training_distinct": 76958,
+  "threshold": {
+    "plane": "gray",
+    "q": 0.7,
+    "flip": false,
+    "dice": 0.396046346267932
+  },
+  "cutoff": 0.25,
+  "panels": {
+    "heji": {
+      "pairs": 9252,
+      "pieces": 985,
+      "methods": {
+        "brush": {
+          "dice": 0.5892371451177789,
+          "pooled_dice": 0.6077373584285727,
+          "mean_over_signs": 0.5941896695179719,
+          "ink": 9017152,
+          "target_ink": 5835333,
+          "intersection": 4513205,
+          "mean_sign_area": 974.6165153480329,
+          "blank": 1,
+          "exact": 0,
+          "precision_at_two": 0.7732970454529323,
+          "recall_at_two": 0.8924895974231462,
+          "precision_count": 6972937,
+          "recall_count": 5207974
+        },
+        "threshold": {
+          "dice": 0.4038701707590393,
+          "pooled_dice": 0.42769729877288964,
+          "mean_over_signs": 0.40703507326584565,
+          "ink": 10297446,
+          "target_ink": 5835333,
+          "intersection": 3449973,
+          "mean_sign_area": 1112.996757457847,
+          "blank": 205,
+          "exact": 0,
+          "precision_at_two": 0.5717436148730471,
+          "recall_at_two": 0.8080721357290149,
+          "precision_count": 5887499,
+          "recall_count": 4715370
+        },
+        "exchanged": {
+          "dice": 0.3129941672370237,
+          "pooled_dice": 0.3309927791470986,
+          "mean_over_signs": 0.3178030348583435,
+          "ink": 8944500,
+          "target_ink": 5835333,
+          "intersection": 2446009,
+          "mean_sign_area": 966.7639429312582,
+          "blank": 0,
+          "exact": 0,
+          "precision_at_two": 0.4715023757616412,
+          "recall_at_two": 0.5643156954367471,
+          "precision_count": 4217353,
+          "recall_count": 3292970
+        },
+        "nearest": {
+          "dice": 0.373831037351516,
+          "pooled_dice": 0.3995262594539995,
+          "mean_over_signs": 0.3810202727310298,
+          "ink": 6009125,
+          "target_ink": 5835333,
+          "intersection": 2366086,
+          "mean_sign_area": 649.4947038478167,
+          "blank": 0,
+          "exact": 0,
+          "precision_at_two": 0.6359035633307678,
+          "recall_at_two": 0.6281010869473944,
+          "precision_count": 3821224,
+          "recall_count": 3665179
+        }
+      },
+      "brush_minus": {
+        "threshold": {
+          "mean": 0.18536697435873953,
+          "ci": [
+            0.18176797659435234,
+            0.18907644107083726
+          ]
+        },
+        "exchanged": {
+          "mean": 0.27624297788075514,
+          "ci": [
+            0.27120811652228255,
+            0.2813494055884835
+          ]
+        },
+        "nearest": {
+          "mean": 0.21540610776626284,
+          "ci": [
+            0.21143174798119066,
+            0.2194472291454357
+          ]
+        }
+      },
+      "meets": true,
+      "bits_per_pixel": {
+        "network": 0.3828451557316725,
+        "fixed": 0.5219428452163237,
+        "saved": {
+          "mean": 0.13909768948465118,
+          "ci": [
+            0.13466642780648716,
+            0.1435845182097698
+          ]
+        }
+      },
+      "first": {
+        "first": 0,
+        "gain": 0,
+        "loss": 27,
+        "without_assignment": 12
+      },
+      "frequency_groups": {
+        "ten_or_more": {
+          "n": 7818,
+          "per_sign_dice": {
+            "brush": 0.6220726288449332,
+            "threshold": 0.43842581350861926,
+            "exchanged": 0.3320633888448943,
+            "nearest": 0.4038057080623793
+          }
+        },
+        "in_table": {
+          "n": 7708,
+          "per_sign_dice": {
+            "brush": 0.6223281180842792,
+            "threshold": 0.4389467765752155,
+            "exchanged": 0.3315418109349068,
+            "nearest": 0.4047685779904986
+          }
+        },
+        "assigned_outside": {
+          "n": 481,
+          "per_sign_dice": {
+            "brush": 0.5990963487054641,
+            "threshold": 0.4370572023197705,
+            "exchanged": 0.32740421105167866,
+            "nearest": 0.3416358714475771
+          }
+        },
+        "no_native_tile": {
+          "n": 1544,
+          "per_sign_dice": {
+            "brush": 0.4537161192918731,
+            "threshold": 0.24772457513849913,
+            "exchanged": 0.2492159325279352,
+            "nearest": 0.2624633187543554
+          }
+        },
+        "without_id": {
+          "n": 1057,
+          "per_sign_dice": {
+            "brush": 0.3871046805876562,
+            "threshold": 0.16039706143374396,
+            "exchanged": 0.21334153051200802,
+            "nearest": 0.2260115747364863
+          }
+        },
+        "unassigned": {
+          "n": 1063,
+          "per_sign_dice": {
+            "brush": 0.38793259121291057,
+            "threshold": 0.16205289717594834,
+            "exchanged": 0.21383628815359784,
+            "nearest": 0.22663829726287882
+          }
+        },
+        "two_to_nine": {
+          "n": 261,
+          "per_sign_dice": {
+            "brush": 0.5987279461849903,
+            "threshold": 0.4464136975811578,
+            "exchanged": 0.3182602843358641,
+            "nearest": 0.341122128443934
+          }
+        },
+        "unknown_id": {
+          "n": 83,
+          "per_sign_dice": {
+            "brush": 0.602647620935678,
+            "threshold": 0.4553560888971677,
+            "exchanged": 0.3218827383551992,
+            "nearest": 0.3455790412330059
+          }
+        },
+        "singleton": {
+          "n": 33,
+          "per_sign_dice": {
+            "brush": 0.5642913999240301,
+            "threshold": 0.437189801897085,
+            "exchanged": 0.27145167495986916,
+            "nearest": 0.352617188882832
+          }
+        }
+      },
+      "unique": 9234,
+      "new": 9252,
+      "same_as_threshold": 0,
+      "same_as_midgray": 0,
+      "gains": 8588,
+      "losses": 636,
+      "ties": 28
+    },
+    "huadong": {
+      "pairs": 7645,
+      "pieces": 164,
+      "methods": {
+        "brush": {
+          "dice": 0.5212015146703491,
+          "pooled_dice": 0.5285759746226673,
+          "mean_over_signs": 0.5181479082429268,
+          "ink": 6676650,
+          "target_ink": 4843552,
+          "intersection": 3044651,
+          "mean_sign_area": 873.3355134074559,
+          "blank": 0,
+          "exact": 0,
+          "precision_at_two": 0.7401828761429758,
+          "recall_at_two": 0.798091565859105,
+          "precision_count": 4941942,
+          "recall_count": 3865598
+        },
+        "threshold": {
+          "dice": 0.3918216203909864,
+          "pooled_dice": 0.3965302881401065,
+          "mean_over_signs": 0.3893592329815328,
+          "ink": 8728526,
+          "target_ink": 4843552,
+          "intersection": 2690870,
+          "mean_sign_area": 1141.730019620667,
+          "blank": 16,
+          "exact": 0,
+          "precision_at_two": 0.5562474122205743,
+          "recall_at_two": 0.8204732807658511,
+          "precision_count": 4855220,
+          "recall_count": 3974005
+        },
+        "exchanged": {
+          "dice": 0.3224840981182221,
+          "pooled_dice": 0.32679080394789534,
+          "mean_over_signs": 0.3208560566438564,
+          "ink": 6703664,
+          "target_ink": 4843552,
+          "intersection": 1886762,
+          "mean_sign_area": 876.8690647482015,
+          "blank": 0,
+          "exact": 0,
+          "precision_at_two": 0.5051473343532731,
+          "recall_at_two": 0.549203353241588,
+          "precision_count": 3386338,
+          "recall_count": 2660095
+        },
+        "nearest": {
+          "dice": 0.35069040621823744,
+          "pooled_dice": 0.3572906849384854,
+          "mean_over_signs": 0.3462176950220399,
+          "ink": 5206752,
+          "target_ink": 4843552,
+          "intersection": 1795440,
+          "mean_sign_area": 681.066317854807,
+          "blank": 0,
+          "exact": 0,
+          "precision_at_two": 0.5979359109095267,
+          "recall_at_two": 0.586262519737581,
+          "precision_count": 3113304,
+          "recall_count": 2839593
+        }
+      },
+      "brush_minus": {
+        "threshold": {
+          "mean": 0.12937989427936283,
+          "ci": [
+            0.12396714229060182,
+            0.13479823160871815
+          ]
+        },
+        "exchanged": {
+          "mean": 0.19871741655212713,
+          "ci": [
+            0.19000094116573624,
+            0.20740240219339204
+          ]
+        },
+        "nearest": {
+          "mean": 0.17051110845211173,
+          "ci": [
+            0.16454996742687314,
+            0.1763868714974255
+          ]
+        }
+      },
+      "meets": true,
+      "bits_per_pixel": {
+        "network": 0.45792715979055465,
+        "fixed": 0.5139841336700403,
+        "saved": {
+          "mean": 0.0560569738794856,
+          "ci": [
+            0.04867802782553208,
+            0.06332740973308201
+          ]
+        }
+      },
+      "first": {
+        "first": 0,
+        "gain": 0,
+        "loss": 35,
+        "without_assignment": 250
+      },
+      "frequency_groups": {
+        "ten_or_more": {
+          "n": 6539,
+          "per_sign_dice": {
+            "brush": 0.5224661388892697,
+            "threshold": 0.39107716112177127,
+            "exchanged": 0.3226011932461474,
+            "nearest": 0.3511561807095245
+          }
+        },
+        "in_table": {
+          "n": 6552,
+          "per_sign_dice": {
+            "brush": 0.522867562911802,
+            "threshold": 0.39144712621436795,
+            "exchanged": 0.32157719228226594,
+            "nearest": 0.35045587992990873
+          }
+        },
+        "singleton": {
+          "n": 117,
+          "per_sign_dice": {
+            "brush": 0.5027615426218253,
+            "threshold": 0.4008469839578843,
+            "exchanged": 0.32526569593552607,
+            "nearest": 0.33874194975148997
+          }
+        },
+        "two_to_nine": {
+          "n": 421,
+          "per_sign_dice": {
+            "brush": 0.524163024959111,
+            "threshold": 0.4016599625011822,
+            "exchanged": 0.3144185546747326,
+            "nearest": 0.33351670967106556
+          }
+        },
+        "unknown_id": {
+          "n": 355,
+          "per_sign_dice": {
+            "brush": 0.5114529569618942,
+            "threshold": 0.3899697423393523,
+            "exchanged": 0.3125651184284701,
+            "nearest": 0.32241732501604553
+          }
+        },
+        "assigned_outside": {
+          "n": 872,
+          "per_sign_dice": {
+            "brush": 0.5128515398903206,
+            "threshold": 0.39396398024532814,
+            "exchanged": 0.3226498280996253,
+            "nearest": 0.3341275528514394
+          }
+        },
+        "no_native_tile": {
+          "n": 1093,
+          "per_sign_dice": {
+            "brush": 0.489855888672505,
+            "threshold": 0.37684333502953254,
+            "exchanged": 0.3165332014719813,
+            "nearest": 0.32081185099975584
+          }
+        },
+        "without_id": {
+          "n": 213,
+          "per_sign_dice": {
+            "brush": 0.39330113898698615,
+            "threshold": 0.3049792474273025,
+            "exchanged": 0.29140110526337204,
+            "nearest": 0.26348600709284353
+          }
+        },
+        "unassigned": {
+          "n": 221,
+          "per_sign_dice": {
+            "brush": 0.39912191644655365,
+            "threshold": 0.3092903819608729,
+            "exchanged": 0.29239881948417334,
+            "nearest": 0.26827206812795473
+          }
+        }
+      },
+      "unique": 7645,
+      "new": 7645,
+      "same_as_threshold": 0,
+      "same_as_midgray": 0,
+      "gains": 6779,
+      "losses": 865,
+      "ties": 1
+    }
+  },
+  "draws": 10000,
+  "seed": 20261229,
+  "paired_pass": true,
+  "ledger": "94e08691bdb64647713d78551917c5777bef9472cf7e04cf279ca57e4b063bc9",
+  "scorer": "686fe18d7c7cc9c3eda77f1ea2dfd0cb52b2340aa5226192cab24ec43f71dca9",
+  "resources": {
+    "peak_bytes": 1892175872,
+    "swap_bytes": 0,
+    "seconds": 30.25752697326243,
+    "cpu_seconds": 31.628363404,
+    "cpu": 1
+  }
+}
