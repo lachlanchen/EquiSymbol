@@ -53,3 +53,7 @@ python -m radial.stream_desk --outlines --keep-ink --context bd81b55a3a6dfe5eae1
 The [confidence rule](../heritage/selective/README.md) can leave a low-scoring isolated sign as a drawing. Under **Generation settings** the original proposal remains available. Its score is a classifier output and can be wrong. **Context reader** takes a stream or image frame with one uncoded sign between known characters. The [fixed model](../contextual/README.md) displays a reading separately. Open the output details for the visual, prefix and suffix scores. The output download still contains the original sign.
 
 Try the [visually identical letters](../impressions/ranks/README.md) to compare **Use saved spelling** with optical recognition. A PNG preserves the framed image. An `.eqg` preserves the stream in its own vocabulary. An `.eqh` can also supply choices for ambiguous letters. [Actual browser downloads](reading.json) were [read back independently](../../../research/check_stream_desk_reading.py) in Python.
+
+## Browse an EPUB
+
+Open a local EPUB up to 13.5 MB or drag it into the input area. The [book importer](../inline/source/README.md) opens the first illustrated passage. Search by word, move to the next match or include text-only passages. The model receives only the current selection. Inline pictures retain their original resolution in the downloadable stream. CSS and alternative text are excluded.

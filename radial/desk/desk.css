@@ -1302,3 +1302,56 @@ dialog::backdrop {
   font: 12px/1.4 var(--sans);
   margin-bottom: 8px;
 }
+
+#volume {
+  padding: 0 0 10px;
+  margin-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+#volumeTitle {
+  font: 600 14px var(--sans);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bookQuery {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 7px 0;
+}
+#bookTerm {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: 14px;
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+.bookSteps {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.bookSteps label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+#bookIndex {
+  font: 12px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+#bookNext,
+#bookPrev {
+  font-size: 18px;
+  min-width: 33px;
+}
+#bookPlace {
+  margin-top: 3px;
+}
+#volume:not([hidden]) ~ #sourceBlock .sourceText {
+  min-width: 0;
+}

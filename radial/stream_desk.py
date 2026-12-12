@@ -494,6 +494,19 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work == "volume":
+            from .stream_book_input import browse
+
+            send(
+                browse(
+                    a.joint,
+                    decode(obj["epub"]),
+                    term=obj.get("term", ""),
+                    pictures=obj.get("pictures"),
+                    start=obj.get("start", 0),
+                )
+            )
+            return
         if work in ("spellings", "unpack"):
             # Only an explicit .eqh import can supply prior choices.
             if self.outlines is None:
@@ -733,7 +746,9 @@ def main():
     cli.add_argument(
         "--inline", nargs="?", const="print", help="Printed page detector or a contrast release SHA"
     )
-    cli.add_argument("--keep-ink", action="store_true", help="Retain doubtful isolated sign readings as images")
+    cli.add_argument(
+        "--keep-ink", action="store_true", help="Retain doubtful isolated sign readings as images"
+    )
     cli.add_argument("--context", help="Contextual recognition fit SHA from this backbone")
     cli.add_argument("--locator", nargs=2, metavar=("FILE", "SHA"), help="Optional tablet sign detector")
     p = cli.parse_args()

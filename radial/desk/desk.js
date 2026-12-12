@@ -45,6 +45,7 @@ const translate = () => {
 };
 let busyGenerating = false;
 let model = null,
+  volume = null,
   source = null,
   scanAsk = null,
   input = null,
@@ -108,6 +109,10 @@ function controls() {
     "findSubmit",
     "forget",
     "qfilePick",
+    "closeVolume",
+    "bookTerm",
+    "bookFind",
+    "bookPictures",
     "qfileName",
     "locale",
     "limit",
@@ -139,6 +144,8 @@ function controls() {
     (isPhoto() && !(source && (text || scanAsk))) ||
     (route() === "native" && model.mode === "continuation" && source && (text || scanAsk)) ||
     (route() === "context" && (!source || text || scanAsk));
+  $("bookPrev").disabled = !available || !volume || !volume.data.n;
+  $("bookNext").disabled = !available || !volume || volume.data.n + 1 >= volume.data.matches;
   $("copyOutput").disabled = !result?.output.cells || busy;
   $("outputPixels").disabled = !result?.output.cells || busy;
   $("inputPixels").disabled = !input?.cells || busy;
@@ -272,6 +279,7 @@ function clearResult() {
 function reset() {
   if (busy) return;
   source = null;
+  volume = null;
   clearQuestion();
   clearInput();
   clearResult();
@@ -282,8 +290,9 @@ function reset() {
   $("question").focus();
 }
 function sourceUI() {
+  volumeUI();
   visible("sourceBlock", source);
-  visible("examples", !source);
+  visible("examples", !source && !volume);
   visible("attachment", source && route() !== "context" && (isPhoto() || dialogue() || mixed()));
   if (source) {
     txt("fileLabel", source.name);
@@ -480,7 +489,16 @@ $("question").onkeydown = (e) => {
     if (!$("submit").disabled) $("submit").click();
   }
 };
-async function srcOpen(form, name, mime = "image/png", preserve = false, known = null, spelling = null) {
+async function srcOpen(
+  form,
+  name,
+  mime = "image/png",
+  preserve = false,
+  known = null,
+  spelling = null,
+  book = null,
+) {
+  volume = book;
   $("enableBias").checked = false;
   const old = $("question").value;
   if (isPhoto() && form.eqg) $("route").value = model.desk.partner ? "assisted" : "native";
@@ -524,13 +542,90 @@ async function openPlate() {
     $("question").focus();
   });
 }
+function volumeUI() {
+  visible("volume", volume);
+  if (!volume) return;
+  const b = volume.data;
+  txt("volumeTitle", volume.name);
+  txt(
+    "bookPlace",
+    (b.matches
+      ? t(
+          "第 " + (b.chapter + 1) + " 节 · 第 " + (b.position + 1) + " 段",
+          "Section " + (b.chapter + 1) + " · Block " + (b.position + 1),
+        ) +
+        (b.sources
+          ? t(" · 原图 " + b.sources.length + " 张", " · " + b.sources.length + " original picture(s)")
+          : "")
+      : t("没有匹配的段落", "No matching paragraphs")) +
+      (b.skipped
+        ? t(" · 跳过 " + b.skipped + " 段不支持的标记", " · " + b.skipped + " unsupported blocks")
+        : ""),
+  );
+  txt("bookIndex", b.matches ? b.n + 1 + " / " + num(b.matches) : "0 / 0");
+  $("bookTerm").placeholder = t("在书中找字或词", "Find text in this book");
+}
+async function turnBook(payload, name, term, pictures, start = 0) {
+  const data = await stream({ op: "volume", epub: payload, term, pictures, start });
+  const next = { payload, name, term, data };
+  $("bookTerm").value = term;
+  $("bookPictures").checked = data.pictures;
+  if (!data.eqg) {
+    volume = next;
+    source = null;
+    clearQuestion();
+    clearInput();
+    clearResult();
+    chat = [];
+    update();
+    if (data.unavailable)
+      alertMessage(t("本段无法完整读取。", "Cannot open this entire paragraph. ") + data.unavailable);
+    return;
+  }
+  if (isPhoto() || route() === "partner")
+    $("route").value =
+      Array.from($("route").options).find((o) => o.value === "mixed")?.value ||
+      (model.desk.partner ? "assisted" : "native");
+  const label = t("书内字形流", "From EPUB") + " · " + (data.index + 1);
+  await srcOpen({ eqg: data.eqg }, label, "", true, null, null, next);
+}
+function searchVolume(delta = 0) {
+  return wrap(async () => {
+    if (!volume) return;
+    const { data, payload, name, term } = volume;
+    await turnBook(
+      payload,
+      name,
+      delta ? term : $("bookTerm").value,
+      delta ? data.pictures : $("bookPictures").checked,
+      delta ? data.n + delta : 0,
+    );
+  });
+}
+$("bookFind").onclick = () => searchVolume();
+$("bookPrev").onclick = () => searchVolume(-1);
+$("bookNext").onclick = () => searchVolume(1);
+$("bookPictures").onchange = () => searchVolume();
+$("bookTerm").onkeydown = (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    searchVolume();
+  }
+};
+$("closeVolume").onclick = reset;
+
 function upload(f) {
   if (!f) return;
   wrap(async () => {
+    if (/\.epub$/i.test(f.name)) {
+      await turnBook(await readFile(f), f.name, "", null);
+      return;
+    }
     if (/\.txt$/i.test(f.name)) {
       if (isPhoto()) $("route").value = model.desk.partner ? "assisted" : "native";
       if (f.size > 65536) throw Error("64 KB");
       source = null;
+      volume = null;
       chat = [];
       clearInput();
       clearResult();
@@ -557,6 +652,7 @@ $("file").onchange = (e) => {
 };
 $("forget").onclick = () => {
   source = null;
+  volume = null;
   clearQuestion();
   clearInput();
   clearResult();

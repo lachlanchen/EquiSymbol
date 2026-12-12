@@ -64,14 +64,43 @@
               <h2><span class="count">01</span><span data-en="Input">输入</span></h2>
               <div class="tools">
                 <button id="open" class="inline">
-                  <svg><use href="#plus" /></svg><span data-en="Scan or file">图片或文件</span>
+                  <svg><use href="#plus" /></svg
+                  ><span data-en="Scan, EPUB or file">图片、电子书或文件</span>
                 </button>
                 <button id="reset" class="quiet" data-en="Clear">清空</button>
               </div>
             </div>
-            <input type="file" id="file" hidden accept="image/*,.eqg,.eqh,.txt" />
+            <input
+              type="file"
+              id="file"
+              hidden
+              accept="image/*,.eqg,.eqh,.txt,.epub,application/epub+zip"
+            />
             <div class="pad">
               <div id="drop">
+                <section id="volume" hidden>
+                  <div class="spread">
+                    <strong id="volumeTitle"></strong>
+                    <button id="closeVolume" class="iconbtn" aria-label="Close EPUB">×</button>
+                  </div>
+                  <div class="bookQuery">
+                    <input id="bookTerm" type="search" maxlength="200" aria-label="Book search" />
+                    <button class="inline" id="bookFind" data-en="Search">查找</button>
+                  </div>
+                  <div class="spread bookSteps">
+                    <label
+                      ><input id="bookPictures" type="checkbox" /><span data-en="With drawings"
+                        >只看带图段落</span
+                      ></label
+                    >
+                    <div class="tools">
+                      <button id="bookPrev" class="inline" aria-label="Previous paragraph">←</button>
+                      <span id="bookIndex" aria-live="polite"></span>
+                      <button id="bookNext" class="inline" aria-label="Next paragraph">→</button>
+                    </div>
+                  </div>
+                  <div id="bookPlace" class="note"></div>
+                </section>
                 <div id="sourceBlock" hidden>
                   <button id="showScan">
                     <img alt="" id="scanPreview" /><span id="fileIcon" hidden>eqg</span>
