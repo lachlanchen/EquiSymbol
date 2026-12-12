@@ -55,6 +55,10 @@
 <div id="reading" tabindex="0" dir="auto"></div>
 <textarea id="editor" spellcheck="false" aria-label="Edit glyph stream" hidden></textarea>
 <div class="sub"><span id="observation"></span><span id="stats"></span></div>
+<details id="signs" class="trace" hidden>
+<summary data-zh="字形识别候选">Sign candidates</summary>
+<p class="explain" data-zh="以下为模型的书体分类及字形得分。高分也可能读错。">The camera estimates the script and ranks possible readings. Even a high score can be wrong.</p>
+<div id="signRows"></div></details>
 <div class="ask" id="ask" hidden><input id="question" type="text" placeholder="Ask about the document" aria-label="Optional question about the input"></div>
 <div class="bottom">
 <details id="settings"><summary><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 5h12M2 11h12"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg><span data-zh="生成选项">Decoding</span></summary>
@@ -87,6 +91,7 @@
 </svg>
 <strong id="placeholder">Waiting for input</strong>
 <p id="placeholderHelp"></p></div>
+<p id="noText" class="muted" hidden data-zh="模型结束了生成，没有输出文本。">The model stopped without emitting text.</p>
 <div id="answer" dir="auto" aria-live="polite" hidden></div>
 </div>
 <div class="glyphBand" id="glyphBand" hidden>

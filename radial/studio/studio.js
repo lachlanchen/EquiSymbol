@@ -84,11 +84,12 @@ function controls() {
   for(const id of ["openFile","clear","prompt","editor","question","openPacket","file","packetFile",
     "sample","seed","limit","wire","newChat"]) $(id).disabled=generating;
   for(const id of ["inputIds","inputGlyphs","inputPacket"]) $(id).disabled=!ready;
-  for(const id of ["again","copy","outputPacket","save"]) $(id).disabled=generating || !reply;
+  $("save").disabled=generating || !reply;
   visible("inputGrid",card?.tiles);
   $("inputGrid").disabled=!ready;
   $("outputGrid").disabled=!reply?.sheet || generating;
   visible("follow",dialogue());
+  for(const id of ["again","copy","outputPacket"]) $(id).disabled=generating || !reply?.stream.text;
   $("follow").disabled=!reply || generating || !reply.stream.text;
   $("mode").disabled=!view || edit || generating;
   $("edit").disabled=!view || generating;
@@ -110,12 +111,28 @@ function display() {
   const dir=view?.orientation;
   let source = "";
   if (view?.source==="tiles") source=t("Exact grid","原始字格");
-  else if (currentSigns().length) source=num(currentSigns().length)+t(" signs"," 字形");
+  else if (currentSigns().length) source=num(currentSigns().length)+t(currentSigns().length===1?" sign":" signs"," 字形");
   else if(view?.rows.length) source = num(view.rows.length)+t(view.rows.length===1?" region":" regions"," 区域")+
     (dir.vertical?t(" · vertical"," · 竖排"):"")+(dir.turns?" · "+dir.turns*90+"°":"");
   else if (view?.corrected_bits) source = view.corrected_bits.reduce((a,b)=>a+b,0)+t(" bits repaired"," 位已纠正");
   else if(view) source = input.stream?t("Imported","已导入"):t("Typed","文字");
   txt("observation",source);
+  const signs=currentSigns();
+  visible("signs",signs.length);
+  $("signRows").replaceChildren();
+  const stage={oracle:t("Oracle bone","甲骨文"),bronze:t("Bronze","金文"),
+    spring_autumn:t("Spring and Autumn","春秋"),warring_states:t("Warring States","战国"),
+    seal:t("Seal script","篆书"),clerical:t("Clerical script","隶书"),liushutong:t("Liushutong","六书通")};
+  for(const item of signs) {
+    const line=node("div","","sign");
+    line.append(node("span",stage[item.category]||item.category));
+    for(const [i,c] of item.candidates.entries()) {
+      const label=node("span",c,"glyphItem");
+      label.append(node("small",(item.near[i]*100).toFixed(1)+"%"));
+      line.append(label);
+    }
+    $("signRows").append(line);
+  }
   draw();
 }
 function draw(){
@@ -154,6 +171,7 @@ async function post(path,value,stream=false) {
 }
 function resetAnswer() {
   reply=null;
+  visible("noText",false);
   $("replyPng").removeAttribute("src");
   txt("evidenceText");$("evidence").open=false;
   visible("evidence",false);visible("glyphBand",false);
@@ -168,6 +186,7 @@ function reset(value,blob=null,keepQuestion=false) {
   input=value; edit=false; reading=!!value; view=null;
   if(photo) URL.revokeObjectURL(photo);
   photo = blob ? URL.createObjectURL(blob) : null;
+  $("signs").open=false;
   if(photo) $("observed").src=photo;
   else $("observed").removeAttribute("src");
   visible("preview",photo);
@@ -346,7 +365,16 @@ function sources(root,item) {
       tile.alt=item.head+" · "+p.stage;
       tile.title=p.source+" · "+(Array.isArray(p.link)?p.link.join(" / "):p.link)+" · "+p.sha;
       label.append(node("br"),p.source);
-      box.append(tile,label); strip.append(box);
+      const use=node("button",t("Read image","识别字形"),"quiet");
+      use.type="button";
+      use.onclick=async()=>{
+        if(generating || $("grid").open) return;
+        // Type and label stay in this viewer. Only opaque image bytes enter the camera.
+        const blob=new Blob([Uint8Array.from(atob(p.png),v=>v.charCodeAt(0))],{type:"image/png"});
+        tab("work");await image(blob).catch(fail);
+        $("work").scrollIntoView({block:"start"});
+      };
+      box.append(tile,label,use); strip.append(box);
     }
     block.append(strip);
   }
@@ -380,7 +408,7 @@ for (const example of all("[data-head]")) example.onclick=()=>{
 
 function showReply() {
   const {emission:y,received,seen,seconds,reference}=reply;
-  visible("empty",false); visible("answer",true); txt("answer",y.text);
+  visible("empty",false); visible("answer",!!y.text); visible("noText",!y.text); txt("answer",y.text);
   const stop=({eos:t("Natural stop","正常结束"),cap:t("Limit reached","达到上限")})[y.stop]||y.stop;
   const amount=y.trace.length;
   txt("state",stop+" · "+num(amount)+t(" steps"," 步"));
