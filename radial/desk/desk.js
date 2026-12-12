@@ -460,7 +460,7 @@ function fresh() {
   update();
 }
 $("route").onchange = () => {
-  $("optics").value = mixed() ? "auto" : "raw";
+  $("optics").value = mixed() || model?.desk?.extensions?.script ? "auto" : "raw";
   if (scanAsk) clearQuestion();
   $("enableBias").checked = false;
   if (source?.swap && !isPhoto() && !mixed()) {
@@ -1585,6 +1585,7 @@ async function refresh() {
     model = data;
     document.body.classList.add("online");
     if (first) {
+      if (model.desk.extensions?.script) $("optics").value = "auto";
       options();
       update();
       clearResult();

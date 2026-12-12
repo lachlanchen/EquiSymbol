@@ -606,7 +606,14 @@ class Desk(Studio):
             if other is not None:
                 other, _ = read_outline(self.outlines, other)
         policy = obj.get(
-            "capture", "auto" if obj.get("route") in self.writers and self.sight is not None else "raw"
+            "capture",
+            "auto"
+            if self.sight is not None
+            and (
+                obj.get("route") in self.writers
+                or ("script" in self.extensions and obj.get("route") in ("native", "assisted"))
+            )
+            else "raw",
         )
         exposure = None
         if policy == "raw":
@@ -743,7 +750,9 @@ def main():
     cli.add_argument("--threads", type=int, default=1)
     cli.add_argument("--mixed", help="Native picture word release SHA")
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
-    cli.add_argument(
+    print_model = cli.add_mutually_exclusive_group()
+    print_model.add_argument("--script", help="Fit SHA of the page-level automatic print detector")
+    print_model.add_argument(
         "--inline", nargs="?", const="print", help="Printed page detector or a contrast release SHA"
     )
     cli.add_argument(
@@ -787,7 +796,13 @@ def main():
 
             writers["mixed-partner"] = PartnerWriter.attach(a, p.mixed_partner)
             extensions["mixed-partner"] = p.mixed_partner
-        if p.inline:
+        if p.script:
+            from .stream_script_switch import Switch
+            from .stream_sight import Sight
+
+            sight = Sight(a, Switch.attach(a, root=HERE, expected=p.script))
+            extensions["script"] = p.script
+        elif p.inline:
             from .stream_sight import Sight, SEAL
 
             sight = Sight.attach(a, contrast=None if p.inline == "print" else p.inline)
