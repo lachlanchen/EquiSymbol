@@ -71,3 +71,36 @@ def test_leak():
         return (dict(piece=n, pixels="a", size=[w, 6]), {})
 
     assert overlaps(dict(train=[pair(0, 4), pair(1, 5)], dev=[pair(2, 4)])) == {"train": [0], "dev": [2]}
+
+
+def test_coordinates():
+    from research.train_stream_rubbing_camera import remap, SIDE
+
+    centres = torch.tensor(
+        [[[265.0, 229.0, 12.0, 32.0, 0.0], [420.0, 72.0, 17.0, 15.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0]]]
+    )
+    x = remap(
+        centres, torch.tensor([[256.0, 256.0]]), torch.tensor([[1.25, 1.5]]), torch.tensor([[-1.0, 1.0]])
+    )
+    assert x[0, 0].tolist() == [SIDE / 2 - 11.25, SIDE / 2 - 40.5, 15.0, 48.0, 0.0]
+    assert not x[0, 1:].any()
+
+
+def test_selection():
+    from research.stream_rubbing_baselines import options, counts, table
+
+    variants = [
+        dict(f1=f, levels=s, cut=c)
+        for (f, s, c) in [
+            (0.6, [512], 0.2),
+            (0.604, [768], 0.45),
+            (0.602, [512], 0.1),
+            (0.602, [512], 0.3),
+        ]
+    ]
+    assert options(variants) == variants[-1]
+    truth = [(0, 0, 10, 10), (4, 0, 14, 10)]
+    pred = [Spot((1, 0, 11, 10), 0.15), Spot((0, 0, 8, 10), 0.5)]
+    a, b, c = counts(truth, pred, (0.05, 0.2, 0.6))
+    assert a == (2, 2, 2) and b == (2, 1, 1) and c == (2, 0, 0)
+    assert table(c)["f1"] == 0
