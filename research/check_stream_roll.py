@@ -93,9 +93,9 @@ def items():
             yield 'degraded-'+k,sha256(changed).hexdigest(),changed,truth,None
 
 
-def check_controls(arm):
+def check_controls(arm,factory=RollingCamera):
     baseline=load()
-    candidate=load(RollingCamera)
+    candidate=load(factory)
     groups=defaultdict(Counter)
     rows=[]
     t0=time.monotonic()
@@ -106,7 +106,6 @@ def check_controls(arm):
         rec.update(n=1,diff=0)
         row=dict(tag=tag,key=key,angle=estimate)
         rows.append(row)
-        # The new branch is entered strictly after both historical gates.
         # Unselected images follow the unchanged parent code.
         if estimate is None:
             continue
