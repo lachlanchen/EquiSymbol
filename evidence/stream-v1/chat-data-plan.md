@@ -1,0 +1,16 @@
+# From a predictor to a bilingual assistant
+
+The [previous backbone](../native-grounded-v1/reading/README.md) answered 14 of 64 English questions and 7 of 64 Chinese questions exactly. It often found material relevant to an answer yet returned the wrong detail. The [new predictor](corpus-plan.md) is learning ordinary text. To teach it to answer, train it to finish the assistant's part of real conversations, to read passages and to consult sources. Keep a separate predictor checkpoint for comparison. No other live model supplies replies, training labels or rankings.
+
+## Supervision
+
+Take only training splits from the following sources. Record each actual training file and each exclusion.
+
+* Public instruction and dialogue collections include [OpenAssistant 2](https://huggingface.co/datasets/OpenAssistant/oasst2), [SmolTalk](https://huggingface.co/datasets/HuggingFaceTB/smoltalk), [COIG-CQIA](https://huggingface.co/datasets/m-a-p/COIG-CQIA), [COIG](https://huggingface.co/datasets/BAAI/COIG), [BELLE](https://huggingface.co/datasets/BelleGroup/multiturn_chat_0.8M), CrossWOZ, Dolly and the English and Chinese Alpaca collections. The public data include human and synthetic responses. Magpie and BELLE contain machine-generated conversations, for example. These can pass mistakes and bias to a learner. Keep the resulting weights in the local research environment. Exclude unreviewed or deleted OpenAssistant material, explicit synthetic flags in that source, earlier validation trees and conflicting examples. Retain complete replies.
+* Use the original training questions and answers of SQuAD, CMRC, CoQA and DuReader. Retain the passage when it fits. Report conversational answers separately from short extractive answers. Do not use held titles or question text to trim a context. Preserve the original training language pairs in OPUS, news commentary and TED. Keep both directions together.
+* For the [reference library](library-plan.md), use the training records only. A quoted field can supervise source-conditioned generation. Keep fields, original addresses, script stages and images distinct. Label synthetic instructions about original records. Report returned text separately from metadata or reference images exposed by a search. Do not put a list of expected questions or responses into the runtime.
+* Withhold the [existing examinations](data-split.md). Exclude matching segments before packing. Use an additional deterministic family split within the new instructional sources for validation. Where earlier evaluations informed design, report them as regressions. Record duplicate questions, repeated sources and limits to overlap detection. Use no protected DRCD test material.
+
+## Execution
+
+Use the same native byte vocabulary and original role tokens for text and pictures. Pack complete dialogue sequences of up to 1,025 positions, with answer and stop positions supervised. Record the number of retained families, examples, positions including prompts, and supervised targets. Hash the original files, prepared material and selection procedures. Keep source text and per-case records local. The data preparation passes each use at most two CPU cores, 6 GiB RAM, zero swap and 90 minutes. Training schedule, model comparisons, output tests and use of development results have separate controls.
