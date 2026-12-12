@@ -1,0 +1,143 @@
+{
+  "inputs": {
+    "evidence/stream-v1/chat-data-plan.md": "918c8bf89481b0a054609919d7bbbfb8922858ce4f4d6bf908fc929fe2312aaf",
+    "evidence/stream-v1/language-reservation.json": "ce9750d473bf9cea746924a9a3ef83fe6eeaaff630d6d7ec2b5c48ec6e6857e7",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_dialogue.py": "fbf4ae0241e309abfa5b81b3564ef874effe9e28473687fb02980fd5d187de24",
+    "research/stream_turns.py": "935ce74d69bb6f3ce6d49dd7220673956e691b3fcfaeda9d0494e70c0d086876",
+    "research/stream_filter.py": "ac5caa2b2ed904daab977ac04bcd756f97daed9b73aae35285ffc833a20d2a03",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "evidence/stream-v1/chat-skills-plan.md": "743a53573eed9ea5c448888b63aed40a6baa4214379d18a09f1685a040213acc",
+    "evidence/stream-v1/chat/parallel.json": "18dc1ff5e20672a482ee48c87c545705bb1906ddb4c6b879766afc2d994d0612",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/research/stream_teach_images.py": "9d467ccdc527d5c7cfd5e301075bb7c6d782df373997ce299e02b77ec306c593",
+    ".local/stream-v1/chat/parallel/news/dev.idx": "5acca0e047ff791164ce1afaf48ac1ca4cee50b59a772c3e2fd71a1cd0be9d5a",
+    ".local/stream-v1/chat/parallel/news/dev.u16": "d694ba5003055bf14ae00b43ab823560dd5761080f5074eda1d4cc5137015200",
+    ".local/stream-v1/chat/parallel/news/fit.idx": "2c2956a205765873f00d2aa44b185ed94d6bf361f8882377e8a3cc6fc9f2dbcd",
+    ".local/stream-v1/chat/parallel/news/fit.u16": "8f79829f601ea2c92537136c26ac9f4343d4d722a36df8c9b56b725e7a4c4f66",
+    ".local/stream-v1/chat/parallel/opus/dev.idx": "b7138c43892ce04ede045a940e484273b99ff9bf43c8e9f612d1cd13a9dc90a5",
+    ".local/stream-v1/chat/parallel/opus/dev.u16": "340f1eef4fa19b920eef2920df74815f281796478e6c445e2a6f1509a700d639",
+    ".local/stream-v1/chat/parallel/opus/fit.idx": "54f778e0b6c78bffe4cee140f7b5614fe0142c2b3656cad0c381a79540b73b32",
+    ".local/stream-v1/chat/parallel/opus/fit.u16": "34b207d49a79d84a49683e6afd7adfeba44e228ee6e15e4cd670242b84db42f8",
+    ".local/stream-v1/chat/parallel/ted/dev.idx": "5215b5918adb11cdda8ea2ef2f3f685aeeb587b91f0ad923b861706b855de966",
+    ".local/stream-v1/chat/parallel/ted/dev.u16": "5dd13f5a05e0318fbf83f9810cf329b84ac4754eef3787b5932037fbaacfc470",
+    ".local/stream-v1/chat/parallel/ted/fit.idx": "70787274f55aa6e11469256284c20a76cccb319551a3582b7234537a08816b4d",
+    ".local/stream-v1/chat/parallel/ted/fit.u16": "b0ff6096d187fc64a2530c79ab5dac35a1cf511513e930f5de520791aa9c8e2c"
+  },
+  "counts": {
+    "news/fit/pairs": 37265,
+    "fit/translate/en": 100784,
+    "fit/translate/zh": 100784,
+    "fit/transcribe/en": 41517,
+    "fit/transcribe/zh": 41517,
+    "fit/both/en": 17825,
+    "fit/both/zh": 17828,
+    "news/dev/pairs": 77,
+    "dev/translate/en": 201,
+    "dev/translate/zh": 201,
+    "dev/both/en": 47,
+    "dev/both/zh": 47,
+    "dev/transcribe/en": 92,
+    "dev/transcribe/zh": 92,
+    "ted/fit/pairs": 40677,
+    "ted/dev/pairs": 81,
+    "opus/fit/pairs": 82190,
+    "opus/dev/pairs": 182
+  },
+  "groups": {
+    "read-news": {
+      "added": {
+        "fit": {
+          "positions": 7120653,
+          "supervised": 3183227,
+          "episodes": 74530,
+          "queries": 0,
+          "answers": 82692,
+          "images": 74530,
+          "sources": 0,
+          "families": 37265
+        },
+        "dev": {
+          "positions": 14182,
+          "supervised": 6294,
+          "episodes": 154,
+          "queries": 0,
+          "answers": 176,
+          "images": 154,
+          "sources": 0,
+          "families": 77
+        }
+      },
+      "removed": {}
+    },
+    "read-ted": {
+      "added": {
+        "fit": {
+          "positions": 6173697,
+          "supervised": 2630457,
+          "episodes": 81353,
+          "queries": 0,
+          "answers": 90393,
+          "images": 81353,
+          "sources": 0,
+          "families": 40677
+        },
+        "dev": {
+          "positions": 13123,
+          "supervised": 5782,
+          "episodes": 162,
+          "queries": 0,
+          "answers": 184,
+          "images": 162,
+          "sources": 0,
+          "families": 81
+        }
+      },
+      "removed": {
+        "length": 1
+      }
+    },
+    "read-opus": {
+      "added": {
+        "fit": {
+          "positions": 13576096,
+          "supervised": 5899562,
+          "episodes": 164372,
+          "queries": 0,
+          "answers": 182823,
+          "images": 164372,
+          "sources": 0,
+          "families": 82188
+        },
+        "dev": {
+          "positions": 31081,
+          "supervised": 13673,
+          "episodes": 364,
+          "queries": 0,
+          "answers": 414,
+          "images": 364,
+          "sources": 0,
+          "families": 182
+        }
+      },
+      "removed": {
+        "length": 8
+      }
+    }
+  },
+  "files": {
+    "read-news/dev.idx": "245c0dc4f80fe8fa04fbefb1697ed3fa3cafe34edbc22bbe35dd67f0f84b1054",
+    "read-news/dev.u16": "acbf78941df76b3a18d6475f00fb270f0ce0b567f7b28eeda379a5628df38148",
+    "read-news/fit.idx": "f6a735c3d9802c3461f51edeef6ce821192bd49cec926c80598923332049ce86",
+    "read-news/fit.u16": "c8293f8295f2e440c2f990eb9617cbcf036e14ebee299cf237877ce99bd8519e",
+    "read-opus/dev.idx": "1c43d9b5fd3308b13100750b6fd3205d7e482d573f21abfd65f01dda647b4cb0",
+    "read-opus/dev.u16": "3a53729d73c698438331c1d2838f8a97eecbec7fce39b42732c512f35fe33ada",
+    "read-opus/fit.idx": "42704dd2d3d8c34dd3ac0079b7a46b890b6aaf66a0011a5cad25a6ca061ce9d5",
+    "read-opus/fit.u16": "3c6c4b3caada1db57a3fb9dd2d2804aa8575cacf9ce80e5dfbd9ca62dacb4d41",
+    "read-ted/dev.idx": "f9b392cb48cf235fc8613ecccd32150dac6d793d3804a25f71536d09ad1c73d5",
+    "read-ted/dev.u16": "42a722bb6c4cd3f175b4bf2ac1c79f8a8aed4fac751419303e700844e864c106",
+    "read-ted/fit.idx": "922fd1ef7921b19f8376986b8d6ea4812375b498487a8444c72ff6b727368a93",
+    "read-ted/fit.u16": "3f57cde5fe125876045e2d52e1372642321f6c7f68e18f897b56e44b3873c8cb"
+  },
+  "alphabet": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+  "seconds": 67.84352003596723
+}
