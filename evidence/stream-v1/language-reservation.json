@@ -1,0 +1,80 @@
+{
+  "source": "f48099d9e3d8a0fa3086045db5bc9d913c793a3ca3887b4431a66a4eb424a851",
+  "files": {
+    "data/raw/mlqa/MLQA_V1.zip": "246e8089933d13007fe80684d5c5c0713d6834cf8b3b4a0ec7c66f0a0d2baac8",
+    "data/evaluation/c3_m_development_v1/data/c3-m-dev.json": "357d0d8d2a29bc845cbe50e048c263629f5e527b70f24c3e0838c387c8d3cb54",
+    "data/evaluation/c3_m_development_v1/data/c3-d-dev.json": "8c7054930a40aeb288ad7c51c42fa93d54aef678ccab29c75d46a7432f4f6278",
+    ".local/native-glyph-v1/grounded-reading/panel.json": "90a4e1a258997387100c2f597311795f7c1d42154f9573335014ecdfb68df3ed",
+    ".local/native-glyph-v1/source-copy/held.json": "e329efbc39a688d9fdf5c912849acba59e25eaacd9283404c5f606ed9de9b986",
+    ".local/native-glyph-v1/parallel/held.json": "d866d38647ae06729df04a418b7538d0d9508bf5ebc2ed09eaac40e654f55ca3",
+    ".local/public-qa-v1/raw/xquad.zh.json": "691d0b3359bc6b8faa8de931dfdfe21d50a65861ae348e32a0d1a0190b0c8835",
+    ".local/public-qa-v1/raw/xquad.en.json": "e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29",
+    ".local/public-qa-v1/raw/mgsm_zh.tsv": "b2fa63151022370a0de1f4211c8c284eae74b0f5a3b003b1d5982c0d4a73f661",
+    ".local/public-qa-v1/raw/mgsm_en.tsv": "50021d0f28cc957edcb44e7806425b1c7fbd648ddcb9e0a8ec689d10e57d40fa",
+    ".local/public-qa-v1/raw/arc.parquet": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9"
+  },
+  "external": [
+    {
+      "key": "arc-easy",
+      "repo": "allenai/ai2_arc",
+      "sha": "210d026faf9955653af8916fad021475a3f00453",
+      "name": "ARC-Easy/test-00000-of-00001.parquet",
+      "size": 346257,
+      "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+    },
+    {
+      "key": "hellaswag",
+      "repo": "Rowan/hellaswag",
+      "sha": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+      "name": "data/validation-00000-of-00001.parquet",
+      "size": 6315951,
+      "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+    },
+    {
+      "key": "boolq",
+      "repo": "google/boolq",
+      "sha": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+      "name": "data/validation-00000-of-00001.parquet",
+      "size": 1257630,
+      "sha256": "52355d11524b4b874a9b9dcc278feb10f672d52c4f4eff9872e695ede59820f8"
+    }
+  ],
+  "counts": {
+    "arc/question": 1172,
+    "arc-easy/question": 2376,
+    "hellaswag/context": 50210,
+    "boolq/question": 3270,
+    "boolq/context": 3270,
+    "mlqa-en/context": 9916,
+    "mlqa-en/question": 11590,
+    "xquad-en/context": 240,
+    "xquad-en/question": 1190,
+    "mgsm-en/question": 250,
+    "mlqa-zh/context": 4546,
+    "mlqa-zh/question": 5137,
+    "xquad-zh/context": 240,
+    "xquad-zh/question": 1190,
+    "mgsm-zh/question": 250,
+    "c3-m/context": 1046,
+    "c3-m/question": 1991,
+    "c3-d/context": 1628,
+    "c3-d/question": 1825,
+    "grounded-reading/context": 64,
+    "grounded-reading/question": 128,
+    "source-copy/context": 64,
+    "source-copy/question": 128,
+    "translation/parallel": 256
+  },
+  "too_short": {
+    "mlqa-en": 2,
+    "mlqa-zh": 384,
+    "xquad-zh": 20,
+    "c3-m": 230,
+    "c3-d": 571,
+    "grounded-reading": 4,
+    "source-copy": 2,
+    "translation": 11
+  },
+  "signatures": 194934,
+  "exclude": "e8437d44d2e5ee3874ddfe252ae3a1a850a8b44bc2ba9f199321df1b2a89321d"
+}
