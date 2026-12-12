@@ -1,0 +1,266 @@
+{
+  "bindings": {
+    "research/emit_stream_routing.py": "4a61a5ef623157de24f23468dd77341f87d5064bd60323b05d3d7d4085b77cfb",
+    "radial/stream_page_series.py": "b27efa2f3756a49bb43c35de4908074382702c298cb5e1416c80829b8843a4ee",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "evidence/stream-v1/book-plates/routing/fit.json": "877ecd64e43ae1185c4dea48f6dbc34c7fa724d92761c49d5e280b0ffc0cd038",
+    "evidence/stream-v1/book-plates/routing/gate.npz": "089443cca69d4d5be3382229d2881bfc2a68fbcc930690ed4eff2d526cf3d11d",
+    "evidence/stream-v1/book-plates/subject/model.json": "3364f36eacb2394c3ce50c692ba7a60eee7816c11a40e0d5f4e8234d977b65c5",
+    "evidence/stream-v1/book-plates/fit.json": "061495cc0214ee445c1bea5546db91a1f2c1e77a4375ac82827d161e8f018518",
+    "evidence/stream-v1/book-plates/stages/design.md": "47a4e66947252a574bc1188a3f82d59de44f82a5ceb9c903ebd2a01a7ff447d0",
+    "evidence/stream-v1/book-plates/stages/references.json": "d2e260f92f390709b5afd444b5a5d7ca99734d66919bbcf80982b30b735878d6",
+    "research/stream_caption_pages.py": "23699e8387c15052603b2b69a62317c61a1630845c2401b3858d79c6fa6f8c60",
+    "research/train_stream_caption.py": "f3630a4831e7d30be2b9bcfffed763e9023c6d3f464dca543c13a29c9b106aa4",
+    "radial/stream_caption.py": "617c0c067722e6316ab4bf53bfed747b9ddda5419ab5b6a2f65c268525e27c11",
+    "tests/test_stream_caption.py": "be785572a25abe505aa6e676b79bf6ac8788e3086ec543ffc0c2316621e2183e"
+  },
+  "seed": 4985023,
+  "batch": 32,
+  "steps": 1792,
+  "examples": 668,
+  "histogram": [
+    202,
+    1,
+    67,
+    1,
+    67,
+    47,
+    19,
+    1,
+    67,
+    67,
+    62,
+    67
+  ],
+  "rank": {
+    "7,0": "甲骨文",
+    "7,1": "金文",
+    "7,2": "小篆",
+    "7,3": "隶书",
+    "7,4": "楷书",
+    "7,5": "草书",
+    "7,6": "行书",
+    "8,0": "甲骨文",
+    "8,1": "金文",
+    "8,2": "小篆",
+    "8,3": "隶书",
+    "8,4": "楷书",
+    "8,5": "草书",
+    "8,6": "行书",
+    "8,7": "简化字",
+    "6,0": "金文",
+    "6,1": "小篆",
+    "6,2": "隶书",
+    "6,3": "楷书",
+    "6,4": "草书",
+    "6,5": "行书",
+    "5,0": "小篆",
+    "5,1": "隶书",
+    "5,2": "楷书",
+    "5,3": "草书",
+    "5,4": "行书"
+  },
+  "caption": {
+    "mode": "caption",
+    "step": 1280,
+    "threshold": 0.7,
+    "history": [
+      {
+        "step": 256,
+        "dev_nll": 0.23084424436092377,
+        "correct": 96,
+        "visible": 108,
+        "cost": 0.2177409827709198
+      },
+      {
+        "step": 512,
+        "dev_nll": 0.02469945140182972,
+        "correct": 108,
+        "visible": 108,
+        "cost": 0.07077811658382416
+      },
+      {
+        "step": 768,
+        "dev_nll": 0.016685202717781067,
+        "correct": 108,
+        "visible": 108,
+        "cost": 0.11763216555118561
+      },
+      {
+        "step": 1024,
+        "dev_nll": 0.03807821124792099,
+        "correct": 106,
+        "visible": 108,
+        "cost": 0.011140909045934677
+      },
+      {
+        "step": 1280,
+        "dev_nll": 0.0062612867914140224,
+        "correct": 108,
+        "visible": 108,
+        "cost": 0.013833416625857353
+      },
+      {
+        "step": 1536,
+        "dev_nll": 0.00774727389216423,
+        "correct": 108,
+        "visible": 108,
+        "cost": 0.0010996474884450436
+      },
+      {
+        "step": 1792,
+        "dev_nll": 0.007926871068775654,
+        "correct": 108,
+        "visible": 108,
+        "cost": 0.019324129447340965
+      }
+    ],
+    "trials": [
+      {
+        "threshold": 0.5,
+        "assigned": 108,
+        "hits": 108
+      },
+      {
+        "threshold": 0.7,
+        "assigned": 108,
+        "hits": 108
+      },
+      {
+        "threshold": 0.8,
+        "assigned": 107,
+        "hits": 107
+      },
+      {
+        "threshold": 0.9,
+        "assigned": 107,
+        "hits": 107
+      },
+      {
+        "threshold": 0.95,
+        "assigned": 106,
+        "hits": 106
+      },
+      {
+        "threshold": 0.98,
+        "assigned": 102,
+        "hits": 102
+      },
+      {
+        "threshold": 0.99,
+        "assigned": 98,
+        "hits": 98
+      },
+      {
+        "threshold": 0.995,
+        "assigned": 94,
+        "hits": 94
+      }
+    ],
+    "labels": [
+      null,
+      "古玺文",
+      "小篆",
+      "战国文字",
+      "楷书",
+      "甲骨文",
+      "简化字",
+      "籀文",
+      "草书",
+      "行书",
+      "金文",
+      "隶书"
+    ],
+    "model": "88a07c17081baa89cd5e50e4b7ff7f2402fd36f48cba8909bc445ebfb6311eb7",
+    "bytes": 160976,
+    "parameters": 39304,
+    "elapsed": 31.333721047267318
+  },
+  "form": {
+    "mode": "form",
+    "step": 1024,
+    "threshold": 0.0,
+    "history": [
+      {
+        "step": 256,
+        "dev_nll": 2.2152578830718994,
+        "correct": 36,
+        "visible": 108,
+        "cost": 0.828388512134552
+      },
+      {
+        "step": 512,
+        "dev_nll": 1.4526640176773071,
+        "correct": 58,
+        "visible": 108,
+        "cost": 0.28438666462898254
+      },
+      {
+        "step": 768,
+        "dev_nll": 1.3480658531188965,
+        "correct": 64,
+        "visible": 108,
+        "cost": 0.1529156118631363
+      },
+      {
+        "step": 1024,
+        "dev_nll": 1.106097936630249,
+        "correct": 72,
+        "visible": 108,
+        "cost": 0.0626261904835701
+      },
+      {
+        "step": 1280,
+        "dev_nll": 1.2829190492630005,
+        "correct": 70,
+        "visible": 108,
+        "cost": 0.05617113411426544
+      },
+      {
+        "step": 1536,
+        "dev_nll": 1.2594408988952637,
+        "correct": 72,
+        "visible": 108,
+        "cost": 0.013794008642435074
+      },
+      {
+        "step": 1792,
+        "dev_nll": 1.2297940254211426,
+        "correct": 73,
+        "visible": 108,
+        "cost": 0.04658213257789612
+      }
+    ],
+    "trials": [
+      {
+        "threshold": 0.0,
+        "assigned": 108,
+        "hits": 72
+      }
+    ],
+    "labels": [
+      null,
+      "古玺文",
+      "小篆",
+      "战国文字",
+      "楷书",
+      "甲骨文",
+      "简化字",
+      "籀文",
+      "草书",
+      "行书",
+      "金文",
+      "隶书"
+    ],
+    "model": "e8e34b0206a8c1bc92d1c5abddc9b3eb4b0de7281b31174b2c47c5dfc11d526d",
+    "bytes": 160976,
+    "parameters": 39304,
+    "elapsed": 31.736868292093277
+  },
+  "cost": {
+    "elapsed": 65.38602657057345,
+    "cpu": 65.304961054,
+    "peak_kib": 845340,
+    "run": "0a6c2b3bec7f47d9b2de7cc81c6e4752"
+  }
+}
