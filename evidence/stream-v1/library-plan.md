@@ -1,0 +1,15 @@
+# Learning with the reference shelf
+
+Use a private, addressed corpus. The [ILM–Etym inventory](https://github.com/lachlanchen/ImagizedLanguageModel/tree/main/datasets/ilm_etym) records the editions, collection licences, reading uncertainties, duplicate copies and damaged page. Every entry that reaches training must have an original source, source identity, locator, head when available and a surface. Keep the upstream wording and private rasters off Git. Public receipts give coverage and hashes.
+
+### Text
+
+The three English books contribute their accepted, page-linked entries and verified parts. The five Chinese scans contribute only the vetted line view, with an explicit weak-transcription flag. Exclude page 590 of the combined evolution volume. Use the oracle-bone EPUB paragraphs or their aligned body segments. Coalesce the identical copy of Dou and the 503 duplicate pages of the New Oriental edition of Jin. Use the same training-page partition as the line reader. Do not fabricate labels for an unstaged picture.
+
+Include English etymological prose and signed morphemes, roots, source-language links, Chinese pronunciations, decomposition and definition records, historical attestations and classical dictionary prose. Distinguish the sources where accounts differ. Use the project knowledge graph and offline Hanziyuan training roster, with their existing training boundaries. Exclude any exact held request from the earlier word graph and protect earlier development headwords and the existing 48-character reading cohort. Protect the external exams with the [same negative matching screen](data-split.md). Use only approved training pieces of the earlier oracle reading study. Additional material that lacks a stable address or has an uncertain reading is either identified as weak or excluded.
+
+### New internal split
+
+Link English words by supplied open bases, use published pictured-part families and explicit historical variant groups, then withhold two independent hash buckets of the resulting head groups, one in 64 for development and another in 64 for test. A book without a head uses its page. Hold out an entire headed family at a time within this library. References to an evaluated head may occur in free prose and the general corpus. None of these splits establishes that the model has never seen a word. Deduplicate complete records and derive causal-training documents from the retained text only. Split metadata and the message boundaries are kept outside the textual content. Post-training may use the supervised fields of training records. A closed-book answer, a model answer after reading evidence and a retrieved source image count as three separate results.
+
+The stored excerpts are for local training and evaluation. Current licensing, provenance, OCR quality and the small number of reviewed scans constrain redistribution and interpretation. An actual learned language model must generate any claimed model reply. No fixed questions or answers are permitted in the serving code.
