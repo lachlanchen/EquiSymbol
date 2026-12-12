@@ -125,9 +125,9 @@ def logistic(x, y, lam):
     fit = minimize(
         grad,
         np.zeros(x.shape[1]),
-        method="L-BFGS-B",
+        method="BFGS",
         jac=True,
-        options=dict(maxiter=500, gtol=1.0e-6, ftol=1.0e-11),
+        options=dict(maxiter=800, gtol=2.0e-6),
     )
     if not fit.success or not math.isfinite(fit.fun):
         raise ValueError(str(fit.message))
@@ -160,13 +160,20 @@ def verify(pin):
 
 
 def run():
-    if FIT.exists() or STORE.exists():
+    if FIT.exists() or MODEL.exists():
         raise FileExistsError(FIT)
     t, c = time.perf_counter(), time.process_time()
     prior = checks()
-    reader, book = scanner()
-    train, dev = (observe(reader, book, k) for k in ("fit", "dev"))
-    write(STORE, dict(fit=train, dev=dev))
+    recovered = STORE.exists()
+    if recovered:
+        if sha(STORE) != "85618150c54136da77cca27ed872590f8ac200f4dff200480168f01e7ea9713e":
+            raise ValueError("Only resume from the observed feature file")
+        data = read(STORE)
+        train, dev = data["fit"], data["dev"]
+    else:
+        reader, book = scanner()
+        train, dev = (observe(reader, book, k) for k in ("fit", "dev"))
+        write(STORE, dict(fit=train, dev=dev))
     x = np.array([v["weights"] for v in train])
     y = np.array([v["accepted"] for v in train])
     values = np.array([v["weights"] for v in dev])
@@ -175,7 +182,7 @@ def run():
     for lam in LAMBDAS:
         model, fit = logistic(x, y, lam)
         candidates[lam] = model
-        p = Agreement(reader, model, 0.5).probabilities(values)
+        p = Agreement(None, model, 0.5).probabilities(values)
         for level in LEVELS:
             trial = assess(dev, p, level)
             tests.append(dict(penalty=lam, threshold=level, fit=fit, **trial))
@@ -192,6 +199,15 @@ def run():
             bindings=prior,
             seed=SEED,
             training=len(x),
+            method="BFGS",
+            recovered_from=dict(
+                revision="7274e0a",
+                original_run="59ec61fc869a4f2ba05af0d3410a37fb",
+                cpu_seconds=54.093,
+                status="L-BFGS-B reached 500 iterations after completing the optical feature extraction",
+            )
+            if recovered
+            else None,
             parameters=x.shape[1],
             training_hits=int(y.sum()),
             development=len(dev),
