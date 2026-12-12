@@ -1,0 +1,921 @@
+{
+  "freeze": "fffea65cdccb79edde218e9175f9aaacadb12de9a6e63b50177e168c9edcf7e7",
+  "seed": 24620,
+  "draws": 10000,
+  "baseline": "idf",
+  "primary": [
+    "en",
+    "official"
+  ],
+  "panels": {
+    "en": {
+      "n": 768,
+      "families": 48,
+      "scores": {
+        "first": {
+          "hit": 88,
+          "macro": 0.11458333333333333,
+          "literal": 146,
+          "median_seconds": 0.0004410790279507637,
+          "p95_seconds": 0.0005834131501615047
+        },
+        "last": {
+          "hit": 56,
+          "macro": 0.07291666666666667,
+          "literal": 90,
+          "median_seconds": 0.0004160003736615181,
+          "p95_seconds": 0.0005836085416376591
+        },
+        "overlap": {
+          "hit": 468,
+          "macro": 0.609375,
+          "literal": 499,
+          "median_seconds": 0.02009154763072729,
+          "p95_seconds": 0.04170695329084992
+        },
+        "idf": {
+          "hit": 566,
+          "macro": 0.7369791666666666,
+          "literal": 586,
+          "median_seconds": 0.020298716612160206,
+          "p95_seconds": 0.04521599868312477
+        },
+        "learned": {
+          "hit": 676,
+          "macro": 0.8802083333333334,
+          "literal": 689,
+          "median_seconds": 0.02045652363449335,
+          "p95_seconds": 0.04271305585280059
+        },
+        "learned-exchanged": {
+          "hit": 68,
+          "macro": 0.08854166666666667,
+          "literal": 106,
+          "median_seconds": 0.0205607321113348,
+          "p95_seconds": 0.040547905582934606
+        },
+        "idf-exchanged": {
+          "hit": 63,
+          "macro": 0.08203125,
+          "literal": 107,
+          "median_seconds": 0.019596734084188938,
+          "p95_seconds": 0.040927287470549335
+        }
+      },
+      "comparisons": {
+        "learned": {
+          "first": {
+            "family_gain": 0.765625,
+            "interval": [
+              0.72265625,
+              0.8059895833333334
+            ],
+            "gains": 609,
+            "losses": 21
+          },
+          "last": {
+            "family_gain": 0.8072916666666666,
+            "interval": [
+              0.76953125,
+              0.8424479166666666
+            ],
+            "gains": 626,
+            "losses": 6
+          },
+          "learned-exchanged": {
+            "family_gain": 0.7916666666666666,
+            "interval": [
+              0.7565104166666666,
+              0.8255208333333334
+            ],
+            "gains": 618,
+            "losses": 10
+          },
+          "idf": {
+            "family_gain": 0.14322916666666666,
+            "interval": [
+              0.11458333333333333,
+              0.171875
+            ],
+            "gains": 122,
+            "losses": 12
+          }
+        },
+        "idf": {
+          "first": {
+            "family_gain": 0.6223958333333334,
+            "interval": [
+              0.5729166666666666,
+              0.671875
+            ],
+            "gains": 513,
+            "losses": 35
+          },
+          "last": {
+            "family_gain": 0.6640625,
+            "interval": [
+              0.62109375,
+              0.70703125
+            ],
+            "gains": 531,
+            "losses": 21
+          },
+          "idf-exchanged": {
+            "family_gain": 0.6549479166666666,
+            "interval": [
+              0.609375,
+              0.7005208333333334
+            ],
+            "gains": 519,
+            "losses": 16
+          }
+        }
+      }
+    },
+    "zh": {
+      "n": 8,
+      "families": 8,
+      "scores": {
+        "first": {
+          "hit": 7,
+          "macro": 0.875,
+          "literal": 7,
+          "median_seconds": 0.000284719280898571,
+          "p95_seconds": 0.00030612582340836523
+        },
+        "last": {
+          "hit": 1,
+          "macro": 0.125,
+          "literal": 2,
+          "median_seconds": 0.0002694344148039818,
+          "p95_seconds": 0.0002958141267299652
+        },
+        "overlap": {
+          "hit": 6,
+          "macro": 0.75,
+          "literal": 7,
+          "median_seconds": 0.0026290062814950943,
+          "p95_seconds": 0.0037733933888375757
+        },
+        "idf": {
+          "hit": 5,
+          "macro": 0.625,
+          "literal": 7,
+          "median_seconds": 0.002514764666557312,
+          "p95_seconds": 0.0035921527072787286
+        },
+        "learned": {
+          "hit": 5,
+          "macro": 0.625,
+          "literal": 7,
+          "median_seconds": 0.0028879335150122643,
+          "p95_seconds": 0.004180138371884823
+        },
+        "learned-exchanged": {
+          "hit": 2,
+          "macro": 0.25,
+          "literal": 3,
+          "median_seconds": 0.0028475197032094,
+          "p95_seconds": 0.00398735711351037
+        },
+        "idf-exchanged": {
+          "hit": 2,
+          "macro": 0.25,
+          "literal": 3,
+          "median_seconds": 0.0025076884776353836,
+          "p95_seconds": 0.0035883012227714063
+        }
+      },
+      "comparisons": {
+        "learned": {
+          "first": {
+            "family_gain": -0.25,
+            "interval": [
+              -0.75,
+              0.25
+            ],
+            "gains": 1,
+            "losses": 3
+          },
+          "last": {
+            "family_gain": 0.5,
+            "interval": [
+              0.125,
+              0.875
+            ],
+            "gains": 4,
+            "losses": 0
+          },
+          "learned-exchanged": {
+            "family_gain": 0.375,
+            "interval": [
+              -0.125,
+              0.875
+            ],
+            "gains": 4,
+            "losses": 1
+          },
+          "idf": {
+            "family_gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "idf": {
+          "first": {
+            "family_gain": -0.25,
+            "interval": [
+              -0.75,
+              0.25
+            ],
+            "gains": 1,
+            "losses": 3
+          },
+          "last": {
+            "family_gain": 0.5,
+            "interval": [
+              0.125,
+              0.875
+            ],
+            "gains": 4,
+            "losses": 0
+          },
+          "idf-exchanged": {
+            "family_gain": 0.375,
+            "interval": [
+              -0.125,
+              0.875
+            ],
+            "gains": 4,
+            "losses": 1
+          }
+        }
+      }
+    },
+    "zh-search": {
+      "n": 3,
+      "families": 3,
+      "scores": {
+        "first": {
+          "hit": 3,
+          "macro": 1.0,
+          "literal": 3,
+          "median_seconds": 0.0002873837947845459,
+          "p95_seconds": 0.000290711410343647
+        },
+        "last": {
+          "hit": 0,
+          "macro": 0.0,
+          "literal": 0,
+          "median_seconds": 0.0002850145101547241,
+          "p95_seconds": 0.00029996782541275024
+        },
+        "overlap": {
+          "hit": 3,
+          "macro": 1.0,
+          "literal": 3,
+          "median_seconds": 0.0030335597693920135,
+          "p95_seconds": 0.0037364980205893514
+        },
+        "idf": {
+          "hit": 3,
+          "macro": 1.0,
+          "literal": 3,
+          "median_seconds": 0.0028731636703014374,
+          "p95_seconds": 0.0035173531621694562
+        },
+        "learned": {
+          "hit": 3,
+          "macro": 1.0,
+          "literal": 3,
+          "median_seconds": 0.0032197758555412292,
+          "p95_seconds": 0.004026287607848645
+        },
+        "learned-exchanged": {
+          "hit": 1,
+          "macro": 0.3333333333333333,
+          "literal": 1,
+          "median_seconds": 0.0032646730542182922,
+          "p95_seconds": 0.003956674598157406
+        },
+        "idf-exchanged": {
+          "hit": 1,
+          "macro": 0.3333333333333333,
+          "literal": 1,
+          "median_seconds": 0.003129752352833748,
+          "p95_seconds": 0.003561354987323284
+        }
+      },
+      "comparisons": {
+        "learned": {
+          "first": {
+            "family_gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          },
+          "last": {
+            "family_gain": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "gains": 3,
+            "losses": 0
+          },
+          "learned-exchanged": {
+            "family_gain": 0.6666666666666666,
+            "interval": [
+              0.0,
+              1.0
+            ],
+            "gains": 2,
+            "losses": 0
+          },
+          "idf": {
+            "family_gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "idf": {
+          "first": {
+            "family_gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          },
+          "last": {
+            "family_gain": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "gains": 3,
+            "losses": 0
+          },
+          "idf-exchanged": {
+            "family_gain": 0.6666666666666666,
+            "interval": [
+              0.0,
+              1.0
+            ],
+            "gains": 2,
+            "losses": 0
+          }
+        }
+      }
+    },
+    "zh-zhidao": {
+      "n": 5,
+      "families": 5,
+      "scores": {
+        "first": {
+          "hit": 4,
+          "macro": 0.8,
+          "literal": 4,
+          "median_seconds": 0.00027037039399147034,
+          "p95_seconds": 0.0003073152154684067
+        },
+        "last": {
+          "hit": 1,
+          "macro": 0.2,
+          "literal": 2,
+          "median_seconds": 0.0002596341073513031,
+          "p95_seconds": 0.0002748899161815643
+        },
+        "overlap": {
+          "hit": 3,
+          "macro": 0.6,
+          "literal": 4,
+          "median_seconds": 0.002224452793598175,
+          "p95_seconds": 0.003673069179058075
+        },
+        "idf": {
+          "hit": 2,
+          "macro": 0.4,
+          "literal": 4,
+          "median_seconds": 0.0021563656628131866,
+          "p95_seconds": 0.003486528247594833
+        },
+        "learned": {
+          "hit": 2,
+          "macro": 0.4,
+          "literal": 4,
+          "median_seconds": 0.0025560911744832993,
+          "p95_seconds": 0.004089600592851639
+        },
+        "learned-exchanged": {
+          "hit": 1,
+          "macro": 0.2,
+          "literal": 2,
+          "median_seconds": 0.002430366352200508,
+          "p95_seconds": 0.0037939053028821943
+        },
+        "idf-exchanged": {
+          "hit": 1,
+          "macro": 0.2,
+          "literal": 2,
+          "median_seconds": 0.002109488472342491,
+          "p95_seconds": 0.003420604392886162
+        }
+      },
+      "comparisons": {
+        "learned": {
+          "first": {
+            "family_gain": -0.4,
+            "interval": [
+              -1.0,
+              0.4
+            ],
+            "gains": 1,
+            "losses": 3
+          },
+          "last": {
+            "family_gain": 0.2,
+            "interval": [
+              0.0,
+              0.6
+            ],
+            "gains": 1,
+            "losses": 0
+          },
+          "learned-exchanged": {
+            "family_gain": 0.2,
+            "interval": [
+              -0.4,
+              0.8
+            ],
+            "gains": 2,
+            "losses": 1
+          },
+          "idf": {
+            "family_gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "idf": {
+          "first": {
+            "family_gain": -0.4,
+            "interval": [
+              -1.0,
+              0.4
+            ],
+            "gains": 1,
+            "losses": 3
+          },
+          "last": {
+            "family_gain": 0.2,
+            "interval": [
+              0.0,
+              0.6
+            ],
+            "gains": 1,
+            "losses": 0
+          },
+          "idf-exchanged": {
+            "family_gain": 0.2,
+            "interval": [
+              -0.4,
+              0.8
+            ],
+            "gains": 2,
+            "losses": 1
+          }
+        }
+      }
+    },
+    "official": {
+      "n": 140,
+      "families": 140,
+      "scores": {
+        "first": {
+          "hit": 78,
+          "macro": 0.5571428571428572,
+          "literal": 82,
+          "median_seconds": 0.0003045806661248207,
+          "p95_seconds": 0.00037531666457653036
+        },
+        "last": {
+          "hit": 46,
+          "macro": 0.32857142857142857,
+          "literal": 53,
+          "median_seconds": 0.00028922129422426224,
+          "p95_seconds": 0.00037582265213131883
+        },
+        "overlap": {
+          "hit": 77,
+          "macro": 0.55,
+          "literal": 79,
+          "median_seconds": 0.0030500628054142,
+          "p95_seconds": 0.006659641023725268
+        },
+        "idf": {
+          "hit": 74,
+          "macro": 0.5285714285714286,
+          "literal": 78,
+          "median_seconds": 0.002821037545800209,
+          "p95_seconds": 0.006739777885377396
+        },
+        "learned": {
+          "hit": 82,
+          "macro": 0.5857142857142857,
+          "literal": 85,
+          "median_seconds": 0.003117769956588745,
+          "p95_seconds": 0.007137723825871941
+        },
+        "learned-exchanged": {
+          "hit": 42,
+          "macro": 0.3,
+          "literal": 47,
+          "median_seconds": 0.0031745489686727524,
+          "p95_seconds": 0.008313377667218435
+        },
+        "idf-exchanged": {
+          "hit": 49,
+          "macro": 0.35,
+          "literal": 52,
+          "median_seconds": 0.0027480116114020348,
+          "p95_seconds": 0.0065880226902663664
+        }
+      },
+      "comparisons": {
+        "learned": {
+          "first": {
+            "family_gain": 0.02857142857142857,
+            "interval": [
+              -0.07142857142857142,
+              0.12857142857142856
+            ],
+            "gains": 28,
+            "losses": 24
+          },
+          "last": {
+            "family_gain": 0.2571428571428571,
+            "interval": [
+              0.1357142857142857,
+              0.37857142857142856
+            ],
+            "gains": 61,
+            "losses": 25
+          },
+          "learned-exchanged": {
+            "family_gain": 0.2857142857142857,
+            "interval": [
+              0.17142857142857143,
+              0.4
+            ],
+            "gains": 59,
+            "losses": 19
+          },
+          "idf": {
+            "family_gain": 0.05714285714285714,
+            "interval": [
+              -0.02142857142857143,
+              0.1357142857142857
+            ],
+            "gains": 20,
+            "losses": 12
+          }
+        },
+        "idf": {
+          "first": {
+            "family_gain": -0.02857142857142857,
+            "interval": [
+              -0.14285714285714285,
+              0.08571428571428572
+            ],
+            "gains": 31,
+            "losses": 35
+          },
+          "last": {
+            "family_gain": 0.2,
+            "interval": [
+              0.08571428571428572,
+              0.3142857142857143
+            ],
+            "gains": 52,
+            "losses": 24
+          },
+          "idf-exchanged": {
+            "family_gain": 0.17857142857142858,
+            "interval": [
+              0.06428571428571428,
+              0.2857142857142857
+            ],
+            "gains": 45,
+            "losses": 20
+          }
+        }
+      }
+    },
+    "official-search": {
+      "n": 53,
+      "families": 53,
+      "scores": {
+        "first": {
+          "hit": 38,
+          "macro": 0.7169811320754716,
+          "literal": 39,
+          "median_seconds": 0.0003071445971727371,
+          "p95_seconds": 0.00036012902855873106
+        },
+        "last": {
+          "hit": 9,
+          "macro": 0.16981132075471697,
+          "literal": 14,
+          "median_seconds": 0.00029286183416843414,
+          "p95_seconds": 0.0003402944654226303
+        },
+        "overlap": {
+          "hit": 39,
+          "macro": 0.7358490566037735,
+          "literal": 40,
+          "median_seconds": 0.003083096817135811,
+          "p95_seconds": 0.005428052321076393
+        },
+        "idf": {
+          "hit": 35,
+          "macro": 0.660377358490566,
+          "literal": 37,
+          "median_seconds": 0.0028164852410554886,
+          "p95_seconds": 0.004646399989724159
+        },
+        "learned": {
+          "hit": 34,
+          "macro": 0.6415094339622641,
+          "literal": 36,
+          "median_seconds": 0.0030953846871852875,
+          "p95_seconds": 0.004966205731034279
+        },
+        "learned-exchanged": {
+          "hit": 14,
+          "macro": 0.2641509433962264,
+          "literal": 16,
+          "median_seconds": 0.003151100128889084,
+          "p95_seconds": 0.005045592039823532
+        },
+        "idf-exchanged": {
+          "hit": 16,
+          "macro": 0.3018867924528302,
+          "literal": 17,
+          "median_seconds": 0.0027152616530656815,
+          "p95_seconds": 0.004552888497710228
+        }
+      },
+      "comparisons": {
+        "learned": {
+          "first": {
+            "family_gain": -0.07547169811320754,
+            "interval": [
+              -0.20754716981132076,
+              0.05660377358490566
+            ],
+            "gains": 4,
+            "losses": 8
+          },
+          "last": {
+            "family_gain": 0.4716981132075472,
+            "interval": [
+              0.2641509433962264,
+              0.660377358490566
+            ],
+            "gains": 32,
+            "losses": 7
+          },
+          "learned-exchanged": {
+            "family_gain": 0.37735849056603776,
+            "interval": [
+              0.18867924528301888,
+              0.5471698113207547
+            ],
+            "gains": 26,
+            "losses": 6
+          },
+          "idf": {
+            "family_gain": -0.018867924528301886,
+            "interval": [
+              -0.11320754716981132,
+              0.07547169811320754
+            ],
+            "gains": 3,
+            "losses": 4
+          }
+        },
+        "idf": {
+          "first": {
+            "family_gain": -0.05660377358490566,
+            "interval": [
+              -0.20754716981132076,
+              0.11320754716981132
+            ],
+            "gains": 8,
+            "losses": 11
+          },
+          "last": {
+            "family_gain": 0.49056603773584906,
+            "interval": [
+              0.3018867924528302,
+              0.660377358490566
+            ],
+            "gains": 31,
+            "losses": 5
+          },
+          "idf-exchanged": {
+            "family_gain": 0.3584905660377358,
+            "interval": [
+              0.16981132075471697,
+              0.5283018867924528
+            ],
+            "gains": 25,
+            "losses": 6
+          }
+        }
+      }
+    },
+    "official-zhidao": {
+      "n": 87,
+      "families": 87,
+      "scores": {
+        "first": {
+          "hit": 40,
+          "macro": 0.45977011494252873,
+          "literal": 43,
+          "median_seconds": 0.00030014291405677795,
+          "p95_seconds": 0.0003786969929933548
+        },
+        "last": {
+          "hit": 37,
+          "macro": 0.42528735632183906,
+          "literal": 39,
+          "median_seconds": 0.00028617121279239655,
+          "p95_seconds": 0.00039393585175275805
+        },
+        "overlap": {
+          "hit": 38,
+          "macro": 0.4367816091954023,
+          "literal": 39,
+          "median_seconds": 0.0029952451586723328,
+          "p95_seconds": 0.007408104278147223
+        },
+        "idf": {
+          "hit": 39,
+          "macro": 0.4482758620689655,
+          "literal": 41,
+          "median_seconds": 0.003017328679561615,
+          "p95_seconds": 0.008114852569997314
+        },
+        "learned": {
+          "hit": 48,
+          "macro": 0.5517241379310345,
+          "literal": 49,
+          "median_seconds": 0.0032983366400003433,
+          "p95_seconds": 0.008171440847218039
+        },
+        "learned-exchanged": {
+          "hit": 28,
+          "macro": 0.3218390804597701,
+          "literal": 31,
+          "median_seconds": 0.003184184432029724,
+          "p95_seconds": 0.010506197623908526
+        },
+        "idf-exchanged": {
+          "hit": 33,
+          "macro": 0.3793103448275862,
+          "literal": 35,
+          "median_seconds": 0.0027782153338193893,
+          "p95_seconds": 0.007957881875336173
+        }
+      },
+      "comparisons": {
+        "learned": {
+          "first": {
+            "family_gain": 0.09195402298850575,
+            "interval": [
+              -0.04597701149425287,
+              0.22988505747126436
+            ],
+            "gains": 24,
+            "losses": 16
+          },
+          "last": {
+            "family_gain": 0.12643678160919541,
+            "interval": [
+              -0.022988505747126436,
+              0.27586206896551724
+            ],
+            "gains": 29,
+            "losses": 18
+          },
+          "learned-exchanged": {
+            "family_gain": 0.22988505747126436,
+            "interval": [
+              0.08045977011494253,
+              0.3681034482758579
+            ],
+            "gains": 33,
+            "losses": 13
+          },
+          "idf": {
+            "family_gain": 0.10344827586206896,
+            "interval": [
+              0.0,
+              0.20689655172413793
+            ],
+            "gains": 17,
+            "losses": 8
+          }
+        },
+        "idf": {
+          "first": {
+            "family_gain": -0.011494252873563218,
+            "interval": [
+              -0.16091954022988506,
+              0.13793103448275862
+            ],
+            "gains": 23,
+            "losses": 24
+          },
+          "last": {
+            "family_gain": 0.022988505747126436,
+            "interval": [
+              -0.12643678160919541,
+              0.16091954022988506
+            ],
+            "gains": 21,
+            "losses": 19
+          },
+          "idf-exchanged": {
+            "family_gain": 0.06896551724137931,
+            "interval": [
+              -0.05747126436781609,
+              0.19540229885057472
+            ],
+            "gains": 20,
+            "losses": 14
+          }
+        }
+      }
+    }
+  },
+  "eligibility": {
+    "learned": {
+      "checks": {
+        "en": {
+          "n": true,
+          "first": true,
+          "question": true,
+          "fixed": true,
+          "fast": true
+        },
+        "official": {
+          "n": true,
+          "first": false,
+          "question": true,
+          "fixed": true,
+          "fast": true
+        }
+      },
+      "passes": false
+    },
+    "idf": {
+      "checks": {
+        "en": {
+          "n": true,
+          "first": true,
+          "question": true,
+          "fixed": true,
+          "fast": true
+        },
+        "official": {
+          "n": true,
+          "first": false,
+          "question": true,
+          "fixed": true,
+          "fast": true
+        }
+      },
+      "passes": false
+    }
+  },
+  "selected": null
+}
