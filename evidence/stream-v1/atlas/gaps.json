@@ -1,0 +1,753 @@
+{
+  "data": "be79f4e76fe88a825f078d8765ed662f2aa81be352479768d7ffc68c67e43da4",
+  "pins": {
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/research/train_stream_hand_page.py": "d839751eacbeeafb53cbb8cf3f39c03582cf877679325d78d3df78acbe17e184",
+    "evidence/stream-v1/atlas/pages-plan.md": "d6895a4b351fc7eb7c74aa1ffe63db75f17e036b70a0eadb852794165357075a",
+    "evidence/stream-v1/atlas/sources.json": "be79f4e76fe88a825f078d8765ed662f2aa81be352479768d7ffc68c67e43da4",
+    "radial/stream_hand_page.py": "68be1968e289bf0ea9cb96e0934708c609810a57fd2dec31eb3934cc29b5765d",
+    "research/stream_hand_layout.py": "2f6de3c2656b9c9ab98b0ea190746a5fcaa36f9b1e7bdeadaf8564f908080830",
+    "tests/test_stream_hand_page.py": "3f34c7ef767164e9e717a4c0d73cbcda44260483c208aed66d84623cc5c27caa"
+  },
+  "learning": {
+    "rasters": "de41d71453132ac04bc1c99164d21fde1c53687771a973a40d661a7ba4aa6ab5",
+    "pages": 1500,
+    "gaps": 26958,
+    "cuts": 25215,
+    "final_bce": 0.00906864833086729,
+    "agreement": 0.9969211220741272,
+    "trainables": 3793,
+    "precision_drift": 3.0517578125e-05
+  },
+  "development": "12ee057609ae0f707dfd3ad8ec98d41a0476f9da4391c618484a0efb02e245ee",
+  "baselines": [
+    {
+      "cut": 0.05,
+      "hit": 3289,
+      "extra": 1440,
+      "accuracy": 0.82225,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1651,
+          "with_line": 1599,
+          "extra": 710,
+          "exact_pages": 5,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1638,
+          "with_line": 1629,
+          "extra": 730,
+          "exact_pages": 1,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.08,
+      "hit": 3011,
+      "extra": 1480,
+      "accuracy": 0.75275,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1664,
+          "with_line": 1657,
+          "extra": 677,
+          "exact_pages": 6,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1347,
+          "with_line": 1339,
+          "extra": 803,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.11,
+      "hit": 2744,
+      "extra": 1489,
+      "accuracy": 0.686,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1684,
+          "with_line": 1683,
+          "extra": 636,
+          "exact_pages": 8,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1060,
+          "with_line": 1052,
+          "extra": 853,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.14,
+      "hit": 2553,
+      "extra": 1383,
+      "accuracy": 0.63825,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1725,
+          "with_line": 1725,
+          "extra": 545,
+          "exact_pages": 9,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 828,
+          "with_line": 802,
+          "extra": 838,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.17,
+      "hit": 2373,
+      "extra": 1240,
+      "accuracy": 0.59325,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1762,
+          "with_line": 1762,
+          "extra": 466,
+          "exact_pages": 12,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 611,
+          "with_line": 570,
+          "extra": 774,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.2,
+      "hit": 2234,
+      "extra": 1054,
+      "accuracy": 0.5585,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1804,
+          "with_line": 1803,
+          "extra": 376,
+          "exact_pages": 17,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 430,
+          "with_line": 386,
+          "extra": 678,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.23,
+      "hit": 2104,
+      "extra": 800,
+      "accuracy": 0.526,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1844,
+          "with_line": 1843,
+          "extra": 269,
+          "exact_pages": 30,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 260,
+          "with_line": 198,
+          "extra": 531,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.26,
+      "hit": 2025,
+      "extra": 584,
+      "accuracy": 0.50625,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1892,
+          "with_line": 1891,
+          "extra": 165,
+          "exact_pages": 52,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 133,
+          "with_line": 98,
+          "extra": 419,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.29,
+      "hit": 1938,
+      "extra": 418,
+      "accuracy": 0.4845,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1897,
+          "with_line": 1891,
+          "extra": 99,
+          "exact_pages": 57,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 41,
+          "with_line": 27,
+          "extra": 319,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.32,
+      "hit": 1878,
+      "extra": 341,
+      "accuracy": 0.4695,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1864,
+          "with_line": 1840,
+          "extra": 85,
+          "exact_pages": 54,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 14,
+          "with_line": 6,
+          "extra": 256,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.35,
+      "hit": 1816,
+      "extra": 324,
+      "accuracy": 0.454,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1806,
+          "with_line": 1752,
+          "extra": 95,
+          "exact_pages": 45,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 10,
+          "with_line": 3,
+          "extra": 229,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.38,
+      "hit": 1689,
+      "extra": 333,
+      "accuracy": 0.42225,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1679,
+          "with_line": 1594,
+          "extra": 145,
+          "exact_pages": 27,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 10,
+          "with_line": 1,
+          "extra": 188,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.41,
+      "hit": 1536,
+      "extra": 345,
+      "accuracy": 0.384,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1530,
+          "with_line": 1422,
+          "extra": 189,
+          "exact_pages": 19,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 6,
+          "with_line": 0,
+          "extra": 156,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.44,
+      "hit": 1333,
+      "extra": 383,
+      "accuracy": 0.33325,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1328,
+          "with_line": 1115,
+          "extra": 239,
+          "exact_pages": 11,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 5,
+          "with_line": 0,
+          "extra": 144,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.47,
+      "hit": 1173,
+      "extra": 404,
+      "accuracy": 0.29325,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1170,
+          "with_line": 942,
+          "extra": 285,
+          "exact_pages": 6,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 3,
+          "with_line": 0,
+          "extra": 119,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.5,
+      "hit": 1013,
+      "extra": 411,
+      "accuracy": 0.25325,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1012,
+          "with_line": 767,
+          "extra": 306,
+          "exact_pages": 3,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1,
+          "with_line": 0,
+          "extra": 105,
+          "exact_pages": 0,
+          "pages": 100
+        }
+      }
+    }
+  ],
+  "networks": [
+    {
+      "cut": -2.5,
+      "hit": 3716,
+      "extra": 341,
+      "accuracy": 0.929,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1987,
+          "with_line": 1987,
+          "extra": 23,
+          "exact_pages": 89,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1729,
+          "with_line": 1729,
+          "extra": 318,
+          "exact_pages": 15,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": -2.0,
+      "hit": 3716,
+      "extra": 322,
+      "accuracy": 0.929,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1987,
+          "with_line": 1987,
+          "extra": 20,
+          "exact_pages": 90,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1729,
+          "with_line": 1729,
+          "extra": 302,
+          "exact_pages": 15,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": -1.5,
+      "hit": 3717,
+      "extra": 300,
+      "accuracy": 0.92925,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1989,
+          "with_line": 1989,
+          "extra": 16,
+          "exact_pages": 92,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1728,
+          "with_line": 1728,
+          "extra": 284,
+          "exact_pages": 16,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": -1.0,
+      "hit": 3706,
+      "extra": 288,
+      "accuracy": 0.9265,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1989,
+          "with_line": 1989,
+          "extra": 16,
+          "exact_pages": 92,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1717,
+          "with_line": 1717,
+          "extra": 272,
+          "exact_pages": 16,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": -0.5,
+      "hit": 3697,
+      "extra": 280,
+      "accuracy": 0.92425,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1990,
+          "with_line": 1990,
+          "extra": 14,
+          "exact_pages": 93,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1707,
+          "with_line": 1707,
+          "extra": 266,
+          "exact_pages": 18,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.0,
+      "hit": 3700,
+      "extra": 264,
+      "accuracy": 0.925,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1990,
+          "with_line": 1990,
+          "extra": 14,
+          "exact_pages": 93,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1710,
+          "with_line": 1710,
+          "extra": 250,
+          "exact_pages": 20,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 0.5,
+      "hit": 3698,
+      "extra": 248,
+      "accuracy": 0.9245,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1990,
+          "with_line": 1990,
+          "extra": 14,
+          "exact_pages": 93,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1708,
+          "with_line": 1708,
+          "extra": 234,
+          "exact_pages": 19,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 1.0,
+      "hit": 3686,
+      "extra": 248,
+      "accuracy": 0.9215,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1990,
+          "with_line": 1990,
+          "extra": 14,
+          "exact_pages": 93,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1696,
+          "with_line": 1696,
+          "extra": 234,
+          "exact_pages": 16,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 1.5,
+      "hit": 3676,
+      "extra": 245,
+      "accuracy": 0.919,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1988,
+          "with_line": 1988,
+          "extra": 15,
+          "exact_pages": 92,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1688,
+          "with_line": 1688,
+          "extra": 230,
+          "exact_pages": 16,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 2.0,
+      "hit": 3668,
+      "extra": 240,
+      "accuracy": 0.917,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1988,
+          "with_line": 1988,
+          "extra": 15,
+          "exact_pages": 92,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1680,
+          "with_line": 1680,
+          "extra": 225,
+          "exact_pages": 14,
+          "pages": 100
+        }
+      }
+    },
+    {
+      "cut": 2.5,
+      "hit": 3657,
+      "extra": 228,
+      "accuracy": 0.91425,
+      "results": {
+        "spaced": {
+          "original": 2000,
+          "hit": 1990,
+          "with_line": 1990,
+          "extra": 11,
+          "exact_pages": 93,
+          "pages": 100
+        },
+        "compact": {
+          "original": 2000,
+          "hit": 1667,
+          "with_line": 1667,
+          "extra": 217,
+          "exact_pages": 15,
+          "pages": 100
+        }
+      }
+    }
+  ],
+  "control": {
+    "cut": 0.05,
+    "hit": 3289,
+    "extra": 1440,
+    "accuracy": 0.82225,
+    "results": {
+      "spaced": {
+        "original": 2000,
+        "hit": 1651,
+        "with_line": 1599,
+        "extra": 710,
+        "exact_pages": 5,
+        "pages": 100
+      },
+      "compact": {
+        "original": 2000,
+        "hit": 1638,
+        "with_line": 1629,
+        "extra": 730,
+        "exact_pages": 1,
+        "pages": 100
+      }
+    }
+  },
+  "learned": {
+    "cut": -1.5,
+    "hit": 3717,
+    "extra": 300,
+    "accuracy": 0.92925,
+    "results": {
+      "spaced": {
+        "original": 2000,
+        "hit": 1989,
+        "with_line": 1989,
+        "extra": 16,
+        "exact_pages": 92,
+        "pages": 100
+      },
+      "compact": {
+        "original": 2000,
+        "hit": 1728,
+        "with_line": 1728,
+        "extra": 284,
+        "exact_pages": 16,
+        "pages": 100
+      }
+    }
+  },
+  "deploy": {
+    "cut": -1.5,
+    "hit": 3717,
+    "extra": 300,
+    "accuracy": 0.92925,
+    "results": {
+      "spaced": {
+        "original": 2000,
+        "hit": 1989,
+        "with_line": 1989,
+        "extra": 16,
+        "exact_pages": 92,
+        "pages": 100
+      },
+      "compact": {
+        "original": 2000,
+        "hit": 1728,
+        "with_line": 1728,
+        "extra": 284,
+        "exact_pages": 16,
+        "pages": 100
+      }
+    }
+  },
+  "learned_selected": true,
+  "file": "fa78407e31bd814e0befa90b5b9b2cb37687a91aba976a0731c7538577031086",
+  "bytes": 18311,
+  "replay_seconds": 0.6124340761452913,
+  "seconds": 32.82715384848416,
+  "invocation": "160e61e714b04742ae72053f844b189f",
+  "peak_kib": 918372
+}
