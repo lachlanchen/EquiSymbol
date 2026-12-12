@@ -1,0 +1,2311 @@
+{
+  "inputs": {
+    "evidence/stream-v1/preview/model.json": "d95332d626ed181fc0ca572632274390ad907d83811ee207c38b6b51069bdbb7",
+    "evidence/stream-v1/preview/result.json": "1fa3eb90668505868cde6bae0b001689e79437c6fba1dfaf90365e1c3f9d3256",
+    "models/glyph-stream/alphabet.json": "5ddb21927679bc151ff218a8829e09d0a01c39fc9469d184e03328ea60a80ed2",
+    "evidence/stream-v1/optical-lock.json": "fbb2e9f7d7414d94ca16c5a7ec75b3169d54a50eb67dba64419718ef85ef0341",
+    "evidence/stream-v1/tiles/inventory.json": "df324d61654e01e33f14b413f9e8b44d444021739deafaa9f4b38a73e268c5fa",
+    "evidence/stream-v1/tiles-plan.md": "21af984fb1bf23da92ab681ecba33f3d5deda2574f4b81e496c1341ff2da960c",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/models/glyph-stream/tiles/palette.bin": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "research/verify_stream_tiles.py": "48b57fbb7dfb38adcfb19e225575a506aa25f3c908c775e4375e4b249770fc7f",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "radial/stream_agent.py": "ac4c6f557c27682a41619e9ab32a86e2e88ce89512eaac8a05b396442af0cf62",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/ink_model.py": "34b1069ffef61d1aed4dc503c6e1404252878bd8fabc1c6818a36fb32c53f802",
+    "radial/stream_release.py": "6c0871fc881d6ea61080c4fb1353b7b59a7ae9b4d67b2f230e8bc9ae5e81a2ca",
+    "radial/stream_decoding.py": "17b9438f7dc0addb1f8c72b1b2a9917b63cbc0f66222d15bfff5aa952769a08a",
+    "tests/test_stream_raster.py": "c3f497a239585d1d3bf53e3aaaba063f3461a3c333446ef66e6d73ca15eecc1f",
+    "tests/test_stream_agent.py": "fb54760178ce6c3d0f08e149b9f9ec0066d42e2e2db83b0305ad729969fe8ef2"
+  },
+  "bytes": 7390027,
+  "optical": {
+    "sheets": 6,
+    "points": 22528,
+    "escapes": 38,
+    "symbols": 42126,
+    "bytes": 3085277,
+    "chain": "a53d14577fd4f2a9050cb90a6be95657b72c8112cd53a0ff97cab8fc396d9ee4",
+    "seconds": 1.0410627964884043
+  },
+  "calls": {
+    "calls": 36,
+    "rows": [
+      {
+        "text": "The moon shines at night and",
+        "kind": "uncropped",
+        "path": "image",
+        "probes": [
+          "image",
+          "grid",
+          "stream",
+          "glyphs",
+          "symbols",
+          "balanced"
+        ],
+        "original": "374b5f7e84e7e0592ca0ed8f44e33729ce55ef9416ff8ff4e00129e4e0288379",
+        "logits": "835f080028e61b348dbd5f283725570b884abe7813ea91b605d5f2981d4bd261",
+        "files": {
+          "input-1.png": {
+            "format": "ink-grid-32/1",
+            "columns": 28,
+            "rows": 1,
+            "length": 28,
+            "escapes": 0,
+            "sha256": "6df95d51e77366b0ec95172b403d833fdddee4912a68a6818b5b91884dc73cf4"
+          },
+          "answer-1.png": {
+            "format": "ink-grid-32/1",
+            "columns": 32,
+            "rows": 4,
+            "length": 119,
+            "escapes": 0,
+            "sha256": "be06ee7e5eb2ce636929cf71a36e3bcc63be1f62c7c75e9934cd7d0783bb77b1"
+          }
+        },
+        "prefix": [
+          16369,
+          870,
+          12409,
+          905,
+          2186,
+          736,
+          4936,
+          308
+        ],
+        "reply": {
+          "text": " the moon shines at night.\nThe moon is very bright and bright. It is a bright star that can shine at night.\nThe moon is",
+          "ids": [
+            271,
+            12409,
+            905,
+            2186,
+            736,
+            4936,
+            13,
+            198,
+            870,
+            12409,
+            398,
+            3795,
+            10459,
+            308,
+            10459,
+            13,
+            1234,
+            398,
+            261,
+            10459,
+            6813,
+            496,
+            694,
+            905,
+            771,
+            736,
+            4936,
+            13,
+            198,
+            870,
+            12409,
+            398
+          ],
+          "stop": "cap",
+          "valid_utf8": true,
+          "prompt_length": 8,
+          "trace": [
+            {
+              "token": 271,
+              "logp": -1.638297438621521,
+              "unconstrained": 271,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 12409,
+              "logp": -1.1922818422317505,
+              "unconstrained": 12409,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 905,
+              "logp": -2.2170653343200684,
+              "unconstrained": 905,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2186,
+              "logp": -0.0067506348714232445,
+              "unconstrained": 2186,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 736,
+              "logp": -1.4632647037506104,
+              "unconstrained": 736,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 4936,
+              "logp": -0.20855525135993958,
+              "unconstrained": 4936,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 13,
+              "logp": -0.15287555754184723,
+              "unconstrained": 13,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 198,
+              "logp": -1.2648154497146606,
+              "unconstrained": 198,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 870,
+              "logp": -1.8726471662521362,
+              "unconstrained": 870,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 12409,
+              "logp": -0.8276744484901428,
+              "unconstrained": 12409,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 398,
+              "logp": -1.5267746448516846,
+              "unconstrained": 398,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 3795,
+              "logp": -2.297881841659546,
+              "unconstrained": 3795,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 10459,
+              "logp": -1.7947548627853394,
+              "unconstrained": 10459,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 308,
+              "logp": -0.3356611132621765,
+              "unconstrained": 308,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 10459,
+              "logp": -1.308348536491394,
+              "unconstrained": 10459,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 13,
+              "logp": -0.34900182485580444,
+              "unconstrained": 13,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1234,
+              "logp": -0.9148968458175659,
+              "unconstrained": 1234,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 398,
+              "logp": -1.1216130256652832,
+              "unconstrained": 398,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 261,
+              "logp": -1.8874748945236206,
+              "unconstrained": 261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 10459,
+              "logp": -2.401386022567749,
+              "unconstrained": 10459,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 6813,
+              "logp": -1.3345613479614258,
+              "unconstrained": 6813,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 496,
+              "logp": -0.898447573184967,
+              "unconstrained": 496,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 694,
+              "logp": -1.2395880222320557,
+              "unconstrained": 694,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 905,
+              "logp": -1.6292524337768555,
+              "unconstrained": 905,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 771,
+              "logp": -0.10761943459510803,
+              "unconstrained": 771,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 736,
+              "logp": -1.4802486896514893,
+              "unconstrained": 736,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 4936,
+              "logp": -0.03807641565799713,
+              "unconstrained": 4936,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 13,
+              "logp": -0.08408248424530029,
+              "unconstrained": 13,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 198,
+              "logp": -0.8343345522880554,
+              "unconstrained": 198,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 870,
+              "logp": -0.5704650282859802,
+              "unconstrained": 870,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 12409,
+              "logp": -0.2708243727684021,
+              "unconstrained": 12409,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 398,
+              "logp": -0.8095462322235107,
+              "unconstrained": 398,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "text": "雨停了，我们一起",
+        "kind": "uncropped",
+        "path": "image",
+        "probes": [
+          "image",
+          "grid",
+          "stream",
+          "glyphs",
+          "symbols",
+          "balanced"
+        ],
+        "original": "d0c742fe5c76c476e594e3ba9f3706c8d5f419a7534059f00fffbca4edaa9844",
+        "logits": "2691d338fb19ba2e34021e5a5ac6cab7fc70aa1133bf80fdfb4d53db2a85bc04",
+        "files": {
+          "input-2.png": {
+            "format": "ink-grid-32/1",
+            "columns": 8,
+            "rows": 1,
+            "length": 8,
+            "escapes": 0,
+            "sha256": "bd5a0e7c37bc047da516c647905eb9e77a99ff1c541ddc328b22774374341420"
+          },
+          "answer-2.png": {
+            "format": "ink-grid-32/1",
+            "columns": 32,
+            "rows": 1,
+            "length": 32,
+            "escapes": 0,
+            "sha256": "a85d3c434b22d7ae41bd3c235b544a2e83faab43709faae4e7095447bdefd54a"
+          }
+        },
+        "prefix": [
+          16369,
+          3919,
+          2278,
+          437,
+          260,
+          1035,
+          962,
+          330,
+          924
+        ],
+        "reply": {
+          "text": "走在了一起。我们一起走在了一起。我们一起走在了一起。我们一起走在",
+          "ids": [
+            2549,
+            334,
+            437,
+            330,
+            924,
+            269,
+            1035,
+            962,
+            330,
+            924,
+            2549,
+            334,
+            437,
+            330,
+            924,
+            269,
+            1035,
+            962,
+            330,
+            924,
+            2549,
+            334,
+            437,
+            330,
+            924,
+            269,
+            1035,
+            962,
+            330,
+            924,
+            2549,
+            334
+          ],
+          "stop": "cap",
+          "valid_utf8": true,
+          "prompt_length": 9,
+          "trace": [
+            {
+              "token": 2549,
+              "logp": -2.1349472999572754,
+              "unconstrained": 2549,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 334,
+              "logp": -1.548383355140686,
+              "unconstrained": 334,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 437,
+              "logp": -2.3121705055236816,
+              "unconstrained": 437,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 330,
+              "logp": -1.5197676420211792,
+              "unconstrained": 330,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 924,
+              "logp": -0.3150085210800171,
+              "unconstrained": 924,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 269,
+              "logp": -0.6052182912826538,
+              "unconstrained": 269,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1035,
+              "logp": -2.2294814586639404,
+              "unconstrained": 1035,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 962,
+              "logp": -0.2098602056503296,
+              "unconstrained": 962,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 330,
+              "logp": -1.3584619760513306,
+              "unconstrained": 330,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 924,
+              "logp": -0.05204581096768379,
+              "unconstrained": 924,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2549,
+              "logp": -0.3766670227050781,
+              "unconstrained": 2549,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 334,
+              "logp": -0.31992894411087036,
+              "unconstrained": 334,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 437,
+              "logp": -0.15515375137329102,
+              "unconstrained": 437,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 330,
+              "logp": -0.15962156653404236,
+              "unconstrained": 330,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 924,
+              "logp": -0.010124162770807743,
+              "unconstrained": 924,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 269,
+              "logp": -0.4381010830402374,
+              "unconstrained": 269,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1035,
+              "logp": -1.7542905807495117,
+              "unconstrained": 1035,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 962,
+              "logp": -0.06142079085111618,
+              "unconstrained": 962,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 330,
+              "logp": -0.6273605227470398,
+              "unconstrained": 330,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 924,
+              "logp": -0.022333769127726555,
+              "unconstrained": 924,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2549,
+              "logp": -0.12115789949893951,
+              "unconstrained": 2549,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 334,
+              "logp": -0.17356239259243011,
+              "unconstrained": 334,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 437,
+              "logp": -0.04752501845359802,
+              "unconstrained": 437,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 330,
+              "logp": -0.06847678124904633,
+              "unconstrained": 330,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 924,
+              "logp": -0.0030423568096011877,
+              "unconstrained": 924,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 269,
+              "logp": -0.2820375859737396,
+              "unconstrained": 269,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1035,
+              "logp": -1.3902578353881836,
+              "unconstrained": 1035,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 962,
+              "logp": -0.020135169848799706,
+              "unconstrained": 962,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 330,
+              "logp": -0.33955618739128113,
+              "unconstrained": 330,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 924,
+              "logp": -0.014715348370373249,
+              "unconstrained": 924,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2549,
+              "logp": -0.060377757996320724,
+              "unconstrained": 2549,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 334,
+              "logp": -0.11495637893676758,
+              "unconstrained": 334,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "text": "The word telephone comes from",
+        "kind": "uncropped",
+        "path": "image",
+        "probes": [
+          "image",
+          "grid",
+          "stream",
+          "glyphs",
+          "symbols",
+          "balanced"
+        ],
+        "original": "cd4649f7cc8a39a40ee83d398b587612cf2b1264f365ac5c9861738ec60e7f5e",
+        "logits": "f4022ee67dd0e2683dbb439d514fec4b50507e8cf42e5ce98f6b4fa35af7f21a",
+        "files": {
+          "input-3.png": {
+            "format": "ink-grid-32/1",
+            "columns": 29,
+            "rows": 1,
+            "length": 29,
+            "escapes": 0,
+            "sha256": "9d1e7e40b7fb2a086f0b4c31a1712e3adcfa3ad4a9c1221288fa908ad1fc4106"
+          },
+          "answer-3.png": {
+            "format": "ink-grid-32/1",
+            "columns": 32,
+            "rows": 5,
+            "length": 138,
+            "escapes": 0,
+            "sha256": "9d440f0d3f0f42412d814d376e0e73e8a4ff5c882528d42d6b68433fed5904f9"
+          }
+        },
+        "prefix": [
+          16369,
+          870,
+          3645,
+          12444,
+          11708,
+          6284,
+          732
+        ],
+        "reply": {
+          "text": " the Greek word telephone, meaning to connect to the phone. The word telephone is a word that means to connect to the phone. It is used to",
+          "ids": [
+            271,
+            4174,
+            3645,
+            12444,
+            11708,
+            11,
+            3778,
+            321,
+            4314,
+            321,
+            271,
+            10343,
+            13,
+            565,
+            3645,
+            12444,
+            11708,
+            398,
+            261,
+            3645,
+            496,
+            3766,
+            321,
+            4314,
+            321,
+            271,
+            10343,
+            13,
+            1234,
+            398,
+            1718,
+            321
+          ],
+          "stop": "cap",
+          "valid_utf8": true,
+          "prompt_length": 7,
+          "trace": [
+            {
+              "token": 271,
+              "logp": -0.8491377234458923,
+              "unconstrained": 271,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 4174,
+              "logp": -1.9182345867156982,
+              "unconstrained": 4174,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 3645,
+              "logp": -1.2624150514602661,
+              "unconstrained": 3645,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 12444,
+              "logp": -0.39610499143600464,
+              "unconstrained": 12444,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 11708,
+              "logp": -0.12288697808980942,
+              "unconstrained": 11708,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 11,
+              "logp": -1.3674479722976685,
+              "unconstrained": 11,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 3778,
+              "logp": -1.3831117153167725,
+              "unconstrained": 3778,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 321,
+              "logp": -1.2773165702819824,
+              "unconstrained": 321,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 4314,
+              "logp": -3.2597949504852295,
+              "unconstrained": 4314,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 321,
+              "logp": -1.2603189945220947,
+              "unconstrained": 321,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 271,
+              "logp": -0.6951494216918945,
+              "unconstrained": 271,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 10343,
+              "logp": -1.7459747791290283,
+              "unconstrained": 10343,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 13,
+              "logp": -0.9508213996887207,
+              "unconstrained": 13,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 565,
+              "logp": -1.7399324178695679,
+              "unconstrained": 565,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 3645,
+              "logp": -0.9975699186325073,
+              "unconstrained": 3645,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 12444,
+              "logp": -0.7595604062080383,
+              "unconstrained": 12444,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 11708,
+              "logp": -0.02243809960782528,
+              "unconstrained": 11708,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 398,
+              "logp": -1.5119682550430298,
+              "unconstrained": 398,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 261,
+              "logp": -1.5340461730957031,
+              "unconstrained": 261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 3645,
+              "logp": -3.0108463764190674,
+              "unconstrained": 3645,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 496,
+              "logp": -1.181214690208435,
+              "unconstrained": 496,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 3766,
+              "logp": -1.4012805223464966,
+              "unconstrained": 3766,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 321,
+              "logp": -0.3896563649177551,
+              "unconstrained": 321,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 4314,
+              "logp": -1.6465086936950684,
+              "unconstrained": 4314,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 321,
+              "logp": -0.8521653413772583,
+              "unconstrained": 321,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 271,
+              "logp": -0.6259759068489075,
+              "unconstrained": 271,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 10343,
+              "logp": -0.3279339373111725,
+              "unconstrained": 10343,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 13,
+              "logp": -1.0499147176742554,
+              "unconstrained": 13,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1234,
+              "logp": -1.5285841226577759,
+              "unconstrained": 1234,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 398,
+              "logp": -0.6410974264144897,
+              "unconstrained": 398,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1718,
+              "logp": -1.3702682256698608,
+              "unconstrained": 1718,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 321,
+              "logp": -1.0161566734313965,
+              "unconstrained": 321,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "text": "汉字的演变经历了",
+        "kind": "uncropped",
+        "path": "image",
+        "probes": [
+          "image",
+          "grid",
+          "stream",
+          "glyphs",
+          "symbols",
+          "balanced"
+        ],
+        "original": "fc3e83f39840447a1ed8715d03fa0d47506c713312bc2649a64253cba0c86707",
+        "logits": "1f56e91304b151bfe75bb975f31094b52fef18fa917915e625c3530bc267a908",
+        "files": {
+          "input-4.png": {
+            "format": "ink-grid-32/1",
+            "columns": 8,
+            "rows": 1,
+            "length": 8,
+            "escapes": 0,
+            "sha256": "d22a01df22609c95bc5c8483be02f26cd59cf810b00d958f8b4d4e5bb3f0cc49"
+          },
+          "answer-4.png": {
+            "format": "ink-grid-32/1",
+            "columns": 32,
+            "rows": 1,
+            "length": 32,
+            "escapes": 0,
+            "sha256": "653b09e7f55f0c25020b7a8a064a0e9aa082648fb45257cab1d5460e65cce7a4"
+          }
+        },
+        "prefix": [
+          16369,
+          2261,
+          1303,
+          265,
+          955,
+          1172,
+          628,
+          1494,
+          437
+        ],
+        "reply": {
+          "text": "一个漫长的历史过程。汉字的演变经历了一个漫长的历史过程，即汉字的",
+          "ids": [
+            330,
+            528,
+            3806,
+            722,
+            265,
+            1494,
+            1050,
+            767,
+            773,
+            269,
+            2261,
+            1303,
+            265,
+            955,
+            1172,
+            628,
+            1494,
+            437,
+            330,
+            528,
+            3806,
+            722,
+            265,
+            1494,
+            1050,
+            767,
+            773,
+            260,
+            1225,
+            2261,
+            1303,
+            265
+          ],
+          "stop": "cap",
+          "valid_utf8": true,
+          "prompt_length": 9,
+          "trace": [
+            {
+              "token": 330,
+              "logp": -2.088808536529541,
+              "unconstrained": 330,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 528,
+              "logp": -0.44568198919296265,
+              "unconstrained": 528,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 3806,
+              "logp": -1.0607192516326904,
+              "unconstrained": 3806,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 722,
+              "logp": -0.005355535075068474,
+              "unconstrained": 722,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -0.18537980318069458,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1494,
+              "logp": -0.9460418224334717,
+              "unconstrained": 1494,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1050,
+              "logp": -0.6764950156211853,
+              "unconstrained": 1050,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 767,
+              "logp": -1.1971243619918823,
+              "unconstrained": 767,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 773,
+              "logp": -0.0008667526417411864,
+              "unconstrained": 773,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 269,
+              "logp": -0.8035423159599304,
+              "unconstrained": 269,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2261,
+              "logp": -1.0394476652145386,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -0.10353757441043854,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -0.9273474812507629,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 955,
+              "logp": -0.35994938015937805,
+              "unconstrained": 955,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1172,
+              "logp": -0.0173284113407135,
+              "unconstrained": 1172,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 628,
+              "logp": -1.2476654052734375,
+              "unconstrained": 628,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1494,
+              "logp": -0.022177428007125854,
+              "unconstrained": 1494,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 437,
+              "logp": -0.04389534518122673,
+              "unconstrained": 437,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 330,
+              "logp": -0.6867825388908386,
+              "unconstrained": 330,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 528,
+              "logp": -0.22632937133312225,
+              "unconstrained": 528,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 3806,
+              "logp": -0.02923743613064289,
+              "unconstrained": 3806,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 722,
+              "logp": -0.0006845038151368499,
+              "unconstrained": 722,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -0.04803745448589325,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1494,
+              "logp": -0.36583033204078674,
+              "unconstrained": 1494,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1050,
+              "logp": -0.03024705871939659,
+              "unconstrained": 1050,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 767,
+              "logp": -0.06528741121292114,
+              "unconstrained": 767,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 773,
+              "logp": -0.00036173476837575436,
+              "unconstrained": 773,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 260,
+              "logp": -0.6396721005439758,
+              "unconstrained": 260,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1225,
+              "logp": -0.9881529211997986,
+              "unconstrained": 1225,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2261,
+              "logp": -1.1136062145233154,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -0.18912433087825775,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -0.5730146765708923,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "text": "汉字「山」的起源是",
+        "kind": "before",
+        "path": "tiles",
+        "probes": [
+          "image",
+          "grid",
+          "stream",
+          "glyphs",
+          "symbols",
+          "balanced"
+        ],
+        "original": "8bab97f469b4d83fc2956b49d2b691074d879ff740629c0bc3f9b6d03c3f1db7",
+        "logits": "a1550dcfa808b565672430888879fffcd246ca013f8edf4071ec766008935020",
+        "files": {
+          "input-5.png": {
+            "format": "ink-grid-32/1",
+            "columns": 9,
+            "rows": 1,
+            "length": 9,
+            "escapes": 0,
+            "sha256": "8bab97f469b4d83fc2956b49d2b691074d879ff740629c0bc3f9b6d03c3f1db7"
+          },
+          "answer-5.png": {
+            "format": "ink-grid-32/1",
+            "columns": 32,
+            "rows": 1,
+            "length": 32,
+            "escapes": 0,
+            "sha256": "9d793c80603edb7a2c69e7033b9fad12c9e0aec1d4804e731770550307c83572"
+          }
+        },
+        "prefix": [
+          16369,
+          2261,
+          1303,
+          808,
+          769,
+          810,
+          265,
+          924,
+          1026,
+          336
+        ],
+        "reply": {
+          "text": "汉字的发展历史，是汉字的发展历史。汉字的发展历史可以追溯到汉字的",
+          "ids": [
+            2261,
+            1303,
+            265,
+            561,
+            831,
+            1494,
+            1050,
+            260,
+            336,
+            2261,
+            1303,
+            265,
+            561,
+            831,
+            1494,
+            1050,
+            269,
+            2261,
+            1303,
+            265,
+            561,
+            831,
+            1494,
+            1050,
+            489,
+            397,
+            2288,
+            8413,
+            566,
+            2261,
+            1303,
+            265
+          ],
+          "stop": "cap",
+          "valid_utf8": true,
+          "prompt_length": 10,
+          "trace": [
+            {
+              "token": 2261,
+              "logp": -2.6162495613098145,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -0.9789900779724121,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -1.2971928119659424,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 561,
+              "logp": -2.184436559677124,
+              "unconstrained": 561,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 831,
+              "logp": -0.7118075489997864,
+              "unconstrained": 831,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1494,
+              "logp": -1.8319085836410522,
+              "unconstrained": 1494,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1050,
+              "logp": -0.5747147798538208,
+              "unconstrained": 1050,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 260,
+              "logp": -1.300502061843872,
+              "unconstrained": 260,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 336,
+              "logp": -2.6542422771453857,
+              "unconstrained": 336,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2261,
+              "logp": -2.0521860122680664,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -0.21636153757572174,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -1.3504173755645752,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 561,
+              "logp": -1.0155903100967407,
+              "unconstrained": 561,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 831,
+              "logp": -0.0871051624417305,
+              "unconstrained": 831,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1494,
+              "logp": -1.2081109285354614,
+              "unconstrained": 1494,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1050,
+              "logp": -0.22693845629692078,
+              "unconstrained": 1050,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 269,
+              "logp": -1.2121814489364624,
+              "unconstrained": 269,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2261,
+              "logp": -0.8870236873626709,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -0.12329857796430588,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -1.246910810470581,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 561,
+              "logp": -0.34105798602104187,
+              "unconstrained": 561,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 831,
+              "logp": -0.10174679011106491,
+              "unconstrained": 831,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1494,
+              "logp": -1.2550839185714722,
+              "unconstrained": 1494,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1050,
+              "logp": -0.3328489363193512,
+              "unconstrained": 1050,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 489,
+              "logp": -0.80251145362854,
+              "unconstrained": 489,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 397,
+              "logp": -0.23764033615589142,
+              "unconstrained": 397,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2288,
+              "logp": -0.27852797508239746,
+              "unconstrained": 2288,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 8413,
+              "logp": -0.0015489972429350019,
+              "unconstrained": 8413,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 566,
+              "logp": -0.14652203023433685,
+              "unconstrained": 566,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2261,
+              "logp": -1.4492878913879395,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -1.1454837322235107,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -0.8661801218986511,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "text": "汉字「水」的起源是",
+        "kind": "after",
+        "path": "tiles",
+        "probes": [
+          "image",
+          "grid",
+          "stream",
+          "glyphs",
+          "symbols",
+          "balanced"
+        ],
+        "original": "67dbe5cd82fc7d5d13958dc358650af5f2223b5fcf28534b5fac0297aa993307",
+        "logits": "bf0de9f2e57d6601357f341b3c8fe349f396b9255a5fe36f3444f417de3e504d",
+        "files": {
+          "input-6.png": {
+            "format": "ink-grid-32/1",
+            "columns": 9,
+            "rows": 1,
+            "length": 9,
+            "escapes": 0,
+            "sha256": "70f4a68d51615a7dbee02e9aa0828cae036da14e49507b792f82725f1a60f606"
+          },
+          "answer-6.png": {
+            "format": "ink-grid-32/1",
+            "columns": 32,
+            "rows": 1,
+            "length": 32,
+            "escapes": 0,
+            "sha256": "0c2d7aaad5289309684c083cb27bcfbf481c12043458227803cf00ead4553a10"
+          }
+        },
+        "prefix": [
+          16369,
+          2261,
+          1303,
+          808,
+          798,
+          810,
+          265,
+          924,
+          1026,
+          336
+        ],
+        "reply": {
+          "text": "汉字的发音，是指在汉字的发音时，由于汉字的发音，使用的时间不同，",
+          "ids": [
+            2261,
+            1303,
+            265,
+            561,
+            1106,
+            260,
+            336,
+            899,
+            334,
+            2261,
+            1303,
+            265,
+            561,
+            1106,
+            513,
+            260,
+            584,
+            436,
+            2261,
+            1303,
+            265,
+            561,
+            1106,
+            260,
+            684,
+            439,
+            265,
+            513,
+            858,
+            415,
+            545,
+            260
+          ],
+          "stop": "cap",
+          "valid_utf8": true,
+          "prompt_length": 10,
+          "trace": [
+            {
+              "token": 2261,
+              "logp": -2.4247140884399414,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -0.937208354473114,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -1.3151196241378784,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 561,
+              "logp": -2.0930447578430176,
+              "unconstrained": 561,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1106,
+              "logp": -0.9236621260643005,
+              "unconstrained": 1106,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 260,
+              "logp": -1.2543869018554688,
+              "unconstrained": 260,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 336,
+              "logp": -2.9927401542663574,
+              "unconstrained": 336,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 899,
+              "logp": -2.0788869857788086,
+              "unconstrained": 899,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 334,
+              "logp": -2.049908399581909,
+              "unconstrained": 334,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2261,
+              "logp": -1.1921837329864502,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -0.2684047222137451,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -1.6756412982940674,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 561,
+              "logp": -1.2754478454589844,
+              "unconstrained": 561,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1106,
+              "logp": -0.010240630246698856,
+              "unconstrained": 1106,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 513,
+              "logp": -2.1928534507751465,
+              "unconstrained": 513,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 260,
+              "logp": -0.6088019013404846,
+              "unconstrained": 260,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 584,
+              "logp": -2.7282214164733887,
+              "unconstrained": 584,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 436,
+              "logp": -0.6077312231063843,
+              "unconstrained": 436,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 2261,
+              "logp": -1.9231184720993042,
+              "unconstrained": 2261,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1303,
+              "logp": -0.12396541982889175,
+              "unconstrained": 1303,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -0.7994315028190613,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 561,
+              "logp": -0.9600391387939453,
+              "unconstrained": 561,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 1106,
+              "logp": -0.008057706989347935,
+              "unconstrained": 1106,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 260,
+              "logp": -2.3430495262145996,
+              "unconstrained": 260,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 684,
+              "logp": -2.5665524005889893,
+              "unconstrained": 684,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 439,
+              "logp": -0.7730652689933777,
+              "unconstrained": 439,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 265,
+              "logp": -1.5806268453598022,
+              "unconstrained": 265,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 513,
+              "logp": -1.764997959136963,
+              "unconstrained": 513,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 858,
+              "logp": -0.11699339747428894,
+              "unconstrained": 858,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 415,
+              "logp": -1.7367033958435059,
+              "unconstrained": 415,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 545,
+              "logp": -1.0922949314117432,
+              "unconstrained": 545,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            },
+            {
+              "token": 260,
+              "logp": -0.5990511775016785,
+              "unconstrained": 260,
+              "gate": 0.0,
+              "copy_share": 0.0,
+              "address": -1,
+              "address_share": 0.0
+            }
+          ]
+        }
+      }
+    ],
+    "edit_cell": 3,
+    "maximum_logit_change": 1.6526031494140625,
+    "changed_logits": 16384
+  },
+  "universe": {
+    "sheets": 136,
+    "points": 1112064,
+    "escapes": 1083529,
+    "symbols": 4355224,
+    "bytes": 21947168,
+    "chain": "a5707120a0b34232d75c2b99900895f07dcaa83142fbeb85fb3593f3dcb7f0c3",
+    "seconds": 91.42901701852679
+  },
+  "negative": {
+    "rejected": 8,
+    "automatic": {
+      "one_pixel": {
+        "path": "image",
+        "sha256": "cddd7a2e9e22c15926bbe7aabaeca14d13340468b833a8e586eb5500a9ba8ec4"
+      },
+      "white": {
+        "path": "image",
+        "sha256": "5f4ecdb7b71c3e403983fe405cddcdc2f2576b655fdb3e80d94a6f7c32e58bc2"
+      },
+      "extra_row": {
+        "path": "image",
+        "sha256": "181f1bc6312bb7f25a7bdee3193af4d67dc1ca08eabf7fb08e1c811bb8f4bdb7"
+      }
+    }
+  },
+  "run": "827f0db2e9e54dc38bd26a0370c73555",
+  "seconds": 167.91746392287314,
+  "peak_kib": 1351420
+}
