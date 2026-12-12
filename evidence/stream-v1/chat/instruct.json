@@ -1,0 +1,234 @@
+{
+  "inputs": {
+    "evidence/stream-v1/chat-data-plan.md": "918c8bf89481b0a054609919d7bbbfb8922858ce4f4d6bf908fc929fe2312aaf",
+    "evidence/stream-v1/language-reservation.json": "ce9750d473bf9cea746924a9a3ef83fe6eeaaff630d6d7ec2b5c48ec6e6857e7",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_dialogue.py": "fbf4ae0241e309abfa5b81b3564ef874effe9e28473687fb02980fd5d187de24",
+    "research/stream_turns.py": "935ce74d69bb6f3ce6d49dd7220673956e691b3fcfaeda9d0494e70c0d086876",
+    "research/stream_filter.py": "ac5caa2b2ed904daab977ac04bcd756f97daed9b73aae35285ffc833a20d2a03",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "evidence/stream-v1/corpus-sources.json": "abd91ab6a74d0b753c85cf55bf4ad58e70d6967f8d0390ce489eb3d2d3bf2103",
+    "evidence/stream-v1/chat/sources.json": "d6e827d8eb445f4ff394a91401a3b21607f411e7a77e5651e1ea0e6218c797d7",
+    "evidence/native-glyph-v1/dialogue-data.json": "84e5fc22751c5a1c53ca15248cda0df0d8f427af3b1a896ed7873b8352f92314",
+    "research/stream_instructions.py": "9829649e634c7cbf634140f8861846e5d15756bc0b35d85060f4bc5a38aec145",
+    ".local/native-glyph-v1/oasst1/validation-00000-of-00001-134b8fd0c89408b6.parquet": "24002597bb13a7edd42d92f773762f25e285f72c31a70449393d0ded1dc7b416",
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/crosswoz/val.json.zip": "b2b717990f6f0a1c98daaf5dc465e61d42f7de69c0d31e88e674275b1f34c94c",
+    ".local/stream-v1/corpus/instructions/data/smol-magpie-ultra/train-00000-of-00006.parquet": "512cb90bf3c8a6772e97c43977d10177b2726118a107eaf8de4797a604e09df8",
+    ".local/stream-v1/corpus/instructions/data/smol-magpie-ultra/train-00001-of-00006.parquet": "abd9a7addee6a33448a887dfa8f2d405f3ad5ad25ed7a87b6bbebdce1232d0ab",
+    ".local/stream-v1/corpus/instructions/data/smol-magpie-ultra/train-00002-of-00006.parquet": "f4271506f5ece9c1c1a5bcbaa9c5a39c7334be6830a2a25c1597985578751172",
+    ".local/stream-v1/corpus/instructions/data/smol-magpie-ultra/train-00003-of-00006.parquet": "397604789df6e8c874a542a5f71db65838e829bdf0d61eeafeb119fed80bf517",
+    ".local/stream-v1/corpus/instructions/data/smol-magpie-ultra/train-00004-of-00006.parquet": "f270bf6178b6f157907ff267cd7fe7f175513eeda5340b5cf7dbb439faaa3bae",
+    ".local/stream-v1/corpus/instructions/data/smol-magpie-ultra/train-00005-of-00006.parquet": "da97a3af7cff06a6f29f7f3791cc319b2c31a1795d74cf22d9abf1a074bf31c7",
+    ".local/stream-v1/corpus/instructions/data/smol-constraints/train-00000-of-00001.parquet": "3369eaff911d3511ee21561a3b8607e1acfd773a6ade80f4759490ffdcce7ba4",
+    ".local/stream-v1/corpus/instructions/data/smol-summarize/train-00000-of-00001.parquet": "6fb82c0cb0b6bc4cc484057b035b59d83da8a32cd675379628bc7d295a139229",
+    ".local/stream-v1/corpus/instructions/data/smol-rewrite/train-00000-of-00001.parquet": "12c7df2f0ec53fa35c329c1d10243cbb744bb04b6c52823db8e464835747ccba",
+    ".local/stream-v1/corpus/instructions/data/metamathqa-50k/train-00000-of-00001.parquet": "6243bca8a78ff78e79ed813bf024cb1147ca6683ad7c7d8af774d1a82db94a96"
+  },
+  "counts": {
+    "smol-magpie-ultra/candidates": 286135,
+    "smol-constraints/candidates": 34424,
+    "smol-summarize/candidates": 96356,
+    "smol-rewrite/candidates": 53342,
+    "metamathqa-50k/candidates": 47500
+  },
+  "groups": {
+    "smol-magpie-ultra": {
+      "added": {
+        "fit": {
+          "positions": 179808857,
+          "supervised": 151996012,
+          "episodes": 242222,
+          "queries": 0,
+          "answers": 409443,
+          "images": 0,
+          "sources": 0,
+          "families": 232395
+        },
+        "dev": {
+          "positions": 371408,
+          "supervised": 315121,
+          "episodes": 495,
+          "queries": 0,
+          "answers": 863,
+          "images": 0,
+          "sources": 0,
+          "families": 470
+        }
+      },
+      "removed": {
+        "later pair too long": 210035,
+        "lower quality stratum": 123402,
+        "loop": 35041,
+        "invalid turns or length": 6333,
+        "identity or contact": 978,
+        "held-mlqa-en": 468,
+        "repeated input": 501,
+        "of which conflicting replies": 501,
+        "held-arc": 74,
+        "held-hellaswag": 2,
+        "held-arc-easy": 10,
+        "held-boolq": 9,
+        "held-xquad-en": 2
+      }
+    },
+    "smol-constraints": {
+      "added": {
+        "fit": {
+          "positions": 7610399,
+          "supervised": 4815998,
+          "episodes": 31765,
+          "queries": 0,
+          "answers": 31765,
+          "images": 0,
+          "sources": 0,
+          "families": 31536
+        },
+        "dev": {
+          "positions": 13595,
+          "supervised": 8481,
+          "episodes": 62,
+          "queries": 0,
+          "answers": 62,
+          "images": 0,
+          "sources": 0,
+          "families": 61
+        }
+      },
+      "removed": {
+        "repeated input": 2324,
+        "of which conflicting replies": 2324,
+        "held-mlqa-en": 4,
+        "invalid turns or length": 149,
+        "loop": 5,
+        "duplicate episode": 94,
+        "identity or contact": 7,
+        "held-arc": 8,
+        "held-boolq": 4,
+        "held-arc-easy": 2
+      }
+    },
+    "smol-summarize": {
+      "added": {
+        "fit": {
+          "positions": 24860372,
+          "supervised": 5144949,
+          "episodes": 77169,
+          "queries": 0,
+          "answers": 77169,
+          "images": 0,
+          "sources": 0,
+          "families": 73811
+        },
+        "dev": {
+          "positions": 43786,
+          "supervised": 9092,
+          "episodes": 134,
+          "queries": 0,
+          "answers": 134,
+          "images": 0,
+          "sources": 0,
+          "families": 124
+        }
+      },
+      "removed": {
+        "invalid turns or length": 18948,
+        "held-arc": 4,
+        "identity or contact": 68,
+        "held-mlqa-en": 20,
+        "loop": 1,
+        "repeated input": 9,
+        "of which conflicting replies": 9,
+        "duplicate episode": 1,
+        "held-boolq": 2
+      }
+    },
+    "smol-rewrite": {
+      "added": {
+        "fit": {
+          "positions": 20264198,
+          "supervised": 8882508,
+          "episodes": 53227,
+          "queries": 0,
+          "answers": 53227,
+          "images": 0,
+          "sources": 0,
+          "families": 48031
+        },
+        "dev": {
+          "positions": 39523,
+          "supervised": 17351,
+          "episodes": 101,
+          "queries": 0,
+          "answers": 101,
+          "images": 0,
+          "sources": 0,
+          "families": 92
+        }
+      },
+      "removed": {
+        "identity or contact": 3,
+        "held-arc": 2,
+        "loop": 2,
+        "invalid turns or length": 4,
+        "malformed": 3
+      }
+    },
+    "metamathqa-50k": {
+      "added": {
+        "fit": {
+          "positions": 9602002,
+          "supervised": 7121613,
+          "episodes": 34211,
+          "queries": 0,
+          "answers": 34211,
+          "images": 0,
+          "sources": 0,
+          "families": 33983
+        },
+        "dev": {
+          "positions": 20120,
+          "supervised": 15219,
+          "episodes": 66,
+          "queries": 0,
+          "answers": 66,
+          "images": 0,
+          "sources": 0,
+          "families": 66
+        }
+      },
+      "removed": {
+        "invalid turns or length": 215,
+        "repeated input": 12719,
+        "of which conflicting replies": 12719,
+        "held-mlqa-en": 88,
+        "loop": 35,
+        "identity or contact": 5,
+        "duplicate episode": 161
+      }
+    }
+  },
+  "files": {
+    "metamathqa-50k/dev.idx": "9e59fc4f3f35ff66b0b8e16b8096f55fe72dcdeefa884367258b726e884916e0",
+    "metamathqa-50k/dev.u16": "a609613ce3c1fad4ebd11de9cdf1061f78ef34ba4f909f0df82ace21cddaa163",
+    "metamathqa-50k/fit.idx": "f2c9eb04f798e3ae4ebe28b41f3643f86176aef4d36d20d27350f657ed336980",
+    "metamathqa-50k/fit.u16": "4a058783478cb4a02e0483f2768e5649b2481843229016b5d2f8be21201fab16",
+    "smol-constraints/dev.idx": "2e7c9e8978c08a15a1667d1f89c344969e3449e98241d40d939710f0b6f144a5",
+    "smol-constraints/dev.u16": "2bb78e500dd72d32af8095ac14daa2aa04a8ed4e9fef0c57b87dffae891fc7ae",
+    "smol-constraints/fit.idx": "fc2482adffb793a2472c84b1133493812fd40cee174865dde8ad8db7185105cc",
+    "smol-constraints/fit.u16": "edd70b40e1db6c683ad0e46085a460e366d727c13e2a162d79c20be8257614b1",
+    "smol-magpie-ultra/dev.idx": "80b845128eab080e0427841bd0c1ed6f8636c617c59cbd2b503bbffaa61e0a94",
+    "smol-magpie-ultra/dev.u16": "db373e2e96e8ddb6d327b059fb176a47e9a3c51baf37e25dd2616270a2c85fe8",
+    "smol-magpie-ultra/fit.idx": "0561742a3fcd4470dfb4e63c5421b116a2d7b532555273314c48126238a7c29f",
+    "smol-magpie-ultra/fit.u16": "d6267c59be56674b7a5afd785c730fdb22ce15797f4b396e2548be90ec63f1cd",
+    "smol-rewrite/dev.idx": "3774ea277743e09902f05a53e03dde55235e2c09258a1b9cf12aa79934f72a52",
+    "smol-rewrite/dev.u16": "e0430990e173665a0aa480d54983912846f4ee4443b95b381778d2bc7502ea2d",
+    "smol-rewrite/fit.idx": "eca1b08c1d916fb51e1d327791306e557d7b83369463815f335b62567d02018e",
+    "smol-rewrite/fit.u16": "824bd34d40ed9704d20b571409cc4e952aca39e3f8bcd747c7d0a69dfe725b1c",
+    "smol-summarize/dev.idx": "e510802df1afd4f00fe31aeddf6f55992dc423d63fe2b22645db55bb90c72244",
+    "smol-summarize/dev.u16": "c2a4a0fc2fc3b1acd9718a9bffd9742c0cfdd1418bd2f462ee845ebf5d7b4e94",
+    "smol-summarize/fit.idx": "823bc781df58f57454aa43950fe38b19cac5178655c56b0d850e914f3e01a249",
+    "smol-summarize/fit.u16": "167faf6c141741b62e5d4a20d1d99920e317a26af16729d933dc6395903594a4"
+  },
+  "alphabet": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+  "seconds": 1971.3837035875767
+}
