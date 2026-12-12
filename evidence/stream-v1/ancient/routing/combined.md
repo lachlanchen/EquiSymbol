@@ -1,0 +1,9 @@
+# Complete automatic camera
+
+The [third layout test](README.md) cleared its controls. The paired character tests on the same 96 original scans remain closed. A good projection and a good routing test need not produce a useful end-to-end camera.
+
+After both character releases close, use the first detector priority of the chart study, then the fixed three layout rules. If the selected type bank passes its original paired comparisons and the original image-preservation test passes, choose its single development setting. Otherwise use the first column reader only if its deployment test passed. If neither qualifies leave the camera unchanged. Unaccepted pages continue through the earlier camera.
+
+Check every original page from all 48 evaluation books in order through the attached model. No request-side crops, orientation hint, class key or filename. Store both transmitted glyph bank fingerprints and the model's separate predicted transcript. Require all column decisions to reproduce the frozen answer pixels and projection, and verify every original rectangle on the source plane. Inspect the first accepted and deferred pages. Count deferred, earlier branches and any processing errors; score a failed reply as empty. Reuse the unchanged paired character metrics, including the cyclic wrong-page control, against the original general camera. This is an implementation and routing regression check on reused data. Activate the product path only if the three layout conditions passed, every selected output reproduces, all character comparison lower endpoints remain positive, and at least one correctly preserved scan is returned. A failure keeps the previous route. Retain private pictures and text. No new fit, one CPU, 5 GiB maximum, zero swap, at most ninety minutes.
+
+The [old chart and horizontal pages](han-result.json) are already bound to the exact detector and cutoffs. Do not claim this comparison tests deeply mixed layout, graphs or current web fonts.
