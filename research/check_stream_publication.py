@@ -177,7 +177,14 @@ def run(source, k, book, rows, fetch, elapsed, routes):
     unique = {}
     for index, row in rows:
         if index in unique:
-            assert unique[index]["text"] == row["text"] and unique[index]["drawings"] == row["drawings"]
+            # 'placed' is a destination rectangle on each rendered page.
+            # Everything describing the actual digital image must agree.
+            a, b = unique[index], row
+            assert a["text"] == b["text"]
+            for left, right in zip(a["drawings"], b["drawings"], strict=True):
+                assert {k: v for k, v in left.items() if k != "placed"} == {
+                    k: v for k, v in right.items() if k != "placed"
+                }
         unique[index] = row
     out = []
     counts = Counter(
