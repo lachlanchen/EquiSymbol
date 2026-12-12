@@ -20,3 +20,9 @@ The [test freeze](freeze.json) used CPU scores for the five translated views. Tw
 The aggregate error on the original panel motivated this intervention, so this is a reused evaluation. In a photographed document, deciding that a region even contains one sign requires [another model](../../isolation/README.md). The table scores the isolated character decision.
 
 [Prediction code](../../../../radial/stream_readability.py) · [Fit and freeze](../../../../research/fit_stream_readability.py) · [Pairing and replay](../../../../research/score_stream_readability.py) · [Live layer](../../../../radial/stream_uncoded.py)
+
+## After automatic page and sign routing
+
+We [applied](applied.json) the selected threshold to every output in the original CPU camera ledger, and [checked](../../../../research/check_stream_uncoded.py) fresh calls on 27 first occurrences across sources and outcomes. Automatic routing had produced 12,866 single-sign readings over the 13,701 historical drawings. Of these, 9,034 survive, including 8,581 correct. The remaining routes contribute 21 exact strings. Keeping the doubtful regions as pictures removes 2,268 incorrect assignments and 1,564 correct ones. The count with exact text across the whole pipeline falls from 10,166 to 8,602. Six unseen characters still receive single-sign codes. On 1,958 simulated camera changes, the rule removes 343 mistakes and 263 correct readings. On 1,598 modern controls it suppresses one wrong historical label, preserving all 1,572 exact strings.
+
+Use `KeepInk.attach(agent, card).see(image, question)` in the [unified model](../../../../radial/stream_unified.py). The second return value records the decisions on the source and the question, with image hashes. This policy acts only when the underlying camera has actually delivered an isolated historical sign. An abstention carries the entire original image. A language model can still misinterpret a picture or answer incorrectly.
