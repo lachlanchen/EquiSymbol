@@ -1,0 +1,86 @@
+{
+  "inputs": {
+    "research/train_stream_illustrate.py": "716161fc19c7b443479ab030b7b1fbe15430635d4006fc6da731d70c3c8e2b28",
+    "research/train_stream_interleaved.py": "7eca499d9a9fca1bb1ef8172b8aba34174f6a1c8ffcdd9ed4a03a88d2ba809d5",
+    "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+    "research/stream_exam_kit.py": "1771fa90a999f92968579d2755a3c8a623bfe1cf391488696822f0fafa670b4a",
+    "research/check_stream_edition_data.py": "a616ea3e2495fbf25589ad8106be8802656839760585df25b1ffe43e2f0b15e1",
+    "radial/stream_atlas.py": "4c62c3591612459448bd1986bcb414b3f2263ee3002a0f5e5f92900e51846b79",
+    "radial/stream_interleaved.py": "616c40f5ce5718af8fc8039a74f29a325631a106e248f3ec7a8c1b49e5e231bb",
+    "radial/stream_illustrate.py": "86abc960942ad2a4823ac2b8a8fa5ddbef1a71e4d0ebaf8bc3c6ecdc17418a97",
+    "radial/stream_mix_decode.py": "b74960d3e0ff63c4b91637ea0b197f7d880a7fb8933146f6ea72479e7b6b3bc3",
+    "radial/stream_language.py": "3f19c1914f0e0ca6f431246ccfa6853e147fc235bcd244cdd2ab4148b0fedde2"
+  },
+  "script": "4adf6218c27b339bfcce865e1dcc748142d68a5a7f6d5eaf22fac506355c5d27",
+  "source": "64933e3638d4883d7885697338b00a1019f9a7cda13681d918e3d55d74ce79d8",
+  "replay": "4e84144eb181894c5bdcec6464b083dfb021b731ec278adb9405be58146b144c",
+  "checks": [
+    {
+      "arm": "ordinary",
+      "requests": [
+        37268,
+        37270
+      ],
+      "actions": 8,
+      "dense_error": 2.384185791015625e-07,
+      "nonzero_gradient_tensors": 64
+    },
+    {
+      "arm": "ordinary",
+      "requests": [
+        1,
+        5
+      ],
+      "actions": 66,
+      "dense_error": 8.940696716308594e-08,
+      "nonzero_gradient_tensors": 64
+    },
+    {
+      "arm": "ordinary",
+      "requests": [
+        37269,
+        37271
+      ],
+      "actions": 91,
+      "dense_error": 2.384185791015625e-07,
+      "nonzero_gradient_tensors": 77
+    },
+    {
+      "arm": "pointer",
+      "requests": [
+        37268,
+        37270
+      ],
+      "actions": 8,
+      "dense_error": 3.0994415283203125e-06,
+      "nonzero_gradient_tensors": 68
+    },
+    {
+      "arm": "pointer",
+      "requests": [
+        1,
+        5
+      ],
+      "actions": 66,
+      "dense_error": 1.9073486328125e-06,
+      "nonzero_gradient_tensors": 68
+    },
+    {
+      "arm": "pointer",
+      "requests": [
+        37269,
+        37271
+      ],
+      "actions": 91,
+      "dense_error": 1.6689300537109375e-06,
+      "nonzero_gradient_tensors": 81
+    }
+  ],
+  "resources": {
+    "peak_bytes": 1757827072,
+    "swap_bytes": 0,
+    "seconds": 33.1784946937114,
+    "cpu_seconds": 34.513065079,
+    "cpu": 1
+  }
+}
