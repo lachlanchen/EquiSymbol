@@ -18,3 +18,17 @@ The [decision rule](plan.md) predates [calibration](selection.json) and the [tes
 A [directional check](axis.md) compared the contrast of projected ink along the two axes. The 24 earlier development scans and the earlier error selected a maximum ratio of 1.10. It retained 22 detections and rejected the contents page. When replayed on the earlier comparison it retained 91 scans, all 115 chart decisions and zero column decisions on controls. These data informed the change.
 
 On [48 separate scans](axis-scans.json) from 24 additional groups, 42 passed the unchanged column gate and all 42 remained after the direction test. On [288 additional dictionary pages](axis-sources.json), 96 per book, three passed the column gate. The direction test rejected two contents pages but admitted a multiple-choice answer key in the affix dictionary (PDF page 615). Thus the second automatic decision **also failed**. An answer key can exhibit real structure in both directions. [Decision file](axis-result.json) · [Computation](../../../../radial/stream_read_direction.py)
+
+## A visual check on 48 proposed characters
+
+The [third rule](glyphs.md) reads the proposed grid at 48 positions before accepting its layout. The [development choice](han-choice.json) required 44 Han predictions, equivalent here to a threshold of 90%. It retained 22 of 24 originals. The answer key had only four such predictions.
+
+| Page sample | Column scans accepted | False column decisions on controls | Chart pages retained |
+| --- | ---: | ---: | ---: |
+| First comparison, reused | 87 / 96 | 0 / 597 | 115 / 115 |
+| Direction comparison, reused | 39 / 48 | 0 / 288 | — |
+| Additional pages | 45 / 48 | 0 / 384 | — |
+
+The [additional control pages](han-pages.json) include 96 from each of four horizontal dictionaries. Only the final row tests the change on new pages. Some works recur across samples. Across the three rows the new check rejected nine true column scans along with the answer key. All three layout conditions passed. Activating this path for reading still requires the separate paired character comparison. A plausible grid alone gives no evidence that any transcription is right.
+
+[Recorded decisions](han-result.json) · [Model layer](../../../../radial/stream_column_vote.py) · [Reproduction](../../../../research/check_stream_book_script.py). The comparison ran for 394 seconds on one CPU core, with 1.81 GB peak memory and no swap.
