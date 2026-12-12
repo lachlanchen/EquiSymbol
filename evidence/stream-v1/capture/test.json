@@ -1,0 +1,1529 @@
+{
+  "split": "test",
+  "bindings": {
+    "evidence/stream-v1/capture-plan.md": "5d60e07fc501d0c0bf8ee5ab2d98499d5b0f433725c80dc1cb26aba9b36649b7",
+    "evidence/stream-v1/optical-lock.json": "fbb2e9f7d7414d94ca16c5a7ec75b3169d54a50eb67dba64419718ef85ef0341",
+    "evidence/stream-v1/optical-panel.json": "8c88bdbd56ba47c452993a34305ac057af644ef92d9aa10b56d4280768d3cec8",
+    "evidence/stream-v1/pages.json": "1f6be7d21a645017d45bde42cb01f40645e0a11d1b41dad637da256f87ede6e0",
+    "research/check_stream_capture.py": "00a7601f22a52da96c89565f12949ad4b94b3223a1a2be152d8724c5d5ffed21",
+    "radial/stream_capture.py": "2867703dcb6d2180058467df5bc1c7570c88dc2520ab8047a3b2170b7aa1b545",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "research/stream_series.py": "7c1d4c929b9711bb31cd4ae8f7301363b85af786ef917437d4f5efe9f302d5b0",
+    "research/stream_pages.py": "f259c8a969cd27fb6986b451419334f73cf5279fc02c564f3d94bf8833cdba9f",
+    "tests/test_stream_capture.py": "060716cad558cb2c9cd3d03f5aab9444a99d3eba46691c7245a1f70d852fd5c9",
+    "models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "evidence/stream-v1/capture/dev.json": "777a2b5f278988c15a7ae4d7eebc7d7c99247bb474712df18b3773b09c0e6e6d"
+  },
+  "run": "09cd5f530f8441d8a173aa7499af10db",
+  "summary": {
+    "pages": 33,
+    "rules": {
+      "midpoint": {
+        "observed": {
+          "letters": 51063,
+          "lines": 1432,
+          "proposed": 50813,
+          "geometry_matched": 50734,
+          "geometry_inside": 50734,
+          "geometry_duplicates": 1,
+          "geometry_omitted": 329,
+          "geometry_whole": 1178,
+          "label_matched": 50709,
+          "label_inside": 50709,
+          "label_duplicates": 0,
+          "label_omitted": 354,
+          "label_whole": 1178,
+          "geometry_recall": 0.9935569786342361,
+          "geometry_precision": 0.9984452797512448,
+          "label_recall": 0.9930673873450444,
+          "label_precision": 0.9979532796725248
+        },
+        "exchanged": {
+          "letters": 51063,
+          "lines": 1432,
+          "proposed": 41607,
+          "geometry_matched": 23459,
+          "geometry_inside": 22686,
+          "geometry_duplicates": 698,
+          "geometry_omitted": 27446,
+          "geometry_whole": 0,
+          "label_matched": 1384,
+          "label_inside": 1328,
+          "label_duplicates": 0,
+          "label_omitted": 49677,
+          "label_whole": 0,
+          "geometry_recall": 0.45941288212600123,
+          "geometry_precision": 0.5452447905400534,
+          "label_recall": 0.02710377376965709,
+          "label_precision": 0.03191770615521427
+        },
+        "median_seconds": 0.2458440288901329,
+        "covered": 13585647,
+        "ink": 13661628,
+        "cells": 181045,
+        "checked": 8448
+      },
+      "ink": {
+        "observed": {
+          "letters": 51063,
+          "lines": 1432,
+          "proposed": 50814,
+          "geometry_matched": 50774,
+          "geometry_inside": 50774,
+          "geometry_duplicates": 1,
+          "geometry_omitted": 289,
+          "geometry_whole": 1209,
+          "label_matched": 50749,
+          "label_inside": 50749,
+          "label_duplicates": 0,
+          "label_omitted": 314,
+          "label_whole": 1209,
+          "geometry_recall": 0.994340324696943,
+          "geometry_precision": 0.999212815365844,
+          "label_recall": 0.9938507334077512,
+          "label_precision": 0.9987208249694965
+        },
+        "exchanged": {
+          "letters": 51063,
+          "lines": 1432,
+          "proposed": 41638,
+          "geometry_matched": 23327,
+          "geometry_inside": 22561,
+          "geometry_duplicates": 702,
+          "geometry_omitted": 27549,
+          "geometry_whole": 0,
+          "label_matched": 1392,
+          "label_inside": 1337,
+          "label_duplicates": 2,
+          "label_omitted": 49669,
+          "label_whole": 0,
+          "geometry_recall": 0.45682784011906863,
+          "geometry_precision": 0.5418367837071906,
+          "label_recall": 0.02726044298219846,
+          "label_precision": 0.03211009174311927
+        },
+        "median_seconds": 0.315268499776721,
+        "covered": 13585647,
+        "ink": 13661628,
+        "cells": 181045,
+        "checked": 8448
+      }
+    },
+    "paired": {
+      "geometry": {
+        "amount": 40,
+        "recall": 0.0007833460627068523,
+        "ci": [
+          0.0004585486419066374,
+          0.0011132190666033267
+        ],
+        "gains": 21,
+        "losses": 3
+      },
+      "label": {
+        "amount": 40,
+        "recall": 0.0007833460627068523,
+        "ci": [
+          0.00045853409088087506,
+          0.0011077959311767453
+        ],
+        "gains": 21,
+        "losses": 3
+      }
+    },
+    "read_seconds": 8.445528604090214,
+    "by_page": [
+      {
+        "png": "304ee9b1a790c7bf1dac09271a9812664ae2b5f526a3ded5396ded208b0fe50d",
+        "page": 17,
+        "midpoint": {
+          "letters": 1827,
+          "lines": 49,
+          "proposed": 1821,
+          "geometry": {
+            "matched": 1819,
+            "inside": 1819,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 39
+          },
+          "label": {
+            "matched": 1817,
+            "inside": 1817,
+            "duplicates": 0,
+            "omitted": 10,
+            "whole": 39
+          }
+        },
+        "ink": {
+          "letters": 1827,
+          "lines": 49,
+          "proposed": 1822,
+          "geometry": {
+            "matched": 1821,
+            "inside": 1821,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 41
+          },
+          "label": {
+            "matched": 1819,
+            "inside": 1819,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 41
+          }
+        }
+      },
+      {
+        "png": "2dc59693e8813e54ea9ea379948efa300b147b2acc59655f2fb104b86c5c9483",
+        "page": 34,
+        "midpoint": {
+          "letters": 1794,
+          "lines": 50,
+          "proposed": 1790,
+          "geometry": {
+            "matched": 1786,
+            "inside": 1786,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 43
+          },
+          "label": {
+            "matched": 1785,
+            "inside": 1785,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 43
+          }
+        },
+        "ink": {
+          "letters": 1794,
+          "lines": 50,
+          "proposed": 1790,
+          "geometry": {
+            "matched": 1788,
+            "inside": 1788,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 43
+          },
+          "label": {
+            "matched": 1787,
+            "inside": 1787,
+            "duplicates": 0,
+            "omitted": 7,
+            "whole": 43
+          }
+        }
+      },
+      {
+        "png": "bdb95f9a3ca681aee126e7652c7565b87ea794c760eb1de9cccb3b774cad95ff",
+        "page": 51,
+        "midpoint": {
+          "letters": 2249,
+          "lines": 63,
+          "proposed": 2242,
+          "geometry": {
+            "matched": 2240,
+            "inside": 2240,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 54
+          },
+          "label": {
+            "matched": 2240,
+            "inside": 2240,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 54
+          }
+        },
+        "ink": {
+          "letters": 2249,
+          "lines": 63,
+          "proposed": 2242,
+          "geometry": {
+            "matched": 2241,
+            "inside": 2241,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 55
+          },
+          "label": {
+            "matched": 2241,
+            "inside": 2241,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 55
+          }
+        }
+      },
+      {
+        "png": "3e9a9a3f605e6885a5d2de125ab8c49d5721688509a475b576e5d0f6f1d34cca",
+        "page": 68,
+        "midpoint": {
+          "letters": 2149,
+          "lines": 60,
+          "proposed": 2131,
+          "geometry": {
+            "matched": 2129,
+            "inside": 2129,
+            "duplicates": 0,
+            "omitted": 20,
+            "whole": 45
+          },
+          "label": {
+            "matched": 2129,
+            "inside": 2129,
+            "duplicates": 0,
+            "omitted": 20,
+            "whole": 45
+          }
+        },
+        "ink": {
+          "letters": 2149,
+          "lines": 60,
+          "proposed": 2131,
+          "geometry": {
+            "matched": 2130,
+            "inside": 2130,
+            "duplicates": 0,
+            "omitted": 19,
+            "whole": 45
+          },
+          "label": {
+            "matched": 2130,
+            "inside": 2130,
+            "duplicates": 0,
+            "omitted": 19,
+            "whole": 45
+          }
+        }
+      },
+      {
+        "png": "8d437e93102a57dc1cd3a536fd3cad9bdae123d530e253abb0f05cd300f2215d",
+        "page": 85,
+        "midpoint": {
+          "letters": 1400,
+          "lines": 39,
+          "proposed": 1395,
+          "geometry": {
+            "matched": 1395,
+            "inside": 1395,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 34
+          },
+          "label": {
+            "matched": 1394,
+            "inside": 1394,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 34
+          }
+        },
+        "ink": {
+          "letters": 1400,
+          "lines": 39,
+          "proposed": 1395,
+          "geometry": {
+            "matched": 1395,
+            "inside": 1395,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 34
+          },
+          "label": {
+            "matched": 1394,
+            "inside": 1394,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 34
+          }
+        }
+      },
+      {
+        "png": "edb166fc35dab782db8e82db4c4711e01ca92ccbc63558f352d45835277aff2b",
+        "page": 102,
+        "midpoint": {
+          "letters": 1849,
+          "lines": 52,
+          "proposed": 1806,
+          "geometry": {
+            "matched": 1803,
+            "inside": 1803,
+            "duplicates": 0,
+            "omitted": 46,
+            "whole": 44
+          },
+          "label": {
+            "matched": 1803,
+            "inside": 1803,
+            "duplicates": 0,
+            "omitted": 46,
+            "whole": 44
+          }
+        },
+        "ink": {
+          "letters": 1849,
+          "lines": 52,
+          "proposed": 1806,
+          "geometry": {
+            "matched": 1806,
+            "inside": 1806,
+            "duplicates": 0,
+            "omitted": 43,
+            "whole": 46
+          },
+          "label": {
+            "matched": 1806,
+            "inside": 1806,
+            "duplicates": 0,
+            "omitted": 43,
+            "whole": 46
+          }
+        }
+      },
+      {
+        "png": "fd769dfcf5bf2cfc2c8734bc0a1a800016c934b84c689c7480d663d3da418b4c",
+        "page": 119,
+        "midpoint": {
+          "letters": 2068,
+          "lines": 56,
+          "proposed": 2058,
+          "geometry": {
+            "matched": 2056,
+            "inside": 2056,
+            "duplicates": 1,
+            "omitted": 12,
+            "whole": 45
+          },
+          "label": {
+            "matched": 2055,
+            "inside": 2055,
+            "duplicates": 0,
+            "omitted": 13,
+            "whole": 45
+          }
+        },
+        "ink": {
+          "letters": 2068,
+          "lines": 56,
+          "proposed": 2058,
+          "geometry": {
+            "matched": 2058,
+            "inside": 2058,
+            "duplicates": 1,
+            "omitted": 10,
+            "whole": 47
+          },
+          "label": {
+            "matched": 2057,
+            "inside": 2057,
+            "duplicates": 0,
+            "omitted": 11,
+            "whole": 47
+          }
+        }
+      },
+      {
+        "png": "c0e4b1d2cb6b037ae6fd4cd36f38b57a4f594b80ddc43ec7be64ceec190f9663",
+        "page": 136,
+        "midpoint": {
+          "letters": 1352,
+          "lines": 37,
+          "proposed": 1350,
+          "geometry": {
+            "matched": 1349,
+            "inside": 1349,
+            "duplicates": 0,
+            "omitted": 3,
+            "whole": 32
+          },
+          "label": {
+            "matched": 1346,
+            "inside": 1346,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 32
+          }
+        },
+        "ink": {
+          "letters": 1352,
+          "lines": 37,
+          "proposed": 1350,
+          "geometry": {
+            "matched": 1350,
+            "inside": 1350,
+            "duplicates": 0,
+            "omitted": 2,
+            "whole": 33
+          },
+          "label": {
+            "matched": 1347,
+            "inside": 1347,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 33
+          }
+        }
+      },
+      {
+        "png": "ea46405189b3b2591dddcdbc935425bfb03db0755dea8b81f832a1acd880fc4c",
+        "page": 153,
+        "midpoint": {
+          "letters": 1605,
+          "lines": 44,
+          "proposed": 1600,
+          "geometry": {
+            "matched": 1597,
+            "inside": 1597,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 36
+          },
+          "label": {
+            "matched": 1596,
+            "inside": 1596,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 36
+          }
+        },
+        "ink": {
+          "letters": 1605,
+          "lines": 44,
+          "proposed": 1600,
+          "geometry": {
+            "matched": 1600,
+            "inside": 1600,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 38
+          },
+          "label": {
+            "matched": 1599,
+            "inside": 1599,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 38
+          }
+        }
+      },
+      {
+        "png": "803454e222853330b52e422e2244acf645088e29bc0a84697b1536c33b6a72eb",
+        "page": 170,
+        "midpoint": {
+          "letters": 1684,
+          "lines": 46,
+          "proposed": 1675,
+          "geometry": {
+            "matched": 1675,
+            "inside": 1675,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 38
+          },
+          "label": {
+            "matched": 1675,
+            "inside": 1675,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 38
+          }
+        },
+        "ink": {
+          "letters": 1684,
+          "lines": 46,
+          "proposed": 1675,
+          "geometry": {
+            "matched": 1674,
+            "inside": 1674,
+            "duplicates": 0,
+            "omitted": 10,
+            "whole": 37
+          },
+          "label": {
+            "matched": 1674,
+            "inside": 1674,
+            "duplicates": 0,
+            "omitted": 10,
+            "whole": 37
+          }
+        }
+      },
+      {
+        "png": "cce660fef06eb6326be8e37ab773c1453423607b108cc2b5af1d3cc193e9dc47",
+        "page": 187,
+        "midpoint": {
+          "letters": 1522,
+          "lines": 42,
+          "proposed": 1516,
+          "geometry": {
+            "matched": 1515,
+            "inside": 1515,
+            "duplicates": 0,
+            "omitted": 7,
+            "whole": 33
+          },
+          "label": {
+            "matched": 1513,
+            "inside": 1513,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 33
+          }
+        },
+        "ink": {
+          "letters": 1522,
+          "lines": 42,
+          "proposed": 1516,
+          "geometry": {
+            "matched": 1516,
+            "inside": 1516,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 34
+          },
+          "label": {
+            "matched": 1514,
+            "inside": 1514,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 34
+          }
+        }
+      },
+      {
+        "png": "bf21501bbeb5175153a6b6ef4743d1d589f2bc93dcf0101fa51656c9a9e978da",
+        "page": 204,
+        "midpoint": {
+          "letters": 1371,
+          "lines": 38,
+          "proposed": 1361,
+          "geometry": {
+            "matched": 1359,
+            "inside": 1359,
+            "duplicates": 0,
+            "omitted": 12,
+            "whole": 30
+          },
+          "label": {
+            "matched": 1358,
+            "inside": 1358,
+            "duplicates": 0,
+            "omitted": 13,
+            "whole": 30
+          }
+        },
+        "ink": {
+          "letters": 1371,
+          "lines": 38,
+          "proposed": 1361,
+          "geometry": {
+            "matched": 1359,
+            "inside": 1359,
+            "duplicates": 0,
+            "omitted": 12,
+            "whole": 30
+          },
+          "label": {
+            "matched": 1358,
+            "inside": 1358,
+            "duplicates": 0,
+            "omitted": 13,
+            "whole": 30
+          }
+        }
+      },
+      {
+        "png": "f6013089e4a116a26ac05dcdff64257bee30c9c423f5bd69ebfe8eea1b484f41",
+        "page": 221,
+        "midpoint": {
+          "letters": 1759,
+          "lines": 50,
+          "proposed": 1750,
+          "geometry": {
+            "matched": 1746,
+            "inside": 1746,
+            "duplicates": 0,
+            "omitted": 13,
+            "whole": 39
+          },
+          "label": {
+            "matched": 1746,
+            "inside": 1746,
+            "duplicates": 0,
+            "omitted": 13,
+            "whole": 39
+          }
+        },
+        "ink": {
+          "letters": 1759,
+          "lines": 50,
+          "proposed": 1751,
+          "geometry": {
+            "matched": 1747,
+            "inside": 1747,
+            "duplicates": 0,
+            "omitted": 12,
+            "whole": 41
+          },
+          "label": {
+            "matched": 1747,
+            "inside": 1747,
+            "duplicates": 0,
+            "omitted": 12,
+            "whole": 41
+          }
+        }
+      },
+      {
+        "png": "99a6b7627eea95387d82d905dc6b419ac128a1adc964c59d1ac4416fe1d994de",
+        "page": 238,
+        "midpoint": {
+          "letters": 1603,
+          "lines": 44,
+          "proposed": 1588,
+          "geometry": {
+            "matched": 1581,
+            "inside": 1581,
+            "duplicates": 0,
+            "omitted": 22,
+            "whole": 32
+          },
+          "label": {
+            "matched": 1580,
+            "inside": 1580,
+            "duplicates": 0,
+            "omitted": 23,
+            "whole": 32
+          }
+        },
+        "ink": {
+          "letters": 1603,
+          "lines": 44,
+          "proposed": 1588,
+          "geometry": {
+            "matched": 1581,
+            "inside": 1581,
+            "duplicates": 0,
+            "omitted": 22,
+            "whole": 31
+          },
+          "label": {
+            "matched": 1580,
+            "inside": 1580,
+            "duplicates": 0,
+            "omitted": 23,
+            "whole": 31
+          }
+        }
+      },
+      {
+        "png": "a3789d9419036a6c5d379ae6da1f5fe98f3694652514299d841c8ab3c4636f68",
+        "page": 255,
+        "midpoint": {
+          "letters": 1619,
+          "lines": 45,
+          "proposed": 1613,
+          "geometry": {
+            "matched": 1608,
+            "inside": 1608,
+            "duplicates": 0,
+            "omitted": 11,
+            "whole": 35
+          },
+          "label": {
+            "matched": 1608,
+            "inside": 1608,
+            "duplicates": 0,
+            "omitted": 11,
+            "whole": 35
+          }
+        },
+        "ink": {
+          "letters": 1619,
+          "lines": 45,
+          "proposed": 1613,
+          "geometry": {
+            "matched": 1612,
+            "inside": 1612,
+            "duplicates": 0,
+            "omitted": 7,
+            "whole": 37
+          },
+          "label": {
+            "matched": 1612,
+            "inside": 1612,
+            "duplicates": 0,
+            "omitted": 7,
+            "whole": 37
+          }
+        }
+      },
+      {
+        "png": "9ca7579575fb72d1465194519de9bc1e1236512b6cb09a97844cfa364610e226",
+        "page": 272,
+        "midpoint": {
+          "letters": 2356,
+          "lines": 68,
+          "proposed": 2347,
+          "geometry": {
+            "matched": 2342,
+            "inside": 2342,
+            "duplicates": 0,
+            "omitted": 14,
+            "whole": 57
+          },
+          "label": {
+            "matched": 2342,
+            "inside": 2342,
+            "duplicates": 0,
+            "omitted": 14,
+            "whole": 57
+          }
+        },
+        "ink": {
+          "letters": 2356,
+          "lines": 68,
+          "proposed": 2347,
+          "geometry": {
+            "matched": 2347,
+            "inside": 2347,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 60
+          },
+          "label": {
+            "matched": 2347,
+            "inside": 2347,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 60
+          }
+        }
+      },
+      {
+        "png": "c83746c330b8ac91f34ec9d33bf9c766c1c2a35848d0b1c29588301354a4f922",
+        "page": 289,
+        "midpoint": {
+          "letters": 1486,
+          "lines": 41,
+          "proposed": 1479,
+          "geometry": {
+            "matched": 1478,
+            "inside": 1478,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 33
+          },
+          "label": {
+            "matched": 1477,
+            "inside": 1477,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 33
+          }
+        },
+        "ink": {
+          "letters": 1486,
+          "lines": 41,
+          "proposed": 1479,
+          "geometry": {
+            "matched": 1478,
+            "inside": 1478,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 33
+          },
+          "label": {
+            "matched": 1477,
+            "inside": 1477,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 33
+          }
+        }
+      },
+      {
+        "png": "10a647b194ebd9446c2e776d23d5c5692114f143908e94f193ba58166207ac13",
+        "page": 306,
+        "midpoint": {
+          "letters": 1684,
+          "lines": 46,
+          "proposed": 1671,
+          "geometry": {
+            "matched": 1667,
+            "inside": 1667,
+            "duplicates": 0,
+            "omitted": 17,
+            "whole": 33
+          },
+          "label": {
+            "matched": 1666,
+            "inside": 1666,
+            "duplicates": 0,
+            "omitted": 18,
+            "whole": 33
+          }
+        },
+        "ink": {
+          "letters": 1684,
+          "lines": 46,
+          "proposed": 1669,
+          "geometry": {
+            "matched": 1669,
+            "inside": 1669,
+            "duplicates": 0,
+            "omitted": 15,
+            "whole": 35
+          },
+          "label": {
+            "matched": 1668,
+            "inside": 1668,
+            "duplicates": 0,
+            "omitted": 16,
+            "whole": 35
+          }
+        }
+      },
+      {
+        "png": "17e94400ad72a1fb8b124cd5c9cb5bc00ce1089f7c158920b19c328cd96cbd3c",
+        "page": 323,
+        "midpoint": {
+          "letters": 1420,
+          "lines": 40,
+          "proposed": 1415,
+          "geometry": {
+            "matched": 1415,
+            "inside": 1415,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 35
+          },
+          "label": {
+            "matched": 1415,
+            "inside": 1415,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 35
+          }
+        },
+        "ink": {
+          "letters": 1420,
+          "lines": 40,
+          "proposed": 1415,
+          "geometry": {
+            "matched": 1414,
+            "inside": 1414,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 35
+          },
+          "label": {
+            "matched": 1414,
+            "inside": 1414,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 35
+          }
+        }
+      },
+      {
+        "png": "b78f0ca66f4d6256949ad0e593a29ef21e61da2207da026ea9c1ae13d649e3db",
+        "page": 340,
+        "midpoint": {
+          "letters": 947,
+          "lines": 28,
+          "proposed": 942,
+          "geometry": {
+            "matched": 942,
+            "inside": 942,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 24
+          },
+          "label": {
+            "matched": 942,
+            "inside": 942,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 24
+          }
+        },
+        "ink": {
+          "letters": 947,
+          "lines": 28,
+          "proposed": 942,
+          "geometry": {
+            "matched": 942,
+            "inside": 942,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 24
+          },
+          "label": {
+            "matched": 942,
+            "inside": 942,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 24
+          }
+        }
+      },
+      {
+        "png": "b9096e19141d382dd3e5506484f46153b426ba8aac36a9c38e195269315237f4",
+        "page": 357,
+        "midpoint": {
+          "letters": 1521,
+          "lines": 42,
+          "proposed": 1516,
+          "geometry": {
+            "matched": 1516,
+            "inside": 1516,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 38
+          },
+          "label": {
+            "matched": 1516,
+            "inside": 1516,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 38
+          }
+        },
+        "ink": {
+          "letters": 1521,
+          "lines": 42,
+          "proposed": 1516,
+          "geometry": {
+            "matched": 1516,
+            "inside": 1516,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 38
+          },
+          "label": {
+            "matched": 1516,
+            "inside": 1516,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 38
+          }
+        }
+      },
+      {
+        "png": "aa28f061ed9724230288a85ad2585b9c5ac25824be946fb865e5925b66176272",
+        "page": 374,
+        "midpoint": {
+          "letters": 1349,
+          "lines": 39,
+          "proposed": 1343,
+          "geometry": {
+            "matched": 1339,
+            "inside": 1339,
+            "duplicates": 0,
+            "omitted": 10,
+            "whole": 32
+          },
+          "label": {
+            "matched": 1339,
+            "inside": 1339,
+            "duplicates": 0,
+            "omitted": 10,
+            "whole": 32
+          }
+        },
+        "ink": {
+          "letters": 1349,
+          "lines": 39,
+          "proposed": 1343,
+          "geometry": {
+            "matched": 1341,
+            "inside": 1341,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 34
+          },
+          "label": {
+            "matched": 1341,
+            "inside": 1341,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 34
+          }
+        }
+      },
+      {
+        "png": "845207369f0be26488517c8ebfd1b47d6b0c69e19910f5db62db73799360233a",
+        "page": 391,
+        "midpoint": {
+          "letters": 1271,
+          "lines": 38,
+          "proposed": 1266,
+          "geometry": {
+            "matched": 1263,
+            "inside": 1263,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 31
+          },
+          "label": {
+            "matched": 1262,
+            "inside": 1262,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 31
+          }
+        },
+        "ink": {
+          "letters": 1271,
+          "lines": 38,
+          "proposed": 1266,
+          "geometry": {
+            "matched": 1265,
+            "inside": 1265,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 32
+          },
+          "label": {
+            "matched": 1263,
+            "inside": 1263,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 32
+          }
+        }
+      },
+      {
+        "png": "64df62458b7dc44893f22f5c44b16f477daa570c0a9704c75915304cc7d7c347",
+        "page": 408,
+        "midpoint": {
+          "letters": 1169,
+          "lines": 33,
+          "proposed": 1161,
+          "geometry": {
+            "matched": 1160,
+            "inside": 1160,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 26
+          },
+          "label": {
+            "matched": 1160,
+            "inside": 1160,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 26
+          }
+        },
+        "ink": {
+          "letters": 1169,
+          "lines": 33,
+          "proposed": 1161,
+          "geometry": {
+            "matched": 1160,
+            "inside": 1160,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 27
+          },
+          "label": {
+            "matched": 1160,
+            "inside": 1160,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 27
+          }
+        }
+      },
+      {
+        "png": "4540005ee6588842dd72167a69d1342f5349858d235091189cac080d4193cb3b",
+        "page": 425,
+        "midpoint": {
+          "letters": 1549,
+          "lines": 44,
+          "proposed": 1545,
+          "geometry": {
+            "matched": 1543,
+            "inside": 1543,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 38
+          },
+          "label": {
+            "matched": 1542,
+            "inside": 1542,
+            "duplicates": 0,
+            "omitted": 7,
+            "whole": 38
+          }
+        },
+        "ink": {
+          "letters": 1549,
+          "lines": 44,
+          "proposed": 1545,
+          "geometry": {
+            "matched": 1543,
+            "inside": 1543,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 38
+          },
+          "label": {
+            "matched": 1542,
+            "inside": 1542,
+            "duplicates": 0,
+            "omitted": 7,
+            "whole": 38
+          }
+        }
+      },
+      {
+        "png": "ba37acd8bbdef33799cceedac9e600985465b41c88281ee8590a67f54a32d292",
+        "page": 442,
+        "midpoint": {
+          "letters": 1314,
+          "lines": 38,
+          "proposed": 1306,
+          "geometry": {
+            "matched": 1302,
+            "inside": 1302,
+            "duplicates": 0,
+            "omitted": 12,
+            "whole": 31
+          },
+          "label": {
+            "matched": 1300,
+            "inside": 1300,
+            "duplicates": 0,
+            "omitted": 14,
+            "whole": 31
+          }
+        },
+        "ink": {
+          "letters": 1314,
+          "lines": 38,
+          "proposed": 1306,
+          "geometry": {
+            "matched": 1303,
+            "inside": 1303,
+            "duplicates": 0,
+            "omitted": 11,
+            "whole": 33
+          },
+          "label": {
+            "matched": 1302,
+            "inside": 1302,
+            "duplicates": 0,
+            "omitted": 12,
+            "whole": 33
+          }
+        }
+      },
+      {
+        "png": "8e760abf490b7007c1fe706bd02364faf1c9109e3ad796045daa16afecbf84bc",
+        "page": 459,
+        "midpoint": {
+          "letters": 1193,
+          "lines": 33,
+          "proposed": 1191,
+          "geometry": {
+            "matched": 1189,
+            "inside": 1189,
+            "duplicates": 0,
+            "omitted": 4,
+            "whole": 27
+          },
+          "label": {
+            "matched": 1187,
+            "inside": 1187,
+            "duplicates": 0,
+            "omitted": 6,
+            "whole": 27
+          }
+        },
+        "ink": {
+          "letters": 1193,
+          "lines": 33,
+          "proposed": 1191,
+          "geometry": {
+            "matched": 1190,
+            "inside": 1190,
+            "duplicates": 0,
+            "omitted": 3,
+            "whole": 28
+          },
+          "label": {
+            "matched": 1188,
+            "inside": 1188,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 28
+          }
+        }
+      },
+      {
+        "png": "c56b3090b010dd7fec18caa2a32d292632c1c4fc79966f0a654ca7ab49f228bd",
+        "page": 476,
+        "midpoint": {
+          "letters": 1879,
+          "lines": 56,
+          "proposed": 1874,
+          "geometry": {
+            "matched": 1869,
+            "inside": 1869,
+            "duplicates": 0,
+            "omitted": 10,
+            "whole": 44
+          },
+          "label": {
+            "matched": 1867,
+            "inside": 1867,
+            "duplicates": 0,
+            "omitted": 12,
+            "whole": 44
+          }
+        },
+        "ink": {
+          "letters": 1879,
+          "lines": 56,
+          "proposed": 1874,
+          "geometry": {
+            "matched": 1871,
+            "inside": 1871,
+            "duplicates": 0,
+            "omitted": 8,
+            "whole": 47
+          },
+          "label": {
+            "matched": 1869,
+            "inside": 1869,
+            "duplicates": 0,
+            "omitted": 10,
+            "whole": 47
+          }
+        }
+      },
+      {
+        "png": "acd90145cb5cfb05c06fa1f8c04b775a3f605ab617084a9abd7ba2b3ca58371e",
+        "page": 493,
+        "midpoint": {
+          "letters": 1292,
+          "lines": 37,
+          "proposed": 1289,
+          "geometry": {
+            "matched": 1288,
+            "inside": 1288,
+            "duplicates": 0,
+            "omitted": 4,
+            "whole": 32
+          },
+          "label": {
+            "matched": 1287,
+            "inside": 1287,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 32
+          }
+        },
+        "ink": {
+          "letters": 1292,
+          "lines": 37,
+          "proposed": 1289,
+          "geometry": {
+            "matched": 1288,
+            "inside": 1288,
+            "duplicates": 0,
+            "omitted": 4,
+            "whole": 32
+          },
+          "label": {
+            "matched": 1287,
+            "inside": 1287,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 32
+          }
+        }
+      },
+      {
+        "png": "b9b8cec430c36075378e3fb112dab12818bb099cf495603ded0f48c284debd2b",
+        "page": 510,
+        "midpoint": {
+          "letters": 1248,
+          "lines": 34,
+          "proposed": 1247,
+          "geometry": {
+            "matched": 1245,
+            "inside": 1245,
+            "duplicates": 0,
+            "omitted": 3,
+            "whole": 32
+          },
+          "label": {
+            "matched": 1245,
+            "inside": 1245,
+            "duplicates": 0,
+            "omitted": 3,
+            "whole": 32
+          }
+        },
+        "ink": {
+          "letters": 1248,
+          "lines": 34,
+          "proposed": 1247,
+          "geometry": {
+            "matched": 1246,
+            "inside": 1246,
+            "duplicates": 0,
+            "omitted": 2,
+            "whole": 32
+          },
+          "label": {
+            "matched": 1246,
+            "inside": 1246,
+            "duplicates": 0,
+            "omitted": 2,
+            "whole": 32
+          }
+        }
+      },
+      {
+        "png": "d6e0067ffda478a28c7c53cfbd356266db828ecfb827486a6d5c1f5d5e50639c",
+        "page": 527,
+        "midpoint": {
+          "letters": 992,
+          "lines": 28,
+          "proposed": 990,
+          "geometry": {
+            "matched": 989,
+            "inside": 989,
+            "duplicates": 0,
+            "omitted": 3,
+            "whole": 26
+          },
+          "label": {
+            "matched": 989,
+            "inside": 989,
+            "duplicates": 0,
+            "omitted": 3,
+            "whole": 26
+          }
+        },
+        "ink": {
+          "letters": 992,
+          "lines": 28,
+          "proposed": 990,
+          "geometry": {
+            "matched": 987,
+            "inside": 987,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 24
+          },
+          "label": {
+            "matched": 987,
+            "inside": 987,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 24
+          }
+        }
+      },
+      {
+        "png": "d10ab7a612bdef35a7a86eeb42c0c232570898ea97a4644a0b742ea4614fbc92",
+        "page": 544,
+        "midpoint": {
+          "letters": 1088,
+          "lines": 31,
+          "proposed": 1086,
+          "geometry": {
+            "matched": 1084,
+            "inside": 1084,
+            "duplicates": 0,
+            "omitted": 4,
+            "whole": 27
+          },
+          "label": {
+            "matched": 1084,
+            "inside": 1084,
+            "duplicates": 0,
+            "omitted": 4,
+            "whole": 27
+          }
+        },
+        "ink": {
+          "letters": 1088,
+          "lines": 31,
+          "proposed": 1086,
+          "geometry": {
+            "matched": 1086,
+            "inside": 1086,
+            "duplicates": 0,
+            "omitted": 2,
+            "whole": 29
+          },
+          "label": {
+            "matched": 1086,
+            "inside": 1086,
+            "duplicates": 0,
+            "omitted": 2,
+            "whole": 29
+          }
+        }
+      },
+      {
+        "png": "1ae063aed58ca764f3b22630ecbf88a986d4505f358eda7ef607a44b0778c90e",
+        "page": 561,
+        "midpoint": {
+          "letters": 1454,
+          "lines": 41,
+          "proposed": 1449,
+          "geometry": {
+            "matched": 1445,
+            "inside": 1445,
+            "duplicates": 0,
+            "omitted": 9,
+            "whole": 33
+          },
+          "label": {
+            "matched": 1444,
+            "inside": 1444,
+            "duplicates": 0,
+            "omitted": 10,
+            "whole": 33
+          }
+        },
+        "ink": {
+          "letters": 1454,
+          "lines": 41,
+          "proposed": 1450,
+          "geometry": {
+            "matched": 1450,
+            "inside": 1450,
+            "duplicates": 0,
+            "omitted": 4,
+            "whole": 36
+          },
+          "label": {
+            "matched": 1449,
+            "inside": 1449,
+            "duplicates": 0,
+            "omitted": 5,
+            "whole": 36
+          }
+        }
+      }
+    ]
+  },
+  "rule": "ink",
+  "ledger": "8000ca05167a89017bd42130f0898c5969cd8b69255ae43d96351d7dbce6c6bb",
+  "seconds": 303.083513174206,
+  "peak_kib": 1256884
+}
