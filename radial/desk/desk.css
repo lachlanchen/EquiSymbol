@@ -1184,3 +1184,63 @@ dialog::backdrop {
 #answer button:has(img) {
   vertical-align: middle;
 }
+
+#weights input[type="number"] {
+  width: 5.1em;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 4px;
+  color: var(--ink);
+  padding: 4px;
+  font: 13px var(--mono);
+}
+#focusBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+#focusStep {
+  accent-color: var(--fern);
+  min-width: 90px;
+  flex: 1;
+}
+#slotScores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: 250px;
+  overflow: auto;
+  padding: 3px;
+}
+#slotScores button {
+  display: grid;
+  place-items: center;
+  min-width: 68px;
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  gap: 4px;
+  font: 12px var(--mono);
+}
+#slotScores img {
+  width: 52px;
+  height: 52px;
+}
+#slotScores button.winner {
+  background: var(--pale);
+  border-color: var(--fern);
+}
+#slotScores button:hover {
+  background: var(--warm);
+}
+#slotScores meter {
+  width: 56px;
+}
+#competition {
+  border-left: 2px solid var(--fern);
+  padding: 3px 0 3px 14px;
+  margin: 16px 0;
+}

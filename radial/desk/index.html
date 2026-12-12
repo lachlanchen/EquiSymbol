@@ -120,9 +120,19 @@
                 <div class="spread details">
                   <div id="inSummary" class="note"></div>
                   <div class="tools">
+                    <button id="rawCuts" data-en="Raw .eqg" hidden>原始 .eqg</button>
                     <button id="inputPixels" data-en="Pixels">像素</button
                     ><button id="edit" data-en="Edit stream">编辑字形</button>
                   </div>
+                </div>
+                <div id="imagesOnly" hidden>
+                  <div class="spread details">
+                    <span class="note" data-en="Pictures in reading order">按阅读顺序保留的图片</span>
+                    <button class="inline" id="justImages" data-en="Use pictures only">
+                      只用图片提问
+                    </button>
+                  </div>
+                  <div class="tiles" id="inPictures"></div>
                 </div>
                 <div id="readWarning" class="subtle" hidden></div>
                 <div id="recognition" class="quote" hidden></div>
@@ -146,6 +156,14 @@
                       <option>512</option>
                     </select></label
                   >
+                  <label id="printMode" hidden
+                    ><span data-en="Page reader">读图方式</span>
+                    <select id="optics">
+                      <option data-en="Automatic · trial" value="auto">自动 · 实验</option>
+                      <option data-en="Raw cuts" value="raw" selected>原始切片</option>
+                      <option data-en="Print + pictures" value="print">识字和插图</option>
+                    </select></label
+                  >
                   <label
                     ><span data-en="Temperature">温度</span
                     ><select id="temp">
@@ -159,6 +177,31 @@
                     ><span data-en="Allow dictionary">允许查资料</span
                     ><input type="checkbox" id="tools" checked
                   /></label>
+                </div>
+                <div class="options" id="weights" hidden>
+                  <label
+                    ><input type="checkbox" id="enableBias" /><span data-en="Edit picture scores"
+                      >干预图片分数</span
+                    ></label
+                  >
+                  <label
+                    ><span data-en="Step">输出步</span
+                    ><input id="biasStep" type="number" min="1" max="512" value="1"
+                  /></label>
+                  <label
+                    ><span data-en="Picture position">图片序号</span
+                    ><input id="occurrence" type="number" min="1" max="128" value="1"
+                  /></label>
+                  <label
+                    ><span data-en="Log weight change">对数权重调整</span
+                    ><input id="increase" type="number" min="-64" max="64" step="0.5" value="4"
+                  /></label>
+                  <div
+                    class="note"
+                    data-en="This changes the relative preference between images at one step. The model still chooses whether to return an image."
+                  >
+                    只改变这一步各张图片之间的相对权重。是否输出图片仍由模型决定。
+                  </div>
                 </div>
               </details>
               <div class="spread">
@@ -200,6 +243,22 @@
               <div class="label" id="sourceName"></div>
               <div id="answer" class="reply" aria-live="polite"></div>
               <div id="resultNotice" class="subtle" hidden></div>
+              <details id="competition" hidden>
+                <summary data-en="How the model chose pictures">查看选图过程</summary>
+                <div id="focusBar">
+                  <input aria-label="Output step" type="range" id="focusStep" min="1" max="1" /><span
+                    class="note mono"
+                    id="stepCaption"
+                  ></span>
+                </div>
+                <div id="slotScores"></div>
+                <p
+                  class="note"
+                  data-en="The first percentage gives the chance of choosing a picture. Each bar shows one position’s share. Repeated pictures pool their shares. Select a position to edit its score on the next run."
+                >
+                  上方百分比表示这一步输出图片的概率。下方是每个图片位置的相对权重，同一图片多次出现时会汇总。点选可在下次生成时调整该位置的分数。
+                </p>
+              </details>
               <div id="outWire" hidden>
                 <div class="spread mid">
                   <h3 data-en="Output glyphs">输出字形流</h3>

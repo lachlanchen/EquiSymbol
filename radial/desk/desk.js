@@ -78,6 +78,12 @@ function initTab(key) {
 }
 for (const e of all("[data-tab]")) e.onclick = () => initTab(e.dataset.tab);
 const route = () => $("route").value;
+const mixed = () => route() === "mixed" || route() === "mixed-partner";
+function cameraMode() {
+  return !model?.desk?.sight || isPhoto() || route() === "partner" || route() === "context"
+    ? "raw"
+    : $("optics").value;
+}
 const isPhoto = () => ["full", "search"].includes(route());
 const dialogue = () =>
   route() === "native" ? model.mode === "dialogue" : ["assisted", "partner"].includes(route());
@@ -108,6 +114,13 @@ function controls() {
     "temp",
     "tools",
     "restart",
+    "enableBias",
+    "optics",
+    "biasStep",
+    "increase",
+    "occurrence",
+    "focusStep",
+    "rawCuts",
   ]) {
     if ($(id)) $(id).disabled = !available;
   }
@@ -115,6 +128,7 @@ function controls() {
     "#examples button, #hints button, #editor button:not(#closeEdit), #sources button,#citations button",
   ))
     b.disabled = !available;
+  for (const b of all("#slotScores button, #justImages, #inPictures button")) b.disabled = !available;
   $("inspect").disabled = !available || !(source || text);
   $("submit").disabled =
     !available ||
@@ -131,6 +145,12 @@ function controls() {
   $("sendBack").disabled = !result?.output.cells || busy;
   $("restart").hidden = !dialogue() || !chat.length;
   $("edit").disabled = !input?.cells || busy;
+  visible("weights", mixed());
+  visible("printMode", model?.desk.sight && route() !== "partner" && !isPhoto() && route() !== "context");
+  $("temp").closest("label").hidden = mixed();
+  $("tools").closest("label").hidden = mixed();
+  for (const id of ["biasStep", "occurrence", "increase"])
+    $(id).disabled = !mixed() || !available || !$("enableBias").checked;
   $("tools").disabled = !available || !dialogue() || route() === "partner";
   if (!busy && model)
     txt(
@@ -139,7 +159,7 @@ function controls() {
         ? t("选取字形", "Select")
         : route() === "context"
           ? t("试读", "Read")
-          : dialogue()
+          : dialogue() || mixed()
             ? t("提问", "Ask")
             : t("续写", "Continue"),
     );
@@ -257,7 +277,7 @@ function reset() {
 function sourceUI() {
   visible("sourceBlock", source);
   visible("examples", !source);
-  visible("attachment", source && route() !== "context" && (isPhoto() || dialogue()));
+  visible("attachment", source && route() !== "context" && (isPhoto() || dialogue() || mixed()));
   if (source) {
     txt("fileLabel", source.name);
     txt(
@@ -295,6 +315,14 @@ function modeText() {
             "自训模型读取字形和文字，回答可能有误。",
             "Our own language model reads the glyphs. Check factual claims.",
           ),
+    mixed: t(
+      "用自训模型同时输出文字与原图。请附上有图形的字形流或书页。",
+      "Write with the local model using actual picture words. Attach a mixed stream or page.",
+    ),
+    "mixed-partner": t(
+      "用自训视觉层与千问生成文字和原图。每张图可以直接成为输出。",
+      "The trained visual adapter lets Qwen use your images as output words.",
+    ),
     full: t(
       "拍下整页，输入问题。模型从书上选出原图。",
       "Ask for a form on a full chart. The answer contains original crops.",
@@ -326,6 +354,9 @@ function options() {
     "native",
     model.mode === "continuation" ? t("本地续写", "Local continuation") : t("本地对话", "Local chat"),
   );
+  if (model.desk.writers?.includes("mixed")) opt("mixed", t("本地 · 图文混写", "Local · Mixed writing"));
+  if (model.desk.writers?.includes("mixed-partner"))
+    opt("mixed-partner", t("字形 + 千问 · 混写", "Glyphs + Qwen · Mixed"));
   if (model.desk.partner) {
     opt("assisted", t("字形 + 千问", "Glyphs + Qwen"));
     opt("partner", t("仅千问", "Qwen alone"));
@@ -411,12 +442,15 @@ function fresh() {
   update();
 }
 $("route").onchange = () => {
+  $("optics").value = mixed() ? "auto" : "raw";
   if (scanAsk) clearQuestion();
-  if (source?.swap && !isPhoto()) {
+  $("enableBias").checked = false;
+  if (source?.swap && !isPhoto() && !mixed()) {
     asSource(input);
     return;
   }
-  if (source && (route() === "context" || (!dialogue() && !isPhoto()))) $("question").value = "";
+  if (source && (route() === "context" || (!dialogue() && !mixed() && !isPhoto())))
+    $("question").value = "";
   fresh();
 };
 $("restart").onclick = () => {
@@ -438,6 +472,7 @@ $("question").onkeydown = (e) => {
   }
 };
 async function srcOpen(form, name, mime = "image/png", preserve = false, known = null) {
+  $("enableBias").checked = false;
   const old = $("question").value;
   if (isPhoto() && form.eqg) $("route").value = model.desk.partner ? "assisted" : "native";
   clearQuestion();
@@ -445,7 +480,7 @@ async function srcOpen(form, name, mime = "image/png", preserve = false, known =
   clearResult();
   chat = [];
   source = { ...form, name, url: form.image ? "data:" + mime + ";base64," + form.image : null };
-  $("question").value = preserve && (dialogue() || isPhoto()) ? old : "";
+  $("question").value = preserve && (dialogue() || mixed() || isPhoto()) ? old : "";
   initTab("read");
   update();
   if (known)
@@ -464,7 +499,7 @@ async function srcOpen(form, name, mime = "image/png", preserve = false, known =
       preview: known.preview,
       kind: "folio",
     });
-  const r = await stream({ op: "inspect", input: form });
+  const r = await stream({ op: "inspect", input: form, capture: cameraMode() });
   showInput(r.data);
 }
 async function openPlate() {
@@ -545,8 +580,20 @@ document.addEventListener("paste", (e) => {
     upload(f);
   }
 });
+$("rawCuts").onclick = () => input?.untouched && download64(input.untouched, "raw.eqg");
+$("enableBias").onchange = controls;
+$("optics").onchange = () => {
+  clearInput();
+  clearResult();
+  controls();
+  if (source && !$("inspect").disabled) $("inspect").click();
+};
 function material() {
-  return { input: primary(), values: source?.swap ? asFile(source.swap) : undefined };
+  return {
+    capture: cameraMode(),
+    input: primary(),
+    values: source?.swap ? asFile(source.swap) : undefined,
+  };
 }
 function primary() {
   return source
@@ -586,19 +633,52 @@ function tiles(id, wire, onPick, active = -1) {
     list.append(button("… " + num(wire.cells - max), () => onPick((start + max) % wire.cells), "chip"));
   if (active >= 0) list.querySelector(".active")?.scrollIntoView({ block: "nearest", inline: "center" });
 }
+$("justImages").onclick = () =>
+  wrap(async () => {
+    const v = await stream({ op: "pictures", input: asFile(input) });
+    await srcOpen(asFile(v.data), t("原图字形流", "Image stream"), "", true, v.data);
+  });
 function showInput(wire) {
+  const gallery = $("inPictures");
+  gallery.replaceChildren();
+  visible(
+    "imagesOnly",
+    wire.objects.length > 0 && wire.cells > wire.objects.length && wire.objects.length <= 128,
+  );
+  if (!$("imagesOnly").hidden) {
+    for (const [i] of wire.objects) {
+      const crop = wire.items[i],
+        cell = button("", () => edit(wire, i), "tile image withLabel");
+      cell.title = "#" + (i + 1);
+      if (crop.src) {
+        const pic = el("img");
+        pic.src = picData(crop.src);
+        pic.alt = cell.title;
+        cell.append(pic);
+      }
+      cell.append(el("small", cell.title));
+      gallery.append(cell);
+    }
+  }
   input = wire;
   visible("inputWire", true);
   visible("inputEmpty", false);
   if (source) txt("srcSize", labelCells(wire));
   txt("inSummary", labelCells(wire) + " · " + num(wire.addresses.length) + t(" 个地址", " addresses"));
   let problem = "";
+  visible("rawCuts", Boolean(wire.untouched));
   if (wire.intervention)
     problem = t(
       "图形已替换，图注仍取自原书。",
       "The drawings were edited. The printed captions are unchanged.",
     );
-  else if (wire.kind === "folio" && wire.objects.length && route() === "native")
+  else if (wire.sight?.[0]) {
+    let n = wire.sight[0].picture_positions.length;
+    problem = t(
+      "识字为模型估计，保留 " + n + " 张原图。可下载未投影的原始切片。",
+      "Optical estimates with " + n + " original picture(s). Download raw cuts for comparison.",
+    );
+  } else if (wire.kind === "folio" && wire.objects.length && route() === "native")
     problem = t(
       "文字分支只在这些位置读到占位符，原图仍保存在字形流中。",
       "The text branch sees placeholders at picture slots. The stream retains the original pixels.",
@@ -619,6 +699,7 @@ function showInput(wire) {
       variable: wire.objects,
       bytes_per_word: wire.word_bytes,
       reading: wire.sign || undefined,
+      sight: wire.sight || undefined,
     },
     null,
     2,
@@ -645,6 +726,58 @@ function showHistory() {
     lane.append(turn);
   }
   lane.scrollTop = lane.scrollHeight;
+}
+function competition(r) {
+  const tr = r.trace,
+    steps = tr.steps;
+  visible("competition", r.thumbs?.length && steps?.length);
+  if (!r.thumbs?.length || !steps?.length) return;
+  const slider = $("focusStep");
+  slider.max = steps.length;
+  slider.value =
+    1 +
+    Math.max(
+      0,
+      steps.findIndex((s) => tr.images.some((z) => s.action === z.id)),
+    );
+  slider.oninput = () => {
+    const at = +slider.value - 1;
+    const step = steps[at];
+    const dest = $("slotScores");
+    dest.replaceChildren();
+    const unit = (v) => (100 * v).toFixed(1) + "%";
+    txt(
+      "stepCaption",
+      t("第 " + (at + 1) + " 步 · 图形 ", "Step " + (at + 1) + " · Picture ") +
+        unit(step.probability_image),
+    );
+    tr.occurrences.forEach((i, k) => {
+      const id = tr.prompt[i],
+        slot = tr.images.findIndex((v) => v.id === id),
+        part = step.conditional[k];
+      const b = button("", () => {
+        $("params").open = true;
+        $("enableBias").checked = true;
+        $("biasStep").value = at + 1;
+        $("occurrence").value = k + 1;
+        controls();
+        $("increase").focus();
+      });
+      if (step.action === id) b.classList.add("winner");
+      b.title = tr.images[slot].sha;
+      b.disabled = busy;
+      const im = el("img");
+      im.src = picData(r.thumbs[slot]);
+      im.alt = "G" + (slot + 1);
+      const p = el("meter");
+      p.min = 0;
+      p.max = 1;
+      p.value = part;
+      b.append(el("span", "#" + (k + 1)), im, p, el("span", unit(part)));
+      dest.append(b);
+    });
+  };
+  slider.oninput();
 }
 function responseText(r) {
   const a = $("answer");
@@ -682,6 +815,7 @@ function answerView(r) {
   visible("outWire", true);
   txt("sourceName", r.generator);
   responseText(r);
+  competition(r);
   let warning = "";
   const status = {
     cap: t("达到上限", "Length cap"),
@@ -701,6 +835,8 @@ function answerView(r) {
       "模型写出了占位符，未能指向图片。",
       "The model emitted an object marker without an image address.",
     );
+  if (r.trace.intervention?.bias)
+    warning = t("本次干预了图片选择的权重。", "Image weights were manually adjusted for this run.");
   if (r.trace.valid_utf8 === false)
     warning = t(
       "停在不完整的字节上，保留末尾字形。",
@@ -740,6 +876,14 @@ $("submit").onclick = () =>
       op: "generate",
       ...material(),
       route: route(),
+      bias:
+        mixed() && $("enableBias").checked
+          ? {
+              step: +$("biasStep").value - 1,
+              occurrence: +$("occurrence").value - 1,
+              nats: +$("increase").value,
+            }
+          : undefined,
       question,
       limit: +$("limit").value,
       temperature: +$("temp").value,
@@ -759,6 +903,11 @@ $("submit").onclick = () =>
           showInput(row.data);
           txt("sourceName", t("正在生成…", "Generating…"));
         }
+        if (row.event === "illustration")
+          txt(
+            "sourceName",
+            t("已选中图片 · 第 " + row.length + " 步", "Selected a picture · Step " + row.length),
+          );
         if (row.event === "piece") {
           txt("answer", row.text);
           txt(
@@ -905,7 +1054,7 @@ $("attach").onclick = () => {
   $("editor").close();
   wrap(async () => {
     const r = await stream({ op: "inspect", input: primary(), values: asFile(working) });
-    if (!isPhoto()) $("route").value = "full";
+    if (!isPhoto() && !mixed()) $("route").value = "full";
     source.swap = working;
     fresh();
     showInput(r.data);

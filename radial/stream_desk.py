@@ -79,7 +79,8 @@ def packet(joint, visual, *, detail=True):
         raise ValueError("Use a smaller scan or the Python API")
     rows = []
     budget = 0
-    for i, (cell, metadata) in enumerate(zip(original.cells, f.cells, strict=True)):
+    shown = 0
+    for cell, metadata in zip(original.cells, f.cells, strict=True):
         new = cell.text is None
         item = dict(text=cell.text)
         if detail:
@@ -92,8 +93,12 @@ def packet(joint, visual, *, detail=True):
             )
         if new:
             budget += cell.width * cell.height
-            if budget <= 1_000_000 and i < 512:
+            if budget <= 1_000_000 and shown < 512:
+                shown += 1
                 item.update(src=b64(png(cell.original())))
+            elif shown < 128:
+                shown += 1
+                item.update(src=b64(png(cell.visual(60))), thumbnail=True)
             item.update(size=[cell.width, cell.height], digest=cell.digest)
         rows.append(item)
     n = min(384, len(f))
@@ -228,14 +233,81 @@ def picture_trace(answer, edited):
     return record
 
 
+def mixed(answerer, q, value, options, joint, send):
+    """Use the real visual logits and expose the physical outcomes, including repeats."""
+    from .stream_mixed_writer import Offset
+
+    options_edit = options.get("bias")
+    if options_edit is not None and (
+        not isinstance(options_edit, dict) or set(options_edit) != {"occurrence", "nats", "step"}
+    ):
+        raise ValueError("Expected one occurrence, a log weight change and a step")
+    edit = Offset(**options_edit) if options_edit else None
+    limit = require_int(options.get("limit", 64), 1, 512)
+    if edit and edit.step is not None and edit.step >= limit:
+        raise ValueError("The edited step is beyond this budget")
+
+    def stream(step, cell):
+        if cell is not None:
+            send(
+                dict(
+                    event="illustration",
+                    length=step.index + 1,
+                    digest=cell.digest,
+                    gate=step.probability_image,
+                )
+            )
+
+    ans = answerer.answer(q, override=value, limit=limit, edit=edit, notify=stream)
+    report = ans.receipt(full=True)
+    report.update(valid_utf8=ans.result.valid_utf8)
+    if edit or value is not None:
+        report["intervention"] = dict(
+            bias=options_edit,
+            drawn_from=value.fingerprint if value is not None else None,
+            affected_steps=[]
+            if not edit
+            else [r.index for r in ans.steps if edit.step is None or edit.step == r.index],
+        )
+    return dict(
+        generator=report["generator"],
+        raw=ans.result.raw,
+        reading=ans.projection,
+        choice=options["route"],
+        status=ans.result.stop,
+        thumbs=[b64(png(g.visual(52))) for g in ans.source.cells],
+        output=packet(joint, ans.visual),
+        trace=report,
+    )
+
+
 class Desk(Studio):
-    def __init__(self, agent, card, *, books=True, plates=False, context=None, atlas=None):
+    def __init__(
+        self,
+        agent,
+        card,
+        *,
+        books=True,
+        plates=False,
+        context=None,
+        atlas=None,
+        writers=None,
+        sight=None,
+        extensions=None,
+    ):
         super().__init__(agent.model, card)
         self.agent = agent
         self.pens = {k: Illustrator.attach(agent, head=k) for k in ("full", "search")} if books else {}
         self.samples = {}
         self.context = context
         self.atlas = atlas
+        self.writers = writers or {}
+        self.sight = sight
+        self.extensions = extensions or {}
+        if self.extensions:
+            self.signature = hashlib.sha256(
+                orjson.dumps([self.signature, self.extensions], option=orjson.OPT_SORT_KEYS)
+            ).hexdigest()
         if plates:
             for n, sha in enumerate(PRIVATE_SAMPLES):
                 file = HERE / ".local/stream-v1/book-plates/inputs" / (sha + ".png")
@@ -252,6 +324,9 @@ class Desk(Studio):
             samples=list(self.samples),
             context=self.context is not None,
             atlas=self.atlas is not None,
+            writers=list(self.writers),
+            sight=self.sight is not None,
+            extensions=self.extensions,
             basis=agent.basis,
             partner=None
             if agent.partner is None
@@ -298,6 +373,8 @@ class Desk(Studio):
     def generate(self, q, obj, send, edited=None):
         a = self.agent
         route = obj.get("route", "native")
+        if route in self.writers:
+            return mixed(self.writers[route], q, edited, obj, a.joint, send)
         if route in self.pens:
             if q.question is None:
                 raise ValueError("Ask a question about the page")
@@ -371,6 +448,16 @@ class Desk(Studio):
                 raise ValueError("Export large files with the Python API")
             send(dict(event="pages", pages=pages))
             return
+        if work == "pictures":
+            tape = mark(a, obj["input"])
+            if not isinstance(tape, Tape):
+                raise ValueError("Mixed file required")
+            surface = a.joint.read(tape).cells
+            cells = tuple(i for i, g in enumerate(surface.cells) if g.text is None)
+            if not cells:
+                raise ValueError("No image positions")
+            send(dict(event="surface", data=packet(a.joint, surface.take(cells))))
+            return
         if work == "cell":
             tape = mark(a, obj["input"])
             if not isinstance(tape, Tape):
@@ -396,11 +483,25 @@ class Desk(Studio):
             raise ValueError("Unknown operation")
         raw = mark(a, obj["input"])
         other = mark(a, obj["question"]) if obj.get("question") is not None else None
-        q = a.see(raw, other, history=obj.get("history", []))
+        policy = obj.get(
+            "capture", "auto" if obj.get("route") in self.writers and self.sight is not None else "raw"
+        )
+        exposure = None
+        if policy == "raw":
+            q = a.see(raw, other, history=obj.get("history", []))
+        elif policy in ("auto", "print") and self.sight is not None and obj.get("route") != "partner":
+            exposure = self.sight.see(
+                raw, other, history=obj.get("history", []), project=policy == "print"
+            )
+            q = exposure.query
+        else:
+            raise ValueError("Unavailable camera mode")
         edited = None
         if obj.get("values") is not None:
             if not isinstance(q.seen, Plate) or (
-                work == "generate" and obj.get("route") not in self.pens
+                work == "generate"
+                and obj.get("route") not in self.pens
+                and obj.get("route") not in self.writers
             ):
                 raise ValueError("Use the chart reader with the original photograph")
             override = mark(a, obj["values"])
@@ -410,6 +511,10 @@ class Desk(Studio):
             if len(edited) != len(q.seen.folio):
                 raise ValueError("Incorrect size for this column")
         info = self.inspect_stream(q, edited)
+        if exposure is not None:
+            info["sight"] = exposure.audit()
+            if exposure.lines[0] is not None:
+                info["untouched"] = packet(a.joint, exposure.original.seen.folio)["eqg"]
         s = time.perf_counter()
         send(dict(event="surface", data=info, capture=s - t))
         if work == "generate":
@@ -489,15 +594,63 @@ def main():
     cli.add_argument("--without-books", action="store_true")
     cli.add_argument("--partner", choices=["cuda", "cpu"])
     cli.add_argument("--threads", type=int, default=1)
+    cli.add_argument("--mixed", help="Native picture word release SHA")
+    cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
+    cli.add_argument(
+        "--inline", nargs="?", const="print", help="Printed page detector or a contrast release SHA"
+    )
+    cli.add_argument("--context", help="Contextual recognition fit SHA from this backbone")
+    cli.add_argument("--locator", nargs=2, metavar=("FILE", "SHA"), help="Optional tablet sign detector")
     p = cli.parse_args()
     if not (1024 <= p.port <= 65535 and 1 <= p.threads <= 8):
         cli.error("Use a non-privileged port and 1 to 8 CPU threads")
     torch.set_num_threads(p.threads)
     cv2.setNumThreads(1)
     opts = {"device": p.partner} if p.partner else None
-    a, card = Model.load(p.card, expected=p.sha, books=not p.without_books, partner=opts)
+    a, card = Model.load(
+        p.card, expected=p.sha, books=not p.without_books, partner=opts, locator=p.locator
+    )
     try:
-        app = Desk(a, card, books=not p.without_books, plates=p.local_plates)
+        writers = {}
+        extensions = {}
+        sight = None
+        context = None
+        if p.mixed:
+            from .stream_mixed_writer import Writer
+
+            writers["mixed"] = Writer.attach(a, card, p.mixed)
+            extensions["mixed"] = p.mixed
+        if p.mixed_partner:
+            from .stream_assisted_words import Writer as PartnerWriter
+
+            writers["mixed-partner"] = PartnerWriter.attach(a, p.mixed_partner)
+            extensions["mixed-partner"] = p.mixed_partner
+        if p.inline:
+            from .stream_sight import Sight, SEAL
+
+            sight = Sight.attach(a, contrast=None if p.inline == "print" else p.inline)
+            extensions["inline"] = SEAL if p.inline == "print" else p.inline
+        if p.locator:
+            extensions["locator"] = p.locator[1]
+        if p.context:
+            from .stream_contextual import Context
+            from .stream_sight import checked
+
+            if p.sha != PIN:
+                raise ValueError("Use the context reader with its original checkpoint")
+            c = checked(HERE / "evidence/stream-v1/contextual/fit.json", p.context)
+            context = (Context.attach(a), tuple(c["weights"]["full"]))
+            extensions["context"] = p.context
+        app = Desk(
+            a,
+            card,
+            books=not p.without_books,
+            plates=p.local_plates,
+            writers=writers,
+            extensions=extensions,
+            sight=sight,
+            context=context,
+        )
         with Loopback(app, p.port) as server:
             print("ready", server.server_address, app.status()["fingerprint"], flush=True)
             server.serve_forever()
