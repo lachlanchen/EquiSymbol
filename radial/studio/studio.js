@@ -9,6 +9,10 @@ const num = n => n.toLocaleString(zh ? "zh-CN" : "en-US");
 const txt = (id,v="") => { $(id).textContent = v; };
 const visible = (id,show) => { $(id).hidden = !show; };
 const dialogue = () => card?.mode === "dialogue";
+let exchanges=[];
+const historyTurns = () => exchanges.flat();
+const currentSigns = () => view?.signs || (view?.sign ? [view.sign] : []);
+const pngSrc = sheet => "data:image/png;base64,"+sheet.png;
 function node(name,value="",style=""){
   const n = document.createElement(name);
   n.textContent = value;
@@ -43,7 +47,7 @@ function labels() {
   });
   txt("lang",t("中文","English"));
   $("prompt").placeholder=t("Type here, paste an image or drop a page.","输入文字，或粘贴、拖入图片");
-  $("question").placeholder=t("Ask about the document","针对图片提问");
+  $("question").placeholder=t("Optional question about this input","也可针对上方资料提问");
   $("head").placeholder=t("Enter a character, word or affix","输入汉字、单词或词缀");
   const chat = dialogue();
   txt("heading",chat ? t("Ask the model","与模型对话") : t("Read and continue","阅读与续写"));
@@ -68,6 +72,7 @@ function labels() {
   }
   controls();
   display();
+  showHistory();
   if (reply) showReply();
 }
 action("lang",()=>{zh=!zh;labels();});
@@ -77,15 +82,20 @@ function controls() {
   txt("runTitle",generating ? t("Generating…","生成中…") :
       reading ? t("Reading…","识别中…") : dialogue()?t("Send","发送"):t("Continue","续写"));
   for(const id of ["openFile","clear","prompt","editor","question","openPacket","file","packetFile",
-    "sample","seed","limit"]) $(id).disabled=generating;
+    "sample","seed","limit","wire","newChat"]) $(id).disabled=generating;
   for(const id of ["inputIds","inputGlyphs","inputPacket"]) $(id).disabled=!ready;
   for(const id of ["again","copy","outputPacket","save"]) $(id).disabled=generating || !reply;
+  visible("inputGrid",card?.tiles);
+  $("inputGrid").disabled=!ready;
+  $("outputGrid").disabled=!reply?.sheet || generating;
+  visible("follow",dialogue());
+  $("follow").disabled=!reply || generating || !reply.stream.text;
   $("mode").disabled=!view || edit || generating;
   $("edit").disabled=!view || generating;
   all("[data-prefix]").forEach(x=>{x.disabled=generating;});
   txt("mode",codes?t("View text","查看文字"):t("View codes","查看编码"));
   txt("edit",edit?t("Apply","应用"):t("Edit","编辑"));
-  visible("ask",dialogue() && photo);
+  visible("ask",dialogue());
   visible("editor",edit);
   visible("reading",!edit);
 }
@@ -99,7 +109,9 @@ function display() {
   txt("stats",view?num(view.codepoints.length)+t(view.codepoints.length===1?" character · ":" characters · "," 字符 · ")+num(view.ids.length)+t(view.ids.length===1?" symbol":" symbols"," 符号"):"");
   const dir=view?.orientation;
   let source = "";
-  if(view?.rows.length) source = num(view.rows.length)+t(view.rows.length===1?" region":" regions"," 区域")+
+  if (view?.source==="tiles") source=t("Exact grid","原始字格");
+  else if (currentSigns().length) source=num(currentSigns().length)+t(" signs"," 字形");
+  else if(view?.rows.length) source = num(view.rows.length)+t(view.rows.length===1?" region":" regions"," 区域")+
     (dir.vertical?t(" · vertical"," · 竖排"):"")+(dir.turns?" · "+dir.turns*90+"°":"");
   else if (view?.corrected_bits) source = view.corrected_bits.reduce((a,b)=>a+b,0)+t(" bits repaired"," 位已纠正");
   else if(view) source = input.stream?t("Imported","已导入"):t("Typed","文字");
@@ -124,7 +136,8 @@ function draw(){
   ctx.lineWidth=1.4*devicePixelRatio/s;
   ctx.strokeStyle="#267157c7";
   ctx.fillStyle="#60ad8f16";
-  for (const row of view?.rows||[]) {
+  const symbols=currentSigns();
+  for (const row of (symbols.length ? symbols : view?.rows||[])) {
     const [x,y,r,b]=row.box;
     ctx.fillRect(x,y,r-x,b-y);
     ctx.strokeRect(x,y,r-x,b-y);
@@ -141,12 +154,15 @@ async function post(path,value,stream=false) {
 }
 function resetAnswer() {
   reply=null;
+  $("replyPng").removeAttribute("src");
+  txt("evidenceText");$("evidence").open=false;
+  visible("evidence",false);visible("glyphBand",false);
   for (const id of ["replySource","answer","trace"]) visible(id,false);
   for (const id of ["answer","state","speed","steps","replySource"]) txt(id);
   visible("empty",true);
   $("trace").open=false;
 }
-function reset(value,blob=null) {
+function reset(value,blob=null,keepQuestion=false) {
   revision++;
   clearTimeout(pending);
   input=value; edit=false; reading=!!value; view=null;
@@ -157,7 +173,7 @@ function reset(value,blob=null) {
   visible("preview",photo);
   visible("prompt",!photo);
   if(value?.text===undefined) $("prompt").value="";
-  $("question").value="";
+  if(!keepQuestion) $("question").value="";
   resetAnswer(); message(); controls(); display();
   return revision;
 }
@@ -183,7 +199,7 @@ function queue(value,serial) {
 }
 function type() {
   const s=$("prompt").value, value=s ? {text:s}:null;
-  const serial=reset(value);
+  const serial=reset(value,null,true);
   if(value) pending=setTimeout(()=>queue(value,serial),170);
 }
 $("prompt").oninput=type;
@@ -204,7 +220,7 @@ action("edit",async ()=>{
       throw new Error(t("Enter whole IDs separated by spaces.","请用空格分隔整数编号。"));
     const value=codes ? {stream:{alphabet:view.alphabet,ids:v.trim().split(/[,\s]+/).map(Number)}} : {text:v};
     $("prompt").value=codes ? "" : v;
-    await queue(value,reset(value));
+    await queue(value,reset(value,null,true));
   }
 });
 async function image(blob){
@@ -251,11 +267,12 @@ $("drop").ondrop=e=>{
   image(e.dataTransfer.files[0]).catch(fail);
 };
 document.addEventListener("paste",e=>{
-  if($("work").hidden || generating) return;
+  if($("work").hidden || generating || $("grid").open) return;
   const blob=Array.from(e.clipboardData.files).find(f=>f.type.startsWith("image/"));
   if (blob) {e.preventDefault();image(blob).catch(fail);}
 });
 document.addEventListener("keydown",e=>{
+  if($("grid").open || e.isComposing) return;
   if(e.key==="Escape" && edit){ edit=false; controls(); display(); }
   if ((e.ctrlKey || e.metaKey) && e.key==="Enter" && !$("work").hidden && !$("run").disabled)
     $("run").click();
@@ -278,7 +295,30 @@ for (const id of ["inputPacket","outputPacket"]) action(id,async()=>{
   const v=id==="inputPacket"?view:reply.stream;
   download(id,await post("symbols",{stream:transport(v)}));
 });
-action("save",()=>download("result",{input:view,question:$("question").value,output:reply}));
+action("save",()=>download("result",{input:view,question:$("question").value,history:historyTurns(),output:reply}));
+function showHistory(){
+  visible("thread",exchanges.length);
+  txt("threadLabel",num(exchanges.length)+t(exchanges.length===1?" previous exchange":" previous exchanges"," 轮历史对话"));
+  const root=$("turns");root.replaceChildren();
+  for (const {role,text} of historyTurns()) {
+    const part=node("div");
+    part.append(node("strong",role==="assistant"?"EquiSymbol":role==="image"?t("Document","资料"):t("You","你")),
+      node("div",text));
+    root.append(part);
+  }
+}
+action("follow",()=>{
+  const body=reply.excerpt?.text ?? view.text;
+  const q=$("question").value;
+  const messages=q.trim()?[{role:"image",text:body},{role:"user",text:q}]:[{role:"user",text:body}];
+  messages.push({role:"assistant",text:reply.stream.text});
+  let dropped=reply.dropped;
+  while(dropped>0 && exchanges.length) dropped-=exchanges.shift().length;
+  exchanges.push(messages);
+  while(historyTurns().length>32) exchanges.shift();
+  reset(null);showHistory();$("prompt").focus();
+});
+action("newChat",()=>{exchanges=[];reset(null);showHistory();$("prompt").focus();});
 action("again",()=>{
   const value={stream:transport(reply.stream)};
   return queue(value,reset(value));
@@ -345,7 +385,19 @@ function showReply() {
   const amount=y.trace.length;
   txt("state",stop+" · "+num(amount)+t(" steps"," 步"));
   txt("speed",seconds.toFixed(2)+" s · "+(amount/seconds).toFixed(1)+t(" steps/s"," 步/秒"));
-  if(seen<received) message(t("The model used ","模型使用了 ")+seen+" / "+received+t(" input symbols."," 个输入符号。"));
+  const notices=[];
+  if(seen<received) notices.push(t("The model used ","模型使用了 ")+num(seen)+" / "+num(received)+t(" input symbols."," 个输入符号。"));
+  if(reply.dropped) notices.push(num(reply.dropped)+t(" earlier messages were outside the context."," 条早期消息超出上下文。"));
+  if(!y.valid_utf8) notices.push(t("Raw bytes include invalid UTF-8. The display uses replacement characters.","原始字节包含无效 UTF-8，已用替换字符显示。"));
+  if(notices.length) message(notices.join(" "));
+  visible("glyphBand",reply.sheet && reply.sheet.length);
+  if(reply.sheet) $("replyPng").src=pngSrc(reply.sheet);
+  const x=reply.excerpt;
+  if(x) {
+    visible("evidence",true);
+    txt("evidenceLabel",(x.method==="recent"?t("End of input","输入末尾"):t("Selected passage","选中段落"))+" · "+num(x.start+1)+"–"+num(x.stop));
+    txt("evidenceText",x.text);
+  }
   if(reference){
     const el=$("replySource");el.replaceChildren();visible("replySource",true);
     const detail=node("details");
@@ -373,7 +425,7 @@ function line(item) {
     $("answer").scrollTop=$("answer").scrollHeight;
   }
   if(item.event==="reply") {
-    if(item.model!==card.fingerprint) throw new Error(t("Checkpoint changed. Reload the page.","检查点已更新，请刷新页面。"));
+    if(item.model!==card.fingerprint || item.bundle!==card.bundle) throw new Error(t("Checkpoint changed. Reload the page.","检查点已更新，请刷新页面。"));
     reply=item;showReply();
   }
 }
@@ -383,7 +435,12 @@ action("run",async()=>{
   visible("empty",false);visible("answer",true);txt("state",t("Generating…","生成中…"));
   try {
     const request={input,limit:Number($("limit").value),temperature:Number($("sample").value),seed:Number($("seed").value)};
-    if (dialogue() && photo && $("question").value.trim()) request.question=$("question").value;
+    request.wire=$("wire").value==="utf8";
+    request.bundle=card.bundle;
+    if(dialogue()) {
+      request.history=historyTurns();
+      if($("question").value.trim()) request.question=$("question").value;
+    }
     const stream=await post("run",request,true);
     const reader=stream.getReader(), decoder=new TextDecoder();
     let partial="";
@@ -455,7 +512,7 @@ async function refresh(){
     const res=await fetch("/api/model");
     if(!res.ok) throw new Error("Local service unavailable");
     const status=await res.json();
-    if(card && status.fingerprint!==card.fingerprint) {
+    if(card && status.bundle!==card.bundle) {
       message(t("The model has changed. Reload to use it.","模型已更换，请刷新页面。"));
       return;
     }

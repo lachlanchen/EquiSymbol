@@ -6,6 +6,7 @@
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/studio.css">
 <script src="/studio.js" defer></script>
+<script src="/pixels.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -25,6 +26,9 @@
 <h1 id="heading">Read and continue</h1></div>
 <div class="hint" id="note"></div>
 </div>
+<aside id="thread" hidden>
+<details><summary><span id="threadLabel"></span></summary><div id="turns"></div></details>
+<button id="newChat" class="quiet" data-zh="新对话">New chat</button></aside>
 <div class="sheets">
 <section class="panel input">
 <div class="barhead"><h2><i>01</i><span data-zh="输入">Input</span></h2>
@@ -45,12 +49,13 @@
 <button data-prefix="3">Telephone</button></div>
 </div>
 <div class="splithead"><strong data-zh="识别出的字形流">Glyph stream</strong>
-<div class="extras"><button id="mode" class="quiet" data-zh="查看编码">View codes</button>
+<div class="extras"><button id="inputGrid" class="quiet" data-zh="字格" disabled hidden>Pixel grid</button>
+<button id="mode" class="quiet" data-zh="查看编码">View codes</button>
 <button id="edit" class="quiet" data-zh="编辑">Edit</button></div></div>
 <div id="reading" tabindex="0" dir="auto"></div>
 <textarea id="editor" spellcheck="false" aria-label="Edit glyph stream" hidden></textarea>
 <div class="sub"><span id="observation"></span><span id="stats"></span></div>
-<div class="ask" id="ask" hidden><input id="question" type="text" placeholder="Ask about the document" aria-label="Ask about an image"></div>
+<div class="ask" id="ask" hidden><input id="question" type="text" placeholder="Ask about the document" aria-label="Optional question about the input"></div>
 <div class="bottom">
 <details id="settings"><summary><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 5h12M2 11h12"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg><span data-zh="生成选项">Decoding</span></summary>
 <div class="popup">
@@ -58,6 +63,8 @@
 <select id="sample"><option value="0" data-zh="最大概率">Greedy</option><option value="0.55" data-zh="低温 0.55">Calm · 0.55</option><option value="0.82" data-zh="多样 0.82">Varied · 0.82</option></select></label>
 <label><span data-zh="符号上限">Symbol limit</span>
 <select id="limit"><option>16</option><option selected>32</option><option>64</option><option>128</option><option>256</option><option>384</option></select></label>
+<label><span data-zh="输出字节">Bytes</span>
+<select id="wire"><option value="utf8" data-zh="完整 UTF-8">UTF-8 guard</option><option value="raw" data-zh="原始">Raw</option></select></label>
 <label><span data-zh="随机种子">Seed</span><input type="number" id="seed" value="12" min="0" max="2147483647"></label>
 </div></details>
 <button id="run" class="primary" disabled><span id="runTitle">Continue</span>
@@ -82,13 +89,22 @@
 <p id="placeholderHelp"></p></div>
 <div id="answer" dir="auto" aria-live="polite" hidden></div>
 </div>
+<div class="glyphBand" id="glyphBand" hidden>
+<button id="outputGrid" class="quiet" aria-label="Open output pixel grid">
+<span data-zh="输出字格">Output pixels</span>
+<img id="replyPng" alt="Rendered output glyphs">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8"/></svg>
+</button></div>
 <div class="sub" id="outputInfo"><span id="state"></span><span id="speed"></span></div>
+<details class="trace" id="evidence" hidden><summary id="evidenceLabel"></summary>
+<div id="evidenceText" dir="auto"></div></details>
 <div id="replySource" hidden></div>
 <details class="trace" id="trace" hidden><summary data-zh="每个符号的模型概率">Symbol probabilities</summary>
 <div class="explain" id="scoreNote"></div>
 <div id="steps" tabindex="0"></div></details>
 <div class="bottom"><span class="muted" id="modelId"></span>
-<button class="quiet" id="save" disabled data-zh="导出结果">Save result</button></div>
+<div class="extras"><button class="quiet" id="follow" data-zh="追问" disabled hidden>Follow up</button>
+<button class="quiet" id="save" disabled data-zh="导出结果">Save result</button></div></div>
 </section>
 </div>
 <div class="alert" role="status" id="notice" hidden></div>
@@ -135,4 +151,32 @@
 <progress id="meter" max="1" value="0"></progress></div>
 <div class="endnote" data-zh="仅在本机处理 · 不保存输入内容">Local processing · Inputs stay in memory</div>
 </footer></main>
+<dialog id="grid" aria-labelledby="gridTitle">
+<div class="barhead"><h2><span id="gridTitle"></span></h2>
+<button id="closeGrid" class="quiet" data-zh="关闭">Close</button></div>
+<div id="gridInner">
+<div class="gridBar">
+<span id="pixelStats"></span>
+<span id="pager"><button class="quiet" id="prevGrid" data-zh="上一页">Previous</button>
+<span id="gridNumber"></span>
+<button class="quiet" id="nextGrid" data-zh="下一页">Next</button></span></div>
+<div class="raster"><div id="stage">
+<canvas id="glyphs" aria-label="Glyphs in reading order"></canvas>
+<canvas id="picked" aria-hidden="true"></canvas>
+</div></div>
+<p id="gridHint" class="muted" data-zh="选择一个字格或输入编号。替换只会改动这一格的像素。字库外的字符以十六进制显示。">Select a glyph or enter its number. A replacement changes just that tile. Characters outside the palette appear in hexadecimal.</p>
+<form id="swap">
+<label><span data-zh="格号">Cell</span><input type="number" min="1" step="1" id="cell" required></label>
+<span id="before"></span><span aria-hidden="true">→</span>
+<label><span data-zh="替换为">New glyph</span><input id="after" type="text" autocomplete="off" spellcheck="false" required></label>
+<button class="quiet" id="replace" data-zh="替换">Replace</button>
+<button class="quiet" id="undo" disabled type="button" data-zh="还原">Restore</button>
+</form>
+<p id="gridAlert" role="status"></p>
+</div>
+<div class="bottom">
+<button id="savePng" class="quiet" data-zh="保存本页 PNG">Save page PNG</button>
+<button id="reusePng" class="primary" data-zh="将本页 PNG 用作输入">Use page PNG as input</button>
+</div>
+</dialog>
 </body></html>

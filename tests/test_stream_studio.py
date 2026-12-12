@@ -103,3 +103,61 @@ def test_full_path(http):
             baseline=y['emission']
         else:
             assert y['emission']==baseline
+
+
+@pytest.fixture(scope='module')
+def grids():
+    from radial.stream_agent import Assistant
+    from radial.stream_raster import Tiles
+    from radial.stream_structure import Structure
+
+    torch.set_num_threads(1)
+    torch.manual_seed(33)
+    cfg=LanguageConfig(depth=2,width=32,hidden=64,heads=4,kv=2,
+                       tail=8192,tail_rank=16,context=112)
+    model=Assistant(Input.load(),StreamLM(cfg,torch.randperm(V)),
+                    tiles=Tiles.load(),locator=Structure()).eval()
+    return Studio(model,dict(bindings={'weights':'sha'},language=dict(file='weights',config=asdict(cfg)),
+                       camera='print',weights_step=121,mode='dialogue',level='test',parameters=0))
+
+
+def test_pixel_pages(grids,app):
+    import base64
+    inp='王\n沃歐🍇\t𠀋'*82
+    seq=grids.model.inspect(inp)
+    pages=[]
+    for i in (0,1):
+        r=grids.sheet({'value':{'stream':{'ids':list(seq.ids)}},'page':i})
+        assert r['pages']==2 and r['start']==512*i and r['bundle']==grids.signature
+        pages.append(grids.model.inspect(base64.b64decode(r['sheet']['png'])))
+    assert all(s.source=='tiles' for s in pages)
+    assert ''.join(s.text for s in pages)==inp
+    for x in (True,-2,2,3.1):
+        with pytest.raises(ValueError):
+            grids.sheet({'value':{'text':inp},'page':x})
+    with pytest.raises(ValueError):
+        app.sheet({'value':{'text':inp}})
+
+
+def test_pictured_reply_and_reading(grids):
+    import base64
+    doc='林中草木，有村落。'*120
+    history=[dict(role='user',text='Hi!'),dict(role='assistant',text='Hi')]
+    task=dict(input={'text':doc},question='Where?',history=history,limit=8,bundle=grids.signature)
+    events=[]
+    grids.run(task,events.append)
+    end=events[-1]
+    assert end['seen']<end['received'] and end['excerpt']['method']=='structure'
+    used=end['excerpt']
+    assert used['text']==doc[used['start']:used['stop']]
+    assert len(end['prefix'])==len(end['available'])<=105
+    png=base64.b64decode(end['sheet']['png'])
+    assert grids.model.inspect({'sheet':png}).text==end['stream']['text']
+    replay=[]
+    photo=grids.model.visualize(doc)
+    grids.run(dict(task,input={'image':base64.b64encode(photo.png).decode()}),replay.append)
+    for k in ('prefix','available','sheet','emission','excerpt','seen','dropped'):
+        assert replay[-1][k]==end[k]
+    for bad in (dict(history=[dict(role='source',text='hello')]),dict(bundle='other'),dict(wire=1)):
+        with pytest.raises(ValueError):
+            grids.run({**task,**bad},events.append)

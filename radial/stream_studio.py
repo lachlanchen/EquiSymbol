@@ -21,12 +21,14 @@ import torch
 from radial.stream_codec import LIMIT, END, READ
 from radial.stream_dialogue import Turn
 from radial.stream_symbols import packet
-from radial.stream_release import BUNDLE, HERE, data, load
+from radial.stream_release import BUNDLE, HERE, data
+from radial.stream_engine import load,bounded_prefix
 
 
 SITE=Path(__file__).parent/'studio'
 FILES={'/':('text/html; charset=utf-8',SITE/'index.html'),
        '/studio.css':('text/css; charset=utf-8',SITE/'studio.css'),
+       '/pixels.js':('text/javascript; charset=utf-8',SITE/'pixels.js'),
        '/studio.js':('text/javascript; charset=utf-8',SITE/'studio.js'),
        '/mark.svg':('image/svg+xml',SITE/'mark.svg'),
        **{f'/prefix/{i}':('image/png',BUNDLE/f'preview/prefix-{i}.png') for i in range(1,5)}}
@@ -97,30 +99,40 @@ def pack_page(shelf,page):
                 citations=page.citations())
 
 
-def bounded_prefix(model,obs,cap):
-    """A continuation uses the last complete text window. Always disclose its size."""
-    n=model.language.cfg.context-cap
-    if len(obs.ids)<=n:
-        return obs
-    start=obs.spans[-n][0]
-    while start<len(obs.text):
-        seq=model.inspect(obs.text[start:])
-        if len(seq.ids)<=n:
-            return seq
-        start+=1
-    raise ValueError('Empty continuation')
+def sheet_data(sheet):
+    return dict(**sheet.payload(),png=base64.b64encode(sheet.png).decode('ascii'))
+
+
+def history_from(raw):
+    if not isinstance(raw,list) or len(raw)>32:
+        raise ValueError('Invalid dialogue history')
+    result=[]
+    size=0
+    for item in raw:
+        if (not isinstance(item,dict) or set(item)!={'role','text'} or
+                item['role'] not in ('user','image','history','assistant')):
+            raise ValueError('Invalid previous message')
+        text=unpack_value({'text':item['text']})
+        size+=len(text)
+        if size>MAX_GLYPHS:
+            raise ValueError('Conversation too long')
+        result.append(Turn(item['role'],text))
+    return result
 
 
 class Studio:
     def __init__(self,model,card):
         self.model=model
         self.card=card
+        self.signature=hashlib.sha256(orjson.dumps(card,option=orjson.OPT_SORT_KEYS)).hexdigest()
         self.busy=threading.BoundedSemaphore(1)
 
     def status(self):
         c=self.card
         spec=c['language']
-        return dict(fingerprint=c['bindings'][spec['file']],mode=c['mode'],level=c['level'],
+        return dict(bundle=self.signature,tiles=getattr(self.model,'tiles',None) is not None,
+                    locator=getattr(self.model,'locator',None) is not None,
+                    fingerprint=c['bindings'][spec['file']],mode=c['mode'],level=c['level'],
                     camera=c['camera'],step=c['weights_step'],parameters=c['parameters'],
                     language=sum(p.numel() for p in self.model.language.parameters()),
                     address=self.model.address is not None,script=self.model.codec.sha,
@@ -144,9 +156,26 @@ class Studio:
     def encode(self,obj):
         return packet(self.model.inspect(unpack_value(obj)))
 
+    def sheet(self,obj):
+        """Paginate by Unicode scalars so a multibyte symbol cannot be split."""
+        if getattr(self.model,'tiles',None) is None:
+            raise ValueError('This checkpoint has no glyph palette')
+        page=obj.get('page',0)
+        view=self.model.inspect(unpack_value(obj['value']))
+        k=32*16
+        pages=max(1,(len(view.text)+k-1)//k)
+        if type(page)!=int or not 0<=page<pages:
+            raise ValueError('Invalid glyph page')
+        part=view.text[page*k:page*k+k]
+        sheet=self.model.visualize(part,columns=32)
+        return dict(sheet=sheet_data(sheet),page=page,pages=pages,
+                    total=len(view.text),start=page*k,bundle=self.signature)
+
     def run(self,obj,send):
         now=time.monotonic()
         model=self.model
+        if obj.get('bundle',self.signature)!=self.signature:
+            raise ValueError('The model changed. Reload the studio.')
         value=unpack_value(obj['input'])
         obs=model.inspect(value)
         if not obs.text.strip():
@@ -170,16 +199,16 @@ class Studio:
             elif step.token<LIMIT and not read:
                 ids.append(step.token)
                 send(dict(event='symbol',text=model.codec.decode(ids,errors='replace')))
-        args=dict(limit=cap,temperature=temp,seed=seed,wire=True,notify=on_token)
+        wire=obj.get('wire',True)
+        if not isinstance(wire,bool):
+            raise ValueError('Invalid UTF-8 guard')
+        args=dict(limit=cap,temperature=temp,seed=seed,wire=wire,notify=on_token)
         mode=obj.get('mode',self.card['mode'])
         if mode=='continuation':
             given=bounded_prefix(model,obs,cap)
             result=model.continue_text(given,**args)
         elif mode=='dialogue' and self.card['mode']=='dialogue':
-            turns=obj.get('history',[])
-            if not isinstance(turns,list) or len(turns)>32:
-                raise ValueError('Invalid dialogue history')
-            history=[Turn(t['role'],unpack_value({'text':t['text']})) for t in turns]
+            history=history_from(obj.get('history',[]))
             question=obj.get('question')
             if question is not None:
                 question=unpack_value({'text':question})
@@ -191,8 +220,18 @@ class Studio:
             visit=result.lookup
             ref=dict(head=visit.head,field=visit.field,found=visit.found,
                      page=pack_page(model.shelf,visit.page),request=asdict(visit.request))
+        excerpt=getattr(result,'excerpt',None)
+        sheet=getattr(result,'sheet',None)
+        seen=excerpt.tokens if excerpt else len(result.observation.ids)
+        selection=asdict(excerpt) if excerpt else None
+        if not selection and seen<len(obs.ids):
+            selection=dict(start=len(obs.text)-len(result.observation.text),stop=len(obs.text),
+                           text=result.observation.text,method='recent',tokens=seen)
         send(dict(event='reply',emission=asdict(result.reply),stream=result.output.payload(),
-                  seen=len(result.observation.ids),received=len(obs.ids),reference=ref,
+                  seen=seen,received=len(obs.ids),reference=ref,excerpt=selection,
+                  sheet=sheet_data(sheet) if sheet is not None else None,wire=wire,
+                  prefix=result.prefix,available=result.available,bundle=self.signature,
+                  dropped=getattr(result,'dropped_turns',0),
                   seconds=time.monotonic()-now,model=self.status()['fingerprint']))
 
 
@@ -274,8 +313,9 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self.headers_for('application/x-ndjson; charset=utf-8')
                 streaming=True
                 app.run(obj,self.event)
-            elif self.path in ('/api/read','/api/symbols','/api/reference'):
-                method={'/api/read':app.inspect,'/api/symbols':app.encode,'/api/reference':app.lookup}[self.path]
+            elif self.path in ('/api/read','/api/symbols','/api/reference','/api/sheet'):
+                method={'/api/read':app.inspect,'/api/symbols':app.encode,
+                        '/api/reference':app.lookup,'/api/sheet':app.sheet}[self.path]
                 self.response(method(obj))
             else:
                 self.response({'error':'Unknown operation'},404)
