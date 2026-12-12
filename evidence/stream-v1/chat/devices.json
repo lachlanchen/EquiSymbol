@@ -1,0 +1,265 @@
+{
+  "inputs": {
+    "radial/stream_language.py": "3f19c1914f0e0ca6f431246ccfa6853e147fc235bcd244cdd2ab4148b0fedde2",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_pointer.py": "77a89990f44af70de0130f46685de21996baf8d79e0f5c6762847aa22d912366",
+    "radial/stream_dialogue.py": "fbf4ae0241e309abfa5b81b3564ef874effe9e28473687fb02980fd5d187de24",
+    "radial/ink_model.py": "34b1069ffef61d1aed4dc503c6e1404252878bd8fabc1c6818a36fb32c53f802",
+    "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+    "research/stream_packs.py": "080beec6235cb8177973aaa528e1fb461f54a0d1e59984cb8b01d9afdf185953",
+    "research/stream_assistant_order.py": "38bc929f1d694dc3dbf35ec894427f0d78d755f4001e23164a99ee83f8d0062a",
+    "research/stream_episodes.py": "68d80221ac669cca9b2bb9e9b32a3134ecdd87e6f4d69b7309cb6d957ae0a327",
+    "research/stream_kernels.py": "85524656a1c79f85466eb30159991675fbe8bb0e1c4f45ae0adb3e499f0940b6",
+    "research/stream_address_kernels.py": "6fcf46bf4bfb258fd885bbd714ed2cc8c0bffc22c60830d8845180479a378e64",
+    "research/stream_objective.py": "71ba3e392919ec62efa4b626d7bd0c8359933b573a0e8371dd9c1526cbb83812",
+    "research/train_stream_corpus.py": "69826de296465c56371b3708f2d81e71b537ee2896e3e570fb104bfed096368c",
+    "research/train_stream_assistant.py": "530bd9bc001f60371ffcaf337c606a5dc52de2a340514ca96480dae7010f02d0",
+    "research/preflight_stream_assistant.py": "442444cee9a6894717fcee33760ec31c1f1796925aef1b0bc7832a2779531f8b",
+    "evidence/stream-v1/chat/order.json": "4f741dfa2303e98e1965f63cbe79e97b8463288c673f8d60582d7a374e4015a7",
+    "evidence/stream-v1/chat/packs.json": "089d2f4c3a29ffb2ef1cf498a8c6af576582a54453ed6720cd2ff22f31171b38",
+    "evidence/stream-v1/chat/gradient.json": "a0b221717d9b26c6e6c004299cfddcb19cff45f3e8724559e49d8a5e7c4a674b",
+    "evidence/stream-v1/pretrain/result.json": "c52a52b9d99fcf993f2e2d8c433e1ebc862b08e8553b53ac388bb6dba30e08bb",
+    "evidence/stream-v1/adaptation-plan.md": "b6531fe68177aadd38d7a46376ba522283807351ec6477a237c52c73a1f90753",
+    "evidence/stream-v1/address-plan.md": "074b0290783809be803be1fb2240bca263fb2f83e5a10a9121eb8a3417a9329a",
+    "evidence/stream-v1/packed-plan.md": "7b48d8733e4cf93a04983278033651a24567a38d6ed677a1139ca14321cbda1b"
+  },
+  "passed": true,
+  "seed": 222011,
+  "shape": 16384,
+  "accumulation": 4,
+  "invocation": "af19f14865b84a9c8a3ed7535a0bcd89",
+  "world": 2,
+  "origin": {
+    "config": {
+      "width": 640,
+      "heads": 10,
+      "kv": 5,
+      "hidden": 1728,
+      "depth": 16,
+      "context": 1024,
+      "vocabulary": 16384,
+      "tail": 12288,
+      "tail_rank": 320,
+      "repeat": 0,
+      "base": 10000.0
+    },
+    "file": ".local/stream-v1/corpus-training/checkpoints/language-090112.safetensors",
+    "weights": "f4b229cc489ad78ebf43e5d6f238dae59943fb79b72a924ec3eaf49d7add1074",
+    "origin": "evidence/stream-v1/pretrain/result.json",
+    "receipt": "c52a52b9d99fcf993f2e2d8c433e1ebc862b08e8553b53ac388bb6dba30e08bb",
+    "step": 90112
+  },
+  "arms": {
+    "ordinary": {
+      "independent": {
+        "episodes": 11,
+        "input_positions": 2018,
+        "labels": 1643,
+        "padding": 30,
+        "mean_absolute_cost": 0.013469981029629707,
+        "mean_absolute_plain_cost": 0.013469981029629707,
+        "objective": 0.0004661083221435547,
+        "reference_objective": 1.9244509935379028,
+        "packed_objective": 1.9239848852157593,
+        "relative_state_error": 0.01371931191533804,
+        "gradient": {
+          "relative": 0.023683758619623744,
+          "parts": {
+            "language": {
+              "delta_squared": 0.021434629828888916,
+              "reference_squared": 38.21331685337501,
+              "absolute": 0.00634765625,
+              "tensors": 100,
+              "relative": 0.023683758619623744
+            }
+          }
+        },
+        "isolated": true,
+        "missing_position_loss": 0.0,
+        "identity": "d1ceac93c99f5f79afb01197aedb49a6cb7e90575a51e44b1f095454811af0a3"
+      },
+      "distributed": {
+        "relative": 0.0009949681490715116,
+        "parts": {
+          "language": {
+            "delta_squared": 5.728054853655271e-05,
+            "reference_squared": 57.86138322368042,
+            "absolute": 0.00048828125,
+            "tensors": 100,
+            "relative": 0.0009949681490715116
+          }
+        }
+      },
+      "serial_totals": [
+        2.4304027557373047,
+        66474.6328125,
+        66474.6328125
+      ],
+      "parallel_totals": [
+        2.4304027557373047,
+        66474.640625,
+        66474.640625
+      ],
+      "world": 2,
+      "steps": 32,
+      "first_step_ids": [
+        5015354,
+        4984615,
+        6665810,
+        1870052,
+        6974635,
+        5085609,
+        4623040,
+        6082307
+      ],
+      "last_nll": 2.189492702484131,
+      "last_norm_digest": "694fec0bfbc960f81e0fbec8963311680fe8487fa35c2f487452dd4c67e7b4d0",
+      "total_seconds": 9.013566439971328,
+      "seconds_after_four": 7.8480382319539785,
+      "positions_per_second": 230808.38121108458,
+      "projected_update_seconds": 7043.894600258408,
+      "devices": [
+        {
+          "physical": 0,
+          "name": "NVIDIA GeForce RTX 4090 D",
+          "peak": 8767220224,
+          "reserved": 9609150464
+        },
+        {
+          "physical": 1,
+          "name": "NVIDIA GeForce RTX 4090 D",
+          "peak": 8759316480,
+          "reserved": 8904507392
+        }
+      ]
+    },
+    "address": {
+      "independent": {
+        "episodes": 15,
+        "input_positions": 1932,
+        "labels": 631,
+        "padding": 116,
+        "mean_absolute_cost": 0.017476722598075867,
+        "mean_absolute_plain_cost": 0.017602065578103065,
+        "objective": 7.152557373046875e-07,
+        "reference_objective": 3.158362865447998,
+        "packed_objective": 3.1583635807037354,
+        "relative_state_error": 0.015959909185767174,
+        "gradient": {
+          "relative": 0.02123605388553262,
+          "parts": {
+            "language": {
+              "delta_squared": 0.056559293042705884,
+              "reference_squared": 119.45337087301995,
+              "absolute": 0.01171875,
+              "tensors": 100,
+              "relative": 0.02175969388191106
+            },
+            "address": {
+              "delta_squared": 0.0003558053593015198,
+              "reference_squared": 6.752585935389115,
+              "absolute": 0.00390625,
+              "tensors": 4,
+              "relative": 0.007258906171258439
+            }
+          }
+        },
+        "isolated": true,
+        "missing_position_loss": 0.0,
+        "identity": "59f8cdbd71744c9effdab81a4850dd1ef58e0de04b1d2f7aff346786353af1b8"
+      },
+      "distributed": {
+        "relative": 0.0008788217616953405,
+        "parts": {
+          "language": {
+            "delta_squared": 7.337286347816313e-05,
+            "reference_squared": 90.76011923609221,
+            "absolute": 0.000732421875,
+            "tensors": 100,
+            "relative": 0.0008991252732471689
+          },
+          "address": {
+            "delta_squared": 0.0,
+            "reference_squared": 4.242124681100601,
+            "absolute": 0.0,
+            "tensors": 4,
+            "relative": 0.0
+          }
+        }
+      },
+      "serial_totals": [
+        3.0798087120056152,
+        67691.546875,
+        64082.7109375
+      ],
+      "parallel_totals": [
+        3.0798087120056152,
+        67691.546875,
+        64082.7109375
+      ],
+      "world": 2,
+      "steps": 32,
+      "first_step_ids": [
+        2619787,
+        1983690,
+        4718834,
+        1211460,
+        5496956,
+        5137997,
+        795186,
+        1749423
+      ],
+      "last_nll": 2.157888412475586,
+      "last_norm_digest": "56e7d92cd093c99785abcf8dc29154ce7e7e187382643b368e6839fc57db3df5",
+      "total_seconds": 9.120500847697258,
+      "seconds_after_four": 7.916628643870354,
+      "positions_per_second": 229541.27088012482,
+      "projected_update_seconds": 2416.2681568041444,
+      "devices": [
+        {
+          "physical": 0,
+          "name": "NVIDIA GeForce RTX 4090 D",
+          "peak": 8813903360,
+          "reserved": 10024386560
+        },
+        {
+          "physical": 1,
+          "name": "NVIDIA GeForce RTX 4090 D",
+          "peak": 8807824384,
+          "reserved": 9051308032
+        }
+      ]
+    }
+  },
+  "seconds": 130.80439936742187,
+  "board_start": {
+    "time": 1797098179.757822,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 643200400096
+      },
+      {
+        "id": 1,
+        "uuid": "GPU-d3004cd3-9ca5-3cc2-6fb3-592af2798380",
+        "millijoules": 230599868613
+      }
+    ]
+  },
+  "board_end": {
+    "time": 1797098310.5544503,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 643213105817
+      },
+      {
+        "id": 1,
+        "uuid": "GPU-d3004cd3-9ca5-3cc2-6fb3-592af2798380",
+        "millijoules": 230614242957
+      }
+    ]
+  }
+}
