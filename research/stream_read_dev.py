@@ -13,7 +13,7 @@ from research.stream_probe import sources
 from research.stream_whole_dev import assess,save
 
 
-def restore(choice):
+def restore(choice,orientation=False):
     layout,line=Bands(),GlyphLine()
     pins={x:sha(x) for x in ["radial/stream_vision.py","radial/glyph_pixels.py","radial/glyph_layout.py",
         "radial/glyph_line.py","radial/glyph_page.py","radial/stream_codec.py","research/stream_probe.py",
@@ -27,13 +27,23 @@ def restore(choice):
     assert pins["legend"]==read(EVIDENCE/"legend.json")["files"]["alphabet.json"]
     codec=StreamCodec.load(ASSETS/"bytes.json")
     pins["codec"]=codec.sha
-    return StreamVision(layout,line,read(BANK/"alphabet.json")["alphabet"],codec).eval(),pins
+    compass=None
+    if orientation:
+        from radial.glyph_orientation import Compass
+        compass=Compass()
+        path=ROOT/"orientation"/"model.safetensors"
+        assert sha(path)==read(ROOT/"orientation"/"fit.json")["weights"]
+        compass.load_state_dict(load_file(str(path)))
+        pins["orientation"]=sha(path)
+        for name in ("radial/glyph_columns.py","radial/glyph_orientation.py"):
+            pins[name]=sha(name)
+    return StreamVision(layout,line,read(BANK/"alphabet.json")["alphabet"],codec,compass).eval(),pins
 
 
 def evaluate(choice,version):
     torch.set_num_threads(1)
     cv2.setNumThreads(1)
-    model,pins=restore(choice)
+    model,pins=restore(choice,version.startswith("orient"))
     tag=choice+"-"+version
     if (ROOT/(tag+".jsonl.gz")).exists():
         raise FileExistsError(tag)
