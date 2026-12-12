@@ -10,7 +10,7 @@ from research.emit_stream_rubbing_gate import load, FREEZE, SCORES, PANELS, bind
 from research.train_stream_rubbing_gate import OUT, LOG
 from research.stream_rubbings import cpu, receipt, verify, write, sha
 
-REPORT = OUT / "result.json"
+REPORT = OUT / "checked.json"
 POSITIVES = ("heji", "huadong")
 NEGATIVES = ("control", "transfer")
 
@@ -37,7 +37,7 @@ def closed(pin):
     return panels, learned
 
 
-def report(rows):
+def report(rows, panel):
     n = len(rows)
     if not n:
         raise ValueError("empty panel")
@@ -50,7 +50,11 @@ def report(rows):
         selected=a,
         rate=a / n,
         role={k: [selected[k], labels[k]] for k in labels},
-        false_tablets=selected["tablet"] + selected["new"],
+        false_tablets=selected["tablet"]
+        if panel == "control"
+        else selected["new"]
+        if panel == "transfer"
+        else 0,
         seconds=sum(r["seconds"] for r in rows),
     )
 
@@ -62,14 +66,14 @@ def check(held, learned):
     for key, roster in held.items():
         ss = [r["signature"] for r in roster]
         overlaps = {k: len(set(ss) & v) for k, v in previous.items()}
-        original = report(roster)
+        original = report(roster, key)
         omitted = sum(s in known for s in ss)
         retained = [r for r in roster if r["signature"] not in known]
         if omitted and key != "transfer":
             raise ValueError("primary leakage: " + key)
         if key in NEGATIVES and any(overlaps[p] for p in POSITIVES):
             raise ValueError("same picture on both sides")
-        active = report(retained)
+        active = report(retained, key)
         passed = (
             active["rate"] >= 0.9
             if key in POSITIVES
