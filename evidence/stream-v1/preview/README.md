@@ -1,0 +1,9 @@
+# What a billion tokens buys
+
+At step 8,192, the model had seen 1,073,741,824 next-token targets. It could continue a line in either language. It could also repeat a sentence or give a false definition. The [third input](prefix-3.png) began “The word telephone comes from”. Its continuation began “the Greek word telephone”. The model had no reference access or dialogue training. Each reply ran to the 32-token limit. [Every original input, prediction and score](result.json) is retained.
+
+The [test](../preview-plan.md) used the same learned front end that handles uncropped documents. These four constructed lines are much simpler than full pages. The reader recovered all four without correction. For each image, four additional calls used the inferred transcript, its Unicode code points, its model symbol sequence and its balanced binary spelling. The raw continuations, scores and stops were identical in all 16 replays. The [full-page reader](../forms/README.md) faces more difficult segmentation.
+
+The language model has 79,524,480 parameters. The complete model for this test includes 6,694,367 additional parameters for perception. We compared an implementation that expands the rare rows to 640 coordinates with one that multiplies in the smaller space, including the input side. Across 157 observed positions (2,572,288 scores), the largest absolute discrepancy was 0.00000954 in logit and 0.00000120 in probability. No winner or subsequent free generation changed. Slower or faster service does not by itself change the trained capacity.
+
+[Replay](../../../research/check_stream_preview.py) requires the workstation's early checkpoint and historical inventory. [Read the model](../../../radial/ink_model.py) and [decoder](../../../radial/stream_decoding.py). The model ID, code, fonts, references and timings are bound in the retained record.
