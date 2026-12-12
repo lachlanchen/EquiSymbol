@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from dataclasses import dataclass
 import hashlib
 import math
@@ -34,7 +35,8 @@ UPDATES = 6144
 MAXPOS = 8192
 LIMIT = 19 * 2**30
 RECOUNT_PIN = "0dc9249cbda39488a7fd0eb4da61f1b7838a2eb69e8c07a840da5c1e3a8c7bd0"
-ADMISSION = PUBLIC / "admission.json"
+FIRST = PUBLIC / "admission.json"
+ADMISSION = PUBLIC / "admission-v2.json"
 BOUND = tuple(
     map(
         Path,
@@ -224,6 +226,27 @@ def schedule(data):
     return out
 
 
+def overlap():
+    def chart_names(part):
+        with (DIRECTORY / (part + ".jsonl")).open() as fp:
+            return [json.loads(line)[1] for line in fp if line.startswith('["chart-')]
+
+    fit = set(chart_names("fit"))
+    dev = chart_names("dev")
+    shared = len(fit & set(dev))
+    shared_rows = sum(char in fit for char in dev)
+    if (shared, shared_rows) != (533, 745) or len(set(dev)) != 545:
+        raise ValueError("Unexpected historical character overlap")
+    return dict(
+        train_labels=len(fit),
+        development_labels=len(set(dev)),
+        shared=shared,
+        shared_rows=shared_rows,
+        unit="normalized outline",
+        earlier_check=sha(FIRST),
+    )
+
+
 def preflight():
     from radial.stream_language import StreamLM, LanguageConfig
 
@@ -278,6 +301,7 @@ def preflight():
     write(
         ADMISSION,
         dict(
+            historical_character_exposure=overlap(),
             bindings=pins,
             indices=order,
             development=hashed(dev.groups(0)),
@@ -494,6 +518,8 @@ def load_fit(arm, pin, decision, atlas, cfg, device):
     h = read(receipt(arm))
     if (
         h["arm"] != arm
+        or sha(SELECTION) != decision
+        or sha(ATLAS) != atlas
         or h["language"] != decision
         or h["stroke"] != atlas
         or sha(ADMISSION) != h["admission"]
@@ -517,4 +543,9 @@ if __name__ == "__main__":
     if args.arm == "check":
         preflight()
     else:
-        fit(args.arm, *args.pins)
+        from research.stream_runtime import job
+
+        with job(0.78) as owner:
+            if owner.world != 1:
+                raise RuntimeError("Single card fit only")
+            fit(args.arm, *args.pins)
