@@ -24,3 +24,13 @@ The [audit](code.json) covers 25 theorems in two independent files. The trusted 
 python -m research.check_stream_theory --lean /path/to/lean --mathlib-project /path/to/ilm_theory --output /tmp/code.json
 cmp /tmp/code.json evidence/stream-v1/theory/code.json
 ```
+
+## What changes when two printed shapes look alike?
+
+In the training parameterization the effective dictionary is $K=D+s\Phi B$ with fixed shape measurements $\Phi$ and $s=1/4$. For a gradient $G$ with respect to $K$, updating both learned tables together by gradient descent gives
+
+$$\Delta K=-\eta(I+s^2\Phi\Phi^\top)G.$$
+
+The shared term lets an update reach a row with no direct gradient. It improves the first-order **training** descent at equal learning rate when the shared gradient is nonzero. A separate gradient can have the opposite sign. The [Lean file](../../../research/formal/StreamTransfer.lean) and [nine checks](kernel.json) establish the identities and the counterexample. Adaptive optimization and generalization need measurement.
+
+The [fixed experiment](../shape-transfer-plan.md) asks which direction lowers development loss most when each effective dictionary moves an equal distance of 0.001. On the [8,192-update state](transfer-8192.json) plain descent lowered the mean by 13.32 millionths of a nat per token. Adding shape information lowered it by 11.49, and permuting shapes gave 11.17. The fresh first Adam step gave 1.16, 1.47 and 1.34 respectively. Under Adam, the true shape direction beat plain on 11 of 13 sources (mean difference 0.306 millionths, bootstrap interval 0.173 to 0.441). Against permuted shapes the difference was 0.129 (−0.056 to 0.340). The controls do not isolate a semantic advantage of visual similarity. These small changes concern a single displacement on monitored data with reset optimizer state. The training run retained its actual moments.
