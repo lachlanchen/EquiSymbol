@@ -1,0 +1,64 @@
+{
+  "version": "illustrations/1",
+  "assets": {
+    "route": {
+      "file": "evidence/stream-v1/book-plates/routing/gate.npz",
+      "sha256": "089443cca69d4d5be3382229d2881bfc2a68fbcc930690ed4eff2d526cf3d11d"
+    },
+    "sensor": {
+      "file": ".local/stream-v1/book-plates/sensor/reader.json",
+      "sha256": "cafb6d2d5eafc6bed9404e8de76e126790c4fef43f2df53643ac78a521081c2d"
+    },
+    "detector": {
+      "file": ".local/stream-v1/book-plates/sensor/reader.safetensors",
+      "sha256": "242cd32818f1cd547167c8c87d5992b7bf0e62ecc2ea9cc96a71cf4f0bb19d53"
+    },
+    "subject": {
+      "file": "evidence/stream-v1/book-plates/subject/model.json",
+      "sha256": "3364f36eacb2394c3ce50c692ba7a60eee7816c11a40e0d5f4e8234d977b65c5"
+    },
+    "caption": {
+      "file": ".local/stream-v1/book-plates/stages/caption.safetensors",
+      "sha256": "88a07c17081baa89cd5e50e4b7ff7f2402fd36f48cba8909bc445ebfb6311eb7"
+    },
+    "letters": {
+      "file": "evidence/stream-v1/book-plates/stages/open/settings.json",
+      "sha256": "343824a61ca31a034758f79eb9caaff7b1fcdc5a71af6b8bdfa9143c4e0cda8a"
+    }
+  },
+  "caption": {
+    "labels": [
+      null,
+      "古玺文",
+      "小篆",
+      "战国文字",
+      "楷书",
+      "甲骨文",
+      "简化字",
+      "籀文",
+      "草书",
+      "行书",
+      "金文",
+      "隶书"
+    ],
+    "threshold": 0.7,
+    "mode": "caption",
+    "model": "88a07c17081baa89cd5e50e4b7ff7f2402fd36f48cba8909bc445ebfb6311eb7"
+  },
+  "sizes": {
+    "route": 8222,
+    "sensor": 135,
+    "detector": 579092,
+    "subject": 1104,
+    "caption": 160976,
+    "letters": 5639
+  },
+  "fits": {
+    "evidence/stream-v1/book-plates/fit.json": "061495cc0214ee445c1bea5546db91a1f2c1e77a4375ac82827d161e8f018518",
+    "evidence/stream-v1/book-plates/routing/fit.json": "877ecd64e43ae1185c4dea48f6dbc34c7fa724d92761c49d5e280b0ffc0cd038",
+    "evidence/stream-v1/book-plates/subject/fit.json": "abe7e176d15defb30fb891adfa20638d863ca1f3fcd03d7ca2273f73ef8d338a",
+    "evidence/stream-v1/book-plates/stages/fit.json": "14b5d908b6af9f5a3b78cbd73010945529c1703f842b3fcf3d47eb550304a0d2",
+    "evidence/stream-v1/book-plates/stages/open/settings.json": "343824a61ca31a034758f79eb9caaff7b1fcdc5a71af6b8bdfa9143c4e0cda8a",
+    "evidence/stream-v1/book-plates/stages/agreement/result.json": "6703a25390523c6b13fbedc4f401eadfd608653da9f321286a3efbfc34c4a823"
+  }
+}
