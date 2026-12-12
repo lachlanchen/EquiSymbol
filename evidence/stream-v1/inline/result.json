@@ -1,0 +1,1059 @@
+{
+  "source": "4fe83e786bd6f2b3af5aca92a7b88f5271072f5ebd46d01b759628f86b93a0c9",
+  "fit": "66113a9ad90715a21cafc2e4f5a79c72873c2784d5e51ec354f3b9e6e7615e7a",
+  "frozen": "a913366fab2203aeb107d0a479b23f1cea492b97a6c62560a68484652470dad1",
+  "analysis": "fba7c4690fb3a37ccd20db41225f32f7b3b2eef640dfc46d48389c39c75001a6",
+  "grades": "acea6ca28311428d0e6b4cd9691cff0067644d2253ba31c19894d71073d4b418",
+  "pages": 472,
+  "rosters": {
+    "dev": {
+      "pairs": 15,
+      "groups": 10,
+      "marks": 18,
+      "invisible": 0,
+      "distinct": 12,
+      "other_pictures": 0,
+      "largest": 519008,
+      "training_text_address_positive": 14,
+      "training_text_address_negative": 15
+    },
+    "test": {
+      "pairs": 45,
+      "groups": 35,
+      "marks": 56,
+      "invisible": 0,
+      "distinct": 36,
+      "other_pictures": 0,
+      "largest": 519008,
+      "training_text_address_positive": 42,
+      "training_text_address_negative": 45
+    },
+    "direct": {
+      "pairs": 71,
+      "groups": 71,
+      "marks": 93,
+      "invisible": 0,
+      "distinct": 58,
+      "other_pictures": 5,
+      "largest": 1228800
+    }
+  },
+  "calibration": {
+    "paragraph": {
+      "f1": 0.7804878048780488,
+      "tp": 16,
+      "fp": 7,
+      "fn": 2,
+      "threshold": 0.3219170570373535
+    },
+    "camera": {
+      "f1": 0.6046511627906976,
+      "tp": 13,
+      "fp": 12,
+      "fn": 5,
+      "threshold": 0.1219713
+    },
+    "trimmed": {
+      "f1": 0.6976744186046512,
+      "tp": 15,
+      "fp": 10,
+      "fn": 3,
+      "threshold": 0.1219713
+    }
+  },
+  "recount": true,
+  "seed": 20261225,
+  "draws": 10000,
+  "arms": [
+    "paragraph",
+    "camera",
+    "pool",
+    "trimmed",
+    "tight_pool",
+    "next"
+  ],
+  "views": {
+    "dev.other": {
+      "arms": {
+        "paragraph": {
+          "tp": 13,
+          "fp": 41,
+          "fn": 5,
+          "clean": 12,
+          "pred": 54,
+          "positive": 15,
+          "ordered_positive": 2,
+          "negative": 15,
+          "marked_negative": 8,
+          "truth": 18,
+          "f1": 0.3611111111111111,
+          "recall": 0.7222222222222222,
+          "precision": 0.24074074074074073,
+          "clean_recall": 0.6666666666666666,
+          "ordered_all": 9
+        },
+        "camera": {
+          "tp": 10,
+          "fp": 159,
+          "fn": 8,
+          "clean": 9,
+          "pred": 169,
+          "positive": 15,
+          "ordered_positive": 2,
+          "negative": 15,
+          "marked_negative": 11,
+          "truth": 18,
+          "f1": 0.10695187165775401,
+          "recall": 0.5555555555555556,
+          "precision": 0.05917159763313609,
+          "clean_recall": 0.5,
+          "ordered_all": 6
+        },
+        "pool": {
+          "tp": 13,
+          "fp": 3333,
+          "fn": 5,
+          "clean": 12,
+          "pred": 3346,
+          "positive": 15,
+          "ordered_positive": 0,
+          "negative": 15,
+          "marked_negative": 15,
+          "truth": 18,
+          "f1": 0.0077288941736028535,
+          "recall": 0.7222222222222222,
+          "precision": 0.0038852361028093247,
+          "clean_recall": 0.6666666666666666,
+          "ordered_all": 0
+        },
+        "trimmed": {
+          "tp": 13,
+          "fp": 128,
+          "fn": 5,
+          "clean": 10,
+          "pred": 141,
+          "positive": 15,
+          "ordered_positive": 2,
+          "negative": 15,
+          "marked_negative": 10,
+          "truth": 18,
+          "f1": 0.16352201257861634,
+          "recall": 0.7222222222222222,
+          "precision": 0.09219858156028368,
+          "clean_recall": 0.5555555555555556,
+          "ordered_all": 7
+        },
+        "tight_pool": {
+          "tp": 16,
+          "fp": 3288,
+          "fn": 2,
+          "clean": 13,
+          "pred": 3304,
+          "positive": 15,
+          "ordered_positive": 0,
+          "negative": 15,
+          "marked_negative": 15,
+          "truth": 18,
+          "f1": 0.00963275135460566,
+          "recall": 0.8888888888888888,
+          "precision": 0.004842615012106538,
+          "clean_recall": 0.7222222222222222,
+          "ordered_all": 0
+        },
+        "next": {
+          "tp": 0,
+          "fp": 55,
+          "fn": 18,
+          "clean": 0,
+          "pred": 55,
+          "positive": 15,
+          "ordered_positive": 0,
+          "negative": 15,
+          "marked_negative": 9,
+          "truth": 18,
+          "f1": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "clean_recall": 0.0,
+          "ordered_all": 6
+        }
+      },
+      "returns": {
+        "length": 3510,
+        "final_length": 3508,
+        "dynamic_markers": 54,
+        "dynamic": 54,
+        "distinct": 49,
+        "actions": 3547,
+        "compressed": 271219,
+        "turned_pages": 0,
+        "raw_over_128": 8,
+        "mixed_over_128": 0
+      },
+      "bootstrap": {
+        "groups": 10,
+        "f1": {
+          "paragraph": [
+            0.23529411764705882,
+            0.5185185185185185
+          ],
+          "camera": [
+            0.06201550387596899,
+            0.20930232558139536
+          ],
+          "pool": [
+            0.005002054422122214,
+            0.01694947924153522
+          ],
+          "trimmed": [
+            0.08333333333333333,
+            0.29411764705882354
+          ],
+          "tight_pool": [
+            0.006854531607006854,
+            0.019851116625310174
+          ],
+          "next": [
+            0.0,
+            0.0
+          ]
+        },
+        "difference": {
+          "camera": [
+            0.10329144620811284,
+            0.39785096835340716
+          ],
+          "trimmed": [
+            0.051766882139160496,
+            0.3603774193993089
+          ],
+          "next": [
+            0.23529411764705882,
+            0.5185185185185185
+          ]
+        }
+      }
+    },
+    "test.flow": {
+      "arms": {
+        "paragraph": {
+          "tp": 49,
+          "fp": 25,
+          "fn": 7,
+          "clean": 47,
+          "pred": 74,
+          "positive": 45,
+          "ordered_positive": 31,
+          "negative": 45,
+          "marked_negative": 7,
+          "truth": 56,
+          "f1": 0.7538461538461538,
+          "recall": 0.875,
+          "precision": 0.6621621621621622,
+          "clean_recall": 0.8392857142857143,
+          "ordered_all": 69
+        },
+        "camera": {
+          "tp": 36,
+          "fp": 21,
+          "fn": 20,
+          "clean": 35,
+          "pred": 57,
+          "positive": 45,
+          "ordered_positive": 25,
+          "negative": 45,
+          "marked_negative": 6,
+          "truth": 56,
+          "f1": 0.6371681415929203,
+          "recall": 0.6428571428571429,
+          "precision": 0.631578947368421,
+          "clean_recall": 0.625,
+          "ordered_all": 64
+        },
+        "pool": {
+          "tp": 51,
+          "fp": 7167,
+          "fn": 5,
+          "clean": 51,
+          "pred": 7218,
+          "positive": 45,
+          "ordered_positive": 0,
+          "negative": 45,
+          "marked_negative": 45,
+          "truth": 56,
+          "f1": 0.014022546054440473,
+          "recall": 0.9107142857142857,
+          "precision": 0.007065669160432253,
+          "clean_recall": 0.9107142857142857,
+          "ordered_all": 0
+        },
+        "trimmed": {
+          "tp": 39,
+          "fp": 17,
+          "fn": 17,
+          "clean": 35,
+          "pred": 56,
+          "positive": 45,
+          "ordered_positive": 26,
+          "negative": 45,
+          "marked_negative": 6,
+          "truth": 56,
+          "f1": 0.6964285714285714,
+          "recall": 0.6964285714285714,
+          "precision": 0.6964285714285714,
+          "clean_recall": 0.625,
+          "ordered_all": 65
+        },
+        "tight_pool": {
+          "tp": 55,
+          "fp": 7149,
+          "fn": 1,
+          "clean": 51,
+          "pred": 7204,
+          "positive": 45,
+          "ordered_positive": 0,
+          "negative": 45,
+          "marked_negative": 45,
+          "truth": 56,
+          "f1": 0.015151515151515152,
+          "recall": 0.9821428571428571,
+          "precision": 0.007634647418101055,
+          "clean_recall": 0.9107142857142857,
+          "ordered_all": 0
+        },
+        "next": {
+          "tp": 1,
+          "fp": 70,
+          "fn": 55,
+          "clean": 0,
+          "pred": 71,
+          "positive": 45,
+          "ordered_positive": 0,
+          "negative": 45,
+          "marked_negative": 7,
+          "truth": 56,
+          "f1": 0.015748031496062992,
+          "recall": 0.017857142857142856,
+          "precision": 0.014084507042253521,
+          "clean_recall": 0.0,
+          "ordered_all": 38
+        }
+      },
+      "returns": {
+        "length": 7482,
+        "final_length": 7482,
+        "dynamic_markers": 74,
+        "dynamic": 74,
+        "distinct": 66,
+        "actions": 7459,
+        "compressed": 559676,
+        "turned_pages": 0,
+        "raw_over_128": 16,
+        "mixed_over_128": 0
+      },
+      "bootstrap": {
+        "groups": 35,
+        "f1": {
+          "paragraph": [
+            0.6548672566371682,
+            0.8545454545454545
+          ],
+          "camera": [
+            0.47540983606557374,
+            0.7863247863247863
+          ],
+          "pool": [
+            0.010208162952093825,
+            0.0190988205297131
+          ],
+          "trimmed": [
+            0.543859649122807,
+            0.8301886792452831
+          ],
+          "tight_pool": [
+            0.011317845189951591,
+            0.020395676312570835
+          ],
+          "next": [
+            0.0,
+            0.05405405405405406
+          ]
+        },
+        "difference": {
+          "camera": [
+            -0.028677435131405322,
+            0.2627708341845511
+          ],
+          "trimmed": [
+            -0.07283123674797705,
+            0.18331530625490164
+          ],
+          "next": [
+            0.6312660167951206,
+            0.84375
+          ]
+        }
+      }
+    },
+    "test.other": {
+      "arms": {
+        "paragraph": {
+          "tp": 39,
+          "fp": 90,
+          "fn": 17,
+          "clean": 37,
+          "pred": 129,
+          "negative": 45,
+          "marked_negative": 25,
+          "positive": 45,
+          "ordered_positive": 10,
+          "truth": 56,
+          "f1": 0.42162162162162165,
+          "recall": 0.6964285714285714,
+          "precision": 0.3023255813953488,
+          "clean_recall": 0.6607142857142857,
+          "ordered_all": 30
+        },
+        "camera": {
+          "tp": 34,
+          "fp": 312,
+          "fn": 22,
+          "clean": 29,
+          "pred": 346,
+          "negative": 45,
+          "marked_negative": 25,
+          "positive": 45,
+          "ordered_positive": 6,
+          "truth": 56,
+          "f1": 0.1691542288557214,
+          "recall": 0.6071428571428571,
+          "precision": 0.09826589595375723,
+          "clean_recall": 0.5178571428571429,
+          "ordered_all": 26
+        },
+        "pool": {
+          "tp": 53,
+          "fp": 7237,
+          "fn": 3,
+          "clean": 47,
+          "pred": 7290,
+          "negative": 45,
+          "marked_negative": 45,
+          "positive": 45,
+          "ordered_positive": 0,
+          "truth": 56,
+          "f1": 0.01442962156275524,
+          "recall": 0.9464285714285714,
+          "precision": 0.007270233196159122,
+          "clean_recall": 0.8392857142857143,
+          "ordered_all": 0
+        },
+        "trimmed": {
+          "tp": 36,
+          "fp": 274,
+          "fn": 20,
+          "clean": 32,
+          "pred": 310,
+          "negative": 45,
+          "marked_negative": 24,
+          "positive": 45,
+          "ordered_positive": 7,
+          "truth": 56,
+          "f1": 0.19672131147540983,
+          "recall": 0.6428571428571429,
+          "precision": 0.11612903225806452,
+          "clean_recall": 0.5714285714285714,
+          "ordered_all": 28
+        },
+        "tight_pool": {
+          "tp": 55,
+          "fp": 7148,
+          "fn": 1,
+          "clean": 51,
+          "pred": 7203,
+          "negative": 45,
+          "marked_negative": 45,
+          "positive": 45,
+          "ordered_positive": 0,
+          "truth": 56,
+          "f1": 0.015153602424576388,
+          "recall": 0.9821428571428571,
+          "precision": 0.007635707344162155,
+          "clean_recall": 0.9107142857142857,
+          "ordered_all": 0
+        },
+        "next": {
+          "tp": 0,
+          "fp": 130,
+          "fn": 56,
+          "clean": 0,
+          "pred": 130,
+          "negative": 45,
+          "marked_negative": 27,
+          "positive": 45,
+          "ordered_positive": 0,
+          "truth": 56,
+          "f1": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "clean_recall": 0.0,
+          "ordered_all": 18
+        }
+      },
+      "returns": {
+        "length": 7638,
+        "final_length": 7634,
+        "dynamic_markers": 129,
+        "dynamic": 129,
+        "distinct": 122,
+        "actions": 7722,
+        "compressed": 608228,
+        "turned_pages": 0,
+        "raw_over_128": 16,
+        "mixed_over_128": 0
+      },
+      "bootstrap": {
+        "groups": 35,
+        "f1": {
+          "paragraph": [
+            0.32679738562091504,
+            0.5060240963855421
+          ],
+          "camera": [
+            0.11926605504587157,
+            0.2432452482155746
+          ],
+          "pool": [
+            0.010718351928099423,
+            0.019524091493522615
+          ],
+          "trimmed": [
+            0.13975903614457832,
+            0.28226043643263754
+          ],
+          "tight_pool": [
+            0.01135741125233967,
+            0.020465772759350742
+          ],
+          "next": [
+            0.0,
+            0.0
+          ]
+        },
+        "difference": {
+          "camera": [
+            0.13827644135202483,
+            0.3438870883576261
+          ],
+          "trimmed": [
+            0.10570644222196857,
+            0.31978584437610275
+          ],
+          "next": [
+            0.32679738562091504,
+            0.5060240963855421
+          ]
+        }
+      }
+    },
+    "test.binary": {
+      "arms": {
+        "paragraph": {
+          "tp": 51,
+          "fp": 51,
+          "fn": 5,
+          "clean": 46,
+          "pred": 102,
+          "negative": 45,
+          "marked_negative": 14,
+          "positive": 45,
+          "ordered_positive": 25,
+          "truth": 56,
+          "f1": 0.6455696202531646,
+          "recall": 0.9107142857142857,
+          "precision": 0.5,
+          "clean_recall": 0.8214285714285714,
+          "ordered_all": 56
+        },
+        "camera": {
+          "tp": 26,
+          "fp": 46,
+          "fn": 30,
+          "clean": 25,
+          "pred": 72,
+          "negative": 45,
+          "marked_negative": 10,
+          "positive": 45,
+          "ordered_positive": 14,
+          "truth": 56,
+          "f1": 0.40625,
+          "recall": 0.4642857142857143,
+          "precision": 0.3611111111111111,
+          "clean_recall": 0.44642857142857145,
+          "ordered_all": 49
+        },
+        "pool": {
+          "tp": 49,
+          "fp": 7176,
+          "fn": 7,
+          "clean": 49,
+          "pred": 7225,
+          "negative": 45,
+          "marked_negative": 45,
+          "positive": 45,
+          "ordered_positive": 0,
+          "truth": 56,
+          "f1": 0.0134596896030765,
+          "recall": 0.875,
+          "precision": 0.006782006920415225,
+          "clean_recall": 0.875,
+          "ordered_all": 0
+        },
+        "trimmed": {
+          "tp": 30,
+          "fp": 38,
+          "fn": 26,
+          "clean": 25,
+          "pred": 68,
+          "negative": 45,
+          "marked_negative": 9,
+          "positive": 45,
+          "ordered_positive": 14,
+          "truth": 56,
+          "f1": 0.4838709677419355,
+          "recall": 0.5357142857142857,
+          "precision": 0.4411764705882353,
+          "clean_recall": 0.44642857142857145,
+          "ordered_all": 50
+        },
+        "tight_pool": {
+          "tp": 54,
+          "fp": 7154,
+          "fn": 2,
+          "clean": 49,
+          "pred": 7208,
+          "negative": 45,
+          "marked_negative": 45,
+          "positive": 45,
+          "ordered_positive": 0,
+          "truth": 56,
+          "f1": 0.01486784140969163,
+          "recall": 0.9642857142857143,
+          "precision": 0.007491675915649278,
+          "clean_recall": 0.875,
+          "ordered_all": 0
+        },
+        "next": {
+          "tp": 2,
+          "fp": 98,
+          "fn": 54,
+          "clean": 0,
+          "pred": 100,
+          "negative": 45,
+          "marked_negative": 14,
+          "positive": 45,
+          "ordered_positive": 0,
+          "truth": 56,
+          "f1": 0.02564102564102564,
+          "recall": 0.03571428571428571,
+          "precision": 0.02,
+          "clean_recall": 0.0,
+          "ordered_all": 31
+        }
+      },
+      "returns": {
+        "length": 7500,
+        "final_length": 7500,
+        "dynamic_markers": 102,
+        "dynamic": 102,
+        "distinct": 91,
+        "actions": 7469,
+        "compressed": 503695,
+        "turned_pages": 0,
+        "raw_over_128": 16,
+        "mixed_over_128": 0
+      },
+      "bootstrap": {
+        "groups": 35,
+        "f1": {
+          "paragraph": [
+            0.5542127971344839,
+            0.7445255474452555
+          ],
+          "camera": [
+            0.28125,
+            0.5401558492799368
+          ],
+          "pool": [
+            0.009763725902026153,
+            0.01852157045359497
+          ],
+          "trimmed": [
+            0.3508771929824561,
+            0.608
+          ],
+          "tight_pool": [
+            0.010943221142605994,
+            0.02018447890313696
+          ],
+          "next": [
+            0.0,
+            0.06757329363261559
+          ]
+        },
+        "difference": {
+          "camera": [
+            0.10113783441808916,
+            0.371273996759582
+          ],
+          "trimmed": [
+            0.03615967365967366,
+            0.2925632085639664
+          ],
+          "next": [
+            0.5272881960278432,
+            0.7183008837337752
+          ]
+        }
+      }
+    },
+    "dev.binary": {
+      "arms": {
+        "paragraph": {
+          "tp": 15,
+          "fp": 17,
+          "fn": 3,
+          "clean": 14,
+          "pred": 32,
+          "negative": 15,
+          "marked_negative": 7,
+          "positive": 15,
+          "ordered_positive": 8,
+          "truth": 18,
+          "f1": 0.6,
+          "recall": 0.8333333333333334,
+          "precision": 0.46875,
+          "clean_recall": 0.7777777777777778,
+          "ordered_all": 16
+        },
+        "camera": {
+          "tp": 13,
+          "fp": 19,
+          "fn": 5,
+          "clean": 10,
+          "pred": 32,
+          "negative": 15,
+          "marked_negative": 5,
+          "positive": 15,
+          "ordered_positive": 7,
+          "truth": 18,
+          "f1": 0.52,
+          "recall": 0.7222222222222222,
+          "precision": 0.40625,
+          "clean_recall": 0.5555555555555556,
+          "ordered_all": 17
+        },
+        "pool": {
+          "tp": 16,
+          "fp": 3284,
+          "fn": 2,
+          "clean": 13,
+          "pred": 3300,
+          "negative": 15,
+          "marked_negative": 15,
+          "positive": 15,
+          "ordered_positive": 0,
+          "truth": 18,
+          "f1": 0.009644364074743821,
+          "recall": 0.8888888888888888,
+          "precision": 0.0048484848484848485,
+          "clean_recall": 0.7222222222222222,
+          "ordered_all": 0
+        },
+        "trimmed": {
+          "tp": 15,
+          "fp": 16,
+          "fn": 3,
+          "clean": 10,
+          "pred": 31,
+          "negative": 15,
+          "marked_negative": 5,
+          "positive": 15,
+          "ordered_positive": 8,
+          "truth": 18,
+          "f1": 0.6122448979591837,
+          "recall": 0.8333333333333334,
+          "precision": 0.4838709677419355,
+          "clean_recall": 0.5555555555555556,
+          "ordered_all": 18
+        },
+        "tight_pool": {
+          "tp": 18,
+          "fp": 3280,
+          "fn": 0,
+          "clean": 13,
+          "pred": 3298,
+          "negative": 15,
+          "marked_negative": 15,
+          "positive": 15,
+          "ordered_positive": 0,
+          "truth": 18,
+          "f1": 0.010856453558504222,
+          "recall": 1.0,
+          "precision": 0.005457853244390539,
+          "clean_recall": 0.7222222222222222,
+          "ordered_all": 0
+        },
+        "next": {
+          "tp": 0,
+          "fp": 35,
+          "fn": 18,
+          "clean": 0,
+          "pred": 35,
+          "negative": 15,
+          "marked_negative": 5,
+          "positive": 15,
+          "ordered_positive": 0,
+          "truth": 18,
+          "f1": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "clean_recall": 0.0,
+          "ordered_all": 10
+        }
+      },
+      "returns": {
+        "length": 3425,
+        "final_length": 3423,
+        "dynamic_markers": 32,
+        "dynamic": 32,
+        "distinct": 31,
+        "actions": 3431,
+        "compressed": 228141,
+        "turned_pages": 0,
+        "raw_over_128": 8,
+        "mixed_over_128": 0
+      },
+      "bootstrap": {
+        "groups": 10,
+        "f1": {
+          "paragraph": [
+            0.43902439024390244,
+            0.7894736842105263
+          ],
+          "camera": [
+            0.33962264150943394,
+            0.8387096774193549
+          ],
+          "pool": [
+            0.005740356743259765,
+            0.02291846426549532
+          ],
+          "trimmed": [
+            0.4375,
+            0.8387096774193549
+          ],
+          "tight_pool": [
+            0.007558680559596039,
+            0.02294225425844642
+          ],
+          "next": [
+            0.0,
+            0.0
+          ]
+        },
+        "difference": {
+          "camera": [
+            -0.25,
+            0.25416666666666665
+          ],
+          "trimmed": [
+            -0.25676417012623914,
+            0.18537185883222454
+          ],
+          "next": [
+            0.43902439024390244,
+            0.7894736842105263
+          ]
+        }
+      }
+    },
+    "direct.direct": {
+      "arms": {
+        "paragraph": {
+          "tp": 77,
+          "fp": 745,
+          "fn": 16,
+          "clean": 47,
+          "pred": 822,
+          "positive": 71,
+          "ordered_positive": 3,
+          "negative": 71,
+          "marked_negative": 67,
+          "truth": 93,
+          "f1": 0.16830601092896175,
+          "recall": 0.8279569892473119,
+          "precision": 0.09367396593673966,
+          "clean_recall": 0.5053763440860215,
+          "ordered_all": 7
+        },
+        "camera": {
+          "tp": 33,
+          "fp": 827,
+          "fn": 60,
+          "clean": 4,
+          "pred": 860,
+          "positive": 71,
+          "ordered_positive": 1,
+          "negative": 71,
+          "marked_negative": 60,
+          "truth": 93,
+          "f1": 0.06925498426023086,
+          "recall": 0.3548387096774194,
+          "precision": 0.03837209302325582,
+          "clean_recall": 0.043010752688172046,
+          "ordered_all": 12
+        },
+        "pool": {
+          "tp": 40,
+          "fp": 38992,
+          "fn": 53,
+          "clean": 7,
+          "pred": 39032,
+          "positive": 71,
+          "ordered_positive": 0,
+          "negative": 71,
+          "marked_negative": 71,
+          "truth": 93,
+          "f1": 0.0020447284345047924,
+          "recall": 0.43010752688172044,
+          "precision": 0.0010248001639680262,
+          "clean_recall": 0.07526881720430108,
+          "ordered_all": 0
+        },
+        "trimmed": {
+          "tp": 38,
+          "fp": 700,
+          "fn": 55,
+          "clean": 9,
+          "pred": 738,
+          "positive": 71,
+          "ordered_positive": 1,
+          "negative": 71,
+          "marked_negative": 48,
+          "truth": 93,
+          "f1": 0.0914560770156438,
+          "recall": 0.40860215053763443,
+          "precision": 0.051490514905149054,
+          "clean_recall": 0.0967741935483871,
+          "ordered_all": 24
+        },
+        "tight_pool": {
+          "tp": 48,
+          "fp": 38394,
+          "fn": 45,
+          "clean": 12,
+          "pred": 38442,
+          "positive": 71,
+          "ordered_positive": 0,
+          "negative": 71,
+          "marked_negative": 71,
+          "truth": 93,
+          "f1": 0.002491241728298949,
+          "recall": 0.5161290322580645,
+          "precision": 0.0012486343062275637,
+          "clean_recall": 0.12903225806451613,
+          "ordered_all": 0
+        },
+        "next": {
+          "tp": 0,
+          "fp": 822,
+          "fn": 93,
+          "clean": 0,
+          "pred": 822,
+          "positive": 71,
+          "ordered_positive": 0,
+          "negative": 71,
+          "marked_negative": 67,
+          "truth": 93,
+          "f1": 0.0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "clean_recall": 0.0,
+          "ordered_all": 4
+        }
+      },
+      "returns": {
+        "length": 41395,
+        "final_length": 41482,
+        "dynamic_markers": 822,
+        "dynamic": 822,
+        "distinct": 800,
+        "actions": 41948,
+        "compressed": 3546613,
+        "turned_pages": 0,
+        "raw_over_128": 134,
+        "mixed_over_128": 0
+      },
+      "bootstrap": {
+        "groups": 71,
+        "f1": {
+          "paragraph": [
+            0.13948717948717948,
+            0.20024948475973525
+          ],
+          "camera": [
+            0.048371688183167644,
+            0.09287273736367345
+          ],
+          "pool": [
+            0.0014893122595705046,
+            0.0026315212401065327
+          ],
+          "trimmed": [
+            0.06693390663023843,
+            0.11948229852339438
+          ],
+          "tight_pool": [
+            0.0018880943794007568,
+            0.003141730133579165
+          ],
+          "next": [
+            0.0,
+            0.0
+          ]
+        },
+        "difference": {
+          "camera": [
+            0.06913930978206613,
+            0.12956995959949558
+          ],
+          "trimmed": [
+            0.04148040732534948,
+            0.11150464805398985
+          ],
+          "next": [
+            0.13948717948717948,
+            0.20024948475973525
+          ]
+        }
+      }
+    }
+  },
+  "gates": {
+    "scope": true,
+    "minimum_f1": false,
+    "camera": false,
+    "next_page": true,
+    "negatives": false,
+    "exact_pixels": true
+  },
+  "admitted": false,
+  "resource": {
+    "peak_bytes": 467595264,
+    "swap_bytes": 0,
+    "seconds": 6.562051042914391,
+    "cpu_seconds": 8.302003602,
+    "cpu": 1
+  }
+}
