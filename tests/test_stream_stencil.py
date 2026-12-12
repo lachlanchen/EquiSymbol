@@ -68,3 +68,31 @@ def test_exclusive_lines():
     out = list(clips(group([{'words':words}])))
     assert [r for r in out if r[0]=='line']==[('line','hi z',(1,0,16,10))]
     assert sum(r[0]=='word' for r in out)==4
+
+
+def test_two_heads_no_second_convolution():
+    from radial.glyph_small import paired
+    from radial.glyph_line import collapse
+    net = GlyphLine().eval()
+    m = Stencil().eval()
+    rng = np.random.default_rng(22)
+    batch = rng.normal(size=(3,1,32,44)).astype(np.float32)
+    with torch.inference_mode():
+        m.script.weight.zero_()
+        m.script.bias.fill_(-8)
+        y,active = paired(net,m,list(batch[:,0]))
+        assert active == [False]*3
+        ids,lp,_ = net.winners(net.optical_features(torch.from_numpy(batch)))
+        for a,ix,score in zip(y,ids.tolist(),lp.tolist()):
+            b=collapse(ix,score)
+            assert [v[:3] for v in a]==[v[:3] for v in b]
+            np.testing.assert_allclose([v[-1] for v in a],[v[-1] for v in b],atol=1e-5)
+
+
+def test_batches_complete():
+    import random
+    from research.train_stream_stencil import batches
+    lengths = np.random.default_rng(61).integers(4,273,size=3277)
+    order = batches(lengths, random.Random(81))
+    assert (np.sort(np.concatenate(order)) == np.arange(len(lengths))).all()
+    assert all(len(g)*max(lengths[g])<=4000 for g in order)
