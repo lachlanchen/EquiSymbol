@@ -95,3 +95,27 @@ def test_no_conflicted_masks():
     assert ids.tolist() == [1, 2, 4]
     assert cls.tolist() == [0, 1, 2]
     assert names.tolist() == [NOVEL, NOVEL + 1, NOVEL + 3]
+
+
+def test_training_pipeline():
+    from research.train_stream_typebank import draw_order, distort, objective, lattice
+
+    b = 12
+
+    def replay(g):
+        mask = torch.arange(24) < 5
+        order = draw_order(24, mask, g, b, 2)
+        assert mask[order[:, -3:]].all()
+        sample = torch.randint(0, 256, (24, 48, 48), dtype=torch.uint8, generator=g)
+        return distort(sample[order[1]], lattice("cpu"), g)
+
+    im = replay(torch.Generator().manual_seed(5))
+    assert torch.equal(im, replay(torch.Generator().manual_seed(5)))
+    assert im.shape == (b, 1, 48, 48) and im.max() <= 1 and im.min() >= 0
+    net = Encoder().train()
+    vectors = torch.randn(b, 128, requires_grad=True)
+    values = net(im)
+    loss, rate = objective(values, vectors, torch.arange(b))
+    loss.backward()
+    assert loss > 0 and 0 <= rate <= 1 and vectors.grad.abs().sum() > 0
+    assert all(p.grad is not None and p.grad.isfinite().all() for p in net.parameters())
