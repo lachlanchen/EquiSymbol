@@ -66,3 +66,68 @@ def test_split_masks_and_donor():
     assert rows["train"] == [] and stats == {"facsimile": 1}
     assert intersect(rows)["dev-heji"] == dict(rubbing=0, facsimile=0, piece=0)
     assert exchange([a, a, b, c, c, c]).tolist() == [2, 2, 3, 0, 1, 0]
+
+
+def test_physical_metrics_and_frequency():
+    from research.grade_stream_tracing import bits, proximity, category, subgroups, unseen, masks
+
+    target = np.zeros((3, 64, 64), bool)
+    guess = target.copy()
+    for i in range(3):
+        target[i, 0, 0] = 1
+        guess[i, 0, i * 2] = 1
+    recall, precision = proximity(guess, target)
+    assert recall.tolist() == precision.tolist() == [1, 1, 0]
+    z = np.zeros(target.shape)
+    assert np.allclose(bits(z, target), 1)
+    assert np.allclose(bits(z[0], target), 1)
+    bad = bits(2000 - 4000 * target.astype(float), target)
+    assert np.isfinite(bad).all() and bad.min() > 2000
+    assert category(None, 0) == "without_id"
+    assert category("a", 0) == "unknown_id"
+    assert unseen(guess, masks(target)).tolist() == [False, True, True]
+    from collections import Counter
+
+    subset = subgroups(
+        [("a", "王"), ("b", "口"), (None, None)],
+        dict(value=np.array([0.1, 0.2, 0.4])),
+        Counter(a=2),
+        {"王"},
+    )
+    assert subset["no_native_tile"]["n"] == 2 and subset["unassigned"]["n"] == 1
+
+
+def test_sign_measurement_from_rasters():
+    from research.grade_stream_tracing import summary, masks
+    from research.train_stream_tracing import threshold
+
+    a, b = Pair("a", 0, 0, 0, "h", "j"), Pair("b", 1, 0, 1, "k", "l")
+    ref = np.zeros((2, 64, 64), bool)
+    ref[0, 1, 2] = True
+    ref[1, 4, 5] = True
+    photos = ref.astype("u1") * 255
+    output = dict(
+        score=20 * ref.astype(float) - 10,
+        brush=ref,
+        threshold=threshold(photos, 0.70, False),
+        nearest=ref[::-1],
+        address=np.array([0, 1]),
+        donor=np.array([1, 0]),
+    )
+    from collections import Counter
+
+    result, cases = summary(
+        ref,
+        photos,
+        output,
+        [a, b],
+        masks(np.zeros_like(ref)),
+        np.zeros((64, 64)),
+        dict(plane="gray", q=0.70, flip=False),
+        [("abc", "口"), ("def", "亻")],
+        Counter(),
+        set(),
+    )
+    assert not result["meets"] and result["brush_minus"]["threshold"]["ci"] == [0.0, 0.0]
+    assert result["brush_minus"]["nearest"]["ci"] == [1.0, 1.0]
+    assert len(cases) == 2 and result["new"] == 2 and result["bits_per_pixel"]["saved"]["mean"] > 0.99
