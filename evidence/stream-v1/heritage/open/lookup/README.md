@@ -36,6 +36,14 @@ python -m radial.stream_drawing_dialogue sign.png \
 
 A single unencoded cell in an `.eqg` file is also accepted. Keep the returned query and article with the answer when checking provenance. The [personal example reader](../absence/) supports a different task, comparing a new mark with drawings you supply without a character name.
 
+## Drawing the answer first
+
+Open the [local visual path](http://127.0.0.1:8180/?mode=reference&ink=path) to inspect marks before their code addresses are read back. The [alternative view](http://127.0.0.1:8180/?mode=reference&ink=mass) adds the probabilities of paths that share a visual prefix. An uncertain single sign goes straight through as a picture in either view. A document with several cells continues through the page reader.
+
+The [browser comparison](visible-browser.json) used the first correct match, wrong match and preserved input in the original panel. Two languages, two input formats and three decoding policies gave 36 requests. All 24 linked replies agreed byte for byte with the archived model output, including replies about the wrong character. All 12 abstentions returned the one original cell. Across both visual views the browser checked 4,844 individual choices. Changing the first illustrated step changed the answer. A forged prefix was rejected and undo restored the file byte for byte.
+
+In the first implementation the visual mode bypassed the single-drawing confidence check. An uncertain image instead reached the generic page writer, where a verification sum in single precision stopped the writer on its 58th action. Recomputing only that check in double precision preserved the choice and its original probability. The three policies now use the same initial drawing decision. A [separate check](browser.json) covers the original standard view.
+
 ## Cost and verification
 
 The [native model](native.json) processed 1,280 distinct requests in 187.14 seconds and the [partner](small.json) took 474.59 seconds for the same requests on one RTX 4090 D. These are batched generation times, excluding loading, optical work and grading. The inputs shared identical calls across conditions. Each model reached its end symbol on all 1,280 calls. Reconstructing the 4,096 logical replies tested 8,055 image actions. Both model results were sealed together before scoring. The independent check reproduced the counts and 29 intervals. Individual source pictures and pages remain local.

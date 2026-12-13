@@ -24,6 +24,8 @@ Both models began with identical weights. Each saw 18,874,368 presentations of h
 
 Each retained reader has 1,387,433 learned parameters. A local example direction uses 48 bytes in addition to the retained image, its length and the common model. [Packing](direction.md) changed 123 first choices compared with the full-precision directions, with 20 gains and 33 losses. The resulting 2,153 correct matches compare with 2,166 in full precision.
 
+The [multiple-centre comparison](variants/) improves the forced reading to 10,484 of 13,701. A [follow-up on unrecognised signs](variants/support/) keeps the same ranking and withholds more labels on rare characters.
+
 ## Where a new reader falls short
 
 A [third fit](all.json) used every available training identity. It took 515 seconds and 1.54 GB peak allocated device memory. The [compiled index](serving.json) uses 599,040 bytes of directions and 49,920 bytes of article addresses. The articles themselves occupy 13,303,224 compressed bytes. The 5,577,180-byte neural weights are separate.
