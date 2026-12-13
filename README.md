@@ -16,7 +16,22 @@ The [visual layer](evidence/stream-v1/desk/reading-room/) exposes 128 learned fe
 
 In this [downloadable image stream](evidence/stream-v1/impressions/ink-only.eqg), the first three signs have unique readings in the installed typefaces. The last three look alike in Latin, Greek and Cyrillic. The reader preserves their pictures and shows the alternatives. This [outline layer](evidence/stream-v1/impressions/README.md) gives 94,976 previously escaped characters a reversible visible form, without adding learned weights.
 
-On 64 additional scans, a [trained picture selector](evidence/stream-v1/whole/README.md) returned the exact sequence of original forms on 1,242 of 1,536 new questions. The earlier question weights with the same decoder did better on these questions at 1,319. The separate 79.52M language backbone learns from scratch. At update 57,344, it still [repeated the text placeholder](evidence/stream-v1/desk/bytes.json) for a drawing in free continuation. This research build uses private training assets. The smaller public model below runs in a browser.
+[Open an ink-only answer](evidence/stream-v1/visible-law/sheets/) · [See the original seal image pass through the model](evidence/stream-v1/visible-law/return/) · [Try changing the next mark](evidence/stream-v1/visible-law/)
+
+[![A page of pictures with no text transcription. Matching shapes need not be the same letter.](evidence/stream-v1/visible-law/sheets/grid.png)](evidence/stream-v1/visible-law/sheets/)
+
+A [visual decoder](evidence/stream-v1/visible-law/) combines the probabilities of words that start with the same drawing. Each decision narrows the possible spellings. A picture from the source can also win. The reader can stop at the pictures, or recover ordinary text where a unique spelling is known. Downloaded pages need no fonts for their contents. A [browser replay](evidence/stream-v1/visible-law/sheets/browser.json) preserved all 1,243 marks, including 75 without an exact spelling, across nine responses.
+
+### What the models can do
+
+The [independent language model](evidence/stream-v1/assistant/) has 79,524,480 parameters. We [pretrained it from scratch](evidence/stream-v1/pretrain/) on two RTX 4090 D cards for 90,112 updates and 11.81 billion target tokens including repeated examples. Visual and task adapters have their own counts. The training libraries and this research build include private materials. The smaller [public model](#public-visual-language-model) runs in a browser.
+
+* On [512 English and 512 Chinese reading questions](evidence/stream-v1/exams/) the independent model generated 233 and 108 exact answers. After swapping in another article, those counts fell to two and zero. Arithmetic remains weak.
+* On [1,024 requests for historical writing](evidence/stream-v1/glyph-dialogue/) with the right article in view, the compact writer returned the head, pronunciation and two authentic images in order on 950. A separate model with our visual sensors and a frozen Qwen language backbone reached 1,015. All 256 families had appeared in the compact writer’s earlier training. Choosing the article is a separate problem.
+* On [256 unlabelled images](evidence/stream-v1/heritage/open/lookup/) of familiar characters, the reader opened 144 articles. Of those, 135 were correct and nine were wrong. For the remaining 112 inputs it kept the drawings without assigning articles.
+* A [quotation experiment](evidence/stream-v1/excerpts/) improved complete, illustrated answers from 194 to 713 of 1,280. It also hurt performance on the earlier picture-order task. We keep the two trained states separate.
+
+The [compressed character table](evidence/stream-v1/handwriting/recognition/path/) shrank from 12.78 MB to 1.25 MB. The reader package shrank from 19.47 MB to 7.94 MB. Shared dictionaries account for this gain. Equal distances between symbol codes alone do not imply fewer model parameters.
 
 **[Edit a glyph and send the pixels back](evidence/stream-v1/pixels/README.md)** · [Passage selection](evidence/stream-v1/focus/bindings/README.md) · [Image reader](models/glyph-stream/) · [Training design](evidence/stream-v1/corpus-plan.md) · [Parameters and equal distances](evidence/stream-v1/symbol/README.md) · [Book and glyph sources](evidence/stream-v1/shelf/README.md) · [Scanned forms](evidence/stream-v1/forms/README.md)
 
