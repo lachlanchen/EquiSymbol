@@ -79,7 +79,7 @@ function initTab(key) {
 }
 for (const e of all("[data-tab]")) e.onclick = () => initTab(e.dataset.tab);
 const route = () => $("route").value;
-const mixed = () => route() === "mixed" || route() === "mixed-partner";
+const mixed = () => ["mixed", "mixed-partner", "reference"].includes(route());
 function cameraMode() {
   return !model?.desk?.sight || isPhoto() || route() === "partner" || route() === "context"
     ? "raw"
@@ -142,6 +142,7 @@ function controls() {
     !available ||
     !(source || text) ||
     (isPhoto() && !(source && (text || scanAsk))) ||
+    (route() === "reference" && !!source && !(text || scanAsk)) ||
     (route() === "native" && model.mode === "continuation" && source && (text || scanAsk)) ||
     (route() === "context" && (!source || text || scanAsk));
   $("bookPrev").disabled = !available || !volume || !volume.data.n;
@@ -157,6 +158,7 @@ function controls() {
   $("edit").disabled = !input?.cells || busy;
   visible("weights", mixed());
   visible("printMode", model?.desk.sight && route() !== "partner" && !isPhoto() && route() !== "context");
+  $("limit").closest("label").hidden = route() === "reference";
   $("temp").closest("label").hidden = mixed();
   $("tools").closest("label").hidden = mixed();
   for (const id of ["biasStep", "occurrence", "increase"])
@@ -331,6 +333,10 @@ function modeText() {
             "自训模型读取字形和文字，回答可能有误。",
             "Our own language model reads the glyphs. Check factual claims.",
           ),
+    reference: t(
+      "本地实验 · 模型先尝试查词，再写出文字与原图。下方列出它找到的资料，释读和图序可能有误。",
+      "Local experiment. The model looks up a title, then writes with text and original drawings. Check its reading and the order against the sources.",
+    ),
     mixed: t(
       "用自训模型同时输出文字与原图。请附上有图形的字形流或书页。",
       "Write with the local model using actual picture words. Attach a mixed stream or page.",
@@ -372,6 +378,8 @@ function options() {
     "native",
     model.mode === "continuation" ? t("本地续写", "Local continuation") : t("本地对话", "Local chat"),
   );
+  if (model.desk.writers?.includes("reference"))
+    opt("reference", t("字源图解 · 本地实验", "Illustrated origins · Local trial"));
   if (model.desk.writers?.includes("mixed")) opt("mixed", t("本地 · 图文混写", "Local · Mixed writing"));
   if (model.desk.writers?.includes("mixed-partner"))
     opt("mixed-partner", t("字形 + 千问 · 混写", "Glyphs + Qwen · Mixed"));
@@ -385,7 +393,7 @@ function options() {
   }
   if (model.desk.context) opt("context", t("上下文识字", "Context reader"));
   if ([...$("route").options].some((o) => o.value === current)) $("route").value = current;
-  else if (model.desk.partner) $("route").value = "assisted";
+  else $("route").value = "native";
 }
 function examples() {
   const e = $("examples");
@@ -393,18 +401,33 @@ function examples() {
   const name = t("试一试", "Try");
   e.append(el("span", name));
   if (!isPhoto() && route() !== "context") {
-    const samples = dialogue()
-      ? [t("山字的演变", "Forms of 山"), t("词源", "Word origin")]
-      : [t("汉字", "Chinese"), t("月亮", "Moon")];
-    const prompts = dialogue()
-      ? [
-          t(
-            "山字有哪些历史字形？请展示原图并说明出处。",
-            "How was 山 written in earlier scripts? Show the original forms and name the sources.",
-          ),
-          t("telephone 这个词是怎么构成的？", "What is the origin of the word telephone?"),
-        ]
-      : ["汉字的演变经历了", "The moon shines at night and"];
+    const samples =
+      route() === "reference"
+        ? [t("山的早期写法", "Early forms of 山"), t("水的字源", "Origin of 水")]
+        : dialogue()
+          ? [t("山字的演变", "Forms of 山"), t("词源", "Word origin")]
+          : [t("汉字", "Chinese"), t("月亮", "Moon")];
+    const prompts =
+      route() === "reference"
+        ? [
+            t(
+              "山怎么读？请展示甲骨文和金文的原图，并解释字源。",
+              "How is 山 pronounced in Mandarin? Show its oracle bone and bronze forms and explain its origin.",
+            ),
+            t(
+              "请解释水字的来历和读音，配上甲骨文和金文。",
+              "Explain the origin of 水 and its Mandarin reading. Include the oracle bone form and the bronze form.",
+            ),
+          ]
+        : dialogue()
+          ? [
+              t(
+                "山字有哪些历史字形？请展示原图并说明出处。",
+                "How was 山 written in earlier scripts? Show the original forms and name the sources.",
+              ),
+              t("telephone 这个词是怎么构成的？", "What is the origin of the word telephone?"),
+            ]
+          : ["汉字的演变经历了", "The moon shines at night and"];
     samples.forEach((s, i) =>
       e.append(
         button(s, () => {
@@ -416,7 +439,7 @@ function examples() {
       ),
     );
   }
-  if (model.desk.samples.length && route() !== "context") {
+  if (model.desk.samples.length && !["context", "reference"].includes(route())) {
     e.append(button(t("本地书页", "Book scan"), () => openPlate()));
   }
   if (route() === "context")
@@ -902,6 +925,115 @@ function inscriptionGuesses(wire) {
     list.append(row);
   });
 }
+function pageLayers(wire) {
+  const panel = $("paperLayers");
+  panel.replaceChildren();
+  const p = wire.facsimile;
+  const raw = wire.source_ink;
+  visible("paperLayers", Boolean(raw || p));
+  if (!raw && !p) return;
+  const use = (part, header, filename) => {
+    const row = el("div", "", "formTools");
+    row.append(
+      el("strong", header),
+      button(".eqg", () => download64(part.eqg, filename), "inline"),
+      button(t("作为输入", "Use as input"), () => asSource(part, header), "inline"),
+    );
+    panel.append(row);
+  };
+  if (raw) {
+    use(raw, t("整幅原图", "Full original"), "original.eqg");
+    panel.append(
+      el(
+        "p",
+        t(
+          "读法可变。整幅字形连同留白和透明度一起保存。",
+          "The reading can change. The full glyph retains margins and transparency.",
+        ),
+      ),
+    );
+    return;
+  }
+  const labels = {
+    columns: t("竖排印本", "Vertical print"),
+    rubbing: t("拓片", "Rubbing"),
+    tablet: t("泥板", "Tablet"),
+  };
+  panel.append(el("strong", labels[p.kind] + " · " + p.count + t(" 格", " cells")));
+  if (p.mode === "transcription") {
+    panel.append(
+      el(
+        "p",
+        p.columns +
+          t(
+            " 列，按模型推断的阅读顺序排列。字形流保留原始切片，下方另列试读。",
+            " columns in estimated reading order. The glyph stream keeps the actual crops. A provisional reading follows.",
+          ),
+      ),
+    );
+    return;
+  }
+  if (!p.view) {
+    panel.append(
+      el(
+        "p",
+        t(
+          "图形数量超过预览上限，原字形流可下载。",
+          "Too many signs for a preview. Download the source stream.",
+        ),
+      ),
+    );
+    return;
+  }
+  const clay = p.mode === "neighbours";
+  panel.append(
+    el(
+      "p",
+      clay
+        ? t(
+            "上排是原图，下排是模型从训练图库选出的样字。编号属于图录，不代表读音。",
+            "Source above, selected training exemplar below. The number is a catalogue address, not a translation.",
+          )
+        : t(
+            "上排是拓片，下排是模型预测的笔画。缺笔和误读都可能发生。",
+            "Originals above, predicted strokes below. Compare each position for missing or extra ink.",
+          ),
+    ),
+  );
+  const grid = el("div", "", "parallelInk");
+  for (let i = 0; i < p.count; i++) {
+    const column = el("div");
+    column.append(el("small", "#" + (i + 1)));
+    for (const [layer, name] of [
+      [wire, t("原图", "Source")],
+      [p.view, clay ? t("样字", "Example") : t("预测", "Prediction")],
+    ]) {
+      const b = button("", () => edit(layer, i), "tile image");
+      b.title = name + " " + (i + 1);
+      b.setAttribute("aria-label", b.title);
+      const { src, text } = layer.items[i];
+      if (src) {
+        const g = el("img");
+        g.alt = b.title;
+        g.src = picData(src);
+        b.append(g);
+      } else b.textContent = text || "…";
+      column.append(b);
+    }
+    if (clay) {
+      const info = el("small", "№" + p.catalogue[i]);
+      info.title = t("模型概率 ", "Model mass ") + (100 * p.mass[i]).toFixed(1) + "%";
+      column.append(info);
+    }
+    grid.append(column);
+  }
+  panel.append(grid);
+  use(
+    p.view,
+    clay ? t("图录样字", "Catalogue examples") : t("预测笔画", "Stroke predictions"),
+    p.mode + ".eqg",
+  );
+}
 function showInput(wire) {
   forms(wire, "inForms");
   inscriptionGuesses(wire);
@@ -965,7 +1097,8 @@ function showInput(wire) {
   else if (wire.outlines?.cells)
     line = t("读入模型的字符", "Characters sent to the reader") + "\n" + line;
   else if (wire.book) line = t("模型推测的标题和时期", "Optical hypotheses") + "\n" + line;
-  else if (line && (wire.kind === "camera" || wire.sign)) line = t("试读", "Reading") + "\n" + line;
+  else if (line && (["camera", "columns"].includes(wire.kind) || wire.sign))
+    line = t("试读", "Reading") + "\n" + line;
   else line = "";
   visible("recognition", line);
   txt("recognition", line);
@@ -1002,6 +1135,7 @@ function showInput(wire) {
     }
   }
   tiles("inTiles", wire, (i) => edit(wire, i));
+  pageLayers(wire);
   $("rawIn").querySelector("pre").textContent = JSON.stringify(
     {
       sha256: wire.fingerprint,
@@ -1012,6 +1146,8 @@ function showInput(wire) {
       reading: wire.sign || undefined,
       sign_policy: wire.sign_policy || undefined,
       sight: wire.sight || undefined,
+      observation: wire.source_ink?.fingerprint,
+      page: wire.facsimile && { ...wire.facsimile, view: wire.facsimile.view?.fingerprint },
     },
     null,
     2,
@@ -1141,6 +1277,17 @@ function answerView(r) {
   };
   if (!r.output.cells) warning = t("模型没有返回字形。", "The model returned no glyphs.");
   if (r.choice === "context") warning = t("建议读法", "Proposed reading") + "  " + r.raw;
+  if (r.choice === "reference") {
+    warning = r.trace.found
+      ? t("模型查到的词条 · ", "Consulted entry · ") +
+        r.trace.key +
+        t("　原图 ", "   Drawings ") +
+        r.trace.selections.length
+      : t(
+          "未找到对应词条。本次回答没有词典依据。",
+          "No entry found. This answer has no dictionary support.",
+        );
+  }
   if (r.trace.intervention)
     warning = t("输出依据换图后的字形流。", "This response uses the edited stream.");
   if (r.output.items.some((it) => it.text === "\ufffc"))
@@ -1619,6 +1766,10 @@ async function refresh() {
     if (first) {
       if (model.desk.extensions?.script) $("optics").value = "auto";
       options();
+      // A bookmark selects a public mode. No question is run on load.
+      const preferred = new URLSearchParams(location.search).get("mode");
+      if (preferred && [...$("route").options].some((o) => o.value === preferred))
+        $("route").value = preferred;
       update();
       clearResult();
       stats();

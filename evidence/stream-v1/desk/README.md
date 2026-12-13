@@ -4,6 +4,8 @@ Select a glyph, replace it with a drawing and pass the edited stream back to the
 
 [![The eighth position in a sentence, replaced by an unencoded drawing](intervention.png)](browser.json)
 
+[Reading rubbings, clay tablets and vertical pages](camera.md) · [Illustrated word origins](../illustrated/README.md)
+
 ## Try the local workspace
 
 The [application](../../../radial/stream_desk.py) listens on the loopback interface. It uses the [local model manifest](model.json) and requires the corresponding private assets. A source checkout alone does not include the language checkpoint, scanned books or the full local index.

@@ -69,3 +69,33 @@ def test_refuses_an_unmatched_carrier(model):
     a = specimen(model)
     with pytest.raises(ValueError, match="Drawing identity"):
         report(replace(a, answer=replace(a.answer, prompt=(V + 1, V + 1, V))))
+
+
+def test_browser_preserves_active_image_positions(model):
+    from radial.stream_desk import mixed, decode
+    from radial.stream_exchange import loads
+
+    answer = specimen(model)
+    q = object()
+    seen = []
+
+    def answer_once(asked, *, edit, notify):
+        assert asked is q
+        seen.append(edit)
+        for s in answer.answer.steps:
+            notify(s, answer.answer.bank.cells[s.action - V] if s.action >= V else None)
+        return answer
+
+    author = SimpleNamespace(answer=answer_once)
+    options = dict(route="reference", bias={"occurrence": 0, "step": 0, "nats": 0.0})
+    events = []
+    a = mixed(author, q, None, options, model.joint, events.append, reference=True)
+    assert len(seen) == 1
+    assert a["choice"] == "reference" and a["citations"] is None
+    assert a["trace"]["intervention"]["affected_steps"] == [0]
+    assert [s["digest"] for s in events] == [s["sha"] for s in a["trace"]["selections"]]
+    assert len(events) == 3 and len(a["thumbs"]) == 2
+    raw = model.joint.read(loads(decode(a["output"]["eqg"]), model.joint))
+    assert raw.cells.fingerprint == answer.visual.fingerprint
+    with pytest.raises(ValueError, match="edited chart"):
+        mixed(author, q, answer.visual, options, model.joint, events.append, reference=True)

@@ -1355,3 +1355,38 @@ dialog::backdrop {
 #volume:not([hidden]) ~ #sourceBlock .sourceText {
   min-width: 0;
 }
+
+#paperLayers {
+  border-top: 1px solid #dbe2d8;
+  margin-top: 12px;
+  padding: 12px 0;
+}
+.parallelInk {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 0.4rem;
+  max-height: 320px;
+  overflow: auto;
+  margin: 12px 0;
+}
+.parallelInk > div {
+  background: #f1f4ef;
+  border-radius: 6px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 5px 2px;
+}
+.parallelInk small {
+  color: #385c51;
+  font-variant-numeric: tabular-nums;
+}
+.parallelInk .tile {
+  width: 46px;
+  height: 46px;
+}
+.parallelInk img {
+  max-height: 44px;
+  max-width: 44px;
+  object-fit: contain;
+}

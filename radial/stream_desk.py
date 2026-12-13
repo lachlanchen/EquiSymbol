@@ -283,7 +283,7 @@ def picture_trace(answer, edited):
     return record
 
 
-def mixed(answerer, q, value, options, joint, send):
+def mixed(answerer, q, value, options, joint, send, *, reference=False):
     """Use the real visual logits and expose the physical outcomes, including repeats."""
     from .stream_mixed_writer import Offset
 
@@ -293,7 +293,7 @@ def mixed(answerer, q, value, options, joint, send):
     ):
         raise ValueError("Expected one occurrence, a log weight change and a step")
     edit = Offset(**options_edit) if options_edit else None
-    limit = require_int(options.get("limit", 64), 1, 512)
+    limit = 256 if reference else require_int(options.get("limit", 64), 1, 512)
     if edit and edit.step is not None and edit.step >= limit:
         raise ValueError("The edited step is beyond this budget")
 
@@ -307,6 +307,34 @@ def mixed(answerer, q, value, options, joint, send):
                     gate=step.probability_image,
                 )
             )
+
+    if reference:
+        from .stream_reference import report as audit
+
+        if value is not None:
+            raise ValueError("This reader uses the consulted page, not an edited chart")
+        answer = answerer.answer(q, edit=edit, notify=stream)
+        info = audit(answer, detail=True)
+        written = answer.answer
+        if edit:
+            info["intervention"] = dict(
+                bias=options_edit,
+                affected_steps=[
+                    r.index for r in written.steps if edit.step is None or edit.step == r.index
+                ],
+            )
+        page = answer.visit.page
+        return dict(
+            generator=info["generator"],
+            raw=written.result.raw,
+            reading=answer.projection,
+            choice=options["route"],
+            status=written.result.stop,
+            thumbs=[b64(png(g.visual(52))) for g in written.bank.cells],
+            output=packet(joint, answer.visual),
+            citations=pack_page(answerer.agent.model.shelf, page) if page is not None else None,
+            trace=info,
+        )
 
     ans = answerer.answer(q, override=value, limit=limit, edit=edit, notify=stream)
     report = ans.receipt(full=True)
@@ -342,6 +370,7 @@ class Desk(Studio):
         context=None,
         inscriptions=None,
         atlas=None,
+        pages=None,
         outlines=None,
         keep_ink=None,
         writers=None,
@@ -357,6 +386,7 @@ class Desk(Studio):
         self.outlines = outlines
         self.keep_ink = keep_ink
         self.atlas = atlas
+        self.pages = pages
         self.writers = writers or {}
         self.sight = sight
         self.extensions = extensions or {}
@@ -375,11 +405,15 @@ class Desk(Studio):
     def status(self):
         stock = super().status()
         agent = self.agent
+        # Quantized weights are buffers, so counting parameters on their
+        # torch wrapper alone would understate the logical model size.
+        stock["language"] = self.card.get("components", {}).get("language", stock["language"])
         stock["desk"] = dict(
             books=bool(self.pens),
             samples=list(self.samples),
             context=self.context is not None,
             atlas=self.atlas is not None,
+            pages=self.pages is not None,
             outlines=self.outlines is not None,
             keep_ink=self.keep_ink.threshold if self.keep_ink else None,
             writers=list(self.writers),
@@ -413,6 +447,16 @@ class Desk(Studio):
             wire=query.carriers[0],
             sign=asdict(c.view.sign) if getattr(c.view, "sign", None) else None,
         )
+        if edited is None and self.pages is not None:
+            from .stream_facsimile import untouched
+
+            with self.agent.guard:
+                plate = self.pages.diagram(self.agent.joint, c, packet)
+                if plate is not None:
+                    a["facsimile"] = plate
+                first = untouched(self.agent.joint, c, packet)
+                if first is not None:
+                    a["source_ink"] = first
         # Context ranks have no path back into the model's request or the
         # picture data. They are an optional reading of an incomplete text.
         if (
@@ -452,7 +496,9 @@ class Desk(Studio):
         a = self.agent
         route = obj.get("route", "native")
         if route in self.writers:
-            return mixed(self.writers[route], q, edited, obj, a.joint, send)
+            return mixed(
+                self.writers[route], q, edited, obj, a.joint, send, reference=route == "reference"
+            )
         if route in self.pens:
             if q.question is None:
                 raise ValueError("Ask a question about the page")
@@ -488,6 +534,9 @@ class Desk(Studio):
                     weights=weights,
                     alternatives=result.alternatives,
                     factors=asdict(result.factors),
+                    search_bound=result.factors.certificate()
+                    if hasattr(result.factors, "certificate")
+                    else None,
                 ),
             )
         limit = require_int(obj.get("limit", 128), 1, 512)
@@ -768,9 +817,19 @@ def main():
         help="Render and read exact fonts outside the compact alphabet",
     )
     cli.add_argument("--without-books", action="store_true")
+    cli.add_argument(
+        "--historical-pages",
+        action="store_true",
+        help="Automatically inspect vertical print, tablets and rubbings",
+    )
     cli.add_argument("--partner", choices=["cuda", "cpu"])
     cli.add_argument("--threads", type=int, default=1)
+    cli.add_argument("--basis", choices=["direct", "int8"], default="direct")
+    cli.add_argument("--illustrated", dest="illustrated", help="Selected illustrated writer SHA")
     cli.add_argument("--mixed", help="Native picture word release SHA")
+    cli.add_argument(
+        "--affinity", action="store_true", help="Compare visual surfaces with the handwriting encoder"
+    )
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
     print_model = cli.add_mutually_exclusive_group()
     print_model.add_argument("--script", help="Fit SHA of the page-level automatic print detector")
@@ -792,13 +851,23 @@ def main():
         cli.error("Use a non-privileged port and 1 to 8 CPU threads")
     torch.set_num_threads(p.threads)
     cv2.setNumThreads(1)
+    if p.historical_pages and (p.without_books or p.locator):
+        cli.error("Historical pages share the book camera and already include a tablet detector")
+    if p.affinity and not p.mixed:
+        cli.error("Supply the --mixed release with --affinity")
     opts = {"device": p.partner} if p.partner else None
     a, card = Model.load(
-        p.card, expected=p.sha, books=not p.without_books, partner=opts, locator=p.locator
+        p.card, expected=p.sha, basis=p.basis, books=not p.without_books, partner=opts, locator=p.locator
     )
     try:
         writers = {}
         extensions = {}
+        pages = None
+        if p.historical_pages:
+            from .stream_facsimile import Pages
+
+            pages = Pages.attach(a)
+            extensions["pages"] = pages.bindings
         outlines = None
         if p.outlines:
             from .stream_visible import Visible, PIN as OUTLINES
@@ -814,10 +883,27 @@ def main():
         sight = None
         context = None
         if p.mixed:
-            from .stream_mixed_writer import Writer
+            if p.basis == "int8":
+                from .stream_compact_words import PackedAffinity, PackedWords
 
+                Writer = PackedAffinity if p.affinity else PackedWords
+            elif p.affinity:
+                from .stream_affinity import AffinityWriter as Writer
+            else:
+                from .stream_mixed_writer import Writer
             writers["mixed"] = Writer.attach(a, card, p.mixed)
             extensions["mixed"] = p.mixed
+            if p.affinity:
+                from .stream_affinity import FIT_PIN
+
+                extensions["affinity"] = FIT_PIN
+        if p.illustrated:
+            if p.basis == "int8":
+                from .stream_compact_reference import CompactIllustrator as Author
+            else:
+                from .stream_illustrated_writer import Illustrator as Author
+            writers["reference"] = Author.attach(a, card, p.illustrated)
+            extensions["reference"] = p.illustrated
         if p.mixed_partner:
             from .stream_assisted_words import Writer as PartnerWriter
 
@@ -846,24 +932,37 @@ def main():
             from .stream_contextual import Context
             from .stream_sight import checked
 
-            if p.sha != PIN:
-                raise ValueError("Use the context reader with its original checkpoint")
-            c = checked(HERE / "evidence/stream-v1/contextual/fit.json", p.context)
-            # The print/isolation tests wrap the frozen historical classifier.
-            # Reuse its original weights and label order for optical logits.
             eye = a.model.camera.reader.sign.checked.detector
             if a.basis != "direct":
                 raise ValueError("Context calibration requires the full precision model")
-            context = (
-                Context(a.model.language, eye.encoder, eye.letters, a.joint),
-                tuple(c["weights"]["full"]),
-            )
+            if p.sha == PIN:
+                c = checked(HERE / "evidence/stream-v1/contextual/fit.json", p.context)
+                context = (
+                    Context(a.model.language, eye.encoder, eye.letters, a.joint),
+                    tuple(c["weights"]["full"]),
+                )
+            elif (
+                p.sha == "e9a54e35e12f22ba3a0f013723ceebbde2fe7056f86559a15031a203b50de608"
+                and p.context == "dda986012476578e420f40516f17a438133a8c9435f97b2eeffb52f0e0aa5fb8"
+            ):
+                from .stream_bound_context import BoundedContext, COEFFICIENTS
+
+                c = checked(HERE / "evidence/stream-v1/contextual/assistant/wide/result.json", p.context)
+                if not c["qualified"]:
+                    raise ValueError("Wider contextual search failed validation")
+                context = (
+                    BoundedContext(a.model.language, eye.encoder, eye.letters, a.joint),
+                    COEFFICIENTS,
+                )
+            else:
+                raise ValueError("Use the context reader with its original checkpoint")
             extensions["context"] = p.context
         app = Desk(
             a,
             card,
             books=not p.without_books,
             plates=p.local_plates,
+            pages=pages,
             outlines=outlines,
             keep_ink=keep_ink,
             writers=writers,
