@@ -868,6 +868,7 @@ def main():
     cli.add_argument("--partner", choices=["cuda", "cpu"])
     cli.add_argument("--threads", type=int, default=1)
     cli.add_argument("--feature-glyphs", action="store_true", help="Intercept reversible learned glyph activations on both channels")
+    cli.add_argument("--glyph-reader", nargs=2, metavar=("FILE", "SHA"), help="Use a specific verified dense or packed handwriting profile for the visual channel")
     cli.add_argument("--reading-room", help="Serving only. SHA of the extended source manifest")
     cli.add_argument("--basis", choices=["direct", "int8"], default="direct")
     cli.add_argument("--illustrated", dest="illustrated", help="Selected illustrated writer SHA")
@@ -908,7 +909,11 @@ def main():
         writers = {}
         extensions = {}
         features = None
-        if p.feature_glyphs:
+        if p.glyph_reader:
+            from .stream_ink_profile import load as load_profile
+            features = load_profile(*p.glyph_reader)
+            extensions["features"] = p.glyph_reader[1]
+        elif p.feature_glyphs:
             from .stream_desk_features import load as load_features, IDENTITY as feature_id
             features=load_features(HERE)
             extensions["features"]=feature_id
