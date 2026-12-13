@@ -237,7 +237,7 @@ def original(alphabets):
             assert omni.kit.identity(raw) == rawhash and omni.kit.identity(pixels.tobytes()) == digest
             yield 100000 + i, "alphabet/" + a, c, "", Image.fromarray(pixels)
     addresses = clay.ROOT / "test.annotations.json"
-    assert clay.sha(addresses) == read(clay.SOURCES)["selected"]["test"]["annotation_sha"]
+    assert clay.sha(addresses.read_bytes()) == read(clay.SOURCES)["selected"]["test"]["annotation_sha"]
     config = read(addresses)
     i = 200000
     visited = set()
