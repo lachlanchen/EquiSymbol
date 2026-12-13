@@ -2300,6 +2300,8 @@ async function refresh() {
     document.body.classList.add("online");
     if (first) {
       if (model.desk.extensions?.script) $("optics").value = "auto";
+      visible("dictionaryLink", !!model.desk.extensions?.dictionary);
+      $("dictionaryLink").onclick = () => location.assign("/dictionary");
       visible("pagesLink", !!model.desk.extensions?.page_glyphs);
       $("pagesLink").onclick = () => location.assign("/pages");
       options();

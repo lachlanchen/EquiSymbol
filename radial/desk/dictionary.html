@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EquiSymbol · 词典原页</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/dictionary.css" />
+    <script src="/dictionary.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="logo" href="/"><img src="/mark.svg" width="33" height="33" alt="" />EquiSymbol</a>
+        <a href="/" data-en="Workspace">工作台</a>
+        <a href="/pages" data-en="Page reader">古籍读图</a>
+        <span class="device" id="device" role="status"></span>
+        <button id="lang" type="button">English</button>
+      </nav>
+    </header>
+    <main>
+      <div class="title">
+        <h1 data-en="Read a dictionary page">词典原页</h1>
+        <span class="note" data-en="Experimental">实验功能</span>
+      </div>
+      <p
+        class="intro"
+        data-en="Open an upright page with English headings on the left and explanations on the right. The reader finds and returns the printed passage."
+      >
+        打开一张左栏为英文词头、右栏为释义的正向书页。模型自动找出词头，返回右侧释义原图。
+      </p>
+      <p id="error" role="alert" hidden></p>
+      <div class="spread">
+        <section class="leaf">
+          <div class="bar">
+            <h2 data-en="Source page">原页</h2>
+            <small id="pageInfo"></small>
+            <button type="button" id="open" data-en="Open image">打开图片</button>
+            <input id="pageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          </div>
+          <button id="blank" type="button">
+            <svg
+              viewBox="0 0 60 54"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              aria-hidden="true"
+            >
+              <rect x="10" y="2" width="40" height="50" rx="3" />
+              <path
+                d="M23 10v34M15 12h5m-5 11h5m-5 13h5m7-24h18m-18 5h11m-11 6h18m-18 5h18m-18 8h18m-18 5h13"
+              />
+            </svg>
+            <b data-en="Choose a page or drop it here">选择一张书页或拖到这里</b>
+            <span data-en="Use the whole page. No cropping required.">保留全页，无须裁切</span>
+            <small>PNG · JPEG · WebP</small>
+          </button>
+          <div class="viewer" id="viewer" hidden><canvas id="scan" aria-label="Source page"></canvas></div>
+          <div class="marks" id="marks" hidden>
+            <span class="head" data-en="Heading">词头</span>
+            <span class="quote" data-en="Explanation">释义</span>
+            <label
+              ><input type="checkbox" id="highlight" checked />
+              <span data-en="Show regions">标示位置</span></label
+            >
+          </div>
+        </section>
+        <div class="right">
+          <section class="ask">
+            <form id="form">
+              <h2><label for="word" data-en="Which word?">查哪个词？</label></h2>
+              <div class="field">
+                <input
+                  id="word"
+                  type="text"
+                  autocomplete="off"
+                  lang="en"
+                  maxlength="18"
+                  spellcheck="false"
+                />
+                <button class="primary" id="go" type="submit" disabled data-en="Find">查找</button>
+              </div>
+              <div class="attach">
+                <input type="file" id="wordFile" accept=".eqg,image/png,image/jpeg,image/webp" hidden />
+                <button id="use" type="button" data-en="Image or .eqg">用图片或 .eqg</button>
+                <span id="picked"></span>
+                <button id="clear" type="button" hidden data-en="Remove">移除</button>
+              </div>
+            </form>
+          </section>
+          <section aria-live="polite" class="answer">
+            <div class="bar">
+              <h2 data-en="Original passage">原文</h2>
+              <small id="seconds"></small>
+            </div>
+            <p id="message"></p>
+            <div id="result" hidden>
+              <img alt="Heading" id="heading" />
+              <a id="inspect" target="_blank" rel="noopener"><img alt="Passage" id="strip" /></a>
+              <div class="downloads">
+                <a id="download" download="explanation.png" data-en="Image">下载原图</a>
+                <a id="eqg" download="explanation.eqg" data-en="Glyph stream">下载字形流</a>
+                <a id="receipt" download="record.json" data-en="Record">定位记录</a>
+              </div>
+              <p class="info" id="extent"></p>
+            </div>
+            <p id="quality" class="info"></p>
+          </section>
+          <aside>
+            <strong data-en="Check the boundaries">请核对边界</strong>
+            <p
+              data-en="A crop can omit a line or include its neighbour. Compare the highlighted region with the original. You can reopen the .eqg file in the workspace."
+            >
+              模型可能漏掉一行，或带上相邻词条。请对照原页查看标记范围。下载的 .eqg
+              文件可在工作台重新打开。
+            </p>
+            <a
+              href="https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/dictionary-pages"
+              rel="noopener"
+              target="_blank"
+              data-en="Evaluation and limitations"
+              >实测结果与局限</a
+            >
+          </aside>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

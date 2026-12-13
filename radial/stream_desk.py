@@ -34,6 +34,9 @@ UI = {
     "/": ("text/html; charset=utf-8", FOLDER / "index.html"),
     "/desk.css": ("text/css; charset=utf-8", FOLDER / "desk.css"),
     "/desk.js": ("text/javascript; charset=utf-8", FOLDER / "desk.js"),
+    "/dictionary": ("text/html; charset=utf-8", FOLDER / "dictionary.html"),
+    "/dictionary.js": ("text/javascript; charset=utf-8", FOLDER / "dictionary.js"),
+    "/dictionary.css": ("text/css; charset=utf-8", FOLDER / "dictionary.css"),
     "/pages": ("text/html; charset=utf-8", FOLDER / "pages.html"),
     "/pages.css": ("text/css; charset=utf-8", FOLDER / "pages.css"),
     "/pages.js": ("text/javascript; charset=utf-8", FOLDER / "pages.js"),
@@ -420,6 +423,7 @@ class Desk(Studio):
         self.search = None
         self.signs = None
         self.passage = None
+        self.dictionary = None
         self.leaves = {}
         self.writers = writers or {}
         self.sight = sight
@@ -607,6 +611,11 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work == "dictionary":
+            from .stream_dictionary_desk import request
+
+            send(request(self, obj))
+            return
         if work == "example-bank":
             from .stream_drawing_desk import examples
 
@@ -926,6 +935,7 @@ def main():
         help="Render and read exact fonts outside the compact alphabet",
     )
     cli.add_argument("--without-books", action="store_true")
+    cli.add_argument("--dictionary", metavar="SHA", help="Experimental whole-page English heading reader")
     cli.add_argument(
         "--historical-pages",
         action="store_true",
@@ -1135,6 +1145,11 @@ def main():
             from .stream_reading_room import ReadingRoom
             a.model.shelf=ReadingRoom.extend(a.model.shelf,HERE,p.reading_room)
             extensions["reading_room"]=p.reading_room
+        dictionary = None
+        if p.dictionary:
+            from .stream_dictionary_desk import attach as attach_dictionary
+
+            dictionary, extensions["dictionary"] = attach_dictionary(p.dictionary)
         passage = None
         if p.passage:
             from .stream_interval_desk import attach as attach_passage
@@ -1158,6 +1173,7 @@ def main():
         app.search = search
         app.signs = link
         app.passage = passage
+        app.dictionary = dictionary
         if page_model is not None:
             from .stream_page_memory import Reuse
 
