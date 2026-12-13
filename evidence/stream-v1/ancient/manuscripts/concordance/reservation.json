@@ -1,0 +1,120 @@
+{
+  "bindings": {
+    "plan": "f901c079100862bdccea8906b169b763d6bcc8d82e1408669ce4dd28ed585fd0",
+    "previous": "dc001036781259c3cfd2cf5befeeb190919ac369ee4c3b7807d5fdac6463469f",
+    "views": "05a8e5d34edd06431edf19b7cb66f7c61c704723a1359a3c98bdabdcd9f26855",
+    "geometry": "37bfdb416771ac492c10777c4caef8521f0e2c9c7d077fd2f5d26c6cee43296c",
+    "font": "37da2b5044fe6bf662cdda0a36aa85cb1baee2d996fc0af7f2dd47d8595a333b",
+    "policy": "56191446a85adef9eaeaf866c4c37b814c23a7d033a2e13a4fb6c5bda8b48446",
+    "eye": "1ff4505cfd8c8efe185610a9e0c5943b33810db52b1a05c0db17c61057925485",
+    "code": {
+      "research/stream_concordance_sources.py": "c427b41d03cd3426c6915a2ec8256f78bb02b314d7fe61a6043d7b3b318e5ec0",
+      "research/register_stream_neighbor.py": "16ae7fe6a42362deef42c151f61c8b517dc198e9096b2b02c9010b3683dbe74b",
+      "research/prepare_stream_neighbor_training.py": "3b84da0e8c24238839f9cbf89c58774ab674ef37867e9fdff5df3e83cefc9eef",
+      "research/stream_neighbor_sources.py": "bf841b0bec8c645c44e65706a440602c95f599550efcd010d8624f5315972d68",
+      "research/stream_manuscript_order.py": "06884ff6618f7bc96a2c7d1f6621a6163eeebd3b16d446a36c0eca3bb0220885",
+      "radial/stream_outlines.py": "69d4e840226918e114ce611b237830e6d3d0c9ef93d42ad19702071bdea9618b",
+      "radial/stream_visible.py": "1727eebdce44fceea06e4d0688923d655643beafee1d385bdaf15c577cb3e7db",
+      "radial/stream_page_writer.py": "0d1316e50a2f58e576057722e715e4f773478f86fbd57533b7b4ab71ab402916",
+      "radial/stream_manuscript.py": "9afc9e2ec7ccc46a86a0e92a5aa69f2c3ce8357de1dae5a0e37e98cbba4b8465",
+      "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7"
+    }
+  },
+  "splits": {
+    "train": {
+      "size": 52856,
+      "counts": {
+        "pages": 197,
+        "groups": 8,
+        "types": 2879,
+        "occurrences": 24879,
+        "repeated": 1831,
+        "drawable": 2797,
+        "original_pixels": 25082,
+        "views": 50059
+      },
+      "files": {
+        "planes.u8": "1153002c2b62ea877ee2d74aff15ae955481522432ce69d0ad1777e9a510dc25",
+        "pages.jsonl.gz": "54a7312b20a2c6e845735ffcd6cb261d8f3aca998c6382ec7e2c84df245f7079"
+      }
+    },
+    "dev": {
+      "size": 5842,
+      "counts": {
+        "pages": 25,
+        "groups": {
+          "absent": 2,
+          "unique": 2,
+          "many": 2
+        },
+        "cases": 595,
+        "available_absent": 23562,
+        "absent": 200,
+        "outside": 62,
+        "supplementary": 56,
+        "unique_in_prior": 17,
+        "no_donor": 74,
+        "unrenderable": 9,
+        "aliased": 62,
+        "answers": 697,
+        "undetected_answers": 94,
+        "identical_auto_ink": 0,
+        "available_unique": 1788,
+        "unique": 200,
+        "available_many": 978,
+        "many": 195,
+        "uncertain": 81
+      },
+      "files": {
+        "planes.u8": "e53597f46a7edeea5beddd5f25a1395971a447467d1968d63e6ee6df7e2fb655",
+        "queries.jsonl.gz": "a53e1cad220921aaa35ef7a3cfeb9cefeb06523c8151b641561897059c57bf91",
+        "keys.jsonl.gz": "2fb1dfd95bf5ca1a21ce581671c40dc888dd5d2c92374d04459798df845f2622",
+        "inputs.jsonl.gz": "f037f9af0bb943f75064f934b04402856b71607371cf809f70b151d22eb16be9",
+        "annotations.jsonl.gz": "06d4c2eacb7f7a08128a9b6b00e7df27ff264f57557090d465bb81039e263ae8"
+      }
+    },
+    "test": {
+      "size": 23437,
+      "counts": {
+        "pages": 112,
+        "groups": {
+          "absent": 3,
+          "unique": 3,
+          "many": 3
+        },
+        "cases": 2660,
+        "available_absent": 199596,
+        "absent": 888,
+        "outside": 600,
+        "supplementary": 569,
+        "unique_in_prior": 66,
+        "no_donor": 21,
+        "unrenderable": 119,
+        "aliased": 196,
+        "answers": 2970,
+        "undetected_answers": 19,
+        "identical_auto_ink": 0,
+        "available_unique": 12534,
+        "unique": 888,
+        "available_many": 2785,
+        "many": 884,
+        "uncertain": 114
+      },
+      "files": {
+        "planes.u8": "00d6ee1f33fa4f0abaa949e729d98d89dbbcf33b34ea5249198ac6e6115724fa",
+        "queries.jsonl.gz": "c307dcbb7dba3fbbc15fe7d24e6f4dcf68e62e7f7000ae67efba5a5d7cb95c43",
+        "keys.jsonl.gz": "dbb7f2affdbc11397f81788b4d2f9573d27c932a2c15e6bdcd8259913846c631",
+        "inputs.jsonl.gz": "7f7fa65ededee80df2615049d35cbb4276d747f2aa571aee16c43e0da45d0e10",
+        "annotations.jsonl.gz": "1fc6363ccf25aa36ea40e7793d73abed72eed8580960ea9de7729b5d576a8fee"
+      }
+    }
+  },
+  "eligible": true,
+  "cost": {
+    "peak_bytes": 3595501568,
+    "swap_bytes": 0,
+    "seconds": 33.27102978900075,
+    "cpu_seconds": 34.030439329,
+    "cpu": 1
+  }
+}
