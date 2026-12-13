@@ -611,6 +611,18 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work in ("open-ink-sheet", "make-ink-sheet"):
+            from .stream_ink_sheet import sheet, unpack
+
+            if work == "open-ink-sheet":
+                # The browser never receives markup from an imported file.
+                stream = bounded(unpack(decode(obj["page"])))
+                send(dict(event="surface", data=packet(a.joint, stream)))
+            else:
+                stream = bounded(a.joint.read(loads(decode(obj["eqg"]), a.joint)).cells)
+                send(dict(event="ink-sheet", visual=stream.fingerprint,
+                          page=sheet(stream).decode("utf-8")))
+            return
         if work == "dictionary":
             from .stream_dictionary_desk import request
 
@@ -1012,7 +1024,7 @@ def main():
     )
     try:
         writers = {}
-        extensions = {}
+        extensions = {"ink_sheet": 1}
         features = None
         if p.fast_field and not p.glyph_reader:
             cli.error("--fast-field requires --glyph-reader")

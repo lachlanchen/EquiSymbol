@@ -76,7 +76,7 @@
               type="file"
               id="file"
               hidden
-              accept="image/*,.eqg,.eqh,.eqv,.txt,.epub,application/epub+zip"
+              accept="image/*,.eqg,.eqh,.eqv,.html,.txt,.epub,application/epub+zip"
             />
             <div class="pad">
               <div id="drop">
@@ -375,6 +375,22 @@
             <div class="pad" id="produced" hidden>
               <div id="conversation"></div>
               <div class="label" id="sourceName"></div>
+              <div id="sheetBar" hidden>
+                <div class="spread">
+                  <label>
+                    <input type="checkbox" id="sheetToggle" />
+                    <span id="sheetLabel"></span>
+                  </label>
+                  <button id="saveSheet" class="inline" type="button">
+                    <svg><use href="#down" /></svg>
+                    <span data-en="Save ink page">保存字形页</span>
+                  </button>
+                </div>
+              </div>
+              <div id="sheetInAnswer" hidden>
+                <div id="pureInk" role="img" aria-label="Original glyph sequence"></div>
+                <p class="note" data-en="These are the marks the model returned. The saved HTML works offline. Drop it here to reuse the pictures.">这里显示模型返回的原始字形。保存的 HTML 可离线阅读，拖回这里就能再次作为输入。</p>
+              </div>
               <div id="answer" class="reply" aria-live="polite"></div>
               <div id="intervalPanel" hidden>
                 <div class="spread">

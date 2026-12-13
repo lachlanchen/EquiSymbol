@@ -194,7 +194,10 @@ def run(desk, q, obj, send, *, drawing=None):
         and all(writer.joint.known(g) is not None for g in source.cells)
     )
 
+    original_ink = []
+
     def show(t, impression):
+        original_ink.extend(impression.surface.cells)
         # The network has chosen the marks. Writer.Pen has not read an address yet.
         send(
             dict(
@@ -251,7 +254,23 @@ def run(desk, q, obj, send, *, drawing=None):
         from .stream_source_evidence import examine
 
         comparison = examine(writer.joint, shelf, session.article, answer.visual)
+    paper = None
+    if obj.get("ink_sheet") is True and len(f):
+        from .stream_ink_sheet import InvalidPage, sheet
+        from .stream_folio import Folio
+
+        # Use only the untouched visual events, never a regenerated spelling.
+        glyphs = Folio(tuple(original_ink))
+        if glyphs.fingerprint != f.fingerprint:
+            raise ArithmeticError("Output differs from the emitted ink")
+        try:
+            paper = sheet(glyphs).decode("utf-8")
+        except InvalidPage:
+            # The complete .eqg remains available when a page exceeds the HTML budget.
+            pass
     pre = packet(writer.joint, f, detail=False)
+    if paper is not None:
+        pre["paper"] = paper
     speaker = "EquiSymbol" if writer.native else "EquiSymbol + Qwen"
     trace = dict(
         route=answer.route,

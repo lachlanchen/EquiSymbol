@@ -386,6 +386,7 @@ function clearInput() {
   $("rawIn").open = false;
 }
 function clearResult() {
+  resetInkSheet();
   result = null;
   markRequest = markHistory = null;
   visible("edition", false);
@@ -808,6 +809,13 @@ function upload(f) {
       clearQuestion();
       $("question").value = await f.text();
       update();
+      return;
+    }
+    if (/\.html$/i.test(f.name)) {
+      const r = await stream({ op: "open-ink-sheet", page: await readFile(f) });
+      await srcOpen(asFile(r.data), f.name, "", true);
+      if (input?.fingerprint !== r.data.fingerprint)
+        throw Error(t("导入后字形有变化，请检查原图。", "The imported ink has changed."));
       return;
     }
     if (/\.eqv$/i.test(f.name)) {
@@ -1417,6 +1425,80 @@ function competition(r) {
   };
   slider.oninput();
 }
+let paperFrame = null;
+function resetInkSheet() {
+  paperFrame = null;
+  visible("sheetBar", false);
+  visible("sheetInAnswer", false);
+  visible("answer", true);
+  $("pureInk").replaceChildren();
+  $("sheetToggle").checked = false;
+}
+async function fetchInkSheet() {
+  const paper = paperFrame;
+  if (!paper) throw Error(t("没有输出", "No answer"));
+  if (!paper.page) {
+    const a = await stream({ op: "make-ink-sheet", eqg: paper.source.eqg });
+    if (a.visual !== paper.source.fingerprint) throw Error("Changed ink");
+    paper.page = a.page;
+  }
+  if (paperFrame !== paper) throw Error(t("回答已更新", "The reply changed"));
+  return paper;
+}
+function inlineInk({ page, source }) {
+  // Never parse HTML into this document, even for a response from the local process.
+  const imgs = [...page.matchAll(/<image id="g\d+" width="\d+" height="\d+" href="(data:image\/png;base64,[A-Za-z0-9+/=]+)"\/>/g)];
+  const frag = document.createDocumentFragment();
+  const cells = /<svg aria-hidden="true" class="(letter|space|print|turn)" style="([^"]+)" viewBox="[^"]+"><use href="#g(\d+)"\/><\/svg>/g;
+  let n = 0;
+  for (const [, kind, sizes, idx] of page.matchAll(cells)) {
+    const glyph = el("img");
+    glyph.alt = "";
+    glyph.src = imgs[Number(idx)][1];
+    for (const s of sizes.split(";")) {
+      const [prop, val] = s.split(":");
+      if (/^--(?:w|h|l|r|cl|cr)$/.test(prop) && /^-?[0-9.]+(?:em|%)$/.test(val))
+        glyph.style.setProperty(prop, val);
+    }
+    glyph.className = kind;
+    frag.append(kind === "turn" ? el("br") : glyph);
+    n++;
+  }
+  if (n !== source.cells || !page.includes(source.fingerprint))
+    throw Error(t("字形页与原图不符", "Different glyph stream"));
+  $("pureInk").replaceChildren(frag);
+}
+function setInkSheet(r) {
+  const keep = $("sheetToggle").checked;
+  resetInkSheet();
+  if (!model?.desk?.extensions?.ink_sheet || !r.output?.cells) return;
+  const pre = !!r.pre?.cells;
+  paperFrame = { source: pre ? r.pre : r.output, page: r.pre?.paper };
+  visible("sheetBar", true);
+  txt("sheetLabel", pre ? t("只看转码前的字形", "Ink before decoding") : t("只看输出字形", "Read as images"));
+  if (keep && paperFrame.page) {
+    $("sheetToggle").checked = true;
+    inlineInk(paperFrame);
+    visible("answer", false);
+    visible("sheetInAnswer", true);
+  }
+}
+$("sheetToggle").onchange = () => wrap(async () => {
+  const enabled = $("sheetToggle").checked;
+  try {
+    if (enabled) inlineInk(await fetchInkSheet());
+    visible("answer", !enabled);
+    visible("sheetInAnswer", enabled);
+  } catch (e) {
+    $("sheetToggle").checked = false;
+    throw e;
+  }
+});
+$("saveSheet").onclick = () => wrap(async () => {
+  const { page } = await fetchInkSheet();
+  download(page, "glyphs.html", "text/html;charset=utf-8");
+});
+
 function responseText(r) {
   const a = $("answer");
   a.replaceChildren();
@@ -1635,6 +1717,7 @@ function answerView(r) {
   visible("outWire", true);
   txt("sourceName", r.generator);
   responseText(r);
+  setInkSheet(r);
   intervalView(r);
   paintMenu(r);
   competition(r);
@@ -1747,6 +1830,7 @@ $("submit").onclick = () =>
       ...material(),
       route: route(),
       visible: markPolicy(),
+      ink_sheet: Boolean(markPolicy() && model?.desk?.extensions?.ink_sheet),
       catalogue: catalogueAvailable() ? $("catalogue").value : undefined,
       keep_ink: model?.desk?.keep_ink == null ? undefined : $("signs").value === "careful",
       project_outlines: model?.desk?.outlines ? $("outlines").value === "exact" : undefined,
