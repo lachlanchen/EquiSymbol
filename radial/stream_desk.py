@@ -876,6 +876,7 @@ def main():
     cli.add_argument(
         "--affinity", action="store_true", help="Compare visual surfaces with the handwriting encoder"
     )
+    cli.add_argument("--match-glyphs", action="store_true", help="Use the causal two-encoder comparison in the mixed writer")
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
     print_model = cli.add_mutually_exclusive_group()
     print_model.add_argument("--script", help="Fit SHA of the page-level automatic print detector")
@@ -901,6 +902,8 @@ def main():
         cli.error("Historical pages share the book camera and already include a tablet detector")
     if p.affinity and not p.mixed:
         cli.error("Supply the --mixed release with --affinity")
+    if p.match_glyphs and (p.affinity or not p.mixed):
+        cli.error("Use --match-glyphs with --mixed and omit --affinity")
     opts = {"device": p.partner} if p.partner else None
     a, card = Model.load(
         p.card, expected=p.sha, basis=p.basis, books=not p.without_books, partner=opts, locator=p.locator
@@ -910,7 +913,7 @@ def main():
         extensions = {}
         features = None
         if p.glyph_reader:
-            from .stream_ink_profile import load as load_profile
+            from .stream_portable_ink import load as load_profile
             features = load_profile(*p.glyph_reader)
             extensions["features"] = p.glyph_reader[1]
         elif p.feature_glyphs:
@@ -938,7 +941,11 @@ def main():
         sight = None
         context = None
         if p.mixed:
-            if p.basis == "int8":
+            if p.match_glyphs:
+                from .stream_routed_writer import RoutedWriter as Writer, ROUTER, STEM
+
+                extensions.update(match_glyphs=ROUTER, handwriting_stem=STEM)
+            elif p.basis == "int8":
                 from .stream_compact_words import PackedAffinity, PackedWords
 
                 Writer = PackedAffinity if p.affinity else PackedWords
