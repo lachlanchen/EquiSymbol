@@ -1,0 +1,1667 @@
+{
+  "sources": {
+    "direct": "5a405bbbdd24307d25bae9e50cfbbe498a9a6983bcd43b74bd4d6241d1777ce0",
+    "nested": "d4856c7f7c2ee9fa23a493d8caa83a12b912f6daa1861f0f1bb13220629f7150"
+  },
+  "order": "38a21d88ebdd58beff2e030d86cb6eb3a83dde3fb85cd07f8076b31c66f86693",
+  "inputs": "36a48eacc25d9b2bba42df864021d141d89a5779d78d47d4c5db513ea00f0036",
+  "code": "1e5e80a9bb1639fe62d96991cc2296cf3bae518e42347dcb36f8aaa6d4dfce8d",
+  "release": "3e9d76aff465c4a960e052949e051d0add7f684a2fc406d070f62ceb293e2ace",
+  "export": {
+    "format": "equisymbol-ink-reading/1",
+    "width": 128,
+    "classes": 24956,
+    "threshold": 0.6,
+    "train": "d4856c7f7c2ee9fa23a493d8caa83a12b912f6daa1861f0f1bb13220629f7150",
+    "choice": "nested128",
+    "parameters": 4803886,
+    "names": 3194368,
+    "files": {
+      "names.json": "fd6eb2293c9627360ca88953c03b8325b392e4201cf7bfd6395612b9451e953a",
+      "encoder.safetensors": "0521355677b28da43d6fdd6b847a9b78376b493bc9f357249adf209c90023647"
+    }
+  },
+  "counts": {
+    "direct32": {
+      "hand": {
+        "n": 2292,
+        "correct": 399,
+        "accuracy": 0.17408376963350786,
+        "groups": 0
+      },
+      "brush": {
+        "n": 6763,
+        "correct": 2284,
+        "accuracy": 0.33771994676918526,
+        "groups": 23
+      }
+    },
+    "direct64": {
+      "hand": {
+        "n": 2292,
+        "correct": 1044,
+        "accuracy": 0.45549738219895286,
+        "groups": 0
+      },
+      "brush": {
+        "n": 6763,
+        "correct": 5719,
+        "accuracy": 0.845630637291143,
+        "groups": 23
+      }
+    },
+    "direct128": {
+      "hand": {
+        "n": 2292,
+        "correct": 1484,
+        "accuracy": 0.6474694589877836,
+        "groups": 0
+      },
+      "brush": {
+        "n": 6763,
+        "correct": 6468,
+        "accuracy": 0.956380304598551,
+        "groups": 23
+      }
+    },
+    "nested32": {
+      "hand": {
+        "n": 2292,
+        "correct": 1317,
+        "accuracy": 0.574607329842932,
+        "groups": 1
+      },
+      "brush": {
+        "n": 6763,
+        "correct": 5829,
+        "accuracy": 0.861895608457785,
+        "groups": 19
+      }
+    },
+    "nested64": {
+      "hand": {
+        "n": 2292,
+        "correct": 1473,
+        "accuracy": 0.6426701570680629,
+        "groups": 1
+      },
+      "brush": {
+        "n": 6763,
+        "correct": 6271,
+        "accuracy": 0.9272512198728375,
+        "groups": 19
+      }
+    },
+    "nested128": {
+      "hand": {
+        "n": 2292,
+        "correct": 1525,
+        "accuracy": 0.6653577661431065,
+        "groups": 1
+      },
+      "brush": {
+        "n": 6763,
+        "correct": 6436,
+        "accuracy": 0.9516486766228005,
+        "groups": 19
+      }
+    }
+  },
+  "ranking": [
+    "nested128",
+    "direct128",
+    "nested64",
+    "nested32",
+    "direct64",
+    "direct32"
+  ],
+  "means": {
+    "direct32": 0.2559018582013466,
+    "direct64": 0.6505640097450479,
+    "direct128": 0.8019248817931672,
+    "nested32": 0.7182514691503585,
+    "nested64": 0.7849606884704502,
+    "nested128": 0.8085032213829535
+  },
+  "choice": "nested128",
+  "max_logit_change": 0.0,
+  "calibrated": 0.6,
+  "curve": [
+    {
+      "threshold": 0.0,
+      "results": {
+        "hand": {
+          "accepted": 2291,
+          "correct": 1524,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6744,
+          "correct": 6418,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.01,
+      "results": {
+        "hand": {
+          "accepted": 2289,
+          "correct": 1524,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6739,
+          "correct": 6418,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.02,
+      "results": {
+        "hand": {
+          "accepted": 2266,
+          "correct": 1520,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6728,
+          "correct": 6417,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.03,
+      "results": {
+        "hand": {
+          "accepted": 2230,
+          "correct": 1512,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6716,
+          "correct": 6410,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.04,
+      "results": {
+        "hand": {
+          "accepted": 2201,
+          "correct": 1506,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6699,
+          "correct": 6403,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.05,
+      "results": {
+        "hand": {
+          "accepted": 2156,
+          "correct": 1497,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6684,
+          "correct": 6395,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.06,
+      "results": {
+        "hand": {
+          "accepted": 2127,
+          "correct": 1492,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6673,
+          "correct": 6389,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.07,
+      "results": {
+        "hand": {
+          "accepted": 2088,
+          "correct": 1479,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6656,
+          "correct": 6381,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.08,
+      "results": {
+        "hand": {
+          "accepted": 2051,
+          "correct": 1468,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6638,
+          "correct": 6369,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.09,
+      "results": {
+        "hand": {
+          "accepted": 2012,
+          "correct": 1458,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6621,
+          "correct": 6359,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.1,
+      "results": {
+        "hand": {
+          "accepted": 1972,
+          "correct": 1441,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6601,
+          "correct": 6346,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.11,
+      "results": {
+        "hand": {
+          "accepted": 1940,
+          "correct": 1430,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6585,
+          "correct": 6335,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.12,
+      "results": {
+        "hand": {
+          "accepted": 1916,
+          "correct": 1419,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6564,
+          "correct": 6319,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.13,
+      "results": {
+        "hand": {
+          "accepted": 1878,
+          "correct": 1408,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6554,
+          "correct": 6311,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.14,
+      "results": {
+        "hand": {
+          "accepted": 1857,
+          "correct": 1396,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6536,
+          "correct": 6301,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.15,
+      "results": {
+        "hand": {
+          "accepted": 1829,
+          "correct": 1388,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6516,
+          "correct": 6285,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.16,
+      "results": {
+        "hand": {
+          "accepted": 1802,
+          "correct": 1381,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6489,
+          "correct": 6263,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.17,
+      "results": {
+        "hand": {
+          "accepted": 1780,
+          "correct": 1370,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6480,
+          "correct": 6257,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.18,
+      "results": {
+        "hand": {
+          "accepted": 1752,
+          "correct": 1356,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6458,
+          "correct": 6241,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.19,
+      "results": {
+        "hand": {
+          "accepted": 1729,
+          "correct": 1346,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6432,
+          "correct": 6225,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.2,
+      "results": {
+        "hand": {
+          "accepted": 1698,
+          "correct": 1332,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6418,
+          "correct": 6213,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.21,
+      "results": {
+        "hand": {
+          "accepted": 1677,
+          "correct": 1323,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6391,
+          "correct": 6195,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.22,
+      "results": {
+        "hand": {
+          "accepted": 1652,
+          "correct": 1314,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6369,
+          "correct": 6178,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.23,
+      "results": {
+        "hand": {
+          "accepted": 1633,
+          "correct": 1305,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6352,
+          "correct": 6163,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.24,
+      "results": {
+        "hand": {
+          "accepted": 1618,
+          "correct": 1300,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6331,
+          "correct": 6145,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.25,
+      "results": {
+        "hand": {
+          "accepted": 1603,
+          "correct": 1291,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6310,
+          "correct": 6128,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.26,
+      "results": {
+        "hand": {
+          "accepted": 1579,
+          "correct": 1281,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6275,
+          "correct": 6097,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.27,
+      "results": {
+        "hand": {
+          "accepted": 1566,
+          "correct": 1273,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6250,
+          "correct": 6073,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.28,
+      "results": {
+        "hand": {
+          "accepted": 1549,
+          "correct": 1264,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6222,
+          "correct": 6051,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.29,
+      "results": {
+        "hand": {
+          "accepted": 1532,
+          "correct": 1256,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6191,
+          "correct": 6025,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.3,
+      "results": {
+        "hand": {
+          "accepted": 1519,
+          "correct": 1248,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6170,
+          "correct": 6007,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.31,
+      "results": {
+        "hand": {
+          "accepted": 1491,
+          "correct": 1230,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6136,
+          "correct": 5983,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.32,
+      "results": {
+        "hand": {
+          "accepted": 1479,
+          "correct": 1226,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6112,
+          "correct": 5962,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.33,
+      "results": {
+        "hand": {
+          "accepted": 1465,
+          "correct": 1217,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6091,
+          "correct": 5943,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.34,
+      "results": {
+        "hand": {
+          "accepted": 1449,
+          "correct": 1209,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6071,
+          "correct": 5924,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.35,
+      "results": {
+        "hand": {
+          "accepted": 1431,
+          "correct": 1197,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6042,
+          "correct": 5899,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.36,
+      "results": {
+        "hand": {
+          "accepted": 1408,
+          "correct": 1186,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 6020,
+          "correct": 5878,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.37,
+      "results": {
+        "hand": {
+          "accepted": 1395,
+          "correct": 1177,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5983,
+          "correct": 5848,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.38,
+      "results": {
+        "hand": {
+          "accepted": 1379,
+          "correct": 1168,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5956,
+          "correct": 5826,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.39,
+      "results": {
+        "hand": {
+          "accepted": 1366,
+          "correct": 1159,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5929,
+          "correct": 5801,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.4,
+      "results": {
+        "hand": {
+          "accepted": 1345,
+          "correct": 1149,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5903,
+          "correct": 5778,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.41,
+      "results": {
+        "hand": {
+          "accepted": 1330,
+          "correct": 1141,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5870,
+          "correct": 5750,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.42,
+      "results": {
+        "hand": {
+          "accepted": 1311,
+          "correct": 1129,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5847,
+          "correct": 5729,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.43,
+      "results": {
+        "hand": {
+          "accepted": 1297,
+          "correct": 1122,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5813,
+          "correct": 5698,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.44,
+      "results": {
+        "hand": {
+          "accepted": 1283,
+          "correct": 1110,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5783,
+          "correct": 5674,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.45,
+      "results": {
+        "hand": {
+          "accepted": 1272,
+          "correct": 1101,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5761,
+          "correct": 5654,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.46,
+      "results": {
+        "hand": {
+          "accepted": 1256,
+          "correct": 1089,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5715,
+          "correct": 5609,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.47,
+      "results": {
+        "hand": {
+          "accepted": 1246,
+          "correct": 1083,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5676,
+          "correct": 5573,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.48,
+      "results": {
+        "hand": {
+          "accepted": 1235,
+          "correct": 1077,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5644,
+          "correct": 5542,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.49,
+      "results": {
+        "hand": {
+          "accepted": 1219,
+          "correct": 1063,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5612,
+          "correct": 5514,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.5,
+      "results": {
+        "hand": {
+          "accepted": 1202,
+          "correct": 1050,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5583,
+          "correct": 5486,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.51,
+      "results": {
+        "hand": {
+          "accepted": 1190,
+          "correct": 1042,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5545,
+          "correct": 5450,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.52,
+      "results": {
+        "hand": {
+          "accepted": 1175,
+          "correct": 1032,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5508,
+          "correct": 5418,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.53,
+      "results": {
+        "hand": {
+          "accepted": 1157,
+          "correct": 1024,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5475,
+          "correct": 5388,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.54,
+      "results": {
+        "hand": {
+          "accepted": 1142,
+          "correct": 1013,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5428,
+          "correct": 5342,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.55,
+      "results": {
+        "hand": {
+          "accepted": 1125,
+          "correct": 1002,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5390,
+          "correct": 5305,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.56,
+      "results": {
+        "hand": {
+          "accepted": 1109,
+          "correct": 990,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5348,
+          "correct": 5263,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.57,
+      "results": {
+        "hand": {
+          "accepted": 1097,
+          "correct": 981,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5297,
+          "correct": 5214,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.58,
+      "results": {
+        "hand": {
+          "accepted": 1084,
+          "correct": 970,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5245,
+          "correct": 5166,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.59,
+      "results": {
+        "hand": {
+          "accepted": 1066,
+          "correct": 957,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 5197,
+          "correct": 5120,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.6,
+      "results": {
+        "hand": {
+          "accepted": 1055,
+          "correct": 950,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 5141,
+          "correct": 5066,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.61,
+      "results": {
+        "hand": {
+          "accepted": 1044,
+          "correct": 941,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 5086,
+          "correct": 5014,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.62,
+      "results": {
+        "hand": {
+          "accepted": 1025,
+          "correct": 927,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 5035,
+          "correct": 4964,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.63,
+      "results": {
+        "hand": {
+          "accepted": 1014,
+          "correct": 917,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4988,
+          "correct": 4919,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.64,
+      "results": {
+        "hand": {
+          "accepted": 998,
+          "correct": 905,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4933,
+          "correct": 4868,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.65,
+      "results": {
+        "hand": {
+          "accepted": 986,
+          "correct": 896,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4877,
+          "correct": 4814,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.66,
+      "results": {
+        "hand": {
+          "accepted": 970,
+          "correct": 888,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4824,
+          "correct": 4764,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.67,
+      "results": {
+        "hand": {
+          "accepted": 957,
+          "correct": 880,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4759,
+          "correct": 4703,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.68,
+      "results": {
+        "hand": {
+          "accepted": 940,
+          "correct": 867,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4697,
+          "correct": 4642,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.69,
+      "results": {
+        "hand": {
+          "accepted": 932,
+          "correct": 861,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4625,
+          "correct": 4572,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.7,
+      "results": {
+        "hand": {
+          "accepted": 916,
+          "correct": 849,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4537,
+          "correct": 4489,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.71,
+      "results": {
+        "hand": {
+          "accepted": 902,
+          "correct": 836,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4464,
+          "correct": 4418,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.72,
+      "results": {
+        "hand": {
+          "accepted": 890,
+          "correct": 828,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4384,
+          "correct": 4341,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.73,
+      "results": {
+        "hand": {
+          "accepted": 874,
+          "correct": 817,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4314,
+          "correct": 4277,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.74,
+      "results": {
+        "hand": {
+          "accepted": 861,
+          "correct": 806,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4223,
+          "correct": 4186,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.75,
+      "results": {
+        "hand": {
+          "accepted": 845,
+          "correct": 790,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4150,
+          "correct": 4114,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.76,
+      "results": {
+        "hand": {
+          "accepted": 827,
+          "correct": 776,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 4060,
+          "correct": 4025,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.77,
+      "results": {
+        "hand": {
+          "accepted": 807,
+          "correct": 759,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3967,
+          "correct": 3932,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.78,
+      "results": {
+        "hand": {
+          "accepted": 797,
+          "correct": 749,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3888,
+          "correct": 3854,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.79,
+      "results": {
+        "hand": {
+          "accepted": 781,
+          "correct": 735,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3776,
+          "correct": 3743,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.8,
+      "results": {
+        "hand": {
+          "accepted": 764,
+          "correct": 720,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3677,
+          "correct": 3644,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.81,
+      "results": {
+        "hand": {
+          "accepted": 738,
+          "correct": 697,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3580,
+          "correct": 3548,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.82,
+      "results": {
+        "hand": {
+          "accepted": 722,
+          "correct": 684,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3456,
+          "correct": 3426,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.83,
+      "results": {
+        "hand": {
+          "accepted": 705,
+          "correct": 667,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3334,
+          "correct": 3305,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.84,
+      "results": {
+        "hand": {
+          "accepted": 673,
+          "correct": 638,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3214,
+          "correct": 3188,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.85,
+      "results": {
+        "hand": {
+          "accepted": 657,
+          "correct": 623,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 3092,
+          "correct": 3067,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.86,
+      "results": {
+        "hand": {
+          "accepted": 635,
+          "correct": 606,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 2942,
+          "correct": 2919,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.87,
+      "results": {
+        "hand": {
+          "accepted": 609,
+          "correct": 583,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 2787,
+          "correct": 2765,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.88,
+      "results": {
+        "hand": {
+          "accepted": 585,
+          "correct": 562,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 2620,
+          "correct": 2600,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.89,
+      "results": {
+        "hand": {
+          "accepted": 567,
+          "correct": 545,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 2463,
+          "correct": 2443,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.9,
+      "results": {
+        "hand": {
+          "accepted": 544,
+          "correct": 525,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 2287,
+          "correct": 2269,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.91,
+      "results": {
+        "hand": {
+          "accepted": 507,
+          "correct": 491,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 2092,
+          "correct": 2076,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.92,
+      "results": {
+        "hand": {
+          "accepted": 487,
+          "correct": 473,
+          "qualified": true
+        },
+        "brush": {
+          "accepted": 1874,
+          "correct": 1858,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.93,
+      "results": {
+        "hand": {
+          "accepted": 446,
+          "correct": 433,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 1648,
+          "correct": 1636,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.94,
+      "results": {
+        "hand": {
+          "accepted": 409,
+          "correct": 400,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 1465,
+          "correct": 1456,
+          "qualified": true
+        }
+      }
+    },
+    {
+      "threshold": 0.95,
+      "results": {
+        "hand": {
+          "accepted": 364,
+          "correct": 357,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 1219,
+          "correct": 1211,
+          "qualified": false
+        }
+      }
+    },
+    {
+      "threshold": 0.96,
+      "results": {
+        "hand": {
+          "accepted": 298,
+          "correct": 294,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 948,
+          "correct": 942,
+          "qualified": false
+        }
+      }
+    },
+    {
+      "threshold": 0.97,
+      "results": {
+        "hand": {
+          "accepted": 243,
+          "correct": 239,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 668,
+          "correct": 665,
+          "qualified": false
+        }
+      }
+    },
+    {
+      "threshold": 0.98,
+      "results": {
+        "hand": {
+          "accepted": 161,
+          "correct": 158,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 381,
+          "correct": 378,
+          "qualified": false
+        }
+      }
+    },
+    {
+      "threshold": 0.99,
+      "results": {
+        "hand": {
+          "accepted": 70,
+          "correct": 67,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 97,
+          "correct": 97,
+          "qualified": false
+        }
+      }
+    },
+    {
+      "threshold": 1.0,
+      "results": {
+        "hand": {
+          "accepted": 0,
+          "correct": 0,
+          "qualified": false
+        },
+        "brush": {
+          "accepted": 0,
+          "correct": 0,
+          "qualified": false
+        }
+      }
+    }
+  ],
+  "multi": {
+    "hand": {
+      "n": 1024,
+      "false": 0,
+      "recognized_group": 998,
+      "false_without_refusal": 26
+    },
+    "brush": {
+      "n": 1024,
+      "false": 0,
+      "recognized_group": 1024,
+      "false_without_refusal": 0
+    }
+  },
+  "threshold": 0.6,
+  "rows": "07c02285ed718ed3079db1b4b863aeac3ce389ae43767fc835eb8efa233ed6a8",
+  "pack_bytes": 19472008,
+  "fixed_field_bytes": 67108864,
+  "wall": 133.61010000295937,
+  "cpu": 134.536198454,
+  "peak_kib": 1150200
+}
