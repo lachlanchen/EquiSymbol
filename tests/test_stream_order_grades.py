@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from research import grade_stream_order as check
+from research import audit_stream_order as verify
 
 
 def cell(arm, view, i, z, j, ok):
@@ -23,6 +24,7 @@ def test_paired():
     v = info["readers"]["late"]["consult"]["main"]["zh"]
     assert v == dict(each=[4, 3], total=7, complete=3)
     r = info["paired"]["early_minus_late"]["consult"]["en"]
+    assert verify.verify_rows([dict(r, cohort="fresh") for r in rows], info) == (96, 24)
     assert r["gains"] == 1 and r["delta"] == 0.25 and r["interval"][0] == 0.0
     with pytest.raises(AssertionError):
         check.aggregate(rows[:-1], "fresh")
