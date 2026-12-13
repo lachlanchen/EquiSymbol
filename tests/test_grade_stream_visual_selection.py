@@ -9,6 +9,8 @@ from radial.stream_folio import Folio, Glyph
 from radial.stream_codec import END, USER
 from radial.stream_visual_answer import output
 from research import grade_stream_visual_selection as grade
+from research import audit_stream_visual_selection as audit
+from collections import Counter
 
 
 def test_paired_points_follow_questions():
@@ -62,6 +64,9 @@ def test_wire_and_canonical_coordinates():
     ans = output(j, page, 96, 0.7, 0.3, "joint")
     r = dict(**ans.receipt(), code=b64encode(ans.edges))
     assert grade.packet(j, page, r, ans.packet).cells[0].text is None
+    assert audit.coordinate(ans.edges) == (1, 2)
+    with pytest.raises(ValueError):
+        audit.coordinate(bytes([ans.edges[0] ^ 4]) + ans.edges[1:])
     for wrong in [dict(code=b64encode(ans.edges[:-1])), dict(left=0), dict(sha256=img.digest)]:
         with pytest.raises(AssertionError):
             grade.packet(j, page, r | wrong, ans.packet)
@@ -93,5 +98,8 @@ def test_title_controls():
     ]
     m = grade.by_title(data)["dev"]
     assert m["all"]["all"] == {"joint": 24, "prior": 0, "lexical": 0}
+    tally = Counter()
+    audit.title_metrics(data, {"dev": m}, tally)
+    assert tally["intervals"] == 12
     assert m["zh"]["joint_minus"]["lexical"]["all"]["lower"] == 1.0
     assert np.isclose(m["all"]["joint_minus"]["lexical"]["accuracy"]["lower"], 0.5)
