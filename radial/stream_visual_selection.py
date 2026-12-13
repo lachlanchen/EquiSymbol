@@ -178,7 +178,7 @@ class Selector(nn.Module):
                 nn.Linear(256, DIM), nn.LayerNorm(DIM), nn.GELU(), nn.Linear(DIM, DIM), nn.LayerNorm(DIM)
             )
 
-    def forward(self, batch, raster, features=None, *, suppress=False):
+    def forward(self, batch, raster, features=None, *, suppress=False, ink_indices=None):
         if suppress and self.arm != "joint":
             raise ValueError("Remove raster evidence only from a joint reader")
         pixels = self.arm != "lexical" and not suppress
@@ -227,8 +227,15 @@ class Selector(nn.Module):
             align = view[:, :, 1].long()
             projected = self.pieces(features)
             x = x + projected.gather(1, align[:, :, None].expand(-1, -1, DIM)) + self.within(code)
+        if ink_indices is not None and (
+            not pixels or not language or self.training or ink_indices.shape != indices.shape
+        ):
+            raise ValueError("A second set of cuts is allowed only for aligned joint inference")
         if pixels:
-            x = x + self.ink(raster[:, 1:][indices].float() / 1020.0)
+            # A provisional camera spelling may supply an identity while the original
+            # rectangle continues to supply the optical features at this same place.
+            physical = indices if ink_indices is None else ink_indices.long()
+            x = x + self.ink(raster[:, 1:][physical].float() / 1020.0)
         for layer in self.layers:
             x = layer(x, valid, self.cs[:, :t])
         output = self.scores(x)
