@@ -75,3 +75,36 @@ def test_field_and_mask():
     assert torch.equal(m.through_field(a), a)
     with pytest.raises(ValueError):
         m.through_field(a.double())
+
+
+def test_threshold_intersection_with_impossible_and_empty():
+    from research.emit_stream_concordance import threshold
+
+    records = [
+        ("absent", [], np.array([2, 1])),
+        ("absent", [], None),
+        ("unique", [0], np.array([5, 3])),
+        ("many", [0, 2], np.array([6, 3, 5])),
+        ("many", [0, 1], np.array([2, 2, 2])),
+        ("many", [1, None], np.array([0, 0])),
+    ]
+    result = threshold(records)
+    assert result["rule"] == 5
+    assert result["utility"] / result["scale"] == pytest.approx((0.5 + 1 + 1 / 3) / 3)
+    assert threshold([(k, g, None) for k, g, s in records])["rule"] is None
+
+
+def test_empty_and_occurrences():
+    from radial.stream_folio_search import scores_for_page, exact_addresses
+
+    gate = Router()
+    x = torch.randn(3, CHANNELS)
+    y = m.spatial(torch.randint(0, 256, (3, 2, 48, 48), dtype=torch.uint8))
+    for array in ([], [1, 1, 1]):
+        ss = scores_for_page(x, y, array, [1, 2], {"local": m.Matcher("local")}, gate)
+        for term in ss.values():
+            assert term.shape == (2, len(array))
+        trial = {k: a[0] for k, a in ss.items()}
+        assert exact_addresses(trial, "one", {}) == ([0] if array else [])
+        assert exact_addresses(trial, "local", {"local": -99}) == list(range(len(array)))
+        assert exact_addresses(trial, "local", {"local": None}) == []
