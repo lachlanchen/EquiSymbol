@@ -77,6 +77,7 @@ for k,v in sys.modules.items():
 
 
 def cli(where, serial, src, threshold, expected):
+    where = where.resolve(strict=True)
     name = where / ("case-" + str(serial))
     photo = where / "page"
     photo.write_bytes(src)
