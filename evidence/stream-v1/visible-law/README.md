@@ -21,6 +21,19 @@ The output layer shows the next possible marks before choosing a feedback addres
 
 The maximum absolute conditional log probability discrepancy was below 9 × 10⁻¹⁴ nats. Every action survived unlabelled visual recovery and the equal-distance carrier. The memory figures exclude Python objects and the language weights. The index adds no learned parameters. Both lexical tables are still needed.
 
+## Running the trained writers
+
+On the [first eight repeated illustrated families](../glyph-dialogue/single-request.md) each model received 32 questions, one at a time with its source article. The [independent pixel readback](result.json) found identical actions, stops, image addresses and final visible replies for all three policies on each model. Both writers passed the illustrated test on 30 of 32 requests. This small test shows how to intervene without changing ordinary behavior. It gives no language-quality gain.
+
+| Writer | Ordinary | Best path | Highest local mass | Actions through best path | Source images |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Compact](native.json) | 1.063 s | 1.165 s | 1.164 s | 2,876 | 64 |
+| [Native sensors with Qwen language](small.json) | 2.492 s | 2.779 s | 2.727 s | 2,357 | 65 |
+
+Times are median wall seconds on one RTX 4090 D per supplied question, including prompt readback. The two visual rules made the same choice at all 7,456 compact and 7,340 assisted forks on the best paths. On the first request we conditioned the first output on the last distinct drawing in the input. Both models returned the exact image. Subsequent actions changed for the assisted model only. The interventions received no accuracy credit.
+
+The [original checker](../../../research/check_stream_visible_replies.py) stopped before writing a grade. It compared a tuple of reconstructed addresses with a list read from JSON. The [recount](../../../research/recount_stream_visible.py) compares the same integers as lists and checks the comparison code against the original. All original weights, outputs, criteria and bindings were retained. The desk also [checks the article's drawings](source/) against the mounted edition. Both operations are independent of generation.
+
 ## Read, intervene and export
 
 With the verified local model files installed, run the following from the repository root.
