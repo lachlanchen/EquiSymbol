@@ -224,7 +224,16 @@ def intervals(delta, info, drift):
         ties=int((d == 0).sum()),
         interval=[float(quant(249.975)), float(quant(9749.025))],
     )
-    audit.compare(reference, info, drift)
+    # Different reduction orders can change the last binary digit of a
+    # percentile. Compare each floating endpoint, retaining exact counts.
+    def scalars(item):
+        assert isinstance(item["interval"], list) and len(item["interval"]) == 2
+        return dict(item, interval=dict(enumerate(item["interval"])))
+
+    local = []
+    audit.compare(scalars(reference), scalars(info), local)
+    assert max(local) < 1e-14
+    drift.extend(local)
     return 1
 
 

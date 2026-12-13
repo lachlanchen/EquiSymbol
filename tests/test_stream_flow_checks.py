@@ -13,6 +13,12 @@ def test_intervals_match():
         record = grade.differences(values)
         drift = []
         assert check.intervals(values, record, drift) == 1 and max(drift) < 1e-12
+        record["interval"][0] = float(np.nextafter(record["interval"][0], np.inf))
+        assert check.intervals(values, record, drift) == 1
+        altered = deepcopy(record)
+        altered["interval"][0] += 1e-12
+        with pytest.raises(AssertionError):
+            check.intervals(values, altered, drift)
         record["ties"] += 1
         with pytest.raises(AssertionError):
             check.intervals(values, record, drift)
