@@ -65,7 +65,11 @@ def answer(pg):
     reply = ev.value
     assert reply.status == 200
     packets = list(map(orjson.loads, reply.body().splitlines()))
-    assert packets[0]["event"] == "surface" and packets[-1]["event"] == "result"
+    assert packets[0]["event"] == "surface" and packets[-1]["event"] == "result", [
+        (p.get("event"), p.get("error"))
+        for p in packets
+        if p.get("event") not in ("illustration", "marks")
+    ]
     expect(pg.locator("#download")).to_be_enabled()
     return packets[0]["data"], packets[-1]
 
@@ -74,7 +78,7 @@ def check(pg, key, lang, x, raw, source, joint, mode):
     source_glyph = questions.decoded(x)
     single = dumps(joint.encode(Folio((source_glyph,))))
     answer_mode = "reference"
-    pg.goto(URL + "/?mode=" + answer_mode + "&ink=path")
+    pg.goto(URL + "/?mode=" + answer_mode)
     expect(pg.locator("#route")).to_have_value(answer_mode)
     upload(pg, "file", "query." + mode, base64.b64decode(x["png"]) if mode == "png" else single)
     expect(pg.locator("#edit")).to_be_enabled()
