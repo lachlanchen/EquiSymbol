@@ -1,0 +1,123 @@
+{
+  "inputs": "ee5f712c51babba57c26128d3af6a145d2bc915a96d959b1542ab975b70e41f6",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "bindings": {
+    "research/emit_stream_page_language.py": "3e63ae1d38b18381e0680ca967f82bfafe6d2649b835925fbe459159e39c911e",
+    "research/prepare_stream_page_language.py": "5f182c4f368c9ddc27ca8f8ce16dab27fef38cf320b85ce97c080c9ee266233f",
+    "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+    "research/train_stream_corpus.py": "69826de296465c56371b3708f2d81e71b537ee2896e3e570fb104bfed096368c",
+    "research/stream_foreign_features.py": "89cec90d30497d3a116cd291e985117951d8ecffe1daadfc297c17d202658356",
+    "radial/stream_actions.py": "5fe4b77660f43f1dd3ad8e5789ba34cbf8eca9637c0c38582a88569370888775",
+    "radial/stream_exchange.py": "92d761cd3b0fe367c72c3a6fa6e01fc222c8aff4f679e5417ab74e4e47904fc8",
+    "radial/stream_factor_code.py": "e8817bd6e6dc7ae8c438b7372d8cc6c1df1174410d4043cc245f0be8269c1a70",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_page_language.py": "48133b027aaa8d1a71f54ce51435fc65b8963e3f220c70981701315087b4b6f3",
+    "radial/stream_partner.py": "5a5bb794bf09f26b8a172d9bf9c2b5aa7a63c264b4234ffdbc775f459adf37cb",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "radial/stream_selection_base.py": "46063a15e72cc91d90eccdef3258d6a2dbb6e12b9a04ef80f7635bf09137216d",
+    "radial/stream_tape.py": "0bcaff5e6531ba3e91cf68b4f479581b62ebf40eb7842262717e34e7a53a7b27",
+    "radial/stream_visible_decode.py": "978845dd410ea9df3f9e71a9fa4b36e474b9177584e16f2694837de0616c6b27",
+    "radial/stream_visible_law.py": "d0ec372cf7a84ee1a56e2bcd0a9ece531263033aadc2cb383ed3bc2a7d1367d3",
+    "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185"
+  },
+  "policy": "maximum_path",
+  "gpu": [
+    0
+  ],
+  "parameters": 2127532032,
+  "vision": 406957056,
+  "load_seconds": 9.383433429524302,
+  "versions": {
+    "torch": "2.11.0",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "numpy": "2.2.6",
+    "safetensors": "0.4.3",
+    "pillow": "10.4.0"
+  },
+  "implementation": "dd63ed3b124232735b3dca1bfa28f9d6b0d3f7182afcb75dde8f3e724b2b22da",
+  "observed": {
+    "classes": {
+      "read": {
+        "n": 2064,
+        "positions": 362003,
+        "steps": 43754,
+        "visual": 0,
+        "input": 43.39333127066493,
+        "reply": 1054.7425023503602,
+        "archive": 3.550968162715435
+      },
+      "photograph": {
+        "n": 1376,
+        "positions": 276714,
+        "steps": 16362,
+        "visual": 122544,
+        "input": 25.53919774480164,
+        "reply": 424.29646436683834,
+        "archive": 1.7243238221853971
+      },
+      "translate": {
+        "n": 346,
+        "positions": 14574,
+        "steps": 10704,
+        "visual": 0,
+        "input": 2.1889832485467196,
+        "reply": 302.34662790596485,
+        "archive": 1.0530297849327326
+      }
+    },
+    "comparisons": {
+      "read": {
+        "steps": 347,
+        "fast": 0.05377402901649475,
+        "menu": 0.5793835557997227
+      },
+      "photograph": {
+        "steps": 146,
+        "fast": 0.02296319603919983,
+        "menu": 0.26452530920505524
+      },
+      "translate": {
+        "steps": 774,
+        "fast": 0.16682147979736328,
+        "menu": 2.279903991147876
+      }
+    },
+    "distinct_wires": 4681
+  },
+  "physical": 3786,
+  "logical": 5496,
+  "energy_before": {
+    "time": 1797197093.1744208,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 661249685085
+      }
+    ]
+  },
+  "energy_after": {
+    "time": 1797198962.087423,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 661497244209
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 1871.4842012953013,
+    "cpu_seconds": 1871.403608417,
+    "allocated": 4393681408,
+    "reserved": 4540334080,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 5810712576,
+    "swap": 0
+  },
+  "files": {
+    "replies.jsonl.gz": "4caed895271153b7363398dd0a4a3ab3f023e9a67549de9f29fcca7f61dd495b",
+    "pixels.zip": "195cf1a3ec7792e6cf20bc5ca78a3f757cbc0b95e0c62ad6570a22623f5cfe6f"
+  }
+}
