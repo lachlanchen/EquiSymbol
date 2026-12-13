@@ -1,0 +1,27 @@
+# Learning from a rectangle cut out of a line
+
+The [compact reader](../) scored 99.64% on letters presented in individual cells. The same reader applied to the original rectangles on [continuous pages](../../flow/) made 29,734 edits on 247,356 positions. On 192 questions about damaged English articles it scored 13 with predicted paragraph breaks, compared with 91 from the line reader. In the earlier damaged English sample the rectangle reader made 7,995 edits at positions occupied by a space. A crop of paper can have a few dark flecks that become prominent when contrast is stretched.
+
+### Intervention
+
+Use only pixel measurements and their order to learn a better interpretation of already delimited marks. Keep the original page cuts, layout signals, synthetic separators, letter inventory, measured shapes, four-table equal-symbol readout and language weights fixed. Compare three readers.
+
+1. Keep the original compact layer.
+2. Train the same layer on pieces cut from newly printed lines. Leave the 384 measurements per cell unchanged.
+3. Train with the same schedule, adding a zero-initialized linear projection of twelve local intensity and aspect measurements. These measurements come from the original rectangle before either view is resized. Keep all earlier inputs. This adds 2,304 weights.
+
+The causal question about the extra measurements is separate from the practical question about improving the whole reader. Use two fits. Do not select checkpoints based on either transfer set. Keep the original 384 positions as a point of intervention. Include a strong line-camera control. Its provisional letter predictions are hidden from the rectangle readers. For all four methods the same previously learned boundary model decides only the separators between lines. A successful reading still has to match all other characters.
+
+### Training material and checks
+
+Use the [recorded training roster](../../flow/material.json) and the original 13 pretraining sources. Use up to 512 distinct non-validation documents per collection in the recorded order, earlier index and text digest checked. Use the first 24 validation documents per collection separately. Keep at most 640 leading characters of each document. Render varied real text runs in the existing training faces, with no hand placement. Sample type sizes, baselines, printing noise, compression, contrast and displacement of the proposed centres. Allow surrounding ink to affect cuts. Keep each represented, separable codepoint with its own training target. Count omissions for unsupported shapes, composite letters, repeated texts and short runs. Carry an independent pixel projection of actual sampled lines into the audit. Mix previously registered separate-cell training examples into both fits to measure retention. Each fit gets six complete passes over the new training sequences with the same source schedule, old reader initialization and full-alphabet log loss. No additional data labels from an assistant.
+
+Prepare a transfer sample before fitting. Use up to 16 additional development documents per collection, at least 144 characters, from the earlier seeded traversal after excluding the training and old page identities and equal passages. Require complete renderability. Report shortages as such. Print each page clean and with a second, damaged impression, varying size, margins and font. Include a font weight outside the simulated line training. Keep the original camera, orientation, cuts and restoration map at inference. Keep all cases including empty or failed reads. Join references only after the native readings and answers are closed. No earlier question pages go into training.
+
+### Decision and resources
+
+Use a normalized edit count including spaces and punctuation. Average the paired editions within each document, giving documents equal weight. In 10,000 paired bootstrap samples (PCG64, seed 770809, reset per comparison), compare the reduction from the original to each trained method, then compare the two fits. Also report complete documents, aggregate edits, independent-letter retention on the 1,738,284 earlier development marks, and the 578 earlier continuous page results. These earlier tests are repeated. Answer the same 344 article questions on clean and damaged pages using the 79.52M language model. Report exact answers that stop, F1, both-correct articles and paired article intervals. The earlier line and page controls cost the same as in their original experiments.
+
+Allow a compact crop reader in the workbench if its reduction on additional pages has a strictly positive lower limit against the original, it removes at least half the original aggregate edits there, and the separate-cell correct fraction falls by at most 0.005. Prefer the smaller fit unless the larger alone qualifies or improves over it with a positive lower limit. Keep the line camera for continuous print unless the chosen reader beats it on additional document error and damaged question accuracy in both languages, each with a positive lower limit. A single improvement in the spelling of spaces is insufficient. No claims of matching other models on arbitrary scans.
+
+One current GPU owner, one RTX 4090 D, at most 21 GiB device allocation, 20 GiB host, two CPUs, 90 minutes per fit or reading stage. Single-CPU preparation or recount, up to 6 GiB and two hours per process. No swap, no network requests. Archive full ledgers locally and publish source, counts, digests and parameter costs. Retain the original models and their failure cases.
