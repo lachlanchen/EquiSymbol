@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+## Read the page as it was printed
+
+[Try a bilingual page on a running desk](http://127.0.0.1:8180/read?example=paper&lang=en) or [read your own image on CPU](models/glyph-stream/flow/). Click a letter to find its original strokes. Download the reading, the unedited stream and a map between them. Learning where a word continues on the next line raised complete transcriptions from 9 to 281 on [578 clean and degraded page images](evidence/stream-v1/flow/). Our 79.52M model answered 91 of 192 English questions and 34 of 152 Chinese questions from the degraded pages.
+
+[![An original page and the reading, linked by a selected character](evidence/stream-v1/flow/browser/page-view-en.png)](evidence/stream-v1/flow/)
+
 ## One stream for images, text and symbol codes
 
 EquiSymbol can keep a drawing in a sentence even when the drawing has no character code. The model takes typed text, a scan or an editable stream of glyphs. The [local workspace](evidence/stream-v1/desk/README.md) exposes that stream at both ends. In a browser test we changed the drawing under a printed caption. The chart reader selected the same position and returned every pixel of the new drawing.

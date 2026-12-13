@@ -6,6 +6,12 @@ Open [the local reader](http://127.0.0.1:8180/read) on a workstation running the
 
 ![Four Chinese characters read from their strokes](browser/reading.png)
 
+### Read a continuous page
+
+Open the [bilingual page](http://127.0.0.1:8180/read?example=paper). The browser draws the two paragraphs before sending the picture to the camera. You can also drop a photograph. Select a character in the reading or a rectangle in the original image to move between the two views. A [small network](../flow/) chooses what to do at a line break. It may keep a paragraph break, insert a space or continue the word. If it joins two lines, only the synthetic separator disappears from the proposed text. The original glyph stream is still available. To keep a doubtful character as a picture, raise the confidence threshold. The [standalone CPU reader](../../../models/glyph-stream/flow/) can save both versions and the correspondence between them without starting the desk.
+
+[![A Chinese character located in both the paragraph and the reading](../flow/browser/page-view.png)](../flow/browser/page-view.png)
+
 ### Inspect and change the visual state
 
 Type 日月山水 and select *Vision only, even on typed text*. Open *Change an intermediate value*. At position one, borrow position two and inspect the new proposal. The 384 values going into attention have changed. The original first drawing is still there. Reset restores its visual input. Editing one position can influence its neighbours. Switch to *Exact matches only* to accept a spelling from a verified drawing even when an observation has changed.
@@ -22,7 +28,7 @@ The four integers displayed together describe the candidate in a 34,840-characte
 
 ### A browser check with actual replies
 
-The [22 records](browser/result.json) come from the local CPU desk in Chromium. The verifier recovered the downloaded files and compared the input cells, changed coordinates, projected readings, code bytes, response cells and emitted marks. A separate native decoder reproduced the complete action lists and stops for two translations and one question. Changing a bit in the observations and trying an intact file on a different source both raised errors.
+The [page checks](../flow/browser/result.json) cover 12 interactions on the newer desk, including a vector change, both languages and the image-only path. For the earlier controls, use [the archived implementation](https://github.com/lachlanchen/EquiSymbol/tree/eb525fc). The [22 records](browser/result.json) come from the local CPU desk in Chromium. The verifier recovered the downloaded files and compared the input cells, changed coordinates, projected readings, code bytes, response cells and emitted marks. A separate native decoder reproduced the complete action lists and stops for two translations and one question. Changing a bit in the observations and trying an intact file on a different source both raised errors.
 
 The command “花园里有一棵树。” produced “There's a tree in the garden.” In the other direction, “The garden is quiet after the rain.” produced “雨后的花园里，” and then stopped. Pooling the compatible next marks gave a longer reply about the scent of flowers. Neither retained “quiet”. The browser also returned “The garden” when asked what was quiet. Selection, translation and free explanation are distinct abilities.
 
