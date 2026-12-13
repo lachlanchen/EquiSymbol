@@ -561,6 +561,36 @@ input[type="number"] {
   object-fit: contain;
   border-radius: 3px;
 }
+#strip .possible {
+  font: 20px/1.15 var(--book);
+  color: var(--forest);
+}
+#strip .possible.weaker {
+  color: var(--red);
+}
+#readings-panel {
+  margin-top: 12px;
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+}
+.read-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+}
+.read-controls label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.read-controls input {
+  accent-color: var(--forest);
+}
+#nom-summary {
+  margin: 8px 0 0;
+}
 #strip .selected {
   box-shadow: 0 0 0 1px #677567;
 }

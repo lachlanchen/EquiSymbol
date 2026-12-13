@@ -152,3 +152,32 @@ def test_independent_census_and_address_rebuild():
         check.reproduce(
             dict(text="".join(book[i] for i in addrs), address=b64encode(Factors(n).pack(addrs))), book
         )
+
+
+def test_ink_and_projection_are_separate():
+    from radial.stream_nom_projection import Projection, html
+    from types import SimpleNamespace
+    from base64 import b64decode
+    from io import BytesIO
+    import re
+    from PIL import Image
+
+    sample = Folio((Glyph(1, 1, bytes((0, 22, 239, 12))), Glyph(2, 1, bytes([27] * 8))))
+    x = torch.tensor([[0.0, 0.0, 1.0], [1.0, 0.0, 0.0]])
+    mock = SimpleNamespace(views=lambda observations: {"central": x})
+    model = Projection(Reader(mock, Index(torch.eye(3), 2), 0, (None, 0.4)), "<甲𠀀", False, "fixture")
+    chosen = model(sample)
+    assert chosen["mask"] == [True, False] and chosen["suggested"] == ["𠀀", None]
+    content = html(sample, chosen, lang="en").decode()
+    assert (
+        "𠀀" in content
+        and "&lt;" in content
+        and 'title="U+20000"' in content
+        and "<script" not in content
+    )
+    data = re.findall(r'data:image/png;base64,([^"]+)"', content)
+    for b, c in zip(data, sample.cells, strict=True):
+        with Image.open(BytesIO(b64decode(b))) as im:
+            assert im.tobytes() == c.rgba
+    with pytest.raises(ValueError):
+        html(Folio(sample.cells[::-1]), chosen)

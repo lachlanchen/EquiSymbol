@@ -626,7 +626,7 @@ class Desk(Studio):
 
             send(request(self, obj))
             return
-        if work in ("layout", "leaf", "peek-leaf"):
+        if work in ("layout", "leaf", "peek-leaf", "ink-paper"):
             from .stream_page_desk import request
 
             send(request(self, obj))
@@ -962,6 +962,7 @@ def main():
     )
     cli.add_argument("--match-glyphs", action="store_true", help="Use the causal two-encoder comparison in the mixed writer")
     cli.add_argument("--find-glyphs", action="store_true", help="Locate repeated signs and allow empty returns on vertical pages")
+    cli.add_argument("--page-readings", help="SHA-256 of the independent Hán-Nôm reading check for /pages")
     cli.add_argument("--page-glyphs", action="store_true", help="Offer original neighboring pictures on vertical manuscript pages")
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
     cli.add_argument("--glyph-chat", nargs=2, metavar=("WRITER","SHA"),
@@ -999,6 +1000,8 @@ def main():
         cli.error("Supply the --mixed release with --affinity")
     if p.match_glyphs and (p.affinity or not p.mixed):
         cli.error("Use --match-glyphs with --mixed and omit --affinity")
+    if p.page_readings and not p.page_glyphs:
+        cli.error("Use --page-readings with --page-glyphs")
     if p.find_glyphs and not p.page_glyphs:
         cli.error("Use --find-glyphs with --page-glyphs")
     if p.page_glyphs and not p.match_glyphs:
@@ -1155,6 +1158,12 @@ def main():
             from .stream_page_desk import attach as attach_page
 
             page_model, leaves, extensions["page_glyphs"] = attach_page(writers["mixed"], demo=p.local_plates)
+        readings = None
+        if p.page_readings:
+            from .stream_nom_projection import Projection
+
+            readings = Projection.load(p.page_readings)
+            extensions["page_readings"] = dict(check=p.page_readings, rows=len(readings.alphabet), selective=readings.selective)
         search = None
         if p.find_glyphs:
             from .stream_search_desk import attach as attach_search
@@ -1199,6 +1208,7 @@ def main():
             inscriptions=inscriptions,
         )
         app.manuscript, app.leaves = page_model, leaves
+        app.page_readings = readings
         app.search = search
         app.signs = link
         app.passage = passage

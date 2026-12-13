@@ -60,6 +60,8 @@ function setBusy(on) {
   change(["fromLeaf"], on || !model || !view);
   change(["boxes"], on || !image || !view?.boxes?.length);
   change(["getPage"], on || !view);
+  change(["nom-show", "nom-export"], on || !view?.readings);
+  $("nom-weak").disabled = on || !view?.readings || !$("nom-show").checked;
   $("reuse").disabled = on || !view?.memory;
   change(["run"], on || !view || !cue);
   change(["override"], on || !answer);
@@ -203,6 +205,46 @@ function highlight() {
   if (focus) strip.scrollLeft = focus.offsetLeft - strip.offsetLeft - strip.clientWidth / 2;
   paint();
 }
+function names() {
+  const record = view?.readings;
+  show("readings-panel", !!record);
+  if (!record) return;
+  const reading = $("nom-show").checked;
+  const include = $("nom-weak").checked;
+  $("nom-weak").disabled = busy || !reading;
+  const n = record.mask.filter(Boolean).length;
+  const count = record.mask.length;
+  text(
+    "nom-summary",
+    t(
+      "字库有 " +
+        record.alphabet.toLocaleString("zh-CN") +
+        " 个字。" +
+        count +
+        " 张裁图中有 " +
+        n +
+        " 张达到注字门槛。候选可能有误，提问用原图。",
+      n +
+        " of " +
+        count +
+        " crops met the threshold among " +
+        record.alphabet.toLocaleString("en-US") +
+        " possible characters. Readings can be wrong. Questions use the original images.",
+    ),
+  );
+  for (let j = 0; j < strip.children.length; j++) {
+    const tag = strip.children[j].querySelector(".possible");
+    tag.hidden = !reading;
+    const accept = record.mask[j];
+    const c = record.candidates[j];
+    tag.textContent = reading && (accept || include) ? c : "–";
+    tag.classList.toggle("weaker", !accept);
+    tag.title =
+      reading && (accept || include)
+        ? "U+" + c.codePointAt(0).toString(16).toUpperCase()
+        : t("保留原图", "Keep the drawing");
+  }
+}
 function series() {
   strip.replaceChildren();
   for (let j = 0; j < view.items.length; j++) {
@@ -215,6 +257,11 @@ function series() {
       b.append(pic);
     }
     b.append(document.createTextNode(fmt(j)));
+    if (view.readings) {
+      const tag = document.createElement("span");
+      tag.className = "possible";
+      b.append(tag);
+    }
     b.onclick = () => usePosition(j);
     b.onmouseenter = () => {
       hover = j;
@@ -228,6 +275,7 @@ function series() {
     b.onblur = b.onmouseleave;
     strip.append(b);
   }
+  names();
   strip.scrollLeft = 0;
 }
 function locate(e) {
@@ -301,7 +349,20 @@ async function openPage(file, demo) {
     throw Error(t("图像方向不一致", "Image orientation mismatch"));
   image = img;
   example = demo;
-  view = { ...reply.page, boxes: reply.boxes, time: reply.seconds, memory: reply.memory };
+  if (
+    reply.readings &&
+    (reply.readings.source !== reply.page.fingerprint || reply.readings.mask.length !== reply.page.cells)
+  )
+    throw Error(t("字形流不同", "Different page stream"));
+  view = {
+    ...reply.page,
+    boxes: reply.boxes,
+    time: reply.seconds,
+    memory: reply.memory,
+    readings: reply.readings,
+  };
+  $("nom-show").checked = !!view.readings?.allow_selective;
+  $("nom-weak").checked = false;
   show("memory-panel", !!view.memory);
   show("empty", false);
   show("paper", !!img);
@@ -415,8 +476,7 @@ function reveal() {
   const s = a.trace.steps[0],
     confidence = Math.exp(s.logp);
   let warnings = [];
-  if (a.trace.edited)
-    warnings.push(t("已手动改动第一步输出概率。", "The first output field was edited."));
+  if (a.trace.edited) warnings.push(t("已手动改动第一步输出概率。", "The first output field was edited."));
   if (!spots.length || n !== 1 || a.trace.output.stop !== "eos")
     warnings.push(
       t("未得到单个页内字形并正常结束。", "The reply is not one page crop followed by a stop."),
@@ -482,6 +542,7 @@ $("locale").onclick = () => {
   localStorage.setItem("eq-language", english ? "en" : "zh");
   localize();
   stats();
+  names();
   if (i >= 0 && !originalQuestion) pick(i);
   if (matches) showMatches();
   else if (answer && i >= 0 && !originalQuestion) reset();
@@ -535,6 +596,19 @@ $("trace").onclick = () =>
 $("reply").onclick = () => download("answer.eqg", answer.output.eqg);
 $("field").onclick = () => download("glyph.eqv", answer.output.features.wires[0]);
 $("picture").onclick = () => download("glyph.png", answer.originals[0], "image/png");
+$("nom-show").onchange = names;
+$("nom-weak").onchange = names;
+$("nom-export").onclick = () =>
+  action(t("核对原图…", "Checking images…"), async () => {
+    const reply = await rpc({
+      op: "ink-paper",
+      page: view.eqg,
+      source: view.fingerprint,
+      lang: english ? "en" : "zh",
+    });
+    if (reply.source !== view.fingerprint) throw Error(t("裁图改变", "Changed crops"));
+    download("ink.html", reply.paper, "text/html;charset=utf-8");
+  });
 $("getPage").onclick = () => download("page.eqg", view.eqg);
 $("qwire").onclick = () => download("question.eqg", answer.question.eqg);
 $("boxes").onclick = () => {

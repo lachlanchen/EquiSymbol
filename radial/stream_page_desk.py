@@ -84,7 +84,12 @@ def request(desk, obj):
             and len(original) < layer.decoder.net.cfg.context
         ):
             memo = b64(desk.page_features.prepare(original))
+        extra = {}
+        projection = getattr(desk, "page_readings", None)
+        if projection is not None:
+            extra["readings"] = projection(original)
         return dict(
+            **extra,
             event="layout",
             size=size,
             boxes=rects,
@@ -93,6 +98,17 @@ def request(desk, obj):
             seconds=perf_counter() - start,
         )
 
+    if obj["op"] == "ink-paper":
+        from .stream_nom_projection import html
+
+        projection = getattr(desk, "page_readings", None)
+        if projection is None:
+            raise ValueError("No manuscript readings attached")
+        page = shape(joint, tape(obj["page"]))
+        if obj["source"] != page.fingerprint:
+            raise ValueError("Page changed")
+        record = projection(page)
+        return dict(event="ink-paper", source=page.fingerprint, paper=b64(html(page, record, lang=obj["lang"])))
     if obj["op"] == "peek-leaf":
         folio = tape(obj["input"])
         if len(folio) > 4096 or sum(joint.known(g) is None for g in folio.cells) != 1:

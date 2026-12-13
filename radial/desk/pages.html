@@ -221,6 +221,22 @@
             >点选任一字形即可用它提问</span
           >
         </div>
+        <div id="readings-panel" hidden>
+          <div class="read-controls">
+            <label
+              ><input type="checkbox" id="nom-show" />
+              <span data-en="Show possible readings">显示候选字码</span></label
+            >
+            <label
+              ><input type="checkbox" id="nom-weak" />
+              <span data-en="Include uncertain guesses">也看低置信度候选</span></label
+            >
+            <button type="button" class="soft" id="nom-export" data-en="Save ink and readings">
+              保存原图和候选字码
+            </button>
+          </div>
+          <p id="nom-summary" class="muted" role="status"></p>
+        </div>
         <div id="strip" tabindex="0"></div>
       </section>
       <dialog id="donor" aria-labelledby="otherTitle">
@@ -238,10 +254,7 @@
           适用于竖排印本。检索可能漏字或把相似的字形混在一起。视觉匹配不能证明读音或字义。询问相邻字时，建议选用本页只出现一次的字。
         </p>
         <p id="source" hidden>
-          <a
-            href="https://huggingface.co/datasets/Aerbote88/nom-ocr-data"
-            target="_blank"
-            rel="noreferrer"
+          <a href="https://huggingface.co/datasets/Aerbote88/nom-ocr-data" target="_blank" rel="noreferrer"
             >Hán-Nôm OCR · Albert Errickson</a
           >
           · Vietnamese Nôm Preservation Foundation · Columbia University Libraries · National Library of
