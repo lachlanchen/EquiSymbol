@@ -224,6 +224,46 @@ def read(desk, body, reader):
     return selected, witness, inp
 
 
+def picture_question(desk, body, reader):
+    """Accept a second visual stream without passing an estimated spelling as the question."""
+    from .stream_quote_page import Page
+
+    value = body["question_input"]
+    if (
+        body.get("task") != "select"
+        or body.get("reader") not in ("native", "partner", "image")
+        or body.get("question", "") != ""
+    ):
+        raise ValueError("Choose either a typed question or a pictured one for selection")
+    if (
+        not isinstance(value, dict)
+        or len(value) != 1
+        or next(iter(value)) not in ("image", "sheet", "eqg")
+    ):
+        raise ValueError("Load a question image, original sheet or glyph stream")
+    if "image" in value:
+        rule = "cuts" if reader.bridge.reader.label == "cuts" else "lines"
+        details, witness, _ = read(desk, dict(input=value, read=rule, threshold=0.0), reader)
+        positions = details["layout"]["positions"]
+        keep = set(positions)
+        if any(
+            g.method != "layout" or g.box is not None
+            for i, g in enumerate(witness.cells)
+            if i not in keep
+        ):
+            raise ValueError("Missing a question picture in the reading order")
+    else:
+        witness = capture(desk, value)
+        positions = None
+        rule = "stream" if "eqg" in value else "sheet"
+    page = Page.prepare(witness, positions)
+    page.check()
+    q = page.cells
+    return q, dict(
+        method=rule, source=witness.fingerprint, positions=page.positions, marks=marked(desk, q)
+    )
+
+
 def question(desk, body):
     text = body.get("question", "")
     if not isinstance(text, str) or len(text) > 4096:
@@ -403,15 +443,25 @@ def run(desk, body, send):
     t = perf_counter()
     with desk.agent.guard:
         details, witness, view = read(desk, body, reader)
-        prompt = question(desk, body)
+        query_pixels = None
+        if "question_input" in body:
+            prompt, query_pixels = picture_question(desk, body, reader)
+        else:
+            prompt = question(desk, body)
         send(dict(event="glyphs", details=details, seconds=perf_counter() - t))
         if task == "inspect":
             return
         if task == "select" and body.get("reader") is not None:
             from .stream_quote_desk import select as extract
 
-            response = extract(desk, body["reader"], prompt, witness, details,
-                               compare=body.get("compare_attention", False))
+            response = extract(
+                desk,
+                body["reader"],
+                prompt,
+                witness,
+                details,
+                compare=body.get("compare_attention", False),
+            )
         elif task == "select":
             layout = details.get("layout")
             if layout is None:
@@ -426,4 +476,6 @@ def run(desk, body, send):
                 response.update(original_positions=picked, original=witness.fingerprint)
         else:
             response = create(desk, reader, prompt, view, body, send)
+    if query_pixels is not None:
+        response["pictured_question"] = query_pixels
     send(dict(event="answer", data=response, total=perf_counter() - t))

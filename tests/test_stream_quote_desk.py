@@ -63,6 +63,52 @@ def test_browser_returns_source_and_receivable_code(original):
     assert select(desk, "native", query, page, info)["comparison"] is None
 
 
+def test_question_picture_is_the_payload_even_if_an_estimate_is_wrong(original):
+    from radial.stream_reading_desk import picture_question, marked
+
+    desk, q, _, _ = original
+    embedded = marked(desk, q)
+    assert embedded["html"] and embedded["eqg"]
+    for fmt, key in [("sheet", "html"), ("eqg", "eqg")]:
+        body = dict(task="select", reader="native", question_input={fmt: embedded[key]})
+        prompt, detail = picture_question(desk, body, None)
+        assert prompt.strip_labels() == q.strip_labels()
+        assert detail["source"] == prompt.fingerprint == detail["marks"]["fingerprint"]
+        assert detail["marks"]["eqg"] == embedded["eqg"]
+        assert detail["positions"] == (0,)
+        for bad in [
+            dict(question="extra"),
+            dict(task="ask"),
+            dict(reader="joint"),
+            dict(question_input={"text": "surrogate"}),
+            dict(question_input={fmt: embedded[key], "image": ""}),
+        ]:
+            with pytest.raises(ValueError):
+                picture_question(desk, body | bad, None)
+
+
+def test_scanned_question_keeps_all_real_regions(original, monkeypatch):
+    from radial import stream_reading_desk as reader
+
+    desk, q, p, info = original
+    ctl = N(bridge=N(reader=N(label="cuts")))
+    task = dict(task="select", reader="partner", question_input=dict(image="ignored"))
+
+    def scan(_desk, body, _reader):
+        assert (
+            body["read"] == "cuts" and body["threshold"] == 0 and body["input"] == task["question_input"]
+        )
+        return info, p, q
+
+    monkeypatch.setattr(reader, "read", scan)
+    request, record = reader.picture_question(desk, task, ctl)
+    assert request == p.take((0, 1, 3, 4))
+    assert record["source"] == p.fingerprint and record["method"] == "cuts"
+    monkeypatch.setattr(reader, "read", lambda *args: ({"layout": {"positions": [1, 3, 4]}}, p, q))
+    with pytest.raises(ValueError):
+        reader.picture_question(desk, task, ctl)
+
+
 def test_browser_requires_unchanged_layout_and_available_reader(original):
     desk, q, page, info = original
     for key, prompt, data in [

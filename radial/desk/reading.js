@@ -33,6 +33,8 @@ const read64 = (file) =>
     f.readAsDataURL(file);
   });
 let pointers = {};
+let pictured = null;
+const allowPicture = () => $("task").value === "select" && Object.hasOwn(pointers, $("pointer").value);
 let service,
   info,
   selected = 0,
@@ -77,6 +79,10 @@ function action() {
   show("query", ["ask", "select"].includes(op) || shortAnswer(op));
   const extract = op === "select" && Object.keys(pointers).length > 0;
   show("pointOptions", extract);
+  const canAsk = allowPicture();
+  show("questionTools", canAsk);
+  show("questionPicked", canAsk && !!pictured);
+  show("question", !canAsk || !pictured);
   const picked = $("pointer").value;
   show("attentionCheck", extract && ["native", "partner"].includes(picked));
   show("pointNote", extract && picked !== "joint");
@@ -343,6 +349,31 @@ async function loadFile(f) {
     tip(e);
   }
 }
+$("loadQuestion").onclick = () => $("questionFile").click();
+$("questionFile").onchange = async (e) => {
+  const [file] = e.target.files;
+  e.target.value = "";
+  if (!file || busy) return;
+  stage(true);
+  try {
+    if (file.size > 14000000) throw Error(t("图片太大，请用较小的文件。", "Choose a smaller picture."));
+    const key = /\.eqg$/i.test(file.name) ? "eqg" : /\.html?$/i.test(file.name) ? "sheet" : "image";
+    pictured = { [key]: await read64(file) };
+    set("questionName", file.name);
+    tip("");
+    $("pointer").onchange();
+  } catch (e) {
+    tip(e);
+  } finally {
+    stage(false);
+  }
+};
+$("clearQuestion").onclick = () => {
+  pictured = null;
+  set("questionName", "");
+  $("pointer").onchange();
+  $("question").focus();
+};
 $("openFile").onclick = () => $("uploadFile").click();
 $("uploadFile").onchange = async (e) => {
   const [f] = e.target.files;
@@ -761,6 +792,19 @@ function answer(r) {
   $("files").replaceChildren();
   download("files", t("回答字形", "Answer"), "answer.eqg", p.eqg);
   download("files", t("回答纯图", "Answer sheet"), "answer.html", p.html, "text/html");
+  show("checkedQuestion", !!a.pictured_question);
+  $("seenQuestion").replaceChildren();
+  if (a.pictured_question) {
+    const q = a.pictured_question.marks;
+    for (let i = 0; i < q.cells; i++) {
+      const letter = el("img");
+      letter.alt = "";
+      letter.src = tile(q, i, true);
+      $("seenQuestion").append(letter);
+    }
+    set("questionReading", t("推测读法　", "Estimated reading · ") + a.estimated_question);
+    download("files", t("问题原字形", "Question marks"), "question.eqg", q.eqg);
+  }
   if (a.edges) {
     download("files", t("选区编码", "Span code"), "answer.edge", a.edges);
     const bytes = new TextEncoder().encode(JSON.stringify(a.selection));
@@ -791,7 +835,11 @@ async function run(opts = {}) {
     tip(t("请先输入文字或图片。", "Supply text or a picture."));
     return;
   }
-  if ((task === "select" || shortAnswer(task)) && !$("question").value.trim()) {
+  if (
+    (task === "select" || shortAnswer(task)) &&
+    !(allowPicture() && pictured) &&
+    !$("question").value.trim()
+  ) {
     tip(t("输入一个关于原文的问题。", "Ask a question about the source."));
     return;
   }
@@ -808,6 +856,10 @@ async function run(opts = {}) {
   };
   if (task === "select" && $("pointer").value !== "joint") {
     body.reader = $("pointer").value;
+    if (allowPicture() && pictured) {
+      body.question_input = pictured;
+      body.question = "";
+    }
     body.compare_attention = body.reader !== "image" && $("compareFocus").checked;
   }
   if (opts.override) body.observation = opts.override;

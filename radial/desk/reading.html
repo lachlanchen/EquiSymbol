@@ -127,6 +127,23 @@
               data-place="Ask about the source"
             ></textarea>
           </div>
+          <div id="questionTools" hidden>
+            <button type="button" id="loadQuestion" class="link" data-en="Use a picture of the question">
+              用问题的图片提问
+            </button>
+            <input
+              id="questionFile"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,.eqg,.html,.htm"
+              hidden
+            />
+            <div id="questionPicked" hidden>
+              <span id="questionName" class="note"></span>
+              <button type="button" id="clearQuestion" class="link" data-en="Type instead">
+                改用键盘
+              </button>
+            </div>
+          </div>
           <div id="pointOptions" hidden>
             <label for="pointer" data-en="Select the answer with">摘答方式</label>
             <select id="pointer">
@@ -334,6 +351,11 @@
               </p>
               <p id="answerText"></p>
               <p class="note" id="answerLog"></p>
+              <details id="checkedQuestion" hidden>
+                <summary data-en="Check the question the model saw">核对模型看到的问题</summary>
+                <div id="seenQuestion" class="paper"></div>
+                <p id="questionReading" class="note"></p>
+              </details>
               <div id="files" class="downloads"></div>
               <button id="again" class="link" data-en="Use this answer as new input ↗">
                 把这个回答作为新输入 ↗
