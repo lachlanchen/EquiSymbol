@@ -17,7 +17,7 @@ from .stream_capture import cut
 from .stream_exchange import dumps, loads
 from .stream_ink_sheet import sheet, unpack
 from .stream_page_reading import resolve, PIN
-from .stream_selection_base import lexicon
+from .stream_selection_base import lexicon, asset, CARD, PIN as ENGINE
 
 
 HOME = Path(__file__).resolve().parents[1]
@@ -28,6 +28,47 @@ def h(value):
     return sha256(value).hexdigest()
 
 
+VARIANTS = ("print", "base", "studio")
+
+
+def materials(variant):
+    """Additional bindings relative to the shared line recognizer."""
+    if variant not in VARIANTS:
+        raise ValueError("Choose a supported page camera")
+    if variant == "base":
+        return {}
+    spec = json.loads(asset(HOME, CARD, ENGINE).read_bytes())
+    pins = spec["bindings"]
+    names = spec["assets"]
+    needed = {
+        str(Path("models/glyph-stream/flow") / Path(names[key]).name): pins[names[key]]
+        for key in ("stencil", "prior")
+    }
+    if variant == "studio":
+        needed.update((k, v) for k, v in pins.items() if Path(k).parent == Path(names["sign"]).parent)
+    return needed
+
+
+def load_camera(variant):
+    bindings = materials(variant)
+    if variant == "base":
+        return StreamVision.load(MODEL)
+    from .glyph_steady import SteadyCamera
+
+    paths = {Path(k).name: asset(HOME, k, v) for k, v in bindings.items()}
+    pins = {Path(k).name: v for k, v in bindings.items()}
+    root = paths["sign.json"].parent if variant == "studio" else None
+    return SteadyCamera.load(
+        root=MODEL,
+        private=root,
+        mode="spelling",
+        stencil=paths["small-print.safetensors"],
+        expected=pins["small-print.safetensors"],
+        prior=paths["letter-prior.int8"],
+        prior_sha=pins["letter-prior.int8"],
+    ).reader
+
+
 @dataclass(frozen=True)
 class Reader:
     camera: StreamVision
@@ -35,8 +76,8 @@ class Reader:
     layout: flow.Model
 
     @classmethod
-    def load(cls):
-        return cls(StreamVision.load(MODEL), lexicon(HOME)[1], flow.Model.load(PIN, MODEL / "flow"))
+    def load(cls, variant="print"):
+        return cls(load_camera(variant), lexicon(HOME)[1], flow.Model.load(PIN, MODEL / "flow"))
 
     @torch.inference_mode()
     def read(self, image, *, method="camera", confidence=0.0):
@@ -76,6 +117,12 @@ class Reader:
 def main():
     ap = ArgumentParser(description=__doc__)
     ap.add_argument("image", type=Path)
+    ap.add_argument(
+        "--camera",
+        choices=VARIANTS,
+        default="print",
+        help="Continuous print, original base, or studio with local historical sign models",
+    )
     ap.add_argument("--output", type=Path, required=True, help="New output folder")
     ap.add_argument(
         "--method",
@@ -94,7 +141,7 @@ def main():
     t = perf_counter()
     cv2.setNumThreads(1)
     torch.set_num_threads(1)
-    service = Reader.load()
+    service = Reader.load(opt.camera)
     img = opt.image.read_bytes()
     tr = perf_counter()
     scan, result = service.read(img, method=opt.method, confidence=opt.confidence)
@@ -102,6 +149,8 @@ def main():
     archive, details = service.archive(scan, result)
     details.update(
         source=h(img),
+        camera=opt.camera,
+        camera_materials=materials(opt.camera),
         boundary_weights=PIN,
         confidence=opt.confidence,
         seconds=dict(load=tr - t, read=tb - tr, export=perf_counter() - tb),

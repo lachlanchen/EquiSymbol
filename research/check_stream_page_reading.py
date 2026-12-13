@@ -32,18 +32,21 @@ REPORT = base.PUBLIC / "deployment.json"
 HERE = "research/check_stream_page_reading.py"
 
 
-def arrange(where):
+def arrange(where, variant):
     package = Path("radial")
     discovery = """from radial.read_lines import Reader
 from pathlib import Path
 import sys
-Reader.load()
+Reader.load(sys.argv[1])
 for k,v in sys.modules.items():
     if k=='radial' or k.startswith('radial.'):
         print(Path(v.__file__).resolve().relative_to(Path.cwd()))
 """
     sources = set(
-        map(Path, subprocess.check_output([sys.executable, "-c", discovery], text=True).splitlines())
+        map(
+            Path,
+            subprocess.check_output([sys.executable, "-c", discovery, variant], text=True).splitlines(),
+        )
     )
     assert package / "read_lines.py" in sources
     root = Path("models/glyph-stream")
@@ -64,6 +67,7 @@ for k,v in sys.modules.items():
         )
     ]
     assets.append(Path(out.camera.CARD))
+    assets.extend(map(Path, product.materials(variant)))
     for path in [*assets, *sources]:
         dst = where / path
         dst.parent.mkdir(exist_ok=True, parents=True)
@@ -76,7 +80,7 @@ for k,v in sys.modules.items():
     )
 
 
-def cli(where, serial, src, threshold, expected):
+def cli(where, serial, src, threshold, expected, variant):
     where = where.resolve(strict=True)
     name = where / ("case-" + str(serial))
     photo = where / "page"
@@ -88,6 +92,8 @@ def cli(where, serial, src, threshold, expected):
             "-m",
             "radial.read_lines",
             str(photo),
+            "--camera",
+            variant,
             "--output",
             str(name),
             "--method",
@@ -102,6 +108,7 @@ def cli(where, serial, src, threshold, expected):
     )
     elapsed = perf_counter() - t
     doc = read(name / "reading.json")
+    assert doc["camera"] == variant and doc["camera_materials"] == product.materials(variant)
     assert log.stdout == (doc["text"] + "\n").encode()
     assert all(sha(name / k) == v for k, v in doc["files"].items())
     for field, value in expected.items():
@@ -117,12 +124,15 @@ def cli(where, serial, src, threshold, expected):
     )
 
 
-def main(freeze, audit):
+def main(freeze, audit, earlier, variant):
+    if variant not in product.VARIANTS or not earlier or sha(REPORT) != earlier:
+        raise ValueError("Check base reader results")
+    report_path = base.PUBLIC / ("deployment-" + variant + ".json")
     start = perf_counter()
     cpu_group = cpu()
     if (
         not __debug__
-        or REPORT.exists()
+        or report_path.exists()
         or sha(checked.RECOUNT) != audit
         or read(checked.RECOUNT)["freeze"] != freeze
     ):
@@ -135,14 +145,14 @@ def main(freeze, audit):
     assert set(tags) == set(base.COLLECTIONS)
     selected = list(tags.values())
     t = perf_counter()
-    reader = product.Reader.load()
+    reader = product.Reader.load(variant)
     setup = perf_counter() - t
     rows = []
     cold = []
     metrics = defaultdict(list)
     profile = cProfile.Profile()
     with ZipFile(base.SOURCE / "images.zip") as files, TemporaryDirectory(dir=base.DEVICE) as tmp:
-        deploy = arrange(Path(tmp))
+        deploy = arrange(Path(tmp), variant)
         for ordinal, j in enumerate(selected):
             for pos, style in enumerate(("clean", "noisy")):
                 n = j * 2 + pos
@@ -179,11 +189,11 @@ def main(freeze, audit):
                     assert camera.folio.cells[i].box is None
                 rows.append(record)
                 if ordinal == 0:
-                    cold.append(cli(Path(tmp), n, source, 0.0, card))
+                    cold.append(cli(Path(tmp), n, source, 0.0, card, variant))
                     if style == "noisy":
                         high = product.resolve(reader.layout, camera.folio, "learned", confidence=1.0)
                         payload, info = reader.archive(camera, high)
-                        cold.append(cli(Path(tmp), len(logs["sources"]), source, 1.0, info))
+                        cold.append(cli(Path(tmp), len(logs["sources"]), source, 1.0, info, variant))
                         original = unpack(payload["reading.html"])
                         for a, i in enumerate(info["positions"]):
                             if i in info["image_only"]:
@@ -220,7 +230,12 @@ def main(freeze, audit):
         for k in rows[0]
         if k.endswith("_equal") or k in ("cells", "omitted", "n_image_only")
     }
+    original = read(REPORT)
+    assert original["freeze"] == freeze and original["audit"] == audit
+    assert [(r["key"], r["input"]) for r in rows] == [(r["key"], r["input"]) for r in original["rows"]]
     report = dict(
+        camera=variant,
+        earlier=earlier,
         freeze=freeze,
         audit=audit,
         script=sha(HERE),
@@ -241,8 +256,8 @@ def main(freeze, audit):
         times=metrics,
         cost=receipt(cpu_group, start),
     )
-    write(REPORT, report)
-    print(sha(REPORT), sums, report["warm"], report["parameters"], flush=True)
+    write(report_path, report)
+    print(sha(report_path), sums, report["warm"], report["parameters"], flush=True)
 
 
 if __name__ == "__main__":
