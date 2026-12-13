@@ -107,6 +107,7 @@ function bankTools(available) {
   $("inkNew").disabled = signs?.slots.length >= 32;
   $("inkSource").disabled = !enabled;
   visible("inkBox", !!model.desk.extensions?.ink_index);
+  visible("inkLimit", !!model.desk.extensions?.ink_index?.refusal);
 }
 function bankDisplay() {
   visible("inkUndo", lastBank);
@@ -127,13 +128,17 @@ function bankDisplay() {
   if (m) {
     tiles("inkQuery", signs.source, (i) => edit(signs.source, i));
     tiles("inkOutput", signs.answer, (i) => edit(signs.answer, i));
-    const score = m.winner ? "  ·  " + m.winner.probability.toFixed(3) : "";
+    const score = signs.law
+      ? t("  ·  候选 ", "  ·  Candidate ") + signs.law.known_top.toFixed(3) +
+        t("  ·  缺项 ", "  ·  Missing ") + signs.law.absent.toFixed(3)
+      : m.winner ? t("  ·  组内 ", "  ·  Within set ") + m.winner.probability.toFixed(3) : "";
     const reasons = {
       blank: t("未检测到笔画。", "No strokes detected."),
       ambiguous: t("多项得分相同。", "Several shapes tied."),
       single_option: t("请再加一种字形以便比较。", "Add a second sign to compare."),
       no_cutoff: t("没有可用的置信门槛。", "No calibrated threshold is available."),
       low_confidence: t("匹配不确定。", "Uncertain match."),
+      preserved: t("没有足够接近的字形。", "No close match."),
     };
     const title = m.accepted
       ? t("匹配样图 ", "Matched example ") + "#" + (m.winner.slot + 1)
@@ -143,7 +148,8 @@ function bankDisplay() {
   bankTools(model && !busy);
 }
 async function compareSigns(payload) {
-  const r = await stream({ op: "example-bank", bank: signs?.bank, ...payload });
+  const may_be_missing = !!(model.desk.extensions?.ink_index?.refusal && $("inkUnknown").checked);
+  const r = await stream({ op: "example-bank", bank: signs?.bank, ...payload, may_be_missing });
   if (r.event !== "examples") throw Error("Missing visual comparison");
   if (signs && r.bank !== signs.bank) lastBank = signs;
   signs = r;
@@ -170,6 +176,9 @@ $("inkNew").onclick = () => $("inkAdd").click();
 $("inkImport").onclick = () => $("inkLoad").click();
 $("inkMatch").onclick = () => $("inkAsk").click();
 $("inkExport").onclick = () => download64(signs.bank, "signs.eqb");
+$("inkOriginal").onclick = () => useStream(signs.source, t("原图", "Original sign"));
+$("inkQueryFile").onclick = () => download64(signs.source.eqg, "source.eqg");
+$("inkReturnFile").onclick = () => download64(signs.answer.eqg, "answer.eqg");
 $("inkBack").onclick = () => useStream(signs.answer, t("对照输出", "Comparison output"));
 $("inkStream").onclick = () => useStream(signs.sample, t("我的字形", "Personal glyphs"));
 $("inkSource").onclick = () => wrap(() => compareSigns({ query: primary() }));
@@ -2305,6 +2314,10 @@ async function refresh() {
       visible("pagesLink", !!model.desk.extensions?.page_glyphs);
       $("pagesLink").onclick = () => location.assign("/pages");
       options();
+      if (model.desk.extensions?.ink_index && new URLSearchParams(location.search).get("examples") === "1") {
+        $("inkBox").open = true;
+        requestAnimationFrame(() => $("inkBox").scrollIntoView({block:"center"}));
+      }
       // A bookmark selects a public mode. No question is run on load.
       const preferred = new URLSearchParams(location.search).get("mode");
       if (preferred && [...$("route").options].some((o) => o.value === preferred))

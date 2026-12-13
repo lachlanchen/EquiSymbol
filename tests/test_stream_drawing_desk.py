@@ -152,3 +152,33 @@ def test_question_receives_image_not_substitute_text(agent, monkeypatch, tmp_pat
         assert consult(d, obj, joint.alphabet.spelling.render(b"z"), q) is None
         assert consult(d, obj, Folio((one(raw), one(raw))), q) is None
         assert consult(d, obj, "single", q) is None
+
+
+def test_keep_unlisted_is_a_separate_decision(agent):
+    from dataclasses import replace
+    from radial.stream_absent_sign import Keep
+
+    d = desk(agent)
+
+    def send(**kw):
+        cards = []
+        d.handle(dict(op="example-bank", **kw), cards.append)
+        return cards[0]
+
+    clips = [dict(image=b64(image(i))) for i in (0, 1)]
+    first = send(examples=[clips[0]])
+    bank = send(bank=first["bank"], examples=[clips[1]])
+    same = dict(bank=bank["bank"], query=clips[1])
+    with pytest.raises(ValueError):
+        send(**same, may_be_missing=True)
+    d.signs = replace(d.signs, refusal=Keep(2, 0.99))
+    assert d.signs.about()["refusal"]
+    chosen = send(**same)
+    assert chosen["result"]["accepted"] and chosen["law"] is None
+    blocked = send(**same, may_be_missing=True)
+    assert blocked["result"]["reason"] == "preserved"
+    assert blocked["answer"] == blocked["source"]
+    assert blocked["law"]["absent"] > 0.9
+    assert blocked["bank"] == bank["bank"]
+    with pytest.raises(ValueError):
+        send(**same, may_be_missing="true")

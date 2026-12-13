@@ -1,7 +1,7 @@
 """An optional physical route in the existing illustrated reader and dialogue."""
 
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from time import perf_counter
 
 from .stream_book_camera import Plate
@@ -20,11 +20,16 @@ class Link:
     book: Book | None
     learner: Learner
     readers: dict
+    refusal: object | None = None
 
     @classmethod
-    def attach(cls, agent, writers, pin, *, examples_only=False):
+    def attach(cls, agent, writers, pin, *, examples_only=False, refusal=None):
+        if refusal is not None:
+            from .stream_keep_drawing import measured
+
+            refusal = measured(pin, refusal)
         if examples_only:
-            return cls(pin, None, Learner.load(pin), {})
+            return cls(pin, None, Learner.load(pin), {}, refusal)
         native = writers.get("reference")
         other = writers.get("glyph-chat")
         if native is None:
@@ -33,7 +38,7 @@ class Link:
         attached = {"reference": Library(book, native)}
         if other is not None and other.arm in ("small", "direct"):
             attached["glyph-chat"] = Library(book, other, kind=other.arm)
-        return cls(pin, book, Learner.load(pin), attached)
+        return cls(pin, book, Learner.load(pin), attached, refusal)
 
     def about(self):
         return dict(
@@ -44,6 +49,7 @@ class Link:
             cutoff=self.book.threshold if self.book else None,
             local_cutoff=self.learner.threshold,
             uses=list(self.readers),
+            refusal=self.refusal is not None,
         )
 
 
@@ -157,7 +163,7 @@ def examples(desk, obj):
     t = perf_counter()
     if desk.signs is None:
         raise ValueError("Example model unavailable")
-    if set(obj) - {"op", "bundle", "bank", "examples", "query", "keep", "replace"}:
+    if set(obj) - {"op", "bundle", "bank", "examples", "query", "keep", "replace", "may_be_missing"}:
         raise ValueError("Only pictures or a portable vocabulary are accepted")
     joint = desk.agent.joint
     reader = desk.signs.learner
@@ -192,9 +198,21 @@ def examples(desk, obj):
         raise ValueError("Load an example bank or add the first drawing")
     answer = {}
     if "query" in obj:
-        result = reader.apply(bank, single(obj["query"]))
+        query = single(obj["query"])
+        unknown = obj.get("may_be_missing", False)
+        if not isinstance(unknown, bool):
+            raise ValueError("Expected a Boolean for missing examples")
+        if unknown:
+            if desk.signs.refusal is None:
+                raise ValueError("Missing-sign calibration unavailable")
+            result, probabilities = desk.signs.refusal.apply(reader, bank, query)
+        else:
+            result = reader.apply(bank, query)
+            probabilities = None
         answer = dict(
             result=result.report(),
+            law=asdict(probabilities) if probabilities else None,
+            may_be_missing=unknown,
             source=packet(joint, Folio((result.observation.original,))),
             answer=packet(joint, Folio((result.reply,))),
         )

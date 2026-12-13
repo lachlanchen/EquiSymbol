@@ -216,6 +216,13 @@
                       <button id="inkRemove" data-en="Remove selected">移除选中项</button>
                     </div>
                   </div>
+                  <div id="inkLimit" hidden>
+                    <label class="ink-choice" for="inkUnknown">
+                      <input id="inkUnknown" type="checkbox" checked />
+                      <span data-en="The sign may be missing from this set">允许字库中没有这个字</span>
+                    </label>
+                    <p class="note" data-en="A weak match keeps the original. Very similar signs can still fool the reader. Inspect both drawings.">把握较低时保留原图。近似字形仍容易混淆，请对照两张图。</p>
+                  </div>
                   <div class="tools">
                     <button id="inkMatch" data-en="Compare a file">选图对照</button>
                     <button id="inkSource" data-en="Compare input">对照输入图</button>
@@ -228,6 +235,11 @@
                       <button class="inline" id="inkBack" data-en="Ask about this sign">用右图提问</button>
                     </div>
                     <p id="inkNote" class="note" role="status"></p>
+                    <div class="tools">
+                      <button id="inkOriginal" data-en="Use the original">用原图提问</button>
+                      <button id="inkQueryFile" data-en="Input .eqg">输入 .eqg</button>
+                      <button id="inkReturnFile" data-en="Output .eqg">输出 .eqg</button>
+                    </div>
                     <p class="note" data-en="The score compares the saved shapes. It does not establish a reading.">分数只用于比较所存的字形，不能确定读音或字义。</p>
                   </div>
                 </div>

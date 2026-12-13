@@ -962,6 +962,7 @@ def main():
                      help="Select original rectangles from an attached passage")
     cli.add_argument("--visible-marks", action="store_true", help="Show the glyphs before code readback")
     index_model = cli.add_mutually_exclusive_group()
+    cli.add_argument("--keep-unlisted", metavar="SHA", help="Attach the tested missing-sign decision to the local example reader")
     index_model.add_argument("--ink-index", metavar="SHA", help="Attach the visual article and example index")
     index_model.add_argument("--ink-examples-only", metavar="SHA", help="Attach a local vocabulary only")
     print_model = cli.add_mutually_exclusive_group()
@@ -1134,11 +1135,13 @@ def main():
 
             search, extensions["find_glyphs"] = attach_search(page_model, outlines)
         link = None
+        if p.keep_unlisted and not (p.ink_index or p.ink_examples_only):
+            cli.error("--keep-unlisted requires an example reader")
         if p.ink_index or p.ink_examples_only:
             from .stream_drawing_desk import Link
 
             link = Link.attach(
-                a, writers, p.ink_index or p.ink_examples_only, examples_only=bool(p.ink_examples_only)
+                a, writers, p.ink_index or p.ink_examples_only, examples_only=bool(p.ink_examples_only), refusal=p.keep_unlisted
             )
             extensions["ink_index"] = link.about()
         if p.reading_room:
