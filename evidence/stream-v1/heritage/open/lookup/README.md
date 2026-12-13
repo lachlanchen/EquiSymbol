@@ -46,4 +46,6 @@ In the first implementation the visual mode bypassed the single-drawing confiden
 
 ## Cost and verification
 
+The [CPU field comparison](projection.json) covered the input drawing, question and complete saved output on the six first cases above. On one CPU core the median time to pass 1,616 positions through the feature layer fell from 7.178 to 2.340 seconds. All 471 feature packets and their positions were byte-identical on four passes with each backend. This factor of 3.07 applies only to the feature projection. Generating language takes additional time. The desk accepts `--fast-field` with `--glyph-reader` to compile the same local C kernel.
+
 The [native model](native.json) processed 1,280 distinct requests in 187.14 seconds and the [partner](small.json) took 474.59 seconds for the same requests on one RTX 4090 D. These are batched generation times, excluding loading, optical work and grading. The inputs shared identical calls across conditions. Each model reached its end symbol on all 1,280 calls. Reconstructing the 4,096 logical replies tested 8,055 image actions. Both model results were sealed together before scoring. The independent check reproduced the counts and 29 intervals. Individual source pictures and pages remain local.
