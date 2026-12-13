@@ -52,7 +52,7 @@ def replay(seal, verified, earlier):
         f = f"examples-{i}.eqb"
         assert sha(HERE / f) == files[f]
         bank.append(Bank.deserialize(joint, (HERE / f).read_bytes()))
-    once = [reader.enroll([[g] for g in v.samples]) for v in bank]
+    once = [reader.enroll([[g] for g in v.samples.cells]) for v in bank]
     details = {}
     with (TARGET / "test.bits").open("rb") as source, gzip.open(TRACE, "wb") as ledger:
         for name, comparisons in saved.items():
