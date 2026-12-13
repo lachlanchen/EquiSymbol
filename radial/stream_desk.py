@@ -953,7 +953,9 @@ def main():
     cli.add_argument("--reading-room", help="Serving only. SHA of the extended source manifest")
     cli.add_argument("--fast-field", action="store_true", help="Compile the equivalent local glyph projection for a verified reader")
     cli.add_argument("--basis", choices=["direct", "int8"], default="direct")
-    cli.add_argument("--illustrated", dest="illustrated", help="Selected illustrated writer SHA")
+    illustrated = cli.add_mutually_exclusive_group()
+    illustrated.add_argument("--illustrated", help="Selected illustrated writer SHA")
+    illustrated.add_argument("--excerpts", help="Terminal source quotation writer SHA")
     cli.add_argument("--mixed", help="Native picture word release SHA")
     cli.add_argument(
         "--affinity", action="store_true", help="Compare visual surfaces with the handwriting encoder"
@@ -1062,17 +1064,25 @@ def main():
                 from .stream_affinity import FIT_PIN
 
                 extensions["affinity"] = FIT_PIN
-        if p.illustrated:
-            if p.basis == "int8":
-                from .stream_compact_reference import CompactIllustrator as Author
+        if p.illustrated or p.excerpts:
+            if p.excerpts:
+                if p.basis != "direct":
+                    cli.error("The source quotation writer requires the direct model")
+                from .stream_excerpt_reader import attach as attach_illustrator
+
+                writers["reference"] = attach_illustrator(a, card, p.excerpts)
+                extensions["excerpts"] = p.excerpts
             else:
-                from .stream_illustrated_writer import Illustrator as Author
-            writers["reference"] = Author.attach(a, card, p.illustrated)
+                if p.basis == "int8":
+                    from .stream_compact_reference import CompactIllustrator as Author
+                else:
+                    from .stream_illustrated_writer import Illustrator as Author
+                writers["reference"] = Author.attach(a, card, p.illustrated)
             if p.basis == "direct":
                 from .stream_desk_precision import Checked
 
                 writers["reference"].module = Checked(writers["reference"].module)
-            extensions["reference"] = p.illustrated
+            extensions["reference"] = p.illustrated or p.excerpts
         if p.mixed_partner:
             from .stream_assisted_words import Writer as PartnerWriter
 
@@ -1090,7 +1100,7 @@ def main():
             if p.glyph_chat and p.glyph_chat[0] in ("direct", "small"):
                 modes.append("glyph-chat")
             if not modes:
-                cli.error("Use --illustrated with full precision or --glyph-chat direct/small")
+                cli.error("Use --illustrated or --excerpts with full precision or --glyph-chat direct/small")
             extensions["visible_marks"] = modes
         inscriptions = None
         if p.inscriptions:

@@ -521,7 +521,9 @@ function options() {
   if (model.desk.extensions?.passage)
     opt("passage", t("从原文摘答 · 字形", "Quote from a passage"));
   if (model.desk.writers?.includes("reference"))
-    opt("reference", t("字源图解 · 本地实验", "Illustrated origins · Local trial"));
+    opt("reference", model.desk.extensions.excerpts
+      ? t("字源引文 · 自研模型", "Illustrated quotations · EquiSymbol")
+      : t("字源图解 · 本地实验", "Illustrated origins · Local trial"));
   if (model.desk.writers?.includes("mixed")) opt("mixed", t("本地 · 图文混写", "Local · Mixed writing"));
   if (model.desk.writers?.includes("mixed-partner"))
     opt("mixed-partner", t("字形 + 千问 · 混写", "Glyphs + Qwen · Mixed"));
