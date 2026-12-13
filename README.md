@@ -22,7 +22,9 @@ On 64 additional scans, a [trained picture selector](evidence/stream-v1/whole/RE
 
 On pages of historical Hán-Nôm print, the [page reader](evidence/stream-v1/ancient/manuscripts/context/) returned both neighboring signs in their original ink for **705 of 888** cross-page queries. The matching cue came from a different scan. In the [browser](evidence/stream-v1/ancient/manuscripts/context/reuse/) you can view, edit and reuse the intermediate weights and export the answer as an image, even without a transcription. Reusing the same page's optical features made 141 CPU requests 3.67 times faster in total.
 
-[Search a page without a transcription](evidence/stream-v1/ancient/manuscripts/concordance/) uses a drawing from another scan to find zero, one or many occurrences. It recovered the complete set on **1,888 of 2,660** requests. It returned false matches on 173 of the 888 searches for an absent sign. The [workstation reader](http://127.0.0.1:8180/pages) can export every hit as original pixels. [Using a different way to ask for a character history](evidence/stream-v1/illustrated/referents/insertion/) also exposed a trade-off between new questions and earlier word origins.
+[Search a page without a transcription](evidence/stream-v1/ancient/manuscripts/concordance/) uses a drawing from another scan to find zero, one or many occurrences. It recovered the complete set on **1,888 of 2,660** requests. It returned false matches on 173 of the 888 searches for an absent sign. The [workstation reader](http://127.0.0.1:8180/pages) can export every hit as original pixels.
+
+On [512 questions about the history of a Chinese character](evidence/stream-v1/illustrated/referents/insertion/retention/), a revised reader improved from 365 to 424 replies with the right character, tone and two original drawings in order. The families had appeared in earlier studies. English word retrieval fell from 119 to 112 out of 128, so the new reader remains experimental. The pictures and citations can be inspected separately from the interpretation.
 
 ## Public visual language model
 
