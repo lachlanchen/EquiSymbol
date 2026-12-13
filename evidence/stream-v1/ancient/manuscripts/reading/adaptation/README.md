@@ -29,6 +29,8 @@ The development threshold left just 115 names visible among 22,134 crops. Of tho
 
 See [pages, transcription conventions and reuse terms](../../material.md) and [type sources](../sources.json). The public results exclude private scans, transcriptions, font specimens and local weights.
 
+The [subsequent calibration study](confidence/) separates alignment and recognition. It shows 12,869 labels with the original pictures still available. The command below reproduces the earlier policy.
+
 ## Read a whole page or reopen a glyph stream
 
 On a workstation with the trained files, supply an upright page of vertical print. The layout model proposes the locations and their reading order. The same command accepts its unlabelled `page.eqg` directly.
