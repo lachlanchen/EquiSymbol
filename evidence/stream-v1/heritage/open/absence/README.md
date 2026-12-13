@@ -4,6 +4,27 @@ A drawing may be absent from the set that a reader supplies. A model that only c
 
 [Design](design.md) · [Calibration](fit.json) · [All comparisons](result.json) · [Independent check](recount.json) · [Local reader](../)
 
+## Trying your own drawings
+
+On the [local desk](http://127.0.0.1:8180/?examples=1), choose **Add sign**. Select one to five examples of a single identity. Repeat for a different identity. Leave the missing-sign option on and choose **Compare a file**. A selected example appears beside the original. You can keep either as the input to another question or download each as a one-cell `.eqg`. A saved `.eqb` holds the reference drawings and their compact keys. Treat it like the original pictures.
+
+The command line uses the same scores and preserves both streams.
+
+```bash
+release=eb8a5174d545ce5a1012d03dc80df3e6323dcc32e2b3bd0aa9ff2efba0e32ce4
+check=0beab4351b237da6b4acdfe33bbd6ad10439ba5b3d2142512d1927980c64c3f7
+python -m radial.stream_example_bank --release "$release" \
+  --sign first.png variant.png --sign second.png --out bank
+python -m radial.stream_keep_drawing --release "$release" --verification "$check" \
+  --bank bank/vocabulary.eqb --query scan.png --out result
+```
+
+The [CPU replay](runtime.json) restored all 39 test vocabularies and repeated 16,704 decisions across eight conditions. Every winner, decision and returned address agreed with the saved measurements. In the main comparison the median time was 3.61 ms per query with the model and vocabulary loaded. The first verification run stopped before opening the test drawings because it tried to iterate the container directly. The completed replay reads its cells. The optical model and acceptance rule stayed fixed.
+
+The [browser check](web.json) included a correct match, an absent sign left unchanged, two false substitutions and one abstention for a sign outside the historical training inventory. Both a PNG and its reloaded glyph stream produced the same result on each case. Each downloaded input and answer matched the original bytes of the corresponding stream. Reading the wrong example consistently remains an error.
+
+For questions about a historical character, the [article reader](../lookup/) can search the enrolled catalogue with one drawing.
+
 ## What the reader sees
 
 Each position holds one original picture and a 48-byte key estimated from up to five examples. The caller can supply these sets without assigning text names. Neither the network nor the keys are updated on the test questions. The new decision adds two fitted numbers, a score for keeping the image and a threshold. The model always returns the source pixels alongside its answer, even if it chooses a candidate.
