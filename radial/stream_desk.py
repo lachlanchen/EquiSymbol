@@ -880,6 +880,20 @@ class Handler(StudioHandler):
         p = urlsplit(self.path).path
         if not self.allowed():
             return self.response({"error": "Loopback only"}, 403)
+        if p == "/ink":
+            # This one signed page contains no scripts, dynamic content or external resources.
+            payload = (HERE / "evidence/stream-v1/visible-law/sheets/ink-only.html").read_bytes()
+            if hashlib.sha256(payload).hexdigest() != "4eb8159b28507cfc9fed69b3dbac6c3c021df183c9f9b0c06f94d88b779a6605":
+                return self.response({"error": "Changed example"}, 409)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.wfile.write(payload)
+            return
         if p in UI:
             mime, file = UI[p]
             payload = file.read_bytes()
