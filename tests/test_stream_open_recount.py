@@ -49,3 +49,19 @@ def test_foreground_dice_and_ties():
     groups = [np.array([1, 2]), np.array([3]), np.array([4])]
     other.dice(source, targets, idx, np.arange(3), groups, 1, np.array([0, 1, 2, 0]))
     other.dice(source, targets, idx, np.arange(3), groups, 5, np.array([0, 1, 2, 0]))
+
+
+def test_refusal_cost_and_serving_precision():
+    from research.replay_stream_signs import grade
+
+    y = np.array([-1, 0, 1, 0])
+    first = np.array([0, 0, 1, 1])
+    chosen = np.array([0, 1, 1, 0])
+    accept = np.array([True, False, True, True])
+    z = grade(y, first, ~accept, chosen, accept, y >= 0)
+    assert z["gains"] == z["losses"] == 1
+    assert z["absent_accepted"] == 1 and z["accepted"] == 3
+    assert z["correct_accepted"] == 2 and z["changed_slot"] == 2
+    assert z["decisions_changed"] == 4
+    with pytest.raises(AssertionError):
+        grade(y, first, accept, y, accept, y >= 0)
