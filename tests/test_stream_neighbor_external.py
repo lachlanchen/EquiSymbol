@@ -10,6 +10,7 @@ from radial.stream_language import StreamLM, LanguageConfig
 from radial.stream_interleaved import Adapter
 from research import emit_stream_neighbor as output, score_stream_neighbor as grading
 import torch
+from research import check_stream_neighbor as audit
 
 
 def words(text):
@@ -42,7 +43,11 @@ def test_selection_no_position_or_label_passed():
     assert z["selected"] == 4 and z["outside"] == 2 and z["disjoint"] == 4
     events = list(panel.page_items([x, y], words, set()))
     assert len(events) == 48 and all(len(e[0].positions) == 13 and not e[0].target for e in events)
-    for bound, info in events:
+    pairs = [(p, r) for p in (x, y) for r in p["pairs"]]
+    for n, (bound, info) in enumerate(events):
+        ref, target = audit.labels(pairs, {0: x, 1: y}, info, n)
+        assert ref == audit.extracted(dict(prompt=bound.prompt, bank=bound.objects))
+        assert target == info["target"]
         assert (bound.prompt[bound.positions[-1]] == V + 12) == (info["cue"] == "alternate")
         assert info["goal"] == info["position"] + panel.ROLES.index(info["role"]) - 1
 
@@ -69,6 +74,8 @@ def test_cross_page_tables_follow_visual_substitution():
     assert len(tables) == 1 and missing["leftover"] == 2
     answers = list(panel.table_items(tables, words))
     for i, (q, r) in enumerate(answers):
+        plan, reading = audit.table_ref(r, tables, {p["id"]: p for p in pages}, i)
+        assert plan == audit.extracted(dict(prompt=q.prompt, bank=q.objects)) and reading == r["target"]
         j, h = divmod(i, 4)
         assert len(q.positions) == 17 and not q.target
         assert q.objects[2 * ((j + (3 if h == 2 else 0)) % 8) + 1] == r["target"]
@@ -133,6 +140,17 @@ def test_promotion_requires_two_directions_and_three_books():
             )
         groups.append(block)
     h = grading.panel(groups)
+    assert (
+        audit.audit_panel(
+            [
+                (row, {k: r["success"] for k, r in row["grades"].items()})
+                for rows in groups
+                for row in rows
+            ],
+            h,
+        )
+        == 13
+    )
     assert h["both"]["displace"] == 4 and h["roles"][panel.ROLES[0]]["correct"]["displace"] == 8
     p = {"automatic": {"alternate": h}}
     assert grading.decision(p)["option"] == "displace" and grading.decision(p)["contribution"]
