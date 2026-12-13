@@ -79,3 +79,27 @@ def test_unindexed_stem():
     assert not any(k in stem.state_dict() for k in ("atoms", "names"))
     r = stem(torch.zeros(2, 48, 48, dtype=torch.uint8))
     assert r.shape == (2, SENSOR) and r.eq(0).all()
+
+
+def test_cached_training_gradient_matches_memory():
+    from research.train_stream_visual_match import covariates, logits
+
+    torch.manual_seed(91)
+    bank = torch.randn(32, OLD + SENSOR)
+    draws = torch.randint(0, 32, (2, 9, WIDTH + 2))
+    draws[:, 0, -3:-1] = -1
+    table = covariates(bank, draws)
+    for k, extra in enumerate([True, False]):
+        q, keys = draws[k, :, :1], draws[k, :, 1:-1]
+        valid = keys >= 0
+        net = Compatibility(extra)
+        inputs = table[k].clone()
+        if not extra:
+            inputs[:, :, 6:] = 0
+        logits_cached = logits(net.layers, inputs, valid)
+        raw = net(bank[q], bank[keys.clamp_min(0)], (q == keys)[:, None]).squeeze(1)
+        torch.testing.assert_close(logits_cached[:, :-1], raw.masked_fill(~valid, -torch.inf))
+        assert logits_cached[:, -1].eq(0).all()
+        loss = -logits_cached.log_softmax(1)[:, -1].sum()
+        loss.backward()
+        assert torch.equal(net.layers[0].weight.grad[:, 6:], torch.zeros(32, 6)) != extra
