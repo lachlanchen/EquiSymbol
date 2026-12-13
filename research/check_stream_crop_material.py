@@ -83,6 +83,8 @@ def main(pin):
             r["index"],
         )
         assert r["n"] == sum(e[-1] for e in r["lines"])
+        # The full document digest belongs to the signed input manifest.
+        r = dict(r, address=old["address"])
         pos += r["n"]
         address[r["partition"]] += r["n"]
         if r["n"]:
@@ -111,6 +113,7 @@ def main(pin):
             current = v["collection"]
             source = m.flow.Corpus(current, "fit")
         text = m.document(source, v)
+        assert m.flow.h("".join(text.split()).casefold()) == v["body"]
         x, tone2, y = check_document(v, text, alpha)
         u = slice(v["offset"], v["offset"] + v["n"])
         assert (
