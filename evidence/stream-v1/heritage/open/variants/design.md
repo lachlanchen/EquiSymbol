@@ -1,0 +1,26 @@
+# Which drawings should stand for a character?
+
+[Matching unfamiliar signs](../) improved after seeing several different examples. Yet one direction made from every drawing of each character got 9,999 of 13,701 whole-catalogue readings right. The previous classifier got 10,254. The discarded angular classifier from the new model alone gave 10,343 in a diagnostic with a different candidate set. Can the same eye retain distinct written forms and use the training directions to settle close calls?
+
+This is a follow-up on known data. Freeze a choice on the existing development split and measure once on the old test drawings. These scores measure changes on that collection. An independent collection would be needed to establish transfer.
+
+## One optical encoder
+
+Use only the [all-identities fit](../all.json) and its authenticated optical vectors. Preserve the example reader. A variant of an identity has a direction, a sample count and no text. Use all 249,524 training drawings in their stored per-character order. Keep one normalized sum per identity as the simple alternative. For the new alternative start with the normalized sum, add a seed at the point farthest in cosine from its closest centre, stopping at four seeds, sample count or coincident directions. Run eight rounds of spherical Lloyd assignment and normalized vector updates. Remove empty clusters and retain all ties at the earliest centre on assignment. Use the first assigned point for a zero sum. Use the final counts for the weights. This uses the multiple-centre idea of [Qian et al., ICCV 2019](https://openaccess.thecvf.com/content_ICCV_2019/papers/Qian_SoftTriple_Loss_Deep_Metric_Learning_Without_Triplet_Sampling_ICCV_2019_paper.pdf) with the existing fixed encoder. The training objective stays unchanged.
+
+Measure storage for the original three-bit directions and an eight-bit version of the trained directions (signed codes scaled by each vector's absolute maximum, rounded to nearest with ties to even and renormalized on read). Use the three-bit code for all centres. Keep the whole fitted index below 3,500,000 bytes in addition to the historical eye. Report the cost of the training directions and loaded arrays even though there is no further neural update.
+
+For a unit input z and character i, let v be the normalized training direction. Assign each centre c its within-character fraction w. Use the score
+
+    A_i = log(sum_c w_c exp(36 z·c)) / 36
+    B_i = a z·v_i + (1−a) A_i .
+
+The fractions sum to one. Splitting a centre into identical copies with weights adding to its original weight leaves the score unchanged. It always falls between the smallest and largest component cosine. Compare a in {0, 1/4, 1/2, 3/4, 1} in that order for one centre, then for several centres with a < 1. Pick the most top-one correct among all development queries, breaking ties by enumeration order. Flag exact ties between labels, keep the first address for the forced comparison and refuse them for deployment. Report the one-centre, multi-centre and classifier-only controls separately. The 851 modern-only classifier slots can signal a reason to withhold a label. They never get historical article addresses. A missing correct candidate is always a forced miss.
+
+## Confidence and decision
+
+Let m be the best score. Divide exp(s m) by the sum over the historical scores, plus an optional sum over all modern-only classifier cosines at the same scale, plus an optional missing-class mass of 12,480 exp(s b). Multiply this fraction by the eye's probability of a historical origin. Suppress nonhistorical top categories. For the selected scorer try s in {24, 36, 48, 64}, modern-only absent then present, b disabled then −.05, 0, .05, .10, .15, .20, .25, .30, .35, .40, .45, .50, .55, .60. On development only, choose the longest descending prefix of distinct score groups with at least 95% precision and at most five accepted missing identities by drawing count. Break ties by more correct, fewer missing and grid order. If no prefix qualifies, preserve every input without labelling. Keep the exact input pixels with every suggestion.
+
+Recompute all published optical controls and compare paired changes by character, including unsupported drawings, with 10,000 percentile draws (PCG64 seed 849701). Report the three source collections separately, their union, coverage, wrong labels, missing-label errors and the number of accepted correct answers. Require a strictly positive lower 95% limit over 10,254 for an overall accuracy gain and separately over the restricted classifier control for a gain from examples. Recommend a new operating point only if the overall gain holds, at least 8,582 labels are correct among accepted readings, precision is at least 94%, at most six unsupported drawings are accepted, and predictions reproduce from the original pixels in the live CPU reader. Otherwise keep the current recommendation. The [earlier selective results](../../selective/) and first [drawing-to-document comparison](../lookup/) remain primary for their respective protocols.
+
+Use a single CPU core with 5 GiB of host memory, no swap, at most an hour per stage. Reuse authenticated optical records. No additional encoder training, search over test thresholds or private pictures in the public record.
