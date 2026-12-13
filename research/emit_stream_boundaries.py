@@ -69,13 +69,14 @@ def settings(panel, fit):
         sources=sha(PROJECTION),
         count=len(info["quotations"]),
     )
-    assert sha(excerpt.CHOICE) == QUOTER and read(excerpt.CHOICE)["selected"] == "match"
+    assert sha(excerpt.CHOICE) == QUOTER and "match" in read(excerpt.CHOICE)["runs"]
     writer = first.settings(first.OLD, first.AUTH, first.BASE)
     return dict(
         panel=panel,
         fit=fit,
         old=BASELINE,
         quote=QUOTER,
+        quotation_mode="match",
         writer=writer,
         projection=PROJECTION_ID,
         files={p: sha(p) for p in CODE},
