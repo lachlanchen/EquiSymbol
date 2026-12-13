@@ -951,6 +951,7 @@ def main():
     cli.add_argument("--feature-glyphs", action="store_true", help="Intercept reversible learned glyph activations on both channels")
     cli.add_argument("--glyph-reader", nargs=2, metavar=("FILE", "SHA"), help="Use a specific verified dense or packed handwriting profile for the visual channel")
     cli.add_argument("--reading-room", help="Serving only. SHA of the extended source manifest")
+    cli.add_argument("--fast-field", action="store_true", help="Compile the equivalent local glyph projection for a verified reader")
     cli.add_argument("--basis", choices=["direct", "int8"], default="direct")
     cli.add_argument("--illustrated", dest="illustrated", help="Selected illustrated writer SHA")
     cli.add_argument("--mixed", help="Native picture word release SHA")
@@ -1008,9 +1009,15 @@ def main():
         writers = {}
         extensions = {}
         features = None
+        if p.fast_field and not p.glyph_reader:
+            cli.error("--fast-field requires --glyph-reader")
         if p.glyph_reader:
             from .stream_portable_ink import load as load_profile
-            features = load_profile(*p.glyph_reader)
+            features = load_profile(*p.glyph_reader, fast=p.fast_field)
+            if p.fast_field:
+                from .stream_fast_field import compiled
+
+                extensions["fast_field"] = compiled()[1]
             extensions["features"] = p.glyph_reader[1]
         elif p.feature_glyphs:
             from .stream_desk_features import load as load_features, IDENTITY as feature_id
