@@ -103,3 +103,27 @@ def test_cached_training_gradient_matches_memory():
         loss = -logits_cached.log_softmax(1)[:, -1].sum()
         loss.backward()
         assert torch.equal(net.layers[0].weight.grad[:, 6:], torch.zeros(32, 6)) != extra
+
+
+def test_no_class_key_on_intervention_inputs():
+    from research.prepare_stream_visual_match import Recording, specifications
+
+    rows = [
+        Recording(3 * j + i, "stust", str(j), str(i), (10, 10), str(i + 3 * j), "abc")
+        for j in range(32)
+        for i in range(3)
+    ]
+    members, reports, tables, queries, grades = specifications(
+        {"stust": rows}, np.random.default_rng(27)
+    )
+    assert len(tables) == 4 and reports["stust"]["sampled_keys"] == 32
+    for t in tables:
+        assert len(set(sum((list(pair) for pair in t["rows"]), []))) == 24
+        for k, q, v in t["rows"]:
+            assert members[k].label == members[q].label and members[k].hand != members[q].hand
+    for r, g in zip(queries, grades, strict=True):
+        assert set(r) == {"id", "pairs", "query", "language", "variant"}
+        assert (r["query"] == g["key"]) == (g["view"] == "exact")
+        assert members[r["query"]].label == members[g["key"]].label
+        assert dict(r["pairs"])[g["key"]] == g["expected"]
+        assert g["expected"] not in dict(r["pairs"])
