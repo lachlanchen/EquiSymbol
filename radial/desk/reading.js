@@ -59,12 +59,13 @@ function stage(on) {
   show("progress", on);
   if (on) set("progress", t("正在读取笔画…", "Reading marks…"));
 }
-const isLineRule = () => ["lines", "camera"].includes($("rule").value);
+const isLineRule = () => ["lines", "camera", "cuts"].includes($("rule").value);
 const shortAnswer = (op) => op === "answer-en" || op === "answer-zh";
 let lastPageRule = params.get("view") === "page" ? "lines" : null;
 function pageControls(image) {
   show("lineReading", image);
   show("lineOriginal", image);
+  show("lineCrops", image && service?.mode === "cuts");
   if (!image && isLineRule()) $("rule").value = "suggest";
   if (image && lastPageRule) $("rule").value = lastPageRule;
   action();
@@ -193,7 +194,7 @@ $("question").oninput = () => {
 $("rule").onchange = () => {
   if (source?.image) lastPageRule = isLineRule() ? $("rule").value : null;
   action();
-  if (info && ["camera", "lines"].includes(info.policy) !== isLineRule()) {
+  if (info && ["camera", "lines", "cuts"].includes(info.policy) !== isLineRule()) {
     empty();
     run({ inspect: true });
   } else if (info) run({ inspect: true });
@@ -277,7 +278,7 @@ async function paint(text) {
     for (const row of rows) ctx.fillText(row.line, 40, row.y);
     const picture = await new Promise((ok) => page.toBlob(ok, "image/png"));
     if (!picture) throw Error(t("无法生成页面。", "Could not render this page."));
-    lastPageRule = "lines";
+    lastPageRule = params.get("sensor") === "cuts" && service?.mode === "cuts" ? "cuts" : "lines";
     $("lineMinimum").value = "0";
     fileSource("page.png", { image: await read64(picture) }, picture);
     $("savePaper").href = portrait;

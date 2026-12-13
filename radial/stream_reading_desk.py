@@ -30,7 +30,9 @@ class DeskReader:
 def attach(agent, pointer, outlines, fit):
     if pointer is None:
         raise ValueError("Load a passage reader for the unified visual desk")
-    optical = OpticalReader.load(fit)
+    from . import stream_cut_reader as cuts
+
+    optical = cuts.restore(fit) if fit == cuts.PIN else OpticalReader.load(fit)
     bridge = Bridge(agent.joint, optical, outlines.eyes if outlines else None)
     pen = NativePen(agent.joint, agent.model.language, lexicon()[0])
     layer = optical.layer
@@ -137,7 +139,7 @@ def read(desk, body, reader):
     from .stream_desk import b64, decode
 
     policy = body.get("read", "exact")
-    printed = policy in ("lines", "camera")
+    printed = policy in ("lines", "camera", "cuts")
     if printed:
         witness, plane = lines(desk, body["input"])
     else:
@@ -170,17 +172,28 @@ def read(desk, body, reader):
 
         if reader.layout is None:
             reader.layout = flow.Model.load(PIN, MODEL / "flow")
-        proposal = resolve(
-            reader.layout,
-            witness,
-            "learned" if policy == "lines" else "camera",
-            confidence=threshold,
-            replace={i: r.letters[i] for i in entry.changed},
-        )
+        if policy == "cuts":
+            from .stream_cut_reader import from_estimates
+
+            if bridge.reader.label != "cuts":
+                raise ValueError("The cut reader is unavailable")
+            proposal = from_estimates(reader.layout, witness, r, threshold)
+        else:
+            proposal = resolve(
+                reader.layout,
+                witness,
+                "learned" if policy == "lines" else "camera",
+                confidence=threshold,
+                replace={i: r.letters[i] for i in entry.changed},
+            )
         chosen = proposal.original_order()
         inp = proposal.surface(bridge.joint)
         layout = proposal.record()
-        layout.update(weights=PIN, eqg=marked_file(bridge.joint, inp))
+        layout.update(
+            weights=PIN,
+            eqg=marked_file(bridge.joint, inp),
+            sensor="crops" if policy == "cuts" else "line",
+        )
     else:
         chosen = entry.decide(policy, threshold)
         inp = entry.materialize(bridge.joint, policy, threshold)
