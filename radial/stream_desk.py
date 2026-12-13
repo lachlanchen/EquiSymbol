@@ -418,6 +418,7 @@ class Desk(Studio):
         self.manuscript = None
         self.page_features = None
         self.search = None
+        self.signs = None
         self.leaves = {}
         self.writers = writers or {}
         self.sight = sight
@@ -600,6 +601,11 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work == "example-bank":
+            from .stream_drawing_desk import examples
+
+            send(examples(self, obj))
+            return
         if work in ("take-sign", "find-sign"):
             from .stream_search_desk import request
 
@@ -728,6 +734,7 @@ class Desk(Studio):
         if work not in ("inspect", "generate"):
             raise ValueError("Unknown operation")
         raw = mark(a, obj["input"])
+        source_original = raw
         other = mark(a, obj["question"]) if obj.get("question") is not None else None
         readback = None
         apply_ink = obj.get("project_outlines", self.outlines is not None)
@@ -784,6 +791,19 @@ class Desk(Studio):
                 if edited is not None:
                     intercept = self.features.convey(edited)
                     edited = intercept.restored
+        if self.signs is not None and self.signs.readers:
+            from .stream_drawing_desk import consult, open_surface, compose
+
+            link = consult(self, obj, source_original, q)
+            if link is not None:
+                info = open_surface(self, link[1])
+                s = time.perf_counter()
+                send(dict(event="surface", data=info, capture=s - t))
+                if work == "generate":
+                    result = compose(self, link, q, obj, send)
+                    z = time.perf_counter()
+                    send(dict(event="result", **result, capture=s - t, seconds=z - s, total=z - t))
+                return
         info = self.inspect_stream(q, edited)
         if decisions:
             info["sign_policy"] = [asdict(e) for e in decisions]
@@ -919,6 +939,9 @@ def main():
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
     cli.add_argument("--glyph-chat", nargs=2, metavar=("WRITER","SHA"),
                      help="Enable an illustrated chat adapter with its terminal fit digest")
+    index_model = cli.add_mutually_exclusive_group()
+    index_model.add_argument("--ink-index", metavar="SHA", help="Attach the visual article and example index")
+    index_model.add_argument("--ink-examples-only", metavar="SHA", help="Attach a local vocabulary only")
     print_model = cli.add_mutually_exclusive_group()
     print_model.add_argument("--script", help="Fit SHA of the page-level automatic print detector")
     print_model.add_argument(
@@ -1081,6 +1104,14 @@ def main():
             from .stream_search_desk import attach as attach_search
 
             search, extensions["find_glyphs"] = attach_search(page_model, outlines)
+        link = None
+        if p.ink_index or p.ink_examples_only:
+            from .stream_drawing_desk import Link
+
+            link = Link.attach(
+                a, writers, p.ink_index or p.ink_examples_only, examples_only=bool(p.ink_examples_only)
+            )
+            extensions["ink_index"] = link.about()
         if p.reading_room:
             from .stream_reading_room import ReadingRoom
             a.model.shelf=ReadingRoom.extend(a.model.shelf,HERE,p.reading_room)
@@ -1102,6 +1133,7 @@ def main():
         )
         app.manuscript, app.leaves = page_model, leaves
         app.search = search
+        app.signs = link
         if page_model is not None:
             from .stream_page_memory import Reuse
 

@@ -180,6 +180,46 @@
                   <pre></pre>
                 </details>
               </div>
+              <details id="inkBox" hidden>
+                <summary data-en="Personal glyphs · Compare by sight">我的字形 · 以图对照</summary>
+                <p class="note" data-en="Add one to five images of the same sign at a time. The model keeps a visual key and one original per sign. Save the file before leaving.">
+                  每次加入同一字形的 1 至 5 张图。模型为每个字形保留一个视觉向量和一张原图。离开前请保存。
+                </p>
+                <input type="file" id="inkLoad" accept=".eqb" hidden />
+                <input type="file" id="inkAdd" multiple accept="image/*,.eqg" hidden />
+                <input type="file" id="inkAsk" accept="image/*,.eqg" hidden />
+                <div class="tools">
+                  <button id="inkNew" data-en="Add sign">添加字形</button>
+                  <button id="inkCurrent" data-en="Add input">加入输入图</button>
+                  <button id="inkImport" data-en="Load .eqb">打开 .eqb</button>
+                  <button id="inkUndo" data-en="Undo" hidden>撤销</button>
+                </div>
+                <div id="inkSaved" hidden>
+                  <p class="note" id="inkStats"></p>
+                  <div class="tiles" id="inkStored"></div>
+                  <div class="spread details">
+                    <div class="tools">
+                      <button id="inkExport" data-en="Save .eqb">保存 .eqb</button>
+                      <button id="inkStream" data-en="Use as input">用作输入</button>
+                      <button id="inkRemove" data-en="Remove selected">移除选中项</button>
+                    </div>
+                  </div>
+                  <div class="tools">
+                    <button id="inkMatch" data-en="Compare a file">选图对照</button>
+                    <button id="inkSource" data-en="Compare input">对照输入图</button>
+                  </div>
+                  <div id="inkComparison" hidden>
+                    <div class="spread details">
+                      <div class="tiles" id="inkQuery"></div>
+                      <span aria-hidden="true">→</span>
+                      <div class="tiles" id="inkOutput"></div>
+                      <button class="inline" id="inkBack" data-en="Ask about this sign">用右图提问</button>
+                    </div>
+                    <p id="inkNote" class="note" role="status"></p>
+                    <p class="note" data-en="The score compares the saved shapes. It does not establish a reading.">分数只用于比较所存的字形，不能确定读音或字义。</p>
+                  </div>
+                </div>
+              </details>
             </div>
             <div class="deck">
               <details id="params">

@@ -95,6 +95,99 @@ const labelCells = (meta) =>
     num(meta.cells) + " 格 · " + num(meta.objects.length) + " 格原图",
     num(meta.cells) + " cells · " + num(meta.objects.length) + " picture slots",
   );
+let signs = null, chosen = -1, lastBank = null;
+function bankTools(available) {
+  for (const node of all("#inkBox button, #inkBox input")) node.disabled = !available;
+  if (!available) return;
+  const enabled = source && (source.image || (source.eqg && input?.cells === 1));
+  $("inkCurrent").disabled = !enabled || signs?.slots.length >= 32;
+  $("inkNew").disabled = signs?.slots.length >= 32;
+  $("inkSource").disabled = !enabled;
+  visible("inkBox", !!model.desk.extensions?.ink_index);
+}
+function bankDisplay() {
+  visible("inkUndo", lastBank);
+  visible("inkSaved", signs);
+  if (!signs) {
+    for (const id of ["inkStored", "inkQuery", "inkOutput"]) $(id).replaceChildren();
+    return;
+  }
+  const slots = signs.slots;
+  const label = "#" + (chosen + 1) + " × " + slots[chosen];
+  txt("inkStats", slots.length + "/32  ·  " + signs.bytes + t(" B 向量", " B visual keys") + "  ·  " + label);
+  tiles("inkStored", signs.sample, (i) => {
+    chosen = i;
+    bankDisplay();
+  }, chosen);
+  const m = signs.result;
+  visible("inkComparison", m);
+  if (m) {
+    tiles("inkQuery", signs.source, (i) => edit(signs.source, i));
+    tiles("inkOutput", signs.answer, (i) => edit(signs.answer, i));
+    const score = m.winner ? "  ·  " + m.winner.probability.toFixed(3) : "";
+    const reasons = {
+      blank: t("未检测到笔画。", "No strokes detected."),
+      ambiguous: t("多项得分相同。", "Several shapes tied."),
+      single_option: t("请再加一种字形以便比较。", "Add a second sign to compare."),
+      no_cutoff: t("没有可用的置信门槛。", "No calibrated threshold is available."),
+      low_confidence: t("匹配不确定。", "Uncertain match."),
+    };
+    const title = m.accepted
+      ? t("匹配样图 ", "Matched example ") + "#" + (m.winner.slot + 1)
+      : (reasons[m.reason] || "") + t("保留输入原图。", " Kept the original.");
+    txt("inkNote", title + score);
+  }
+  bankTools(model && !busy);
+}
+async function compareSigns(payload) {
+  const r = await stream({ op: "example-bank", bank: signs?.bank, ...payload });
+  if (r.event !== "examples") throw Error("Missing visual comparison");
+  if (signs && r.bank !== signs.bank) lastBank = signs;
+  signs = r;
+  chosen = r.result?.accepted ? r.result.winner.slot : r.slots.length - 1;
+  bankDisplay();
+}
+function useStream(wire, name) {
+  return wrap(() => srcOpen(asFile(wire), name, "", true, wire));
+}
+function takeFiles(id, process) {
+  $(id).onchange = () => {
+    const files = Array.from($(id).files);
+    $(id).value = "";
+    if (files.length) wrap(() => process(files));
+  };
+}
+takeFiles("inkAdd", async (files) => {
+  if (files.length > 5) throw Error(t("每个字形至多五张图。", "Use up to five images of one sign."));
+  return compareSigns({ examples: await Promise.all(files.map(loadBlob)) });
+});
+takeFiles("inkLoad", async ([f]) => compareSigns({ bank: await readFile(f) }));
+takeFiles("inkAsk", async ([f]) => compareSigns({ query: await loadBlob(f) }));
+$("inkNew").onclick = () => $("inkAdd").click();
+$("inkImport").onclick = () => $("inkLoad").click();
+$("inkMatch").onclick = () => $("inkAsk").click();
+$("inkExport").onclick = () => download64(signs.bank, "signs.eqb");
+$("inkBack").onclick = () => useStream(signs.answer, t("对照输出", "Comparison output"));
+$("inkStream").onclick = () => useStream(signs.sample, t("我的字形", "Personal glyphs"));
+$("inkSource").onclick = () => wrap(() => compareSigns({ query: primary() }));
+$("inkCurrent").onclick = () => wrap(() => compareSigns({ examples: [primary()] }));
+$("inkRemove").onclick = () => wrap(async () => {
+  if (signs.slots.length === 1) {
+    lastBank = signs;
+    signs = null;
+    chosen = -1;
+    bankDisplay();
+    return;
+  }
+  const keep = signs.slots.map((_, i) => i).filter((i) => i !== chosen);
+  return compareSigns({ keep });
+});
+$("inkUndo").onclick = () => {
+  signs = lastBank;
+  lastBank = null;
+  chosen = signs.slots.length - 1;
+  bankDisplay();
+};
 function controls() {
   const available = model && !busy,
     text = $("question").value.trim();
@@ -139,6 +232,7 @@ function controls() {
     b.disabled = !available;
   for (const b of all("#slotScores button, #justImages, #inPictures button, .forms button"))
     b.disabled = !available;
+  bankTools(available);
   $("inspect").disabled = !available || !(source || text);
   $("submit").disabled =
     !available ||
@@ -768,7 +862,16 @@ function primary() {
     : { text: $("question").value };
 }
 $("inspect").onclick = () =>
-  wrap(async () => showInput((await stream({ op: "inspect", ...material() })).data));
+  wrap(async () => {
+    const probe = { op: "inspect", ...material() };
+    if (source && model?.desk?.extensions?.ink_index?.uses.includes(route())) {
+      const words = $("question").value;
+      probe.route = route();
+      probe.question = scanAsk || (words.trim() ? { text: words } : null);
+      probe.references = $("tools").checked;
+    }
+    showInput((await stream(probe)).data);
+  });
 function tiles(id, wire, onPick, active = -1) {
   const list = $(id);
   list.replaceChildren();
@@ -1098,7 +1201,9 @@ function showInput(wire) {
   txt("inSummary", labelCells(wire) + " · " + num(wire.addresses.length) + t(" 个地址", " addresses"));
   let problem = "";
   visible("rawCuts", Boolean(wire.untouched));
-  if (wire.sign_policy?.some((d) => !d.assigned))
+  if (wire.visual_index)
+    problem = t("按原图查找，保留原始笔画。", "Visual search retains the original drawing.");
+  else if (wire.sign_policy?.some((d) => !d.assigned))
     problem = t(
       "古文字的读法把握不足。图形仍在字形流里，没有指定文字。",
       "Uncertain historical sign. The drawing remains in the stream without an assigned character.",
@@ -1123,7 +1228,9 @@ function showInput(wire) {
   visible("readWarning", problem);
   txt("readWarning", problem);
   let line = wire.estimate;
-  if (wire.sign_policy?.some((d) => !d.assigned && d.position === "input")) line = "";
+  if (wire.visual_index)
+    line = line ? t("候选词条 · ", "Possible entry · ") + line : t("未确定词条。", "No reliable match.");
+  else if (wire.sign_policy?.some((d) => !d.assigned && d.position === "input")) line = "";
   else if (wire.outlines?.cells) line = t("读入模型的字符", "Characters sent to the reader") + "\n" + line;
   else if (wire.book) line = t("模型推测的标题和时期", "Optical hypotheses") + "\n" + line;
   else if (line && (["camera", "columns"].includes(wire.kind) || wire.sign))
@@ -1174,6 +1281,7 @@ function showInput(wire) {
       bytes_per_word: wire.word_bytes,
       reading: wire.sign || undefined,
       sign_policy: wire.sign_policy || undefined,
+      visual_index: wire.visual_index || undefined,
       sight: wire.sight || undefined,
       observation: wire.source_ink?.fingerprint,
       page: wire.facsimile && { ...wire.facsimile, view: wire.facsimile.view?.fingerprint },
@@ -1346,6 +1454,14 @@ function answerView(r) {
     );
   if (r.trace.projection?.unresolved?.length)
     warning = t("存在未能解析的图片引用。", "One or more image references could not be resolved.");
+  if (r.trace.route === "visual_index") {
+    const vis = r.trace.consultation;
+    const msg = r.trace.found
+      ? t("字形推测 · ", "Visual match · ") + r.trace.key + "  ·  " + vis.confidence.toFixed(3)
+      : t("没有可靠读法，原字形直接输出。", "Uncertain reading. Returned the original drawing.");
+    if (!r.trace.found || !r.trace.intervention) warning = msg;
+    else warning = msg + " · " + warning;
+  }
   visible("resultNotice", warning);
   txt("resultNotice", warning);
   txt(
@@ -1963,6 +2079,7 @@ $("locale").onclick = () => {
     options();
     update();
     stats();
+    bankDisplay();
     if (input) showInput(input);
     if (result) answerView(result);
     if (currentReference !== undefined) reference($("sources"), currentReference);
