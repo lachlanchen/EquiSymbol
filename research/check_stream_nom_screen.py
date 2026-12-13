@@ -102,8 +102,9 @@ def browser(pg, pin, marks, packet, w, seq):
     same = download(pg, "getPage", "page.eqg")
     assert packet == same
     pg.evaluate("window.saved=null")
-    pg.locator("#nom-export").click()
-    pg.wait_for_function("window.saved!==null")
+    with expect_event(pg, "ink-paper"):
+        pg.locator("#nom-export").click()
+    expect(ready).to_be_enabled(timeout=30000)
     name, out = pg.evaluate("window.saved")
     assert name == "ink.html"
     paper = bytes(out)
