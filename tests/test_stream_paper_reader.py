@@ -94,3 +94,32 @@ def test_rendering():
     assert a != b and editions(ink) == (a, b)
     assert np.array_equal(np.array(Image.open(BytesIO(a))), ink)
     assert Image.open(BytesIO(b)).size == ink.shape[::-1]
+
+
+def test_grade_overlapping_ink():
+    from research import grade_stream_paper_questions as result
+    from research.stream_letter_coverage import Ink
+
+    marks = [([i, 0, i + 1, 1], "ink", 0, v, 0.8) for i, v in enumerate("abcad")]
+    one = {"reply": dict(left=3, right=5, anonymous=[0, 1])}
+    wrong = {"reply": dict(left=0, right=2, anonymous=[0, 1])}
+    row = dict(
+        plane=[5, 1],
+        angle=0,
+        deskew=0,
+        layout=marks,
+        reading="abcad",
+        edition="clean",
+        questions=[dict(original=wrong, reading=one, dual=one)] * 2,
+    )
+    view = Ink(np.arange(5), np.arange(5), [1, 5], row, 5)
+    item = dict(index=0, language="en", family="aaa", context="abcad")
+    refs = dict(labels=[["ad"], ["ab"]])
+    qs = [result.one(row, refs, item, view, j) for j in (0, 1)]
+    assert qs[0]["methods"]["dual"]["strict"] and not qs[0]["methods"]["original"]["covered"]
+    assert qs[1]["methods"]["original"]["covered"]
+    analysis = result.estimate(qs, [dict(edits=0, characters=5, returned=5, exact=True)])
+    assert analysis["reachable_both"] == 1 and analysis["methods"]["dual"]["both"] == 0
+    assert (
+        analysis["methods"]["dual"]["covered"] == 1 and analysis["dual_minus"]["original"]["lower"] == 0
+    )
