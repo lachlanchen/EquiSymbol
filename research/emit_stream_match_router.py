@@ -7,7 +7,8 @@ import time
 import numpy as np
 import torch
 
-from radial.stream_match_router import prompt, mix, MODES, Router
+from radial.stream_match_router import mix, MODES, Router, Routed
+from radial.stream_match_aligned import prompt
 from radial.stream_atlas import luminance, normalize
 from radial.stream_brush import tile
 from radial.stream_interleaved import Occurrences
@@ -47,7 +48,9 @@ def identities(pin):
     previous, h, doc = prior.frozen(EARLIER)
     if previous["bindings"]["fit"] != gate["bindings"]["previous"]:
         raise ValueError("Mismatch in earlier training state")
-    inputs = dict(previous=EARLIER, fit=pin, code=sha(__file__))
+    inputs = dict(
+        previous=EARLIER, fit=pin, code=sha(__file__), layout=sha("radial/stream_match_aligned.py")
+    )
     return inputs, previous, h, doc, gate, old
 
 
@@ -144,12 +147,16 @@ def answers(system, adapter, records, mode, views, gate):
     feedback = model.Feedback()
     rows = [None] * len(records)
     errors = []
+    strided = []
     torch.cuda.synchronize()
     start = time.perf_counter()
     for step, ids in enumerate(model.batches(records), 1):
         prompt_batch = prompt([records[i] for i in ids], writer.device, *views, gate)
         summary, delta = diagnostics(prompt_batch.occurrences)
         errors.append(delta)
+        orig = Routed.components(prompt_batch.occurrences)
+        aligned = prompt_batch.occurrences.components()
+        strided.append(torch.stack([(x - y).abs().amax() for x, y in zip(orig, aligned, strict=True)]))
         out = writer.generate(prompt_batch, model.LIMIT, field=True, wire=feedback)
         for i, ids_out, meta, attn in zip(ids, out, check.pop(out), summary.tolist(), strict=True):
             rows[i] = dict(
@@ -164,11 +171,14 @@ def answers(system, adapter, records, mode, views, gate):
     torch.cuda.synchronize()
     assert feedback.count == sum(len(r["actions"]) for r in rows)
     worst = float(torch.stack(errors).amax())
+    drift = torch.stack(strided).amax(0).tolist()
+    print("max deviation of strided and separate", drift, "new vs reference", worst, flush=True)
     assert worst <= 2e-6
     return rows, dict(
         requests=len(records),
         decisions=feedback.count,
         cue_error=worst,
+        stride_differences=drift,
         seconds=time.perf_counter() - start,
         batches=step,
         mode_changes=sum(r["basis"]["mode_changes"] for r in rows),
