@@ -172,6 +172,34 @@ def check_titles(native, other, questions, visits, roster):
     return fallback
 
 
+def confirm_panel(i, selection, expected, head, images):
+    """The public roster also has the four question hashes. Rebuild those here."""
+    order = sorted(
+        range(len(images)), key=lambda j: panel.h("dialogue/842001/" + head + "/" + images[j]["stage"])
+    )[:2]
+    assert expected["index"] == i and expected["order"] == order
+    visible = {
+        k: v for k, v in expected.items() if k not in ("head", "family", "pronunciation", "statement")
+    }
+    checks = []
+    for lang in (0, 1):
+        k = (i + 3 * lang) % 8
+        for rev in (0, 1):
+            a, b = [panel.CAPTIONS[images[j]["stage"]][lang] for j in (order[::-1] if rev else order)]
+            prompt = panel.FRAMES[lang][k].format(c=head, a=a, b=b)
+            checks.append(
+                dict(
+                    example=4 * i + 2 * lang + rev,
+                    index=i,
+                    language=lang,
+                    form=k,
+                    reverse=rev,
+                    sha=panel.h(prompt),
+                )
+            )
+    assert selection == dict(**visible, queries=checks)
+
+
 def sources():
     evidence = read(panel.REPORT)
     if sha(panel.KEY) != evidence["protected"]:
@@ -182,7 +210,7 @@ def sources():
         for i, (expected, selection) in enumerate(zip(key, evidence["panel"], strict=True)):
             p = library.lookup(expected["head"])
             tone, origin, _ = panel.edition.references(p)
-            assert selection == {k: expected[k] for k in selection} and i == expected["index"]
+            confirm_panel(i, selection, expected, p.head, portfolio(p))
             assert p.group == expected["family"] and panel.h(p.text()) == expected["record"]
             assert (p.head, tone.text, origin.quote()) == (
                 expected["head"],

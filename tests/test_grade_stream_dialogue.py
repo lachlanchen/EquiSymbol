@@ -111,3 +111,23 @@ def test_joints():
         ["en", "en", "zh", "zh"],
     )
     assert s["groups"] == 2 and s["interval"] == [0, 0]
+
+
+def test_public_queries_are_not_fields_of_the_key():
+    head = "例"
+    images = [{"stage": "oracle"}, {"stage": "bronze"}]
+    order = sorted([0, 1], key=lambda j: g.panel.h("dialogue/842001/" + head + "/" + images[j]["stage"]))
+    expected = dict(index=1, order=order, head=head, statement="source", family="a", pronunciation="x")
+    questions = []
+    for z, t in enumerate([1, 4]):
+        for d in range(2):
+            a, b = [g.panel.CAPTIONS[images[j]["stage"]][z] for j in order[:: 1 - 2 * d]]
+            h = g.panel.h(g.panel.FRAMES[z][t].format(c=head, a=a, b=b))
+            questions.append(
+                dict(example=4 + len(questions), index=1, language=z, reverse=d, form=t, sha=h)
+            )
+    pub = dict(index=1, order=order, queries=questions)
+    g.confirm_panel(1, pub, expected, head, images)
+    questions[3]["sha"] = questions[2]["sha"]
+    with pytest.raises(AssertionError):
+        g.confirm_panel(1, pub, expected, head, images)
