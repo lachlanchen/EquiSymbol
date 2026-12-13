@@ -1,0 +1,1583 @@
+{
+  "predictions": "db830f176567981b84cb95386f1e1af4e18854bb6d5cab79526fe4656911c317",
+  "source": "b811f3f71b6384b2004ade19a7e314d109c275fb6ef5a39f63c43a5c97c92932",
+  "ledger": "43eafe41cfccdf691a4c7b35c61caae77b107e105abf17cdff50b38c1311830a",
+  "reader_size": 21760,
+  "seed": 841302,
+  "resamples": 10000,
+  "panels": {
+    "test": {
+      "groups": 4,
+      "arms": {
+        "published": {
+          "counts": {
+            "pages": 112,
+            "reference": 22033,
+            "oov": 5068,
+            "missing_type": 4047,
+            "returned": 23634,
+            "empties": 0,
+            "proposed": 23634,
+            "edits": 12582,
+            "raw_edits": 12585,
+            "raw_reference": 22036,
+            "exact": 0,
+            "labels": 22032,
+            "ordered": 21515,
+            "spatial": 21521,
+            "edges": 21523,
+            "all": 22032,
+            "all_ordered": 21515,
+            "all_correct": 11399,
+            "representable": 16964,
+            "representable_ordered": 16574,
+            "representable_correct": 11399,
+            "supplementary": 4822,
+            "supplementary_ordered": 4697,
+            "supplementary_correct": 0,
+            "uncertain": 243,
+            "uncertain_ordered": 221,
+            "uncertain_correct": 27,
+            "order_cost": 6,
+            "compound_or_absent": 4,
+            "compound_or_absent_ordered": 4,
+            "compound_or_absent_correct": 0
+          },
+          "micro": {
+            "cer": 0.5710525121408796,
+            "oov": 0.23001860845095992,
+            "ordered_f1": 0.9422765295843735,
+            "ordered_precision": 0.9103410341034104,
+            "ordered_recall": 0.9765341321713871,
+            "spatial_f1": 0.94253930714317,
+            "spatial_precision": 0.9105949056444106,
+            "spatial_recall": 0.9768064633260711,
+            "lost_to_order": 0.0002627775587965564,
+            "located_and_read": 0.5173838053740014
+          },
+          "macro": {
+            "cer": 0.5750771235361483,
+            "oov": 0.233265271311052,
+            "ordered_f1": 0.9439721314684243,
+            "ordered_precision": 0.9417206563431963,
+            "ordered_recall": 0.9487826800690987,
+            "spatial_f1": 0.9442078239949441,
+            "spatial_precision": 0.9419542763251052,
+            "spatial_recall": 0.9490208536431075,
+            "lost_to_order": 0.00023569252651972628,
+            "located_and_read": 0.4738804260676881
+          },
+          "by_book": {
+            "00a9b50cc9b7bbddd8aed067f281581373a14448f3cb5c073bd13f8a1cf2cc1f": {
+              "cer": 0.41747851002865327,
+              "oov": 0.11432664756446992,
+              "ordered_f1": 0.971356003950896,
+              "ordered_precision": 0.9569085348901862,
+              "ordered_recall": 0.9862464183381089,
+              "spatial_f1": 0.9716382108085226,
+              "spatial_precision": 0.9571865443425076,
+              "spatial_recall": 0.9865329512893983,
+              "lost_to_order": 0.0002822068576265879,
+              "located_and_read": 0.6183381088825215
+            },
+            "22a7b0b475d062afd5382782b3599c1ab476618342447968a2c5c3334f2e996d": {
+              "cer": 0.575950742484607,
+              "oov": 0.2437522636725824,
+              "ordered_f1": 0.9404566584632212,
+              "ordered_precision": 0.8903054620761066,
+              "ordered_recall": 0.9965951898000579,
+              "spatial_f1": 0.9406617445993984,
+              "spatial_precision": 0.8904996117007508,
+              "spatial_recall": 0.9968125181106926,
+              "lost_to_order": 0.00020508613617720162,
+              "located_and_read": 0.5460011590843233
+            },
+            "2813961f181b61d81d996e25835778a5504a37d5699694c6df6f8e1ade863b47": {
+              "cer": 0.6721274685816876,
+              "oov": 0.2735637342908438,
+              "ordered_f1": 0.9250740150307447,
+              "ordered_precision": 0.9389736477115118,
+              "ordered_recall": 0.9115798922800719,
+              "spatial_f1": 0.9255294921430198,
+              "spatial_precision": 0.9394359685621821,
+              "spatial_recall": 0.9120287253141831,
+              "lost_to_order": 0.00045547711227511556,
+              "located_and_read": 0.3588420107719928
+            },
+            "2f3a582022a760b6be32d2e757c33b55a09ad755015585593e5c279e00529e61": {
+              "cer": 0.6347517730496454,
+              "oov": 0.30141843971631205,
+              "ordered_f1": 0.9390018484288355,
+              "ordered_precision": 0.9806949806949807,
+              "ordered_recall": 0.900709219858156,
+              "spatial_f1": 0.9390018484288355,
+              "spatial_precision": 0.9806949806949807,
+              "spatial_recall": 0.900709219858156,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.3723404255319149
+            }
+          }
+        },
+        "calibrated": {
+          "counts": {
+            "pages": 112,
+            "reference": 22033,
+            "oov": 5068,
+            "missing_type": 4047,
+            "returned": 22490,
+            "empties": 0,
+            "proposed": 22490,
+            "edits": 11212,
+            "raw_edits": 11215,
+            "raw_reference": 22036,
+            "exact": 0,
+            "labels": 22032,
+            "ordered": 21790,
+            "spatial": 21796,
+            "edges": 21797,
+            "all": 22032,
+            "all_ordered": 21790,
+            "all_correct": 11475,
+            "representable": 16964,
+            "representable_ordered": 16760,
+            "representable_correct": 11475,
+            "supplementary": 4822,
+            "supplementary_ordered": 4785,
+            "supplementary_correct": 0,
+            "uncertain": 243,
+            "uncertain_ordered": 222,
+            "uncertain_correct": 29,
+            "order_cost": 6,
+            "compound_or_absent": 4,
+            "compound_or_absent_ordered": 4,
+            "compound_or_absent_correct": 0
+          },
+          "micro": {
+            "cer": 0.5088730540552807,
+            "oov": 0.23001860845095992,
+            "ordered_f1": 0.97884192084812,
+            "ordered_precision": 0.9688750555802579,
+            "ordered_recall": 0.9890159767610748,
+            "spatial_f1": 0.9791114505188446,
+            "spatial_precision": 0.9691418408181414,
+            "spatial_recall": 0.989288307915759,
+            "lost_to_order": 0.00026952967072457756,
+            "located_and_read": 0.5208333333333334
+          },
+          "macro": {
+            "cer": 0.5331074928194471,
+            "oov": 0.233265271311052,
+            "ordered_f1": 0.9775282492230146,
+            "ordered_precision": 0.9808387954141895,
+            "ordered_recall": 0.9747063128403191,
+            "spatial_f1": 0.977750478662685,
+            "spatial_precision": 0.9810606502713174,
+            "spatial_recall": 0.9749289573057695,
+            "lost_to_order": 0.00022222943967048492,
+            "located_and_read": 0.4844011525804651
+          },
+          "by_book": {
+            "00a9b50cc9b7bbddd8aed067f281581373a14448f3cb5c073bd13f8a1cf2cc1f": {
+              "cer": 0.3813753581661891,
+              "oov": 0.11432664756446992,
+              "ordered_f1": 0.9933946008041356,
+              "ordered_precision": 0.9956822107081175,
+              "ordered_recall": 0.9911174785100286,
+              "spatial_f1": 0.9933946008041356,
+              "spatial_precision": 0.9956822107081175,
+              "spatial_recall": 0.9911174785100286,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.6229226361031519
+            },
+            "22a7b0b475d062afd5382782b3599c1ab476618342447968a2c5c3334f2e996d": {
+              "cer": 0.4961970300615719,
+              "oov": 0.2437522636725824,
+              "ordered_f1": 0.9777082518576456,
+              "ordered_precision": 0.9599944145779515,
+              "ordered_recall": 0.9960880904085773,
+              "spatial_f1": 0.9779215700216873,
+              "spatial_precision": 0.9602038679047685,
+              "spatial_recall": 0.9963054187192119,
+              "lost_to_order": 0.00021331816404168702,
+              "located_and_read": 0.544045204288612
+            },
+            "2813961f181b61d81d996e25835778a5504a37d5699694c6df6f8e1ade863b47": {
+              "cer": 0.6413824057450629,
+              "oov": 0.2735637342908438,
+              "ordered_f1": 0.9717374169575498,
+              "ordered_precision": 0.9751412429378531,
+              "ordered_recall": 0.9683572710951526,
+              "spatial_f1": 0.97241301655219,
+              "spatial_precision": 0.975819209039548,
+              "spatial_recall": 0.9690305206463196,
+              "lost_to_order": 0.0006755995946402527,
+              "located_and_read": 0.3770197486535009
+            },
+            "2f3a582022a760b6be32d2e757c33b55a09ad755015585593e5c279e00529e61": {
+              "cer": 0.6134751773049646,
+              "oov": 0.30141843971631205,
+              "ordered_f1": 0.9672727272727273,
+              "ordered_precision": 0.9925373134328358,
+              "ordered_recall": 0.9432624113475178,
+              "spatial_f1": 0.9672727272727273,
+              "spatial_precision": 0.9925373134328358,
+              "spatial_recall": 0.9432624113475178,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.39361702127659576
+            }
+          }
+        },
+        "adapted": {
+          "counts": {
+            "pages": 112,
+            "reference": 22033,
+            "oov": 5068,
+            "missing_type": 4047,
+            "returned": 22134,
+            "empties": 0,
+            "proposed": 22134,
+            "edits": 10784,
+            "raw_edits": 10787,
+            "raw_reference": 22036,
+            "exact": 0,
+            "labels": 22032,
+            "ordered": 21912,
+            "spatial": 21918,
+            "edges": 21919,
+            "all": 22032,
+            "all_ordered": 21912,
+            "all_correct": 11404,
+            "representable": 16964,
+            "representable_ordered": 16859,
+            "representable_correct": 11404,
+            "supplementary": 4822,
+            "supplementary_ordered": 4808,
+            "supplementary_correct": 0,
+            "uncertain": 243,
+            "uncertain_ordered": 231,
+            "uncertain_correct": 25,
+            "order_cost": 6,
+            "compound_or_absent": 4,
+            "compound_or_absent_ordered": 4,
+            "compound_or_absent_correct": 0
+          },
+          "micro": {
+            "cer": 0.48944764671175056,
+            "oov": 0.23001860845095992,
+            "ordered_f1": 0.9922564868903682,
+            "ordered_precision": 0.9899701816210356,
+            "ordered_recall": 0.9945533769063181,
+            "spatial_f1": 0.9925281891047412,
+            "spatial_precision": 0.99024125779344,
+            "spatial_recall": 0.9948257080610022,
+            "lost_to_order": 0.0002717022143730041,
+            "located_and_read": 0.5176107480029049
+          },
+          "macro": {
+            "cer": 0.5222217858346403,
+            "oov": 0.233265271311052,
+            "ordered_f1": 0.9904671862852396,
+            "ordered_precision": 0.9895345092384534,
+            "ordered_recall": 0.9914212477968305,
+            "spatial_f1": 0.9906888545100743,
+            "spatial_precision": 0.9897552105141227,
+            "spatial_recall": 0.991643892262281,
+            "lost_to_order": 0.0002216682248347701,
+            "located_and_read": 0.48489463220821494
+          },
+          "by_book": {
+            "00a9b50cc9b7bbddd8aed067f281581373a14448f3cb5c073bd13f8a1cf2cc1f": {
+              "cer": 0.3702005730659026,
+              "oov": 0.11432664756446992,
+              "ordered_f1": 0.9981378026070763,
+              "ordered_precision": 0.9979948438842738,
+              "ordered_recall": 0.9982808022922636,
+              "spatial_f1": 0.9981378026070763,
+              "spatial_precision": 0.9979948438842738,
+              "spatial_recall": 0.9982808022922636,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.6315186246418338
+            },
+            "22a7b0b475d062afd5382782b3599c1ab476618342447968a2c5c3334f2e996d": {
+              "cer": 0.46526620789568995,
+              "oov": 0.2437522636725824,
+              "ordered_f1": 0.9917946864268932,
+              "ordered_precision": 0.9897554289012337,
+              "ordered_recall": 0.9938423645320197,
+              "spatial_f1": 0.9920115669618652,
+              "spatial_precision": 0.9899718635019118,
+              "spatial_recall": 0.9940596928426543,
+              "lost_to_order": 0.00021688053497204152,
+              "located_and_read": 0.5411474934801507
+            },
+            "2813961f181b61d81d996e25835778a5504a37d5699694c6df6f8e1ade863b47": {
+              "cer": 0.6505834829443446,
+              "oov": 0.2735637342908438,
+              "ordered_f1": 0.9897298504130386,
+              "ordered_precision": 0.9846734784540204,
+              "ordered_recall": 0.99483842010772,
+              "spatial_f1": 0.9903996427774057,
+              "spatial_precision": 0.9853398489560196,
+              "spatial_recall": 0.9955116696588869,
+              "lost_to_order": 0.0006697923643670389,
+              "located_and_read": 0.362657091561939
+            },
+            "2f3a582022a760b6be32d2e757c33b55a09ad755015585593e5c279e00529e61": {
+              "cer": 0.6028368794326241,
+              "oov": 0.30141843971631205,
+              "ordered_f1": 0.9822064056939501,
+              "ordered_precision": 0.9857142857142858,
+              "ordered_recall": 0.9787234042553191,
+              "spatial_f1": 0.9822064056939501,
+              "spatial_precision": 0.9857142857142858,
+              "spatial_recall": 0.9787234042553191,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.40425531914893614
+            }
+          }
+        },
+        "geometry": {
+          "counts": {
+            "pages": 112,
+            "reference": 22033,
+            "oov": 5068,
+            "missing_type": 4047,
+            "returned": 23398,
+            "empties": 0,
+            "proposed": 23398,
+            "edits": 11946,
+            "raw_edits": 11949,
+            "raw_reference": 22036,
+            "exact": 0,
+            "labels": 22032,
+            "ordered": 21932,
+            "spatial": 21939,
+            "edges": 21940,
+            "all": 22032,
+            "all_ordered": 21932,
+            "all_correct": 11505,
+            "representable": 16964,
+            "representable_ordered": 16878,
+            "representable_correct": 11505,
+            "supplementary": 4822,
+            "supplementary_ordered": 4809,
+            "supplementary_correct": 0,
+            "uncertain": 243,
+            "uncertain_ordered": 228,
+            "uncertain_correct": 30,
+            "order_cost": 7,
+            "compound_or_absent": 4,
+            "compound_or_absent_ordered": 4,
+            "compound_or_absent_correct": 0
+          },
+          "micro": {
+            "cer": 0.5421867199201198,
+            "oov": 0.23001860845095992,
+            "ordered_f1": 0.9655293858683689,
+            "ordered_precision": 0.9373450722283956,
+            "ordered_recall": 0.9954611474219317,
+            "spatial_f1": 0.9658375522782302,
+            "spatial_precision": 0.9376442430977007,
+            "spatial_recall": 0.9957788671023965,
+            "lost_to_order": 0.00030816640986131016,
+            "located_and_read": 0.5221949891067538
+          },
+          "macro": {
+            "cer": 0.5557466555082586,
+            "oov": 0.233265271311052,
+            "ordered_f1": 0.9728885144068504,
+            "ordered_precision": 0.9564277924929734,
+            "ordered_recall": 0.9903069941663821,
+            "spatial_f1": 0.9731232923831161,
+            "spatial_precision": 0.9566569241290911,
+            "spatial_recall": 0.9905477493243854,
+            "lost_to_order": 0.00023477797626564323,
+            "located_and_read": 0.48646043458065136
+          },
+          "by_book": {
+            "00a9b50cc9b7bbddd8aed067f281581373a14448f3cb5c073bd13f8a1cf2cc1f": {
+              "cer": 0.395702005730659,
+              "oov": 0.11432664756446992,
+              "ordered_f1": 0.9877840909090909,
+              "ordered_precision": 0.9794366197183099,
+              "ordered_recall": 0.9962750716332378,
+              "spatial_f1": 0.9877840909090909,
+              "spatial_precision": 0.9794366197183099,
+              "spatial_recall": 0.9962750716332378,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.6243553008595989
+            },
+            "22a7b0b475d062afd5382782b3599c1ab476618342447968a2c5c3334f2e996d": {
+              "cer": 0.5377761680550526,
+              "oov": 0.2437522636725824,
+              "ordered_f1": 0.9584608961870303,
+              "ordered_precision": 0.9220214190093708,
+              "ordered_recall": 0.9978991596638656,
+              "spatial_f1": 0.958739215140551,
+              "spatial_precision": 0.922289156626506,
+              "spatial_recall": 0.9981889307447117,
+              "lost_to_order": 0.00027831895352070646,
+              "located_and_read": 0.5450594030715734
+            },
+            "2813961f181b61d81d996e25835778a5504a37d5699694c6df6f8e1ade863b47": {
+              "cer": 0.6653949730700179,
+              "oov": 0.2735637342908438,
+              "ordered_f1": 0.9700440528634361,
+              "ordered_precision": 0.9524221453287197,
+              "ordered_recall": 0.9883303411131059,
+              "spatial_f1": 0.970704845814978,
+              "spatial_precision": 0.9530709342560554,
+              "spatial_recall": 0.9890035906642729,
+              "lost_to_order": 0.0006607929515418665,
+              "located_and_read": 0.37926391382405744
+            },
+            "2f3a582022a760b6be32d2e757c33b55a09ad755015585593e5c279e00529e61": {
+              "cer": 0.624113475177305,
+              "oov": 0.30141843971631205,
+              "ordered_f1": 0.9752650176678446,
+              "ordered_precision": 0.971830985915493,
+              "ordered_recall": 0.9787234042553191,
+              "spatial_f1": 0.9752650176678446,
+              "spatial_precision": 0.971830985915493,
+              "spatial_recall": 0.9787234042553191,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.3971631205673759
+            }
+          }
+        },
+        "weights": {
+          "counts": {
+            "pages": 112,
+            "reference": 22033,
+            "oov": 5068,
+            "missing_type": 4047,
+            "returned": 22140,
+            "empties": 0,
+            "proposed": 22140,
+            "edits": 11206,
+            "raw_edits": 11209,
+            "raw_reference": 22036,
+            "exact": 0,
+            "labels": 22032,
+            "ordered": 21896,
+            "spatial": 21903,
+            "edges": 21905,
+            "all": 22032,
+            "all_ordered": 21896,
+            "all_correct": 10995,
+            "representable": 16964,
+            "representable_ordered": 16852,
+            "representable_correct": 10995,
+            "supplementary": 4822,
+            "supplementary_ordered": 4799,
+            "supplementary_correct": 0,
+            "uncertain": 243,
+            "uncertain_ordered": 229,
+            "uncertain_correct": 26,
+            "order_cost": 7,
+            "compound_or_absent": 4,
+            "compound_or_absent_ordered": 4,
+            "compound_or_absent_correct": 0
+          },
+          "micro": {
+            "cer": 0.5086007352607452,
+            "oov": 0.23001860845095992,
+            "ordered_f1": 0.991397265235896,
+            "ordered_precision": 0.9889792231255646,
+            "ordered_recall": 0.9938271604938271,
+            "spatial_f1": 0.9917142080956262,
+            "spatial_precision": 0.9892953929539295,
+            "spatial_recall": 0.9941448801742919,
+            "lost_to_order": 0.0003169428597301627,
+            "located_and_read": 0.4990468409586057
+          },
+          "macro": {
+            "cer": 0.5487746315210846,
+            "oov": 0.233265271311052,
+            "ordered_f1": 0.9888974921147212,
+            "ordered_precision": 0.9885139815207935,
+            "ordered_recall": 0.989296038890138,
+            "spatial_f1": 0.9891755056751628,
+            "spatial_precision": 0.9887912639826549,
+            "spatial_recall": 0.9895747874848523,
+            "lost_to_order": 0.00027801356044146464,
+            "located_and_read": 0.4571766435259086
+          },
+          "by_book": {
+            "00a9b50cc9b7bbddd8aed067f281581373a14448f3cb5c073bd13f8a1cf2cc1f": {
+              "cer": 0.37822349570200575,
+              "oov": 0.11432664756446992,
+              "ordered_f1": 0.9972759856630824,
+              "ordered_precision": 0.9979913916786227,
+              "ordered_recall": 0.9965616045845272,
+              "spatial_f1": 0.9972759856630824,
+              "spatial_precision": 0.9979913916786227,
+              "spatial_recall": 0.9965616045845272,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.6234957020057307
+            },
+            "22a7b0b475d062afd5382782b3599c1ab476618342447968a2c5c3334f2e996d": {
+              "cer": 0.47960883737776167,
+              "oov": 0.2437522636725824,
+              "ordered_f1": 0.9910833543915382,
+              "ordered_precision": 0.9877671439879111,
+              "ordered_recall": 0.994421906693712,
+              "spatial_f1": 0.9912999530702863,
+              "spatial_precision": 0.9879830179175362,
+              "spatial_recall": 0.9946392350043466,
+              "lost_to_order": 0.00021659867874812555,
+              "located_and_read": 0.52883222254419
+            },
+            "2813961f181b61d81d996e25835778a5504a37d5699694c6df6f8e1ade863b47": {
+              "cer": 0.6918761220825853,
+              "oov": 0.2735637342908438,
+              "ordered_f1": 0.9885829415715245,
+              "ordered_precision": 0.9861545332737829,
+              "ordered_recall": 0.9910233393177738,
+              "spatial_f1": 0.9894783971345422,
+              "spatial_precision": 0.9870477891916034,
+              "spatial_recall": 0.9919210053859964,
+              "lost_to_order": 0.000895455563017733,
+              "located_and_read": 0.31822262118491923
+            },
+            "2f3a582022a760b6be32d2e757c33b55a09ad755015585593e5c279e00529e61": {
+              "cer": 0.6453900709219859,
+              "oov": 0.30141843971631205,
+              "ordered_f1": 0.9786476868327402,
+              "ordered_precision": 0.9821428571428571,
+              "ordered_recall": 0.975177304964539,
+              "spatial_f1": 0.9786476868327402,
+              "spatial_precision": 0.9821428571428571,
+              "spatial_recall": 0.975177304964539,
+              "lost_to_order": 0.0,
+              "located_and_read": 0.35815602836879434
+            }
+          }
+        }
+      },
+      "relative_to": {
+        "published": {
+          "cer_gain": {
+            "mean": 0.05285533770150798,
+            "ci": [
+              0.026729439627182106,
+              0.09099212434594309
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "ordered_f1_gain": {
+            "mean": 0.04649505481681518,
+            "ci": [
+              0.032920855983053166,
+              0.05929301585299909
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "spatial_f1_gain": {
+            "mean": 0.04648103051513022,
+            "ci": [
+              0.032712149439531935,
+              0.059453752292068035
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "located_and_read_gain": {
+            "mean": 0.011014206140526783,
+            "ci": [
+              -0.0005192924071132365,
+              0.024889940410252498
+            ],
+            "wins": 3,
+            "ties": 0,
+            "losses": 1
+          }
+        },
+        "calibrated": {
+          "cer_gain": {
+            "mean": 0.0108857069848068,
+            "ci": [
+              -0.004107111624389689,
+              0.025857691092496582
+            ],
+            "wins": 3,
+            "ties": 0,
+            "losses": 1
+          },
+          "ordered_f1_gain": {
+            "mean": 0.012938937062224987,
+            "ci": [
+              0.007290820957511268,
+              0.017015933733928512
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "spatial_f1_gain": {
+            "mean": 0.012938375847389272,
+            "ci": [
+              0.007290820957511268,
+              0.01701246890395619
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "located_and_read_gain": {
+            "mean": 0.00049347962774976,
+            "ci": [
+              -0.008630183950011638,
+              0.009617143205511158
+            ],
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "geometry": {
+          "cer_gain": {
+            "mean": 0.0335248696736183,
+            "ci": [
+              0.017483975760444068,
+              0.059701619055692184
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "ordered_f1_gain": {
+            "mean": 0.017578671878389074,
+            "ci": [
+              0.008647549862045467,
+              0.027588770604393464
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "spatial_f1_gain": {
+            "mean": 0.0175655621269582,
+            "ci": [
+              0.008647549862045467,
+              0.027542691790481966
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "located_and_read_gain": {
+            "mean": -0.0015658023724365033,
+            "ci": [
+              -0.010682067051198785,
+              0.0071277611818975906
+            ],
+            "wins": 2,
+            "ties": 0,
+            "losses": 2
+          }
+        },
+        "weights": {
+          "cer_gain": {
+            "mean": 0.026552845686444324,
+            "ci": [
+              0.011182776059087435,
+              0.04192291531380121
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "ordered_f1_gain": {
+            "mean": 0.0015696941705182488,
+            "ci": [
+              0.000786574489674452,
+              0.0028844933819059393
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "spatial_f1_gain": {
+            "mean": 0.0015133488349115543,
+            "ci": [
+              0.0007640218294000523,
+              0.0028844933819059393
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          },
+          "located_and_read_gain": {
+            "mean": 0.027717988682306335,
+            "ci": [
+              0.010169096786031895,
+              0.045266880578580776
+            ],
+            "wins": 4,
+            "ties": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    "reserved": {
+      "groups": 24,
+      "arms": {
+        "published": {
+          "counts": {
+            "pages": 48,
+            "reference": 13648,
+            "oov": 196,
+            "missing_type": 36,
+            "returned": 14137,
+            "empties": 0,
+            "proposed": 14137,
+            "edits": 6690,
+            "raw_edits": 6867,
+            "raw_reference": 13859,
+            "exact": 0
+          },
+          "micro": {
+            "cer": 0.49018171160609614,
+            "oov": 0.014361078546307152
+          },
+          "macro": {
+            "cer": 0.4912502188921515,
+            "oov": 0.017344597907286013
+          },
+          "by_book": {
+            "993fe72002a0a8eb01a0aed4ae52d0aa2b38f699234b1e68968971cd8874450b": {
+              "cer": 0.3715277777777778,
+              "oov": 0.059027777777777776
+            },
+            "99f611c10d01b5b34fe1ff87e2f0f3a9ab63a8ffca2a382118200b2964dbe5e6": {
+              "cer": 0.9267015706806283,
+              "oov": 0.02617801047120419
+            },
+            "9c61713475c29cc4f372944439ab63df40376308a2012446c1850a318fbfb9ec": {
+              "cer": 0.8073817762399077,
+              "oov": 0.0
+            },
+            "9e5b60265225bacf422b41b807a8551d074cdad7711dac5f1b75ab7fb7a645e9": {
+              "cer": 0.3751493428912784,
+              "oov": 0.0
+            },
+            "a51b138fad8df09f46b20d8d2b3948121f24f7644fe186c164241cb8e78379d1": {
+              "cer": 0.39418416801292405,
+              "oov": 0.0420032310177706
+            },
+            "a60298d0f6f4f1538c47e306f4ca9176d20139c981fb63e270ed282039669a50": {
+              "cer": 0.5451197053406999,
+              "oov": 0.0
+            },
+            "a6d1ef50fc0b90a975fe4a545758f80a14fd490e5b3d429b257beb62369ba14b": {
+              "cer": 0.8545454545454545,
+              "oov": 0.07272727272727272
+            },
+            "a774662e6414a1910ac76334be6a1674d4a2834b47a0b9f26efc9492848070e0": {
+              "cer": 0.7289256198347107,
+              "oov": 0.03636363636363636
+            },
+            "ab881d6bdd602726052da20d4d4164b1e84ab44e8c72f781e4fa2781d1aef3c0": {
+              "cer": 0.15432098765432098,
+              "oov": 0.037037037037037035
+            },
+            "abdae01f9447944097f8d6dcbe4da2c5b3ae3def5931d29465555e172de79f75": {
+              "cer": 0.29882044560943644,
+              "oov": 0.0
+            },
+            "adbdfbb29cc4cda5c6fdc1abb43908e39852e7bd63ce50ee9bdac6dc544dd709": {
+              "cer": 0.1801470588235294,
+              "oov": 0.0
+            },
+            "b1159f3885719b356623542506c4fe1f907a2bdfe5e8d1ddfe6088818c0c991b": {
+              "cer": 0.6464379947229552,
+              "oov": 0.0
+            },
+            "b15c81de3c4f02baa656c822f6091dd7eaa9544796e718fadb6459ab5595c2bd": {
+              "cer": 0.26323529411764707,
+              "oov": 0.03235294117647059
+            },
+            "b1a5b27c7cc8b564cb19895fac607faada401fa3cd616e428a74663c0496ebd7": {
+              "cer": 0.3054331864904552,
+              "oov": 0.023494860499265784
+            },
+            "b83796df6918939a5af724c7b0dcb49b3c53aad4014229389171c01fad8101ba": {
+              "cer": 0.9148494288681205,
+              "oov": 0.005192107995846314
+            },
+            "beaf2ee2906ceec32b00a82b5bb53215af502b063769961fa96a3aac3841effc": {
+              "cer": 0.5315126050420168,
+              "oov": 0.02100840336134454
+            },
+            "bee48cb67840a2b5d46d8c7e8e3d400ddd74bcc5813861768745b615dc70b47a": {
+              "cer": 0.31981981981981983,
+              "oov": 0.04504504504504504
+            },
+            "bf8fd95468c90090f38e34917d596309543b721954239cbe4f8b4694d48801b6": {
+              "cer": 0.47489823609226595,
+              "oov": 0.0
+            },
+            "c04f8d94cbb37d21d479e1b53cd636baf6fbad33587204b424c373adaab1114f": {
+              "cer": 0.3416289592760181,
+              "oov": 0.0
+            },
+            "c160b9fc9206491705e26e0f148e2d9c3d773696ed1fd4e92a68be539c3848af": {
+              "cer": 0.5317559153175592,
+              "oov": 0.0
+            },
+            "c2a70d3bc53ca3b94817ddfd303d35daceade3b451a2b1e4356cd5926c4dbdd0": {
+              "cer": 0.32222222222222224,
+              "oov": 0.0
+            },
+            "c59833ca57babfeae964c884d4021fbad8ee9856b7b7dcc79333fc517e900788": {
+              "cer": 0.23013245033112584,
+              "oov": 0.0016556291390728477
+            },
+            "c75d96e6b366f537d050b36d5f460eaf418275664512c88b28c345997645662f": {
+              "cer": 0.5301204819277109,
+              "oov": 0.0
+            },
+            "c8cde054f0cb1738d6ffd3272f51c2b7871c235447ad48f3023c64c4cdbfa46d": {
+              "cer": 0.7411347517730497,
+              "oov": 0.014184397163120567
+            }
+          }
+        },
+        "calibrated": {
+          "counts": {
+            "pages": 48,
+            "reference": 13648,
+            "oov": 196,
+            "missing_type": 36,
+            "returned": 13188,
+            "empties": 0,
+            "proposed": 13188,
+            "edits": 6694,
+            "raw_edits": 6876,
+            "raw_reference": 13859,
+            "exact": 0
+          },
+          "micro": {
+            "cer": 0.49047479484173506,
+            "oov": 0.014361078546307152
+          },
+          "macro": {
+            "cer": 0.4872306836512072,
+            "oov": 0.017344597907286013
+          },
+          "by_book": {
+            "993fe72002a0a8eb01a0aed4ae52d0aa2b38f699234b1e68968971cd8874450b": {
+              "cer": 0.33912037037037035,
+              "oov": 0.059027777777777776
+            },
+            "99f611c10d01b5b34fe1ff87e2f0f3a9ab63a8ffca2a382118200b2964dbe5e6": {
+              "cer": 0.8691099476439791,
+              "oov": 0.02617801047120419
+            },
+            "9c61713475c29cc4f372944439ab63df40376308a2012446c1850a318fbfb9ec": {
+              "cer": 0.7704728950403691,
+              "oov": 0.0
+            },
+            "9e5b60265225bacf422b41b807a8551d074cdad7711dac5f1b75ab7fb7a645e9": {
+              "cer": 0.2807646356033453,
+              "oov": 0.0
+            },
+            "a51b138fad8df09f46b20d8d2b3948121f24f7644fe186c164241cb8e78379d1": {
+              "cer": 0.3764135702746365,
+              "oov": 0.0420032310177706
+            },
+            "a60298d0f6f4f1538c47e306f4ca9176d20139c981fb63e270ed282039669a50": {
+              "cer": 0.5248618784530387,
+              "oov": 0.0
+            },
+            "a6d1ef50fc0b90a975fe4a545758f80a14fd490e5b3d429b257beb62369ba14b": {
+              "cer": 0.7212121212121212,
+              "oov": 0.07272727272727272
+            },
+            "a774662e6414a1910ac76334be6a1674d4a2834b47a0b9f26efc9492848070e0": {
+              "cer": 0.7090909090909091,
+              "oov": 0.03636363636363636
+            },
+            "ab881d6bdd602726052da20d4d4164b1e84ab44e8c72f781e4fa2781d1aef3c0": {
+              "cer": 0.18209876543209877,
+              "oov": 0.037037037037037035
+            },
+            "abdae01f9447944097f8d6dcbe4da2c5b3ae3def5931d29465555e172de79f75": {
+              "cer": 0.41939711664482304,
+              "oov": 0.0
+            },
+            "adbdfbb29cc4cda5c6fdc1abb43908e39852e7bd63ce50ee9bdac6dc544dd709": {
+              "cer": 0.20955882352941177,
+              "oov": 0.0
+            },
+            "b1159f3885719b356623542506c4fe1f907a2bdfe5e8d1ddfe6088818c0c991b": {
+              "cer": 0.5527704485488126,
+              "oov": 0.0
+            },
+            "b15c81de3c4f02baa656c822f6091dd7eaa9544796e718fadb6459ab5595c2bd": {
+              "cer": 0.5455882352941176,
+              "oov": 0.03235294117647059
+            },
+            "b1a5b27c7cc8b564cb19895fac607faada401fa3cd616e428a74663c0496ebd7": {
+              "cer": 0.2775330396475771,
+              "oov": 0.023494860499265784
+            },
+            "b83796df6918939a5af724c7b0dcb49b3c53aad4014229389171c01fad8101ba": {
+              "cer": 0.9086188992731049,
+              "oov": 0.005192107995846314
+            },
+            "beaf2ee2906ceec32b00a82b5bb53215af502b063769961fa96a3aac3841effc": {
+              "cer": 0.5294117647058824,
+              "oov": 0.02100840336134454
+            },
+            "bee48cb67840a2b5d46d8c7e8e3d400ddd74bcc5813861768745b615dc70b47a": {
+              "cer": 0.3153153153153153,
+              "oov": 0.04504504504504504
+            },
+            "bf8fd95468c90090f38e34917d596309543b721954239cbe4f8b4694d48801b6": {
+              "cer": 0.5359565807327001,
+              "oov": 0.0
+            },
+            "c04f8d94cbb37d21d479e1b53cd636baf6fbad33587204b424c373adaab1114f": {
+              "cer": 0.32805429864253394,
+              "oov": 0.0
+            },
+            "c160b9fc9206491705e26e0f148e2d9c3d773696ed1fd4e92a68be539c3848af": {
+              "cer": 0.5255292652552926,
+              "oov": 0.0
+            },
+            "c2a70d3bc53ca3b94817ddfd303d35daceade3b451a2b1e4356cd5926c4dbdd0": {
+              "cer": 0.35555555555555557,
+              "oov": 0.0
+            },
+            "c59833ca57babfeae964c884d4021fbad8ee9856b7b7dcc79333fc517e900788": {
+              "cer": 0.18874172185430463,
+              "oov": 0.0016556291390728477
+            },
+            "c75d96e6b366f537d050b36d5f460eaf418275664512c88b28c345997645662f": {
+              "cer": 0.5120481927710844,
+              "oov": 0.0
+            },
+            "c8cde054f0cb1738d6ffd3272f51c2b7871c235447ad48f3023c64c4cdbfa46d": {
+              "cer": 0.7163120567375887,
+              "oov": 0.014184397163120567
+            }
+          }
+        },
+        "adapted": {
+          "counts": {
+            "pages": 48,
+            "reference": 13648,
+            "oov": 196,
+            "missing_type": 36,
+            "returned": 14228,
+            "empties": 0,
+            "proposed": 14228,
+            "edits": 5611,
+            "raw_edits": 5790,
+            "raw_reference": 13859,
+            "exact": 0
+          },
+          "micro": {
+            "cer": 0.41112250879249707,
+            "oov": 0.014361078546307152
+          },
+          "macro": {
+            "cer": 0.4120379648462857,
+            "oov": 0.017344597907286013
+          },
+          "by_book": {
+            "993fe72002a0a8eb01a0aed4ae52d0aa2b38f699234b1e68968971cd8874450b": {
+              "cer": 0.31712962962962965,
+              "oov": 0.059027777777777776
+            },
+            "99f611c10d01b5b34fe1ff87e2f0f3a9ab63a8ffca2a382118200b2964dbe5e6": {
+              "cer": 0.9319371727748691,
+              "oov": 0.02617801047120419
+            },
+            "9c61713475c29cc4f372944439ab63df40376308a2012446c1850a318fbfb9ec": {
+              "cer": 0.7600922722029988,
+              "oov": 0.0
+            },
+            "9e5b60265225bacf422b41b807a8551d074cdad7711dac5f1b75ab7fb7a645e9": {
+              "cer": 0.23775388291517324,
+              "oov": 0.0
+            },
+            "a51b138fad8df09f46b20d8d2b3948121f24f7644fe186c164241cb8e78379d1": {
+              "cer": 0.2924071082390953,
+              "oov": 0.0420032310177706
+            },
+            "a60298d0f6f4f1538c47e306f4ca9176d20139c981fb63e270ed282039669a50": {
+              "cer": 0.5119705340699816,
+              "oov": 0.0
+            },
+            "a6d1ef50fc0b90a975fe4a545758f80a14fd490e5b3d429b257beb62369ba14b": {
+              "cer": 0.4909090909090909,
+              "oov": 0.07272727272727272
+            },
+            "a774662e6414a1910ac76334be6a1674d4a2834b47a0b9f26efc9492848070e0": {
+              "cer": 0.6727272727272727,
+              "oov": 0.03636363636363636
+            },
+            "ab881d6bdd602726052da20d4d4164b1e84ab44e8c72f781e4fa2781d1aef3c0": {
+              "cer": 0.16358024691358025,
+              "oov": 0.037037037037037035
+            },
+            "abdae01f9447944097f8d6dcbe4da2c5b3ae3def5931d29465555e172de79f75": {
+              "cer": 0.17300131061598953,
+              "oov": 0.0
+            },
+            "adbdfbb29cc4cda5c6fdc1abb43908e39852e7bd63ce50ee9bdac6dc544dd709": {
+              "cer": 0.14522058823529413,
+              "oov": 0.0
+            },
+            "b1159f3885719b356623542506c4fe1f907a2bdfe5e8d1ddfe6088818c0c991b": {
+              "cer": 0.4894459102902375,
+              "oov": 0.0
+            },
+            "b15c81de3c4f02baa656c822f6091dd7eaa9544796e718fadb6459ab5595c2bd": {
+              "cer": 0.13823529411764707,
+              "oov": 0.03235294117647059
+            },
+            "b1a5b27c7cc8b564cb19895fac607faada401fa3cd616e428a74663c0496ebd7": {
+              "cer": 0.2701908957415565,
+              "oov": 0.023494860499265784
+            },
+            "b83796df6918939a5af724c7b0dcb49b3c53aad4014229389171c01fad8101ba": {
+              "cer": 0.9190031152647975,
+              "oov": 0.005192107995846314
+            },
+            "beaf2ee2906ceec32b00a82b5bb53215af502b063769961fa96a3aac3841effc": {
+              "cer": 0.4411764705882353,
+              "oov": 0.02100840336134454
+            },
+            "bee48cb67840a2b5d46d8c7e8e3d400ddd74bcc5813861768745b615dc70b47a": {
+              "cer": 0.25225225225225223,
+              "oov": 0.04504504504504504
+            },
+            "bf8fd95468c90090f38e34917d596309543b721954239cbe4f8b4694d48801b6": {
+              "cer": 0.3310719131614654,
+              "oov": 0.0
+            },
+            "c04f8d94cbb37d21d479e1b53cd636baf6fbad33587204b424c373adaab1114f": {
+              "cer": 0.21266968325791855,
+              "oov": 0.0
+            },
+            "c160b9fc9206491705e26e0f148e2d9c3d773696ed1fd4e92a68be539c3848af": {
+              "cer": 0.45579078455790784,
+              "oov": 0.0
+            },
+            "c2a70d3bc53ca3b94817ddfd303d35daceade3b451a2b1e4356cd5926c4dbdd0": {
+              "cer": 0.35,
+              "oov": 0.0
+            },
+            "c59833ca57babfeae964c884d4021fbad8ee9856b7b7dcc79333fc517e900788": {
+              "cer": 0.13410596026490065,
+              "oov": 0.0016556291390728477
+            },
+            "c75d96e6b366f537d050b36d5f460eaf418275664512c88b28c345997645662f": {
+              "cer": 0.4819277108433735,
+              "oov": 0.0
+            },
+            "c8cde054f0cb1738d6ffd3272f51c2b7871c235447ad48f3023c64c4cdbfa46d": {
+              "cer": 0.7163120567375887,
+              "oov": 0.014184397163120567
+            }
+          }
+        },
+        "geometry": {
+          "counts": {
+            "pages": 48,
+            "reference": 13648,
+            "oov": 196,
+            "missing_type": 36,
+            "returned": 14432,
+            "empties": 0,
+            "proposed": 14432,
+            "edits": 6979,
+            "raw_edits": 7153,
+            "raw_reference": 13859,
+            "exact": 0
+          },
+          "micro": {
+            "cer": 0.5113569753810082,
+            "oov": 0.014361078546307152
+          },
+          "macro": {
+            "cer": 0.5208630949029786,
+            "oov": 0.017344597907286013
+          },
+          "by_book": {
+            "993fe72002a0a8eb01a0aed4ae52d0aa2b38f699234b1e68968971cd8874450b": {
+              "cer": 0.3819444444444444,
+              "oov": 0.059027777777777776
+            },
+            "99f611c10d01b5b34fe1ff87e2f0f3a9ab63a8ffca2a382118200b2964dbe5e6": {
+              "cer": 0.9319371727748691,
+              "oov": 0.02617801047120419
+            },
+            "9c61713475c29cc4f372944439ab63df40376308a2012446c1850a318fbfb9ec": {
+              "cer": 0.831603229527105,
+              "oov": 0.0
+            },
+            "9e5b60265225bacf422b41b807a8551d074cdad7711dac5f1b75ab7fb7a645e9": {
+              "cer": 0.2974910394265233,
+              "oov": 0.0
+            },
+            "a51b138fad8df09f46b20d8d2b3948121f24f7644fe186c164241cb8e78379d1": {
+              "cer": 0.4135702746365105,
+              "oov": 0.0420032310177706
+            },
+            "a60298d0f6f4f1538c47e306f4ca9176d20139c981fb63e270ed282039669a50": {
+              "cer": 0.5561694290976059,
+              "oov": 0.0
+            },
+            "a6d1ef50fc0b90a975fe4a545758f80a14fd490e5b3d429b257beb62369ba14b": {
+              "cer": 1.0484848484848486,
+              "oov": 0.07272727272727272
+            },
+            "a774662e6414a1910ac76334be6a1674d4a2834b47a0b9f26efc9492848070e0": {
+              "cer": 0.7669421487603306,
+              "oov": 0.03636363636363636
+            },
+            "ab881d6bdd602726052da20d4d4164b1e84ab44e8c72f781e4fa2781d1aef3c0": {
+              "cer": 0.17901234567901234,
+              "oov": 0.037037037037037035
+            },
+            "abdae01f9447944097f8d6dcbe4da2c5b3ae3def5931d29465555e172de79f75": {
+              "cer": 0.38663171690694625,
+              "oov": 0.0
+            },
+            "adbdfbb29cc4cda5c6fdc1abb43908e39852e7bd63ce50ee9bdac6dc544dd709": {
+              "cer": 0.23713235294117646,
+              "oov": 0.0
+            },
+            "b1159f3885719b356623542506c4fe1f907a2bdfe5e8d1ddfe6088818c0c991b": {
+              "cer": 0.558047493403694,
+              "oov": 0.0
+            },
+            "b15c81de3c4f02baa656c822f6091dd7eaa9544796e718fadb6459ab5595c2bd": {
+              "cer": 0.45,
+              "oov": 0.03235294117647059
+            },
+            "b1a5b27c7cc8b564cb19895fac607faada401fa3cd616e428a74663c0496ebd7": {
+              "cer": 0.2790014684287812,
+              "oov": 0.023494860499265784
+            },
+            "b83796df6918939a5af724c7b0dcb49b3c53aad4014229389171c01fad8101ba": {
+              "cer": 0.9574247144340602,
+              "oov": 0.005192107995846314
+            },
+            "beaf2ee2906ceec32b00a82b5bb53215af502b063769961fa96a3aac3841effc": {
+              "cer": 0.5483193277310925,
+              "oov": 0.02100840336134454
+            },
+            "bee48cb67840a2b5d46d8c7e8e3d400ddd74bcc5813861768745b615dc70b47a": {
+              "cer": 0.36936936936936937,
+              "oov": 0.04504504504504504
+            },
+            "bf8fd95468c90090f38e34917d596309543b721954239cbe4f8b4694d48801b6": {
+              "cer": 0.5223880597014925,
+              "oov": 0.0
+            },
+            "c04f8d94cbb37d21d479e1b53cd636baf6fbad33587204b424c373adaab1114f": {
+              "cer": 0.334841628959276,
+              "oov": 0.0
+            },
+            "c160b9fc9206491705e26e0f148e2d9c3d773696ed1fd4e92a68be539c3848af": {
+              "cer": 0.49937733499377335,
+              "oov": 0.0
+            },
+            "c2a70d3bc53ca3b94817ddfd303d35daceade3b451a2b1e4356cd5926c4dbdd0": {
+              "cer": 0.4111111111111111,
+              "oov": 0.0
+            },
+            "c59833ca57babfeae964c884d4021fbad8ee9856b7b7dcc79333fc517e900788": {
+              "cer": 0.24503311258278146,
+              "oov": 0.0016556291390728477
+            },
+            "c75d96e6b366f537d050b36d5f460eaf418275664512c88b28c345997645662f": {
+              "cer": 0.5502008032128514,
+              "oov": 0.0
+            },
+            "c8cde054f0cb1738d6ffd3272f51c2b7871c235447ad48f3023c64c4cdbfa46d": {
+              "cer": 0.7446808510638298,
+              "oov": 0.014184397163120567
+            }
+          }
+        },
+        "weights": {
+          "counts": {
+            "pages": 48,
+            "reference": 13648,
+            "oov": 196,
+            "missing_type": 36,
+            "returned": 14029,
+            "empties": 0,
+            "proposed": 14029,
+            "edits": 5916,
+            "raw_edits": 6101,
+            "raw_reference": 13859,
+            "exact": 0
+          },
+          "micro": {
+            "cer": 0.43347010550996484,
+            "oov": 0.014361078546307152
+          },
+          "macro": {
+            "cer": 0.4320725517776072,
+            "oov": 0.017344597907286013
+          },
+          "by_book": {
+            "993fe72002a0a8eb01a0aed4ae52d0aa2b38f699234b1e68968971cd8874450b": {
+              "cer": 0.33796296296296297,
+              "oov": 0.059027777777777776
+            },
+            "99f611c10d01b5b34fe1ff87e2f0f3a9ab63a8ffca2a382118200b2964dbe5e6": {
+              "cer": 0.9267015706806283,
+              "oov": 0.02617801047120419
+            },
+            "9c61713475c29cc4f372944439ab63df40376308a2012446c1850a318fbfb9ec": {
+              "cer": 0.7773933102652826,
+              "oov": 0.0
+            },
+            "9e5b60265225bacf422b41b807a8551d074cdad7711dac5f1b75ab7fb7a645e9": {
+              "cer": 0.3142174432497013,
+              "oov": 0.0
+            },
+            "a51b138fad8df09f46b20d8d2b3948121f24f7644fe186c164241cb8e78379d1": {
+              "cer": 0.32310177705977383,
+              "oov": 0.0420032310177706
+            },
+            "a60298d0f6f4f1538c47e306f4ca9176d20139c981fb63e270ed282039669a50": {
+              "cer": 0.5303867403314917,
+              "oov": 0.0
+            },
+            "a6d1ef50fc0b90a975fe4a545758f80a14fd490e5b3d429b257beb62369ba14b": {
+              "cer": 0.5151515151515151,
+              "oov": 0.07272727272727272
+            },
+            "a774662e6414a1910ac76334be6a1674d4a2834b47a0b9f26efc9492848070e0": {
+              "cer": 0.6826446280991736,
+              "oov": 0.03636363636363636
+            },
+            "ab881d6bdd602726052da20d4d4164b1e84ab44e8c72f781e4fa2781d1aef3c0": {
+              "cer": 0.16049382716049382,
+              "oov": 0.037037037037037035
+            },
+            "abdae01f9447944097f8d6dcbe4da2c5b3ae3def5931d29465555e172de79f75": {
+              "cer": 0.2018348623853211,
+              "oov": 0.0
+            },
+            "adbdfbb29cc4cda5c6fdc1abb43908e39852e7bd63ce50ee9bdac6dc544dd709": {
+              "cer": 0.1636029411764706,
+              "oov": 0.0
+            },
+            "b1159f3885719b356623542506c4fe1f907a2bdfe5e8d1ddfe6088818c0c991b": {
+              "cer": 0.5329815303430079,
+              "oov": 0.0
+            },
+            "b15c81de3c4f02baa656c822f6091dd7eaa9544796e718fadb6459ab5595c2bd": {
+              "cer": 0.125,
+              "oov": 0.03235294117647059
+            },
+            "b1a5b27c7cc8b564cb19895fac607faada401fa3cd616e428a74663c0496ebd7": {
+              "cer": 0.315712187958884,
+              "oov": 0.023494860499265784
+            },
+            "b83796df6918939a5af724c7b0dcb49b3c53aad4014229389171c01fad8101ba": {
+              "cer": 0.9262720664589823,
+              "oov": 0.005192107995846314
+            },
+            "beaf2ee2906ceec32b00a82b5bb53215af502b063769961fa96a3aac3841effc": {
+              "cer": 0.4852941176470588,
+              "oov": 0.02100840336134454
+            },
+            "bee48cb67840a2b5d46d8c7e8e3d400ddd74bcc5813861768745b615dc70b47a": {
+              "cer": 0.2702702702702703,
+              "oov": 0.04504504504504504
+            },
+            "bf8fd95468c90090f38e34917d596309543b721954239cbe4f8b4694d48801b6": {
+              "cer": 0.32971506105834464,
+              "oov": 0.0
+            },
+            "c04f8d94cbb37d21d479e1b53cd636baf6fbad33587204b424c373adaab1114f": {
+              "cer": 0.23529411764705882,
+              "oov": 0.0
+            },
+            "c160b9fc9206491705e26e0f148e2d9c3d773696ed1fd4e92a68be539c3848af": {
+              "cer": 0.47696139476961397,
+              "oov": 0.0
+            },
+            "c2a70d3bc53ca3b94817ddfd303d35daceade3b451a2b1e4356cd5926c4dbdd0": {
+              "cer": 0.37222222222222223,
+              "oov": 0.0
+            },
+            "c59833ca57babfeae964c884d4021fbad8ee9856b7b7dcc79333fc517e900788": {
+              "cer": 0.173841059602649,
+              "oov": 0.0016556291390728477
+            },
+            "c75d96e6b366f537d050b36d5f460eaf418275664512c88b28c345997645662f": {
+              "cer": 0.4799196787148594,
+              "oov": 0.0
+            },
+            "c8cde054f0cb1738d6ffd3272f51c2b7871c235447ad48f3023c64c4cdbfa46d": {
+              "cer": 0.7127659574468085,
+              "oov": 0.014184397163120567
+            }
+          }
+        }
+      },
+      "relative_to": {
+        "published": {
+          "cer_gain": {
+            "mean": 0.07921225404586578,
+            "ci": [
+              0.051172659153000684,
+              0.11295364908955849
+            ],
+            "wins": 20,
+            "ties": 0,
+            "losses": 4
+          }
+        },
+        "calibrated": {
+          "cer_gain": {
+            "mean": 0.07519271880492154,
+            "ci": [
+              0.03823308538534156,
+              0.11909441993510894
+            ],
+            "wins": 21,
+            "ties": 1,
+            "losses": 2
+          }
+        },
+        "geometry": {
+          "cer_gain": {
+            "mean": 0.10882513005669288,
+            "ci": [
+              0.06898218993717918,
+              0.1616803585840773
+            ],
+            "wins": 23,
+            "ties": 1,
+            "losses": 0
+          }
+        },
+        "weights": {
+          "cer_gain": {
+            "mean": 0.02003458693132162,
+            "ci": [
+              0.01208006641489668,
+              0.028313028238847772
+            ],
+            "wins": 18,
+            "ties": 0,
+            "losses": 6
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "controls": {
+      "pixels": true,
+      "minimum": true,
+      "published_mean": true,
+      "published_wins": true,
+      "calibrated_mean": false,
+      "calibrated_wins": true
+    },
+    "manuscripts": false,
+    "external_gain": true,
+    "ordinary_vertical": false
+  },
+  "decoded": 183810,
+  "costs": {
+    "published": {
+      "phases": {
+        "locate": {
+          "total": 97.84137185662985,
+          "median": 0.6114429719746113
+        },
+        "transfer": {
+          "total": 27.127779787406325,
+          "median": 0.1487227352336049
+        },
+        "read": {
+          "total": 21.977096227928996,
+          "median": 0.13936903048306704
+        }
+      },
+      "streams": {
+        "native": {
+          "n": 37771,
+          "local": 37771,
+          "unique": 37771,
+          "bank_rgba": 367489064,
+          "bytes": 218827373,
+          "words": 37771
+        },
+        "qwen": {
+          "n": 37771,
+          "local": 37771,
+          "unique": 37771,
+          "bank_rgba": 367489064,
+          "bytes": 221244717,
+          "words": 37771
+        }
+      }
+    },
+    "calibrated": {
+      "phases": {
+        "locate": {
+          "total": 49.85923866555095,
+          "median": 0.3357165427878499
+        },
+        "transfer": {
+          "total": 25.945402313023806,
+          "median": 0.14384999684989452
+        },
+        "read": {
+          "total": 20.994050431996584,
+          "median": 0.12975377775728703
+        }
+      },
+      "streams": {
+        "native": {
+          "n": 35678,
+          "local": 35678,
+          "unique": 35678,
+          "bank_rgba": 362520272,
+          "bytes": 213316275,
+          "words": 35678
+        },
+        "qwen": {
+          "n": 35678,
+          "local": 35678,
+          "unique": 35678,
+          "bank_rgba": 362520272,
+          "bytes": 215599667,
+          "words": 35678
+        }
+      }
+    },
+    "adapted": {
+      "phases": {
+        "locate": {
+          "total": 51.11501224339008,
+          "median": 0.3504831027239561
+        },
+        "transfer": {
+          "total": 25.069305028766394,
+          "median": 0.13738241977989674
+        },
+        "read": {
+          "total": 20.62722115777433,
+          "median": 0.1257574586197734
+        }
+      },
+      "streams": {
+        "native": {
+          "n": 36362,
+          "local": 36362,
+          "unique": 36362,
+          "bank_rgba": 341130124,
+          "bytes": 205326000,
+          "words": 36362
+        },
+        "qwen": {
+          "n": 36362,
+          "local": 36362,
+          "unique": 36362,
+          "bank_rgba": 341130124,
+          "bytes": 207653168,
+          "words": 36362
+        }
+      }
+    },
+    "geometry": {
+      "phases": {
+        "locate": {
+          "total": 49.58656079508364,
+          "median": 0.3417530357837677
+        },
+        "transfer": {
+          "total": 26.406965667381883,
+          "median": 0.14981944393366575
+        },
+        "read": {
+          "total": 21.289120107889175,
+          "median": 0.1314670704305172
+        }
+      },
+      "streams": {
+        "native": {
+          "n": 37830,
+          "local": 37830,
+          "unique": 37830,
+          "bank_rgba": 371334468,
+          "bytes": 218969043,
+          "words": 37830
+        },
+        "qwen": {
+          "n": 37830,
+          "local": 37830,
+          "unique": 37830,
+          "bank_rgba": 371334468,
+          "bytes": 221390163,
+          "words": 37830
+        }
+      }
+    },
+    "weights": {
+      "phases": {
+        "locate": {
+          "total": 100.47062810510397,
+          "median": 0.6671978803351521
+        },
+        "transfer": {
+          "total": 27.446158973500133,
+          "median": 0.1517282985150814
+        },
+        "read": {
+          "total": 21.062853476032615,
+          "median": 0.12889657076448202
+        }
+      },
+      "streams": {
+        "native": {
+          "n": 36169,
+          "local": 36169,
+          "unique": 36169,
+          "bank_rgba": 386618212,
+          "bytes": 226091193,
+          "words": 36169
+        },
+        "qwen": {
+          "n": 36169,
+          "local": 36169,
+          "unique": 36169,
+          "bank_rgba": 386618212,
+          "bytes": 228406009,
+          "words": 36169
+        }
+      }
+    }
+  },
+  "resources": {
+    "peak_bytes": 951435264,
+    "swap_bytes": 0,
+    "seconds": 35.354174476116896,
+    "cpu_seconds": 36.514263173,
+    "cpu": 1
+  }
+}
