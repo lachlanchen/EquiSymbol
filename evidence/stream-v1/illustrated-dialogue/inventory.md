@@ -1,0 +1,11 @@
+# An illustrated answer after the writer has to find the page
+
+The two trained title predictors found very different numbers of pages on the 1,024 dialogue requests. Finding a page need not identify the intended character. With lookup and writing separated we can test a practical composition. The native visual model asks the index for one record. A writer sees only what was actually retrieved, including any mismatched entry, and emits words and drawings in sequence. Training and the earlier scores stay fixed.
+
+## Selecting a collection before any answer
+
+Count only development images from the original addressed historical rasters. Verify their hashes and the metadata against the archived inventory. Never open the interactive catalogue. Group by exact character, then by one of the six dated categories used by the writers. Keep the first drawing in archive order for a category after excluding exact and visually normalized duplicates of the fit archive. Reject aliases within a page, repeated page families and image reuse across selected pages. Require an exact one-character, printable NFKC head title, a Mandarin reading, a numbered source about formation and two eligible categories. Identify separately the original development text index and the fit text index. Use the existing subject exclusions and remove the earlier dialogue and excerpt panels. Count earlier exposure to text by the writer, never calling unrestricted pretraining clean.
+
+The primary collection will use the development text index if at least 32 eligible families remain. Otherwise use the fit text index with development illustrations for a cross-drawing comparison if it has at least 32 families. In either case select at most 128 by ascending SHA-256 of `joint-read/849210/` followed by family, slash and head. If neither qualifies, report the shortage. A study on different requests for familiar pages would need its own registration. Do not select on lookup, production or score. Limit the source join to one CPU, 5 GiB memory, no swap and one hour.
+
+Seal request wording, stops, optically distinct interventions, models, scoring, uncertainty and deployment criteria before any model call on this collection. Archive source pixels and article content privately. Publish counts, hashes and reproducible selection rules.
