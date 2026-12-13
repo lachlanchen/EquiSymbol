@@ -1,0 +1,116 @@
+{
+  "bindings": {
+    "research/train_stream_dispatch.py": "15415706e408f686ea92d4a151600f3f3bcc449a8bb38d871cdae23957a2e435",
+    "radial/stream_dispatch.py": "fe60eb698d11b73a20ec36a92e98d7edd5142f14df9cea0913b0f976dd422f05",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_actions.py": "5fe4b77660f43f1dd3ad8e5789ba34cbf8eca9637c0c38582a88569370888775",
+    "research/stream_mixed_material.py": "c149229b9f39be406d9d5ca2a7f48bd8affc67c6f2e82a4038f67a50ca27799d",
+    "research/stream_shelf.py": "2960ec68d1bd237f0f032d45adcb9e793d0412d75ccd1c13d506f542004358f8",
+    "research/stream_excerpt_sources.py": "a85b5c863f2c314a86b502111c855ae68457f098358403e3f3be9479f8e4af58",
+    "evidence/stream-v1/excerpts/dispatch/design.md": "e515e07559c1b44be551591fc0d633b527db0aa2c5e69c5aa8c39728e48c2d4c",
+    "evidence/stream-v1/excerpts/position/training-check.json": "c039ff33421a8281a3d33fc4391cc0c03d4754528f359761c75caa118e0ec049",
+    "evidence/stream-v1/excerpts/position/materials.json": "806c412edb5a4dee4bb269916f61181006a69a1b4cabb00ca1b0f65fb05d9cbe",
+    "evidence/stream-v1/excerpts/position/procedure.md": "df59a59b6a3aafe6439a41a49a20e9294471e669060de9f920f1aee2e12ace94"
+  },
+  "routes": [
+    "picture",
+    "field",
+    "illustrated"
+  ],
+  "rule": "e515e07559c1b44be551591fc0d633b527db0aa2c5e69c5aa8c39728e48c2d4c",
+  "shape": [
+    16385,
+    3
+  ],
+  "families": 33937,
+  "examples": 197626,
+  "nnz": 39901670,
+  "lessons": {
+    "field": 46618,
+    "order": 44594,
+    "single": 16906,
+    "fact": 70278,
+    "plain": 19230
+  },
+  "learning_families": 30507,
+  "withheld_families": 3430,
+  "distinct_questions": 197626,
+  "distinct_glyph_questions": 197626,
+  "multiple_labels": {
+    "text": 0,
+    "pixels": 0
+  },
+  "within_split_shared_visual": 0,
+  "alphabet": 11886,
+  "parameters": 49155,
+  "majority": "illustrated",
+  "decay": 5e-05,
+  "fit": {
+    "iterations": 80,
+    "status": 1,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "evaluations": 88,
+    "objective": 0.07591383515697785,
+    "max_gradient": 4.688409375418201e-07,
+    "seconds": 20.257200429216027
+  },
+  "tests": {
+    "train": {
+      "n": 177919,
+      "correct": 177898,
+      "majority": 80730,
+      "confusion": [
+        [
+          55291,
+          0,
+          5
+        ],
+        [
+          12,
+          41877,
+          4
+        ],
+        [
+          0,
+          0,
+          80730
+        ]
+      ],
+      "log_loss": 0.027697646627363463,
+      "rounded_changes": 0
+    },
+    "withheld": {
+      "n": 19707,
+      "correct": 19704,
+      "majority": 8778,
+      "confusion": [
+        [
+          6204,
+          0,
+          0
+        ],
+        [
+          3,
+          4722,
+          0
+        ],
+        [
+          0,
+          0,
+          8778
+        ]
+      ],
+      "log_loss": 0.027460451129492445,
+      "rounded_changes": 0
+    }
+  },
+  "file": "evidence/stream-v1/excerpts/dispatch/linear.npy",
+  "digest": "8c54fe217d1db01016bfb4c035ce8f00f0f01e821e751134a53c9d1261c0cd33",
+  "cost": {
+    "peak_bytes": 1427996672,
+    "swap_bytes": 0,
+    "seconds": 75.97231432050467,
+    "cpu_seconds": 77.920600423,
+    "cpu": 1
+  }
+}
