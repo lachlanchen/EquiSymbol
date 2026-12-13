@@ -1,0 +1,204 @@
+{
+  "settings": {
+    "preparation": "85354c6f788b9522b198eb364d85d34691c5f5e6194cc90dd817bf99be2a4492",
+    "sources": {
+      "research/score_stream_cycles.py": "4823916729ea3d9125d92f4685018b56c9373d76e2a9b4608dc19cd2c5ad14c4",
+      "research/stream_choice_cycles.py": "e28cab2458108bc52fd29a9d97493acb5aaf425cf9c957f9047d1b1a5032e5a7",
+      "research/stream_exam_runtime.py": "8272a3af8461502dd72b56816be86d6eb4e8af7c2339ad50cef477fd920a2382",
+      "research/stream_exam_kit.py": "1771fa90a999f92968579d2755a3c8a623bfe1cf391488696822f0fafa670b4a",
+      "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67"
+    },
+    "selection": "ae546d28e9f58ba1debf36e28667d1edd2305beb2cdec7b3d516896fd65724d2"
+  },
+  "arms": {
+    "ordinary": {
+      "system": {
+        "label": "ordinary",
+        "weights": "14af402b83d870b500daed387028ff906d158b42713b786e997eea303ded7779",
+        "params": 79524480,
+        "extra": 0,
+        "source": "ordinary"
+      },
+      "tasks": {
+        "arc": {
+          "file": "10fe490cbc4baf21f970accf78fbadce3ae64b635e9f1f99211b7b20b2fee036",
+          "views": 4687,
+          "attempts": 18751,
+          "input_steps": 1662204,
+          "padded": 1672338,
+          "batches": 196,
+          "single_probes": 32,
+          "max_drift": 9.179115295410156e-06,
+          "scoring_seconds": 14.069293178617954,
+          "full_seconds": 14.678588598966599
+        },
+        "arc-easy": {
+          "file": "bd5cdea1a1c4cec5bd57772c1a9cd19d9124c35cb024edf31199e2e16dc13afe",
+          "views": 9501,
+          "attempts": 38003,
+          "input_steps": 2947334,
+          "padded": 2955587,
+          "batches": 397,
+          "single_probes": 32,
+          "max_drift": 1.3828277587890625e-05,
+          "scoring_seconds": 24.47605036571622,
+          "full_seconds": 25.169137636199594
+        },
+        "hellaswag": {
+          "file": "7e97c4fb94f9ef74487e59509fa4ed6847cf60e113d6ccb6c774d99f957915ae",
+          "views": 40168,
+          "attempts": 160672,
+          "input_steps": 37722432,
+          "padded": 37732173,
+          "batches": 2434,
+          "single_probes": 32,
+          "max_drift": 1.1205673217773438e-05,
+          "scoring_seconds": 355.2680251598358,
+          "full_seconds": 357.8638136219233
+        },
+        "boolq": {
+          "file": "8e4d98ce936393f8970282efa2b3579f3f65ea0321a3a4cb66f7948b6dd8f7bc",
+          "views": 6540,
+          "attempts": 13080,
+          "input_steps": 2501832,
+          "padded": 2520860,
+          "batches": 171,
+          "single_probes": 8,
+          "max_drift": 2.2649765014648438e-06,
+          "scoring_seconds": 23.65182901546359,
+          "full_seconds": 24.052606036886573
+        },
+        "c3-m": {
+          "file": "6b213864fa541ae423b71fd74a02563145db1b45eec913b555c054865cf363e2",
+          "views": 7472,
+          "attempts": 28752,
+          "input_steps": 11671558,
+          "padded": 11690660,
+          "batches": 737,
+          "single_probes": 32,
+          "max_drift": 4.291534423828125e-06,
+          "scoring_seconds": 130.7914365194738,
+          "full_seconds": 131.2719109132886
+        },
+        "c3-d": {
+          "file": "5e0e9acfe6c55142f8a9e68a3f95e89140d6e389a8c4cad001911d453f419eec",
+          "views": 6987,
+          "attempts": 27009,
+          "input_steps": 5117031,
+          "padded": 5133687,
+          "batches": 389,
+          "single_probes": 32,
+          "max_drift": 1.5616416931152344e-05,
+          "scoring_seconds": 52.61840180307627,
+          "full_seconds": 52.88261425867677
+        }
+      },
+      "device": [
+        {
+          "physical": 0,
+          "name": "NVIDIA GeForce RTX 4090 D",
+          "peak": 2178915328,
+          "reserved": 18125684736
+        }
+      ],
+      "seconds": 606.9012360237539
+    },
+    "minimind3": {
+      "system": {
+        "label": "minimind3",
+        "weights": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+        "params": 63912192,
+        "extra": 0,
+        "source": "858008eb98da4428f78053a1cc4d3a3bd5973629"
+      },
+      "tasks": {
+        "arc": {
+          "file": "044ed708b8cad7a09cb83a9e29e320fbc0f9373deb251843aed0dd098b55d009",
+          "views": 4687,
+          "attempts": 18751,
+          "input_steps": 2303363,
+          "padded": 2314020,
+          "batches": 200,
+          "single_probes": 32,
+          "max_drift": 5.555152893066406e-05,
+          "scoring_seconds": 14.08240176923573,
+          "full_seconds": 14.260648498311639
+        },
+        "arc-easy": {
+          "file": "27773b4c69b381cf2aba9d72977de1c3d53f44ca6c5b4340937b8fcfa8a2a584",
+          "views": 9501,
+          "attempts": 38003,
+          "input_steps": 4157429,
+          "padded": 4167705,
+          "batches": 400,
+          "single_probes": 32,
+          "max_drift": 3.719329833984375e-05,
+          "scoring_seconds": 24.468356657773256,
+          "full_seconds": 25.296643747016788
+        },
+        "hellaswag": {
+          "file": "2ea2130695a849000b2226dff1bb2e113d3637b9995c6fa5e4c11ec199c4391c",
+          "views": 40168,
+          "attempts": 160672,
+          "input_steps": 48786496,
+          "padded": 48796408,
+          "batches": 3032,
+          "single_probes": 32,
+          "max_drift": 3.170967102050781e-05,
+          "scoring_seconds": 297.8087501656264,
+          "full_seconds": 299.8594581913203
+        },
+        "boolq": {
+          "file": "b7d7fabebfd24f5ba9060070724354e42af8799aeb51efd2b81d6f1959d45d00",
+          "views": 6540,
+          "attempts": 13080,
+          "input_steps": 3342056,
+          "padded": 3359479,
+          "batches": 212,
+          "single_probes": 8,
+          "max_drift": 4.649162292480469e-05,
+          "scoring_seconds": 20.737356951460242,
+          "full_seconds": 20.97815001755953
+        },
+        "c3-m": {
+          "file": "94d3da7ce00febd525d38c8c737d97a256cfaa63002811af7451015e9cf0b33a",
+          "views": 7472,
+          "attempts": 28752,
+          "input_steps": 10710125,
+          "padded": 10728629,
+          "batches": 678,
+          "single_probes": 32,
+          "max_drift": 3.0159950256347656e-05,
+          "scoring_seconds": 66.35603130795062,
+          "full_seconds": 66.99720215424895
+        },
+        "c3-d": {
+          "file": "dc3b6f8f5e05b521f0658531f30056579b7c5b0753478871898239c87cb566ad",
+          "views": 6987,
+          "attempts": 27009,
+          "input_steps": 4790447,
+          "padded": 4811161,
+          "batches": 368,
+          "single_probes": 32,
+          "max_drift": 1.5735626220703125e-05,
+          "scoring_seconds": 29.44460103660822,
+          "full_seconds": 30.152922408655286
+        }
+      },
+      "device": [
+        {
+          "physical": 0,
+          "name": "NVIDIA GeForce RTX 4090 D",
+          "peak": 920338432,
+          "reserved": 16322134016
+        }
+      ],
+      "seconds": 460.1688498556614
+    }
+  },
+  "seconds": 1067.7731482032686,
+  "memory": 1792172032,
+  "swap": 0,
+  "invocation": "f582ff8ecc564afb82ee75e1c744c4bb",
+  "precision": "FP32"
+}
