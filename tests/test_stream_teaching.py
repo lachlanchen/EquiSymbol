@@ -47,3 +47,27 @@ def test_two_titles_and_embedded_subjects():
                 y = versus("YXQ", "TWZ", z, ask)
                 assert ask.pos is None
                 assert (y.index("YXQ") < y.index("TWZ")) == (k == 0)
+
+
+def test_shared_batches_handle_different_question_lengths(tmp_path, monkeypatch):
+    import numpy as np
+    from research import train_stream_question_transfer as engine
+
+    for title, v in {"fit": [2, 1, 2], "student": [1, 1, 2, 2], "matched": [4]}.items():
+        np.savez(
+            tmp_path / (title + ".npz"),
+            cells=np.array(v),
+            row=np.array([[0, len(v), len(v), 0, 1]]),
+            valid=np.array([[0, len(v) - 1]]),
+        )
+    np.savez(tmp_path / "fit0.npz", shape=np.array([[16, 0, 2]]), order=np.array([1, 0]))
+    monkeypatch.setattr(engine, "DIR", tmp_path)
+    for name, w in [("student", 4), ("matched", 1)]:
+        b = engine.PairBook("fit", name, "cpu")
+        (batch,) = b.batches(0)
+        values, questions, lengths, labels = batch
+        assert questions.tolist() == lengths.tolist() == [w, 3]
+        assert values[1, :3].tolist() == [2, 1, 2]
+        assert labels.tolist() == [[[0, w - 1]], [[0, 2]]]
+        assert values.shape == (2, 16)
+        assert b.rows.tolist() == [[0, 3, 3, 0, 1], [3, w, w, 1, 1]]
