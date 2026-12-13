@@ -274,6 +274,8 @@ def run(desk, q, obj, send, *, drawing=None):
             raise RuntimeError("Emitted drawings differ from their recorded addresses")
         trace.update(
             writer=drawing[0].kind,
+            raw=result.raw,
+            reading=result.projection,
             stop=result.stop,
             rendered=answer.visual.fingerprint,
             record=session.article.fingerprint,
