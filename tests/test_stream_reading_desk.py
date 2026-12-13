@@ -86,3 +86,20 @@ def test_unencoded_original_answer_and_html_survive_different_proposal(desk):
     for kind in ("eqg", "html"):
         value = capture(d, {"sheet" if kind == "html" else "eqg": public[kind]})
         assert value.strip_labels() == Folio((g,)).strip_labels()
+
+
+def test_attach_uses_the_native_codec_with_a_selection_only_pointer(monkeypatch):
+    import radial.stream_reading_desk as service
+
+    codec, joint = lexicon()
+    model = SimpleNamespace(language=object())
+    agent = SimpleNamespace(joint=joint, model=model)
+    tower = SimpleNamespace(
+        label="synthetic", digest="00" * 32, alphabet=(), layer=None, camera=torch.nn.Identity()
+    )
+    monkeypatch.setattr(service.OpticalReader, "load", lambda pin: tower)
+    monkeypatch.setattr(service, "NativePen", lambda joint, language, local: (joint, language, local))
+    interface, details = service.attach(agent, SimpleNamespace(core="pointer"), None, "fit")
+    assert interface.native[:2] == (joint, model.language)
+    assert tuple(interface.native[2].vocabulary) == tuple(codec.vocabulary)
+    assert details["width"] == 384

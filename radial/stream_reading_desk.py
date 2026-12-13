@@ -14,6 +14,7 @@ from .stream_intermediate import Bridge, NativePen, replace_row, save_observatio
 from .stream_ink_sheet import unpack, sheet, InvalidPage
 from .stream_optical_words import OpticalReader
 from .stream_selection_input import CELLS
+from .stream_selection_base import lexicon
 from .stream_visible_decode import Writer
 
 
@@ -29,7 +30,7 @@ def attach(agent, pointer, outlines, fit):
         raise ValueError("Load a passage reader for the unified visual desk")
     optical = OpticalReader.load(fit)
     bridge = Bridge(agent.joint, optical, outlines.eyes if outlines else None)
-    pen = NativePen(agent.joint, agent.model.language, pointer.codec)
+    pen = NativePen(agent.joint, agent.model.language, lexicon()[0])
     layer = optical.layer
     card = dict(
         code=fit,
