@@ -112,6 +112,17 @@
                   </div>
                   <button id="forget" class="iconbtn" aria-label="Remove">×</button>
                 </div>
+                <div id="passageBox" hidden>
+                  <div id="passageLine">
+                    <label class="note" for="passageText" data-en="Passage">原文</label>
+                    <textarea id="passageText" rows="4" spellcheck="false" maxlength="3840"></textarea>
+                  </div>
+                  <div class="spread passageTools">
+                    <label class="note" for="question" data-en="Question">问题</label>
+                    <label class="note"><input type="checkbox" id="pool" />
+                      <span data-en="Combine identical answers">合并重复字形的概率</span></label>
+                  </div>
+                </div>
                 <textarea
                   id="question"
                   rows="4"
@@ -345,6 +356,14 @@
               <div id="conversation"></div>
               <div class="label" id="sourceName"></div>
               <div id="answer" class="reply" aria-live="polite"></div>
+              <div id="intervalPanel" hidden>
+                <div class="spread">
+                  <span id="intervalWhere" class="note"></span>
+                  <button id="intervalEdit" class="inline" data-en="Inspect source">查看原位</button>
+                </div>
+                <div id="intervalStrip" aria-live="polite"></div>
+                <div id="intervalScore" class="note"></div>
+              </div>
               <div id="resultNotice" class="subtle" hidden></div>
               <div class="spread mid" id="articleBar" hidden>
                 <span id="articleSummary" class="note"></span>

@@ -79,6 +79,9 @@ function initTab(key) {
 }
 for (const e of all("[data-tab]")) e.onclick = () => initTab(e.dataset.tab);
 const route = () => $("route").value;
+const passage = () => route() === "passage";
+const typedPassage = () => passage() && !source && !!$("passageText").value.trim();
+const hasPage = () => !!source || typedPassage();
 const glyphChat = () => route() === "glyph-chat";
 const numbers = () => glyphChat() && model?.desk.extensions?.glyph_chat?.arm === "handles";
 const mixed = () => glyphChat() || ["mixed", "mixed-partner", "reference"].includes(route());
@@ -235,10 +238,16 @@ function controls() {
   for (const b of all("#slotScores button, #painted button, #justImages, #inPictures button, .forms button"))
     b.disabled = !available;
   bankTools(available);
-  $("inspect").disabled = !available || !(source || text);
+  visible("passageBox", passage());
+  visible("passageLine", !source);
+  $("passageText").disabled = $("pool").disabled = !available;
+  if ($("intervalEdit")) $("intervalEdit").disabled = !available;
+  if (passage()) visible("attachment", hasPage());
+  $("inspect").disabled = !available || !(hasPage() || text);
   $("submit").disabled =
     !available ||
-    !(source || text) ||
+    !(source || text || (passage() && scanAsk)) ||
+    (passage() && !(text || scanAsk)) ||
     (isPhoto() && !(source && (text || scanAsk))) ||
     (route() === "reference" && !!source && !(text || scanAsk)) ||
     (route() === "native" && model.mode === "continuation" && source && (text || scanAsk)) ||
@@ -267,7 +276,7 @@ function controls() {
   if (!busy && model)
     txt(
       "action",
-      isPhoto()
+      isPhoto() || passage()
         ? t("选取字形", "Select")
         : route() === "context"
           ? t("试读", "Read")
@@ -369,6 +378,7 @@ function clearResult() {
   result = null;
   markRequest = markHistory = null;
   visible("painted", false);
+  visible("intervalPanel", false);
   visible("rest", true);
   visible("produced", false);
   visible("outWire", false);
@@ -385,6 +395,7 @@ function reset() {
   if (busy) return;
   source = null;
   volume = null;
+  $("passageText").value = "";
   clearQuestion();
   clearInput();
   clearResult();
@@ -397,7 +408,7 @@ function reset() {
 function sourceUI() {
   volumeUI();
   visible("sourceBlock", source);
-  visible("examples", !source && !volume);
+  visible("examples", !source && !volume && !passage());
   visible("attachment", source && route() !== "context" && (isPhoto() || dialogue() || mixed()));
   if (source) {
     txt("fileLabel", source.name);
@@ -422,7 +433,11 @@ function sourceUI() {
       : isPhoto()
         ? t("拖入一页带字形图的书页，再输入问题", "Drop a chart and ask for one or more forms")
         : t("写下问题，也可以粘贴图片", "Ask a question or paste an image");
-  q.rows = source ? 2 : 4;
+  q.rows = hasPage() ? 2 : 4;
+  if (passage()) {
+    $("passageText").placeholder = t("粘贴一段原文，也可以拖入图片或 .eqg 文件", "Paste a passage, or drop a scan or .eqg file");
+    q.placeholder = t("问一个能从上文摘出答案的问题", "Ask a question that the passage answers");
+  }
 }
 function modeText() {
   const options = {
@@ -439,6 +454,10 @@ function modeText() {
     reference: t(
       "本地实验 · 模型先尝试查词，再写出文字与原图。下方列出它找到的资料，释读和图序可能有误。",
       "Local experiment. The model looks up a title, then writes with text and original drawings. Check its reading and the order against the sources.",
+    ),
+    passage: t(
+      "从原文选取连续字形，保留未编码的图。原文和问题合计最多 960 格。没有原文时选出问题里的词。",
+      "Select a passage of original glyphs, including uncoded drawings. Allow up to 960 marks in total. Leave the passage empty to select a subject from the question.",
     ),
     mixed: t(
       "用自训模型同时输出文字与原图。请附上有图形的字形流或书页。",
@@ -487,6 +506,8 @@ function options() {
   );
   if (model.desk.writers?.includes("glyph-chat"))
     opt("glyph-chat", t("字形对话 · 千问协作", "Glyph chat · Qwen"));
+  if (model.desk.extensions?.passage)
+    opt("passage", t("从原文摘答 · 字形", "Quote from a passage"));
   if (model.desk.writers?.includes("reference"))
     opt("reference", t("字源图解 · 本地实验", "Illustrated origins · Local trial"));
   if (model.desk.writers?.includes("mixed")) opt("mixed", t("本地 · 图文混写", "Local · Mixed writing"));
@@ -559,7 +580,7 @@ function update() {
   modeText();
   sourceUI();
   examples();
-  $("params").hidden = isPhoto() || route() === "context";
+  $("params").hidden = isPhoto() || passage() || route() === "context";
   const n = model.language;
   txt("slug", "LOCAL   /   " + million(n) + "   /   STEP " + num(model.step));
   txt(
@@ -600,7 +621,7 @@ $("route").onchange = () => {
     asSource(input);
     return;
   }
-  if (source && (route() === "context" || (!dialogue() && !mixed() && !isPhoto())))
+  if (source && (route() === "context" || (!dialogue() && !mixed() && !isPhoto() && !passage())))
     $("question").value = "";
   fresh();
 };
@@ -612,7 +633,15 @@ $("restart").onclick = () => {
   $("question").focus();
 };
 $("reset").onclick = reset;
+$("passageText").oninput = () => {
+  if (!typedPassage() && scanAsk) clearQuestion();
+  clearInput();
+  clearResult();
+  controls();
+};
+$("pool").onchange = clearResult;
 $("question").oninput = () => {
+  if (passage()) clearResult();
   if (!source) clearInput();
   controls();
 };
@@ -640,7 +669,7 @@ async function srcOpen(
   clearResult();
   chat = [];
   source = { ...form, spelling, name, url: form.image ? "data:" + mime + ";base64," + form.image : null };
-  $("question").value = preserve && (dialogue() || mixed() || isPhoto()) ? old : "";
+  $("question").value = ((preserve && (dialogue() || mixed() || isPhoto())) || passage()) ? old : "";
   initTab("read");
   update();
   if (known && !model?.desk?.outlines)
@@ -659,7 +688,7 @@ async function srcOpen(
       preview: known.preview,
       kind: "folio",
     });
-  const r = await stream({ op: "inspect", input: form, capture: cameraMode() });
+  const r = await stream({ op: "inspect", input: form, capture: cameraMode(), route: passage() ? "passage" : undefined });
   showInput(r.data);
 }
 async function openPlate() {
@@ -815,6 +844,7 @@ $("qfile").onchange = (e) => {
   if (!f) return;
   wrap(async () => {
     scanAsk = await loadBlob(f);
+    if (passage()) clearResult();
     $("question").value = "";
     $("question").readOnly = true;
     txt("qfileName", f.name + " ×");
@@ -855,11 +885,14 @@ $("signs").onchange =
 function material() {
   return {
     capture: cameraMode(),
+    route: passage() ? "passage" : undefined,
+    pool: passage() ? $("pool").checked : undefined,
     input: primary(),
     values: source?.swap ? asFile(source.swap) : undefined,
   };
 }
 function primary() {
+  if (typedPassage()) return { text: $("passageText").value };
   return source
     ? source.eqg
       ? { eqg: source.eqg }
@@ -1522,6 +1555,35 @@ function repaint(choices) {
     }
   });
 }
+function intervalView(r) {
+  const shown = r?.choice === "passage" && r.trace?.selection && r.trace.source === input?.fingerprint;
+  visible("intervalPanel", !!shown);
+  if (!shown) return;
+  const interval = r.trace.selection;
+  const first = interval.left, after = interval.right, wire = input;
+  const strip = $("intervalStrip");
+  strip.replaceChildren();
+  txt("intervalWhere", (r.trace.route === "subject" ? t("问题中的词", "Subject") : t("原文字形", "Source marks")) +
+    " · " + (first + 1) + (after === first + 1 ? "" : "–" + after) + " / " + wire.cells);
+  $("intervalEdit").onclick = () => edit(wire, first);
+  for (let i = Math.max(0, first - 8); i < Math.min(wire.cells, after + 9); i++) {
+    const g = wire.items[i], on = i >= first && i < after;
+    const shape = button("", () => edit(wire, i), on ? "selected" : "");
+    shape.setAttribute("aria-label", t("查看第 " + (i + 1) + " 格", "Inspect glyph " + (i + 1)));
+    if (g.src) {
+      const picture = el("img");
+      picture.src = picData(g.src);
+      picture.alt = "#" + (i + 1);
+      shape.append(picture);
+    } else shape.append(document.createTextNode(g.text === "\n" ? "↵" : g.text ?? "□"));
+    strip.append(shape);
+  }
+  const begin = strip.querySelector(".selected");
+  if (begin) strip.scrollLeft += begin.getBoundingClientRect().left - strip.getBoundingClientRect().left - strip.clientWidth / 3;
+  txt("intervalScore", (r.trace.group ? t("同图总概率 ", "Combined probability ") : t("单个位置的概率 ", "Interval probability ")) +
+    (100 * interval.probability).toFixed(2) + "%  ·  " +
+    t("表示模型偏好，不能当成正确率。", "This measures model preference, not accuracy."));
+}
 function answerView(r) {
   result = r;
   showFeatures("outField", r.output);
@@ -1532,6 +1594,7 @@ function answerView(r) {
   visible("outWire", true);
   txt("sourceName", r.generator);
   responseText(r);
+  intervalView(r);
   paintMenu(r);
   competition(r);
   let warning = "";
@@ -1539,6 +1602,7 @@ function answerView(r) {
     cap: t("达到上限", "Length cap"),
     eos: t("自然结束", "End of sequence"),
     context: t("上下文已满", "Window full"),
+    edge: t("原文摘答", "Quoted"),
     selected: t("选取原图", "Selected"),
     empty: t("空答", "Empty"),
     unresolved: t("搜索未定", "Unresolved"),
@@ -1603,6 +1667,9 @@ function answerView(r) {
     if (r.output.items.some(it=>it.text==="\ufffc"))
       warning += t(" · 有未指向图片的占位符"," · Includes an unlinked placeholder");
   }
+  if (r.choice === "passage") warning = t(
+    "模型必须选一段，即使原文没有答案。浅绿色标出所选原位。",
+    "The model must choose a span even if the answer is absent. The selected source is highlighted in green.");
   visible("resultNotice", warning);
   txt("resultNotice", warning);
   txt(
@@ -1629,7 +1696,7 @@ $("submit").onclick = () =>
   wrap(async () => {
     busyGenerating = true;
     const s = $("question").value;
-    const question = source ? scanAsk || (s.trim() ? { text: s } : null) : null;
+    const question = hasPage() ? scanAsk || (s.trim() ? { text: s } : null) : null;
     const conversation = dialogue();
     const ask = {
       op: "generate",
@@ -1956,7 +2023,7 @@ $("attach").onclick = () => {
 };
 $("apply").onclick = () => {
   $("editor").close();
-  if (glyphChat()) return wrap(() => srcOpen(asFile(working), t("编辑后的资料", "Edited source"), "", true, working));
+  if (glyphChat() || passage()) return wrap(() => srcOpen(asFile(working), t("编辑后的资料", "Edited source"), "", true, working));
   asSource(working);
 };
 $("edit").onclick = () => edit(input);

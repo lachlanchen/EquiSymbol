@@ -419,6 +419,7 @@ class Desk(Studio):
         self.page_features = None
         self.search = None
         self.signs = None
+        self.passage = None
         self.leaves = {}
         self.writers = writers or {}
         self.sight = sight
@@ -738,6 +739,9 @@ class Desk(Studio):
             return
         if work not in ("inspect", "generate"):
             raise ValueError("Unknown operation")
+        if obj.get("route") == "passage":
+            from .stream_interval_desk import run
+            return run(self, obj, send)
         raw = mark(a, obj["input"])
         source_original = raw
         other = mark(a, obj["question"]) if obj.get("question") is not None else None
@@ -944,6 +948,8 @@ def main():
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
     cli.add_argument("--glyph-chat", nargs=2, metavar=("WRITER","SHA"),
                      help="Enable an illustrated chat adapter with its terminal fit digest")
+    cli.add_argument("--passage", nargs=2, metavar=("READER", "SHA"),
+                     help="Select original rectangles from an attached passage")
     cli.add_argument("--visible-marks", action="store_true", help="Show the glyphs before code readback")
     index_model = cli.add_mutually_exclusive_group()
     index_model.add_argument("--ink-index", metavar="SHA", help="Attach the visual article and example index")
@@ -1129,6 +1135,10 @@ def main():
             from .stream_reading_room import ReadingRoom
             a.model.shelf=ReadingRoom.extend(a.model.shelf,HERE,p.reading_room)
             extensions["reading_room"]=p.reading_room
+        passage = None
+        if p.passage:
+            from .stream_interval_desk import attach as attach_passage
+            passage, extensions["passage"] = attach_passage(a, card, *p.passage)
         app = Desk(
             a,
             card,
@@ -1147,6 +1157,7 @@ def main():
         app.manuscript, app.leaves = page_model, leaves
         app.search = search
         app.signs = link
+        app.passage = passage
         if page_model is not None:
             from .stream_page_memory import Reuse
 
