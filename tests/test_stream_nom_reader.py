@@ -1,0 +1,81 @@
+from dataclasses import replace
+import pytest
+import torch
+import numpy as np
+
+from radial.stream_folio import Folio, Glyph
+from radial.stream_nom_reader import Index, Reader, quantize, reconstruct
+from research.stream_nom_type import addresses
+
+
+def test_double_ranking():
+    rng = torch.Generator().manual_seed(4052)
+    for n in [4, 5, 13, 380]:
+        v = torch.nn.functional.normalize(torch.randn(n, 17, generator=rng))
+        q = torch.nn.functional.normalize(torch.randn(256, 17, generator=rng))
+        for n0 in [2, n - 1, n]:
+            engine = Index(v, n0)
+            first = engine.ranks(q)
+            for shift in [0.0] if n0 == n else [-0.12, 0, 0.08]:
+                ranked = first.decide(shift, (0.3, 0.4))
+                grid = (q @ v.T).numpy().astype("d")
+                grid[:, n0:] += shift
+                order = np.argsort(-grid, axis=1, kind="stable")
+                assert ranked.rows == tuple(order[:, 0].tolist())
+                assert engine.read_addresses(ranked) == ranked.rows
+                ab = np.take_along_axis(grid, order[:, :2], axis=1)
+                assert np.array_equal(np.array(ranked.leads), ab[:, 0] - ab[:, 1])
+                assert list(ranked.accepted) == [
+                    z >= ([0.3, 0.4][int(j >= n0)])
+                    for z, j in zip(ranked.evidence(), ranked.rows, strict=True)
+                ]
+                if shift == 0:
+                    assert ranked.rows == engine.bank.predict(q).addresses
+
+
+def test_boundaries_and_ties():
+    p = Index(torch.tensor([[1.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 0.0]]), 2)
+    c = p.ranks(torch.tensor([[1.0, 0.0]]))
+    assert c.decide().rows == (0,) and c.decide().leads == (0.0,)
+    assert c.decide(0.04).rows == (2,) and c.decide(0.04).leads == (0.0,)
+    assert c.decide(0.04, (None, 1.0)).accepted == (True,)
+    assert c.decide(0.04, (None, 1.01)).accepted == (False,)
+    assert c.decide(0.04, (None, None)).accepted == (False,)
+    with pytest.raises(ValueError):
+        c.decide(float("nan"))
+    assert p.ranks(torch.empty(0, 2)).decide().rows == ()
+
+
+def test_readings_can_be_replaced():
+    pic = Folio((Glyph(1, 1, b"\x04\x00\x23\x10", suggested="甲"),))
+    code = Index(torch.eye(3), 2)
+    reader = Reader(None, code, 0.0, (None, None))
+    r = code.ranks(torch.tensor([[0.0, 0.0, 1.0]])).decide()
+    for book in ("甲乙明", "ab𠀀"):
+        for masked in [True, False]:
+            z = reader.attach(pic, r, book, hide_uncertain=masked)
+            assert z.cells[0].rgba == pic.cells[0].rgba
+            assert z.cells[0].text is None and z.cells[0].suggested == (None if masked else book[2])
+    with pytest.raises(ValueError):
+        reader.attach(pic, replace(r, packet=b"\0" * len(r.packet)), "ABC")
+    with pytest.raises(ValueError):
+        reader.attach(pic, r, "CCC")
+    with pytest.raises(ValueError):
+        reader.attach(pic, replace(r, bank="x"), "abc")
+
+
+def test_compression():
+    n = torch.tensor([[0.5, 0.25, 0.75], [1.0, -0.6, 0]])
+    code = quantize(n)
+    assert code.tolist() == [[85, 42, 127], [127, -76, 0]]
+    assert torch.allclose(reconstruct(code).norm(dim=1), torch.ones(2))
+    with pytest.raises(ValueError):
+        quantize(torch.zeros(2, 3))
+    with pytest.raises(ValueError):
+        reconstruct(torch.tensor([[-128, 127]], dtype=torch.int8))
+
+
+def test_only_font_availability_adds_positions():
+    a, e = addresses("AC", ["CBA", "DEB", "E"])
+    assert a[:3] == "ACB" and e == [3, 5, 5] and set(a[3:]) == set("DE")
+    assert (a, e) == addresses("AC", ["B", "ED", "DE"])
