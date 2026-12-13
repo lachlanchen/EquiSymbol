@@ -43,6 +43,11 @@ that reader got 7,041 right on the original and 48 on the donor.
 The [separate recount](verification.json) recovered 533,764 decisions
 and 84 paired intervals. Images, labels and individual replies stay local.
 
+[A later comparison](path/) kept the same three-stage address table
+and selected the midpoint of two sets of weights on calibration.
+It met all nine requirements for an optional reader, with 33,792
+correct on STUST. The package is 2.45 times smaller than Faces.
+
 ## When a smaller table helped
 
 The [two-stage representation](dictionary.md) reduced 12,777,472 bytes
