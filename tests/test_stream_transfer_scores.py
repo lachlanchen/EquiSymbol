@@ -78,3 +78,24 @@ def test_a_missing_drawing_cannot_earn_exact_credit():
     )
     assert all(not r["exact"] and r["literal"] == 1 and r["missing"] == 1 for r in rows)
     assert np.isclose(grade.contrast([1, 0, -1])["difference"], 0)
+
+
+def test_bit_vector_edits_and_raw_gram_counts():
+    from itertools import chain, product
+    from research import audit_stream_reading_transfer as verify
+
+    forms = ["".join(s) for s in chain.from_iterable(product("人A", repeat=i) for i in range(5))]
+    for x, y in product(forms, repeat=2):
+        assert verify.edit(x, y) == grade.Levenshtein.distance(x, y)
+        assert abs(verify.character_score(x, y) - grade.chrf(x, y)) < 1e-14
+    for x, y in [("壹 b.十 1?", "壹b十 1"), ("  the  Sun.", "SUN"), ("Aa  猫 ...\ufb02", "The cat fl")]:
+        assert abs(verify.character_score(x, y) - grade.chrf(x, y)) < 1e-14
+        for lang in ("zh", "en"):
+            exact, f = grade.read_score(x, [y], lang)
+            a, b = (verify.tokens(s, lang == "en") for s in (x, y))
+            assert exact == int(a == b and bool(a)) and verify.overlap(a, b) == f
+    errors = []
+    for n in (2, 32, 76, 96, 128):
+        values = np.random.default_rng(n).uniform(-1, 1, size=n).tolist()
+        verify.compare(verify.effects(values), grade.contrast(values), errors)
+    assert max(errors) < 1e-14
