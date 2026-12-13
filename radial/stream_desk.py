@@ -422,6 +422,7 @@ class Desk(Studio):
         self.page_features = None
         self.search = None
         self.signs = None
+        self.choices = {}
         self.passage = None
         self.dictionary = None
         self.leaves = {}
@@ -608,6 +609,10 @@ class Desk(Studio):
         return self.complete(r, route)
 
     def handle(self, obj, send):
+        if 'author' in obj:
+            from .stream_quotation_choice import serve
+
+            return serve(self, obj, send)
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
@@ -979,6 +984,7 @@ def main():
     cli.add_argument("--reading-room", help="Serving only. SHA of the extended source manifest")
     cli.add_argument("--fast-field", action="store_true", help="Compile the equivalent local glyph projection for a verified reader")
     cli.add_argument("--basis", choices=["direct", "int8"], default="direct")
+    cli.add_argument("--compare-excerpts", help="Also offer the alternate source quotation reader")
     illustrated = cli.add_mutually_exclusive_group()
     illustrated.add_argument("--illustrated", help="Selected illustrated writer SHA")
     illustrated.add_argument("--excerpts", help="Terminal source quotation writer SHA")
@@ -1093,6 +1099,10 @@ def main():
                 from .stream_affinity import FIT_PIN
 
                 extensions["affinity"] = FIT_PIN
+        if p.compare_excerpts:
+            if not p.illustrated or p.basis != "direct":
+                cli.error("Use --compare-excerpts with the full precision illustrated reader")
+            extensions["compare_excerpts"] = p.compare_excerpts
         if p.illustrated or p.excerpts:
             if p.excerpts:
                 if p.basis != "direct":
@@ -1243,6 +1253,10 @@ def main():
             from .stream_page_memory import Reuse
 
             app.page_features = Reuse(page_model)
+        if p.compare_excerpts:
+            from .stream_quotation_choice import install
+
+            install(app, p.compare_excerpts)
         with Loopback(app, p.port) as server:
             print("ready", server.server_address, app.status()["fingerprint"], flush=True)
             server.serve_forever()

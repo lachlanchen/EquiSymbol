@@ -275,6 +275,8 @@ function controls() {
   $("edit").disabled = !input?.cells || busy;
   $("articleEdit").disabled = $("articleSave").disabled = busy || !result?.article;
   visible("spellingChoice", hasMarks());
+  visible("writerChoice", hasChoice());
+  $("writer").disabled = !available;
   visible("catalogueMode", catalogueAvailable());
   visible("weights", mixed() && !numbers() && !markPolicy());
   visible("printMode", model?.desk.sight && route() !== "partner" && !isPhoto() && route() !== "context");
@@ -1530,6 +1532,8 @@ function responseText(r) {
 let markRequest = null;
 let markHistory = null;
 const hasMarks = () => model?.desk?.extensions?.visible_marks?.includes(route());
+const hasChoice = () => route() === "reference" && !!model?.desk?.extensions?.compare_excerpts;
+$("writer").onchange = () => fresh();
 const markPolicy = () => (hasMarks() && $("markPolicy").value) || undefined;
 const catalogueAvailable = () => !!(glyphChat() && markPolicy() && $("tools").checked &&
     model.desk.extensions.visible_marks.includes("reference"));
@@ -1829,6 +1833,7 @@ $("submit").onclick = () =>
       op: "generate",
       ...material(),
       route: route(),
+      author: (hasChoice() && $("writer").value) || undefined,
       visible: markPolicy(),
       ink_sheet: Boolean(markPolicy() && model?.desk?.extensions?.ink_sheet),
       catalogue: catalogueAvailable() ? $("catalogue").value : undefined,
@@ -2409,6 +2414,8 @@ async function refresh() {
       if (preferred && [...$("route").options].some((o) => o.value === preferred))
         $("route").value = preferred;
       if (glyphChat()) $("limit").value = "256";
+      if (hasChoice() && new URLSearchParams(location.search).get("writer") === "excerpts")
+        $("writer").value = "excerpts";
       const paintRule = new URLSearchParams(location.search).get("ink");
       if (["path","mass"].includes(paintRule)) $("markPolicy").value = paintRule;
       if (new URLSearchParams(location.search).get("catalogue") === "native" && catalogueAvailable())
