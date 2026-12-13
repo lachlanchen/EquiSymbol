@@ -143,3 +143,37 @@ def test_strict_weights(tmp_path):
     path.write_bytes(b"corruption")
     with pytest.raises(ValueError):
         Router.load(path, pin)
+
+
+def test_observer_preserves_reference_cues_and_uses_last_event():
+    from research.emit_stream_match_router import diagnostics, diagnostic
+
+    _, m = example()
+    t, err = diagnostics(m)
+    assert err.item() <= 1e-7
+    assert diagnostic(t[0].tolist())["time"] == 27
+    assert diagnostic(t[1].tolist())["images"] == 5
+    m.present[:, 1:] = False
+    a, err = diagnostics(m)
+    row = diagnostic(a[1].tolist())
+    assert row["images"] == 1 and row["preferred"] == [-1, -1, -1] and row["null"] == [1.0] * 3
+
+
+def test_interval_and_decision_on_unequal_clusters():
+    from research.grade_stream_match_router import paired, RULES, decision
+    from research.check_stream_match_router import sample
+    import numpy as np
+
+    labels = list("ABBBCCDDDDDD")
+    x = np.random.default_rng(123).integers(2, size=(len(labels), 7))
+    result = paired(labels, x)
+    np.testing.assert_equal(np.asarray([result[k]["interval"] for k in RULES[:-1]]), sample(labels, x))
+    z = np.zeros_like(x)
+    z[:, -1] = 1
+    p = paired(labels, z)
+    numbers = {k: int(k == "router") * 12 for k in RULES}
+    row = dict(n=12, correct=dict(exact=numbers, all_three=numbers), router_minus=p)
+    panels = {k: row for k in ("stust", "alphabet", "reading")}
+    assert decision(panels)["eligible"] and decision(panels)["learned_contribution"]
+    p["brush"]["interval"][0] = -0.015
+    assert not decision(panels)["eligible"]
