@@ -1,0 +1,279 @@
+{
+  "training": "35520bd7aa3690ed6e308d1dee502ee7e515151f06af17c12055943008c94512",
+  "observations": "301e7792501ad0dff7c01e96df9fe4e65956883cbcb1beeb96c47c4e80c92d4b",
+  "bindings": {
+    "radial/stream_dialogue_writer.py": "56dfcd043fe1b328e25676836e839b3cacb89f74e2d95c31b1eeefcf117d57da",
+    "radial/stream_visual_match.py": "75a704629770efca94fa9bb2b4fc8c94fbb297dfd778224b88ae0eaaca3bd3a0",
+    "radial/stream_match_router.py": "d931a447e27acbdb383eb66c3b48696057664951144e915ac0f513315e07a3c5",
+    "radial/stream_foreign.py": "cb888c7d08399de1865ef2d828c7fd028b0024700f3ef77514f38c0ea916e479",
+    "radial/stream_foreign_decode.py": "1fee0f85d1b873afb5fc424d9ae9dcad001271bafa1d5a4e608aad3be5b1adb5",
+    "radial/stream_foreign_words.py": "24c10379e487523fb11ae6a8e47691370952c513e80af7fe0bedbe793837cdc8",
+    "radial/stream_interleaved.py": "616c40f5ce5718af8fc8039a74f29a325631a106e248f3ec7a8c1b49e5e231bb",
+    "radial/stream_partner_field.py": "b1b81e1ba145e44bda34cbe5dd2b90a312ab5f402eb28964d8d440de5ca27873",
+    "radial/stream_partner.py": "5a5bb794bf09f26b8a172d9bf9c2b5aa7a63c264b4234ffdbc775f459adf37cb",
+    "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+    "tests/test_stream_dialogue_writer.py": "1d367c6c63d97e95944a3f3ba9576f7acf61dc031bf07c147236822a801a4877",
+    "research/train_stream_dialogue_writer.py": "58dcb7f9401b364056e6b26c7bb84dae43fd110a7faa52d6d9335eabf6ab13d2",
+    "research/stream_dialogue_features.py": "54acc06130715f1fc1ac12f8f9318cbfe9804d8ad80796a34dfba4833b93ccc7",
+    "research/train_stream_foreign.py": "50bd1d31b59ed4b6e6cdc04ce0fbf1d12b46513dab3eb22eef0627fb42b4a13b",
+    "research/stream_foreign_features.py": "89cec90d30497d3a116cd291e985117951d8ecffe1daadfc297c17d202658356"
+  },
+  "base": {
+    "language": 1720574976,
+    "all_pretrained": 2127532032,
+    "torch": "2.11.0+cu130",
+    "vision": 406957056,
+    "atlas": 264864,
+    "stem": 1609518
+  },
+  "cap": 2048,
+  "plan": {
+    "pieces": 19782,
+    "partition": "daf55a5ba8be354abe88f78fbb86cb67e8e0e6c6b85fe3b9e975e4d3825a8b5c",
+    "arms": {
+      "direct": {
+        "positions": 30576165,
+        "padded": 31705664,
+        "peak": 2036,
+        "supervised": 3128259
+      },
+      "handles": {
+        "positions": 32200061,
+        "padded": 32278030,
+        "peak": 2048,
+        "supervised": 3371079
+      }
+    },
+    "updates": 4045,
+    "tasks": [
+      26160,
+      17700,
+      13755,
+      22366,
+      3519,
+      16384,
+      9076,
+      12288,
+      8192
+    ],
+    "requests": 129440,
+    "order": "bf0d2208d14cbbf97e256fc73746d43566b850e69008948ae1cc19e654759174"
+  },
+  "rejected": [],
+  "probes": {
+    "direct": {
+      "cap": 2048,
+      "parameters": 2267746,
+      "mode": "direct",
+      "steps": 27,
+      "timed": [
+        0,
+        175,
+        351,
+        527,
+        703,
+        879,
+        1054,
+        1230,
+        1406,
+        1582,
+        1758,
+        1934,
+        2109,
+        2285,
+        2461,
+        2637,
+        2813,
+        2989,
+        3164,
+        3340,
+        3516,
+        3692,
+        3868,
+        4044
+      ],
+      "stress": [
+        916,
+        3676,
+        17
+      ],
+      "checks": {
+        "disabled": {
+          "max_abs": 1.5,
+          "relative": 0.011829532142120087,
+          "min_cos": 0.998838484287262
+        },
+        "cache": {
+          "changed": 1,
+          "total": 48,
+          "relative": 0.019497836744796715,
+          "minimum_cosine": 0.9997866749763489,
+          "max_abs": 1.0
+        },
+        "field_max_abs": 1.9073486328125e-06,
+        "interventions": 273,
+        "greedy": [
+          "353e6d5568536132bf488253f3a1241614a6b621944766feea660fa4f1f5fe42",
+          "59802427ebc9149597a6553c6268391b1c839dede7ae5ea906cd6fa8503a2431",
+          "23bc027c789c7418fdb98cc374f14c20b8f5efcb2315c9e8160991254585d385",
+          "29d7b36266108ce4772eaeee7956f9eda681652b69220ca4aee86afb3bd2b9bc",
+          "23bc027c789c7418fdb98cc374f14c20b8f5efcb2315c9e8160991254585d385",
+          "23bc027c789c7418fdb98cc374f14c20b8f5efcb2315c9e8160991254585d385",
+          "918f37f40e91054132741936ceda93bdb95807f5a7df5a5bd9076ebd13502d3e",
+          "9f1da79966821f9fa86d073b51d8c7cc735b50f85807809ead74159157e50338"
+        ],
+        "records": 8
+      },
+      "seconds": 18.046706961467862,
+      "projected": 3041.6220691307294,
+      "memory": 9187522560,
+      "max_norm": 138.17112731933594
+    },
+    "handles": {
+      "cap": 2048,
+      "parameters": 1872481,
+      "mode": "handles",
+      "steps": 27,
+      "timed": [
+        0,
+        175,
+        351,
+        527,
+        703,
+        879,
+        1054,
+        1230,
+        1406,
+        1582,
+        1758,
+        1934,
+        2109,
+        2285,
+        2461,
+        2637,
+        2813,
+        2989,
+        3164,
+        3340,
+        3516,
+        3692,
+        3868,
+        4044
+      ],
+      "stress": [
+        916,
+        3676,
+        17
+      ],
+      "checks": {
+        "disabled": {
+          "max_abs": 1.5,
+          "relative": 0.011793207988700139,
+          "min_cos": 0.998838484287262
+        },
+        "cache": {
+          "changed": 1,
+          "total": 48,
+          "relative": 0.031058836690985494,
+          "minimum_cosine": 0.9994034171104431,
+          "max_abs": 1.515625
+        },
+        "field_max_abs": 0.0,
+        "interventions": 0,
+        "greedy": [
+          "f8563706bccba78899c8cb44d40624bf1553d859001ec0c7d40cf3e568097a9f",
+          "2b7b34034bf12d9c532faf84435e88aef3767a5fd7d170abb00b149d62a943b7",
+          "f8563706bccba78899c8cb44d40624bf1553d859001ec0c7d40cf3e568097a9f",
+          "f8563706bccba78899c8cb44d40624bf1553d859001ec0c7d40cf3e568097a9f",
+          "f8563706bccba78899c8cb44d40624bf1553d859001ec0c7d40cf3e568097a9f",
+          "f8563706bccba78899c8cb44d40624bf1553d859001ec0c7d40cf3e568097a9f",
+          "3107809263e1f58ad55c74749ad8c8f19c5b7b6d7062dde2d7522598c50df2f8",
+          "9f1da79966821f9fa86d073b51d8c7cc735b50f85807809ead74159157e50338"
+        ],
+        "records": 8
+      },
+      "seconds": 18.65820489451289,
+      "projected": 3144.6849499293603,
+      "memory": 9366406144,
+      "max_norm": 61.14859390258789
+    },
+    "small": {
+      "cap": 2048,
+      "parameters": 2071138,
+      "mode": "small",
+      "steps": 27,
+      "timed": [
+        0,
+        175,
+        351,
+        527,
+        703,
+        879,
+        1054,
+        1230,
+        1406,
+        1582,
+        1758,
+        1934,
+        2109,
+        2285,
+        2461,
+        2637,
+        2813,
+        2989,
+        3164,
+        3340,
+        3516,
+        3692,
+        3868,
+        4044
+      ],
+      "stress": [
+        916,
+        3676,
+        17
+      ],
+      "checks": {
+        "disabled": {
+          "max_abs": 1.5,
+          "relative": 0.011829532142120087,
+          "min_cos": 0.998838484287262
+        },
+        "cache": {
+          "changed": 1,
+          "total": 48,
+          "relative": 0.020164990282964722,
+          "minimum_cosine": 0.9997801780700684,
+          "max_abs": 1.5
+        },
+        "field_max_abs": 1.4901161193847656e-06,
+        "interventions": 273,
+        "greedy": [
+          "353e6d5568536132bf488253f3a1241614a6b621944766feea660fa4f1f5fe42",
+          "59802427ebc9149597a6553c6268391b1c839dede7ae5ea906cd6fa8503a2431",
+          "23bc027c789c7418fdb98cc374f14c20b8f5efcb2315c9e8160991254585d385",
+          "29d7b36266108ce4772eaeee7956f9eda681652b69220ca4aee86afb3bd2b9bc",
+          "23bc027c789c7418fdb98cc374f14c20b8f5efcb2315c9e8160991254585d385",
+          "23bc027c789c7418fdb98cc374f14c20b8f5efcb2315c9e8160991254585d385",
+          "3d7445b8253cf19ae92553ecb11b9b212d6a0204aae714510f422c38cc8617ff",
+          "1b954858148d693aafabfb0613963eb76872be6128b6879217a5ddf084eb67aa"
+        ],
+        "records": 8
+      },
+      "seconds": 18.461059261113405,
+      "projected": 3111.457696300155,
+      "memory": 9335725056,
+      "max_norm": 287.2689208984375
+    }
+  },
+  "seed": 842013,
+  "cost": {
+    "wall_seconds": 96.45733855850995,
+    "cpu_seconds": 95.964798029,
+    "allocated": 9335725056,
+    "reserved": 11207180288,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 6595317760,
+    "swap": 0
+  }
+}
