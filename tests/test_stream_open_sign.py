@@ -111,3 +111,59 @@ def test_disturb_repeatable():
     y = fit.disturb(ink, g)
     assert x.shape == ink.shape and not torch.equal(x, ink)
     assert torch.equal(x, y) and (x <= 1).all() and (x >= 0).all()
+
+
+def synthetic_bank():
+    rng = np.random.default_rng(13)
+    kinds = 67
+    stable = np.arange(kinds) % 2 == 0
+    sizes = 1 + np.arange(kinds) % 7
+    sizes[5] = 2
+    offsets = np.cumsum(np.r_[0, sizes])
+    items = rng.permutation(offsets[-1])
+    return dict(classes=np.arange(kinds), novel=~stable, offsets=offsets, items=items)
+
+
+def test_fixed_groups_and_source_summation():
+    from research.emit_stream_open_sign import groups, row_indices, centers
+
+    bank = synthetic_bank()
+    chunks = groups(bank["novel"])
+    assert list(map(len, chunks)) == [17, 16]
+    x = op.unit(np.random.default_rng(488).normal(size=(len(bank["items"]), 128)))
+    for k in (1, 5, len(x)):
+        ids, slots = row_indices(bank, k)
+        counts = np.diff(bank["offsets"])
+        count = np.where(bank["novel"], np.minimum(k, counts), counts)
+        assert np.array_equal(count, np.bincount(slots))
+        calc = np.stack([op.unit(x[ids[slots == j]]).astype(np.float64).sum(0) for j in bank["classes"]])
+        assert np.array_equal(centers(x, bank, k), calc.astype(np.float32))
+
+
+def test_overlap_by_true_support_slot():
+    from research.emit_stream_open_sign import comparison, groups
+
+    bank = synthetic_bank()
+    rng = np.random.default_rng(19)
+    work = rng.integers(0, 2, (len(bank["items"]), 73))
+    data = rng.integers(0, 2, (62, 73))
+    data[0] = 1
+    data[1] = 0
+    report = comparison(
+        torch.tensor(data, dtype=torch.float16), torch.tensor(work, dtype=torch.float16), bank
+    )
+    overlaps = 2 * (data @ work.T) / (data.sum(1)[:, None] + work.sum(1))
+    idx = bank["items"]
+    new = np.flatnonzero(bank["novel"])
+    for k in [1, 5]:
+        scores = []
+        for j in range(len(bank["classes"])):
+            i, h = bank["offsets"][j : j + 2]
+            if j in new:
+                h = min(i + k, h)
+            scores.append(overlaps[:, idx[i:h]].max(1))
+        mat = np.column_stack(scores)
+        assert np.array_equal(report[f"all{k}"], mat.argmax(1))
+        assert np.array_equal(report[f"new{k}"], new[mat[:, new].argmax(1)])
+        for j, subset in enumerate(groups(bank["novel"])):
+            assert np.array_equal(report[f"local{k}"][:, j], subset[mat[:, subset].argmax(1)])
