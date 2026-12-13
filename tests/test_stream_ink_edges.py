@@ -44,3 +44,61 @@ def test_move():
         refit(sheet, (10, 10, 250, 48), (0, 0, 9, 1))
     with pytest.raises(ValueError):
         refit(sheet, (10, 10, 310, 48), (0, 0, 8, 1))
+
+
+def test_attribution_and_whitespace():
+    from research.grade_stream_ink_edges import observe, old, PADS
+
+    d = np.zeros((1024, 101), bool)
+    d[10:42, 20:80] = True
+    ref = [(20, 10, 80, 42)]
+    left = [0.05, 0.6, 0.15, 0.75]
+    top = dict(box=[20, 10, 80, 40], proposal=dict(word=[0.05, 0.60, 0.15, 0.75]))
+    ans = observe(
+        ({"row": 0}, top, left, ref, d, old.integral(d)), [PADS[0], (0, 2, 0, 0), (0, 0, 8, 1)]
+    )
+    assert ans[0]["strict"] and not ans[0]["intact"] and ans[0]["cuts"] == 60
+    assert ans[1]["intact"] and ans[2]["intact"] and ans[2]["cuts"] == 0
+    assert not observe(({"row": 0}, top, [0.1, 0.1, 0.2, 0.2], ref, d, old.integral(d)), PADS)[1][
+        "intact"
+    ]
+    assert observe(({"row": 0}, None, None, ref, d, None), [PADS[0]])[0]["box"] is None
+
+
+def test_calibration_order():
+    from research.grade_stream_ink_edges import GRID, choose
+
+    scores = np.zeros((len(GRID), 3), np.int64)
+    assert choose(scores)["selected"] == [0, 0, len(PADS)]
+    scores[8, 1] = 1
+    scores[15, 0] = 1
+    scores[37:39, 0] = 1
+    scores[37, 2] = 2
+    assert choose(scores)["selected"] == [0, 15, 38]
+
+
+def test_bootstrap_whole_pages():
+    from research.grade_stream_ink_edges import intervals, BOOKS, NAMES
+
+    rows = []
+    for b in BOOKS:
+        for i in range(5):
+            for page in range(2):
+                for _ in range(page + 1):
+                    rows.append(
+                        dict(
+                            book=b,
+                            page=page,
+                            fold=i,
+                            arms={
+                                k: {"intact": int(k == "adaptive" and page), "strict": 1} for k in NAMES
+                            },
+                        )
+                    )
+    ci = intervals(rows)
+    assert ci["both"]["intact_vs_raw"]["gain"] == 2 / 3
+    assert ci["both"]["strict_vs_raw"]["limits"] == [0, 0]
+    assert all(
+        ci[b]["intact_vs_padding"]["limits"][0] < 2 / 3 < ci[b]["intact_vs_padding"]["limits"][1]
+        for b in BOOKS
+    )
