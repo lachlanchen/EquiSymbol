@@ -1,0 +1,25 @@
+# Can visual context reveal where the subject starts and ends?
+
+In an [earlier paired comparison](../) the neural reader could refer to either drawing in a pair. It sometimes selected an entire part of the request as the name of one character. On one Chinese form it gave the same four-character answer for all 43 titles. Finding the subject is a separate task from arranging the drawings in the answer.
+
+## One intervention
+
+Test whether the order of surrounding Chinese makes an inserted span identifiable. Continue the paired reader on real instruction text with an independently chosen subject inserted or substituted at a random location. This is related to [replaced-token detection](https://arxiv.org/abs/2003.10555). Here supervision is a span of **visual positions** and its location is a target of the ordinary normalized pointer, with no corruption flag or text identity input. Measurements use ordinary questions, without corrupting them.
+
+Use user fields from the existing Chinese training collections only. Use only eligible training titles for inserted subjects. Preserve the earlier blocked families, questions, missing titles, and the demonstration characters as exclusions for subject selection. Words occurring in surrounding Chinese are ordinary language and may include evaluation characters. Report overlap. Keep natural turns in private storage. Seal the data and training choices before any optimizer step.
+
+Compare normal surrounding order with a control that randomly permutes the same surviving context characters in each example before placing the exact same subject in the same location. The control retains lengths, lexical frequencies, positions, boundary distances, subjects, and the visual alphabet. Use identical additional replay of the previous training bank. Compare with the unchanged paired parent and spelling. Do not use the test to select among these conditions. A continuation can change familiarity with the inventory even if the order comparison fails.
+
+## New question forms
+
+Freeze 32 distinct Chinese requests for two pictured stages, each with one freely replaceable character, before preparing continuations. Include different positions, register, punctuation and framing. Give each request to 16 of the 256 previously blocked families in the [last test](../selection.json), each family receiving two different questions. Test both orders of the requested stages. Pair by family and by wording. Use a fixed input roster and include unsuccessful cases. Archive the actual question strings and original page addresses locally. These are authored questions and **reused** characters. Withhold the engineering example about 水. No claims about human users.
+
+The primary outcome is exact subject selection before lookup on the first stage order. Evaluate the same questions under spelling, the frozen paired and both continued readers. Repeat title measurements for the stage exchange. Follow with the common visual writer on the original and reversed questions. Report separately the entry, name and tone, two original pictures in the requested order, EOS, citation, and their earlier illustrated endpoint. Even an exact illustrated reply cannot establish the accuracy of its prose. Treat identical prompt and page as one physical generation. Use neither the correct title nor answer as a selection feature.
+
+## Transfer and decision
+
+Retain the 5,234 earlier questions as a repeated diagnostic. Re-evaluate only their chosen ranges. Include Chinese illustrated titles, English titles, two-candidate questions and all four forms of each drawing contrast. Verify original pixel output through the stream and compare the paired parent to its previous choices. Reuse the original locked answers for any matched writer diagnostic and identify missing results. Do not grade a prediction from a different input.
+
+Use 10,000 paired draws with PCG64(841601), resampling 256 families or 32 wordings, and give both 95% intervals. These quantify different uncertainties. Claim benefit of order only with positive lower limits under both groupings against the permutation control on primary title selection. To offer the new locator for illustrated work, require positive lower limits for the complete answers against spelling and paired under both groupings, no drop larger than three absolute points from the paired reader on each earlier set of four-way contrasts, earlier English illustrated titles, both earlier English-origin requests, listed and unlisted search and DuReader, and no more than two extra false returns from unlisted search. No change to the default on this evidence. Otherwise retain the previous options. Record failures by stage of computation. This test cannot license rewriting a query or a rule for a specific phrase.
+
+One 4090 D, 18 GiB allocated, two CPU cores, 16 GiB host memory and zero swap, at most two hours per fit and three hours per visual generation. CPU preparation and scoring use one core, 5 GiB, zero swap and up to two hours per pass. Keep corpus wording, actual predictions and any identifying source records private.
