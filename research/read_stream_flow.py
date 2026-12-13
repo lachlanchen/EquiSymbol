@@ -206,6 +206,9 @@ def fresh(signature, dest, photos, device, clock):
                                 saved.add(tag)
                             item.update(
                                 original=tag,
+                                turns=int(photo.view.orientation.turns),
+                                deskew=float(photo.view.deskew),
+                                size=list(photo.plane.size),
                                 original_layout=layout,
                                 first=raw,
                                 source_fp=paper.fingerprint,
