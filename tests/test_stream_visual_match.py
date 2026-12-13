@@ -143,3 +143,26 @@ def test_no_answers_in_visual_prompt():
         assert not bound.target and len(bound.objects) == len(bound.positions) == 17
         with pytest.raises(ValueError):
             compose(dict(obj, answer=17))
+
+
+def test_independent_recovery_and_cluster_draws():
+    from research.emit_stream_visual_match import compose
+    from research.grade_stream_visual_match import paired
+    from research.check_stream_visual_match import physical, cluster_ci
+    from radial.stream_folio import Glyph
+    from research.stream_mixed_material import language
+
+    rng = np.random.default_rng(77)
+    _, joint = language()
+    pictures = [Glyph(33, 17, rng.bytes(4 * 33 * 17)) for _ in range(17)]
+    d = {k: k for k in range(17)}
+    for query in (2, 16):
+        q = dict(
+            id=0, pairs=list(zip(range(0, 16, 2), range(1, 16, 2))), query=query, language=1, variant=3
+        )
+        b = compose(q).bind(joint.alphabet.encode)
+        physical(dict(objects=list(b.objects), visual=list(b.prompt)), 1, q, pictures, d, joint)
+    groups = ["a", "a", "b", "b", "b", "c", "d", "e"]
+    y = rng.integers(2, size=(len(groups), len(RULES)))
+    orig = paired(groups, y)
+    np.testing.assert_allclose(cluster_ci(groups, y), [orig[k]["interval"] for k in RULES[:-1]])
