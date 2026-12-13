@@ -1,0 +1,848 @@
+{
+  "bindings": {
+    "source": {
+      "research/prepare_stream_reading_layer.py": "9a5d4fe625f326b3cb238ba29e1394d08687c847415e48e60b6160ebfe5a2389",
+      "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+      "research/marks_stream_visual_selection.py": "e11ac9a2db19b59e792ee3b1163d025769c00d96d0b1d390c94d04943336e1ea",
+      "research/stream_episodes.py": "68d80221ac669cca9b2bb9e9b32a3134ecdd87e6f4d69b7309cb6d957ae0a327",
+      "radial/stream_dialogue.py": "fbf4ae0241e309abfa5b81b3564ef874effe9e28473687fb02980fd5d187de24",
+      "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+      "research/stream_turns.py": "935ce74d69bb6f3ce6d49dd7220673956e691b3fcfaeda9d0494e70c0d086876",
+      "evidence/stream-v1/chat/episodes.json": "cb75a8d640afd143a96e5316396815f6c60e1992ed434d0e2e8031bb373da91b",
+      "evidence/stream-v1/reading-layer/design.md": "98b75f9e42139ea99271f80b41a8006fad8457c7e7a1dc5ed68663d8e6e85505",
+      "evidence/stream-v1/ancient/manuscripts/reading/choice.json": "78cb55b8fc05ee0a1e3728b88b88b9c451928b22ce4c66b6c8260326a4fb1a9b",
+      ".local/stream-v1/ancient/manuscripts/reading/selected.npz": "5800b764b1c5d3927984bdb0524f1c844320d6b093796d7cd97f2ad84b5c4b09"
+    },
+    "fonts": {
+      "noto": {
+        "name": "NotoSansCJK-Medium.ttc",
+        "face": 2,
+        "sha256": "197d5e1e019faca33a4d55931c7d68b8056f3b97cb862049f5cb8de9efdfb8ce"
+      },
+      "serif": {
+        "name": "NotoSerifCJK-SemiBold.ttc",
+        "face": 2,
+        "sha256": "b313b12c4ca6bffd67fced7ace2050bc70c9d6768327157636f8cef7d5aa2c8d"
+      },
+      "kai": {
+        "name": "ukai.ttc",
+        "face": 0,
+        "sha256": "cfc758e69386a21bade8cb3b373fda20d7f2fac6e8904ced2ded98588b63e274"
+      },
+      "nom": {
+        "name": "NomNaTong-Regular.ttf",
+        "face": 0,
+        "sha256": "67a1a68a85566275bbbf72b3501714bbe24628e74f1762ea812a5bd3a8d606e1"
+      },
+      "roman": {
+        "name": "LiberationSerif-Regular.ttf",
+        "face": 0,
+        "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+      },
+      "italic": {
+        "name": "LiberationSans-Italic.ttf",
+        "face": 0,
+        "sha256": "830c5fa600505fb4c1a271b4271c53c44bae43f492b2a240d0e98a3a7a380121"
+      },
+      "bold": {
+        "name": "DejaVuSans-Bold.ttf",
+        "face": 0,
+        "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+      },
+      "latin": {
+        "name": "NotoSans-Regular.ttf",
+        "face": 0,
+        "sha256": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+      },
+      "a": {
+        "name": "HanaMinA.ttf",
+        "face": 0,
+        "sha256": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7"
+      },
+      "b": {
+        "name": "HanaMinB.ttf",
+        "face": 0,
+        "sha256": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c"
+      },
+      "light": {
+        "name": "NotoSansCJK-DemiLight.ttc",
+        "face": 2,
+        "sha256": "73c01c7f28072016d44ca57893a7c3b2c4ca31d9662032c5b315164625f0dfe4"
+      }
+    }
+  },
+  "fit": {
+    "tasks": {
+      "spans/cmrc": {
+        "episodes": 6144,
+        "whitespace_changed": 12879,
+        "cells": 3358804,
+        "examples": 25916
+      },
+      "spans/cmrc-doc": {
+        "episodes": 6144,
+        "whitespace_changed": 2129,
+        "cells": 3331008,
+        "examples": 31276
+      },
+      "spans/cmrc-follow": {
+        "episodes": 2202,
+        "whitespace_changed": 138,
+        "cells": 1386840,
+        "examples": 25269
+      },
+      "spans/coqa": {
+        "episodes": 6032,
+        "whitespace_changed": 61229,
+        "cells": 13186965,
+        "examples": 229993
+      },
+      "spans/squad": {
+        "episodes": 6144,
+        "whitespace_changed": 12346,
+        "cells": 5273526,
+        "examples": 36074
+      },
+      "spans/squad-doc": {
+        "episodes": 6144,
+        "whitespace_changed": 1568,
+        "cells": 5145801,
+        "examples": 39173
+      },
+      "spans/squad-follow": {
+        "episodes": 6144,
+        "whitespace_changed": 50,
+        "cells": 6607968,
+        "examples": 78328
+      },
+      "passage/dureader-search": {
+        "episodes": 6144,
+        "whitespace_changed": 10467,
+        "cells": 1694803,
+        "examples": 18597
+      },
+      "passage/dureader-zhidao": {
+        "episodes": 6144,
+        "whitespace_changed": 18389,
+        "cells": 1732112,
+        "examples": 19023
+      },
+      "shelf/absent-entry": {
+        "episodes": 6144,
+        "whitespace_changed": 0,
+        "cells": 532465,
+        "examples": 31914
+      },
+      "shelf/absent-field": {
+        "episodes": 6144,
+        "whitespace_changed": 59098,
+        "cells": 2025388,
+        "examples": 34731
+      },
+      "shelf/affix": {
+        "episodes": 5615,
+        "whitespace_changed": 44719,
+        "cells": 2732666,
+        "examples": 35780
+      },
+      "shelf/books": {
+        "episodes": 6144,
+        "whitespace_changed": 58153,
+        "cells": 6458697,
+        "examples": 55695
+      },
+      "shelf/han-history": {
+        "episodes": 6144,
+        "whitespace_changed": 189820,
+        "cells": 4966152,
+        "examples": 51569
+      },
+      "shelf/han-reading": {
+        "episodes": 6144,
+        "whitespace_changed": 113402,
+        "cells": 2778244,
+        "examples": 39836
+      },
+      "shelf/morphology": {
+        "episodes": 6144,
+        "whitespace_changed": 39806,
+        "cells": 1737292,
+        "examples": 31208
+      },
+      "shelf/origin": {
+        "episodes": 6144,
+        "whitespace_changed": 39165,
+        "cells": 1869778,
+        "examples": 31568
+      },
+      "shelf/origin-long": {
+        "episodes": 6144,
+        "whitespace_changed": 55192,
+        "cells": 2241318,
+        "examples": 34002
+      },
+      "shelf/reading-follow": {
+        "episodes": 6144,
+        "whitespace_changed": 73914,
+        "cells": 2362142,
+        "examples": 50182
+      },
+      "shelf/word-meaning": {
+        "episodes": 6144,
+        "whitespace_changed": 15150,
+        "cells": 831412,
+        "examples": 29430
+      },
+      "transducer/original-ink": {
+        "episodes": 6144,
+        "whitespace_changed": 7,
+        "cells": 325270,
+        "examples": 18432
+      },
+      "pictures/read-news": {
+        "episodes": 6144,
+        "whitespace_changed": 0,
+        "cells": 1293262,
+        "examples": 21090
+      },
+      "pictures/read-opus": {
+        "episodes": 6144,
+        "whitespace_changed": 207,
+        "cells": 1125330,
+        "examples": 21603
+      },
+      "pictures/read-ted": {
+        "episodes": 6144,
+        "whitespace_changed": 0,
+        "cells": 977506,
+        "examples": 20453
+      },
+      "parallel/news": {
+        "episodes": 6144,
+        "whitespace_changed": 5119,
+        "cells": 1208982,
+        "examples": 13687
+      },
+      "parallel/opus": {
+        "episodes": 6144,
+        "whitespace_changed": 5302,
+        "cells": 1045715,
+        "examples": 13949
+      },
+      "parallel/ted": {
+        "episodes": 6144,
+        "whitespace_changed": 5054,
+        "cells": 892900,
+        "examples": 12878
+      },
+      "numbers/product": {
+        "episodes": 6144,
+        "whitespace_changed": 2917,
+        "cells": 220439,
+        "examples": 12552
+      },
+      "numbers/sum": {
+        "episodes": 6144,
+        "whitespace_changed": 3050,
+        "cells": 215256,
+        "examples": 12558
+      },
+      "scholar/arithmetic": {
+        "episodes": 6144,
+        "whitespace_changed": 10174,
+        "cells": 2006657,
+        "examples": 18940
+      },
+      "scholar/book": {
+        "episodes": 6144,
+        "whitespace_changed": 30720,
+        "cells": 1141684,
+        "examples": 14249
+      },
+      "scholar/boolean": {
+        "episodes": 6144,
+        "whitespace_changed": 9093,
+        "cells": 3834037,
+        "examples": 31451
+      },
+      "scholar/chinese": {
+        "episodes": 6144,
+        "whitespace_changed": 42479,
+        "cells": 1737916,
+        "examples": 20352
+      },
+      "scholar/continuation": {
+        "episodes": 6144,
+        "whitespace_changed": 26879,
+        "cells": 4638427,
+        "examples": 31332
+      },
+      "scholar/everyday": {
+        "episodes": 6144,
+        "whitespace_changed": 17064,
+        "cells": 1502202,
+        "examples": 16962
+      },
+      "scholar/science-arc-challenge": {
+        "episodes": 3128,
+        "whitespace_changed": 11040,
+        "cells": 838228,
+        "examples": 8714
+      },
+      "scholar/science-arc-easy": {
+        "episodes": 6144,
+        "whitespace_changed": 22036,
+        "cells": 1444198,
+        "examples": 16173
+      },
+      "curated/alpaca-en": {
+        "episodes": 6144,
+        "whitespace_changed": 10662,
+        "cells": 2163696,
+        "examples": 18631
+      },
+      "curated/alpaca-zh": {
+        "episodes": 6144,
+        "whitespace_changed": 36106,
+        "cells": 1494438,
+        "examples": 16754
+      },
+      "curated/assistant": {
+        "episodes": 6144,
+        "whitespace_changed": 78274,
+        "cells": 8553202,
+        "examples": 54042
+      },
+      "curated/coig-exam": {
+        "episodes": 6144,
+        "whitespace_changed": 27045,
+        "cells": 2315515,
+        "examples": 19141
+      },
+      "curated/coig-translated": {
+        "episodes": 6144,
+        "whitespace_changed": 6783,
+        "cells": 860113,
+        "examples": 13174
+      },
+      "curated/cqia-human": {
+        "episodes": 6144,
+        "whitespace_changed": 32515,
+        "cells": 2697353,
+        "examples": 21574
+      },
+      "curated/cqia-reviewed": {
+        "episodes": 6144,
+        "whitespace_changed": 55159,
+        "cells": 3297852,
+        "examples": 24779
+      },
+      "curated/crosswoz": {
+        "episodes": 4933,
+        "whitespace_changed": 187,
+        "cells": 2141503,
+        "examples": 83057
+      },
+      "curated/dolly": {
+        "episodes": 6144,
+        "whitespace_changed": 16150,
+        "cells": 4022635,
+        "examples": 28273
+      },
+      "curated/everyday-conversations": {
+        "episodes": 1661,
+        "whitespace_changed": 0,
+        "cells": 1184009,
+        "examples": 14217
+      },
+      "conversation/belle": {
+        "episodes": 6144,
+        "whitespace_changed": 15012,
+        "cells": 2290165,
+        "examples": 36241
+      },
+      "instruct/metamathqa-50k": {
+        "episodes": 6144,
+        "whitespace_changed": 59462,
+        "cells": 4803428,
+        "examples": 31193
+      },
+      "instruct/smol-constraints": {
+        "episodes": 6144,
+        "whitespace_changed": 27421,
+        "cells": 6332097,
+        "examples": 39102
+      },
+      "instruct/smol-magpie-ultra": {
+        "episodes": 6144,
+        "whitespace_changed": 128439,
+        "cells": 19007539,
+        "examples": 109303
+      },
+      "instruct/smol-rewrite": {
+        "episodes": 6144,
+        "whitespace_changed": 93107,
+        "cells": 9902272,
+        "examples": 59459
+      },
+      "instruct/smol-summarize": {
+        "episodes": 6144,
+        "whitespace_changed": 56776,
+        "cells": 8362131,
+        "examples": 50326
+      }
+    },
+    "counts": {
+      "episodes": 312339,
+      "whitespace_changed": 1641853,
+      "cells": 174129338,
+      "examples": 1854205
+    },
+    "families": 234930,
+    "types": 25795,
+    "missing": 41531,
+    "text_sha256": "8e95159001b141b7954d3544e42b0acdceb027b1d8fe23ebfc6d6989907c22ae"
+  },
+  "dev": {
+    "tasks": {
+      "spans/cmrc": {
+        "episodes": 14,
+        "whitespace_changed": 28,
+        "cells": 5496,
+        "examples": 50,
+        "repeated_dev": 11,
+        "repeated_fit": 1
+      },
+      "spans/cmrc-doc": {
+        "episodes": 14,
+        "whitespace_changed": 6,
+        "repeated_dev": 48,
+        "cells": 822,
+        "examples": 18,
+        "repeated_fit": 1
+      },
+      "spans/cmrc-follow": {
+        "episodes": 4,
+        "whitespace_changed": 0,
+        "repeated_dev": 33,
+        "cells": 136,
+        "examples": 6,
+        "repeated_fit": 1
+      },
+      "spans/coqa": {
+        "episodes": 4,
+        "whitespace_changed": 28,
+        "cells": 8867,
+        "examples": 130,
+        "repeated_fit": 55
+      },
+      "spans/squad": {
+        "episodes": 128,
+        "whitespace_changed": 256,
+        "cells": 75652,
+        "examples": 518,
+        "repeated_fit": 79,
+        "repeated_dev": 93
+      },
+      "spans/squad-doc": {
+        "episodes": 128,
+        "whitespace_changed": 35,
+        "repeated_dev": 292,
+        "cells": 38594,
+        "examples": 384,
+        "repeated_fit": 54
+      },
+      "spans/squad-follow": {
+        "episodes": 125,
+        "whitespace_changed": 0,
+        "repeated_fit": 174,
+        "cells": 48765,
+        "examples": 793,
+        "repeated_dev": 558
+      },
+      "passage/dureader-search": {
+        "episodes": 128,
+        "whitespace_changed": 222,
+        "cells": 36378,
+        "examples": 386,
+        "repeated_fit": 2
+      },
+      "passage/dureader-zhidao": {
+        "episodes": 128,
+        "whitespace_changed": 387,
+        "cells": 36072,
+        "examples": 390,
+        "repeated_dev": 2,
+        "repeated_fit": 3
+      },
+      "shelf/absent-entry": {
+        "episodes": 25,
+        "whitespace_changed": 0,
+        "cells": 1451,
+        "examples": 71,
+        "repeated_fit": 54,
+        "repeated_dev": 4
+      },
+      "shelf/absent-field": {
+        "episodes": 21,
+        "whitespace_changed": 238,
+        "cells": 7349,
+        "examples": 102,
+        "repeated_fit": 21,
+        "repeated_dev": 1
+      },
+      "shelf/affix": {
+        "episodes": 10,
+        "whitespace_changed": 54,
+        "cells": 2540,
+        "examples": 41,
+        "repeated_fit": 10,
+        "repeated_dev": 3
+      },
+      "shelf/books": {
+        "episodes": 7,
+        "whitespace_changed": 60,
+        "cells": 4223,
+        "examples": 41,
+        "repeated_fit": 6
+      },
+      "shelf/han-history": {
+        "episodes": 72,
+        "whitespace_changed": 2356,
+        "cells": 34743,
+        "examples": 283,
+        "repeated_fit": 121,
+        "repeated_dev": 234
+      },
+      "shelf/han-reading": {
+        "episodes": 128,
+        "whitespace_changed": 2553,
+        "cells": 7814,
+        "examples": 218,
+        "repeated_dev": 454,
+        "repeated_fit": 193
+      },
+      "shelf/morphology": {
+        "episodes": 128,
+        "whitespace_changed": 796,
+        "cells": 30050,
+        "examples": 433,
+        "repeated_dev": 46,
+        "repeated_fit": 160
+      },
+      "shelf/origin": {
+        "episodes": 128,
+        "whitespace_changed": 788,
+        "cells": 27197,
+        "examples": 414,
+        "repeated_fit": 130,
+        "repeated_dev": 106
+      },
+      "shelf/origin-long": {
+        "episodes": 49,
+        "whitespace_changed": 433,
+        "cells": 10859,
+        "examples": 145,
+        "repeated_fit": 56,
+        "repeated_dev": 59
+      },
+      "shelf/reading-follow": {
+        "episodes": 100,
+        "whitespace_changed": 1392,
+        "cells": 7103,
+        "examples": 235,
+        "repeated_fit": 294,
+        "repeated_dev": 312
+      },
+      "shelf/word-meaning": {
+        "episodes": 128,
+        "whitespace_changed": 328,
+        "cells": 15352,
+        "examples": 468,
+        "repeated_fit": 138,
+        "repeated_dev": 25
+      },
+      "transducer/original-ink": {
+        "episodes": 10,
+        "whitespace_changed": 0,
+        "cells": 243,
+        "examples": 13,
+        "repeated_fit": 10,
+        "repeated_dev": 7
+      },
+      "pictures/read-news": {
+        "episodes": 128,
+        "whitespace_changed": 0,
+        "cells": 11991,
+        "examples": 154,
+        "repeated_fit": 152,
+        "repeated_dev": 142
+      },
+      "pictures/read-opus": {
+        "episodes": 128,
+        "whitespace_changed": 7,
+        "cells": 14777,
+        "examples": 212,
+        "repeated_fit": 151,
+        "repeated_dev": 107
+      },
+      "pictures/read-ted": {
+        "episodes": 128,
+        "whitespace_changed": 0,
+        "cells": 9719,
+        "examples": 155,
+        "repeated_fit": 145,
+        "repeated_dev": 133
+      },
+      "parallel/news": {
+        "episodes": 128,
+        "whitespace_changed": 124,
+        "cells": 24708,
+        "examples": 271,
+        "repeated_dev": 10,
+        "repeated_fit": 5
+      },
+      "parallel/opus": {
+        "episodes": 128,
+        "whitespace_changed": 126,
+        "cells": 18622,
+        "examples": 272,
+        "repeated_dev": 11
+      },
+      "parallel/ted": {
+        "episodes": 128,
+        "whitespace_changed": 122,
+        "cells": 18011,
+        "examples": 252,
+        "repeated_dev": 16
+      },
+      "numbers/product": {
+        "episodes": 128,
+        "whitespace_changed": 67,
+        "cells": 4457,
+        "examples": 210,
+        "repeated_fit": 47,
+        "repeated_dev": 4
+      },
+      "numbers/sum": {
+        "episodes": 128,
+        "whitespace_changed": 60,
+        "cells": 4168,
+        "examples": 194,
+        "repeated_fit": 67
+      },
+      "scholar/arithmetic": {
+        "episodes": 13,
+        "whitespace_changed": 29,
+        "cells": 3135,
+        "examples": 27,
+        "repeated_dev": 2,
+        "repeated_fit": 9
+      },
+      "scholar/book": {
+        "episodes": 24,
+        "whitespace_changed": 120,
+        "cells": 3713,
+        "examples": 34,
+        "repeated_fit": 17
+      },
+      "scholar/boolean": {
+        "episodes": 34,
+        "whitespace_changed": 51,
+        "cells": 10268,
+        "examples": 77,
+        "repeated_fit": 43,
+        "repeated_dev": 55
+      },
+      "scholar/chinese": {
+        "episodes": 36,
+        "whitespace_changed": 212,
+        "cells": 3138,
+        "examples": 51,
+        "repeated_fit": 20,
+        "repeated_dev": 12
+      },
+      "scholar/continuation": {
+        "episodes": 128,
+        "whitespace_changed": 558,
+        "cells": 95504,
+        "examples": 575,
+        "repeated_fit": 65,
+        "repeated_dev": 27
+      },
+      "scholar/everyday": {
+        "episodes": 85,
+        "whitespace_changed": 240,
+        "cells": 20844,
+        "examples": 154,
+        "repeated_fit": 46,
+        "repeated_dev": 38
+      },
+      "scholar/science-arc-challenge": {
+        "episodes": 12,
+        "whitespace_changed": 40,
+        "cells": 2434,
+        "examples": 22,
+        "repeated_fit": 6,
+        "repeated_dev": 5
+      },
+      "scholar/science-arc-easy": {
+        "episodes": 19,
+        "whitespace_changed": 70,
+        "cells": 3431,
+        "examples": 31,
+        "repeated_fit": 13,
+        "repeated_dev": 2
+      },
+      "curated/alpaca-en": {
+        "episodes": 106,
+        "whitespace_changed": 157,
+        "cells": 35835,
+        "examples": 317,
+        "repeated_fit": 5
+      },
+      "curated/alpaca-zh": {
+        "episodes": 102,
+        "whitespace_changed": 695,
+        "cells": 26677,
+        "examples": 287
+      },
+      "curated/assistant": {
+        "episodes": 6,
+        "whitespace_changed": 67,
+        "cells": 6951,
+        "examples": 42,
+        "repeated_fit": 1
+      },
+      "curated/coig-exam": {
+        "episodes": 92,
+        "whitespace_changed": 301,
+        "cells": 31837,
+        "examples": 239,
+        "repeated_dev": 44,
+        "repeated_fit": 31
+      },
+      "curated/coig-translated": {
+        "episodes": 118,
+        "whitespace_changed": 128,
+        "cells": 17416,
+        "examples": 211,
+        "repeated_fit": 45
+      },
+      "curated/cqia-human": {
+        "episodes": 27,
+        "whitespace_changed": 143,
+        "cells": 10803,
+        "examples": 85,
+        "repeated_fit": 3
+      },
+      "curated/cqia-reviewed": {
+        "episodes": 17,
+        "whitespace_changed": 118,
+        "cells": 7688,
+        "examples": 62
+      },
+      "curated/crosswoz": {
+        "episodes": 13,
+        "whitespace_changed": 1,
+        "cells": 4642,
+        "examples": 164,
+        "repeated_fit": 35,
+        "repeated_dev": 1
+      },
+      "curated/dolly": {
+        "episodes": 32,
+        "whitespace_changed": 123,
+        "cells": 24377,
+        "examples": 161,
+        "repeated_fit": 3
+      },
+      "curated/everyday-conversations": {
+        "episodes": 128,
+        "whitespace_changed": 0,
+        "repeated_fit": 290,
+        "cells": 84409,
+        "examples": 814,
+        "repeated_dev": 1
+      },
+      "conversation/belle": {
+        "episodes": 128,
+        "whitespace_changed": 189,
+        "cells": 45714,
+        "examples": 715,
+        "repeated_dev": 49,
+        "repeated_fit": 16
+      },
+      "instruct/metamathqa-50k": {
+        "episodes": 61,
+        "whitespace_changed": 598,
+        "cells": 48697,
+        "examples": 303,
+        "repeated_fit": 16
+      },
+      "instruct/smol-constraints": {
+        "episodes": 62,
+        "whitespace_changed": 262,
+        "cells": 54818,
+        "examples": 334,
+        "repeated_fit": 21
+      },
+      "instruct/smol-magpie-ultra": {
+        "episodes": 128,
+        "whitespace_changed": 2836,
+        "cells": 399255,
+        "examples": 2284,
+        "repeated_dev": 2,
+        "repeated_fit": 10
+      },
+      "instruct/smol-rewrite": {
+        "episodes": 101,
+        "whitespace_changed": 1640,
+        "repeated_fit": 110,
+        "cells": 141519,
+        "examples": 829,
+        "repeated_dev": 70
+      },
+      "instruct/smol-summarize": {
+        "episodes": 128,
+        "whitespace_changed": 1164,
+        "repeated_fit": 143,
+        "cells": 149020,
+        "examples": 877,
+        "repeated_dev": 54
+      }
+    },
+    "counts": {
+      "episodes": 4103,
+      "whitespace_changed": 20208,
+      "cells": 1738284,
+      "examples": 15554,
+      "repeated_dev": 3073,
+      "repeated_fit": 3078
+    },
+    "families": 2580,
+    "types": 3894,
+    "missing": 291,
+    "text_sha256": "eb1ce0102a6f1645bfda1cdc4559d68cd2e56fadbb7565f5075af5b10f94bebe"
+  },
+  "classes": 34840,
+  "additional": 2048,
+  "candidates": 8215,
+  "unique_fit": 1437490,
+  "seed": 2355101,
+  "window": 192,
+  "files": {
+    "alphabet.txt": "a67e4f67d45be272f0edbac49212dbb57aa12137e2c28f58e0ca1260ea83554f",
+    "dev.npy": "47ffbacd595fedca270a7ba3e6251a9f2526ec69772929b137adc002453f0c78",
+    "dev.u16": "fbf879f3f27eb88db60a9fea99d2f3509ab06d27220fff1076f7bcc471fbaa76",
+    "fit.npy": "1ef72e342b806c40d7cf29f759ec3ccdf2a864b683fd1278478aa17385da0d3b",
+    "fit.u16": "dae1cf8104b8225f27db8ca075015a063c880a17a4a92d9288094b914e934439"
+  },
+  "cost": {
+    "peak_bytes": 4908974080,
+    "swap_bytes": 0,
+    "seconds": 58.645774744451046,
+    "cpu_seconds": 59.140349606,
+    "cpu": 1
+  }
+}
