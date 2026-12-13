@@ -139,5 +139,7 @@ Libraries. We used the scans to make crops and recoded the annotations
 as physical questions. Earlier [handwriting terms](../../../handwriting/recognition/)
 apply, including noncommercial research only.
 
+The [interactive reader](reuse/) can keep optical features in the browser. Reuse saved time on all three leaves combined, with the same 141 action sequences and answer pixels.
+
 The Chinese handwriting data set is provided by Dept. EECS, Southern Taiwan University of Science and Technology. We wish to express our gratitude for their contribution.
 本論文所使用之中文手寫字集，由南臺科技大學電子系所提供，謹此一併感謝。

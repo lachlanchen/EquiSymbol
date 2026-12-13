@@ -6,6 +6,8 @@ Select a glyph, replace it with a drawing and pass the edited stream back to the
 
 [Inspect or edit one visual activation](reading-room/) · [Reading rubbings, clay tablets and vertical pages](camera.md) · [Illustrated word origins](../illustrated/README.md)
 
+[Ask about an unnamed sign on a vertical page](../ancient/manuscripts/context/reuse/). The page reader returns the original crop, accepts another drawing as the next question and lets you intervene on the visual output weights.
+
 ## Try the local workspace
 
 The [application](../../../radial/stream_desk.py) listens on the loopback interface. It uses the [local model manifest](model.json) and requires the corresponding private assets. A source checkout alone does not include the language checkpoint, scanned books or the full local index.

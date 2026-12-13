@@ -20,6 +20,8 @@ On 64 additional scans, a [trained picture selector](evidence/stream-v1/whole/RE
 
 **[Edit a glyph and send the pixels back](evidence/stream-v1/pixels/README.md)** · [Passage selection](evidence/stream-v1/focus/bindings/README.md) · [Image reader](models/glyph-stream/) · [Training design](evidence/stream-v1/corpus-plan.md) · [Parameters and equal distances](evidence/stream-v1/symbol/README.md) · [Book and glyph sources](evidence/stream-v1/shelf/README.md) · [Scanned forms](evidence/stream-v1/forms/README.md)
 
+On pages of historical Hán-Nôm print, the [page reader](evidence/stream-v1/ancient/manuscripts/context/) returned both neighboring signs in their original ink for **705 of 888** cross-page queries. The matching cue came from a different scan. In the [browser](evidence/stream-v1/ancient/manuscripts/context/reuse/) you can view, edit and reuse the intermediate weights and export the answer as an image, even without a transcription. Reusing the same page's optical features made 141 CPU requests 3.67 times faster in total.
+
 ## Public visual language model
 
 EquiSymbol Native trains its own 21.05-million-parameter backbone from scratch. The same model reads text and pictures, generates a token sequence and predicts an ink tile at each step. Its training pool includes 339 million Chinese and English pretraining tokens plus supervised visual and language tasks. The public chat downloads the native checkpoint and generates answers on your device. [Model, commands and measurements](models/native-glyph/README.md) · [Chat in your browser with the trained weights](https://lachlan.lazying.art/EquiSymbol/chat/) · [Python notebook](https://colab.research.google.com/github/lachlanchen/EquiSymbol/blob/main/notebooks/EquiSymbol_Native.ipynb)

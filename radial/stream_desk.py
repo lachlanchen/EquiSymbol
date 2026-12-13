@@ -34,6 +34,9 @@ UI = {
     "/": ("text/html; charset=utf-8", FOLDER / "index.html"),
     "/desk.css": ("text/css; charset=utf-8", FOLDER / "desk.css"),
     "/desk.js": ("text/javascript; charset=utf-8", FOLDER / "desk.js"),
+    "/pages": ("text/html; charset=utf-8", FOLDER / "pages.html"),
+    "/pages.css": ("text/css; charset=utf-8", FOLDER / "pages.css"),
+    "/pages.js": ("text/javascript; charset=utf-8", FOLDER / "pages.js"),
     "/tools": ("text/html; charset=utf-8", SITE / "index.html"),
 }
 PRIVATE_SAMPLES = (
@@ -396,6 +399,9 @@ class Desk(Studio):
         self.keep_ink = keep_ink
         self.atlas = atlas
         self.pages = pages
+        self.manuscript = None
+        self.page_features = None
+        self.leaves = {}
         self.writers = writers or {}
         self.sight = sight
         self.features = features
@@ -576,6 +582,11 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work in ("layout", "leaf", "peek-leaf"):
+            from .stream_page_desk import request
+
+            send(request(self, obj))
+            return
         if work == "volume":
             from .stream_book_input import browse
 
@@ -794,6 +805,9 @@ class Handler(StudioHandler):
         if p in UI:
             mime, file = UI[p]
             payload = file.read_bytes()
+        elif p in self.server.app.leaves:
+            payload = self.server.app.leaves[p]
+            mime = "image/png"
         elif p in self.server.app.samples:
             payload = self.server.app.samples[p]
             mime = "image/png"
@@ -877,6 +891,7 @@ def main():
         "--affinity", action="store_true", help="Compare visual surfaces with the handwriting encoder"
     )
     cli.add_argument("--match-glyphs", action="store_true", help="Use the causal two-encoder comparison in the mixed writer")
+    cli.add_argument("--page-glyphs", action="store_true", help="Offer original neighboring pictures on vertical manuscript pages")
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
     print_model = cli.add_mutually_exclusive_group()
     print_model.add_argument("--script", help="Fit SHA of the page-level automatic print detector")
@@ -904,6 +919,8 @@ def main():
         cli.error("Supply the --mixed release with --affinity")
     if p.match_glyphs and (p.affinity or not p.mixed):
         cli.error("Use --match-glyphs with --mixed and omit --affinity")
+    if p.page_glyphs and not p.match_glyphs:
+        cli.error("Use --page-glyphs with --mixed and --match-glyphs")
     opts = {"device": p.partner} if p.partner else None
     a, card = Model.load(
         p.card, expected=p.sha, basis=p.basis, books=not p.without_books, partner=opts, locator=p.locator
@@ -1019,6 +1036,11 @@ def main():
             else:
                 raise ValueError("Use the context reader with its original checkpoint")
             extensions["context"] = p.context
+        page_model, leaves = None, {}
+        if p.page_glyphs:
+            from .stream_page_desk import attach as attach_page
+
+            page_model, leaves, extensions["page_glyphs"] = attach_page(writers["mixed"], demo=p.local_plates)
         if p.reading_room:
             from .stream_reading_room import ReadingRoom
             a.model.shelf=ReadingRoom.extend(a.model.shelf,HERE,p.reading_room)
@@ -1038,6 +1060,11 @@ def main():
             context=context,
             inscriptions=inscriptions,
         )
+        app.manuscript, app.leaves = page_model, leaves
+        if page_model is not None:
+            from .stream_page_memory import Reuse
+
+            app.page_features = Reuse(page_model)
         with Loopback(app, p.port) as server:
             print("ready", server.server_address, app.status()["fingerprint"], flush=True)
             server.serve_forever()

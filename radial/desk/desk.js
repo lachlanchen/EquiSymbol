@@ -1908,6 +1908,8 @@ async function refresh() {
     document.body.classList.add("online");
     if (first) {
       if (model.desk.extensions?.script) $("optics").value = "auto";
+      visible("pagesLink", !!model.desk.extensions?.page_glyphs);
+      $("pagesLink").onclick = () => location.assign("/pages");
       options();
       // A bookmark selects a public mode. No question is run on load.
       const preferred = new URLSearchParams(location.search).get("mode");

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EquiSymbol · 古籍读图</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/pages.css" />
+    <script defer src="/pages.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="up" viewBox="0 0 24 24">
+        <path d="M12 16V4m-5 5 5-5 5 5M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5" />
+      </symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6" /></symbol>
+      <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="view" viewBox="0 0 24 24">
+        <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+        <rect x="8" y="8" width="8" height="8" rx="1" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/mark.svg" width="30" height="30" alt="" />EquiSymbol</a>
+        <nav><a href="/" data-en="Workspace">工作台</a><b data-en="Page reader">古籍读图</b></nav>
+        <span id="online"><i></i><span id="engine" data-en="Connecting">正在连接</span></span>
+        <button id="locale">English</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="top">
+        <div>
+          <small>GLYPH STREAM <em>/</em> MANUSCRIPTS</small>
+          <h1 data-en="Read a page by its marks">从一页墨迹中找字</h1>
+        </div>
+        <div class="actions">
+          <button id="example" class="outline" hidden data-en="Sample leaf">试读样页</button>
+          <button id="open" class="primary">
+            <svg><use href="#up" /></svg><span data-en="Open a page">打开整页</span>
+          </button>
+          <input hidden type="file" id="sheet" accept="image/*,.eqg" />
+        </div>
+      </section>
+      <div role="alert" id="error" hidden></div>
+      <section class="desk">
+        <article class="panel page">
+          <div class="row head">
+            <h2>
+              <span data-en="Page">原页</span> <span class="sep">/</span> <span id="sheetname"></span>
+            </h2>
+            <div class="actions">
+              <button class="soft" id="boxes" aria-pressed="false" disabled>
+                <svg><use href="#view" /></svg><span data-en="All boxes">全部分框</span>
+              </button>
+              <button class="soft" id="getPage" disabled>
+                <svg><use href="#save" /></svg>.eqg
+              </button>
+            </div>
+          </div>
+          <div id="mat">
+            <div id="empty">
+              <strong data-en="Open a vertical page">放入一张竖排书页</strong>
+              <span data-en="The model locates signs from top to bottom, right to left."
+                >模型自动定位字形，从右至左、从上至下排序。</span
+              >
+            </div>
+            <canvas hidden id="paper" aria-label="Page" tabindex="0"></canvas>
+            <output id="tip" hidden></output>
+          </div>
+          <div class="row foot">
+            <span id="total"></span>
+            <div class="legend">
+              <span><i></i><span data-en="Visual match">视觉匹配</span></span>
+              <span><i></i><span data-en="Answer">模型输出</span></span>
+            </div>
+          </div>
+        </article>
+        <div class="right">
+          <article class="panel form">
+            <div class="row">
+              <h2 data-en="Ask with a glyph">用字形提问</h2>
+              <span id="choiceType" class="muted"></span>
+            </div>
+            <div class="choose">
+              <div class="paperclip" id="key"></div>
+              <div>
+                <div class="actions">
+                  <input
+                    id="typed"
+                    size="4"
+                    spellcheck="false"
+                    autocomplete="off"
+                    placeholder="输入一字"
+                    aria-label="输入一字"
+                    data-placeholder="Type a sign"
+                  />
+                  <button id="useSign" class="outline" data-en="Use image">导入字形</button>
+                  <input type="file" id="glyph" accept="image/*,.eqv,.eqg" hidden />
+                </div>
+                <p data-en="Use a sign from elsewhere, or select one on the page.">
+                  可以提供另一页上的字，也可以点选原页中的字。
+                </p>
+              </div>
+            </div>
+            <form id="ask">
+              <label for="question" data-en="Question · @ inserts the glyph">问题 · @ 处插入字形</label>
+              <textarea id="question" rows="2" maxlength="512" required></textarea>
+              <div class="row">
+                <div class="examples">
+                  <button type="button" data-form="0" data-en="Before">前一字</button>
+                  <button type="button" data-form="1" data-en="Match">找同字</button>
+                  <button type="button" data-form="2" data-en="After">后一字</button>
+                </div>
+                <button class="primary" id="run" disabled>
+                  <span data-en="Ask">提问</span><svg><use href="#go" /></svg>
+                </button>
+              </div>
+            </form>
+          </article>
+          <article class="panel result">
+            <div class="row">
+              <h2 data-en="Original ink">原图回答</h2>
+              <span class="muted" id="elapsed" role="status"></span>
+            </div>
+            <div id="pending">
+              <span data-en="The reply will appear here, including signs with no character code."
+                >等待提问。没有字符编码的字也能原样显示。</span
+              >
+            </div>
+            <div hidden id="returned">
+              <div class="trio">
+                <figure>
+                  <div id="needle"></div>
+                  <figcaption data-en="Query">提问字形</figcaption>
+                </figure>
+                <figure>
+                  <div id="found"></div>
+                  <figcaption id="match"></figcaption>
+                </figure>
+                <figure>
+                  <div id="actual"></div>
+                  <figcaption id="written"></figcaption>
+                </figure>
+              </div>
+              <div id="long" hidden></div>
+              <div class="row export">
+                <span id="stop"></span>
+                <div class="actions">
+                  <button id="picture" class="soft">
+                    <svg><use href="#save" /></svg>PNG
+                  </button>
+                  <button id="reply" class="soft">
+                    <svg><use href="#save" /></svg>.eqg
+                  </button>
+                  <button id="field" class="soft">
+                    <svg><use href="#save" /></svg>.eqv
+                  </button>
+                </div>
+              </div>
+              <p id="warning" class="warn"></p>
+            </div>
+          </article>
+          <details class="panel inspect" id="inspect">
+            <summary data-en="Inspect or edit the intermediate field">检查或修改中间层</summary>
+            <div class="edits">
+              <label class="memory" id="memory-panel" hidden
+                ><input type="checkbox" checked id="reuse" /><span
+                  data-en="Reuse page vision for later questions"
+                  >再次提问时复用本页的视觉特征</span
+                ></label
+              >
+              <p id="metrics"></p>
+              <canvas id="bars" width="720" height="92"></canvas>
+              <p
+                data-en="Bias a page position at the first output step. The model decodes again. Page pixels stay fixed."
+              >
+                给第一个输出步骤的指定字位增加对数权重，再让模型解码。原页像素不变。
+              </p>
+              <div class="row">
+                <label
+                  ><span data-en="Position">字位</span> <input type="number" id="slot" min="1" value="1"
+                /></label>
+                <label
+                  >Δ <input id="bias" type="number" min="-64" max="64" step="0.5" value="8"
+                /></label>
+                <button id="override" class="outline" data-en="Apply">试改</button>
+                <button id="undo" data-en="Restore">还原</button>
+              </div>
+              <div class="actions">
+                <button class="soft" id="trace" data-en="Trace .json">导出轨迹 .json</button>
+                <button class="soft" id="qwire" data-en="Question .eqg">问题 .eqg</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="panel ribbon">
+        <div class="row">
+          <h2 data-en="Reading order">顺序字形流</h2>
+          <span class="muted" id="order" data-en="Select any crop to use it as the question glyph"
+            >点选任一字形即可用它提问</span
+          >
+        </div>
+        <div id="strip" tabindex="0"></div>
+      </section>
+      <footer>
+        <p
+          data-en="Research reader for vertical print. Best with one distinctive sign. Separators, repeated or missing signs, and unfamiliar questions can cause errors. A match is not a transcription."
+        >
+          适合竖排印本中只出现一次的字。分栏、重字、缺字和陌生问法都可能造成错误。视觉匹配不能证明读音或字义。
+        </p>
+        <p id="source" hidden>
+          <a
+            href="https://huggingface.co/datasets/Aerbote88/nom-ocr-data"
+            target="_blank"
+            rel="noreferrer"
+            >Hán-Nôm OCR · Albert Errickson</a
+          >
+          · Vietnamese Nôm Preservation Foundation · Columbia University Libraries · National Library of
+          Vietnam · Thắng Nghiêm · Phổ Nhân
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
