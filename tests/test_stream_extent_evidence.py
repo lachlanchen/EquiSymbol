@@ -106,3 +106,58 @@ def test_thresholds_do_not_cross_folds():
     d = score.totals(sample, cuts)["conditional"]
     assert d["n"] == d["absent"] == d["strict_no_threshold"] == 2
     assert d["strict"] == d["false"] == 1
+
+
+def test_independent_page_replay():
+    from research.audit_stream_extent import verify, summary
+    from collections import Counter
+    import pytest
+
+    verify(0.5, [(0.7, True, 1), (0.5, True, 1)] + [(0.5, False, 0)] + [(0.1, False, 0)] * 19)
+    with pytest.raises(ValueError):
+        verify(0.5, [(0.7, True, 1), (0.5, True, 1)] + [(0.5, False, 0)] + [(0.1, False, 0)] * 18)
+    cohort = []
+    index = []
+    matrices = []
+    rng = np.random.default_rng(94201)
+    cuts = [{name: 0.7 for name in hold.KEYS} for _ in train.SPLITS]
+    for k in train.SPLITS:
+        for volume, book in enumerate(score.BOOKS):
+            for page in range(3 + volume):
+                for form in ("type", "stream", "photo"):
+                    for real in (False, True):
+                        short = page != 2
+                        index.append((book, page, form, real, short, k))
+                        record = dict(
+                            fold=k, page=page, form=form, book=book, short=short, real=real, options={}
+                        )
+                        saved = []
+                        for name in hold.KEYS:
+                            strict = int(rng.random() > 0.5)
+                            quality = dict(
+                                row=1, strict=strict, ink_recall=1, ink_precision=0.7, iou=0.65, tight=0
+                            )
+                            val = rng.random()
+                            accepts = val >= 0.7
+                            record["options"][name] = dict(
+                                choice=0,
+                                reachable=1,
+                                score=val,
+                                quality=quality if real else {},
+                                hit=int(accepts and real and strict),
+                            )
+                            saved.append([val, accepts, 1, 1, 0.65, strict, 0, 1, 0.7])
+                        matrices.append(saved)
+                        cohort.append(record)
+    claim = dict(
+        requests=len(cohort),
+        pages=35,
+        summary=score.summarize(cohort, cuts),
+        comparisons=score.paired(cohort),
+    )
+    counter = Counter()
+    summary(index, np.asarray(matrices), claim, counter)
+    assert counter["intervals"] == 18 and counter["summaries"] == 104
+    claim["summary"]["all"]["conditional"]["false"] += 1
+    with pytest.raises(AssertionError):
+        summary(index, np.asarray(matrices), claim, Counter())
