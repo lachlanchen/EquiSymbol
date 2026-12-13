@@ -79,3 +79,22 @@ def test_only_font_availability_adds_positions():
     a, e = addresses("AC", ["CBA", "DEB", "E"])
     assert a[:3] == "ACB" and e == [3, 5, 5] and set(a[3:]) == set("DE")
     assert (a, e) == addresses("AC", ["B", "ED", "DE"])
+
+
+def test_calibration_refuses_inseparable_groups():
+    from research.build_stream_nom_reader import calibration
+
+    assert calibration([1.0, 1.0, 0.1], [True, False, True])["cut"] is None
+    assert calibration([0.2, 0.4] + [0.3] * 14, [False, True] + [True] * 14)["n"] == 16
+    assert calibration([0.2, 0.4] + [0.3] * 10, [False, True] + [True] * 10)["cut"] == 0.3
+    assert calibration([], [])["cut"] is None
+
+
+def test_preference_order():
+    from research.build_stream_nom_reader import policy, ARMS
+
+    base = {k: [dict(rate=0.3, matched=100, offset=q) for q in [0.1, 0.0, -0.1]] for k in ARMS}
+    val = policy(base)
+    assert val["arm"] == "append" and val["choices"]["append"]["offset"] == 0
+    base["blend_broad"][-1]["rate"] = 0.29
+    assert policy(base)["arm"] == "blend_broad"
