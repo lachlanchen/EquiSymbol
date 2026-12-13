@@ -98,3 +98,32 @@ def test_preference_order():
     assert val["arm"] == "append" and val["choices"]["append"]["offset"] == 0
     base["blend_broad"][-1]["rate"] = 0.29
     assert policy(base)["arm"] == "blend_broad"
+
+
+def test_accounting_unknown_and_extra():
+    from research.grade_stream_nom_reader import measure, memberships
+
+    truth = ["𠀀", "字", ""]
+    groups = [memberships(t, set(), {"字"}, {"字", "𠀀"}, {"uncertain": False}) for t in truth]
+    assert "high_novel" in groups[0] and "high_available" in groups[0] and "high" not in groups[-1]
+    t = measure(truth, "人𠀀文", [True, True, False], {0: 1, 1: 2}, groups)
+    assert [
+        t[k] for k in ("reference", "all", "assigned", "high_named", "all_right", "false", "edit")
+    ] == [2, 3, 2, 1, 1, 1, 2]
+
+
+def test_mask_counts_unmatched_crops():
+    from research.grade_stream_nom_reader import admit
+
+    w = dict(
+        verified=True,
+        forced=dict(high=4822, high_ordered=4808, high_right=1400),
+        masked=dict(high_named=756, high_right=700, assigned=3000, all_right=2699),
+        change=0.1,
+        improved=4,
+    )
+    assert admit(w)["offer"] and not admit(w)["name"]
+    w["masked"]["all_right"] += 1
+    assert admit(w)["name"]
+    w["improved"] = 2
+    assert not admit(w)["name"]
