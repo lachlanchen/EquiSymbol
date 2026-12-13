@@ -120,3 +120,38 @@ def test_seeded_change_before_output():
     for j in range(7):
         out = eye.score(lm.dic(), states[:, -1], keys, edit=lambda f: keys.basis[[j]] * 8)
         assert out.best()[0].item() == V + j
+
+
+def test_exact_and_changed_questions_are_distinct():
+    from research.stream_neighbor_questions import TRAIN, EXTERNAL
+    from research.prepare_stream_neighbor_training import bind as questions
+
+    texts = [{s for x in z for t in x for s in t} for z in [TRAIN, EXTERNAL]]
+    assert not texts[0] & texts[1] and all(q.count("@") == 1 for q in texts[0] | texts[1])
+    spec = dict(keys=[dict(page=0, donor=(1, 0), j=2)], pages={"0": [[0, 1, 2, 3, 4]], "1": [[5]]})
+    for same in (False, True):
+        rows = questions(spec, [0, 0, same, 1, 1], lexicon, targets=True)
+        assert [x.target[0] for x in rows] == [V + 1, V + 2, V + 3]
+        assert all(len(x.objects) == 6 - same for x in rows)
+        assert len({x.prompt for x in rows}) == 3
+        assert all(x.prompt[x.positions[-1]] == (V + 2 if same else V + 5) for x in rows)
+
+
+def test_seeded_microbatch_loss_bfloat16():
+    from research.train_stream_neighbor import losses, pieces, setup, schedule
+    from radial.stream_interleaved import Adapter
+
+    body, _, gate, views = fixture(True)
+    teacher = Adapter(body.cfg, 512).eval().requires_grad_(False)
+    batch = [ref(139), ref(12), ref(11, True)]
+    assert list(pieces(batch)) == [batch]
+    assert schedule(192) == 0.0003 and 0 < schedule(4096) < schedule(191)
+    for mode in ("continue", "displace"):
+        candidate = setup(mode, body, teacher)
+        with torch.autocast("cpu", dtype=torch.bfloat16):
+            observed, padded = losses(body, body.dic(), views, gate, candidate, batch)
+        assert observed.shape == (3, 2) and observed.isfinite().all()
+        assert padded == max(b.length for b in batch) * len(batch)
+        observed.mean().backward()
+        assert all(x.grad is not None and x.grad.isfinite().all() for x in candidate.parameters())
+        assert all(x.grad is None for x in teacher.parameters())
