@@ -108,3 +108,14 @@ def test_empty_and_occurrences():
         assert exact_addresses(trial, "one", {}) == ([0] if array else [])
         assert exact_addresses(trial, "local", {"local": -99}) == list(range(len(array)))
         assert exact_addresses(trial, "local", {"local": None}) == []
+
+
+def test_grade_is_set_in_folio_order():
+    from research.score_stream_concordance import mark, combine
+
+    absent = mark([], {"positions": []})
+    missing = mark([], None)
+    partial = mark([0, 1, None, 8], {"positions": [0, 1, 2, 8]})
+    assert absent["exact"] and not missing["exact"] and not partial["exact"]
+    summary = combine([absent, missing, partial])
+    assert summary["correct"] == 3 and summary["missing"] == 1 and summary["f1"] == 0.75
