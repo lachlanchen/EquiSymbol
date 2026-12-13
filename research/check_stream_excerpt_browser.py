@@ -53,11 +53,37 @@ def collect(pg, folder, i, q, arm, expected, joint):
     choice = "excerpts" if alt else ""
     pg.goto(test.URL + "/?mode=reference&writer=" + choice)
     expect(page.locator("#writer")).to_have_value(choice)
+    settings = page.locator("#params")
+    if settings.get_attribute("open") is None:
+        settings.locator("summary").click()
     expect(page.locator("#writerChoice")).to_be_visible()
     page.locator("#question").fill(q)
-    ink, result = test.answer(pg)
-    assert result.get("author", "") == choice
+    with page.expect_response(test.URL + "/api/glyph") as ev:
+        page.locator("#submit").click()
+    assert ev.value.status == 200
+    events = list(map(test.orjson.loads, ev.value.body().splitlines()))
+    assert events[0]["event"] == "surface"
+    ink, result = events[0]["data"], events[-1]
     assert joint.read(test.loads(test.eqg(ink), joint)).cells.project() == q
+    if result["event"] == "error":
+        assert (
+            result["error"]
+            == "No entry for the predicted title. Supply a page or try a question about another word."
+        ), result["error"]
+        return None, dict(
+            ordinal=i,
+            author=arm,
+            policy=pg.policy or "standard",
+            same_as_gpu={k: False for k in ("packet", "text", "stop", "images")},
+            card_grade=reference["grade"]["main"],
+            pictures=0,
+            wire=None,
+            stop="missing_article",
+            seconds=None,
+        )
+    assert result["event"] == "result"
+    expect(page.locator("#download")).to_be_enabled()
+    assert result.get("author", "") == choice
     wire = test.eqg(result["output"])
     assert test.download(pg, "outFile", "answer.eqg") == wire
     f = joint.read(test.loads(wire, joint)).cells

@@ -44,3 +44,16 @@ Of 666,711 teaching requests, 584,941 were for individual fields. Each request t
 The [first attempt](first-attempt.json) failed a padding assertion before saving. After [checking the actual allocation](padding.md) we repeated the full schedule. We charge [83,340 steps and 3,302.835 seconds](two-attempts.json) on one RTX 4090 D, including the failed run. The [released state](fit.json) uses the last 41,670 steps, occupies 5,438,376 bytes in addition to the backbone, vision and library assets, and reached 4.10 GB allocated GPU memory. The same seed and example order did not produce identical losses. Among 165 logged running means, 163 differed, with a maximum absolute difference of 0.001496.
 
 The [first](emit-prior.json) and [second](emit-continued.json) evaluation runs took 637 and 665 seconds. We verified all 5,376 title calls, 11,264 distinct physical answer calls and 21,005 image occurrences before reading the scoring keys. Identical inputs shared a call within a release. The [second scorer](../../../research/stream_excerpt_replay.py) checked 15,872 logical responses, 1,252 paired counts and 52 intervals. The study measures exact correspondence with the displayed edition. Historical reliability and free explanation require separate checks.
+
+## What a browser download contains
+
+We opened the first four prompts and the first successful multiple-picture request from the updated GPU run. This selection includes the first failure. Each question went through both CPU writers with the standard decoder and again with the visible path enabled. The [browser log](browser.json) compares the user files directly to the batch run. Its picture counts and correctness flags are from that earlier run. The [download check](download.json) recounts what actually reached the screen.
+
+| Reader setting | Requests | Downloads | Same packet as GPU | Same after reversing the outline display |
+|---|---:|---:|---:|---:|
+| Standard | 10 | 10 | 7 | 9 |
+| Visible path | 10 | 5 | 2 | 4 |
+
+In five cases the visible path reported that the predicted title had no article. The original offline run also lacked those articles. A standard response with no article cannot earn credit here. In each mode one delivered multi-picture answer differed from the GPU answer even after reversing all unambiguous letter outlines. We have kept that difference. An earlier correct GPU response is no guarantee of an identical interactive response.
+
+Every downloaded stream survived inversion and redisplay. The five pre-decoding sheets held 876 visible tiles. Joining consecutive byte fragments between photographs gave the same 832 cells as the five canonical answers. At the first alternative picture in the multi-picture answer, a change at step 13 produced a different reply. The interface rejected a stale prefix and undo restored the original file byte for byte. See the [browser exercise](../../../research/check_stream_excerpt_browser.py) and [independent readback](../../../research/check_stream_excerpt_returns.py).
