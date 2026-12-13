@@ -1,5 +1,7 @@
 # A picture in the middle of a sentence
 
+[Open the unified glyph reader](../reading-layer/use.md) for automatic cuts, 384-value observations, visual interventions, passage selection and generation with a separate ink download.
+
 Select a glyph, replace it with a drawing and pass the edited stream back to the model. A drawing can have transparent pixels, colour and arbitrary dimensions. It needs no entry in a character table.
 
 [![The eighth position in a sentence, replaced by an unencoded drawing](intervention.png)](browser.json)

@@ -8,6 +8,12 @@
 
 EquiSymbol can keep a drawing in a sentence even when the drawing has no character code. The model takes typed text, a scan or an editable stream of glyphs. The [local workspace](evidence/stream-v1/desk/README.md) exposes that stream at both ends. In a browser test we changed the drawing under a printed caption. The chart reader selected the same position and returned every pixel of the new drawing.
 
+The [glyph reader](evidence/stream-v1/reading-layer/use.md) lets you change the model's input after it sees the strokes. In the browser, copying the observation at 月 onto 日 changes the reading of 日月山水 to 月月山水. The original pixels stay put. The same interface streams the writer's visual output before its feedback addresses are recovered.
+
+[![The first character of 日月山水 with its four coordinates and 384-value observation](evidence/stream-v1/reading-layer/browser/reading.png)](evidence/stream-v1/reading-layer/use.md)
+
+The [four-table readout](evidence/stream-v1/reading-layer/) uses 149 thousand weights in place of 6.72 million. Including the native language model, camera and fixed prototypes, the saving is 7.08%. On [English articles](evidence/stream-v1/reading-layer/transfer/) the assistant got 92 of 192 questions right from pre-separated print, matching typing. On damaged continuous pages the same layer got only 13, against 68 from the earlier camera.
+
 The [visual layer](evidence/stream-v1/desk/reading-room/) exposes 128 learned features per picture alongside its original pixels. You can save an unnamed glyph, change its proposed reading and recover the original. [Download this example](evidence/stream-v1/desk/reading-room/drawing-layer.eqv) or [view the full workspace](evidence/stream-v1/desk/intervention.png).
 
 [![An unencoded drawing inside a sentence, with its measured activations and uncertain reading](evidence/stream-v1/desk/reading-room/drawing-layer.png)](evidence/stream-v1/desk/reading-room/)
