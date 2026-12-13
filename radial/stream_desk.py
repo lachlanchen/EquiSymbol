@@ -37,6 +37,9 @@ UI = {
     "/dictionary": ("text/html; charset=utf-8", FOLDER / "dictionary.html"),
     "/dictionary.js": ("text/javascript; charset=utf-8", FOLDER / "dictionary.js"),
     "/dictionary.css": ("text/css; charset=utf-8", FOLDER / "dictionary.css"),
+    "/read": ("text/html; charset=utf-8", FOLDER / "reading.html"),
+    "/reading.js": ("text/javascript; charset=utf-8", FOLDER / "reading.js"),
+    "/reading.css": ("text/css; charset=utf-8", FOLDER / "reading.css"),
     "/pages": ("text/html; charset=utf-8", FOLDER / "pages.html"),
     "/pages.css": ("text/css; charset=utf-8", FOLDER / "pages.css"),
     "/pages.js": ("text/javascript; charset=utf-8", FOLDER / "pages.js"),
@@ -616,6 +619,10 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work == "reading-layer":
+            from .stream_reading_desk import run as read_layer
+
+            return read_layer(self, obj, send)
         if work in ("open-ink-sheet", "make-ink-sheet"):
             from .stream_ink_sheet import sheet, unpack
 
@@ -994,6 +1001,7 @@ def main():
     )
     cli.add_argument("--match-glyphs", action="store_true", help="Use the causal two-encoder comparison in the mixed writer")
     cli.add_argument("--find-glyphs", action="store_true", help="Locate repeated signs and allow empty returns on vertical pages")
+    cli.add_argument("--reading-layer", help="Digest of the development choice for reading typed and photographed glyphs")
     cli.add_argument("--page-readings", help="SHA-256 of the independent Hán-Nôm reading check for /pages")
     cli.add_argument("--page-glyphs", action="store_true", help="Offer original neighboring pictures on vertical manuscript pages")
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
@@ -1228,6 +1236,11 @@ def main():
         if p.passage:
             from .stream_interval_desk import attach as attach_passage
             passage, extensions["passage"] = attach_passage(a, card, *p.passage)
+        interpretation = None
+        if p.reading_layer:
+            from .stream_reading_desk import attach as attach_layer
+
+            interpretation, extensions["reading_layer"] = attach_layer(a, passage, outlines, p.reading_layer)
         app = Desk(
             a,
             card,
@@ -1248,6 +1261,7 @@ def main():
         app.search = search
         app.signs = link
         app.passage = passage
+        app.interpretation = interpretation
         app.dictionary = dictionary
         if page_model is not None:
             from .stream_page_memory import Reuse

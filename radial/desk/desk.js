@@ -2402,6 +2402,8 @@ async function refresh() {
       if (model.desk.extensions?.script) $("optics").value = "auto";
       visible("dictionaryLink", !!model.desk.extensions?.dictionary);
       $("dictionaryLink").onclick = () => location.assign("/dictionary");
+      visible("readingLink", !!model.desk.extensions?.reading_layer);
+      $("readingLink").onclick = () => location.assign("/read");
       visible("pagesLink", !!model.desk.extensions?.page_glyphs);
       $("pagesLink").onclick = () => location.assign("/pages");
       options();

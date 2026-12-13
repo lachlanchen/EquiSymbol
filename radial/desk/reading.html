@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/mark.svg" />
+    <title>EquiSymbol · 字形流</title>
+    <link rel="stylesheet" href="/reading.css" />
+    <script defer src="/reading.js"></script>
+  </head>
+  <body>
+    <svg class="hide" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="upload" viewBox="0 0 24 24">
+        <path d="M12 4v12m-5-7 5-5 5 5M3 14v5q0 2 2 2h14q2 0 2-2v-5" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" /></symbol>
+      <symbol id="disk" viewBox="0 0 24 24"><path d="M12 3v13l5-5m-5 5-5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="glyph" viewBox="0 0 24 24">
+        <path d="M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5M8 7h8v10H8zm0 5h8" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="/"><img src="/mark.svg" height="31" width="31" alt="" />EquiSymbol</a>
+        <nav>
+          <a href="/" data-en="Workspace">工作台</a><b data-en="Glyph stream">字形流</b
+          ><a href="/pages" id="books" data-en="Page reader" hidden>古籍读图</a>
+        </nav>
+        <div id="status"><i></i><span id="engine" data-en="Connecting">连接中</span></div>
+        <button class="quiet" id="locale">English</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1 data-en="Read the ink">从字形读起</h1>
+          <p data-en="Each mark keeps its own image. A reading is optional.">
+            每个位置都保留原图，读法可以随时去掉。
+          </p>
+        </div>
+        <a href="/ink" id="sample" data-en="Open a sample sheet ↗" target="_blank" rel="noopener"
+          >查看纯图样本 ↗</a
+        >
+      </div>
+      <div class="workspace">
+        <section class="card source" id="source">
+          <div class="heading">
+            <span class="num">01</span>
+            <h2 data-en="Source">原文</h2>
+            <button id="clear" class="link" data-en="Clear">清空</button>
+          </div>
+          <div class="writing" id="drop">
+            <textarea
+              spellcheck="false"
+              id="typed"
+              aria-label="Source text"
+              placeholder="输入文字，或拖入一张图像"
+              data-place="Type a line or drop an image"
+            ></textarea>
+            <div id="picked" hidden>
+              <img id="scan" alt="" hidden />
+              <p id="filename"></p>
+            </div>
+            <div class="rail">
+              <input
+                hidden
+                id="uploadFile"
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/bmp,.eqg,.html,.htm,.txt"
+              />
+              <button class="quiet" id="openFile">
+                <svg><use href="#upload" /></svg><span data-en="Open file">打开文件</span>
+              </button>
+              <select id="type" aria-label="Type rendering">
+                <option value="text" data-en="Native type">原生字格</option>
+                <option value="print" data-en="Print outlines">字库轮廓</option>
+              </select>
+              <button class="link" id="useSample" data-en="Sample">读入样本</button>
+            </div>
+          </div>
+          <label for="task" data-en="Task">任务</label>
+          <select id="task">
+            <option value="inspect" data-en="Read glyphs">读出字形</option>
+            <option value="select" data-en="Quote from this page">从原文选取答案</option>
+            <option value="ask" data-en="Ask the model">提问</option>
+            <option value="en" data-en="Translate to English">翻译成英文</option>
+            <option value="zh" data-en="Translate to Chinese">翻译成中文</option>
+          </select>
+          <div id="query" hidden>
+            <label for="question" data-en="Question">问题</label>
+            <textarea
+              spellcheck="false"
+              id="question"
+              rows="2"
+              placeholder="输入关于原文的问题"
+              data-place="Ask about the source"
+            ></textarea>
+          </div>
+          <div id="readingbox">
+            <label for="rule" data-en="Readings sent to the model">送给模型的读法</label>
+            <select id="rule">
+              <option value="suggest" data-en="Use likely readings">使用较有把握的读法</option>
+              <option value="exact" data-en="Exact matches only">只用可核对的字形</option>
+              <option value="forced" data-en="Propose every missing letter">为未编码的字形提出读法</option>
+              <option value="optical" data-en="Vision only, even on typed text">
+                只看笔画，包括键入的文字
+              </option>
+            </select>
+            <div class="slider" id="confidence">
+              <label for="minimum" data-en="Minimum score">最低分数</label
+              ><input type="range" id="minimum" min="0" max="100" step="1" value="95" /><span id="minLabel"
+                >95%</span
+              >
+            </div>
+          </div>
+          <div id="language" hidden>
+            <label for="writer" data-en="Language model">语言模型</label>
+            <select id="writer">
+              <option value="local" data-en="EquiSymbol · own weights">EquiSymbol · 自训权重</option>
+              <option id="assisted" value="partner" hidden>EquiSymbol + Qwen</option>
+            </select>
+            <label for="ruleout" data-en="Visual decoding">字形解码</label>
+            <select id="ruleout">
+              <option value="path" data-en="Most probable word path">按词的最高概率</option>
+              <option value="mass" data-en="Pool matching marks">合并相同字形的概率</option>
+            </select>
+          </div>
+          <button id="run" disabled class="primary">
+            <span id="action" data-en="Read">开始阅读</span><svg><use href="#arrow" /></svg>
+          </button>
+          <p
+            class="note"
+            id="help"
+            data-en="Images are cut automatically. You can also open a saved .eqg or a sheet exported here."
+          >
+            图片会自动切分。也可直接打开 .eqg 文件或这里导出的纯图网页。
+          </p>
+        </section>
+        <div class="stack">
+          <section class="card result">
+            <div class="heading">
+              <span class="num">02</span>
+              <h2 data-en="Visual stream">视觉字形流</h2>
+              <span id="summary" class="summary"></span>
+            </div>
+            <p id="alert" role="alert" hidden></p>
+            <div id="empty">
+              <div class="blank">
+                <svg><use href="#glyph" /></svg>
+              </div>
+              <span data-en="Original marks and possible readings will appear here."
+                >这里将显示原始字形和候选读法。</span
+              >
+            </div>
+            <div id="progress" role="status" hidden></div>
+            <div id="analysis" hidden>
+              <div class="ruler">
+                <span><i></i><b data-en="Exact ink">可核对</b></span
+                ><span><i class="model"></i><b data-en="Predicted">模型推测</b></span
+                ><span><i class="bare"></i><b data-en="Image only">原图保留</b></span>
+              </div>
+              <div id="cells" role="list" aria-label="Original glyphs"></div>
+              <div class="pager" id="pager" hidden>
+                <button id="previous" class="quiet">←</button><span id="range"></span
+                ><button id="next" class="quiet">→</button>
+              </div>
+              <div class="band">
+                <div class="frame"><img id="focus" alt="" /></div>
+                <div class="details">
+                  <p id="match"></p>
+                  <span id="coords" class="mono"></span>
+                  <p id="position"></p>
+                </div>
+                <div class="graph">
+                  <canvas
+                    id="vector"
+                    width="384"
+                    height="108"
+                    aria-label="384 internal measurements"
+                  ></canvas
+                  ><span data-en="384 visual values">384 维视觉向量</span>
+                </div>
+              </div>
+              <details id="edit">
+                <summary data-en="Change an intermediate value">修改中间层</summary>
+                <p
+                  class="note"
+                  data-en="Use the measurements of another position. The source image stays untouched. New readings can affect the whole line."
+                >
+                  用另一个位置的视觉向量替换当前向量。原图不变，整行的候选读法都可能变化。
+                </p>
+                <div class="rail">
+                  <label for="from" data-en="Copy from">复制自</label
+                  ><input id="from" type="number" min="1" value="1" /><button
+                    id="replace"
+                    class="quiet"
+                    data-en="Apply"
+                  >
+                    应用</button
+                  ><button id="revert" class="link" data-en="Reset">还原</button>
+                </div>
+                <div class="rail">
+                  <button id="openMatrix" class="link" data-en="Open .eqr">导入 .eqr</button
+                  ><input type="file" accept=".eqr" hidden id="matrixFile" /><span
+                    id="edited"
+                    class="note"
+                  ></span>
+                </div>
+              </details>
+              <label class="label" data-en="Input reading">输入读法</label>
+              <div class="excerpt" id="spelling"></div>
+              <p
+                class="note"
+                data-en="An outlined box represents a mark kept as an image. The score compares letters in the model’s alphabet. It can be high for an unfamiliar shape."
+              >
+                方框表示以原图保留的字形。分数只在模型字表内比较，没见过的字形也可能得到高分。
+              </p>
+              <div id="downloads" class="downloads"></div>
+            </div>
+          </section>
+          <section class="card result" id="reply" hidden>
+            <div class="heading">
+              <span class="num">03</span>
+              <h2 data-en="Model output">模型输出</h2>
+              <span class="summary" id="time"></span>
+            </div>
+            <p class="note" id="legend"></p>
+            <div class="paper" id="raw" aria-live="off"></div>
+            <div id="answer" hidden>
+              <div id="returned"></div>
+              <p id="answerText"></p>
+              <p class="note" id="answerLog"></p>
+              <div id="files" class="downloads"></div>
+              <button id="again" class="link" data-en="Use this answer as new input ↗">
+                把这个回答作为新输入 ↗
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span id="id">EquiSymbol</span
+        ><span data-en="Local inference · Scores and readings can be wrong."
+          >本机推理 · 模型的读法和答案可能有误。</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
