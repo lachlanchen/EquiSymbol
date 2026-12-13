@@ -5,7 +5,7 @@ from copy import copy
 from dataclasses import replace
 
 
-def share(desk, reader, digest, *, name="excerpts"):
+def share(desk, reader, digest, *, name="excerpts", typed=False):
     """A read-only view with a separate prefix domain and optical decoder cache."""
     if reader.agent is not desk.agent or "reference" not in desk.writers:
         raise ValueError("Use one language backbone")
@@ -14,7 +14,10 @@ def share(desk, reader, digest, *, name="excerpts"):
     alternate.optical_decoders = dict.fromkeys(desk.optical_decoders)
     alternate.signature = hashlib.sha256(f"{desk.signature}/{name}/{digest}".encode("ascii")).hexdigest()
     alternate.choices = {}
-    if desk.signs is not None and "reference" in desk.signs.readers:
+    if typed:
+        alternate.signs = None
+        alternate.optical_decoders = {}
+    elif desk.signs is not None and "reference" in desk.signs.readers:
         from .stream_drawing_dialogue import Library
 
         alternate.signs = replace(
@@ -46,6 +49,8 @@ def serve(desk, request, send):
         or name not in desk.choices
     ):
         raise ValueError("Unavailable illustrated reader")
+    if name == "subject" and request.get("visible") is not None:
+        raise ValueError("Use standard decoding with the typed subject locator")
     view = desk.choices[name]
     item = request.copy()
     del item["author"]

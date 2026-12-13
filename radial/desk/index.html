@@ -264,6 +264,7 @@
                     <span data-en="Illustrated reader">图文模型</span>
                     <select id="writer">
                       <option value="" selected data-en="Picture order">字形顺序</option>
+                      <option value="subject" hidden data-en="Locate a name in my question">从问题里定位词条</option>
                       <option value="excerpts" data-en="Quotations · experimental">词义与字源引文 · 实验</option>
                     </select>
                   </label>
@@ -383,6 +384,9 @@
             <div class="pad" id="produced" hidden>
               <div id="conversation"></div>
               <div class="label" id="sourceName"></div>
+              <p class="caution" id="changedDrawings" hidden
+                data-en="Edited source. You supplied some drawings. Their historical labels may no longer match. Run again to restore the original entry."
+                >换图实验。回答使用了替换后的资料，图形与时代标签可能不符。重新提问可恢复原词条。</p>
               <div id="sheetBar" hidden>
                 <div class="spread">
                   <label>
@@ -605,6 +609,10 @@
           ><input type="file" hidden id="art" accept="image/*" />
         </div>
         <p id="editorHelp" class="note"></p>
+        <div id="editIllustrations" class="spread" hidden>
+          <span data-en="Keep the same number of drawings. The original article stays intact.">保留图数。原词条不会改变。</span>
+          <button id="askEdited" data-en="Ask again with these drawings">用改后的图重新提问</button>
+        </div>
         <div id="rebind" class="spread" hidden>
           <span data-en="Keep the printed captions and replace the pictures at the same positions."
             >保留书上原有图注，按当前位置换图。</span

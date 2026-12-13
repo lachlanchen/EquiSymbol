@@ -398,6 +398,7 @@ function clearResult() {
   visible("produced", false);
   visible("outWire", false);
   visible("articleBar", false);
+  visible("changedDrawings", false);
   txt("answer", "");
   txt("timing", model ? "SHA-256  " + model.fingerprint.slice(0, 13) : "");
   $("answer").classList.remove("streaming");
@@ -466,7 +467,10 @@ function modeText() {
             "自训模型读取字形和文字，回答可能有误。",
             "Our own language model reads the glyphs. Check factual claims.",
           ),
-    reference: t(
+    reference: locating() ? t(
+      "把要查的字词写进问题。模型选中一段字形，查一次本地词条，再用文字和原图回答。请核对释读和图序。",
+      "Include the word in your question. The model picks a stretch of glyphs for one lookup and replies in words and drawings. Check their order and readings.",
+    ) : t(
       "本地实验 · 模型先尝试查词，再写出文字与原图。下方列出它找到的资料，释读和图序可能有误。",
       "Local experiment. The model looks up a title, then writes with text and original drawings. Check its reading and the order against the sources.",
     ),
@@ -1531,8 +1535,10 @@ function responseText(r) {
 }
 let markRequest = null;
 let markHistory = null;
-const hasMarks = () => model?.desk?.extensions?.visible_marks?.includes(route());
-const hasChoice = () => route() === "reference" && !!model?.desk?.extensions?.compare_excerpts;
+const locating = () => route() === "reference" && $("writer").value === "subject";
+const hasMarks = () => !locating() && model?.desk?.extensions?.visible_marks?.includes(route());
+const hasChoice = () => route() === "reference" &&
+  !!(model?.desk?.extensions?.compare_excerpts || model?.desk?.extensions?.locate_subject);
 $("writer").onchange = () => fresh();
 const markPolicy = () => (hasMarks() && $("markPolicy").value) || undefined;
 const catalogueAvailable = () => !!(glyphChat() && markPolicy() && $("tools").checked &&
@@ -1800,6 +1806,23 @@ function answerView(r) {
   if (r.choice === "passage") warning = t(
     "模型必须选一段，即使原文没有答案。浅绿色标出所选原位。",
     "The model must choose a span even if the answer is absent. The selected source is highlighted in green.");
+  if (r.author === "subject") {
+    const pick = r.trace.call.selection;
+    const layer = r.trace.drawing_layer;
+    const count = layer.changed.length;
+    const where = pick.cells === 1
+      ? t("问题第 " + pick.right + " 格", "Glyph " + pick.right + " in the question")
+      : t("问题第 " + (pick.left + 1) + "–" + pick.right + " 格", "Glyphs " + (pick.left + 1) + "–" + pick.right + " in the question");
+    const named = where + " · “" + pick.projection + "”";
+    txt("sourceName", t("EquiSymbol · 问题定位与图文回答", "EquiSymbol · Subject selection and illustrated reply"));
+    visible("changedDrawings", count > 0);
+    warning = named + " · " + warning;
+    if (count) warning = named + " · " + t("已替换的原图位置", "Changed picture positions") +
+      " " + layer.changed.map(i => i + 1).join(", ");
+    if (r.article) txt("articleSummary",
+      (count ? t("替换后", "Edited drawings") : t("词条原图", "Entry drawings")) +
+      " · " + labelCells(r.article));
+  }
   showEdition(r.trace.source_comparison);
   visible("resultNotice", warning);
   txt("resultNotice", warning);
@@ -1823,8 +1846,9 @@ function answerView(r) {
   $("outImage").disabled = !r.output.cells;
   controls();
 }
-$("submit").onclick = () =>
-  wrap(async () => {
+$("submit").onclick = () => generateWith();
+function generateWith(drawings) {
+  return wrap(async () => {
     busyGenerating = true;
     const s = $("question").value;
     const question = hasPage() ? scanAsk || (s.trim() ? { text: s } : null) : null;
@@ -1834,6 +1858,7 @@ $("submit").onclick = () =>
       ...material(),
       route: route(),
       author: (hasChoice() && $("writer").value) || undefined,
+      drawings,
       visible: markPolicy(),
       ink_sheet: Boolean(markPolicy() && model?.desk?.extensions?.ink_sheet),
       catalogue: catalogueAvailable() ? $("catalogue").value : undefined,
@@ -1894,6 +1919,7 @@ $("submit").onclick = () =>
       throw e;
     }
   });
+}
 
 function openOne(b64, name) {
   if (isPhoto()) $("route").value = model.desk.partner ? "assisted" : "native";
@@ -1916,6 +1942,7 @@ function viewer(name, b64, url) {
   };
 }
 $("closePic").onclick = () => $("viewer").close();
+
 let working = null,
   at = -1,
   undo = [],
@@ -2068,13 +2095,16 @@ async function focusCell(i) {
     ),
   );
   visible("undo", undo.length);
+  visible("editIllustrations", editingDrawings && working.cells === result?.article?.cells &&
+    working.fingerprint !== result?.article?.fingerprint);
   visible("rebind", editingInput && source?.image && input?.book && working.cells === input.cells);
 }
-let editingInput = false;
+let editingInput = false, editingDrawings = false;
 function edit(wire, i = 0) {
   if (!wire?.cells) return;
   wrap(async () => {
     editingInput = wire === input;
+    editingDrawings = result?.author === "subject" && wire === result?.article;
     working = wire;
     undo = [];
     await focusCell(i);
@@ -2191,6 +2221,12 @@ $("copyOutput").onclick = async () => {
   }
 };
 $("inputFile").onclick = () => download64(input.eqg, "input.eqg");
+$("askEdited").onclick = () => {
+  if (!editingDrawings || !locating() || !result?.trace?.drawing_layer?.original) return;
+  const original = result.trace.drawing_layer.original;
+  $("editor").close();
+  return generateWith({original, ...asFile(working)});
+};
 $("articleEdit").onclick = () => edit(result.article);
 $("articleSave").onclick = () => download64(result.article.eqg, "source.eqg");
 $("outFile").onclick = () => download64(result.output.eqg, "answer.eqg");
@@ -2416,8 +2452,11 @@ async function refresh() {
       if (preferred && [...$("route").options].some((o) => o.value === preferred))
         $("route").value = preferred;
       if (glyphChat()) $("limit").value = "256";
-      if (hasChoice() && new URLSearchParams(location.search).get("writer") === "excerpts")
-        $("writer").value = "excerpts";
+      $("writer").querySelector('[value="subject"]').hidden = !model.desk.extensions.locate_subject;
+      $("writer").querySelector('[value="excerpts"]').hidden = !model.desk.extensions.compare_excerpts;
+      const editor = new URLSearchParams(location.search).get("writer");
+      if (hasChoice() && [...$("writer").options].some((v) => v.value === editor && !v.hidden))
+        $("writer").value = editor;
       const paintRule = new URLSearchParams(location.search).get("ink");
       if (["path","mass"].includes(paintRule)) $("markPolicy").value = paintRule;
       if (new URLSearchParams(location.search).get("catalogue") === "native" && catalogueAvailable())

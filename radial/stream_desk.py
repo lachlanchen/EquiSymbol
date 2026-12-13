@@ -330,7 +330,14 @@ def mixed(answerer, q, value, options, joint, send, *, reference=False, features
 
         if value is not None:
             raise ValueError("This reader uses the consulted page, not an edited chart")
-        answer = answerer.answer(q, edit=edit, notify=stream)
+        extra = {}
+        if options.get("drawings") is not None:
+            from .stream_subject_desk import Reader as Specific, Drawings
+
+            if not isinstance(answerer, Specific):
+                raise ValueError("Drawing replacement needs the subject locator")
+            extra["drawings"] = Drawings.parse(answerer.agent, options["drawings"])
+        answer = answerer.answer(q, edit=edit, notify=stream, **extra)
         info = audit(answer, detail=True)
         written = answer.answer
         if edit:
@@ -341,7 +348,9 @@ def mixed(answerer, q, value, options, joint, send, *, reference=False, features
                 ],
             )
         page = answer.visit.page
+        drawings = getattr(answer, "drawings", None)
         return dict(
+            **({"article": packet(joint, drawings, features=features)} if drawings else {}),
             generator=info["generator"],
             raw=written.result.raw,
             reading=answer.projection,
@@ -775,6 +784,11 @@ class Desk(Studio):
         if obj.get("route") == "passage":
             from .stream_interval_desk import run
             return run(self, obj, send)
+        if obj.get("drawings") is not None and (
+            work != "generate" or obj.get("route") != "reference" or
+            self.signs is not None or obj.get("visible") is not None
+        ):
+            raise ValueError("Change drawings only on a subject lookup")
         raw = mark(a, obj["input"])
         source_original = raw
         other = mark(a, obj["question"]) if obj.get("question") is not None else None
@@ -991,6 +1005,7 @@ def main():
     cli.add_argument("--reading-room", help="Serving only. SHA of the extended source manifest")
     cli.add_argument("--fast-field", action="store_true", help="Compile the equivalent local glyph projection for a verified reader")
     cli.add_argument("--basis", choices=["direct", "int8"], default="direct")
+    cli.add_argument("--locate-subject", help="Offer one literal lookup from the question. Supply the evaluation digest")
     cli.add_argument("--compare-excerpts", help="Also offer the alternate source quotation reader")
     illustrated = cli.add_mutually_exclusive_group()
     illustrated.add_argument("--illustrated", help="Selected illustrated writer SHA")
@@ -1111,6 +1126,10 @@ def main():
             if not p.illustrated or p.basis != "direct":
                 cli.error("Use --compare-excerpts with the full precision illustrated reader")
             extensions["compare_excerpts"] = p.compare_excerpts
+        if p.locate_subject:
+            if not p.illustrated or p.basis != "direct":
+                cli.error("Use --locate-subject with the full precision illustrated reader")
+            extensions["locate_subject"] = p.locate_subject
         if p.illustrated or p.excerpts:
             if p.excerpts:
                 if p.basis != "direct":
@@ -1271,6 +1290,10 @@ def main():
             from .stream_quotation_choice import install
 
             install(app, p.compare_excerpts)
+        if p.locate_subject:
+            from .stream_subject_desk import install as install_locator
+
+            install_locator(app, p.locate_subject)
         with Loopback(app, p.port) as server:
             print("ready", server.server_address, app.status()["fingerprint"], flush=True)
             server.serve_forever()
