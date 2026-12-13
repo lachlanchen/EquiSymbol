@@ -31,7 +31,7 @@ class Quotation:
     edges: bytes
     left: int
     score: float
-    next_score: float
+    next_score: float | None
     source: str
     arm: str
 
@@ -130,7 +130,7 @@ class Reader:
         return camera.see(value).seen.folio
 
     @torch.inference_mode()
-    def many(self, inputs, *, suppress=False):
+    def many(self, inputs, *, suppress=False, observe=None):
         if not inputs or len(inputs) > 64:
             raise ValueError("Expect 1–64 questions")
         raw = self.arm == "optical"
@@ -159,7 +159,25 @@ class Reader:
                 self.joint, q if p is None else p, choice, a, b, "suppressed" if suppress else self.arm
             )
             results.append(v)
+        if observe is not None:
+            observe(probs)
         return results
+
+    @torch.inference_mode()
+    def pooled(self, question, document=None, *, camera=None):
+        """Separate decision. Return a winner and a certificate of all tied groups."""
+        from .stream_interval_mass import decode, UNIT
+
+        q = self.receive(question, camera)
+        p = None if document is None else self.receive(document, camera)
+        evidence = q if p is None else p
+        first = 0 if p is None else len(q)
+        archive = []
+        prior = self.many([(q, p)], observe=archive.append)[0]
+        scores = archive[0].view(-1, INTERVAL)[first : first + len(evidence)].cpu().numpy()
+        best = decode(evidence.cells, scores, prior.left * INTERVAL + len(prior.visual) - 1)
+        chosen = output(self.joint, evidence, best.index, best.mass / UNIT, None, self.arm + "-pooled")
+        return chosen, best.receipt()
 
     def select(self, question, document=None, *, camera=None):
         q = self.receive(question, camera)
@@ -186,6 +204,7 @@ def main():
     p.add_argument("--arm", required=True, choices=ARMS)
     p.add_argument("--receipt", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--pool", action="store_true", help="Sum probabilities of identical intervals")
     a = p.add_mutually_exclusive_group(required=True)
     a.add_argument("--question")
     a.add_argument("--question-file", type=Path)
@@ -215,7 +234,12 @@ def main():
             )
         attach = (camera, card) if camera and x.arm != "optical" else None
         layer = Reader.load(x.arm, x.receipt, shared=attach)
-        result = layer.select(q, d, camera=camera)
+        if x.pool:
+            result, certificate = layer.pooled(q, d, camera=camera)
+            x.out.mkdir(parents=True, exist_ok=True)
+            (x.out / "pooling.json").write_text(json.dumps(certificate, indent=2) + "\n")
+        else:
+            result = layer.select(q, d, camera=camera)
         export(result, x.out)
         print(json.dumps(result.receipt(), ensure_ascii=False))
     finally:

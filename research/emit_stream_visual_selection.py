@@ -40,7 +40,28 @@ SCOPE = [
 ]
 
 
+PLANNED = "03d90acd3ae9773a8c5ffef3f1e74c3137ad95745300a6351142ffa79c6fa8c5"
+PLAN = cases.panel.OUT / "pooling.md"
+
+
+def record(file, offsets, given, indices, probabilities, decisions):
+    """Write only document positions, including known zero cells beyond the right edge."""
+    assert len(given) == len(decisions) == len(indices)
+    assert len(probabilities) == 1 and probabilities[0].dtype == torch.float32
+    rows = probabilities[0].view(len(indices), -1, 96).cpu().numpy()
+    for i, (q, p), out, mass in zip(indices, given, decisions, rows, strict=True):
+        first, n = (0, len(q)) if p is None else (len(q), len(p))
+        assert offsets[i] is None
+        z = mass[first : first + n].astype("<f4", copy=False)
+        assert abs(float(z.sum(dtype="f8")) - 1) < 2e-5 and out.score == float(z.max())
+        assert out.score == float(z[out.left, len(out.visual) - 1])
+        offsets[i] = (file.tell(), n)
+        file.write(z.tobytes())
+
+
 def signatures():
+    if sha(PLAN) != PLANNED:
+        raise ValueError("Unexpected secondary decision plan")
     return {p: sha(p) for p in SCOPE} | learning.pins()
 
 
@@ -141,7 +162,10 @@ def main(forms, a, b, c):
     scored = 0
     with TemporaryDirectory(dir=ROOT.parent) as tmp:
         folder = Path(tmp)
-        with ZipFile(folder / "answers.zip", "w") as archive:
+        offsets = [None] * len(rows)
+        with ZipFile(folder / "answers.zip", "w") as archive, (folder / "posterior.f32").open(
+            "wb"
+        ) as dump:
             for k, indices in enumerate(group(d), 1):
                 now = perf_counter()
                 given = [cases.case(joint, d[j]) for j in indices]
@@ -150,10 +174,20 @@ def main(forms, a, b, c):
                 for arm in HEADS:
                     layer = readers[arm if arm != "suppressed" else "joint"]
                     t = perf_counter()
-                    values = layer.many(given, suppress=arm == "suppressed")
+                    trace = []
+                    values = layer.many(
+                        given,
+                        suppress=arm == "suppressed",
+                        observe=trace.append if arm == "joint" else None,
+                    )
                     torch.cuda.synchronize()
                     results[arm] = values
                     timer[arm] += perf_counter() - t
+                    if trace:
+                        before = perf_counter()
+                        record(dump, offsets, given, indices, trace, values)
+                        timer["posterior"] += perf_counter() - before
+                        trace.clear()
                 for w, j in enumerate(indices):
                     assert rows[j] is None
                     rows[j] = row_zip(
@@ -165,6 +199,8 @@ def main(forms, a, b, c):
         assert scored == len(rows) and all(rows)
         totals = Counter(k for r in rows for k in r["arms"])
         assert totals[CONTROL] == 1026 and all(totals[k] == 5766 for k in HEADS)
+        assert all(offsets)
+        write(folder / "locations.json", offsets)
         save_rows(folder / "readings.jsonl.gz", rows)
         files = {p.name: sha(p) for p in sorted(folder.iterdir())}
         cost = resources(start)
@@ -191,6 +227,8 @@ def main(forms, a, b, c):
         seconds=dict(timer),
         control=PIN,
         arithmetic="float32",
+        secondary=PLANNED,
+        trace_bytes=(ROOT / "posterior.f32").stat().st_size,
     )
     write(FREEZE, result)
     verify(sha(FREEZE))

@@ -342,12 +342,15 @@ def by_title(title):
     return pack
 
 
-def main(pin):
+def main(pin, surface, verifier):
+    from research import check_stream_interval_mass as extra
+
     t = perf_counter()
     cg = cpu()
     if OUT.exists() or PRIVATE.exists():
         raise FileExistsError("Previous grades exist")
     d, ys = trial.verify(pin)
+    assert len(extra.verified(pin, surface, verifier)) == len(d)
     codec, joint = lexicon()
     tested = authenticate(d, ys, codec, joint)
     print("verified before opening labels", tested, flush=True)
@@ -372,6 +375,7 @@ def main(pin):
         home.rename(PRIVATE)
     report = dict(
         freeze=pin,
+        secondary=dict(decisions=surface, exhaustive=verifier),
         verified=tested,
         scorer=sha(SCRIPT),
         results=metrics,
