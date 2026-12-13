@@ -1,0 +1,1665 @@
+{
+  "freeze": "d3d9027e66eda6d178b6b0c669499f895bc78ed59de11ce470e69f6c3b0d4d24",
+  "selection": "faces",
+  "packed": false,
+  "program": "e0d36a7ded8990b43e4259e2c0a98c2aa53bbd953f80fa1140d5b21eba4ae60b",
+  "draws": 10000,
+  "seed": 841037,
+  "sets": {
+    "stust": {
+      "all": {
+        "n": 55531,
+        "eligible": 55514,
+        "vocabulary": 55519,
+        "distinct": 13065,
+        "clusters": 6,
+        "empty": 6,
+        "old": 0,
+        "additional": 0,
+        "calibration": 0,
+        "reasons": {
+          "retain": 55514,
+          "blank": 6,
+          "conflict": 3,
+          "no_label": 8
+        },
+        "models": {
+          "parent": {
+            "hit": 23044,
+            "top5": 29252,
+            "accepted": 9890,
+            "correct": 9274,
+            "exchange": 16551,
+            "precision": 0.9377148634984833
+          },
+          "repeat": {
+            "hit": 25944,
+            "top5": 32666,
+            "accepted": 12854,
+            "correct": 12115,
+            "exchange": 18616,
+            "precision": 0.9425081686634511
+          },
+          "faces": {
+            "hit": 31974,
+            "top5": 38956,
+            "accepted": 16807,
+            "correct": 16273,
+            "exchange": 23306,
+            "precision": 0.9682275242458499
+          },
+          "vision": {
+            "hit": 31747,
+            "top5": 40067,
+            "accepted": 19053,
+            "correct": 18073,
+            "exchange": 22927,
+            "precision": 0.948564530520128
+          },
+          "direct": {
+            "hit": 31406,
+            "top5": 38076,
+            "accepted": 14531,
+            "correct": 14105,
+            "exchange": 22858,
+            "precision": 0.9706833665955543
+          },
+          "dense": {
+            "hit": 31445,
+            "top5": 38509,
+            "accepted": 16926,
+            "correct": 16368,
+            "exchange": 22924,
+            "precision": 0.967032967032967
+          },
+          "refit": {
+            "hit": 38286,
+            "top5": 46231,
+            "accepted": 16489,
+            "correct": 16008,
+            "exchange": 27739,
+            "precision": 0.9708290375401784
+          }
+        }
+      },
+      "clean": {
+        "n": 55514,
+        "eligible": 55514,
+        "vocabulary": 55510,
+        "distinct": 13063,
+        "clusters": 6,
+        "empty": 0,
+        "old": 0,
+        "additional": 0,
+        "calibration": 0,
+        "reasons": {
+          "retain": 55514
+        },
+        "models": {
+          "parent": {
+            "hit": 23042,
+            "top5": 29250,
+            "accepted": 9889,
+            "correct": 9273,
+            "exchange": 16547,
+            "precision": 0.9377085650723026
+          },
+          "repeat": {
+            "hit": 25941,
+            "top5": 32663,
+            "accepted": 12853,
+            "correct": 12114,
+            "exchange": 18611,
+            "precision": 0.9425036956352603
+          },
+          "faces": {
+            "hit": 31971,
+            "top5": 38953,
+            "accepted": 16806,
+            "correct": 16272,
+            "exchange": 23301,
+            "precision": 0.9682256337022492
+          },
+          "vision": {
+            "hit": 31744,
+            "top5": 40064,
+            "accepted": 19052,
+            "correct": 18072,
+            "exchange": 22922,
+            "precision": 0.9485618307789209
+          },
+          "direct": {
+            "hit": 31403,
+            "top5": 38073,
+            "accepted": 14530,
+            "correct": 14104,
+            "exchange": 22853,
+            "precision": 0.9706813489332415
+          },
+          "dense": {
+            "hit": 31442,
+            "top5": 38506,
+            "accepted": 16925,
+            "correct": 16367,
+            "exchange": 22919,
+            "precision": 0.9670310192023633
+          },
+          "refit": {
+            "hit": 38283,
+            "top5": 46228,
+            "accepted": 16488,
+            "correct": 16007,
+            "exchange": 27734,
+            "precision": 0.9708272683163512
+          }
+        }
+      },
+      "contrasts": {
+        "faces_repeat": {
+          "delta": 0.10862124869402313,
+          "wins": 6535,
+          "losses": 505,
+          "writer": [
+            0.1034496337717571,
+            0.11342773014635836
+          ],
+          "label": [
+            0.10520998174484757,
+            0.1120130375140342
+          ]
+        },
+        "vision_faces": {
+          "delta": -0.004089058615844652,
+          "wins": 2756,
+          "losses": 2983,
+          "writer": [
+            -0.01522491349480969,
+            0.008039424976722003
+          ],
+          "label": [
+            -0.007407116870628445,
+            -0.0007385294936267037
+          ]
+        },
+        "selected_parent": {
+          "delta": 0.16084231004791585,
+          "wins": 9718,
+          "losses": 789,
+          "writer": [
+            0.1562911536445348,
+            0.16687556347180055
+          ],
+          "label": [
+            0.15625730014507808,
+            0.16549591766046987
+          ]
+        },
+        "selected_exchange": {
+          "delta": 0.15617682026155563,
+          "wins": 12121,
+          "losses": 3451,
+          "writer": [
+            0.050459355198537496,
+            0.3029840149738603
+          ],
+          "label": [
+            0.1542461309224981,
+            0.15813527103150307
+          ]
+        },
+        "refit_selected": {
+          "delta": 0.11370104838419137,
+          "wins": 7290,
+          "losses": 978,
+          "writer": [
+            0.09254895165482585,
+            0.14000386573030088
+          ],
+          "label": [
+            0.10952443409776254,
+            0.11797266596949263
+          ]
+        },
+        "refit_dense": {
+          "delta": 0.12323017617177649,
+          "wins": 7836,
+          "losses": 995,
+          "writer": [
+            0.0999196956332855,
+            0.1520091059424865
+          ],
+          "label": [
+            0.11880895473645277,
+            0.12774538219540477
+          ]
+        },
+        "refit_exchange": {
+          "delta": 0.19002413805526533,
+          "wins": 15404,
+          "losses": 4855,
+          "writer": [
+            0.0705679422474925,
+            0.36026868657996286
+          ],
+          "label": [
+            0.1883695323922967,
+            0.1916416242719608
+          ]
+        },
+        "refit_direct": {
+          "delta": 0.1239327016608423,
+          "wins": 7618,
+          "losses": 738,
+          "writer": [
+            0.10285912320221799,
+            0.15035543242488672
+          ],
+          "label": [
+            0.11971071444320781,
+            0.1282246343744918
+          ]
+        },
+        "dense_selected": {
+          "delta": -0.009529127787585114,
+          "wins": 800,
+          "losses": 1329,
+          "writer": [
+            -0.012276861275981134,
+            -0.0072248070976504925
+          ],
+          "label": [
+            -0.011329133414735768,
+            -0.007777183688340172
+          ]
+        },
+        "direct_selected": {
+          "delta": -0.010231653276650935,
+          "wins": 835,
+          "losses": 1403,
+          "writer": [
+            -0.01110785541141685,
+            -0.009689545175445164
+          ],
+          "label": [
+            -0.01207148482440601,
+            -0.008352327843706207
+          ]
+        },
+        "vision_parent": {
+          "delta": 0.1567532514320712,
+          "wins": 9569,
+          "losses": 867,
+          "writer": [
+            0.1417452614229466,
+            0.17427733556765815
+          ],
+          "label": [
+            0.1521832017735456,
+            0.16132531059235727
+          ]
+        },
+        "faces_parent": {
+          "delta": 0.16084231004791585,
+          "wins": 9718,
+          "losses": 789,
+          "writer": [
+            0.1562911536445348,
+            0.16687556347180055
+          ],
+          "label": [
+            0.15625730014507808,
+            0.16549591766046987
+          ]
+        }
+      },
+      "by_id": [
+        {
+          "cluster": 1,
+          "n": 13061,
+          "hits": {
+            "parent": 6556,
+            "repeat": 7381,
+            "faces": 8714,
+            "vision": 8871,
+            "direct": 8591,
+            "dense": 8565,
+            "refit": 10575
+          },
+          "paired": {
+            "faces_repeat": {
+              "delta": 0.10205956664880178,
+              "wins": 1455,
+              "losses": 122
+            },
+            "vision_faces": {
+              "delta": 0.012020519102672078,
+              "wins": 779,
+              "losses": 622
+            },
+            "selected_parent": {
+              "delta": 0.16522471479978562,
+              "wins": 2385,
+              "losses": 227
+            },
+            "selected_exchange": {
+              "delta": 0.043411683638312534,
+              "wins": 1357,
+              "losses": 790
+            },
+            "refit_selected": {
+              "delta": 0.14248526146543145,
+              "wins": 2009,
+              "losses": 148
+            },
+            "refit_dense": {
+              "delta": 0.15389327004057882,
+              "wins": 2161,
+              "losses": 151
+            },
+            "refit_exchange": {
+              "delta": 0.06546206262920144,
+              "wins": 1999,
+              "losses": 1144
+            },
+            "refit_direct": {
+              "delta": 0.15190261082612358,
+              "wins": 2110,
+              "losses": 126
+            },
+            "dense_selected": {
+              "delta": -0.011408008575147385,
+              "wins": 166,
+              "losses": 315
+            },
+            "direct_selected": {
+              "delta": -0.009417349360692136,
+              "wins": 191,
+              "losses": 314
+            },
+            "vision_parent": {
+              "delta": 0.1772452339024577,
+              "wins": 2533,
+              "losses": 218
+            },
+            "faces_parent": {
+              "delta": 0.16522471479978562,
+              "wins": 2385,
+              "losses": 227
+            }
+          }
+        },
+        {
+          "cluster": 2,
+          "n": 10809,
+          "hits": {
+            "parent": 5479,
+            "repeat": 6144,
+            "faces": 7264,
+            "vision": 7324,
+            "direct": 7151,
+            "dense": 7130,
+            "refit": 8642
+          },
+          "paired": {
+            "faces_repeat": {
+              "delta": 0.10361735590711445,
+              "wins": 1193,
+              "losses": 73
+            },
+            "vision_faces": {
+              "delta": 0.005550929780738274,
+              "wins": 557,
+              "losses": 497
+            },
+            "selected_parent": {
+              "delta": 0.16514016097696363,
+              "wins": 1937,
+              "losses": 152
+            },
+            "selected_exchange": {
+              "delta": 0.1547784253862522,
+              "wins": 2087,
+              "losses": 414
+            },
+            "refit_selected": {
+              "delta": 0.127486353964289,
+              "wins": 1525,
+              "losses": 147
+            },
+            "refit_dense": {
+              "delta": 0.1398834304746045,
+              "wins": 1658,
+              "losses": 146
+            },
+            "refit_exchange": {
+              "delta": 0.191877139420853,
+              "wins": 2710,
+              "losses": 636
+            },
+            "refit_direct": {
+              "delta": 0.1379406050513461,
+              "wins": 1590,
+              "losses": 99
+            },
+            "dense_selected": {
+              "delta": -0.012397076510315477,
+              "wins": 139,
+              "losses": 273
+            },
+            "direct_selected": {
+              "delta": -0.010454251087057082,
+              "wins": 155,
+              "losses": 268
+            },
+            "vision_parent": {
+              "delta": 0.17069109075770192,
+              "wins": 1989,
+              "losses": 144
+            },
+            "faces_parent": {
+              "delta": 0.16514016097696363,
+              "wins": 1937,
+              "losses": 152
+            }
+          }
+        },
+        {
+          "cluster": 3,
+          "n": 13046,
+          "hits": {
+            "parent": 4445,
+            "repeat": 4998,
+            "faces": 6478,
+            "vision": 6250,
+            "direct": 6351,
+            "dense": 6405,
+            "refit": 7650
+          },
+          "paired": {
+            "faces_repeat": {
+              "delta": 0.11344473401808984,
+              "wins": 1609,
+              "losses": 129
+            },
+            "vision_faces": {
+              "delta": -0.017476621186570597,
+              "wins": 555,
+              "losses": 783
+            },
+            "selected_parent": {
+              "delta": 0.15583320558025449,
+              "wins": 2184,
+              "losses": 151
+            },
+            "selected_exchange": {
+              "delta": -0.0074352291890234555,
+              "wins": 1341,
+              "losses": 1438
+            },
+            "refit_selected": {
+              "delta": 0.08983596504675763,
+              "wins": 1474,
+              "losses": 302
+            },
+            "refit_dense": {
+              "delta": 0.0954315499003526,
+              "wins": 1558,
+              "losses": 313
+            },
+            "refit_exchange": {
+              "delta": -0.0016096887934999233,
+              "wins": 1863,
+              "losses": 1884
+            },
+            "refit_direct": {
+              "delta": 0.09957074965506668,
+              "wins": 1528,
+              "losses": 229
+            },
+            "dense_selected": {
+              "delta": -0.005595584853594971,
+              "wins": 211,
+              "losses": 284
+            },
+            "direct_selected": {
+              "delta": -0.009734784608309061,
+              "wins": 208,
+              "losses": 335
+            },
+            "vision_parent": {
+              "delta": 0.1383565843936839,
+              "wins": 2003,
+              "losses": 198
+            },
+            "faces_parent": {
+              "delta": 0.15583320558025449,
+              "wins": 2184,
+              "losses": 151
+            }
+          }
+        },
+        {
+          "cluster": 4,
+          "n": 13020,
+          "hits": {
+            "parent": 4576,
+            "repeat": 5088,
+            "faces": 6576,
+            "vision": 6369,
+            "direct": 6440,
+            "dense": 6476,
+            "refit": 7672
+          },
+          "paired": {
+            "faces_repeat": {
+              "delta": 0.11428571428571428,
+              "wins": 1617,
+              "losses": 129
+            },
+            "vision_faces": {
+              "delta": -0.015898617511520736,
+              "wins": 562,
+              "losses": 769
+            },
+            "selected_parent": {
+              "delta": 0.15360983102918588,
+              "wins": 2183,
+              "losses": 183
+            },
+            "selected_exchange": {
+              "delta": 0.32726574500768046,
+              "wins": 4950,
+              "losses": 689
+            },
+            "refit_selected": {
+              "delta": 0.08417818740399385,
+              "wins": 1388,
+              "losses": 292
+            },
+            "refit_dense": {
+              "delta": 0.09185867895545315,
+              "wins": 1506,
+              "losses": 310
+            },
+            "refit_exchange": {
+              "delta": 0.3649769585253456,
+              "wins": 5752,
+              "losses": 1000
+            },
+            "refit_direct": {
+              "delta": 0.09462365591397849,
+              "wins": 1451,
+              "losses": 219
+            },
+            "dense_selected": {
+              "delta": -0.007680491551459293,
+              "wins": 215,
+              "losses": 315
+            },
+            "direct_selected": {
+              "delta": -0.010445468509984639,
+              "wins": 210,
+              "losses": 346
+            },
+            "vision_parent": {
+              "delta": 0.13771121351766513,
+              "wins": 2025,
+              "losses": 232
+            },
+            "faces_parent": {
+              "delta": 0.15360983102918588,
+              "wins": 2183,
+              "losses": 183
+            }
+          }
+        },
+        {
+          "cluster": 5,
+          "n": 4054,
+          "hits": {
+            "parent": 1606,
+            "repeat": 1850,
+            "faces": 2285,
+            "vision": 2287,
+            "direct": 2231,
+            "dense": 2231,
+            "refit": 2899
+          },
+          "paired": {
+            "faces_repeat": {
+              "delta": 0.10730143068574248,
+              "wins": 469,
+              "losses": 34
+            },
+            "vision_faces": {
+              "delta": 0.000493339911198816,
+              "wins": 225,
+              "losses": 223
+            },
+            "selected_parent": {
+              "delta": 0.16748889985199802,
+              "wins": 737,
+              "losses": 58
+            },
+            "selected_exchange": {
+              "delta": 0.40009866798223975,
+              "wins": 1737,
+              "losses": 115
+            },
+            "refit_selected": {
+              "delta": 0.1514553527380365,
+              "wins": 673,
+              "losses": 59
+            },
+            "refit_dense": {
+              "delta": 0.16477553034040454,
+              "wins": 714,
+              "losses": 46
+            },
+            "refit_exchange": {
+              "delta": 0.5056734089787864,
+              "wins": 2237,
+              "losses": 187
+            },
+            "refit_direct": {
+              "delta": 0.16477553034040454,
+              "wins": 710,
+              "losses": 42
+            },
+            "dense_selected": {
+              "delta": -0.013320177602368031,
+              "wins": 49,
+              "losses": 103
+            },
+            "direct_selected": {
+              "delta": -0.013320177602368031,
+              "wins": 47,
+              "losses": 101
+            },
+            "vision_parent": {
+              "delta": 0.16798223976319684,
+              "wins": 738,
+              "losses": 57
+            },
+            "faces_parent": {
+              "delta": 0.16748889985199802,
+              "wins": 737,
+              "losses": 58
+            }
+          }
+        },
+        {
+          "cluster": 6,
+          "n": 1524,
+          "hits": {
+            "parent": 380,
+            "repeat": 480,
+            "faces": 654,
+            "vision": 643,
+            "direct": 639,
+            "dense": 635,
+            "refit": 845
+          },
+          "paired": {
+            "faces_repeat": {
+              "delta": 0.1141732283464567,
+              "wins": 192,
+              "losses": 18
+            },
+            "vision_faces": {
+              "delta": -0.007217847769028871,
+              "wins": 78,
+              "losses": 89
+            },
+            "selected_parent": {
+              "delta": 0.17979002624671916,
+              "wins": 292,
+              "losses": 18
+            },
+            "selected_exchange": {
+              "delta": 0.4225721784776903,
+              "wins": 649,
+              "losses": 5
+            },
+            "refit_selected": {
+              "delta": 0.12532808398950132,
+              "wins": 221,
+              "losses": 30
+            },
+            "refit_dense": {
+              "delta": 0.1377952755905512,
+              "wins": 239,
+              "losses": 29
+            },
+            "refit_exchange": {
+              "delta": 0.550524934383202,
+              "wins": 843,
+              "losses": 4
+            },
+            "refit_direct": {
+              "delta": 0.13517060367454067,
+              "wins": 229,
+              "losses": 23
+            },
+            "dense_selected": {
+              "delta": -0.012467191601049869,
+              "wins": 20,
+              "losses": 39
+            },
+            "direct_selected": {
+              "delta": -0.00984251968503937,
+              "wins": 24,
+              "losses": 39
+            },
+            "vision_parent": {
+              "delta": 0.1725721784776903,
+              "wins": 281,
+              "losses": 18
+            },
+            "faces_parent": {
+              "delta": 0.17979002624671916,
+              "wins": 292,
+              "losses": 18
+            }
+          }
+        }
+      ],
+      "decision": {
+        "added": true,
+        "knowledge": false,
+        "selected": true,
+        "retention": true
+      }
+    },
+    "bei": {
+      "all": {
+        "n": 3240,
+        "eligible": 3235,
+        "vocabulary": 3210,
+        "distinct": 1755,
+        "clusters": 36,
+        "empty": 0,
+        "old": 0,
+        "additional": 0,
+        "calibration": 0,
+        "reasons": {
+          "retain": 3235,
+          "excluded": 5
+        },
+        "models": {
+          "parent": {
+            "hit": 1384,
+            "top5": 2057,
+            "accepted": 1612,
+            "correct": 955,
+            "exchange": 6,
+            "precision": 0.5924317617866005
+          },
+          "repeat": {
+            "hit": 1406,
+            "top5": 2027,
+            "accepted": 1761,
+            "correct": 1025,
+            "exchange": 3,
+            "precision": 0.5820556501987507
+          },
+          "faces": {
+            "hit": 1392,
+            "top5": 2032,
+            "accepted": 1748,
+            "correct": 1016,
+            "exchange": 3,
+            "precision": 0.5812356979405034
+          },
+          "vision": {
+            "hit": 1377,
+            "top5": 1990,
+            "accepted": 1812,
+            "correct": 1032,
+            "exchange": 4,
+            "precision": 0.5695364238410596
+          },
+          "direct": {
+            "hit": 1395,
+            "top5": 1974,
+            "accepted": 1546,
+            "correct": 924,
+            "exchange": 3,
+            "precision": 0.5976714100905562
+          },
+          "dense": {
+            "hit": 1388,
+            "top5": 2023,
+            "accepted": 1781,
+            "correct": 1021,
+            "exchange": 5,
+            "precision": 0.5732734418865806
+          },
+          "refit": {
+            "hit": 1378,
+            "top5": 2012,
+            "accepted": 1655,
+            "correct": 971,
+            "exchange": 3,
+            "precision": 0.5867069486404833
+          }
+        }
+      },
+      "clean": {
+        "n": 3235,
+        "eligible": 3235,
+        "vocabulary": 3205,
+        "distinct": 1754,
+        "clusters": 36,
+        "empty": 0,
+        "old": 0,
+        "additional": 0,
+        "calibration": 0,
+        "reasons": {
+          "retain": 3235
+        },
+        "models": {
+          "parent": {
+            "hit": 1384,
+            "top5": 2057,
+            "accepted": 1610,
+            "correct": 955,
+            "exchange": 6,
+            "precision": 0.593167701863354
+          },
+          "repeat": {
+            "hit": 1406,
+            "top5": 2026,
+            "accepted": 1759,
+            "correct": 1025,
+            "exchange": 3,
+            "precision": 0.5827174530983513
+          },
+          "faces": {
+            "hit": 1392,
+            "top5": 2031,
+            "accepted": 1745,
+            "correct": 1016,
+            "exchange": 3,
+            "precision": 0.5822349570200573
+          },
+          "vision": {
+            "hit": 1377,
+            "top5": 1989,
+            "accepted": 1809,
+            "correct": 1032,
+            "exchange": 4,
+            "precision": 0.5704809286898839
+          },
+          "direct": {
+            "hit": 1395,
+            "top5": 1973,
+            "accepted": 1544,
+            "correct": 924,
+            "exchange": 3,
+            "precision": 0.5984455958549223
+          },
+          "dense": {
+            "hit": 1388,
+            "top5": 2021,
+            "accepted": 1778,
+            "correct": 1021,
+            "exchange": 5,
+            "precision": 0.5742407199100112
+          },
+          "refit": {
+            "hit": 1378,
+            "top5": 2010,
+            "accepted": 1652,
+            "correct": 971,
+            "exchange": 3,
+            "precision": 0.587772397094431
+          }
+        }
+      },
+      "contrasts": {
+        "faces_repeat": {
+          "delta": -0.004327666151468315,
+          "wins": 66,
+          "losses": 80,
+          "writer": [
+            -0.013906056860321385,
+            0.005562422744128554
+          ],
+          "label": [
+            -0.012018675283543029,
+            0.003100823297664316
+          ]
+        },
+        "vision_faces": {
+          "delta": -0.00463678516228748,
+          "wins": 68,
+          "losses": 83,
+          "writer": [
+            -0.013300443121369049,
+            0.0037071362372567192
+          ],
+          "label": [
+            -0.011956001983108375,
+            0.0028143470226186284
+          ]
+        },
+        "selected_parent": {
+          "delta": 0.002472952086553323,
+          "wins": 103,
+          "losses": 95,
+          "writer": [
+            -0.00865005137980848,
+            0.013633069233680782
+          ],
+          "label": [
+            -0.006018975470520737,
+            0.010996002194246499
+          ]
+        },
+        "selected_exchange": {
+          "delta": 0.4293663060278207,
+          "wins": 1389,
+          "losses": 0,
+          "writer": [
+            0.3725238438642937,
+            0.48315327413565806
+          ],
+          "label": [
+            0.40455630059542713,
+            0.45480139838019046
+          ]
+        },
+        "refit_selected": {
+          "delta": -0.004327666151468315,
+          "wins": 53,
+          "losses": 67,
+          "writer": [
+            -0.011742892459826947,
+            0.0021645021645021645
+          ],
+          "label": [
+            -0.011138613861386138,
+            0.0024992385192127457
+          ]
+        },
+        "refit_dense": {
+          "delta": -0.0030911901081916537,
+          "wins": 56,
+          "losses": 66,
+          "writer": [
+            -0.010819165378670788,
+            0.004014823965410748
+          ],
+          "label": [
+            -0.009858540470862924,
+            0.0037003060547246163
+          ]
+        },
+        "refit_exchange": {
+          "delta": 0.4250386398763524,
+          "wins": 1375,
+          "losses": 0,
+          "writer": [
+            0.3703245749613601,
+            0.47773689316157975
+          ],
+          "label": [
+            0.4005549777421152,
+            0.45004797472660235
+          ]
+        },
+        "refit_direct": {
+          "delta": -0.005255023183925811,
+          "wins": 51,
+          "losses": 68,
+          "writer": [
+            -0.014528705819829688,
+            0.0030911901081916537
+          ],
+          "label": [
+            -0.011742906417527298,
+            0.0012519855977973096
+          ]
+        },
+        "dense_selected": {
+          "delta": -0.0012364760432766616,
+          "wins": 28,
+          "losses": 32,
+          "writer": [
+            -0.005253399258343634,
+            0.002781211372064277
+          ],
+          "label": [
+            -0.0058805778578841,
+            0.0033764342193832674
+          ]
+        },
+        "direct_selected": {
+          "delta": 0.0009273570324574962,
+          "wins": 50,
+          "losses": 47,
+          "writer": [
+            -0.005258274048871018,
+            0.007423503137508306
+          ],
+          "label": [
+            -0.00496898269012212,
+            0.0069030883589017485
+          ]
+        },
+        "vision_parent": {
+          "delta": -0.0021638330757341576,
+          "wins": 100,
+          "losses": 107,
+          "writer": [
+            -0.014856196693601938,
+            0.009582689335394128
+          ],
+          "label": [
+            -0.010539449338466048,
+            0.006099558097824718
+          ]
+        },
+        "faces_parent": {
+          "delta": 0.002472952086553323,
+          "wins": 103,
+          "losses": 95,
+          "writer": [
+            -0.00865005137980848,
+            0.013633069233680782
+          ],
+          "label": [
+            -0.006018975470520737,
+            0.010996002194246499
+          ]
+        }
+      },
+      "by_id": [],
+      "decision": {
+        "added": false,
+        "knowledge": false,
+        "selected": false,
+        "retention": true
+      }
+    },
+    "tie": {
+      "all": {
+        "n": 3780,
+        "eligible": 3779,
+        "vocabulary": 3743,
+        "distinct": 2056,
+        "clusters": 42,
+        "empty": 0,
+        "old": 0,
+        "additional": 0,
+        "calibration": 0,
+        "reasons": {
+          "retain": 3779,
+          "excluded": 1
+        },
+        "models": {
+          "parent": {
+            "hit": 1868,
+            "top5": 2548,
+            "accepted": 1717,
+            "correct": 1249,
+            "exchange": 5,
+            "precision": 0.7274315666860803
+          },
+          "repeat": {
+            "hit": 1870,
+            "top5": 2538,
+            "accepted": 1863,
+            "correct": 1324,
+            "exchange": 6,
+            "precision": 0.7106816961889426
+          },
+          "faces": {
+            "hit": 1911,
+            "top5": 2549,
+            "accepted": 1857,
+            "correct": 1327,
+            "exchange": 7,
+            "precision": 0.7145934302638665
+          },
+          "vision": {
+            "hit": 1892,
+            "top5": 2510,
+            "accepted": 1891,
+            "correct": 1341,
+            "exchange": 3,
+            "precision": 0.7091485986250661
+          },
+          "direct": {
+            "hit": 1874,
+            "top5": 2506,
+            "accepted": 1658,
+            "correct": 1215,
+            "exchange": 6,
+            "precision": 0.732810615199035
+          },
+          "dense": {
+            "hit": 1907,
+            "top5": 2538,
+            "accepted": 1880,
+            "correct": 1344,
+            "exchange": 6,
+            "precision": 0.7148936170212766
+          },
+          "refit": {
+            "hit": 1878,
+            "top5": 2536,
+            "accepted": 1757,
+            "correct": 1275,
+            "exchange": 4,
+            "precision": 0.7256687535571997
+          }
+        }
+      },
+      "clean": {
+        "n": 3779,
+        "eligible": 3779,
+        "vocabulary": 3743,
+        "distinct": 2055,
+        "clusters": 42,
+        "empty": 0,
+        "old": 0,
+        "additional": 0,
+        "calibration": 0,
+        "reasons": {
+          "retain": 3779
+        },
+        "models": {
+          "parent": {
+            "hit": 1868,
+            "top5": 2548,
+            "accepted": 1717,
+            "correct": 1249,
+            "exchange": 5,
+            "precision": 0.7274315666860803
+          },
+          "repeat": {
+            "hit": 1870,
+            "top5": 2538,
+            "accepted": 1863,
+            "correct": 1324,
+            "exchange": 6,
+            "precision": 0.7106816961889426
+          },
+          "faces": {
+            "hit": 1911,
+            "top5": 2549,
+            "accepted": 1857,
+            "correct": 1327,
+            "exchange": 7,
+            "precision": 0.7145934302638665
+          },
+          "vision": {
+            "hit": 1892,
+            "top5": 2510,
+            "accepted": 1891,
+            "correct": 1341,
+            "exchange": 3,
+            "precision": 0.7091485986250661
+          },
+          "direct": {
+            "hit": 1874,
+            "top5": 2506,
+            "accepted": 1658,
+            "correct": 1215,
+            "exchange": 6,
+            "precision": 0.732810615199035
+          },
+          "dense": {
+            "hit": 1907,
+            "top5": 2538,
+            "accepted": 1880,
+            "correct": 1344,
+            "exchange": 6,
+            "precision": 0.7148936170212766
+          },
+          "refit": {
+            "hit": 1878,
+            "top5": 2536,
+            "accepted": 1757,
+            "correct": 1275,
+            "exchange": 4,
+            "precision": 0.7256687535571997
+          }
+        }
+      },
+      "contrasts": {
+        "faces_repeat": {
+          "delta": 0.010849431066419687,
+          "wins": 130,
+          "losses": 89,
+          "writer": [
+            0.0018523418893887271,
+            0.01985177342509264
+          ],
+          "label": [
+            0.0029889077279634368,
+            0.01858154574078797
+          ]
+        },
+        "vision_faces": {
+          "delta": -0.005027785128340831,
+          "wins": 102,
+          "losses": 121,
+          "writer": [
+            -0.013760254035459116,
+            0.0037122291125731145
+          ],
+          "label": [
+            -0.01276618877701503,
+            0.003239239639228217
+          ]
+        },
+        "selected_parent": {
+          "delta": 0.011378671606245038,
+          "wins": 160,
+          "losses": 117,
+          "writer": [
+            0.0005293806246691371,
+            0.02170460561143462
+          ],
+          "label": [
+            0.00264335233987398,
+            0.020127603681629098
+          ]
+        },
+        "selected_exchange": {
+          "delta": 0.5038369939137338,
+          "wins": 1906,
+          "losses": 2,
+          "writer": [
+            0.4582977587822703,
+            0.5502645502645502
+          ],
+          "label": [
+            0.4831999687418599,
+            0.5238350359224594
+          ]
+        },
+        "refit_selected": {
+          "delta": -0.008732468907118285,
+          "wins": 85,
+          "losses": 118,
+          "writer": [
+            -0.017460432969165437,
+            -0.0010590415673815197
+          ],
+          "label": [
+            -0.016082787486313227,
+            -0.0015768518259641365
+          ]
+        },
+        "refit_dense": {
+          "delta": -0.007673987827467584,
+          "wins": 90,
+          "losses": 119,
+          "writer": [
+            -0.01694017998941239,
+            0.0013231013495633766
+          ],
+          "label": [
+            -0.015508118166886948,
+            0.0
+          ]
+        },
+        "refit_exchange": {
+          "delta": 0.49589838581635354,
+          "wins": 1877,
+          "losses": 3,
+          "writer": [
+            0.45090995770276004,
+            0.5433862433862434
+          ],
+          "label": [
+            0.47542272588219897,
+            0.5160127699087564
+          ]
+        },
+        "refit_direct": {
+          "delta": 0.0010584810796507012,
+          "wins": 94,
+          "losses": 90,
+          "writer": [
+            -0.007142857142857143,
+            0.008994708994708995
+          ],
+          "label": [
+            -0.005978957155467464,
+            0.00802419374161436
+          ]
+        },
+        "dense_selected": {
+          "delta": -0.0010584810796507012,
+          "wins": 53,
+          "losses": 57,
+          "writer": [
+            -0.007142857142857143,
+            0.005027785128340831
+          ],
+          "label": [
+            -0.006512997978163028,
+            0.004557793691635026
+          ]
+        },
+        "direct_selected": {
+          "delta": -0.009790949986768986,
+          "wins": 60,
+          "losses": 97,
+          "writer": [
+            -0.01746031746031746,
+            -0.001851851851851852
+          ],
+          "label": [
+            -0.016282528345014858,
+            -0.0032042296053130894
+          ]
+        },
+        "vision_parent": {
+          "delta": 0.0063508864779042076,
+          "wins": 150,
+          "losses": 126,
+          "writer": [
+            -0.0034391534391534392,
+            0.015616728427739545
+          ],
+          "label": [
+            -0.002395736292254458,
+            0.015151713158770135
+          ]
+        },
+        "faces_parent": {
+          "delta": 0.011378671606245038,
+          "wins": 160,
+          "losses": 117,
+          "writer": [
+            0.0005293806246691371,
+            0.02170460561143462
+          ],
+          "label": [
+            0.00264335233987398,
+            0.020127603681629098
+          ]
+        }
+      },
+      "by_id": [],
+      "decision": {
+        "added": true,
+        "knowledge": false,
+        "selected": true,
+        "retention": false
+      }
+    },
+    "history": {
+      "all": {
+        "n": 13701,
+        "eligible": 13701,
+        "vocabulary": 13617,
+        "distinct": 3432,
+        "clusters": 3,
+        "empty": 0,
+        "old": 0,
+        "additional": 0,
+        "calibration": 0,
+        "reasons": {
+          "retain": 13701
+        },
+        "models": {
+          "parent": {
+            "hit": 10056,
+            "top5": 11469,
+            "accepted": 9022,
+            "correct": 8442,
+            "exchange": 5415,
+            "precision": 0.9357127022833075
+          },
+          "repeat": {
+            "hit": 9973,
+            "top5": 11379,
+            "accepted": 9175,
+            "correct": 8482,
+            "exchange": 5393,
+            "precision": 0.9244686648501362
+          },
+          "faces": {
+            "hit": 9954,
+            "top5": 11391,
+            "accepted": 8949,
+            "correct": 8363,
+            "exchange": 5373,
+            "precision": 0.9345178232204716
+          },
+          "vision": {
+            "hit": 9780,
+            "top5": 11257,
+            "accepted": 8763,
+            "correct": 8127,
+            "exchange": 5328,
+            "precision": 0.9274221157137966
+          },
+          "direct": {
+            "hit": 9827,
+            "top5": 11278,
+            "accepted": 8369,
+            "correct": 7821,
+            "exchange": 5310,
+            "precision": 0.9345202533158083
+          },
+          "dense": {
+            "hit": 9915,
+            "top5": 11376,
+            "accepted": 8980,
+            "correct": 8364,
+            "exchange": 5353,
+            "precision": 0.9314031180400891
+          },
+          "refit": {
+            "hit": 9971,
+            "top5": 11420,
+            "accepted": 8566,
+            "correct": 8111,
+            "exchange": 5343,
+            "precision": 0.9468830259164137
+          }
+        }
+      },
+      "clean": {
+        "n": 13701,
+        "eligible": 13701,
+        "vocabulary": 13617,
+        "distinct": 3432,
+        "clusters": 3,
+        "empty": 0,
+        "old": 0,
+        "additional": 0,
+        "calibration": 0,
+        "reasons": {
+          "retain": 13701
+        },
+        "models": {
+          "parent": {
+            "hit": 10056,
+            "top5": 11469,
+            "accepted": 9022,
+            "correct": 8442,
+            "exchange": 5415,
+            "precision": 0.9357127022833075
+          },
+          "repeat": {
+            "hit": 9973,
+            "top5": 11379,
+            "accepted": 9175,
+            "correct": 8482,
+            "exchange": 5393,
+            "precision": 0.9244686648501362
+          },
+          "faces": {
+            "hit": 9954,
+            "top5": 11391,
+            "accepted": 8949,
+            "correct": 8363,
+            "exchange": 5373,
+            "precision": 0.9345178232204716
+          },
+          "vision": {
+            "hit": 9780,
+            "top5": 11257,
+            "accepted": 8763,
+            "correct": 8127,
+            "exchange": 5328,
+            "precision": 0.9274221157137966
+          },
+          "direct": {
+            "hit": 9827,
+            "top5": 11278,
+            "accepted": 8369,
+            "correct": 7821,
+            "exchange": 5310,
+            "precision": 0.9345202533158083
+          },
+          "dense": {
+            "hit": 9915,
+            "top5": 11376,
+            "accepted": 8980,
+            "correct": 8364,
+            "exchange": 5353,
+            "precision": 0.9314031180400891
+          },
+          "refit": {
+            "hit": 9971,
+            "top5": 11420,
+            "accepted": 8566,
+            "correct": 8111,
+            "exchange": 5343,
+            "precision": 0.9468830259164137
+          }
+        }
+      },
+      "contrasts": {
+        "faces_repeat": {
+          "delta": -0.0013867600905043429,
+          "wins": 304,
+          "losses": 323,
+          "label": [
+            -0.004957744124383336,
+            0.0022139089988531917
+          ]
+        },
+        "vision_faces": {
+          "delta": -0.012699802934092402,
+          "wins": 290,
+          "losses": 464,
+          "label": [
+            -0.016897123475048077,
+            -0.008643662646412323
+          ]
+        },
+        "selected_parent": {
+          "delta": -0.007444712064812787,
+          "wins": 335,
+          "losses": 437,
+          "label": [
+            -0.011471639523334987,
+            -0.0034132032555103347
+          ]
+        },
+        "selected_exchange": {
+          "delta": 0.3343551565579155,
+          "wins": 5383,
+          "losses": 802,
+          "label": [
+            0.3132999664738505,
+            0.3578428227839692
+          ]
+        },
+        "refit_selected": {
+          "delta": 0.0012407853441354646,
+          "wins": 282,
+          "losses": 265,
+          "label": [
+            -0.0022373515951633577,
+            0.0046859008793157285
+          ]
+        },
+        "refit_dense": {
+          "delta": 0.004087292898328589,
+          "wins": 321,
+          "losses": 265,
+          "label": [
+            0.0005777801664910624,
+            0.007514168081759599
+          ]
+        },
+        "refit_exchange": {
+          "delta": 0.3377855630975841,
+          "wins": 5449,
+          "losses": 821,
+          "label": [
+            0.31674609482684885,
+            0.36126791931983454
+          ]
+        },
+        "refit_direct": {
+          "delta": 0.01051018173855923,
+          "wins": 383,
+          "losses": 239,
+          "label": [
+            0.0068895640182770005,
+            0.01412492336586975
+          ]
+        },
+        "dense_selected": {
+          "delta": -0.0028465075541931244,
+          "wins": 128,
+          "losses": 167,
+          "label": [
+            -0.0052933148437943845,
+            -0.00042478838408754747
+          ]
+        },
+        "direct_selected": {
+          "delta": -0.009269396394423765,
+          "wins": 194,
+          "losses": 321,
+          "label": [
+            -0.01277693974967475,
+            -0.005750803980669718
+          ]
+        },
+        "vision_parent": {
+          "delta": -0.02014451499890519,
+          "wins": 338,
+          "losses": 614,
+          "label": [
+            -0.024832110786554208,
+            -0.015562164143309324
+          ]
+        },
+        "faces_parent": {
+          "delta": -0.007444712064812787,
+          "wins": 335,
+          "losses": 437,
+          "label": [
+            -0.011471639523334987,
+            -0.0034132032555103347
+          ]
+        }
+      },
+      "by_id": [],
+      "decision": null
+    }
+  },
+  "ledger": "158b9f46b38b2709f65e60be4a54e78d1ae54fa2177685f94a47ffde3f9f59c2",
+  "cost": {
+    "peak_bytes": 1066737664,
+    "swap_bytes": 0,
+    "seconds": 28.95050234720111,
+    "cpu_seconds": 30.443802298,
+    "cpu": 1
+  }
+}
