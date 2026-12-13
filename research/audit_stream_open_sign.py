@@ -322,19 +322,34 @@ def certify_global(part, case, middle, meta, rows, truth):
     a = prob * (1 - e[:, 7:].sum(axis=1) / e.sum(axis=1))
     resulting = float(np.max(np.abs(a - rows["full_prob"])))
     assert resulting < 2e-5 and np.array_equal(rows["full_kind"], np.argmax(g, 1))
-    assert checked(
+    archived = checked(
         PUBLIC / (part + ".json"),
         {
             "dev": "9193256ff6aaf9ed7919ad191369db5c01565795c630ca062fcc8e7cdce4171c",
             "test": "26ab48058d50c21e4ac46cc2a0b7aec4951e27513ffee8c132778e3c12bcef49",
         }[part],
-    )["grades"] == sha(TARGET / (part + "-grades.jsonl.gz"))
+    )
+    assert archived["grades"] == sha(TARGET / (part + "-grades.jsonl.gz"))
     with gzip.open(TARGET / (part + "-grades.jsonl.gz"), "rb") as f:
+        history = archived["history"]
+        assert len(meta) == history["n"]
         old = []
-        for u, row in zip(meta, f, strict=True):
-            r = orjson.loads(row)
+        for u in meta:
+            r = orjson.loads(next(f))
             assert u["sha"] == r["source"] and r["target"] == u["c"]
             old.append(u["c"] == r["labels"][0])
+        assert sum(old) == history["first"]
+        # The grade file appends the five routing controls after the drawings.
+        # Check them separately so neither a surplus nor a missing row can pass.
+        controls = {key: dict(total=0, false_route=0, print_or_group=0) for key in archived["negatives"]}
+        for raw in f:
+            r = orjson.loads(raw)
+            assert "known" not in r
+            entry = controls[r["tag"]]
+            entry["total"] += 1
+            entry["false_route"] += int(r["accept"])
+            entry["print_or_group"] += int(r["cls"] >= 7)
+        assert controls == archived["negatives"]
     old = np.array(old)
     assert np.array_equal(old, rows["predecessor"])
     exact = expected[:, 0] == truth
@@ -358,6 +373,7 @@ def certify_global(part, case, middle, meta, rows, truth):
         packed=report,
         dense=dense,
         confidence_gap=resulting,
+        earlier_controls=controls,
         retained=call,
         absent=mistakes,
         difference=diff,
