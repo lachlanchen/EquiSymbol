@@ -14,7 +14,7 @@ const set = (id, text) => {
   $(id).textContent = text;
 };
 const show = (id, ok) => {
-  $(id).hidden = !ok;
+  $(id).toggleAttribute("hidden", !ok);
 };
 const bytes = (b) => Uint8Array.from(atob(b), (x) => x.charCodeAt(0));
 const img = (b) => "data:image/png;base64," + b;
@@ -59,10 +59,23 @@ function stage(on) {
   show("progress", on);
   if (on) set("progress", t("正在读取笔画…", "Reading marks…"));
 }
+const isLineRule = () => ["lines", "camera"].includes($("rule").value);
+const shortAnswer = (op) => op === "answer-en" || op === "answer-zh";
+let lastPageRule = params.get("view") === "page" ? "lines" : null;
+function pageControls(image) {
+  show("lineReading", image);
+  show("lineOriginal", image);
+  if (!image && isLineRule()) $("rule").value = "suggest";
+  if (image && lastPageRule) $("rule").value = lastPageRule;
+  action();
+}
 function action() {
   const op = $("task").value,
-    gen = ["en", "zh", "ask"].includes(op);
-  show("query", ["ask", "select"].includes(op));
+    gen = ["en", "zh", "ask"].includes(op) || shortAnswer(op);
+  show("query", ["ask", "select"].includes(op) || shortAnswer(op));
+  show("lineConfidence", isLineRule());
+  show("lineNote", isLineRule());
+  set("lineValue", $("lineMinimum").value + "%");
   show("language", gen);
   show("confidence", $("rule").value === "suggest");
   set("minLabel", $("minimum").value + "%");
@@ -72,6 +85,8 @@ function action() {
       inspect: t("开始阅读", "Read"),
       select: t("选取原文", "Find a passage"),
       ask: t("生成回答", "Answer"),
+      "answer-zh": t("阅读后简答", "Answer briefly"),
+      "answer-en": t("阅读后简答", "Answer briefly"),
       en: t("翻译成英文", "Translate to English"),
       zh: t("翻译成中文", "Translate to Chinese"),
     }[op],
@@ -115,7 +130,14 @@ function unload() {
   if (portrait) URL.revokeObjectURL(portrait);
   portrait = null;
   source = null;
+  pageControls(false);
+  show("paintPaper", true);
+  show("backPaper", false);
+  show("savePaper", false);
+  $("savePaper").removeAttribute("href");
   $("scan").removeAttribute("src");
+  show("photoTip", false);
+  show("boxLayer", false);
   show("typed", true);
   show("picked", false);
   show("type", true);
@@ -140,7 +162,15 @@ $("question").oninput = () => {
   tip("");
 };
 $("rule").onchange = () => {
+  if (source?.image) lastPageRule = isLineRule() ? $("rule").value : null;
   action();
+  if (info && ["camera", "lines"].includes(info.policy) !== isLineRule()) {
+    empty();
+    run({ inspect: true });
+  } else if (info) run({ inspect: true });
+};
+$("lineMinimum").oninput = action;
+$("lineMinimum").onchange = () => {
   if (info) run({ inspect: true });
 };
 $("minimum").oninput = action;
@@ -151,6 +181,8 @@ function fileSource(name, value, picture) {
   empty();
   unload();
   source = value;
+  pageControls(!!value.image);
+  show("paintPaper", false);
   show("typed", false);
   show("picked", true);
   show("type", false);
@@ -161,6 +193,91 @@ function fileSource(name, value, picture) {
     $("scan").src = portrait;
   }
 }
+// A local typesetter. Only the raster goes to the reader.
+async function paint(text) {
+  if (busy) return;
+  if (!text.trim() || Array.from(text).length > 4000) {
+    tip(t("请输入 1 到 4,000 个字形。", "Enter between 1 and 4,000 characters."));
+    return;
+  }
+  stage(true);
+  try {
+    const page = document.createElement("canvas");
+    const ctx = page.getContext("2d");
+    const font = '32px "DejaVu Sans", "Noto Sans CJK SC", sans-serif';
+    await document.fonts.ready;
+    ctx.font = font;
+    const rows = [];
+    let y = 62;
+    const wrap = (line) => {
+      rows.push({ line, y });
+      y += 49;
+    };
+    for (const paragraph of text.replaceAll("\r\n", "\n").split("\n")) {
+      let line = "";
+      // Wrap Latin words together and allow line breaks between East Asian characters.
+      const parts = paragraph.match(/[!-~]+|[^!-~]/gu) ?? [];
+      for (let part of parts) {
+        if (line && ctx.measureText(line + part).width > 990) {
+          wrap(line.trimEnd());
+          line = "";
+          if (!part.trim()) continue;
+        }
+        if (ctx.measureText(part).width <= 990) {
+          line += part;
+          continue;
+        }
+        for (const ch of part) {
+          if (ctx.measureText(line + ch).width > 990) {
+            wrap(line);
+            line = "";
+          }
+          line += ch;
+        }
+      }
+      if (line) wrap(line.trimEnd());
+      y += 21;
+    }
+    if (y > 7500) throw Error(t("请把过长的页面分开。", "Split this page into smaller sections."));
+    page.width = 1070;
+    page.height = Math.ceil(y);
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, page.width, page.height);
+    ctx.fillStyle = "#151515";
+    ctx.font = font;
+    for (const row of rows) ctx.fillText(row.line, 40, row.y);
+    const picture = await new Promise((ok) => page.toBlob(ok, "image/png"));
+    if (!picture) throw Error(t("无法生成页面。", "Could not render this page."));
+    lastPageRule = "lines";
+    $("lineMinimum").value = "0";
+    fileSource("page.png", { image: await read64(picture) }, picture);
+    $("savePaper").href = portrait;
+    show("savePaper", true);
+    show("backPaper", true);
+  } catch (e) {
+    stage(false);
+    tip(e);
+    return;
+  }
+  stage(false);
+  await run({ inspect: true });
+}
+$("paintPaper").onclick = () => paint($("typed").value);
+$("backPaper").onclick = () => {
+  empty();
+  unload();
+  $("typed").focus();
+};
+$("paperSample").onclick = async () => {
+  // Preserve any existing work in this tab.
+  if (source || $("typed").value) {
+    window.open("/read?example=paper" + (english ? "&lang=en" : ""), "_blank", "noopener");
+    return;
+  }
+  $("typed").value =
+    "The camera keeps a picture of each letter. A second model decides where a sentence continues across a line break.\n一页书里，有些字没有编码。我们仍然能保留它们的图像，再把原字形放进回答里。";
+  await paint($("typed").value);
+};
 async function loadFile(f) {
   if (!f || busy) return;
   try {
@@ -250,16 +367,57 @@ function graph() {
     g.fillRect(i, 54, 1, h);
   }
 }
+function locatePhoto() {
+  show("boxLayer", !!info.plane);
+  show("photoTip", !!info.plane);
+  if (!info.plane) {
+    if (portrait) $("scan").src = portrait;
+    return;
+  }
+  const [w, h] = info.plane.size;
+  $("scan").src = img(info.plane.preview);
+  $("boxLayer").setAttribute("viewBox", "0 0 " + w + " " + h);
+}
+$("boxLayer").onclick = (e) => {
+  if (!info?.plane || busy) return;
+  const bounds = $("boxLayer").getBoundingClientRect();
+  const [w, h] = info.plane.size;
+  const x = ((e.clientX - bounds.left) * w) / bounds.width;
+  const y = ((e.clientY - bounds.top) * h) / bounds.height;
+  let index = -1,
+    best = Infinity;
+  info.capture.items.forEach((item, i) => {
+    if (!item.box) return;
+    const [l, t, r, b] = item.box;
+    const dx = Math.max(l - x, x - r, 0),
+      dy = Math.max(t - y, y - b, 0);
+    const score = dx * dx + dy * dy;
+    if (score < best) {
+      index = i;
+      best = score;
+    }
+  });
+  if (index < 0) return;
+  selected = index;
+  startAt = amount * Math.floor(index / amount);
+  grid();
+};
 function focusCell(k) {
   selected = k;
   const rec = info.capture.items[k];
   $("focus").src = tile(info.capture, k, true);
+  if (info.plane) {
+    const [l, t, r, b] = rec.box ?? [0, 0, 0, 0];
+    for (const [name, num] of Object.entries({ x: l, y: t, width: r - l, height: b - t }))
+      $("boxMark").setAttribute(name, num);
+  }
   const address = locations.slice(4 * k, 4 * k + 4);
   const read = info.assigned[k];
   const fromSource =
     read !== null &&
     read === info.exact[k] &&
     info.policy !== "optical" &&
+    !info.layout &&
     (!info.changed.includes(k) || info.policy === "exact");
   set(
     "match",
@@ -272,6 +430,33 @@ function focusCell(k) {
   set("coords", Array.from(address).join("  /  "));
   let note = t("位置 ", "Position ") + (k + 1) + "  ·  " + (rec.size || [32, 32]).join(" × ") + " px";
   if (info.changed.includes(k)) note += "  ·  " + t("向量已改", "Edited values");
+  if (info.layout) {
+    const j = info.layout.positions.indexOf(k);
+    note += j < 0 ? t("  ·  接行处", "  ·  Joined lines") : t("  ·  读法位置 ", "  ·  Reading ") + (j + 1);
+    if (rec.box) note += "  ·  " + rec.box.join(" ");
+    const signal = info.layout.signals.find((b) => b.at === k);
+    if (signal && info.layout.method === "learned") {
+      set(
+        "match",
+        [t("换段", "Paragraph"), t("空格", "Space"), t("连写", "Continue")][signal.choice] +
+          "  " +
+          perc(signal.distribution[signal.choice]),
+      );
+    } else if (!info.changed.includes(k)) {
+      set(
+        "match",
+        (rec.score == null ? t("图像 ", "Image ") : t("行内候选 ", "Line ")) +
+          glyph(rec.suggested ?? null) +
+          (rec.score == null ? "" : "  " + perc(rec.score)) +
+          t("  ·  单字 ", "  ·  Tile ") +
+          glyph(letters[k]),
+      );
+    }
+    $("spelling").querySelector(".pinned")?.classList.remove("pinned");
+    $("spelling")
+      .querySelector('[data-cell="' + k + '"]')
+      ?.classList.add("pinned");
+  }
   set("position", note);
   $("from").value = String(k === 0 ? Math.min(2, letters.length) : k);
   for (const c of $("cells").children) c.setAttribute("aria-pressed", String(Number(c.dataset.pos) === k));
@@ -297,12 +482,19 @@ function grid() {
       (changed.has(i) && info.policy !== "exact")
     )
       c.classList.add("guess");
-    if (selection?.route === "select" && i >= selection.left && i < selection.right)
+    const skipped = info.layout?.omitted.includes(i);
+    if (skipped) c.classList.add("omitted");
+    if (
+      selection?.route === "select" &&
+      (selection.original_positions
+        ? selection.original_positions.includes(i)
+        : i >= selection.left && i < selection.right)
+    )
       c.classList.add("highlight");
     const pic = el("img");
     pic.alt = "";
     pic.src = tile(info.capture, i);
-    c.append(pic, el("span", glyph(read)));
+    c.append(pic, el("span", skipped ? "⤷" : glyph(read)));
     c.setAttribute("aria-label", String(i + 1) + " " + glyph(read));
     c.title = i + 1 + "  ·  " + glyph(letters[i]) + " " + perc(info.probability[i]);
     c.onclick = () => focusCell(i);
@@ -321,6 +513,53 @@ $("previous").onclick = () => {
 $("next").onclick = () => {
   startAt += amount;
   selected = startAt;
+  grid();
+};
+function showReading() {
+  const reading = info.layout;
+  show("flowSummary", !!reading);
+  if (!reading) {
+    set("spelling", info.assigned.map((x) => (x === null ? "□" : x)).join(""));
+    return;
+  }
+  const breaks = new Set(reading.signals.map((s) => s.at));
+  const output = document.createDocumentFragment();
+  for (const [k, i] of reading.positions.entries()) {
+    const letter = reading.characters[k];
+    const unit = el("span", letter ?? "");
+    unit.dataset.cell = i;
+    if (breaks.has(i)) unit.dataset.break = "";
+    if (letter === null) {
+      const image = el("img");
+      image.alt = t("未编码原图", "Original mark");
+      image.src = tile(info.capture, i);
+      unit.className = "unknown";
+      unit.append(image);
+    }
+    unit.title = t("原位置 ", "Original position ") + (i + 1);
+    output.append(unit);
+  }
+  $("spelling").replaceChildren(output);
+  const counts = [0, 0, 0];
+  for (const b of reading.signals) counts[reading.method === "learned" ? b.choice : 0]++;
+  set(
+    "flowSummary",
+    counts[0] +
+      t(" 处换行", " breaks") +
+      " · " +
+      counts[1] +
+      t(" 处空格", " spaces") +
+      " · " +
+      counts[2] +
+      t(" 处连写", " joins") +
+      t("。点选文字可看原图。", " · Select a letter to inspect the scan."),
+  );
+}
+$("spelling").onclick = (e) => {
+  const node = e.target.closest("[data-cell]");
+  if (!node || busy || !info.layout) return;
+  selected = Number(node.dataset.cell);
+  startAt = amount * Math.floor(selected / amount);
   grid();
 };
 function render() {
@@ -351,12 +590,26 @@ function render() {
       ? t("已修改位置 ", "Changed positions ") + info.changed.map((x) => x + 1).join(", ")
       : "",
   );
-  set("spelling", info.assigned.map((x) => (x === null ? "□" : x)).join(""));
+  showReading();
+  locatePhoto();
   grid();
   $("downloads").replaceChildren();
   download("downloads", t("原字形", "Glyphs"), "source.eqg", info.capture.eqg);
   download("downloads", t("纯图网页", "Ink sheet"), "source.html", info.capture.html, "text/html");
   download("downloads", t("视觉向量", "Observations"), "source.eqr", info.observation);
+  if (info.layout) {
+    const { eqg, ...index } = info.layout;
+    download("downloads", t("读法字形", "Reading"), "reading.eqg", eqg);
+    index.rectangles = info.capture.items.map((c) => c.box);
+    index.threshold = info.threshold;
+    index.changed = info.changed;
+    index.observations = info.matrix;
+    index.plane = { size: info.plane.size, turns: info.plane.turns, deskew: info.plane.deskew };
+    const data = new TextEncoder().encode(JSON.stringify(index));
+    let binary = "";
+    for (const n of data) binary += String.fromCharCode(n);
+    download("downloads", t("位置表", "Positions"), "reading.json", btoa(binary), "application/json");
+  }
 }
 $("openMatrix").onclick = () => $("matrixFile").click();
 $("matrixFile").onchange = async (e) => {
@@ -387,12 +640,17 @@ function answer(r) {
   set("time", r.total.toFixed(2) + " s");
   if (a.route === "select") {
     set("legend", t("实际选中的原图", "Selected original marks"));
-    startAt = amount * Math.floor(a.left / amount);
-    selected = a.left;
+    selected = a.original_positions?.[0] ?? a.left;
+    startAt = amount * Math.floor(selected / amount);
     grid();
     set(
       "answerLog",
-      t("位置 ", "Positions ") + (a.left + 1) + "–" + a.right + "  ·  " + perc(a.probability),
+      t("原位置 ", "Original positions ") +
+        (selected + 1) +
+        "–" +
+        (a.original_positions ? a.original_positions.at(-1) + 1 : a.right) +
+        "  ·  " +
+        perc(a.probability),
     );
   } else {
     set("legend", t("编码前的输出 · 保留字节片段", "Before coding · byte fragments retained"));
@@ -454,7 +712,7 @@ async function run(opts = {}) {
     tip(t("请先输入文字或图片。", "Supply text or a picture."));
     return;
   }
-  if (task === "select" && !$("question").value.trim()) {
+  if ((task === "select" || shortAnswer(task)) && !$("question").value.trim()) {
     tip(t("输入一个关于原文的问题。", "Ask a question about the source."));
     return;
   }
@@ -463,8 +721,8 @@ async function run(opts = {}) {
     task,
     input,
     read: $("rule").value,
-    threshold: Number($("minimum").value) / 100,
-    question: ["ask", "select"].includes(task) ? $("question").value : "",
+    threshold: Number($(isLineRule() ? "lineMinimum" : "minimum").value) / 100,
+    question: ["ask", "select"].includes(task) || shortAnswer(task) ? $("question").value : "",
     policy: $("ruleout").value,
     partner: $("writer").value === "partner",
   };
@@ -554,6 +812,7 @@ async function connect() {
     locale();
     stage(false);
     if (params.get("example") === "ink") $("useSample").click();
+    if (params.get("example") === "paper") $("paperSample").click();
   } catch (e) {
     tip(e);
     set("engine", t("未连接", "Offline"));

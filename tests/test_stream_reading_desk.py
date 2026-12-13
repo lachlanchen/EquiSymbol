@@ -103,3 +103,80 @@ def test_attach_uses_the_native_codec_with_a_selection_only_pointer(monkeypatch)
     assert interface.native[:2] == (joint, model.language)
     assert tuple(interface.native[2].vocabulary) == tuple(codec.vocabulary)
     assert details["width"] == 384
+
+
+def test_line_camera_rejects_assigned_letters(desk):
+    for kind in ("text", "sheet", "eqg", "print", "glyph"):
+        with pytest.raises(ValueError, match="complete page"):
+            run(desk, dict(input={kind: "x"}, read="lines"), lambda _: None)
+
+
+def test_joins_have_monotone_source_positions(desk, monkeypatch):
+    from dataclasses import replace
+    from radial import stream_flow as flow, stream_reading_desk as server
+    from radial.stream_exchange import loads
+
+    j = desk.agent.joint
+    a = Glyph.from_image(
+        Image.new("RGBA", (18, 20), (60, 20, 116, 175)),
+        method="ink",
+        suggested="风",
+        box=(0, 1, 18, 21),
+        confidence=0.5,
+    )
+    b = Glyph.from_image(
+        Image.new("RGBA", (20, 22), (81, 210, 136, 32)),
+        method="ink",
+        suggested="声",
+        box=(0, 29, 20, 51),
+        confidence=0.5,
+        line=1,
+    )
+    space = replace(j.alphabet.spelling.cell("\n"), text="\n", method="layout", line=1)
+    whole = Folio((a, space, b))
+    monkeypatch.setattr(server, "lines", lambda *args: (whole, {"size": (24, 58)}))
+    monkeypatch.setattr(
+        flow, "read", lambda m, raw, fields: flow.Plan(raw, (flow.Break(1, 2, (0.0, 0.0, 1.0)),))
+    )
+
+    class Pointer:
+        def select(self, q, c):
+            assert len(c) == 2
+            return output(j, c, 1, 0.7, 0.2, "joint")
+
+    d = SimpleNamespace(**vars(desk), passage=Pointer())
+    args = dict(input={"image": "mock"}, read="lines")
+    events = []
+    run(d, dict(args, task="select", question="什么？"), events.append)
+    first = events[0]["details"]
+    layout = first["layout"]
+    assert layout["text"] == "风声" and layout["omitted"] == [1] and layout["positions"] == [0, 2]
+    result = events[-1]["data"]
+    assert result["original_positions"] == [0, 2] and result["original"] == whole.fingerprint
+    assert result["answer"]["fingerprint"] == Folio((a, b)).fingerprint
+    run(d, dict(args, read="camera"), events.append)
+    assert events[-1]["details"]["layout"]["text"] == "风\n声"
+    run(d, dict(args, threshold=0.6), events.append)
+    slots = events[-1]["details"]["layout"]
+    assert slots["image_only"] == [0, 2]
+    raw = j.read(loads(b64decode(slots["eqg"]), j)).cells
+    assert raw.strip_labels() == Folio((a, b)).strip_labels()
+    run(d, dict(args, substitute={"at": 2, "from": 0}), events.append)
+    changed = events[-1]["details"]
+    assert changed["capture"] == first["capture"] and changed["layout"]["text"] == "风人"
+    with pytest.raises(ValueError, match="layout separator"):
+        run(d, dict(args, substitute={"at": 1, "from": 0}), events.append)
+
+
+@pytest.mark.parametrize("lang", ["en", "zh"])
+def test_short_answer_uses_published_framing(desk, lang):
+    from radial.stream_reading_desk import prompt_page
+    from research.stream_reply_roster import reading
+
+    j = desk.agent.joint
+    page = capture(desk, dict(text="Grass. 青草"))
+    q = capture(desk, dict(text="何色？"))
+    frame = prompt_page(j, page, q, "answer-" + lang)
+    assert frame.project() == reading("Grass. 青草", "何色？", lang)
+    with pytest.raises(ValueError):
+        prompt_page(j, page, None, "answer-" + lang)

@@ -58,8 +58,24 @@
               data-place="Type a line or drop an image"
             ></textarea>
             <div id="picked" hidden>
-              <img id="scan" alt="" hidden />
+              <div id="photoStage">
+                <img id="scan" alt="" hidden />
+                <svg id="boxLayer" hidden preserveAspectRatio="none" aria-hidden="true">
+                  <rect id="boxMark" width="0" height="0" />
+                </svg>
+              </div>
+              <p
+                class="note"
+                id="photoTip"
+                hidden
+                data-en="Select a mark on this upright page to see its position in the stream."
+              >
+                点选图中的字，查看它在字形流里的位置。
+              </p>
               <p id="filename"></p>
+              <a class="link" id="savePaper" download="page.png" hidden data-en="Save input image"
+                >保存输入图片</a
+              >
             </div>
             <div class="rail">
               <input
@@ -78,11 +94,26 @@
               <button class="link" id="useSample" data-en="Sample">读入样本</button>
             </div>
           </div>
+          <div id="paperControls">
+            <button class="link" id="paintPaper" data-en="Read as a printed page">
+              把文字排成一页再读
+            </button>
+            <button class="link" id="backPaper" data-en="Edit the original text" hidden>
+              返回编辑原文
+            </button>
+            <button class="link" id="paperSample" data-en="Bilingual sample">双语样本</button>
+          </div>
           <label for="task" data-en="Task">任务</label>
           <select id="task">
             <option value="inspect" data-en="Read glyphs">读出字形</option>
             <option value="select" data-en="Quote from this page">从原文选取答案</option>
             <option value="ask" data-en="Ask the model">提问</option>
+            <option value="answer-zh" data-en="Short answer from text · Chinese">
+              根据原文简答 · 中文
+            </option>
+            <option value="answer-en" data-en="Short answer from text · English">
+              根据原文简答 · 英文
+            </option>
             <option value="en" data-en="Translate to English">翻译成英文</option>
             <option value="zh" data-en="Translate to Chinese">翻译成中文</option>
           </select>
@@ -99,13 +130,34 @@
           <div id="readingbox">
             <label for="rule" data-en="Readings sent to the model">送给模型的读法</label>
             <select id="rule">
-              <option value="suggest" data-en="Use likely readings">使用较有把握的读法</option>
+              <option id="lineReading" hidden value="lines" data-en="Page · learn line breaks">
+                整页 · 自动接行
+              </option>
+              <option id="lineOriginal" hidden value="camera" data-en="Page · keep line breaks">
+                整页 · 保留换行
+              </option>
+              <option selected value="suggest" data-en="Use likely readings">使用较有把握的读法</option>
               <option value="exact" data-en="Exact matches only">只用可核对的字形</option>
               <option value="forced" data-en="Propose every missing letter">为未编码的字形提出读法</option>
               <option value="optical" data-en="Vision only, even on typed text">
                 只看笔画，包括键入的文字
               </option>
             </select>
+            <div class="slider" id="lineConfidence" hidden>
+              <label for="lineMinimum" data-en="Camera threshold">行识别阈值</label>
+              <input type="range" id="lineMinimum" min="0" max="100" step="1" value="0" /><span
+                id="lineValue"
+                >0%</span
+              >
+            </div>
+            <p
+              id="lineNote"
+              class="note"
+              hidden
+              data-en="For horizontal print. At zero every available guess is used. Raise the threshold to keep uncertain marks as pictures."
+            >
+              适合横排印刷文字。零阈值采用全部可用猜测，提高阈值会让存疑的字形保留为图片。
+            </p>
             <div class="slider" id="confidence">
               <label for="minimum" data-en="Minimum score">最低分数</label
               ><input type="range" id="minimum" min="0" max="100" step="1" value="95" /><span id="minLabel"
@@ -208,7 +260,8 @@
                 </div>
               </details>
               <label class="label" data-en="Input reading">输入读法</label>
-              <div class="excerpt" id="spelling"></div>
+              <p id="flowSummary" class="note" hidden></p>
+              <div class="excerpt" id="spelling" dir="auto"></div>
               <p
                 class="note"
                 data-en="An outlined box represents a mark kept as an image. The score compares letters in the model’s alphabet. It can be high for an unfamiliar shape."

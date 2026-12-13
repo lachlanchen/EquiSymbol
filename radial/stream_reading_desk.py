@@ -23,6 +23,7 @@ class DeskReader:
     bridge: Bridge
     native: NativePen
     fit: str
+    layout: object | None = None
 
 
 def attach(agent, pointer, outlines, fit):
@@ -98,10 +99,48 @@ def decorate(desk, answer):
     return desk.outlines.eyes.display(desk.agent.joint, answer)
 
 
+def marked_file(joint, view):
+    from .stream_exchange import dumps
+    from .stream_desk import b64, OUT
+
+    raw = dumps(joint.encode(view))
+    if len(raw) > OUT:
+        raise ValueError("Use a smaller image for the browser")
+    return b64(raw)
+
+
+def lines(desk, value):
+    """The camera that supplies its own geometry is the only source of line metadata."""
+    from .stream_desk import bounded, mark
+    from .stream_paper_reader import photograph
+
+    if not isinstance(value, dict) or set(value) != {"image"}:
+        raise ValueError("Line reading requires a complete page image")
+    from .stream_desk import b64, png
+    from PIL import Image
+
+    shot = photograph(desk.agent, mark(desk.agent, value))
+    page = bounded(shot.folio)
+    plane = shot.plane
+    proxy = plane.copy()
+    proxy.thumbnail((1400, 1400), Image.Resampling.LANCZOS)
+    return page, dict(
+        size=plane.size,
+        turns=int(shot.view.orientation.turns),
+        deskew=float(shot.view.deskew),
+        preview=b64(png(proxy)),
+    )
+
+
 def read(desk, body, reader):
     from .stream_desk import b64, decode
 
-    witness = capture(desk, body["input"])
+    policy = body.get("read", "exact")
+    printed = policy in ("lines", "camera")
+    if printed:
+        witness, plane = lines(desk, body["input"])
+    else:
+        witness = capture(desk, body["input"])
     bridge = reader.bridge
     blob = decode(body["observation"]) if "observation" in body else None
     entry = bridge.interpret(witness, blob)
@@ -121,11 +160,29 @@ def read(desk, body, reader):
             (row,) = bridge.reader.observe([proposal])
         altered = replace_row(entry.features, edit["at"], row)
         entry = bridge.interpret(witness, altered)
-    policy = body.get("read", "exact")
-    threshold = body.get("threshold", 0.95)
-    chosen = entry.decide(policy, threshold)
-    inp = entry.materialize(bridge.joint, policy, threshold)
+    threshold = body.get("threshold", 0.0 if printed else 0.95)
     r = entry.eyes
+    layout = None
+    if printed:
+        from .stream_page_reading import layout as flow, PIN, resolve
+        from .read_lines import MODEL
+
+        if reader.layout is None:
+            reader.layout = flow.Model.load(PIN, MODEL / "flow")
+        proposal = resolve(
+            reader.layout,
+            witness,
+            "learned" if policy == "lines" else "camera",
+            confidence=threshold,
+            replace={i: r.letters[i] for i in entry.changed},
+        )
+        chosen = proposal.original_order()
+        inp = proposal.surface(bridge.joint)
+        layout = proposal.record()
+        layout.update(weights=PIN, eqg=marked_file(bridge.joint, inp))
+    else:
+        chosen = entry.decide(policy, threshold)
+        inp = entry.materialize(bridge.joint, policy, threshold)
     data = save_observations(r.original, r.alphabet, entry.features)
     show = marked(desk, witness)
     if show["fingerprint"] != r.original.fingerprint:
@@ -148,6 +205,8 @@ def read(desk, body, reader):
         matrix=sha256(data).hexdigest(),
         used=inp.fingerprint,
     )
+    if layout is not None:
+        selected.update(layout=layout, plane=plane)
     return selected, witness, inp
 
 
@@ -193,6 +252,11 @@ def prompt_page(joint, view, prompt, task):
     if task in ("en", "zh"):
         language = "Translate into English." if task == "en" else "请翻译成中文。"
         return Folio(words(language + "\n") + view.cells)
+    if task in ("answer-en", "answer-zh"):
+        if not prompt:
+            raise ValueError("Supply a question about this page")
+        suffix = "Answer briefly using the passage." if task == "answer-en" else "请根据原文简短回答。"
+        return Folio(view.cells + words("\n") + prompt.cells + words("\n" + suffix))
     if task == "ask":
         if prompt is None:
             return view
@@ -208,7 +272,7 @@ def create(desk, reader, prompt, view, body, send):
     if policy not in ("path", "mass"):
         raise ValueError("Unknown output rule")
     joint = desk.agent.joint
-    limit = require_int(body.get("limit", 192), 1, 512)
+    limit = require_int(body.get("limit", 48 if mode in ("answer-en", "answer-zh") else 192), 1, 512)
     index = 0
 
     def show(k, v):
@@ -285,7 +349,7 @@ def run(desk, body, send):
     if reader is None:
         raise ValueError("No reading layer attached")
     task = body.get("task", "inspect")
-    if task not in ("inspect", "select", "ask", "zh", "en"):
+    if task not in ("inspect", "select", "ask", "zh", "en", "answer-en", "answer-zh"):
         raise ValueError("Unknown action")
     t = perf_counter()
     with desk.agent.guard:
@@ -295,7 +359,17 @@ def run(desk, body, send):
         if task == "inspect":
             return
         if task == "select":
-            response = select(desk, prompt, witness, view)
+            layout = details.get("layout")
+            if layout is None:
+                response = select(desk, prompt, witness, view)
+            else:
+                positions = layout["positions"]
+                slim = witness.take(positions)
+                response = select(desk, prompt, slim, view)
+                picked = positions[response["left"] : response["right"]]
+                if witness.take(picked).fingerprint != response["answer"]["fingerprint"]:
+                    raise ArithmeticError("Quotation changed an original rectangle")
+                response.update(original_positions=picked, original=witness.fingerprint)
         else:
             response = create(desk, reader, prompt, view, body, send)
     send(dict(event="answer", data=response, total=perf_counter() - t))
