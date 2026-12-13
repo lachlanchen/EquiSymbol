@@ -266,8 +266,16 @@ def recount(out, records):
     def same(parts):
         (group, first) = parts[0]
         assert all(g == group for g, v in parts)
+        # The replacement side supplies only a title lookup. Both sides must
+        # contain every tested measurement. check() below requires the exact
+        # panels and denominators for every declared measurement.
+        assert all(t.keys() == first.keys() for _, t in parts)
         return group, {
-            arm: {k: all(t[arm][k] for _, t in parts) for k in fields} for arm, fields in first.items()
+            arm: {
+                k: all(t[arm][k] for _, t in parts)
+                for k in set.intersection(*(set(t[arm]) for _, t in parts))
+            }
+            for arm in first
         }
 
     for k, report in out["repeated"].items():

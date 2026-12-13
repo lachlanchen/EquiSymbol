@@ -260,10 +260,31 @@ def main(pin):
     assert len(rows) == meta["n"]
     summary = calculate(rows)
     decision = gate(summary)
-    prior = read(scores.old.RESULT)["stats"]
+    archive_doc = read(scores.old.RESULT)
+    prior = archive_doc["stats"]
+    # The old both-language aggregate contained complete-answer measures
+    # but omitted whether both requests returned any page. Recover it from
+    # the two original case records, pairing by ordinal.
+    originals = defaultdict(dict)
+    for row in load_rows(scores.old.SCORES, archive_doc["scores"]):
+        route = row["tag"]["route"]
+        if route in ("direct-en", "direct-zh"):
+            number = row["tag"]["ordinal"]
+            assert route not in originals[number]
+            originals[number][route] = row["scores"]
+    assert (
+        all(len(z) == 2 for z in originals.values())
+        and len(originals) == prior["both_languages"]["title"]["n"]
+    )
     for part, values in summary["repeated"].items():
         for key, item in values.items():
-            assert all(item["total"][arm] == prior[part][key]["hits"][arm] for arm in METHODS[:2])
+            if (part, key) == ("both_languages", "returned"):
+                for arm in METHODS[:2]:
+                    assert item["total"][arm] == sum(
+                        all(x[arm]["returned"] for x in p.values()) for p in originals.values()
+                    )
+            else:
+                assert all(item["total"][arm] == prior[part][key]["hits"][arm] for arm in METHODS[:2])
     write(
         REPORT,
         dict(
