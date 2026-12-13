@@ -79,7 +79,9 @@ function initTab(key) {
 }
 for (const e of all("[data-tab]")) e.onclick = () => initTab(e.dataset.tab);
 const route = () => $("route").value;
-const mixed = () => ["mixed", "mixed-partner", "reference"].includes(route());
+const glyphChat = () => route() === "glyph-chat";
+const numbers = () => glyphChat() && model?.desk.extensions?.glyph_chat?.arm === "handles";
+const mixed = () => glyphChat() || ["mixed", "mixed-partner", "reference"].includes(route());
 function cameraMode() {
   return !model?.desk?.sight || isPhoto() || route() === "partner" || route() === "context"
     ? "raw"
@@ -87,7 +89,7 @@ function cameraMode() {
 }
 const isPhoto = () => ["full", "search"].includes(route());
 const dialogue = () =>
-  route() === "native" ? model.mode === "dialogue" : ["assisted", "partner"].includes(route());
+  route() === "native" ? model.mode === "dialogue" : glyphChat() || ["assisted", "partner"].includes(route());
 const labelCells = (meta) =>
   t(
     num(meta.cells) + " 格 · " + num(meta.objects.length) + " 格原图",
@@ -156,11 +158,12 @@ function controls() {
   $("sendBack").disabled = !result?.output.cells || busy;
   $("restart").hidden = !dialogue() || !chat.length;
   $("edit").disabled = !input?.cells || busy;
-  visible("weights", mixed());
+  $("articleEdit").disabled = $("articleSave").disabled = busy || !result?.article;
+  visible("weights", mixed() && !numbers());
   visible("printMode", model?.desk.sight && route() !== "partner" && !isPhoto() && route() !== "context");
   $("limit").closest("label").hidden = route() === "reference";
   $("temp").closest("label").hidden = mixed();
-  $("tools").closest("label").hidden = mixed();
+  $("tools").closest("label").hidden = mixed() && !glyphChat();
   for (const id of ["biasStep", "occurrence", "increase"])
     $(id).disabled = !mixed() || !available || !$("enableBias").checked;
   $("tools").disabled = !available || !dialogue() || route() === "partner";
@@ -270,6 +273,7 @@ function clearResult() {
   visible("rest", true);
   visible("produced", false);
   visible("outWire", false);
+  visible("articleBar", false);
   txt("answer", "");
   txt("timing", model ? "SHA-256  " + model.fingerprint.slice(0, 13) : "");
   $("answer").classList.remove("streaming");
@@ -341,6 +345,10 @@ function modeText() {
       "用自训模型同时输出文字与原图。请附上有图形的字形流或书页。",
       "Write with the local model using actual picture words. Attach a mixed stream or page.",
     ),
+    "glyph-chat": t(
+      "打字或贴图。查词由千问选择词条，字形层从当前资料选取原图。请核对图序、拼音和出处。",
+      "Type or paste an image. Qwen selects a title for lookup. Our glyph layer returns pictures from the source. Check their order, pronunciation and attribution.",
+    ),
     "mixed-partner": t(
       "用自训视觉层与千问生成文字和原图。每张图可以直接成为输出。",
       "The trained visual adapter lets Qwen use your images as output words.",
@@ -378,6 +386,8 @@ function options() {
     "native",
     model.mode === "continuation" ? t("本地续写", "Local continuation") : t("本地对话", "Local chat"),
   );
+  if (model.desk.writers?.includes("glyph-chat"))
+    opt("glyph-chat", t("字形对话 · 千问协作", "Glyph chat · Qwen"));
   if (model.desk.writers?.includes("reference"))
     opt("reference", t("字源图解 · 本地实验", "Illustrated origins · Local trial"));
   if (model.desk.writers?.includes("mixed")) opt("mixed", t("本地 · 图文混写", "Local · Mixed writing"));
@@ -402,13 +412,13 @@ function examples() {
   e.append(el("span", name));
   if (!isPhoto() && route() !== "context") {
     const samples =
-      route() === "reference"
+      (route() === "reference" || glyphChat())
         ? [t("山的早期写法", "Early forms of 山"), t("水的字源", "Origin of 水")]
         : dialogue()
           ? [t("山字的演变", "Forms of 山"), t("词源", "Word origin")]
           : [t("汉字", "Chinese"), t("月亮", "Moon")];
     const prompts =
-      route() === "reference"
+      (route() === "reference" || glyphChat())
         ? [
             t(
               "山怎么读？请展示甲骨文和金文的原图，并解释字源。",
@@ -466,7 +476,9 @@ function update() {
       million(
         model.parameters + model.desk.ink + Object.values(model.desk.selectors).reduce((a, b) => a + b, 0),
       ) +
-      (model.desk.partner
+      (model.desk.extensions?.glyph_chat?.text_only
+        ? "  +  Qwen  " + (model.desk.extensions.glyph_chat.parameters.language / 1e9).toFixed(2) + "B"
+        : model.desk.partner
         ? "  +  Qwen3-VL  " + (model.desk.partner.parameters / 1e9).toFixed(2) + "B"
         : ""),
   );
@@ -481,6 +493,7 @@ function fresh() {
   update();
 }
 $("route").onchange = () => {
+  if (glyphChat()) $("limit").value = "256";
   $("optics").value = mixed() || model?.desk?.extensions?.script ? "auto" : "raw";
   if (scanAsk) clearQuestion();
   $("enableBias").checked = false;
@@ -1194,8 +1207,9 @@ function showHistory() {
 function competition(r) {
   const tr = r.trace,
     steps = tr.steps;
-  visible("competition", r.thumbs?.length && steps?.length);
-  if (!r.thumbs?.length || !steps?.length) return;
+  const show = r.thumbs?.length && steps?.length && steps[0].conditional?.length;
+  visible("competition", show);
+  if (!show) return;
   const slider = $("focusStep");
   slider.max = steps.length;
   slider.value =
@@ -1294,6 +1308,17 @@ function answerView(r) {
   };
   if (!r.output.cells) warning = t("模型没有返回字形。", "The model returned no glyphs.");
   if (r.choice === "context") warning = t("建议读法", "Proposed reading") + "  " + r.raw;
+  visible("articleBar", Boolean(r.article));
+  if (r.article) txt("articleSummary", t("所读资料 · ", "Source · ") + labelCells(r.article));
+  if (r.choice === "glyph-chat") {
+    if (r.trace.route === "chat")
+      warning = t("千问直接生成。本次未使用资料。", "Qwen generated this reply without a source.");
+    else if (r.trace.route === "library")
+      warning = t("模型查到的词条 · ", "Consulted entry · ") + r.trace.key +
+        t("　返回原图 ", "   Drawings returned ") + r.trace.addresses.length;
+    else
+      warning = t("正在使用你提供的字形流。", "The model used your glyph stream.");
+  }
   if (r.choice === "reference") {
     warning = r.trace.found
       ? t("模型查到的词条 · ", "Consulted entry · ") +
@@ -1354,7 +1379,7 @@ $("submit").onclick = () =>
       ...material(),
       route: route(),
       bias:
-        mixed() && $("enableBias").checked
+        mixed() && !numbers() && $("enableBias").checked
           ? {
               step: +$("biasStep").value - 1,
               occurrence: +$("occurrence").value - 1,
@@ -1668,6 +1693,7 @@ $("attach").onclick = () => {
 };
 $("apply").onclick = () => {
   $("editor").close();
+  if (glyphChat()) return wrap(() => srcOpen(asFile(working), t("编辑后的资料", "Edited source"), "", true, working));
   asSource(working);
 };
 $("edit").onclick = () => edit(input);
@@ -1701,6 +1727,8 @@ $("copyOutput").onclick = async () => {
   }
 };
 $("inputFile").onclick = () => download64(input.eqg, "input.eqg");
+$("articleEdit").onclick = () => edit(result.article);
+$("articleSave").onclick = () => download64(result.article.eqg, "source.eqg");
 $("outFile").onclick = () => download64(result.output.eqg, "answer.eqg");
 $("outImage").onclick = () =>
   wrap(async () => {
@@ -1915,6 +1943,7 @@ async function refresh() {
       const preferred = new URLSearchParams(location.search).get("mode");
       if (preferred && [...$("route").options].some((o) => o.value === preferred))
         $("route").value = preferred;
+      if (glyphChat()) $("limit").value = "256";
       update();
       clearResult();
       stats();

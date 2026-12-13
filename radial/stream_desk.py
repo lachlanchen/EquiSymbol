@@ -347,7 +347,13 @@ def mixed(answerer, q, value, options, joint, send, *, reference=False, features
             trace=info,
         )
 
-    ans = answerer.answer(q, override=value, limit=limit, edit=edit, notify=stream)
+    extra = {}
+    if options.get("route") == "glyph-chat":
+        can_read = options.get("references", True)
+        if not isinstance(can_read, bool):
+            raise ValueError("Invalid library switch")
+        extra["can_read"] = can_read
+    ans = answerer.answer(q, override=value, limit=limit, edit=edit, notify=stream, **extra)
     report = ans.receipt(full=True)
     report.update(valid_utf8=ans.result.valid_utf8)
     if edit or value is not None:
@@ -358,7 +364,17 @@ def mixed(answerer, q, value, options, joint, send, *, reference=False, features
             if not edit
             else [r.index for r in ans.steps if edit.step is None or edit.step == r.index],
         )
+    companion = {}
+    if options.get("route") == "glyph-chat":
+        page = ans.visit.page if ans.visit else None
+        companion["citations"] = pack_page(answerer.agent.model.shelf, page) if page else None
+        if ans.route == "library":
+            # This is precisely what the writer read. Reopen it as the
+            # next source, including every caption and original picture.
+            companion["article"] = packet(joint, ans.article, features=features)
+        report["writer_parameters"] = answerer.sizes
     return dict(
+        **companion,
         generator=report["generator"],
         raw=ans.result.raw,
         reading=ans.projection,
@@ -439,7 +455,7 @@ class Desk(Studio):
             extensions=self.extensions,
             basis=agent.basis,
             partner=None
-            if agent.partner is None
+            if agent.partner is None or not getattr(agent.partner, "visual_parameters", 1)
             else dict(
                 model="Qwen3-VL-2B-Instruct",
                 parameters=sum(p.numel() for p in agent.partner.net.parameters()),
@@ -565,7 +581,8 @@ class Desk(Studio):
         if route == "native":
             notify = tick(a.channel, send, True)
             r = a.native(q, limit=limit, can_read=can_read, notify=notify, temperature=temp)
-        elif route in ("assisted", "partner") and a.partner is not None:
+        elif (route in ("assisted", "partner") and a.partner is not None
+              and getattr(a.partner, "visual_parameters", 1)):
             notify = tick(a.partner.channel, send, False)
             r = a.assisted(
                 q,
@@ -900,6 +917,8 @@ def main():
     cli.add_argument("--find-glyphs", action="store_true", help="Locate repeated signs and allow empty returns on vertical pages")
     cli.add_argument("--page-glyphs", action="store_true", help="Offer original neighboring pictures on vertical manuscript pages")
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
+    cli.add_argument("--glyph-chat", nargs=2, metavar=("WRITER","SHA"),
+                     help="Enable an illustrated chat adapter with its terminal fit digest")
     print_model = cli.add_mutually_exclusive_group()
     print_model.add_argument("--script", help="Fit SHA of the page-level automatic print detector")
     print_model.add_argument(
@@ -997,6 +1016,13 @@ def main():
 
             writers["mixed-partner"] = PartnerWriter.attach(a, p.mixed_partner)
             extensions["mixed-partner"] = p.mixed_partner
+        if p.glyph_chat:
+            from .stream_dialogue_room import Room
+            arm, pin = p.glyph_chat
+            chat = Room.attach(a, arm, pin, device=p.partner or "cuda")
+            writers["glyph-chat"] = chat
+            extensions["glyph_chat"] = dict(arm=arm, weights=pin, parameters=chat.sizes,
+                                            text_only=not bool(a.partner.visual_parameters))
         inscriptions = None
         if p.inscriptions:
             from .stream_sign_readings import RecurrentSign, PIN as bronze_pin, WEIGHTS
