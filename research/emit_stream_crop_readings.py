@@ -181,6 +181,9 @@ def intake(camera, archive, items, seen):
         seen[1].add(code)
     items.update(
         file=code,
+        source_fp=page.fingerprint,
+        turns=int(capture.view.orientation.turns),
+        deskew=float(capture.view.deskew),
         transcript=raw,
         layout=[[g.box, g.method, g.line, g.suggested, g.confidence] for g in page.cells],
     )
