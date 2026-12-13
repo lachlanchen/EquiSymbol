@@ -85,3 +85,16 @@ def answer(reader, question, cuts, view="dual", *, pool=False):
     return output(
         reader.joint, cuts, choice, a, b, "paper-" + view + ("-pooled" if pool else "")
     ), record
+
+
+def photograph(camera, image):
+    """One raw stream from a whole picture without edition hints, crops or historical routing."""
+    from .stream_capture import cut
+    from .stream_vision import image_from
+
+    source = image_from(image)
+    with camera.guard:
+        view = camera.model.camera.reader(source)
+        seen = cut(source, view, camera.model.tiles)
+        seen.verify()
+    return seen
