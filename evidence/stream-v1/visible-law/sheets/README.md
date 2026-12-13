@@ -21,3 +21,11 @@ cmp evidence/stream-v1/impressions/ink-only.eqg recovered.eqg
 ```
 
 The CLI converts native streams with the project alphabet installed. The example made this round trip byte for byte. Different spellings with identical ink cannot be recovered from a saved page. The original stream and source remain useful for checking an interpretation.
+
+## Round trip in a browser
+
+[Chromium check](browser.json) · [Reproducer](../../../../research/check_stream_ink_browser.py)
+
+We selected the first correct match, wrong match and refusal on the [drawing panel](../../heritage/open/lookup/) and used the same English questions with each of the three output settings. The two visual policies exported their intermediate marks for the four generated answers. The ordinary setting exported the two final answers. Each of the three refusals exported the source picture. The saved pages opened in an offline browser context. Both display settings worked. Independent PNG decoding recovered all 1,243 marks and resubmission reproduced all nine native files byte for byte. Of the 1,243 marks, 75 had no exact reading.
+
+An initial test incorrectly required every glyph to remain nameless after resubmission. An unlabelled image can be a perfect match for a character printed by the native alphabet. The final check requires an unlabelled page, an exact visual match, and the same automatically recognized characters after import. It also includes the wrong answer in the round trip.
