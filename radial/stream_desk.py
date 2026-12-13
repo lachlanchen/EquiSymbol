@@ -809,7 +809,7 @@ class Desk(Studio):
                 if edited is not None:
                     intercept = self.features.convey(edited)
                     edited = intercept.restored
-        if self.signs is not None and self.signs.readers and obj.get("visible") is None:
+        if self.signs is not None and self.signs.readers:
             from .stream_drawing_desk import consult, open_surface, compose
 
             link = consult(self, obj, source_original, q)
@@ -818,7 +818,12 @@ class Desk(Studio):
                 s = time.perf_counter()
                 send(dict(event="surface", data=info, capture=s - t))
                 if work == "generate":
-                    result = compose(self, link, q, obj, send)
+                    if obj.get("visible") is not None:
+                        from .stream_visible_desk import drawing_reply
+
+                        result = drawing_reply(self, link, q, obj, send)
+                    else:
+                        result = compose(self, link, q, obj, send)
                     z = time.perf_counter()
                     send(dict(event="result", **result, capture=s - t, seconds=z - s, total=z - t))
                 return
@@ -1056,6 +1061,10 @@ def main():
             else:
                 from .stream_illustrated_writer import Illustrator as Author
             writers["reference"] = Author.attach(a, card, p.illustrated)
+            if p.basis == "direct":
+                from .stream_desk_precision import Checked
+
+                writers["reference"].module = Checked(writers["reference"].module)
             extensions["reference"] = p.illustrated
         if p.mixed_partner:
             from .stream_assisted_words import Writer as PartnerWriter

@@ -8,7 +8,7 @@ picture that the current distribution actually offered at that fork.
 from __future__ import annotations
 
 from base64 import b64encode
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import hashlib
 import re
 
@@ -124,7 +124,22 @@ class PageWriter(Writer):
         return super().render(document, *args, **kwargs)
 
 
-def run(desk, q, obj, send):
+def drawing_reply(desk, link, q, obj, send):
+    """Choose the source once, independent of the selected drawing policy."""
+    from .stream_drawing_desk import compose
+
+    if obj["route"] not in desk.optical_decoders or obj["visible"] not in ("path", "mass"):
+        raise ValueError("Unknown illustrated decoder")
+    if obj.get("bias") is not None or obj.get("values") is not None:
+        raise ValueError("Use a visual choice or a standard score edit")
+    if not link[1].accepted:
+        if obj.get("choices", []) != []:
+            raise ValueError("No drawing alternatives for a retained original")
+        return compose(desk, link, q, obj, send)
+    return run(desk, q, obj, send, drawing=link)
+
+
+def run(desk, q, obj, send, *, drawing=None):
     from .stream_desk import packet, require_int
 
     name = obj["route"]
@@ -157,6 +172,8 @@ def run(desk, q, obj, send):
             raise ValueError("The joint catalogue requires both writers")
         key["catalogue"] = title_model
     key.update(model=desk.signature, limit=limit)
+    if drawing is not None:
+        key.update(visual_index=drawing[1].report())
     view = Microscope(policy, orjson.dumps(key, option=orjson.OPT_SORT_KEYS), obj.get("choices", []))
     # Cached alphabet and model, request-local state, no second weight load.
     writer = desk.optical_decoders[name]
@@ -191,7 +208,24 @@ def run(desk, q, obj, send):
     combined = None
     request = dict(limit=limit, policy=policy, visit=view.watch, output=show)
     try:
-        if consult and title_model == "native":
+        if drawing is not None:
+            from .stream_dialogue_binding import display
+
+            hyp = drawing[1]
+            if q.question is None or not hyp.accepted or hyp.page is None:
+                raise ValueError("The selected drawing needs a question and a readable page")
+            with agent.guard:
+                cells = display(writer.joint, agent.model.shelf, hyp.page).surface
+                page_cells = writer.joint.transfer(cells)[0].cells
+                question = writer.joint.transfer(q.question.folio)[0].cells
+                if not len(question):
+                    raise ValueError("Supply a question")
+                answer = replace(
+                    session.render(page_cells, question, history=q.history, **request),
+                    route="visual_index",
+                    title=hyp.page.head,
+                )
+        elif consult and title_model == "native":
             from .stream_joint_consultation import ConsultationWriter
 
             combined = ConsultationWriter(desk.writers["reference"], session).answer(q, **request)
@@ -209,9 +243,9 @@ def run(desk, q, obj, send):
     menus = view.check(answer.ink)
     f = answer.physical()
     result = answer.result
-    found = answer.route in ("library", "native catalogue")
+    found = answer.route in ("library", "native catalogue", "visual_index")
     shelf = agent.model.shelf
-    page = shelf.lookup(answer.title) if found else None
+    page = drawing[1].page if drawing is not None else (shelf.lookup(answer.title) if found else None)
     comparison = combined.evidence if combined is not None else None
     if combined is None and session.article is not None and (found or answer.route == "supplied"):
         from .stream_source_evidence import examine
@@ -233,6 +267,20 @@ def run(desk, q, obj, send):
         choices=obj.get("choices", []),
         decisions=answer.certificate(),
     )
+    if drawing is not None:
+        selected = [answer.source.cells[i].digest for i in result.addresses]
+        original = {cell.digest for cell in answer.source.cells}
+        if [cell.digest for cell in answer.visual.cells if cell.digest in original] != selected:
+            raise RuntimeError("Emitted drawings differ from their recorded addresses")
+        trace.update(
+            writer=drawing[0].kind,
+            stop=result.stop,
+            rendered=answer.visual.fingerprint,
+            record=session.article.fingerprint,
+            consultation=drawing[1].report(),
+            projected=True,
+            selections=[dict(sha=d) for d in selected],
+        )
     return dict(
         generator=speaker + " · " + policy,
         choice=name,
