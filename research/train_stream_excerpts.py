@@ -22,6 +22,8 @@ from research.stream_legend import sha, read, write
 from research.stream_foreign_features import resources
 
 MODEL = Path(MODEL)
+PADDING = MODEL.with_name("first-attempt.json")
+SHAPES = "60c92732b09ef9bcb2a1ec50fd2361c3117bbba736ba65137b266889a77e4411"
 WEIGHTS = data.source.HERE / "reader.safetensors"
 
 
@@ -36,6 +38,9 @@ def pins():
         k: sha(k)
         for k in (
             "research/train_stream_excerpts.py",
+            "research/check_stream_excerpt_padding.py",
+            "research/train_stream_interleaved.py",
+            str(PADDING),
             "research/recount_stream_excerpt_training.py",
             "research/stream_foreign_features.py",
             "radial/stream_excerpt_reader.py",
@@ -60,6 +65,23 @@ def checked(material, proof):
     return fixed, base, corpus
 
 
+def batch_cost(fit):
+    """The update envelope bounds the sum of its locally padded chunks."""
+    padded = micro = 0
+    digest = hashlib.sha256()
+    for group in fit.groups(1):
+        for rows in fit.chunks(group):
+            size = len(rows)
+            width = ((int(fit.lengths[rows].max()) + 7) // 8) * 8
+            actions = int(fit.idx["reply"][rows].sum())
+            if not 0 < width * size <= 8192:
+                raise ArithmeticError("Invalid minibatch")
+            digest.update(np.asarray([size, width, actions], "<u4").tobytes())
+            padded += size * width
+            micro += 1
+    return dict(padded=padded, micro=micro, shapes=digest.hexdigest())
+
+
 def train(material, proof):
     start = perf_counter()
     if not __debug__ or MODEL.exists() or WEIGHTS.exists():
@@ -69,6 +91,17 @@ def train(material, proof):
     fit = data.Data()
     assert fit.seal(1) == manifest["order"]
     total = manifest["order"]["updates"]
+    assert sha(PADDING) == SHAPES
+    replay = read(PADDING)
+    known = replay["replay"]
+    assert replay["data"] == material and replay["constructor"] == sha(prior.__file__)
+    assert replay["verifier"] == sha("research/check_stream_excerpt_padding.py")
+    assert known["updates"] == total and known["upper"] == manifest["order"]["padded_actions"]
+    assert known["positions"] == manifest["positions"] and known["supervised"] == manifest["supervised"]
+    actual = batch_cost(fit)
+    if any(known[k] != v for k, v in actual.items()):
+        raise ArithmeticError("Minibatches differ from independent CPU reconstruction")
+    assert known["positions"] <= actual["padded"] <= known["upper"]
     torch.manual_seed(data.SEED)
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = False
@@ -114,7 +147,7 @@ def train(material, proof):
         ):
             raise ArithmeticError("Wrong schedule or parameter update")
         assert result["actions"] == manifest["supervised"]
-        assert result["padded"] == manifest["order"]["padded_actions"]
+        assert result["padded"] == actual["padded"] and result["micro"] == actual["micro"]
         trained = {name: p.detach().contiguous().cpu() for name, p in edit.state_dict().items()}
         assert all(torch.isfinite(p).all() for p in trained.values())
         changes = {
@@ -138,6 +171,8 @@ def train(material, proof):
         temp.rename(WEIGHTS)
         report = dict(
             bindings=fixed,
+            minibatches=actual,
+            first_attempt=SHAPES,
             backbone=NATIVE,
             start=CHOSEN,
             predecessor=previous["weights"],

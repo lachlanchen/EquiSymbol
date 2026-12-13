@@ -1,0 +1,7 @@
+# Counting padded inputs in the quotation run
+
+The first training process completed its optimizer loop and failed the last padding comparison before writing weights. Its elapsed time was 1,680.739 seconds. The example order and supervised target count passed. It generated no evaluation answers.
+
+The original [schedule](training.json) counts the space required if every member of an update were padded to its longest member. The [batch constructor](../../../research/train_stream_interleaved.py) pads to the longest sequence of each smaller batch after splitting groups into blocks of at most 8,192 positions. We ran the unchanged constructor on CPU for every batch and retained [the original failure and reconstruction](first-attempt.json). Of 41,670 groups, 3,058 split and 261 used fewer padded positions. This gives 140,729,144 positions in 46,207 batches against an upper bound of 140,745,920. All 129,451,689 input positions and 14,730,201 supervised positions remain.
+
+For the recovery run the training script checks the digest of all batch shapes and target counts against this reconstruction before loading the network. It independently checks the exact executed size and batch count at the end. The input schedule, grouping, loss, learning rates, start weights, seed, held requests and promotion criteria stay fixed. Training must run again from the original start because the failed process left no reusable weights. Include both training attempts in the resource account.
