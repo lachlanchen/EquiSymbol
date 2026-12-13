@@ -103,3 +103,46 @@ def test_strict_lower_limits():
     values["vision_faces"]["writer"][0] = 0.0
     values["refit_dense"]["writer"][0] = -0.015
     assert grade.gate(values) == dict(added=False, knowledge=False, retention=False, selected=True)
+
+
+def test_independent_count_matches_on_synthetic_records():
+    from research import recount_stream_writing as replay
+
+    n = 33
+    rng = np.random.default_rng(171)
+    best = rng.integers(0, 11, size=(n, 7))
+    truth = rng.integers(0, 11, size=(n, 1))
+    exchange = np.roll(best, 1, axis=0) == truth
+    hit = best == truth
+    mask = rng.random(size=(n, 7)) < 0.7
+    values = dict(hit=hit, exchange=exchange, accepted=mask, top5=hit, correct=hit & mask)
+    rows = []
+    for i in range(n):
+        rows.append(
+            dict(
+                i=i,
+                label=str(truth[i, 0]),
+                code=int(truth[i, 0]),
+                clean=True,
+                writer=str(i % 6),
+                corpus="stust",
+                qualified=True,
+                reason="keep",
+                empty=False,
+                old=False,
+                drawings=False,
+                calibration=False,
+                values={
+                    name: {k: bool(y[i, j]) for k, y in values.items()}
+                    for j, name in enumerate(replay.MODELS)
+                },
+            )
+        )
+    stat = grade.comparisons(rows, "faces", "stust")
+    scores = grade.reports(rows)
+    full = dict(**stat, all=scores, clean=scores, decision=grade.gate(stat["contrasts"]))
+    check = replay.cohort("stust", full, rows, best, values, "faces")
+    assert check["n"] == n and check["intervals"] == 24
+    full["by_id"][0]["hits"]["parent"] += 1
+    with pytest.raises(AssertionError):
+        replay.cohort("stust", full, rows, best, values, "faces")
