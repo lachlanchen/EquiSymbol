@@ -1,0 +1,174 @@
+{
+  "bindings": {
+    "evidence/stream-v1/excerpts/dispatch/shelf/design.md": "c670577d820a4e3fc44395f4f0d12f287ee4c88f0a648c9d88ec17eea78b9aec",
+    "evidence/stream-v1/excerpts/dispatch/verification.json": "fc4b9ca2ed1b695402157510f9faf376db30aca8bf7312095655c0df80f3aa0c",
+    "evidence/stream-v1/excerpts/dispatch/fit.json": "87bd784316694a58f17513f9b60076c50354ceacc83d9deb2189860d6b08b75f",
+    "evidence/stream-v1/excerpts/position/materials.json": "806c412edb5a4dee4bb269916f61181006a69a1b4cabb00ca1b0f65fb05d9cbe",
+    "evidence/stream-v1/excerpts/dispatch/linear.npy": "8c54fe217d1db01016bfb4c035ce8f00f0f01e821e751134a53c9d1261c0cd33",
+    "radial/stream_article_signal.py": "1b4abf69bd6df17c4ce4ca2bf9bed3f6569f5aadafb32e85fd68726d2cf0e915",
+    "radial/stream_shared_editor.py": "ba58d0c18c60a77c95598799b3693dba414f1c29cbb2dd3080124dfe4e8e7e8b",
+    "radial/stream_dispatch.py": "fe60eb698d11b73a20ec36a92e98d7edd5142f14df9cea0913b0f976dd422f05",
+    "radial/stream_edition.py": "6ab5ef2f49e001c76c0f543b12fba190ace2a39d96b1478684c27f8f9e5a597f",
+    "research/train_stream_article_signal.py": "de12ca0f07b2c92fd034252f4a39e0c66242128d21c1e2701e94924b7ef3116c",
+    "research/train_stream_dispatch.py": "15415706e408f686ea92d4a151600f3f3bcc449a8bb38d871cdae23957a2e435"
+  },
+  "rule": "c670577d820a4e3fc44395f4f0d12f287ee4c88f0a648c9d88ec17eea78b9aec",
+  "questions": "87bd784316694a58f17513f9b60076c50354ceacc83d9deb2189860d6b08b75f",
+  "routes": [
+    "picture",
+    "field",
+    "illustrated"
+  ],
+  "stages": [
+    "oracle",
+    "bronze",
+    "spring_autumn",
+    "warring_states",
+    "seal",
+    "clerical"
+  ],
+  "counts": [
+    [
+      0,
+      40265,
+      0
+    ],
+    [
+      10124,
+      1162,
+      40246
+    ],
+    [
+      27694,
+      274,
+      20746
+    ],
+    [
+      9774,
+      104,
+      9818
+    ],
+    [
+      4446,
+      48,
+      5228
+    ],
+    [
+      2052,
+      20,
+      2836
+    ],
+    [
+      1206,
+      20,
+      1856
+    ]
+  ],
+  "parameters": 21,
+  "families": 30507,
+  "tests": {
+    "train": {
+      "initial": {
+        "n": 177919,
+        "correct": 177898,
+        "confusion": [
+          [
+            55291,
+            0,
+            5
+          ],
+          [
+            12,
+            41877,
+            4
+          ],
+          [
+            0,
+            0,
+            80730
+          ]
+        ],
+        "log_loss": 0.027697646627363463
+      },
+      "revised": {
+        "n": 177919,
+        "correct": 176766,
+        "confusion": [
+          [
+            55290,
+            0,
+            6
+          ],
+          [
+            219,
+            40746,
+            928
+          ],
+          [
+            0,
+            0,
+            80730
+          ]
+        ],
+        "log_loss": 0.02360245521722165
+      },
+      "changes": 1154
+    },
+    "withheld": {
+      "initial": {
+        "n": 19707,
+        "correct": 19704,
+        "confusion": [
+          [
+            6204,
+            0,
+            0
+          ],
+          [
+            3,
+            4722,
+            0
+          ],
+          [
+            0,
+            0,
+            8778
+          ]
+        ],
+        "log_loss": 0.027460451129492445
+      },
+      "revised": {
+        "n": 19707,
+        "correct": 19583,
+        "confusion": [
+          [
+            6204,
+            0,
+            0
+          ],
+          [
+            28,
+            4601,
+            96
+          ],
+          [
+            0,
+            0,
+            8778
+          ]
+        ],
+        "log_loss": 0.02299976707171961
+      },
+      "changes": 121
+    }
+  },
+  "error": 0.0,
+  "swap_check": true,
+  "cost": {
+    "peak_bytes": 1396039680,
+    "swap_bytes": 0,
+    "seconds": 52.179636580869555,
+    "cpu_seconds": 54.111774636,
+    "cpu": 1
+  }
+}
