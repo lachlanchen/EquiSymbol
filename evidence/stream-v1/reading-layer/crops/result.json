@@ -1,0 +1,3135 @@
+{
+  "stamp": "2c301c3ad4e1da80159555038d0f75410270af6fb90f976f9b05f1777eee3a4a",
+  "rule": "24196e29ab345c6c0e1aabe9277b80759f0226eafb6d4d8594810ce6fdf36ee2",
+  "script": "9eb18e082d183a91f8867a7f2d2e3d144c8843483567aed0217fb695d01ce78a",
+  "files": {
+    "reading.jsonl.gz": "16395d611f7ffaf11582026ddab231b5d8a0c28991b729ee8ebc13b735d407d6",
+    "answers.jsonl.gz": "39a34d82a881f217eac36cb758ee3e30d26097c6b43d8c4592d885ff9ac7d7a9"
+  },
+  "seed": 770809,
+  "draws": 10000,
+  "documents": {
+    "article": {
+      "clean": {
+        "readers": {
+          "line": {
+            "chars": 75931,
+            "edits": 142,
+            "correct": 105,
+            "breaks": 0,
+            "returns": 20,
+            "retained": 0,
+            "n": 172,
+            "micro": 0.0018701189237597291,
+            "macro": 0.002350579629136322,
+            "failure": 0,
+            "space_error": 49,
+            "space_added": 25,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 75931,
+            "edits": 3031,
+            "correct": 1,
+            "breaks": 0,
+            "returns": 20,
+            "retained": 0,
+            "n": 172,
+            "micro": 0.03991782012616718,
+            "macro": 0.041381394096683954,
+            "failure": 0,
+            "space_error": 119,
+            "space_added": 15,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 75931,
+            "edits": 236,
+            "correct": 61,
+            "breaks": 0,
+            "returns": 20,
+            "retained": 0,
+            "n": 172,
+            "micro": 0.003108084971882367,
+            "macro": 0.0037818006291324238,
+            "failure": 0,
+            "space_error": 54,
+            "space_added": 13,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 75931,
+            "edits": 216,
+            "correct": 70,
+            "breaks": 0,
+            "returns": 20,
+            "retained": 0,
+            "n": 172,
+            "micro": 0.002844687940366912,
+            "macro": 0.0034776969574220333,
+            "failure": 0,
+            "space_error": 55,
+            "space_added": 14,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 172,
+            "mean": 0.03759959346755153,
+            "limits": [
+              0.03523435408112605,
+              0.040065033443973795
+            ],
+            "wins": 170,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 172,
+            "mean": 0.037903697139261915,
+            "limits": [
+              0.03556185757828091,
+              0.04036356487263058
+            ],
+            "wins": 170,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 172,
+            "mean": 0.000304103671710389,
+            "limits": [
+              1.0224918860641382e-05,
+              0.0006043564269813183
+            ],
+            "wins": 37,
+            "losses": 22
+          },
+          "cuts_vs_line": {
+            "n": 172,
+            "mean": -0.0014312209999961013,
+            "limits": [
+              -0.0018374290602657412,
+              -0.0010355272513653236
+            ],
+            "wins": 14,
+            "losses": 76
+          },
+          "tone_vs_line": {
+            "n": 172,
+            "mean": -0.0011271173282857124,
+            "limits": [
+              -0.0014756541438853813,
+              -0.0007885201798341208
+            ],
+            "wins": 12,
+            "losses": 64
+          }
+        }
+      },
+      "noisy": {
+        "readers": {
+          "line": {
+            "chars": 75931,
+            "edits": 129,
+            "correct": 110,
+            "breaks": 0,
+            "returns": 19,
+            "retained": 0,
+            "n": 172,
+            "micro": 0.0016989108532746836,
+            "macro": 0.0021164180050275995,
+            "failure": 0,
+            "space_error": 49,
+            "space_added": 30,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 75931,
+            "edits": 12869,
+            "correct": 0,
+            "breaks": 0,
+            "returns": 19,
+            "retained": 0,
+            "n": 172,
+            "micro": 0.1694828199286194,
+            "macro": 0.1540028148517848,
+            "failure": 0,
+            "space_error": 7354,
+            "space_added": 89,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 75931,
+            "edits": 199,
+            "correct": 77,
+            "breaks": 0,
+            "returns": 19,
+            "retained": 0,
+            "n": 172,
+            "micro": 0.0026208004635787756,
+            "macro": 0.003175357643580409,
+            "failure": 0,
+            "space_error": 62,
+            "space_added": 20,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 75931,
+            "edits": 202,
+            "correct": 71,
+            "breaks": 0,
+            "returns": 19,
+            "retained": 0,
+            "n": 172,
+            "micro": 0.0026603100183060936,
+            "macro": 0.00325569390127479,
+            "failure": 0,
+            "space_error": 63,
+            "space_added": 18,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 172,
+            "mean": 0.15082745720820437,
+            "limits": [
+              0.140927315945587,
+              0.16069695029264452
+            ],
+            "wins": 172,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 172,
+            "mean": 0.15074712095051002,
+            "limits": [
+              0.14088232268083856,
+              0.16065355836914955
+            ],
+            "wins": 172,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 172,
+            "mean": -8.033625769438109e-05,
+            "limits": [
+              -0.0002802656790461042,
+              8.931516284389575e-05
+            ],
+            "wins": 9,
+            "losses": 11
+          },
+          "cuts_vs_line": {
+            "n": 172,
+            "mean": -0.0010589396385528094,
+            "limits": [
+              -0.001396437784422844,
+              -0.0007425962865714667
+            ],
+            "wins": 7,
+            "losses": 55
+          },
+          "tone_vs_line": {
+            "n": 172,
+            "mean": -0.0011392758962471905,
+            "limits": [
+              -0.001550163285282007,
+              -0.0007805030510324017
+            ],
+            "wins": 7,
+            "losses": 60
+          }
+        }
+      },
+      "paired": {
+        "readers": {
+          "line": {
+            "chars": 151862,
+            "edits": 271,
+            "correct": 215,
+            "breaks": 0,
+            "returns": 39,
+            "retained": 0,
+            "n": 344,
+            "micro": 0.0017845148885172065,
+            "macro": 0.0022334988170819607,
+            "failure": 0,
+            "space_error": 98,
+            "space_added": 55,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 151862,
+            "edits": 15900,
+            "correct": 1,
+            "breaks": 0,
+            "returns": 39,
+            "retained": 0,
+            "n": 344,
+            "micro": 0.1047003200273933,
+            "macro": 0.09769210447423438,
+            "failure": 0,
+            "space_error": 7473,
+            "space_added": 104,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 151862,
+            "edits": 435,
+            "correct": 138,
+            "breaks": 0,
+            "returns": 39,
+            "retained": 0,
+            "n": 344,
+            "micro": 0.002864442717730571,
+            "macro": 0.003478579136356416,
+            "failure": 0,
+            "space_error": 116,
+            "space_added": 33,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 151862,
+            "edits": 418,
+            "correct": 141,
+            "breaks": 0,
+            "returns": 39,
+            "retained": 0,
+            "n": 344,
+            "micro": 0.002752498979336503,
+            "macro": 0.0033666954293484117,
+            "failure": 0,
+            "space_error": 118,
+            "space_added": 32,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 172,
+            "mean": 0.09421352533787797,
+            "limits": [
+              0.0891965650988561,
+              0.0991144729060897
+            ],
+            "wins": 172,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 172,
+            "mean": 0.09432540904488598,
+            "limits": [
+              0.0893491985811956,
+              0.09923835640840147
+            ],
+            "wins": 172,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 172,
+            "mean": 0.00011188370700800393,
+            "limits": [
+              -7.255088645154948e-05,
+              0.0002910978757889065
+            ],
+            "wins": 43,
+            "losses": 30
+          },
+          "cuts_vs_line": {
+            "n": 172,
+            "mean": -0.0012450803192744552,
+            "limits": [
+              -0.0015765399214553596,
+              -0.0009327266007098863
+            ],
+            "wins": 13,
+            "losses": 88
+          },
+          "tone_vs_line": {
+            "n": 172,
+            "mean": -0.0011331966122664515,
+            "limits": [
+              -0.0014626435510382565,
+              -0.0008331035354285283
+            ],
+            "wins": 12,
+            "losses": 86
+          }
+        }
+      },
+      "sources": {
+        "en": {
+          "line": {
+            "chars": 102578,
+            "edits": 140,
+            "correct": 120,
+            "breaks": 0,
+            "returns": 0,
+            "retained": 0,
+            "n": 192,
+            "micro": 0.0013648150675583458,
+            "macro": 0.001371571211886577
+          },
+          "field": {
+            "chars": 102578,
+            "edits": 12515,
+            "correct": 0,
+            "breaks": 0,
+            "returns": 0,
+            "retained": 0,
+            "n": 192,
+            "micro": 0.12200471836066214,
+            "macro": 0.12194744423154362
+          },
+          "cuts": {
+            "chars": 102578,
+            "edits": 209,
+            "correct": 81,
+            "breaks": 0,
+            "returns": 0,
+            "retained": 0,
+            "n": 192,
+            "micro": 0.0020374739222835305,
+            "macro": 0.0021519279519189895
+          },
+          "tone": {
+            "chars": 102578,
+            "edits": 200,
+            "correct": 83,
+            "breaks": 0,
+            "returns": 0,
+            "retained": 0,
+            "n": 192,
+            "micro": 0.001949735810797637,
+            "macro": 0.0019960671455833572
+          }
+        },
+        "zh": {
+          "line": {
+            "chars": 49284,
+            "edits": 131,
+            "correct": 95,
+            "breaks": 0,
+            "returns": 39,
+            "retained": 0,
+            "n": 152,
+            "micro": 0.0026580634688742797,
+            "macro": 0.00332224947627613
+          },
+          "field": {
+            "chars": 49284,
+            "edits": 3385,
+            "correct": 1,
+            "breaks": 0,
+            "returns": 39,
+            "retained": 0,
+            "n": 152,
+            "micro": 0.06868354841327814,
+            "macro": 0.06705378057026483
+          },
+          "cuts": {
+            "chars": 49284,
+            "edits": 226,
+            "correct": 57,
+            "breaks": 0,
+            "returns": 39,
+            "retained": 0,
+            "n": 152,
+            "micro": 0.00458566674782891,
+            "macro": 0.005154349053540534
+          },
+          "tone": {
+            "chars": 49284,
+            "edits": 218,
+            "correct": 58,
+            "breaks": 0,
+            "returns": 39,
+            "retained": 0,
+            "n": 152,
+            "micro": 0.004423342261180099,
+            "macro": 0.00509801536673585
+          }
+        }
+      }
+    },
+    "old": {
+      "clean": {
+        "readers": {
+          "line": {
+            "chars": 123678,
+            "edits": 570,
+            "correct": 142,
+            "breaks": 1057,
+            "returns": 1017,
+            "retained": 985,
+            "n": 289,
+            "micro": 0.004608742055984088,
+            "macro": 0.004774256325477259,
+            "failure": 0,
+            "space_error": 116,
+            "space_added": 122,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 123678,
+            "edits": 5681,
+            "correct": 1,
+            "breaks": 1057,
+            "returns": 1017,
+            "retained": 985,
+            "n": 289,
+            "micro": 0.04593379582464141,
+            "macro": 0.0473810226575388,
+            "failure": 0,
+            "space_error": 173,
+            "space_added": 133,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 123678,
+            "edits": 772,
+            "correct": 84,
+            "breaks": 1057,
+            "returns": 1017,
+            "retained": 985,
+            "n": 289,
+            "micro": 0.006242015556525817,
+            "macro": 0.006597903756772719,
+            "failure": 0,
+            "space_error": 133,
+            "space_added": 116,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 123678,
+            "edits": 670,
+            "correct": 94,
+            "breaks": 1057,
+            "returns": 1017,
+            "retained": 985,
+            "n": 289,
+            "micro": 0.005417293293876033,
+            "macro": 0.005690427242935555,
+            "failure": 0,
+            "space_error": 130,
+            "space_added": 94,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 289,
+            "mean": 0.04078311890076609,
+            "limits": [
+              0.03870215058129069,
+              0.0429901536173138
+            ],
+            "wins": 288,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 289,
+            "mean": 0.041690595414603245,
+            "limits": [
+              0.0395400893941562,
+              0.04397966721324576
+            ],
+            "wins": 288,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 289,
+            "mean": 0.0009074765138371626,
+            "limits": [
+              0.000496226169626949,
+              0.0013739113175203594
+            ],
+            "wins": 73,
+            "losses": 31
+          },
+          "cuts_vs_line": {
+            "n": 289,
+            "mean": -0.0018236474312954586,
+            "limits": [
+              -0.002606956547068481,
+              -0.001086462235339361
+            ],
+            "wins": 32,
+            "losses": 138
+          },
+          "tone_vs_line": {
+            "n": 289,
+            "mean": -0.0009161709174582959,
+            "limits": [
+              -0.0015071515204720246,
+              -0.0002975420504414182
+            ],
+            "wins": 37,
+            "losses": 115
+          }
+        }
+      },
+      "noisy": {
+        "readers": {
+          "line": {
+            "chars": 123678,
+            "edits": 570,
+            "correct": 139,
+            "breaks": 1057,
+            "returns": 1002,
+            "retained": 974,
+            "n": 289,
+            "micro": 0.004608742055984088,
+            "macro": 0.004755163352852854,
+            "failure": 0,
+            "space_error": 119,
+            "space_added": 125,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 123678,
+            "edits": 24053,
+            "correct": 0,
+            "breaks": 1057,
+            "returns": 1002,
+            "retained": 974,
+            "n": 289,
+            "micro": 0.1944808292501496,
+            "macro": 0.19186996429177422,
+            "failure": 0,
+            "space_error": 12233,
+            "space_added": 146,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 123678,
+            "edits": 636,
+            "correct": 102,
+            "breaks": 1057,
+            "returns": 1002,
+            "retained": 974,
+            "n": 289,
+            "micro": 0.005142385872992771,
+            "macro": 0.005442072597443943,
+            "failure": 0,
+            "space_error": 141,
+            "space_added": 106,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 123678,
+            "edits": 620,
+            "correct": 103,
+            "breaks": 1057,
+            "returns": 1002,
+            "retained": 974,
+            "n": 289,
+            "micro": 0.0050130176749300604,
+            "macro": 0.0052944242620253205,
+            "failure": 0,
+            "space_error": 143,
+            "space_added": 102,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 289,
+            "mean": 0.18642789169433027,
+            "limits": [
+              0.17708226601979105,
+              0.19542700144513286
+            ],
+            "wins": 289,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 289,
+            "mean": 0.1865755400297489,
+            "limits": [
+              0.1772572985112864,
+              0.19558567170265453
+            ],
+            "wins": 289,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 289,
+            "mean": 0.00014764833541862314,
+            "limits": [
+              -1.4916444570249142e-05,
+              0.0003179920126023451
+            ],
+            "wins": 34,
+            "losses": 23
+          },
+          "cuts_vs_line": {
+            "n": 289,
+            "mean": -0.0006869092445910884,
+            "limits": [
+              -0.0012946784431928213,
+              -5.3246415115511604e-05
+            ],
+            "wins": 44,
+            "losses": 112
+          },
+          "tone_vs_line": {
+            "n": 289,
+            "mean": -0.0005392609091724651,
+            "limits": [
+              -0.0011659915285578215,
+              0.00010293170333732512
+            ],
+            "wins": 41,
+            "losses": 109
+          }
+        }
+      },
+      "paired": {
+        "readers": {
+          "line": {
+            "chars": 247356,
+            "edits": 1140,
+            "correct": 281,
+            "breaks": 2114,
+            "returns": 2019,
+            "retained": 1959,
+            "n": 578,
+            "micro": 0.004608742055984088,
+            "macro": 0.0047647098391650575,
+            "failure": 0,
+            "space_error": 235,
+            "space_added": 247,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 247356,
+            "edits": 29734,
+            "correct": 1,
+            "breaks": 2114,
+            "returns": 2019,
+            "retained": 1959,
+            "n": 578,
+            "micro": 0.1202073125373955,
+            "macro": 0.1196254934746565,
+            "failure": 0,
+            "space_error": 12406,
+            "space_added": 279,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 247356,
+            "edits": 1408,
+            "correct": 186,
+            "breaks": 2114,
+            "returns": 2019,
+            "retained": 1959,
+            "n": 578,
+            "micro": 0.005692200714759294,
+            "macro": 0.00601998817710833,
+            "failure": 0,
+            "space_error": 274,
+            "space_added": 222,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 247356,
+            "edits": 1290,
+            "correct": 197,
+            "breaks": 2114,
+            "returns": 2019,
+            "retained": 1959,
+            "n": 578,
+            "micro": 0.005215155484403046,
+            "macro": 0.005492425752480438,
+            "failure": 0,
+            "space_error": 273,
+            "space_added": 196,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 289,
+            "mean": 0.11360550529754816,
+            "limits": [
+              0.10903540699276855,
+              0.11796687093115822
+            ],
+            "wins": 289,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 289,
+            "mean": 0.11413306772217606,
+            "limits": [
+              0.10954699554873919,
+              0.11853489913536919
+            ],
+            "wins": 289,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 289,
+            "mean": 0.0005275624246278929,
+            "limits": [
+              0.0003072637822387394,
+              0.0007830239419677461
+            ],
+            "wins": 83,
+            "losses": 43
+          },
+          "cuts_vs_line": {
+            "n": 289,
+            "mean": -0.0012552783379432735,
+            "limits": [
+              -0.0018661632704584357,
+              -0.0006437259300839952
+            ],
+            "wins": 43,
+            "losses": 168
+          },
+          "tone_vs_line": {
+            "n": 289,
+            "mean": -0.0007277159133153806,
+            "limits": [
+              -0.00130002346253999,
+              -0.00014059810043784977
+            ],
+            "wins": 46,
+            "losses": 143
+          }
+        }
+      },
+      "sources": {
+        "cosmopedia": {
+          "line": {
+            "chars": 22964,
+            "edits": 35,
+            "correct": 30,
+            "breaks": 78,
+            "returns": 76,
+            "retained": 76,
+            "n": 48,
+            "micro": 0.0015241247169482668,
+            "macro": 0.001526651441432118
+          },
+          "field": {
+            "chars": 22964,
+            "edits": 2979,
+            "correct": 0,
+            "breaks": 78,
+            "returns": 76,
+            "retained": 76,
+            "n": 48,
+            "micro": 0.12972478662253964,
+            "macro": 0.12973709867712246
+          },
+          "cuts": {
+            "chars": 22964,
+            "edits": 58,
+            "correct": 18,
+            "breaks": 78,
+            "returns": 76,
+            "retained": 76,
+            "n": 48,
+            "micro": 0.0025256923880856994,
+            "macro": 0.0025281845570149838
+          },
+          "tone": {
+            "chars": 22964,
+            "edits": 55,
+            "correct": 18,
+            "breaks": 78,
+            "returns": 76,
+            "retained": 76,
+            "n": 48,
+            "micro": 0.002395053126632991,
+            "macro": 0.0023973389001379565
+          }
+        },
+        "csg": {
+          "line": {
+            "chars": 23018,
+            "edits": 133,
+            "correct": 12,
+            "breaks": 292,
+            "returns": 271,
+            "retained": 256,
+            "n": 48,
+            "micro": 0.005778086714744982,
+            "macro": 0.005773388364779874
+          },
+          "field": {
+            "chars": 23018,
+            "edits": 1609,
+            "correct": 0,
+            "breaks": 292,
+            "returns": 271,
+            "retained": 256,
+            "n": 48,
+            "micro": 0.06990181597011035,
+            "macro": 0.06988879894645204
+          },
+          "cuts": {
+            "chars": 23018,
+            "edits": 200,
+            "correct": 6,
+            "breaks": 292,
+            "returns": 271,
+            "retained": 256,
+            "n": 48,
+            "micro": 0.008688852202624033,
+            "macro": 0.008688730878904169
+          },
+          "tone": {
+            "chars": 23018,
+            "edits": 195,
+            "correct": 8,
+            "breaks": 292,
+            "returns": 271,
+            "retained": 256,
+            "n": 48,
+            "micro": 0.008471630897558433,
+            "macro": 0.00847171699001528
+          }
+        },
+        "early-books": {
+          "line": {
+            "chars": 546,
+            "edits": 0,
+            "correct": 2,
+            "breaks": 42,
+            "returns": 42,
+            "retained": 42,
+            "n": 2,
+            "micro": 0.0,
+            "macro": 0.0
+          },
+          "field": {
+            "chars": 546,
+            "edits": 54,
+            "correct": 0,
+            "breaks": 42,
+            "returns": 42,
+            "retained": 42,
+            "n": 2,
+            "micro": 0.0989010989010989,
+            "macro": 0.09890109890109891
+          },
+          "cuts": {
+            "chars": 546,
+            "edits": 0,
+            "correct": 2,
+            "breaks": 42,
+            "returns": 42,
+            "retained": 42,
+            "n": 2,
+            "micro": 0.0,
+            "macro": 0.0
+          },
+          "tone": {
+            "chars": 546,
+            "edits": 0,
+            "correct": 2,
+            "breaks": 42,
+            "returns": 42,
+            "retained": 42,
+            "n": 2,
+            "micro": 0.0,
+            "macro": 0.0
+          }
+        },
+        "finemath": {
+          "line": {
+            "chars": 22790,
+            "edits": 415,
+            "correct": 7,
+            "breaks": 366,
+            "returns": 336,
+            "retained": 336,
+            "n": 48,
+            "micro": 0.018209741114523913,
+            "macro": 0.018236759649968223
+          },
+          "field": {
+            "chars": 22790,
+            "edits": 3616,
+            "correct": 0,
+            "breaks": 366,
+            "returns": 336,
+            "retained": 336,
+            "n": 48,
+            "micro": 0.1586660816147433,
+            "macro": 0.1587842505671296
+          },
+          "cuts": {
+            "chars": 22790,
+            "edits": 332,
+            "correct": 5,
+            "breaks": 366,
+            "returns": 336,
+            "retained": 336,
+            "n": 48,
+            "micro": 0.01456779289161913,
+            "macro": 0.014595038922362259
+          },
+          "tone": {
+            "chars": 22790,
+            "edits": 315,
+            "correct": 6,
+            "breaks": 366,
+            "returns": 336,
+            "retained": 336,
+            "n": 48,
+            "micro": 0.013821851689337429,
+            "macro": 0.013844963813537179
+          }
+        },
+        "fineweb": {
+          "line": {
+            "chars": 22974,
+            "edits": 42,
+            "correct": 29,
+            "breaks": 68,
+            "returns": 49,
+            "retained": 49,
+            "n": 48,
+            "micro": 0.0018281535648994515,
+            "macro": 0.0018229166666666665
+          },
+          "field": {
+            "chars": 22974,
+            "edits": 2912,
+            "correct": 0,
+            "breaks": 68,
+            "returns": 49,
+            "retained": 49,
+            "n": 48,
+            "micro": 0.1267519804996953,
+            "macro": 0.126794141588045
+          },
+          "cuts": {
+            "chars": 22974,
+            "edits": 68,
+            "correct": 20,
+            "breaks": 68,
+            "returns": 49,
+            "retained": 49,
+            "n": 48,
+            "micro": 0.002959867676503874,
+            "macro": 0.002951570111343076
+          },
+          "tone": {
+            "chars": 22974,
+            "edits": 62,
+            "correct": 21,
+            "breaks": 68,
+            "returns": 49,
+            "retained": 49,
+            "n": 48,
+            "micro": 0.002698702881518238,
+            "macro": 0.0026910628334493153
+          }
+        },
+        "library": {
+          "line": {
+            "chars": 11328,
+            "edits": 72,
+            "correct": 19,
+            "breaks": 128,
+            "returns": 117,
+            "retained": 113,
+            "n": 48,
+            "micro": 0.006355932203389831,
+            "macro": 0.00839828123514844
+          },
+          "field": {
+            "chars": 11328,
+            "edits": 1599,
+            "correct": 1,
+            "breaks": 128,
+            "returns": 117,
+            "retained": 113,
+            "n": 48,
+            "micro": 0.14115466101694915,
+            "macro": 0.1435198858229619
+          },
+          "cuts": {
+            "chars": 11328,
+            "edits": 123,
+            "correct": 14,
+            "breaks": 128,
+            "returns": 117,
+            "retained": 113,
+            "n": 48,
+            "micro": 0.010858050847457628,
+            "macro": 0.012815153010045313
+          },
+          "tone": {
+            "chars": 11328,
+            "edits": 111,
+            "correct": 13,
+            "breaks": 128,
+            "returns": 117,
+            "retained": 113,
+            "n": 48,
+            "micro": 0.009798728813559322,
+            "macro": 0.011622008201055705
+          }
+        },
+        "minimind": {
+          "line": {
+            "chars": 16112,
+            "edits": 68,
+            "correct": 30,
+            "breaks": 28,
+            "returns": 30,
+            "retained": 28,
+            "n": 48,
+            "micro": 0.004220456802383317,
+            "macro": 0.0036461256103778356
+          },
+          "field": {
+            "chars": 16112,
+            "edits": 1545,
+            "correct": 0,
+            "breaks": 28,
+            "returns": 30,
+            "retained": 28,
+            "n": 48,
+            "micro": 0.09589126117179742,
+            "macro": 0.09229967679779967
+          },
+          "cuts": {
+            "chars": 16112,
+            "edits": 128,
+            "correct": 20,
+            "breaks": 28,
+            "returns": 30,
+            "retained": 28,
+            "n": 48,
+            "micro": 0.007944389275074478,
+            "macro": 0.006824374555745118
+          },
+          "tone": {
+            "chars": 16112,
+            "edits": 85,
+            "correct": 23,
+            "breaks": 28,
+            "returns": 30,
+            "retained": 28,
+            "n": 48,
+            "micro": 0.005275571002979146,
+            "macro": 0.004587887050128768
+          }
+        },
+        "more-csg": {
+          "line": {
+            "chars": 23036,
+            "edits": 89,
+            "correct": 17,
+            "breaks": 200,
+            "returns": 201,
+            "retained": 178,
+            "n": 48,
+            "micro": 0.0038635179718701164,
+            "macro": 0.0038635736285448628
+          },
+          "field": {
+            "chars": 23036,
+            "edits": 1401,
+            "correct": 0,
+            "breaks": 200,
+            "returns": 201,
+            "retained": 178,
+            "n": 48,
+            "micro": 0.06081785032123633,
+            "macro": 0.060819277370990237
+          },
+          "cuts": {
+            "chars": 23036,
+            "edits": 114,
+            "correct": 13,
+            "breaks": 200,
+            "returns": 201,
+            "retained": 178,
+            "n": 48,
+            "micro": 0.004948775829137003,
+            "macro": 0.004949006276150628
+          },
+          "tone": {
+            "chars": 23036,
+            "edits": 107,
+            "correct": 13,
+            "breaks": 200,
+            "returns": 201,
+            "retained": 178,
+            "n": 48,
+            "micro": 0.004644903629102274,
+            "macro": 0.004645186831706183
+          }
+        },
+        "more-wiki": {
+          "line": {
+            "chars": 21500,
+            "edits": 80,
+            "correct": 26,
+            "breaks": 216,
+            "returns": 209,
+            "retained": 209,
+            "n": 48,
+            "micro": 0.0037209302325581397,
+            "macro": 0.0035847436662886996
+          },
+          "field": {
+            "chars": 21500,
+            "edits": 3214,
+            "correct": 0,
+            "breaks": 216,
+            "returns": 209,
+            "retained": 209,
+            "n": 48,
+            "micro": 0.14948837209302326,
+            "macro": 0.14917181036811972
+          },
+          "cuts": {
+            "chars": 21500,
+            "edits": 94,
+            "correct": 17,
+            "breaks": 216,
+            "returns": 209,
+            "retained": 209,
+            "n": 48,
+            "micro": 0.004372093023255814,
+            "macro": 0.004539611055547267
+          },
+          "tone": {
+            "chars": 21500,
+            "edits": 90,
+            "correct": 17,
+            "breaks": 216,
+            "returns": 209,
+            "retained": 209,
+            "n": 48,
+            "micro": 0.004186046511627907,
+            "macro": 0.0042956551677369266
+          }
+        },
+        "stories": {
+          "line": {
+            "chars": 22710,
+            "edits": 16,
+            "correct": 38,
+            "breaks": 106,
+            "returns": 100,
+            "retained": 100,
+            "n": 48,
+            "micro": 0.0007045354469396741,
+            "macro": 0.000696172514831481
+          },
+          "field": {
+            "chars": 22710,
+            "edits": 3555,
+            "correct": 0,
+            "breaks": 106,
+            "returns": 100,
+            "retained": 100,
+            "n": 48,
+            "micro": 0.15653896961690886,
+            "macro": 0.15682973985212792
+          },
+          "cuts": {
+            "chars": 22710,
+            "edits": 59,
+            "correct": 17,
+            "breaks": 106,
+            "returns": 100,
+            "retained": 100,
+            "n": 48,
+            "micro": 0.0025979744605900486,
+            "macro": 0.0026044116200894603
+          },
+          "tone": {
+            "chars": 22710,
+            "edits": 54,
+            "correct": 17,
+            "breaks": 106,
+            "returns": 100,
+            "retained": 100,
+            "n": 48,
+            "micro": 0.0023778071334214002,
+            "macro": 0.002373788221977121
+          }
+        },
+        "textbooks": {
+          "line": {
+            "chars": 22972,
+            "edits": 31,
+            "correct": 23,
+            "breaks": 66,
+            "returns": 62,
+            "retained": 62,
+            "n": 48,
+            "micro": 0.0013494689186836148,
+            "macro": 0.0013510285848671736
+          },
+          "field": {
+            "chars": 22972,
+            "edits": 2882,
+            "correct": 0,
+            "breaks": 66,
+            "returns": 62,
+            "retained": 62,
+            "n": 48,
+            "micro": 0.12545707818213478,
+            "macro": 0.12545319798122614
+          },
+          "cuts": {
+            "chars": 22972,
+            "edits": 56,
+            "correct": 20,
+            "breaks": 66,
+            "returns": 62,
+            "retained": 62,
+            "n": 48,
+            "micro": 0.002437750304718788,
+            "macro": 0.002440734395565632
+          },
+          "tone": {
+            "chars": 22972,
+            "edits": 54,
+            "correct": 23,
+            "breaks": 66,
+            "returns": 62,
+            "retained": 62,
+            "n": 48,
+            "micro": 0.002350687793835974,
+            "macro": 0.0023541115813545993
+          }
+        },
+        "wikipedia-en": {
+          "line": {
+            "chars": 22306,
+            "edits": 51,
+            "correct": 25,
+            "breaks": 88,
+            "returns": 80,
+            "retained": 80,
+            "n": 48,
+            "micro": 0.002286380346095221,
+            "macro": 0.002222819385285932
+          },
+          "field": {
+            "chars": 22306,
+            "edits": 3008,
+            "correct": 0,
+            "breaks": 88,
+            "returns": 80,
+            "retained": 80,
+            "n": 48,
+            "micro": 0.1348516094324397,
+            "macro": 0.13494386152682405
+          },
+          "cuts": {
+            "chars": 22306,
+            "edits": 60,
+            "correct": 16,
+            "breaks": 88,
+            "returns": 80,
+            "retained": 80,
+            "n": 48,
+            "micro": 0.00268985923070026,
+            "macro": 0.0026133568597894925
+          },
+          "tone": {
+            "chars": 22306,
+            "edits": 52,
+            "correct": 18,
+            "breaks": 88,
+            "returns": 80,
+            "retained": 80,
+            "n": 48,
+            "micro": 0.0023312113332735586,
+            "macro": 0.002265226236150477
+          }
+        },
+        "wikipedia-zh": {
+          "line": {
+            "chars": 15100,
+            "edits": 108,
+            "correct": 23,
+            "breaks": 436,
+            "returns": 446,
+            "retained": 430,
+            "n": 48,
+            "micro": 0.007152317880794702,
+            "macro": 0.006252586898421256
+          },
+          "field": {
+            "chars": 15100,
+            "edits": 1360,
+            "correct": 0,
+            "breaks": 436,
+            "returns": 446,
+            "retained": 430,
+            "n": 48,
+            "micro": 0.09006622516556291,
+            "macro": 0.08812769863764418
+          },
+          "cuts": {
+            "chars": 15100,
+            "edits": 116,
+            "correct": 18,
+            "breaks": 436,
+            "returns": 446,
+            "retained": 430,
+            "n": 48,
+            "micro": 0.007682119205298013,
+            "macro": 0.006940518723455419
+          },
+          "tone": {
+            "chars": 15100,
+            "edits": 110,
+            "correct": 18,
+            "breaks": 436,
+            "returns": 446,
+            "retained": 430,
+            "n": 48,
+            "micro": 0.00728476821192053,
+            "macro": 0.006589014275535758
+          }
+        }
+      }
+    },
+    "additional": {
+      "clean": {
+        "readers": {
+          "line": {
+            "chars": 82360,
+            "edits": 590,
+            "correct": 94,
+            "breaks": 793,
+            "returns": 768,
+            "retained": 752,
+            "n": 192,
+            "micro": 0.0071636716852841184,
+            "macro": 0.008332328340438665,
+            "failure": 0,
+            "space_error": 65,
+            "space_added": 71,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 82360,
+            "edits": 3786,
+            "correct": 0,
+            "breaks": 793,
+            "returns": 768,
+            "retained": 752,
+            "n": 192,
+            "micro": 0.045968916949975715,
+            "macro": 0.047814276608368934,
+            "failure": 0,
+            "space_error": 149,
+            "space_added": 59,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 82360,
+            "edits": 524,
+            "correct": 48,
+            "breaks": 793,
+            "returns": 768,
+            "retained": 752,
+            "n": 192,
+            "micro": 0.006362311801845556,
+            "macro": 0.007227817866382063,
+            "failure": 0,
+            "space_error": 82,
+            "space_added": 64,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 82360,
+            "edits": 501,
+            "correct": 60,
+            "breaks": 793,
+            "returns": 768,
+            "retained": 752,
+            "n": 192,
+            "micro": 0.006083050024283633,
+            "macro": 0.0070547835857875385,
+            "failure": 0,
+            "space_error": 78,
+            "space_added": 60,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 192,
+            "mean": 0.040586458741986874,
+            "limits": [
+              0.03753154739775708,
+              0.04378163821849084
+            ],
+            "wins": 191,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 192,
+            "mean": 0.040759493022581396,
+            "limits": [
+              0.03769761066881047,
+              0.04394870916080581
+            ],
+            "wins": 191,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 192,
+            "mean": 0.00017303428059452477,
+            "limits": [
+              -0.0002928529089913682,
+              0.0006009611468885748
+            ],
+            "wins": 50,
+            "losses": 28
+          },
+          "cuts_vs_line": {
+            "n": 192,
+            "mean": 0.0011045104740566036,
+            "limits": [
+              -0.0017371836937406869,
+              0.006049254498280296
+            ],
+            "wins": 24,
+            "losses": 97
+          },
+          "tone_vs_line": {
+            "n": 192,
+            "mean": 0.0012775447546511283,
+            "limits": [
+              -0.0015205200908822438,
+              0.006077555230625308
+            ],
+            "wins": 28,
+            "losses": 80
+          }
+        }
+      },
+      "noisy": {
+        "readers": {
+          "line": {
+            "chars": 82360,
+            "edits": 583,
+            "correct": 91,
+            "breaks": 793,
+            "returns": 763,
+            "retained": 753,
+            "n": 192,
+            "micro": 0.0070786789703739675,
+            "macro": 0.008154538125054112,
+            "failure": 0,
+            "space_error": 75,
+            "space_added": 62,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 82360,
+            "edits": 18809,
+            "correct": 0,
+            "breaks": 793,
+            "returns": 763,
+            "retained": 753,
+            "n": 192,
+            "micro": 0.22837542496357455,
+            "macro": 0.22886877825728402,
+            "failure": 0,
+            "space_error": 8222,
+            "space_added": 94,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 82360,
+            "edits": 582,
+            "correct": 51,
+            "breaks": 793,
+            "returns": 763,
+            "retained": 753,
+            "n": 192,
+            "micro": 0.007066537153958232,
+            "macro": 0.007781645757224567,
+            "failure": 0,
+            "space_error": 97,
+            "space_added": 56,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 82360,
+            "edits": 584,
+            "correct": 51,
+            "breaks": 793,
+            "returns": 763,
+            "retained": 753,
+            "n": 192,
+            "micro": 0.007090820786789704,
+            "macro": 0.007833488774310384,
+            "failure": 0,
+            "space_error": 96,
+            "space_added": 59,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 192,
+            "mean": 0.22108713250005949,
+            "limits": [
+              0.20680281862818967,
+              0.2354347519673024
+            ],
+            "wins": 192,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 192,
+            "mean": 0.22103528948297366,
+            "limits": [
+              0.2067597630542203,
+              0.23541673393578122
+            ],
+            "wins": 192,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 192,
+            "mean": -5.184301708581655e-05,
+            "limits": [
+              -0.0002773787748893137,
+              0.00019118944673669354
+            ],
+            "wins": 19,
+            "losses": 25
+          },
+          "cuts_vs_line": {
+            "n": 192,
+            "mean": 0.00037289236782954573,
+            "limits": [
+              -0.003027831691772859,
+              0.0058545149644138135
+            ],
+            "wins": 28,
+            "losses": 92
+          },
+          "tone_vs_line": {
+            "n": 192,
+            "mean": 0.0003210493507437298,
+            "limits": [
+              -0.0031162084100921114,
+              0.00585020995683698
+            ],
+            "wins": 31,
+            "losses": 92
+          }
+        }
+      },
+      "paired": {
+        "readers": {
+          "line": {
+            "chars": 164720,
+            "edits": 1173,
+            "correct": 185,
+            "breaks": 1586,
+            "returns": 1531,
+            "retained": 1505,
+            "n": 384,
+            "micro": 0.007121175327829043,
+            "macro": 0.00824343323274639,
+            "failure": 0,
+            "space_error": 140,
+            "space_added": 133,
+            "replay_change": 0
+          },
+          "field": {
+            "chars": 164720,
+            "edits": 22595,
+            "correct": 0,
+            "breaks": 1586,
+            "returns": 1531,
+            "retained": 1505,
+            "n": 384,
+            "micro": 0.13717217095677514,
+            "macro": 0.1383415274328265,
+            "failure": 0,
+            "space_error": 8371,
+            "space_added": 153,
+            "replay_change": 0
+          },
+          "cuts": {
+            "chars": 164720,
+            "edits": 1106,
+            "correct": 99,
+            "breaks": 1586,
+            "returns": 1531,
+            "retained": 1505,
+            "n": 384,
+            "micro": 0.006714424477901894,
+            "macro": 0.007504731811803315,
+            "failure": 0,
+            "space_error": 179,
+            "space_added": 120,
+            "replay_change": 0
+          },
+          "tone": {
+            "chars": 164720,
+            "edits": 1085,
+            "correct": 111,
+            "breaks": 1586,
+            "returns": 1531,
+            "retained": 1505,
+            "n": 384,
+            "micro": 0.006586935405536668,
+            "macro": 0.00744413618004896,
+            "failure": 0,
+            "space_error": 174,
+            "space_added": 119,
+            "replay_change": 0
+          }
+        },
+        "saved": {
+          "cuts_vs_field": {
+            "n": 192,
+            "mean": 0.13083679562102316,
+            "limits": [
+              0.12366217011705888,
+              0.1380855199541602
+            ],
+            "wins": 192,
+            "losses": 0
+          },
+          "tone_vs_field": {
+            "n": 192,
+            "mean": 0.13089739125277752,
+            "limits": [
+              0.12365065344720239,
+              0.13821583522510925
+            ],
+            "wins": 192,
+            "losses": 0
+          },
+          "tone_vs_cuts": {
+            "n": 192,
+            "mean": 6.0595631754353914e-05,
+            "limits": [
+              -0.00018822022794873604,
+              0.0002938557898463771
+            ],
+            "wins": 56,
+            "losses": 37
+          },
+          "cuts_vs_line": {
+            "n": 192,
+            "mean": 0.0007387014209430748,
+            "limits": [
+              -0.0022918657041925894,
+              0.0058959959712195555
+            ],
+            "wins": 30,
+            "losses": 124
+          },
+          "tone_vs_line": {
+            "n": 192,
+            "mean": 0.0007992970526974289,
+            "limits": [
+              -0.0022226222003906768,
+              0.005885543707971173
+            ],
+            "wins": 30,
+            "losses": 111
+          }
+        }
+      },
+      "sources": {
+        "cosmopedia": {
+          "line": {
+            "chars": 15312,
+            "edits": 27,
+            "correct": 17,
+            "breaks": 52,
+            "returns": 42,
+            "retained": 42,
+            "n": 32,
+            "micro": 0.0017633228840125393,
+            "macro": 0.0017646225664280854
+          },
+          "field": {
+            "chars": 15312,
+            "edits": 2225,
+            "correct": 0,
+            "breaks": 52,
+            "returns": 42,
+            "retained": 42,
+            "n": 32,
+            "micro": 0.1453108672936259,
+            "macro": 0.1453345998114689
+          },
+          "cuts": {
+            "chars": 15312,
+            "edits": 50,
+            "correct": 9,
+            "breaks": 52,
+            "returns": 42,
+            "retained": 42,
+            "n": 32,
+            "micro": 0.0032654127481713687,
+            "macro": 0.0032682865156260675
+          },
+          "tone": {
+            "chars": 15312,
+            "edits": 44,
+            "correct": 12,
+            "breaks": 52,
+            "returns": 42,
+            "retained": 42,
+            "n": 32,
+            "micro": 0.0028735632183908046,
+            "macro": 0.0028762989279280766
+          }
+        },
+        "csg": {
+          "line": {
+            "chars": 15322,
+            "edits": 40,
+            "correct": 14,
+            "breaks": 162,
+            "returns": 154,
+            "retained": 148,
+            "n": 32,
+            "micro": 0.0026106252447461167,
+            "macro": 0.0026269954004329004
+          },
+          "field": {
+            "chars": 15322,
+            "edits": 1078,
+            "correct": 0,
+            "breaks": 162,
+            "returns": 154,
+            "retained": 148,
+            "n": 32,
+            "micro": 0.07035635034590784,
+            "macro": 0.07042969561970736
+          },
+          "cuts": {
+            "chars": 15322,
+            "edits": 72,
+            "correct": 8,
+            "breaks": 162,
+            "returns": 154,
+            "retained": 148,
+            "n": 32,
+            "micro": 0.00469912544054301,
+            "macro": 0.004723147280477003
+          },
+          "tone": {
+            "chars": 15322,
+            "edits": 66,
+            "correct": 8,
+            "breaks": 162,
+            "returns": 154,
+            "retained": 148,
+            "n": 32,
+            "micro": 0.004307531653831092,
+            "macro": 0.004332386363636364
+          }
+        },
+        "finemath": {
+          "line": {
+            "chars": 14382,
+            "edits": 184,
+            "correct": 8,
+            "breaks": 258,
+            "returns": 255,
+            "retained": 255,
+            "n": 32,
+            "micro": 0.012793769990265609,
+            "macro": 0.014257848948656091
+          },
+          "field": {
+            "chars": 14382,
+            "edits": 2572,
+            "correct": 0,
+            "breaks": 258,
+            "returns": 255,
+            "retained": 255,
+            "n": 32,
+            "micro": 0.17883465442914753,
+            "macro": 0.17959661133172541
+          },
+          "cuts": {
+            "chars": 14382,
+            "edits": 157,
+            "correct": 4,
+            "breaks": 258,
+            "returns": 255,
+            "retained": 255,
+            "n": 32,
+            "micro": 0.010916423306911418,
+            "macro": 0.012222322464601532
+          },
+          "tone": {
+            "chars": 14382,
+            "edits": 141,
+            "correct": 9,
+            "breaks": 258,
+            "returns": 255,
+            "retained": 255,
+            "n": 32,
+            "micro": 0.00980392156862745,
+            "macro": 0.011130936107460803
+          }
+        },
+        "fineweb": {
+          "line": {
+            "chars": 15354,
+            "edits": 17,
+            "correct": 22,
+            "breaks": 82,
+            "returns": 74,
+            "retained": 74,
+            "n": 32,
+            "micro": 0.0011072033346359255,
+            "macro": 0.001107722251217815
+          },
+          "field": {
+            "chars": 15354,
+            "edits": 2348,
+            "correct": 0,
+            "breaks": 82,
+            "returns": 74,
+            "retained": 74,
+            "n": 32,
+            "micro": 0.15292431939559722,
+            "macro": 0.15293526009046626
+          },
+          "cuts": {
+            "chars": 15354,
+            "edits": 50,
+            "correct": 10,
+            "breaks": 82,
+            "returns": 74,
+            "retained": 74,
+            "n": 32,
+            "micro": 0.003256480395988016,
+            "macro": 0.003257654836464857
+          },
+          "tone": {
+            "chars": 15354,
+            "edits": 47,
+            "correct": 11,
+            "breaks": 82,
+            "returns": 74,
+            "retained": 74,
+            "n": 32,
+            "micro": 0.003061091572228735,
+            "macro": 0.003062206419624217
+          }
+        },
+        "library": {
+          "line": {
+            "chars": 6784,
+            "edits": 95,
+            "correct": 8,
+            "breaks": 62,
+            "returns": 55,
+            "retained": 54,
+            "n": 32,
+            "micro": 0.014003537735849057,
+            "macro": 0.016500304538203413
+          },
+          "field": {
+            "chars": 6784,
+            "edits": 1194,
+            "correct": 0,
+            "breaks": 62,
+            "returns": 55,
+            "retained": 54,
+            "n": 32,
+            "micro": 0.17600235849056603,
+            "macro": 0.17246062259345
+          },
+          "cuts": {
+            "chars": 6784,
+            "edits": 90,
+            "correct": 10,
+            "breaks": 62,
+            "returns": 55,
+            "retained": 54,
+            "n": 32,
+            "micro": 0.013266509433962265,
+            "macro": 0.014376028370689594
+          },
+          "tone": {
+            "chars": 6784,
+            "edits": 94,
+            "correct": 10,
+            "breaks": 62,
+            "returns": 55,
+            "retained": 54,
+            "n": 32,
+            "micro": 0.013856132075471699,
+            "macro": 0.01531118223635538
+          }
+        },
+        "minimind": {
+          "line": {
+            "chars": 11216,
+            "edits": 514,
+            "correct": 19,
+            "breaks": 62,
+            "returns": 64,
+            "retained": 61,
+            "n": 32,
+            "micro": 0.045827389443651924,
+            "macro": 0.04006745606720666
+          },
+          "field": {
+            "chars": 11216,
+            "edits": 1305,
+            "correct": 0,
+            "breaks": 62,
+            "returns": 64,
+            "retained": 61,
+            "n": 32,
+            "micro": 0.11635164051355207,
+            "macro": 0.11435585276514883
+          },
+          "cuts": {
+            "chars": 11216,
+            "edits": 205,
+            "correct": 8,
+            "breaks": 62,
+            "returns": 64,
+            "retained": 61,
+            "n": 32,
+            "micro": 0.018277460770328102,
+            "macro": 0.01746814669024272
+          },
+          "tone": {
+            "chars": 11216,
+            "edits": 211,
+            "correct": 7,
+            "breaks": 62,
+            "returns": 64,
+            "retained": 61,
+            "n": 32,
+            "micro": 0.01881241084165478,
+            "macro": 0.017918971396233226
+          }
+        },
+        "more-csg": {
+          "line": {
+            "chars": 15360,
+            "edits": 27,
+            "correct": 17,
+            "breaks": 168,
+            "returns": 164,
+            "retained": 159,
+            "n": 32,
+            "micro": 0.0017578125,
+            "macro": 0.0017578124999999998
+          },
+          "field": {
+            "chars": 15360,
+            "edits": 1111,
+            "correct": 0,
+            "breaks": 168,
+            "returns": 164,
+            "retained": 159,
+            "n": 32,
+            "micro": 0.07233072916666666,
+            "macro": 0.07233072916666666
+          },
+          "cuts": {
+            "chars": 15360,
+            "edits": 66,
+            "correct": 3,
+            "breaks": 168,
+            "returns": 164,
+            "retained": 159,
+            "n": 32,
+            "micro": 0.004296875,
+            "macro": 0.004296875
+          },
+          "tone": {
+            "chars": 15360,
+            "edits": 65,
+            "correct": 4,
+            "breaks": 168,
+            "returns": 164,
+            "retained": 159,
+            "n": 32,
+            "micro": 0.004231770833333333,
+            "macro": 0.004231770833333333
+          }
+        },
+        "more-wiki": {
+          "line": {
+            "chars": 13610,
+            "edits": 65,
+            "correct": 7,
+            "breaks": 114,
+            "returns": 114,
+            "retained": 112,
+            "n": 32,
+            "micro": 0.004775900073475386,
+            "macro": 0.004722783883069138
+          },
+          "field": {
+            "chars": 13610,
+            "edits": 2089,
+            "correct": 0,
+            "breaks": 114,
+            "returns": 114,
+            "retained": 112,
+            "n": 32,
+            "micro": 0.1534900808229243,
+            "macro": 0.1563278163616486
+          },
+          "cuts": {
+            "chars": 13610,
+            "edits": 91,
+            "correct": 5,
+            "breaks": 114,
+            "returns": 114,
+            "retained": 112,
+            "n": 32,
+            "micro": 0.00668626010286554,
+            "macro": 0.006921638246284883
+          },
+          "tone": {
+            "chars": 13610,
+            "edits": 89,
+            "correct": 6,
+            "breaks": 114,
+            "returns": 114,
+            "retained": 112,
+            "n": 32,
+            "micro": 0.00653930933137399,
+            "macro": 0.006610285623050477
+          }
+        },
+        "stories": {
+          "line": {
+            "chars": 15248,
+            "edits": 10,
+            "correct": 22,
+            "breaks": 70,
+            "returns": 60,
+            "retained": 60,
+            "n": 32,
+            "micro": 0.0006558237145855194,
+            "macro": 0.0006667928127022595
+          },
+          "field": {
+            "chars": 15248,
+            "edits": 2673,
+            "correct": 0,
+            "breaks": 70,
+            "returns": 60,
+            "retained": 60,
+            "n": 32,
+            "micro": 0.17530167890870935,
+            "macro": 0.17508005738138666
+          },
+          "cuts": {
+            "chars": 15248,
+            "edits": 28,
+            "correct": 13,
+            "breaks": 70,
+            "returns": 60,
+            "retained": 60,
+            "n": 32,
+            "micro": 0.0018363064008394543,
+            "macro": 0.0018393479655951703
+          },
+          "tone": {
+            "chars": 15248,
+            "edits": 23,
+            "correct": 15,
+            "breaks": 70,
+            "returns": 60,
+            "retained": 60,
+            "n": 32,
+            "micro": 0.0015083945435466946,
+            "macro": 0.0015134188130502065
+          }
+        },
+        "textbooks": {
+          "line": {
+            "chars": 15306,
+            "edits": 10,
+            "correct": 22,
+            "breaks": 56,
+            "returns": 54,
+            "retained": 54,
+            "n": 32,
+            "micro": 0.0006533385600418136,
+            "macro": 0.0006540432467817078
+          },
+          "field": {
+            "chars": 15306,
+            "edits": 2199,
+            "correct": 0,
+            "breaks": 56,
+            "returns": 54,
+            "retained": 54,
+            "n": 32,
+            "micro": 0.14366914935319483,
+            "macro": 0.14368782029045557
+          },
+          "cuts": {
+            "chars": 15306,
+            "edits": 31,
+            "correct": 11,
+            "breaks": 56,
+            "returns": 54,
+            "retained": 54,
+            "n": 32,
+            "micro": 0.0020253495361296225,
+            "macro": 0.002025998090532272
+          },
+          "tone": {
+            "chars": 15306,
+            "edits": 28,
+            "correct": 11,
+            "breaks": 56,
+            "returns": 54,
+            "retained": 54,
+            "n": 32,
+            "micro": 0.0018293479681170783,
+            "macro": 0.0018298683834193012
+          }
+        },
+        "wikipedia-en": {
+          "line": {
+            "chars": 14604,
+            "edits": 17,
+            "correct": 21,
+            "breaks": 130,
+            "returns": 126,
+            "retained": 126,
+            "n": 32,
+            "micro": 0.0011640646398247056,
+            "macro": 0.0011167231846498445
+          },
+          "field": {
+            "chars": 14604,
+            "edits": 2436,
+            "correct": 0,
+            "breaks": 130,
+            "returns": 126,
+            "retained": 126,
+            "n": 32,
+            "micro": 0.16680361544782252,
+            "macro": 0.16507943126753244
+          },
+          "cuts": {
+            "chars": 14604,
+            "edits": 41,
+            "correct": 15,
+            "breaks": 130,
+            "returns": 126,
+            "retained": 126,
+            "n": 32,
+            "micro": 0.002807450013694878,
+            "macro": 0.0027045821343468293
+          },
+          "tone": {
+            "chars": 14604,
+            "edits": 37,
+            "correct": 15,
+            "breaks": 130,
+            "returns": 126,
+            "retained": 126,
+            "n": 32,
+            "micro": 0.0025335524513831827,
+            "macro": 0.002437572831066364
+          }
+        },
+        "wikipedia-zh": {
+          "line": {
+            "chars": 12222,
+            "edits": 167,
+            "correct": 8,
+            "breaks": 370,
+            "returns": 369,
+            "retained": 360,
+            "n": 32,
+            "micro": 0.013663884797905416,
+            "macro": 0.013678093393608754
+          },
+          "field": {
+            "chars": 12222,
+            "edits": 1365,
+            "correct": 0,
+            "breaks": 370,
+            "returns": 369,
+            "retained": 360,
+            "n": 32,
+            "micro": 0.11168384879725086,
+            "macro": 0.11247983251426114
+          },
+          "cuts": {
+            "chars": 12222,
+            "edits": 225,
+            "correct": 3,
+            "breaks": 370,
+            "returns": 369,
+            "retained": 360,
+            "n": 32,
+            "micro": 0.018409425625920472,
+            "macro": 0.016952754146778843
+          },
+          "tone": {
+            "chars": 12222,
+            "edits": 240,
+            "correct": 3,
+            "breaks": 370,
+            "returns": 369,
+            "retained": 360,
+            "n": 32,
+            "micro": 0.019636720667648502,
+            "macro": 0.018074736225429773
+          }
+        }
+      }
+    }
+  },
+  "questions": {
+    "clean_en": {
+      "scores": {
+        "line": {
+          "n": 192,
+          "exact": 89,
+          "both": 19,
+          "f1": 0.6186680462156953,
+          "eos": 192,
+          "clipped": 0
+        },
+        "field": {
+          "n": 192,
+          "exact": 62,
+          "both": 8,
+          "f1": 0.5032003213415268,
+          "eos": 192,
+          "clipped": 0
+        },
+        "cuts": {
+          "n": 192,
+          "exact": 89,
+          "both": 17,
+          "f1": 0.6141627986038299,
+          "eos": 192,
+          "clipped": 0
+        },
+        "tone": {
+          "n": 192,
+          "exact": 89,
+          "both": 18,
+          "f1": 0.6077388134114624,
+          "eos": 192,
+          "clipped": 0
+        }
+      },
+      "exact": {
+        "cuts_vs_field": {
+          "n": 96,
+          "mean": 0.140625,
+          "limits": [
+            0.078125,
+            0.203125
+          ],
+          "wins": 30,
+          "losses": 6
+        },
+        "tone_vs_field": {
+          "n": 96,
+          "mean": 0.140625,
+          "limits": [
+            0.078125,
+            0.203125
+          ],
+          "wins": 30,
+          "losses": 6
+        },
+        "tone_vs_cuts": {
+          "n": 96,
+          "mean": 0.0,
+          "limits": [
+            -0.026041666666666668,
+            0.03125
+          ],
+          "wins": 4,
+          "losses": 4
+        },
+        "cuts_vs_line": {
+          "n": 96,
+          "mean": 0.0,
+          "limits": [
+            -0.026041666666666668,
+            0.026041666666666668
+          ],
+          "wins": 3,
+          "losses": 3
+        },
+        "tone_vs_line": {
+          "n": 96,
+          "mean": 0.0,
+          "limits": [
+            -0.020833333333333332,
+            0.020833333333333332
+          ],
+          "wins": 2,
+          "losses": 2
+        }
+      },
+      "both": {
+        "cuts_vs_field": {
+          "n": 96,
+          "mean": 0.09375,
+          "limits": [
+            0.03125,
+            0.16666666666666666
+          ],
+          "wins": 11,
+          "losses": 2
+        },
+        "tone_vs_field": {
+          "n": 96,
+          "mean": 0.10416666666666667,
+          "limits": [
+            0.041666666666666664,
+            0.17708333333333334
+          ],
+          "wins": 11,
+          "losses": 1
+        },
+        "tone_vs_cuts": {
+          "n": 96,
+          "mean": 0.010416666666666666,
+          "limits": [
+            0.0,
+            0.03125
+          ],
+          "wins": 1,
+          "losses": 0
+        },
+        "cuts_vs_line": {
+          "n": 96,
+          "mean": -0.020833333333333332,
+          "limits": [
+            -0.052083333333333336,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 2
+        },
+        "tone_vs_line": {
+          "n": 96,
+          "mean": -0.010416666666666666,
+          "limits": [
+            -0.03125,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "f1": {
+        "cuts_vs_field": {
+          "n": 96,
+          "mean": 0.11096247726230313,
+          "limits": [
+            0.05678273563753319,
+            0.16400866181882773
+          ],
+          "wins": 46,
+          "losses": 14
+        },
+        "tone_vs_field": {
+          "n": 96,
+          "mean": 0.10453849206993555,
+          "limits": [
+            0.050108296510761194,
+            0.15788934365132845
+          ],
+          "wins": 43,
+          "losses": 17
+        },
+        "tone_vs_cuts": {
+          "n": 96,
+          "mean": -0.006423985192367543,
+          "limits": [
+            -0.03587962962962963,
+            0.022265977571584182
+          ],
+          "wins": 4,
+          "losses": 7
+        },
+        "cuts_vs_line": {
+          "n": 96,
+          "mean": -0.004505247611865259,
+          "limits": [
+            -0.03261504120879121,
+            0.024844218536773675
+          ],
+          "wins": 3,
+          "losses": 7
+        },
+        "tone_vs_line": {
+          "n": 96,
+          "mean": -0.010929232804232802,
+          "limits": [
+            -0.03354042658730159,
+            0.011450272817460316
+          ],
+          "wins": 2,
+          "losses": 7
+        }
+      }
+    },
+    "clean_zh": {
+      "scores": {
+        "line": {
+          "n": 152,
+          "exact": 35,
+          "both": 5,
+          "f1": 0.4268623855991645,
+          "eos": 145,
+          "clipped": 0
+        },
+        "field": {
+          "n": 152,
+          "exact": 29,
+          "both": 2,
+          "f1": 0.3643349248358008,
+          "eos": 141,
+          "clipped": 0
+        },
+        "cuts": {
+          "n": 152,
+          "exact": 35,
+          "both": 5,
+          "f1": 0.43263516565805876,
+          "eos": 146,
+          "clipped": 0
+        },
+        "tone": {
+          "n": 152,
+          "exact": 34,
+          "both": 5,
+          "f1": 0.4240332473521931,
+          "eos": 145,
+          "clipped": 0
+        }
+      },
+      "exact": {
+        "cuts_vs_field": {
+          "n": 76,
+          "mean": 0.039473684210526314,
+          "limits": [
+            -0.013157894736842105,
+            0.09210526315789473
+          ],
+          "wins": 12,
+          "losses": 6
+        },
+        "tone_vs_field": {
+          "n": 76,
+          "mean": 0.03289473684210526,
+          "limits": [
+            -0.019736842105263157,
+            0.08552631578947369
+          ],
+          "wins": 11,
+          "losses": 6
+        },
+        "tone_vs_cuts": {
+          "n": 76,
+          "mean": -0.006578947368421052,
+          "limits": [
+            -0.03289473684210526,
+            0.013157894736842105
+          ],
+          "wins": 1,
+          "losses": 2
+        },
+        "cuts_vs_line": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "tone_vs_line": {
+          "n": 76,
+          "mean": -0.006578947368421052,
+          "limits": [
+            -0.03289473684210526,
+            0.013157894736842105
+          ],
+          "wins": 1,
+          "losses": 2
+        }
+      },
+      "both": {
+        "cuts_vs_field": {
+          "n": 76,
+          "mean": 0.039473684210526314,
+          "limits": [
+            -0.013157894736842105,
+            0.10526315789473684
+          ],
+          "wins": 4,
+          "losses": 1
+        },
+        "tone_vs_field": {
+          "n": 76,
+          "mean": 0.039473684210526314,
+          "limits": [
+            -0.013157894736842105,
+            0.10526315789473684
+          ],
+          "wins": 4,
+          "losses": 1
+        },
+        "tone_vs_cuts": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "cuts_vs_line": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "tone_vs_line": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "f1": {
+        "cuts_vs_field": {
+          "n": 76,
+          "mean": 0.06830024082225797,
+          "limits": [
+            0.020617375106471363,
+            0.11756947121030914
+          ],
+          "wins": 30,
+          "losses": 17
+        },
+        "tone_vs_field": {
+          "n": 76,
+          "mean": 0.05969832251639231,
+          "limits": [
+            0.011356574493132482,
+            0.10941814787827353
+          ],
+          "wins": 29,
+          "losses": 17
+        },
+        "tone_vs_cuts": {
+          "n": 76,
+          "mean": -0.008601918305865673,
+          "limits": [
+            -0.028893471446925393,
+            0.00681616050859471
+          ],
+          "wins": 2,
+          "losses": 3
+        },
+        "cuts_vs_line": {
+          "n": 76,
+          "mean": 0.005772780058894281,
+          "limits": [
+            -0.0007309941520467833,
+            0.014835033801999088
+          ],
+          "wins": 3,
+          "losses": 1
+        },
+        "tone_vs_line": {
+          "n": 76,
+          "mean": -0.0028291382469713923,
+          "limits": [
+            -0.024421850079744817,
+            0.015393150606004045
+          ],
+          "wins": 4,
+          "losses": 3
+        }
+      }
+    },
+    "noisy_en": {
+      "scores": {
+        "line": {
+          "n": 192,
+          "exact": 91,
+          "both": 21,
+          "f1": 0.6235291573268064,
+          "eos": 192,
+          "clipped": 0
+        },
+        "field": {
+          "n": 192,
+          "exact": 13,
+          "both": 0,
+          "f1": 0.1104412080974581,
+          "eos": 173,
+          "clipped": 0
+        },
+        "cuts": {
+          "n": 192,
+          "exact": 88,
+          "both": 20,
+          "f1": 0.6171351775857872,
+          "eos": 192,
+          "clipped": 0
+        },
+        "tone": {
+          "n": 192,
+          "exact": 89,
+          "both": 20,
+          "f1": 0.6223435109191204,
+          "eos": 192,
+          "clipped": 0
+        }
+      },
+      "exact": {
+        "cuts_vs_field": {
+          "n": 96,
+          "mean": 0.390625,
+          "limits": [
+            0.3177083333333333,
+            0.4635416666666667
+          ],
+          "wins": 61,
+          "losses": 1
+        },
+        "tone_vs_field": {
+          "n": 96,
+          "mean": 0.3958333333333333,
+          "limits": [
+            0.3229166666666667,
+            0.46875
+          ],
+          "wins": 62,
+          "losses": 1
+        },
+        "tone_vs_cuts": {
+          "n": 96,
+          "mean": 0.005208333333333333,
+          "limits": [
+            0.0,
+            0.015625
+          ],
+          "wins": 1,
+          "losses": 0
+        },
+        "cuts_vs_line": {
+          "n": 96,
+          "mean": -0.015625,
+          "limits": [
+            -0.036458333333333336,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 3
+        },
+        "tone_vs_line": {
+          "n": 96,
+          "mean": -0.010416666666666666,
+          "limits": [
+            -0.03125,
+            0.010416666666666666
+          ],
+          "wins": 1,
+          "losses": 3
+        }
+      },
+      "both": {
+        "cuts_vs_field": {
+          "n": 96,
+          "mean": 0.20833333333333334,
+          "limits": [
+            0.13541666666666666,
+            0.2916666666666667
+          ],
+          "wins": 20,
+          "losses": 0
+        },
+        "tone_vs_field": {
+          "n": 96,
+          "mean": 0.20833333333333334,
+          "limits": [
+            0.13541666666666666,
+            0.2916666666666667
+          ],
+          "wins": 20,
+          "losses": 0
+        },
+        "tone_vs_cuts": {
+          "n": 96,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "cuts_vs_line": {
+          "n": 96,
+          "mean": -0.010416666666666666,
+          "limits": [
+            -0.03125,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        },
+        "tone_vs_line": {
+          "n": 96,
+          "mean": -0.010416666666666666,
+          "limits": [
+            -0.03125,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1
+        }
+      },
+      "f1": {
+        "cuts_vs_field": {
+          "n": 96,
+          "mean": 0.506693969488329,
+          "limits": [
+            0.4432208517856072,
+            0.5702986178186207
+          ],
+          "wins": 83,
+          "losses": 1
+        },
+        "tone_vs_field": {
+          "n": 96,
+          "mean": 0.5119023028216624,
+          "limits": [
+            0.4488311651286146,
+            0.574477822169186
+          ],
+          "wins": 84,
+          "losses": 1
+        },
+        "tone_vs_cuts": {
+          "n": 96,
+          "mean": 0.005208333333333333,
+          "limits": [
+            0.0,
+            0.015625
+          ],
+          "wins": 1,
+          "losses": 0
+        },
+        "cuts_vs_line": {
+          "n": 96,
+          "mean": -0.006393979741019217,
+          "limits": [
+            -0.0203351379751462,
+            0.00560254803675856
+          ],
+          "wins": 1,
+          "losses": 6
+        },
+        "tone_vs_line": {
+          "n": 96,
+          "mean": -0.0011856464076858836,
+          "limits": [
+            -0.017331479741019215,
+            0.015743786549707598
+          ],
+          "wins": 2,
+          "losses": 6
+        }
+      }
+    },
+    "noisy_zh": {
+      "scores": {
+        "line": {
+          "n": 152,
+          "exact": 34,
+          "both": 5,
+          "f1": 0.4240345924320362,
+          "eos": 145,
+          "clipped": 0
+        },
+        "field": {
+          "n": 152,
+          "exact": 22,
+          "both": 2,
+          "f1": 0.3051326129404579,
+          "eos": 130,
+          "clipped": 0
+        },
+        "cuts": {
+          "n": 152,
+          "exact": 34,
+          "both": 5,
+          "f1": 0.424069586832932,
+          "eos": 145,
+          "clipped": 0
+        },
+        "tone": {
+          "n": 152,
+          "exact": 34,
+          "both": 5,
+          "f1": 0.4258524594680473,
+          "eos": 144,
+          "clipped": 0
+        }
+      },
+      "exact": {
+        "cuts_vs_field": {
+          "n": 76,
+          "mean": 0.07894736842105263,
+          "limits": [
+            0.02631578947368421,
+            0.13157894736842105
+          ],
+          "wins": 15,
+          "losses": 3
+        },
+        "tone_vs_field": {
+          "n": 76,
+          "mean": 0.07894736842105263,
+          "limits": [
+            0.02631578947368421,
+            0.13157894736842105
+          ],
+          "wins": 15,
+          "losses": 3
+        },
+        "tone_vs_cuts": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "cuts_vs_line": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "tone_vs_line": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "both": {
+        "cuts_vs_field": {
+          "n": 76,
+          "mean": 0.039473684210526314,
+          "limits": [
+            0.0,
+            0.09210526315789473
+          ],
+          "wins": 3,
+          "losses": 0
+        },
+        "tone_vs_field": {
+          "n": 76,
+          "mean": 0.039473684210526314,
+          "limits": [
+            0.0,
+            0.09210526315789473
+          ],
+          "wins": 3,
+          "losses": 0
+        },
+        "tone_vs_cuts": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "cuts_vs_line": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "tone_vs_line": {
+          "n": 76,
+          "mean": 0.0,
+          "limits": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "f1": {
+        "cuts_vs_field": {
+          "n": 76,
+          "mean": 0.11893697389247411,
+          "limits": [
+            0.06459176413503576,
+            0.17391849853265065
+          ],
+          "wins": 40,
+          "losses": 16
+        },
+        "tone_vs_field": {
+          "n": 76,
+          "mean": 0.12071984652758934,
+          "limits": [
+            0.06700147653913383,
+            0.1767630969830364
+          ],
+          "wins": 40,
+          "losses": 16
+        },
+        "tone_vs_cuts": {
+          "n": 76,
+          "mean": 0.0017828726351152232,
+          "limits": [
+            -0.00503919372900336,
+            0.01038781163434903
+          ],
+          "wins": 1,
+          "losses": 1
+        },
+        "cuts_vs_line": {
+          "n": 76,
+          "mean": 3.4994400895856894e-05,
+          "limits": [
+            0.0,
+            0.00010498320268757069
+          ],
+          "wins": 1,
+          "losses": 0
+        },
+        "tone_vs_line": {
+          "n": 76,
+          "mean": 0.00181786703601108,
+          "limits": [
+            -0.004934210526315789,
+            0.01038781163434903
+          ],
+          "wins": 1,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "separate": {
+    "field": {
+      "n": 1738284,
+      "correct": 1732089,
+      "readable": 1737392,
+      "pieces": 15554,
+      "complete": 12038,
+      "replay_change": 0
+    },
+    "cuts": {
+      "n": 1738284,
+      "correct": 1734561,
+      "readable": 1737392,
+      "pieces": 15554,
+      "complete": 13938,
+      "replay_change": 0
+    },
+    "tone": {
+      "n": 1738284,
+      "correct": 1726691,
+      "readable": 1737392,
+      "pieces": 15554,
+      "complete": 12198,
+      "replay_change": 0
+    }
+  },
+  "decision": {
+    "tests": {
+      "cuts": {
+        "reduce": true,
+        "half": true,
+        "letters": true
+      },
+      "tone": {
+        "reduce": true,
+        "half": true,
+        "letters": true
+      }
+    },
+    "passes": {
+      "cuts": true,
+      "tone": true
+    },
+    "permitted": "cuts",
+    "replace_line": false,
+    "continuous": "line"
+  },
+  "cost": {
+    "peak_bytes": 1297895424,
+    "swap_bytes": 0,
+    "seconds": 13.824642222374678,
+    "cpu_seconds": 17.761796328,
+    "cpu": 1
+  }
+}
