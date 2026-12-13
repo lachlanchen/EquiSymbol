@@ -59,7 +59,11 @@ def real_cli(joint, cell, report):
                 ]
             )
             times.append(perf_counter() - start)
-            assert json.loads(result) == read(td / step / "reading.json") == report
+            assert (
+                json.loads(result)
+                == read(td / step / "reading.json")
+                == json.loads(json.dumps(report, allow_nan=False))
+            )
             assert one((td / step / "original.png").read_bytes()) == cell
             path = td / step / "original.eqg"
             assert one(path.read_bytes(), joint) == cell
@@ -88,6 +92,9 @@ def main(pin, audit):
     examples = {}
     drift = 0.0
     records = hashlib.sha256()
+    rows = []
+    path = fit.FILES / "optical-cpu.npz"
+    assert not path.exists()
     with (source.TARGET / "test.bits").open("rb") as fp:
         for i, r in enumerate(source.roster("test")):
             assert fp.tell() == r["offset"]
@@ -102,6 +109,15 @@ def main(pin, audit):
             assert joint.read(loads(stream, joint)).cells == answer.original
             records.update(hashlib.sha256(stream).digest())
             assert answer.slot is not None
+            rows.append(
+                (
+                    answer.slot,
+                    answer.value,
+                    answer.next_value,
+                    answer.confidence,
+                    *answer.source.probabilities,
+                )
+            )
             mismatch["forced"] += int(scores["slot"][i] != answer.slot)
             mismatch["retention"] += int(scores["keep"][i] != (status == "accepted"))
             drift = max(drift, abs(float(scores["p"][i]) - answer.confidence))
@@ -110,6 +126,8 @@ def main(pin, audit):
                 print(i + 1, dict(mismatch), drift, flush=True)
         assert len(times) == 13701 and not fp.read(1)
     checks = {status: real_cli(joint, *pair) for status, pair in examples.items()}
+    with path.open("xb") as out:
+        np.savez(out, observed=np.array(rows))
     loaded = {
         "labels": WORDS,
         "inventory": fit.FILES / "many.eqv",
@@ -135,6 +153,7 @@ def main(pin, audit):
             code={k: sha(k) for k in files},
             original_orders=len(times),
             stream_sha256=records.hexdigest(),
+            observations=sha(path),
             different=dict(mismatch),
             max_confidence_drift=drift,
             status=dict(statuses),
