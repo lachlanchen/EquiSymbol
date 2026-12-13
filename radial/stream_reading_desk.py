@@ -407,7 +407,12 @@ def run(desk, body, send):
         send(dict(event="glyphs", details=details, seconds=perf_counter() - t))
         if task == "inspect":
             return
-        if task == "select":
+        if task == "select" and body.get("reader") is not None:
+            from .stream_quote_desk import select as extract
+
+            response = extract(desk, body["reader"], prompt, witness, details,
+                               compare=body.get("compare_attention", False))
+        elif task == "select":
             layout = details.get("layout")
             if layout is None:
                 response = select(desk, prompt, witness, view)

@@ -1,0 +1,103 @@
+"""Optional passage actions on original glyphs in the local reading room."""
+
+from __future__ import annotations
+from .stream_passage_pointer import Reader, OPTICAL
+from .stream_quote_page import Page, answer
+
+
+def attach(agent, card, pairs):
+    installed = {}
+    receipts = {}
+    shared = {}
+    for mode, fit in pairs:
+        if mode in installed or mode not in ("native", "partner", "image"):
+            raise ValueError("Select each reader at most once")
+        if mode == "partner":
+            partner = agent.partner
+            if partner is None:
+                raise ValueError("Install the local visual partner to use its attention")
+            device = next(partner.net.model.language_model.parameters()).device
+            args = {"partner": partner}
+        elif mode == "native":
+            device = next(agent.model.language.parameters()).device
+            args = {"shared": (agent, card)}
+        else:
+            device = "cpu"
+            args = {}
+        model = Reader.load(mode, fit, device=device, eye=shared.get(str(device)), **args)
+        shared[str(device)] = model.eye
+        installed[mode] = model
+        receipts[mode] = dict(
+            fit=fit,
+            reading=OPTICAL,
+            device=str(device),
+            parameters=sum(v.numel() for v in model.layer.parameters()),
+        )
+    return installed, receipts
+
+
+def select(desk, key, prompt, witness, details, *, compare=False):
+    from .stream_reading_desk import marked
+    from .stream_desk import b64
+
+    if not prompt:
+        raise ValueError("Ask a question about the passage")
+    models = getattr(desk, "source_readers", {})
+    if not isinstance(key, str) or key not in models:
+        raise ValueError("No such reader is installed")
+    if details.get("changed"):
+        raise ValueError("Restore the original observations before using the image reader")
+    if not isinstance(compare, bool):
+        raise ValueError("Invalid comparison mode")
+    engine = models[key]
+    layout = details.get("layout")
+    positions = None
+    if layout is not None:
+        positions = layout["positions"]
+        kept = set(positions)
+        if any(
+            g.method != "layout" or g.box is not None
+            for i, g in enumerate(witness.cells)
+            if i not in kept
+        ):
+            raise ValueError("Cannot discard a source picture")
+    page = Page.prepare(witness, positions)
+    response = answer(engine, Page.prepare(prompt), page, compare=compare)
+    choice = response[key]
+    selected = choice.marks
+    words = choice.reading
+    delivery = marked(desk, selected.visual)
+    if delivery["fingerprint"] != selected.visual.fingerprint:
+        raise ValueError("Different reply image in transit")
+    test = None
+    if compare:
+        rival = response[key + "-suppressed"]
+        test = dict(
+            positions=rival.positions,
+            score=rival.marks.score,
+            reading=rival.reading,
+            packet=rival.marks.visual.fingerprint,
+            same=choice.positions == rival.positions,
+            same_picture=rival.marks.visual.strip_labels() == selected.visual.strip_labels(),
+        )
+    return dict(
+        route="select",
+        reader=key,
+        stop="edge",
+        edges=b64(selected.edges),
+        selection=choice.trace() | dict(positions=page.positions),
+        answer=delivery,
+        spelling=words,
+        left=selected.left,
+        right=selected.left + len(choice.positions),
+        probability=selected.score,
+        runner_up=selected.next_score,
+        source=selected.source,
+        original_positions=choice.positions,
+        original=choice.source,
+        estimated_question=choice.question_guess,
+        estimated_source=choice.document_guess,
+        estimated_answer=words,
+        windows=choice.windows,
+        comparison=test,
+    )

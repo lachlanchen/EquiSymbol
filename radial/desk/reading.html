@@ -127,8 +127,35 @@
               data-place="Ask about the source"
             ></textarea>
           </div>
+          <div id="pointOptions" hidden>
+            <label for="pointer" data-en="Select the answer with">摘答方式</label>
+            <select id="pointer">
+              <option value="joint" data-en="Current reading">按选定的读法</option>
+              <option id="pointNative" hidden value="native" data-en="Originals + EquiSymbol attention">
+                原图与自训语言模型
+              </option>
+              <option id="pointPartner" hidden value="partner" data-en="Originals + Qwen attention">
+                原图与千问注意力
+              </option>
+              <option id="pointImage" hidden value="image" data-en="Originals alone">仅用视觉层</option>
+            </select>
+            <div id="attentionCheck" hidden>
+              <label
+                ><input type="checkbox" id="compareFocus" />
+                <span data-en="Compare with attention removed">对照移除语言注意力后的选段</span></label
+              >
+            </div>
+            <p
+              class="note"
+              id="pointNote"
+              hidden
+              data-en="This reader sees the original shapes and their layout. It estimates spelling again. It must pick a span, even if the answer is missing."
+            >
+              模型根据原图和排版重新估计读法。即使没有答案，它也会选出一段。
+            </p>
+          </div>
           <div id="readingbox">
-            <label for="rule" data-en="Readings sent to the model">送给模型的读法</label>
+            <label id="readingRule" for="rule" data-en="Readings sent to the model">送给模型的读法</label>
             <select id="rule">
               <option id="lineReading" hidden value="lines" data-en="Page · learn line breaks">
                 整页 · 自动接行
@@ -302,6 +329,9 @@
             <div class="paper" id="raw" aria-live="off"></div>
             <div id="answer" hidden>
               <div id="returned"></div>
+              <p class="note" hidden id="estimate" data-en="Possible reading of the marks">
+                原图的推测读法
+              </p>
               <p id="answerText"></p>
               <p class="note" id="answerLog"></p>
               <div id="files" class="downloads"></div>

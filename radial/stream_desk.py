@@ -1016,6 +1016,8 @@ def main():
     )
     cli.add_argument("--match-glyphs", action="store_true", help="Use the causal two-encoder comparison in the mixed writer")
     cli.add_argument("--find-glyphs", action="store_true", help="Locate repeated signs and allow empty returns on vertical pages")
+    cli.add_argument("--quote", action="append", nargs=2, metavar=("READER","FIT"),
+                     help="Offer a terminal image, native or partner reader on the original cells")
     cli.add_argument("--reading-layer", help="Digest of the development choice for reading typed and photographed glyphs")
     cli.add_argument("--page-readings", help="SHA-256 of the independent Hán-Nôm reading check for /pages")
     cli.add_argument("--page-glyphs", action="store_true", help="Offer original neighboring pictures on vertical manuscript pages")
@@ -1260,6 +1262,12 @@ def main():
             from .stream_reading_desk import attach as attach_layer
 
             interpretation, extensions["reading_layer"] = attach_layer(a, passage, outlines, p.reading_layer)
+        source_readers = {}
+        if p.quote:
+            from .stream_quote_desk import attach as attach_quotes
+            if interpretation is None:
+                cli.error("Use --quote together with --reading-layer")
+            source_readers, extensions["quote"] = attach_quotes(a, card, p.quote)
         app = Desk(
             a,
             card,
@@ -1281,6 +1289,7 @@ def main():
         app.signs = link
         app.passage = passage
         app.interpretation = interpretation
+        app.source_readers = source_readers
         app.dictionary = dictionary
         if page_model is not None:
             from .stream_page_memory import Reuse

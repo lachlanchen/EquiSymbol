@@ -32,6 +32,7 @@ const read64 = (file) =>
     f.onerror = () => bad(f.error);
     f.readAsDataURL(file);
   });
+let pointers = {};
 let service,
   info,
   selected = 0,
@@ -74,6 +75,17 @@ function action() {
   const op = $("task").value,
     gen = ["en", "zh", "ask"].includes(op) || shortAnswer(op);
   show("query", ["ask", "select"].includes(op) || shortAnswer(op));
+  const extract = op === "select" && Object.keys(pointers).length > 0;
+  show("pointOptions", extract);
+  const picked = $("pointer").value;
+  show("attentionCheck", extract && ["native", "partner"].includes(picked));
+  show("pointNote", extract && picked !== "joint");
+  set(
+    "readingRule",
+    extract && picked !== "joint"
+      ? t("页面分行与读法预览", "Layout and reading preview")
+      : t("送给模型的读法", "Readings sent to the model"),
+  );
   show("lineConfidence", isLineRule());
   show("lineNote", isLineRule());
   set("lineValue", $("lineMinimum").value + "%");
@@ -173,6 +185,12 @@ $("clear").onclick = () => {
 };
 $("typed").oninput = empty;
 $("type").onchange = empty;
+$("pointer").onchange = $("compareFocus").onchange = () => {
+  response = null;
+  show("reply", false);
+  show("answer", false);
+  action();
+};
 $("task").onchange = () => {
   show("reply", false);
   response = null;
@@ -670,17 +688,34 @@ function answer(r) {
   set("time", r.total.toFixed(2) + " s");
   if (a.route === "select") {
     set("legend", t("实际选中的原图", "Selected original marks"));
+    const name = {
+      image: t("视觉层", "Visual reader"),
+      native: "EquiSymbol",
+      partner: t("EquiSymbol + 千问注意力", "EquiSymbol + Qwen attention"),
+    }[a.reader];
+    const cmp = a.comparison;
+    const path = cmp
+      ? cmp.same
+        ? t(" · 移除语言注意力后位置相同", " · Same span without language attention")
+        : t(" · 移除语言注意力后选择 ", " · Without language attention, positions ") +
+          (cmp.positions[0] + 1) +
+          "–" +
+          (cmp.positions.at(-1) + 1)
+      : "";
     selected = a.original_positions?.[0] ?? a.left;
     startAt = amount * Math.floor(selected / amount);
     grid();
     set(
       "answerLog",
-      t("原位置 ", "Original positions ") +
+      (name ? name + " · " : "") +
+        t("原位置 ", "Original positions ") +
         (selected + 1) +
         "–" +
         (a.original_positions ? a.original_positions.at(-1) + 1 : a.right) +
         "  ·  " +
-        perc(a.probability),
+        perc(a.probability) +
+        (a.reader ? t(" 选段概率", " span probability") : "") +
+        path,
     );
   } else {
     set("legend", t("编码前的输出 · 保留字节片段", "Before coding · byte fragments retained"));
@@ -706,6 +741,7 @@ function answer(r) {
         (a.dropped ? t("  ·  截去开头 ", "  ·  Left-trimmed ") + a.dropped : ""),
     );
   }
+  show("estimate", !!a.selection);
   const returned = $("returned");
   returned.replaceChildren();
   for (let i = 0; i < p.cells; i++) {
@@ -725,6 +761,13 @@ function answer(r) {
   $("files").replaceChildren();
   download("files", t("回答字形", "Answer"), "answer.eqg", p.eqg);
   download("files", t("回答纯图", "Answer sheet"), "answer.html", p.html, "text/html");
+  if (a.edges) {
+    download("files", t("选区编码", "Span code"), "answer.edge", a.edges);
+    const bytes = new TextEncoder().encode(JSON.stringify(a.selection));
+    let binary = "";
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    download("files", t("选区位置表", "Span record"), "answer.json", btoa(binary), "application/json");
+  }
   if (a.before) {
     download("files", t("解码前字形", "Before coding"), "raw.eqg", a.before.eqg);
     download("files", t("解码前纯图", "Raw sheet"), "raw.html", a.before.html, "text/html");
@@ -763,6 +806,10 @@ async function run(opts = {}) {
     ...($("writer").value === "language" ? { language_input: $("inputView").value } : {}),
     partner: $("writer").value === "partner",
   };
+  if (task === "select" && $("pointer").value !== "joint") {
+    body.reader = $("pointer").value;
+    body.compare_attention = body.reader !== "image" && $("compareFocus").checked;
+  }
   if (opts.override) body.observation = opts.override;
   else if (info?.changed.length && !opts.reset) body.observation = info.observation;
   if (opts.substitute) body.substitute = opts.substitute;
@@ -842,6 +889,14 @@ async function connect() {
     const d = await r.json();
     const ex = d.desk.extensions;
     service = ex.reading_layer;
+    pointers = ex.quote || {};
+    for (const key of ["native", "partner", "image"])
+      show("point" + key[0].toUpperCase() + key.slice(1), !!pointers[key]);
+    const chosen = params.get("pointer");
+    if (Object.hasOwn(pointers, chosen)) {
+      $("pointer").value = chosen;
+      $("task").value = "select";
+    }
     if (!service) throw Error(t("本机还没有装入字形阅读层。", "This server has no reading layer loaded."));
     $("status").classList.add("ok");
     show("books", !!ex.page_glyphs);
