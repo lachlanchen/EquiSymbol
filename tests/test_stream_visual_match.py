@@ -127,3 +127,19 @@ def test_no_class_key_on_intervention_inputs():
         assert members[r["query"]].label == members[g["key"]].label
         assert dict(r["pairs"])[g["key"]] == g["expected"]
         assert g["expected"] not in dict(r["pairs"])
+
+
+def test_no_answers_in_visual_prompt():
+    from research.emit_stream_visual_match import compose
+    from research.stream_mixed_cases import lookup
+
+    for k in range(12):
+        obj = dict(id=0, pairs=[(i, i + 16) for i in range(8)], query=99, language=k % 2, variant=k // 2)
+        picture = compose(obj)
+        assert picture.answer is None
+        ref = lookup(obj["pairs"], 99, 7, k % 2, k // 2)
+        assert (picture.user, picture.page) == (ref.user, ref.page)
+        bound = picture.bind(lambda s: list(s.encode("utf-8")))
+        assert not bound.target and len(bound.objects) == len(bound.positions) == 17
+        with pytest.raises(ValueError):
+            compose(dict(obj, answer=17))
