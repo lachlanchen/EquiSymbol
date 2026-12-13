@@ -2,6 +2,8 @@
 
 On a page of Hán-Nôm, a reader can recognize the space occupied by a sign without knowing its name. Across the same 112 pages, the [page detector](../) localized 4,808 of 4,822 supplementary characters in order. The old transcription contained zero correct readings at these positions. Adding type specimens gave **1,839 correct readings out of 4,822**, while preserving the original page crops. This is a reading of historical shapes, with no account of what the words mean.
 
+[Training the same camera on historical print](adaptation/) subsequently raised this to **2,871 of 4,822** supplementary positions. The earlier fixed reader remains available below.
+
 ## What made the difference
 
 We kept the 908,352 weights of the camera fixed and used a separate 128-coordinate direction for each possible character. [Development pages](choice.json) chose the smaller expansion, with 10,937 added rows. Its first 21,760 rows used the original directions. The query supplied no character code. The winning row passed through the EquiSymbol channel before the final lookup. Shifting the new rows by one address retained the number of candidates and destroyed every supplementary success. The larger bank covered four more supplementary locations but returned fewer correct readings.
