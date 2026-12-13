@@ -221,6 +221,8 @@ function controls() {
     "biasStep",
     "increase",
     "occurrence",
+    "markPolicy",
+    "markFocus",
     "focusStep",
     "rawCuts",
   ]) {
@@ -230,7 +232,7 @@ function controls() {
     "#examples button, #hints button, #editor button:not(#closeEdit), #sources button,#citations button",
   ))
     b.disabled = !available;
-  for (const b of all("#slotScores button, #justImages, #inPictures button, .forms button"))
+  for (const b of all("#slotScores button, #painted button, #justImages, #inPictures button, .forms button"))
     b.disabled = !available;
   bankTools(available);
   $("inspect").disabled = !available || !(source || text);
@@ -253,7 +255,8 @@ function controls() {
   $("restart").hidden = !dialogue() || !chat.length;
   $("edit").disabled = !input?.cells || busy;
   $("articleEdit").disabled = $("articleSave").disabled = busy || !result?.article;
-  visible("weights", mixed() && !numbers());
+  visible("spellingChoice", hasMarks());
+  visible("weights", mixed() && !numbers() && !markPolicy());
   visible("printMode", model?.desk.sight && route() !== "partner" && !isPhoto() && route() !== "context");
   $("limit").closest("label").hidden = route() === "reference";
   $("temp").closest("label").hidden = mixed();
@@ -305,9 +308,9 @@ async function api(url, payload) {
   return r;
 }
 async function stream(payload, onEvent = () => {}) {
-  if (model?.desk?.outlines && ["generate", "inspect"].includes(payload.op))
+  if (payload.project_outlines == null && model?.desk?.outlines && ["generate", "inspect"].includes(payload.op))
     payload = { ...payload, project_outlines: $("outlines").value === "exact" };
-  if (model?.desk?.keep_ink != null && ["generate", "inspect"].includes(payload.op))
+  if (payload.keep_ink == null && model?.desk?.keep_ink != null && ["generate", "inspect"].includes(payload.op))
     payload = { ...payload, keep_ink: $("signs").value === "careful" };
   const r = await api("/api/glyph", { ...payload, bundle: model.bundle });
   const reader = r.body.getReader(),
@@ -364,6 +367,8 @@ function clearInput() {
 }
 function clearResult() {
   result = null;
+  markRequest = markHistory = null;
+  visible("painted", false);
   visible("rest", true);
   visible("produced", false);
   visible("outWire", false);
@@ -1393,6 +1398,130 @@ function responseText(r) {
   });
   flush();
 }
+let markRequest = null;
+let markHistory = null;
+const hasMarks = () => model?.desk?.extensions?.visible_marks?.includes(route());
+const markPolicy = () => (hasMarks() && $("markPolicy").value) || undefined;
+$("markPolicy").onchange = () => {
+  clearResult();
+  controls();
+};
+function paintEarly(row) {
+  if (row.event !== "marks") return;
+  const answer = $("answer");
+  for (const v of row.marks) {
+    const img = el("img");
+    img.src = picData(v);
+    img.alt = "";
+    img.className = "streamMark";
+    answer.append(img);
+  }
+  answer.scrollTop = answer.scrollHeight;
+  txt("sourceName", t("正在落笔 · ", "Painting · ") + (row.step + 1));
+}
+function paintMenu(r) {
+  const menu = r.menu;
+  visible("painted", !!menu);
+  if (!menu) return;
+  $("painted").open = true;
+  const frames = menu.frames;
+  const step = $("markFocus");
+  const lane = $("markLine");
+  lane.replaceChildren();
+  const pick = (k) => {
+    step.value = k+1;
+    step.oninput();
+  };
+  function tile(key) {
+    if (!menu.images[key]) return el("span", {
+      stop: t("结束", "Stop"), close: t("收束", "Close"),
+      word: t("分隔", "Break"), picture: t("图止", "End image"),
+    }[key] || "");
+    const img = el("img");
+    img.src = picData(menu.images[key]);
+    img.alt = key.slice(0,10);
+    return img;
+  }
+  frames.forEach((f,i) => {
+    const b = button("",()=>pick(i));
+    if (f.edited) b.classList.add("manually");
+    b.setAttribute("aria-label", t("字形决策 ", "Branch ") + (i+1));
+    if (menu.images[f.chosen]) b.append(tile(f.chosen));
+    else {
+      b.textContent = (f.chosen==="word" || f.chosen==="picture") ? "·" : "∎";
+      b.className="seam";
+    }
+    lane.append(b);
+  });
+  txt("markTally", num(r.pre.cells) + t(" 格 · ", " marks · ") +
+      num(r.trace.decisions.length) + t(" 段", " units"));
+  $("markPreview").onclick = () => openPixels(r.pre);
+  $("markFile").onclick = () => download64(r.pre.eqg, "before-text.eqg");
+  visible("unpaint",menu.edited);
+  $("unpaint").onclick = () => repaint([]);
+  step.max = frames.length || 1;
+  step.oninput = () => {
+    const k = +step.value-1, f=frames[k];
+    const opts = $("markOptions");
+    opts.replaceChildren();
+    if (!f) return;
+    [...lane.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===k?"true":"false"));
+    const b = lane.children[k];
+    lane.scrollLeft = Math.max(0,b.offsetLeft-lane.clientWidth/2);
+    txt("markAddress", t("第 ", "Unit ") + (f.step+1) + " · " + (k+1) + " / " + frames.length);
+    const total = (logp) => {
+      const p=100*Math.exp(logp);
+      return p<.01?t("<0.01%","<0.01%"):p.toFixed(2)+"%";
+    };
+    for (const [key, lp] of f.options) {
+      const clickable = key!==f.chosen && !!menu.images[key] && !!markRequest;
+      const item = el(clickable?"button":"div","","markCard");
+      if (key===f.chosen) item.classList.add("winner");
+      item.append(tile(key), el("span",total(lp),"mono"));
+      if (clickable) {
+        item.type="button";
+        item.title=t("从这个字形重写后文","Rewrite from this mark");
+        item.onclick = () => repaint([
+          ...r.trace.choices.filter(x=>x.at<k),
+          {at:k,prefix:f.prefix,edge:key},
+        ]);
+      }
+      opts.append(item);
+    }
+    txt("markContext", num(f.choices)+t(" 个选项 · ", " options · ")+
+        (f.edited?t("你选择了这一格","You chose this mark"):
+         f.mass_winner!==f.best_path?t("最高总概率与最佳路径不同","The two rules disagree"):
+         t("两个规则选择相同","Both rules agree")));
+  };
+  let i=frames.findIndex(f=>f.edited);
+  if (i<0) i=frames.findIndex(f=>r.trace.decisions[f.step].end==="picture" && !f.local);
+  if (i<0) i=frames.findIndex(f=>f.mass_winner!==f.best_path);
+  pick(Math.max(0,i));
+}
+function repaint(choices) {
+  return wrap(async()=>{
+    if (!markRequest) return;
+    const old=result, answer=$("answer");
+    const request={...markRequest,choices};
+    busyGenerating=true;
+    visible("painted",false);
+    answer.replaceChildren();
+    answer.classList.add("streaming");
+    txt("sourceName", textWaiting());
+    try{
+      const r = await stream(request, paintEarly);
+      markRequest=request;
+      if (markHistory && chat.at(-1)===markHistory) {
+        if (r.raw) markHistory[1]=r.reading;
+        else {chat.pop();markHistory=null;}
+      }
+      answerView(r);
+    } catch(err) {
+      answerView(old);
+      throw err;
+    }
+  });
+}
 function answerView(r) {
   result = r;
   showFeatures("outField", r.output);
@@ -1403,6 +1532,7 @@ function answerView(r) {
   visible("outWire", true);
   txt("sourceName", r.generator);
   responseText(r);
+  paintMenu(r);
   competition(r);
   let warning = "";
   const status = {
@@ -1418,7 +1548,7 @@ function answerView(r) {
   if (r.choice === "context") warning = t("建议读法", "Proposed reading") + "  " + r.raw;
   visible("articleBar", Boolean(r.article));
   if (r.article) txt("articleSummary", t("所读资料 · ", "Source · ") + labelCells(r.article));
-  if (r.choice === "glyph-chat") {
+  if (r.choice === "glyph-chat" && !r.menu) {
     if (r.trace.route === "chat")
       warning = t("千问直接生成。本次未使用资料。", "Qwen generated this reply without a source.");
     else if (r.trace.route === "library")
@@ -1427,7 +1557,7 @@ function answerView(r) {
     else
       warning = t("正在使用你提供的字形流。", "The model used your glyph stream.");
   }
-  if (r.choice === "reference") {
+  if (r.choice === "reference" && !r.menu) {
     warning = r.trace.found
       ? t("模型查到的词条 · ", "Consulted entry · ") +
         r.trace.key +
@@ -1462,6 +1592,17 @@ function answerView(r) {
     if (!r.trace.found || !r.trace.intervention) warning = msg;
     else warning = msg + " · " + warning;
   }
+  if (r.menu) {
+    if (r.trace.route === "text" || r.trace.route === "text after lookup miss")
+      warning = t("千问以通用知识回答，未采用资料。","Qwen answered without an article.");
+    if (r.trace.route === "supplied") warning = t("使用输入的字形流。","Using the supplied glyphs.");
+    if (r.trace.route === "library") warning = t("模型查到的词条 · ","Consulted entry · ") +
+        r.trace.key + t("　原图 ", "  Drawings ") + r.trace.addresses.length;
+    if (r.menu.edited) warning = t("手动选过字形 · ","Edited glyph · ")+warning;
+    if (r.trace.valid_utf8 === false) warning += t(" · 末尾字节不完整"," · Incomplete final bytes");
+    if (r.output.items.some(it=>it.text==="\ufffc"))
+      warning += t(" · 有未指向图片的占位符"," · Includes an unlinked placeholder");
+  }
   visible("resultNotice", warning);
   txt("resultNotice", warning);
   txt(
@@ -1494,8 +1635,11 @@ $("submit").onclick = () =>
       op: "generate",
       ...material(),
       route: route(),
+      visible: markPolicy(),
+      keep_ink: model?.desk?.keep_ink == null ? undefined : $("signs").value === "careful",
+      project_outlines: model?.desk?.outlines ? $("outlines").value === "exact" : undefined,
       bias:
-        mixed() && !numbers() && $("enableBias").checked
+        mixed() && !numbers() && !markPolicy() && $("enableBias").checked
           ? {
               step: +$("biasStep").value - 1,
               occurrence: +$("occurrence").value - 1,
@@ -1517,6 +1661,7 @@ $("submit").onclick = () =>
     $("answer").classList.add("streaming");
     try {
       const r = await stream(ask, (row) => {
+        paintEarly(row);
         if (row.event === "surface") {
           showInput(row.data);
           txt("sourceName", t("正在生成…", "Generating…"));
@@ -1534,9 +1679,11 @@ $("submit").onclick = () =>
           );
         }
       });
+      if (r.menu) markRequest = ask;
       answerView(r);
       if (conversation && r.raw && s.trim() && !scanAsk && s.length <= 8192 && r.reading.length <= 8192) {
         chat.push([s, r.reading]);
+        if (r.menu) markHistory = chat.at(-1);
         if (chat.length > 8) chat.shift();
         $("question").select();
       }
@@ -2060,6 +2207,8 @@ async function refresh() {
       if (preferred && [...$("route").options].some((o) => o.value === preferred))
         $("route").value = preferred;
       if (glyphChat()) $("limit").value = "256";
+      const paintRule = new URLSearchParams(location.search).get("ink");
+      if (["path","mass"].includes(paintRule)) $("markPolicy").value = paintRule;
       update();
       clearResult();
       stats();

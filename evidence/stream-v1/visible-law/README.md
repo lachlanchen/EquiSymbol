@@ -56,3 +56,46 @@ finally:
 ```
 
 The callback can return a physical `Edge` to select an available branch. It cannot supply an internal role or a stop. A second callback, `output(step, impression)`, receives the complete anonymous marks before the spelling is read into the next language state. A new photograph first enters the request's bank as an input. The writer can quote that original even without a transcription. It has no brush for inventing a historically correct unseen form.
+
+## Looking inside a real answer
+
+Start the [desk](../desk/) with `--visible-marks` alongside `--illustrated`
+or `--glyph-chat small`. Choose the output path in the decoding settings.
+On the research workstation [this view](http://127.0.0.1:8180/?mode=reference&ink=path)
+opens the independent reader. Every printable decision streams to the page
+as an anonymous image before the reader recovers the feedback code. Open
+**Before text encoding** to save that stream, inspect competing first
+marks or condition the remaining answer on a different mark. Small dots
+indicate boundaries, which never add punctuation to the answer.
+
+The desk replays the original request when a mark is changed. It checks
+the input, camera policy, history, model version and every preceding
+choice. It offers up to four high-mass options and the best path. Selecting
+a stop or supplying a token number is disallowed. Alternative continuations
+carry an edit label. A model response can still be inaccurate even when
+all the feedback codes agree with the displayed pixels.
+
+In a [browser check](browser.json) we asked for the pronunciation,
+early forms and origin of 山. The native writer returned 72 cells including
+two original drawings, in 40 actions and 112 decisions including boundaries.
+Changing the first picture decision by hand led to a 76-cell reply.
+Removing the edit restored the first answer byte for byte at the level of
+the visible rectangles. Supplying the full retrieved article reproduced it too.
+
+We then replaced one rectangle in that article with an
+[unlabelled seal photograph](https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/evidence/seal_radical_assessment/specimens/33ebc1b6696e0f1685fa352682c7533b9e7a58826f803f3f2df634661fd89b2f.jpg).
+The caller supplied no reading for the replacement. The first image in
+the answer changed to the exact 144 by 195 pixel photograph. Every other
+rectangle and all the text stayed fixed. This illustrates a failure as
+well as a capability. A correct pointer to the supplied caption can
+propagate a false attribution. The original English component note also
+falls short of a historical account. The demonstration is a repeated
+question and has no independent accuracy score.
+
+The [recount](../../../research/verify_stream_visible_desk.py) checks
+the five private event streams, early previews, coordinates, complete
+image bytes, probabilities and saved files. A display error in the first
+browser run assumed the older response schema. We fixed it before recording
+the five runs. The first successful query took 11.48 seconds after input
+inspection on a shared CPU. This time includes article handling and display
+preparation. The workstation also ran a training job.

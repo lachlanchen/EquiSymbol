@@ -235,6 +235,14 @@
                       <option>512</option>
                     </select></label
                   >
+                  <label id="spellingChoice" hidden>
+                    <span data-en="Output path">输出路径</span>
+                    <select id="markPolicy">
+                      <option value="" selected data-en="Standard">标准解码</option>
+                      <option value="path" data-en="Ink first · best path">字形优先 · 最佳路径</option>
+                      <option value="mass" data-en="Ink first · most likely mark">字形优先 · 逐格汇总</option>
+                    </select>
+                  </label>
                   <label id="outlineMode" hidden
                     ><span data-en="Font view">字形转写</span>
                     <select id="outlines">
@@ -345,6 +353,27 @@
                   <button id="articleSave" class="inline"><svg><use href="#down" /></svg> .eqg</button>
                 </div>
               </div>
+              <details id="painted" hidden>
+                <summary data-en="Before text encoding">编码前的字形</summary>
+                <div class="spread mid">
+                  <span class="note" id="markTally"></span>
+                  <div class="tools">
+                    <button class="inline" id="markPreview" data-en="View as image">纯图阅读</button>
+                    <button class="inline" id="markFile"><svg><use href="#down" /></svg> .eqg</button>
+                  </div>
+                </div>
+                <div id="markLine" role="group" aria-label="Generated glyphs"></div>
+                <div id="markSeek">
+                  <input id="markFocus" type="range" aria-label="Ink decision" min="1" max="1" />
+                  <span class="note mono" id="markAddress"></span>
+                </div>
+                <div id="markOptions" role="group" aria-label="Alternatives"></div>
+                <p id="markContext" class="note"></p>
+                <p class="note" data-en="Percentages sum over spellings with the same next mark. Borders show the actual choice. Select another mark to generate a new ending from the original request. A boundary ends the current unit.">
+                  百分比按下一个字形汇总。深色边框表示实际选择。点选其他字形，会从原问题重算后文。分隔标记只结束当前片段。
+                </p>
+                <button class="inline" id="unpaint" hidden data-en="Replay without edits">取消干预并重新生成</button>
+              </details>
               <details id="competition" hidden>
                 <summary data-en="How the model chose pictures">查看选图过程</summary>
                 <div id="focusBar">

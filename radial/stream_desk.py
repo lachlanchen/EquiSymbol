@@ -424,6 +424,7 @@ class Desk(Studio):
         self.sight = sight
         self.features = features
         self.extensions = extensions or {}
+        self.optical_decoders = dict.fromkeys(self.extensions.get("visible_marks", ()))
         if self.extensions:
             self.signature = hashlib.sha256(
                 orjson.dumps([self.signature, self.extensions], option=orjson.OPT_SORT_KEYS)
@@ -530,6 +531,10 @@ class Desk(Studio):
     def generate(self, q, obj, send, edited=None):
         a = self.agent
         route = obj.get("route", "native")
+        if obj.get("visible") is not None:
+            from .stream_visible_desk import run
+
+            return run(self, q, obj, send)
         if route in self.writers:
             return mixed(
                 self.writers[route], q, edited, obj, a.joint, send, reference=route == "reference", features=self.features
@@ -791,7 +796,7 @@ class Desk(Studio):
                 if edited is not None:
                     intercept = self.features.convey(edited)
                     edited = intercept.restored
-        if self.signs is not None and self.signs.readers:
+        if self.signs is not None and self.signs.readers and obj.get("visible") is None:
             from .stream_drawing_desk import consult, open_surface, compose
 
             link = consult(self, obj, source_original, q)
@@ -939,6 +944,7 @@ def main():
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
     cli.add_argument("--glyph-chat", nargs=2, metavar=("WRITER","SHA"),
                      help="Enable an illustrated chat adapter with its terminal fit digest")
+    cli.add_argument("--visible-marks", action="store_true", help="Show the glyphs before code readback")
     index_model = cli.add_mutually_exclusive_group()
     index_model.add_argument("--ink-index", metavar="SHA", help="Attach the visual article and example index")
     index_model.add_argument("--ink-examples-only", metavar="SHA", help="Attach a local vocabulary only")
@@ -1046,6 +1052,13 @@ def main():
             writers["glyph-chat"] = chat
             extensions["glyph_chat"] = dict(arm=arm, weights=pin, parameters=chat.sizes,
                                             text_only=not bool(a.partner.visual_parameters))
+        if p.visible_marks:
+            modes = ["reference"] if "reference" in writers and p.basis == "direct" else []
+            if p.glyph_chat and p.glyph_chat[0] in ("direct", "small"):
+                modes.append("glyph-chat")
+            if not modes:
+                cli.error("Use --illustrated with full precision or --glyph-chat direct/small")
+            extensions["visible_marks"] = modes
         inscriptions = None
         if p.inscriptions:
             from .stream_sign_readings import RecurrentSign, PIN as bronze_pin, WEIGHTS
