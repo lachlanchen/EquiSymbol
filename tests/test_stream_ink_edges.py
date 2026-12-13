@@ -102,3 +102,32 @@ def test_bootstrap_whole_pages():
         ci[b]["intact_vs_padding"]["limits"][0] < 2 / 3 < ci[b]["intact_vs_padding"]["limits"][1]
         for b in BOOKS
     )
+
+
+def test_replay_on_borders_and_scattered_ink():
+    from research.audit_stream_ink_edges import solve, inspect, CANDIDATES
+    from research.grade_stream_ink_edges import GRID, observe, old
+
+    rng = np.random.default_rng(785)
+    assert CANDIDATES == GRID
+    for h, w in [(1, 1), (120, 206), (2650, 1600)]:
+        plane = rng.random((h, w)) < 0.16
+        for box in [(0, 0, w, h), (w // 3, h // 3, w // 3 + 1, h // 3 + 1), (w // 4, h // 4, w, h)]:
+            pairs = solve(plane, box, CANDIDATES)
+            assert pairs == sweep(plane, box)
+            left = [0.08, 0.15, 0.18, 0.22]
+            ref = [dict(left=left, right=[0, 0, 1, 1])]
+            prop = dict(word=left)
+            v = observe(
+                (
+                    {"row": 0},
+                    {"box": list(box), "proposal": prop},
+                    left,
+                    [(0, 0, w, h)],
+                    plane,
+                    old.integral(plane),
+                ),
+                GRID,
+            )
+            unique = {r: inspect(plane, ref, 0, prop, r) for r in set(pairs)}
+            assert [unique[r] for r in pairs] == v
