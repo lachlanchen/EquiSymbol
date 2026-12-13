@@ -154,7 +154,33 @@ def grade(q, body, a, obs, lookup, gold, meta, script=None):
     )
 
 
-def references(a, j, route, manifest, truth, previous, oldmeta, oldrows):
+def resolved_targets(manifest, truth):
+    # make() shared one list across the two digest arrays. A double
+    # reversal cancelled there. The prompts and addressed items use the
+    # requested order. Reconcile hashes before the first answer is scored.
+    from research.stream_phrase_panel import revised
+
+    orders = []
+    qs = {(s["ordinal"], s["route"]): s["sha"] for s in manifest["cases"]}
+    for j, (v, x) in enumerate(zip(manifest["illustrated"], truth["control"], strict=True)):
+        key = x["key"]
+        stages = [k["stage"] for k in key["items"]]
+        assert v["target_sha"] == key["targets"] and len(set(key["targets"])) == 2
+        assert stages == v["answer_classes"] and len(set(stages)) == 2
+        for k, q in revised(j, x["word"], stages, x["english"], x["other"]).items():
+            assert qs[j, k] == h(q)
+        reverse = bool(j // 2 % 2)
+        ordered = v["target_sha"][::-1] if reverse else list(v["target_sha"])
+        orders.append(
+            dict(
+                id=v["id"], requested=stages, original=v["target_sha"], aligned=ordered, reversed=reverse
+            )
+        )
+    assert len(orders) == 128 and sum(s["reversed"] for s in orders) == 64
+    return orders
+
+
+def references(a, j, route, manifest, truth, previous, oldmeta, oldrows, orders):
     name = route.removeprefix("prior-")
     if route.startswith("prior-"):
         row = oldrows[j]
@@ -165,8 +191,8 @@ def references(a, j, route, manifest, truth, previous, oldmeta, oldrows):
         v = manifest["illustrated"][j]
         meta = dict(id=v["id"], group=v["family"], previous=v["previous"], reverse=False)
         row = dict(id=v["id"], head=x["word"], english=x["english"], donor=x["other"])
-        key = x["key"]
-        assert v["target_sha"] == key["targets"]
+        key = dict(x["key"], targets=orders[j]["aligned"])
+        assert v["id"] == orders[j]["id"]
     word = row[{"last": "donor", "english": "english"}.get(name, "head")]
     page = a.model.shelf.lookup(word)
     assert page.head == word
@@ -186,6 +212,7 @@ def main(pin):
     manifest = verify(p["panel"])
     assert manifest["key"] == sha(KEY)
     truth = read(KEY)
+    orders = resolved_targets(manifest, truth)
     previous = ref.key()
     oldmeta = ref.sealed(manifest["old"])["cases"]
     oldrows = read(ref.ROWS)
@@ -222,7 +249,7 @@ def main(pin):
                 row = grade(word, body, a, obs, page, None, meta)
             else:
                 word, page, gold, metadata, script = references(
-                    a, j, name, manifest, truth, previous, oldmeta, oldrows
+                    a, j, name, manifest, truth, previous, oldmeta, oldrows, orders
                 )
                 row = grade(word, body, a, obs, page, gold, metadata, script)
             details.append(row)
@@ -254,6 +281,7 @@ def main(pin):
             program=sha(__file__),
             freeze=pin,
             original=ORIGINAL,
+            figure_order=orders,
             control=repeat,
             seed=SEED,
             rows=save_rows(SCORES, details),
