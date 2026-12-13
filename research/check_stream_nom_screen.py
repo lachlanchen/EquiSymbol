@@ -121,6 +121,9 @@ def browser(pg, pin, marks, packet, w, seq):
     alt = pg.context.new_page()
     alt.set_content(paper.decode())
     expect(alt.locator("figure img")).to_have_count(n)
+    assert alt.locator("#word").is_checked() == marks["allow_selective"]
+    if marks["allow_selective"]:
+        expect(alt.locator("figcaption span:visible")).to_have_count(sum(marks["mask"]))
     alt.locator("#word").check()
     alt.locator("#weak").check()
     expect(alt.locator("figcaption span:visible")).to_have_count(n)
@@ -143,6 +146,7 @@ def main(pin):
     rec = PUB / "recount.json"
     if not __debug__ or sha(SOURCE) != SHEET:
         raise ValueError("unaligned deployment")
+    masks = None
     if sha(rec) == pin:
         report = read(rec)
         assert report["offer"] and sha(comparison.FREEZE) == report["freeze"]
@@ -154,13 +158,26 @@ def main(pin):
         from research import emit_stream_nom_adaptation as adapted
 
         path = adapted.PUBLIC / "recount.json"
-        assert pin and sha(path) == pin
+        stamp = path.parent / "confidence/verification.json"
+        if stamp.exists() and pin and sha(stamp) == pin:
+            from research.calibrate_stream_nom_confidence import DISPLAY, SEAL
+
+            review = read(stamp)
+            assert (
+                review["authorized"] and sha(path) == review["prior"] and sha(SEAL) == review["freeze"]
+            )
+            masks = {
+                p["source"]: p["shown"]["primary"] for p in load_rows(DISPLAY, read(SEAL)["decisions"])
+            }
+            assert len(masks) == 112
+        else:
+            assert pin and sha(path) == pin
         report = read(path)
         assert report["prefer"] and sha(adapted.SEAL) == report["source"]
         f = read(adapted.SEAL)
         arm_label = "trained"
         ledger = adapted.LEDGER
-        dest = path.with_name(PANEL.name)
+        dest = (stamp if masks else path).with_name(PANEL.name)
     assert not dest.exists()
     w = joint()
     with TemporaryDirectory(dir=PRIVATE) as tmp:
@@ -177,7 +194,8 @@ def main(pin):
         arm = previous["arms"][arm_label]
         assert (
             "".join(record["candidates"]) == arm["text"]
-            and record["mask"] == arm["mask"]
+            and record["mask"] == (masks[previous["source"]] if masks else arm["mask"])
+            and record["allow_selective"] == bool(masks)
             and arm["address"] == record["addresses"]
         )
         with sync_playwright() as p:
@@ -196,6 +214,7 @@ def main(pin):
         "stream_nom_projection.py",
         "stream_nom_page.py",
         "stream_nom_learned.py",
+        "stream_nom_confidence.py",
         "stream_desk.py",
         "stream_page_desk.py",
         "stream_nom_reader.py",

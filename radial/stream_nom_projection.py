@@ -40,6 +40,11 @@ class Projection:
     def load(cls, recount, *, root=HERE):
         root = Path(root)
         folder = root / PUBLIC
+        active = folder / "adaptation/confidence/verification.json"
+        if active.is_file() and sha256(active.read_bytes()).hexdigest() == recount:
+            from .stream_nom_confidence import calibrated
+
+            return calibrated(cls, root, recount)
         first = folder / "recount.json"
         if first.is_file() and sha256(first.read_bytes()).hexdigest() == recount:
             verified = json.loads(checked(first, recount))

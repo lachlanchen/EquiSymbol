@@ -39,3 +39,41 @@ def test_rare_failures_prevent_disclosure():
             cutoff(r, 97)
     with pytest.raises(ValueError):
         mask([0.2], [-0.1], 0.5)
+
+
+def test_calibration_binds_mask_and_recovers_earlier_denominators():
+    from radial.stream_nom_confidence import active_rule
+
+    for mode in ["ok", "rate", "lost", "decision", "mismatch"]:
+        v = dict(pages=1, emitted=95, assigned=90, all_right=81, high_named=5, high_right=5)
+        f = dict(pages=1, emitted=95, high_right=10)
+        review = dict(
+            authorized=True, crops=95, pages=1, freeze="A", prior="B", choice="C", threshold=0.75
+        )
+        r = dict(
+            freeze="A",
+            prior="B",
+            eligible=True,
+            totals=dict(primary=v),
+            conditions=dict(all=True, supplementary=True, retained=True),
+        )
+        if mode == "rate":
+            v["all_right"] = 80
+        if mode == "lost":
+            f["high_right"] = 11
+        if mode == "decision":
+            r["conditions"]["all"] = False
+        if mode == "mismatch":
+            review["threshold"] = 0.85
+        inputs = (
+            review,
+            r,
+            dict(choice="C", source="D", crops=95, pages=1),
+            dict(choices=dict(primary=0.75)),
+            dict(freeze="D", totals=dict(trained=f)),
+        )
+        if mode == "ok":
+            assert active_rule(*inputs) == 0.75
+        else:
+            with pytest.raises(ValueError):
+                active_rule(*inputs)
