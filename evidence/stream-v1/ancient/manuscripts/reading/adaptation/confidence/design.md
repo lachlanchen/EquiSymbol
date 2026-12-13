@@ -1,0 +1,13 @@
+# Which readings should the page disclose?
+
+The [updated camera](../) localized the same marks and attached many more correct names. Its development rule exposed only 115 hypotheses across 22,134 returned crops. We need to distinguish clear examples from hard ones without requiring a transcription to read a page or replacing its ink. The 112 evaluation pages are the same paired panel used before. Previously published totals inform this problem. No held errors will enter model selection or become labels during fitting.
+
+## Invariants and decision
+
+Use the original trained encoder, offset, type directions, output alphabet, addresses, ordered matches and 22,134 crops. The only intervention is a separate disclosure mask. Its inputs may use the image, selected row and measured scores, counts on training examples, other crops on the same page and fitted constants. Never look up a book, source identity, line address, codepoint or hand-written list of exceptions to choose which labels to show. The label itself and all original pixels must be identical before and after masking. Hiding the text must preserve a self-contained glyph stream.
+
+First diagnose calibration on the original 25 development pages. Lock an executable model, selection rule and acceptance target before accessing the old held prediction vectors for this comparison. Store only anonymous fit summaries and binary counts publicly. Measure returned labels relative to both the complete output and the earlier operating point. Count omissions, wrong labels and matched correct labels separately, including correct supplementary characters. Give each of the four assessment groups separately. Reveal all 112 page masks together before scoring.
+
+Use the [original acceptance criteria](../../../plan.md). Require 90% correct on **every assigned crop pooled**, counting unmatched rectangles as errors, and 90% among named aligned supplementary characters. Recover at least half of the 2,871 correct supplementary readings. Keep all three thresholds unchanged even if these conditions are unattainable at high coverage. If all pass, make calibrated suggestions available next to the images with an independent control to hide them. If any fail, leave automatic labels off and report the trade-off. Preserve the previous mask as a control. This is a study of repeated pages and supplies no guarantee about another book. It does not test semantic interpretation.
+
+Development and verification use one core, 5 GiB, zero swap and at most 30 minutes per stage. No new neural training. Reuse signed files. Do not distribute page images, individual readings, sources of personal data or labels from the scans.
