@@ -74,3 +74,18 @@ def test_only_true_spaces_change():
 
     assert grade.spacing("a b", "a\tb") == dict(space_error=1, space_added=0)
     assert grade.spacing("甲乙", "甲 乙") == dict(space_error=0, space_added=1)
+
+
+def test_recount_by_document():
+    from research import grade_stream_crop_readings as grade, check_stream_crop_readings as check
+
+    before = {k: np.arange(96, dtype=float) / 100 for k in check.METHODS}
+    before["cuts"] = 1 - before["field"]
+    before["tone"] = np.round(before["line"])
+    drift = []
+    result = grade.contrast(before, lower=True)
+    assert check.compare(result, before, drift, lower=True) == 5
+    assert max(drift) < 1e-12
+    result["tone_vs_line"]["limits"][0] += 0.01
+    with pytest.raises(AssertionError):
+        check.compare(result, before, drift, lower=True)
