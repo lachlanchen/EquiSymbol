@@ -1,0 +1,86 @@
+{
+  "arm": "native",
+  "bindings": {
+    "research/measure_stream_pointer.py": "5121f797665d9dbac5b2278bd4073cacd0ceaf6002d2a632f5fe2e9a757c2b62",
+    "radial/stream_pointer_attention.py": "813658f9fc1cbbf67bb70f0ae3651bb9c92910f66d621a9abb8d22787e4867dc",
+    "radial/stream_selection_base.py": "46063a15e72cc91d90eccdef3258d6a2dbb6e12b9a04ef80f7635bf09137216d",
+    "radial/stream_actions.py": "5fe4b77660f43f1dd3ad8e5789ba34cbf8eca9637c0c38582a88569370888775",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_language.py": "3f19c1914f0e0ca6f431246ccfa6853e147fc235bcd244cdd2ab4148b0fedde2",
+    "radial/stream_partner.py": "5a5bb794bf09f26b8a172d9bf9c2b5aa7a63c264b4234ffdbc775f459adf37cb",
+    "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+    "evidence/stream-v1/assistant/model.json": "e9a54e35e12f22ba3a0f013723ceebbde2fe7056f86559a15031a203b50de608",
+    "partner": "3126c8479e515f6164aa36c6cb05c298a4f35b0a17f27671dc3cdcaf2d36c936",
+    "hf": "dd63ed3b124232735b3dca1bfa28f9d6b0d3f7182afcb75dde8f3e724b2b22da"
+  },
+  "observation": "a37fc821d55042b9322e52fffe15861cd8700db33d8be01131386d27403c8ecc",
+  "material": "882d47b869e65b3fea0b9deae3461406b47b6d1a2e960ab779af89516c462f33",
+  "versions": {
+    "torch": "2.11.0",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "numpy": "2.2.6"
+  },
+  "counts": {
+    "queries": 67442,
+    "partitioned": 16,
+    "views": 67458,
+    "tokens": 15463707
+  },
+  "longest": 1024,
+  "positions": 44346941,
+  "prompts": "3f33970a421e708fc58c07ea02767c12e8193de27dc5e4fdd072c2e0b35a65da",
+  "model": {
+    "weights": "14af402b83d870b500daed387028ff906d158b42713b786e997eea303ded7779",
+    "parameters": 79524480
+  },
+  "checks": [
+    {
+      "tokens": 218,
+      "layers": 16,
+      "heads": 160,
+      "relative_l2": 0.001798139768652618,
+      "max_absolute": 0.008069992065429688,
+      "outputs": 10240
+    },
+    {
+      "tokens": 868,
+      "layers": 16,
+      "heads": 160,
+      "relative_l2": 0.0016826227074488997,
+      "max_absolute": 0.00778651237487793,
+      "outputs": 10240
+    }
+  ],
+  "seconds": 88.30414141714573,
+  "energy_before": {
+    "time": 1797203915.1123054,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 662268254039
+      }
+    ]
+  },
+  "energy_after": {
+    "time": 1797204004.673044,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 662287829565
+      }
+    ]
+  },
+  "measurements": "8e393baf5ae470f1130cfa2bb92b250eaefcaf73d29a36765a20288189320b40",
+  "cost": {
+    "wall_seconds": 98.33930731751025,
+    "cpu_seconds": 99.404313074,
+    "allocated": 662412800,
+    "reserved": 1665138688,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 8601874432,
+    "swap": 0
+  }
+}
