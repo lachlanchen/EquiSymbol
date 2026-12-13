@@ -26,7 +26,7 @@ def manifest(pin, proof):
     if not proof or sha(OUT) != proof:
         raise ValueError("Training replay required")
     x = read(OUT)
-    assert x["source"] == pin and x["verifier"] == sha(SCRIPT)
+    assert x["ram"]["seconds"] >= 0 and x["source"] == pin and x["verifier"] == sha(SCRIPT)
     m = data.authenticate(pin)
     assert x["order"] == m["order"] and x["ram"]["swap_bytes"] == m["usage"]["swap_bytes"] == 0
     return m
@@ -81,7 +81,7 @@ def samples(codec, joint, visible, q, p, w):
 
 
 def replay(pin):
-    start = perf_counter()
+    tic = perf_counter()
     cg = cpu()
     if OUT.exists():
         raise FileExistsError("Refuse to replace the replay")
@@ -233,7 +233,7 @@ def replay(pin):
         palette=len(bank),
         transcriptions=len(marked),
         sample=dict(sample),
-        ram=receipt(cg, start),
+        ram=receipt(cg, tic),
         verifier=sha(SCRIPT),
     )
     write(OUT, result)
