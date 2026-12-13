@@ -1,0 +1,81 @@
+"""No reference labels or fit weights required."""
+
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+import torch
+
+from radial.stream_visual_match import Compatibility, InkStem, features, prompt, OLD, SENSOR, RULES
+from research.prepare_stream_pair_training import WIDTH, problem
+
+
+def test_draws():
+    rng = np.random.default_rng(55)
+    for n in (2, 8, 17, 235):
+        records = [[i * 4 + j for j in range(1 + i % 4)] for i in range(n)]
+        d, c = problem(rng, records, 1500)
+        assert c["related"] + c["null"] + c["identical"] == 1500
+        for row in d:
+            q, keys, out = row[0], row[1 : 1 + c["keys"]], row[-1]
+            assert len(set(keys // 4)) == len(keys)
+            assert set(keys // 4).issubset(range(n))
+            assert (row[1 + c["keys"] : -1] == -1).all()
+            assert set(np.flatnonzero(keys // 4 == q // 4)) == ({out} if out != WIDTH else set())
+    with pytest.raises(ValueError):
+        problem(rng, [[0], [1]], 2)
+
+
+def batch():
+    torch.manual_seed(13)
+    records = [
+        SimpleNamespace(
+            prompt=[1, 16384, 16385, 12, 16386, 16384, 16387, 2],
+            positions=[1, 2, 4, 5, 6],
+            objects=[0, 1, 2, 3],
+        ),
+        SimpleNamespace(prompt=[1, 16384, 3, 16385, 2], positions=[1, 3], objects=[2, 0]),
+    ]
+    return records, torch.randn(4, OLD), torch.randn(4, SENSOR)
+
+
+def test_symmetric_masked_views_and_probability_gradients():
+    _, a, b = batch()
+    x = torch.cat((a, b), 1)[None]
+    same = torch.eye(4, dtype=torch.bool)[None]
+    scores = features(x, x, same, True)
+    torch.testing.assert_close(scores.transpose(1, 2), scores)
+    only = features(a[None], a[None], same, False)
+    assert only[..., 6:].eq(0).all() and torch.equal(scores[..., :6], only[..., :6])
+    net = Compatibility(True)
+    assert sum(z.numel() for z in net.parameters()) == 961
+    net(x, x, same).square().sum().backward()
+    assert all(w.grad is not None and w.grad.isfinite().all() for w in net.parameters())
+
+
+def test_content_and_strict_causality():
+    records, a, b = batch()
+    old = prompt(records, "cpu", a, "original").occurrences
+    for policy in RULES:
+        extra = None if policy in ("original", "calibrated") else a if policy == "practice" else b
+        net = Compatibility(policy == "joint") if policy in ("joint", "calibrated") else None
+        occ = prompt(records, "cpu", a, policy, comparison=extra, net=net).occurrences
+        torch.testing.assert_close(occ.features, old.features)
+        rays = occ.cues().reshape(2, 5, 5, 5)
+        assert rays[:, 0].eq(0).all() and rays[1, 2:].eq(0).all()
+        assert all(rays[:, i, :, i:].eq(0).all() for i in range(5))
+        if net:
+            state = occ.retrieval()
+            assert state[:, 0, -1].eq(1).all() and state[1, 2:, -1].eq(1).all()
+            torch.testing.assert_close(state.sum(2), torch.ones(2, 5))
+            other = a.clone()
+            other[3] += 10
+            updated = prompt(records, "cpu", other, policy, comparison=extra, net=net).occurrences
+            torch.testing.assert_close(updated.cues()[0, :20], occ.cues()[0, :20])
+
+
+def test_unindexed_stem():
+    stem = InkStem().eval()
+    assert not any(k in stem.state_dict() for k in ("atoms", "names"))
+    r = stem(torch.zeros(2, 48, 48, dtype=torch.uint8))
+    assert r.shape == (2, SENSOR) and r.eq(0).all()
