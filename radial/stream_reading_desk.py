@@ -24,6 +24,7 @@ class DeskReader:
     native: NativePen
     fit: str
     layout: object | None = None
+    language: object | None = None
 
 
 def attach(agent, pointer, outlines, fit):
@@ -294,7 +295,41 @@ def create(desk, reader, prompt, view, body, send):
     partner = body.get("partner", False)
     if not isinstance(partner, bool):
         raise ValueError("Select an available language backbone")
-    if mixed or partner:
+    lens = body.get("language_input")
+    frame = None
+    if lens is not None:
+        from .stream_page_language import PageLanguage
+        from .stream_language_view import framed
+        from .stream_desk import decode
+
+        # The adapted picture writer and this lexical reader have different
+        # output alphabets. Never silently exchange them.
+        host = desk.agent.partner
+        if partner or host is None or getattr(host, "basis", None) != "direct":
+            raise ValueError("Choose one locally installed language model")
+        if policy != "path":
+            raise ValueError("The separate language view requires lexical path decoding")
+        blob = None
+        if lens in ("photo", "combined"):
+            inp = body.get("input")
+            if not isinstance(inp, dict) or set(inp) != {"image"}:
+                raise ValueError("Use a complete page image for this view")
+            blob = decode(inp["image"])
+        pieces = framed(joint, view, prompt, mode, lens, blob)
+        if pieces.positions and not host.visual_parameters:
+            raise ValueError("No visual encoder installed")
+        if reader.language is None:
+            reader.language = PageLanguage(host)
+        q = pieces.prepare(reader.language)
+        reply = reader.language.generate(q, limit=limit, show=show)
+        raw = Folio(tuple(c for v in reply.strokes for c in v.surface.cells))
+        final = reply.reading
+        trace = tuple((len(v.surface), v.boundary) for v in reply.strokes)
+        text, status, signals = reply.text, reply.stop, reply.feedback
+        trim, supplied = 0, len(q.ids)
+        frame = pieces.describe()
+        route = "language-" + lens
+    elif mixed or partner:
         name = "glyph-chat" if partner else "reference"
         if name not in desk.writers:
             raise ValueError("Requested decoder is unavailable")
@@ -336,6 +371,7 @@ def create(desk, reader, prompt, view, body, send):
         answer=marked(desk, display),
         canonical=final.fingerprint,
         feedback=list(signals),
+        **(dict(input_view=frame) if frame is not None else {}),
         boundaries=trace,
         spelling=text,
         context=supplied,

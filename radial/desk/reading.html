@@ -169,9 +169,27 @@
             <label for="writer" data-en="Language model">语言模型</label>
             <select id="writer">
               <option value="local" data-en="EquiSymbol · own weights">EquiSymbol · 自训权重</option>
-              <option id="assisted" value="partner" hidden>EquiSymbol + Qwen</option>
+              <option id="partnerWords" value="language" hidden data-en="Glyphs + Qwen · words">
+                字形流 + Qwen · 文字
+              </option>
+              <option id="assisted" value="partner" hidden data-en="EquiSymbol + Qwen · illustrated">
+                EquiSymbol + Qwen · 图文
+              </option>
             </select>
-            <label for="ruleout" data-en="Visual decoding">字形解码</label>
+            <div id="languageView" hidden>
+              <label for="inputView" data-en="What Qwen sees">Qwen 读取的内容</label>
+              <select id="inputView">
+                <option value="reading" data-en="Glyph reading">字形读法</option>
+                <option id="include" value="combined" hidden data-en="Reading and original photo">
+                  读法和原照片
+                </option>
+                <option id="originalOnly" value="photo" hidden data-en="Original photo only">
+                  只看原照片
+                </option>
+              </select>
+              <p class="note" id="viewNote"></p>
+            </div>
+            <label id="ruleTag" for="ruleout" data-en="Visual decoding">字形解码</label>
             <select id="ruleout">
               <option value="path" data-en="Most probable word path">按词的最高概率</option>
               <option value="mass" data-en="Pool matching marks">合并相同字形的概率</option>

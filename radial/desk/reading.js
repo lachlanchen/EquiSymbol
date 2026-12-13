@@ -77,6 +77,27 @@ function action() {
   show("lineNote", isLineRule());
   set("lineValue", $("lineMinimum").value + "%");
   show("language", gen);
+  const paired = $("writer").value === "language";
+  const photo = !!source?.image;
+  if (!photo) $("inputView").value = "reading";
+  show("include", photo);
+  show("originalOnly", photo);
+  show("languageView", paired);
+  show("ruleout", !paired);
+  show("ruleTag", !paired);
+  if (paired)
+    set(
+      "viewNote",
+      $("inputView").value === "photo"
+        ? t(
+            "只使用照片和提问。调整字形读法不会影响这次回答。",
+            "Only the photo and question enter the model. Reading edits have no effect here.",
+          )
+        : t(
+            "未编码的字形以原顺序作为图像输入。回答先绘出字形，再读回为文字。",
+            "Unencoded shapes enter as pictures in reading order. The reply appears as marks before conversion to text.",
+          ),
+    );
   show("confidence", $("rule").value === "suggest");
   set("minLabel", $("minimum").value + "%");
   set(
@@ -156,6 +177,14 @@ $("task").onchange = () => {
   response = null;
   action();
 };
+$("inputView").onchange =
+  $("writer").onchange =
+  $("ruleout").onchange =
+    () => {
+      response = null;
+      show("reply", false);
+      action();
+    };
 $("question").oninput = () => {
   show("reply", false);
   response = null;
@@ -657,7 +686,10 @@ function answer(r) {
     const names = {
       native: "EquiSymbol",
       illustrated: t("EquiSymbol 图文", "EquiSymbol illustrated"),
-      partner: "EquiSymbol + Qwen",
+      partner: t("EquiSymbol + Qwen · 图文", "EquiSymbol + Qwen · illustrated"),
+      "language-reading": t("字形读法 + Qwen", "Glyph reading + Qwen"),
+      "language-combined": t("字形和原照 + Qwen", "Glyphs and photo + Qwen"),
+      "language-photo": t("原照 + Qwen", "Photo + Qwen"),
     };
     set(
       "answerLog",
@@ -667,6 +699,9 @@ function answer(r) {
         t(" 步", " steps") +
         "  ·  " +
         a.stop +
+        (a.input_view?.unknown?.length
+          ? t(" · 保留图像 ", " · Marks kept as images ") + a.input_view.unknown.length
+          : "") +
         (a.dropped ? t("  ·  截去开头 ", "  ·  Left-trimmed ") + a.dropped : ""),
     );
   }
@@ -723,7 +758,8 @@ async function run(opts = {}) {
     read: $("rule").value,
     threshold: Number($(isLineRule() ? "lineMinimum" : "minimum").value) / 100,
     question: ["ask", "select"].includes(task) || shortAnswer(task) ? $("question").value : "",
-    policy: $("ruleout").value,
+    policy: $("writer").value === "language" ? "path" : $("ruleout").value,
+    ...($("writer").value === "language" ? { language_input: $("inputView").value } : {}),
     partner: $("writer").value === "partner",
   };
   if (opts.override) body.observation = opts.override;
@@ -809,6 +845,7 @@ async function connect() {
     $("status").classList.add("ok");
     show("books", !!ex.page_glyphs);
     show("assisted", !!ex.glyph_chat);
+    show("partnerWords", !!d.desk.partner && d.desk.basis === "direct");
     locale();
     stage(false);
     if (params.get("example") === "ink") $("useSample").click();

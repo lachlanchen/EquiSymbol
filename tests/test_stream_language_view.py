@@ -104,3 +104,92 @@ def test_unlisted_shapes_are_inputs_even_with_exact_metadata(joint):
             q.spans, [s for s in q.pieces[1:] if isinstance(s, Plane)], strict=True
         )
     )
+
+
+def test_reentry_through_pure_image_and_code(joint):
+    from radial.answer_page import execute, encode, ingest
+    from radial.stream_page_language import Completion, Mark
+    from types import SimpleNamespace
+
+    spell = joint.alphabet.spelling
+    plain = spell.render("裂".encode())
+    ink = Glyph.from_image(Image.new("RGBA", (17, 19), (94, 55, 1, 255)))
+    initial = Folio(plain.cells + (ink,))
+    record = {}
+    encode(joint, initial, record, "manual")
+
+    class Model:
+        def __init__(self):
+            self.partner = self
+
+        def make(self, pieces, history):
+            assert isinstance(pieces[1], Plane) and pieces[1].kind == "cells"
+            assert pieces[1].source == Folio((ink,)).fingerprint and pieces[2] == "\n?"
+            return SimpleNamespace(describe=lambda: dict(parts=len(pieces)))
+
+        def generate(self, q, limit, show):
+            assert limit == 192
+            marks = (Mark(plain, "word"), Mark(Folio(()), "stop"))
+            for i, m in enumerate(marks):
+                show(i, m)
+            return Completion(marks, (1, 2), plain, "裂", "eos")
+
+    for k in ("html", "eqg"):
+        blob = record["manual." + k]
+        replay = ingest(joint, stream=blob)[0]
+        assert replay.strip_labels() == initial.strip_labels()
+        trace = []
+        assets, receipt = execute(
+            joint, Model(), dict(stream=blob), "?", show=lambda i, m: trace.append(m.boundary)
+        )
+        assert receipt["input"]["unknown"] == (1,) and trace == ["word", "stop"]
+        assert ingest(joint, stream=assets["answer.html"])[0].fingerprint == plain.fingerprint
+        assert receipt["answer"] == "裂" and receipt["stop"] == "eos"
+        assert receipt["visual_order"][1]["length"] == 0
+        assert assets["answer.eqg"] == assets["marks.eqg"]
+
+
+def test_api_sends_the_original_before_feedback(joint):
+    from types import SimpleNamespace
+    from radial.stream_page_language import Completion, Mark
+    from radial.stream_reading_desk import create
+    from base64 import b64encode
+
+    plain = joint.alphabet.spelling.render(b"A")
+
+    class Model:
+        def __init__(self):
+            self.partner = self
+            self.basis = "direct"
+            self.visual_parameters = 1
+
+        def make(self, pieces, history):
+            assert isinstance(pieces[0], Plane) and pieces[0].kind == "picture"
+            assert pieces[1] == expected
+            return SimpleNamespace(ids=(3, 1))
+
+        def generate(self, q, limit, show):
+            assert limit == 48
+            mark = Mark(plain, "word")
+            show(0, mark)
+            return Completion((mark,), (1,), plain, "A", "cap")
+
+    model = Model()
+    reader = SimpleNamespace(language=model)
+    desk = SimpleNamespace(agent=SimpleNamespace(joint=joint, partner=model), outlines=None)
+    for view in ["photo", "combined"]:
+        expected = reading("A" if view == "combined" else "", "A", "en")
+        body = dict(
+            language_input=view, task="answer-en", input=dict(image=b64encode(image()).decode("ascii"))
+        )
+        events = []
+        z = create(desk, reader, plain, plain, body, events.append)
+        assert z["route"] == "language-" + view and z["feedback"] == [1]
+        assert z["input_view"]["photo"] and z["context"] == 2
+        assert len(events) == 1 and len(events[0]["tiles"]) == 1 and "feedback" not in events[0]
+        with pytest.raises(ValueError):
+            create(desk, reader, plain, plain, dict(body, partner=True), events.append)
+        with pytest.raises(ValueError):
+            create(desk, reader, plain, plain, dict(body, policy="mass"), events.append)
+        with pytest.raises(ValueError):
+            create(desk, reader, plain, plain, dict(body, input=dict(text="A")), events.append)
