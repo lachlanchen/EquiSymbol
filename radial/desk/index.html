@@ -254,6 +254,13 @@
                       <option value="mass" data-en="Ink first · most likely mark">字形优先 · 逐格汇总</option>
                     </select>
                   </label>
+                  <label id="catalogueMode" hidden>
+                    <span data-en="Find the article">查找词条</span>
+                    <select id="catalogue">
+                      <option value="standard" selected data-en="Qwen">千问</option>
+                      <option value="native" data-en="EquiSymbol · experimental">EquiSymbol · 实验</option>
+                    </select>
+                  </label>
                   <label id="outlineMode" hidden
                     ><span data-en="Font view">字形转写</span>
                     <select id="outlines">
@@ -365,6 +372,11 @@
                 <div id="intervalScore" class="note"></div>
               </div>
               <div id="resultNotice" class="subtle" hidden></div>
+              <div id="edition" role="status" hidden>
+                <b id="editionTitle"></b>
+                <div id="editionLinks"></div>
+                <div id="editionScope"></div>
+              </div>
               <div class="spread mid" id="articleBar" hidden>
                 <span id="articleSummary" class="note"></span>
                 <div class="tools">

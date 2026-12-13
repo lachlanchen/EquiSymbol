@@ -1176,6 +1176,27 @@ dialog::backdrop {
   white-space: nowrap;
 }
 #readWarning,
+#edition {
+  margin: 9px 0;
+  padding: 9px 13px;
+  line-height: 1.6;
+  font-size: 13px;
+  color: var(--fern);
+  background: var(--pale);
+  border-inline-start: 3px solid var(--fern);
+  overflow-wrap: anywhere;
+}
+#edition[data-state="changed"] {
+  color: var(--ochre);
+  background: var(--warm);
+  border-color: var(--ochre);
+}
+#edition[data-state="unverified"] {
+  color: var(--soft);
+  background: var(--page);
+  border-color: var(--soft);
+}
+#editionScope { font-size: 12px; }
 #resultNotice {
   color: #945312;
   font-size: 13px;

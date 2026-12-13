@@ -225,6 +225,7 @@ function controls() {
     "increase",
     "occurrence",
     "markPolicy",
+    "catalogue",
     "markFocus",
     "focusStep",
     "rawCuts",
@@ -265,6 +266,7 @@ function controls() {
   $("edit").disabled = !input?.cells || busy;
   $("articleEdit").disabled = $("articleSave").disabled = busy || !result?.article;
   visible("spellingChoice", hasMarks());
+  visible("catalogueMode", catalogueAvailable());
   visible("weights", mixed() && !numbers() && !markPolicy());
   visible("printMode", model?.desk.sight && route() !== "partner" && !isPhoto() && route() !== "context");
   $("limit").closest("label").hidden = route() === "reference";
@@ -377,6 +379,7 @@ function clearInput() {
 function clearResult() {
   result = null;
   markRequest = markHistory = null;
+  visible("edition", false);
   visible("painted", false);
   visible("intervalPanel", false);
   visible("rest", true);
@@ -1435,10 +1438,37 @@ let markRequest = null;
 let markHistory = null;
 const hasMarks = () => model?.desk?.extensions?.visible_marks?.includes(route());
 const markPolicy = () => (hasMarks() && $("markPolicy").value) || undefined;
+const catalogueAvailable = () => !!(glyphChat() && markPolicy() && $("tools").checked &&
+    model.desk.extensions.visible_marks.includes("reference"));
+$("catalogue").onchange = () => clearResult();
+$("tools").addEventListener("change", controls);
 $("markPolicy").onchange = () => {
   clearResult();
   controls();
 };
+function showEdition(doc) {
+  const shown = !!doc && (doc.slots.length || doc.outputs.length);
+  visible("edition", shown);
+  if (!shown) return;
+  $("edition").dataset.state = doc.status;
+  const changed = doc.slots.filter(s => !s.identical).map(s => t(s.caption[1], s.caption[0]));
+  const label = doc.status === "identical"
+    ? t("图文与馆藏一致", "Matches the local edition")
+    : doc.status === "changed"
+      ? t("图形与馆藏不符 · ", "Drawings differ from the edition · ") + changed.join(" / ")
+      : t("无法核对来源", "Edition unverified");
+  txt("editionTitle", label);
+  const links = doc.outputs.map((r, i) => {
+    const stages = r.stages.map(s => t(s[1], s[0])).join(" / ");
+    const marks = r.input.map(x => x+1).join(", ");
+    return t("输出图 ", "Picture ") + (i+1) + (marks ? t(" ← 输入第 ", " ← input ") +
+      marks + t(" 格", "") : t(" · 输入中无相同图形", " · no matching input")) +
+      (stages ? " · " + stages : doc.status === "changed" ? t(" · 馆藏中未匹配", " · no match in this entry") : "");
+  });
+  txt("editionLinks", links.join("　|　"));
+  txt("editionScope", t("逐像素比对当前版本。释义和年代仍需查证。",
+    "Pixel comparison against the local edition. Interpretation and dates remain unchecked."));
+}
 function paintEarly(row) {
   if (row.event !== "marks") return;
   const answer = $("answer");
@@ -1662,6 +1692,8 @@ function answerView(r) {
     if (r.trace.route === "supplied") warning = t("使用输入的字形流。","Using the supplied glyphs.");
     if (r.trace.route === "library") warning = t("模型查到的词条 · ","Consulted entry · ") +
         r.trace.key + t("　原图 ", "  Drawings ") + r.trace.addresses.length;
+    if (r.trace.route === "native catalogue")
+      warning = t("EquiSymbol 查到的词条 · ", "EquiSymbol found · ") + r.trace.key;
     if (r.menu.edited) warning = t("手动选过字形 · ","Edited glyph · ")+warning;
     if (r.trace.valid_utf8 === false) warning += t(" · 末尾字节不完整"," · Incomplete final bytes");
     if (r.output.items.some(it=>it.text==="\ufffc"))
@@ -1670,6 +1702,7 @@ function answerView(r) {
   if (r.choice === "passage") warning = t(
     "模型必须选一段，即使原文没有答案。浅绿色标出所选原位。",
     "The model must choose a span even if the answer is absent. The selected source is highlighted in green.");
+  showEdition(r.trace.source_comparison);
   visible("resultNotice", warning);
   txt("resultNotice", warning);
   txt(
@@ -1703,6 +1736,7 @@ $("submit").onclick = () =>
       ...material(),
       route: route(),
       visible: markPolicy(),
+      catalogue: catalogueAvailable() ? $("catalogue").value : undefined,
       keep_ink: model?.desk?.keep_ink == null ? undefined : $("signs").value === "careful",
       project_outlines: model?.desk?.outlines ? $("outlines").value === "exact" : undefined,
       bias:
@@ -2276,6 +2310,8 @@ async function refresh() {
       if (glyphChat()) $("limit").value = "256";
       const paintRule = new URLSearchParams(location.search).get("ink");
       if (["path","mass"].includes(paintRule)) $("markPolicy").value = paintRule;
+      if (new URLSearchParams(location.search).get("catalogue") === "native" && catalogueAvailable())
+        $("catalogue").value = "native";
       update();
       clearResult();
       stats();

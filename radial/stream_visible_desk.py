@@ -149,6 +149,13 @@ def run(desk, q, obj, send):
             "project_outlines",
         )
     }
+    title_model = obj.get("catalogue", "standard")
+    if title_model not in ("standard", "native"):
+        raise ValueError("Unknown catalogue reader")
+    if title_model == "native":
+        if name != "glyph-chat" or "reference" not in desk.optical_decoders:
+            raise ValueError("The joint catalogue requires both writers")
+        key["catalogue"] = title_model
     key.update(model=desk.signature, limit=limit)
     view = Microscope(policy, orjson.dumps(key, option=orjson.OPT_SORT_KEYS), obj.get("choices", []))
     # Cached alphabet and model, request-local state, no second weight load.
@@ -181,10 +188,18 @@ def run(desk, q, obj, send):
             )
         )
 
+    combined = None
+    request = dict(limit=limit, policy=policy, visit=view.watch, output=show)
     try:
-        answer = session.answer(
-            q, consult=consult, limit=limit, policy=policy, visit=view.watch, output=show
-        )
+        if consult and title_model == "native":
+            from .stream_joint_consultation import ConsultationWriter
+
+            combined = ConsultationWriter(desk.writers["reference"], session).answer(q, **request)
+            answer = combined.reply
+            if answer is None:
+                raise LookupError("No article found for the model's title")
+        else:
+            answer = session.answer(q, consult=consult, **request)
     except LookupError as exc:
         if str(exc) == "No article found for the model's title":
             raise ValueError(
@@ -194,15 +209,21 @@ def run(desk, q, obj, send):
     menus = view.check(answer.ink)
     f = answer.physical()
     result = answer.result
-    found = answer.route == "library"
+    found = answer.route in ("library", "native catalogue")
     shelf = agent.model.shelf
     page = shelf.lookup(answer.title) if found else None
+    comparison = combined.evidence if combined is not None else None
+    if combined is None and session.article is not None and (found or answer.route == "supplied"):
+        from .stream_source_evidence import examine
+
+        comparison = examine(writer.joint, shelf, session.article, answer.visual)
     pre = packet(writer.joint, f, detail=False)
     speaker = "EquiSymbol" if writer.native else "EquiSymbol + Qwen"
     trace = dict(
         route=answer.route,
         found=found,
         key=answer.title,
+        source_comparison=comparison,
         valid_utf8=result.valid_utf8,
         addresses=result.addresses,
         source=[g.digest for g in answer.source.cells],

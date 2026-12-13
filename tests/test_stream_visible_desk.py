@@ -113,6 +113,15 @@ def test_loopback_real_native_network_with_repeated_glyphs(monkeypatch):
     monkeypatch.setattr(Pen, "choose", before)
     reply = run(desk, q, request, send)
     assert orjson.loads(orjson.dumps(reply))["menu"]["frames"]
+    check = reply["trace"]["source_comparison"]
+    assert check["status"] == "unverified" and not check["slots"]
+    for record in check["outputs"]:
+        assert record["input"] == [j for j, g in enumerate(marks.cells) if g.digest == record["pixels"]]
+        assert not record["stages"]
+    with pytest.raises(ValueError, match="catalogue"):
+        run(desk, q, dict(request, catalogue="default"), send)
+    with pytest.raises(ValueError, match="both writers"):
+        run(desk, q, dict(request, catalogue="native"), send)
     assert reply["trace"]["source"] == [marks.cells[0].digest, marks.cells[1].digest]
     assert len(reply["trace"]["actions"]) == len(events)
     pre = joint.read(loads(decode(reply["pre"]["eqg"]), joint)).cells
