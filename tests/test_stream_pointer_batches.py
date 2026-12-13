@@ -24,6 +24,42 @@ def roster():
     )
 
 
+def test_matched_fit_step():
+    from research.train_stream_image_pointer import (
+        Pointer,
+        tensors,
+        digest,
+        parameters,
+        update,
+        NAMES,
+        WIDTHS,
+    )
+
+    r = roster()
+    source = np.arange(1, 30)
+    local = np.arange(29 * 48, dtype=np.uint8).reshape(29, 48)
+    cache = np.full((29, 448), 15, dtype=np.uint8)
+    truth = np.array([4 * 96, 0, 96, 5, 0])
+    bank = torch.randn((30, 384), dtype=torch.float16)
+    starts = set()
+    for arm in NAMES:
+        torch.manual_seed(125395)
+        net = Pointer(arm)
+        initial = tensors(net)
+        starts.add(digest(initial))
+        opt = parameters(net, False)
+        attention = cache[:, : WIDTHS[arm]] if WIDTHS[arm] else None
+        data = Measurements(r, source, truth, local, attention, "cpu", 1024)
+        page, loc = data.batch(64, [1, 2, 3, 0])
+        loss, exact, norm = update(net, bank, opt, page, loc, 0.0006)
+        assert loss.shape == (4,) and exact.shape == (4,) and norm.isfinite().all()
+        assert loss[2].item() == 0 and exact[2]
+        assert torch.equal(initial["mass.weight"], net.mass.weight) == (arm == "image")
+        assert not torch.equal(initial["length"], net.length)
+        assert digest(tensors(net)) != digest(initial)
+    assert len(starts) == 1
+
+
 def test_balanced():
     rows = roster()
     expected = plans(rows)
