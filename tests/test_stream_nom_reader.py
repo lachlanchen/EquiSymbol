@@ -127,3 +127,28 @@ def test_mask_counts_unmatched_crops():
     assert admit(w)["name"]
     w["improved"] = 2
     assert not admit(w)["name"]
+
+
+def test_independent_census_and_address_rebuild():
+    from research import recount_stream_nom_reader as check
+    from research import stream_manuscript_order as o
+    from radial.stream_factor_code import Factors
+    from base64 import b64encode
+    from rapidfuzz.distance import Levenshtein
+
+    for text in ["A", "ABC", "CT𠀀𠀀", "天文", ""]:
+        for label in ["A𠀀", "", "CBT"]:
+            assert check.edits(text, label) == Levenshtein.distance(text, label)
+    rng = np.random.default_rng(897)
+    for _ in range(80):
+        chars = [dict(bbox_px=[int(x), 0, 5, 4]) for x in rng.integers(0, 10, 8)]
+        rect = [[int(x), 0, int(x) + 6, 4] for x in rng.integers(0, 10, 18)]
+        truth = o.xyxy([z["bbox_px"] for z in chars])
+        pairs = o.measure(truth, rect)["chain"]
+        assert check.aligned(chars, rect, pairs) == dict(pairs)
+    for n in [11, 100, 37000, 89000]:
+        book = "".join(chr(0x20000 + i) for i in range(n))
+        addrs = [0, 2, n - 1]
+        check.reproduce(
+            dict(text="".join(book[i] for i in addrs), address=b64encode(Factors(n).pack(addrs))), book
+        )
