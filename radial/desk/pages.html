@@ -103,6 +103,13 @@
                 </p>
               </div>
             </div>
+            <div class="retrieve" id="retrieve" hidden>
+              <button id="find" disabled>
+                <svg><use href="#view" /></svg><span data-en="Find all on page">查找全页同形字</span>
+              </button>
+              <button id="fromLeaf" class="outline" data-en="Another page">另页选字</button>
+              <input type="file" id="donorFile" accept="image/*,.eqg" hidden />
+            </div>
             <form id="ask">
               <label for="question" data-en="Question · @ inserts the glyph">问题 · @ 处插入字形</label>
               <textarea id="question" rows="2" maxlength="512" required></textarea>
@@ -127,6 +134,20 @@
               <span data-en="The reply will appear here, including signs with no character code."
                 >等待提问。没有字符编码的字也能原样显示。</span
               >
+            </div>
+            <div hidden id="occurrences">
+              <div class="row">
+                <strong id="searchTitle" aria-live="polite"></strong>
+                <span class="muted" id="searchMode"></span>
+              </div>
+              <div id="spots"></div>
+              <div class="row">
+                <button id="getSet" class="soft">
+                  <svg><use href="#save" /></svg><span data-en="Matches .eqg">字形流 .eqg</span>
+                </button>
+                <button id="getScores" class="soft" data-en="All scores .json">各字位分数 .json</button>
+              </div>
+              <p id="searchNote" class="warn"></p>
             </div>
             <div hidden id="returned">
               <div class="trio">
@@ -181,9 +202,7 @@
                 <label
                   ><span data-en="Position">字位</span> <input type="number" id="slot" min="1" value="1"
                 /></label>
-                <label
-                  >Δ <input id="bias" type="number" min="-64" max="64" step="0.5" value="8"
-                /></label>
+                <label>Δ <input id="bias" type="number" min="-64" max="64" step="0.5" value="8" /></label>
                 <button id="override" class="outline" data-en="Apply">试改</button>
                 <button id="undo" data-en="Restore">还原</button>
               </div>
@@ -204,11 +223,19 @@
         </div>
         <div id="strip" tabindex="0"></div>
       </section>
+      <dialog id="donor" aria-labelledby="otherTitle">
+        <div class="row">
+          <h2 id="otherTitle" data-en="Choose a sign from the second page">从第二页选择样字</h2>
+          <button class="outline" id="closeDonor" data-en="Close">关闭</button>
+        </div>
+        <p id="otherSummary"></p>
+        <div id="otherSpots"></div>
+      </dialog>
       <footer>
         <p
-          data-en="Research reader for vertical print. Best with one distinctive sign. Separators, repeated or missing signs, and unfamiliar questions can cause errors. A match is not a transcription."
+          data-en="Research reader for vertical print. Search may miss a sign or highlight similar ink. A match alone cannot establish a reading. For a question about adjacent signs, use one distinctive example."
         >
-          适合竖排印本中只出现一次的字。分栏、重字、缺字和陌生问法都可能造成错误。视觉匹配不能证明读音或字义。
+          适用于竖排印本。检索可能漏字或把相似的字形混在一起。视觉匹配不能证明读音或字义。询问相邻字时，建议选用本页只出现一次的字。
         </p>
         <p id="source" hidden>
           <a

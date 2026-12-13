@@ -28,6 +28,7 @@ let model = null,
   cue = null,
   hover = -1,
   answer = null,
+  matches = null,
   originalQuestion = null;
 const box = $("paper"),
   strip = $("strip");
@@ -55,10 +56,13 @@ function setBusy(on) {
   busy = on;
   document.body.classList.toggle("busy", on);
   change(["open", "useSign", "example", "typed", "locale", "question"], on || !model);
+  change(["find"], on || !view || !cue);
+  change(["fromLeaf"], on || !model || !view);
   change(["boxes"], on || !image || !view?.boxes?.length);
   change(["getPage"], on || !view);
   $("reuse").disabled = on || !view?.memory;
-  change(["override", "run"], on || !view || !cue);
+  change(["run"], on || !view || !cue);
+  change(["override"], on || !answer);
   change(["undo"], on || !answer?.trace?.edited);
   change(["trace", "qwire", "bias", "slot"], on || !answer);
   $("question").readOnly = !!originalQuestion;
@@ -170,6 +174,11 @@ function paint() {
       rect(j, "#bb4318", w, "#e3691819");
     }
   }
+  if (matches)
+    for (const j of matches.positions) {
+      rect(j, "#fffdf5", w * 2.1);
+      rect(j, "#bb4318", w, "#e3691819");
+    }
   if (hover >= 0) rect(hover, "#fff9df", w, "#fff9df35");
   show("tip", hover >= 0);
   if (hover >= 0) text("tip", "#" + fmt(hover));
@@ -179,9 +188,17 @@ function highlight() {
   for (let j = 0; j < strip.children.length; j++) {
     const btn = strip.children[j];
     btn.classList.toggle("matched", answer?.match.strongest === j);
-    btn.classList.toggle("written", !!answer?.positions.flat().includes(j));
+    btn.classList.toggle(
+      "written",
+      !!answer?.positions.flat().includes(j) || !!matches?.positions.includes(j),
+    );
     btn.classList.toggle("selected", cue?.at === j);
-    if (answer?.positions[0]?.[0] === j || (!answer && cue?.at === j)) focus = btn;
+    if (
+      answer?.positions[0]?.[0] === j ||
+      matches?.positions[0] === j ||
+      (!matches && !answer && cue?.at === j)
+    )
+      focus = btn;
   }
   if (focus) strip.scrollLeft = focus.offsetLeft - strip.offsetLeft - strip.clientWidth / 2;
   paint();
@@ -232,6 +249,9 @@ function locate(e) {
 }
 function reset() {
   answer = null;
+  matches = null;
+  show("occurrences", false);
+  $("spots").replaceChildren();
   show("returned", false);
   show("pending", true);
   text("elapsed", "");
@@ -349,9 +369,11 @@ function drawField(s) {
   const c = $("bars").getContext("2d"),
     d = s.conditional;
   c.clearRect(0, 0, 720, 92);
-  const max = Math.max(...d);
+  const max = matches ? 1 : Math.max(...d);
   d.forEach((v, i) => {
-    c.fillStyle = answer.positions.flat().includes(i) ? "#b94520" : "#21604d";
+    c.fillStyle = (matches?.positions || answer?.positions.flat() || []).includes(i)
+      ? "#b94520"
+      : "#21604d";
     c.fillRect((i * 720) / d.length, 88, Math.max(1, 720 / d.length - 1), -Math.max(2, (v * 85) / max));
   });
 }
@@ -430,6 +452,9 @@ async function run(edit = false) {
   await action(t("正在读图…", "Reading…"), async () => {
     show("returned", false);
     show("pending", true);
+    matches = null;
+    show("occurrences", false);
+    highlight();
     const reply = await rpc({
       op: "leaf",
       page: view.eqg,
@@ -458,7 +483,8 @@ $("locale").onclick = () => {
   localize();
   stats();
   if (i >= 0 && !originalQuestion) pick(i);
-  if (answer && i >= 0 && !originalQuestion) reset();
+  if (matches) showMatches();
+  else if (answer && i >= 0 && !originalQuestion) reset();
   else reveal();
 };
 $("reuse").onchange = () => reset();
@@ -477,7 +503,7 @@ $("typed").oninput = (e) => {
   changeCue({ type: word }, null, t("标准字形", "Typeset"));
   text("key", word);
 };
-$("typed").oncompositionend = () => $("typed").oninput({});
+$("typed").oncompositionend = (e) => $("typed").oninput(e);
 $("question").oninput = () => {
   active();
   reset();
@@ -533,6 +559,134 @@ for (const event of ["dragenter", "dragover", "drop"])
     if (event === "drop" && e.dataTransfer.files.length && model)
       action(t("正在分字…", "Finding signs…"), () => openPage(e.dataTransfer.files[0], false));
   });
+function signButton(node, index, src, onClick) {
+  const b = document.createElement("button");
+  b.type = "button";
+  if (src) {
+    const img = new Image();
+    img.alt = "";
+    img.src = src;
+    img.loading = "lazy";
+    b.append(img);
+  }
+  b.append(document.createTextNode(fmt(index)));
+  b.onclick = onClick;
+  node.append(b);
+  return b;
+}
+
+function showMatches() {
+  if (!matches) return;
+  show("returned", false);
+  show("pending", false);
+  show("occurrences", true);
+  const n = matches.positions.length,
+    rendered = matches.trace.mode === "print";
+  text("elapsed", t("整页检索", "Page search") + " · " + matches.model_seconds.toFixed(2) + " s");
+  text(
+    "searchTitle",
+    n
+      ? t("找到 " + n + " 处候选", n + (n === 1 ? " possible match" : " possible matches"))
+      : t("未找到可靠匹配", "No confident matches"),
+  );
+  text("searchMode", rendered ? t("印刷字形", "Typeset") : t("原图字形", "Ink"));
+  photo("key", matches.cue.items[0]?.src ? png(matches.cue.items[0].src) : null, t("样字", "Cue"));
+  $("spots").replaceChildren();
+  matches.positions.forEach((j, index) => {
+    const data = matches.output.items[index]?.src;
+    const b = signButton($("spots"), j, crop(j) || (data && png(data)), () => {
+      const target = strip.children[j];
+      if (target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+    });
+    b.onfocus = b.onmouseenter = () => {
+      hover = j;
+      paint();
+    };
+    b.onblur = b.onmouseleave = () => {
+      hover = -1;
+      paint();
+    };
+    b.title = t("在字形流中定位", "Show in page stream") + " · " + matches.trace.logits[j].toFixed(2);
+  });
+  $("getSet").disabled = !n;
+  text(
+    "searchNote",
+    n
+      ? t(
+          "按阅读顺序保留原图，请对照原页核实。",
+          "Original crops in reading order. Check against the page.",
+        )
+      : t(
+          "未超过门槛也可能是漏字。可以换一个样字再试。",
+          "A missed sign is possible. Try another example.",
+        ),
+  );
+  text(
+    "metrics",
+    t("选取分数达到门槛的全部字位。门槛 ", "All positions scoring at least ") +
+      matches.trace.threshold.toFixed(3) +
+      t("。柱高是分数的 S 形变换。", " on the logit scale. Bars show the sigmoid."),
+  );
+  drawField({ conditional: matches.trace.logits.map((v) => 1 / (1 + Math.exp(-v))) });
+  highlight();
+}
+
+$("getSet").onclick = () => download("matches.eqg", matches.output.eqg);
+$("getScores").onclick = () =>
+  save("search.json", new Blob([JSON.stringify(matches.trace, null, 2)], { type: "application/json" }));
+$("find").onclick = () => {
+  if (!view || !cue || busy) return;
+  reset();
+  action(t("正在查找…", "Searching…"), async () => {
+    const r = await rpc({
+      op: "find-sign",
+      page: view.eqg,
+      page_fingerprint: view.fingerprint,
+      cue,
+      memory: $("reuse").checked && view.memory ? view.memory : undefined,
+    });
+    if (r.page !== view.fingerprint || r.positions.length !== r.output.cells)
+      throw Error(t("字形流不一致", "Output stream mismatch"));
+    matches = r;
+    showMatches();
+  });
+};
+
+async function importLeaf(file) {
+  const encoded = /\.eqg$/i.test(file.name),
+    raw = await readFile(file);
+  const other = await rpc({ op: "layout", ...(encoded ? { page: raw } : { image: raw }) });
+  const grid = $("otherSpots");
+  grid.replaceChildren();
+  text("otherSummary", file.name + " · " + other.page.cells + t(" 字位", " positions"));
+  other.page.items.forEach((cell, position) => {
+    signButton(grid, position, cell.src && png(cell.src), () => {
+      $("donor").close();
+      action(t("取出样字…", "Opening sign…"), async () => {
+        const s = await rpc({
+          op: "take-sign",
+          page: other.page.eqg,
+          page_fingerprint: other.page.fingerprint,
+          position,
+        });
+        changeCue(
+          { glyph: s.eqg },
+          s.items[0]?.src ? png(s.items[0].src) : null,
+          t("另页", "Other page") + " · " + fmt(position),
+        );
+      });
+    });
+  });
+  $("donor").showModal();
+  grid.scrollTop = 0;
+}
+$("closeDonor").onclick = () => $("donor").close();
+$("donor").onclose = () => $("otherSpots").replaceChildren();
+$("fromLeaf").onclick = () => $("donorFile").click();
+accept("donorFile", importLeaf);
 async function boot() {
   localize();
   setBusy(true);
@@ -546,6 +700,7 @@ async function boot() {
     model = m;
     document.body.classList.add("ready");
     localize();
+    show("retrieve", !!model.desk.extensions.find_glyphs);
     show("example", !!model.desk.extensions.page_glyphs.examples);
     setBusy(false);
     if (!$("example").hidden) $("example").click();

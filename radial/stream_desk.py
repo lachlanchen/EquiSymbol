@@ -401,6 +401,7 @@ class Desk(Studio):
         self.pages = pages
         self.manuscript = None
         self.page_features = None
+        self.search = None
         self.leaves = {}
         self.writers = writers or {}
         self.sight = sight
@@ -582,6 +583,11 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work in ("take-sign", "find-sign"):
+            from .stream_search_desk import request
+
+            send(request(self, obj))
+            return
         if work in ("layout", "leaf", "peek-leaf"):
             from .stream_page_desk import request
 
@@ -891,6 +897,7 @@ def main():
         "--affinity", action="store_true", help="Compare visual surfaces with the handwriting encoder"
     )
     cli.add_argument("--match-glyphs", action="store_true", help="Use the causal two-encoder comparison in the mixed writer")
+    cli.add_argument("--find-glyphs", action="store_true", help="Locate repeated signs and allow empty returns on vertical pages")
     cli.add_argument("--page-glyphs", action="store_true", help="Offer original neighboring pictures on vertical manuscript pages")
     cli.add_argument("--mixed-partner", help="Partner picture word release SHA")
     print_model = cli.add_mutually_exclusive_group()
@@ -919,6 +926,8 @@ def main():
         cli.error("Supply the --mixed release with --affinity")
     if p.match_glyphs and (p.affinity or not p.mixed):
         cli.error("Use --match-glyphs with --mixed and omit --affinity")
+    if p.find_glyphs and not p.page_glyphs:
+        cli.error("Use --find-glyphs with --page-glyphs")
     if p.page_glyphs and not p.match_glyphs:
         cli.error("Use --page-glyphs with --mixed and --match-glyphs")
     opts = {"device": p.partner} if p.partner else None
@@ -1041,6 +1050,11 @@ def main():
             from .stream_page_desk import attach as attach_page
 
             page_model, leaves, extensions["page_glyphs"] = attach_page(writers["mixed"], demo=p.local_plates)
+        search = None
+        if p.find_glyphs:
+            from .stream_search_desk import attach as attach_search
+
+            search, extensions["find_glyphs"] = attach_search(page_model, outlines)
         if p.reading_room:
             from .stream_reading_room import ReadingRoom
             a.model.shelf=ReadingRoom.extend(a.model.shelf,HERE,p.reading_room)
@@ -1061,6 +1075,7 @@ def main():
             inscriptions=inscriptions,
         )
         app.manuscript, app.leaves = page_model, leaves
+        app.search = search
         if page_model is not None:
             from .stream_page_memory import Reuse
 

@@ -806,3 +806,95 @@ footer a {
     margin-left: auto;
   }
 }
+
+.retrieve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0.65rem 0 0.9rem;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 0.9rem;
+}
+#find {
+  flex: 1;
+  color: var(--forest);
+  background: #e6f0e8;
+  border: 1px solid #c7dbcb;
+}
+#find:hover:not(:disabled) {
+  background: #d9eadd;
+}
+#occurrences {
+  margin-top: 12px;
+}
+#searchTitle {
+  font: 500 17px/1.3 var(--book);
+  color: var(--red);
+}
+#spots,
+#otherSpots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+  gap: 7px;
+  margin: 0.7rem 0;
+  max-height: 230px;
+  overflow: auto;
+  padding: 3px;
+}
+#spots button,
+#otherSpots button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  color: var(--dim);
+  padding: 6px 0;
+  font: 11px/1.3 var(--mono);
+  height: 84px;
+  gap: 4px;
+}
+#spots button:hover,
+#otherSpots button:hover,
+#spots button:focus-visible,
+#otherSpots button:focus-visible {
+  color: var(--red);
+  border-color: var(--red);
+}
+#spots img,
+#otherSpots img {
+  object-fit: contain;
+  width: 48px;
+  height: 53px;
+}
+#spots:empty {
+  display: none;
+}
+#donor {
+  width: min(750px, 94vw);
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 20px;
+}
+#donor::backdrop {
+  background: #142d2377;
+}
+#otherSpots {
+  max-height: 64vh;
+}
+#searchNote {
+  margin-bottom: 2px;
+}
+#occurrences .row {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#find svg,
+#getSet svg {
+  width: 16px;
+  height: 16px;
+}
