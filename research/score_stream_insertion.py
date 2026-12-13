@@ -106,7 +106,12 @@ def repeat(a, item, u, old, grade, row):
                 assert not metrics["span"] or metrics["title"]
         if arm == "paired":
             assert all(grade["rows"][arm][k] == v for k, v in metrics.items())
-            assert grade["detail"][arm] == detail
+            # Only the original archive has writer decisions on repeated
+            # questions. Compare all shared fields and require exactly that scope.
+            full = grade["detail"][arm]
+            extra = {"stop", "output", "positions"} if task in prior.WRITE else set()
+            assert set(full) == set(detail) | extra
+            assert {k: full[k] for k in detail} == detail
         out["rows"][arm] = metrics
         out["detail"][arm] = dict(detail, position=point(r))
     return out
