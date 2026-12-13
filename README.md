@@ -8,7 +8,9 @@
 
 EquiSymbol can keep a drawing in a sentence even when the drawing has no character code. The model takes typed text, a scan or an editable stream of glyphs. The [local workspace](evidence/stream-v1/desk/README.md) exposes that stream at both ends. In a browser test we changed the drawing under a printed caption. The chart reader selected the same position and returned every pixel of the new drawing.
 
-[![An unencoded symbol inside a Chinese sentence in the EquiSymbol editor](evidence/stream-v1/desk/intervention.png)](evidence/stream-v1/desk/browser.json)
+The [visual layer](evidence/stream-v1/desk/reading-room/) exposes 128 learned features per picture alongside its original pixels. You can save an unnamed glyph, change its proposed reading and recover the original. [Download this example](evidence/stream-v1/desk/reading-room/drawing-layer.eqv) or [view the full workspace](evidence/stream-v1/desk/intervention.png).
+
+[![An unencoded drawing inside a sentence, with its measured activations and uncertain reading](evidence/stream-v1/desk/reading-room/drawing-layer.png)](evidence/stream-v1/desk/reading-room/)
 
 [![Three uncommon signs, two identical water forms and three visually identical letters](evidence/stream-v1/impressions/ink-only.png)](evidence/stream-v1/impressions/README.md)
 

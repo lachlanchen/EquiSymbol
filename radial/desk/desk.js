@@ -464,9 +464,7 @@ function update() {
       t("模型与字形模块", "Backbone and camera") +
       " " +
       million(
-        model.parameters +
-          model.desk.ink +
-          Object.values(model.desk.selectors).reduce((a, b) => a + b, 0),
+        model.parameters + model.desk.ink + Object.values(model.desk.selectors).reduce((a, b) => a + b, 0),
       ) +
       (model.desk.partner
         ? "  +  Qwen3-VL  " + (model.desk.partner.parameters / 1e9).toFixed(2) + "B"
@@ -657,6 +655,23 @@ function upload(f) {
       update();
       return;
     }
+    if (/\.eqv$/i.test(f.name)) {
+      const imported = await stream({ op: "feature", eqv: await readFile(f) });
+      await srcOpen(asFile(imported.value), f.name, "", true);
+      if (input?.fingerprint === imported.value.fingerprint) {
+        source.importedFeature = imported.feature;
+        input.importedFeature = imported.feature;
+        txt(
+          "inField",
+          t(
+            "导入的字形 · 生成时仅采用原始像素 · 点选查看",
+            "Imported feature · Only pixels used for generation · Select to inspect",
+          ),
+        );
+        visible("inField", true);
+      }
+      return;
+    }
     if (/\.eqh$/i.test(f.name)) {
       if (!model?.desk?.outlines)
         throw Error(t("请先装入字形索引。", "The outline inventory is unavailable."));
@@ -698,8 +713,7 @@ $("qfileName").onclick = () => {
   clearQuestion();
   controls();
 };
-$("showScan").onclick = () =>
-  source.image ? viewer(source.name, source.image, source.url) : edit(input);
+$("showScan").onclick = () => (source.image ? viewer(source.name, source.image, source.url) : edit(input));
 for (const ev of ["dragover", "dragenter", "dragleave", "drop"]) {
   $("drop").addEventListener(ev, (e) => {
     e.preventDefault();
@@ -1035,6 +1049,7 @@ function pageLayers(wire) {
   );
 }
 function showInput(wire) {
+  showFeatures("inField", wire);
   forms(wire, "inForms");
   inscriptionGuesses(wire);
   const gallery = $("inPictures");
@@ -1061,6 +1076,8 @@ function showInput(wire) {
       gallery.append(cell);
     }
   }
+  if (source?.importedFeature && wire.cells === 1 && wire.items[0].digest === source.importedFeature.digest)
+    wire.importedFeature = source.importedFeature;
   input = wire;
   visible("inputWire", true);
   visible("inputEmpty", false);
@@ -1094,8 +1111,7 @@ function showInput(wire) {
   txt("readWarning", problem);
   let line = wire.estimate;
   if (wire.sign_policy?.some((d) => !d.assigned && d.position === "input")) line = "";
-  else if (wire.outlines?.cells)
-    line = t("读入模型的字符", "Characters sent to the reader") + "\n" + line;
+  else if (wire.outlines?.cells) line = t("读入模型的字符", "Characters sent to the reader") + "\n" + line;
   else if (wire.book) line = t("模型推测的标题和时期", "Optical hypotheses") + "\n" + line;
   else if (line && (["camera", "columns"].includes(wire.kind) || wire.sign))
     line = t("试读", "Reading") + "\n" + line;
@@ -1257,6 +1273,7 @@ function responseText(r) {
 }
 function answerView(r) {
   result = r;
+  showFeatures("outField", r.output);
   forms(r.output, "outForms");
   $("answer").classList.remove("streaming");
   visible("rest", false);
@@ -1414,14 +1431,141 @@ let working = null,
   at = -1,
   undo = [],
   zoomed = null;
+function showFeatures(id, wire) {
+  const field = wire.features;
+  visible(id, !!field && field.positions > 0);
+  if (!field) return;
+  const fraction = num(field.processed) + "/" + num(field.positions);
+  txt(
+    id,
+    t(
+      "视觉中间层 · " + fraction + " 格 · 点选字形可保存 .eqv",
+      "Visual layer · " + fraction + " cells · Select a glyph to save .eqv",
+    ),
+  );
+}
+function drawField(sample) {
+  const f = sample.feature;
+  visible("activation", !!f);
+  if (!f) return;
+  const ctx = $("featurePlot").getContext("2d");
+  ctx.clearRect(0, 0, 1024, 76);
+  const scale = 36 / Math.max(1e-9, ...f.vector.map(Math.abs));
+  ctx.fillStyle = "#bdcabc";
+  ctx.fillRect(0, 37, 1024, 2);
+  f.vector.forEach((a, i) => {
+    ctx.fillStyle = a >= 0 ? "#22634c" : "#ac613e";
+    ctx.fillRect(8 * i, 38, 6, -a * scale);
+  });
+  txt(
+    "featureStats",
+    t("128 个图像特征", "128 visual features") +
+      " · " +
+      num(f.bytes) +
+      " B · " +
+      t("可逆向量长度 ", "Reversible vector length ") +
+      num(f.width),
+  );
+  const exact = sample.value.items[0].text;
+  const accepted = f.hypothesis;
+  const why = f.edited ? t("人工试读", "Reading edit") : t("独立识字建议", "Separate character estimate");
+  let reading = f.available && !f.blank ? why + " " + (accepted || t("不确定", "Uncertain")) : "";
+  let raw =
+    exact != null ? t("字形表映射 ", "Exact spelling ") + JSON.stringify(exact) : t("仅原图", "Image only");
+  txt("featureLegend", [raw, reading].filter(Boolean).join("  ·  "));
+  visible("featureChanges", f.available && !f.blank);
+  $("resetFeature").hidden = !f.edited;
+  $("typeFeature").hidden = !accepted;
+  $("featureText").value = f.edited && accepted ? accepted : "";
+  const candidates = $("featureAlternates");
+  candidates.replaceChildren();
+  if (f.decision && !f.edited && !f.blank) {
+    f.decision.guesses.forEach((g, i) => {
+      const p = f.decision.probability[i];
+      const item = button(g + " " + (100 * p).toFixed(1) + "%", () => setReading(g), "choice");
+      item.title = t("对这个读法做干预", "Test this reading");
+      candidates.append(item);
+    });
+  }
+  candidates.hidden = !candidates.childElementCount;
+  $("featureNote").classList.toggle("warn", f.edited || !f.available || !!sample.imported);
+  txt(
+    "featureNote",
+    !f.available
+      ? t(
+          "只能还原图像。当前读字模型与文件不匹配或不可用。",
+          "Image recovered. A compatible reader is unavailable.",
+        )
+      : (sample.imported ? t("来自导入文件，分数未经验证。", "Imported scores are unverified. ") : "") +
+          (f.edited
+            ? t(
+                "试读已改变分数。原图和生成的回答均未改动。",
+                "The edit changes scores. The image and generated answer stay intact.",
+              )
+            : f.blank
+              ? t("没有检测到笔画。原图仍已保存。", "No detected strokes. Pixels retained.")
+              : t(
+                  "单字识别可能读错。点选候选可单独试读，原始字形始终保留。",
+                  "Single-character readings can be wrong. Testing a candidate leaves the original drawing intact.",
+                )),
+  );
+}
+function setReading(value) {
+  return wrap(async () => {
+    const before = zoomed;
+    if (!before?.feature) return;
+    try {
+      const res = await stream({
+        op: "feature",
+        eqv: before.feature.eqv,
+        digest: before.sha,
+        character: value,
+      });
+      if (zoomed !== before) return;
+      zoomed = { ...before, feature: res.feature };
+      drawField(zoomed);
+    } catch (e) {
+      txt(
+        "featureNote",
+        t(
+          "试读失败。请使用该识字模型收录的单字。",
+          "Reading edit failed. Use one character in this reader's alphabet.",
+        ),
+      );
+    }
+  });
+}
+$("saveVector").onclick = () => {
+  if (zoomed?.feature)
+    download64(zoomed.feature.eqv, "glyph-" + (at + 1) + (zoomed.feature.edited ? "-edited" : "") + ".eqv");
+};
+$("changeFeature").onclick = () => setReading($("featureText").value);
+$("resetFeature").onclick = () => setReading(null);
+$("typeFeature").onclick = () => {
+  const guess = zoomed?.feature?.hypothesis;
+  if (!guess) return;
+  $("editor").close();
+  wrap(async () => {
+    const next = await stream({ op: "inspect", input: { text: guess }, capture: "raw" });
+    await srcOpen(asFile(next.data), t("手动选用读法 ", "Selected reading ") + guess, "", true, next.data);
+    $("question").focus();
+  });
+};
+
 async function focusCell(i) {
   if (!working?.cells) return;
   const j = Math.max(0, Math.min(i, working.cells - 1));
   const w = working;
-  const snap = await stream({ op: "cell", input: asFile(w), index: j });
+  const slot = w.features?.slots?.[j];
+  const field = w.importedFeature?.eqv || w.features?.wires?.[String(slot)];
+  const req = { op: "cell", input: asFile(w), index: j };
+  if (field && field.length + w.eqg.length < 20_000_000) req.eqv = field;
+  const snap = await stream(req);
+  snap.imported = !!w.importedFeature;
   if (working !== w) return;
   zoomed = snap;
   at = j;
+  drawField(snap);
   txt("editTitle", t("字形", "Glyph") + " " + (j + 1) + " / " + working.cells);
   $("zoom").src = picData(snap.data);
   txt("zoomInfo", "SHA-256 " + snap.sha.slice(0, 20));
@@ -1446,6 +1590,7 @@ function edit(wire, i = 0) {
     undo = [];
     await focusCell(i);
     $("editor").showModal();
+    $("editStrip").querySelector(".active")?.scrollIntoView({ block: "nearest", inline: "center" });
   });
 }
 function change(op, detail = {}) {
@@ -1549,9 +1694,7 @@ $("copyOutput").onclick = async () => {
     } else await navigator.clipboard.writeText(result.reading);
     const item = $("copyOutput").querySelector("span"),
       was = item.textContent;
-    item.textContent = result.output.objects.length
-      ? t("已复制图像", "Copied PNG")
-      : t("已复制", "Copied");
+    item.textContent = result.output.objects.length ? t("已复制图像", "Copied PNG") : t("已复制", "Copied");
     setTimeout(() => (item.textContent = was), 950);
   } catch {
     alertMessage(t("浏览器未允许复制。", "Clipboard unavailable."));

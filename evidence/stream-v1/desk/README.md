@@ -4,7 +4,7 @@ Select a glyph, replace it with a drawing and pass the edited stream back to the
 
 [![The eighth position in a sentence, replaced by an unencoded drawing](intervention.png)](browser.json)
 
-[Reading rubbings, clay tablets and vertical pages](camera.md) · [Illustrated word origins](../illustrated/README.md)
+[Inspect or edit one visual activation](reading-room/) · [Reading rubbings, clay tablets and vertical pages](camera.md) · [Illustrated word origins](../illustrated/README.md)
 
 ## Try the local workspace
 

@@ -1390,3 +1390,60 @@ dialog::backdrop {
   max-width: 44px;
   object-fit: contain;
 }
+
+.fieldSummary {
+  margin: 8px 0;
+  color: var(--fern);
+}
+#activation {
+  padding: 11px 15px;
+  background: var(--pale);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 10px 0 14px;
+}
+#featurePlot {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-block: 6px;
+}
+#featureLegend {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+#featureAlternates,
+#featureChanges {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 3px 0;
+}
+#featureChanges input {
+  width: 48px;
+  padding: 5px;
+  text-align: center;
+}
+#featureAlternates button,
+#featureChanges button {
+  font-size: 13px;
+  min-height: 33px;
+  padding: 4px 8px;
+}
+#featureAlternates button {
+  font-family: var(--serif);
+}
+#featureNote {
+  margin-top: 3px;
+}
+#featureNote.warn {
+  color: var(--ochre);
+}
+#editor:has(#activation:not([hidden])) #zoomBox {
+  min-height: 100px;
+}
+#editor:has(#activation:not([hidden])) #zoom {
+  max-height: 132px;
+}

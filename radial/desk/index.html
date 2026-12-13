@@ -74,7 +74,7 @@
               type="file"
               id="file"
               hidden
-              accept="image/*,.eqg,.eqh,.txt,.epub,application/epub+zip"
+              accept="image/*,.eqg,.eqh,.eqv,.txt,.epub,application/epub+zip"
             />
             <div class="pad">
               <div id="drop">
@@ -120,8 +120,7 @@
                 <div id="examples" class="suggest"></div>
                 <div id="attachment" class="spread" hidden>
                   <button id="qfilePick" class="inline">
-                    <svg><use href="#photo" /></svg
-                    ><span data-en="Question image">用图片提问</span></button
+                    <svg><use href="#photo" /></svg><span data-en="Question image">用图片提问</span></button
                   ><button id="qfileName" hidden></button>
                 </div>
                 <input id="qfile" type="file" accept="image/*,.eqg" hidden />
@@ -154,6 +153,7 @@
                     ><button id="edit" data-en="Edit stream">编辑字形</button>
                   </div>
                 </div>
+                <div id="inField" class="note fieldSummary" hidden></div>
                 <div id="inForms" class="forms" hidden></div>
                 <section class="forms" id="paperLayers" aria-live="polite" hidden></section>
                 <details id="inscriptions" class="forms" hidden>
@@ -168,9 +168,7 @@
                 <div id="imagesOnly" hidden>
                   <div class="spread details">
                     <span class="note" data-en="Pictures in reading order">按阅读顺序保留的图片</span>
-                    <button class="inline" id="justImages" data-en="Use pictures only">
-                      只用图片提问
-                    </button>
+                    <button class="inline" id="justImages" data-en="Use pictures only">只用图片提问</button>
                   </div>
                   <div class="tiles" id="inPictures"></div>
                 </div>
@@ -331,6 +329,7 @@
                   <div id="outSummary" class="note"></div>
                   <button id="outputPixels" data-en="Pixels">像素</button>
                 </div>
+                <div id="outField" class="note fieldSummary" hidden></div>
                 <div id="outForms" class="forms" hidden></div>
                 <details id="citations" hidden>
                   <summary data-en="Evidence consulted">查询到的资料</summary>
@@ -415,6 +414,30 @@
           ><button id="getGlyph" data-en="Save original PNG">保存原图</button>
         </div>
         <div id="editStrip" class="tiles"></div>
+        <section id="activation" hidden>
+          <div class="spread">
+            <strong data-en="Visual features">视觉中间层</strong>
+            <button id="saveVector" class="inline" data-en="Save .eqv">保存 .eqv</button>
+          </div>
+          <canvas id="featurePlot" width="1024" height="76" aria-label="128 visual features"></canvas>
+          <div class="note" id="featureStats"></div>
+          <div id="featureLegend"></div>
+          <div id="featureAlternates" class="tools"></div>
+          <div class="tools" id="featureChanges">
+            <input
+              id="featureText"
+              maxlength="2"
+              size="2"
+              type="text"
+              autocomplete="off"
+              aria-label="Character for a reading intervention"
+            />
+            <button id="changeFeature" data-en="Test a reading">试读一个字</button>
+            <button id="resetFeature" data-en="Restore scores">还原分数</button>
+            <button id="typeFeature" data-en="Use reading as typed input">用读法另开输入</button>
+          </div>
+          <div class="note" id="featureNote" aria-live="polite"></div>
+        </section>
         <div class="tools" id="reorder">
           <button id="prev" data-en="Move left">左移</button
           ><button id="next" data-en="Move right">右移</button

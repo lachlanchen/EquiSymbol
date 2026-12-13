@@ -66,9 +66,13 @@ def bounded(f):
     return f
 
 
-def packet(joint, visual, *, detail=True):
+def packet(joint, visual, *, detail=True, features=None):
     """A replayable file plus a small visual preview. Only exact spellings yield text."""
     f = bounded(visual)
+    capture = None
+    if features is not None:
+        capture = features.convey(f)
+        f = capture.restored
     tape = joint.encode(f)
     read = joint.read(tape)
     payload = dumps(tape)
@@ -104,7 +108,7 @@ def packet(joint, visual, *, detail=True):
     n = min(384, len(f))
     # Preview the output from the recovered pixels, without retyping it in a browser font.
     strip = original.take(range(n)).canvas(columns=16, side=44) if n else None
-    return dict(
+    result = dict(
         items=rows,
         cells=len(f),
         known=len(f) - len(read.objects),
@@ -118,6 +122,10 @@ def packet(joint, visual, *, detail=True):
         sampled=n,
         preview=b64(png(strip)) if n else None,
     )
+    if capture is not None:
+        from .stream_desk_features import expose
+        expose(result, capture)
+    return result
 
 
 def projected(lens, original, *, pure=False, all_letters=False):
@@ -283,7 +291,7 @@ def picture_trace(answer, edited):
     return record
 
 
-def mixed(answerer, q, value, options, joint, send, *, reference=False):
+def mixed(answerer, q, value, options, joint, send, *, reference=False, features=None):
     """Use the real visual logits and expose the physical outcomes, including repeats."""
     from .stream_mixed_writer import Offset
 
@@ -331,7 +339,7 @@ def mixed(answerer, q, value, options, joint, send, *, reference=False):
             choice=options["route"],
             status=written.result.stop,
             thumbs=[b64(png(g.visual(52))) for g in written.bank.cells],
-            output=packet(joint, answer.visual),
+            output=packet(joint, answer.visual, features=features),
             citations=pack_page(answerer.agent.model.shelf, page) if page is not None else None,
             trace=info,
         )
@@ -354,7 +362,7 @@ def mixed(answerer, q, value, options, joint, send, *, reference=False):
         choice=options["route"],
         status=ans.result.stop,
         thumbs=[b64(png(g.visual(52))) for g in ans.source.cells],
-        output=packet(joint, ans.visual),
+        output=packet(joint, ans.visual, features=features),
         trace=report,
     )
 
@@ -376,6 +384,7 @@ class Desk(Studio):
         writers=None,
         sight=None,
         extensions=None,
+        features=None,
     ):
         super().__init__(agent.model, card)
         self.agent = agent
@@ -389,6 +398,7 @@ class Desk(Studio):
         self.pages = pages
         self.writers = writers or {}
         self.sight = sight
+        self.features = features
         self.extensions = extensions or {}
         if self.extensions:
             self.signature = hashlib.sha256(
@@ -418,6 +428,7 @@ class Desk(Studio):
             keep_ink=self.keep_ink.threshold if self.keep_ink else None,
             writers=list(self.writers),
             sight=self.sight is not None,
+            features=self.features is not None,
             extensions=self.extensions,
             basis=agent.basis,
             partner=None
@@ -487,7 +498,7 @@ class Desk(Studio):
             status=response.output.stop,
             reading=response.projection,
             choice=name,
-            output=packet(self.agent.joint, response.visual),
+            output=packet(self.agent.joint, response.visual, features=self.features),
             citations=pack_page(self.model.shelf, page) if page is not None else None,
             trace=response.receipt(trace=True),
         )
@@ -497,7 +508,7 @@ class Desk(Studio):
         route = obj.get("route", "native")
         if route in self.writers:
             return mixed(
-                self.writers[route], q, edited, obj, a.joint, send, reference=route == "reference"
+                self.writers[route], q, edited, obj, a.joint, send, reference=route == "reference", features=self.features
             )
         if route in self.pens:
             if q.question is None:
@@ -516,7 +527,7 @@ class Desk(Studio):
                 status=r.status,
                 trace=picture_trace(r, edited),
                 choice=route,
-                output=packet(a.joint, r.visual),
+                output=packet(a.joint, r.visual, features=self.features),
             )
         if route == "context" and self.context is not None:
             reader, weights = self.context
@@ -527,7 +538,7 @@ class Desk(Studio):
                 reading=result.proposed,
                 status="hypothesis",
                 choice=route,
-                output=packet(a.joint, result.visual),
+                output=packet(a.joint, result.visual, features=self.features),
                 trace=dict(
                     index=result.index,
                     chosen=result.character,
@@ -643,6 +654,15 @@ class Desk(Studio):
                 raise ValueError("No image positions")
             send(dict(event="surface", data=packet(a.joint, surface.take(cells))))
             return
+        if work == "feature":
+            from .stream_desk_features import observation
+            if set(obj) - {"op","bundle","eqv","digest","character"}:
+                raise ValueError("Use one visual feature packet")
+            source, report = observation(self.features, decode(obj["eqv"]),
+                digest=obj.get("digest"), intervention="character" in obj, value=obj.get("character"))
+            # Never convert the suggested reading to input text on behalf of a file.
+            send(dict(event="feature", feature=report, value=packet(a.joint,source)))
+            return
         if work == "cell":
             tape = mark(a, obj["input"])
             if not isinstance(tape, Tape):
@@ -650,9 +670,16 @@ class Desk(Studio):
             folio = a.joint.read(tape).cells
             i = require_int(obj.get("index"), 0, len(folio) - 1)
             cell = folio.cells[i]
+            feature = None
+            if self.features is not None or "eqv" in obj:
+                from .stream_desk_features import at, observation
+                raw = decode(obj["eqv"]) if "eqv" in obj else at(self.features, cell)
+                if raw is not None:
+                    _, feature = observation(self.features, raw, digest=cell.digest)
             send(
                 dict(
                     event="cell",
+                    feature=feature,
                     index=i,
                     data=b64(png(cell.original())),
                     sha=cell.digest,
@@ -716,11 +743,27 @@ class Desk(Studio):
             edited = a.joint.read(override).cells
             if len(edited) != len(q.seen.folio):
                 raise ValueError("Incorrect size for this column")
+        intercept = question_layer = None
+        if self.features is not None:
+            with a.guard:
+                q, intercept, question_layer = self.features.request(q)
+                if edited is not None:
+                    intercept = self.features.convey(edited)
+                    edited = intercept.restored
         info = self.inspect_stream(q, edited)
         if decisions:
             info["sign_policy"] = [asdict(e) for e in decisions]
         if readback is not None:
             info.update(attach_readings(packet(a.joint, readback.visual), readback))
+        if intercept is not None:
+            from .stream_desk_features import expose
+            if intercept.restored.fingerprint != info["fingerprint"]:
+                # The outline reader may have resolved the original pictures into a different spelling.
+                info["encoded_features"]=intercept.receipt()
+                intercept=self.features.convey(readback.visual)
+            expose(info, intercept)
+            if question_layer is not None:
+                info["question_features"]=question_layer.receipt()
         if exposure is not None:
             info["sight"] = exposure.audit()
             if exposure.lines[0] is not None:
@@ -738,7 +781,7 @@ class Desk(Studio):
                     if ink.fingerprint != initial.fingerprint:
                         shown = projected(self.outlines, ink)
                         result["canonical_output"] = out["fingerprint"]
-                        result["output"] = attach_readings(packet(a.joint, ink), shown)
+                        result["output"] = attach_readings(packet(a.joint, ink, features=self.features), shown)
             z = time.perf_counter()
             send(dict(event="result", **result, capture=s - t, seconds=z - s, total=z - t))
 
@@ -824,6 +867,8 @@ def main():
     )
     cli.add_argument("--partner", choices=["cuda", "cpu"])
     cli.add_argument("--threads", type=int, default=1)
+    cli.add_argument("--feature-glyphs", action="store_true", help="Intercept reversible learned glyph activations on both channels")
+    cli.add_argument("--reading-room", help="Serving only. SHA of the extended source manifest")
     cli.add_argument("--basis", choices=["direct", "int8"], default="direct")
     cli.add_argument("--illustrated", dest="illustrated", help="Selected illustrated writer SHA")
     cli.add_argument("--mixed", help="Native picture word release SHA")
@@ -862,6 +907,11 @@ def main():
     try:
         writers = {}
         extensions = {}
+        features = None
+        if p.feature_glyphs:
+            from .stream_desk_features import load as load_features, IDENTITY as feature_id
+            features=load_features(HERE)
+            extensions["features"]=feature_id
         pages = None
         if p.historical_pages:
             from .stream_facsimile import Pages
@@ -957,6 +1007,10 @@ def main():
             else:
                 raise ValueError("Use the context reader with its original checkpoint")
             extensions["context"] = p.context
+        if p.reading_room:
+            from .stream_reading_room import ReadingRoom
+            a.model.shelf=ReadingRoom.extend(a.model.shelf,HERE,p.reading_room)
+            extensions["reading_room"]=p.reading_room
         app = Desk(
             a,
             card,
@@ -967,6 +1021,7 @@ def main():
             keep_ink=keep_ink,
             writers=writers,
             extensions=extensions,
+            features=features,
             sight=sight,
             context=context,
             inscriptions=inscriptions,
