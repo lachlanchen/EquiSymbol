@@ -87,6 +87,7 @@ def browser(pg, pin, marks, packet, w, seq):
     expect(ready).to_be_enabled(timeout=30000)
     expect(pg.locator("#nom-summary")).to_be_visible()
     expect(pg.locator("#strip .possible")).to_have_count(n)
+    assert pg.locator("#nom-show").is_checked() == marks["allow_selective"]
     pg.locator("#nom-show").uncheck()
     expect(pg.locator("#strip .possible:visible")).to_have_count(0)
     pg.locator("#nom-show").check()
@@ -139,11 +140,27 @@ def main(pin):
     start = perf_counter()
     cg = cpu()
     rec = PUB / "recount.json"
-    if not __debug__ or sha(rec) != pin or PANEL.exists() or sha(SOURCE) != SHEET:
+    if not __debug__ or sha(SOURCE) != SHEET:
         raise ValueError("unaligned deployment")
-    report = read(rec)
-    assert report["offer"] and sha(comparison.FREEZE) == report["freeze"]
-    f = read(comparison.FREEZE)
+    if sha(rec) == pin:
+        report = read(rec)
+        assert report["offer"] and sha(comparison.FREEZE) == report["freeze"]
+        f = read(comparison.FREEZE)
+        arm_label = f["arm"]
+        ledger = comparison.ROWS
+        dest = PANEL
+    else:
+        from research import emit_stream_nom_adaptation as adapted
+
+        path = adapted.PUBLIC / "recount.json"
+        assert pin and sha(path) == pin
+        report = read(path)
+        assert report["prefer"] and sha(adapted.SEAL) == report["source"]
+        f = read(adapted.SEAL)
+        arm_label = "trained"
+        ledger = adapted.LEDGER
+        dest = path.with_name(PANEL.name)
+    assert not dest.exists()
     w = joint()
     with TemporaryDirectory(dir=PRIVATE) as tmp:
         folder = Path(tmp)
@@ -155,10 +172,8 @@ def main(pin):
         seen = w.read(loads(raw, w)).cells
         n = validate_html(seq, seen)
         assert n == len(seen) > 0
-        previous = next(
-            z for z in load_rows(comparison.ROWS, f["emissions"]) if z["visual"] == seen.fingerprint
-        )
-        arm = previous["arms"][f["arm"]]
+        previous = next(z for z in load_rows(ledger, f["emissions"]) if z["visual"] == seen.fingerprint)
+        arm = previous["arms"][arm_label]
         assert (
             "".join(record["candidates"]) == arm["text"]
             and record["mask"] == arm["mask"]
@@ -179,6 +194,7 @@ def main(pin):
     paths = (
         "stream_nom_projection.py",
         "stream_nom_page.py",
+        "stream_nom_learned.py",
         "stream_desk.py",
         "stream_page_desk.py",
         "stream_nom_reader.py",
@@ -187,8 +203,9 @@ def main(pin):
         "desk/pages.js",
     )
     write(
-        PANEL,
+        dest,
         dict(
+            arm=arm_label,
             verification=pin,
             source=SHEET,
             files={x: sha(Path("radial") / x) for x in paths},
@@ -201,7 +218,7 @@ def main(pin):
             cost=receipt(cg, start),
         ),
     )
-    print(sha(PANEL), n, val["same_export"])
+    print(sha(dest), n, val["same_export"])
 
 
 if __name__ == "__main__":

@@ -40,7 +40,13 @@ class Projection:
     def load(cls, recount, *, root=HERE):
         root = Path(root)
         folder = root / PUBLIC
-        verified = json.loads(checked(folder / "recount.json", recount))
+        first = folder / "recount.json"
+        if first.is_file() and sha256(first.read_bytes()).hexdigest() == recount:
+            verified = json.loads(checked(first, recount))
+        else:
+            from .stream_nom_learned import learned
+
+            return learned(cls, root, recount)
         scores = json.loads(checked(folder / "result.json", verified["result"]))
         if (
             not verified["offer"]
