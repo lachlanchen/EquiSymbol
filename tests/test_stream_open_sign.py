@@ -167,3 +167,87 @@ def test_overlap_by_true_support_slot():
         assert np.array_equal(report[f"new{k}"], new[mat[:, new].argmax(1)])
         for j, subset in enumerate(groups(bank["novel"])):
             assert np.array_equal(report[f"local{k}"][:, j], subset[mat[:, subset].argmax(1)])
+
+
+def test_softmax_coverage_groups_must_preserve_ties():
+    from research.grade_stream_open_sign import calibrate, selective, compare
+
+    ok = np.array([True, False, True, True, False])
+    quality = np.array([0.99, 0.90, 0.90, 0.90, 0.89])
+    keep = np.ones(5, bool)
+    assert calibrate(quality, ok, keep, 92) == 0.99
+    assert calibrate(quality, ok, keep, 70) == 0.9
+    assert calibrate(quality, ok, ~keep, 92) is None
+    chosen, curve = selective(ok, quality, keep, development=True, target=75)
+    assert curve["coverage"] == 0.8 and chosen.sum() == 4
+    p = compare(ok, ok, keep, dict(identity=np.array([0, 0, 1, 2, 4])))
+    assert p["bounds"] == [0.0, 0.0] and p["labels"] == 4
+
+
+def test_measure_additions_without_source_leakage(tmp_path, monkeypatch):
+    import json
+    from research import grade_stream_open_sign as score, emit_stream_open_sign as snap
+
+    monkeypatch.setattr(score, "LOCAL", tmp_path)
+    bank = synthetic_bank()
+    rng = np.random.default_rng(26)
+    feats = op.unit(rng.normal(size=(len(bank["items"]), 128)))
+    z = np.vstack([feats[bank["items"][bank["offsets"][:-1]]], feats[:2]])
+    # A different trial per column. One missing label cannot be enrolled.
+    truth = np.r_[bank["classes"], -1, -1]
+    keys = dict(
+        label=truth,
+        identity=np.arange(len(truth)),
+        tag=np.array(["A"] * len(z)),
+        time=np.arange(len(z)) % 5,
+        missing=truth < 0,
+        reserved=bank["novel"][truth],
+        novel=bank["novel"][truth] & (truth >= 0),
+        known=~bank["novel"][truth] & (truth >= 0),
+    )
+    monkeypatch.setattr(score, "roster", lambda s: ({"source": "B"} for _ in feats))
+    assert not (keys["known"] & keys["novel"]).any()
+    monkeypatch.setattr(snap, "LOCAL", tmp_path)
+    for arm in ["ordinary", "paired"]:
+        np.savez(tmp_path / (arm + "-dev.npz"), z=z, kind=rng.normal(size=(len(z), 9)))
+        np.save(tmp_path / (arm + "-supports.npy"), feats)
+        snap.export(arm, feats, bank, {})
+    dice = snap.comparison(
+        torch.as_tensor(z > 0, dtype=torch.float16),
+        torch.as_tensor(feats > 0, dtype=torch.float16),
+        bank,
+    )
+    np.savez(tmp_path / "overlap-dev.npz", **dice)
+    log = {}
+    r = score.withheld("dev", bank, keys, log)
+    json.dumps(r, allow_nan=False)
+    assert sum(r["correct"].values()) <= 2 * keys["novel"].sum()
+    assert r["measurements"]["ordinary"]["examples"]["1"]["new_labels"]["hits"] == keys["novel"].sum()
+    assert r["effects"]["5"]["local"]["bounds"] == [0.0, 0.0]
+    assert log["ordinary_1_packed_local"][keys["novel"], 0].tolist() == truth[keys["novel"]].tolist()
+    assert not (log["ordinary_1_packed_exchange"][keys["novel"]] == truth[keys["novel"]]).any()
+
+
+def test_certified_margins_for_arbitrary_assignments():
+    from research.grade_stream_open_sign import rank, audit_margins
+
+    rng = np.random.default_rng(36)
+    ref = op.unit(rng.normal(size=(32, 128)))
+    z = op.unit(np.vstack([ref, rng.normal(size=(38, 128))]))
+    comp = op.decode(op.pack(ref))
+    top = rank(z, comp, np.arange(len(comp)))[0]
+    gap, report = audit_margins(z, comp, ref, top)
+    assert report["sufficient"] >= 32
+    assert (np.argmax(z @ ref.T, axis=1)[gap > 1.0e-9] == top[gap > 1.0e-9, 0]).all()
+
+
+def test_legal_weight_table_and_stage_controls():
+    y = torch.tensor([3, 0, 2, -100])
+    assert fit.rate(1024) == 0.0024 and fit.rate(1) > 0 and fit.rate(49152) > 0
+    # All class and category dimensions are independent of Unicode values.
+    model = fit.Training(9)
+    z = torch.randn(4, 128)
+    sim, loss = fit.margin_scores(z, model.table, y)
+    assert sim.shape == (4, 9)
+    F.cross_entropy(loss, y).backward()
+    assert torch.isfinite(model.table.grad).all()
