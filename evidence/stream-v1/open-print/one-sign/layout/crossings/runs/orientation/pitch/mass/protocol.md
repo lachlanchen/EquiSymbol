@@ -1,0 +1,21 @@
+# Does a dense rectangle contain one dominant mark?
+
+[Pitch](../) missed two isolated unassigned signs that Page retained, recovered 51 of 74 book strips and cut two full pages as lines. On those two false alarms the busiest proposed region had at least 200 crossings at full resolution. Of the 23 refused book strips, 22 had a proposal and its busiest region had at most 53 crossings. Replacing full-resolution detail by a reduced version only on apparently regular lines can therefore admit dense paragraphs while excluding real illustrations. These are reused development results. Record the new rule before extracting its component counts or selecting any new files.
+
+## Original ink
+
+Keep the single-mark route, the fitted line network, its seam locations, the page fallback and original RGBA output. Retain the low majority threshold on regular lines and the ordinary calibration t elsewhere. A close-to-square proposal has a context in which one dense mark can be mistaken for several. Require its leftover probability to be less than the square of the original slack, $(1-t)^2$. This is a fixed conservative rule for avoiding splits on solitary marks. The leftover score has no calibration guarantee and is not an independent error estimate. All thresholds remain strict.
+
+Every proposed cell must be nonconstant, valid and within the existing crossing bound. Permit one exception. Where the unmodified prediction also exceeds t and a cell exceeds the crossing bound, binarize that original cell by Otsu's rule, using the less abundant tone as foreground and dark ink on ties. Group foreground by eight-neighbour connectivity. With areas $a_j$ of connected components, require
+
+$$2\sum_j a_j^2 \ge (\sum_j a_j)^2.$$
+
+This is the event that two independent uniform foreground samples, drawn with replacement, are at least as likely to lie on the same component as on different components. It implies at least half the foreground lies on a single component. A long connected rule or touching letters can fool it and multipart characters can fail it. Subsample no pixel and fit no parameters. For a large shape, use bounded linear storage with a full-resolution area guard. Refuse the exception above four million pixels per cell. If a proposed rectangle fails, preserve ordinary page processing.
+
+## Sources and comparisons
+
+Use all three prior populations and all 1,758 stability controls. These informed the intervention. Add the next 1,024 different unassigned outlines in the same [HUST-OBC order](../../../../../../../../heritage/oracle/sources.md) after the first 1,024. Reproduce the original list and exclude all prior normalized inventory outlines and duplicates before composing the same paired views and variable-width series, with the [same seed](../protocol.md). Screen against prior segmentation inputs. No original names, paths, example records or pictures from this archive are public. If there are too few new marks, stop before claiming independent evidence.
+
+Compare the full rule (Mass), the confidence change alone (Square, retaining Pitch's crossing rule), and the concentration change alone (Ink, retaining Pitch's confidence thresholds), with Page and Pitch. For equal decisions reuse the signed [original predictions](../freeze.json) after verifying the same input and partition, without recomputing their latency. Run all new decisions on their original pixels. Apply to the additional population before accessing its addresses. Preserve true stops, fallback status, timing method and output hashes. Verify the confidence and concentration decisions independently on the recorded scores and integer areas, grade ordering, reassembled pixels and complete-line recovery by the [original grouped method](../../../design.md). Report all complete counts, paired changes and single losses, with book regions kept separate.
+
+Require all the existing numeric criteria on every panel, including Page's count on single drawings, no new line decisions on any stability control, and at least 54 of the original 74 book strips. Only the full rule may qualify. A pass warrants joint evaluation alongside text and glyph inputs, with the production fallback unchanged until that evaluation. A failure keeps the new layer an explicit experiment. A single CPU core with no swap, at most 5 GiB and 90 minutes per phase. No additional GPU use.
