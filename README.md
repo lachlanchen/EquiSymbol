@@ -4,6 +4,14 @@
 
 # EquiSymbol
 
+## Draw a missing glyph
+
+[Open the editable canvas](http://127.0.0.1:8180/canvas?demo=english&lang=en) · [View all three original examples](evidence/stream-v1/page-encoder/interface/) · [Train the image model](evidence/stream-v1/page-encoder/)
+
+The [39.69 million parameter visual model](evidence/stream-v1/page-encoder/) fills marked gaps in a stream of images. You can inspect each drawing before deciding whether to read it as a letter. In [384 development paragraphs](evidence/stream-v1/page-encoder/restoration/), the interpreter recovered 2,151 of 3,072 complete gaps, falling to 55 when we reversed the surrounding pictures. The photographed or typed page can also keep signs with no character code. The English example below worked. The two [Chinese examples](evidence/stream-v1/page-encoder/interface/) missed all three characters.
+
+[![A local visual model paints a missing English letter before a separate readback](evidence/stream-v1/page-encoder/canvas/english.png)](evidence/stream-v1/page-encoder/interface/)
+
 ## Keep the picture even when the code is missing
 
 [Try the English question](http://127.0.0.1:8180/read?example=solar&pointer=glyphs) · [Try the Chinese question](http://127.0.0.1:8180/read?example=river&pointer=glyphs) · [Open a page with unencoded marks](http://127.0.0.1:8180/read?example=ink) · [Commands and original outputs](evidence/stream-v1/open-print/interface/)
