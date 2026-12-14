@@ -1,0 +1,23 @@
+{
+  "source": "553a782130e86aa676f7056fce482fc07beeed13",
+  "script_sha256": "d680ad775a8e19cb8dbc374b3182912115fdde9b159298ca7395c5087352ea92",
+  "log_sha256": "d27a9e13d5cbe5068a33c6c3d93423580e32ee6d65e8b5637e4d6a54ea9e8f83",
+  "attempt": "visual projection with bfloat16 computation and bfloat16 storage",
+  "seconds": 27.631,
+  "cpu": 25.546,
+  "memory_peak_systemd": "6.7G",
+  "swap": 0,
+  "invocation": "3ace6086e2874128983c888ff3e0b20e",
+  "exit": 1,
+  "cache_written": false,
+  "rejected": {
+    "minimum_required_cosine": 0.999,
+    "originals": 32,
+    "worst_cosine": 0.9166193008422852,
+    "max_difference": 1,
+    "patch_error": 0,
+    "reversed_cosine": 0.9932764768600464,
+    "reversed_difference": 0.4375
+  },
+  "decision": "Run the identical visual weights, patches and fixed checks with full binary32 computation and retain bfloat16 for storage only. No visual supervision or publisher inference used this failed projection."
+}

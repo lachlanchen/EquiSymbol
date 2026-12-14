@@ -16,6 +16,7 @@ from research.stream_legend import sha, read
 
 BIND = [
     "research/observe_stream_oracle.py",
+    "evidence/stream-v1/heritage/oracle/eyes/observation-precision.json",
     "radial/stream_visual_slots.py",
     "radial/stream_foreign_vision.py",
     "radial/stream_atlas.py",
@@ -70,7 +71,8 @@ def run(owner):
         assert np.array_equal(data["rows"], np.arange(249524))
     raw = np.fromfile(source, np.uint8).reshape(249524, 48, 48)
     ink = torch.from_numpy(raw).to(owner.device)
-    slots = VisualSlots.load(device=owner.device)
+    torch.set_float32_matmul_precision("highest")
+    slots = VisualSlots.load(device=owner.device, dtype=torch.float32)
     extract = Individual(slots.visual)
     items = list(slots.visual.parameters())
     assert all(not t.requires_grad for t in items)
@@ -103,6 +105,8 @@ def run(owner):
             visual_source=sha(modeling_qwen3_vl.__file__),
             shape=list(storage.shape),
             dtype=str(storage.dtype),
+            encoder_dtype=str(next(slots.visual.parameters()).dtype),
+            matmul_precision=torch.get_float32_matmul_precision(),
             visual_parameters=sum(p.numel() for p in items),
             visual_weight_bytes=sum(p.numel() * p.element_size() for p in items),
             cache=sha(out),
