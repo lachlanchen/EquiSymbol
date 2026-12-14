@@ -1,0 +1,2470 @@
+{
+  "interpreter": "58d6965b19e6f3ff994c6f29eb1d6e82b7286815e546cc4f22781047d220ad31",
+  "baseline": "74514c4022f25f3d9b2c8d3725bdb0b6e4d8dca1136506780e4ea637b0c83f6c",
+  "controls": "61c38ae91ff0353e7074744419b3f33d2f15d6d2473943bbf0ca41ae764c7200",
+  "scripts": {
+    "research/score_stream_written_answers.py": "eb49a5ce83518b2fe6e00a24924b6dacad415a1dfdb59361ac7f5ff5b1c6a0c0",
+    "research/grade_stream_replies.py": "fcd17733538419b97ca9910056973876713c9fa9daff154883ddd97a878d10b4",
+    "research/native_transfer.py": "f3ca888e6d25212aa4604bfa8aff44c582701cc4d2ab6af0d1aed8652c8765b3",
+    "research/emit_stream_replies.py": "ed149846f88545e5043a7a2f160b19c9669afaa650409fe8c35db58d352ae838"
+  },
+  "results": {
+    "numbers": {
+      "en": {
+        "n": 640,
+        "groups": 640,
+        "scores": {
+          "prior": {
+            "eos": 637,
+            "valid": 640,
+            "cap": 2,
+            "control": 1,
+            "nonempty": 639,
+            "truncated": 0,
+            "exact": 327,
+            "numeric": 582
+          },
+          "writer": {
+            "eos": 640,
+            "valid": 640,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 640,
+            "truncated": 0,
+            "exact": 272,
+            "numeric": 640
+          },
+          "display": {
+            "eos": 640,
+            "valid": 640,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 640,
+            "truncated": 0,
+            "exact": 185,
+            "numeric": 213
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 640,
+              "units": 640,
+              "delta": -0.0859375,
+              "interval": [
+                -0.1234375,
+                -0.0484375
+              ],
+              "positive": 51,
+              "zero": 483,
+              "negative": 106
+            }
+          }
+        }
+      },
+      "zh": {
+        "n": 640,
+        "groups": 640,
+        "scores": {
+          "prior": {
+            "eos": 640,
+            "valid": 640,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 640,
+            "truncated": 0,
+            "exact": 346,
+            "numeric": 573
+          },
+          "writer": {
+            "eos": 404,
+            "valid": 578,
+            "cap": 174,
+            "control": 62,
+            "nonempty": 640,
+            "truncated": 0,
+            "exact": 49,
+            "numeric": 296
+          },
+          "display": {
+            "eos": 404,
+            "valid": 578,
+            "cap": 174,
+            "control": 62,
+            "nonempty": 640,
+            "truncated": 0,
+            "exact": 15,
+            "numeric": 33
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 640,
+              "units": 640,
+              "delta": -0.4640625,
+              "interval": [
+                -0.5046875,
+                -0.4234375
+              ],
+              "positive": 11,
+              "zero": 321,
+              "negative": 308
+            }
+          }
+        }
+      }
+    },
+    "mgsm": {
+      "en": {
+        "n": 250,
+        "groups": 250,
+        "scores": {
+          "prior": {
+            "eos": 250,
+            "valid": 250,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 250,
+            "truncated": 0,
+            "numeric": 250,
+            "exact": 8,
+            "numeric_content": 250,
+            "correct_content": 8
+          },
+          "writer": {
+            "eos": 250,
+            "valid": 250,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 250,
+            "truncated": 0,
+            "numeric": 250,
+            "exact": 11,
+            "numeric_content": 250,
+            "correct_content": 11
+          },
+          "display": {
+            "eos": 250,
+            "valid": 250,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 250,
+            "truncated": 0,
+            "numeric": 0,
+            "exact": 0,
+            "numeric_content": 0,
+            "correct_content": 0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 250,
+              "units": 250,
+              "delta": 0.012,
+              "interval": [
+                -0.012,
+                0.036
+              ],
+              "positive": 6,
+              "zero": 241,
+              "negative": 3
+            }
+          }
+        }
+      },
+      "zh": {
+        "n": 250,
+        "groups": 250,
+        "scores": {
+          "prior": {
+            "eos": 246,
+            "valid": 250,
+            "cap": 4,
+            "control": 0,
+            "nonempty": 250,
+            "truncated": 0,
+            "numeric": 211,
+            "exact": 2,
+            "numeric_content": 211,
+            "correct_content": 2
+          },
+          "writer": {
+            "eos": 96,
+            "valid": 250,
+            "cap": 154,
+            "control": 0,
+            "nonempty": 250,
+            "truncated": 0,
+            "numeric": 73,
+            "exact": 1,
+            "numeric_content": 73,
+            "correct_content": 1
+          },
+          "display": {
+            "eos": 96,
+            "valid": 250,
+            "cap": 154,
+            "control": 0,
+            "nonempty": 250,
+            "truncated": 0,
+            "numeric": 5,
+            "exact": 0,
+            "numeric_content": 5,
+            "correct_content": 0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 250,
+              "units": 250,
+              "delta": -0.004,
+              "interval": [
+                -0.02,
+                0.008
+              ],
+              "positive": 1,
+              "zero": 247,
+              "negative": 2
+            }
+          }
+        }
+      }
+    },
+    "xquad": {
+      "en": {
+        "n": 1190,
+        "groups": 48,
+        "scores": {
+          "prior": {
+            "eos": 1187,
+            "valid": 1190,
+            "cap": 3,
+            "control": 0,
+            "nonempty": 1190,
+            "truncated": 0,
+            "exact": 595,
+            "literal": 535,
+            "f1": 0.6163614201096899,
+            "content_f1": 0.6166580093336147,
+            "unstopped_exact": 595,
+            "extract": 1100
+          },
+          "writer": {
+            "eos": 1190,
+            "valid": 1190,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 1190,
+            "truncated": 0,
+            "exact": 744,
+            "literal": 691,
+            "f1": 0.7496368123652092,
+            "content_f1": 0.7496368123652092,
+            "unstopped_exact": 744,
+            "extract": 1189
+          },
+          "display": {
+            "eos": 1190,
+            "valid": 1190,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 1190,
+            "truncated": 0,
+            "exact": 744,
+            "literal": 691,
+            "f1": 0.7496368123652092,
+            "content_f1": 0.7496368123652092,
+            "unstopped_exact": 744,
+            "extract": 1189
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 1190,
+              "units": 48,
+              "delta": 0.12521008403361344,
+              "interval": [
+                0.09471698341312443,
+                0.159236552030444
+              ],
+              "positive": 255,
+              "zero": 829,
+              "negative": 106
+            },
+            "f1": {
+              "n": 1190,
+              "units": 48,
+              "delta": 0.13327539225551938,
+              "interval": [
+                0.10459745012321256,
+                0.16330545695000062
+              ],
+              "positive": 350,
+              "zero": 685,
+              "negative": 155
+            }
+          }
+        }
+      },
+      "zh": {
+        "n": 1190,
+        "groups": 48,
+        "scores": {
+          "prior": {
+            "eos": 1109,
+            "valid": 1190,
+            "cap": 81,
+            "control": 0,
+            "nonempty": 1190,
+            "truncated": 0,
+            "exact": 402,
+            "literal": 364,
+            "f1": 0.5086689209321263,
+            "content_f1": 0.5221595677198329,
+            "unstopped_exact": 402,
+            "extract": 935
+          },
+          "writer": {
+            "eos": 1179,
+            "valid": 1190,
+            "cap": 11,
+            "control": 0,
+            "nonempty": 1190,
+            "truncated": 0,
+            "exact": 334,
+            "literal": 307,
+            "f1": 0.4773788266703366,
+            "content_f1": 0.47793556924307556,
+            "unstopped_exact": 334,
+            "extract": 1038
+          },
+          "display": {
+            "eos": 1179,
+            "valid": 1190,
+            "cap": 11,
+            "control": 0,
+            "nonempty": 1190,
+            "truncated": 0,
+            "exact": 330,
+            "literal": 307,
+            "f1": 0.4747335425048793,
+            "content_f1": 0.4759258369665236,
+            "unstopped_exact": 330,
+            "extract": 1036
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 1190,
+              "units": 48,
+              "delta": -0.05714285714285714,
+              "interval": [
+                -0.09031771801124179,
+                -0.020832466722129794
+              ],
+              "positive": 163,
+              "zero": 796,
+              "negative": 231
+            },
+            "f1": {
+              "n": 1190,
+              "units": 48,
+              "delta": -0.03129009426178974,
+              "interval": [
+                -0.06000382331702726,
+                -0.0012313361520451499
+              ],
+              "positive": 418,
+              "zero": 357,
+              "negative": 415
+            }
+          }
+        }
+      }
+    },
+    "mlqa": {
+      "en/intact": {
+        "n": 512,
+        "groups": 256,
+        "scores": {
+          "prior": {
+            "eos": 509,
+            "valid": 512,
+            "cap": 3,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 233,
+            "literal": 214,
+            "f1": 0.5957816189007231,
+            "content_f1": 0.5966909685970795,
+            "unstopped_exact": 233,
+            "extract": 466,
+            "both": 52
+          },
+          "writer": {
+            "eos": 512,
+            "valid": 512,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 305,
+            "literal": 279,
+            "f1": 0.7223570371324278,
+            "content_f1": 0.7223570371324278,
+            "unstopped_exact": 305,
+            "extract": 512,
+            "both": 90
+          },
+          "display": {
+            "eos": 512,
+            "valid": 512,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 305,
+            "literal": 279,
+            "f1": 0.7223570371324278,
+            "content_f1": 0.7223570371324278,
+            "unstopped_exact": 305,
+            "extract": 512,
+            "both": 90
+          },
+          "separate": {
+            "eos": 512,
+            "valid": 512,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 289,
+            "literal": 257,
+            "f1": 0.6963887959166586,
+            "content_f1": 0.6963887959166586,
+            "unstopped_exact": 289,
+            "extract": 511,
+            "both": 83
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.140625,
+              "interval": [
+                0.095703125,
+                0.185546875
+              ],
+              "positive": 114,
+              "zero": 356,
+              "negative": 42
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.12657541823170454,
+              "interval": [
+                0.08766937038039406,
+                0.16548792413815
+              ],
+              "positive": 160,
+              "zero": 279,
+              "negative": 73
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.1484375,
+              "interval": [
+                0.0859375,
+                0.2109375
+              ],
+              "positive": 55,
+              "zero": 184,
+              "negative": 17
+            }
+          },
+          "separate_minus_prior": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.109375,
+              "interval": [
+                0.060546875,
+                0.158203125
+              ],
+              "positive": 112,
+              "zero": 344,
+              "negative": 56
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.10060717701593541,
+              "interval": [
+                0.05867014001793126,
+                0.14354937153690797
+              ],
+              "positive": 159,
+              "zero": 268,
+              "negative": 85
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.12109375,
+              "interval": [
+                0.05859375,
+                0.18359375
+              ],
+              "positive": 51,
+              "zero": 185,
+              "negative": 20
+            }
+          },
+          "separate_minus_single": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.03125,
+              "interval": [
+                -0.064453125,
+                0.001953125
+              ],
+              "positive": 29,
+              "zero": 438,
+              "negative": 45
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.025968241215769107,
+              "interval": [
+                -0.05115131450297703,
+                -0.0011935319359630873
+              ],
+              "positive": 54,
+              "zero": 394,
+              "negative": 64
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": -0.02734375,
+              "interval": [
+                -0.07421875,
+                0.01953125
+              ],
+              "positive": 15,
+              "zero": 219,
+              "negative": 22
+            }
+          }
+        },
+        "intact_minus_displaced": {
+          "prior": {
+            "n": 512,
+            "units": 256,
+            "delta": 0.451171875,
+            "interval": [
+              0.41010742187500004,
+              0.494140625
+            ],
+            "positive": 231,
+            "zero": 281,
+            "negative": 0
+          },
+          "writer": {
+            "n": 512,
+            "units": 256,
+            "delta": 0.591796875,
+            "interval": [
+              0.548828125,
+              0.634765625
+            ],
+            "positive": 304,
+            "zero": 207,
+            "negative": 1
+          },
+          "display": {
+            "n": 512,
+            "units": 256,
+            "delta": 0.591796875,
+            "interval": [
+              0.548828125,
+              0.634765625
+            ],
+            "positive": 304,
+            "zero": 207,
+            "negative": 1
+          },
+          "separate": {
+            "n": 512,
+            "units": 256,
+            "delta": 0.564453125,
+            "interval": [
+              0.521484375,
+              0.607421875
+            ],
+            "positive": 289,
+            "zero": 223,
+            "negative": 0
+          }
+        }
+      },
+      "en/exchanged": {
+        "n": 512,
+        "groups": 256,
+        "scores": {
+          "prior": {
+            "eos": 509,
+            "valid": 512,
+            "cap": 3,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 2,
+            "literal": 2,
+            "f1": 0.019089649957146473,
+            "content_f1": 0.019271336003658098,
+            "unstopped_exact": 2,
+            "extract": 319,
+            "both": 0
+          },
+          "writer": {
+            "eos": 512,
+            "valid": 512,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 2,
+            "literal": 1,
+            "f1": 0.01573719701972821,
+            "content_f1": 0.01573719701972821,
+            "unstopped_exact": 2,
+            "extract": 494,
+            "both": 0
+          },
+          "display": {
+            "eos": 512,
+            "valid": 512,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 2,
+            "literal": 1,
+            "f1": 0.01573719701972821,
+            "content_f1": 0.01573719701972821,
+            "unstopped_exact": 2,
+            "extract": 494,
+            "both": 0
+          },
+          "separate": {
+            "eos": 512,
+            "valid": 512,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.010102276132262345,
+            "content_f1": 0.010102276132262345,
+            "unstopped_exact": 0,
+            "extract": 492,
+            "both": 0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.0,
+              "interval": [
+                -0.005859375,
+                0.005859375
+              ],
+              "positive": 1,
+              "zero": 510,
+              "negative": 1
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.0033524529374182608,
+              "interval": [
+                -0.013048259125697027,
+                0.006063745857926563
+              ],
+              "positive": 26,
+              "zero": 459,
+              "negative": 27
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 256,
+              "negative": 0
+            }
+          },
+          "separate_minus_prior": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.00390625,
+              "interval": [
+                -0.009765625,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 510,
+              "negative": 2
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.008987373824884126,
+              "interval": [
+                -0.017958274232049466,
+                -0.0008635676594249969
+              ],
+              "positive": 21,
+              "zero": 467,
+              "negative": 24
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 256,
+              "negative": 0
+            }
+          },
+          "separate_minus_single": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.00390625,
+              "interval": [
+                -0.009765625,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 510,
+              "negative": 2
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.005634920887465864,
+              "interval": [
+                -0.013761148625456361,
+                0.0014373536444000083
+              ],
+              "positive": 13,
+              "zero": 480,
+              "negative": 19
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 256,
+              "negative": 0
+            }
+          }
+        }
+      },
+      "zh/intact": {
+        "n": 512,
+        "groups": 256,
+        "scores": {
+          "prior": {
+            "eos": 476,
+            "valid": 512,
+            "cap": 36,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 108,
+            "literal": 97,
+            "f1": 0.4343140018787873,
+            "content_f1": 0.4505652492021308,
+            "unstopped_exact": 108,
+            "extract": 446,
+            "both": 8
+          },
+          "writer": {
+            "eos": 509,
+            "valid": 512,
+            "cap": 3,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 81,
+            "literal": 75,
+            "f1": 0.40372406536876415,
+            "content_f1": 0.40441046073249365,
+            "unstopped_exact": 81,
+            "extract": 489,
+            "both": 6
+          },
+          "display": {
+            "eos": 509,
+            "valid": 512,
+            "cap": 3,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 81,
+            "literal": 75,
+            "f1": 0.4033473912616212,
+            "content_f1": 0.40495826906135773,
+            "unstopped_exact": 81,
+            "extract": 489,
+            "both": 6
+          },
+          "separate": {
+            "eos": 504,
+            "valid": 512,
+            "cap": 8,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 95,
+            "literal": 85,
+            "f1": 0.4236637075859873,
+            "content_f1": 0.42446749364367964,
+            "unstopped_exact": 95,
+            "extract": 495,
+            "both": 10
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.052734375,
+              "interval": [
+                -0.087890625,
+                -0.017578125
+              ],
+              "positive": 38,
+              "zero": 409,
+              "negative": 65
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.030589936510023258,
+              "interval": [
+                -0.06800564063202814,
+                0.007225101415934713
+              ],
+              "positive": 184,
+              "zero": 135,
+              "negative": 193
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": -0.0078125,
+              "interval": [
+                -0.03515625,
+                0.01953125
+              ],
+              "positive": 5,
+              "zero": 244,
+              "negative": 7
+            }
+          },
+          "separate_minus_prior": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.025390625,
+              "interval": [
+                -0.060546875,
+                0.00981445312499929
+              ],
+              "positive": 46,
+              "zero": 407,
+              "negative": 59
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.010650294292800018,
+              "interval": [
+                -0.049842276333886784,
+                0.027970837682858816
+              ],
+              "positive": 180,
+              "zero": 145,
+              "negative": 187
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.0078125,
+              "interval": [
+                -0.015625,
+                0.03125
+              ],
+              "positive": 6,
+              "zero": 246,
+              "negative": 4
+            }
+          },
+          "separate_minus_single": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.02734375,
+              "interval": [
+                -0.00390625,
+                0.05859375
+              ],
+              "positive": 42,
+              "zero": 442,
+              "negative": 28
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.01993964221722324,
+              "interval": [
+                -0.014045091550426667,
+                0.054010347606783436
+              ],
+              "positive": 150,
+              "zero": 222,
+              "negative": 140
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.015625,
+              "interval": [
+                -0.0078125,
+                0.0390625
+              ],
+              "positive": 7,
+              "zero": 246,
+              "negative": 3
+            }
+          }
+        },
+        "intact_minus_displaced": {
+          "prior": {
+            "n": 512,
+            "units": 256,
+            "delta": 0.2109375,
+            "interval": [
+              0.17578125,
+              0.24609375
+            ],
+            "positive": 108,
+            "zero": 404,
+            "negative": 0
+          },
+          "writer": {
+            "n": 512,
+            "units": 256,
+            "delta": 0.15625,
+            "interval": [
+              0.125,
+              0.1875
+            ],
+            "positive": 81,
+            "zero": 430,
+            "negative": 1
+          },
+          "display": {
+            "n": 512,
+            "units": 256,
+            "delta": 0.15625,
+            "interval": [
+              0.125,
+              0.1875
+            ],
+            "positive": 81,
+            "zero": 430,
+            "negative": 1
+          },
+          "separate": {
+            "n": 512,
+            "units": 256,
+            "delta": 0.185546875,
+            "interval": [
+              0.15234375,
+              0.220703125
+            ],
+            "positive": 95,
+            "zero": 417,
+            "negative": 0
+          }
+        }
+      },
+      "zh/exchanged": {
+        "n": 512,
+        "groups": 256,
+        "scores": {
+          "prior": {
+            "eos": 460,
+            "valid": 512,
+            "cap": 52,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.04495521302461524,
+            "content_f1": 0.046715733870697815,
+            "unstopped_exact": 0,
+            "extract": 316,
+            "both": 0
+          },
+          "writer": {
+            "eos": 503,
+            "valid": 512,
+            "cap": 9,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 1,
+            "literal": 1,
+            "f1": 0.02716008722092301,
+            "content_f1": 0.02716008722092301,
+            "unstopped_exact": 1,
+            "extract": 461,
+            "both": 0
+          },
+          "display": {
+            "eos": 503,
+            "valid": 512,
+            "cap": 9,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 1,
+            "literal": 1,
+            "f1": 0.02618352472092301,
+            "content_f1": 0.02618352472092301,
+            "unstopped_exact": 1,
+            "extract": 460,
+            "both": 0
+          },
+          "separate": {
+            "eos": 477,
+            "valid": 512,
+            "cap": 35,
+            "control": 0,
+            "nonempty": 512,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.0260283913391283,
+            "content_f1": 0.026245614498884004,
+            "unstopped_exact": 0,
+            "extract": 447,
+            "both": 0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.001953125,
+              "interval": [
+                0.0,
+                0.005859375
+              ],
+              "positive": 1,
+              "zero": 511,
+              "negative": 0
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.017795125803692233,
+              "interval": [
+                -0.028593179169067763,
+                -0.007133234025257474
+              ],
+              "positive": 74,
+              "zero": 341,
+              "negative": 97
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 256,
+              "negative": 0
+            }
+          },
+          "separate_minus_prior": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 512,
+              "negative": 0
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.018926821685486945,
+              "interval": [
+                -0.028773304701608153,
+                -0.00936270725025262
+              ],
+              "positive": 62,
+              "zero": 350,
+              "negative": 100
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 256,
+              "negative": 0
+            }
+          },
+          "separate_minus_single": {
+            "exact": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.001953125,
+              "interval": [
+                -0.005859375,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 511,
+              "negative": 1
+            },
+            "f1": {
+              "n": 512,
+              "units": 256,
+              "delta": -0.0011316958817947104,
+              "interval": [
+                -0.00932002948963647,
+                0.007015968338739214
+              ],
+              "positive": 56,
+              "zero": 381,
+              "negative": 75
+            },
+            "both": {
+              "n": 256,
+              "units": 256,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 256,
+              "negative": 0
+            }
+          }
+        }
+      }
+    },
+    "grounded": {
+      "en/intact": {
+        "n": 64,
+        "groups": 32,
+        "scores": {
+          "prior": {
+            "eos": 63,
+            "valid": 64,
+            "cap": 1,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 33,
+            "literal": 31,
+            "f1": 0.6132468904887383,
+            "content_f1": 0.6132468904887383,
+            "unstopped_exact": 33,
+            "extract": 61,
+            "both": 9
+          },
+          "writer": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 40,
+            "literal": 35,
+            "f1": 0.7195804195804196,
+            "content_f1": 0.7195804195804196,
+            "unstopped_exact": 40,
+            "extract": 64,
+            "both": 14
+          },
+          "display": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 40,
+            "literal": 35,
+            "f1": 0.7195804195804196,
+            "content_f1": 0.7195804195804196,
+            "unstopped_exact": 40,
+            "extract": 64,
+            "both": 14
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.109375,
+              "interval": [
+                0.0,
+                0.21875
+              ],
+              "positive": 11,
+              "zero": 49,
+              "negative": 4
+            },
+            "f1": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.10633352909168126,
+              "interval": [
+                0.019219544231432815,
+                0.20377006937808567
+              ],
+              "positive": 14,
+              "zero": 44,
+              "negative": 6
+            },
+            "both": {
+              "n": 32,
+              "units": 32,
+              "delta": 0.15625,
+              "interval": [
+                0.0,
+                0.34375
+              ],
+              "positive": 7,
+              "zero": 23,
+              "negative": 2
+            }
+          }
+        },
+        "intact_minus_displaced": {
+          "prior": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.515625,
+            "interval": [
+              0.390625,
+              0.640625
+            ],
+            "positive": 33,
+            "zero": 31,
+            "negative": 0
+          },
+          "writer": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.625,
+            "interval": [
+              0.5,
+              0.75
+            ],
+            "positive": 40,
+            "zero": 24,
+            "negative": 0
+          },
+          "display": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.625,
+            "interval": [
+              0.5,
+              0.75
+            ],
+            "positive": 40,
+            "zero": 24,
+            "negative": 0
+          }
+        }
+      },
+      "en/exchanged": {
+        "n": 64,
+        "groups": 32,
+        "scores": {
+          "prior": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.010659492162249515,
+            "content_f1": 0.010659492162249515,
+            "unstopped_exact": 0,
+            "extract": 41,
+            "both": 0
+          },
+          "writer": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.014304489911906791,
+            "content_f1": 0.014304489911906791,
+            "unstopped_exact": 0,
+            "extract": 59,
+            "both": 0
+          },
+          "display": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.014304489911906791,
+            "content_f1": 0.014304489911906791,
+            "unstopped_exact": 0,
+            "extract": 59,
+            "both": 0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 64,
+              "negative": 0
+            },
+            "f1": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.003644997749657276,
+              "interval": [
+                -0.013243084258159786,
+                0.02127727342069074
+              ],
+              "positive": 6,
+              "zero": 55,
+              "negative": 3
+            },
+            "both": {
+              "n": 32,
+              "units": 32,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 32,
+              "negative": 0
+            }
+          }
+        }
+      },
+      "zh/intact": {
+        "n": 64,
+        "groups": 32,
+        "scores": {
+          "prior": {
+            "eos": 59,
+            "valid": 64,
+            "cap": 5,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 26,
+            "literal": 23,
+            "f1": 0.6106293402419731,
+            "content_f1": 0.6292342660866608,
+            "unstopped_exact": 26,
+            "extract": 48,
+            "both": 6
+          },
+          "writer": {
+            "eos": 63,
+            "valid": 64,
+            "cap": 1,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 19,
+            "literal": 13,
+            "f1": 0.5479271193653883,
+            "content_f1": 0.5479271193653883,
+            "unstopped_exact": 19,
+            "extract": 53,
+            "both": 3
+          },
+          "display": {
+            "eos": 63,
+            "valid": 64,
+            "cap": 1,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 18,
+            "literal": 13,
+            "f1": 0.5473883262619401,
+            "content_f1": 0.5473883262619401,
+            "unstopped_exact": 18,
+            "extract": 53,
+            "both": 2
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 32,
+              "delta": -0.109375,
+              "interval": [
+                -0.25,
+                0.015625
+              ],
+              "positive": 6,
+              "zero": 45,
+              "negative": 13
+            },
+            "f1": {
+              "n": 64,
+              "units": 32,
+              "delta": -0.06270222087658468,
+              "interval": [
+                -0.1853692034036326,
+                0.062242026503840725
+              ],
+              "positive": 22,
+              "zero": 20,
+              "negative": 22
+            },
+            "both": {
+              "n": 32,
+              "units": 32,
+              "delta": -0.09375,
+              "interval": [
+                -0.25,
+                0.0625
+              ],
+              "positive": 2,
+              "zero": 25,
+              "negative": 5
+            }
+          }
+        },
+        "intact_minus_displaced": {
+          "prior": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.40625,
+            "interval": [
+              0.28125,
+              0.53125
+            ],
+            "positive": 26,
+            "zero": 38,
+            "negative": 0
+          },
+          "writer": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.296875,
+            "interval": [
+              0.1875,
+              0.40625
+            ],
+            "positive": 19,
+            "zero": 45,
+            "negative": 0
+          },
+          "display": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.28125,
+            "interval": [
+              0.171875,
+              0.390625
+            ],
+            "positive": 18,
+            "zero": 46,
+            "negative": 0
+          }
+        }
+      },
+      "zh/exchanged": {
+        "n": 64,
+        "groups": 32,
+        "scores": {
+          "prior": {
+            "eos": 46,
+            "valid": 64,
+            "cap": 18,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.06715606294310739,
+            "content_f1": 0.08521796848754931,
+            "unstopped_exact": 0,
+            "extract": 34,
+            "both": 0
+          },
+          "writer": {
+            "eos": 62,
+            "valid": 64,
+            "cap": 2,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.058243625509186506,
+            "content_f1": 0.060238306360250335,
+            "unstopped_exact": 0,
+            "extract": 54,
+            "both": 0
+          },
+          "display": {
+            "eos": 62,
+            "valid": 64,
+            "cap": 2,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.058243625509186506,
+            "content_f1": 0.06545516397072497,
+            "unstopped_exact": 0,
+            "extract": 54,
+            "both": 0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 64,
+              "negative": 0
+            },
+            "f1": {
+              "n": 64,
+              "units": 32,
+              "delta": -0.008912437433920884,
+              "interval": [
+                -0.045118228901434625,
+                0.025637670303430442
+              ],
+              "positive": 15,
+              "zero": 38,
+              "negative": 11
+            },
+            "both": {
+              "n": 32,
+              "units": 32,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 32,
+              "negative": 0
+            }
+          }
+        }
+      }
+    },
+    "paired": {
+      "en/intact": {
+        "n": 64,
+        "groups": 32,
+        "scores": {
+          "prior": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 38,
+            "literal": 33,
+            "f1": 0.6555803571428571,
+            "content_f1": 0.6555803571428571,
+            "unstopped_exact": 38,
+            "extract": 59,
+            "both": 12
+          },
+          "writer": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 42,
+            "literal": 41,
+            "f1": 0.779501488095238,
+            "content_f1": 0.779501488095238,
+            "unstopped_exact": 42,
+            "extract": 64,
+            "both": 14
+          },
+          "display": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 42,
+            "literal": 41,
+            "f1": 0.779501488095238,
+            "content_f1": 0.779501488095238,
+            "unstopped_exact": 42,
+            "extract": 64,
+            "both": 14
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.0625,
+              "interval": [
+                -0.09375,
+                0.203125
+              ],
+              "positive": 16,
+              "zero": 36,
+              "negative": 12
+            },
+            "f1": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.12392113095238094,
+              "interval": [
+                -0.014212239583333338,
+                0.2551376488095238
+              ],
+              "positive": 20,
+              "zero": 31,
+              "negative": 13
+            },
+            "both": {
+              "n": 32,
+              "units": 32,
+              "delta": 0.0625,
+              "interval": [
+                -0.15625,
+                0.28125
+              ],
+              "positive": 8,
+              "zero": 18,
+              "negative": 6
+            }
+          }
+        },
+        "intact_minus_displaced": {
+          "prior": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.59375,
+            "interval": [
+              0.46875,
+              0.71875
+            ],
+            "positive": 38,
+            "zero": 26,
+            "negative": 0
+          },
+          "writer": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.65625,
+            "interval": [
+              0.53125,
+              0.765625
+            ],
+            "positive": 42,
+            "zero": 22,
+            "negative": 0
+          },
+          "display": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.65625,
+            "interval": [
+              0.53125,
+              0.765625
+            ],
+            "positive": 42,
+            "zero": 22,
+            "negative": 0
+          }
+        }
+      },
+      "en/exchanged": {
+        "n": 64,
+        "groups": 32,
+        "scores": {
+          "prior": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.019774366258741256,
+            "content_f1": 0.019774366258741256,
+            "unstopped_exact": 0,
+            "extract": 40,
+            "both": 0
+          },
+          "writer": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.015757144425622687,
+            "content_f1": 0.015757144425622687,
+            "unstopped_exact": 0,
+            "extract": 62,
+            "both": 0
+          },
+          "display": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.015757144425622687,
+            "content_f1": 0.015757144425622687,
+            "unstopped_exact": 0,
+            "extract": 62,
+            "both": 0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 64,
+              "negative": 0
+            },
+            "f1": {
+              "n": 64,
+              "units": 32,
+              "delta": -0.004017221833118572,
+              "interval": [
+                -0.02777395531514078,
+                0.015908010128458473
+              ],
+              "positive": 4,
+              "zero": 56,
+              "negative": 4
+            },
+            "both": {
+              "n": 32,
+              "units": 32,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 32,
+              "negative": 0
+            }
+          }
+        }
+      },
+      "zh/intact": {
+        "n": 64,
+        "groups": 32,
+        "scores": {
+          "prior": {
+            "eos": 58,
+            "valid": 64,
+            "cap": 6,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 28,
+            "literal": 25,
+            "f1": 0.6261959354614149,
+            "content_f1": 0.6555992571814659,
+            "unstopped_exact": 28,
+            "extract": 55,
+            "both": 5
+          },
+          "writer": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 29,
+            "literal": 27,
+            "f1": 0.7552621969852873,
+            "content_f1": 0.7552621969852873,
+            "unstopped_exact": 29,
+            "extract": 64,
+            "both": 4
+          },
+          "display": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 29,
+            "literal": 27,
+            "f1": 0.7552621969852873,
+            "content_f1": 0.7552621969852873,
+            "unstopped_exact": 29,
+            "extract": 64,
+            "both": 4
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.015625,
+              "interval": [
+                -0.125,
+                0.140625
+              ],
+              "positive": 12,
+              "zero": 41,
+              "negative": 11
+            },
+            "f1": {
+              "n": 64,
+              "units": 32,
+              "delta": 0.12906626152387235,
+              "interval": [
+                0.03129210279012328,
+                0.22826794600965392
+              ],
+              "positive": 25,
+              "zero": 23,
+              "negative": 16
+            },
+            "both": {
+              "n": 32,
+              "units": 32,
+              "delta": -0.03125,
+              "interval": [
+                -0.21875,
+                0.15625
+              ],
+              "positive": 4,
+              "zero": 23,
+              "negative": 5
+            }
+          }
+        },
+        "intact_minus_displaced": {
+          "prior": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.421875,
+            "interval": [
+              0.3125,
+              0.53125
+            ],
+            "positive": 27,
+            "zero": 37,
+            "negative": 0
+          },
+          "writer": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.453125,
+            "interval": [
+              0.359375,
+              0.546875
+            ],
+            "positive": 29,
+            "zero": 35,
+            "negative": 0
+          },
+          "display": {
+            "n": 64,
+            "units": 32,
+            "delta": 0.453125,
+            "interval": [
+              0.359375,
+              0.546875
+            ],
+            "positive": 29,
+            "zero": 35,
+            "negative": 0
+          }
+        }
+      },
+      "zh/exchanged": {
+        "n": 64,
+        "groups": 32,
+        "scores": {
+          "prior": {
+            "eos": 59,
+            "valid": 64,
+            "cap": 5,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 1,
+            "literal": 1,
+            "f1": 0.09138011409325626,
+            "content_f1": 0.0965407879027301,
+            "unstopped_exact": 1,
+            "extract": 48,
+            "both": 0
+          },
+          "writer": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.051985242912924806,
+            "content_f1": 0.051985242912924806,
+            "unstopped_exact": 0,
+            "extract": 63,
+            "both": 0
+          },
+          "display": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "exact": 0,
+            "literal": 0,
+            "f1": 0.051985242912924806,
+            "content_f1": 0.051985242912924806,
+            "unstopped_exact": 0,
+            "extract": 63,
+            "both": 0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 32,
+              "delta": -0.015625,
+              "interval": [
+                -0.046875,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 63,
+              "negative": 1
+            },
+            "f1": {
+              "n": 64,
+              "units": 32,
+              "delta": -0.03939487118033144,
+              "interval": [
+                -0.0978447612034959,
+                0.004650395088607146
+              ],
+              "positive": 14,
+              "zero": 34,
+              "negative": 16
+            },
+            "both": {
+              "n": 32,
+              "units": 32,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 32,
+              "negative": 0
+            }
+          }
+        }
+      }
+    },
+    "translate": {
+      "en/opus": {
+        "n": 64,
+        "groups": 64,
+        "scores": {
+          "prior": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.5787108795647469,
+            "wrong": 0.16189931368853985,
+            "delta": 0.41681156587620705,
+            "exact": 3,
+            "ended_chrf": 0.5787108795647469
+          },
+          "writer": {
+            "eos": 1,
+            "valid": 64,
+            "cap": 63,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.0360222811342506,
+            "wrong": 0.019524663156936135,
+            "delta": 0.016497617977314465,
+            "exact": 0,
+            "ended_chrf": 0.006248815716958724
+          },
+          "display": {
+            "eos": 1,
+            "valid": 64,
+            "cap": 63,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.01977875422395894,
+            "wrong": 0.0066871522713810045,
+            "delta": 0.013091601952577938,
+            "exact": 0,
+            "ended_chrf": 0.006096968091242753
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.046875,
+              "interval": [
+                -0.109375,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 61,
+              "negative": 3
+            },
+            "ended_chrf": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.5724620638477882,
+              "interval": [
+                -0.6258719903480919,
+                -0.5173157995628632
+              ],
+              "positive": 0,
+              "zero": 0,
+              "negative": 64
+            },
+            "chrf": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.5426885984304963,
+              "interval": [
+                -0.5970354016625905,
+                -0.4869147703556756
+              ],
+              "positive": 0,
+              "zero": 0,
+              "negative": 64
+            }
+          }
+        }
+      },
+      "zh/opus": {
+        "n": 64,
+        "groups": 64,
+        "scores": {
+          "prior": {
+            "eos": 63,
+            "valid": 64,
+            "cap": 1,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.30693530110751854,
+            "wrong": 0.013282780601997642,
+            "delta": 0.2936525205055209,
+            "exact": 0,
+            "ended_chrf": 0.29978828149103265
+          },
+          "writer": {
+            "eos": 0,
+            "valid": 64,
+            "cap": 64,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.003823294639502616,
+            "wrong": 0.000475209144763574,
+            "delta": 0.003348085494739042,
+            "exact": 0,
+            "ended_chrf": 0.0
+          },
+          "display": {
+            "eos": 0,
+            "valid": 64,
+            "cap": 64,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.0009510666434668182,
+            "wrong": 3.449227373068433e-05,
+            "delta": 0.0009165743697361339,
+            "exact": 0,
+            "ended_chrf": 0.0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 64,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 64,
+              "negative": 0
+            },
+            "ended_chrf": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.29978828149103265,
+              "interval": [
+                -0.3513692801949515,
+                -0.24821155120611943
+              ],
+              "positive": 0,
+              "zero": 5,
+              "negative": 59
+            },
+            "chrf": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.3031120064680159,
+              "interval": [
+                -0.35448773892280516,
+                -0.25110633208601474
+              ],
+              "positive": 1,
+              "zero": 3,
+              "negative": 60
+            }
+          }
+        }
+      },
+      "en/flores": {
+        "n": 64,
+        "groups": 64,
+        "scores": {
+          "prior": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.5140760693711685,
+            "wrong": 0.20678899031581693,
+            "delta": 0.3072870790553516,
+            "exact": 0,
+            "ended_chrf": 0.5140760693711685
+          },
+          "writer": {
+            "eos": 1,
+            "valid": 64,
+            "cap": 63,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.01760592143716312,
+            "wrong": 0.014254182003696986,
+            "delta": 0.003351739433466131,
+            "exact": 0,
+            "ended_chrf": 5.7360499265785615e-05
+          },
+          "display": {
+            "eos": 1,
+            "valid": 64,
+            "cap": 63,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.004308262589220952,
+            "wrong": 0.002356725371369335,
+            "delta": 0.0019515372178516162,
+            "exact": 0,
+            "ended_chrf": 0.0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 64,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 64,
+              "negative": 0
+            },
+            "ended_chrf": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.5140187088719027,
+              "interval": [
+                -0.5433784982070939,
+                -0.48457485652441146
+              ],
+              "positive": 0,
+              "zero": 0,
+              "negative": 64
+            },
+            "chrf": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.49647014793400535,
+              "interval": [
+                -0.5257396035187579,
+                -0.4669276756520801
+              ],
+              "positive": 0,
+              "zero": 0,
+              "negative": 64
+            }
+          }
+        }
+      },
+      "zh/flores": {
+        "n": 64,
+        "groups": 64,
+        "scores": {
+          "prior": {
+            "eos": 64,
+            "valid": 64,
+            "cap": 0,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.20226784056671993,
+            "wrong": 0.020310411215322743,
+            "delta": 0.1819574293513972,
+            "exact": 0,
+            "ended_chrf": 0.20226784056671993
+          },
+          "writer": {
+            "eos": 0,
+            "valid": 64,
+            "cap": 64,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.003193131612372573,
+            "wrong": 0.0010200717426794136,
+            "delta": 0.0021730598696931593,
+            "exact": 0,
+            "ended_chrf": 0.0
+          },
+          "display": {
+            "eos": 0,
+            "valid": 64,
+            "cap": 64,
+            "control": 0,
+            "nonempty": 64,
+            "truncated": 0,
+            "chrf": 0.000512438470442981,
+            "wrong": 0.0,
+            "delta": 0.000512438470442981,
+            "exact": 0,
+            "ended_chrf": 0.0
+          }
+        },
+        "paired": {
+          "new_minus_prior": {
+            "exact": {
+              "n": 64,
+              "units": 64,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "positive": 0,
+              "zero": 64,
+              "negative": 0
+            },
+            "ended_chrf": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.20226784056671993,
+              "interval": [
+                -0.2302538277237842,
+                -0.1776729571842093
+              ],
+              "positive": 0,
+              "zero": 0,
+              "negative": 64
+            },
+            "chrf": {
+              "n": 64,
+              "units": 64,
+              "delta": -0.19907470895434737,
+              "interval": [
+                -0.22673802914920307,
+                -0.17440834062199229
+              ],
+              "positive": 0,
+              "zero": 0,
+              "negative": 64
+            }
+          }
+        }
+      }
+    }
+  },
+  "tests": {
+    "en": {
+      "improve": true,
+      "source": true,
+      "corroborate": true
+    },
+    "zh": {
+      "improve": false,
+      "source": true,
+      "corroborate": false
+    }
+  },
+  "reading_pass": false,
+  "seed": 8122954,
+  "draws": 10000,
+  "ledger": "92d89a66731c31fd345adae30beb7150287ca2d9bbf96f29e08ae6ab39486953",
+  "cost": {
+    "peak_bytes": 825794560,
+    "swap_bytes": 0,
+    "seconds": 2.389607196673751,
+    "cpu_seconds": 7.127721014,
+    "cpu": 1
+  }
+}
