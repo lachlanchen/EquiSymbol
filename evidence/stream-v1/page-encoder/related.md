@@ -1,0 +1,23 @@
+# What does a reader need to keep?
+
+A photograph may contain a character that the reader cannot name. An answer can need that exact image, its modern spelling or an explanation of its meaning. The three demands are separable. EquiSymbol keeps the original drawing available while a smaller network decides what to return.
+
+## The comparison with pixel language models
+
+[PIXEL](https://arxiv.org/abs/2207.06991) models text through images and examines transfer across scripts. [Lotz et al.](https://aclanthology.org/2023.emnlp-main.628/) found that how character groups meet inside patches matters. [Xiang and Guan](https://aclanthology.org/2026.mrl-1.3/) compare rendered Chinese with a character-index representation under a shared decoder. [Cheng et al.](https://aclanthology.org/2026.acl-long.1722/) use rendering to fit more text in a multimodal context. These are distinct choices about representation, spatial structure and the number of attention positions.
+
+[PIXAR](https://aclanthology.org/2024.findings-acl.874/) autoregresses over pixels. [Chai et al.](https://aclanthology.org/2024.emnlp-main.182/) study autoregressive learning on pixels and text. [Chu et al.](https://arxiv.org/abs/2611.22820) investigate answers and intermediate steps written directly in image space. Generating an image of a reply has clear precedents. For our [visual writer](writing/), the question is which marks the model has to synthesize and which it can return at native resolution. Confusing these routes would give a drawing model credit for reproducing an image it merely selected.
+
+## Three testable contributions
+
+1. **A visual answer with an address.** The [reader](questions/) observes the question and passage as glyphs. A selected interval can be decoded from a pair of sign patterns and checked directly against the original pictures. It can contain previously unseen forms. Recovering the bits proves that a particular address survived. Correctly choosing that address requires a language test. The [continuous-page test](../visual-selection/camera/) adds a third check, whether the selected rectangle contains the required ink.
+2. **A small predictor can keep a high-resolution answer.** The [shared reader](glance/design.md) sees one 16 by 16 field per character and groups four fields at a time. A change of phase shifts group boundaries on the second pass. [Local paths](glance/geometry.md) show which cells can meet. Both memory for the uncompressed page and the cost of extracting its characters matter. The [matched controls](glance/comparison.md) separate boundary placement, pretraining and width. Measuring the readout alone cannot establish a speedup of the whole model.
+3. **Drawing changes what the model sees next.** A [tied visual projection](writing/reciprocal/reciprocity.md) gives a check on feedback. Under the stated monotonicity and arithmetic conditions, two distinct generated stamps must produce distinct first-layer readings. This holds even when quantization maps many hidden vectors to one image. It gives no such guarantee for arbitrary input images, aggregated strips, later layers or answers to a question. The [untied experiment](writing/reciprocal/design.md) asks what this guarantee buys in practice.
+
+None of these mechanisms requires reading every drawing as a Unicode character. A camera that uses provisional spellings carries additional knowledge. In the [uncertain-impression study](glance/impressions/design.md) the learned camera, the optical proposals and the reader are charged separately. The original pixels remain the only source of answer images.
+
+## Evidence that would change the interpretation
+
+The [mixed-print comparison](questions/) found 193 of 376 English answers and 68 of 650 Chinese answers, against 196 and 146 for the language reader. That result makes transfer to new writing systems an empirical question. [Kesen et al.](https://arxiv.org/abs/2610.29681) study how multilingual pretraining and capacity affect this transfer. [Zhang et al.](https://arxiv.org/abs/2608.30541) examine visual script similarity and adaptation. Our [paired variants](glance/link/design.md) separate a change of typeface from one-to-one changes of Chinese character form. Wider [script tests](questions/scripts/) use different articles.
+
+A model can use an inexpensive address because candidates already exist on the page. That comparison says little about answering without the page. A successful copy with a bad explanation, better recognition with unchanged answers, and a smaller but slower network all lead to different engineering decisions. We keep the original larger models available for these comparisons.
