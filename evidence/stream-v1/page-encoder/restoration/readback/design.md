@@ -1,0 +1,11 @@
+# When a printed answer should stay a picture
+
+[Restoration](../protocol.md) tests whether the right name can be recovered from the returned shape. A high probability for a wrong name can make a visual answer less informative, especially when several letters have been covered together. The [interactive reader](../../../../../radial/desk/canvas.html) initially uses a minimum score of 0.8 when offering a spelling. A declined answer still retains the image.
+
+Before opening these results, fix a second, descriptive check of the interface. Use all original paragraphs, both renderings, every one of the marked sites and all four interventions from the first study. No model call or tuning. Authenticate the completed study and recover the correctness of each stored prediction against the assigned reference. Independently recount all completed gaps and retain collection counts. Analyze these groups.
+
+* At thresholds 0, 0.5, **0.8**, 0.95 and 0.99 report the total and fraction offered, correct and incorrect names among offers, mean predicted score, and conditional accuracy where defined. Also report for gaps, requiring every position to clear the threshold and to match for a correct gap. Declines cannot qualify as successes.
+* For hidden and visible sites separately, report this table for ideographs U+3400 to U+9FFF, letters outside that block and numbers. Use the reference for membership. Repeat by original gap length. Keep groups with no offers. Numerical scores come directly from the model. Ten equal-width bins of the maximum probability describe calibration. Do not use these data to choose a new cutoff.
+* Compare the two renderings on exactly matched gaps. At the initial threshold, count cases in which both views offer the same whole spelling, and report how often the agreed spelling was wrong. Give paired differences for hiding versus leaving the original images visible, by length. These two printings are dependent and do not supply two independent trials.
+
+Keep all source and candidate strings private. The acceptance test remains the original paragraph decision. Any wrong high-score offer will be disclosed beside the readback instructions. Do not extrapolate an error guarantee to edited drawings, previously unseen shapes or unsupported writing systems. Use one CPU, no GPU, at most 3 GiB of RAM and no swap, up to ten minutes.
