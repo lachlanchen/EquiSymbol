@@ -20,7 +20,7 @@ from .stream_ink_sheet import sheet, unpack
 from . import stream_canvas_desk as io
 from .stream_glance_cpu import Reader, MAX, PARAMETERS
 
-FIT = ""
+FIT = "8c4d3ca54d4798491efd495e1fdfc5bf231e46aa7180fb623eb270ddf1695e1a"
 
 
 def content(part, layer):
