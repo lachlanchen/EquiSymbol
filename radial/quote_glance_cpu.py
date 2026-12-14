@@ -75,6 +75,11 @@ def run(opts):
         raise FileExistsError("Choose a new output directory")
     lib = Library(*opts.kernel) if opts.kernel else None
     net = Reader.load(opts.fit, root=opts.root, lib=lib)
+    match = getattr(opts, "link", None)
+    if match:
+        from . import stream_print_link, stream_glance_cpu
+
+        linker = stream_print_link.Link.load(match, root=opts.root)
     loaded = perf_counter()
     from .stream_shaping import Shaper
 
@@ -82,7 +87,24 @@ def run(opts):
     q, _, _ = field(opts, "question", shape)
     passage, source, tokens = field(opts, "source", shape)
     ready = perf_counter()
-    chosen = net.select(q, passage)
+    pairs = []
+    if match:
+        observation = net.observe(q, passage)
+        state, correspondence = linker.apply(observation)
+        chosen = stream_glance_cpu.decode(net.logits(state), passage)
+        for query_type, source_type in correspondence.items():
+            pairs.append(
+                dict(
+                    question_cells=[
+                        i for i, k in enumerate(observation.index[: len(q)]) if k == query_type
+                    ],
+                    source_cells=[
+                        i for i, k in enumerate(observation.index[len(q) :]) if k == source_type
+                    ],
+                )
+            )
+    else:
+        chosen = net.select(q, passage)
     decision = perf_counter()
     raw = chosen.pictures
     pictures = {
@@ -98,7 +120,9 @@ def run(opts):
         release=opts.fit,
         backend="avx2-fma",
         kernel=net.library.digest,
-        parameters=PARAMETERS,
+        parameters=PARAMETERS + (stream_print_link.PARAMETERS if match else 0),
+        link=match,
+        new_correspondences=pairs,
         start=chosen.start,
         end=chosen.stop,
         probability=chosen.probability,
@@ -133,6 +157,11 @@ def run(opts):
 def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fit", required=True)
+    parser.add_argument(
+        "--link",
+        metavar="SHA256",
+        help="Optional cross-print matcher. Changes comparisons only. Retains all original pictures.",
+    )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument(
         "--kernel",
