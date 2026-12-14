@@ -42,4 +42,6 @@ The [illustrated experiment](generation/illustrated-results.json) reused 1,024 q
 
 Given the original article, the writer stopped in every case, got 1,012 pronunciations and 630 names right, and met the combined criterion on 333/512 English and 239/512 Chinese questions. In the last row it completed a successful retrieval only four times compared with 853 for the earlier assistant. Without that supplied page, 680 answers reached the limit. The combined score requires the correct retrieval when retrieval is necessary.
 
+An [independent run through the image interface](replay/) reproduced every action and address on 34 requests, with exact GPU and CPU image agreement on 28. The feedback summary missed every reversal of a strip’s interior.
+
 The [generation protocol](free-generation.md) and [sealed emissions](generation/freeze.json) precede the reference joins. All 15,280 responses are included. The archive keeps source texts, drawings and licensed material private. No Qwen language or vision inference participates in the writer or supplies its scores.
