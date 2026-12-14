@@ -98,6 +98,9 @@ def main():
     question.add_argument("--question-scan", type=Path)
     parser.add_argument("--model", choices=["image", "native", "partner"], required=True)
     parser.add_argument("--fit", required=True, help="SHA-256 of the matching terminal fit receipt")
+    parser.add_argument(
+        "--stroke-vote", metavar="SHA", help="Add stroke votes from the qualified encoder"
+    )
     parser.add_argument("--layout", choices=["learned", "camera"], default="learned")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument(
@@ -117,8 +120,19 @@ def main():
     doc = source(opts, "passage")
     request = source(opts, "question")
     reader = Reader.load(opts.model, opts.fit, device=opts.device)
+    votes = None
+    if opts.stroke_vote:
+        from .stream_script_extension import Sensor
+
+        sensor = Sensor.load(opts.stroke_vote, device=opts.device)
+        reader, votes = sensor.attach(reader, opts.fit)
     t = perf_counter()
     files, record = generate(reader, request, doc, compare=opts.compare)
+    if votes is not None:
+        guess = record["views"][reader.arm]["estimates"]
+        record["stroke_vote"] = sensor.receipt | votes.report(
+            guess["question"], guess["page"], record["source"].get("positions")
+        )
     record.update(fit=opts.fit, reading_layer=OPTICAL, device=opts.device)
     record["seconds"]["restore_and_inputs"] = t - start
     opts.output.parent.mkdir(exist_ok=True, parents=True)

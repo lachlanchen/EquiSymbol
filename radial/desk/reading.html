@@ -156,6 +156,12 @@
               </option>
               <option id="pointImage" hidden value="image" data-en="Originals alone">仅用视觉层</option>
             </select>
+            <div id="strokeCheck" hidden>
+              <label>
+                <input type="checkbox" id="strokeVote" />
+                <span data-en="Check handwritten and historical forms">复核手写与古文字</span>
+              </label>
+            </div>
             <div id="attentionCheck" hidden>
               <label
                 ><input type="checkbox" id="compareFocus" />
@@ -351,6 +357,16 @@
               </p>
               <p id="answerText"></p>
               <p class="note" id="answerLog"></p>
+              <details id="strokeResults" hidden>
+                <summary id="strokeSummary"></summary>
+                <p
+                  class="note"
+                  data-en="An arrow shows a change in the estimated reading. Each percentage is the ink model’s score for its preferred character. The original marks stay in the answer."
+                >
+                  箭头表示推测读法的变化。百分数是笔画模型给首选字的分数。回答保留原始笔迹。
+                </p>
+                <div id="strokeRows"></div>
+              </details>
               <details id="checkedQuestion" hidden>
                 <summary data-en="Check the question the model saw">核对模型看到的问题</summary>
                 <div id="seenQuestion" class="paper"></div>

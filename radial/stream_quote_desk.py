@@ -36,7 +36,7 @@ def attach(agent, card, pairs):
     return installed, receipts
 
 
-def select(desk, key, prompt, witness, details, *, compare=False):
+def select(desk, key, prompt, witness, details, *, compare=False, strokes=False):
     from .stream_reading_desk import marked
     from .stream_desk import b64
 
@@ -50,6 +50,14 @@ def select(desk, key, prompt, witness, details, *, compare=False):
     if not isinstance(compare, bool):
         raise ValueError("Invalid comparison mode")
     engine = models[key]
+    log = None
+    if not isinstance(strokes, bool):
+        raise ValueError("Use true or false for stroke votes")
+    if strokes:
+        if key not in getattr(desk, "stroke_sensors", {}):
+            raise ValueError("Stroke votes are unavailable for this reader")
+        sensor = desk.stroke_sensors[key]
+        engine, log = sensor.attach(engine, desk.extensions["quote"][key]["fit"])
     layout = details.get("layout")
     positions = None
     if layout is not None:
@@ -80,12 +88,17 @@ def select(desk, key, prompt, witness, details, *, compare=False):
             same=choice.positions == rival.positions,
             same_picture=rival.marks.visual.strip_labels() == selected.visual.strip_labels(),
         )
+    trace = choice.trace() | dict(positions=page.positions)
+    if log is not None:
+        trace["stroke_vote"] = sensor.receipt | log.report(
+            choice.question_guess, choice.document_guess, page.positions
+        )
     return dict(
         route="select",
         reader=key,
         stop="edge",
         edges=b64(selected.edges),
-        selection=choice.trace() | dict(positions=page.positions),
+        selection=trace,
         answer=delivery,
         spelling=words,
         left=selected.left,

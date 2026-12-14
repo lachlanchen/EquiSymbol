@@ -461,6 +461,7 @@ def run(desk, body, send):
                 witness,
                 details,
                 compare=body.get("compare_attention", False),
+                strokes=body.get("stroke_vote", False),
             )
         elif task == "select":
             layout = details.get("layout")

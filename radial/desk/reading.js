@@ -86,6 +86,7 @@ function action() {
   const picked = $("pointer").value;
   show("attentionCheck", extract && ["native", "partner"].includes(picked));
   show("pointNote", extract && picked !== "joint");
+  show("strokeCheck", extract && !!pointers[picked]?.stroke_vote);
   set(
     "readingRule",
     extract && picked !== "joint"
@@ -191,12 +192,15 @@ $("clear").onclick = () => {
 };
 $("typed").oninput = empty;
 $("type").onchange = empty;
-$("pointer").onchange = $("compareFocus").onchange = () => {
-  response = null;
-  show("reply", false);
-  show("answer", false);
-  action();
-};
+$("pointer").onchange =
+  $("compareFocus").onchange =
+  $("strokeVote").onchange =
+    () => {
+      response = null;
+      show("reply", false);
+      show("answer", false);
+      action();
+    };
 $("task").onchange = () => {
   show("reply", false);
   response = null;
@@ -711,12 +715,40 @@ $("replace").onclick = () => {
   run({ inspect: true, substitute: { at: selected, from: n } });
 };
 $("revert").onclick = () => run({ inspect: true, reset: true });
+function showVotes(trace) {
+  const box = $("strokeRows");
+  show("strokeResults", !!trace);
+  box.replaceChildren();
+  if (!trace) return;
+  set(
+    "strokeSummary",
+    t(
+      "笔画模型复核 " + trace.votes + " 处，改变 " + trace.changes + " 处读法",
+      "Stroke model · " + trace.votes + " votes, " + trace.changes + " changes",
+    ),
+  );
+  const rows = document.createDocumentFragment();
+  for (const record of trace.readings) {
+    const q = record.section === "question";
+    const k = (q ? record.position : record.original) + 1;
+    const line = el("p");
+    const changed = record.changed ? glyph(record.earlier) + " → " : "";
+    line.append(
+      el("span", (q ? t("问题 ", "Question ") : t("原页 ", "Page ")) + k + " · "),
+      el("strong", changed + glyph(record.reading)),
+      el("span", " · " + perc(record.score)),
+    );
+    rows.append(line);
+  }
+  box.append(rows);
+}
 function answer(r) {
   const a = r.data,
     p = a.answer;
   show("reply", true);
   show("answer", true);
   set("time", r.total.toFixed(2) + " s");
+  showVotes(a.selection?.stroke_vote);
   if (a.route === "select") {
     set("legend", t("实际选中的原图", "Selected original marks"));
     const name = {
@@ -856,6 +888,7 @@ async function run(opts = {}) {
   };
   if (task === "select" && $("pointer").value !== "joint") {
     body.reader = $("pointer").value;
+    if (pointers[body.reader]?.stroke_vote && $("strokeVote").checked) body.stroke_vote = true;
     if (allowPicture() && pictured) {
       body.question_input = pictured;
       body.question = "";
@@ -947,6 +980,7 @@ async function connect() {
     const chosen = params.get("pointer");
     if (Object.hasOwn(pointers, chosen)) {
       $("pointer").value = chosen;
+      $("strokeVote").checked = !!pointers[chosen].stroke_vote && params.get("strokes") === "1";
       $("task").value = "select";
     }
     if (!service) throw Error(t("本机还没有装入字形阅读层。", "This server has no reading layer loaded."));

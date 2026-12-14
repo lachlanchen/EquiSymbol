@@ -1019,6 +1019,7 @@ def main():
     )
     cli.add_argument("--match-glyphs", action="store_true", help="Use the causal two-encoder comparison in the mixed writer")
     cli.add_argument("--find-glyphs", action="store_true", help="Locate repeated signs and allow empty returns on vertical pages")
+    cli.add_argument("--stroke-vote", metavar="SHA", help="Offer stroke votes in the visual quotation reader")
     cli.add_argument("--quote", action="append", nargs=2, metavar=("READER","FIT"),
                      help="Offer a terminal image, native or partner reader on the original cells")
     cli.add_argument("--reading-layer", help="Digest of the development choice for reading typed and photographed glyphs")
@@ -1270,11 +1271,27 @@ def main():
 
             interpretation, extensions["reading_layer"] = attach_layer(a, passage, outlines, p.reading_layer)
         source_readers = {}
+        sensors = {}
+        if p.stroke_vote and not p.quote:
+            cli.error("Use --stroke-vote with a quotation reader")
         if p.quote:
             from .stream_quote_desk import attach as attach_quotes
             if interpretation is None:
                 cli.error("Use --quote together with --reading-layer")
             source_readers, extensions["quote"] = attach_quotes(a, card, p.quote)
+            if p.stroke_vote:
+                from .stream_script_extension import Sensor
+
+                cache = {}
+                for arm, pointer in source_readers.items():
+                    device = str(pointer.eye.device)
+                    if device not in cache:
+                        cache[device] = Sensor.load(p.stroke_vote, device=device)
+                    sensor = cache[device]
+                    if extensions["quote"][arm]["fit"] != sensor.receipt["classifiers"].get(arm):
+                        cli.error("The installed stroke reader and passage reader do not match")
+                    sensors[arm] = sensor
+                    extensions["quote"][arm]["stroke_vote"] = sensor.receipt
         app = Desk(
             a,
             card,
@@ -1297,6 +1314,7 @@ def main():
         app.passage = passage
         app.interpretation = interpretation
         app.source_readers = source_readers
+        app.stroke_sensors = sensors
         app.dictionary = dictionary
         if page_model is not None:
             from .stream_page_memory import Reuse
