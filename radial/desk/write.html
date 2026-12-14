@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EquiSymbol · 先看笔迹</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/write.css" />
+    <script defer src="/write.js"></script>
+  </head>
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7" /></symbol>
+      <symbol id="photo" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="m3 18 7-7 5 5 3-3 3 3" />
+        <circle cx="16" cy="9" r="1" />
+      </symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M5 16v4h14v-4M12 3v12m-5-5 5 5 5-5" /></symbol>
+      <symbol id="edit" viewBox="0 0 24 24">
+        <path d="M18 3 5 16l-2 5 5-2L21 6ZM15 6l3 3M12 21h9" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+    </svg>
+    <header>
+      <div class="frame nav">
+        <a class="logo" href="/"><img src="/mark.svg" width="30" height="30" alt="" />EquiSymbol</a>
+        <nav>
+          <a href="/read" data-en="Reader">阅读</a><a href="/canvas" data-en="Canvas">补字</a
+          ><a href="/write" aria-current="page" data-en="Writer">书写</a>
+        </nav>
+        <button class="flat" id="lang">English</button>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="title">
+        <div>
+          <h1 data-en="Writing in pictures">先看笔迹，再读文字</h1>
+          <p
+            data-en="Ask with a line of text or a scan. Inspect each mark, change the ink and continue from the edited strip."
+          >
+            打字或上传图片提问。逐格查看模型的笔迹，改动其中一格，再让它接着写。
+          </p>
+        </div>
+        <div class="path">
+          <span data-en="Question">提问</span><svg><use href="#go" /></svg><b data-en="Glyphs">字形</b
+          ><svg><use href="#go" /></svg><span data-en="Optional text">可选文字</span>
+        </div>
+      </section>
+      <div id="work">
+        <section class="paper compose">
+          <div class="heading">
+            <h2 data-en="Your question">问题</h2>
+            <button id="clear" class="flat" data-en="Clear">清空</button>
+          </div>
+          <div class="tabs">
+            <button id="qa" data-en="Read">阅读理解</button
+            ><button id="story" data-en="Character history">汉字演变</button
+            ><button id="trans" data-en="Translate">翻译</button>
+          </div>
+          <label class="cap" for="q" data-en="Input">输入</label>
+          <textarea rows="3" id="q" maxlength="768" dir="auto"></textarea>
+          <div class="bar inputbar">
+            <button class="flat" id="qAttach">
+              <svg><use href="#photo" /></svg><span data-en="Use image">改用图片</span>
+            </button>
+            <span class="small" id="qStatus"></span>
+          </div>
+          <div class="stage" id="qInk"></div>
+          <div class="bar">
+            <label class="cap" for="source" data-en="Evidence">材料</label>
+            <select id="source">
+              <option value="none" data-en="Question alone">只用问题</option>
+              <option value="passage" data-en="A passage">原文</option>
+              <option value="article" data-en="Illustrated page">带图书页</option>
+              <option value="fit" data-en="Training shelf">查询训练书架</option>
+              <option value="room" data-en="Full local shelf">查询本地书架</option>
+            </select>
+          </div>
+          <section id="sBox">
+            <textarea rows="4" id="s" maxlength="768" dir="auto"></textarea>
+            <div class="bar inputbar">
+              <button class="flat" id="sAttach">
+                <svg><use href="#photo" /></svg><span data-en="Use image">改用图片</span></button
+              ><span id="sStatus" class="small"></span>
+            </div>
+            <div class="stage" id="sInk"></div>
+          </section>
+          <p
+            id="shelf"
+            class="helper"
+            hidden
+            data-en="The writer may ask for one article. Only this lookup is read before the reply. The shelf can contain familiar material."
+          >
+            允许模型自行写一次查询。为查看书架，系统会先读出这次查询。条目可能出现在训练中。
+          </p>
+          <details>
+            <summary data-en="Image settings">图像设置</summary>
+            <div class="options">
+              <label
+                ><input id="shape" type="checkbox" /><span data-en="Keep joined letters together"
+                  >按排印字簇呈现连写文字</span
+                ></label
+              >
+              <label for="format" data-en="Treat an uploaded image as">图片读入方式</label>
+              <select id="format">
+                <option value="photo" data-en="Printed page, auto split">书页，自动分格</option>
+                <option value="drawing" data-en="One original mark">原图作为单个字形</option>
+                <option value="frames" data-en="Framed PNGs">带边界的 PNG 字形流</option>
+              </select>
+              <p
+                data-en="You can also open a saved EQG stream or HTML picture sheet. The automatic reader can miss small or connected marks."
+              >
+                也可直接打开已保存的 EQG 字形流或 HTML 图页。自动分格可能漏掉小字和连写笔画。
+              </p>
+            </div>
+          </details>
+          <div class="bar actions">
+            <label class="small" for="steps" data-en="New actions">新动作上限</label>
+            <select id="steps">
+              <option>24</option>
+              <option>48</option>
+              <option>96</option>
+              <option selected>128</option>
+              <option>192</option>
+            </select>
+            <button id="write" class="primary">
+              <span data-en="Write">开始书写</span><svg><use href="#go" /></svg>
+            </button>
+          </div>
+        </section>
+        <section class="paper results">
+          <div class="heading">
+            <h2 data-en="The model’s ink">模型原迹</h2>
+            <small id="state" role="status" aria-live="polite"></small>
+          </div>
+          <div class="notice" id="notice" role="alert" hidden></div>
+          <div id="visit" class="notice neutral" hidden></div>
+          <div id="empty">
+            <div class="ghost" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3 data-en="Your reply will appear here">这里会显示实际输出</h3>
+            <p
+              data-en="Each new mark is a 16 × 16 drawing. The writer can also take an original fragment from the page at its full resolution."
+            >
+              每个新画的字形为 16 × 16 像素。模型也可以从输入页取一整段原图，保留原始分辨率。
+            </p>
+          </div>
+          <section id="out" hidden>
+            <div class="bar legend">
+              <span class="dot draw" data-en="Drawn">新画</span>
+              <span class="dot lift" data-en="From the page">取自原页</span>
+              <span class="dot given" data-en="Kept prefix">保留的前缀</span>
+              <span id="count"></span>
+            </div>
+            <div id="reply" aria-live="polite"></div>
+            <p id="events" class="small"></p>
+            <div id="editor">
+              <div>
+                <canvas id="zoom" height="160" width="160" aria-label="Zoom" tabindex="0"></canvas>
+                <div class="bar skip">
+                  <button class="flat" id="back" aria-label="Previous">←</button><span id="index"></span
+                  ><button class="flat" id="next" aria-label="Next">→</button>
+                </div>
+              </div>
+              <div class="inspect">
+                <h3 id="kind"></h3>
+                <div class="small" id="geometry"></div>
+                <p id="hint"></p>
+                <div class="edits">
+                  <button id="nib" aria-pressed="false">
+                    <svg><use href="#edit" /></svg><span data-en="Ink">添笔</span></button
+                  ><button id="rub" aria-pressed="false" data-en="Erase">擦除</button
+                  ><button id="change" data-en="Replace">换图</button
+                  ><button id="undo" data-en="Undo">还原</button>
+                </div>
+                <button id="resume" class="primary">
+                  <span data-en="Continue here">从此处续写</span><svg><use href="#go" /></svg>
+                </button>
+                <p id="resumeInfo" class="small"></p>
+              </div>
+            </div>
+            <div class="bar interpret">
+              <button id="read" class="subtle" data-en="Read as text">读成文字</button>
+              <label for="min" class="small" data-en="Keep pictures below">低于此值保留图像</label>
+              <select id="min">
+                <option value="0.95">95%</option>
+                <option value="0.8" selected>80%</option>
+                <option value="0.5">50%</option>
+                <option value="0">0%</option>
+              </select>
+            </div>
+            <div id="transcript" hidden>
+              <div id="words" dir="auto"></div>
+              <p id="unread" class="small"></p>
+              <button class="flat" id="coded">
+                <svg><use href="#save" /></svg
+                ><span data-en="EQG with proposed names">保存带读法的 EQG</span>
+              </button>
+            </div>
+            <div class="downloads">
+              <span data-en="Save ink">保存原迹</span>
+              <button id="html">HTML</button><button id="eqg">EQG</button
+              ><button id="map" data-en="Boundaries">动作边界</button><button id="frame">PNG</button>
+            </div>
+            <details>
+              <summary data-en="What the writer did">查看逐步记录</summary>
+              <div id="log"></div>
+            </details>
+          </section>
+          <div class="foot">
+            <span id="lab" data-en="Local research model">本地研究模型</span>
+            <span data-en="Check readings and claims against the source."
+              >字形、读法和解释都需对照原文。</span
+            >
+          </div>
+        </section>
+      </div>
+      <footer>
+        EquiSymbol <span>·</span>
+        <a href="/read?pointer=glyphs" data-en="Select an exact passage">选取原文</a
+        ><a href="/canvas" data-en="Edit a page">编辑整页</a>
+      </footer>
+    </main>
+    <input type="file" hidden id="upload" accept="image/*,.html,.eqg" multiple />
+    <input type="file" hidden id="replace" accept="image/png,image/jpeg,image/webp" />
+  </body>
+</html>
