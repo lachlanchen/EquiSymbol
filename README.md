@@ -14,6 +14,20 @@ The [39.69 million parameter visual model](evidence/stream-v1/page-encoder/) fil
 
 The same page encoder can [answer questions by selecting original pictures](evidence/stream-v1/page-encoder/questions/). On mixed printing it found 193 of 376 English answers, close to the native language reader's 196, and 68 of 650 Chinese answers, well below 146. When we inserted a new mark at the start of the selected answer and asked again, [31 of 32 came back with identical pixels](evidence/stream-v1/page-encoder/questions/interface/). In five additional languages it found just 16 of 530 answers.
 
+### Print from the intermediate ink
+
+A [standalone output layer](models/glyph-stream/impressions/) accepts a row of 16-pixel predictions and returns both the original pixels and a sharper drawing. Run the example below with the [CPU dependencies](requirements-stream.txt). You can replace the PNG with intermediate ink from another writer.
+
+```bash
+python -m radial.compact_glyphs --ink evidence/stream-v1/page-encoder/impressions/interface/examples/opaque/raw.png --packet --output my-prints
+```
+
+| Input | Printed result |
+|---|---|
+| <img height="48" src="evidence/stream-v1/page-encoder/impressions/interface/examples/opaque/raw.png" alt="Two unlabelled predicted glyphs"> | <img height="48" src="evidence/stream-v1/page-encoder/impressions/short/tail/package/opaque.png" alt="Two printed glyphs that read i and g"> |
+
+The smaller layer uses 1.15 million parameters in place of 12.82 million. On [10,704 new masked positions](evidence/stream-v1/page-encoder/impressions/short/tail/) it recovered 5,646, compared with 5,655 for the larger layer. Total model parameters fell by 22.2%. Printing can make mistakes clearer too. Both layers turned the missing character in 甲□文 into 影.
+
 ## Keep the picture even when the code is missing
 
 [Try the English question](http://127.0.0.1:8180/read?example=solar&pointer=glyphs) · [Try the Chinese question](http://127.0.0.1:8180/read?example=river&pointer=glyphs) · [Open a page with unencoded marks](http://127.0.0.1:8180/read?example=ink) · [Commands and original outputs](evidence/stream-v1/open-print/interface/)
