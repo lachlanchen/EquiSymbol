@@ -4,6 +4,18 @@
 
 # EquiSymbol
 
+## Read a passage in your browser
+
+**[Open the visual reader](https://lachlan.lazying.art/EquiSymbol/reader.html?lang=en) · [在线试读](https://lachlan.lazying.art/EquiSymbol/reader.html)** · [Save the offline file](https://github.com/lachlanchen/EquiSymbol/raw/refs/heads/main/docs/reader.html) · [Review its errors and tests](evidence/stream-v1/page-encoder/glance/offline/)
+
+Ask a question about text or a printed page. Select a cell to replace it with a drawing, then watch which strip the model returns. The answer keeps the source pixels, even when a drawing has no character code. The complete 2.36 MB page runs locally after loading. It also accepts EquiSymbol token IDs, UTF-8 bytes and saved glyph sheets.
+
+[![A passage question, the returned ink and the exact three selected positions](evidence/stream-v1/page-encoder/glance/offline/en.png)](https://lachlan.lazying.art/EquiSymbol/reader.html?lang=en)
+
+The [381,666-parameter reader](evidence/stream-v1/page-encoder/glance/) is an extractive model. It uses 0.94% of the parameters of our larger visual reader. That saving costs accuracy. On additional MLQA articles the smaller and larger models found 109 and 196 of 374 English answers, and 14 and 49 of 529 Chinese answers. The small reader always selects a span, including when it is wrong.
+
+[Open the workstation editor](http://127.0.0.1:8180/excerpt?lang=en) · [工作站中文版](http://127.0.0.1:8180/excerpt?lang=zh) · [Compare edited and unedited pixels](evidence/stream-v1/page-encoder/glance/desk/)
+
 ## Read an answer as pictures
 
 [Open the local writer](http://127.0.0.1:8180/write?example=qa) · [Run the editor and inspect the original captures](evidence/stream-v1/page-encoder/writing/browser/) · [Compare all language results](evidence/stream-v1/page-encoder/writing/)
