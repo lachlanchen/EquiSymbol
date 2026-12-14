@@ -93,7 +93,7 @@ def code(x):
 
 
 @torch.inference_mode()
-def evidence(alphabet, net, inputs, *, budget=6144, verify=False, capture=None):
+def evidence(alphabet, net, inputs, *, budget=6144, verify=False, capture=None, notify=None):
     """Return one byte matrix per pair. Caller holds the model inference lock."""
     device = next(net.parameters()).device
     vocabulary = compiled(tuple(alphabet.words))
@@ -102,6 +102,8 @@ def evidence(alphabet, net, inputs, *, budget=6144, verify=False, capture=None):
         views = attn.partition("native", alphabet, q, p)
         jobs.extend((i, v) for v in views)
         counts.append(len(views))
+        if notify is not None:
+            notify(i, views)
         outputs.append(None if len(views) == 1 else torch.zeros(len(q) + len(p), TOTAL, device=device))
     for batch in attn.pack_batches(jobs, budget):
         steps = max(len(v.ids) for _, v in batch)
