@@ -35,3 +35,51 @@ def test_simultaneous_requirements():
     assert not choose()["economical"]
     result = tally.delta(np.zeros(5), np.ones(5))
     assert result["lower"] == result["upper"] == result["mean"] == -1
+
+
+def test_article_grades():
+    from research import check_stream_script_ink as replay
+
+    rng = np.random.default_rng(17)
+
+    def reading():
+        return dict(
+            edited=dict(all=4, correct=int(rng.integers(0, 5))),
+            unaffected=dict(all=7, correct=int(rng.integers(0, 8))),
+        )
+
+    def entry():
+        return dict(
+            question=reading(),
+            passage=reading(),
+            answers={
+                k: dict(exact=bool(rng.integers(0, 2)), uses_mark=False, mistaken_mark=True)
+                for k in tally.previous.ARMS
+            },
+        )
+
+    rows = []
+    for lang, n in (("en", 96), ("zh", 76)):
+        for i in range(2 * n):
+            rows.append(
+                dict(
+                    doc=i // 2,
+                    lang=lang,
+                    slot=i % 2,
+                    editions={v: {k: entry() for k in tally.EYES} for v in tally.trial.VIEWS},
+                )
+            )
+    tables = tally.metrics(rows)
+    en = rows[:192]
+    assert replay.verify_block(en, "matched", tables["en"]["matched"], "ink-dense") == 32
+    params = {"dense": {"total": 9100}, "field": {"total": 3600}}
+    table = {"readers": {k: dict(correct=n, accuracy=n / 100) for n, k in enumerate(tally.EYES)}}
+    alone = {k: table for k in ("history", "EMNIST")}
+    replay.decisions(
+        dict(
+            decision=tally.decide(tables, alone, params),
+            results=tables,
+            isolated=alone,
+            parameters=params,
+        )
+    )
