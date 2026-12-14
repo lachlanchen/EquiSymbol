@@ -99,6 +99,7 @@ class Votes(nn.Module):
         if not isinstance(parent, Selector) or parent.arm != "shift" or parent.field.shape.output != 64:
             raise ValueError("Use an intact shifted visual reader")
         self.reader = parent
+        self.arm = parent.arm
         device = parent.length.device
         # Only seed a private CPU stream. Do not advance the caller's CPU or GPU generators.
         with torch.random.fork_rng(devices=[]):
