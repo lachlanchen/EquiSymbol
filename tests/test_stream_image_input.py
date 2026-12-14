@@ -83,3 +83,31 @@ def test_alignment():
     ]:
         with pytest.raises(ValueError):
             camera.Ordered(Folio(page), ids, boxes)
+
+
+def test_illustration_has_no_label(monkeypatch):
+    from radial.stream_inline import Mark
+
+    torch.set_num_threads(1)
+    model = camera.ImageInput.load(illustrated=True, compact=False)
+    patch = (6, 5, 92, 48)
+    monkeypatch.setattr(model.regions, "candidates", lambda _: (Mark(patch, 0.99),))
+    blob = sample()
+    answer = model.read(blob)
+    assert answer.origins.count(None) == 1
+    j = answer.origins.index(None)
+    assert answer.boxes[j] == patch
+    assert answer.visual.cells[j] == Glyph.from_image(Image.open(BytesIO(blob)).crop(patch))
+
+
+def test_selection_needs_complete_parity_and_time():
+    from research.replay_stream_image_input import eligibility, ARMS, MODES
+
+    estimates = {k: {"median": 4 - i} for i, k in enumerate(MODES)}
+    assets = {k: {"model_bytes": 4 - i} for i, k in enumerate(MODES)}
+    counts = {k: {arm: dict(pages=490, exact=490) for arm in ARMS} for k in MODES[1:]}
+    assert eligibility(counts, estimates, assets) == "line"
+    counts["line"]["detect"]["exact"] -= 1
+    assert eligibility(counts, estimates, assets) == "compact"
+    estimates["compact"]["median"] = 4.1
+    assert eligibility(counts, estimates, assets) == "original"
