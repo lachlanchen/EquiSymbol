@@ -16,7 +16,7 @@ from .stream_selection_base import ROOT, asset
 from .stream_sign_volume import OUTPUT, Volume
 
 
-VERIFIED = ""
+VERIFIED = "9ae801b0d5ea2532db7c19eefde22a26003567b5fd53409ce4a6b7c97e6d7a87"
 
 
 def local_index(root=ROOT):
