@@ -64,3 +64,31 @@ def test_signed_coefficients_act_before_normalization():
         + 32 * c[..., 1:] * (x[..., 384:544] @ k[:, 128:].T)
     )
     torch.testing.assert_close(net(x, k, m), manual, atol=1e-5, rtol=1e-5)
+
+
+def test_coupon_accounting_and_recount():
+    from research import grade_stream_joined_ink as g, check_stream_joined_ink as check
+    import itertools
+
+    assert len(g.EYES) == 9 and len(g.NEW) == 4
+    values = []
+    for lang, n in (("en", 96), ("zh", 76)):
+        for serial, slot in itertools.product(range(n), range(2)):
+            block = {}
+            for name in g.EYES:
+                hit = serial < (n - 2 if name in g.ACTIVE else n // 2)
+                block[name] = dict(
+                    question=g.previous.cells("ad", "ab", {"a"}),
+                    passage=g.previous.cells("bc", "ac", {"c"}),
+                    answers={
+                        arm: dict(exact=hit, uses_mark=True, mistaken_mark=False) for arm in g.arms(name)
+                    },
+                )
+            values.append(
+                dict(doc=serial, lang=lang, slot=slot, editions={k: block for k in g.trial.VIEWS})
+            )
+    scores = g.metrics(values)
+    assert g.decide(scores)["option"] == "fusion-field"
+    rows = values[:192]
+    for family in g.NEW:
+        assert check.verify_block(rows, "matched", scores["en"]["matched"], family) > 0
