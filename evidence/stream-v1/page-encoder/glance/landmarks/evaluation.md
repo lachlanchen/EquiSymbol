@@ -1,0 +1,7 @@
+# Evaluating the effect of repeated landmarks
+
+Use the [registered design](design.md) on the [complete page panel](../innovation/evaluation.md). The conditions in order are Budget, Copies, Substitute, More and the original large visual reader. For every condition and both views retain all interval scores, authenticated answer addresses and exactly selected picture sheets. Use the same matching rule, offset reconciliation, article units, erasure and timing method as the earlier comparison. Upon closing the outputs check all rows with the independent full-interval accumulator and recover the answer pixels. Do this before reading the assessment targets.
+
+The primary score is physical address accuracy. An interval at an alternative identical image location need not earn address credit. The separate exact picture count admits that alternative. Long examples count in the denominator. All four comparisons of trained readers are on repeatedly studied data. On a long paragraph each window measures its own occurrence counts. The conservation theorem holds inside that window, which need not contain every occurrence on the full page. The timing covers the computation of all features. It excludes training the visual field, cutting up a camera image and any later naming step.
+
+The activation at initialization is compared with the original shifted reader on real inputs in both printing schedules. Any discrepancy blocks a fit. For the fixed-point evidence computation check CPU and GPU observations within $2^{-22}$ before either fit proceeds.
