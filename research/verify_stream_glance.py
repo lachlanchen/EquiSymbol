@@ -30,6 +30,8 @@ BOUND = (
     "radial/stream_thumbnail.cpp",
     "radial/stream_edges.py",
     "radial/quote_glance_cpu.py",
+    "research/formal/StreamGlance.lean",
+    "evidence/stream-v1/theory/glance.json",
     *grade.BOUND,
 )
 
@@ -63,8 +65,26 @@ def difference(scores, target):
         and np.array_equal(legal, np.isfinite(target))
     ):
         raise ValueError("Unexpected span support")
-    err = np.abs(scores[legal] - target[legal])
-    return err.size, float(err.max())
+    # Both grids store binary32 values. Widen *before* differencing, then
+    # enclose every subtraction by moving one binary64 step outwards.
+    ref = target[legal].astype(np.float64)
+    delta = scores[legal].astype(np.float64) - ref
+    low = np.nextafter(delta.min(), -np.inf)
+    high = np.nextafter(delta.max(), np.inf)
+    spread = float(np.nextafter(high - low, np.inf))
+    if len(ref) == 1:
+        gap = None
+    else:
+        second, top = np.partition(ref, -2)[-2:]
+        gap = max(0.0, float(np.nextafter(top - second, -np.inf)))
+    certain = gap is None or gap > spread
+    return dict(
+        candidates=len(ref),
+        score_error=float(np.abs(delta).max()),
+        spread_upper=spread,
+        gap_lower=gap,
+        certified=certain,
+    )
 
 
 def transform(result, stored, source, raw):
@@ -122,10 +142,11 @@ def replay(reader, data, folder, joint):
                 t2 = perf_counter()
                 choice = native.decode(scores, p)
                 t3 = perf_counter()
-                legal, err = difference(scores, expected)
+                enclosure = difference(scores, expected)
                 alt, same = transform(choice, old, p, ref)
                 diff = max(abs(old[k] - alt[k]) for k in ("probability", "runner_up"))
                 if not same:
+                    assert not enclosure["certified"]
                     changed.add(sec)
                 row["arms"]["shift"] = alt
                 table.append(
@@ -134,8 +155,7 @@ def replay(reader, data, folder, joint):
                         index=row["index"],
                         cells=len(q) + len(p),
                         distinct=len(obs.pictures),
-                        candidates=legal,
-                        score_error=err,
+                        **enclosure,
                         mass_error=diff,
                         address=same,
                         rgba=ref == choice.pictures,
@@ -187,6 +207,9 @@ def reports(rows):
         logits=sum(v["candidates"] for v in rows),
         max_logit_error=max(v["score_error"] for v in rows),
         max_probability_error=max(v["mass_error"] for v in rows),
+        certified=sum(v["certified"] for v in rows),
+        ties=sum(v["gap_lower"] == 0 for v in rows),
+        widest_spread=max(v["spread_upper"] for v in rows),
         same_address=sum(v["address"] for v in rows),
         same_rgba=sum(v["rgba"] for v in rows),
         exact_changes=dict(Counter(f"{v['old_exact']}/{v['cpu_exact']}" for v in rows)),
