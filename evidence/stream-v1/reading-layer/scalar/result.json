@@ -1,0 +1,2293 @@
+{
+  "native": "5d11091c2ff2605619aeaccbda390606f93194ad95073ba8fd596a1b2b4e53d6",
+  "confirmation": "1c592dbd96fd61d7ed91fd3d7329b735e80c8e133fd96951e592aac8ad31cab4",
+  "old": "9fc3d67105b0377ff667e3903c4adcbac78b2687480dca11e140844930171cf9",
+  "bindings": {
+    "research/grade_stream_scalar.py": "9b2ebf589960015184f31f55b583bededa5320b52990906ac3b7685baa354d67",
+    "research/audit_stream_entrance.py": "65cac067e41d89b9d089a8b05c5acfc0f661c93625eb1febe1d538ac50a77e55",
+    "research/grade_stream_entrance.py": "c4bdf781352b5ca295cd1ba1f081d298705cd6f405966f027e2038230dfc68c1"
+  },
+  "independent": "17a35e29661e53bdc18fc6d3fd2cd77d282132b87dc8a0a1702a5a26171af4cb",
+  "performance": {
+    "read/zh": {
+      "arms": {
+        "scalar": {
+          "n": 152,
+          "exact": 31,
+          "nonempty": 152,
+          "eos": 144,
+          "truncated": 0,
+          "valid": 152,
+          "missing": 0,
+          "companion": 2,
+          "verbatim": 122,
+          "literal": 26,
+          "f1": 0.38785981513161916,
+          "both": 4
+        },
+        "scalar-swapped": {
+          "n": 152,
+          "exact": 0,
+          "nonempty": 152,
+          "eos": 138,
+          "truncated": 0,
+          "valid": 152,
+          "missing": 0,
+          "companion": 0,
+          "verbatim": 7,
+          "literal": 0,
+          "f1": 0.0518594744001102,
+          "both": 0
+        },
+        "scalar-both": {
+          "n": 152,
+          "exact": 27,
+          "nonempty": 152,
+          "eos": 139,
+          "truncated": 0,
+          "valid": 152,
+          "missing": 0,
+          "companion": 2,
+          "verbatim": 115,
+          "literal": 19,
+          "f1": 0.3515292944492269,
+          "both": 3
+        },
+        "scalar-clean": {
+          "n": 152,
+          "exact": 24,
+          "nonempty": 152,
+          "eos": 142,
+          "truncated": 0,
+          "valid": 152,
+          "missing": 0,
+          "companion": 1,
+          "verbatim": 84,
+          "literal": 24,
+          "f1": 0.3525776077230853,
+          "both": 2
+        },
+        "scalar-noisy": {
+          "n": 152,
+          "exact": 15,
+          "nonempty": 151,
+          "eos": 138,
+          "truncated": 0,
+          "valid": 151,
+          "missing": 0,
+          "companion": 2,
+          "verbatim": 75,
+          "literal": 15,
+          "f1": 0.29421639359953095,
+          "both": 0
+        },
+        "segmented": {
+          "n": 152,
+          "eos": 146,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 152,
+          "nonempty": 152,
+          "exact": 33,
+          "literal": 29,
+          "companion": 2,
+          "verbatim": 139,
+          "both": 5,
+          "f1": 0.4132923045435309
+        },
+        "hard": {
+          "n": 152,
+          "eos": 142,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 149,
+          "nonempty": 149,
+          "exact": 29,
+          "literal": 25,
+          "companion": 2,
+          "verbatim": 128,
+          "both": 3,
+          "f1": 0.3913898441542284
+        },
+        "mean": {
+          "n": 152,
+          "eos": 145,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 151,
+          "nonempty": 151,
+          "exact": 28,
+          "literal": 24,
+          "companion": 2,
+          "verbatim": 129,
+          "both": 3,
+          "f1": 0.39428597336614707
+        },
+        "hard-swapped": {
+          "n": 152,
+          "eos": 135,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 148,
+          "nonempty": 148,
+          "exact": 0,
+          "literal": 0,
+          "companion": 0,
+          "verbatim": 7,
+          "both": 0,
+          "f1": 0.05061794055695096
+        },
+        "mean-swapped": {
+          "n": 152,
+          "eos": 139,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 152,
+          "nonempty": 152,
+          "exact": 0,
+          "literal": 0,
+          "companion": 0,
+          "verbatim": 7,
+          "both": 0,
+          "f1": 0.05018921117385427
+        },
+        "hard-both": {
+          "n": 152,
+          "eos": 143,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 150,
+          "nonempty": 150,
+          "exact": 29,
+          "literal": 25,
+          "companion": 2,
+          "verbatim": 129,
+          "both": 3,
+          "f1": 0.3913898441542284
+        },
+        "hard-clean": {
+          "n": 152,
+          "eos": 109,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 112,
+          "nonempty": 112,
+          "exact": 25,
+          "literal": 23,
+          "companion": 1,
+          "verbatim": 91,
+          "both": 2,
+          "f1": 0.2946740253818401
+        },
+        "hard-noisy": {
+          "n": 152,
+          "eos": 117,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 120,
+          "nonempty": 120,
+          "exact": 23,
+          "literal": 18,
+          "companion": 0,
+          "verbatim": 87,
+          "both": 2,
+          "f1": 0.2866248550619364
+        },
+        "mean-both": {
+          "n": 152,
+          "eos": 145,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 151,
+          "nonempty": 151,
+          "exact": 30,
+          "literal": 26,
+          "companion": 2,
+          "verbatim": 130,
+          "both": 3,
+          "f1": 0.39570774700154293
+        },
+        "mean-clean": {
+          "n": 152,
+          "eos": 133,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 139,
+          "nonempty": 139,
+          "exact": 22,
+          "literal": 21,
+          "companion": 0,
+          "verbatim": 98,
+          "both": 3,
+          "f1": 0.29694595617687086
+        },
+        "mean-noisy": {
+          "n": 152,
+          "eos": 135,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 142,
+          "nonempty": 142,
+          "exact": 22,
+          "literal": 21,
+          "companion": 1,
+          "verbatim": 93,
+          "both": 3,
+          "f1": 0.30713442590140455
+        },
+        "typed": {
+          "n": 152,
+          "eos": 146,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 152,
+          "nonempty": 152,
+          "exact": 33,
+          "literal": 29,
+          "companion": 2,
+          "verbatim": 139,
+          "both": 5,
+          "f1": 0.4132923045435309
+        },
+        "field": {
+          "n": 152,
+          "eos": 142,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 152,
+          "nonempty": 152,
+          "exact": 31,
+          "literal": 27,
+          "companion": 2,
+          "verbatim": 125,
+          "both": 4,
+          "f1": 0.3804142907506611
+        },
+        "swapped": {
+          "n": 152,
+          "eos": 137,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 152,
+          "nonempty": 152,
+          "exact": 0,
+          "literal": 0,
+          "companion": 0,
+          "verbatim": 7,
+          "both": 0,
+          "f1": 0.05361927880858512
+        },
+        "omitted": {
+          "n": 152,
+          "eos": 150,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 152,
+          "nonempty": 152,
+          "exact": 0,
+          "literal": 0,
+          "companion": 0,
+          "verbatim": 4,
+          "both": 0,
+          "f1": 0.06540372855696695
+        },
+        "both": {
+          "n": 152,
+          "eos": 144,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 152,
+          "nonempty": 152,
+          "exact": 30,
+          "literal": 24,
+          "companion": 2,
+          "verbatim": 126,
+          "both": 3,
+          "f1": 0.39485203526285867
+        },
+        "clean-camera": {
+          "n": 152,
+          "eos": 129,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 151,
+          "nonempty": 151,
+          "exact": 20,
+          "literal": 18,
+          "companion": 0,
+          "verbatim": 114,
+          "both": 2,
+          "f1": 0.27626851171231087
+        },
+        "clean-projection": {
+          "n": 152,
+          "eos": 133,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 150,
+          "nonempty": 150,
+          "exact": 27,
+          "literal": 26,
+          "companion": 1,
+          "verbatim": 80,
+          "both": 2,
+          "f1": 0.36401397994047757
+        },
+        "noisy-camera": {
+          "n": 152,
+          "eos": 130,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 151,
+          "nonempty": 151,
+          "exact": 20,
+          "literal": 18,
+          "companion": 0,
+          "verbatim": 118,
+          "both": 2,
+          "f1": 0.27926367992129486
+        },
+        "noisy-projection": {
+          "n": 152,
+          "eos": 131,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 148,
+          "nonempty": 148,
+          "exact": 21,
+          "literal": 20,
+          "companion": 1,
+          "verbatim": 75,
+          "both": 2,
+          "f1": 0.3156731075923741
+        }
+      },
+      "units": 76,
+      "contrasts": {
+        "scalar_vs_hard": {
+          "n": 76,
+          "delta": 0.013157894736842105,
+          "ci": [
+            0.0,
+            0.039473684210526314
+          ],
+          "gain": 1,
+          "loss": 0
+        },
+        "scalar_vs_mean": {
+          "n": 76,
+          "delta": 0.013157894736842105,
+          "ci": [
+            0.0,
+            0.039473684210526314
+          ],
+          "gain": 1,
+          "loss": 0
+        },
+        "scalar_vs_typed": {
+          "n": 76,
+          "delta": -0.013157894736842105,
+          "ci": [
+            -0.039473684210526314,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 1
+        },
+        "scalar_vs_segmented": {
+          "n": 76,
+          "delta": -0.013157894736842105,
+          "ci": [
+            -0.039473684210526314,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 1
+        },
+        "scalar_vs_field": {
+          "n": 76,
+          "delta": 0.0,
+          "ci": [
+            -0.039473684210526314,
+            0.039473684210526314
+          ],
+          "gain": 1,
+          "loss": 1
+        },
+        "scalar_vs_scalar-swapped": {
+          "n": 76,
+          "delta": 0.05263157894736842,
+          "ci": [
+            0.013157894736842105,
+            0.10526315789473684
+          ],
+          "gain": 4,
+          "loss": 0
+        },
+        "scalar-both_vs_both": {
+          "n": 76,
+          "delta": 0.0,
+          "ci": [
+            -0.05263157894736842,
+            0.05263157894736842
+          ],
+          "gain": 2,
+          "loss": 2
+        },
+        "scalar-both_vs_hard-both": {
+          "n": 76,
+          "delta": 0.0,
+          "ci": [
+            -0.039473684210526314,
+            0.039473684210526314
+          ],
+          "gain": 1,
+          "loss": 1
+        },
+        "scalar-both_vs_scalar": {
+          "n": 76,
+          "delta": -0.013157894736842105,
+          "ci": [
+            -0.039473684210526314,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 1
+        },
+        "scalar-clean_vs_clean-projection": {
+          "n": 76,
+          "delta": 0.0,
+          "ci": [
+            -0.039473684210526314,
+            0.039473684210526314
+          ],
+          "gain": 1,
+          "loss": 1
+        },
+        "scalar-clean_vs_clean-camera": {
+          "n": 76,
+          "delta": 0.0,
+          "ci": [
+            -0.039473684210526314,
+            0.039473684210526314
+          ],
+          "gain": 1,
+          "loss": 1
+        },
+        "scalar-clean_vs_hard-clean": {
+          "n": 76,
+          "delta": 0.0,
+          "ci": [
+            -0.039473684210526314,
+            0.039473684210526314
+          ],
+          "gain": 1,
+          "loss": 1
+        },
+        "scalar-noisy_vs_noisy-projection": {
+          "n": 76,
+          "delta": -0.02631578947368421,
+          "ci": [
+            -0.06578947368421052,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 2
+        },
+        "scalar-noisy_vs_noisy-camera": {
+          "n": 76,
+          "delta": -0.02631578947368421,
+          "ci": [
+            -0.06578947368421052,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 2
+        },
+        "scalar-noisy_vs_hard-noisy": {
+          "n": 76,
+          "delta": -0.02631578947368421,
+          "ci": [
+            -0.06578947368421052,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 2
+        }
+      }
+    },
+    "read/en": {
+      "arms": {
+        "scalar": {
+          "n": 192,
+          "exact": 90,
+          "nonempty": 192,
+          "eos": 192,
+          "truncated": 0,
+          "valid": 192,
+          "missing": 0,
+          "companion": 5,
+          "verbatim": 173,
+          "literal": 78,
+          "f1": 0.6246700303426793,
+          "both": 19
+        },
+        "scalar-swapped": {
+          "n": 192,
+          "exact": 1,
+          "nonempty": 192,
+          "eos": 189,
+          "truncated": 0,
+          "valid": 192,
+          "missing": 0,
+          "companion": 0,
+          "verbatim": 4,
+          "literal": 0,
+          "f1": 0.014538575256920129,
+          "both": 0
+        },
+        "scalar-both": {
+          "n": 192,
+          "exact": 87,
+          "nonempty": 192,
+          "eos": 192,
+          "truncated": 0,
+          "valid": 192,
+          "missing": 0,
+          "companion": 5,
+          "verbatim": 174,
+          "literal": 74,
+          "f1": 0.6074391275649015,
+          "both": 18
+        },
+        "scalar-clean": {
+          "n": 192,
+          "exact": 58,
+          "nonempty": 192,
+          "eos": 192,
+          "truncated": 0,
+          "valid": 192,
+          "missing": 0,
+          "companion": 3,
+          "verbatim": 109,
+          "literal": 50,
+          "f1": 0.45292612990223285,
+          "both": 8
+        },
+        "scalar-noisy": {
+          "n": 192,
+          "exact": 16,
+          "nonempty": 188,
+          "eos": 176,
+          "truncated": 0,
+          "valid": 188,
+          "missing": 0,
+          "companion": 4,
+          "verbatim": 63,
+          "literal": 12,
+          "f1": 0.11042177287581699,
+          "both": 0
+        },
+        "segmented": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 92,
+          "literal": 80,
+          "companion": 5,
+          "verbatim": 177,
+          "both": 20,
+          "f1": 0.6359299509776001
+        },
+        "hard": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 73,
+          "literal": 65,
+          "companion": 2,
+          "verbatim": 128,
+          "both": 15,
+          "f1": 0.5627945970527722
+        },
+        "mean": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 71,
+          "literal": 63,
+          "companion": 2,
+          "verbatim": 126,
+          "both": 13,
+          "f1": 0.5585501898396151
+        },
+        "hard-swapped": {
+          "n": 192,
+          "eos": 190,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 3,
+          "literal": 2,
+          "companion": 0,
+          "verbatim": 7,
+          "both": 0,
+          "f1": 0.02504880289870148
+        },
+        "mean-swapped": {
+          "n": 192,
+          "eos": 189,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 1,
+          "literal": 0,
+          "companion": 0,
+          "verbatim": 4,
+          "both": 0,
+          "f1": 0.015524993374891953
+        },
+        "hard-both": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 71,
+          "literal": 63,
+          "companion": 2,
+          "verbatim": 130,
+          "both": 14,
+          "f1": 0.5668955277984399
+        },
+        "hard-clean": {
+          "n": 192,
+          "eos": 166,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 167,
+          "nonempty": 167,
+          "exact": 49,
+          "literal": 39,
+          "companion": 2,
+          "verbatim": 96,
+          "both": 6,
+          "f1": 0.40739877463223056
+        },
+        "hard-noisy": {
+          "n": 192,
+          "eos": 141,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 143,
+          "nonempty": 143,
+          "exact": 11,
+          "literal": 10,
+          "companion": 1,
+          "verbatim": 69,
+          "both": 0,
+          "f1": 0.09956872795414462
+        },
+        "mean-both": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 71,
+          "literal": 62,
+          "companion": 2,
+          "verbatim": 128,
+          "both": 14,
+          "f1": 0.5636985860036363
+        },
+        "mean-clean": {
+          "n": 192,
+          "eos": 184,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 187,
+          "nonempty": 187,
+          "exact": 52,
+          "literal": 43,
+          "companion": 3,
+          "verbatim": 100,
+          "both": 7,
+          "f1": 0.4267356887035681
+        },
+        "mean-noisy": {
+          "n": 192,
+          "eos": 140,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 168,
+          "nonempty": 168,
+          "exact": 15,
+          "literal": 12,
+          "companion": 2,
+          "verbatim": 64,
+          "both": 1,
+          "f1": 0.10396036255411255
+        },
+        "typed": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 92,
+          "literal": 80,
+          "companion": 5,
+          "verbatim": 177,
+          "both": 20,
+          "f1": 0.6359299509776001
+        },
+        "field": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 92,
+          "literal": 79,
+          "companion": 5,
+          "verbatim": 174,
+          "both": 20,
+          "f1": 0.6359299509776001
+        },
+        "swapped": {
+          "n": 192,
+          "eos": 189,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 1,
+          "literal": 0,
+          "companion": 0,
+          "verbatim": 4,
+          "both": 0,
+          "f1": 0.015151320354959344
+        },
+        "omitted": {
+          "n": 192,
+          "eos": 183,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 188,
+          "exact": 2,
+          "literal": 1,
+          "companion": 1,
+          "verbatim": 22,
+          "both": 0,
+          "f1": 0.04736174687921011
+        },
+        "both": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 89,
+          "literal": 75,
+          "companion": 5,
+          "verbatim": 175,
+          "both": 18,
+          "f1": 0.6203111513744256
+        },
+        "clean-camera": {
+          "n": 192,
+          "eos": 189,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 68,
+          "literal": 54,
+          "companion": 6,
+          "verbatim": 162,
+          "both": 11,
+          "f1": 0.48379516144294593
+        },
+        "clean-projection": {
+          "n": 192,
+          "eos": 192,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 56,
+          "literal": 47,
+          "companion": 2,
+          "verbatim": 111,
+          "both": 7,
+          "f1": 0.4749775568249832
+        },
+        "noisy-camera": {
+          "n": 192,
+          "eos": 189,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 192,
+          "nonempty": 192,
+          "exact": 68,
+          "literal": 54,
+          "companion": 6,
+          "verbatim": 163,
+          "both": 11,
+          "f1": 0.48310071699850154
+        },
+        "noisy-projection": {
+          "n": 192,
+          "eos": 173,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 186,
+          "nonempty": 186,
+          "exact": 13,
+          "literal": 11,
+          "companion": 3,
+          "verbatim": 76,
+          "both": 0,
+          "f1": 0.1026875901875902
+        }
+      },
+      "units": 96,
+      "contrasts": {
+        "scalar_vs_hard": {
+          "n": 96,
+          "delta": 0.041666666666666664,
+          "ci": [
+            -0.020833333333333332,
+            0.10416666666666667
+          ],
+          "gain": 7,
+          "loss": 3
+        },
+        "scalar_vs_mean": {
+          "n": 96,
+          "delta": 0.0625,
+          "ci": [
+            0.0,
+            0.125
+          ],
+          "gain": 8,
+          "loss": 2
+        },
+        "scalar_vs_typed": {
+          "n": 96,
+          "delta": -0.010416666666666666,
+          "ci": [
+            -0.03125,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 1
+        },
+        "scalar_vs_segmented": {
+          "n": 96,
+          "delta": -0.010416666666666666,
+          "ci": [
+            -0.03125,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 1
+        },
+        "scalar_vs_field": {
+          "n": 96,
+          "delta": -0.010416666666666666,
+          "ci": [
+            -0.03125,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 1
+        },
+        "scalar_vs_scalar-swapped": {
+          "n": 96,
+          "delta": 0.19791666666666666,
+          "ci": [
+            0.125,
+            0.28125
+          ],
+          "gain": 19,
+          "loss": 0
+        },
+        "scalar-both_vs_both": {
+          "n": 96,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 0
+        },
+        "scalar-both_vs_hard-both": {
+          "n": 96,
+          "delta": 0.041666666666666664,
+          "ci": [
+            -0.03125,
+            0.11458333333333333
+          ],
+          "gain": 9,
+          "loss": 5
+        },
+        "scalar-both_vs_scalar": {
+          "n": 96,
+          "delta": -0.010416666666666666,
+          "ci": [
+            -0.03125,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 1
+        },
+        "scalar-clean_vs_clean-projection": {
+          "n": 96,
+          "delta": 0.010416666666666666,
+          "ci": [
+            -0.03125,
+            0.052083333333333336
+          ],
+          "gain": 3,
+          "loss": 2
+        },
+        "scalar-clean_vs_clean-camera": {
+          "n": 96,
+          "delta": -0.03125,
+          "ci": [
+            -0.09375,
+            0.03125
+          ],
+          "gain": 3,
+          "loss": 6
+        },
+        "scalar-clean_vs_hard-clean": {
+          "n": 96,
+          "delta": 0.020833333333333332,
+          "ci": [
+            -0.03125,
+            0.07291666666666667
+          ],
+          "gain": 4,
+          "loss": 2
+        },
+        "scalar-noisy_vs_noisy-projection": {
+          "n": 96,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 0
+        },
+        "scalar-noisy_vs_noisy-camera": {
+          "n": 96,
+          "delta": -0.11458333333333333,
+          "ci": [
+            -0.17708333333333334,
+            -0.052083333333333336
+          ],
+          "gain": 0,
+          "loss": 11
+        },
+        "scalar-noisy_vs_hard-noisy": {
+          "n": 96,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 0
+        }
+      }
+    },
+    "translate/en": {
+      "arms": {
+        "scalar": {
+          "n": 128,
+          "exact": 2,
+          "nonempty": 128,
+          "eos": 128,
+          "truncated": 0,
+          "valid": 128,
+          "missing": 0,
+          "chrf": 0.5374345066393743,
+          "donor": 0.18285009754435932
+        },
+        "scalar-swapped": {
+          "n": 128,
+          "exact": 0,
+          "nonempty": 128,
+          "eos": 128,
+          "truncated": 0,
+          "valid": 128,
+          "missing": 0,
+          "chrf": 0.18083695778801628,
+          "donor": 0.5374345066393743
+        },
+        "segmented": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 3,
+          "chrf": 0.5463934744679576,
+          "donor": 0.1843441520021785
+        },
+        "hard": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 3,
+          "chrf": 0.543549353969736,
+          "donor": 0.18471651284083684
+        },
+        "mean": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 3,
+          "chrf": 0.5390989455662921,
+          "donor": 0.18503238149846699
+        },
+        "hard-swapped": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.18168544286205046,
+          "donor": 0.543549353969736
+        },
+        "mean-swapped": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.1819914648818608,
+          "donor": 0.5390989455662921
+        },
+        "typed": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 3,
+          "chrf": 0.5463934744679576,
+          "donor": 0.1843441520021785
+        },
+        "field": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 2,
+          "chrf": 0.5478511710832491,
+          "donor": 0.18492961512128206
+        },
+        "swapped": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.18227549494127357,
+          "donor": 0.5478511710832491
+        },
+        "omitted": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.014184566491342905,
+          "donor": 0.014184566491342906
+        }
+      },
+      "units": 128,
+      "contrasts": {
+        "scalar_vs_hard": {
+          "n": 128,
+          "delta": -0.006114847330361701,
+          "ci": [
+            -0.0141454017988004,
+            0.0007127259739263199
+          ],
+          "gain": 18,
+          "loss": 27
+        },
+        "scalar_vs_mean": {
+          "n": 128,
+          "delta": -0.001664438926917817,
+          "ci": [
+            -0.010127334827519183,
+            0.006099267959216389
+          ],
+          "gain": 28,
+          "loss": 26
+        },
+        "scalar_vs_typed": {
+          "n": 128,
+          "delta": -0.008958967828583405,
+          "ci": [
+            -0.016999215830610964,
+            -0.0022159696029348027
+          ],
+          "gain": 11,
+          "loss": 24
+        },
+        "scalar_vs_segmented": {
+          "n": 128,
+          "delta": -0.008958967828583405,
+          "ci": [
+            -0.016999215830610964,
+            -0.0022159696029348027
+          ],
+          "gain": 11,
+          "loss": 24
+        },
+        "scalar_vs_field": {
+          "n": 128,
+          "delta": -0.01041666444387511,
+          "ci": [
+            -0.01890174925684815,
+            -0.002796753811628287
+          ],
+          "gain": 21,
+          "loss": 36
+        },
+        "scalar_vs_scalar-swapped": {
+          "n": 128,
+          "delta": 0.356597548851358,
+          "ci": [
+            0.3224724780214551,
+            0.39136090414614816
+          ],
+          "gain": 125,
+          "loss": 3
+        }
+      }
+    },
+    "translate/en/opus": {
+      "arms": {
+        "scalar": {
+          "n": 64,
+          "exact": 2,
+          "nonempty": 64,
+          "eos": 64,
+          "truncated": 0,
+          "valid": 64,
+          "missing": 0,
+          "chrf": 0.5711944838543084,
+          "donor": 0.1592550066930817
+        },
+        "scalar-swapped": {
+          "n": 64,
+          "exact": 0,
+          "nonempty": 64,
+          "eos": 64,
+          "truncated": 0,
+          "valid": 64,
+          "missing": 0,
+          "chrf": 0.16078945924404722,
+          "donor": 0.5711944838543084
+        },
+        "segmented": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 3,
+          "chrf": 0.5787108795647469,
+          "donor": 0.16189931368853994
+        },
+        "hard": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 3,
+          "chrf": 0.5769816451953025,
+          "donor": 0.16166912856672394
+        },
+        "mean": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 3,
+          "chrf": 0.5718479268970433,
+          "donor": 0.16111064190920013
+        },
+        "hard-swapped": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.16221691757070053,
+          "donor": 0.5769816451953025
+        },
+        "mean-swapped": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.16120049969376002,
+          "donor": 0.5718479268970432
+        },
+        "typed": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 3,
+          "chrf": 0.5787108795647469,
+          "donor": 0.16189931368853994
+        },
+        "field": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 2,
+          "chrf": 0.5804601750254799,
+          "donor": 0.1614459928988621
+        },
+        "swapped": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.1620221658512596,
+          "donor": 0.5804601750254798
+        },
+        "omitted": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.016572247602739888,
+          "donor": 0.016572247602739888
+        }
+      },
+      "units": 64,
+      "contrasts": {
+        "scalar_vs_hard": {
+          "n": 64,
+          "delta": -0.005787161340994078,
+          "ci": [
+            -0.018697293670738878,
+            0.004469144894261008
+          ],
+          "gain": 9,
+          "loss": 10
+        },
+        "scalar_vs_mean": {
+          "n": 64,
+          "delta": -0.0006534430427348103,
+          "ci": [
+            -0.014247564943645916,
+            0.010479122160215284
+          ],
+          "gain": 17,
+          "loss": 9
+        },
+        "scalar_vs_typed": {
+          "n": 64,
+          "delta": -0.0075163957104385365,
+          "ci": [
+            -0.020529203780570715,
+            0.0026645618262032774
+          ],
+          "gain": 6,
+          "loss": 12
+        },
+        "scalar_vs_segmented": {
+          "n": 64,
+          "delta": -0.0075163957104385365,
+          "ci": [
+            -0.020529203780570715,
+            0.0026645618262032774
+          ],
+          "gain": 6,
+          "loss": 12
+        },
+        "scalar_vs_field": {
+          "n": 64,
+          "delta": -0.009265691171171613,
+          "ci": [
+            -0.022888733264185782,
+            0.002282488597636259
+          ],
+          "gain": 10,
+          "loss": 15
+        },
+        "scalar_vs_scalar-swapped": {
+          "n": 64,
+          "delta": 0.41040502461026124,
+          "ci": [
+            0.35213517153835605,
+            0.46731751871020893
+          ],
+          "gain": 61,
+          "loss": 3
+        }
+      }
+    },
+    "translate/zh": {
+      "arms": {
+        "scalar": {
+          "n": 128,
+          "exact": 0,
+          "nonempty": 128,
+          "eos": 127,
+          "truncated": 0,
+          "valid": 128,
+          "missing": 0,
+          "chrf": 0.2521179188608151,
+          "donor": 0.016662808927996348
+        },
+        "scalar-swapped": {
+          "n": 128,
+          "exact": 0,
+          "nonempty": 128,
+          "eos": 127,
+          "truncated": 0,
+          "valid": 128,
+          "missing": 0,
+          "chrf": 0.017558865935256098,
+          "donor": 0.2521179188608151
+        },
+        "segmented": {
+          "n": 128,
+          "eos": 127,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.25460157083711926,
+          "donor": 0.01679659590866019
+        },
+        "hard": {
+          "n": 128,
+          "eos": 126,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.2485161013044797,
+          "donor": 0.016647066222390112
+        },
+        "mean": {
+          "n": 128,
+          "eos": 125,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.25330239053130466,
+          "donor": 0.0172592693760836
+        },
+        "hard-swapped": {
+          "n": 128,
+          "eos": 126,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.01769221933269511,
+          "donor": 0.24851610130447968
+        },
+        "mean-swapped": {
+          "n": 128,
+          "eos": 125,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.01777521188178824,
+          "donor": 0.25330239053130466
+        },
+        "typed": {
+          "n": 128,
+          "eos": 127,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.25460157083711926,
+          "donor": 0.01679659590866019
+        },
+        "field": {
+          "n": 128,
+          "eos": 127,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.25292247967073317,
+          "donor": 0.01672820958024936
+        },
+        "swapped": {
+          "n": 128,
+          "eos": 127,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.017534337810070823,
+          "donor": 0.2529224796707331
+        },
+        "omitted": {
+          "n": 128,
+          "eos": 128,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 128,
+          "nonempty": 128,
+          "exact": 0,
+          "chrf": 0.008478667757342994,
+          "donor": 0.008478667757342994
+        }
+      },
+      "units": 128,
+      "contrasts": {
+        "scalar_vs_hard": {
+          "n": 128,
+          "delta": 0.003601817556335281,
+          "ci": [
+            -0.007743683954616244,
+            0.014861844022781163
+          ],
+          "gain": 34,
+          "loss": 35
+        },
+        "scalar_vs_mean": {
+          "n": 128,
+          "delta": -0.0011844716704896012,
+          "ci": [
+            -0.012851050186496751,
+            0.01035246619682217
+          ],
+          "gain": 40,
+          "loss": 41
+        },
+        "scalar_vs_typed": {
+          "n": 128,
+          "delta": -0.002483651976304173,
+          "ci": [
+            -0.0070579664136661965,
+            0.0013286562493724683
+          ],
+          "gain": 6,
+          "loss": 9
+        },
+        "scalar_vs_segmented": {
+          "n": 128,
+          "delta": -0.002483651976304173,
+          "ci": [
+            -0.0070579664136661965,
+            0.0013286562493724683
+          ],
+          "gain": 6,
+          "loss": 9
+        },
+        "scalar_vs_field": {
+          "n": 128,
+          "delta": -0.0008045608099180777,
+          "ci": [
+            -0.005096158488674413,
+            0.0025579664164256605
+          ],
+          "gain": 4,
+          "loss": 3
+        },
+        "scalar_vs_scalar-swapped": {
+          "n": 128,
+          "delta": 0.23455905292555895,
+          "ci": [
+            0.20562099565593306,
+            0.2655515755633806
+          ],
+          "gain": 123,
+          "loss": 2
+        }
+      }
+    },
+    "translate/zh/opus": {
+      "arms": {
+        "scalar": {
+          "n": 64,
+          "exact": 0,
+          "nonempty": 64,
+          "eos": 64,
+          "truncated": 0,
+          "valid": 64,
+          "missing": 0,
+          "chrf": 0.3053740875262138,
+          "donor": 0.013053679537402378
+        },
+        "scalar-swapped": {
+          "n": 64,
+          "exact": 0,
+          "nonempty": 64,
+          "eos": 64,
+          "truncated": 0,
+          "valid": 64,
+          "missing": 0,
+          "chrf": 0.012964192519813981,
+          "donor": 0.3053740875262138
+        },
+        "segmented": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.30693530110751843,
+          "donor": 0.01328278060199764
+        },
+        "hard": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.2935368376428604,
+          "donor": 0.012987288722094549
+        },
+        "mean": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.2996416218307319,
+          "donor": 0.014113800315620354
+        },
+        "hard-swapped": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.01352527286880051,
+          "donor": 0.29353683764286037
+        },
+        "mean-swapped": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.013123156572156229,
+          "donor": 0.2996416218307319
+        },
+        "typed": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.30693530110751843,
+          "donor": 0.01328278060199764
+        },
+        "field": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.30698320914604993,
+          "donor": 0.013184480841908406
+        },
+        "swapped": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.012915136269443458,
+          "donor": 0.3069832091460499
+        },
+        "omitted": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.008696617692254506,
+          "donor": 0.008696617692254506
+        }
+      },
+      "units": 64,
+      "contrasts": {
+        "scalar_vs_hard": {
+          "n": 64,
+          "delta": 0.011837249883353291,
+          "ci": [
+            -0.008601281183519344,
+            0.031208074789211337
+          ],
+          "gain": 21,
+          "loss": 12
+        },
+        "scalar_vs_mean": {
+          "n": 64,
+          "delta": 0.005732465695481873,
+          "ci": [
+            -0.0139579534992216,
+            0.024568906849598924
+          ],
+          "gain": 20,
+          "loss": 15
+        },
+        "scalar_vs_typed": {
+          "n": 64,
+          "delta": -0.0015612135813047288,
+          "ci": [
+            -0.009753395823395768,
+            0.005035281269089509
+          ],
+          "gain": 6,
+          "loss": 4
+        },
+        "scalar_vs_segmented": {
+          "n": 64,
+          "delta": -0.0015612135813047288,
+          "ci": [
+            -0.009753395823395768,
+            0.005035281269089509
+          ],
+          "gain": 6,
+          "loss": 4
+        },
+        "scalar_vs_field": {
+          "n": 64,
+          "delta": -0.0016091216198361553,
+          "ci": [
+            -0.009744495351895548,
+            0.005085285442605669
+          ],
+          "gain": 4,
+          "loss": 3
+        },
+        "scalar_vs_scalar-swapped": {
+          "n": 64,
+          "delta": 0.2924098950063998,
+          "ci": [
+            0.24221120462461188,
+            0.3438423177195032
+          ],
+          "gain": 60,
+          "loss": 1
+        }
+      }
+    },
+    "translate/en/flores": {
+      "arms": {
+        "scalar": {
+          "n": 64,
+          "exact": 0,
+          "nonempty": 64,
+          "eos": 64,
+          "truncated": 0,
+          "valid": 64,
+          "missing": 0,
+          "chrf": 0.5036745294244402,
+          "donor": 0.2064451883956369
+        },
+        "scalar-swapped": {
+          "n": 64,
+          "exact": 0,
+          "nonempty": 64,
+          "eos": 64,
+          "truncated": 0,
+          "valid": 64,
+          "missing": 0,
+          "chrf": 0.20088445633198537,
+          "donor": 0.5036745294244402
+        },
+        "segmented": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.5140760693711685,
+          "donor": 0.20678899031581682
+        },
+        "hard": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.5101170627441695,
+          "donor": 0.20776389711494944
+        },
+        "mean": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.506349964235541,
+          "donor": 0.20895412108773367
+        },
+        "hard-swapped": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.2011539681534002,
+          "donor": 0.5101170627441695
+        },
+        "mean-swapped": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.2027824300699614,
+          "donor": 0.506349964235541
+        },
+        "typed": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.5140760693711685,
+          "donor": 0.20678899031581682
+        },
+        "field": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.5152421671410189,
+          "donor": 0.20841323734370182
+        },
+        "swapped": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.20252882403128747,
+          "donor": 0.5152421671410189
+        },
+        "omitted": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.011796885379945913,
+          "donor": 0.011796885379945913
+        }
+      },
+      "units": 64,
+      "contrasts": {
+        "scalar_vs_hard": {
+          "n": 64,
+          "delta": -0.006442533319729325,
+          "ci": [
+            -0.016022489123569333,
+            0.0023146678644527336
+          ],
+          "gain": 9,
+          "loss": 17
+        },
+        "scalar_vs_mean": {
+          "n": 64,
+          "delta": -0.002675434811100824,
+          "ci": [
+            -0.0129876735131292,
+            0.007068832994141791
+          ],
+          "gain": 11,
+          "loss": 17
+        },
+        "scalar_vs_typed": {
+          "n": 64,
+          "delta": -0.010401539946728273,
+          "ci": [
+            -0.020506959781104526,
+            -0.0026388062340899692
+          ],
+          "gain": 5,
+          "loss": 12
+        },
+        "scalar_vs_segmented": {
+          "n": 64,
+          "delta": -0.010401539946728273,
+          "ci": [
+            -0.020506959781104526,
+            -0.0026388062340899692
+          ],
+          "gain": 5,
+          "loss": 12
+        },
+        "scalar_vs_field": {
+          "n": 64,
+          "delta": -0.011567637716578604,
+          "ci": [
+            -0.02263673797721356,
+            -0.002540121382188243
+          ],
+          "gain": 11,
+          "loss": 21
+        },
+        "scalar_vs_scalar-swapped": {
+          "n": 64,
+          "delta": 0.3027900730924548,
+          "ci": [
+            0.27072271001246845,
+            0.3363964693201991
+          ],
+          "gain": 64,
+          "loss": 0
+        }
+      }
+    },
+    "translate/zh/flores": {
+      "arms": {
+        "scalar": {
+          "n": 64,
+          "exact": 0,
+          "nonempty": 64,
+          "eos": 63,
+          "truncated": 0,
+          "valid": 64,
+          "missing": 0,
+          "chrf": 0.19886175019541633,
+          "donor": 0.020271938318590317
+        },
+        "scalar-swapped": {
+          "n": 64,
+          "exact": 0,
+          "nonempty": 64,
+          "eos": 63,
+          "truncated": 0,
+          "valid": 64,
+          "missing": 0,
+          "chrf": 0.022153539350698217,
+          "donor": 0.19886175019541633
+        },
+        "segmented": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.2022678405667199,
+          "donor": 0.020310411215322743
+        },
+        "hard": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.20349536496609907,
+          "donor": 0.020306843722685673
+        },
+        "mean": {
+          "n": 64,
+          "eos": 62,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.2069631592318774,
+          "donor": 0.02040473843654684
+        },
+        "hard-swapped": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.021859165796589714,
+          "donor": 0.20349536496609907
+        },
+        "mean-swapped": {
+          "n": 64,
+          "eos": 62,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.022427267191420252,
+          "donor": 0.2069631592318774
+        },
+        "typed": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.2022678405667199,
+          "donor": 0.020310411215322743
+        },
+        "field": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.19886175019541624,
+          "donor": 0.02027193831859032
+        },
+        "swapped": {
+          "n": 64,
+          "eos": 63,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.022153539350698217,
+          "donor": 0.1988617501954163
+        },
+        "omitted": {
+          "n": 64,
+          "eos": 64,
+          "missing": 0,
+          "truncated": 0,
+          "valid": 64,
+          "nonempty": 64,
+          "exact": 0,
+          "chrf": 0.008260717822431483,
+          "donor": 0.008260717822431483
+        }
+      },
+      "units": 64,
+      "contrasts": {
+        "scalar_vs_hard": {
+          "n": 64,
+          "delta": -0.004633614770682733,
+          "ci": [
+            -0.015188530954032473,
+            0.005179337286824636
+          ],
+          "gain": 13,
+          "loss": 23
+        },
+        "scalar_vs_mean": {
+          "n": 64,
+          "delta": -0.008101409036461074,
+          "ci": [
+            -0.020705271213654636,
+            0.0029248173829093224
+          ],
+          "gain": 20,
+          "loss": 26
+        },
+        "scalar_vs_typed": {
+          "n": 64,
+          "delta": -0.003406090371303617,
+          "ci": [
+            -0.007342976767583971,
+            -0.00045119265547261347
+          ],
+          "gain": 0,
+          "loss": 5
+        },
+        "scalar_vs_segmented": {
+          "n": 64,
+          "delta": -0.003406090371303617,
+          "ci": [
+            -0.007342976767583971,
+            -0.00045119265547261347
+          ],
+          "gain": 0,
+          "loss": 5
+        },
+        "scalar_vs_field": {
+          "n": 64,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gain": 0,
+          "loss": 0
+        },
+        "scalar_vs_scalar-swapped": {
+          "n": 64,
+          "delta": 0.1767082108447181,
+          "ci": [
+            0.15043903082190815,
+            0.20529735298796667
+          ],
+          "gain": 63,
+          "loss": 1
+        }
+      }
+    }
+  },
+  "physical": {
+    "read/zh/print": {
+      "fields": 76,
+      "characters": 24642,
+      "bytes": 66132,
+      "tokens": 23646,
+      "same": 11,
+      "missing": 0,
+      "cells": 280,
+      "byte_edit": 500,
+      "edit": 460
+    },
+    "read/zh/question": {
+      "fields": 152,
+      "characters": 2219,
+      "bytes": 6420,
+      "tokens": 2200,
+      "same": 103,
+      "missing": 0,
+      "cells": 57,
+      "byte_edit": 83,
+      "edit": 128
+    },
+    "read/zh/clean": {
+      "fields": 76,
+      "characters": 24642,
+      "bytes": 66132,
+      "tokens": 23646,
+      "same": 0,
+      "missing": 0,
+      "cells": 2202,
+      "byte_edit": 4582,
+      "edit": 4045
+    },
+    "read/zh/noisy": {
+      "fields": 76,
+      "characters": 24642,
+      "bytes": 66132,
+      "tokens": 23646,
+      "same": 0,
+      "missing": 0,
+      "cells": 3263,
+      "byte_edit": 8166,
+      "edit": 6332
+    },
+    "read/en/print": {
+      "fields": 96,
+      "characters": 51289,
+      "bytes": 51338,
+      "tokens": 13954,
+      "same": 52,
+      "missing": 0,
+      "cells": 78,
+      "byte_edit": 93,
+      "edit": 148
+    },
+    "read/en/question": {
+      "fields": 192,
+      "characters": 9097,
+      "bytes": 9097,
+      "tokens": 2300,
+      "same": 63,
+      "missing": 0,
+      "cells": 134,
+      "byte_edit": 134,
+      "edit": 261
+    },
+    "read/en/clean": {
+      "fields": 96,
+      "characters": 51289,
+      "bytes": 51338,
+      "tokens": 13954,
+      "same": 0,
+      "missing": 0,
+      "cells": 2812,
+      "byte_edit": 6504,
+      "edit": 6547
+    },
+    "read/en/noisy": {
+      "fields": 96,
+      "characters": 51289,
+      "bytes": 51338,
+      "tokens": 13954,
+      "same": 0,
+      "missing": 0,
+      "cells": 11939,
+      "byte_edit": 25000,
+      "edit": 32790
+    },
+    "translate/en/print": {
+      "fields": 128,
+      "characters": 5466,
+      "bytes": 14956,
+      "tokens": 5245,
+      "same": 85,
+      "missing": 0,
+      "cells": 59,
+      "byte_edit": 95,
+      "edit": 95
+    },
+    "translate/zh/print": {
+      "fields": 128,
+      "characters": 17536,
+      "bytes": 17561,
+      "tokens": 4240,
+      "same": 106,
+      "missing": 0,
+      "cells": 30,
+      "byte_edit": 41,
+      "edit": 53
+    }
+  },
+  "decision": {
+    "tests": {
+      "accuracy": false,
+      "size": true,
+      "en_articles": true,
+      "en_translation": true,
+      "en_source": true,
+      "en_donor": true,
+      "zh_articles": true,
+      "zh_translation": true,
+      "zh_source": true,
+      "zh_donor": true
+    },
+    "eligible": false,
+    "change_default": false
+  },
+  "intervals": 66,
+  "maximum_error": 2.220446049250313e-16,
+  "grades": "5533cb33a6724393f9066e3e98fbe37bcbac299756dfee4217d4e661903d52e8",
+  "cost": {
+    "peak_bytes": 753082368,
+    "swap_bytes": 0,
+    "seconds": 2.451952237635851,
+    "cpu_seconds": 6.45725727,
+    "cpu": 1
+  }
+}
