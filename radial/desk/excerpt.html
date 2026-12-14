@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EquiSymbol · 从原文取字</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/excerpt.css" />
+    <script src="/excerpt.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell top">
+        <a class="brand" href="/"><img src="/mark.svg" width="30" height="30" alt="" />EquiSymbol</a>
+        <nav>
+          <a href="/excerpt" aria-current="page" data-en="Excerpt">摘录</a
+          ><a href="/write" data-en="Write">书写</a><a href="/canvas" data-en="Draw">补字</a
+          ><a href="/read" data-en="Read">阅读</a>
+        </nav>
+        <button id="lang" class="quiet" type="button">English</button>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="heading">
+        <div>
+          <h1 data-en="Where does it say that?">答案在原文哪一处？</h1>
+          <p
+            data-en="Ask about a passage. The reader returns the original marks, even if they have no spelling."
+          >
+            读一段材料，找一处原文。哪怕字形没有编码，也能保留原来的笔迹。
+          </p>
+        </div>
+        <div class="badge">
+          <span></span><strong>381,666</strong><span data-en="reader weights">阅读器参数</span>
+        </div>
+      </div>
+      <div class="spread">
+        <div class="column">
+          <section class="card source" aria-labelledby="document">
+            <div class="row">
+              <h2 id="document" data-en="Your passage">材料</h2>
+              <div class="tools">
+                <button class="quiet" id="example" data-en="Example">示例</button
+                ><button class="quiet" id="swap" data-en="Swap names">调换人物</button
+                ><button class="quiet" id="clear" data-en="Clear">清空</button>
+              </div>
+            </div>
+            <form id="ask">
+              <div class="editor" id="sides"></div>
+              <template id="editor">
+                <div class="field">
+                  <div class="row">
+                    <label></label>
+                    <select class="kind">
+                      <option value="text" data-en="Text">打字</option>
+                      <option value="native" data-en="Native token IDs">本地词元 ID</option>
+                      <option value="partner" data-en="Qwen token IDs">千问词元 ID</option>
+                      <option value="bytes" data-en="UTF-8 pieces">UTF-8 分块</option>
+                    </select>
+                  </div>
+                  <textarea spellcheck="false" maxlength="4096"></textarea>
+                  <div class="files"></div>
+                  <div class="row buttons">
+                    <label class="attach">
+                      <input class="open" type="file" accept="image/*,.eqg,.html" />
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <circle cx="9" cy="10" r="2" />
+                        <path d="m4 18 5-5 3 3 4-5 5 6" />
+                      </svg>
+                      <span data-en="Image or stream">插图或字形流</span>
+                    </label>
+                    <span class="hint"></span>
+                  </div>
+                </div>
+              </template>
+              <div class="actions">
+                <label class="check"
+                  ><input type="checkbox" id="names" checked /><span data-en="Read typed selections"
+                    >附上已有文字</span
+                  ></label
+                >
+                <button class="go" id="submit">
+                  <span data-en="Find passage">找原文</span><span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </form>
+            <p
+              class="small"
+              data-en="Paste a picture at the cursor. The camera chooses the boundaries. EQG and saved HTML reopen the original cells."
+            >
+              可在光标处粘贴图片，由模型自动分格。也能导入 EQG 或之前保存的 HTML 字形流。
+            </p>
+            <p id="status" role="status" aria-live="polite"></p>
+          </section>
+          <section class="card" id="sourcecard" hidden>
+            <div class="row">
+              <h2 data-en="Reading order">阅读顺序</h2>
+              <span class="small" id="bounds"></span>
+            </div>
+            <p
+              class="small"
+              data-en="The highlighted marks came back in the answer. Select any mark to inspect or replace it."
+            >
+              高亮部分是模型返回的字形。点任一格查看或替换原图。
+            </p>
+            <h3 data-en="Question">问题</h3>
+            <div id="q" class="strip small-strip" role="group"></div>
+            <h3 data-en="Source">材料</h3>
+            <div id="p" class="strip" role="group"></div>
+            <div class="row note">
+              <p class="small" id="axes"></p>
+              <button class="quiet" id="original" hidden data-en="Restore and read">恢复原图并重读</button>
+            </div>
+          </section>
+        </div>
+        <div class="column">
+          <section class="card result" id="answer">
+            <div class="row">
+              <h2 data-en="Selected marks">取出的笔迹</h2>
+              <span id="time" class="small"></span>
+            </div>
+            <div id="empty">
+              <div class="icon"><img src="/mark.svg" width="39" height="39" alt="" /></div>
+              <p data-en="Run the reader to see its selection here.">
+                点击“找原文”，在这里看模型选中了哪几格。
+              </p>
+            </div>
+            <div id="chosen" hidden>
+              <div class="strip large-strip" id="r" role="group"></div>
+              <p class="projection" id="wording"></p>
+              <p id="origin" class="small"></p>
+              <div id="downloads" class="row files"></div>
+              <details>
+                <summary data-en="Position code and model scores">位置编码与模型分数</summary>
+                <dl id="facts"></dl>
+                <p
+                  class="small"
+                  data-en="Scores compare possible intervals on this page. They cannot tell whether the page contains the answer."
+                >
+                  分数仅反映不同片段之间的相对偏好。材料中可能根本没有答案。
+                </p>
+              </details>
+            </div>
+          </section>
+          <section class="card" id="lens" hidden>
+            <div class="row">
+              <h2 data-en="One cell">原图</h2>
+              <span class="small" id="index"></span>
+            </div>
+            <div class="inspect">
+              <div class="glass"><img id="zoom" alt="" /></div>
+              <div class="actions-v">
+                <p id="dimensions" class="small"></p>
+                <button class="minor" id="save" data-en="Save PNG">保存原图</button>
+                <button class="minor" id="paste" data-en="Add to source">追加到材料</button>
+                <label class="minor" id="replace"
+                  ><input id="substitute" type="file" accept="image/*" /><span data-en="Replace and read"
+                    >换图并重读</span
+                  ></label
+                >
+              </div>
+            </div>
+            <p class="small" data-en="A replacement has no text label. Restore the source to undo it.">
+              替换后保留图像，不继承旧文字。可还原后再读。
+            </p>
+          </section>
+          <section class="aside">
+            <h3 data-en="What this reader can do">这个模型能做什么</h3>
+            <p
+              data-en="A local visual model selects one continuous passage of up to 96 cells. The question and page can contain 960 cells together. It always makes a choice, even when wrong."
+            >
+              本地视觉模型从原文中选一段，最长 96 格。问题和材料合计最多 960
+              格。即使原文没有答案，模型也会选择一段。
+            </p>
+            <a href="/write" data-en="Try the free writer →">试试自由书写 →</a>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

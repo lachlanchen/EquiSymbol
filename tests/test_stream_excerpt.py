@@ -70,3 +70,21 @@ def test_opaque_input(desk):
 def test_inputs(desk, x):
     with pytest.raises(ValueError):
         run(desk, [x])
+
+
+def test_repaint_at_original(desk):
+    page = [dict(native=vocabulary().encode("清风长路"))]
+    old = run(desk, page)
+    patch = dict(
+        bind=old["initial"], at=1, mark=app.io.data(png(Image.new("RGBA", (29, 12), (17, 99, 127, 180))))
+    )
+    obj = dict(op="excerpt", question=[dict(text="why?")], page=page, edit=patch, projection=True)
+    result = desk.request(obj)
+    assert result["page"]["ink"] != old["page"]["ink"]
+    assert result["projection"]["text"] is None
+    assert result["projection"]["origins"][0]["pieces"] is None
+    assert result["result"]["ink"] != old["result"]["ink"]
+    assert desk.request(dict(obj, edit=None))["result"] == old["result"]
+    for k, v in [("at", True), ("at", -1), ("at", 4), ("bind", "wrong")]:
+        with pytest.raises(ValueError):
+            desk.request(dict(obj, edit=dict(patch, **{k: v})))

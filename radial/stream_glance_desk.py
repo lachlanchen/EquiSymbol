@@ -86,6 +86,40 @@ def message(layer, fields):
     return Message(Sequence(doc.visual, tuple(index)), tuple(names))
 
 
+def repaint(source, edit):
+    """One cell override, addressed to exact sealed source pixels."""
+    if not isinstance(edit, dict) or set(edit) != {"bind", "at", "mark"}:
+        raise ValueError("Invalid patch")
+    at = edit["at"]
+    if (
+        edit["bind"] != source.visual.fingerprint
+        or not isinstance(at, int)
+        or isinstance(at, bool)
+        or not 0 <= at < len(source.visual)
+    ):
+        raise ValueError("The source changed. Read it again first.")
+    glyph, _ = content({"mark": edit["mark"]}, None)
+    page = list(source.visual.cells)
+    page[at] = glyph.anonymous()
+    if sum(g.width * g.height for g in page) > 4000000:
+        raise ValueError("Use a smaller drawing")
+    names = list(source.readings)
+    names[at] = None
+    visual = Folio(tuple(page))
+    index = []
+    for part in source.index:
+        a, b = part["start"], part["stop"]
+        if a <= at < b:
+            # Clear the old reading and invalidate the edited token overlap.
+            # A replacement is opaque even if it looks just like a known letter.
+            part = dict(part, edit=at, visual=visual.take(range(a, b)).fingerprint)
+            if "pieces" in part:
+                part["pieces"] = list(part["pieces"])
+                part["pieces"][at - a] = None
+        index.append(part)
+    return Message(Sequence(visual, tuple(index)), tuple(names))
+
+
 def thumbnails(page):
     """Deduplicate transport without collapsing cell positions."""
     unique = {}
@@ -143,7 +177,7 @@ class Excerpt:
 
     def request(self, obj):
         if (
-            set(obj) != {"op", "question", "page", "projection"}
+            set(obj) - {"edit"} != {"op", "question", "page", "projection"}
             or obj["op"] != "excerpt"
             or not isinstance(obj["projection"], bool)
         ):
@@ -151,6 +185,9 @@ class Excerpt:
         t = perf_counter()
         q = message(self.camera, obj["question"])
         p = message(self.camera, obj["page"])
+        initial = p.visual.fingerprint
+        if obj.get("edit") is not None:
+            p = repaint(p, obj["edit"])
         if len(p.visual) + len(q.visual) > MAX:
             raise ValueError("At most 960 cells across the question and page")
         inputs = perf_counter()
@@ -169,6 +206,7 @@ class Excerpt:
             model=self.fit,
             parameters=PARAMETERS,
             question=thumbnails(q.visual),
+            initial=initial,
             page=thumbnails(p.visual),
             axes=[
                 {
@@ -178,6 +216,7 @@ class Excerpt:
                         "start",
                         "stop",
                         "mode",
+                        "edit",
                         "turns",
                         "skew",
                         "size",
@@ -196,7 +235,7 @@ class Excerpt:
                 second=answer.alternative,
                 address=io.data(answer.coordinate),
                 sheet=io.data(paper),
-                frame=io.data(answer.pictures.framed(min(16, len(answer.pictures)))),
+                frames=[io.data(f) for f in answer.pictures.pages(columns=16)],
                 packet=io.recording(self.joint, answer.pictures),
             ),
         )
