@@ -1,0 +1,19 @@
+{
+  "condition": "Device ordinals compared as a tuple in memory against an array read from JSON.",
+  "first": {
+    "plan_sha256": "27bfb51abfb4c5a87cdf33bb768d89f167a3d76989c5437413e4dae35aef1f15",
+    "log_sha256": "2f8c702f99eec9c39a1523009f9a4136e7389062d280bef1fe8da2aedf88dd4f",
+    "exit": 1,
+    "optimizer_updates": 0,
+    "recovery_files": 0
+  },
+  "correction": "Represent device ordinals as a list before writing and comparing.",
+  "plan_sha256": "69a7c4e354d030ab1a55e8708b38796a20953ca568553bb2a6fdfc4bd3c0020a",
+  "only_changed_key": [
+    "code",
+    "research/train_stream_visible.py"
+  ],
+  "same_rows": true,
+  "same_batches": true,
+  "first_retained": false
+}

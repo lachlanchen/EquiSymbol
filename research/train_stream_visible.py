@@ -102,7 +102,7 @@ def plan(owner, batches, replay, first, second):
         rows=digest(selected.rows),
         updates=digest(selected.batch),
         peak=loop.BASE,
-        devices=owner.gpus,
+        devices=list(owner.gpus),
         checks=checks,
         retained=saves,
         clip=1.0,
