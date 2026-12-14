@@ -175,7 +175,7 @@ def analyze(articles, pages, items, cases, grades, codec, error):
 def main(frozen, checked):
     t = perf_counter()
     root = cpu()
-    if not __debug__ or OUT.exists() or LEDGER.exists() or sha(verify.OUT) != checked:
+    if not __debug__ or OUT.exists() or sha(verify.OUT) != checked:
         raise ValueError("First analysis of a verified release only")
     physical = read(verify.OUT)
     assert physical["native"] == frozen and physical["script"] == sha(verify.HERE)
@@ -185,7 +185,14 @@ def main(frozen, checked):
     error = []
     evaluations = score(cases, outputs, articles, error)
     table, tests = analyze(articles, pages, items, cases, evaluations, codec, error)
-    ledger = save_rows(LEDGER, evaluations)
+    # An interrupted receipt can leave the atomically written score file in place.
+    # Require an exact item-by-item replay before reusing it.
+    recovery = LEDGER.exists()
+    if recovery:
+        ledger = sha(LEDGER)
+        assert list(load_rows(LEDGER, ledger)) == evaluations
+    else:
+        ledger = save_rows(LEDGER, evaluations)
     write(
         OUT,
         dict(
@@ -194,8 +201,12 @@ def main(frozen, checked):
             verified=checked,
             cuts=prev.CROPS,
             raw=release.GRADE,
-            bindings={s: sha(s) for s in (HERE, prev.HERE, second.HERE, replay.HERE)},
+            bindings={
+                s: sha(s)
+                for s in (HERE, prev.HERE, second.HERE, "research/audit_stream_reading_transfer.py")
+            },
             rows=ledger,
+            previous_ledger_matched=recovery,
             n=len(evaluations),
             results=table,
             tests=tests,
