@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EquiSymbol · Visual reader</title>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#153b35">
+<meta name="description" content="A 381,666-parameter reader for private, on-device passage questions. Inspect and edit an ordered stream of glyphs.">
+<!--STYLE-->
+</head>
+<body>
+<header class="shell mast">
+ <div class="identity">
+ <svg viewBox="0 0 42 42" aria-hidden="true" role="img">
+  <path d="M2 14V2H14M28 2h12v12M40 28v12H28M14 40H2V28" stroke="currentColor" stroke-width="3" fill="none"/>
+  <path d="M11 9h20v24H11zm0 8h20M11 25h20" stroke="currentColor" stroke-width="2.6" fill="none"/>
+ </svg>
+ <strong>EquiSymbol</strong><span class="brandname" data-zh="视觉阅读器" data-en="Visual reader"></span>
+ </div>
+ <div class="meta"><span class="lamp"></span><span id="availability" role="status">Loading…</span><button type="button" id="language">English</button></div>
+</header>
+<main class="shell">
+ <div class="intro">
+ <div><h1 data-zh="从原文中找答案" data-en="Find an answer on the page"></h1>
+ <p data-zh="模型看字形，选出一段原图。你可以改写、画一个字，或上传自己的材料。" data-en="The reader sees shapes and selects a strip of the original. Try your own words, drawing or image."></p></div>
+ <div class="demos"><span data-zh="试读" data-en="Examples"></span><button id="story" data-zh="英文相册" data-en="Album"></button><button id="chinese" data-zh="中文相册" data-en="中文"></button><button id="orbit" data-zh="日月" data-en="Orbit"></button></div>
+ </div>
+ <section class="columns">
+ <div class="card form" id="inputs">
+ <div class="segment" id="qField">
+ <div class="row"><label for="q" data-zh="问题" data-en="Question"></label><div class="tools"><select id="qKind"></select><button id="qPick" class="upload"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="m1.5 12 4-4 3 3 2-2 4 4"/><circle cx="10.5" cy="5.5" r="1"/></svg><span data-zh="图片" data-en="Image"></span></button></div></div>
+ <textarea id="q" rows="1" maxlength="131072" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+ <input type="file" id="qFile" accept="image/png,image/jpeg,image/webp" hidden>
+ <div class="uploadRow" id="qDisplay" hidden><img id="qPreview" alt=""><button id="qClear" data-zh="移除" data-en="Remove"></button></div>
+ </div>
+ <div class="segment" id="pField">
+ <div class="row"><label for="p" data-zh="原文" data-en="Passage"></label><div class="tools"><select id="pKind"></select><button id="pPick" class="upload"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="12" rx="1.5"/><path d="m1.5 12 4-4 3 3 2-2 4 4"/><circle cx="10.5" cy="5.5" r="1"/></svg><span data-zh="图片" data-en="Image"></span></button></div></div>
+ <textarea id="p" rows="4" maxlength="131072" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+ <input type="file" id="pFile" accept="image/png,image/jpeg,image/webp" hidden>
+ <div class="uploadRow" id="pDisplay" hidden><img id="pPreview" alt=""><button id="pClear" data-zh="移除" data-en="Remove"></button></div>
+ </div>
+ <div id="instructions" class="note" hidden></div>
+ <div class="row actions">
+ <div class="tools"><select id="type"><option value="serif" data-zh="宋体" data-en="Serif"></option><option value="sans" data-zh="黑体" data-en="Sans"></option></select><button id="swap" data-zh="互换人名" data-en="Swap names"></button></div>
+ <button class="primary" id="run" disabled><span data-zh="阅读" data-en="Read"></span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14m-6-6 6 6-6 6"/></svg></button>
+ </div>
+ </div>
+ <div class="card evidence">
+ <div class="row result-title">
+ <h2 data-zh="模型选出的字形" data-en="Selected ink"></h2><span id="where"></span>
+ </div>
+ <div id="paper" tabindex="0"><div id="answer" aria-live="polite"></div></div>
+ <div id="status" role="status"></div>
+ <div class="row pair">
+ <span class="score" id="score"></span><span id="latency"></span>
+ </div>
+ <div class="exports">
+ <button id="saveStrip" data-zh="原图 PNG" data-en="Ink PNG" disabled></button><button id="saveFrame" data-zh="字形页 PNG" data-en="Glyph sheet" disabled></button><button id="saveText" data-zh="复制文字" data-en="Copy text" disabled></button>
+ </div>
+ <p class="limit" data-zh="它总会选一段，可能答错。分数表示模型对该位置的偏好，不能当作正确率。" data-en="The model always selects a span. The score measures preference for that span. It can be confidently wrong."></p>
+ </div>
+ </section>
+ <div id="warning" class="error" role="alert" hidden></div>
+ <section class="card streams">
+ <div class="row">
+ <h2 data-zh="字形流" data-en="Glyph stream"></h2><div class="toolbar">
+ <button id="undo" data-zh="撤销" data-en="Undo" disabled></button>
+ <button id="saveSource" data-zh="保存原文字形页" data-en="Save passage sheet" disabled></button>
+ </div></div>
+ <p class="help" data-zh="点击任意格子来画、替换或移动字形。修改后会自动重读，文字框保留输入底稿。" data-en="Select a cell to draw, replace or move it. Edits trigger a new reading and leave your typed draft intact."></p>
+ <div class="tray"><div id="qlabel" class="legend"></div><div id="qstrip" class="rack"></div></div>
+ <div class="tray"><div id="plabel" class="legend"></div><div id="pstrip" class="rack"></div></div>
+ <div class="row footnote"><span id="count"></span><span id="note"></span></div>
+ </section>
+ <details class="card inspect" id="detail">
+ <summary data-zh="查看模型输入、等距编码和文字输出" data-en="Inspect the input, equidistant code and text projection"></summary>
+ <div class="deep">
+ <div><h3 data-zh="实际输入" data-en="Model input"></h3><p id="inventory"></p>
+ <div id="fields"></div>
+ <p data-zh="每格缩成 16 × 16。相同原图共用一次视觉计算。18 个布局特征记录边界、位置和重复片段。" data-en="Each cell becomes a 16 × 16 field. Identical pictures share a computation. Eighteen layout features encode boundaries, position and repeated runs."></p></div>
+ <div><h3 data-zh="位置编码" data-en="Position code"></h3><p id="address"></p>
+ <canvas width="96" height="24" id="signal"></canvas>
+ <p data-zh="左端和长度各用一个平衡码，改变任一项都会翻转该项一半的位。解码后再从原文取图。" data-en="Start and length have separate balanced codes. Changing either flips half the bits of that factor. The recovered address retrieves the original pictures."></p>
+ <button id="saveAddress" data-zh="下载位置编码" data-en="Save address" disabled></button></div></div>
+ <h3 data-zh="文字和词元" data-en="Text and tokens"></h3><pre id="projection"></pre>
+ <div class="footnote" id="hash"></div>
+ </details>
+ <details class="card about">
+ <summary data-zh="使用说明与已知局限" data-en="How to use this reader"></summary>
+ <div class="deep">
+ <div>
+ <h3 data-zh="输入自己的材料" data-en="Bring your own material"></h3>
+ <p data-zh="问题和原文合计最多 960 个字形，答案最多连续 96 格。可以粘贴截图、拖放图片，或输入普通文字、EquiSymbol 词元 ID、UTF-8 字节或 Base64 字节片段的 JSON 数组。按 Ctrl 或 ⌘ 加回车重新阅读。" data-en="Use up to 960 cells across both fields. An answer is at most 96 consecutive cells. Paste or drop an image, type text or supply a JSON array of EquiSymbol IDs, UTF-8 bytes or base64 byte pieces. Press Ctrl or ⌘ and Enter to read again."></p>
+ <p data-zh="照片按明暗、行列和空隙分割。优先用背景干净、文字清晰的单栏图片。竖排按从右向左排列。图片会失去文字名。字形页可以无损重读，不用识别成标准字符。" data-en="Photographs split by contrast, line direction and gaps. Use clear print in a single column. Vertical columns run right to left. A photo has no text labels. For an exact visual round trip use a saved glyph sheet."></p></div>
+ <div>
+ <h3 data-zh="哪些地方可能出错" data-en="Limits"></h3>
+ <p data-zh="本机小模型只从原文摘取，不会编写解释。中文、陌生字体、手写和长段落容易出错。缺字、连写、竖排、混排或重叠笔画会影响阅读。输入字形按浏览器字体绘制，一个字素簇占一格。" data-en="This compact model extracts an interval. Longer passages, Chinese, unfamiliar fonts and handwriting are difficult. Missing fonts, joined scripts and complex layouts may split poorly. Typed input uses browser fonts and one cell per grapheme cluster."></p>
+ <p data-zh="本文件内有推理程序和权重，在浏览器内运行，不上传内容。不同设备的字体和舍入可能改变结果。示例只有问题和原文，每次都现场推理。" data-en="This file contains the inference program and weights. Your inputs stay in this browser. Font and rounding differences can change the result. Examples contain only questions and passages. Every answer is computed here."></p>
+ </div></div>
+ </details>
+ <footer><span>EquiSymbol <span aria-hidden="true">/</span> 381,666</span><a hidden id="offline" download="EquiSymbol-Reader.html" href="./reader.html" data-zh="保存离线版" data-en="Save offline copy"></a><span id="runtime"></span></footer>
+</main>
+<dialog id="cell">
+ <div class="row"><h2 id="editorTitle"></h2><button id="close" data-zh="关闭" data-en="Close"></button></div>
+ <p id="editorInfo"></p>
+ <div class="row compare">
+ <div><div id="origin"></div><span data-zh="原图" data-en="Source"></span></div>
+ <div><canvas width="64" height="64" id="sketch"></canvas><span data-zh="在格内绘制" data-en="Draw here"></span></div>
+ </div>
+ <div class="row toolbox"><button id="erase" data-zh="清空画板" data-en="Clear"></button><button id="replaceImage" data-zh="选一张图片" data-en="Choose image"></button><input id="replacement" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="downloadCell" data-zh="保存原图" data-en="Save original"></button></div>
+ <div class="row toolbox"><button id="before" data-zh="前移" data-en="Move earlier"></button><button id="after" data-zh="后移" data-en="Move later"></button><button id="remove" data-zh="删除" data-en="Remove"></button></div>
+ <div class="row toolbox"><button id="insert" data-zh="在后面插入" data-en="Insert after"></button><button id="replace" class="primary" data-zh="替换并重读" data-en="Replace &amp; read"></button></div>
+</dialog>
+<noscript>EquiSymbol requires JavaScript and WebAssembly SIMD.</noscript>
+<script type="application/json" id="pack"><!--ASSETS--></script>
+<script>
+<!--PROGRAM-->
+</script>
+</body></html>
