@@ -1,0 +1,7 @@
+# A smaller allocation for the two compact writing trials
+
+During the tied-pen fit the memory in use by other applications increased on the second device. No other job was stopped. Before either remaining fit we reduce our own allocator ceiling. This is a resource change only. Keep the [paired pen design](../reciprocal/design.md), [whole-picture study](../whole-ink/design.md), samplers, batches, two local workers, numerical settings, time limits, monitoring, initial states and training code unchanged.
+
+The two-board [paired pen probe](../reciprocal/check-2.json) observed 2,032,140,288 bytes reserved by the allocator on each device. The [whole-picture probe](../whole-ink/probe-2.json) observed 1,904,214,016. Use at most 15% of each board for the second continuous pen and the whole-picture model. The common runtime still requires another 512 MiB free on each at admission and an exclusive project lock for each board. Repeat no training step to tune this limit. Use the original verified recovery if the service is interrupted.
+
+The two GPU clocks and electricity meters include other work during these runs. Compare sample counts and predictions. Report observed resources without treating them as an isolated energy or speed comparison between writers. A companion receipt records the invocation, exact code and inputs, initial and final memory readings, observed allocator peaks and the unaltered terminal training record. The original probe and first pen use the earlier 65% allocator ceiling.
