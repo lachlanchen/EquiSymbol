@@ -73,3 +73,5 @@ The compact projection first computes 772 inner products and then adds four valu
 | 128 | 145.827 | 18.768 | 19.805 | 30.147 |
 
 The [checked implementation](../../../../../../../radial/stream_script_projection.py) recomputed 518 borderline cases in blocks. All 130,024 winning addresses and substitution decisions matched the prepared classifier. The two stored probabilities differed after rounding to half precision on 884 inputs. Equality of the two decisions here is an empirical result. For 128 marks the prepared matrix was faster.
+
+A [contextual combination](fusion/) lets the model consult these stroke measurements while reading each mark in a passage. It read 3,428 of 4,531 Chinese substitutions correctly. The native assistant answered 27 of 152 questions, one more than with contextual reading alone.
