@@ -20,7 +20,7 @@ from . import write_glyphs as app
 from .stream_folio import Folio, Glyph
 from .stream_ink_sheet import sheet, unpack
 
-RELEASE = ""
+RELEASE = "f9396a21b4ff61ae76f6e9751379d80164d59844764a89a75f974522cd707415"
 CELLS = chunks.SLOTS
 EVENTS = 256
 
