@@ -1,0 +1,649 @@
+{
+  "method": "8fb93c7ba38d067f21fa58a8533616351738c9cd55ea81587c53cc5f82167075",
+  "index": "db3259f6302e2dbdb9cd66b9ac571d126c8a271d9376d59ad8ff59a82b6dd203",
+  "code": {
+    "evidence/stream-v1/page-encoder/writing/index.json": "db3259f6302e2dbdb9cd66b9ac571d126c8a271d9376d59ad8ff59a82b6dd203",
+    "evidence/stream-v1/page-encoder/writing/actions.md": "8fb93c7ba38d067f21fa58a8533616351738c9cd55ea81587c53cc5f82167075",
+    "research/stream_reply_spans.cpp": "b34f0344e3adee3f6afdc8099ea3f61e954880251ce2c687c70f80c236f33598",
+    "research/stream_reply_spans.py": "322be950156e34c1869b4114d2964edce6461d5eb2255f68895b9ba6e4367226",
+    "research/measure_stream_reply_spans.py": "c1b926376ecfd96f1421c4127c614fca633d2d8c11de4a8deb45cb3860659bdb",
+    "radial/stream_page_fill.py": "ddf8719739fcfea102ff211abe9b67cfe29ca247606d9f3adfad204cd23e0bcc",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_unlabelled_reader.py": "d9c69504bf9819b200aa8399c9f6f68bf5ddd48f41c193bd678ca38daa3443ac",
+    "radial/stream_intermediate.py": "9e04f10a74a7a52e8f74315ee46c23ffeabb1c02fc6829f499dfd9906581d850",
+    "radial/stream_optical_words.py": "e0e68afc298583b3f79ccee08b4ef84490fa50b3a105a577e0aaad51e14c1f80",
+    "research/prepare_stream_pages.py": "ef716e0741709112940bc3589fbde16aab64f4edd7363b5e35e9d43128b5f120",
+    "models/glyph-stream/reading/cuts/eye.safetensors": "12e472308f02e97d92c33046f3c400cbae35c54e593b1276cfe86f2b9949d11e",
+    "evidence/stream-v1/assistant/model.json": "e9a54e35e12f22ba3a0f013723ceebbde2fe7056f86559a15031a203b50de608"
+  },
+  "files": {
+    "dev.npy": "a10f0c323cb3f0734f12944ccda0204a47368761d7c8d7996ed7562717fc42f0",
+    "extra.safetensors": "c7b16f00c76c94bea7192911dde558e6f7f5369099e982c9207491d01715a32b",
+    "fit.npy": "e5ce7ee9aa6c65c95c89b345d659000999e36fa2c2f7e73b0f6395e31ac98322"
+  },
+  "binary": "d250a49ce55e00e64e7fd2ce5375a807b7ce6c3ef455c20f6c79d60f9c4caee5",
+  "observations": {
+    "new": 378,
+    "old": 58182,
+    "regrouping": {
+      "subset": 307,
+      "nonzero": 11,
+      "max": 1.52587890625e-05,
+      "pixels": 0.0,
+      "rows": 9
+    },
+    "milliseconds": 614672.8706825525,
+    "fit": 4070,
+    "dev": 3,
+    "distinct": 378
+  },
+  "fit": {
+    "all": {
+      "pairs": 8279524,
+      "inputs": 1797259982,
+      "targets": 1047222112,
+      "max_steps": 4366,
+      "single": 1243538,
+      "whole_lift": 1237549,
+      "steps": 661415965,
+      "paint": 590936319,
+      "select": 60141576,
+      "lifted": 445947723,
+      "outside_draw": 2183108,
+      "outside_lift": 3491270,
+      "longest": 2201,
+      "structural": 10338070
+    },
+    "coverage": {
+      "384x96": {
+        "pairs": 5948201,
+        "inputs": 672539668,
+        "targets": 206995013,
+        "actions": 143475569
+      },
+      "768x192": {
+        "pairs": 7239000,
+        "inputs": 1040234802,
+        "targets": 366135982,
+        "actions": 264922917
+      },
+      "1024x256": {
+        "pairs": 7601038,
+        "inputs": 1205254508,
+        "targets": 432848898,
+        "actions": 313560127
+      },
+      "1536x512": {
+        "pairs": 7978095,
+        "inputs": 1428623302,
+        "targets": 566131713,
+        "actions": 398799001
+      },
+      "2048x768": {
+        "pairs": 8075637,
+        "inputs": 1544609618,
+        "targets": 662236848,
+        "actions": 443720317
+      },
+      "3072x1024": {
+        "pairs": 8178077,
+        "inputs": 1744140645,
+        "targets": 815056139,
+        "actions": 505306735
+      },
+      "4096x1536": {
+        "pairs": 8228857,
+        "inputs": 1784881698,
+        "targets": 915211755,
+        "actions": 565666211
+      },
+      "4096x2048": {
+        "pairs": 8267140,
+        "inputs": 1794585330,
+        "targets": 1010038563,
+        "actions": 633105173
+      }
+    },
+    "collections": [
+      {
+        "collection": "spans",
+        "probes": 55,
+        "pairs": 210236,
+        "inputs": 181806917,
+        "targets": 4531750,
+        "max_steps": 57,
+        "single": 208691,
+        "whole_lift": 208690,
+        "steps": 424883,
+        "paint": 3663,
+        "select": 210984,
+        "lifted": 4317851,
+        "outside_draw": 0,
+        "outside_lift": 155,
+        "longest": 429,
+        "structural": 210236
+      },
+      {
+        "collection": "passage",
+        "probes": 57,
+        "pairs": 155381,
+        "inputs": 32237801,
+        "targets": 12111713,
+        "max_steps": 257,
+        "single": 44905,
+        "whole_lift": 44905,
+        "steps": 1197521,
+        "paint": 451013,
+        "select": 591127,
+        "lifted": 11505319,
+        "outside_draw": 388,
+        "outside_lift": 1065,
+        "longest": 256,
+        "structural": 155381
+      },
+      {
+        "collection": "shelf",
+        "probes": 56,
+        "pairs": 2201793,
+        "inputs": 393832081,
+        "targets": 64457098,
+        "max_steps": 663,
+        "single": 685242,
+        "whole_lift": 684454,
+        "steps": 18611427,
+        "paint": 11296448,
+        "select": 3054640,
+        "lifted": 48900311,
+        "outside_draw": 2036,
+        "outside_lift": 374026,
+        "longest": 802,
+        "structural": 4260339
+      },
+      {
+        "collection": "transducer",
+        "probes": 55,
+        "pairs": 9206,
+        "inputs": 368251,
+        "targets": 182830,
+        "max_steps": 31,
+        "single": 8285,
+        "whole_lift": 8285,
+        "steps": 23364,
+        "paint": 4224,
+        "select": 9934,
+        "lifted": 169400,
+        "outside_draw": 1,
+        "outside_lift": 3,
+        "longest": 36,
+        "structural": 9206
+      },
+      {
+        "collection": "pictures",
+        "probes": 56,
+        "pairs": 320255,
+        "inputs": 35904393,
+        "targets": 24933756,
+        "max_steps": 1474,
+        "single": 83055,
+        "whole_lift": 83044,
+        "steps": 18111847,
+        "paint": 17585500,
+        "select": 206092,
+        "lifted": 7028001,
+        "outside_draw": 2575,
+        "outside_lift": 865,
+        "longest": 1534,
+        "structural": 320255
+      },
+      {
+        "collection": "parallel",
+        "probes": 57,
+        "pairs": 3043470,
+        "inputs": 295535295,
+        "targets": 236819552,
+        "max_steps": 1739,
+        "single": 259,
+        "whole_lift": 131,
+        "steps": 231933744,
+        "paint": 227709121,
+        "select": 1181153,
+        "lifted": 6066961,
+        "outside_draw": 33320,
+        "outside_lift": 202,
+        "longest": 119,
+        "structural": 3043470
+      },
+      {
+        "collection": "numbers",
+        "probes": 56,
+        "pairs": 580189,
+        "inputs": 13170217,
+        "targets": 10229338,
+        "max_steps": 73,
+        "single": 8169,
+        "whole_lift": 5922,
+        "steps": 8593793,
+        "paint": 7658645,
+        "select": 354959,
+        "lifted": 1990504,
+        "outside_draw": 282036,
+        "outside_lift": 0,
+        "longest": 13,
+        "structural": 580189
+      },
+      {
+        "collection": "scholar",
+        "probes": 56,
+        "pairs": 236390,
+        "inputs": 113368901,
+        "targets": 12585432,
+        "max_steps": 551,
+        "single": 150637,
+        "whole_lift": 149728,
+        "steps": 4329334,
+        "paint": 3486730,
+        "select": 606214,
+        "lifted": 8862312,
+        "outside_draw": 8534,
+        "outside_lift": 0,
+        "longest": 436,
+        "structural": 236390
+      },
+      {
+        "collection": "curated",
+        "probes": 57,
+        "pairs": 274670,
+        "inputs": 44001601,
+        "targets": 52819340,
+        "max_steps": 4366,
+        "single": 42945,
+        "whole_lift": 41044,
+        "steps": 42294438,
+        "paint": 39580190,
+        "select": 2439578,
+        "lifted": 12964480,
+        "outside_draw": 474321,
+        "outside_lift": 138441,
+        "longest": 1982,
+        "structural": 274670
+      },
+      {
+        "collection": "conversation",
+        "probes": 56,
+        "pairs": 814561,
+        "inputs": 224899424,
+        "targets": 89971017,
+        "max_steps": 3569,
+        "single": 9983,
+        "whole_lift": 9979,
+        "steps": 64267528,
+        "paint": 54966571,
+        "select": 8486396,
+        "lifted": 34189885,
+        "outside_draw": 195204,
+        "outside_lift": 294653,
+        "longest": 401,
+        "structural": 814561
+      },
+      {
+        "collection": "instruct",
+        "probes": 57,
+        "pairs": 433373,
+        "inputs": 462135101,
+        "targets": 538580286,
+        "max_steps": 3830,
+        "single": 1367,
+        "whole_lift": 1367,
+        "steps": 271628086,
+        "paint": 228194214,
+        "select": 43000499,
+        "lifted": 309952699,
+        "outside_draw": 1184693,
+        "outside_lift": 2681860,
+        "longest": 2201,
+        "structural": 433373
+      }
+    ],
+    "independent": 618,
+    "seconds": 85.34051935747266
+  },
+  "dev": {
+    "all": {
+      "pairs": 16685,
+      "inputs": 4304694,
+      "targets": 2073216,
+      "max_steps": 3148,
+      "single": 3185,
+      "whole_lift": 3166,
+      "steps": 1315043,
+      "paint": 1177668,
+      "select": 117746,
+      "lifted": 875919,
+      "outside_draw": 4185,
+      "outside_lift": 6954,
+      "longest": 945,
+      "structural": 19629
+    },
+    "coverage": {
+      "384x96": {
+        "pairs": 10785,
+        "inputs": 1145380,
+        "targets": 374626,
+        "actions": 273916
+      },
+      "768x192": {
+        "pairs": 14129,
+        "inputs": 2320544,
+        "targets": 733067,
+        "actions": 544619
+      },
+      "1024x256": {
+        "pairs": 15196,
+        "inputs": 2950468,
+        "targets": 868483,
+        "actions": 643790
+      },
+      "1536x512": {
+        "pairs": 16100,
+        "inputs": 3563368,
+        "targets": 1138038,
+        "actions": 818565
+      },
+      "2048x768": {
+        "pairs": 16295,
+        "inputs": 3797051,
+        "targets": 1351918,
+        "actions": 913877
+      },
+      "3072x1024": {
+        "pairs": 16494,
+        "inputs": 4186151,
+        "targets": 1648669,
+        "actions": 1032347
+      },
+      "4096x1536": {
+        "pairs": 16599,
+        "inputs": 4284419,
+        "targets": 1849583,
+        "actions": 1155155
+      },
+      "4096x2048": {
+        "pairs": 16669,
+        "inputs": 4302224,
+        "targets": 2025126,
+        "actions": 1277883
+      }
+    },
+    "collections": [
+      {
+        "collection": "spans",
+        "probes": 52,
+        "pairs": 1507,
+        "inputs": 1126053,
+        "targets": 22846,
+        "max_steps": 2,
+        "single": 1507,
+        "whole_lift": 1507,
+        "steps": 3014,
+        "paint": 0,
+        "select": 1507,
+        "lifted": 21339,
+        "outside_draw": 0,
+        "outside_lift": 0,
+        "longest": 92,
+        "structural": 1507
+      },
+      {
+        "collection": "passage",
+        "probes": 55,
+        "pairs": 333,
+        "inputs": 67831,
+        "targets": 25766,
+        "max_steps": 55,
+        "single": 90,
+        "whole_lift": 90,
+        "steps": 2549,
+        "paint": 913,
+        "select": 1303,
+        "lifted": 24520,
+        "outside_draw": 0,
+        "outside_lift": 8,
+        "longest": 237,
+        "structural": 333
+      },
+      {
+        "collection": "shelf",
+        "probes": 55,
+        "pairs": 3160,
+        "inputs": 598376,
+        "targets": 89133,
+        "max_steps": 113,
+        "single": 980,
+        "whole_lift": 977,
+        "steps": 27350,
+        "paint": 16657,
+        "select": 4589,
+        "lifted": 66372,
+        "outside_draw": 0,
+        "outside_lift": 622,
+        "longest": 534,
+        "structural": 6104
+      },
+      {
+        "collection": "transducer",
+        "probes": 10,
+        "pairs": 10,
+        "inputs": 373,
+        "targets": 200,
+        "max_steps": 9,
+        "single": 7,
+        "whole_lift": 7,
+        "steps": 32,
+        "paint": 8,
+        "select": 14,
+        "lifted": 182,
+        "outside_draw": 0,
+        "outside_lift": 0,
+        "longest": 31,
+        "structural": 10
+      },
+      {
+        "collection": "pictures",
+        "probes": 54,
+        "pairs": 680,
+        "inputs": 77956,
+        "targets": 53132,
+        "max_steps": 620,
+        "single": 184,
+        "whole_lift": 184,
+        "steps": 38419,
+        "paint": 37269,
+        "select": 470,
+        "lifted": 15183,
+        "outside_draw": 9,
+        "outside_lift": 2,
+        "longest": 742,
+        "structural": 680
+      },
+      {
+        "collection": "parallel",
+        "probes": 55,
+        "pairs": 6244,
+        "inputs": 591982,
+        "targets": 476861,
+        "max_steps": 812,
+        "single": 3,
+        "whole_lift": 1,
+        "steps": 467199,
+        "paint": 458636,
+        "select": 2319,
+        "lifted": 11981,
+        "outside_draw": 80,
+        "outside_lift": 0,
+        "longest": 45,
+        "structural": 6244
+      },
+      {
+        "collection": "numbers",
+        "probes": 55,
+        "pairs": 1295,
+        "inputs": 29264,
+        "targets": 22510,
+        "max_steps": 73,
+        "single": 22,
+        "whole_lift": 15,
+        "steps": 18859,
+        "paint": 16762,
+        "select": 802,
+        "lifted": 4453,
+        "outside_draw": 605,
+        "outside_lift": 0,
+        "longest": 12,
+        "structural": 1295
+      },
+      {
+        "collection": "scholar",
+        "probes": 54,
+        "pairs": 484,
+        "inputs": 241163,
+        "targets": 28513,
+        "max_steps": 204,
+        "single": 312,
+        "whole_lift": 309,
+        "steps": 9591,
+        "paint": 7750,
+        "select": 1357,
+        "lifted": 20279,
+        "outside_draw": 20,
+        "outside_lift": 0,
+        "longest": 299,
+        "structural": 484
+      },
+      {
+        "collection": "curated",
+        "probes": 54,
+        "pairs": 850,
+        "inputs": 272316,
+        "targets": 153316,
+        "max_steps": 1838,
+        "single": 72,
+        "whole_lift": 68,
+        "steps": 111344,
+        "paint": 101945,
+        "select": 8549,
+        "lifted": 50521,
+        "outside_draw": 996,
+        "outside_lift": 210,
+        "longest": 235,
+        "structural": 850
+      },
+      {
+        "collection": "conversation",
+        "probes": 57,
+        "pairs": 1269,
+        "inputs": 356657,
+        "targets": 142957,
+        "max_steps": 560,
+        "single": 6,
+        "whole_lift": 6,
+        "steps": 112040,
+        "paint": 98482,
+        "select": 12289,
+        "lifted": 43206,
+        "outside_draw": 310,
+        "outside_lift": 418,
+        "longest": 167,
+        "structural": 1269
+      },
+      {
+        "collection": "instruct",
+        "probes": 57,
+        "pairs": 853,
+        "inputs": 942723,
+        "targets": 1057982,
+        "max_steps": 3148,
+        "single": 2,
+        "whole_lift": 2,
+        "steps": 524646,
+        "paint": 439246,
+        "select": 84547,
+        "lifted": 617883,
+        "outside_draw": 2165,
+        "outside_lift": 5694,
+        "longest": 945,
+        "structural": 853
+      }
+    ],
+    "independent": 558,
+    "seconds": 3.9540063980966806
+  },
+  "random_access_ms": [
+    {
+      "shape": [
+        153,
+        128,
+        32
+      ],
+      "count": 32,
+      "median": 0.21050218492746353,
+      "p95": 0.2360386773943901
+    },
+    {
+      "shape": [
+        64,
+        256,
+        128
+      ],
+      "count": 32,
+      "median": 0.17173588275909424,
+      "p95": 0.19461950287222862
+    },
+    {
+      "shape": [
+        38,
+        512,
+        128
+      ],
+      "count": 32,
+      "median": 0.15533994883298874,
+      "p95": 0.18631871789693832
+    },
+    {
+      "shape": [
+        24,
+        768,
+        256
+      ],
+      "count": 32,
+      "median": 0.14815852046012878,
+      "p95": 0.1714770682156086
+    },
+    {
+      "shape": [
+        12,
+        1536,
+        512
+      ],
+      "count": 32,
+      "median": 0.12388825416564941,
+      "p95": 0.17889933660626411
+    },
+    {
+      "shape": [
+        4,
+        4096,
+        2048
+      ],
+      "count": 32,
+      "median": 0.7964037358760834,
+      "p95": 1.1360705830156803
+    }
+  ],
+  "cost": {
+    "peak_bytes": 5368709120,
+    "swap_bytes": 0,
+    "seconds": 731.1458190884441,
+    "cpu_seconds": 730.631865615,
+    "cpu": 1
+  }
+}
