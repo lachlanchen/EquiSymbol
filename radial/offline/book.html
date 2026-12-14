@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>EquiSymbol · 书页阅读器</title>
+<link rel="icon" href="data:,">
+<!--STYLE-->
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="open" viewBox="0 0 24 24"><path d="M12 6 Q7 3 2 5 V19 Q7 17 12 20 Q17 17 22 19 V5 Q17 3 12 6 V20 M5 8 L9 9 M15 9 L19 8"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M12 15 V3 M7 8 L12 3 L17 8 M4 13 V20 H20 V13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 15 V3 M7 10 L12 15 L17 10 M4 16 V20 H20 V16"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 17 L10 10 L15 15 L18 12 L21 15"/><circle cx="16" cy="8" r="1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12 H21 M14 5 L21 12 L14 19"/></symbol>
+  <symbol id="focus" viewBox="0 0 24 24"><path d="M3 9 V4 H9 M15 4 H21 V9 M21 15 V20 H15 M9 20 H3 V15 M7 12 H17"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 16 L16 4 L20 8 L8 20 L3 21 Z M13 7 L17 11"/></symbol>
+</svg>
+<header>
+ <div class="nav">
+  <div class="brand"><span class="emblem"><svg><use href="#open"/></svg></span> EquiSymbol</div>
+  <span class="section" data-en="Book reader">书页阅读器</span>
+  <div class="right">
+   <span class="state" id="state" role="status" data-en="Opening the reader">准备中</span>
+   <button class="bare" id="portable" disabled><svg><use href="#down"/></svg><span data-en="Save offline">保存离线版</span></button>
+   <button class="lang" id="lang">English</button>
+  </div>
+ </div>
+</header>
+<main>
+ <div id="draft" hidden></div>
+ <div class="sectionbar">
+   <div class="presets" role="group" aria-label="Examples">
+    <span data-en="Examples" class="quiet">试读</span>
+    <button id="leaf" class="leaf"><img id="mini" alt=""><span data-en="Old type">古活字</span></button>
+    <button id="english">English</button>
+    <button id="chinese">中文</button>
+    <button id="sky" data-en="Printed lines">印刷行</button>
+   </div>
+   <button id="bookLoad" class="outline"><svg><use href="#file"/></svg><span data-en="Open a page">打开书页</span></button>
+ </div>
+ <div class="workarea">
+  <section id="paper">
+    <div class="row">
+      <h1 data-en="Source page">原页</h1>
+      <div class="right controls">
+       <button id="typePage" class="bare"><svg><use href="#pencil"/></svg><span id="writeTitle" data-en="Type or paste">输入文字</span></button>
+       <button id="boxes" aria-pressed="true" data-en="Cuts">边界</button>
+       <button id="minus" aria-label="Zoom out">−</button>
+       <span id="zoom">100%</span>
+       <button id="plus" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <div id="work">
+      <div id="stage"><canvas id="ink" tabindex="0" aria-label="Source image"></canvas></div>
+      <div id="pTextBox" class="sourceEdit" hidden>
+        <textarea id="pText" rows="10" maxlength="100000" aria-label="Source"></textarea>
+        <div class="row"><select id="pKind" aria-label="Source format"></select>
+          <button class="bare" id="pCancel" data-en="Cancel">取消</button>
+          <button class="solid" id="pSet" data-en="Read page">载入页</button>
+        </div>
+      </div>
+    </div>
+    <div id="pagefoot">
+     <span id="pStats"></span>
+     <div class="right">
+      <select id="strategy" aria-label="Photograph segmentation">
+       <option value="auto" data-en="Learned cuts · Auto">学习切分 · 自动</option>
+       <option value="vertical" data-en="Learned · Vertical">学习切分 · 竖排</option>
+       <option value="horizontal" data-en="Learned · Horizontal">学习切分 · 横排</option>
+       <option value="projection" data-en="Projection only">投影切分</option>
+       <option value="mark" data-en="One drawing">单个字形</option>
+      </select>
+      <button class="bare" id="pStore"><svg><use href="#down"/></svg><span data-en="Glyphs">字形流</span></button>
+     </div>
+    </div>
+    <div id="credit" hidden><em data-en="Tsurezuregusa">徒然草</em> · <span data-en="Movable type, training leaf 001, side 2">古活字训练页 001，第二面</span>.
+      <a href="https://codh.rois.ac.jp/omt/dataset/" target="_blank" rel="noreferrer">『古活字データセット』</a>（カラーヌワット・タリン作成／国立国会図書館所蔵） ·
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+    </div>
+  </section>
+  <aside>
+   <section class="ask">
+    <div class="row">
+     <h2 data-en="Ask the page">向原页提问</h2>
+     <div class="right"><button id="qImage" class="bare"><svg><use href="#image"/></svg><span data-en="Image">图片</span></button></div>
+    </div>
+    <textarea id="qText" rows="2" aria-label="Question" maxlength="28000" spellcheck="false"></textarea>
+    <div id="qPreview" hidden></div>
+    <div class="row action">
+     <select id="qKind" aria-label="Question format"></select>
+     <button hidden class="bare" id="qType" data-en="Type instead">改用文字</button>
+     <button id="run" class="solid right" disabled><span data-en="Find answer">查找答案</span><svg><use href="#arrow"/></svg></button>
+    </div>
+    <p class="hint" id="prompt"></p>
+   </section>
+   <p id="error" hidden role="alert"></p>
+   <section class="answer" aria-live="polite">
+     <div class="row">
+      <h2 data-en="Selected ink">选中的原迹</h2>
+      <button class="bare right" id="locate" disabled><svg><use href="#focus"/></svg><span data-en="Locate">定位</span></button>
+     </div>
+     <div id="strip"></div>
+     <div id="label"></div>
+     <p id="selected"></p>
+     <div class="line" id="exports">
+      <button id="saveImage" disabled data-en="Strip PNG">原迹 PNG</button>
+      <button id="saveFrame" disabled data-en="Sheet PNG">字形表 PNG</button>
+      <button id="saveInk" disabled data-en="Ink file">图像流</button>
+     </div>
+     <div id="distribution" hidden>
+      <div class="row"><span class="quiet" data-en="Start mass · Click to visit">全页起点分布 · 点击定位</span><span class="right" id="count"></span></div>
+      <canvas id="ribbon" height="43" width="720" aria-label="Start scores"></canvas>
+      <p id="score"></p>
+     </div>
+   </section>
+   <section id="scope">
+    <div class="row">
+     <h2 data-en="Glyph stream">字形流</h2>
+     <div class="right"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+    </div>
+    <div id="tiles"></div>
+    <div class="row endcaps">
+      <span id="range"></span>
+      <label class="quiet"><span data-en="Cell">跳转</span> <input type="number" inputmode="numeric" id="jump" min="1" aria-label="Cell"></label>
+      <button id="seek" class="bare">↗</button>
+      <button id="revert" class="bare" hidden data-en="Undo edit">撤销</button>
+    </div>
+    <p class="hint" data-en="Select a glyph here or on the page to inspect, replace or reuse it.">点击字形或原页上的位置，可查看、替换或作为问题输入。</p>
+   </section>
+  </aside>
+ </div>
+ <div class="notes">
+   <details id="record">
+    <summary data-en="Reader, address and token output">模型、地址和符号输出</summary>
+    <p id="method"></p>
+    <p id="modelinfo"></p>
+    <div id="wireBlock" hidden>
+     <canvas width="80" height="8" id="wire" aria-label="EquiSymbol address"></canvas>
+     <button id="saveWord" data-en="Download address">下载地址</button>
+     <button id="saveTokens" hidden data-en="Token JSON">符号 JSON</button>
+    </div>
+    <pre id="projection"></pre>
+    <div class="review">
+     <button id="inspectWord" data-en="Open a saved address">打开保存的地址</button>
+     <p data-en="Replay uses the current page. An address carries only the position and length. It cannot verify a source or run the model.">回放使用当前原页。地址只含位置与长度，不能验证来源，也不会触发推理。</p>
+     <div id="compareStrip"></div><p id="replayed"></p>
+    </div>
+   </details>
+   <details id="how">
+    <summary data-en="What the reader can do">能力和限制</summary>
+    <p data-en="A question and a page enter as ordered pictures. One visual model ranks continuous selections of up to 96 glyphs, including across overlapping views. It always returns a selection, even when the answer is missing. Confirm the highlighted passage yourself.">问题和原页以有序图像进入模型。模型给不超过 96 个字形的连续片段打分，长页分成有重叠的视野。即使没有答案也会返回一个位置，请核对原文。</p>
+    <p data-en="Photos use an experimental line and block detector. One block may hold several letters. Marginal notes, skew and small or touching print can change the cuts. Japanese type is a layout example only. The reader was trained for English and Chinese questions.">照片使用实验性的行列与印块检测器。一个印块可能有多个字。旁注、倾斜、细小印刷和连笔都会影响切分。日文古活字仅用于展示版面，问答模型训练语言是中英文。</p>
+    <p data-en="Choose a photo up to five megapixels, a marked PNG grid, an EquiSymbol ink HTML file, typed characters (up to 4,096) or an array of tokens. Long pages accept up to 8,192 cells with questions up to 576. The input method never supplies a reference answer.">可输入五百万像素内的照片、有标线的 PNG 字形表、EquiSymbol 字形 HTML 文件、最多 4,096 字的原文或符号数组。长页上限为 8,192 格，长页问题最多 576 格。输入方式不提供参考答案。</p>
+    <p data-en="A selected picture remains a picture. Token output is available only for fully labelled text. The HTML ink file keeps the cells in order, including hidden RGB. The reader scales any crop over 128 pixels for its model view. Download the original area from the glyph inspector.">选中的图片仍为图片。仅当片段有完整文字标记时才能再编码。HTML 图像流保留每格的顺序和透明像素下的颜色。超过 128 像素的裁片会缩小供模型阅读，可在字形检查窗中下载原区域。</p>
+    <p data-en="Your inputs stay in the browser. The web edition reads a fixed weight file on startup. The offline edition needs no network.">输入只在浏览器内处理。在线版打开时读取固定的模型文件，离线版无需联网。</p>
+   </details>
+ </div>
+ <footer><span data-en="EquiSymbol · Experimental visual extraction">EquiSymbol · 实验性视觉摘录</span>
+  <a href="https://github.com/lachlanchen/EquiSymbol" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+</main>
+<input type="file" id="wordFile" accept=".bin" hidden>
+<input type="file" id="pFile" accept="image/png,image/webp,image/jpeg,.html" hidden>
+<input type="file" id="qFile" accept="image/png,image/webp,image/jpeg,.html" hidden>
+<input type="file" id="cellFile" accept="image/png,image/webp,image/jpeg" hidden>
+<dialog id="inspector">
+ <div class="row"><h2 id="cellTitle"></h2><button id="close" class="bare right" aria-label="Close">×</button></div>
+ <div class="compare">
+  <div><div id="detail"></div><div id="cellSize"></div></div>
+  <div><canvas id="pad" width="128" height="128" aria-label="Draw a replacement"></canvas><div data-en="Draw a replacement">手绘替换</div></div>
+ </div>
+ <div class="line">
+  <button id="rawCell" data-en="Save original">下载原图</button>
+  <button id="useCell" data-en="Use as query">以图提问</button>
+ </div>
+ <div class="row controls">
+  <button id="clear" class="bare" data-en="Clear pad">清空</button>
+  <button id="uploadCell" data-en="Import mark">导入图形</button>
+  <button id="replace" class="solid right" data-en="Apply drawing">应用手绘</button>
+ </div>
+ <p class="hint" data-en="Editing removes the cell's text. The next answer comes from a new model run.">替换会清除该格的文字信息。下次回答会重新运行模型。</p>
+</dialog>
+<script type="application/json" id="parameters"><!--ASSETS--></script>
+<script type="application/json" id="base">null</script>
+<script>
+<!--PROGRAM-->
+</script>
+</body>
+</html>
