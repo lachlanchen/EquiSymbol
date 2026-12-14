@@ -48,7 +48,8 @@ class Rows(nn.Module):
         if self.mode == "tied":
             if directions is None or directions.shape != (LIMIT, SHARED) or directions.requires_grad:
                 raise ValueError("The frozen decoder directions are required")
-            q = F.normalize(self.align(x).float(), dim=-1) * SCALE
+            # Keep the tie on a zero vector and bound the slope even in an empty slot.
+            q = F.normalize(self.align(x).float(), dim=-1, eps=1.0) * SCALE
             return q, directions, None
         if directions is not None:
             raise ValueError("Only the tied mode takes a dictionary")

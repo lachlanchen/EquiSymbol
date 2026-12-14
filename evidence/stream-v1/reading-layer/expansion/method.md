@@ -11,3 +11,9 @@ All three fits reuse the terminal contextual trunk, omit the old output head and
 An ordinary projection has a row per legal token. The small address layer represents i = 131a + b by (a,b,a+b,a+2b) modulo 131 and sums four selected rows at half weight. Only legal tuples enter the denominator. The third method projects each slot into 640 dimensions and uses cosine similarities scaled by 48 to the shared input embeddings. Predict the count independently of slot labels at test time. Keep the earliest address on an exact score tie. Use AdamW, learning rate .001 with the original schedule, one quarter of that on the previously fitted trunk. Seed 438655. No tuning on early checkpoints.
 
 For the compactness requirement count all the learned and fixed entries needed in addition to the same language model. Report both components, the frozen shared dictionary, and the camera. The image table does not become a set of trained parameters because the reader needs it at run time.
+
+## Empty direction check before fitting
+
+The first accelerator fixture set one state to exactly zero so all 16,368 scores tied. Normalizing that zero projection with a denominator of 10⁻¹² amplified floating-point differences between the reference and fused gradients. One input coordinate failed the original check (relative difference 0.00013736, absolute 3,584). The process stopped before building the first model or taking any training steps. The log digest is `0fced101559454d9c77b39da944169f3b7fe3098613ab5e103c3cee30488e5a3`.
+
+Divide the query by max(1, norm) throughout. Ordinary directions above unit norm keep their original cosine scores. Inside the unit ball the query is a linear map with bounded sensitivity, and an empty query still gives an exact tie. Use this rule for every tied prediction and repeat the identical accelerator fixture with its original tolerances.
