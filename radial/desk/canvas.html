@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EquiSymbol · 字形画布</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/canvas.css" />
+    <script defer src="/canvas.js"></script>
+  </head>
+  <body>
+    <svg hidden xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="photo" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="m3 17 6-6 4 4 3-3 5 5" />
+        <circle cx="16.5" cy="8" r="1.3" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6" /></symbol>
+      <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4v-4Zm9-9 4 4" /></symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 0 5" /></symbol>
+      <symbol id="square" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="1" />
+        <path d="M12 9v6m-3-3h6" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap nav">
+        <a href="/" class="logo"><img src="/mark.svg" alt="" width="31" height="31" />EquiSymbol</a>
+        <nav>
+          <a href="/" data-en="Workspace">工作台</a><a href="/read" data-en="Glyph stream">字形流</a
+          ><b data-en="Canvas">字形画布</b>
+        </nav>
+        <span id="state" role="status"></span><button id="switch" class="plain">English</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1 data-en="Draw the missing glyphs">补回缺失的字形</h1>
+          <p
+            data-en="Open a page, hide any cells, then inspect the model’s ink before reading it as text."
+          >
+            输入一句话，或打开一张书页。模型先画出缺失的字形，读成文字由你决定。
+          </p>
+        </div>
+        <div class="sets" aria-label="Examples">
+          <button class="sample" id="history" data-en="Writing systems">古文字</button>
+          <button class="sample" id="verse" data-en="Verse">唐诗</button>
+          <button class="sample" id="english">English</button>
+          <button class="sample" id="mixed" data-en="Image stream">图文混排</button>
+        </div>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <div class="workspace">
+        <div class="leftcol">
+          <section class="card source" id="drop">
+            <div class="heading">
+              <span class="n">01</span>
+              <h2 data-en="Source">输入</h2>
+              <button class="plain gap" id="add">
+                <svg><use href="#square" /></svg><span data-en="Insert a gap">插入空位</span>
+              </button>
+              <button class="plain" id="clear" data-en="Clear">清空</button>
+            </div>
+            <textarea
+              id="text"
+              rows="2"
+              maxlength="1536"
+              autocomplete="off"
+              spellcheck="false"
+              dir="auto"
+              aria-label="Source text"
+            ></textarea>
+            <div hidden id="attachment">
+              <svg><use href="#photo" /></svg><span id="filename"></span>
+              <button class="plain" id="return" data-en="Type instead">切换到文字</button>
+            </div>
+            <div class="bar">
+              <button class="light" id="browse">
+                <svg><use href="#photo" /></svg><span data-en="Open file">打开文件</span>
+              </button>
+              <select id="type" aria-label="Typography">
+                <option value="type" data-en="Standard cells">标准字形</option>
+                <option value="shape" data-en="Shaped print">连写排印</option>
+              </select>
+              <select id="scanmode" hidden aria-label="Image import">
+                <option value="photo" data-en="Auto segment">自动分字</option>
+                <option value="drawing" data-en="Single glyph">单个字形</option>
+                <option value="frames" data-en="Framed PNG">字形流 PNG</option>
+              </select>
+              <button id="prepare" class="action">
+                <span data-en="Read page">读入页面</span><svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <input type="file" id="upload" hidden multiple accept="image/*,.eqg,.html" />
+            <p
+              class="small"
+              data-en="Use □ to mark a gap. You can also drop a photo, framed PNG, HTML glyph sheet or EQG file."
+            >
+              输入 □ 表示空位。也可拖入照片、字形流 PNG、字形页 HTML 或 EQG 文件。
+            </p>
+          </section>
+          <section class="card" id="page">
+            <div class="heading">
+              <span class="n">02</span>
+              <h2 data-en="Source glyphs">输入字形</h2>
+              <span class="meter" id="count"></span>
+              <button class="plain gap" id="unmask" data-en="Unmask all">取消遮盖</button>
+            </div>
+            <div id="source" class="strip scroll" aria-label="Input cells"></div>
+            <div class="bar controls">
+              <button id="custom" class="plain">
+                <svg><use href="#photo" /></svg><span data-en="Replace a glyph">换入自定义字形</span>
+              </button>
+              <input type="file" accept="image/*" hidden id="glyph" />
+              <button class="action" id="paint">
+                <span id="command"></span><svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <p class="small" id="instruction"></p>
+          </section>
+          <section class="card" id="out">
+            <div class="heading">
+              <span class="n">03</span>
+              <h2 data-en="Output glyphs">输出字形</h2>
+              <span class="meter" id="outputCount"></span><span class="gap" id="runtime"></span>
+            </div>
+            <div id="result" class="strip scroll" aria-label="Visual reply"></div>
+            <div class="bar controls">
+              <button class="plain" id="forward">
+                <svg><use href="#again" /></svg><span data-en="Use as input">作为新输入</span>
+              </button>
+              <div class="tools gap">
+                <button id="saveHTML" class="light">
+                  <svg><use href="#down" /></svg><span data-en="Image sheet">纯图页</span>
+                </button>
+                <button id="saveEQG" class="light">
+                  <svg><use href="#down" /></svg>EQG
+                </button>
+              </div>
+            </div>
+            <p class="small" id="proof"></p>
+          </section>
+        </div>
+        <div class="rightcol">
+          <section class="card micro" aria-label="Intermediate image">
+            <div class="heading">
+              <h2 data-en="Inside the model">模型中间层</h2>
+              <span class="gap"
+                ><button class="plain" id="before" aria-label="Previous">‹</button
+                ><span class="meter" id="current"></span
+                ><button class="plain" id="next" aria-label="Next">›</button></span
+              >
+            </div>
+            <div id="scope">
+              <canvas
+                id="loupe"
+                width="256"
+                height="256"
+                tabindex="0"
+                aria-label="16 by 16 drawing"
+              ></canvas>
+              <div id="empty" data-en="The model’s pixels will appear here.">
+                这里将显示模型画出的像素。
+              </div>
+            </div>
+            <div class="scale"><span id="location"></span><span>16 × 16 px</span></div>
+            <div class="bar penbar">
+              <button class="plain" id="ink">
+                <svg><use href="#pen" /></svg><span data-en="Ink">画笔</span>
+              </button>
+              <button class="plain" id="eraser" data-en="Erase">橡皮</button>
+              <button class="plain" id="undo">
+                <svg><use href="#again" /></svg><span data-en="Reset">还原</span>
+              </button>
+              <button class="light" id="apply" data-en="Apply edits">应用修改</button>
+            </div>
+            <div class="bar">
+              <button class="plain" id="stampOpen">
+                <svg><use href="#photo" /></svg><span data-en="Replace PNG">换入 PNG</span>
+              </button>
+              <button class="plain gap" id="stampSave">
+                <svg><use href="#down" /></svg><span data-en="Raw PNG">原始 PNG</span>
+              </button>
+            </div>
+            <input type="file" hidden id="importInk" accept="image/png" />
+          </section>
+          <section class="card reading" id="reading">
+            <div class="heading">
+              <h2 data-en="Read the drawing">读回文字</h2>
+              <span class="meter gap" data-en="Optional">可选</span>
+            </div>
+            <div class="names" id="letters"></div>
+            <div class="bar">
+              <label for="threshold" data-en="Minimum score">最低分数</label>
+              <select id="threshold" aria-label="Minimum confidence">
+                <option value="0" data-en="Always show">显示全部</option>
+                <option value="0.5">50%</option>
+                <option value="0.8" selected>80%</option>
+                <option value="0.95">95%</option>
+              </select>
+              <button id="interpret" class="action" data-en="Read PNG">读取 PNG</button>
+            </div>
+            <div class="bar" id="named" hidden>
+              <span class="small" id="retained"></span
+              ><button class="plain gap" id="spelled">
+                <svg><use href="#down" /></svg>EQG
+              </button>
+            </div>
+            <p
+              class="small"
+              data-en="This reader sees only the stamp PNG. Below the threshold it keeps the pixels. Scores can be overconfident."
+            >
+              读码器只接收上方的像素图。低于分数下限的字形保留原图。分数可能偏高。
+            </p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span data-en="Local processing · No saved history">本机处理 · 不保存输入记录</span>
+        <span
+          data-en="One pass with specified gaps. Rendered samples are illustrative and may be familiar from training."
+          >按给定位置一次补全。示例仅用于演示，训练中可能出现过。</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>

@@ -37,6 +37,9 @@ UI = {
     "/dictionary": ("text/html; charset=utf-8", FOLDER / "dictionary.html"),
     "/dictionary.js": ("text/javascript; charset=utf-8", FOLDER / "dictionary.js"),
     "/dictionary.css": ("text/css; charset=utf-8", FOLDER / "dictionary.css"),
+    "/canvas": ("text/html; charset=utf-8", FOLDER / "canvas.html"),
+    "/canvas.js": ("text/javascript; charset=utf-8", FOLDER / "canvas.js"),
+    "/canvas.css": ("text/css; charset=utf-8", FOLDER / "canvas.css"),
     "/read": ("text/html; charset=utf-8", FOLDER / "reading.html"),
     "/reading.js": ("text/javascript; charset=utf-8", FOLDER / "reading.js"),
     "/reading.css": ("text/css; charset=utf-8", FOLDER / "reading.css"),
@@ -630,6 +633,12 @@ class Desk(Studio):
         t = time.perf_counter()
         work = obj["op"]
         a = self.agent
+        if work == "canvas":
+            from .stream_canvas_desk import handle as canvas
+
+            with self.agent.guard:
+                send(canvas(self, obj))
+            return
         if work == "reading-layer":
             from .stream_reading_desk import run as read_layer
 
