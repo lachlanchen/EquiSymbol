@@ -123,7 +123,9 @@ def main(pin, proof):
         or sha(LEAN) != proof
     ):
         raise ValueError("Require verified rows and proof receipts")
-    module = read(LEAN)["modules"][SCOPE]
+    from pathlib import Path
+
+    module = read(Path(LEAN))["modules"][SCOPE]
     assert module["source"] == sha(SCOPE) and module["count"] == 9
     verified = read(audit.REPORT)
     _, answers = audit.trial.verify(verified["freeze"])
