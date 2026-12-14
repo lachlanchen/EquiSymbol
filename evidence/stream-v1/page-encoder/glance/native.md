@@ -1,0 +1,13 @@
+# Optional CPU path for the shifted reader
+
+A preliminary timing of randomly initialized layers showed that a smaller state alone could leave a substantial cost per question. This study asks how fast a one-core CPU can apply the same visual operations, without training or tuning a second set of parameters.
+
+## Full precision
+
+Use the unmodified shifted model as primary. Compare a separate single-request implementation of the same function. Compute each distinct input plane only once. Work on full groups during attention. Elide wholly masked keys and dead queries that get dropped, leave a literal zero at the unused end of each partial group, and restore the correct offset before each new pass. Only apply the final vote for eligible passage starts. The question and the entire passage still participate in every layer. During output, evaluate the exact same support of up to 96 cells. Keep the original ordered pictures intact and return the same two protected coordinates.
+
+Preserve float32 learned tensors, the activation formulas, the ordering of the two halves of each rotary key and the masking. A different floating point reduction order or arithmetic library can perturb scores. Report the maximum logit and confidence drift, the number of different selected locations and every change in exact answer status. No tolerance for changed answers when transferring the primary grades. No universal bound on ranking agreement is assumed. For an acceleration claim at identical quality, require identical coordinates, stops and complete returned RGBA data to the primary shifted model on every supported intact input in the four cohorts. Check all scores from those requests. If this fails, report both outcomes. Do not hide a failure by changing a numerical guard or a front end on these examples.
+
+## Accounting
+
+Measure against the unmodified selector and full reader with the same [timing procedure](comparison.md). Count the native implementation, any layout tables and any input cache in addition to weights. Include the runtime dependencies for the actual request path. Separate one-time compilation, uncached process time, resident peak and warm latency. No output or reference cache. A distinct draw-address format is admissible only if protected coordinates round trip through the published decoder. Use one pinned CPU core with at most 5 GiB, no swap and a 90-minute ceiling per comparison. After training, freeze the four primary replies before running this optional comparison. A failed condition keeps the native path opt-in. The existing full reader and general writer stay available.
