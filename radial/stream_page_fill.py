@@ -41,7 +41,7 @@ ROOT_DOC = Path("evidence/stream-v1/page-encoder")
 FILE = Path(".local/stream-v1/page-encoder/pretrain/painter-174592.safetensors")
 STUDY = "309137f52350d041257e0eb269d7983722bbdd734cf34b43d2f55dd936189dcb"
 PLAN = "8a9b8377a0b8261a0f619c859e00fa86ba610892b3bd4e5a23e1ef8c4c57ba10"
-RELEASE = ""
+RELEASE = "08c0555724a85fb6fd2777ead5ed69c8c51e89c92ccb45f6d9c495a4214ba070"
 WINDOW = 768
 MAXIMUM = 4096
 
