@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EquiSymbol · Ink</title>
+<style>
+*{box-sizing:border-box}
+body{color:#133633;background:#f2f4f0;margin:0 auto;width:min(100%,55rem);font:14px system-ui,sans-serif;padding:2.2rem 1rem}
+header{display:flex;gap:1em;align-items:baseline;justify-content:space-between;border-top:3px solid #176862;padding-top:.8rem}
+strong{font-size:17px;letter-spacing:-.4px}
+small{color:#4d6461;font-size:12px;font-variant-numeric:tabular-nums}
+p{margin:.55rem 0 1.5rem;color:#46615d;line-height:1.55}
+input{accent-color:#176862}
+label{margin-right:1.1rem;display:inline-block;padding:.35rem 0}
+main{background:#fff;margin-top:.9rem;padding:clamp(14px,5vw,3rem);box-shadow:0 3px 18px #2943380a;border:1px solid #d5dfd9;min-height:12rem;font-size:23px;line-height:1.72;overflow-wrap:anywhere}
+main svg{display:inline-block;vertical-align:middle;overflow:hidden;width:var(--w);height:var(--h);max-width:100%;margin-left:var(--l);margin-right:var(--r);clip-path:inset(0 var(--cr) 0 var(--cl))}
+.print{margin:.16em .2em;border-radius:0}
+.turn{display:none}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+#zoom:checked~main{font-size:35px}
+#cells:checked~main{line-height:1.1}
+#cells:checked~main svg{width:2em;height:2em;margin:2px;clip-path:none;outline:1px solid #cfdbd4;display:inline-block}
+#cells:checked~main br{display:none}
+footer{padding:1rem 0;overflow-wrap:anywhere;font:11px/1.55 ui-monospace,monospace;color:#506862}
+@media print{body{width:100%;padding:0;background:white}header,p,input,label,footer{display:none}main{border:0;padding:0;margin:0;box-shadow:none;font-size:13pt}main svg{break-inside:avoid}}
+</style></head>
+<body>
+<header><strong>EquiSymbol</strong><small>8 marks / 7 images</small></header>
+<p>原始字形 &nbsp; Original ink</p>
+<input type="checkbox" id="zoom"><label for="zoom">放大 &nbsp; Enlarge</label>
+<input type="checkbox" id="cells"><label for="cells">逐字形 &nbsp; Show cells</label>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<image id="g0" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAAA+klEQVR4Xu3RIaqGQBSG4Qk2k92FCBaTYNFt2CxiFZPLMGrWJLgHsyLuwC4ofBcvnCm/cPiHy9UwL0yRMzMPo8ALEtzAf6QRlEZQGkEpI/Z9R57nmKaJG2VTRvR9DyEEuq7jRtmUEOd5wnXdZxDHcWAcR4Rh+At4BFGWpbz8bpmmyR1x21eIYRiQJAmCIJAXX69yfbtWlmXcEbd9haDqun7ud1AaQWkEpRHUKxBN0zyPaNtWIqqq4sbZlBDzPEtEFEXcOJsS4srzPAnxfR9FUSBNUyzLwm39SBmxbRviOIZt2zAMA5ZlwXEcrOvKbf1IGfGXaQSlEdQrED/4h0AUMZniJgAAAABJRU5ErkJggg=="/>
+<image id="g1" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAABV0lEQVR4Xu2WMaqDQBCGBRElkBsIYiNilSZgqqBYK1YBSyFeIAeIbU5gkctIUucKuYCCpZXOYxdWom/N8rZIfLAfTCHzO3yFzq4EC0BiBT6BkCAICQJT4nw+gyRJozocDqzX/gRToqoqKMsS4jj+ngShaZrvSyBUVRUSmEVJJEmCn4uigM1mA6vVCtbrNbiuC9frFfq+Z0wawyVxPB4hyzKQZRlLbLdb0DRt+HDTNGWNGsElYVkWOI4Dz+dz6NV1DbvdbhC53W5vJo3hkkCFdseU+/0+9E+nE2UCHS4J0zSp/a7rQFEUnAnDkJqhwSURBMFsRtd1nPE8bzYzhUvi3S9qGAbO7Pf72cwUIUEQEoT/JYE2IllEvu/P5oiEbduzmSlMCXKziqJokEBnxuVygcfj8euwIhKo8jzHGRZMCdod87Xath3lXyVIsWAnPoCQIAgJwiIkfgD9lJWJW+HkmgAAAABJRU5ErkJggg=="/>
+<image id="g2" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAABvElEQVR4Xu2VT6tBQRiHjz9JFJ+AlBQbWwvJTlK+gdhZ2VjIhjULoZRCPoDY+gL2QljI1oKyVkr9dKZmuifjzoxuN4vz1CzOed/ze5+m6YyGL0ATNfwHpgTFlKCYEhRTgmJKUD6SWK/XyOfz8Pv9cDgc8Hg8iMViaLVauN1uos9fUJbo9/uwWq3QNA2pVAq1Wg3FYhFer5e8i0ajuFwuohgDShKLxQIWi4UMa7fbhtrhcIDL5SK1TCbzJoGPkkQymSRDQqEQHo/HSz2Xy5G6vna7HSeBj7TE+Xxmu1CpVLg94/GYSfR6PW4PD2mJ+XzOBjQaDRyPx5c1Go1YT7VaFUUypCWGwyEbILNKpZIokiEt0el02IB6vY7pdPrrWq1WokiGtMRgMGASs9lM1K6EtMTPM9FsNkXtSkhLXK9X9pNKp9OidiWkJXSy2SyRsNls2G633J77/Y5ut8utvUNJYr/fw+l0EpFgMIjlcmmobzYbxONx+Hy+Nwl8lCR09LPhdrvZ+QiHw0gkEkRKf7bb7ZhMJqIYA8oSOqfTCeVyGZFIhNwX+u4EAgEUCgVyw6rykcRfY0pQTAnKV0g8AbZe/hpbec89AAAAAElFTkSuQmCC"/>
+<image id="g3" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAAAOUlEQVR4Xu3OIRIAIAzAsP3/06CqcdxEois6Z4F5BT+YiImYiImYiImYiImYiImYiImYiImYyIqJC4I48+19oNVNAAAAAElFTkSuQmCC"/>
+<image id="g4" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAACUklEQVR4Xu1WzYt5YRQmHyvGlgVlMY21nWwtkFhSyudfMM3Cx1L2kmTHRkgWrERhasrGx2TBRrFVssQGZzpv3Td37r0zs3B/PwtPvXXPeZ/z3KferyOBO4DkN8K/wMMEg4cJBvdpQqPRgEQi4YxAIMBXz4vJZMKrgWM0GnH4HBOLxQIajQYYjUZWsUqlgv1+zxHgw+vrK6tWoVBANpuF6XQKx+ORwxdcjmKxSASuzZTLZSE6xfl8Bp1OBy8vL7TO6/X+WCNoot1uE4FEIgFyuZx82+12ITpFt9sl3FQqRU28vb39WPOriUwmA06nk3zLZDLYbDZCJQTBYJAs3Ww2u62JarVKBTEWwuFwALVaTTbxcrm8rQkUf3p6IrHZbBYqgVqtRjidTuf2JhDhcJiK4gnig8vlAq1WC6fTSRwT/X6fiuJm/Y7tdkuOIh5PhCgmLpcL6PV6kjMYDCS+Rj6fJ3Pj8ZjEophAxONxKvz+/s7iWywWMJlMNBbNxHw+p8LRaJTmV6sVyaXTaZoTzQQCTwfm8Y1hrmC8mKRSKazXa8oT1QTGjHi9Xic5vKKtViuLJ6oJvDHx5sQ5t9tNXkX8LhQKLJ6oJhAOh4PM4ZH0+/2gVCpht9uxOKKbqFQq9Ac4PB4Ph3MTE6VSiQgkk0nOHPNGfN8b1xgOh3Te5/Nx5q/B29Q0m014fn4mAtgbtFotzusZCoU4pwSBjc/HxwfYbDZqApcrl8vB5+fn35oaofYuFouxeL1ej+QjkQgrPxgMeOuZ8af27n/gYYLBwwSDuzDxBf1xu2HJxRGIAAAAAElFTkSuQmCC"/>
+<image id="g5" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAABwklEQVR4Xu2VMctBURiAL1HU/QkGLPwHxks2v8Bgk0HCYlAMJskoFGWTTWFSiAwmmwWTyV+g9+ucOicd5+2eO/gynKcs7nPf81zXPdeAH8CwE/4DHcHQEQwdwdARDB3BcBxxPp8hn89DNBoF0zTB5/NBOByGbDYLp9PJ7nQpjiL6/T54PB4wDANisRjUajWo1+uQSqXod263G1qtlt2YD5Qj1us1uFwuuhhZWGQ8HtNj5DOZTCQTcJQjyJWTBchP/3q9pI5lWdQJBoOoI0Mp4n6/86sslUqo1+12ubfdblFPRCliNpvx4aPRCPX2+z332u026okoRfR6PT58uVyi3vV65V65XEY9EaWITqfDh69WK9R7v225XA71RJQiBoMBH75YLFDvcrlwr1KpoJ6IUsR8PufDh8Mh6u12u+/9Jx6PB98jisUi6r0/HZvNBvVElCIIiUSCDg+FQugekEwmqRMIBOD5fEodGcoRx+MRvF4vXaTRaHwcJ7ukymMsQzmCMJ1O6QuLLBSPx2lMs9mEdDrNb1e1WrUb84GjCMLtdoNCoQCRSAT8fj+NItt0JpOBw+Fgd7oUxxHfQEcwdATjJyL+AGKE+dZ2kVAtAAAAAElFTkSuQmCC"/>
+<image id="g6" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAABY0lEQVR4Xu2RMauCUBTHjdK1pRA3B6cWhya/QrrUF3AR3BxcIgga/DCN0eTQHA76EVyajZYEEYTz8MK9ZXrvswfv0YP7gzOdP//zgyPAByB8F/gLuASGS2C4BIZLYLgEhimRZRkIgtCYzWaDdqfTCSzLgslkApIkgaqq4HkeXK9XVmUnTImqqiBJEtjtdkRitVrBfr+HwWCADhuGAdPplOw1TYPb7caqbdH7HfP5HB1RFAVkWYbj8Uh2tazv+0RkvV4zmtr0ljBNkxwJgqC1L4oCvabez2azjgY6P5JI07Qzs1gs0F4Uxc49jbclRqMRNeM4DhEty5Kae+VtifF4TM24rksk6vf0hUtguATmf0nouo7Kh8Mh9cCzxOVy6cx0wZSoj8VxDNvtlpTXY9s2nM9nuN/vjfyzxHK5RJk8zyntD5gSURQ1jr/O4XBo5J8l8IRhSGl/0PsdvwmXwHAJzEdIfAF2NcZtBCfh7AAAAABJRU5ErkJggg=="/>
+</defs></svg>
+<main><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g0"/></svg><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g1"/></svg><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g2"/></svg><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g3"/></svg><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g4"/></svg><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g5"/></svg><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g5"/></svg><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g6"/></svg></main>
+<footer>SHA-256 &nbsp; 6cfe3c3d98625f8be44242b3447525f18d53f02ad8c5e2bf8ee541d81da1d6e6</footer>
+</body></html>

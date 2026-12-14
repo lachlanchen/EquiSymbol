@@ -65,3 +65,20 @@ The [frozen replies](freeze.json) cover 34,166 decisions, 722,183 returned cells
 ## Can a CPU read it without a deep learning framework?
 
 The [independent C++ implementation](../../../../radial/stream_glance_cpu.cpp) reproduced all **5,631** original compact selections and every byte of every answer on one core. For each request, the gap between the first and second original scores exceeded the full range of implementation differences on that request. This checks all 192,382,981 legal scores. The largest absolute logit change was 0.000157 rounded upwards. Confidence changed by at most 0.000023. There was no change in correctness. The [check](cpu/parity.json) includes [one record per input](cpu/checks.jsonl.gz). Other processors or pages can give different results.
+
+## Speed depends on how the page arrives
+
+On one CPU core, starting from **already separated pictures**, the small compiled reader returned an interval in 4.21 ms per question. That is 137.8 times the throughput of the 40.57-million-weight reader in its existing PyTorch implementation. With the passage already processed, the ratio fell to 39.9. Neither figure is a speedup at matched accuracy.
+
+| Reader | Weights | CPU, new page (ms) | CPU, cached page (ms) | One RTX 4090 D, new page (ms) |
+|---|---:|---:|---:|---:|
+| Full page | 40,566,178 | 580.48 | 131.62 | 20.32 |
+| Wide | 1,461,538 | 18.27 | 16.33 | 5.09 |
+| Shifted | 381,666 | 8.55 | 7.79 | 5.51 |
+| Shifted, compiled for AVX2 | 381,666 | 4.21 | 3.30 | — |
+
+After one warm-up, each implementation answered the same 64 requests five times in rotating order. Each table entry divides the median time for a sweep by 64. The first 16 articles per language contributed two questions each. The timer ends with the selected original pictures and their address. It excludes layout analysis, text shaping, a verbal answer and optional reading of the letters. All 64 intervals reproduced each implementation’s frozen selections. The compiled reader’s 95th percentile for a new page was 7.28 ms. The direct PyTorch comparison gives 67.9× on CPU and 3.69× on GPU for the shifted model. The GPU counter accumulated 1,468 J across the combined run. It measures the whole board. See the [timing design](native.md), [CPU measurements](cost/cpu/result.json) and [GPU measurements](cost/cuda/result.json).
+
+The compiled kernel added 41,272 bytes after a 1.25 s build. The reader weights occupied 1,580,176 bytes, compared with 162,337,723 for the full model. New CPU processes with precompiled code took 0.188 and 0.144 s for the first Chinese and English examples, respectively, compared with 2.974 and 2.290 s for the full reader. Peak resident memory was at most 55.8 MiB and 856.1 MiB, respectively, on these two inputs.
+
+For a typed [English query](cost/cpu/solar/input.json), the small reader returned [“Moon”](cost/cpu/solar/native.png) and the full reader returned [“the Moon”](cost/cpu/solar/pages.png). On a [Chinese question about the Yangtze](cost/cpu/river/input.json), the full reader picked [东海](cost/cpu/river/pages.png). The small model picked [a longer clause about the river crossing the mainland](cost/cpu/river/native.png) that misses the answer. An exact implementation of a smaller reader can reproduce that error faithfully.

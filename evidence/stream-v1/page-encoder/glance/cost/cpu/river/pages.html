@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EquiSymbol · Ink</title>
+<style>
+*{box-sizing:border-box}
+body{color:#133633;background:#f2f4f0;margin:0 auto;width:min(100%,55rem);font:14px system-ui,sans-serif;padding:2.2rem 1rem}
+header{display:flex;gap:1em;align-items:baseline;justify-content:space-between;border-top:3px solid #176862;padding-top:.8rem}
+strong{font-size:17px;letter-spacing:-.4px}
+small{color:#4d6461;font-size:12px;font-variant-numeric:tabular-nums}
+p{margin:.55rem 0 1.5rem;color:#46615d;line-height:1.55}
+input{accent-color:#176862}
+label{margin-right:1.1rem;display:inline-block;padding:.35rem 0}
+main{background:#fff;margin-top:.9rem;padding:clamp(14px,5vw,3rem);box-shadow:0 3px 18px #2943380a;border:1px solid #d5dfd9;min-height:12rem;font-size:23px;line-height:1.72;overflow-wrap:anywhere}
+main svg{display:inline-block;vertical-align:middle;overflow:hidden;width:var(--w);height:var(--h);max-width:100%;margin-left:var(--l);margin-right:var(--r);clip-path:inset(0 var(--cr) 0 var(--cl))}
+.print{margin:.16em .2em;border-radius:0}
+.turn{display:none}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+#zoom:checked~main{font-size:35px}
+#cells:checked~main{line-height:1.1}
+#cells:checked~main svg{width:2em;height:2em;margin:2px;clip-path:none;outline:1px solid #cfdbd4;display:inline-block}
+#cells:checked~main br{display:none}
+footer{padding:1rem 0;overflow-wrap:anywhere;font:11px/1.55 ui-monospace,monospace;color:#506862}
+@media print{body{width:100%;padding:0;background:white}header,p,input,label,footer{display:none}main{border:0;padding:0;margin:0;box-shadow:none;font-size:13pt}main svg{break-inside:avoid}}
+</style></head>
+<body>
+<header><strong>EquiSymbol</strong><small>2 marks / 2 images</small></header>
+<p>原始字形 &nbsp; Original ink</p>
+<input type="checkbox" id="zoom"><label for="zoom">放大 &nbsp; Enlarge</label>
+<input type="checkbox" id="cells"><label for="cells">逐字形 &nbsp; Show cells</label>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<image id="g0" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAAC8klEQVR4Xu2WsUt6URTHLdAEF80gJwlKsk2wtgYhaFJcxIJwKgJtCpwcGiOooCGXoCEqXYz+AsVBhIYSHbTFREVpKEIjLa3Oj3NA+b3efd73fkQ0/L5wCd753ns/nXvv8ajgF0jFM/yEFEO0Wi3I5/M8myIphjg5OQGVSgVzc3OQTqd5dllSDDE/P08QiUSCZ5UtRRCFQoEAJicn4fPzk2eXLUUQm5ubBLG7u8uzCrS3twcbGxvw8fHBjMuGeH19hdHRUdBqtfD4+Miz93VzcwMajYbgvV4vvL29iTwCiFgsBlarlTn0ej0tZDKZJD1yxvHx8WAIKb2/v8PU1BSo1WoolUo8u2LJgjg9PaUsrK+vC7632214eHiQmCVfXAi8TJhGPNdyuSyIpVIpgpuYmIBkMimxAl9ciEgkQhv5/X5RrAextrbGmClfAyE6nQ7dBcxCpVIRxX8EIhwO0yaBQIAZ50F0u13Y39+nv4MkCZHJZOg5SmUBxYMIhUIUX1hYgEajwfSgmBB442dmZmgBnU4Hs7OzzDE9PU2esbExUcxut8Pw8DDFcSwtLbG2Iklm4unpCVZWVuD29lbKws2EXHFfBwovaLFYFH3/UYiDgwMYGRmBra0tamp6YkFg6Q8Gg4p+X7gQeD8MBgNt5na7IR6P92NSmTg7OwOj0Qg7OztU8nniQqyurtJG2Mx8fWqDjuP8/ByGhobA4XBAvV4Xxf/WQIiLiwvaZHx8nLkQ704cHh725w+64JIQ1WqV+gcc2WyW6eFBoLDQocdsNkOtVmN6mBDNZhNsNhv1ENfX1ywLSQ4ENkNYM9C3vLzM9Igg8NwXFxfBYrFwW3s5EKhcLtcvXPf396K4AAKfn8vlAqfTScXqq/Db3d0dPT+sHZeXl8w+gyUsfOhl/WMCCJ/PB9FoVGTqCS/n0dERPdVeOcaxvb0tOaenl5cXuLq6YsYEEEraeOwvsIB5PB5m1pSIWyek9Pz8TEfyHfpniO/Uf4ie/gAiMUusLTxEtAAAAABJRU5ErkJggg=="/>
+<image id="g1" width="33" height="33" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAhCAYAAABX5MJvAAAEI0lEQVR4Xu1XSSi2URT+zJRMSaaSMQtCibIgZFhIbAwpFAuxEYkyJ0qGBWFDSYYUNsZsKGXDSmQsosxKxozn75x63977vvcd/PX//Yv/qdv3feeec+9zzz3D/UzwD8Ckp/A3wCXx+fnJEzM4Pz+H7+9vPTVDUJBAAjk5OZCcnAxjY2OqG0VHR4OnpyeUlZXBxcUFV8couJ74+vqCrKwsMJlMkJCQAM/Pz8z8/f09WFhY0PzW1hZviR9BNSZeX18hODiYNmpra2PmpqenSR4eHq5izQK9WVBQAEdHR9x5zcCcm5ujzSorKxl5RkYGybu6ulQsWQwMDJC+t7c3l4gmCTzBwsICPDw8iDK8f0tLS7CzsyNP/XQUFxcr9jGcoj09PfTZ0tJCp5qamtKxMA6GxOjoKCwvL8Pj4yOjtLa2Ri7FgHR2doaAgAAYGRmhuNED2o2Pj2vqMCT29vYgMDAQHB0dobOzU5RjUF1eXkJdXR3ExMRAeXk5ecPJyQlCQkJUhxDYODCV1aC4jqurK/Dy8hJdfnd3RzVjf38fgoKCqEjl5eXR/OHhIdloFTd3d3fw8/OD29tbVR1uTExMTNAm6Mru7m7ySmZmJhwcHNB8XFwcmJmZiddRX18PJSUldAA5XFxcICIiQiGXQjUwj4+PqWihSzc2NmB3d1ec8/X1BTc3N/E3eiIlJYUq6M7ODrOOvb09VVctaGbHysoKhIWFMTLcEFNUvvDZ2RnY2tpCVFQUI7eysoLY2FjQgiYJ7CENDQ2M7OTkhK4qNzdXoV9VVQWurq7ibySMuklJSeTVpqYmbvyokri+vgZra2u6CilWV1dp4draWoUNFjcMZAFPT0+km5aWBr29vfS9sLBQYadKor29HTw8PIh5ZGSkWPEwFnAxvH+96ujv70+6mPKCLDQ0FLa3t5m9uCTwRFiQioqKFHM1NTW0MBYwBGaM8F0OrDt6NQLBJbG0tETGk5OTirn09HSaE/IePZWamkpDnqLr6+uqVycF91GTmJhIxngSOdBD0uBDYINDORYzabMTunBHR4d8GQYMib6+PsprNMQ0fH9/Z5RfXl7A3Nycm3IzMzNk19/fL8qGh4dJNjQ0pNCXQuGJm5sbIuLg4KBQ3tzcVL1jwYN4egHNzc2kj9e7uLio2vC4MYEnRWMsQFKgW+Wn1QIGNupjG8BCFh8fr3gqIrgkhPfl/Py8KMNmhc0I5T4+PvS00xs2NjbUY6SywcFBxX5cEtnZ2bRZa2srI8cCVl1dbegdgSfG0+s1LwSXBDYjJIHvBqPAenF6ekqbf3x8iPFQUVGhZ8ongW7DBRobG3nTXODVlZaWUnVEWyHDhPavBS6J/Px86hu/858Cn4dIAONndnZWT53AJYH1gfdAMYK3tzfxLWIUhl/bfxL/SQj4BS4KoSqfv+6bAAAAAElFTkSuQmCC"/>
+</defs></svg>
+<main><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g0"/></svg><svg aria-hidden="true" class="print" style="--w:4.00000em;--h:4.00000em;--l:0.000000em;--r:0.000000em;--cl:0.00000%;--cr:0.00000%" viewBox="0 0 33 33"><use href="#g1"/></svg></main>
+<footer>SHA-256 &nbsp; dbe4a336e8fc6acefc34c6c8b5425c35a6ac55c39af440b4b361b99f5126f457</footer>
+</body></html>
