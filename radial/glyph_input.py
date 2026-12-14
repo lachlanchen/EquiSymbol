@@ -21,7 +21,7 @@ from PIL import Image, ImageOps
 from .stream_folio import Folio, Glyph
 from .stream_ink_sheet import sheet, unpack
 
-CAMERA = ""
+CAMERA = "515da897eacd3c3e1fbceea3bf7cfa57f3f39b8c3022e19043d7d9ba517e603c"
 DIRECTORY = Path("evidence/stream-v1/open-print/crop-only")
 PROTOCOL = "80392bf4868c648669e935e0e4ab63792c16048ecc3c11ed763664c683371ca3"
 ORIGINAL = "37d22d032305b9718f12c43d95f5e96a3c1ea62c51595227b7327d70a561f184"
