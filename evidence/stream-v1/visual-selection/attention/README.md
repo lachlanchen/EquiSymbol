@@ -33,4 +33,6 @@ A saved stream or ink-only HTML page works with `--stream`. For a photographed o
 
 Seven of eight CPU intervals matched their original batched GPU predictions. In request 458 the native model began at offset 220 instead of 212. Both readings were identical. The winning margin on CPU was 0.000725. Substituting the archived attention array back into the same CPU selector recovered offset 212 with margin 0.0271. The [replay](native-replay.json) identifies sensitivity to the attention measurements. It does not isolate the effects of precision, device and batch composition.
 
+A [matched comparison of decoder states](states/) tests whether the words a model is ready to generate help it find the right images.
+
 Explore [handwriting and historical substitutions](editions/) and [reading continuous pages](../camera/focus/). The full [results](result.json) include alternate printings and controls.
