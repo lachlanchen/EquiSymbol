@@ -61,3 +61,36 @@ def test_library_reached_only_after_a_real_lookup(monkeypatch):
     assert not db.seen
     seen, following = data.retrieve(q, full, None, db)
     assert db.seen == [("X", "Y")] and seen["status"] == "absent" and following is None
+
+
+def test_control_limit_and_coordinate_transport():
+    from research import emit_stream_written_controls as ctrl
+    from radial.stream_edges import Edges
+    from radial.stream_folio import Glyph, Folio
+
+    a = prompts.page_for("small", 48, glyphs(), glyphs())
+    large = Folio((Glyph(1, 1, b"zzzz"),) * 959)
+    b = prompts.page_for("big", 48, glyphs(), large)
+
+    class Selector:
+        def predict(self, data, raw):
+            assert raw and len(data) == 1
+            ask, doc = data[0]
+            assert not any(g.text for g in ask.cells + doc.cells)
+            point = Edges(1, 1)
+            return [
+                SimpleNamespace(
+                    edges=point.pack(),
+                    left=point.left,
+                    visual=point.subset(doc),
+                    probability=0.3,
+                    runner_up=0.21,
+                )
+            ]
+
+    results = ctrl.select(Selector(), [b, a])
+    assert results[0]["output"] is None and results[1]["n"] == 4
+    info = results[1]["output"]
+    assert ctrl.readback(glyphs(), info) == glyphs().take([1]).strip_labels()
+    with pytest.raises(ValueError):
+        ctrl.readback(glyphs().take([1, 0]), info)
