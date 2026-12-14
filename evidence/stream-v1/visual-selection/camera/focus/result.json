@@ -1,0 +1,1221 @@
+{
+  "freeze": "8fecfae69ffdc33cbc0dcebccd18afb8ef3a8bdf3ceb5ce6ef88be40391df221",
+  "comparison": "2e5713d775007e3487f82c4bb6404e1d7d65393eb291f79bffc84092831ea423",
+  "code": {
+    "research/grade_stream_cut_pointer.py": "c3b804cd404506cbfad4aba1a6f366391b05a73a918195f32ffd0922a1958424",
+    "research/grade_stream_paper_questions.py": "259173ef03861d5512815ba106155faf93688d87b56c57f96e7a0fd4982785f3",
+    "research/stream_letter_coverage.py": "5adaa12e3fe314d8c65e9f11069d72c6d4c43c141f85f62a45943031ae820187"
+  },
+  "rows": "d4e026e64803eb401735049956d2c7cec6b49e9eb691a0397fa84b31409e2b0c",
+  "results": {
+    "zh": {
+      "both": {
+        "n": 304,
+        "families": 76,
+        "possible": 303,
+        "strict_possible": 300,
+        "length": [
+          4438,
+          49284
+        ],
+        "errors": {
+          "field": [
+            326,
+            3295
+          ],
+          "cuts": [
+            16,
+            375
+          ],
+          "anchors": [
+            0,
+            375
+          ]
+        },
+        "methods": {
+          "original": {
+            "covered": 2,
+            "all": 0,
+            "strict": 2
+          },
+          "reading": {
+            "covered": 28,
+            "all": 1,
+            "strict": 28
+          },
+          "dual": {
+            "covered": 36,
+            "all": 0,
+            "strict": 36
+          },
+          "native-field": {
+            "covered": 57,
+            "all": 0,
+            "strict": 57,
+            "spelling": 48,
+            "returned": 304
+          },
+          "native-cuts": {
+            "covered": 62,
+            "all": 2,
+            "strict": 62,
+            "spelling": 59,
+            "returned": 304
+          },
+          "native-anchors": {
+            "covered": 62,
+            "all": 2,
+            "strict": 62,
+            "spelling": 59,
+            "returned": 304
+          },
+          "partner-field": {
+            "covered": 64,
+            "all": 2,
+            "strict": 63,
+            "spelling": 52,
+            "returned": 304
+          },
+          "partner-cuts": {
+            "covered": 70,
+            "all": 4,
+            "strict": 68,
+            "spelling": 66,
+            "returned": 304
+          },
+          "partner-anchors": {
+            "covered": 70,
+            "all": 4,
+            "strict": 68,
+            "spelling": 66,
+            "returned": 304
+          }
+        },
+        "contrasts": {
+          "native-cuts_vs_native-field": {
+            "diff": 0.01644736842105263,
+            "lower": -0.019736842105263157,
+            "upper": 0.05263157894736842,
+            "gain": 20,
+            "loss": 15
+          },
+          "native-anchors_vs_native-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "native-field_vs_dual": {
+            "diff": 0.06907894736842106,
+            "lower": 0.006578947368421052,
+            "upper": 0.13157894736842105,
+            "gain": 43,
+            "loss": 22
+          },
+          "native-field_vs_reading": {
+            "diff": 0.09539473684210527,
+            "lower": 0.03289473684210526,
+            "upper": 0.15460526315789475,
+            "gain": 46,
+            "loss": 17
+          },
+          "native-cuts_vs_dual": {
+            "diff": 0.08552631578947369,
+            "lower": 0.019736842105263157,
+            "upper": 0.14802631578947367,
+            "gain": 44,
+            "loss": 18
+          },
+          "native-cuts_vs_reading": {
+            "diff": 0.1118421052631579,
+            "lower": 0.046052631578947366,
+            "upper": 0.17434210526315788,
+            "gain": 48,
+            "loss": 14
+          },
+          "native-anchors_vs_dual": {
+            "diff": 0.08552631578947369,
+            "lower": 0.019736842105263157,
+            "upper": 0.14802631578947367,
+            "gain": 44,
+            "loss": 18
+          },
+          "native-anchors_vs_reading": {
+            "diff": 0.1118421052631579,
+            "lower": 0.046052631578947366,
+            "upper": 0.17434210526315788,
+            "gain": 48,
+            "loss": 14
+          },
+          "partner-cuts_vs_partner-field": {
+            "diff": 0.019736842105263157,
+            "lower": -0.019736842105263157,
+            "upper": 0.06578947368421052,
+            "gain": 15,
+            "loss": 9
+          },
+          "partner-anchors_vs_partner-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "partner-field_vs_dual": {
+            "diff": 0.09210526315789473,
+            "lower": 0.019736842105263157,
+            "upper": 0.16447368421052633,
+            "gain": 50,
+            "loss": 22
+          },
+          "partner-field_vs_reading": {
+            "diff": 0.11842105263157894,
+            "lower": 0.04276315789473684,
+            "upper": 0.19407894736842105,
+            "gain": 56,
+            "loss": 20
+          },
+          "partner-cuts_vs_dual": {
+            "diff": 0.1118421052631579,
+            "lower": 0.03618421052631579,
+            "upper": 0.19078947368421054,
+            "gain": 54,
+            "loss": 20
+          },
+          "partner-cuts_vs_reading": {
+            "diff": 0.13815789473684212,
+            "lower": 0.05592105263157895,
+            "upper": 0.22039473684210525,
+            "gain": 60,
+            "loss": 18
+          },
+          "partner-anchors_vs_dual": {
+            "diff": 0.1118421052631579,
+            "lower": 0.03618421052631579,
+            "upper": 0.19078947368421054,
+            "gain": 54,
+            "loss": 20
+          },
+          "partner-anchors_vs_reading": {
+            "diff": 0.13815789473684212,
+            "lower": 0.05592105263157895,
+            "upper": 0.22039473684210525,
+            "gain": 60,
+            "loss": 18
+          }
+        }
+      },
+      "clean": {
+        "n": 152,
+        "families": 76,
+        "possible": 151,
+        "strict_possible": 150,
+        "length": [
+          2219,
+          24642
+        ],
+        "errors": {
+          "field": [
+            163,
+            1194
+          ],
+          "cuts": [
+            8,
+            194
+          ],
+          "anchors": [
+            0,
+            194
+          ]
+        },
+        "methods": {
+          "original": {
+            "covered": 1,
+            "all": 0,
+            "strict": 1
+          },
+          "reading": {
+            "covered": 14,
+            "all": 1,
+            "strict": 14
+          },
+          "dual": {
+            "covered": 19,
+            "all": 2,
+            "strict": 19
+          },
+          "native-field": {
+            "covered": 29,
+            "all": 2,
+            "strict": 29,
+            "spelling": 26,
+            "returned": 152
+          },
+          "native-cuts": {
+            "covered": 32,
+            "all": 4,
+            "strict": 32,
+            "spelling": 30,
+            "returned": 152
+          },
+          "native-anchors": {
+            "covered": 32,
+            "all": 4,
+            "strict": 32,
+            "spelling": 30,
+            "returned": 152
+          },
+          "partner-field": {
+            "covered": 30,
+            "all": 3,
+            "strict": 29,
+            "spelling": 25,
+            "returned": 152
+          },
+          "partner-cuts": {
+            "covered": 32,
+            "all": 4,
+            "strict": 31,
+            "spelling": 30,
+            "returned": 152
+          },
+          "partner-anchors": {
+            "covered": 32,
+            "all": 4,
+            "strict": 31,
+            "spelling": 30,
+            "returned": 152
+          }
+        },
+        "contrasts": {
+          "native-cuts_vs_native-field": {
+            "diff": 0.019736842105263157,
+            "lower": -0.013157894736842105,
+            "upper": 0.05263157894736842,
+            "gain": 6,
+            "loss": 3
+          },
+          "native-anchors_vs_native-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "native-field_vs_dual": {
+            "diff": 0.06578947368421052,
+            "lower": -0.006578947368421052,
+            "upper": 0.13815789473684212,
+            "gain": 21,
+            "loss": 11
+          },
+          "native-field_vs_reading": {
+            "diff": 0.09868421052631579,
+            "lower": 0.03289473684210526,
+            "upper": 0.16447368421052633,
+            "gain": 23,
+            "loss": 8
+          },
+          "native-cuts_vs_dual": {
+            "diff": 0.08552631578947369,
+            "lower": 0.013157894736842105,
+            "upper": 0.15789473684210525,
+            "gain": 22,
+            "loss": 9
+          },
+          "native-cuts_vs_reading": {
+            "diff": 0.11842105263157894,
+            "lower": 0.046052631578947366,
+            "upper": 0.18421052631578946,
+            "gain": 25,
+            "loss": 7
+          },
+          "native-anchors_vs_dual": {
+            "diff": 0.08552631578947369,
+            "lower": 0.013157894736842105,
+            "upper": 0.15789473684210525,
+            "gain": 22,
+            "loss": 9
+          },
+          "native-anchors_vs_reading": {
+            "diff": 0.11842105263157894,
+            "lower": 0.046052631578947366,
+            "upper": 0.18421052631578946,
+            "gain": 25,
+            "loss": 7
+          },
+          "partner-cuts_vs_partner-field": {
+            "diff": 0.013157894736842105,
+            "lower": -0.02631578947368421,
+            "upper": 0.05921052631578947,
+            "gain": 6,
+            "loss": 4
+          },
+          "partner-anchors_vs_partner-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "partner-field_vs_dual": {
+            "diff": 0.07236842105263158,
+            "lower": -0.006578947368421052,
+            "upper": 0.1513157894736842,
+            "gain": 23,
+            "loss": 12
+          },
+          "partner-field_vs_reading": {
+            "diff": 0.10526315789473684,
+            "lower": 0.02631578947368421,
+            "upper": 0.18421052631578946,
+            "gain": 26,
+            "loss": 10
+          },
+          "partner-cuts_vs_dual": {
+            "diff": 0.08552631578947369,
+            "lower": 0.006578947368421052,
+            "upper": 0.16447368421052633,
+            "gain": 24,
+            "loss": 11
+          },
+          "partner-cuts_vs_reading": {
+            "diff": 0.11842105263157894,
+            "lower": 0.039473684210526314,
+            "upper": 0.19736842105263158,
+            "gain": 27,
+            "loss": 9
+          },
+          "partner-anchors_vs_dual": {
+            "diff": 0.08552631578947369,
+            "lower": 0.006578947368421052,
+            "upper": 0.16447368421052633,
+            "gain": 24,
+            "loss": 11
+          },
+          "partner-anchors_vs_reading": {
+            "diff": 0.11842105263157894,
+            "lower": 0.039473684210526314,
+            "upper": 0.19736842105263158,
+            "gain": 27,
+            "loss": 9
+          }
+        }
+      },
+      "noisy": {
+        "n": 152,
+        "families": 76,
+        "possible": 152,
+        "strict_possible": 150,
+        "length": [
+          2219,
+          24642
+        ],
+        "errors": {
+          "field": [
+            163,
+            2101
+          ],
+          "cuts": [
+            8,
+            181
+          ],
+          "anchors": [
+            0,
+            181
+          ]
+        },
+        "methods": {
+          "original": {
+            "covered": 1,
+            "all": 0,
+            "strict": 1
+          },
+          "reading": {
+            "covered": 14,
+            "all": 1,
+            "strict": 14
+          },
+          "dual": {
+            "covered": 17,
+            "all": 0,
+            "strict": 17
+          },
+          "native-field": {
+            "covered": 28,
+            "all": 4,
+            "strict": 28,
+            "spelling": 22,
+            "returned": 152
+          },
+          "native-cuts": {
+            "covered": 30,
+            "all": 2,
+            "strict": 30,
+            "spelling": 29,
+            "returned": 152
+          },
+          "native-anchors": {
+            "covered": 30,
+            "all": 2,
+            "strict": 30,
+            "spelling": 29,
+            "returned": 152
+          },
+          "partner-field": {
+            "covered": 34,
+            "all": 3,
+            "strict": 34,
+            "spelling": 27,
+            "returned": 152
+          },
+          "partner-cuts": {
+            "covered": 38,
+            "all": 7,
+            "strict": 37,
+            "spelling": 36,
+            "returned": 152
+          },
+          "partner-anchors": {
+            "covered": 38,
+            "all": 7,
+            "strict": 37,
+            "spelling": 36,
+            "returned": 152
+          }
+        },
+        "contrasts": {
+          "native-cuts_vs_native-field": {
+            "diff": 0.013157894736842105,
+            "lower": -0.046052631578947366,
+            "upper": 0.07894736842105263,
+            "gain": 14,
+            "loss": 12
+          },
+          "native-anchors_vs_native-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "native-field_vs_dual": {
+            "diff": 0.07236842105263158,
+            "lower": 0.0,
+            "upper": 0.1513157894736842,
+            "gain": 22,
+            "loss": 11
+          },
+          "native-field_vs_reading": {
+            "diff": 0.09210526315789473,
+            "lower": 0.019736842105263157,
+            "upper": 0.16447368421052633,
+            "gain": 23,
+            "loss": 9
+          },
+          "native-cuts_vs_dual": {
+            "diff": 0.08552631578947369,
+            "lower": 0.019736842105263157,
+            "upper": 0.1513157894736842,
+            "gain": 22,
+            "loss": 9
+          },
+          "native-cuts_vs_reading": {
+            "diff": 0.10526315789473684,
+            "lower": 0.039473684210526314,
+            "upper": 0.17105263157894737,
+            "gain": 23,
+            "loss": 7
+          },
+          "native-anchors_vs_dual": {
+            "diff": 0.08552631578947369,
+            "lower": 0.019736842105263157,
+            "upper": 0.1513157894736842,
+            "gain": 22,
+            "loss": 9
+          },
+          "native-anchors_vs_reading": {
+            "diff": 0.10526315789473684,
+            "lower": 0.039473684210526314,
+            "upper": 0.17105263157894737,
+            "gain": 23,
+            "loss": 7
+          },
+          "partner-cuts_vs_partner-field": {
+            "diff": 0.02631578947368421,
+            "lower": -0.02631578947368421,
+            "upper": 0.08552631578947369,
+            "gain": 9,
+            "loss": 5
+          },
+          "partner-anchors_vs_partner-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "partner-field_vs_dual": {
+            "diff": 0.1118421052631579,
+            "lower": 0.03289473684210526,
+            "upper": 0.19078947368421054,
+            "gain": 27,
+            "loss": 10
+          },
+          "partner-field_vs_reading": {
+            "diff": 0.13157894736842105,
+            "lower": 0.05263157894736842,
+            "upper": 0.21052631578947367,
+            "gain": 30,
+            "loss": 10
+          },
+          "partner-cuts_vs_dual": {
+            "diff": 0.13815789473684212,
+            "lower": 0.05921052631578947,
+            "upper": 0.21710526315789475,
+            "gain": 30,
+            "loss": 9
+          },
+          "partner-cuts_vs_reading": {
+            "diff": 0.15789473684210525,
+            "lower": 0.07236842105263158,
+            "upper": 0.24342105263157895,
+            "gain": 33,
+            "loss": 9
+          },
+          "partner-anchors_vs_dual": {
+            "diff": 0.13815789473684212,
+            "lower": 0.05921052631578947,
+            "upper": 0.21710526315789475,
+            "gain": 30,
+            "loss": 9
+          },
+          "partner-anchors_vs_reading": {
+            "diff": 0.15789473684210525,
+            "lower": 0.07236842105263158,
+            "upper": 0.24342105263157895,
+            "gain": 33,
+            "loss": 9
+          }
+        }
+      }
+    },
+    "en": {
+      "both": {
+        "n": 384,
+        "families": 96,
+        "possible": 372,
+        "strict_possible": 359,
+        "length": [
+          18194,
+          102578
+        ],
+        "errors": {
+          "field": [
+            270,
+            14001
+          ],
+          "cuts": [
+            28,
+            1695
+          ],
+          "anchors": [
+            0,
+            1695
+          ]
+        },
+        "methods": {
+          "original": {
+            "covered": 9,
+            "all": 0,
+            "strict": 9
+          },
+          "reading": {
+            "covered": 174,
+            "all": 19,
+            "strict": 166
+          },
+          "dual": {
+            "covered": 159,
+            "all": 14,
+            "strict": 150
+          },
+          "native-field": {
+            "covered": 88,
+            "all": 0,
+            "strict": 85,
+            "spelling": 58,
+            "returned": 384
+          },
+          "native-cuts": {
+            "covered": 158,
+            "all": 11,
+            "strict": 150,
+            "spelling": 131,
+            "returned": 384
+          },
+          "native-anchors": {
+            "covered": 158,
+            "all": 12,
+            "strict": 150,
+            "spelling": 132,
+            "returned": 384
+          },
+          "partner-field": {
+            "covered": 162,
+            "all": 8,
+            "strict": 151,
+            "spelling": 87,
+            "returned": 384
+          },
+          "partner-cuts": {
+            "covered": 215,
+            "all": 23,
+            "strict": 199,
+            "spelling": 186,
+            "returned": 384
+          },
+          "partner-anchors": {
+            "covered": 215,
+            "all": 23,
+            "strict": 199,
+            "spelling": 186,
+            "returned": 384
+          }
+        },
+        "contrasts": {
+          "native-cuts_vs_native-field": {
+            "diff": 0.18229166666666666,
+            "lower": 0.13020833333333334,
+            "upper": 0.23697916666666666,
+            "gain": 87,
+            "loss": 17
+          },
+          "native-anchors_vs_native-cuts": {
+            "diff": 0.0,
+            "lower": -0.0078125,
+            "upper": 0.0078125,
+            "gain": 1,
+            "loss": 1
+          },
+          "native-field_vs_dual": {
+            "diff": -0.18489583333333334,
+            "lower": -0.2526041666666667,
+            "upper": -0.1171875,
+            "gain": 33,
+            "loss": 104
+          },
+          "native-field_vs_reading": {
+            "diff": -0.22395833333333334,
+            "lower": -0.2916666666666667,
+            "upper": -0.15625,
+            "gain": 25,
+            "loss": 111
+          },
+          "native-cuts_vs_dual": {
+            "diff": -0.0026041666666666665,
+            "lower": -0.06770833333333333,
+            "upper": 0.06510416666666667,
+            "gain": 47,
+            "loss": 48
+          },
+          "native-cuts_vs_reading": {
+            "diff": -0.041666666666666664,
+            "lower": -0.10677083333333333,
+            "upper": 0.026041666666666668,
+            "gain": 34,
+            "loss": 50
+          },
+          "native-anchors_vs_dual": {
+            "diff": -0.0026041666666666665,
+            "lower": -0.0703125,
+            "upper": 0.06510416666666667,
+            "gain": 47,
+            "loss": 48
+          },
+          "native-anchors_vs_reading": {
+            "diff": -0.041666666666666664,
+            "lower": -0.10677083333333333,
+            "upper": 0.026041666666666668,
+            "gain": 35,
+            "loss": 51
+          },
+          "partner-cuts_vs_partner-field": {
+            "diff": 0.13802083333333334,
+            "lower": 0.09114583333333333,
+            "upper": 0.18229166666666666,
+            "gain": 70,
+            "loss": 17
+          },
+          "partner-anchors_vs_partner-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "partner-field_vs_dual": {
+            "diff": 0.0078125,
+            "lower": -0.0546875,
+            "upper": 0.0703125,
+            "gain": 58,
+            "loss": 55
+          },
+          "partner-field_vs_reading": {
+            "diff": -0.03125,
+            "lower": -0.09895833333333333,
+            "upper": 0.0390625,
+            "gain": 51,
+            "loss": 63
+          },
+          "partner-cuts_vs_dual": {
+            "diff": 0.14583333333333334,
+            "lower": 0.08333333333333333,
+            "upper": 0.20572916666666666,
+            "gain": 84,
+            "loss": 28
+          },
+          "partner-cuts_vs_reading": {
+            "diff": 0.10677083333333333,
+            "lower": 0.0390625,
+            "upper": 0.171875,
+            "gain": 72,
+            "loss": 31
+          },
+          "partner-anchors_vs_dual": {
+            "diff": 0.14583333333333334,
+            "lower": 0.08333333333333333,
+            "upper": 0.20572916666666666,
+            "gain": 84,
+            "loss": 28
+          },
+          "partner-anchors_vs_reading": {
+            "diff": 0.10677083333333333,
+            "lower": 0.0390625,
+            "upper": 0.171875,
+            "gain": 72,
+            "loss": 31
+          }
+        }
+      },
+      "clean": {
+        "n": 192,
+        "families": 96,
+        "possible": 186,
+        "strict_possible": 179,
+        "length": [
+          9097,
+          51289
+        ],
+        "errors": {
+          "field": [
+            135,
+            2571
+          ],
+          "cuts": [
+            14,
+            858
+          ],
+          "anchors": [
+            0,
+            858
+          ]
+        },
+        "methods": {
+          "original": {
+            "covered": 4,
+            "all": 0,
+            "strict": 4
+          },
+          "reading": {
+            "covered": 88,
+            "all": 21,
+            "strict": 85
+          },
+          "dual": {
+            "covered": 85,
+            "all": 21,
+            "strict": 81
+          },
+          "native-field": {
+            "covered": 72,
+            "all": 10,
+            "strict": 69,
+            "spelling": 48,
+            "returned": 192
+          },
+          "native-cuts": {
+            "covered": 83,
+            "all": 18,
+            "strict": 80,
+            "spelling": 73,
+            "returned": 192
+          },
+          "native-anchors": {
+            "covered": 84,
+            "all": 19,
+            "strict": 81,
+            "spelling": 74,
+            "returned": 192
+          },
+          "partner-field": {
+            "covered": 102,
+            "all": 31,
+            "strict": 96,
+            "spelling": 65,
+            "returned": 192
+          },
+          "partner-cuts": {
+            "covered": 108,
+            "all": 28,
+            "strict": 102,
+            "spelling": 94,
+            "returned": 192
+          },
+          "partner-anchors": {
+            "covered": 108,
+            "all": 28,
+            "strict": 102,
+            "spelling": 94,
+            "returned": 192
+          }
+        },
+        "contrasts": {
+          "native-cuts_vs_native-field": {
+            "diff": 0.057291666666666664,
+            "lower": 0.0,
+            "upper": 0.11458333333333333,
+            "gain": 22,
+            "loss": 11
+          },
+          "native-anchors_vs_native-cuts": {
+            "diff": 0.005208333333333333,
+            "lower": 0.0,
+            "upper": 0.015625,
+            "gain": 1,
+            "loss": 0
+          },
+          "native-field_vs_dual": {
+            "diff": -0.06770833333333333,
+            "lower": -0.15104166666666666,
+            "upper": 0.015625,
+            "gain": 25,
+            "loss": 38
+          },
+          "native-field_vs_reading": {
+            "diff": -0.08333333333333333,
+            "lower": -0.15625,
+            "upper": -0.005208333333333333,
+            "gain": 19,
+            "loss": 35
+          },
+          "native-cuts_vs_dual": {
+            "diff": -0.010416666666666666,
+            "lower": -0.08333333333333333,
+            "upper": 0.06770833333333333,
+            "gain": 23,
+            "loss": 25
+          },
+          "native-cuts_vs_reading": {
+            "diff": -0.026041666666666668,
+            "lower": -0.09388020833333321,
+            "upper": 0.046875,
+            "gain": 20,
+            "loss": 25
+          },
+          "native-anchors_vs_dual": {
+            "diff": -0.005208333333333333,
+            "lower": -0.078125,
+            "upper": 0.07291666666666667,
+            "gain": 24,
+            "loss": 25
+          },
+          "native-anchors_vs_reading": {
+            "diff": -0.020833333333333332,
+            "lower": -0.08854166666666667,
+            "upper": 0.052083333333333336,
+            "gain": 21,
+            "loss": 25
+          },
+          "partner-cuts_vs_partner-field": {
+            "diff": 0.03125,
+            "lower": -0.015625,
+            "upper": 0.078125,
+            "gain": 14,
+            "loss": 8
+          },
+          "partner-anchors_vs_partner-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "partner-field_vs_dual": {
+            "diff": 0.08854166666666667,
+            "lower": 0.015625,
+            "upper": 0.16145833333333334,
+            "gain": 34,
+            "loss": 17
+          },
+          "partner-field_vs_reading": {
+            "diff": 0.07291666666666667,
+            "lower": 0.0,
+            "upper": 0.14583333333333334,
+            "gain": 32,
+            "loss": 18
+          },
+          "partner-cuts_vs_dual": {
+            "diff": 0.11979166666666667,
+            "lower": 0.052083333333333336,
+            "upper": 0.1875,
+            "gain": 37,
+            "loss": 14
+          },
+          "partner-cuts_vs_reading": {
+            "diff": 0.10416666666666667,
+            "lower": 0.041666666666666664,
+            "upper": 0.16666666666666666,
+            "gain": 34,
+            "loss": 14
+          },
+          "partner-anchors_vs_dual": {
+            "diff": 0.11979166666666667,
+            "lower": 0.052083333333333336,
+            "upper": 0.1875,
+            "gain": 37,
+            "loss": 14
+          },
+          "partner-anchors_vs_reading": {
+            "diff": 0.10416666666666667,
+            "lower": 0.041666666666666664,
+            "upper": 0.16666666666666666,
+            "gain": 34,
+            "loss": 14
+          }
+        }
+      },
+      "noisy": {
+        "n": 192,
+        "families": 96,
+        "possible": 186,
+        "strict_possible": 180,
+        "length": [
+          9097,
+          51289
+        ],
+        "errors": {
+          "field": [
+            135,
+            11430
+          ],
+          "cuts": [
+            14,
+            837
+          ],
+          "anchors": [
+            0,
+            837
+          ]
+        },
+        "methods": {
+          "original": {
+            "covered": 5,
+            "all": 0,
+            "strict": 5
+          },
+          "reading": {
+            "covered": 86,
+            "all": 20,
+            "strict": 81
+          },
+          "dual": {
+            "covered": 74,
+            "all": 17,
+            "strict": 69
+          },
+          "native-field": {
+            "covered": 16,
+            "all": 1,
+            "strict": 16,
+            "spelling": 10,
+            "returned": 192
+          },
+          "native-cuts": {
+            "covered": 75,
+            "all": 14,
+            "strict": 70,
+            "spelling": 58,
+            "returned": 192
+          },
+          "native-anchors": {
+            "covered": 74,
+            "all": 14,
+            "strict": 69,
+            "spelling": 58,
+            "returned": 192
+          },
+          "partner-field": {
+            "covered": 60,
+            "all": 11,
+            "strict": 55,
+            "spelling": 22,
+            "returned": 192
+          },
+          "partner-cuts": {
+            "covered": 107,
+            "all": 27,
+            "strict": 97,
+            "spelling": 92,
+            "returned": 192
+          },
+          "partner-anchors": {
+            "covered": 107,
+            "all": 27,
+            "strict": 97,
+            "spelling": 92,
+            "returned": 192
+          }
+        },
+        "contrasts": {
+          "native-cuts_vs_native-field": {
+            "diff": 0.3072916666666667,
+            "lower": 0.22916666666666666,
+            "upper": 0.3802083333333333,
+            "gain": 65,
+            "loss": 6
+          },
+          "native-anchors_vs_native-cuts": {
+            "diff": -0.005208333333333333,
+            "lower": -0.015625,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 1
+          },
+          "native-field_vs_dual": {
+            "diff": -0.3020833333333333,
+            "lower": -0.3854166666666667,
+            "upper": -0.22395833333333334,
+            "gain": 8,
+            "loss": 66
+          },
+          "native-field_vs_reading": {
+            "diff": -0.3645833333333333,
+            "lower": -0.4427083333333333,
+            "upper": -0.2916666666666667,
+            "gain": 6,
+            "loss": 76
+          },
+          "native-cuts_vs_dual": {
+            "diff": 0.005208333333333333,
+            "lower": -0.06770833333333333,
+            "upper": 0.078125,
+            "gain": 24,
+            "loss": 23
+          },
+          "native-cuts_vs_reading": {
+            "diff": -0.057291666666666664,
+            "lower": -0.13020833333333334,
+            "upper": 0.015625,
+            "gain": 14,
+            "loss": 25
+          },
+          "native-anchors_vs_dual": {
+            "diff": 0.0,
+            "lower": -0.07291666666666667,
+            "upper": 0.07291666666666667,
+            "gain": 23,
+            "loss": 23
+          },
+          "native-anchors_vs_reading": {
+            "diff": -0.0625,
+            "lower": -0.13541666666666666,
+            "upper": 0.010416666666666666,
+            "gain": 14,
+            "loss": 26
+          },
+          "partner-cuts_vs_partner-field": {
+            "diff": 0.24479166666666666,
+            "lower": 0.171875,
+            "upper": 0.3125,
+            "gain": 56,
+            "loss": 9
+          },
+          "partner-anchors_vs_partner-cuts": {
+            "diff": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "gain": 0,
+            "loss": 0
+          },
+          "partner-field_vs_dual": {
+            "diff": -0.07291666666666667,
+            "lower": -0.15625,
+            "upper": 0.010416666666666666,
+            "gain": 24,
+            "loss": 38
+          },
+          "partner-field_vs_reading": {
+            "diff": -0.13541666666666666,
+            "lower": -0.21875,
+            "upper": -0.052083333333333336,
+            "gain": 19,
+            "loss": 45
+          },
+          "partner-cuts_vs_dual": {
+            "diff": 0.171875,
+            "lower": 0.09895833333333333,
+            "upper": 0.24479166666666666,
+            "gain": 47,
+            "loss": 14
+          },
+          "partner-cuts_vs_reading": {
+            "diff": 0.109375,
+            "lower": 0.036458333333333336,
+            "upper": 0.18229166666666666,
+            "gain": 38,
+            "loss": 17
+          },
+          "partner-anchors_vs_dual": {
+            "diff": 0.171875,
+            "lower": 0.09895833333333333,
+            "upper": 0.24479166666666666,
+            "gain": 47,
+            "loss": 14
+          },
+          "partner-anchors_vs_reading": {
+            "diff": 0.109375,
+            "lower": 0.036458333333333336,
+            "upper": 0.18229166666666666,
+            "gain": 38,
+            "loss": 17
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "native": {
+      "adaptation": false,
+      "anchoring": false,
+      "dual": false,
+      "eligible_for_live": false,
+      "eligible_anchor": false
+    },
+    "partner": {
+      "adaptation": false,
+      "anchoring": false,
+      "dual": true,
+      "eligible_for_live": false,
+      "eligible_anchor": false
+    }
+  },
+  "runtime": {
+    "peak_bytes": 1269223424,
+    "swap_bytes": 0,
+    "seconds": 15.320435512810946,
+    "cpu_seconds": 16.30208369,
+    "cpu": 1
+  }
+}
