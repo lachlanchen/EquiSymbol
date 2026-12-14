@@ -6,7 +6,8 @@ from statistics import median
 from pathlib import Path
 import sys
 
-from radial.stream_quote_evidence import FIT, Page, read as choose
+from radial.stream_quote_page import Page
+from radial.stream_quote_evidence import FIT, read as choose
 from radial.stream_passage_pointer import Reader
 from radial.stream_folio import Folio
 from research import grade_stream_stopped_choice as grade
