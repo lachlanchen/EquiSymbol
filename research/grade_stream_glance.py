@@ -211,7 +211,7 @@ def inserted(rows, joint):
                 out = transfer.selected(p, v, size, joint.known)
                 if mode == "original":
                     score = transfer.score_text(
-                        out, key["answers"][side], req["context"], req["language"], selector=True
+                        out, key["answers"][side], req["context"], addr["language"], selector=True
                     )
                 else:
                     score = transfer.score_image(out, pictures[slot], pictures[1 - slot], selector=True)
@@ -221,7 +221,7 @@ def inserted(rows, joint):
                 index=row["index"],
                 doc=req["rank"],
                 slot=side,
-                lang=req["language"],
+                lang=addr["language"],
                 view=mode,
                 track=addr["track"],
                 blank=erase,
