@@ -5,6 +5,7 @@ const el = (id) => document.getElementById(id),
 const params = new URLSearchParams(location.search);
 const en = params.get("lang") === "en";
 const t = (zh, english) => (en ? english : zh);
+const cellsLabel = (n) => n + t(" 格", n === 1 ? " cell" : " cells");
 if (en) {
   document.documentElement.lang = "en";
   document.title = "EquiSymbol · Writing in pictures";
@@ -130,7 +131,7 @@ function pack(field, p, mode) {
   el(field + "Attach").querySelector("span").textContent = file
     ? t("改用文字", "Use text")
     : t("改用图片", "Use image");
-  put(field + "Status", p ? p.cells.length + t(" 格", " cells") + " · " + p.surface.slice(0, 8) : "");
+  put(field + "Status", p ? cellsLabel(p.cells.length) + " · " + p.surface.slice(0, 8) : "");
   if (p)
     for (const x of p.cells) {
       const node = pic(x);
@@ -315,8 +316,7 @@ function routeLabel(result) {
   const mode = result.capture?.mode;
   return (
     (mode === "whole" ? t("整图 · ", "Whole · ") : mode ? t("分格 · ", "Page · ") : "") +
-    result.page.cells.length +
-    t(" 格", " cells")
+    cellsLabel(result.page.cells.length)
   );
 }
 async function readFile(files) {
@@ -589,7 +589,7 @@ function draw(modified = false) {
   const n = cells.length;
   el("reply").replaceChildren(...cells.map((x, i) => markEntry(i, x)));
   const prior = response.events.slice(0, response.prior).reduce((a, x) => a + physical(x), 0);
-  put("count", n + t(" 格", " cells"));
+  put("count", cellsLabel(n));
   put(
     "events",
     editing

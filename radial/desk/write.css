@@ -284,6 +284,15 @@ textarea:focus {
 .inputbar {
   flex-wrap: wrap;
 }
+#qRuns textarea,
+#sRuns textarea,
+#q:has(+ #qRuns:not(:empty)),
+#s:has(+ #sRuns:not(:empty)) {
+  field-sizing: content;
+  min-height: 50px;
+  max-height: 270px;
+  padding: 10px 13px;
+}
 .attached {
   display: flex;
   align-items: center;
