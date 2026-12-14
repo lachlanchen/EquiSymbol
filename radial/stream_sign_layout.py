@@ -8,7 +8,7 @@ from .glyph_input import select, GlyphInput
 from .stream_one_sign import Sensor, AutoInput, EVIDENCE, WEIGHTS
 from .stream_selection_base import ROOT, asset
 
-DECISION = ""
+DECISION = "3885e749ad92af44df8c63bc1c2f31df09e58e622570c6a455a3e77e78e4cec4"
 PROTOCOL = "7015bfea7f529ab6a52ea3f5775f22d2d6869577e1be63371bf6a418ded5fee0"
 MATERIAL = "7f21362631f2fa3800064ac6ea389c05c0467b9853c4778fcf953fc5f0f59763"
 

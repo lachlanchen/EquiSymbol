@@ -1,0 +1,2111 @@
+{
+  "checks": {
+    "portfolio_single": true,
+    "portfolio_pair": true,
+    "portfolio_balanced": true,
+    "paragraphs": false,
+    "hanziyuan_single": true,
+    "hanziyuan_pair": true,
+    "obimd_single": true,
+    "obimd_pair": true,
+    "evobc_single": true,
+    "evobc_pair": true,
+    "pages_exact": true,
+    "all_pixels": true,
+    "all_books": true,
+    "hanziyuan_available": true,
+    "hanziyuan_intact": true,
+    "hanziyuan_horizontal": true,
+    "hanziyuan_vertical": true,
+    "hanziyuan_squeezed": true,
+    "obimd_available": true,
+    "obimd_intact": true,
+    "obimd_horizontal": true,
+    "obimd_vertical": true,
+    "obimd_squeezed": true,
+    "evobc_available": true,
+    "evobc_intact": true,
+    "evobc_horizontal": true,
+    "evobc_vertical": true,
+    "evobc_squeezed": true,
+    "reduction": true
+  },
+  "eligible": false,
+  "pixels": {
+    "n": 2046,
+    "pages_equal": 10,
+    "camera": {
+      "portfolio": {
+        "cases": 16,
+        "exact": 3,
+        "exceptions": 0,
+        "one": 12
+      },
+      "hanziyuan": {
+        "cases": 16,
+        "exact": 0,
+        "exceptions": 0,
+        "one": 15
+      },
+      "obimd": {
+        "cases": 16,
+        "exact": 2,
+        "exceptions": 0,
+        "one": 11
+      },
+      "evobc": {
+        "cases": 16,
+        "exact": 3,
+        "exceptions": 0,
+        "one": 9
+      }
+    },
+    "singles": 2021,
+    "direct_median_seconds": 0.001336241140961647,
+    "transparent_pixels": 2708871,
+    "hidden_nonzero": 2708871,
+    "entire_study": {
+      "direct": 3564,
+      "reopened": 3564,
+      "hidden_nonzero": 5417742,
+      "transparent": 5417742,
+      "median_seconds": 0.001273496076464653
+    }
+  },
+  "model": {
+    "choice": "original",
+    "original_bytes": 36127912,
+    "increment_bytes": 279764,
+    "with_gate": 36407676
+  },
+  "cohort": {
+    "groups": {
+      "portfolio": {
+        "blocks": 256,
+        "arms": {
+          "calibrated": {
+            "mean": {
+              "sensitivity": 0.978515625,
+              "false_pair": 0.03125,
+              "balanced_square": 0.9716796875,
+              "balanced_pair": 0.9736328125
+            },
+            "count": {
+              "first": 249,
+              "second": 252,
+              "horizontal": 8,
+              "square": 9
+            }
+          },
+          "half": {
+            "mean": {
+              "sensitivity": 0.994140625,
+              "false_pair": 0.04296875,
+              "balanced_square": 0.9775390625,
+              "balanced_pair": 0.9755859375
+            },
+            "count": {
+              "first": 255,
+              "second": 254,
+              "horizontal": 11,
+              "square": 10
+            }
+          },
+          "square": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 0.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 1.0
+            },
+            "count": {
+              "first": 256,
+              "second": 256,
+              "horizontal": 0,
+              "square": 256
+            }
+          },
+          "always": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 1.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 0.5
+            },
+            "count": {
+              "first": 256,
+              "second": 256,
+              "horizontal": 256,
+              "square": 256
+            }
+          },
+          "camera": {
+            "mean": {
+              "sensitivity": 0.0,
+              "false_pair": 0.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 0.5
+            },
+            "count": {
+              "first": 0,
+              "second": 0,
+              "horizontal": 0,
+              "square": 0
+            }
+          }
+        },
+        "calibrated_minus": {
+          "half": {
+            "mean": -0.005859375,
+            "lower_upper": [
+              -0.0126953125,
+              0.0009765625
+            ]
+          },
+          "square": {
+            "mean": 0.4716796875,
+            "lower_upper": [
+              0.4580078125,
+              0.4833984375
+            ]
+          },
+          "always": {
+            "mean": 0.4716796875,
+            "lower_upper": [
+              0.4580078125,
+              0.4833984375
+            ]
+          },
+          "camera": {
+            "mean": 0.4716796875,
+            "lower_upper": [
+              0.4580078125,
+              0.4833984375
+            ]
+          }
+        }
+      },
+      "hanziyuan": {
+        "blocks": 128,
+        "arms": {
+          "calibrated": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 0.0078125,
+              "balanced_square": 0.9921875,
+              "balanced_pair": 0.99609375
+            },
+            "count": {
+              "first": 128,
+              "second": 128,
+              "horizontal": 1,
+              "vertical": 1,
+              "square": 2,
+              "changed0": 126,
+              "changed1": 127
+            }
+          },
+          "half": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 0.0078125,
+              "balanced_square": 0.98828125,
+              "balanced_pair": 0.99609375
+            },
+            "count": {
+              "first": 128,
+              "second": 128,
+              "horizontal": 1,
+              "vertical": 1,
+              "square": 3,
+              "changed0": 128,
+              "changed1": 128
+            }
+          },
+          "square": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 0.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 1.0
+            },
+            "count": {
+              "first": 128,
+              "second": 128,
+              "horizontal": 0,
+              "vertical": 0,
+              "square": 128,
+              "changed0": 128,
+              "changed1": 128
+            }
+          },
+          "always": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 1.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 0.5
+            },
+            "count": {
+              "first": 128,
+              "second": 128,
+              "horizontal": 128,
+              "vertical": 128,
+              "square": 128,
+              "changed0": 128,
+              "changed1": 128
+            }
+          },
+          "camera": {
+            "mean": {
+              "sensitivity": 0.0,
+              "false_pair": 0.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 0.5
+            },
+            "count": {
+              "first": 0,
+              "second": 0,
+              "horizontal": 0,
+              "vertical": 0,
+              "square": 0,
+              "changed0": 0,
+              "changed1": 0
+            }
+          }
+        },
+        "calibrated_minus": {
+          "half": {
+            "mean": 0.00390625,
+            "lower_upper": [
+              0.0,
+              0.01171875
+            ]
+          },
+          "square": {
+            "mean": 0.4921875,
+            "lower_upper": [
+              0.48046875,
+              0.5
+            ]
+          },
+          "always": {
+            "mean": 0.4921875,
+            "lower_upper": [
+              0.48046875,
+              0.5
+            ]
+          },
+          "camera": {
+            "mean": 0.4921875,
+            "lower_upper": [
+              0.48046875,
+              0.5
+            ]
+          }
+        }
+      },
+      "obimd": {
+        "blocks": 128,
+        "arms": {
+          "calibrated": {
+            "mean": {
+              "sensitivity": 0.99609375,
+              "false_pair": 0.0,
+              "balanced_square": 0.994140625,
+              "balanced_pair": 0.998046875
+            },
+            "count": {
+              "first": 127,
+              "second": 128,
+              "horizontal": 0,
+              "vertical": 0,
+              "square": 1,
+              "changed0": 127,
+              "changed1": 128
+            }
+          },
+          "half": {
+            "mean": {
+              "sensitivity": 0.99609375,
+              "false_pair": 0.0078125,
+              "balanced_square": 0.994140625,
+              "balanced_pair": 0.994140625
+            },
+            "count": {
+              "first": 127,
+              "second": 128,
+              "horizontal": 0,
+              "vertical": 2,
+              "square": 1,
+              "changed0": 127,
+              "changed1": 128
+            }
+          },
+          "square": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 0.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 1.0
+            },
+            "count": {
+              "first": 128,
+              "second": 128,
+              "horizontal": 0,
+              "vertical": 0,
+              "square": 128,
+              "changed0": 128,
+              "changed1": 128
+            }
+          },
+          "always": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 1.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 0.5
+            },
+            "count": {
+              "first": 128,
+              "second": 128,
+              "horizontal": 128,
+              "vertical": 128,
+              "square": 128,
+              "changed0": 128,
+              "changed1": 128
+            }
+          },
+          "camera": {
+            "mean": {
+              "sensitivity": 0.0,
+              "false_pair": 0.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 0.5
+            },
+            "count": {
+              "first": 0,
+              "second": 0,
+              "horizontal": 0,
+              "vertical": 0,
+              "square": 0,
+              "changed0": 0,
+              "changed1": 0
+            }
+          }
+        },
+        "calibrated_minus": {
+          "half": {
+            "mean": 0.0,
+            "lower_upper": [
+              0.0,
+              0.0
+            ]
+          },
+          "square": {
+            "mean": 0.494140625,
+            "lower_upper": [
+              0.484375,
+              0.5
+            ]
+          },
+          "always": {
+            "mean": 0.494140625,
+            "lower_upper": [
+              0.484375,
+              0.5
+            ]
+          },
+          "camera": {
+            "mean": 0.494140625,
+            "lower_upper": [
+              0.484375,
+              0.5
+            ]
+          }
+        }
+      },
+      "evobc": {
+        "blocks": 128,
+        "arms": {
+          "calibrated": {
+            "mean": {
+              "sensitivity": 0.9765625,
+              "false_pair": 0.00390625,
+              "balanced_square": 0.98046875,
+              "balanced_pair": 0.986328125
+            },
+            "count": {
+              "first": 124,
+              "second": 126,
+              "horizontal": 0,
+              "vertical": 1,
+              "square": 2,
+              "changed0": 125,
+              "changed1": 126
+            }
+          },
+          "half": {
+            "mean": {
+              "sensitivity": 0.984375,
+              "false_pair": 0.01171875,
+              "balanced_square": 0.96875,
+              "balanced_pair": 0.986328125
+            },
+            "count": {
+              "first": 125,
+              "second": 127,
+              "horizontal": 1,
+              "vertical": 2,
+              "square": 6,
+              "changed0": 126,
+              "changed1": 126
+            }
+          },
+          "square": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 0.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 1.0
+            },
+            "count": {
+              "first": 128,
+              "second": 128,
+              "horizontal": 0,
+              "vertical": 0,
+              "square": 128,
+              "changed0": 128,
+              "changed1": 128
+            }
+          },
+          "always": {
+            "mean": {
+              "sensitivity": 1.0,
+              "false_pair": 1.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 0.5
+            },
+            "count": {
+              "first": 128,
+              "second": 128,
+              "horizontal": 128,
+              "vertical": 128,
+              "square": 128,
+              "changed0": 128,
+              "changed1": 128
+            }
+          },
+          "camera": {
+            "mean": {
+              "sensitivity": 0.0,
+              "false_pair": 0.0,
+              "balanced_square": 0.5,
+              "balanced_pair": 0.5
+            },
+            "count": {
+              "first": 0,
+              "second": 0,
+              "horizontal": 0,
+              "vertical": 0,
+              "square": 0,
+              "changed0": 0,
+              "changed1": 0
+            }
+          }
+        },
+        "calibrated_minus": {
+          "half": {
+            "mean": 0.01171875,
+            "lower_upper": [
+              -0.00390625,
+              0.029296875
+            ]
+          },
+          "square": {
+            "mean": 0.48046875,
+            "lower_upper": [
+              0.46484375,
+              0.4921875
+            ]
+          },
+          "always": {
+            "mean": 0.48046875,
+            "lower_upper": [
+              0.46484375,
+              0.4921875
+            ]
+          },
+          "camera": {
+            "mean": 0.48046875,
+            "lower_upper": [
+              0.46484375,
+              0.4921875
+            ]
+          }
+        }
+      }
+    },
+    "page_singles": {
+      "calibrated": 5,
+      "half": 8,
+      "square": 48,
+      "always": 490,
+      "camera": 0
+    },
+    "first_error": {
+      "portfolio:first": 4,
+      "portfolio:second": 21,
+      "portfolio:horizontal": 170,
+      "portfolio:square": 171,
+      "hanziyuan:square": 1028,
+      "hanziyuan:changed0": 1372,
+      "hanziyuan:changed1": 1450,
+      "hanziyuan:horizontal": 1460,
+      "hanziyuan:vertical": 1461,
+      "obimd:square": 2274,
+      "obimd:first": 2480,
+      "obimd:changed0": 2485,
+      "evobc:first": 2830,
+      "evobc:changed0": 2835,
+      "evobc:vertical": 2959,
+      "evobc:changed1": 3074,
+      "evobc:square": 3100,
+      "evobc:second": 3510,
+      "paragraph:page": 3749
+    },
+    "checks": {
+      "portfolio_single": true,
+      "portfolio_pair": true,
+      "portfolio_balanced": true,
+      "paragraphs": false,
+      "hanziyuan_single": true,
+      "hanziyuan_pair": true,
+      "obimd_single": true,
+      "obimd_pair": true,
+      "evobc_single": true,
+      "evobc_pair": true
+    }
+  },
+  "matched": {
+    "mean": 0.045572916666666664,
+    "lower_upper": [
+      0.03125,
+      0.061197916666666664
+    ],
+    "seed": 8123319,
+    "draws": 10000
+  },
+  "arms": {
+    "former/portfolio/first": {
+      "current": {
+        "n": 256,
+        "direct": 249,
+        "miss": 7
+      },
+      "former": {
+        "n": 256,
+        "direct": 255,
+        "miss": 1
+      },
+      "half": {
+        "n": 256,
+        "direct": 255,
+        "miss": 1
+      },
+      "eight": {
+        "n": 256,
+        "direct": 249,
+        "miss": 7
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 7
+      }
+    },
+    "former/portfolio/second": {
+      "current": {
+        "n": 256,
+        "direct": 252,
+        "miss": 4
+      },
+      "former": {
+        "n": 256,
+        "direct": 251,
+        "miss": 5
+      },
+      "half": {
+        "n": 256,
+        "direct": 254,
+        "miss": 2
+      },
+      "eight": {
+        "n": 256,
+        "direct": 252,
+        "miss": 4
+      },
+      "paired": {
+        "gain": 5,
+        "loss": 4
+      }
+    },
+    "former/portfolio/horizontal": {
+      "current": {
+        "n": 256,
+        "direct": 8,
+        "miss": 8
+      },
+      "former": {
+        "n": 256,
+        "direct": 11,
+        "miss": 11
+      },
+      "half": {
+        "n": 256,
+        "direct": 11,
+        "miss": 11
+      },
+      "eight": {
+        "n": 256,
+        "direct": 8,
+        "miss": 8
+      },
+      "paired": {
+        "gain": 4,
+        "loss": 1
+      }
+    },
+    "former/portfolio/square": {
+      "current": {
+        "n": 256,
+        "direct": 9,
+        "miss": 9
+      },
+      "former": {
+        "n": 256,
+        "direct": 24,
+        "miss": 24
+      },
+      "half": {
+        "n": 256,
+        "direct": 10,
+        "miss": 10
+      },
+      "eight": {
+        "n": 256,
+        "direct": 9,
+        "miss": 9
+      },
+      "paired": {
+        "gain": 15,
+        "loss": 0
+      }
+    },
+    "former/hanziyuan/first": {
+      "current": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 0
+      }
+    },
+    "former/hanziyuan/second": {
+      "current": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 0
+      }
+    },
+    "former/hanziyuan/horizontal": {
+      "current": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 0
+      }
+    },
+    "former/hanziyuan/vertical": {
+      "current": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 17,
+        "miss": 17
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 16,
+        "loss": 0
+      }
+    },
+    "former/hanziyuan/square": {
+      "current": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "former": {
+        "n": 128,
+        "direct": 13,
+        "miss": 13
+      },
+      "half": {
+        "n": 128,
+        "direct": 3,
+        "miss": 3
+      },
+      "eight": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "paired": {
+        "gain": 11,
+        "loss": 0
+      }
+    },
+    "former/hanziyuan/changed0": {
+      "current": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 2
+      }
+    },
+    "former/hanziyuan/changed1": {
+      "current": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 1
+      }
+    },
+    "former/obimd/first": {
+      "current": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 1
+      }
+    },
+    "former/obimd/second": {
+      "current": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 0
+      }
+    },
+    "former/obimd/horizontal": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 0
+      }
+    },
+    "former/obimd/vertical": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 24,
+        "miss": 24
+      },
+      "half": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 24,
+        "loss": 0
+      }
+    },
+    "former/obimd/square": {
+      "current": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 8,
+        "miss": 8
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 7,
+        "loss": 0
+      }
+    },
+    "former/obimd/changed0": {
+      "current": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "half": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 2,
+        "loss": 1
+      }
+    },
+    "former/obimd/changed1": {
+      "current": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 0
+      }
+    },
+    "former/evobc/first": {
+      "current": {
+        "n": 128,
+        "direct": 124,
+        "miss": 4
+      },
+      "former": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "half": {
+        "n": 128,
+        "direct": 125,
+        "miss": 3
+      },
+      "eight": {
+        "n": 128,
+        "direct": 124,
+        "miss": 4
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 2
+      }
+    },
+    "former/evobc/second": {
+      "current": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "former": {
+        "n": 128,
+        "direct": 125,
+        "miss": 3
+      },
+      "half": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "paired": {
+        "gain": 2,
+        "loss": 1
+      }
+    },
+    "former/evobc/horizontal": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 0
+      }
+    },
+    "former/evobc/vertical": {
+      "current": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 29,
+        "miss": 29
+      },
+      "half": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "eight": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 28,
+        "loss": 0
+      }
+    },
+    "former/evobc/square": {
+      "current": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "former": {
+        "n": 128,
+        "direct": 28,
+        "miss": 28
+      },
+      "half": {
+        "n": 128,
+        "direct": 6,
+        "miss": 6
+      },
+      "eight": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "paired": {
+        "gain": 26,
+        "loss": 0
+      }
+    },
+    "former/evobc/changed0": {
+      "current": {
+        "n": 128,
+        "direct": 125,
+        "miss": 3
+      },
+      "former": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "half": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "eight": {
+        "n": 128,
+        "direct": 125,
+        "miss": 3
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 1
+      }
+    },
+    "former/evobc/changed1": {
+      "current": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "former": {
+        "n": 128,
+        "direct": 125,
+        "miss": 3
+      },
+      "half": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "eight": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "paired": {
+        "gain": 2,
+        "loss": 1
+      }
+    },
+    "former/paragraph/page": {
+      "current": {
+        "n": 490,
+        "direct": 5,
+        "miss": 5
+      },
+      "former": {
+        "n": 490,
+        "direct": 426,
+        "miss": 426
+      },
+      "half": {
+        "n": 490,
+        "direct": 8,
+        "miss": 8
+      },
+      "eight": {
+        "n": 490,
+        "direct": 5,
+        "miss": 5
+      },
+      "paired": {
+        "gain": 424,
+        "loss": 3
+      }
+    },
+    "additional/hanziyuan/first": {
+      "current": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 0
+      }
+    },
+    "additional/hanziyuan/second": {
+      "current": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 0
+      }
+    },
+    "additional/hanziyuan/horizontal": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 0
+      }
+    },
+    "additional/hanziyuan/vertical": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 5,
+        "miss": 5
+      },
+      "half": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 5,
+        "loss": 0
+      }
+    },
+    "additional/hanziyuan/square": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 4,
+        "miss": 4
+      },
+      "half": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 4,
+        "loss": 0
+      }
+    },
+    "additional/hanziyuan/steep": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 6,
+        "miss": 6
+      },
+      "half": {
+        "n": 128,
+        "direct": 3,
+        "miss": 3
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 6,
+        "loss": 0
+      }
+    },
+    "additional/hanziyuan/changed0": {
+      "current": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 0
+      }
+    },
+    "additional/hanziyuan/changed1": {
+      "current": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 1
+      }
+    },
+    "additional/obimd/first": {
+      "current": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 0
+      }
+    },
+    "additional/obimd/second": {
+      "current": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 2
+      }
+    },
+    "additional/obimd/horizontal": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 0
+      }
+    },
+    "additional/obimd/vertical": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 17,
+        "miss": 17
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 17,
+        "loss": 0
+      }
+    },
+    "additional/obimd/square": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 17,
+        "miss": 17
+      },
+      "half": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 17,
+        "loss": 0
+      }
+    },
+    "additional/obimd/steep": {
+      "current": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 10,
+        "miss": 10
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 9,
+        "loss": 0
+      }
+    },
+    "additional/obimd/changed0": {
+      "current": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "former": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 2
+      }
+    },
+    "additional/obimd/changed1": {
+      "current": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 0
+      }
+    },
+    "additional/evobc/first": {
+      "current": {
+        "n": 128,
+        "direct": 123,
+        "miss": 5
+      },
+      "former": {
+        "n": 128,
+        "direct": 124,
+        "miss": 4
+      },
+      "half": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "eight": {
+        "n": 128,
+        "direct": 123,
+        "miss": 5
+      },
+      "paired": {
+        "gain": 3,
+        "loss": 4
+      }
+    },
+    "additional/evobc/second": {
+      "current": {
+        "n": 128,
+        "direct": 119,
+        "miss": 9
+      },
+      "former": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 125,
+        "miss": 3
+      },
+      "eight": {
+        "n": 128,
+        "direct": 119,
+        "miss": 9
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 8
+      }
+    },
+    "additional/evobc/horizontal": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 0
+      }
+    },
+    "additional/evobc/vertical": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 11,
+        "miss": 11
+      },
+      "half": {
+        "n": 128,
+        "direct": 1,
+        "miss": 1
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 11,
+        "loss": 0
+      }
+    },
+    "additional/evobc/square": {
+      "current": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "former": {
+        "n": 128,
+        "direct": 19,
+        "miss": 19
+      },
+      "half": {
+        "n": 128,
+        "direct": 3,
+        "miss": 3
+      },
+      "eight": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "paired": {
+        "gain": 17,
+        "loss": 0
+      }
+    },
+    "additional/evobc/steep": {
+      "current": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 128,
+        "direct": 6,
+        "miss": 6
+      },
+      "half": {
+        "n": 128,
+        "direct": 2,
+        "miss": 2
+      },
+      "eight": {
+        "n": 128,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 6,
+        "loss": 0
+      }
+    },
+    "additional/evobc/changed0": {
+      "current": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "former": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "half": {
+        "n": 128,
+        "direct": 128,
+        "miss": 0
+      },
+      "eight": {
+        "n": 128,
+        "direct": 127,
+        "miss": 1
+      },
+      "paired": {
+        "gain": 0,
+        "loss": 1
+      }
+    },
+    "additional/evobc/changed1": {
+      "current": {
+        "n": 128,
+        "direct": 123,
+        "miss": 5
+      },
+      "former": {
+        "n": 128,
+        "direct": 126,
+        "miss": 2
+      },
+      "half": {
+        "n": 128,
+        "direct": 124,
+        "miss": 4
+      },
+      "eight": {
+        "n": 128,
+        "direct": 123,
+        "miss": 5
+      },
+      "paired": {
+        "gain": 1,
+        "loss": 4
+      }
+    },
+    "book/books/full": {
+      "current": {
+        "n": 956,
+        "direct": 0,
+        "miss": 0
+      },
+      "former": {
+        "n": 956,
+        "direct": 946,
+        "miss": 946
+      },
+      "half": {
+        "n": 956,
+        "direct": 0,
+        "miss": 0
+      },
+      "eight": {
+        "n": 956,
+        "direct": 0,
+        "miss": 0
+      },
+      "paired": {
+        "gain": 946,
+        "loss": 0
+      }
+    }
+  },
+  "first_failure": {
+    "former/portfolio/square/former": 3,
+    "former/portfolio/first/current": 4,
+    "former/portfolio/first/eight": 4,
+    "former/portfolio/second/current": 21,
+    "former/portfolio/second/eight": 21,
+    "former/portfolio/square/half": 143,
+    "former/portfolio/horizontal/current": 170,
+    "former/portfolio/horizontal/former": 170,
+    "former/portfolio/horizontal/half": 170,
+    "former/portfolio/horizontal/eight": 170,
+    "former/portfolio/square/current": 171,
+    "former/portfolio/square/eight": 171,
+    "former/portfolio/second/half": 193,
+    "former/portfolio/second/former": 281,
+    "former/portfolio/first/former": 360,
+    "former/portfolio/first/half": 468,
+    "former/hanziyuan/vertical/former": 1027,
+    "former/hanziyuan/square/current": 1028,
+    "former/hanziyuan/square/former": 1028,
+    "former/hanziyuan/square/half": 1028,
+    "former/hanziyuan/square/eight": 1028,
+    "former/hanziyuan/changed0/current": 1372,
+    "former/hanziyuan/changed0/eight": 1372,
+    "former/hanziyuan/changed1/current": 1450,
+    "former/hanziyuan/changed1/eight": 1450,
+    "former/hanziyuan/horizontal/current": 1460,
+    "former/hanziyuan/horizontal/former": 1460,
+    "former/hanziyuan/horizontal/half": 1460,
+    "former/hanziyuan/horizontal/eight": 1460,
+    "former/hanziyuan/vertical/current": 1461,
+    "former/hanziyuan/vertical/half": 1461,
+    "former/hanziyuan/vertical/eight": 1461,
+    "former/obimd/first/former": 1920,
+    "former/obimd/vertical/former": 1930,
+    "former/obimd/second/former": 1963,
+    "former/obimd/changed1/former": 1968,
+    "former/obimd/changed0/former": 1974,
+    "former/obimd/vertical/half": 2077,
+    "former/obimd/square/former": 2218,
+    "former/obimd/square/current": 2274,
+    "former/obimd/square/half": 2274,
+    "former/obimd/square/eight": 2274,
+    "former/obimd/first/current": 2480,
+    "former/obimd/first/half": 2480,
+    "former/obimd/first/eight": 2480,
+    "former/obimd/changed0/current": 2485,
+    "former/obimd/changed0/half": 2485,
+    "former/obimd/changed0/eight": 2485,
+    "former/evobc/square/former": 2827,
+    "former/evobc/first/current": 2830,
+    "former/evobc/first/former": 2830,
+    "former/evobc/first/half": 2830,
+    "former/evobc/first/eight": 2830,
+    "former/evobc/changed0/current": 2835,
+    "former/evobc/changed0/former": 2835,
+    "former/evobc/changed0/eight": 2835,
+    "former/evobc/horizontal/former": 2867,
+    "former/evobc/vertical/former": 2868,
+    "former/evobc/vertical/current": 2959,
+    "former/evobc/vertical/half": 2959,
+    "former/evobc/vertical/eight": 2959,
+    "former/evobc/second/former": 2971,
+    "former/evobc/changed1/former": 2976,
+    "former/evobc/square/half": 3037,
+    "former/evobc/changed1/current": 3074,
+    "former/evobc/changed1/half": 3074,
+    "former/evobc/changed1/eight": 3074,
+    "former/evobc/horizontal/half": 3098,
+    "former/evobc/square/current": 3100,
+    "former/evobc/square/eight": 3100,
+    "former/evobc/changed0/half": 3192,
+    "former/evobc/second/current": 3510,
+    "former/evobc/second/half": 3510,
+    "former/evobc/second/eight": 3510,
+    "former/paragraph/page/former": 3712,
+    "former/paragraph/page/half": 3733,
+    "former/paragraph/page/current": 3749,
+    "former/paragraph/page/eight": 3749,
+    "additional/hanziyuan/vertical/former": 4205,
+    "additional/hanziyuan/steep/former": 4207,
+    "additional/hanziyuan/steep/half": 4271,
+    "additional/hanziyuan/square/former": 4310,
+    "additional/hanziyuan/changed1/current": 4785,
+    "additional/hanziyuan/changed1/eight": 4785,
+    "additional/hanziyuan/horizontal/former": 5164,
+    "additional/obimd/vertical/former": 5245,
+    "additional/obimd/changed0/former": 5256,
+    "additional/obimd/square/former": 5278,
+    "additional/obimd/steep/former": 5303,
+    "additional/obimd/vertical/half": 5541,
+    "additional/obimd/steep/current": 5543,
+    "additional/obimd/steep/half": 5543,
+    "additional/obimd/steep/eight": 5543,
+    "additional/obimd/changed0/current": 5552,
+    "additional/obimd/changed0/half": 5552,
+    "additional/obimd/changed0/eight": 5552,
+    "additional/obimd/first/current": 5770,
+    "additional/obimd/first/former": 5770,
+    "additional/obimd/first/half": 5770,
+    "additional/obimd/first/eight": 5770,
+    "additional/obimd/second/current": 5811,
+    "additional/obimd/second/half": 5811,
+    "additional/obimd/second/eight": 5811,
+    "additional/obimd/square/half": 5990,
+    "additional/obimd/changed1/former": 5993,
+    "additional/obimd/horizontal/half": 6124,
+    "additional/evobc/vertical/former": 6253,
+    "additional/evobc/second/current": 6267,
+    "additional/evobc/second/eight": 6267,
+    "additional/evobc/second/half": 6347,
+    "additional/evobc/changed1/current": 6353,
+    "additional/evobc/changed1/half": 6353,
+    "additional/evobc/changed1/eight": 6353,
+    "additional/evobc/square/former": 6358,
+    "additional/evobc/first/former": 6410,
+    "additional/evobc/vertical/half": 6429,
+    "additional/evobc/changed0/current": 6488,
+    "additional/evobc/changed0/eight": 6488,
+    "additional/evobc/horizontal/former": 6508,
+    "additional/evobc/first/current": 6650,
+    "additional/evobc/first/half": 6650,
+    "additional/evobc/first/eight": 6650,
+    "additional/evobc/steep/half": 6727,
+    "additional/evobc/square/current": 6734,
+    "additional/evobc/square/half": 6734,
+    "additional/evobc/square/eight": 6734,
+    "additional/evobc/steep/former": 6751,
+    "additional/evobc/horizontal/half": 6844,
+    "additional/evobc/changed1/former": 6913,
+    "additional/evobc/second/former": 7267,
+    "book/books/full/former": 7274
+  },
+  "code": {
+    "radial/glyph_input.py": "86fbbc175bb4c997e27ad4ed1f426c494c432a90b1614df566f7611acfca2c90",
+    "radial/stream_image_input.py": "b1d0bdc08f86e6d4ee97f024dcedad0184601e9505d4a51f36e529d9cc4112d6",
+    "radial/stream_exchange.py": "92d761cd3b0fe367c72c3a6fa6e01fc222c8aff4f679e5417ab74e4e47904fc8",
+    "radial/stream_ink_sheet.py": "e6de0646417e1a5894c0d8818426e72f8f0a6d3a12549783a93926a6ab63aec5",
+    "research/grade_stream_one_sign.py": "c042ce9128e64f6135741dbb92204b126d140129e26464c915fe27b4bb4557e9",
+    "research/grade_stream_sign_layout.py": "5dccfabfefc65c43220826394e3fc780ea6c14fd838029f2ed7cad1c447ecbff"
+  },
+  "camera": "515da897eacd3c3e1fbceea3bf7cfa57f3f39b8c3022e19043d7d9ba517e603c",
+  "earlier": "ffbc0e9b0d94a49bdb738b7d5d80c4ca7354352653384f33e563f6c3ba696aef",
+  "predictions": "ecab2aa6aa749e66bdf00d2eb302d9788f3d4fc2876b1f571e5defaa6f5333ad",
+  "ledger": "3e5ed23fc7afc321ced2fedfb3fedf90b33af66162cb9cc3d31bfc57525ff8d5",
+  "fit": "7018f0288264cd2dbeb10a21d051029b2c569cdf3f6436af619ee7ebf8f36105",
+  "threshold": 0.8,
+  "weights": "192154e7ce663d5a6e487dc8f909c8316423d74d7d44c89a1f6fc8bbabaf7268",
+  "reader_seconds": {
+    "former": {
+      "n": 4202,
+      "p50_p95_p99": [
+        0.0004912381991744041,
+        0.003198725264519451,
+        0.006708974130451673
+      ],
+      "rate": 1104.2764188121155
+    },
+    "additional": {
+      "n": 3072,
+      "p50_p95_p99": [
+        0.0004401635378599167,
+        0.0005178543739020825,
+        0.0005951763130724429
+      ],
+      "rate": 2302.1947953820295
+    },
+    "book": {
+      "n": 956,
+      "p50_p95_p99": [
+        0.0026581818237900734,
+        0.004658765625208616,
+        0.005163010396063333
+      ],
+      "rate": 367.0286223878427
+    }
+  },
+  "cost": {
+    "peak_bytes": 1013153792,
+    "swap_bytes": 0,
+    "seconds": 86.50917884334922,
+    "cpu_seconds": 87.651570462,
+    "cpu": 1
+  }
+}
