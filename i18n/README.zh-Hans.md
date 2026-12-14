@@ -4,6 +4,16 @@
 
 # EquiSymbol
 
+## 没有编码，也能读回原图
+
+[打开中文问答](http://127.0.0.1:8180/read?example=river&pointer=glyphs) · [英文问答](http://127.0.0.1:8180/read?example=solar&pointer=glyphs) · [含未编码字形的页面](http://127.0.0.1:8180/read?example=ink) · [命令行和实测结果](../evidence/stream-v1/open-print/interface/)
+
+交互链接使用本机服务。可以直接输入一段话、粘贴图片，或者把模型上一次回答的字形流重新读入。点选某个字，可以核对原图，也可以修改它的视觉向量。图中“东海”两个字来自原文，模型选出了它们的位置。[完整语言评分](../evidence/stream-v1/open-print/interface/river-complete.png)在同一题里多截了前文。这两道题展示了用法。[更大规模的评测](../evidence/stream-v1/visual-selection/attention/)保留了所有题目和失败结果。
+
+[![中文问答返回原文中“东海”两个字形](../evidence/stream-v1/open-print/interface/river-glyphs.png)](../evidence/stream-v1/open-print/interface/)
+
+[图文检测模型](../evidence/stream-v1/open-print/)在新选的重排段落中完整保留了 150 个字图中的 134 个。漏检的 16 个中，15 个紧挨另一个字图。只靠低置信度筛选，101 段纯文本都会误报。两种读法都保留了第一层的原始裁图。
+
 ## 一张书页，两种读法
 
 [在已启动的工作台上打开中英双语样页](http://127.0.0.1:8180/read?example=paper)，也可以[用 CPU 读取自己的图片](../models/glyph-stream/flow/)。点击正文里的一个字，能看到对应的原始笔画。字形流、模型的读法和两者之间的位置对应表都可以下载。在 [578 张清晰和受损的页面图片](../evidence/stream-v1/flow/)中，一个有 7,811 个参数的模型学会了在换行处接续单词、加空格或分段。全文读对的图片从 9 张增加到 281 张。读完受损页面后，自训的 7,952 万参数语言模型答对了 91/192 道英文题和 34/152 道中文题。

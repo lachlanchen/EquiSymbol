@@ -4,6 +4,16 @@
 
 # EquiSymbol
 
+## Keep the picture even when the code is missing
+
+[Try the English question](http://127.0.0.1:8180/read?example=solar&pointer=glyphs) · [Try the Chinese question](http://127.0.0.1:8180/read?example=river&pointer=glyphs) · [Open a page with unencoded marks](http://127.0.0.1:8180/read?example=ink) · [Commands and original outputs](evidence/stream-v1/open-print/interface/)
+
+The interactive links use a local running server. Type a passage, paste a picture or open an earlier reply. The model keeps each shape along with any proposed spelling. The answer below is the selected pair of original cells. The [full language scorer](evidence/stream-v1/open-print/interface/river-complete.png) selected too much of that sentence. The two questions are interface examples. See [the evaluation](evidence/stream-v1/visual-selection/attention/) for larger comparisons.
+
+[![The Chinese question and its two original answer cells](evidence/stream-v1/open-print/interface/river-glyphs.png)](evidence/stream-v1/open-print/interface/)
+
+The [automatic illustration detector](evidence/stream-v1/open-print/) recovered 134 of 150 original images in a new set of reflowed paragraphs. It missed 15 of 26 tightly neighbouring marks. Projecting every uncertain character to a picture would put false images on all 101 plain paragraphs. The raw cuts remain available in either case.
+
 ## Read the page as it was printed
 
 [Try a bilingual page on a running desk](http://127.0.0.1:8180/read?example=paper&lang=en) or [read your own image on CPU](models/glyph-stream/flow/). Click a letter to find its original strokes. Download the reading, the unedited stream and a map between them. Learning where a word continues on the next line raised complete transcriptions from 9 to 281 on [578 clean and degraded page images](evidence/stream-v1/flow/). Our 79.52M model answered 91 of 192 English questions and 34 of 152 Chinese questions from the degraded pages.
