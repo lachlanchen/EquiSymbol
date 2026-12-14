@@ -227,7 +227,10 @@ def reopen(info):
         assert i == x["index"]
         cells = []
         for label, name in (("question", "q_pixels"), ("passage", "p_pixels")):
-            assert x[label] and all(type(t) is int and 0 <= t < len(palette) for t in x[label])
+            assert x[label] and all(
+                isinstance(t, int) and not isinstance(t, bool) and 0 <= t < len(palette)
+                for t in x[label]
+            )
             field = Folio(tuple(palette[k] for k in x[label]))
             assert field.fingerprint == x[name] and field == field.strip_labels()
             cells.append(field)
