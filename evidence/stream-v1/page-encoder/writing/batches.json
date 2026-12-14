@@ -1,0 +1,705 @@
+{
+  "design": "0fd8561a0bb1869288add766f3f6a7908fcf3f8df1bedfea8079a042f09c327c",
+  "ordinary": "83a305a8b17b8f94722c1e4aa710606783bfc26981f9e2546c660fedf826db65",
+  "illustrated": "24c7471e9616291b15c5f912ccb52932de0858ad1e7904a9b07a8bd8887a53ba",
+  "bindings": {
+    "evidence/stream-v1/page-encoder/writing/design.md": "0fd8561a0bb1869288add766f3f6a7908fcf3f8df1bedfea8079a042f09c327c",
+    "evidence/stream-v1/page-encoder/writing/illustrations/drawings.json": "24c7471e9616291b15c5f912ccb52932de0858ad1e7904a9b07a8bd8887a53ba",
+    "evidence/stream-v1/page-encoder/writing/programs.json": "83a305a8b17b8f94722c1e4aa710606783bfc26981f9e2546c660fedf826db65",
+    "evidence/stream-v1/page-encoder/writing/index.json": "db3259f6302e2dbdb9cd66b9ac571d126c8a271d9376d59ad8ff59a82b6dd203",
+    ".local/stream-v1/page-encoder/source/typed.safetensors": "d9a39ba521baf52854ca9e083bfa7572d65e8a3d870ea8e1f01aebf15f0f251d",
+    "evidence/stream-v1/chat/episodes.json": "cb75a8d640afd143a96e5316396815f6c60e1992ed434d0e2e8031bb373da91b",
+    "research/prepare_stream_visible.py": "96699d403b60be97d637319462c6c44d0abb83659daf93cd784f79009bea0e52",
+    "research/schedule_stream_visible.py": "6cc9b972216580a2eca42d7d0835f22bc12fde89436d881e8d91a5a5de3ce9d3",
+    "research/stream_visible_training.py": "ef87db398d0f6f57de386dc8590eaadb6d215e39e7636550fc6ef8ab45d257a0",
+    "research/stream_episodes.py": "68d80221ac669cca9b2bb9e9b32a3134ecdd87e6f4d69b7309cb6d957ae0a327",
+    "radial/stream_visible_reply.py": "107f7e208f98bf25a8426d549cc3930165894d908ab983be084f5d3e717a1031",
+    "radial/stream_visual_encoder.py": "8332b54ac3d60ae2f9440e5671713447e8791dca25224d4185ab474007f69cff",
+    "research/stream_visual_pretraining.py": "1adb984efd68ec15a9c8a738f063c95eb6e001df5132052cd8fc16ab59706b68"
+  },
+  "rejected": {
+    "spans": {
+      "requests": 3,
+      "inputs": 12707,
+      "outputs": 33,
+      "actions": 6
+    },
+    "passage": {
+      "requests": 0,
+      "inputs": 0,
+      "outputs": 0,
+      "actions": 0
+    },
+    "shelf": {
+      "requests": 0,
+      "inputs": 0,
+      "outputs": 0,
+      "actions": 0
+    },
+    "transducer": {
+      "requests": 0,
+      "inputs": 0,
+      "outputs": 0,
+      "actions": 0
+    },
+    "pictures": {
+      "requests": 0,
+      "inputs": 0,
+      "outputs": 0,
+      "actions": 0
+    },
+    "parallel": {
+      "requests": 0,
+      "inputs": 0,
+      "outputs": 0,
+      "actions": 0
+    },
+    "numbers": {
+      "requests": 0,
+      "inputs": 0,
+      "outputs": 0,
+      "actions": 0
+    },
+    "scholar": {
+      "requests": 0,
+      "inputs": 0,
+      "outputs": 0,
+      "actions": 0
+    },
+    "curated": {
+      "requests": 381,
+      "inputs": 51225,
+      "outputs": 1106764,
+      "actions": 937877
+    },
+    "conversation": {
+      "requests": 4,
+      "inputs": 541,
+      "outputs": 10299,
+      "actions": 9885
+    },
+    "instruct": {
+      "requests": 11996,
+      "inputs": 2610179,
+      "outputs": 36066453,
+      "actions": 27363024
+    },
+    "illustrated": {
+      "requests": 0,
+      "inputs": 0,
+      "outputs": 0,
+      "actions": 0
+    }
+  },
+  "dev": {
+    "method": "dev",
+    "totals": {
+      "updates": 252,
+      "requests": 1290,
+      "padding_rows": 172,
+      "inputs": 495430,
+      "outputs": 229690,
+      "actions": 112932,
+      "input_capacity": 687168,
+      "action_capacity": 179968
+    },
+    "collections": {
+      "spans": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 95562,
+        "outputs": 1877,
+        "actions": 256
+      },
+      "passage": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 26453,
+        "outputs": 10556,
+        "actions": 1027
+      },
+      "shelf": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 22794,
+        "outputs": 3966,
+        "actions": 1059
+      },
+      "transducer": {
+        "passes": 1,
+        "requests": 10,
+        "inputs": 373,
+        "outputs": 200,
+        "actions": 32
+      },
+      "pictures": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 15116,
+        "outputs": 8197,
+        "actions": 5845
+      },
+      "parallel": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 12001,
+        "outputs": 10914,
+        "actions": 10732
+      },
+      "numbers": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 3028,
+        "outputs": 2402,
+        "actions": 1914
+      },
+      "scholar": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 72630,
+        "outputs": 8777,
+        "actions": 2462
+      },
+      "curated": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 45380,
+        "outputs": 20009,
+        "actions": 14312
+      },
+      "conversation": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 37256,
+        "outputs": 14196,
+        "actions": 10956
+      },
+      "instruct": {
+        "passes": 1,
+        "requests": 128,
+        "inputs": 164837,
+        "outputs": 148596,
+        "actions": 64337
+      }
+    }
+  },
+  "stages": [
+    {
+      "method": "all",
+      "totals": {
+        "updates": 45147,
+        "requests": 8396580,
+        "padding_rows": 328,
+        "inputs": 1855069965,
+        "outputs": 1017295224,
+        "actions": 634132504,
+        "input_capacity": 2100044160,
+        "action_capacity": 714427320
+      },
+      "collections": {
+        "spans": {
+          "passes": 1,
+          "requests": 210233,
+          "inputs": 181794210,
+          "outputs": 4531717,
+          "actions": 424877
+        },
+        "passage": {
+          "passes": 1,
+          "requests": 155381,
+          "inputs": 32237801,
+          "outputs": 12111713,
+          "actions": 1197521
+        },
+        "shelf": {
+          "passes": 1,
+          "requests": 2201793,
+          "inputs": 393832081,
+          "outputs": 64457098,
+          "actions": 18611427
+        },
+        "transducer": {
+          "passes": 1,
+          "requests": 9206,
+          "inputs": 368251,
+          "outputs": 182830,
+          "actions": 23364
+        },
+        "pictures": {
+          "passes": 1,
+          "requests": 320255,
+          "inputs": 35904393,
+          "outputs": 24933756,
+          "actions": 18111847
+        },
+        "parallel": {
+          "passes": 1,
+          "requests": 3043470,
+          "inputs": 295535295,
+          "outputs": 236819552,
+          "actions": 231933744
+        },
+        "numbers": {
+          "passes": 1,
+          "requests": 580189,
+          "inputs": 13170217,
+          "outputs": 10229338,
+          "actions": 8593793
+        },
+        "scholar": {
+          "passes": 1,
+          "requests": 236390,
+          "inputs": 113368901,
+          "outputs": 12585432,
+          "actions": 4329334
+        },
+        "curated": {
+          "passes": 1,
+          "requests": 274289,
+          "inputs": 43950376,
+          "outputs": 51712576,
+          "actions": 41356561
+        },
+        "conversation": {
+          "passes": 1,
+          "requests": 814557,
+          "inputs": 224898883,
+          "outputs": 89960718,
+          "actions": 64257643
+        },
+        "instruct": {
+          "passes": 1,
+          "requests": 421377,
+          "inputs": 459524922,
+          "outputs": 502513833,
+          "actions": 244265062
+        },
+        "illustrated": {
+          "passes": 1,
+          "requests": 129440,
+          "inputs": 60484635,
+          "outputs": 7256661,
+          "actions": 1027331
+        }
+      }
+    },
+    {
+      "method": "review",
+      "totals": {
+        "updates": 15133,
+        "requests": 4487422,
+        "padding_rows": 232,
+        "inputs": 1545591255,
+        "outputs": 179211097,
+        "actions": 50809533,
+        "input_capacity": 1725493824,
+        "action_capacity": 64090472
+      },
+      "collections": {
+        "spans": {
+          "passes": 3,
+          "requests": 630699,
+          "inputs": 545382630,
+          "outputs": 13595151,
+          "actions": 1274631
+        },
+        "passage": {
+          "passes": 1,
+          "requests": 155381,
+          "inputs": 32237801,
+          "outputs": 12111713,
+          "actions": 1197521
+        },
+        "shelf": {
+          "passes": 1,
+          "requests": 2201793,
+          "inputs": 393832081,
+          "outputs": 64457098,
+          "actions": 18611427
+        },
+        "transducer": {
+          "passes": 4,
+          "requests": 36824,
+          "inputs": 1473004,
+          "outputs": 731320,
+          "actions": 93456
+        },
+        "pictures": {
+          "passes": 1,
+          "requests": 320255,
+          "inputs": 35904393,
+          "outputs": 24933756,
+          "actions": 18111847
+        },
+        "parallel": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "numbers": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "scholar": {
+          "passes": 1,
+          "requests": 236390,
+          "inputs": 113368901,
+          "outputs": 12585432,
+          "actions": 4329334
+        },
+        "curated": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "conversation": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "instruct": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "illustrated": {
+          "passes": 7,
+          "requests": 906080,
+          "inputs": 423392445,
+          "outputs": 50796627,
+          "actions": 7191317
+        }
+      }
+    },
+    {
+      "method": "all",
+      "totals": {
+        "updates": 45147,
+        "requests": 8396580,
+        "padding_rows": 328,
+        "inputs": 1855069965,
+        "outputs": 1017295224,
+        "actions": 634132504,
+        "input_capacity": 2100044160,
+        "action_capacity": 714427320
+      },
+      "collections": {
+        "spans": {
+          "passes": 1,
+          "requests": 210233,
+          "inputs": 181794210,
+          "outputs": 4531717,
+          "actions": 424877
+        },
+        "passage": {
+          "passes": 1,
+          "requests": 155381,
+          "inputs": 32237801,
+          "outputs": 12111713,
+          "actions": 1197521
+        },
+        "shelf": {
+          "passes": 1,
+          "requests": 2201793,
+          "inputs": 393832081,
+          "outputs": 64457098,
+          "actions": 18611427
+        },
+        "transducer": {
+          "passes": 1,
+          "requests": 9206,
+          "inputs": 368251,
+          "outputs": 182830,
+          "actions": 23364
+        },
+        "pictures": {
+          "passes": 1,
+          "requests": 320255,
+          "inputs": 35904393,
+          "outputs": 24933756,
+          "actions": 18111847
+        },
+        "parallel": {
+          "passes": 1,
+          "requests": 3043470,
+          "inputs": 295535295,
+          "outputs": 236819552,
+          "actions": 231933744
+        },
+        "numbers": {
+          "passes": 1,
+          "requests": 580189,
+          "inputs": 13170217,
+          "outputs": 10229338,
+          "actions": 8593793
+        },
+        "scholar": {
+          "passes": 1,
+          "requests": 236390,
+          "inputs": 113368901,
+          "outputs": 12585432,
+          "actions": 4329334
+        },
+        "curated": {
+          "passes": 1,
+          "requests": 274289,
+          "inputs": 43950376,
+          "outputs": 51712576,
+          "actions": 41356561
+        },
+        "conversation": {
+          "passes": 1,
+          "requests": 814557,
+          "inputs": 224898883,
+          "outputs": 89960718,
+          "actions": 64257643
+        },
+        "instruct": {
+          "passes": 1,
+          "requests": 421377,
+          "inputs": 459524922,
+          "outputs": 502513833,
+          "actions": 244265062
+        },
+        "illustrated": {
+          "passes": 1,
+          "requests": 129440,
+          "inputs": 60484635,
+          "outputs": 7256661,
+          "actions": 1027331
+        }
+      }
+    },
+    {
+      "method": "review",
+      "totals": {
+        "updates": 15133,
+        "requests": 4487422,
+        "padding_rows": 232,
+        "inputs": 1545591255,
+        "outputs": 179211097,
+        "actions": 50809533,
+        "input_capacity": 1725493824,
+        "action_capacity": 64090472
+      },
+      "collections": {
+        "spans": {
+          "passes": 3,
+          "requests": 630699,
+          "inputs": 545382630,
+          "outputs": 13595151,
+          "actions": 1274631
+        },
+        "passage": {
+          "passes": 1,
+          "requests": 155381,
+          "inputs": 32237801,
+          "outputs": 12111713,
+          "actions": 1197521
+        },
+        "shelf": {
+          "passes": 1,
+          "requests": 2201793,
+          "inputs": 393832081,
+          "outputs": 64457098,
+          "actions": 18611427
+        },
+        "transducer": {
+          "passes": 4,
+          "requests": 36824,
+          "inputs": 1473004,
+          "outputs": 731320,
+          "actions": 93456
+        },
+        "pictures": {
+          "passes": 1,
+          "requests": 320255,
+          "inputs": 35904393,
+          "outputs": 24933756,
+          "actions": 18111847
+        },
+        "parallel": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "numbers": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "scholar": {
+          "passes": 1,
+          "requests": 236390,
+          "inputs": 113368901,
+          "outputs": 12585432,
+          "actions": 4329334
+        },
+        "curated": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "conversation": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "instruct": {
+          "passes": 0,
+          "requests": 0,
+          "inputs": 0,
+          "outputs": 0,
+          "actions": 0
+        },
+        "illustrated": {
+          "passes": 7,
+          "requests": 906080,
+          "inputs": 423392445,
+          "outputs": 50796627,
+          "actions": 7191317
+        }
+      }
+    },
+    {
+      "method": "all",
+      "totals": {
+        "updates": 45147,
+        "requests": 8396580,
+        "padding_rows": 328,
+        "inputs": 1855069965,
+        "outputs": 1017295224,
+        "actions": 634132504,
+        "input_capacity": 2100044160,
+        "action_capacity": 714427320
+      },
+      "collections": {
+        "spans": {
+          "passes": 1,
+          "requests": 210233,
+          "inputs": 181794210,
+          "outputs": 4531717,
+          "actions": 424877
+        },
+        "passage": {
+          "passes": 1,
+          "requests": 155381,
+          "inputs": 32237801,
+          "outputs": 12111713,
+          "actions": 1197521
+        },
+        "shelf": {
+          "passes": 1,
+          "requests": 2201793,
+          "inputs": 393832081,
+          "outputs": 64457098,
+          "actions": 18611427
+        },
+        "transducer": {
+          "passes": 1,
+          "requests": 9206,
+          "inputs": 368251,
+          "outputs": 182830,
+          "actions": 23364
+        },
+        "pictures": {
+          "passes": 1,
+          "requests": 320255,
+          "inputs": 35904393,
+          "outputs": 24933756,
+          "actions": 18111847
+        },
+        "parallel": {
+          "passes": 1,
+          "requests": 3043470,
+          "inputs": 295535295,
+          "outputs": 236819552,
+          "actions": 231933744
+        },
+        "numbers": {
+          "passes": 1,
+          "requests": 580189,
+          "inputs": 13170217,
+          "outputs": 10229338,
+          "actions": 8593793
+        },
+        "scholar": {
+          "passes": 1,
+          "requests": 236390,
+          "inputs": 113368901,
+          "outputs": 12585432,
+          "actions": 4329334
+        },
+        "curated": {
+          "passes": 1,
+          "requests": 274289,
+          "inputs": 43950376,
+          "outputs": 51712576,
+          "actions": 41356561
+        },
+        "conversation": {
+          "passes": 1,
+          "requests": 814557,
+          "inputs": 224898883,
+          "outputs": 89960718,
+          "actions": 64257643
+        },
+        "instruct": {
+          "passes": 1,
+          "requests": 421377,
+          "inputs": 459524922,
+          "outputs": 502513833,
+          "actions": 244265062
+        },
+        "illustrated": {
+          "passes": 1,
+          "requests": 129440,
+          "inputs": 60484635,
+          "outputs": 7256661,
+          "actions": 1027331
+        }
+      }
+    }
+  ],
+  "seed": 8122952,
+  "files": {
+    "0-batch.npy": "f2b1dc22afacabfa720dd17e0bc2c17e8c9cb5dc18697f347df39de7793d671c",
+    "0-rows.npy": "5f8fc6db7a273efca17d170a85542429fbb85ba752d03f5227b04f08c56f9f66",
+    "1-batch.npy": "a3363b3c9c09a4d0f997369e8f495b95152f8c73b8e67345a61441f722534470",
+    "1-rows.npy": "58814cccc7eb57d6a1dd7b0b640dc2e8a895e899b385929c8d107a5a2d7f9a24",
+    "2-batch.npy": "4c789aa909c38877e2a3ada20a1a59301191e2b3c47d67a1c751b8cf91b90167",
+    "2-rows.npy": "f17f73839a440f72f72ab6d73bd2025b0bcbf0957cd846579cd59934b3292c42",
+    "3-batch.npy": "80ae4c9fa69e49c9f4ff7c83538c5093c82ffe6976932f6af92ae93c850e24e5",
+    "3-rows.npy": "876559705f8067aa8ed5f45dcda9d2183236ab51bcb722b591538f06287cd777",
+    "4-batch.npy": "58416f52f1d705b92e203b4e70c04800a3b32bf7159b23b5507ca00e09a93dff",
+    "4-rows.npy": "101dde45b86b82fbf29a68afd521b76ff2a06811979838264fd3ff59d051b91a",
+    "dev-batch.npy": "34461615de1b601340635b9f633fdfc6ad8695e00b003cfad2b3760471f6093a",
+    "dev-rows.npy": "168577089d3d2bd68ed3651d6356599de58de210c7aaef2f1d65a7f968fd3482"
+  },
+  "cost": {
+    "peak_bytes": 3804401664,
+    "swap_bytes": 0,
+    "seconds": 15.984829612076283,
+    "cpu_seconds": 16.602776593,
+    "cpu": 1
+  }
+}
