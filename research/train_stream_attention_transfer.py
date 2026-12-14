@@ -108,6 +108,55 @@ def verify_batch(page):
         assert not features[q + p :].any() and not keys[q + p :].any()
 
 
+@torch.inference_mode()
+def check_transfer(net, training, bank):
+    """Describe the auxiliary law before discarding its head. Training records only."""
+    if net.head is None:
+        return None
+    from research.stream_attention_transfer import teacher, discrepancy
+
+    net.eval()
+    ids = np.arange(16, dtype="i8")
+    n = training.rows[ids]
+    width = int(np.max(n["question"].astype(int) + n["page"].astype(int)))
+    page, _ = training.batch(width, ids)
+    verify_batch(page)
+    _, h = net.student(visual(page), bank, states=True)
+    y = net.head(h)
+    m, t = teacher(page.attention, page.sizes, net.student.arm == "shifted")
+    loss = discrepancy(y, m, t)
+    stats = []
+    # Use a separate float64 calculation for the divergence and the headwise certificate.
+    for a, b, mask, r in zip(page.attention, y, m, loss, strict=True):
+        q = b[mask].double().softmax(0)
+        ref = 2.0 ** (-a[mask].double() / 6)
+        p = ref / ref.sum(0)
+        if net.student.arm == "shifted":
+            p = p.roll(len(p) // 2, 0)
+        kl = (p * (p.log() - q.log())).sum(0)
+        assert abs(float(kl.mean() - r)) < 1.0e-4 and (kl > -1e-12).all()
+        d = (p.sqrt() - q.sqrt()).square().sum(0)
+        assert (kl + 1e-12 >= d).all()
+        v = p.topk(2, dim=0).values
+        gap = v[0].sqrt() - v[1].sqrt()
+        strict = gap > 0
+        exact = p.argmax(0) == q.argmax(0)
+        cert = gap.square() > 2 * kl + 1.0e-12
+        assert not (cert & ~exact).any()
+        stats.append(
+            dict(
+                positions=len(p),
+                heads=len(kl),
+                unique=int(strict.sum()),
+                matched=int((exact & strict).sum()),
+                certified=int(cert.sum()),
+                mean_kl=float(kl.mean()),
+                root_squared=float(d.mean()),
+            )
+        )
+    return stats
+
+
 def train(arm, pin):
     t = perf_counter()
     lens.numerical()
@@ -216,6 +265,7 @@ def train(arm, pin):
         torch.cuda.synchronize()
         elapsed = perf_counter() - clock
         energy_after = lens.energy(run.gpus)
+        auxiliary_check = check_transfer(net, training, bank)
         state = tensors(net.student)
         assert all("head" not in k and "mass" not in k for k in state)
         assert all(torch.isfinite(p).all() for p in state.values())
@@ -232,6 +282,7 @@ def train(arm, pin):
             teacher_parameters=COUNT[arm] * 128,
             file_bytes=file.stat().st_size,
             positions_verified=10,
+            auxiliary_check=auxiliary_check,
             **contract,
             file=str(file),
             evidence=evidence,
