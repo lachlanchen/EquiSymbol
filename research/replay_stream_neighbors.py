@@ -207,7 +207,14 @@ def replay(pin):
     for k, groups in observed.items():
         for name, c in groups.items():
             report = result["groups"][name]["arms"][k]
-            assert all(report["counts"][p] == v for p, v in c.items())
+            # The scorer allocates distance bins while iterating true sites.
+            # Empty pages have no such bins. Only the zero-target group can omit them.
+            absent = c.keys() - report["counts"].keys()
+            if absent:
+                assert name == "ordinary" and c["target"] == report["counts"]["target"] == 0
+                assert absent == {"close", "apart", "close_clean", "apart_clean"}
+                assert all(c[p] == 0 for p in absent)
+            assert all(report["counts"][p] == v for p, v in c.items() if p not in absent)
             if c["target"] + c["proposed"]:
                 assert math.isclose(2 * c["hit"] / (c["target"] + c["proposed"]), report["f1"])
     for k, v in per_file.items():
