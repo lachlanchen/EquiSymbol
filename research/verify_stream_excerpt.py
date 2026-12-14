@@ -48,7 +48,7 @@ def formats(kind, text, page, joint):
         return [dict(bytes=[app.io.data(b) for b in blobs])], blobs
     if kind in ("native", "partner"):
         symbols = vocabulary() if kind == "native" else partner_bytes()
-        ids = symbols.encode(text)
+        ids = list(symbols.encode(text))
         table = symbols.vocabulary if kind == "native" else symbols.words
         return [{kind: ids}], [table[i] for i in ids]
     if kind == "frames":
