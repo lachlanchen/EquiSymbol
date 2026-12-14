@@ -142,3 +142,38 @@ def test_sharp_coupling_preserves_all_categorical_outcomes():
         common = [sorted(row, key=lambda x: x != 1) for row in laws]
         assert all(Counter(x) == Counter(y) for x, y in zip(laws, common))
         assert sum(all(x == 1 for x in col) for col in zip(*common)) == min(f)
+
+
+def test_compatible_historical_trials_and_offsets():
+    from research import emit_stream_swaps as emit, grade_stream_swaps as grade
+
+    def case(view="typed", length=10):
+        return dict(
+            section="transfer" if view == "original" else "primary", sizes=[70, length], view=view
+        )
+
+    assert len(emit.scheduled(case())) == 3
+    assert len(emit.scheduled(case("mixed"))) == 6
+    assert not emit.scheduled(case("original", 891))
+    assert len(emit.scheduled(case("original", 890))) == 3
+    x = case()
+    base = x | dict(arms={"shift": 1}, scores={"shift": 2})
+    updates = x | dict(arms=dict(worst=3), scores=dict(worst=4))
+    groups, offsets = grade.joined([updates | dict(arms={a: 3 for a in emit.fit.ARMS})], [base])
+    assert groups["primary"][0]["arms"]["shift"] == 1
+    assert list(offsets.values()) == [3840] * 4
+
+
+def test_known_address_not_the_best_answer():
+    from research import grade_stream_swaps as grade
+    import pytest
+
+    x = np.full((2, 96), -np.inf, dtype="<f4")
+    x[0, :2] = np.log([0.3, 0.5])
+    x[1, 0] = np.log(0.2)
+    assert np.exp(grade.logpost(x.tobytes(), 2, 1)) == pytest.approx(0.2)
+    a = grade.compare([1, 1, 0, 0], [0, 1, 1, 0])
+    assert a["wins"] == a["losses"] == 1 and a["lower"] < 0 < a["upper"]
+    assert grade.compare([1, 1], [0, 0])["lower"] == 1
+    with pytest.raises(ValueError):
+        grade.compare([], [1])
