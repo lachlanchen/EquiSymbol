@@ -1,0 +1,479 @@
+{
+  "bindings": {
+    "research/prepare_stream_pages.py": "ef716e0741709112940bc3589fbde16aab64f4edd7363b5e35e9d43128b5f120",
+    "research/stream_page_index.py": "34f37102d433ad537cf97a1e051f0295007cbca88e85bf2b54826faddfffc271",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/research/stream_page_index.cpp": "fec94e27b986803686e5c036cd84f8b411f863c64342cdc9cfde0ab4fe0ad796",
+    "research/emit_stream_inline.py": "6b5e84aada0e87bc2713ebde272bc8f22425db1d03619fb3fa63facfdce2e36c",
+    "research/stream_legend.py": "ff0ebf3db8f0bfe11a3a63bd832217d647e3dd76479d1b89f7007f7b9801457e",
+    "research/stream_mixture.py": "f3caabddf40d9c86ee330a788e32ccfb27a08a3f8a88ded7b876529dbe2a2aa6",
+    "radial/stream_selection_base.py": "46063a15e72cc91d90eccdef3258d6a2dbb6e12b9a04ef80f7635bf09137216d",
+    "radial/stream_optical_words.py": "e0e68afc298583b3f79ccee08b4ef84490fa50b3a105a577e0aaad51e14c1f80",
+    "radial/stream_reading_pixels.py": "c7cb1d1f4ac8cf6836c05aaaed2a5fb9b684e534e1015027e1411edce47c4960",
+    "radial/stream_typebank.py": "6f358b6b0a56409a353a23a5574277e675f8e5469abea56cd0187e4726ce4c44",
+    "radial/stream_unlabelled_reader.py": "d9c69504bf9819b200aa8399c9f6f68bf5ddd48f41c193bd678ca38daa3443ac",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "radial/stream_atlas.py": "4c62c3591612459448bd1986bcb414b3f2263ee3002a0f5e5f92900e51846b79",
+    "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+    "radial/stream_actions.py": "5fe4b77660f43f1dd3ad8e5789ba34cbf8eca9637c0c38582a88569370888775",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "evidence/stream-v1/pretrain/mixture.json": "2bfb5ccbd70a3afcc8498bc792006c90ac34a37284b61a5232d864c895ecc71a",
+    ".local/stream-v1/corpus-training/excluded.json": "130f36edf7b4fbd9068cc0441a9ed7acbd6b6f1804fedb80049dc110beabd62c",
+    "evidence/stream-v1/assistant/model.json": "e9a54e35e12f22ba3a0f013723ceebbde2fe7056f86559a15031a203b50de608",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "models/glyph-stream/reading/cuts/eye.safetensors": "12e472308f02e97d92c33046f3c400cbae35c54e593b1276cfe86f2b9949d11e",
+    "evidence/stream-v1/reading-layer/sources.json": "f055644cdfb530f9c3dfcb332bdfdec8864a860eb7a29dc52ed34519e4b40bf3",
+    "evidence/stream-v1/reading-layer/paint.json": "49cc9977112cbca6a262332f6601f216b73db9b1cdc6b86580b35989f12ee2d3",
+    "evidence/stream-v1/reading-layer/features.json": "29c45d869e0f48cccd8a4af93484311500e03a0744b31aadc0025eb7ee469d61",
+    "evidence/stream-v1/ancient/manuscripts/reading/adaptation/fit.json": "b00e8e63379ea75fd65d0199ad44e24e09a35af2b9e13c2bf30bbbffe7e25325",
+    "evidence/stream-v1/page-encoder/preparation.md": "d4a57a9c24e03154927049d6037490697d0b2d2a09e49fc6b308d7a23dbb8277",
+    "evidence/stream-v1/documents/early-books.json": "aa908d8b70f02d577ab70bc9a011918f0de7e66fe54212fe2327b5490d09a0b5",
+    ".local/stream-v1/documents/early-books/fit.u16": "831746f238774091635f99baafba1f0267cd488310f8920e24b35de4dacc9496",
+    ".local/stream-v1/documents/early-books/fit.idx": "923d2ec8b3332f0aab01b1712e60267e76b32d16269edeb59cc352ed3687db47",
+    ".local/stream-v1/documents/early-books/dev.u16": "296b0e7cb071946396826b168a80e6fd43ad82057cb379ce2acec56205780d26",
+    ".local/stream-v1/documents/early-books/dev.idx": "d7c2ad84fb6a69b5236ca3021274aadaa69ab83f071f9a26c4c2cbd1c457ebcb",
+    "evidence/stream-v1/documents/minimind.json": "33f414c140f608d8a5dd1b6bff83f7e5c0b3d2e8fec09814341a0a3871eb77d6",
+    ".local/stream-v1/documents/minimind/fit.u16": "8f8e90a9e3daf0dd160c119d2f5dab7dd29d39e51945a7a0ca9997619972df4f",
+    ".local/stream-v1/documents/minimind/fit.idx": "d9662cb9c936b5cd7f8c6fe0b3765edbb54ac96ff27c4f9374491baa39ed3408",
+    ".local/stream-v1/documents/minimind/dev.u16": "48a25fc03823a69f5feef50ed2845d445022619323b860d84dbc8340e2334887",
+    ".local/stream-v1/documents/minimind/dev.idx": "e272c7b2cc2791f5bc2bac28d4deaa2a5ed1ffa55a807f7b49c72e285312c94d",
+    "evidence/stream-v1/documents/wikipedia-en.json": "05c6a5978b618233ccb39bbb49c2dbd07d299c2de5bbcf704285e2dd88d6c1e3",
+    ".local/stream-v1/documents/wikipedia-en/fit.u16": "c2ebddda0171816a6aee4318fba363714ad2138e0ea171a7de87650da000dfb3",
+    ".local/stream-v1/documents/wikipedia-en/fit.idx": "549eac37cc3336078662dca5aa223b73ffe8ed8a96d4fd4be1ee52e6be783440",
+    ".local/stream-v1/documents/wikipedia-en/dev.u16": "b6f6b225ef273ccbb41bd04c01836aa8f939161c18592acbd66fe69ab478193b",
+    ".local/stream-v1/documents/wikipedia-en/dev.idx": "c0ee07c8cd1e428300298f20cd5f1552965d8cf13c2d6c5a81a3c4c6f886b739",
+    "evidence/stream-v1/documents/wikipedia-zh.json": "525f13344f8e7e664ceb7f97cf7c21dd3749fa7182b5829e913a2c71091355e7",
+    ".local/stream-v1/documents/wikipedia-zh/fit.u16": "97cb83e8c8bba1735e0ea7d69490803b6b5c0118c7dd4ace597da290b41e40f9",
+    ".local/stream-v1/documents/wikipedia-zh/fit.idx": "57c8a0f1d51f7c662b37bcc29b56a1c8d0f57c727e9e9d9fdec7297ef8ba5b4f",
+    ".local/stream-v1/documents/wikipedia-zh/dev.u16": "2800498cd9642b29fbec4ab87bc33b424d124569b5255ac0190b5ceeaa84abd6",
+    ".local/stream-v1/documents/wikipedia-zh/dev.idx": "aa0925ea5345ea0f5458078787de7b251da42cf63f48d824eabb7df2d9d84197",
+    "evidence/stream-v1/documents/cosmopedia.json": "d808b11d51ecc9e16118b5b4f9d2e49b3d004219a81dfa0ef78d08705a3047ba",
+    ".local/stream-v1/documents/cosmopedia/fit.u16": "b299d6b2db7a8da99e207009160993226c32aff4f78f1f024ec5953b0c0e2380",
+    ".local/stream-v1/documents/cosmopedia/fit.idx": "e0a2b6c9d3d286b75c101a103db9892c424fe0cee7ef12895e1abaeaf811f5b4",
+    ".local/stream-v1/documents/cosmopedia/dev.u16": "3c510c3a84aa1d02f4539ebe473779b0625f1d5858b7da30b6375e6752b7ad12",
+    ".local/stream-v1/documents/cosmopedia/dev.idx": "1da222e3995318b27a3e68a84eb628c4444586a382d13320f430e7e3bd11f758",
+    "evidence/stream-v1/documents/csg.json": "8657c121d23e79a864405e26cbd4b81fb13135d57f55358a55f496726e8bfeba",
+    ".local/stream-v1/documents/csg/fit.u16": "86d5edd7aca1fa60f9d2d682df88d01a3c7391d6fe894ca8d9a21f63de777024",
+    ".local/stream-v1/documents/csg/fit.idx": "54634d7763ed37e7630f4b9c8e8b1874b2423ec203ec152c8a9303c9e6915e66",
+    ".local/stream-v1/documents/csg/dev.u16": "7f7f901d617246219dd0e8e4db15cbede7b47701772679263d238c2cbb447e19",
+    ".local/stream-v1/documents/csg/dev.idx": "2a020ea1f511739b6835a6d8e3ba0ef386515a34ff2c278c04ab342e32311d5c",
+    "evidence/stream-v1/documents/fineweb.json": "75ae46c5d9b57b842b5a02fe290e06feb5d918111de492188463c1d22347eb19",
+    ".local/stream-v1/documents/fineweb/fit.u16": "daff78a694f090fa0f8a9c783c605ffcb7fd8ad708cbd5867c7bb38e987a7c14",
+    ".local/stream-v1/documents/fineweb/fit.idx": "f07830e95190347c981640630ce6c675cfc9be1410f080cb2603852e79406af8",
+    ".local/stream-v1/documents/fineweb/dev.u16": "286ffe4905dbdd74a4b1f47af97bfe30c1c2d0f3e453967cd71650b33366cc5a",
+    ".local/stream-v1/documents/fineweb/dev.idx": "ca23c89b0e2a686ac65a0d076b6ed98303685c3292246689678cf11ecd6d5ddd",
+    "evidence/stream-v1/documents/stories.json": "2f6c15bcb11b08001459b181a3fbd737279e9e553770d0267effc9dafebf040b",
+    ".local/stream-v1/documents/stories/fit.u16": "4b7c1b727535bec3ebfeb29a89334fdb152a82145aaafce2271a04100aa787e8",
+    ".local/stream-v1/documents/stories/fit.idx": "74807e6a537b4d8b73f07074dedbb4903073abf874c150bb76ef9c16646503ff",
+    ".local/stream-v1/documents/stories/dev.u16": "32f5f8271dadf01753a2979183da1a761a0565aa8354758ca07cd5595d9b167e",
+    ".local/stream-v1/documents/stories/dev.idx": "deccb542d3513521b0d2a09a28e93b97175d29d52491e375195d0f3d29b8d36b",
+    "evidence/stream-v1/documents/library.json": "e4c746bc5a14258adb6ac352954ac431011c83569385b8661f37342d807800f9",
+    ".local/stream-v1/documents/library/fit.u16": "3e2d50282e24fa72175316da5f3cf912e02c3bdcb13753183ae04ff46f45d7e2",
+    ".local/stream-v1/documents/library/fit.idx": "940d1d36bfaddc7ec06380b70af1c803138e58f6a99c5d38510f9d677b140a1f",
+    ".local/stream-v1/documents/library/dev.u16": "768c3e5afd38e4bfd06651f156366ba290b789d7af5a861f109fb2fc58f22fed",
+    ".local/stream-v1/documents/library/dev.idx": "9634ad36f0ed97d353115f4c6bcd891f17dca4c6df944c03af1e8258b81f061d",
+    "evidence/stream-v1/documents/finemath.json": "df868b78aae188d82ddc5e3aeb3cb600b805b2b4cd4ebdb99c835820a9818fec",
+    ".local/stream-v1/documents/finemath/fit.u16": "63d3d93bae7bd6e5ff948500f842717036b3f600107eb8a63a26c920e1f3ef8e",
+    ".local/stream-v1/documents/finemath/fit.idx": "e4ebbdbf5a96e1f34cf73733db2cc702b82405ae86a2e81df7adc7273e2fe7a1",
+    ".local/stream-v1/documents/finemath/dev.u16": "2f3037381ccc54fb74cdd9f24d967573da8eef05124ff99a54a877c83c5a5a6b",
+    ".local/stream-v1/documents/finemath/dev.idx": "c5a36b6d5a4f5738460985ac829c4ebc27e9bafb2d7f21770203cac1b8f3eae2",
+    "evidence/stream-v1/documents/more-wiki.json": "ccbd89974107c53284eac3a9f7221087c78ee1e8ad6f5ce0f342d27e504d7266",
+    ".local/stream-v1/documents/more-wiki/fit.u16": "1f43869920133e991af7784fbe1e67e5e381ca507668f0a12bd86795b06bfd0d",
+    ".local/stream-v1/documents/more-wiki/fit.idx": "3d5834450620179c40fd69f8e990098f6685b39758e565195190e576159a2bfd",
+    ".local/stream-v1/documents/more-wiki/dev.u16": "e0e31823ca97b7f813cdeb2d46ace8d3abc503e41d35103757648a25102ded75",
+    ".local/stream-v1/documents/more-wiki/dev.idx": "254bd3482146edd5719778306babcafeb1aeb2f3676461ef2dea2fc9eb595bfa",
+    "evidence/stream-v1/documents/more-csg.json": "8434d4ec6325c56ca232c4695edd0ecce1e4d28eafc6711e5ce54e9b3181ee68",
+    ".local/stream-v1/documents/more-csg/fit.u16": "160f55ce1bc1249090eda9ed9ab3de24ca9ebeb2cfac49405db9783a88c99d6b",
+    ".local/stream-v1/documents/more-csg/fit.idx": "339f566dfc331c2487d667871abc5e28a40816da73a808dd14b14440e032f21e",
+    ".local/stream-v1/documents/more-csg/dev.u16": "3f1c7c7bd00198853670ddfd270dece3ad403eb2577472b4ae93ce7c3cd0f3a2",
+    ".local/stream-v1/documents/more-csg/dev.idx": "5b885db14be35b1adf6f98f7c96f716b40089f4241cc0f76bbdfe62f4c4f489e",
+    "evidence/stream-v1/documents/textbooks.json": "1719e143aafd7b084fe3da75aa64ad9e6a486a8e2d631baff576e28c2520a0e4",
+    ".local/stream-v1/documents/textbooks/fit.u16": "cf487f44d8b817bdf54c217bc7f524d01b4676d917564276ce9f58bd8739af1d",
+    ".local/stream-v1/documents/textbooks/fit.idx": "f29bf8f5cb55030998d5620013eb9d392f144c6f7434f07ecea75fa7032d6f61",
+    ".local/stream-v1/documents/textbooks/dev.u16": "04e27355bf14341366348ccad1d59b0c9287d3afde72c99d9f42162bd954be52",
+    ".local/stream-v1/documents/textbooks/dev.idx": "4fd7da97a2b9d43096d77b634c3928358df68795242ef0057be8106bb1a1f08f",
+    ".local/stream-v1/reading-layer/observations/fit.safetensors": "78b1de3aa8dbfbc8c27eb16f77d6fc30d51ecddd5a8f5737340fd2448f04dba2",
+    ".local/stream-v1/reading-layer/sources/alphabet.txt": "a67e4f67d45be272f0edbac49212dbb57aa12137e2c28f58e0ca1260ea83554f"
+  },
+  "files": {
+    "dev-cosmopedia.idx": "b7cb66218f101654e1699f5f462fb8bd7b2524373c89bfa5e1f4cc72bb357084",
+    "dev-csg.idx": "22ba2054bd830a10850a780e75a89fefff08ad6f029b8a485f4ff2d98da942a3",
+    "dev-early-books.idx": "7744f36551c75da0928eee3f168fd48a396b305a226c5eb7ab13119ce9b57528",
+    "dev-finemath.idx": "338fdcc6af54a8b068a94e7ca5c03499b3fafc9b9dc9a64d7aca4ac496aeecf6",
+    "dev-fineweb.idx": "e713aa99afe0e7830b225a4a31a08895b2b612a8eeb06c2893d8edf387363b3a",
+    "dev-library.idx": "b28381d11a2a544a4c53fc57ae6a26d47a0f749c9690d2539028863627825cde",
+    "dev-minimind.idx": "1158c89d08dbdab44c447b2a657f255805c722d2ea9dac3f6ce0cddd329fa71a",
+    "dev-more-csg.idx": "28b233254c0cceaee568e01749154835f221bfa3c4c8540e2dbc54835862c0ed",
+    "dev-more-wiki.idx": "b52a3d0bec3f25dbbf2fd0c19734fdb24cb6d14d51b2dcad7218d7f7d25047a4",
+    "dev-stories.idx": "934c9a549c0d10463551cfcf1071f577b5fd90dae4075efe05d94692cc200da1",
+    "dev-textbooks.idx": "5fa1f1ebd716aec2d6e54b868d4949bc2a6b7a6211a1958e63d58dd5b6e6a2df",
+    "dev-wikipedia-en.idx": "91165332239a77ce841931a6b04cfdd89bccd4c09b5eb2e87d37665c04d298d5",
+    "dev-wikipedia-zh.idx": "8666d6980b75f7519352123f0146d096a17893a5ca0ff8ab53996b485bc62ba4",
+    "dev.counts": "733e3cf9cc5ce9f3ead35ab2810e084d3968e0959589492c633cb1f4080258ac",
+    "fit-cosmopedia.idx": "cc5597ac5113e6eb03f4ef586a00bef98aaa453de5cb353ae21e8259d0342dd5",
+    "fit-csg.idx": "d3a6e6b2cd901347ec6038b98fa2ca25ee522e066e8ea592176066cc20945024",
+    "fit-early-books.idx": "da23ab3c5f302a1f4aa4ae51de2e3f12db33720766a8e80d1010b7e53c5c23bd",
+    "fit-finemath.idx": "87241da0e5bb693b00c99c923277f861c68e132ef2f15d3d276e4cb1860699c5",
+    "fit-fineweb.idx": "e34e7445d94e017e92eb23ba219b2bba33acdc6688b2a6be40938ca914a436fa",
+    "fit-library.idx": "0519672019506ff5334516466cc90ecd64835bb5740cea51255539d0183d3304",
+    "fit-minimind.idx": "e889235e33746d33d36bcfd10ef097631a010cc29c4869f2719ea00d0e526f6a",
+    "fit-more-csg.idx": "a62bc068ecdec3922dba2da37ecd6195d374458ab37d2da3dccc69ce3edb4e0f",
+    "fit-more-wiki.idx": "5de287c1879ba9d2e6e6c6a83f51464890252a7ff7e9b95a9484d33a62e1d6f5",
+    "fit-stories.idx": "d0797478b61078c2b95407fabe2b976e56bbc1a135b4a8c7ac55e3b6b1730b08",
+    "fit-textbooks.idx": "1ccde549a9f930da06f2f8329271f22bc6a5ed91ca44da9da2b2ffae256f8297",
+    "fit-wikipedia-en.idx": "6599a628b7829b85cd2c2eb71ca4f436f4cdf542655a0b237eca5e954f249e45",
+    "fit-wikipedia-zh.idx": "d63d5b8fe490df8ed37a47dc1765426608442f6f3e2d19dc221b926cfdc7361e",
+    "fit.counts": "84ef12cea7d8341020d0ac32fb9ef20bb39a594ecdbc0bc43272b7448810fd8b",
+    "typed.safetensors": "d9a39ba521baf52854ca9e083bfa7572d65e8a3d870ea8e1f01aebf15f0f251d"
+  },
+  "window": 768,
+  "seed": 685213,
+  "fit": {
+    "groups": {
+      "early-books": {
+        "records": 65389,
+        "glyphs": 30711937,
+        "positions": 30842715,
+        "padding": 165,
+        "pages": 40160,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 361223
+        }
+      },
+      "minimind": {
+        "records": 1247273,
+        "glyphs": 478917006,
+        "positions": 481411552,
+        "padding": 32,
+        "pages": 626838,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 31932
+        }
+      },
+      "wikipedia-en": {
+        "records": 310422,
+        "glyphs": 1042102483,
+        "positions": 1042723327,
+        "padding": 257,
+        "pages": 1357713,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 234904
+        }
+      },
+      "wikipedia-zh": {
+        "records": 1333111,
+        "glyphs": 1036903534,
+        "positions": 1039569756,
+        "padding": 420,
+        "pages": 1353607,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 72143
+        }
+      },
+      "cosmopedia": {
+        "records": 346118,
+        "glyphs": 1278056384,
+        "positions": 1278748620,
+        "padding": 564,
+        "pages": 1665038,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 296802
+        }
+      },
+      "csg": {
+        "records": 226828,
+        "glyphs": 669529964,
+        "positions": 669983620,
+        "padding": 380,
+        "pages": 872375,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 193791
+        }
+      },
+      "fineweb": {
+        "records": 805776,
+        "glyphs": 3736459900,
+        "positions": 3738071452,
+        "padding": 356,
+        "pages": 4867281,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 303482
+        }
+      },
+      "stories": {
+        "records": 2714059,
+        "glyphs": 2181818281,
+        "positions": 2187246399,
+        "padding": 705,
+        "pages": 2847978,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 65312
+        }
+      },
+      "library": {
+        "records": 1029608,
+        "glyphs": 71039520,
+        "positions": 73098736,
+        "padding": 272,
+        "pages": 95181,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 6817
+        }
+      },
+      "finemath": {
+        "records": 296375,
+        "glyphs": 1371858037,
+        "positions": 1372450787,
+        "padding": 541,
+        "pages": 1787046,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 306502
+        }
+      },
+      "more-wiki": {
+        "records": 310886,
+        "glyphs": 853302802,
+        "positions": 853924574,
+        "padding": 34,
+        "pages": 1111881,
+        "excluded": 1,
+        "windows_checked": {
+          "records": 82,
+          "positions": 201806
+        }
+      },
+      "more-csg": {
+        "records": 227009,
+        "glyphs": 667675845,
+        "positions": 668129863,
+        "padding": 185,
+        "pages": 869961,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 212949
+        }
+      },
+      "textbooks": {
+        "records": 345148,
+        "glyphs": 1273952885,
+        "positions": 1274643181,
+        "padding": 387347,
+        "pages": 1660196,
+        "excluded": 1034,
+        "windows_checked": {
+          "records": 82,
+          "positions": 313394
+        }
+      }
+    },
+    "records": 9258002,
+    "glyphs": 14692328578,
+    "pages": 19155255,
+    "seconds": 79.15622772462666,
+    "binary": "955c50e092320a7d5b64837364cdc39147993fc1bf80cbfac84c123dff530e81"
+  },
+  "dev": {
+    "groups": {
+      "early-books": {
+        "records": 31,
+        "glyphs": 2058,
+        "positions": 2120,
+        "padding": 184,
+        "pages": 3,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 31,
+          "positions": 2120
+        }
+      },
+      "minimind": {
+        "records": 588,
+        "glyphs": 224865,
+        "positions": 226041,
+        "padding": 519,
+        "pages": 295,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 28208
+        }
+      },
+      "wikipedia-en": {
+        "records": 141,
+        "glyphs": 413550,
+        "positions": 413832,
+        "padding": 120,
+        "pages": 539,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 81,
+          "positions": 257121
+        }
+      },
+      "wikipedia-zh": {
+        "records": 630,
+        "glyphs": 449915,
+        "positions": 451175,
+        "padding": 409,
+        "pages": 588,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 72103
+        }
+      },
+      "cosmopedia": {
+        "records": 167,
+        "glyphs": 652270,
+        "positions": 652604,
+        "padding": 196,
+        "pages": 850,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 80,
+          "positions": 333192
+        }
+      },
+      "csg": {
+        "records": 119,
+        "glyphs": 314611,
+        "positions": 314849,
+        "padding": 31,
+        "pages": 410,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 209861
+        }
+      },
+      "fineweb": {
+        "records": 369,
+        "glyphs": 1570811,
+        "positions": 1571549,
+        "padding": 547,
+        "pages": 2047,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 379214
+        }
+      },
+      "stories": {
+        "records": 1308,
+        "glyphs": 1031515,
+        "positions": 1034131,
+        "padding": 365,
+        "pages": 1347,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 81,
+          "positions": 63600
+        }
+      },
+      "library": {
+        "records": 12430,
+        "glyphs": 821250,
+        "positions": 846110,
+        "padding": 226,
+        "pages": 1102,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 82,
+          "positions": 5929
+        }
+      },
+      "finemath": {
+        "records": 143,
+        "glyphs": 622547,
+        "positions": 622833,
+        "padding": 15,
+        "pages": 811,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 80,
+          "positions": 397521
+        }
+      },
+      "more-wiki": {
+        "records": 154,
+        "glyphs": 369605,
+        "positions": 369913,
+        "padding": 263,
+        "pages": 482,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 80,
+          "positions": 151537
+        }
+      },
+      "more-csg": {
+        "records": 100,
+        "glyphs": 315097,
+        "positions": 315297,
+        "padding": 351,
+        "pages": 411,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 80,
+          "positions": 266642
+        }
+      },
+      "textbooks": {
+        "records": 147,
+        "glyphs": 542661,
+        "positions": 542955,
+        "padding": 21,
+        "pages": 707,
+        "excluded": 0,
+        "windows_checked": {
+          "records": 81,
+          "positions": 304883
+        }
+      }
+    },
+    "records": 16327,
+    "glyphs": 7330755,
+    "pages": 9592,
+    "seconds": 0.7315181698650122,
+    "binary": "955c50e092320a7d5b64837364cdc39147993fc1bf80cbfac84c123dff530e81"
+  },
+  "pictures": {
+    "typed": 58182,
+    "alphabet": 34840,
+    "additional_fit": 23268,
+    "additional_dev": 74,
+    "distinct_fit": 48568,
+    "distinct_dev": 8543,
+    "training_face_glyphs": 14538718564,
+    "unavailable_fit": 153610014,
+    "checks": 58182,
+    "seconds": 471.2972974702716
+  },
+  "cost": {
+    "peak_bytes": 5368709120,
+    "swap_bytes": 0,
+    "seconds": 564.5041178036481,
+    "cpu_seconds": 561.029830964,
+    "cpu": 1
+  }
+}
