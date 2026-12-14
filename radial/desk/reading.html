@@ -103,6 +103,11 @@
             </button>
             <button class="link" id="paperSample" data-en="Bilingual sample">双语样本</button>
           </div>
+          <div class="rail" id="examples" hidden>
+            <span class="note" data-en="Try a question">试读问答</span>
+            <button class="link" id="solar" data-en="Solar eclipse">日食</button>
+            <button class="link" id="river" data-en="Yangtze River">长江</button>
+          </div>
           <label for="task" data-en="Task">任务</label>
           <select id="task">
             <option value="inspect" data-en="Read glyphs">读出字形</option>
@@ -217,6 +222,17 @@
               </option>
               <option id="lineCrops" hidden value="cuts" data-en="Page · read individual glyphs">
                 整页 · 用字形层逐字阅读
+              </option>
+              <option id="lineScalar" hidden value="scalar" data-en="Page · three-digit reading">
+                整页 · 三位字符读法
+              </option>
+              <option
+                id="lineIllustrated"
+                hidden
+                value="illustrated"
+                data-en="Page · keep inline pictures"
+              >
+                整页 · 保留行间图形
               </option>
               <option id="lineOriginal" hidden value="camera" data-en="Page · keep line breaks">
                 整页 · 保留换行

@@ -18,7 +18,7 @@ const show = (id, ok) => {
 };
 const bytes = (b) => Uint8Array.from(atob(b), (x) => x.charCodeAt(0));
 const img = (b) => "data:image/png;base64," + b;
-const perc = (p) => (p * 100).toFixed(1) + "%";
+const perc = (p) => (p == null ? "" : (p * 100).toFixed(1) + "%");
 const el = (name, content) => {
   const node = document.createElement(name);
   if (content !== undefined) node.textContent = content;
@@ -62,11 +62,22 @@ function stage(on) {
   show("progress", on);
   if (on) set("progress", t("正在读取笔画…", "Reading marks…"));
 }
-const isLineRule = () => ["lines", "camera", "cuts"].includes($("rule").value);
+const pageReaders = ["lines", "camera", "cuts", "scalar", "illustrated"];
+const isLineRule = () => pageReaders.includes($("rule").value);
+const tensorKind = (policy) =>
+  ["scalar", "illustrated"].includes(policy) ? policy : pageReaders.includes(policy) ? "scan" : "cells";
+function desiredSensor() {
+  const requested = params.get("sensor");
+  if (requested === "cuts" && service?.mode === "cuts") return "cuts";
+  if (["scalar", "illustrated"].includes(requested) && service?.open_print?.[requested]) return requested;
+  return "lines";
+}
 const shortAnswer = (op) => op === "answer-en" || op === "answer-zh";
 let lastPageRule = params.get("view") === "page" ? "lines" : null;
 function pageControls(image) {
   show("lineReading", image);
+  show("lineScalar", image && service?.open_print?.scalar);
+  show("lineIllustrated", image && service?.open_print?.illustrated);
   show("lineOriginal", image);
   show("lineCrops", image && service?.mode === "cuts");
   if (!image && isLineRule()) $("rule").value = "suggest";
@@ -224,7 +235,7 @@ $("question").oninput = () => {
 $("rule").onchange = () => {
   if (source?.image) lastPageRule = isLineRule() ? $("rule").value : null;
   action();
-  if (info && ["camera", "lines", "cuts"].includes(info.policy) !== isLineRule()) {
+  if (info && tensorKind(info.policy) !== tensorKind($("rule").value)) {
     empty();
     run({ inspect: true });
   } else if (info) run({ inspect: true });
@@ -308,8 +319,8 @@ async function paint(text) {
     for (const row of rows) ctx.fillText(row.line, 40, row.y);
     const picture = await new Promise((ok) => page.toBlob(ok, "image/png"));
     if (!picture) throw Error(t("无法生成页面。", "Could not render this page."));
-    lastPageRule = params.get("sensor") === "cuts" && service?.mode === "cuts" ? "cuts" : "lines";
-    $("lineMinimum").value = "0";
+    lastPageRule = desiredSensor();
+    $("lineMinimum").value = lastPageRule === "illustrated" && service?.open_print?.union ? "90" : "0";
     fileSource("page.png", { image: await read64(picture) }, picture);
     $("savePaper").href = portrait;
     show("savePaper", true);
@@ -496,7 +507,8 @@ function focusCell(k) {
     for (const [name, num] of Object.entries({ x: l, y: t, width: r - l, height: b - t }))
       $("boxMark").setAttribute(name, num);
   }
-  const address = locations.slice(4 * k, 4 * k + 4);
+  const width = info.digits || 4;
+  const address = locations.slice(width * k, width * (k + 1));
   const read = info.assigned[k];
   const fromSource =
     read !== null &&
@@ -512,7 +524,7 @@ function focusCell(k) {
       "  " +
       perc(info.probability[k]),
   );
-  set("coords", Array.from(address).join("  /  "));
+  set("coords", info.probability[k] === null ? "—" : Array.from(address).join("  /  "));
   let note = t("位置 ", "Position ") + (k + 1) + "  ·  " + (rec.size || [32, 32]).join(" × ") + " px";
   if (info.changed.includes(k)) note += "  ·  " + t("向量已改", "Edited values");
   if (info.layout) {
@@ -527,7 +539,9 @@ function focusCell(k) {
           "  " +
           perc(signal.distribution[signal.choice]),
       );
-    } else if (!info.changed.includes(k)) {
+    } else if (info.probability[k] === null) {
+      set("match", t("原图 · 未指定编码", "Original image · no assigned character"));
+    } else if (!info.changed.includes(k) && info.reader !== "scalar") {
       set(
         "match",
         (rec.score == null ? t("图像 ", "Image ") : t("行内候选 ", "Line ")) +
@@ -604,13 +618,16 @@ function showReading() {
   const reading = info.layout;
   show("flowSummary", !!reading);
   if (!reading) {
-    set("spelling", info.assigned.map((x) => (x === null ? "□" : x)).join(""));
-    return;
+    if (!info.assigned.includes(null)) {
+      set("spelling", info.assigned.join(""));
+      return;
+    }
   }
-  const breaks = new Set(reading.signals.map((s) => s.at));
+  const breaks = new Set((reading?.signals || []).map((s) => s.at));
   const output = document.createDocumentFragment();
-  for (const [k, i] of reading.positions.entries()) {
-    const letter = reading.characters[k];
+  const order = reading?.positions ?? Array.from(info.assigned.keys());
+  for (const [k, i] of order.entries()) {
+    const letter = reading ? reading.characters[k] : info.assigned[k];
     const unit = el("span", letter ?? "");
     unit.dataset.cell = i;
     if (breaks.has(i)) unit.dataset.break = "";
@@ -625,6 +642,7 @@ function showReading() {
     output.append(unit);
   }
   $("spelling").replaceChildren(output);
+  if (!reading) return;
   const counts = [0, 0, 0];
   for (const b of reading.signals) counts[reading.method === "learned" ? b.choice : 0]++;
   set(
@@ -642,7 +660,7 @@ function showReading() {
 }
 $("spelling").onclick = (e) => {
   const node = e.target.closest("[data-cell]");
-  if (!node || busy || !info.layout) return;
+  if (!node || busy || !info) return;
   selected = Number(node.dataset.cell);
   startAt = amount * Math.floor(selected / amount);
   grid();
@@ -650,6 +668,7 @@ $("spelling").onclick = (e) => {
 function render() {
   show("analysis", true);
   show("empty", false);
+  set("id", "EquiSymbol  ·  " + info.reader + "  /  " + info.fit.slice(0, 8));
   letters = Array.from(info.candidate);
   locations = bytes(info.code);
   const data = bytes(info.observation);
@@ -657,7 +676,7 @@ function render() {
   features = Float32Array.from({ length: info.capture.cells * 384 }, (_, i) =>
     records.getFloat32(i * 4, true),
   );
-  if (letters.length !== info.capture.cells || locations.length !== 4 * letters.length)
+  if (letters.length !== info.capture.cells || locations.length !== (info.digits || 4) * letters.length)
     throw Error(t("字形与读法数量不同。", "Unaligned readings."));
   if (selected >= letters.length) selected = startAt = 0;
   set(
@@ -665,7 +684,7 @@ function render() {
     letters.length +
       t(" 个位置", " positions") +
       "  ·  " +
-      info.assigned.filter((x) => x === null).length +
+      (info.layout?.image_only?.length ?? info.assigned.filter((x) => x === null).length) +
       t(" 个纯图", " open"),
   );
   $("from").max = String(letters.length);
@@ -682,11 +701,17 @@ function render() {
   download("downloads", t("原字形", "Glyphs"), "source.eqg", info.capture.eqg);
   download("downloads", t("纯图网页", "Ink sheet"), "source.html", info.capture.html, "text/html");
   download("downloads", t("视觉向量", "Observations"), "source.eqr", info.observation);
+  if (info.raw) {
+    download("downloads", t("全部切片", "All camera cuts"), "camera.eqg", info.raw.eqg);
+    download("downloads", t("切片网页", "Camera sheet"), "camera.html", info.raw.html, "text/html");
+  }
   if (info.layout) {
     const { eqg, ...index } = info.layout;
     download("downloads", t("读法字形", "Reading"), "reading.eqg", eqg);
     index.rectangles = info.capture.items.map((c) => c.box);
     index.threshold = info.threshold;
+    if (info.digits) index.radix = service.open_print.radix;
+    if (info.plane.space) index.coordinate_space = info.plane.space;
     index.changed = info.changed;
     index.observations = info.matrix;
     index.plane = { size: info.plane.size, turns: info.plane.turns, deskew: info.plane.deskew };
@@ -819,16 +844,27 @@ function answer(r) {
     preview.alt = "";
     returned.append(preview);
   }
-  set(
-    "answerText",
-    a.spelling
-      ? Array.from(a.spelling)
-          .map((x) => (x === "\ufffc" ? "□" : x))
-          .join("")
-      : a.reader === "glyphs"
+  if (!a.spelling) {
+    set(
+      "answerText",
+      a.reader === "glyphs"
         ? t("原图回答 · 未推测读法", "Original marks · no reading assigned")
         : t("无文字读法", "No textual reading"),
-  );
+    );
+  } else {
+    const characters = Array.from(a.spelling);
+    const text = $("answerText");
+    text.replaceChildren();
+    for (const [i, c] of characters.entries()) {
+      // Only an aligned missing spelling can be replaced by its original image.
+      if (c === "\ufffc" && characters.length === p.cells && p.items[i].text === null) {
+        const g = el("img");
+        g.src = tile(p, i, true);
+        g.alt = t("未编码原图", "Original mark");
+        text.append(g);
+      } else text.append(c);
+    }
+  }
   $("files").replaceChildren();
   download("files", t("回答字形", "Answer"), "answer.eqg", p.eqg);
   download("files", t("回答纯图", "Answer sheet"), "answer.html", p.html, "text/html");
@@ -980,6 +1016,31 @@ $("typed").onkeydown = $("question").onkeydown = (e) => {
     run();
   }
 };
+// Only the inputs are provided here. Every submission invokes the selected model.
+const problems = {
+  solar: [
+    "A solar eclipse occurs when the Moon passes between the Earth and the Sun.",
+    "What passes between Earth and the Sun?",
+  ],
+  river: ["长江发源于青藏高原，流入东海。", "长江流入哪里？"],
+};
+function questionExample(name) {
+  const key = $("pointer").value;
+  if (source || $("typed").value || $("question").value || pictured) {
+    const target = new URL(location.href);
+    target.searchParams.set("example", name);
+    target.searchParams.set("pointer", key);
+    target.searchParams.set("lang", english ? "en" : "zh");
+    window.open(target.href, "_blank", "noopener");
+    return;
+  }
+  $("task").value = "select";
+  if (!Object.hasOwn(pointers, params.get("pointer")) && pointers.glyphs) $("pointer").value = "glyphs";
+  [$("typed").value, $("question").value] = problems[name];
+  $("type").value = "text";
+  action();
+}
+for (const name of Object.keys(problems)) $(name).onclick = () => questionExample(name);
 async function connect() {
   locale();
   try {
@@ -999,10 +1060,14 @@ async function connect() {
     if (!service) throw Error(t("本机还没有装入字形阅读层。", "This server has no reading layer loaded."));
     $("status").classList.add("ok");
     show("books", !!ex.page_glyphs);
+    show("examples", !!pointers.glyphs);
+    if (params.get("sensor")) lastPageRule = desiredSensor();
     show("assisted", !!ex.glyph_chat);
     show("partnerWords", !!d.desk.partner && d.desk.basis === "direct");
     locale();
     stage(false);
+    if (pointers.glyphs && Object.hasOwn(problems, params.get("example")))
+      questionExample(params.get("example"));
     if (params.get("example") === "ink") $("useSample").click();
     if (params.get("example") === "paper") $("paperSample").click();
   } catch (e) {

@@ -25,6 +25,8 @@ class DeskReader:
     fit: str
     layout: object | None = None
     language: object | None = None
+    open_modes: dict | None = None
+    open_page: object | None = None
 
 
 def attach(agent, pointer, outlines, fit):
@@ -45,7 +47,10 @@ def attach(agent, pointer, outlines, fit):
         camera=sum(v.numel() for v in optical.camera.parameters()),
         width=384,
     )
-    return DeskReader(bridge, pen, fit), card
+    from .stream_open_desk import available
+
+    card["open_print"] = available() if fit == cuts.PIN else {}
+    return DeskReader(bridge, pen, fit, open_modes=card["open_print"]), card
 
 
 def capture(desk, value):
@@ -139,6 +144,10 @@ def read(desk, body, reader):
     from .stream_desk import b64, decode
 
     policy = body.get("read", "exact")
+    if policy in ("scalar", "illustrated"):
+        from .stream_open_desk import read as read_page
+
+        return read_page(desk, body, reader)
     printed = policy in ("lines", "camera", "cuts")
     if printed:
         witness, plane = lines(desk, body["input"])
