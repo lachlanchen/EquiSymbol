@@ -83,3 +83,27 @@ def test_closed_synthetic_reply_matrix(monkeypatch, tmp_path):
         assert grade.choose(report) == "native-1"
         assert report["arms"]["native-1"]["five"]["enrolled"]["correct"] == 12
         assert report["paired"]["supervision-1.five.enrolled"]["interval"] == [0.0, 0.0]
+
+
+def test_recount_ranking_and_blank_coverage():
+    from research.verify_stream_oracle import block_vectors, check_top, shots, confirm, threshold
+
+    rng = np.random.default_rng(24)
+    v = unit(rng.normal(size=(300, 128)))
+    raw = compile_blocks(v, steps=2)
+    shorter = BlockHead(raw)
+    np.testing.assert_allclose(shorter.dense(), block_vectors(raw, len(v)), rtol=0, atol=1e-14)
+    a = examples()
+    output = optical.response(v[:6], np.ones(6), optical.assemble(v[:12], a), a, v, shorter)
+    idx = reserve(a)["first"][0]
+    sim = shots(v[:6] @ v[:12].T, idx, a["sizes"], "native-1")
+    assert check_top(sim, output, "five", slice(None), "native-1") < 1e-12
+    output["five_confidence"][0] = 0.3
+    with pytest.raises(AssertionError):
+        check_top(sim, output, "five", slice(None), "native-1")
+    ids = np.repeat([1, 2, 3], [50, 1, 5])
+    yes = rng.integers(2, size=len(ids))
+    no = rng.integers(2, size=len(ids))
+    confirm(1, 0, ids, yes - no, grade.compare(yes, no, ids))
+    p = np.r_[0.9, 0.8, 0.8, np.full(53, 0.1)]
+    assert threshold(p, yes) == grade.cut(yes, p)
