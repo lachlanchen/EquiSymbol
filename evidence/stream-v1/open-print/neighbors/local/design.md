@@ -1,0 +1,15 @@
+# Second look beside a strong proposal
+
+The earlier [controlled comparison](../) leaves 59 of 73 missed close drawings with an overlapping candidate below the scoring threshold. In contrast, new training reduced the number with no vote, but failed to recover more nearby images overall. Test a single, local change after candidate generation. The earlier results informed this design. Keep the result on these pages exploratory.
+
+## Fixed local rule
+
+Use only the original detector. Keep every candidate surviving its usual threshold t. A second candidate can enter if it is immediately to one side of such an anchor and its score s satisfies 4s / (1 + 3s) ≥ t. This multiplies score odds by four. The factor is a decision parameter. Scores have no assumed probability calibration. A neighbour has centre height less than 15 pixels away, at most 12 pixels of horizontal separation, no horizontal overlap exceeding one quarter of either width and a height between half and twice the anchor height. Use the actual detector rectangles. Do not adjust proposals or accept recursively. An inserted mark can never become an anchor. Preserve earlier edge geometry, confidence values and reading order.
+
+Compare the same threshold reduction everywhere as a control. Under local admission any empty result stays empty. The output is a superset of the original and a subset of the everywhere reduction. Under maximum bipartite assignment neither new rule can reduce the number matched. This says nothing about precision or preserving the order of an entire page.
+
+## Tests before use
+
+Use the frozen proposals on all 1,932 sources, digest `4d782acff9755e19c5b635c7fc8bc994f87c1acb4f1bc6bff09f80c2c38f8103`. Verify every original decision, cut and accepted image. Save new results before reading targets. Check that every cell survives the original picture packet echo. Recount exact, clean and ordinary matches on the same ground truth as [the previous comparison](../result.json). Include the old serif control, both other English views, earlier mixed-language pages, 288 earlier ordinary pages, first occurrences and all 478 ordinary twins in the main comparison. Report new ink recovered per additional region and the number of new alarms. Summarize per-file 95% intervals as before with 10,000 paired resamples, PCG64 seed 8123224. Empty denominators receive no weight.
+
+Prefer the local rule as a candidate for a **separate** test if its lower clean close-recall limit for the 88-file panel is positive against the original, overall detection and clean F1 match or improve, exact ordered page count stays at least as high, first-occurrence clean close hits increase, no new negative-page alarm occurs, and it loses at most .02 F1 on the earlier serif comparison. It must save proposals over the global change and have F1 no lower on the main collection. Otherwise retain original use and report the failure. Never infer performance on earlier excluded works by combining these panels. No new language claims. Each verification uses one CPU core, up to 5 GiB RAM and zero swap for at most 45 minutes. No new network fit.
