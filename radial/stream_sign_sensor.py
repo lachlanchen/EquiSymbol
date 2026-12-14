@@ -10,7 +10,7 @@ from .stream_ink_crossings import Capture
 from .stream_one_sign import Sensor, WEIGHTS, EVIDENCE
 from .stream_selection_base import ROOT, asset
 
-DECISION = ""
+DECISION = "fd5973c6eab7e690cca9152f8dcc890000bdea46efc43699e1dc4484b02cee1e"
 RULE = "fcff8b550108f6a2a1c431ff61b217305e689ab48faa2f912094dd41f02b7b56"
 ORIGINAL = "3885e749ad92af44df8c63bc1c2f31df09e58e622570c6a455a3e77e78e4cec4"
 TRAIN = "7018f0288264cd2dbeb10a21d051029b2c569cdf3f6436af619ee7ebf8f36105"

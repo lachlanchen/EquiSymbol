@@ -100,6 +100,9 @@ class Splicer:
                     "origins",
                     "whole_probability",
                     "whole_threshold",
+                    "whole_crossings",
+                    "whole_limit",
+                    "whole_veto",
                 )
                 if k in note
             },

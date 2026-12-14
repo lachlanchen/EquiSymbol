@@ -15,7 +15,10 @@ DECISION = "ffbc0e9b0d94a49bdb738b7d5d80c4ca7354352653384f33e563f6c3ba696aef"
 def load(*, decision=None, root=ROOT, device="cpu"):
     """Resolve locally, refusing changes to selected weights or camera comparisons."""
     if decision is None:
-        from . import stream_sign_layout
+        from . import stream_sign_sensor, stream_sign_layout
+
+        if stream_sign_sensor.DECISION:
+            return stream_sign_sensor.load(root=root, device=device)
 
         if stream_sign_layout.DECISION:
             return stream_sign_layout.load(root=root, device=device)
