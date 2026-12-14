@@ -9,7 +9,7 @@ from .glyph_input import GlyphInput
 from .stream_selection_base import ROOT, asset
 from .stream_one_sign import Sensor, AutoInput, EVIDENCE, WEIGHTS, DESIGN
 
-DECISION = ""
+DECISION = "ffbc0e9b0d94a49bdb738b7d5d80c4ca7354352653384f33e563f6c3ba696aef"
 
 
 def load(*, decision=None, root=ROOT, device="cpu"):
