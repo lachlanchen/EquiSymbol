@@ -49,7 +49,7 @@ def categorical(parts, truth, fused):
     return F.cross_entropy(scores.float(), truth), scores.argmax(-1).eq(truth).sum()
 
 
-def objective(net, images, present, valid, targets, key, fused=True):
+def objective(net, images, present, valid, targets, key, fused=False):
     counts = targets.gt(0).sum(-1)
     label = counts.masked_fill(~valid, -100)
     active = (targets.gt(0) & valid[..., None]).flatten().nonzero().flatten()

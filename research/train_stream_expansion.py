@@ -26,7 +26,7 @@ ALIGNED = "e951cd98829a222db4044fa638229ecbebb7566ef7b339c46fe03d2ca8e7e000"
 TRUNK = "8fd19d0483c0d8a09ca4bfbb535371674e2b305836a32fdbcdca92a2bfb4d350"
 OBS = "29c45d869e0f48cccd8a4af93484311500e03a0744b31aadc0025eb7ee469d61"
 NATIVE = "e9a54e35e12f22ba3a0f013723ceebbde2fe7056f86559a15031a203b50de608"
-METHOD = "887cd3e00727667a385ed096bc29038e58c5742157b761a0e4b2c580b84963dd"
+METHOD = "125d147ac92a6f1191eb8f506d88e7f23a6e40fefb7595901866ec5e8599702a"
 CARD = Path("evidence/stream-v1/assistant/model.json")
 SEED = 438655
 
@@ -186,7 +186,7 @@ def main(mode, method):
             opt.zero_grad(set_to_none=True)
             x, mask, valid, labels, marks = seq.samples(w, ids, obs, styles)
             with torch.autocast("cuda", torch.bfloat16):
-                loss, summary = objective(net, x, mask, valid, labels, shared)
+                loss, summary = objective(net, x, mask, valid, labels, shared, fused=False)
             loss.backward()
             norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
             opt.step()
