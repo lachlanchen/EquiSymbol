@@ -59,6 +59,13 @@ def examine(base, reader, image):
 
 
 def identity(r):
+    # The general camera has no run axis. The run camera records -1 on
+    # fallback. Keep both raw values in the ledger. Neither is a direction.
+    if r["mode"] != "run":
+        assert r.get("axis") in (None, -1)
+        r = dict(r, axis=None)
+    else:
+        assert r["axis"] in (0, 1)
     return {
         k: r.get(k)
         for k in ("mode", "cells", "length", "frames", "boxes", "axis", "rotation", "angle", "error")

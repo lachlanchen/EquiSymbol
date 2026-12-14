@@ -84,3 +84,13 @@ def test_no_disclosure():
     assert stats["one"]["new"]["complete"] == 1
     for s in ("local", "7363", "seconds"):
         assert s not in str(stats)
+
+
+def test_axis_is_only_meaningful_on_a_run():
+    compare = grade.emit.identity
+    page = dict(mode="original", axis=None, boxes=[[0, 0, 8, 8]])
+    assert compare(page) == compare(dict(page, axis=-1))
+    assert compare(page) != compare(dict(page, axis=-1, boxes=[[1, 0, 8, 8]]))
+    with pytest.raises(AssertionError):
+        compare(dict(page, axis=0))
+    assert compare(dict(page, mode="run", axis=0)) != compare(dict(page, mode="run", axis=1))
