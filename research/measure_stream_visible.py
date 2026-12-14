@@ -11,7 +11,9 @@ from research.train_stream_corpus import energy
 from research.train_stream_pages import state_hash
 from research.stream_runtime import job
 
-BUDGET = 0.76
+# Share GPU1 with the workstation's existing services. Use the same
+# lower maximum in both timing trials and in the final fit.
+BUDGET = 0.65
 TIMED = 80
 WARM = 12
 
@@ -131,6 +133,7 @@ def run(owner, batches, replay):
             encoder=probe.weights,
             code=code,
             retained=False,
+            allocator_fraction=BUDGET,
             parameters=probe.writer.sizes(),
             frozen_reader=sum(p.numel() for p in probe.interpreter.parameters()),
             gpus=owner.gpus,
