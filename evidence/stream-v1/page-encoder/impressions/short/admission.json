@@ -1,0 +1,148 @@
+{
+  "bindings": {
+    "roster": "04c536874894d9f3165035bf35e0be40f1ba25841f6bd4bb6388a585676b070c",
+    "cache": "7f4ca9ec2c4106a6a8aa0b7408bbed4093ac7469dba3e8c78827d73a25e9c956",
+    "program": {
+      "research/train_stream_frequency_code.py": "8be4e14b0cf5d0eb202908c017ddd635a5295e757243fbf987025239adec0383",
+      "radial/stream_frequency_code.py": "83da204fdaad8345eaf249c62fdb7cdd8a9b52fcd66a1edcc3f6c3ab61915392",
+      "tests/test_stream_frequency_code.py": "093dde66c5eff61e771e79ecb75683284187c761eaea5b6beec9827341fc7252"
+    }
+  },
+  "tests": {
+    "shared": {
+      "arm": "shared",
+      "discarded": true,
+      "steps": 16,
+      "initial": "6936264313a90d0dd14dcaf403cece3d317891ec53830d79f30dda51b5bde5f5",
+      "features": "e58fed5eee51eb310632a35e45d592918ad5a4cd5335a1d3ef526cf05d9109e1",
+      "terminal": "90d5e1718fb37107a10b45450a2818c8002e6f3abe58bb637c774d44fc6bff8f",
+      "parameters": {
+        "features": 395264,
+        "classifier": 229244,
+        "total": 624508,
+        "individual": 0,
+        "address_bytes": 0,
+        "compiled_rows": 12425436
+      },
+      "sites": 42820,
+      "curve": [
+        {
+          "step": 16,
+          "lr": 3.125e-05,
+          "sites": 42820,
+          "top1": 0,
+          "mean_nats": 10.682149589061737,
+          "mean_norm": 7.378123164176941,
+          "seconds": 0.4454151354730129
+        }
+      ],
+      "torch": "2.11.0+cu130",
+      "seconds": 0.46307402290403843,
+      "comparison": {
+        "rows": 160,
+        "differences": 0,
+        "peak": 2.0265579223632812e-06
+      }
+    },
+    "random": {
+      "arm": "random",
+      "discarded": true,
+      "steps": 16,
+      "initial": "7be8f2d3785d3e0abbce5be7f4237fbec8f8fe658c19d684beac897087ae5cc8",
+      "features": "e58fed5eee51eb310632a35e45d592918ad5a4cd5335a1d3ef526cf05d9109e1",
+      "terminal": "cc33bd09feccbee69c69d26c9bbe92abeb5ac17e84b07a8f254914a328b13353",
+      "parameters": {
+        "features": 395264,
+        "classifier": 229244,
+        "total": 1150844,
+        "individual": 526336,
+        "address_bytes": 16384,
+        "compiled_rows": 12425436
+      },
+      "sites": 42820,
+      "curve": [
+        {
+          "step": 16,
+          "lr": 3.125e-05,
+          "sites": 42820,
+          "top1": 0,
+          "mean_nats": 10.694274842739105,
+          "mean_norm": 7.392384022474289,
+          "seconds": 0.18080518580973148
+        }
+      ],
+      "torch": "2.11.0+cu130",
+      "seconds": 0.20272910967469215,
+      "comparison": {
+        "rows": 160,
+        "differences": 0,
+        "peak": 2.0265579223632812e-06
+      }
+    },
+    "frequent": {
+      "arm": "frequent",
+      "discarded": true,
+      "steps": 16,
+      "initial": "92ffb571f7116ff5fcbcb9313a02a4a11c5a73b0d4f695d3eeff0255da061043",
+      "features": "e58fed5eee51eb310632a35e45d592918ad5a4cd5335a1d3ef526cf05d9109e1",
+      "terminal": "c46a4708dfe937efb6de0d15353f66310231d74ea8f3a158933d8ead4925bba6",
+      "parameters": {
+        "features": 395264,
+        "classifier": 229244,
+        "total": 1150844,
+        "individual": 526336,
+        "address_bytes": 16384,
+        "compiled_rows": 12425436
+      },
+      "sites": 42820,
+      "curve": [
+        {
+          "step": 16,
+          "lr": 3.125e-05,
+          "sites": 42820,
+          "top1": 0,
+          "mean_nats": 10.721238553524017,
+          "mean_norm": 5.942982614040375,
+          "seconds": 0.1745605692267418
+        }
+      ],
+      "torch": "2.11.0+cu130",
+      "seconds": 0.19340017437934875,
+      "comparison": {
+        "rows": 160,
+        "differences": 0,
+        "peak": 2.0265579223632812e-06
+      }
+    }
+  },
+  "begin": {
+    "time": 1797244910.8311954,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 669805299675
+      }
+    ]
+  },
+  "cost": {
+    "wall_seconds": 12.587642760947347,
+    "cpu_seconds": 13.222524641,
+    "allocated": 2157891584,
+    "reserved": 2560622592,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 12799410176,
+    "swap": 0,
+    "invocation": "21799e7aee5040fd8e29ade35bc229fb",
+    "end": {
+      "time": 1797244923.417399,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 669806429622
+        }
+      ]
+    }
+  }
+}
