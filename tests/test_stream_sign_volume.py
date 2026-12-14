@@ -131,3 +131,61 @@ def test_picture_mode_needs_no_spelling_or_classifier(tmp_path, monkeypatch):
         f.write(b"x")
     with pytest.raises(ValueError):
         volume.Volume.load(pin, root=tmp_path, pictures_only=True)
+
+
+def test_independent_cpu_rows_rejoin_only_after_serial_reentry(tmp_path, monkeypatch):
+    from research import replay_stream_oracle as p
+    from radial.stream_selection_base import lexicon
+    from radial.stream_sign_index import raster
+
+    joint = lexicon()[1]
+    v = reader(0, None)
+    v.spec = dict(mode="literal", selection="native-1")
+    a = dict(
+        classes=np.array([1, 0, 2]),
+        sizes=np.array([2, 2, 1]),
+        source=np.array([sha256(v.get(i)).digest() for i in range(5)], dtype="V32"),
+    )
+    query = [png(mark(k)) for k in (2, 10)]
+    names = [f"HUST-OBC/{k}.png" for k in range(len(query))]
+    path = tmp_path / "collection.zip"
+    with ZipFile(path, "w") as z:
+        for n, b in zip(names, query, strict=True):
+            z.writestr(n, b)
+    docs = [
+        dict(
+            index=j,
+            path=n,
+            category=j,
+            sha256=sha256(b).hexdigest(),
+            eligible=True,
+            literal="月",
+            training=1,
+        )
+        for j, (n, b) in enumerate(zip(names, query, strict=True))
+    ]
+    monkeypatch.setattr(p, "BOOK", path)
+    monkeypatch.setattr(p.work, "LOCAL", tmp_path)
+    monkeypatch.setattr(p.panel, "assets", lambda m, s: [raster(one(b)) for b in query])
+    monkeypatch.setattr(p.data, "records", lambda *a: docs)
+    monkeypatch.setattr(p, "specimen", lambda *x: x[-1])
+    r = v.read(query[0])
+    view = dict(
+        five_rank=[r.image.indices] * 2,
+        literal_rank=[r.letter.indices] * 2,
+        five_confidence=[r.image.probability] * 2,
+        literal_confidence=[r.letter.probability] * 2,
+        five_support=np.full(2, r.ordinal),
+        five_sha256=[a["source"][r.ordinal]] * 2,
+    )
+    for name, sign in (("test", True), ("unassigned", False)):
+        if not sign:
+            view["literal_rank"] = np.zeros((2, 5), np.int32)
+        np.savez(tmp_path / p.panel.bookname(name, "native-1"), **view)
+        out = p.compare(tmp_path, v, joint, "unused", a, name, {})
+        assert out["qualifies"] == sign
+        if sign:
+            assert out["grades"]["named"] == 2 and out["grades"]["right_image"] == 1
+            assert out["examples"] == [["right", "accepted"], ["wrong"]]
+        else:
+            assert out["grades"] == {} and out["examples"] == [["first_unassigned"]]
