@@ -47,6 +47,8 @@ REQUESTS = "01ea35c91f7bfc652cd8f964b72f88426e6e4f44e2f6d63a29602f50564fdc04"
 SUPPORT = 151_863_285
 
 
+# The signed training manifest includes a fresh analytic gradient comparison.
+@torch.inference_mode(False)
 def authenticate(reg, exposure, shift, *pins):
     if (
         not __debug__
