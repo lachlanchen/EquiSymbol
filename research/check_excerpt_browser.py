@@ -20,7 +20,7 @@ from PIL import Image
 from radial import stream_passage as handler, stream_glance_desk as model
 from radial.stream_folio import Glyph, Folio, png
 from radial.stream_ink_sheet import unpack
-from radial.stream_exchange import loads
+from radial.stream_exchange import dumps, loads
 from radial.stream_edges import Edges
 from radial.stream_glance_cpu import Selection
 from radial.stream_token_marks import vocabulary, partner_bytes
@@ -237,7 +237,46 @@ def inspect(p, host, where, live, joint):
             restore(json.dumps(values))
             repeated, _, source = submit()
             assert source == cells and repeated["result"] == initial["result"]
-        tests[lang].update(tokens=list(modes))
+        tests[lang].update(tokens=list(modes), reordered=None)
+        if len(answer) >= 2:
+            at = initial["result"]["start"]
+            changed = list(cells.cells)
+            changed[at], changed[at + 1] = changed[at + 1], changed[at]
+            switched_ink = Folio(tuple(changed))
+            p.locator("#example").click()
+            restore("")
+            pg_file("reordered.eqg", dumps(joint.encode(switched_ink)))
+            rerun, chosen, picture = submit()
+            assert picture == switched_ink and rerun["question"] == initial["question"]
+            assert rerun["projection"] is None or rerun["projection"]["text"] is None
+            first = rerun["result"]["start"]
+            names = GlyphInput().inspect(original).index[0]["offsets"]
+            audit = [original[a:b] for a, b in zip(names, names[1:])]
+            audit[at], audit[at + 1] = audit[at + 1], audit[at]
+            tests[lang]["reordered"] = dict(
+                **reply(rerun),
+                same_address=first == at and len(chosen) == len(answer),
+                visible_change=cells != switched_ink,
+                audit_only="".join(audit[first : first + len(chosen)]),
+            )
+            browser.snap(p, where, lang + "-reordered")
+        if live:
+            p.locator("#example").click()
+            restore("")
+            bitmap = png(cells.canvas(columns=24, side=32))
+            pg_file("page.png", bitmap)
+            assert p.locator(".field .files select").input_value() == "photo"
+            picture_call, _, segmented = submit()
+            assert picture_call["projection"] is None or picture_call["projection"]["text"] is None
+            tests[lang].update(
+                photo=dict(
+                    **reply(picture_call),
+                    source_cells=len(cells),
+                    produced_cells=len(segmented),
+                    source_axes=picture_call["axes"],
+                )
+            )
+            browser.snap(p, where, lang + "-photo")
         for key, payload in [
             ("data.eqg", b64decode(initial["result"]["packet"]["eqg"])),
             ("page.html", b64decode(initial["result"]["sheet"])),
