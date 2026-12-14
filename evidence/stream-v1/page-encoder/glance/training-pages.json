@@ -1,0 +1,209 @@
+{
+  "bindings": {
+    "source": "e7015ed425d7379b3bb28eb3db840d8fbae47b0e9a02950a754951062b3edc6b",
+    "teacher": "e57a83b205cd9be26033f1b79321c2df6d464b49e4a4943ff6b6e95d503234e8",
+    "teacher_weights": "63bbea128de193dbc7d5d4539c37ba70ef767bf95a3493e28ab6e863382b2966",
+    "pretraining": "08c0555724a85fb6fd2777ead5ed69c8c51e89c92ccb45f6d9c495a4214ba070",
+    "material": "c10c8fdd730f0262a3a13292f19edd450891bf3061abaf3f9a2091d5671e21c5",
+    "plan": "30b02f2d338467688fd52af0ddbbca54eca629929276e044024e54607a885db3",
+    "scripts": {
+      "research/compile_stream_thumbnails.py": "7b41ce9b1d1af790f9535a6da81bb0fc64bf1960bb05c7d7ed200cceeeeecd8d",
+      "research/stream_page_schedule.py": "28b2a5aefbe65fb8d0b57501cdb80d9a79db9368fa8af9fcc38ce7e1851f865e",
+      "research/stream_page_quotation.py": "92654a144be3f12df4f5ebaf7a90d53b773fd6ebb41b438d9ba9eb9698b7016c",
+      "research/stream_visual_pretraining.py": "1adb984efd68ec15a9c8a738f063c95eb6e001df5132052cd8fc16ab59706b68",
+      "radial/stream_thumbnail.cpp": "b780a6859a968533e2ec7ece247bcf628c0d06712273ba734b10ba1cf12152a6",
+      "radial/stream_thumbnail.py": "aeb3d119b553a811c171cc989099a15cbc5a5f4df86b14a1f1f9adc4d942d4b6",
+      "radial/stream_glance.py": "af9ef73d03e53c674cf2ed5fd12d6a67eb359de85800e0cd014be7bad01d0815",
+      "radial/stream_visual_encoder.py": "8332b54ac3d60ae2f9440e5671713447e8791dca25224d4185ab474007f69cff",
+      "radial/stream_visual_quotation.py": "741d3cc10b21e6ff125a9d3ecc2bf0638029083535b20d3765fcd1d3dbedbec6",
+      "radial/stream_image_pointer.py": "d6c07d190e28d4e61d59c7fde027bf4fb4e96adae30771621e97b490854bc071",
+      "radial/stream_attention_transfer.py": "dfc9b2f18f14a6147d6a8f1d4e251fc04df288c67f9431241aeaff4c84d85603",
+      "radial/stream_pointer_vision.py": "6519c3fba3d153f117ec718fe745ee19c7077057beb1f0279db00e5890a09c4d"
+    }
+  },
+  "dimensions": {
+    "shift": {
+      "total": 381666,
+      "eye": 27840,
+      "field": 371264,
+      "question": 10402,
+      "passes": 3,
+      "blocks": 2,
+      "shifts": [
+        0,
+        2,
+        0
+      ]
+    },
+    "fixed": {
+      "total": 381666,
+      "eye": 27840,
+      "field": 371264,
+      "question": 10402,
+      "passes": 3,
+      "blocks": 2,
+      "shifts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "wide": {
+      "total": 1461538,
+      "eye": 61824,
+      "field": 1432704,
+      "question": 28834,
+      "passes": 3,
+      "blocks": 2,
+      "shifts": [
+        0,
+        2,
+        0
+      ]
+    },
+    "fresh": {
+      "total": 381666,
+      "eye": 27840,
+      "field": 371264,
+      "question": 10402,
+      "passes": 3,
+      "blocks": 2,
+      "shifts": [
+        0,
+        2,
+        0
+      ]
+    }
+  },
+  "preparation": {
+    "steps": 16384,
+    "seed": 8122701,
+    "bytes_sha256": "3e9fc5eff2cbd31cd031a780f8cc9f505caba8700d6593702fdac6132ad8a1ce",
+    "slots": 1610612736,
+    "groups": {
+      "early-books": {
+        "available": 40160,
+        "unique": 40160,
+        "repeated": 0,
+        "windows": 40160
+      },
+      "minimind": {
+        "available": 626838,
+        "unique": 84612,
+        "repeated": 0,
+        "windows": 84612
+      },
+      "wikipedia-en": {
+        "available": 1357713,
+        "unique": 152722,
+        "repeated": 0,
+        "windows": 152722
+      },
+      "wikipedia-zh": {
+        "available": 1353607,
+        "unique": 243616,
+        "repeated": 0,
+        "windows": 243616
+      },
+      "cosmopedia": {
+        "available": 1665038,
+        "unique": 149833,
+        "repeated": 0,
+        "windows": 149833
+      },
+      "csg": {
+        "available": 872375,
+        "unique": 141305,
+        "repeated": 0,
+        "windows": 141305
+      },
+      "fineweb": {
+        "available": 4867281,
+        "unique": 437995,
+        "repeated": 0,
+        "windows": 437995
+      },
+      "stories": {
+        "available": 2847978,
+        "unique": 148644,
+        "repeated": 0,
+        "windows": 148644
+      },
+      "library": {
+        "available": 95181,
+        "unique": 95181,
+        "repeated": 0,
+        "windows": 95181
+      },
+      "finemath": {
+        "available": 1787046,
+        "unique": 160812,
+        "repeated": 0,
+        "windows": 160812
+      },
+      "more-wiki": {
+        "available": 1111881,
+        "unique": 125069,
+        "repeated": 0,
+        "windows": 125069
+      },
+      "more-csg": {
+        "available": 869961,
+        "unique": 140914,
+        "repeated": 0,
+        "windows": 140914
+      },
+      "textbooks": {
+        "available": 1660196,
+        "unique": 176289,
+        "repeated": 0,
+        "windows": 176289
+      }
+    }
+  },
+  "questions": {
+    "order": [
+      "a41b9cb882bd36b4d3f3164c7fca3544e53b3173e2c647df9ba9acbbecc9fe1a",
+      "880632bafa047ecc5bfa1d1d561f38732cdea8f1d0177d00652e9bcac5f075e7",
+      "31d9d5ed85cbca0e0097d9f0f6a5490e553753cda15c9129722b4396a1daa591",
+      "7ce7875e53f3fba1589cccbf808cb44ae7021acfb2e2b6ce246f37a1dcf6422a",
+      "215713d7a49c987387c09591098572e68cbcb6f2cf20101e5ba398289b948271"
+    ],
+    "per_epoch": {
+      "updates": 2715,
+      "presentations": 86686,
+      "cells": 54197985,
+      "padded": 56904960
+    },
+    "total": {
+      "updates": 13575,
+      "presentations": 433430,
+      "cells": 270989925,
+      "padded": 284524800
+    }
+  },
+  "question_pictures": {
+    "total": 10831,
+    "sizes": {
+      "32x32": 5559,
+      "33x33": 5272
+    },
+    "native_seconds": 0.2639118358492851,
+    "reference_seconds": 1.487961683422327,
+    "binary": "b0ec76f050a074d557b18bd020f0c551abb441de5c36a44475a55e30eafcf097",
+    "bytes_sha256": "5f202e0d4017a60e384deff445cb0b6578baa9e9078f445accbc7fd780c83e21",
+    "native_errors": 0,
+    "bank_errors": 0
+  },
+  "pretraining_views": {
+    "frozen": 520264,
+    "canonical": 58182
+  },
+  "cost": {
+    "peak_bytes": 4294967296,
+    "swap_bytes": 0,
+    "seconds": 24.5290417522192,
+    "cpu_seconds": 22.100532511,
+    "cpu": 1
+  }
+}
