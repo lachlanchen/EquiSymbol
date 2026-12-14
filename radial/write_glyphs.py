@@ -71,7 +71,12 @@ def requested(query, answer, reading, question, joint, shelf, *, illustrate):
     record = shelf.lookup(*fields)
     if record is None:
         return None, None, dict(result, status="absent")
-    info = dict(result, head=record.head, citations=record.citations())
+    info = dict(
+        result,
+        head=record.head,
+        citations=record.citations(),
+        record=sha256(record.text().encode()).hexdigest(),
+    )
     if illustrate:
         from .stream_dialogue_binding import display
 
