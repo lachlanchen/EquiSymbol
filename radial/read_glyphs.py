@@ -152,7 +152,7 @@ def select(joint, source, question, backend, device):
         model = Reader.load("native", FIT, device=device)
         reply, likelihood = read(model, prompt, passage)
         mark = reply.marks
-        result = dict(**reply.trace(), evidence=likelihood, stop="edge", requires_answer_in_passage=True)
+        result = dict(**reply.trace(), evidence=likelihood, requires_answer_in_passage=True)
     else:
         raise ValueError("Use a visual or full native quotation")
     ink, idx = passage.locate(mark.edges)

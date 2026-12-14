@@ -71,3 +71,26 @@ def test_picture_only_export():
     assert not any(p.endswith(".eqg") for p in files)
     assert "text" not in r["answer"] and "projection" not in r["source"]
     assert r["answer"]["cells"] == 2 and r["source"]["original"] == r["answer"]["visual"]
+
+
+def test_complete_selection_record_keeps_one_original_stop(monkeypatch, joint):
+    from radial import stream_quote_evidence
+    from radial.stream_passage_pointer import Reader
+    from radial.stream_visual_answer import output
+    from radial.stream_quote_page import restore
+    from radial.stream_image_pointer import INTERVAL
+    from radial.read_glyphs import select
+
+    def traced(engine, q, p):
+        mark = output(joint, p.cells, INTERVAL, 0.7, 0.2, "complete")
+        return restore(joint, q, p, mark, ("a", "xyz"), 1), dict(confidence=0.7)
+
+    monkeypatch.setattr(Reader, "load", lambda *args, **kwargs: None)
+    monkeypatch.setattr(stream_quote_evidence, "read", traced)
+    source = direct(joint, text="xyz")
+    reply, _, record = select(joint, source, direct(joint, text="a"), "complete", "cpu")
+    assert record["stop"] == "edge" and record["visible_positions"] == (1,)
+    assert (
+        record["estimates"]["answer"] == "y"
+        and reply.strip_labels() == source.visible.visual.take([1]).strip_labels()
+    )
