@@ -21,6 +21,15 @@ from . import stream_page_fill as fill
 
 
 def receive(joint, options):
+    # Alphabet access is needed only for text rendered in the native alphabet
+    # or for a serialized code stream. Photos have their own extraction model.
+    def codec():
+        if joint is None:
+            from .stream_selection_base import lexicon
+
+            return lexicon()[1]
+        return joint
+
     text = options.text
     holes = options.holes
     if options.marker is not None and (text is None or len(options.marker) != 1):
@@ -47,7 +56,7 @@ def receive(joint, options):
                 raise ValueError("A marker is part of a larger printed shape")
             positions = [a[0] for a in slots]
         else:
-            page = joint.alphabet.spelling.render(text.encode())
+            page = codec().alphabet.spelling.render(text.encode())
             if len(page) != len(text):
                 raise ArithmeticError("Typed source address mismatch")
     elif options.scan is not None:
@@ -60,7 +69,11 @@ def receive(joint, options):
         from .stream_exchange import loads
 
         data = read(options.stream, 64)
-        page = unpack(data) if data.startswith(b"<") else joint.read(loads(data, joint)).cells
+        if data.startswith(b"<"):
+            page = unpack(data)
+        else:
+            symbols = codec()
+            page = symbols.read(loads(data, symbols)).cells
     else:
         if (
             not 1 <= len(options.frames) <= 256
@@ -140,10 +153,13 @@ def run(args):
             meta.update(kind="readback", marks=len(fill.read_sheet(marks.read_bytes())))
         else:
             import cv2
-            from .stream_selection_base import lexicon
 
             cv2.setNumThreads(1)
-            _, joint = lexicon()
+            joint = None
+            if not args.pictures_only:
+                from .stream_selection_base import lexicon
+
+                _, joint = lexicon()
             page, missing = receive(joint, args)
             artist = fill.Restorer.load(pin, device=args.device, file=args.weights)
             redraw = not missing
@@ -154,10 +170,9 @@ def run(args):
             view = drawing.apply(page)
             if view.take(targets) != fill.page_of(marks.read_bytes()):
                 raise ArithmeticError("Returned drawings disagree with the PNG")
-            wire = None if args.pictures_only else joint
-            encode(out / "answer", view, wire)
+            encode(out / "answer", view, joint)
             if redraw:
-                encode(out / "original", page, wire)
+                encode(out / "original", page, joint)
             meta.update(
                 kind="visible" if redraw else "restored",
                 marks=len(targets),
