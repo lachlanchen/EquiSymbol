@@ -11,7 +11,11 @@ from research.stream_mixed_material import language
 
 
 class AddressOnly:
-    def select(self, q, p):
+    def page(self, p):
+        return p.fingerprint
+
+    def select(self, q, p, memory=None):
+        assert memory is None or memory == self.page(p)
         assert p == p.strip_labels() and q == q.strip_labels()
         edge = Edges(1, 1)
         return Selection(edge.subset(p), edge.pack(), 1, 0.75, 0.20)
@@ -88,3 +92,13 @@ def test_repaint_at_original(desk):
     for k, v in [("at", True), ("at", -1), ("at", 4), ("bind", "wrong")]:
         with pytest.raises(ValueError):
             desk.request(dict(obj, edit=dict(patch, **{k: v})))
+
+
+def test_transport_audit(desk):
+    from research.verify_stream_excerpt import check, VARIANTS
+
+    labels = ("Where?", "Where are 小方 and 小叶? \tCafe\u0301.\n")
+    pair = tuple(desk.camera.inspect(s).visual for s in labels)
+    record = check(desk, pair, labels, [v for v in VARIANTS if v != "partner"])
+    assert record["stable"] and record["included"] and record["calls"] == 8
+    assert record["fingerprint"] != record["edited"]
