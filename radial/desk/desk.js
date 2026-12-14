@@ -467,7 +467,10 @@ function modeText() {
             "自训模型读取字形和文字，回答可能有误。",
             "Our own language model reads the glyphs. Check factual claims.",
           ),
-    reference: locating() ? t(
+    reference: locating() && $("writer").value === "guided" ? t(
+      "模型先读问题，查一次本地词条，再根据词条有几幅原图选择回答方式。可以查看或替换这些图，模型会重新作答。请核对字形和释读。",
+      "The model makes one lookup, then uses the number of drawings to choose how to answer. Inspect or replace the drawings and ask again. Check the forms and readings.",
+    ) : locating() ? t(
       "把要查的字词写进问题。模型选中一段字形，查一次本地词条，再用文字和原图回答。请核对释读和图序。",
       "Include the word in your question. The model picks a stretch of glyphs for one lookup and replies in words and drawings. Check their order and readings.",
     ) : t(
@@ -1535,10 +1538,10 @@ function responseText(r) {
 }
 let markRequest = null;
 let markHistory = null;
-const locating = () => route() === "reference" && $("writer").value === "subject";
+const locating = () => route() === "reference" && ["subject", "guided"].includes($("writer").value);
 const hasMarks = () => !locating() && model?.desk?.extensions?.visible_marks?.includes(route());
 const hasChoice = () => route() === "reference" &&
-  !!(model?.desk?.extensions?.compare_excerpts || model?.desk?.extensions?.locate_subject);
+  !!(model?.desk?.extensions?.compare_excerpts || model?.desk?.extensions?.locate_subject || model?.desk?.extensions?.consult_editor);
 $("writer").onchange = () => fresh();
 const markPolicy = () => (hasMarks() && $("markPolicy").value) || undefined;
 const catalogueAvailable = () => !!(glyphChat() && markPolicy() && $("tools").checked &&
@@ -1806,6 +1809,27 @@ function answerView(r) {
   if (r.choice === "passage") warning = t(
     "模型必须选一段，即使原文没有答案。浅绿色标出所选原位。",
     "The model must choose a span even if the answer is absent. The selected source is highlighted in green.");
+  if (r.author === "guided") {
+    const styles = {
+      picture: t("字形顺序", "Picture order"),
+      illustrated: t("图文", "Illustrated"),
+      field: t("引文", "Quotation"),
+    };
+    const lookup = styles[r.trace.lookup_route.selected];
+    const answer = styles[r.trace.dispatch.selected];
+    const changes = r.trace.drawing_layer.changed;
+    const amount = r.trace.drawing_count;
+    txt("sourceName", t("EquiSymbol · 词条与图文回答", "EquiSymbol · Entry and illustrated reply"));
+    visible("changedDrawings", changes.length > 0);
+    warning = t("查词", "Lookup") + " · " + lookup + " → " +
+      (amount == null ? t("未找到词条", "No entry") : amount + t(" 幅图", " drawings")) +
+      " → " + t("回答", "Reply") + " · " + answer + "  " + warning;
+    if (changes.length > 0) warning += t(" · 已替换的原图位置 ", " · Changed picture positions ") +
+      changes.map(i => i + 1).join(", ");
+    if (r.article) txt("articleSummary",
+      (changes.length ? t("替换后", "Edited drawings") : t("词条原图", "Entry drawings")) +
+      " · " + labelCells(r.article));
+  }
   if (r.author === "subject") {
     const pick = r.trace.call.selection;
     const layer = r.trace.drawing_layer;
@@ -2104,7 +2128,7 @@ function edit(wire, i = 0) {
   if (!wire?.cells) return;
   wrap(async () => {
     editingInput = wire === input;
-    editingDrawings = result?.author === "subject" && wire === result?.article;
+    editingDrawings = ["subject", "guided"].includes(result?.author) && wire === result?.article;
     working = wire;
     undo = [];
     await focusCell(i);
@@ -2452,6 +2476,7 @@ async function refresh() {
       if (preferred && [...$("route").options].some((o) => o.value === preferred))
         $("route").value = preferred;
       if (glyphChat()) $("limit").value = "256";
+      $("writer").querySelector('[value="guided"]').hidden = !model.desk.extensions.consult_editor;
       $("writer").querySelector('[value="subject"]').hidden = !model.desk.extensions.locate_subject;
       $("writer").querySelector('[value="excerpts"]').hidden = !model.desk.extensions.compare_excerpts;
       const editor = new URLSearchParams(location.search).get("writer");

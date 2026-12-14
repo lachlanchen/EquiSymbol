@@ -334,8 +334,10 @@ def mixed(answerer, q, value, options, joint, send, *, reference=False, features
         if options.get("drawings") is not None:
             from .stream_subject_desk import Reader as Specific, Drawings
 
-            if not isinstance(answerer, Specific):
-                raise ValueError("Drawing replacement needs the subject locator")
+            from .stream_guided_desk import Reader as Guided
+
+            if not isinstance(answerer, (Specific, Guided)):
+                raise ValueError("Select an illustrated editor with a drawing layer")
             extra["drawings"] = Drawings.parse(answerer.agent, options["drawings"])
         answer = answerer.answer(q, edit=edit, notify=stream, **extra)
         info = audit(answer, detail=True)
@@ -788,7 +790,7 @@ class Desk(Studio):
             work != "generate" or obj.get("route") != "reference" or
             self.signs is not None or obj.get("visible") is not None
         ):
-            raise ValueError("Change drawings only on a subject lookup")
+            raise ValueError("Select a reader with an editable entry")
         raw = mark(a, obj["input"])
         source_original = raw
         other = mark(a, obj["question"]) if obj.get("question") is not None else None
@@ -1005,6 +1007,7 @@ def main():
     cli.add_argument("--reading-room", help="Serving only. SHA of the extended source manifest")
     cli.add_argument("--fast-field", action="store_true", help="Compile the equivalent local glyph projection for a verified reader")
     cli.add_argument("--basis", choices=["direct", "int8"], default="direct")
+    cli.add_argument("--consult-editor", help="Offer the reader that chooses an editor after one lookup")
     cli.add_argument("--locate-subject", help="Offer one literal lookup from the question. Supply the evaluation digest")
     cli.add_argument("--compare-excerpts", help="Also offer the alternate source quotation reader")
     illustrated = cli.add_mutually_exclusive_group()
@@ -1128,6 +1131,10 @@ def main():
             if not p.illustrated or p.basis != "direct":
                 cli.error("Use --compare-excerpts with the full precision illustrated reader")
             extensions["compare_excerpts"] = p.compare_excerpts
+        if p.consult_editor:
+            if not p.illustrated or p.basis != "direct":
+                cli.error("Use --consult-editor with the full precision illustrated reader")
+            extensions["consult_editor"] = p.consult_editor
         if p.locate_subject:
             if not p.illustrated or p.basis != "direct":
                 cli.error("Use --locate-subject with the full precision illustrated reader")
@@ -1299,10 +1306,15 @@ def main():
             from .stream_quotation_choice import install
 
             install(app, p.compare_excerpts)
+        illustrated_member = None
+        if p.consult_editor:
+            from .stream_guided_desk import install as install_guided
+
+            illustrated_member = install_guided(app, p.consult_editor)
         if p.locate_subject:
             from .stream_subject_desk import install as install_locator
 
-            install_locator(app, p.locate_subject)
+            install_locator(app, p.locate_subject, illustrated=illustrated_member)
         with Loopback(app, p.port) as server:
             print("ready", server.server_address, app.status()["fingerprint"], flush=True)
             server.serve_forever()

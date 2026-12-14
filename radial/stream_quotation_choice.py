@@ -49,8 +49,8 @@ def serve(desk, request, send):
         or name not in desk.choices
     ):
         raise ValueError("Unavailable illustrated reader")
-    if name == "subject" and request.get("visible") is not None:
-        raise ValueError("Use standard decoding with the typed subject locator")
+    if name in ("subject", "guided") and request.get("visible") is not None:
+        raise ValueError("Use the standard decoding policy for this illustrated editor")
     view = desk.choices[name]
     item = request.copy()
     del item["author"]
