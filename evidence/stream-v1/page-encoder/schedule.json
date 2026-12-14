@@ -1,0 +1,251 @@
+{
+  "code": {
+    "research/train_stream_pages.py": "133bac05629ba52aa2a2f2b4eb9046c9df6ea9b1ef59f268e3eca9ea763e7cae",
+    "research/stream_page_schedule.py": "28b2a5aefbe65fb8d0b57501cdb80d9a79db9368fa8af9fcc38ce7e1851f865e",
+    "research/stream_legend.py": "ff0ebf3db8f0bfe11a3a63bd832217d647e3dd76479d1b89f7007f7b9801457e",
+    "evidence/stream-v1/page-encoder/method.md": "4fb1f65ec85fa4436e1033c8b9eda21a8e3f0ca2fd1e414b591fac7dcf1a917f",
+    "tests/test_stream_page_schedule.py": "989d7fa2a5ffe1018a0592c00cb44a5bb0495ebfa204055532693bc280f3c486",
+    "tests/test_train_stream_pages.py": "2e4e5e62021b83689a69c21379bbb741c858d74cc294f411307d8258dccb4a6a",
+    "research/stream_visual_pretraining.py": "1adb984efd68ec15a9c8a738f063c95eb6e001df5132052cd8fc16ab59706b68",
+    "research/measure_stream_pages.py": "1299afaced57238d71957863ff55f2364e1ec4d7908d59260ee18de14df3d1d5",
+    "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+    "research/train_stream_corpus.py": "69826de296465c56371b3708f2d81e71b537ee2896e3e570fb104bfed096368c",
+    "research/stream_foreign_features.py": "89cec90d30497d3a116cd291e985117951d8ecffe1daadfc297c17d202658356",
+    "radial/stream_visual_encoder.py": "8332b54ac3d60ae2f9440e5671713447e8791dca25224d4185ab474007f69cff",
+    "radial/stream_scalar.py": "5fe55a70231757904d6f8d1d2dab1a2b5ef83d09dede80024b798ac39b93dd1b"
+  },
+  "source": "e7015ed425d7379b3bb28eb3db840d8fbae47b0e9a02950a754951062b3edc6b",
+  "basis": [
+    "evidence/stream-v1/page-encoder/preflight-2-64.json",
+    "b60ae10e8a8f6f321db387cec5461e7d0ffd9c09692c0d0cf3af8e5500197120"
+  ],
+  "rate_seconds": 0.07495674789727975,
+  "micro": 64,
+  "steps": 174592,
+  "predicted_hours": 3.635235702467185,
+  "checks": [
+    0,
+    64,
+    256,
+    1024,
+    2048,
+    4096,
+    6144,
+    8192,
+    10240,
+    12288,
+    14336,
+    16384,
+    18432,
+    20480,
+    22528,
+    24576,
+    26624,
+    28672,
+    30720,
+    32768,
+    34816,
+    36864,
+    38912,
+    40960,
+    43008,
+    45056,
+    47104,
+    49152,
+    51200,
+    53248,
+    55296,
+    57344,
+    59392,
+    61440,
+    63488,
+    65536,
+    67584,
+    69632,
+    71680,
+    73728,
+    75776,
+    77824,
+    79872,
+    81920,
+    83968,
+    86016,
+    88064,
+    90112,
+    92160,
+    94208,
+    96256,
+    98304,
+    100352,
+    102400,
+    104448,
+    106496,
+    108544,
+    110592,
+    112640,
+    114688,
+    116736,
+    118784,
+    120832,
+    122880,
+    124928,
+    126976,
+    129024,
+    131072,
+    133120,
+    135168,
+    137216,
+    139264,
+    141312,
+    143360,
+    145408,
+    147456,
+    149504,
+    151552,
+    153600,
+    155648,
+    157696,
+    159744,
+    161792,
+    163840,
+    165888,
+    167936,
+    169984,
+    172032,
+    174080,
+    174592
+  ],
+  "saves": [
+    1024,
+    43648,
+    87296,
+    130944,
+    174592
+  ],
+  "physical": [
+    0,
+    1
+  ],
+  "parameters": {
+    "context": 38059392,
+    "canvas": 262912,
+    "names": 460117,
+    "total": 38782421
+  },
+  "input_windows": 128,
+  "loss": {
+    "pixels": 24.0,
+    "control": 0.16,
+    "visible": 0.12
+  },
+  "parallel": 2,
+  "clip_norm": 1.0,
+  "lr": 0.0008,
+  "warmup": 1536,
+  "weight_decay": 0.1,
+  "draw": {
+    "steps": 174592,
+    "seed": 8122701,
+    "bytes_sha256": "e9ebae8f3181e0134a3d19c3c87891448c26bd45205ccda625c8144b016dec79",
+    "slots": 17163091968,
+    "groups": {
+      "early-books": {
+        "available": 40160,
+        "unique": 40160,
+        "repeated": 40160,
+        "windows": 80320
+      },
+      "minimind": {
+        "available": 626838,
+        "unique": 626838,
+        "repeated": 0,
+        "windows": 626838
+      },
+      "wikipedia-en": {
+        "available": 1357713,
+        "unique": 1357713,
+        "repeated": 580989,
+        "windows": 1938702
+      },
+      "wikipedia-zh": {
+        "available": 1353607,
+        "unique": 1353607,
+        "repeated": 926770,
+        "windows": 2280377
+      },
+      "cosmopedia": {
+        "available": 1665038,
+        "unique": 1665038,
+        "repeated": 0,
+        "windows": 1665038
+      },
+      "csg": {
+        "available": 872375,
+        "unique": 872375,
+        "repeated": 537558,
+        "windows": 1409933
+      },
+      "fineweb": {
+        "available": 4867281,
+        "unique": 4867281,
+        "repeated": 0,
+        "windows": 4867281
+      },
+      "stories": {
+        "available": 2847978,
+        "unique": 2847978,
+        "repeated": 0,
+        "windows": 2847978
+      },
+      "library": {
+        "available": 95181,
+        "unique": 95181,
+        "repeated": 95181,
+        "windows": 190362
+      },
+      "finemath": {
+        "available": 1787046,
+        "unique": 1787046,
+        "repeated": 0,
+        "windows": 1787046
+      },
+      "more-wiki": {
+        "available": 1111881,
+        "unique": 1111881,
+        "repeated": 475793,
+        "windows": 1587674
+      },
+      "more-csg": {
+        "available": 869961,
+        "unique": 869961,
+        "repeated": 536070,
+        "windows": 1406031
+      },
+      "textbooks": {
+        "available": 1660196,
+        "unique": 1660196,
+        "repeated": 0,
+        "windows": 1660196
+      }
+    }
+  },
+  "dev": {
+    "seed": 8122702,
+    "bytes_sha256": "96785903539f7363919386022f92fe629cd226e13661169529ba108e5bbf0ef3",
+    "windows": {
+      "early-books": 3,
+      "minimind": 64,
+      "wikipedia-en": 64,
+      "wikipedia-zh": 64,
+      "cosmopedia": 64,
+      "csg": 64,
+      "fineweb": 64,
+      "stories": 64,
+      "library": 64,
+      "finemath": 64,
+      "more-wiki": 64,
+      "more-csg": 64,
+      "textbooks": 64
+    }
+  }
+}
