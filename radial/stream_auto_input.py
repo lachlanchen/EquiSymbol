@@ -14,6 +14,11 @@ DECISION = ""
 
 def load(*, decision=None, root=ROOT, device="cpu"):
     """Resolve locally, refusing changes to selected weights or camera comparisons."""
+    if decision is None:
+        from . import stream_sign_layout
+
+        if stream_sign_layout.DECISION:
+            return stream_sign_layout.load(root=root, device=device)
     pin = DECISION if decision is None else decision
     if not pin:
         raise ValueError("Supply a released single-sign decision.")

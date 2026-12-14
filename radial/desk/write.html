@@ -60,8 +60,11 @@
           </div>
           <label class="cap" for="q" data-en="Input">输入</label>
           <textarea rows="3" id="q" maxlength="768" dir="auto"></textarea>
+          <div id="qRuns"></div>
           <div class="bar inputbar">
-            <button class="flat" id="qAttach">
+            <button class="flat insert" id="qInsert">
+              <svg><use href="#photo" /></svg><span data-en="Insert image">插图</span></button
+            ><button class="flat" id="qAttach">
               <svg><use href="#photo" /></svg><span data-en="Use image">改用图片</span>
             </button>
             <span class="small" id="qStatus"></span>
@@ -79,8 +82,11 @@
           </div>
           <section id="sBox">
             <textarea rows="4" id="s" maxlength="768" dir="auto"></textarea>
+            <div id="sRuns"></div>
             <div class="bar inputbar">
-              <button class="flat" id="sAttach">
+              <button class="flat insert" id="sInsert">
+                <svg><use href="#photo" /></svg><span data-en="Insert image">插图</span></button
+              ><button class="flat" id="sAttach">
                 <svg><use href="#photo" /></svg><span data-en="Use image">改用图片</span></button
               ><span id="sStatus" class="small"></span>
             </div>
@@ -104,14 +110,15 @@
               >
               <label for="format" data-en="Treat an uploaded image as">图片读入方式</label>
               <select id="format">
-                <option value="photo" data-en="Printed page, auto split">书页，自动分格</option>
+                <option value="photo" data-en="Auto · sign or page">自动识别，单字或书页</option>
                 <option value="drawing" data-en="One original mark">原图作为单个字形</option>
                 <option value="frames" data-en="Framed PNGs">带边界的 PNG 字形流</option>
               </select>
               <p
-                data-en="You can also open a saved EQG stream or HTML picture sheet. The automatic reader can miss small or connected marks."
+                data-en="Paste a photo into a question or click Insert image at the cursor. You can also open EQG and HTML picture sheets. The reader can miss small or connected marks."
               >
-                也可直接打开已保存的 EQG 字形流或 HTML 图页。自动分格可能漏掉小字和连写笔画。
+                可在光标处插图或直接粘贴图片，也可以打开 EQG 字形流或 HTML
+                图页。自动分格可能漏掉小字和连写笔画。
               </p>
             </div>
           </details>

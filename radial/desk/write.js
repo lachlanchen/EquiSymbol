@@ -125,6 +125,8 @@ function pack(field, p, mode) {
   stage.replaceChildren();
   const file = p && mode === "file";
   el(field).hidden = !!file;
+  el(field + "Insert").hidden = !!file;
+  el(field + "Attach").hidden = runs[field].length > 0;
   el(field + "Attach").querySelector("span").textContent = file
     ? t("改用文字", "Use text")
     : t("改用图片", "Use image");
@@ -159,8 +161,10 @@ function shapeMode() {
   return el("shape").checked ? "shape" : "type";
 }
 async function preview(k, n) {
-  if (n !== version || page[k] || !el(k).value || el(k).hidden) return;
-  const result = await command("canvas", "source", { kind: shapeMode(), line: el(k).value });
+  if (n !== version || page[k] || (!el(k).value && !runs[k].length) || el(k).hidden) return;
+  const result = runs[k].length
+    ? await command("written", "weave", { kind: shapeMode(), fields: fieldsFor(k) })
+    : await command("canvas", "source", { kind: shapeMode(), line: el(k).value });
   if (n === version) pack(k, result.page, "type");
 }
 function previews(delay = 260) {
@@ -184,6 +188,8 @@ function mode() {
 function preset(name) {
   const [question, kind, evidence] = samples[name] || ["", "none", ""];
   invalidate();
+  restoreBoxes("q");
+  restoreBoxes("s");
   pack("s", null);
   pack("q", null);
   el("q").value = question;
@@ -204,50 +210,186 @@ el("shape").onchange = () => {
   for (const k of ["q", "s"]) if (!el(k).hidden) pack(k, null);
   previews(0);
 };
-for (const k of ["q", "s"]) {
-  el(k).placeholder = t(
-    k === "q" ? "输入问题…" : "输入需要阅读的原文…",
-    k === "q" ? "Type a question…" : "Write or paste a passage…",
-  );
-  el(k).oninput = () => {
-    invalidate();
-    pack(k, null);
-    previews();
+// These are separate text controls and immutable picture runs. No placeholder
+// character can collide with typed input, even in a script the font lacks.
+const runs = { q: [], s: [] },
+  activeBox = {};
+let pendingInsert;
+function fieldsFor(k) {
+  const a = [el(k).value];
+  for (const r of runs[k]) a.push(r.page.frames, r.tail.value);
+  return a;
+}
+function restoreBoxes(k) {
+  el(k + "Runs").replaceChildren();
+  runs[k] = [];
+  activeBox[k] = el(k);
+}
+function changed(k) {
+  invalidate();
+  pack(k, null);
+  previews();
+}
+function editBox(k, area) {
+  area.onfocus = () => {
+    activeBox[k] = area;
   };
-  el(k).onkeydown = (e) => {
-    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+  area.oninput = () => changed(k);
+  area.onkeydown = (e) => {
+    if (!e.isComposing && e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
       e.preventDefault();
       el("write").click();
     }
   };
-  el(k + "Attach").onclick = () => {
-    if (el(k).hidden) {
+  area.onpaste = (e) => {
+    const list = Array.from(e.clipboardData?.files || []).filter((f) => f.type.startsWith("image/"));
+    if (!list.length) return;
+    e.preventDefault();
+    upload(k, list, area);
+  };
+  area.ondragover = (e) => {
+    if (Array.from(e.dataTransfer?.types || []).includes("Files")) e.preventDefault();
+  };
+  area.ondrop = (e) => {
+    const list = Array.from(e.dataTransfer?.files || []);
+    if (!list.length) return;
+    e.preventDefault();
+    upload(k, list, area);
+  };
+}
+function removeRun(k, r) {
+  const i = runs[k].indexOf(r);
+  if (i < 0 || working) return;
+  const previous = i ? runs[k][i - 1].tail : el(k);
+  const split = previous.value.length;
+  previous.value += r.tail.value;
+  r.block.remove();
+  runs[k].splice(i, 1);
+  changed(k);
+  previous.focus();
+  previous.setSelectionRange(split, split);
+}
+function addRun(k, area, result) {
+  const slot = area === el(k) ? 0 : runs[k].findIndex((r) => r.tail === area) + 1;
+  if (area !== el(k) && !slot) throw Error(t("请重新选择插入位置。", "Place the cursor again."));
+  const a = area.selectionStart,
+    b = area.selectionEnd;
+  // An index in the middle of a supplementary code point cannot delimit two fields.
+  for (const point of [a, b]) {
+    const before = area.value.charCodeAt(point - 1),
+      after = area.value.charCodeAt(point);
+    if (before >= 0xd800 && before <= 0xdbff && after >= 0xdc00 && after <= 0xdfff)
+      throw Error(t("请在两个字符之间插入。", "Place the cursor between characters."));
+  }
+  const block = document.createElement("div"),
+    tail = document.createElement("textarea"),
+    row = document.createElement("div"),
+    preview = document.createElement("div"),
+    remove = document.createElement("button"),
+    status = document.createElement("span");
+  const run = { page: result.page, block, tail };
+  row.className = "attached";
+  preview.className = "run";
+  for (const img of result.page.cells) preview.append(pic(img));
+  status.textContent = routeLabel(result);
+  remove.type = "button";
+  remove.className = "flat";
+  remove.textContent = t("移除", "Remove");
+  remove.onclick = () => removeRun(k, run);
+  row.append(preview, status, remove);
+  tail.dir = "auto";
+  tail.rows = 2;
+  tail.maxLength = 768;
+  tail.placeholder = t("在图后继续输入…", "Continue after the image…");
+  tail.setAttribute("aria-label", t("图后的文字", "Text following the image"));
+  tail.value = area.value.slice(b);
+  area.value = area.value.slice(0, a);
+  editBox(k, tail);
+  block.append(row, tail);
+  el(k + "Runs").insertBefore(block, runs[k][slot]?.block || null);
+  runs[k].splice(slot, 0, run);
+  activeBox[k] = tail;
+  return tail;
+}
+function routeLabel(result) {
+  const mode = result.capture?.mode;
+  return (
+    (mode === "whole" ? t("整图 · ", "Whole · ") : mode ? t("分格 · ", "Page · ") : "") +
+    result.page.cells.length +
+    t(" 格", " cells")
+  );
+}
+async function readFile(files) {
+  const name = files[0].name.toLowerCase();
+  const kind = name.endsWith(".html") ? "sheet" : name.endsWith(".eqg") ? "eqg" : el("format").value;
+  if (files.length > 1 && kind !== "frames") throw Error(t("一次只选一页。", "Choose a single page."));
+  const raw =
+    kind === "frames" ? { frames: await Promise.all(files.map(b64)) } : { file: await b64(files[0]) };
+  return kind === "photo"
+    ? command("written", "photo", { kind, ...raw })
+    : command("canvas", "source", { kind, ...raw });
+}
+async function upload(k, files, area) {
+  if (!files.length || working) return;
+  let destination;
+  await use(t("正在读图", "Reading pixels"), async () => {
+    if (area && runs[k].length >= 16)
+      throw Error(t("一栏最多可插入 16 组图。", "Use up to 16 image runs per field."));
+    const result = await readFile(files);
+    if (area) {
+      destination = addRun(k, area, result);
       invalidate();
       pack(k, null);
-      el(k).value = "";
-      el(k).focus();
+      await preview(k, version);
+    } else {
+      invalidate();
+      restoreBoxes(k);
+      pack(k, result.page, "file");
+      put(k + "Status", routeLabel(result));
+    }
+    previews();
+  });
+  if (destination) {
+    destination.focus();
+    destination.setSelectionRange(0, 0);
+    previews(0);
+  }
+}
+function openFile(k, area = null) {
+  pendingInsert = area;
+  attaching = k;
+  el("upload").value = "";
+  el("upload").click();
+}
+for (const k of ["q", "s"]) {
+  const a = el(k);
+  a.placeholder = t(
+    k === "q" ? "输入问题…" : "输入需要阅读的原文…",
+    k === "q" ? "Type a question…" : "Write or paste a passage…",
+  );
+  editBox(k, a);
+  el(k + "Insert").onclick = () => openFile(k, activeBox[k] || a);
+  el(k + "Attach").onclick = () => {
+    if (a.hidden) {
+      invalidate();
+      restoreBoxes(k);
+      pack(k, null);
+      a.value = "";
+      a.focus();
       previews();
       return;
     }
-    attaching = k;
-    el("upload").value = "";
-    el("upload").click();
+    openFile(k);
   };
 }
-el("upload").onchange = () =>
-  use(t("正在读图", "Reading pixels"), async () => {
-    const files = Array.from(el("upload").files);
-    if (!files.length) return;
-    const name = files[0].name.toLowerCase();
-    const kind = name.endsWith(".html") ? "sheet" : name.endsWith(".eqg") ? "eqg" : el("format").value;
-    if (files.length > 1 && kind !== "frames") throw Error(t("一次只选一页。", "Choose a single page."));
-    const raw =
-      kind === "frames" ? { frames: await Promise.all(files.map(b64)) } : { file: await b64(files[0]) };
-    const result = await command("canvas", "source", { kind, ...raw });
-    invalidate();
-    pack(attaching, result.page, "file");
-    previews();
-  });
+el("upload").onchange = () => {
+  const area = pendingInsert;
+  pendingInsert = null;
+  return upload(attaching, Array.from(el("upload").files), area);
+};
+el("upload").oncancel = () => {
+  pendingInsert = null;
+};
 
 const physical = (e) => (e === "stamp" ? 1 : typeof e === "number" ? e : 0);
 const blank = () => ({ png: [], events: [] });
