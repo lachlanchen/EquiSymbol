@@ -215,20 +215,17 @@ class GlyphInput:
 
 class Part(argparse.Action):
     def __call__(self, parser, ns, values, option_string=None):
-        ns.parts = [*(getattr(ns, "parts", None) or ()), (option_string, values)]
+        key = option_string
+        if self.dest != "parts":
+            prefix = "--" + self.dest
+            key = "--" + (key[len(prefix) :].removeprefix("-") or "text")
+        values = [*(getattr(ns, self.dest, None) or ()), (key, values)]
+        setattr(ns, self.dest, values)
 
 
-def execute(parts, output, *, release=None, device="cpu", packet=False):
-    import cv2
-    import torch
-
-    cv2.setNumThreads(1)
-    torch.set_num_threads(1)
+def assemble(engine, parts):
     if not parts or len(parts) > 256:
         raise ValueError("Supply 1 to 256 parts")
-    if output.exists() or output.is_symlink():
-        raise FileExistsError("Use a fresh directory")
-    engine = GlyphInput(release=release, device=device)
     values = []
     budget = 64 << 20
     for key, v in parts:
@@ -250,7 +247,21 @@ def execute(parts, output, *, release=None, device="cpu", packet=False):
                 values.append(data)
             else:
                 raise ValueError("Unknown source")
-    entry = engine.inspect(*values)
+    return engine.inspect(*values)
+
+
+def execute(parts, output, *, release=None, device="cpu", packet=False):
+    import cv2
+    import torch
+
+    cv2.setNumThreads(1)
+    torch.set_num_threads(1)
+    if not parts or len(parts) > 256:
+        raise ValueError("Supply 1 to 256 parts")
+    if output.exists() or output.is_symlink():
+        raise FileExistsError("Use a fresh directory")
+    engine = GlyphInput(release=release, device=device)
+    entry = assemble(engine, parts)
     files = engine.export(entry, packet=packet)
     result = dict(
         schema=1,
