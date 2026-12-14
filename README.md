@@ -4,6 +4,22 @@
 
 # EquiSymbol
 
+## Read an answer as pictures
+
+[Open the local writer](http://127.0.0.1:8180/write?example=qa) · [Run the editor and inspect the original captures](evidence/stream-v1/page-encoder/writing/browser/) · [Compare all language results](evidence/stream-v1/page-encoder/writing/)
+
+Paste a picture between words, upload a printed page or type a passage. The writer can draw a mark or select original cells. You can export, replace and feed back a picture before a second model names it. In the example below the writer returned 小周. It also missed a request about the history of 山 and failed to finish the translation example. The local links require the research installation.
+
+[![The writer returns two Chinese pictures from a passage about a photograph](evidence/stream-v1/page-encoder/writing/browser/qa_ink.png)](evidence/stream-v1/page-encoder/writing/browser/)
+
+## Compare a drawing without giving it a name
+
+[Open the local editor](http://127.0.0.1:8180/write?example=story&lang=en) · [Inspect, insert and save a cell](evidence/stream-v1/page-encoder/writing/browser/marks/) · [Training and results](evidence/stream-v1/heritage/oracle/eyes/)
+
+Open a cell to save its pixels, place it in the question or pass an edited reply back to the visual writer. With the local historical collection installed, the same cell can retrieve a similar drawing. A separate button asks for a modern name. Either guess can be wrong. You can keep using the original picture with no spelling at all.
+
+The 1.39-million-parameter eye learned relationships among historical drawings from the visual encoder of Qwen3-VL during training. It runs independently at inference. With up to five training examples per catalogue family it matched 4,191 of 4,869 screened HUST-OBC images, up from 4,125 without the teacher. It also matched 570 of 750 whose names lay outside its alphabet. These results measure matching. The original readings of unassigned signs remain open.
+
 ## Draw a missing glyph
 
 [Open the editable canvas](http://127.0.0.1:8180/canvas?demo=english&lang=en) · [View all three original examples](evidence/stream-v1/page-encoder/interface/) · [Train the image model](evidence/stream-v1/page-encoder/)
