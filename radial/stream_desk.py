@@ -1021,7 +1021,7 @@ def main():
     cli.add_argument("--find-glyphs", action="store_true", help="Locate repeated signs and allow empty returns on vertical pages")
     cli.add_argument("--stroke-vote", metavar="SHA", help="Offer stroke votes in the visual quotation reader")
     cli.add_argument("--quote", action="append", nargs=2, metavar=("READER","FIT"),
-                     help="Offer a terminal image, native or partner reader on the original cells")
+                     help="Offer an image, native, partner, glyphs or complete reader on the original cells")
     cli.add_argument("--reading-layer", help="Digest of the development choice for reading typed and photographed glyphs")
     cli.add_argument("--page-readings", help="SHA-256 of the independent Hán-Nôm reading check for /pages")
     cli.add_argument("--page-glyphs", action="store_true", help="Offer original neighboring pictures on vertical manuscript pages")
@@ -1284,6 +1284,8 @@ def main():
 
                 cache = {}
                 for arm, pointer in source_readers.items():
+                    if arm in ("glyphs", "complete"):
+                        continue
                     device = str(pointer.eye.device)
                     if device not in cache:
                         cache[device] = Sensor.load(p.stroke_vote, device=device)

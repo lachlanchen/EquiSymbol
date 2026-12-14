@@ -154,8 +154,40 @@
               <option id="pointPartner" hidden value="partner" data-en="Originals + Qwen attention">
                 原图与千问注意力
               </option>
+              <option
+                id="pointGlyphs"
+                hidden
+                value="glyphs"
+                data-en="Glyphs only · return the original marks"
+              >
+                字形直读 · 原图作答
+              </option>
+              <option
+                id="pointComplete"
+                hidden
+                value="complete"
+                data-en="EquiSymbol · check the complete quotation"
+              >
+                自训模型 · 整段核对
+              </option>
               <option id="pointImage" hidden value="image" data-en="Originals alone">仅用视觉层</option>
             </select>
+            <p
+              class="note"
+              id="glyphNote"
+              hidden
+              data-en="This selector uses the pictures in reading order. Preview spellings do not guide it. Even when the answer is absent, it returns a piece of the page."
+            >
+              模型按顺序看图，预览的文字读法不会影响选段。即使原文没有答案，它也会返回一段原图。
+            </p>
+            <p
+              class="note"
+              id="completeNote"
+              hidden
+              data-en="EquiSymbol checks each close candidate through its final token. The probability range describes where the model points. It does not measure factual accuracy."
+            >
+              自训模型核对每个得分相近的完整选段。概率范围表示模型选择这段原文的可能性，不能据此判断答案是否正确。
+            </p>
             <div id="strokeCheck" hidden>
               <label>
                 <input type="checkbox" id="strokeVote" />

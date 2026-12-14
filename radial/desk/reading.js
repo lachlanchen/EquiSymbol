@@ -85,7 +85,9 @@ function action() {
   show("question", !canAsk || !pictured);
   const picked = $("pointer").value;
   show("attentionCheck", extract && ["native", "partner"].includes(picked));
-  show("pointNote", extract && picked !== "joint");
+  show("pointNote", extract && ["native", "partner", "image"].includes(picked));
+  show("glyphNote", extract && picked === "glyphs");
+  show("completeNote", extract && picked === "complete");
   show("strokeCheck", extract && !!pointers[picked]?.stroke_vote);
   set(
     "readingRule",
@@ -753,6 +755,8 @@ function answer(r) {
     set("legend", t("实际选中的原图", "Selected original marks"));
     const name = {
       image: t("视觉层", "Visual reader"),
+      glyphs: t("字形直读", "Glyphs only"),
+      complete: t("整段核对", "Complete reading"),
       native: "EquiSymbol",
       partner: t("EquiSymbol + 千问注意力", "EquiSymbol + Qwen attention"),
     }[a.reader];
@@ -776,8 +780,10 @@ function answer(r) {
         "–" +
         (a.original_positions ? a.original_positions.at(-1) + 1 : a.right) +
         "  ·  " +
-        perc(a.probability) +
-        (a.reader ? t(" 选段概率", " span probability") : "") +
+        (a.selection?.complete
+          ? a.selection.complete.probability_bounds.map(perc).join("–") +
+            t(" 选段概率范围", " span probability range")
+          : perc(a.probability) + (a.reader ? t(" 选段概率", " span probability") : "")) +
         path,
     );
   } else {
@@ -804,7 +810,7 @@ function answer(r) {
         (a.dropped ? t("  ·  截去开头 ", "  ·  Left-trimmed ") + a.dropped : ""),
     );
   }
-  show("estimate", !!a.selection);
+  show("estimate", !!a.selection && a.reader !== "glyphs");
   const returned = $("returned");
   returned.replaceChildren();
   for (let i = 0; i < p.cells; i++) {
@@ -819,7 +825,9 @@ function answer(r) {
       ? Array.from(a.spelling)
           .map((x) => (x === "\ufffc" ? "□" : x))
           .join("")
-      : t("无文字读法", "No textual reading"),
+      : a.reader === "glyphs"
+        ? t("原图回答 · 未推测读法", "Original marks · no reading assigned")
+        : t("无文字读法", "No textual reading"),
   );
   $("files").replaceChildren();
   download("files", t("回答字形", "Answer"), "answer.eqg", p.eqg);
@@ -834,7 +842,12 @@ function answer(r) {
       letter.src = tile(q, i, true);
       $("seenQuestion").append(letter);
     }
-    set("questionReading", t("推测读法　", "Estimated reading · ") + a.estimated_question);
+    set(
+      "questionReading",
+      a.reader === "glyphs"
+        ? t("问题原图", "Original question")
+        : t("推测读法　", "Estimated reading · ") + a.estimated_question,
+    );
     download("files", t("问题原字形", "Question marks"), "question.eqg", q.eqg);
   }
   if (a.edges) {
@@ -893,7 +906,7 @@ async function run(opts = {}) {
       body.question_input = pictured;
       body.question = "";
     }
-    body.compare_attention = body.reader !== "image" && $("compareFocus").checked;
+    body.compare_attention = ["native", "partner"].includes(body.reader) && $("compareFocus").checked;
   }
   if (opts.override) body.observation = opts.override;
   else if (info?.changed.length && !opts.reset) body.observation = info.observation;
@@ -975,7 +988,7 @@ async function connect() {
     const ex = d.desk.extensions;
     service = ex.reading_layer;
     pointers = ex.quote || {};
-    for (const key of ["native", "partner", "image"])
+    for (const key of ["native", "partner", "image", "glyphs", "complete"])
       show("point" + key[0].toUpperCase() + key.slice(1), !!pointers[key]);
     const chosen = params.get("pointer");
     if (Object.hasOwn(pointers, chosen)) {

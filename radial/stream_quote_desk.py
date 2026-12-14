@@ -9,9 +9,32 @@ def attach(agent, card, pairs):
     installed = {}
     receipts = {}
     shared = {}
-    for mode, fit in pairs:
-        if mode in installed or mode not in ("native", "partner", "image"):
+    pairs = list(pairs)
+    for mode, fit in sorted(pairs, key=lambda p: p[0] == "complete"):
+        if mode in installed or mode not in ("native", "partner", "image", "glyphs", "complete"):
             raise ValueError("Select each reader at most once")
+        if mode == "glyphs":
+            from .stream_interval_asset import FIT, load
+
+            if fit != FIT:
+                raise ValueError("Use the released glyph selector")
+            engine = load()
+            installed[mode] = engine
+            receipts[mode] = dict(
+                fit=FIT,
+                device="cpu",
+                selector_reads_names=False,
+                parameters=sum(v.numel() for m in (engine.layer, engine.eye) for v in m.parameters()),
+            )
+            continue
+        if mode == "complete":
+            from .stream_quote_evidence import FIT
+
+            if fit != FIT or "native" not in installed or receipts["native"]["fit"] != FIT:
+                raise ValueError("Full spelling evidence requires the original native reader")
+            installed[mode] = installed["native"]
+            receipts[mode] = dict(**receipts["native"], shared="native", probability_is_upper=True)
+            continue
         if mode == "partner":
             partner = agent.partner
             if partner is None:
@@ -70,8 +93,20 @@ def select(desk, key, prompt, witness, details, *, compare=False, strokes=False)
         ):
             raise ValueError("Cannot discard a source picture")
     page = Page.prepare(witness, positions)
-    response = answer(engine, Page.prepare(prompt), page, compare=compare)
-    choice = response[key]
+    if key in ("glyphs", "complete") and (compare or strokes):
+        raise ValueError("Choose a single selection rule")
+    if key == "glyphs":
+        from .stream_interval_asset import send
+
+        return send(desk, engine, prompt, page)
+    bounds = None
+    if key == "complete":
+        from .stream_quote_evidence import read
+
+        choice, bounds = read(engine, Page.prepare(prompt), page)
+    else:
+        response = answer(engine, Page.prepare(prompt), page, compare=compare)
+        choice = response[key]
     selected = choice.marks
     words = choice.reading
     delivery = marked(desk, selected.visual)
@@ -89,6 +124,8 @@ def select(desk, key, prompt, witness, details, *, compare=False, strokes=False)
             same_picture=rival.marks.visual.strip_labels() == selected.visual.strip_labels(),
         )
     trace = choice.trace() | dict(positions=page.positions)
+    if bounds is not None:
+        trace["complete"] = bounds
     if log is not None:
         trace["stroke_vote"] = sensor.receipt | log.report(
             choice.question_guess, choice.document_guess, page.positions

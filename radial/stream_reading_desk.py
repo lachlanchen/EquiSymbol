@@ -231,7 +231,7 @@ def picture_question(desk, body, reader):
     value = body["question_input"]
     if (
         body.get("task") != "select"
-        or body.get("reader") not in ("native", "partner", "image")
+        or body.get("reader") not in ("native", "partner", "image", "glyphs", "complete")
         or body.get("question", "") != ""
     ):
         raise ValueError("Choose either a typed question or a pictured one for selection")
