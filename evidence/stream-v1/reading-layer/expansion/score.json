@@ -1,0 +1,422 @@
+{
+  "bindings": {
+    "implementation": "73a6c018a9fb0aed4b586cfb5c70ca736e8f21c63ebbe3b490b98f4c34fc58f9",
+    "corpus": "e951cd98829a222db4044fa638229ecbebb7566ef7b339c46fe03d2ca8e7e000",
+    "camera": "29c45d869e0f48cccd8a4af93484311500e03a0744b31aadc0025eb7ee469d61",
+    "assistant": "e9a54e35e12f22ba3a0f013723ceebbde2fe7056f86559a15031a203b50de608",
+    "schedule": "2a045f5c500728c8c9dd2f9f30c866341a05178604cd6e3a2789bdec81b01cea",
+    "models": {
+      "ordinary": "63e6896994c69db44846fe1b0a01677afd7b2c13b554302f369fada3ea5dfab9",
+      "projected": "11c34272b1fbccdbd86d9669a38fd36bf0a563ac0df71a255810cd16e7ed0987",
+      "tied": "5a8767aa08d75cf086d222cdf0c3550fa8fb20e32d730ed097cdf401e75cd2c7"
+    },
+    "inputs": {
+      "research/train_stream_expansion.py": "432ce322b75ac0066523b0446197b3aa535776608310b75700b246d14b0b01f6",
+      "radial/stream_expansion.py": "2fe57a110a0b58d24cf1f6babe9d62f085a7f1658fa4375e032956a39d67452d",
+      "evidence/stream-v1/assistant/model.json": "e9a54e35e12f22ba3a0f013723ceebbde2fe7056f86559a15031a203b50de608",
+      ".local/stream-v1/assistant/ordinary/assistant-008546.safetensors": "14af402b83d870b500daed387028ff906d158b42713b786e997eea303ded7779",
+      "evidence/stream-v1/reading-layer/expansion/alignment.json": "e951cd98829a222db4044fa638229ecbebb7566ef7b339c46fe03d2ca8e7e000",
+      "evidence/stream-v1/reading-layer/field-fit.json": "8fd19d0483c0d8a09ca4bfbb535371674e2b305836a32fdbcdca92a2bfb4d350",
+      "evidence/stream-v1/reading-layer/expansion/method.md": "125d147ac92a6f1191eb8f506d88e7f23a6e40fefb7595901866ec5e8599702a",
+      "research/prepare_stream_expansion.py": "b0a56561c8770d40d03c7cc556adbc64cd1a53658d0cda32b0b665bbed578621",
+      "research/train_stream_reading_layer.py": "d215646ec1bb05ac3778ba65f7c6516185b03fb21bcf5bd4b0f5008b7e6f3979",
+      "radial/ink_model.py": "34b1069ffef61d1aed4dc503c6e1404252878bd8fabc1c6818a36fb32c53f802",
+      "radial/stream_language.py": "3f19c1914f0e0ca6f431246ccfa6853e147fc235bcd244cdd2ab4148b0fedde2",
+      "radial/stream_reading_layer.py": "5aa2765da581f92e25f7bccab24a6f6a8c7edee9d79c91fb70f3c56f34e9de44",
+      "radial/stream_codec.py": "bdc4530c9c75e8d36c05c954bb13a6e71e63a8216b565aefc86610a0b50e1559",
+      "research/stream_expansion_loss.py": "916c70efeb7f3e484207d6402b9e213e2bb4f5e2fe571e8a9769ef7528e6b5c3",
+      "research/stream_reading_loss.py": "d5adb182a03c9517d85797cd32947ca2c4ee2550389044b917179df053ab53f8",
+      "research/stream_reading_batches.py": "f78dabdf646d238b4d338e3f930eddeec3dce6b2a1ad3e4ed8a810c43621b0a5",
+      "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+      "research/stream_foreign_features.py": "89cec90d30497d3a116cd291e985117951d8ecffe1daadfc297c17d202658356"
+    }
+  },
+  "metrics": {
+    "ordinary": {
+      "primary": {
+        "total": 1737993,
+        "correct": 1713517
+      },
+      "all_visible_required": {
+        "total": 1738284,
+        "correct": 1713485
+      },
+      "with_picture": {
+        "total": 1737392,
+        "correct": 1713485
+      },
+      "without_picture": {
+        "total": 892,
+        "correct": 32
+      },
+      "unavailable_id": {
+        "total": 291,
+        "correct": 0
+      },
+      "slots": {
+        "total": 630887,
+        "correct": 611059
+      },
+      "count": {
+        "total": 1737993,
+        "correct": 1722309
+      },
+      "identity_when_count_known": {
+        "total": 617142,
+        "correct": 608350
+      },
+      "nonempty": {
+        "total": 626947,
+        "correct": 608350
+      },
+      "by_count": [
+        {
+          "total": 1111046,
+          "correct": 1105167
+        },
+        {
+          "total": 623127,
+          "correct": 607023
+        },
+        {
+          "total": 3728,
+          "correct": 1323
+        },
+        {
+          "total": 64,
+          "correct": 4
+        },
+        {
+          "total": 28,
+          "correct": 0
+        }
+      ],
+      "confusion": [
+        [
+          1105167,
+          5851,
+          28,
+          0,
+          0
+        ],
+        [
+          7495,
+          615242,
+          382,
+          8,
+          0
+        ],
+        [
+          282,
+          1549,
+          1890,
+          5,
+          2
+        ],
+        [
+          8,
+          45,
+          1,
+          10,
+          0
+        ],
+        [
+          11,
+          16,
+          1,
+          0,
+          0
+        ]
+      ],
+      "pieces": {
+        "pieces": 15554,
+        "reference": 631825,
+        "hypothesis": 627594,
+        "empty": 0,
+        "length": 9336,
+        "edit": 25972,
+        "whole": 6670,
+        "exact_cells": 6670,
+        "strict_exact": 6669,
+        "whole_on_visible": 6669,
+        "visible": 15248
+      }
+    },
+    "projected": {
+      "primary": {
+        "total": 1737993,
+        "correct": 1702877
+      },
+      "all_visible_required": {
+        "total": 1738284,
+        "correct": 1702876
+      },
+      "with_picture": {
+        "total": 1737392,
+        "correct": 1702876
+      },
+      "without_picture": {
+        "total": 892,
+        "correct": 1
+      },
+      "unavailable_id": {
+        "total": 291,
+        "correct": 0
+      },
+      "slots": {
+        "total": 630887,
+        "correct": 606273
+      },
+      "count": {
+        "total": 1737993,
+        "correct": 1708542
+      },
+      "identity_when_count_known": {
+        "total": 608901,
+        "correct": 603236
+      },
+      "nonempty": {
+        "total": 626947,
+        "correct": 603236
+      },
+      "by_count": [
+        {
+          "total": 1111046,
+          "correct": 1099641
+        },
+        {
+          "total": 623127,
+          "correct": 601342
+        },
+        {
+          "total": 3728,
+          "correct": 1892
+        },
+        {
+          "total": 64,
+          "correct": 2
+        },
+        {
+          "total": 28,
+          "correct": 0
+        }
+      ],
+      "confusion": [
+        [
+          1099641,
+          11391,
+          14,
+          0,
+          0
+        ],
+        [
+          16186,
+          606428,
+          506,
+          4,
+          3
+        ],
+        [
+          240,
+          1009,
+          2470,
+          9,
+          0
+        ],
+        [
+          8,
+          47,
+          6,
+          3,
+          0
+        ],
+        [
+          9,
+          17,
+          2,
+          0,
+          0
+        ]
+      ],
+      "pieces": {
+        "pieces": 15554,
+        "reference": 631825,
+        "hypothesis": 625137,
+        "empty": 0,
+        "length": 7155,
+        "edit": 35649,
+        "whole": 4640,
+        "exact_cells": 4640,
+        "strict_exact": 4640,
+        "whole_on_visible": 4640,
+        "visible": 15248
+      }
+    },
+    "tied": {
+      "primary": {
+        "total": 1737993,
+        "correct": 1718677
+      },
+      "all_visible_required": {
+        "total": 1738284,
+        "correct": 1718663
+      },
+      "with_picture": {
+        "total": 1737392,
+        "correct": 1718663
+      },
+      "without_picture": {
+        "total": 892,
+        "correct": 14
+      },
+      "unavailable_id": {
+        "total": 291,
+        "correct": 0
+      },
+      "slots": {
+        "total": 630887,
+        "correct": 616275
+      },
+      "count": {
+        "total": 1737993,
+        "correct": 1722827
+      },
+      "identity_when_count_known": {
+        "total": 617470,
+        "correct": 613320
+      },
+      "nonempty": {
+        "total": 626947,
+        "correct": 613320
+      },
+      "by_count": [
+        {
+          "total": 1111046,
+          "correct": 1105357
+        },
+        {
+          "total": 623127,
+          "correct": 611121
+        },
+        {
+          "total": 3728,
+          "correct": 2195
+        },
+        {
+          "total": 64,
+          "correct": 4
+        },
+        {
+          "total": 28,
+          "correct": 0
+        }
+      ],
+      "confusion": [
+        [
+          1105357,
+          5686,
+          3,
+          0,
+          0
+        ],
+        [
+          8112,
+          614670,
+          332,
+          5,
+          8
+        ],
+        [
+          263,
+          652,
+          2796,
+          7,
+          10
+        ],
+        [
+          10,
+          35,
+          15,
+          4,
+          0
+        ],
+        [
+          9,
+          16,
+          3,
+          0,
+          0
+        ]
+      ],
+      "pieces": {
+        "pieces": 15554,
+        "reference": 631825,
+        "hypothesis": 627726,
+        "empty": 0,
+        "length": 9452,
+        "edit": 20491,
+        "whole": 7532,
+        "exact_cells": 7531,
+        "strict_exact": 7531,
+        "whole_on_visible": 7532,
+        "visible": 15248
+      }
+    }
+  },
+  "decision": {
+    "near": [
+      "tied"
+    ],
+    "choice": "tied",
+    "checks": {
+      "coverage": true,
+      "footprint": true
+    },
+    "selected": true,
+    "camera": 908352,
+    "candidate": 4874757,
+    "prior_learned": 2279428,
+    "prior_fixed": 4459520,
+    "stage": "entrance_only"
+  },
+  "parameters": {
+    "ordinary": {
+      "total": 8009141,
+      "trunk": 1222080,
+      "readout": 4206576,
+      "added": 2580485
+    },
+    "projected": {
+      "total": 3937233,
+      "trunk": 1222080,
+      "readout": 134668,
+      "added": 2580485
+    },
+    "tied": {
+      "total": 3966405,
+      "trunk": 1222080,
+      "readout": 163840,
+      "added": 2580485
+    }
+  },
+  "files": {
+    "ordinary.u16": "7091343c0a62c59fb58f117076550a59118267ed98f87d9f9e76c793974c3f6f",
+    "projected.u16": "5b80c47665ebe55f3cf699611dfcc973796713a883e1b16eb5aa7d675d1b43d7",
+    "tied.u16": "4e530d3b3c773f84311b88bfede6b88e59df24207698a86a6bb86a830260f3a1",
+    "visible.bool": "38555ee5cc6d80a62c106b1956c6849691ef550bd6ce493b28a6caca60690d86"
+  },
+  "seconds": {
+    "ordinary": 1.952479887753725,
+    "projected": 1.8676441628485918,
+    "tied": 2.114393340423703
+  },
+  "cost": {
+    "wall_seconds": 12.706402387470007,
+    "cpu_seconds": 14.185599513,
+    "allocated": 1302592000,
+    "reserved": 5567938560,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 1160409088,
+    "swap": 0
+  }
+}
