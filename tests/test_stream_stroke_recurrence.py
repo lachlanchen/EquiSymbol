@@ -71,3 +71,71 @@ def test_roundtrip(tmp_path):
         from_bytes(raw[:-1], sha256(raw[:-1]).hexdigest())
     with pytest.raises(ValueError):
         optical_model(orig, "0" * 64)
+
+
+def test_query_independent_frame_freeze(tmp_path):
+    from research.emit_stream_stroke_recurrence import examine
+    from research.grade_stream_stroke_recurrence import verify_plane
+
+    bank = Folio(tuple(g(i) for i in range(5)))
+    data = torch.eye(5)
+    queries = data.roll(2, dims=0)
+    rows = [dict(arms={}) for _ in range(5)]
+    rec = examine(data, queries, bank, "small", "x", rows, tmp_path)
+    assert not any(verify_plane(rows, rec, tmp_path, "x", "small", bank).values())
+    for i, row in enumerate(rows):
+        assert row["arms"]["small"]["natural"]["address"] == (i - 2) % 5
+    rows[0]["arms"]["small"]["moved"]["address"] = 0
+    with pytest.raises(ValueError):
+        verify_plane(rows, rec, tmp_path, "x", "small", bank)
+
+
+def test_tie_on_moving_picture(tmp_path):
+    from research.emit_stream_stroke_recurrence import examine
+    from research.grade_stream_stroke_recurrence import verify_plane
+
+    data = torch.eye(2)
+    queries = torch.ones(1, 2)
+    rows = [dict(arms={})]
+    rec = examine(data, queries, None, "small", "x", rows, tmp_path)
+    assert verify_plane(rows, rec, tmp_path, "x", "small")["ties"] == 1
+
+
+def test_cluster_grading():
+    import numpy as np
+    from research.grade_stream_stroke_recurrence import summarize
+
+    def row(i, x):
+        return dict(
+            index=i,
+            arms={
+                a: dict(natural=dict(address=y, margin=1.0))
+                for a, y in zip(("small", "large", "raw"), x)
+            },
+        )
+
+    rows = [row(0, [0, 1, 1]), row(1, [0, 1, 1]), row(2, [0, 1, 0])]
+    met = summarize(rows, np.array([0, 0, 1]))
+    assert met["arms"]["small"]["correct"] == 2
+    assert met["arms"]["small"]["mean_by_identity"] == 0.5
+    assert met["paired"]["large"]["mean"] == 0
+    assert met["paired"]["large"]["gains"] == 2 and met["paired"]["large"]["losses"] == 1
+    assert met["paired"]["large"]["interval"] == [-1, 1] and not met["passed"]
+    assert met["first"] == dict(gain=0, loss=2, both=None, neither=None)
+
+
+def test_rotation_rolls_the_competitor():
+    from radial.stream_typebank import Table
+
+    kernel = Table(torch.eye(259))
+    points = torch.eye(259)[(0, 128, 258), :]
+    assert kernel.predict(points).addresses == (0, 128, 258)
+    rotated = Table(kernel._keys.roll(1, dims=0))
+    assert rotated.predict(points).addresses == (1, 129, 0)
+
+
+def test_summary_per_view():
+    from research.time_stream_stroke_recurrence import summary
+
+    r = summary([12, 99000, 44000, 64000, 128000, 256000])
+    assert r["us_per_query"] == 99 / 256 and r["warm"] == 12
