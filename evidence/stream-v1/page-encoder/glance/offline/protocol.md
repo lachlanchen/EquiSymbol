@@ -1,0 +1,18 @@
+# A visual reader in one file
+
+[The shifted reader](../README.md) takes little arithmetic on a CPU, but an interpreter, local service, working connection or platform-specific build can make it hard to use. Can a self-contained browser run the trained network on private material, with original glyphs at both ends? How much of its output survives a smaller weight file?
+
+## Fixed model and comparisons
+
+Start from the [shifted fit](../find-shift.json) with SHA-256
+`8c4d3ca54d4798491efd495e1fdfc5bf231e46aa7180fb623eb270ddf1695e1a`. Keep all learned operations, the three offsets, both attention blocks and the protected span return. No distillation, extra training or fitting thresholds to the test examples. Adapt the pinned C++ recurrence to fixed WebAssembly SIMD memory. Keep activations in single precision. Ship that representation first. Independently compare two smaller files on disk, half precision and signed 8-bit nearest with a separate maximum absolute scale per output of every linear weight matrix. Preserve all biases, vector parameters and non-learned rotations in single precision in the latter. Unpack once before scoring. Count the byte cost of scales, padding, program and HTML as well as the number of parameters. A smaller representation alone implies no reduction in arithmetic.
+
+Reuse all 5,631 compact-reader requests from [the native replay](../native.md), including altered sources, failures and ablations. Bind the [original scores](../result.json), archived inputs and returned addresses before measurement. Check from the same physical thumbnails and ordered equality IDs. Rebuild all 18 positional and repetition features separately. Check every interval, including exact support and invalid suffixes. Record original-winner stability, the largest absolute logit difference, and a posteriori protection whenever the margin exceeds the range of logit errors. Require the same original selected pixels, position and protected address, with no changed requests, for unqualified reuse of the historical scores. Keep the full-precision browser path even if a smaller representation qualifies. Report changes even when spellings agree, by panel, and any unsupported case. Do not retune on this replay. Preserve the parent model and all its grades.
+
+## Input and user tests
+
+Separately check end-to-end browser use with networking disabled. Include a typed question and passage in English and Chinese, a byte view, raw anonymized images, unseen hand-drawn cells, editing, missing labels, export and re-import, invalid lengths and malformed inputs. Test replacement or displacement of selected glyphs. Distinguish recovery of their exact pixels from quality of localization and question answering. Browser fonts, resizing and page splitting can change observations. Report failures independently of the score comparison. A nonblank unfamiliar picture can lack a unique machine-readable name. Preserve that picture.
+
+Keep earlier articles and private material local. Use only authored examples in screenshots. Log cold opening, repeated question time and peak memory bounds where available. Disclose the measurement boundary. Limit the numerical replay to one CPU, 5 GiB RAM, no swap, one hour per representation. Use the existing review desktop for visual checks. Never require a server or send user text and images to a remote service.
+
+SIMD implementation references include [Clang vector extensions](https://emscripten.org/docs/porting/simd.html), [WebAssembly linking](https://lld.llvm.org/WebAssembly.html) and [browser instantiation](https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static).
