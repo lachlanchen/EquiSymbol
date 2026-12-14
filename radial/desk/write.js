@@ -133,8 +133,9 @@ function pack(field, p, mode) {
     : t("改用图片", "Use image");
   put(field + "Status", p ? cellsLabel(p.cells.length) + " · " + p.surface.slice(0, 8) : "");
   if (p)
-    for (const x of p.cells) {
+    for (const [j, x] of p.cells.entries()) {
       const node = pic(x);
+      activateMark(node, field, j);
       if (p.cells.length < 4 && file) node.className = "big";
       stage.append(node);
     }
@@ -629,7 +630,8 @@ function draw(modified = false) {
       })
       .join("\n"),
   );
-  for (const id of ["editor", "reply", "read", "min", "frame", "html", "map", "eqg"]) show(id, n > 0);
+  for (const id of ["editor", "reply", "read", "min", "frame", "html", "map", "eqg", "seeMark"])
+    show(id, n > 0);
   if (n) inspect(index);
 }
 function shift(n) {
@@ -757,3 +759,269 @@ el("map").onclick = () =>
     "text",
   );
 preset(Object.hasOwn(samples, params.get("example")) ? params.get("example") : "qa");
+
+// A picture can be inspected or moved without invoking any recognizer.
+const lightbox = el("lightbox");
+let picture,
+  detailSeq = 0;
+function actionLabel(id, zh, english) {
+  el(id).title = t(zh, english);
+  el(id).setAttribute("aria-label", t(zh, english));
+}
+actionLabel("backMark", "上一格", "Previous cell");
+actionLabel("nextMark", "下一格", "Next cell");
+actionLabel("doneMark", "关闭", "Close");
+function activateMark(node, k, j) {
+  node.title = t("查看第 " + (j + 1) + " 格", "Inspect cell " + (j + 1));
+  node.setAttribute("aria-label", node.title);
+  node.setAttribute("role", "button");
+  node.tabIndex = j === 0 ? 0 : -1;
+  node.onclick = () => openMark(k, j);
+  node.onkeydown = (ev) => {
+    if (["Enter", " "].includes(ev.key)) {
+      ev.preventDefault();
+      node.click();
+      return;
+    }
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+    if (!step) return;
+    ev.preventDefault();
+    const row = node.parentElement.children;
+    const next = row[j + step];
+    if (next) {
+      node.tabIndex = -1;
+      next.tabIndex = 0;
+      next.focus();
+    }
+  };
+}
+const nowInk = () => picture?.items[picture.slot];
+const getMark = (png, view) => command("written", "mark", { png, view });
+function visualSize(container, img) {
+  const v = pic(img);
+  v.onload = () => {
+    if (v.naturalHeight <= 36 && v.naturalWidth <= 36) v.classList.add("pixel");
+  };
+  el(container).replaceChildren(v);
+}
+function announceMark(v) {
+  put("markError", v);
+  show("markError", !!v);
+}
+function whichMark(n) {
+  const selected = picture.items[n];
+  if (!selected) return;
+  picture.slot = n;
+  el("nearMark").setAttribute("aria-pressed", String(!!n));
+  el("originalMark").setAttribute("aria-pressed", String(!n));
+  put("nowMark", n ? t("例字", "Example") : t("原图", "Original"));
+  put("nowHash", selected.digest.slice(0, 10));
+  show("sendMark", true);
+  show("addMark", !el("q").hidden && runs.q.length < 16);
+  show(
+    "attachMark",
+    !!response?.page.cells.length && (picture.k !== "reply" || index !== picture.j || !!n),
+  );
+}
+function markSize(item) {
+  return item.width + " × " + item.height + " px";
+}
+function beginMark() {
+  if (!picture || picture.busy) return false;
+  picture.busy = true;
+  announceMark("");
+  lightbox.setAttribute("aria-busy", "true");
+  for (const id of ["matchMark", "guessMark", "addMark", "attachMark", "saveCarrier"])
+    el(id).disabled = true;
+  return true;
+}
+function finishMark(n) {
+  if (!picture || n !== detailSeq) return;
+  picture.busy = false;
+  lightbox.removeAttribute("aria-busy");
+  for (const id of ["matchMark", "guessMark", "addMark", "attachMark", "saveCarrier"])
+    el(id).disabled = false;
+}
+async function openMark(k, j) {
+  const cells = k === "reply" ? response?.page.cells : page[k]?.cells;
+  if (working || !cells?.[j]) return;
+  const n = ++detailSeq;
+  picture = { k, j, slot: 0, items: [], png: cells[j], version };
+  for (const id of ["nearMark", "probes", "sendMark", "drawingNote", "letterNote", "scoredLabels"])
+    show(id, false);
+  el("originalMark").setAttribute("aria-pressed", "true");
+  for (const id of ["matchMark", "guessMark"]) show(id, true);
+  put(
+    "location",
+    { q: t("问题", "Question"), s: t("材料", "Source"), reply: t("回答", "Reply") }[k] +
+      "  ·  " +
+      (j + 1) +
+      " / " +
+      cells.length,
+  );
+  el("backMark").disabled = j === 0;
+  el("nextMark").disabled = j + 1 === cells.length;
+  put("rawSize", "…");
+  visualSize("sourceDrawing", cells[j]);
+  el("nearDrawing").replaceChildren();
+  el("scoredLabels").replaceChildren();
+  if (!lightbox.open) lightbox.showModal();
+  lightbox.scrollTop = 0;
+  beginMark();
+  try {
+    const v = await getMark(cells[j], "detail");
+    if (n !== detailSeq) return;
+    picture.items.push(v);
+    put("rawSize", markSize(v));
+    show("probes", v.compare && Math.min(v.width, v.height) > 1);
+    whichMark(0);
+  } catch (e) {
+    if (n === detailSeq) announceMark(e.message);
+  } finally {
+    finishMark(n);
+  }
+}
+function confidence(r) {
+  const score = (r.confidence * 100).toFixed(1) + "%";
+  if (r.cutoff === null)
+    return t(
+      "匹配分 " + score + "，验证集上没有合格阈值。",
+      "Score " + score + ". No threshold qualified. ",
+    );
+  const limit = (r.cutoff * 100).toFixed(1) + "%";
+  return t(
+    "匹配分 " + score + "，" + (r.accepted ? "达到" : "未达到") + "阈值 " + limit + "。",
+    "Score " + score + (r.accepted ? " reaches " : " falls below ") + limit + ". ",
+  );
+}
+async function compareMark(view) {
+  if (!beginMark()) return;
+  const n = detailSeq,
+    ask = view === "picture";
+  const button = ask ? "matchMark" : "guessMark";
+  const label = el(button).textContent;
+  put(button, t("正在比较…", "Comparing…"));
+  try {
+    const r = await getMark(picture.png, view);
+    if (n !== detailSeq) return;
+    if (r.source !== picture.items[0].digest) throw Error(t("原图已变动。", "The input has changed."));
+    if (ask) {
+      if (r.nearest) {
+        picture.items[1] = r.nearest;
+        show("nearMark", true);
+        put("nearSize", markSize(r.nearest));
+        visualSize("nearDrawing", r.nearest.page.cells[0]);
+        put(
+          "drawingNote",
+          t("HUST-OBC 例字。", "HUST-OBC example. ") +
+            confidence(r) +
+            t("只比较字形，原图未改。", "Original preserved."),
+        );
+      } else put("drawingNote", t("未检测到可比较的笔画。", "No comparable strokes."));
+      show("drawingNote", true);
+    } else {
+      for (const name of r.proposals) {
+        const mark = document.createElement("span");
+        mark.textContent = name;
+        el("scoredLabels").append(mark);
+      }
+      show("scoredLabels", !!r.proposals.length);
+      put(
+        "letterNote",
+        r.proposals.length
+          ? t("原图的候选字，按分数排列。", "Readings for the original. ") +
+              confidence(r) +
+              t("请核对字源。", "Check the source.")
+          : t("没有可辨认的笔画。", "No strokes to read."),
+      );
+      show("letterNote", true);
+    }
+    show(button, false);
+    show("probes", !(el("matchMark").hidden && el("guessMark").hidden));
+  } catch (e) {
+    if (n === detailSeq) announceMark(e.message);
+  } finally {
+    put(button, label);
+    finishMark(n);
+  }
+}
+el("doneMark").onclick = () => lightbox.close();
+lightbox.addEventListener("close", () => {
+  if (!lightbox.open) {
+    detailSeq++;
+    picture = null;
+  }
+});
+for (const [btn, step] of [
+  ["backMark", -1],
+  ["nextMark", 1],
+]) {
+  el(btn).onclick = () => {
+    if (picture && !picture.busy) openMark(picture.k, picture.j + step);
+  };
+}
+window.addEventListener("keydown", (ev) => {
+  if (!lightbox.open || ev.isComposing || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+    ev.preventDefault();
+    el(ev.key === "ArrowLeft" ? "backMark" : "nextMark").click();
+  }
+});
+el("seeMark").onclick = () => openMark("reply", index);
+el("originalMark").onclick = () => whichMark(0);
+el("nearMark").onclick = () => whichMark(1);
+el("matchMark").onclick = () => compareMark("picture");
+el("guessMark").onclick = () => compareMark("reading");
+el("saveInk").onclick = () => save("mark.png", nowInk().page.cells[0]);
+el("saveSheet").onclick = () => save("mark.html", nowInk().sheet);
+el("saveCarrier").onclick = async () => {
+  if (!beginMark()) return;
+  const n = detailSeq,
+    v = nowInk();
+  try {
+    const record = await getMark(v.page.cells[0], "code");
+    if (n !== detailSeq) return;
+    if (record.surface !== v.page.surface) throw Error(t("字形不一致。", "The picture changed."));
+    save("mark.eqg", record.eqg);
+  } catch (e) {
+    if (n === detailSeq) announceMark(e.message);
+  } finally {
+    finishMark(n);
+  }
+};
+el("addMark").onclick = async () => {
+  if (!beginMark()) return;
+  const n = detailSeq,
+    k = "q",
+    v = nowInk(),
+    last = runs.q.at(-1)?.tail || el(k);
+  try {
+    const fields = fieldsFor(k);
+    fields.push(v.page.frames, "");
+    const r = await command("written", "weave", { kind: shapeMode(), fields });
+    if (n !== detailSeq || picture.version !== version) return;
+    if (r.page.cells.at(-1) !== v.page.cells[0])
+      throw Error(t("图像传入失败。", "Image transfer failed."));
+    last.setSelectionRange(last.value.length, last.value.length);
+    const next = addRun(k, last, { page: v.page });
+    lightbox.close();
+    invalidate();
+    pack(k, r.page, "type");
+    next.focus();
+  } catch (e) {
+    if (n === detailSeq) announceMark(e.message);
+  } finally {
+    finishMark(n);
+  }
+};
+el("attachMark").onclick = () => {
+  if (!response || !picture || picture.busy || picture.version !== version) return;
+  const v = nowInk();
+  const at = coordinates(index);
+  response.page.cells[index] = v.page.cells[0];
+  if (at.stamp) response.events[at.event] = 1;
+  lightbox.close();
+  resetWords();
+  draw(true);
+  state(t("已替换", "Replaced"));
+};

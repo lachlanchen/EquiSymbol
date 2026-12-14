@@ -798,3 +798,210 @@ footer {
     animation: none;
   }
 }
+
+/* The same magnifier opens at typed, cropped or emitted marks. */
+.stage img[role="button"] {
+  cursor: zoom-in;
+}
+.stage img[role="button"]:focus-visible {
+  outline-offset: -2px;
+}
+.lensHint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+#lightbox {
+  --edge: clamp(16px, 3vw, 27px);
+  padding: var(--edge);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  width: min(600px, calc(100% - 24px));
+  max-width: none;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: auto;
+  border-radius: 18px;
+  box-shadow: 0 20px 105px #0c302935;
+  overscroll-behavior: contain;
+}
+body:has(#lightbox[open]) {
+  overflow: hidden;
+}
+#lightbox::backdrop {
+  background: rgba(20, 40, 33, 0.5);
+  backdrop-filter: blur(3px);
+}
+#lightbox .detailHeading {
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  position: static;
+}
+#lightbox h2 {
+  font-size: clamp(19px, 4vw, 24px);
+  margin: 1px 0 0;
+  line-height: 1.3;
+}
+#location {
+  margin: 0;
+}
+.detailArrows,
+.physicalRow > div:last-child {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.detailArrows button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+.detailArrows .left {
+  transform: rotate(180deg);
+}
+#doneMark {
+  margin-left: 6px;
+}
+.markGrid {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+.markGrid:has(#nearMark:not([hidden])) {
+  grid-template-columns: 1fr 1fr;
+}
+#marks button {
+  flex-direction: column;
+  border-radius: 12px;
+  background: #fcfbf6;
+  padding: 0 0 10px;
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+}
+#marks button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: #eef4ee;
+  box-shadow: 0 0 0 0.6px var(--green);
+}
+#marks button:not([aria-pressed="true"]):hover {
+  border-color: var(--green);
+}
+#marks .drawing {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(132px, 28vh, 268px);
+  margin: 0 0 9px;
+  background-color: white;
+  background-image:
+    linear-gradient(#81776512 1px, transparent 1px), linear-gradient(90deg, #81776512 1px, transparent 1px);
+  background-position: center;
+  background-size: 24px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.drawing img {
+  width: 100%;
+  height: 100%;
+  max-height: clamp(132px, 28vh, 268px);
+  object-fit: contain;
+  padding: 15px;
+}
+.drawing img.pixel {
+  image-rendering: pixelated;
+}
+.inspectLine,
+.physicalRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#probes button {
+  flex: 1 1 140px;
+}
+#lightbox p {
+  margin: 6px 0;
+}
+.report {
+  font-size: 14px;
+  color: var(--muted);
+}
+#scoredLabels {
+  display: flex;
+  gap: 14px;
+  font: 500 29px/1.5 var(--serif);
+  color: var(--ink);
+  margin: 14px 0 5px;
+  flex-wrap: wrap;
+}
+#scoredLabels span:first-child {
+  border-bottom: 2px solid var(--green);
+}
+#markError {
+  color: var(--orange);
+}
+#sendMark {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+#nowHash {
+  font-family: var(--mono);
+  margin-left: 4px;
+}
+.physicalRow {
+  justify-content: space-between;
+}
+#lightbox .physicalRow button {
+  padding: 5px 10px;
+}
+#lightbox #sendHelp {
+  margin: 10px 0 16px;
+}
+@media (max-width: 480px) {
+  .detailArrows button {
+    width: 32px;
+    height: 34px;
+  }
+  #doneMark {
+    margin-left: 1px;
+  }
+  #lightbox #probes button {
+    font-size: 13px;
+    padding: 7px 4px;
+  }
+  #marks .small {
+    font-size: 11px;
+  }
+  .physicalRow > div:last-child {
+    flex: 1;
+  }
+  .physicalRow > div:last-child button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  #marks:has(#nearMark:not([hidden])) .drawing,
+  #marks:has(#nearMark:not([hidden])) .drawing img {
+    height: clamp(100px, 17dvh, 158px);
+    max-height: clamp(100px, 17dvh, 158px);
+  }
+  #scoredLabels {
+    font-size: 24px;
+    line-height: 1.35;
+    margin-top: 8px;
+  }
+  .report {
+    font-size: 13px;
+  }
+  #lightbox #sendHelp {
+    margin: 8px 0 10px;
+  }
+}

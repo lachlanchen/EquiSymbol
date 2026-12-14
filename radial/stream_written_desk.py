@@ -86,6 +86,12 @@ class Notebook:
 
         return Splicer(self.joint)
 
+    @cached_property
+    def drawer(self):
+        from .stream_mark_desk import Drawer
+
+        return Drawer(self.joint)
+
     def write(self, obj):
         chunks.only(obj, "question", "passage", "prefix", "illustrated", "library", "limit")
         limit, illustrated, library = obj["limit"], obj["illustrated"], obj["library"]
@@ -202,6 +208,8 @@ class Notebook:
     def request(self, obj):
         if not isinstance(obj, dict) or obj.get("op") != "written":
             raise ValueError("Invalid request.")
+        if obj.get("step") == "mark":
+            return self.drawer.handle(obj)
         if obj.get("step") in ("weave", "photo"):
             return self.splicer.handle(obj)
         for step in ("write", "read", "export"):

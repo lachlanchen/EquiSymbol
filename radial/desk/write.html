@@ -100,6 +100,12 @@
           >
             允许模型自行写一次查询。为查看书架，系统会先读出这次查询。条目可能出现在训练中。
           </p>
+          <p
+            class="lensHint helper"
+            data-en="Select a mark in either strip to enlarge it, save it or use it again."
+          >
+            点选字形条里的任意一格，可以放大、保存或复用原图。
+          </p>
           <details>
             <summary data-en="Image settings">图像设置</summary>
             <div class="options">
@@ -207,7 +213,8 @@
             <div class="downloads">
               <span data-en="Save ink">保存原迹</span>
               <button id="html">HTML</button><button id="eqg">EQG</button
-              ><button id="map" data-en="Boundaries">动作边界</button><button id="frame">PNG</button>
+              ><button id="map" data-en="Boundaries">动作边界</button><button id="frame">PNG</button
+              ><button id="seeMark" data-en="Inspect cell">查看原图</button>
             </div>
             <details>
               <summary data-en="What the writer did">查看逐步记录</summary>
@@ -228,6 +235,71 @@
         ><a href="/canvas" data-en="Edit a page">编辑整页</a>
       </footer>
     </main>
+    <dialog id="lightbox" aria-labelledby="boxTitle">
+      <header class="detailHeading">
+        <div>
+          <p id="location" class="small"></p>
+          <h2 id="boxTitle" data-en="One mark at a time">单个字形</h2>
+        </div>
+        <div class="detailArrows">
+          <button id="backMark">
+            <svg class="left"><use href="#go" /></svg>
+          </button>
+          <button id="nextMark">
+            <svg><use href="#go" /></svg>
+          </button>
+          <button id="doneMark" autofocus>
+            <svg><use href="#close" /></svg>
+          </button>
+        </div>
+      </header>
+      <section id="marks" class="markGrid">
+        <button id="originalMark" aria-pressed="true">
+          <span id="sourceDrawing" class="drawing"></span>
+          <strong data-en="Original pixels">当前原图</strong>
+          <span id="rawSize" class="small"></span>
+        </button>
+        <button id="nearMark" aria-pressed="false" hidden>
+          <span id="nearDrawing" class="drawing"></span>
+          <strong data-en="Visual match">相近例字</strong>
+          <span id="nearSize" class="small"></span>
+        </button>
+      </section>
+      <div class="inspectLine" id="probes" hidden>
+        <button id="matchMark" data-en="Find a similar inscription">看相近甲骨字形</button>
+        <button id="guessMark" data-en="Try a modern reading">尝试辨认现代字</button>
+      </div>
+      <div class="report" aria-live="polite">
+        <p id="drawingNote" hidden></p>
+        <div id="scoredLabels" hidden></div>
+        <p id="letterNote" hidden></p>
+        <p id="markError" hidden></p>
+      </div>
+      <div id="sendMark" hidden>
+        <div class="physicalRow">
+          <div>
+            <strong id="nowMark"></strong>
+            <span class="small" id="nowHash"></span>
+          </div>
+          <div>
+            <button id="saveInk">PNG</button>
+            <button id="saveSheet">HTML</button>
+            <button id="saveCarrier">EQG</button>
+          </div>
+        </div>
+        <p
+          id="sendHelp"
+          class="small"
+          data-en="HTML keeps the pixels alone. EQG adds a reversible symbol address. No reading is attached."
+        >
+          HTML 只保留图像，EQG 另存可逆的符号地址。两种文件都不写入猜测的字名。
+        </p>
+        <div class="inspectLine">
+          <button id="addMark" class="primary" data-en="Append to question">加到问题末尾</button>
+          <button id="attachMark" data-en="Use for selected reply cell">放入回答选中格</button>
+        </div>
+      </div>
+    </dialog>
     <input type="file" hidden id="upload" accept="image/*,.html,.eqg" multiple />
     <input type="file" hidden id="replace" accept="image/png,image/jpeg,image/webp" />
   </body>
