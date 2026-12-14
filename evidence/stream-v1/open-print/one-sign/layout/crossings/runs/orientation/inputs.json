@@ -1,0 +1,182 @@
+{
+  "bindings": {
+    "plan": "3f3c5e690f058d329bd93407bf6d8da048fa8e15c593e56adac5a52b2b6c869a",
+    "roster": "4a50ba7c21070ca102bb206cda17c09d0c73f75e69ee1bb44789bf853cda8246",
+    "train": "d1b328160c9b9262f8d552259a4f0fd9a11365bc06aaadee3e67e74724edbf3b",
+    "first": "df337e55c201a2e06edad0d6399b62357e2c24082deeb180e0fed36ee5afd68e",
+    "raw": "cc8f4bd426126f916fd05ce81591429e9654cf4dbfa2c7ccc8a168fefdc01b46",
+    "result": "ff7e9f223cf99eeb62c801746a4013d75ab94e107297233882db2b1b3096bb2d",
+    "code": {
+      "research/reserve_stream_axis.py": "b20d24177ce0309cbf753e63340a46b6dd28d316e620c71a689d2e0be1becc8d",
+      "tests/test_reserve_stream_axis.py": "27cbc03682092e3a58c52ccc80079171ff4817e454e30a2cda638c919641976d"
+    }
+  },
+  "extra": {
+    "sources": {
+      "prior": {
+        "exclude": 307509,
+        "encountered": {
+          "hanziyuan": 2549,
+          "obimd": 1955,
+          "evobc": 9203
+        },
+        "rejected": {},
+        "selected": {
+          "hanziyuan": 768,
+          "obimd": 768,
+          "evobc": 768
+        }
+      },
+      "selected": {
+        "hanziyuan": 757,
+        "obimd": 163,
+        "evobc": 768
+      },
+      "rejected": {},
+      "shortfall": {
+        "hanziyuan": 11,
+        "obimd": 605,
+        "evobc": 0
+      }
+    },
+    "cases": 2394,
+    "counts": {
+      "one": 674,
+      "pair": 674,
+      "squeezed": 674,
+      "long": 372
+    },
+    "categories": {
+      "one/hanziyuan": 256,
+      "pair/hanziyuan": 256,
+      "squeezed/hanziyuan": 256,
+      "long/hanziyuan": 184,
+      "one/obimd": 162,
+      "pair/obimd": 162,
+      "squeezed/obimd": 162,
+      "one/evobc": 256,
+      "pair/evobc": 256,
+      "squeezed/evobc": 256,
+      "long/evobc": 188
+    },
+    "qualified": true
+  },
+  "tests": [
+    {
+      "style": "equal",
+      "intended_vertical": false,
+      "vertical": true,
+      "before": 1,
+      "after": 8
+    },
+    {
+      "style": "equal",
+      "intended_vertical": true,
+      "vertical": false,
+      "before": 8,
+      "after": 1
+    },
+    {
+      "style": "square",
+      "intended_vertical": false,
+      "vertical": true,
+      "before": 1,
+      "after": 8
+    },
+    {
+      "style": "square",
+      "intended_vertical": true,
+      "vertical": false,
+      "before": 8,
+      "after": 1
+    }
+  ],
+  "matched": {
+    "train": {
+      "rows": 131072,
+      "identical_views": 262144,
+      "identical_image_bytes": 2415919104,
+      "identical_targets": 131072,
+      "corrected": 22902,
+      "moved_vertical": 11420,
+      "moved_horizontal": 11482,
+      "classes": [
+        32768,
+        16227,
+        6985,
+        9388,
+        5946,
+        5299,
+        5107,
+        4920,
+        12829,
+        4767,
+        4609,
+        4801,
+        5202,
+        6973,
+        5251
+      ],
+      "composition": {
+        "single": 8192,
+        "prose": 8192,
+        "page": 16384,
+        "scan": 16384,
+        "crowded": 21341,
+        "loose": 37677,
+        "square": 9898,
+        "equal": 13004
+      }
+    },
+    "cal": {
+      "rows": 8192,
+      "identical_views": 16384,
+      "identical_image_bytes": 150994944,
+      "identical_targets": 8192,
+      "corrected": 1405,
+      "moved_vertical": 699,
+      "moved_horizontal": 706,
+      "classes": [
+        2048,
+        962,
+        483,
+        588,
+        408,
+        290,
+        269,
+        314,
+        809,
+        284,
+        336,
+        289,
+        299,
+        476,
+        337
+      ],
+      "composition": {
+        "single": 512,
+        "prose": 512,
+        "page": 1024,
+        "scan": 1024,
+        "loose": 2383,
+        "crowded": 1332,
+        "equal": 779,
+        "square": 626
+      }
+    }
+  },
+  "files": {
+    "bounds.jsonl.gz": "b3a2083d1f6b46386d0195bcd84c4a9c9c01a973e15503b59594d32f71d4e277",
+    "cal.labels": "a205b05788e06cd66ec3bf05d4a59a7d6294a2d99652122df0e58f544be26c3d",
+    "images.zip": "854e2aa93a0e656e056d0f39aa6cbfd9bc16a86edfd3d13c336a277509f11d1d",
+    "rows.jsonl.gz": "c49f306b1b413e41b5a7ecc78d5fafde6ca95ce1997ac4b04576af1ff69cfe43",
+    "train.labels": "23584d44902c794c50fa695130623c4e3848c7b112200e3ac38a43a42ffb4674"
+  },
+  "cost": {
+    "peak_bytes": 5368709120,
+    "swap_bytes": 0,
+    "seconds": 88.22522294521332,
+    "cpu_seconds": 88.813058901,
+    "cpu": 1
+  }
+}
