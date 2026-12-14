@@ -44,3 +44,22 @@ def test_exchange():
             )
             for p in design.prior.TYPED[index]
         )
+
+
+def test_recount():
+    from research.check_stream_count_titles import replay
+
+    a = [
+        dict(
+            pair=i // 2,
+            tag=dict(ordinal=i),
+            scores={k: dict(title=bool(d)) for k, d in zip(m.ARMS, (1, 0, 0, t))},
+        )
+        for i, t in enumerate((1, 0, 0, 1, 1, 1))
+    ]
+    entry = {"direct-zh": m.metrics(a, True)}
+    saved = {"direct-zh": [(v["tag"]["ordinal"], v["scores"]) for v in a]}
+    assert replay(entry, saved, True)["intervals"] == 3
+    entry["direct-zh"]["title"]["changes"]["student"]["gains"] += 1
+    with pytest.raises(AssertionError):
+        replay(entry, saved, True)
