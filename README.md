@@ -12,6 +12,8 @@ The [39.69 million parameter visual model](evidence/stream-v1/page-encoder/) fil
 
 [![A local visual model paints a missing English letter before a separate readback](evidence/stream-v1/page-encoder/canvas/english.png)](evidence/stream-v1/page-encoder/interface/)
 
+The same page encoder can [answer questions by selecting original pictures](evidence/stream-v1/page-encoder/questions/). On mixed printing it found 193 of 376 English answers, close to the native language reader's 196, and 68 of 650 Chinese answers, well below 146. When we inserted a new mark at the start of the selected answer and asked again, [31 of 32 came back with identical pixels](evidence/stream-v1/page-encoder/questions/interface/). In five additional languages it found just 16 of 530 answers.
+
 ## Keep the picture even when the code is missing
 
 [Try the English question](http://127.0.0.1:8180/read?example=solar&pointer=glyphs) · [Try the Chinese question](http://127.0.0.1:8180/read?example=river&pointer=glyphs) · [Open a page with unencoded marks](http://127.0.0.1:8180/read?example=ink) · [Commands and original outputs](evidence/stream-v1/open-print/interface/)
@@ -20,7 +22,7 @@ The interactive links use a local running server. Type a passage, paste a pictur
 
 [![The Chinese question and its two original answer cells](evidence/stream-v1/open-print/interface/river-glyphs.png)](evidence/stream-v1/open-print/interface/)
 
-The [automatic illustration detector](evidence/stream-v1/open-print/) recovered 134 of 150 original images in a new set of reflowed paragraphs. It missed 15 of 26 tightly neighbouring marks. Projecting every uncertain character to a picture would put false images on all 101 plain paragraphs. The raw cuts remain available in either case.
+The [automatic illustration detector](evidence/stream-v1/open-print/) recovered 134 of 150 original images in a new set of reflowed paragraphs. It missed 15 of 26 tightly neighbouring marks. A [larger test](evidence/stream-v1/open-print/neighbors/) found 80 of 153. Changing the spacing of the training examples recovered ten missed marks but lost ten others. Projecting every uncertain character to a picture would put false images on all 101 plain paragraphs. The raw cuts remain available in either case.
 
 ## Read the page as it was printed
 
