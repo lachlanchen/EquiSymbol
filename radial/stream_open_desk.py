@@ -21,7 +21,7 @@ from .stream_scalar import LENGTH, RADIX, Reading, modes
 from .stream_scalar_layout import interpret
 
 # Visible only when the independent decision and the inference assets are present.
-DECISION = None
+DECISION = "80f93655363ee205f1fc55848362b8fbf7a03ff338bfb81532f111345991cf6c"
 BIND = sha256(("scalar/1:" + optical.WEIGHTS + ":" + str(RADIX)).encode()).hexdigest()
 
 
