@@ -64,20 +64,32 @@ class VisualInput(BookInput):
             raise ValueError("Use stream() for a page with explicit cuts")
         return self.eye.read(im, match=self.match)
 
-    def _part(self, raw):
-        if isinstance(raw, Reading):
-            return raw.working
+    def separate(self, raw):
+        """Detect unframed pages only. Keep decisions attached until the caller chooses a view."""
+        from .scene import Scene
+
+        if isinstance(raw, (Scene, Reading)):
+            return raw
         if isinstance(raw, Image.Image) or (
             isinstance(raw, bytes) and not raw.startswith((b"<", b"eqglyph\x01"))
         ):
             im = photo(raw)
-            return Folio.read(im) if _framed(im) else self.eye.read(im, match=self.match).working
+            return Folio.read(im) if _framed(im) else self.eye.read(im, match=self.match)
         return raw
 
+    def prepare(self, *parts):
+        """Keep the source address of each cell for editing, lookup and citation."""
+        from .scene import combine
+
+        return combine(self, parts)
+
     def stream(self, *parts):
+        from .scene import Scene
+
         if not 0 < len(parts) <= 256:
             raise ValueError("Use 1 to 256 parts")
-        return super().stream(*(self._part(raw) for raw in parts))
+        views = [self.separate(raw) for raw in parts]
+        return super().stream(*(v.working if isinstance(v, (Scene, Reading)) else v for v in views))
 
 
 def _pages(tape):
