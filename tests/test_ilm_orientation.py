@@ -86,3 +86,19 @@ def test_matched_and_moved_are_paired_but_deranged():
     assert len(blocks) == 12 and all(len(b) == 6 for b in blocks)
     assert fit.schedule(z, seed)["questions"] == len(z) * 12
     assert fit.schedule(z, seed) != fit.schedule(z, seed + 1)
+
+
+def test_components_resample_people_and_keep_seed_pairs():
+    from research import score_ilm_role as grade
+
+    draws = grade.bootstrap(["a", "a", "b"], 606314)
+    assert (draws[:, 0] == draws[:, 1]).all()
+    assert (draws[:, 0] + draws[:, 2] == 2).all()
+    raw = np.zeros((3, 1, 7), np.int8)
+    raw[:2, 0, 1::2] = 1
+    raw[0, 0, 2::2] = 1
+    contrast = grade.compare(raw, draws)
+    assert contrast["contrasts"]["reader"]["delta"] == 2 / 3
+    assert contrast["contrasts"]["association"]["delta"] == 1 / 3
+    words = grade.wording_weights(606314)
+    assert np.all(words[:, :6].sum(1) == 6) and np.all(words[:, 6:].sum(1) == 6)
