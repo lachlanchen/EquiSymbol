@@ -4,6 +4,14 @@
 
 # EquiSymbol
 
+## Read a passage as a stream of glyphs
+
+**[试读繁体中文](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=zh&sample=traditional&compare=1) · [Try the English reader](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=en&sample=ferry&compare=1) · [Measurements and offline copy](evidence/stream-v1/page-encoder/glance/parallel/reader/)**
+
+Drop in a picture or type a passage. The network answers by selecting a strip of the original glyphs. Edit a glyph, swap the two names or hide the question. Each of three 381,666-parameter readers can give a different answer. Try [the library's opening year](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=zh&sample=river&compare=1) to see two of them lose the first digit.
+
+[![Three visual readers on the same traditional Chinese passage](evidence/stream-v1/page-encoder/glance/parallel/reader/traditional.png)](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=zh&sample=traditional&compare=1)
+
 ## One character through time
 
 **[Try two typefaces](https://lachlan.lazying.art/EquiSymbol/print.html?lang=en&face=alternating&q=Show%20%E6%B0%B4%20in%20seal%20script%2C%20then%20bronze.) · [一个字的来路](https://lachlan.lazying.art/EquiSymbol/print.html?lang=zh&face=sans) · [Model and measurements](evidence/stream-v1/ancient/chronicle/)**
