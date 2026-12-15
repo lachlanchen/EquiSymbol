@@ -1,0 +1,9 @@
+# A local workbench for visual language
+
+The [shared interface](../validation.md) allows a caller to stop at a visual state. A browser needs to keep that state legible and editable before the answer. It must also be clear when a mark came from the source and when the pen drew it.
+
+Run one local service. Keep the existing pages and its single-request lock. Make reading, masked prediction, free writing and dictionary use explicit choices. Examples may supply input, never an answer. Do not send content to a remote model or keep a server-side session history. A saved stream contains anonymous pictures. Its source coordinates belong to the original session. Store original observations separately from the working ink. Expose diagnostic vectors only for explicitly selected sites and distinguish predictions from full-view states.
+
+Check both languages on the running service at phone and desktop widths. Use the registered passage, translation and book request and compare to the Python pipeline under the same weights. Exercise a real horizontal print image, a sequence of native token IDs, a glyph without a spelling, download and re-entry, an edited address, absent entries and an invalid input. Compare literal output hash, stop and source correspondence for each relevant reply. Demonstrate a covered position with a changed value. Do not infer new accuracy from these reused demonstrations. Avoid publishing book images and private exchanges. Test existing routes after the handover. Retain the old launch command and restore it on incompatible changes.
+
+Use one CPU model request at a time in the existing 8 GiB service, with no swap and no additional GPU owner. The browser is a local client. Keep an accessible fallback link to the previous reader. A new reader that changes an answer requires its own verification.
