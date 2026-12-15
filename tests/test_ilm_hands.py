@@ -111,3 +111,21 @@ def test_cluster_samples_and_gate():
     assert assess.decision(costs, pairs)["speed_claim"]
     costs["batch"]["factor"] = 99.9
     assert not assess.decision(costs, pairs)["speed_claim"]
+
+
+def test_independent_dot_and_interval_checks():
+    from research import replay_ilm_hands as audit, recount_ilm_hands as count
+
+    g = np.random.default_rng(5)
+    q = motor.panel(torch.from_numpy(g.normal(size=(831, 128)).astype("f")))
+    k = motor.panel(torch.from_numpy(g.normal(size=(69, 128)).astype("f")))
+    idx, scores = writer.rank(q, k)
+    report, details = audit.product(q.numpy(), k.numpy(), idx.numpy(), scores.numpy())
+    assert (report == idx.numpy()[:, 0]).all()
+    assert details["winner_changes"] == 0 and details["comparisons"] == 831 * 69
+    tags = np.repeat(np.arange(11), np.arange(1, 12))
+    matrix = g.integers(-1, 2, size=(len(tags), 5))
+    sites = np.bincount(tags)
+    empirical, _ = count.empirical(matrix, tags)
+    sums = np.stack([np.bincount(tags, weights=col) for col in matrix.T], 1).astype(int)
+    assert np.allclose(empirical, assess.bootstrap(sites, sums), atol=1e-10, rtol=0)
