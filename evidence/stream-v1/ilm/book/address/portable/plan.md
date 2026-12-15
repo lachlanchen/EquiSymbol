@@ -1,0 +1,12 @@
+# Moving a two-part visual reader to a browser
+
+The [three address models](../protocol.md) are fixed. The comparison on held pages is running, with no accuracy inspection for this implementation. Ship Predict, the predesignated intervention, separately from the ordinary prose selector. Preserve the controls and report their scores. This browser study tests engineering parity and performance, regardless of which intervention wins.
+
+## Checks
+
+* Implement physical feature extraction and the two interval distributions offline. Use the original browser page filter, held fixed. Reuse the exact source glyphs at their original addresses. Avoid a transcription bottleneck. Support image-only replies and an explicit absence state for each part.
+* Compare the exported numerical path with the recorded CPU reference for all 65 pages, ordinary and second typefaces, questions that occur and questions that are absent. Include the blind control. Run only after the original output seal. For every comparison use exactly the same input bytes, including the measured page features and question, before attributing any score to the new scorer. Report all address, decline and confidence disagreements. Distinguish unseen raw images from premeasured features.
+* Test the complete path from a new raw image through the public Python command on the first positive and negative question of the first development and test pages. Use original source pixels. Reopen the exported frames. Compare against the released responses. Keep the source and original question private. On these pages time reading once, asking repeatedly and cold command start, including model loading.
+* Exercise a browser with original, freely reproducible pages. Use a short bibliography in which each heading identifies a subject and its bracketed number is a paper year. Ask every subject and an absent one. List all outputs, including missing or wrong second spans. The layout is authored for illustration. These results are descriptive and separate from the original book. Color, layout and labels in the interface receive no model answers before inference. Never substitute a reference at a failed selection.
+
+Use one CPU, up to 5 GiB and zero swap per numerical or browser pass. Allow three hours per complete replay. Count all packaged bytes. A numerical disagreement requires reporting full parity counts. Release as an experimental demonstration only unless the original held criteria pass and the new path preserves every original address. Do not update any training state.
