@@ -36,14 +36,26 @@ class VisualInput(BookInput):
     previously separated glyphs do not load the page model.
     """
 
-    def __init__(self, *, device="cpu", weights=PREDICT, reader=None, match=True, press="trained"):
+    def __init__(
+        self, *, device="cpu", weights=PREDICT, reader=None, index=None, match=True, press="trained"
+    ):
         super().__init__(press)
         if not isinstance(match, bool):
             raise TypeError("match must be a boolean")
+        if index is not None and (reader is not None or not match):
+            raise ValueError("Select a separate index only for a new matched reader")
+        self.index = index
         self.device, self.weights, self._eye, self.match = device, weights, reader, match
 
     @cached_property
     def eye(self):
+        if self.index is not None:
+            from .registry import Registry
+
+            index = Registry(*self.index, device=self.device)
+            return LineReader(
+                *self.weights, device=self.device, index=index, reference=index.references[0]
+            )
         return self._eye if self._eye is not None else LineReader(*self.weights, device=self.device)
 
     def observe(self, source) -> Reading:
@@ -164,7 +176,11 @@ def main(argv=None):
     cli.add_argument("--device", default="cpu")
     cli.add_argument("--weights", type=Path)
     cli.add_argument("--sha256")
+    cli.add_argument("--index", type=Path)
+    cli.add_argument("--index-sha256")
     a = cli.parse_args(argv)
+    if (a.index is None) != (a.index_sha256 is None) or (a.index and a.direct):
+        cli.error("Provide --index and --index-sha256 together on a matched request")
     if (a.weights is None) != (a.sha256 is None):
         cli.error("Provide both --weights and --sha256")
     if a.output.exists() or a.output.is_symlink():
@@ -176,6 +192,7 @@ def main(argv=None):
         device=a.device,
         weights=PREDICT if a.weights is None else (a.weights, a.sha256),
         match=not a.direct,
+        index=None if a.index is None else (a.index, a.index_sha256),
     )
     with a.image.open("rb") as fd:
         data = fd.read((24 << 20) + 1)
@@ -183,6 +200,8 @@ def main(argv=None):
         result = visual.observe(data)
         meta, files = archive(result, pictures_only=a.pictures_only)
         meta.update(source=sha256(data).hexdigest(), weights=visual.eye.pin, match=visual.match)
+        if a.index is not None:
+            meta["index"] = visual.eye.index.pin
         save(a.output, meta, files)
     except (OSError, ValueError) as e:
         cli.error(str(e))
