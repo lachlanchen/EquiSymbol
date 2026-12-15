@@ -3,7 +3,7 @@
 import json
 import numpy as np
 import pytest
-from research import grade_ilm_pairs as s
+from research import grade_ilm_pairs as s, recount_ilm_pairs as independent
 
 
 def entry(key, other, year, y):
@@ -73,7 +73,14 @@ def roster(optical=True):
                         if view != "present":
                             pair = [-2, -2]
                         answers[i][arm] = reply(*pair) if optical else dict(stop="camera")
-    return list(
+    actual = independent.replay(
+        dict(page=1, n=16 if optical else 0, group="g", subjects=["a", "b"], queries=queries),
+        dict(page=1, answers=answers),
+        dict(page=1, group="g", entries=people),
+        (grid.boxes.tolist(), grid.lines.tolist()) if optical else ([], []),
+        {"1400"},
+    )
+    expected = list(
         s.page_rows(
             dict(page=1, group="g", subjects=["a", "b"], queries=queries),
             dict(page=1, answers=answers),
@@ -82,6 +89,8 @@ def roster(optical=True):
             {"1400"},
         )
     )
+    assert expected == actual[0] and sum(actual[2].values()) == int(optical) * 2
+    return expected
 
 
 @pytest.mark.parametrize("optical", [True, False])
@@ -91,6 +100,22 @@ def test_all_cohorts(optical):
     tables = {a: s.outcomes(x for x in rows if x["arm"] == a)[1] for a in s.freeze.CLASSES}
     summary = s.compare_via_families(tables, 606282)
     json.dumps(summary, allow_nan=False)
+    summary2 = independent.statistics(
+        rows,
+        json.loads(
+            json.dumps(
+                dict(
+                    comparison=summary,
+                    counts={
+                        a: s.outcomes(x for x in rows if x["arm"] == a)[0] for a in s.freeze.CLASSES
+                    },
+                )
+            )
+        ),
+        606282,
+    )
+    assert summary2["maximum"] == 0 and summary2["paired"] == 184
+
     assert summary["gain"] == optical
     c = summary["counts"]
     assert c[s.FIRST]["familiar/turns"]["hits"] == 2 * optical
