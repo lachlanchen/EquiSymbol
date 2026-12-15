@@ -1,0 +1,469 @@
+{
+  "plan": "d749c582def03f7a17c7ceeeb23091ebdc94c995e6b7f3809d60b685229e7bbb",
+  "writer": "6d9366bb2e6d2d96b0d57751234a0398fa95e467dd53f4aa7ed867f4caa1f3fa",
+  "old": "e372c254ce245e993a57caadbf7c529992b6b7b3f888b65c2cb6e1dbb6ccace4",
+  "prediction": "5891d49416692992c05b732b7335224c9821fa1c656d54452a351d45f5e93a18",
+  "code": {
+    "research/check_ilm_interface.py": "28e38e8360bd6e40adcf5668e6870e17adc82c5c22fb030754e340f3864dc333",
+    "radial/ilm/__main__.py": "2c5dc1783aa03f5b42175bbfdfe2c8f9b69a7f200e1fe3e8ade939a02822d4a1",
+    "radial/ilm/language.py": "903bbda0a207d2f164eeaefdc923996d44a663e7a111da6df77bdce0abb8852b",
+    "radial/ilm/writing.py": "5299345be1da99c5c179db4c9db2273388aec626247424dbf877c928236a2a7d",
+    "radial/ilm/context.py": "94bb768fe5f5884e427c6ce9fb9eb040a0f866cc363ad54a5f21f4b556d78af2",
+    "radial/ilm/prediction.py": "d474486d3c61d306b9b44190b76bdb11c032ed8f5c5f638f36fc1fbe7cf6f0a9",
+    "radial/continuous_page.py": "0c307d821b974b7a54b0938237c8ed72322e61179479d97a030016bfd8d8edff",
+    "radial/stream_scroll_input.py": "6236b94856b2f42b961a3e670ace42dff021f264e0aab297e71f3c1db3ecba4c",
+    "radial/stream_scroll.py": "fbed444dc761bdbb1256fe8cfdd2a8c8c091933b7244ce784330e2ce1c254d2a",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_whole_ink_desk.py": "c7d9820b1a391943d892474f0195fbed2ccb0c1efcea5e82fca40e6d43b82143",
+    "radial/stream_glance_cpu.py": "78de31d4b00a9f527c7652e95fdd902d7bc0d75d93f824aa52325736d65683bf",
+    "radial/stream_glance_reader.py": "983e30fc15d16a80583320335dfcf0a009f7b1b89efd9cb7be730e440aac12c6",
+    "research/verify_write_cursive.py": "6f445d7ad5c9b8f1c810787fc3bdd99915c22c2ced799577eda49d234d547e9f",
+    "radial/page_photograph.py": "ee413cf6619bf4b4b02f574959d360b7e5bb84c8cddfc785927085f0543383d7",
+    "docs/bilingual.html": "c5c5a99e1c86eaa0f56a9965d95b3838f441a75559a4fba5c86db248f78d3548",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed"
+  },
+  "cases": [
+    {
+      "key": "zh-intact",
+      "expected": "小周",
+      "previous": {
+        "question.html": "e2d48d4e014b2e37b392e18a43195e9f9c1b8daf10ba6f4ad416b8a2a5a26942",
+        "source.html": "444498cd3b77d6f4b0ea48d5ad57e90fb3c213ff08d64001f5e8b15dc1a8168a",
+        "answer.html": "e05876102e10e9e6eccc43d2b8300dc2b47c9663e16caf720194a41af5938911",
+        "answer.json": "5874bd661d743264836afa62289786cce51b9fd61b38fbf54970e9a2e2ff82cc"
+      },
+      "question": {
+        "field": "question",
+        "pictures": "898f104aaafbbc1059dd209825a208064c0aa220a25dcf858986bb712da51e27",
+        "glyphs": 13,
+        "bytes": 39,
+        "native": 13,
+        "qwen": 10
+      },
+      "source": {
+        "field": "source",
+        "pictures": "4944b24154602817189de0c350b3f9ab81fad25a23b1b45cdc7453336cde7002",
+        "glyphs": 46,
+        "bytes": 138,
+        "native": 46,
+        "qwen": 35
+      },
+      "read": {
+        "wall": 2.32807613350451,
+        "load": 1.1612013317644596,
+        "files": {
+          "address.bin": "402337070112e9f15a70a7b7d69facfea4d5a8c4189df1e617e96702372dce40",
+          "answer.html": "f8c3a4b9145ab1fb3ae68558b9500121f90d06ffbb3bd066cc63b56a6870c770",
+          "answer.png": "ac61ff2e2c935ad2ac4397a7ec581bdb9a8f82f9e6ac0cb66568d6f58a9497f1"
+        },
+        "stop": "edge",
+        "left": 0,
+        "right": 3,
+        "corrected": [
+          31,
+          31,
+          31,
+          63
+        ],
+        "refuses_stale": true,
+        "original_text": "林老师",
+        "exact": false
+      },
+      "writer": {
+        "wall": 1.598850203678012,
+        "load": 0.2884027138352394,
+        "files": {
+          "answer.html": "e05876102e10e9e6eccc43d2b8300dc2b47c9663e16caf720194a41af5938911",
+          "answer.png": "f6c3d09480ad5530a17bce040e5719b05bff13ef2beddee5bac4cd2d790a6102"
+        },
+        "stop": "eos",
+        "original_text": "林老师在湖边拍了三张照片。",
+        "exact": false,
+        "visible": 13,
+        "lifted": 13,
+        "drawn": 0,
+        "events": 2
+      },
+      "covered": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "prediction": "11e1ef8d565220dba118fa8646c5e453bf8bf796f23c5fd1484c994d7a894c67",
+        "max_ink_leak": 0.0,
+        "true_minus_erased_l2": [
+          4.0726165771484375,
+          3.9932172298431396,
+          4.723080635070801,
+          4.762858867645264,
+          5.391683101654053,
+          4.149391174316406,
+          4.539154052734375,
+          4.074166297912598
+        ],
+        "prediction_minus_erased_l2": [
+          1.6355993747711182,
+          2.1924855709075928,
+          2.3988423347473145,
+          2.8117716312408447,
+          2.640285015106201,
+          1.600386142730713,
+          1.8097057342529297,
+          1.7749462127685547
+        ],
+        "prediction_target_cosine": [
+          0.4912140369415283,
+          0.5695064663887024,
+          0.6600489616394043,
+          0.8024580478668213,
+          0.7988134622573853,
+          0.7730421423912048,
+          0.7767897844314575,
+          0.6362733840942383
+        ]
+      }
+    },
+    {
+      "key": "zh-swapped",
+      "expected": "小李",
+      "previous": {
+        "question.html": "e2d48d4e014b2e37b392e18a43195e9f9c1b8daf10ba6f4ad416b8a2a5a26942",
+        "source.html": "859346958f5844d1ecdbdbf914454173321e1677e5dcb5f8f6ee1d39f12b8435",
+        "answer.html": "e05876102e10e9e6eccc43d2b8300dc2b47c9663e16caf720194a41af5938911",
+        "answer.json": "dafd7a9331bf4c7b2311ee8ac1407457fd337025ec754735c843726a52dee6b6"
+      },
+      "question": {
+        "field": "question",
+        "pictures": "898f104aaafbbc1059dd209825a208064c0aa220a25dcf858986bb712da51e27",
+        "glyphs": 13,
+        "bytes": 39,
+        "native": 13,
+        "qwen": 10
+      },
+      "source": {
+        "field": "source",
+        "pictures": "8e6ee7371ddc393cae06317dfec0194f56f8600e0047e8a54404469d376f863f",
+        "glyphs": 46,
+        "bytes": 138,
+        "native": 46,
+        "qwen": 35
+      },
+      "read": {
+        "wall": 2.059755628928542,
+        "load": 1.0290865693241358,
+        "files": {
+          "address.bin": "402337070112e9f15a70a7b7d69facfea4d5a8c4189df1e617e96702372dce40",
+          "answer.html": "f8c3a4b9145ab1fb3ae68558b9500121f90d06ffbb3bd066cc63b56a6870c770",
+          "answer.png": "ac61ff2e2c935ad2ac4397a7ec581bdb9a8f82f9e6ac0cb66568d6f58a9497f1"
+        },
+        "stop": "edge",
+        "left": 0,
+        "right": 3,
+        "corrected": [
+          31,
+          31,
+          31,
+          63
+        ],
+        "refuses_stale": true,
+        "original_text": "林老师",
+        "exact": false
+      },
+      "writer": {
+        "wall": 1.3104114104062319,
+        "load": 0.2780268769711256,
+        "files": {
+          "answer.html": "e05876102e10e9e6eccc43d2b8300dc2b47c9663e16caf720194a41af5938911",
+          "answer.png": "f6c3d09480ad5530a17bce040e5719b05bff13ef2beddee5bac4cd2d790a6102"
+        },
+        "stop": "eos",
+        "original_text": "林老师在湖边拍了三张照片。",
+        "exact": false,
+        "visible": 13,
+        "lifted": 13,
+        "drawn": 0,
+        "events": 2
+      },
+      "covered": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "prediction": "4c0d2078726ba8246f3352436eaeff7737a79727a1e3b25cb55e9064a98fd01f",
+        "max_ink_leak": 0.0,
+        "true_minus_erased_l2": [
+          4.080132961273193,
+          3.969048500061035,
+          4.689935684204102,
+          4.705843925476074,
+          5.300168037414551,
+          4.110498428344727,
+          4.516484260559082,
+          4.0473527908325195
+        ],
+        "prediction_minus_erased_l2": [
+          1.6199756860733032,
+          2.1153452396392822,
+          2.343252182006836,
+          2.741936683654785,
+          2.579551935195923,
+          1.5562069416046143,
+          1.752219557762146,
+          1.697930097579956
+        ],
+        "prediction_target_cosine": [
+          0.47563254833221436,
+          0.5625337362289429,
+          0.6536629796028137,
+          0.7932716012001038,
+          0.7900850772857666,
+          0.773087739944458,
+          0.7807239294052124,
+          0.6308140158653259
+        ]
+      }
+    },
+    {
+      "key": "en-intact",
+      "expected": "Tom",
+      "previous": {
+        "question.html": "b8b91d024c6e27ad4a17accf9f456843db0a93dd1c40b9f4c460baf6f8a4612f",
+        "source.html": "23753cec96108039dbf6aa194e79459ed12da99643fc97c0ddc9521dfd7ebfe6",
+        "answer.html": "2fc6a189c9171f4c34aa73a85427e6359ca6a1c820cb00e528034f33066768d8",
+        "answer.json": "9bf915007063a0b4f029d21da878966b962ea55587dce9fc46819ee9b6a8ed19"
+      },
+      "question": {
+        "field": "question",
+        "pictures": "8e748a7c6fb2f6935f02de8a8bcd3a3120bcfc599a26fd13b4f1727d3e3a90a2",
+        "glyphs": 42,
+        "bytes": 42,
+        "native": 10,
+        "qwen": 9
+      },
+      "source": {
+        "field": "source",
+        "pictures": "098de613f652057669e5e5c04a04c58018769fbbdd3723e271510be5d7135bf2",
+        "glyphs": 139,
+        "bytes": 139,
+        "native": 34,
+        "qwen": 30
+      },
+      "read": {
+        "wall": 2.274980930611491,
+        "load": 1.0636595617979765,
+        "files": {
+          "address.bin": "aa84ea50ca1b44ae9ee0e6e8406a915e8b5ed5831afc6e113c64e113e692cffa",
+          "answer.html": "e78b71b0510f6e17c10bcf7a03312f6a20e0f1f491d8f59ffa1211400e5f7b08",
+          "answer.png": "abe18c295f9fd2466d8f909b09ed75d904c49080ef02f4aa6150daabd7305f69"
+        },
+        "stop": "edge",
+        "left": 56,
+        "right": 59,
+        "corrected": [
+          31,
+          31,
+          31,
+          63
+        ],
+        "refuses_stale": true,
+        "original_text": "Tom",
+        "exact": true
+      },
+      "writer": {
+        "wall": 1.2718912120908499,
+        "load": 0.21266022697091103,
+        "files": {
+          "answer.html": "2fc6a189c9171f4c34aa73a85427e6359ca6a1c820cb00e528034f33066768d8",
+          "answer.png": "b42894e021b202ce5ca561e6973b910923fec7e4cefc85b3c2d4cab096c67d81"
+        },
+        "stop": "eos",
+        "original_text": "Ana took",
+        "exact": false,
+        "visible": 8,
+        "lifted": 8,
+        "drawn": 0,
+        "events": 2
+      },
+      "covered": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "prediction": "6893bb73fdf7608ba5ccdb2386fcaab6332b4ae6121c07e9417972aaf5d05fc5",
+        "max_ink_leak": 0.0,
+        "true_minus_erased_l2": [
+          6.666520118713379,
+          6.084451675415039,
+          4.351116180419922,
+          3.468428373336792,
+          4.8640265464782715,
+          3.9417474269866943,
+          2.5140953063964844,
+          2.8747332096099854
+        ],
+        "prediction_minus_erased_l2": [
+          1.384616732597351,
+          1.9010928869247437,
+          1.509321928024292,
+          1.2360444068908691,
+          1.8356186151504517,
+          1.487534999847412,
+          1.9114890098571777,
+          1.2839642763137817
+        ],
+        "prediction_target_cosine": [
+          0.5746170878410339,
+          0.5723409652709961,
+          0.4259401857852936,
+          0.42863407731056213,
+          0.6222332715988159,
+          0.6232805848121643,
+          0.46438801288604736,
+          0.25421419739723206
+        ]
+      }
+    },
+    {
+      "key": "en-swapped",
+      "expected": "Lee",
+      "previous": {
+        "question.html": "b8b91d024c6e27ad4a17accf9f456843db0a93dd1c40b9f4c460baf6f8a4612f",
+        "source.html": "76a057b377c27f527cfc915ae525000f76ec00e2b953487a3b7c0bcb18699575",
+        "answer.html": "e11b8795af4c905afa6e5d05ddcc8d012ab4bc52ea0e68298c08b5949afc7511",
+        "answer.json": "fda6d1f9ffd0d19f7d884902e83806c5d9347d3ebd80ca3def5633e13039678b"
+      },
+      "question": {
+        "field": "question",
+        "pictures": "8e748a7c6fb2f6935f02de8a8bcd3a3120bcfc599a26fd13b4f1727d3e3a90a2",
+        "glyphs": 42,
+        "bytes": 42,
+        "native": 10,
+        "qwen": 9
+      },
+      "source": {
+        "field": "source",
+        "pictures": "e663358a1780f8d70ed731d350bd7a22a1de50b07792998d94ffc6e7916f71e6",
+        "glyphs": 139,
+        "bytes": 139,
+        "native": 34,
+        "qwen": 30
+      },
+      "read": {
+        "wall": 2.1583982706069946,
+        "load": 1.0595321469008923,
+        "files": {
+          "address.bin": "6a19bf6d8d53aa6c9e7a43a70901f0515b58a9411f78e046d04d135b39bac83e",
+          "answer.html": "e78b71b0510f6e17c10bcf7a03312f6a20e0f1f491d8f59ffa1211400e5f7b08",
+          "answer.png": "abe18c295f9fd2466d8f909b09ed75d904c49080ef02f4aa6150daabd7305f69"
+        },
+        "stop": "edge",
+        "left": 102,
+        "right": 105,
+        "corrected": [
+          31,
+          31,
+          31,
+          63
+        ],
+        "refuses_stale": true,
+        "original_text": "Tom",
+        "exact": false
+      },
+      "writer": {
+        "wall": 1.6777043789625168,
+        "load": 0.2399024460464716,
+        "files": {
+          "answer.html": "e11b8795af4c905afa6e5d05ddcc8d012ab4bc52ea0e68298c08b5949afc7511",
+          "answer.png": "09a92cc0cf7957bf12f2891e4f182eddea6c2a49c1ea0500a64cb1fdf84ab51f"
+        },
+        "stop": "eos",
+        "original_text": "Lee",
+        "exact": true,
+        "visible": 3,
+        "lifted": 3,
+        "drawn": 0,
+        "events": 2
+      },
+      "covered": {
+        "positions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "prediction": "188f1b810372fef1693e96927ba6741c14a976f1d2e9d77a8630b933b96df667",
+        "max_ink_leak": 0.0,
+        "true_minus_erased_l2": [
+          6.529950141906738,
+          5.980567932128906,
+          4.408268451690674,
+          3.495246648788452,
+          4.956218719482422,
+          3.9647328853607178,
+          2.495032548904419,
+          2.816035509109497
+        ],
+        "prediction_minus_erased_l2": [
+          1.3228005170822144,
+          1.7647038698196411,
+          1.395297646522522,
+          1.1320621967315674,
+          1.7006080150604248,
+          1.3621758222579956,
+          1.773590326309204,
+          1.1817119121551514
+        ],
+        "prediction_target_cosine": [
+          0.5373953580856323,
+          0.5700120329856873,
+          0.42020103335380554,
+          0.44531485438346863,
+          0.6272438764572144,
+          0.6474884152412415,
+          0.49379152059555054,
+          0.279870867729187
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "layouts": 4,
+    "cli": 8,
+    "forms": 32,
+    "sites": 32,
+    "invisible": 4,
+    "prediction_changes": 32,
+    "target_changes": 32,
+    "reader_exact": 1,
+    "writer_exact": 1
+  },
+  "cost": {
+    "peak_bytes": 1211473920,
+    "swap_bytes": 0,
+    "seconds": 16.889337787404656,
+    "cpu_seconds": 4.565033246,
+    "cpu": 1
+  }
+}
