@@ -125,7 +125,7 @@ def verify_order(rec, prior, item, stats, drift, sensors, eye, tape):
                 drift["projection"] = max(drift["projection"], err)
                 check(err < 1.0e-10 and p == (before[::-1] if value < 0 else before), "orientation")
                 stats["flips"] += p != before
-                stats["ties"] += value == 0
+                stats["ties"] += int(value == 0)
             stats["comparisons"] += 1
 
 
@@ -197,7 +197,7 @@ def run(pin):
                 ),
                 "totals",
             )
-            counts[s] = c
+            counts[s] = {k: int(v) for k, v in c.items()}
     report = dict(
         freeze=pin,
         code=sha(Path(__file__)),
