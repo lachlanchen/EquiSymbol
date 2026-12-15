@@ -46,3 +46,12 @@ python -m radial.trace_print --image /tmp/water/glyphs.png --out /tmp/see-again
 ```
 
 The packet holds a position and a sequence of fields. Keep its source and edition alongside it. Receiving an answer needs no learned selector. Asking another question of the returned stream starts a new selection and can produce a different answer.
+
+## Independent count and one-core cost
+
+[The second check](recount.json) rebuilt the required streams and actual decisions from the original pages. It matched 165,177 returned marks across all 55,494 outcomes, all 28 report groups and 16 paired intervals. An independent integer resampling calculation differed from the floating-point interval limits by at most $1.45\times10^{-15}$. It also ran seven fresh command-line processes. Typing, input IDs, an anonymous sheet, a framed image and packet reception matched the corresponding browser deliveries. Feeding the delivered picture back into the model preserved the original sequence at the input.
+
+For the first eight English and eight Chinese page questions in identifier order, we measured five alternating warm passes after one warm-up. On one CPU core the median pass time divided by 16 was 0.091 ms for the projection (2.19 µs per cell), 1.58 ms for a complete selection with that projection and 2.72 ms through the illustrated reply in memory. On these same sans questions, original selection took 2.95 ms and lookup-only selection took 2.93 ms. They include different pixel conversions. This comparison does not isolate a speed gain from glyph matching. Restoring the reader in a running interpreter took 0.625 s. Cold command times including startup and saving output ranged from 0.97 to 2.07 s.
+
+[Verification program](../../../../../research/check_print_outputs.py) · [Native interface](../../../../../radial/trace_print.py) · [Projection proof](../../../../../research/formal/PrintProjection.lean)
+
