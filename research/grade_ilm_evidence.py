@@ -201,9 +201,14 @@ def main(pin, check):
     for r in load_rows(run.PATH / run.FILES[1], meta["files"][run.FILES[1]]):
         samples[r["section"]].append(r)
     cases = []
-    for r, (ratings, boxes) in zip(samples["wiki"], accepted(), strict=True):
-        assert r["bounds"] == [list(x) for x in boxes]
-        cases.append(wiki(r, ratings))
+    # Original input flag is independent of the per-candidate glyph-overlap ranking.
+    for r, (ratings, boxes), (src, _, _) in zip(
+        samples["wiki"], accepted(), data.inputs(meta["source"]), strict=True
+    ):
+        assert (r["index"], r["doc"]) == (src["index"], src["doc"])
+        assert r["bounds"] == src["bounds"] == [list(x) for x in boxes]
+        cases.append(wiki({**r, "overlap": src["overlap"]}, ratings))
+    assert sum(int(r["overlap"]) for r in cases) == 4
     qualified = [r for r in cases if r["gold"]]
     screened = [r for r in qualified if not r["overlap"]]
     tables = dict(

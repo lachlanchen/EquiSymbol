@@ -119,6 +119,13 @@ def main(pin):
     delta = 0.0
     with (run.PATH / run.FILES[0]).open("rb") as f, ZipFile(run.PATH / run.FILES[2]) as z:
         for k, ((info, q, p), r) in enumerate(zip(run.questions(meta["source"]), rows, strict=True)):
+            # Successful WikiQA outputs store the overlap baseline here.
+            # The exclusion flag only exists in the authenticated source ledger.
+            if q is not None and info["section"] == "wiki":
+                prior = info.pop("overlap")
+                assert prior in (None, "window")
+                verified["prior_window"] += int(bool(prior))
+                assert isinstance(r["overlap"], list)
             assert all(r[key] == v for key, v in info.items())
             if q is None:
                 assert r == info and p is None
