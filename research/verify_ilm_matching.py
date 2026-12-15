@@ -8,13 +8,13 @@ from research.ilm_book_addresses import PREPARE, CACHE
 from research.recount_book_point import direct
 from research.replay_ilm_palette import transitions, verify_ci
 from research import grade_ilm_matching as assess
+from research.emit_ilm_palette import PARENTS
 from research.read_ilm_matching import (
     DEST,
     HOME,
     ROUTES,
     book,
     FACES,
-    PARENTS,
     enrolled,
     read,
     sha,

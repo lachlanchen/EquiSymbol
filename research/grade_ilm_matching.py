@@ -9,10 +9,10 @@ import numpy as np
 from research import read_ilm_matching as run
 from research import grade_ilm_palette as prev
 from research import grade_book_point as rules
+from research.emit_ilm_palette import PARENTS
 from research.read_ilm_matching import (
     HOME,
     ROUTES,
-    PARENTS,
     FACES,
     book,
     check,
