@@ -76,3 +76,48 @@ def test_enumerated_surfaces():
             possible = {a for a, b in zip(one, two) if b == v}
             assert m(v) == (next(iter(possible)) if len(possible) == 1 and v not in one else v)
             assert m(m(v)) == m(v)
+
+
+def test_paired_address_keeps_source_under_relabel_and_bit_errors(tmp_path):
+    from dataclasses import replace
+    from types import SimpleNamespace
+    from radial.form_ink import TITLES, print_cell
+    from radial.form_reader import Board, Answer
+    from radial.form_link import Link
+    from radial.trace_print import PrintReader
+    from radial.stream_ink_sheet import unpack
+
+    first = print_cell("水", 0)
+    second = print_cell("水", 1)
+    keys = tuple(print_cell(c) for c in TITLES)
+    b, s = Faces.compile([first], [second])
+    relation = Faces.read([first], b, s["sha256"])
+    board = Board(keys, ((None,) * 6,), Directory([(0, first)]))
+    volume = SimpleNamespace(
+        channel=Link(keys),
+        board=board,
+        pins={},
+        art=lambda _: None,
+        identify=lambda _: None,
+        refs=[],
+        rows=[dict(head="水", fields=[None] * 6, pron="", meaning="")],
+    )
+    r = PrintReader(volume, relation)
+    src = Folio((replace(as_glyph(second), text="立"),))
+    r.choose = lambda q: [Answer(0, 0, (2, 3), True, None)]
+    d = r.deliver(src)
+    assert d.reply.cells[0] == as_glyph(second) != as_glyph(first)
+    assert len(d.reply) == 3 and d.detail["projection_changed"]
+    assert d.detail["heading"] == "水"
+    attacked = int.from_bytes(d.packet, "little") ^ ((1 << 79) - 1)
+    r.choose = None
+    again = r.deliver(d.original, packet=attacked.to_bytes(46, "little"))
+    assert again.reply == d.reply and sum(again.detail["channel"]["corrected"]) == 79
+    dst = tmp_path / "ask"
+    again.save(dst)
+    assert unpack((dst / "ask.html").read_bytes()) == src.strip_labels()
+    g = src.cells[0]
+    mixed = replace(g, rgba=g.rgba[:-1] + b"\xfe")
+    altered = r.deliver(Folio((mixed,)), packet=d.packet)
+    assert altered.reply.cells == (mixed.anonymous(),)
+    assert altered.detail["heading"] is None
