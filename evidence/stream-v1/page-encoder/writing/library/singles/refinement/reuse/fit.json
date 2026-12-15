@@ -1,0 +1,341 @@
+{
+  "bindings": {
+    "panel": "22bed0cfef8002ec71451b7c75c07033904ee18babc0cc1b7820ccc9d3b4d821",
+    "study": "50e4c4fc07e96014b89c4cb805b1df0fcdff91943e3f4150fd339679b00db5ba",
+    "accounting": "d7a3b417be7ade4a85670621f199952377dd4dfdd954acfd2eeb968d4e8e8ac1",
+    "earlier": "aad8d8dcc3212f5f3932958358175fe7f3ebe8aa26676c58f22581afee8c4dec",
+    "base": "f9396a21b4ff61ae76f6e9751379d80164d59844764a89a75f974522cd707415",
+    "base_weights": "3f138e835b35974b4385f27bc71445dbdd387a15bee3530d75c862a552ff7409",
+    "heads": "8252793dc965a4d824f5a5c1182124291c40b7d0b9456393119433ff30e30b22",
+    "controls": {
+      "full": "e639be633562f9fcf570309a6b3828bce8286e0dddbe1a78374bc4d41ce13352",
+      "rank4": "461186d655d1a2ba183cc61c58d468ed8f72ab2379fd1d740af6b2bd4a7284b1"
+    },
+    "code": {
+      "research/train_ilm_singles.py": "a51b8b0bb7a23e1f142022f5cb1789c7d05a3a6b50b4237d642f5065747b4dde",
+      "radial/ilm/singles.py": "a585c09fea28e9f0e1049408a1cc1e3f227fd3c5d2b8477e6f00cd560af1960f",
+      "research/stream_visible_training.py": "ef87db398d0f6f57de386dc8590eaadb6d215e39e7636550fc6ef8ab45d257a0",
+      "research/stream_reply_illustrations.py": "af78e4e1b5e637521ab27751e7370817b014aa8504092b2f45b3e54fb447a1b5",
+      "research/stream_reply_illustrations.cpp": "7ac260e7261489bb60f9d9e5ba404fd6da7bd3e6f575c54bd12d126c047910d5",
+      "research/stream_reply_spans.cpp": "b34f0344e3adee3f6afdc8099ea3f61e954880251ce2c687c70f80c236f33598",
+      "radial/stream_visible_reply.py": "107f7e208f98bf25a8426d549cc3930165894d908ab983be084f5d3e717a1031",
+      "radial/stream_written_page.py": "f4ce520700c46eea5de2131f7474bf271b72b9744b454ddd7706f08adbd6b056",
+      "radial/stream_visible_steps.py": "419c4a480b20ac1b6bfc85840fcfca30dd8a621ca3f4b59b6167d4bb13e2edf6",
+      "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+      "research/train_ilm_pointer.py": "56d801ae13f25dc2afa36f125a5437f59c384d12c8b9376259daa505b3738443",
+      "radial/ilm/pointer_update.py": "168e97ef30b585b150eb20748f25e276b6937a94a7905bc2669638a66af3bfcd",
+      "radial/ilm/refinement.py": "07ef58916d9e624ce73a37011cb767b744fb1bd78589c31f32d48910ffa16143"
+    },
+    "seed": 8125237
+  },
+  "assets": {
+    ".local/stream-v1/page-encoder/source/typed.safetensors": "d9a39ba521baf52854ca9e083bfa7572d65e8a3d870ea8e1f01aebf15f0f251d",
+    ".local/stream-v1/page-encoder/writing/programs/extra.safetensors": "c7b16f00c76c94bea7192911dde558e6f7f5369099e982c9207491d01715a32b",
+    ".local/stream-v1/page-encoder/writing/illustrations/atlas.safetensors": "184d8ab3fb3196dd36f6400716dea80e92e7193062a5a0153c08f0ac9ce36f48",
+    ".local/stream-v1/reading-layer/observations/fit.safetensors": "78b1de3aa8dbfbc8c27eb16f77d6fc30d51ecddd5a8f5737340fd2448f04dba2"
+  },
+  "compiler": "6e916ce90e6040afc14387639b7a290cf88ae461a5ae16c122fa5996fdf5ea06",
+  "passes": [
+    {
+      "phase": 0,
+      "order": "e72cb786a741a2c773520359ed299d47c03c323e25d298987856a7fc311102f9",
+      "rows": 129440,
+      "decisions": 485727,
+      "actions": 1027331,
+      "gate": {
+        "added": 0,
+        "removed": 0,
+        "largest_change": 0.0,
+        "largest_flip_margin": 0.0,
+        "mask": "63594fb650145e94dcbc8742eb7fdd8a35760401c86990bdcde7786dd5b102fd",
+        "scores": "5dfbca29e9af9a832669f058b49b03d1bc0d0e95ee420d0bf863bc7b2c8e040b"
+      },
+      "stats": {},
+      "updates": 0,
+      "seconds": 47.92900587618351
+    },
+    {
+      "phase": 1,
+      "order": "e72cb786a741a2c773520359ed299d47c03c323e25d298987856a7fc311102f9",
+      "rows": 129440,
+      "decisions": 485727,
+      "actions": 1027331,
+      "gate": {
+        "added": 0,
+        "removed": 0,
+        "largest_change": 0.0,
+        "largest_flip_margin": 0.0,
+        "mask": "63594fb650145e94dcbc8742eb7fdd8a35760401c86990bdcde7786dd5b102fd",
+        "scores": "5dfbca29e9af9a832669f058b49b03d1bc0d0e95ee420d0bf863bc7b2c8e040b"
+      },
+      "stats": {
+        "distilled": {
+          "active": 485727,
+          "winner_equal": 463437,
+          "mean_kl": 0.15119712677929673,
+          "mean_regret": 0.37828782328145644,
+          "regret_over_one": 21178
+        }
+      },
+      "updates": 1410,
+      "seconds": 37.14436712861061
+    },
+    {
+      "phase": 2,
+      "order": "8c7c862e8d3ec972c43e73020f325ae5c3a749901aaae163a4e6f917da78821c",
+      "rows": 129440,
+      "decisions": 485728,
+      "actions": 1027331,
+      "gate": {
+        "added": 1,
+        "removed": 0,
+        "largest_change": 0.09312629699707031,
+        "largest_flip_margin": 0.007581368088722229,
+        "mask": "f15c2fc41dfadc04002cb058be2a9cc93aac44c1c09f76624d7453767d02741e",
+        "scores": "061ae3c5978db62c096f4f832f9d2bb34725194dae8a5892d2a355e5d77486ee"
+      },
+      "stats": {
+        "distilled": {
+          "active": 485728,
+          "winner_equal": 473771,
+          "mean_kl": 0.07924536391117758,
+          "mean_regret": 0.11432161235274892,
+          "regret_over_one": 10661
+        }
+      },
+      "updates": 1411,
+      "seconds": 35.94440174661577
+    },
+    {
+      "phase": 3,
+      "order": "595ad71e2df4211dfbf99e1abb65211d5818d1ad9add9208e91183556725a3b6",
+      "rows": 129440,
+      "decisions": 485728,
+      "actions": 1027331,
+      "gate": {
+        "added": 1,
+        "removed": 0,
+        "largest_change": 0.09583282470703125,
+        "largest_flip_margin": 0.007581368088722229,
+        "mask": "f15c2fc41dfadc04002cb058be2a9cc93aac44c1c09f76624d7453767d02741e",
+        "scores": "ef1bd494991e1b1e6dc146b668c0f59b642b75ff8729aea67ab079b8b570b403"
+      },
+      "stats": {
+        "distilled": {
+          "active": 485728,
+          "winner_equal": 474549,
+          "mean_kl": 0.07366417460894104,
+          "mean_regret": 0.10065374354745915,
+          "regret_over_one": 9831
+        }
+      },
+      "updates": 1411,
+      "seconds": 36.52729735523462
+    },
+    {
+      "phase": 4,
+      "order": "e72cb786a741a2c773520359ed299d47c03c323e25d298987856a7fc311102f9",
+      "rows": 129440,
+      "decisions": 485727,
+      "actions": 1027331,
+      "gate": {
+        "added": 0,
+        "removed": 0,
+        "largest_change": 0.0,
+        "largest_flip_margin": 0.0,
+        "mask": "63594fb650145e94dcbc8742eb7fdd8a35760401c86990bdcde7786dd5b102fd",
+        "scores": "5dfbca29e9af9a832669f058b49b03d1bc0d0e95ee420d0bf863bc7b2c8e040b"
+      },
+      "stats": {
+        "shared": {
+          "active": 485727,
+          "winner_equal": 92928,
+          "mean_kl": 4.286637785590189,
+          "mean_regret": 13.523178124617901,
+          "regret_over_one": 392252
+        },
+        "replacement": {
+          "active": 485727,
+          "winner_equal": 357846,
+          "mean_kl": 1.0918529529609742,
+          "mean_regret": 3.512221722099361,
+          "regret_over_one": 127673
+        },
+        "correction": {
+          "active": 485727,
+          "winner_equal": 419149,
+          "mean_kl": 0.6946858606658691,
+          "mean_regret": 1.545803382621816,
+          "regret_over_one": 65799
+        },
+        "distilled": {
+          "active": 485727,
+          "winner_equal": 474635,
+          "mean_kl": 0.07305040382833256,
+          "mean_regret": 0.09921149383511796,
+          "regret_over_one": 9726
+        },
+        "rank4": {
+          "active": 485727,
+          "winner_equal": 218487,
+          "mean_kl": 2.600241020209595,
+          "mean_regret": 8.292436127978501,
+          "regret_over_one": 266983
+        }
+      },
+      "updates": 0,
+      "seconds": 38.53149885684252
+    }
+  ],
+  "decisions": 485727,
+  "moments": "d1aefce73b502c872231d86a6d1eb0013ea5bd7631fea229b59d486b7856a78b",
+  "approximation": {
+    "replacement": {
+      "query": {
+        "damping": 1.3346426955825648e-05,
+        "condition": 958705.606236823
+      },
+      "keys": {
+        "damping": 2.4222771216448314e-05,
+        "condition": 1600241.1077523718
+      },
+      "rank": 4,
+      "energy": 3148.686204879913,
+      "tail": 396.6056755763585,
+      "rounded_tail": 396.6056755763596,
+      "weighted_fraction": 0.8740409015793034,
+      "raw_error": 10.133354333049388
+    },
+    "correction": {
+      "query": {
+        "damping": 1.3346426955825648e-05,
+        "condition": 958705.606236823
+      },
+      "keys": {
+        "damping": 2.4222771216448314e-05,
+        "condition": 1600241.1077523718
+      },
+      "rank": 4,
+      "energy": 2520.061682272045,
+      "tail": 274.48409696424517,
+      "rounded_tail": 274.48409696424636,
+      "weighted_fraction": 0.8910804053348508,
+      "raw_error": 6.023582533390658
+    }
+  },
+  "updates": 4232,
+  "batches": 4263,
+  "trainable": 2560,
+  "temperature": 2.0,
+  "device": [
+    {
+      "physical": 0,
+      "name": "NVIDIA GeForce RTX 4090 D",
+      "peak": 1328757760,
+      "reserved": 2459959296
+    }
+  ],
+  "board": [
+    {
+      "time": 1797362680.1815355,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 684495652168
+        }
+      ]
+    },
+    {
+      "time": 1797362877.7593968,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 684551652975
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "wall_seconds": 201.02900273166597,
+    "cpu_seconds": 201.576406241,
+    "allocated": 1328757760,
+    "reserved": 2459959296,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 2224521216,
+    "swap": 0
+  },
+  "measured": {
+    "wall_seconds": 196.07782112248242,
+    "cpu_seconds": 201.316961782,
+    "allocated": 1328757760,
+    "reserved": 2459959296,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 2209038336,
+    "swap": 0
+  },
+  "files": {
+    "shared": {
+      "sha": "e68789902752c325225a422c045a23d0735c59abc8f9199611b164d5c90c2f6f",
+      "rule": "shared",
+      "bytes": 1676,
+      "extra": 385
+    },
+    "replacement": {
+      "sha": "2503331a3b43c2ffe5a7a6c7ba533616cf378104b5744cd49636d70f59dc613d",
+      "rule": "absolute",
+      "bytes": 12076,
+      "extra": 2945
+    },
+    "correction": {
+      "sha": "a5e561da048d19e491ccdf44702dc9c226d88f0ba131d65dd0e4c6a18d57e262",
+      "rule": "relative",
+      "bytes": 12068,
+      "extra": 2945
+    },
+    "distilled": {
+      "sha": "33deccecd1fefeb7a554f9ea7a17c11eee5a8e531efeb5e58ecd667a4adfa54c",
+      "rule": "relative",
+      "bytes": 12068,
+      "extra": 2945
+    }
+  },
+  "train_only": {
+    "shared": {
+      "active": 485727,
+      "winner_equal": 92928,
+      "mean_kl": 4.286637785590189,
+      "mean_regret": 13.523178124617901,
+      "regret_over_one": 392252
+    },
+    "replacement": {
+      "active": 485727,
+      "winner_equal": 357846,
+      "mean_kl": 1.0918529529609742,
+      "mean_regret": 3.512221722099361,
+      "regret_over_one": 127673
+    },
+    "correction": {
+      "active": 485727,
+      "winner_equal": 419149,
+      "mean_kl": 0.6946858606658691,
+      "mean_regret": 1.545803382621816,
+      "regret_over_one": 65799
+    },
+    "distilled": {
+      "active": 485727,
+      "winner_equal": 474635,
+      "mean_kl": 0.07305040382833256,
+      "mean_regret": 0.09921149383511796,
+      "regret_over_one": 9726
+    },
+    "rank4": {
+      "active": 485727,
+      "winner_equal": 218487,
+      "mean_kl": 2.600241020209595,
+      "mean_regret": 8.292436127978501,
+      "regret_over_one": 266983
+    }
+  }
+}
