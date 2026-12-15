@@ -113,7 +113,7 @@ class Books:
         return None
 
 
-def groups(books, rows):
+def groups(books, rows, *, with_padding=False):
     """Use the same batch boundaries for original and permuted questions."""
     for face in INTAKE:
         for old in (False, True):
@@ -131,12 +131,15 @@ def groups(books, rows):
                         continue
                     if section == "absent" and view != "original":
                         continue
-                    if view == "payload" and books.change(row) is None:
+                    if not with_padding and view == "payload" and books.change(row) is None:
                         continue
                     data.append(row)
                 if data:
                     data.sort(key=lambda r: (len(r["question"]), r["id"]))
-                    yield face, view, old, data
+                    for public in (True, False):
+                        cohort = [v for v in data if (v["split"] == "page") == public]
+                        if cohort:
+                            yield face, view, old, cohort
 
 
 def batches(rows):

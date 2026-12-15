@@ -64,7 +64,10 @@ def output(board, stream, answer, images, cache):
 def sensor(board, case, view, books):
     if view != "payload":
         return board, None
-    r, t, u, image = books.change(case)
+    replacement = books.change(case)
+    if replacement is None:
+        return board, None
+    r, t, u, image = replacement
     return board.replace(r, t, image), (r, t, u, image)
 
 
@@ -72,7 +75,7 @@ def collect(common, books, cases, old, face, view, models, cache, true, diagnost
     key = face + "/" + view + "/" + ("archive" if old else "commons")
     sequence = catalog.PERMUTATIONS["rotate" if view == "rotate" else "original"]
     relative = tuple(sequence.index(j) for j in range(6))
-    inventory[key] += len(cases)
+    inventory[key] += 0
     for batch in catalog.batches(cases):
         t = perf_counter()
         photos, queries = zip(*(catalog.pictured(v, face, view) for v in batch))
@@ -112,7 +115,10 @@ def collect(common, books, cases, old, face, view, models, cache, true, diagnost
                 )
             times[mode + "_decode_and_write"] += perf_counter() - t
         for r in records:
+            if view == "payload" and r["donor"] is None:
+                continue
             pack(true, r)
+            inventory[key] += 1
         # No heading supervision is passed to the above predictors. The diagnostic
         # receives a gold row only after both ordinary records have been written.
         if view == "original":
@@ -190,7 +196,7 @@ def run(a, b):
             gzip.GzipFile(str(OUT / "diagnostic.jsonl.gz"), "wb", compresslevel=3, mtime=0)
         )
         cells = Cells(stack.enter_context(ZipFile(OUT / "returned.zip", "x")))
-        for face, view, old, cases in catalog.groups(books, rows):
+        for face, view, old, cases in catalog.groups(books, rows, with_padding=True):
             board = books.page(old, face, view)
             collect(
                 board, books, cases, old, face, view, models, cells, channel, extra, inventory, times
