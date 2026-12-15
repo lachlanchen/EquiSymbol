@@ -1,0 +1,10 @@
+# Can the same visible answer be read two ways?
+
+The [whole-picture writer](../design.md) selects one visual mark at a time or points to the source. Its ordinary language comparison takes precedence. After the numerical result, replay all four named-person questions from the [paired pen interface](../../reciprocal/interface/). Use the unmodified terminal model in the ordinary CPU application, saving input, source, actions, glyph stream and every answer, including empty and capped replies. Keep these authored examples separate from the benchmark.
+
+* Use the trained print mode and at most 128 decisions per call. Reverse the two names together in the passage, leaving the question fixed. Test the two languages separately.
+* On each layout, compare three paths. In the first, export the glyphs with no spelling step. In the second, read the result through the original frozen optical recognizer. In the third, identify each glyph by unique exact picture equality. For both name projections emit the native and Qwen token streams wherever possible. Verify their bytes. Readings can legitimately be absent or disagree.
+* Check the returned images, action boundaries, stops and final pixel identities. Require equality of all generated pictures across the three readings. Feed the actual saved question and passage images back through the binary input interface for one replay per layout. Require byte-exact reproduction with all names removed from the evidence. If labels occur in the saved stream, remove them explicitly before this call.
+* Report the number of complete spellings and the number of requests on which each interpretation agrees with the requested participant. Record any change in the actual answer before evaluating its reading. Do not assign an answer to the model simply because a person could infer it from the passage. Preserve output bytes and release only the authored examples and their receipts.
+
+One CPU core, 5 GiB host memory, no swap or GPU, up to 90 minutes. These runs check the ordinary interface. They cannot qualify a successor for general language use.
