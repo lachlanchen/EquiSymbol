@@ -49,7 +49,7 @@ for mod in list(sys.modules.values()):
     f=getattr(mod,"__file__",None)
     if not f: continue
     p=Path(f).resolve()
-    if p.is_relative_to(root) and p.suffix=='.py':
+    if p.is_relative_to(root) and p.suffix=='.py' and p.is_file():
         modules.add(str(p.relative_to(root)))
 data=set()
 for name in seen:
