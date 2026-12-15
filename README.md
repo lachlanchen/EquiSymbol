@@ -8,6 +8,10 @@
 
 Read a photograph, text, token IDs or a drawing with no character code. Edit the glyph stream and ask the reader to point into it, predict a covered representation or write a new strip of ink. The reader and free writer can disagree. The [installation test](evidence/stream-v1/ilm/distribution/#what-was-checked) keeps both outputs.
 
+[Version 0.7.0](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/relations/desk/pipeline/) accepts typed text, token pieces and photographs in the same call. Each selected mark can point back to the original. Replace a glyph, inspect its hidden state or pass the result on as an unlabelled picture. The [paired print study](evidence/stream-v1/page-encoder/writing/library/photographs/lines/context/) separates the effect of changing fonts from predicting hidden features. Its strongest typography gain still leaves a [boundary error](evidence/stream-v1/page-encoder/writing/library/photographs/lines/context/placement/) on Chinese questions.
+
+[![A local visual reader shows the passage, selected answer, source pixels and measured rectangles](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/relations/desk/pipeline/studio/print.png)](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/relations/desk/pipeline/)
+
 [Version 0.5.0](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/relations/README.md) lets the writer take a prefix back as a picture. A separate choice record can distinguish two symbols printed with the same ink. The larger optional [print writer](evidence/stream-v1/page-encoder/writing/feedback/external/) finished 468 of 512 new translation requests when it saw its own printed output, up from 4 with raw ink feedback. It reproduced four reference translations exactly. The text assistant still had higher character overlap in every translation group.
 
 ## Explore a visual prediction
