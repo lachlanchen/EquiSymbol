@@ -1,0 +1,9 @@
+# Repeat the line comparison on a local CPU
+
+Use the [same 62 input images](../serving.md) as the parent study. Add the first three subjects of each development and test set of second questions, each in both languages and both styles. Read all 86 pages with the four continuations and both prior controls. Compare exact glyphs, footprints, pointer addresses, titles, book identities and any failures against the archived GPU outputs. Identify changed confidence scores separately. Verify the original crop pixels and repeat three CPU passes with the order reversed on the middle pass. Report medians for complete visits, page reading, glyph rechecking and the downstream question operation. Warm times exclude model assembly and external publication. Keep the same fixed optical index for all readers.
+
+Use a fresh public command for the first development family in each language and each new style with the eligible model. Use Context for this interface check if none qualifies. Replay the same commands with and without text projection and compare with CPU emissions. Check the exact status, glyphs and source evidence. Include the time and process memory of these eight jobs. This is an implementation comparison with reused studies.
+
+A model may be recommended for the tested CPU only if its complete selected sample reproduces its CPU decisions on all repeats. If the eligible model differs in discrete outputs against the GPU, first verify all 6,768 images on CPU. Freeze before scoring and compare the operational conditions again, reusing previous CPU decisions for Predict where comparisons are required. Report any changes in answers. CPU timings cannot be attached to GPU scores without disclosure. If all models fail the [quality criteria](protocol.md), do not replace the shipped model.
+
+Budget one CPU core, 5 GiB, no swap, up to 45 minutes per stage, in sequence. No new fit or tuned threshold.
