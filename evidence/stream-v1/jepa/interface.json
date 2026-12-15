@@ -1,0 +1,230 @@
+{
+  "models": "272a5581f443a9e8096315ebd931e0d00eac2993694f74440727f534e28743e0",
+  "programs": {
+    "radial/ilm/forecast.py": "8a21d087ecb90976ff3a366a08a4396b2e0988a256b9de47bd18c1575b179220",
+    "radial/ilm/predict.py": "c53fcb72ca8bdb5f339a39d3ba3332eb03ef200cfd73d07aa330d22db0725bbc",
+    "radial/ilm/language.py": "8c241be3498475b87f40d0766d87e0bd3c2e778800849e467db8d28253a20ef2",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/ilm/context.py": "94bb768fe5f5884e427c6ce9fb9eb040a0f866cc363ad54a5f21f4b556d78af2",
+    "radial/ilm/weights.py": "5b86edacf75ad0f805bb7c7ff6503b79ee2bdd9143552df6a9a8516f7e13293b",
+    "radial/ilm/prediction.py": "d474486d3c61d306b9b44190b76bdb11c032ed8f5c5f638f36fc1fbe7cf6f0a9",
+    "radial/ilm/paper.py": "5b7efda77f503310a243229f9617297df4f2cc1d5c703b85f3a61749e5e1cab9",
+    "radial/stream_glance_cpu.cpp": "a6d015f6217b0f2fde489c860805009b1aabd1397aef8075379cbd8b79cc9227",
+    "radial/stream_glance_cpu.py": "78de31d4b00a9f527c7652e95fdd902d7bc0d75d93f824aa52325736d65683bf",
+    "radial/stream_scroll.py": "fbed444dc761bdbb1256fe8cfdd2a8c8c091933b7244ce784330e2ce1c254d2a",
+    "radial/continuous_page.py": "0c307d821b974b7a54b0938237c8ed72322e61179479d97a030016bfd8d8edff",
+    "tests/test_ilm_forecast.py": "8ddc0d93e0c4c2269a39618cbfc4b15a9e3859f9ebfb9a7842ecfbf710ad5d92",
+    "research/package_ilm_prediction.py": "3b56dbecc99ca8540826d7f5729f4ec25e131e2e0604f7e043d6407af89d0765"
+  },
+  "checks": {
+    "effect": {
+      "keys": [
+        {
+          "source": "The ferry leaves at noon.",
+          "question": "When does the ferry leave?",
+          "sites": [
+            10,
+            1,
+            2,
+            3,
+            4
+          ],
+          "positions": 25,
+          "estimated": "b7f6ab73d616f5101e2de3a3ab0f9b46a6c56a74a7a151696e15340bfa412ffc",
+          "erased": "15769d46bfebfe17547a08679fa4412361f41f990aca3133dbfc167ba0e84974",
+          "revealed": "e3d7f90e892dbb06e7173a3f8a38f5824bc20a79d0d7592336c468073a205b55",
+          "substituted": "a04da536e02d125d8349f317dc9ffe46f4c6e712c480a8322f842469d2a42364",
+          "location": 20,
+          "cells": 4,
+          "answer": "noon",
+          "original": "d1ef0a063c332d84f7486d8fe3ddd1034a79f5738797f78bdaeb1c4b052b2cf5"
+        },
+        {
+          "source": "春天，小李从武汉乘船到上海。",
+          "question": "小李从哪里出发？",
+          "sites": [
+            10,
+            1,
+            2,
+            3,
+            4
+          ],
+          "positions": 14,
+          "estimated": "3bfe18baaf86a2cb96f49602ee2423cef6f026b6d5e54ce027cec2b0641c61ac",
+          "erased": "1c4dddeab426e36138f6fc4b47e138315e891729eb89f50bf41b6d1a6f0d7e62",
+          "revealed": "a4fe1ab6ea9653de0b6a7d6a1d4a77009a472c3065847e63eadbaf1e9eb769d5",
+          "substituted": "f2fa8f91be4dded62174cf3ac3c1c0b1343f00a0b884add2138fa3ed05e9693c",
+          "location": 0,
+          "cells": 2,
+          "answer": "春天",
+          "original": "2c82328042efdddd0c6f0a01f119fb86cad2d6f6155448aeb591c2a3ce93c95a"
+        }
+      ],
+      "collision": {
+        "total": 198,
+        "first": 0,
+        "second": 197,
+        "items": [
+          {
+            "source": "3b9ba59c0092a815a20209934336590512b854c473d3e6bddfdbb3c96b564a2d",
+            "returned": "3b9ba59c0092a815a20209934336590512b854c473d3e6bddfdbb3c96b564a2d",
+            "packet": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+            "score": 4.852004051208496,
+            "frame": "9b48ee65e5e91c42bf41e71595287d1955d6301198820780ed39fd2e6bce7978",
+            "origin": 0
+          },
+          {
+            "source": "127f619bdcd62bdf5a3ea46d42c7b8e32ab1604c57704ff6c2f9dc9b8f6667ce",
+            "returned": "127f619bdcd62bdf5a3ea46d42c7b8e32ab1604c57704ff6c2f9dc9b8f6667ce",
+            "packet": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+            "score": 4.852004051208496,
+            "frame": "ab742b33ac8499768b5f01b40596b13aa8382de9077d65f31f1efa0586dc2651",
+            "origin": 0
+          }
+        ],
+        "lookup": "a4d0581a6ed716da959617eb05c0a90489e24fef911ff95d981733c280905dfe",
+        "standalone": "a4d0581a6ed716da959617eb05c0a90489e24fef911ff95d981733c280905dfe"
+      },
+      "long": {
+        "length": 1440,
+        "visits": [
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "windows": [
+          [
+            0,
+            949
+          ],
+          [
+            492,
+            1440
+          ]
+        ],
+        "sites": [
+          1200,
+          845,
+          821,
+          724,
+          3
+        ],
+        "estimate": "a046fcc2f567062c0737cd5cf2bf81985eca29ce06aa1f9c034054994365a8aa",
+        "erased": "de148ab05e5bc5ed466618b29f8b3b2a30b2680acdd1937c7eab7bc682ddb37a"
+      }
+    },
+    "detached": {
+      "keys": [
+        {
+          "source": "The ferry leaves at noon.",
+          "question": "When does the ferry leave?",
+          "sites": [
+            10,
+            1,
+            2,
+            3,
+            4
+          ],
+          "positions": 25,
+          "estimated": "92612ada41c33937df6b895fdf228743880b877b732b7be07a79ef7b80116b9a",
+          "erased": "324695d2b4d17c4808faa03a0c2dceb7f53de985f8cea310c91cb5b5daa395a7",
+          "revealed": "ceeaa7b9e3b682f80f0de44644258e857b8b6572734479083edc3065c2ed4543",
+          "substituted": "18109a9a2b93a1c845b2f1fb286b0cac446621ffd7199edca9246b0fc8da2998",
+          "location": 20,
+          "cells": 4,
+          "answer": "noon",
+          "original": "d1ef0a063c332d84f7486d8fe3ddd1034a79f5738797f78bdaeb1c4b052b2cf5"
+        },
+        {
+          "source": "春天，小李从武汉乘船到上海。",
+          "question": "小李从哪里出发？",
+          "sites": [
+            10,
+            1,
+            2,
+            3,
+            4
+          ],
+          "positions": 14,
+          "estimated": "936a7422735895bb3f37767d596df581fd6a24844c4c1b3416733a3af8eda482",
+          "erased": "823640ae896cc8b1eeac99828d2a5f2e1d763643739607aad5ff5ce9cf509c5b",
+          "revealed": "c01d11b76ceb6fa70f8e0a4e8e652fa090d5331711bebd05f94d3163c8f0e29b",
+          "substituted": "39f230014d5a0ffebab498ce0c685d3ed90cdcfb21bec0e150908ef76bb75e89",
+          "location": 0,
+          "cells": 2,
+          "answer": "春天",
+          "original": "2c82328042efdddd0c6f0a01f119fb86cad2d6f6155448aeb591c2a3ce93c95a"
+        }
+      ],
+      "collision": {
+        "total": 198,
+        "first": 0,
+        "second": 197,
+        "items": [
+          {
+            "source": "3b9ba59c0092a815a20209934336590512b854c473d3e6bddfdbb3c96b564a2d",
+            "returned": "3b9ba59c0092a815a20209934336590512b854c473d3e6bddfdbb3c96b564a2d",
+            "packet": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+            "score": 4.2988600730896,
+            "frame": "9b48ee65e5e91c42bf41e71595287d1955d6301198820780ed39fd2e6bce7978",
+            "origin": 0
+          },
+          {
+            "source": "127f619bdcd62bdf5a3ea46d42c7b8e32ab1604c57704ff6c2f9dc9b8f6667ce",
+            "returned": "127f619bdcd62bdf5a3ea46d42c7b8e32ab1604c57704ff6c2f9dc9b8f6667ce",
+            "packet": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555",
+            "score": 4.2988600730896,
+            "frame": "ab742b33ac8499768b5f01b40596b13aa8382de9077d65f31f1efa0586dc2651",
+            "origin": 0
+          }
+        ],
+        "lookup": "a4d0581a6ed716da959617eb05c0a90489e24fef911ff95d981733c280905dfe",
+        "standalone": "a4d0581a6ed716da959617eb05c0a90489e24fef911ff95d981733c280905dfe"
+      },
+      "long": {
+        "length": 1440,
+        "visits": [
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "windows": [
+          [
+            0,
+            949
+          ],
+          [
+            492,
+            1440
+          ]
+        ],
+        "sites": [
+          1200,
+          845,
+          821,
+          724,
+          3
+        ],
+        "estimate": "7a51a9e5ff1ae57d2e9dc35584a802566e092cf7ebc3c6ca0e7dcaad8a5e7b41",
+        "erased": "2ed22194b029d0279f8986eb8a759660df3971f4900c7fcb5fa8eee84ae63a7f"
+      }
+    }
+  },
+  "artifacts": {
+    "original-2.png": "8e439cc9b596ee59162798cd4fae1461355821601ab548d748eaf711b1240c99",
+    "1.png": "9b48ee65e5e91c42bf41e71595287d1955d6301198820780ed39fd2e6bce7978",
+    "2.png": "ab742b33ac8499768b5f01b40596b13aa8382de9077d65f31f1efa0586dc2651",
+    "original-1.png": "97ca989eba440fa0623989d860b8818cfdb8f44554f1b458d829c3458a4a14fb"
+  },
+  "cost": {
+    "peak_bytes": 573370368,
+    "swap_bytes": 0,
+    "seconds": 3.0472169797867537,
+    "cpu_seconds": 2.951136125,
+    "cpu": 1
+  }
+}
