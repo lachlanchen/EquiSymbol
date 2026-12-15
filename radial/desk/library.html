@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EquiSymbol · Visual language</title>
+    <link rel="stylesheet" href="/library.css" />
+    <script defer src="/library.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame edge">
+        <a href="/" class="brand" aria-label="EquiSymbol"
+          ><svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M4 15V4h11m14 0h11v11M4 29v11h11m14 0h11V29M11 22h22M14 14h16M14 30h16" /></svg
+          >EquiSymbol</a
+        >
+        <div class="edge actions">
+          <a class="prior" href="/excerpt" data-zh="篇章阅读器">Passage reader</a
+          ><span class="local"><i></i><span data-zh="本机 CPU">Local CPU</span></span>
+          <button id="lang" type="button">中文</button>
+        </div>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="edge intro">
+        <div>
+          <div class="index" data-zh="图形语言模型 · 工作台">Imagized language model · Studio</div>
+          <h1 data-zh="字形工作台">Glyph workbench</h1>
+        </div>
+        <p
+          class="lead"
+          data-zh="输入文字、词元或页面图像。点选字形可修改模型看到的内容，也可以查看回答引用的原图。"
+        >
+          Type, paste token IDs or add a page image. Select a glyph to change what the model sees or trace
+          its answer back to the original mark.
+        </p>
+      </div>
+      <div class="grid">
+        <section class="panel compose">
+          <div class="head edge">
+            <h2 data-zh="输入">Input</h2>
+            <select id="sample" aria-label="Load an example" data-title="载入示例"></select>
+          </div>
+          <form id="form">
+            <div class="stack">
+              <label for="method" data-zh="操作">Operation</label>
+              <select id="method"></select>
+              <div id="explain" class="muted"></div>
+            </div>
+            <div id="question"></div>
+            <div id="source"></div>
+            <div id="sitebox">
+              <label for="sites" data-zh="要遮盖的位置，从 1 开始">Hidden sites, starting at 1</label>
+              <input id="sites" value="1" inputmode="numeric" />
+              <div class="muted" data-zh="最多 16 个，用逗号分开，所有位置同时遮盖。">
+                Up to 16 comma-separated positions, covered together.
+              </div>
+            </div>
+            <div id="parameters">
+              <label for="limit" data-zh="最多书写步数">Action limit</label
+              ><input id="limit" type="number" min="1" max="128" value="128" />
+            </div>
+            <label class="check"
+              ><input type="checkbox" id="anonymous" /><span data-zh="仅显示字形，关闭文字释读"
+                >Glyphs only, omit text readings</span
+              ></label
+            >
+            <div class="pair">
+              <button id="preview" type="button" data-zh="查看字形">Inspect ink</button>
+              <button class="primary" id="run" type="submit" data-zh="运行模型">Run model</button>
+            </div>
+            <p class="muted safe" data-zh="输入在本机处理。模型仍会读错、漏字或给出不准确的解释。">
+              Inputs stay on this machine. The experimental models can miss marks or give incorrect
+              explanations.
+            </p>
+          </form>
+        </section>
+        <section class="panel viewer" aria-live="polite" aria-busy="false">
+          <div class="head edge">
+            <h2 data-zh="视觉流">Visual stream</h2>
+            <span id="status" role="status"></span>
+          </div>
+          <div id="error" role="alert" hidden></div>
+          <div id="welcome">
+            <div class="diagram" aria-hidden="true">
+              <span>G</span><span>山</span
+              ><span
+                ><svg viewBox="0 0 52 52">
+                  <path d="M15 11C46 2 45 36 16 29C1 17 32 6 39 24L15 42M26 5V46" /></svg
+              ></span>
+            </div>
+            <h3 data-zh="检查模型的输入">Inspect what the model receives</h3>
+            <p data-zh="点击「查看字形」，检查切分结果，也可以直接运行模型。未编码的图形会保留原样。">
+              Use Inspect ink to check the cuts, or run the model directly. Unnamed marks can stay as
+              pictures.
+            </p>
+          </div>
+          <div id="results" hidden>
+            <div id="top"></div>
+            <div id="streams"></div>
+            <div class="tools">
+              <button type="button" id="record" data-zh="下载本次记录">Save run record</button
+              ><span class="muted" data-zh="仅包含本次操作的输出、地址与可用的字形流。"
+                >This record contains the current result, coordinates and available streams.</span
+              >
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="edge">
+        <span data-zh="EquiSymbol · 本地研究版">EquiSymbol · Local research edition</span>
+        <span data-zh="引用可核查，模型释读仍需验证。"
+          >Check the cited marks before relying on the reading.</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
