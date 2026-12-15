@@ -1,0 +1,54 @@
+{
+  "files": {
+    "freeze": "e23e9ea9a4734211c0baf6cb29f36b006b526fa7631583fc5a3c6b49cae00c54",
+    "audit": "5bf6f5833079d4494c2450ea8610301e9397c1ba14a55f11b2ac33fa34a95f99",
+    "result": "dc08e7953c0526af599d8c997c2e7b089321564ea1ba0ce249d0f70f2c8d9576",
+    "cpu/result": "7e3a43f919e7a80db8dfe6e5ab850574a4d5a098a1bb938edbdcfb5e176db5bc",
+    "cuda/result": "74e46e6ff58a254c8e34f411784ef2c817f1a1f00419a6ab6fba221926eb9770"
+  },
+  "code": "449a3487f91fcc07072e0c8ce472284613c114ce9a80004e27f40319a75719d4",
+  "source": "c8e0fe59e230f1a674909bda0d12d9b192b7641441280882c51cad12e4aeca91",
+  "models": {
+    "ridge": "2e92bf8aa65bf0ad3d1fa2f28e924ac5dbc2ba12ee149a683551d59646b7eead",
+    "scalar": "72ca9b7b187b09ba2b39d2c570e4cf117a00d11e0ed952886d0e30730725a6f4"
+  },
+  "requests": 6566,
+  "records": 32830,
+  "restored": 8,
+  "intervals": 20,
+  "max_discrepancy": {
+    "mlqa/en": 5.551115123125783e-17,
+    "mlqa/zh": 6.938893903907228e-18,
+    "xquad/en": 2.7929047963226594e-16,
+    "xquad/zh": 7.45931094670027e-17
+  },
+  "timing": {
+    "cpu": [
+      1920,
+      {
+        "ridge": 64.08081581264965,
+        "scalar": 66.71536900295843,
+        "substitute": 68.32807383068203,
+        "more": 75.90435704651537,
+        "pages": 1.0
+      }
+    ],
+    "cuda": [
+      1920,
+      {
+        "ridge": 2.952269305198192,
+        "scalar": 3.041772025674842,
+        "substitute": 3.123117541865063,
+        "more": 3.5415015225973865,
+        "pages": 1.0
+      }
+    ]
+  },
+  "cost": {
+    "peak_bytes": 943718400,
+    "swap_bytes": 0,
+    "seconds": 29.594754084944725,
+    "cpu_seconds": 30.806599823,
+    "cpu": 1
+  }
+}
