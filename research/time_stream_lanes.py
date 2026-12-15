@@ -75,7 +75,15 @@ def measure(rows, bind, device):
                 out[:3] == (e["left"], e["right"], e["sha256"])
                 for out, e in zip(result, original, strict=True)
             )
-            journals.append(dict(arm=a, sweep=r, seconds=seconds, outputs=result, matched=comparable))
+            journals.append(
+                dict(
+                    arm=a,
+                    sweep=r,
+                    seconds=seconds,
+                    outputs=[list(item) for item in result],
+                    matched=comparable,
+                )
+            )
     stats = {}
     for a in ARMS:
         sample = [v for v in journals if v["arm"] == a and v["sweep"] > 0]
