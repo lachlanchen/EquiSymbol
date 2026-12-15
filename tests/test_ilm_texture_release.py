@@ -7,6 +7,8 @@ import pytest
 
 from research import audit_ilm_texture as audit, emit_ilm_texture as emit, ilm_texture_pages as layer
 from research.ilm_biography_data import sha
+from research import score_ilm_texture as scores
+from research.grade_ilm_pairs import regions
 
 
 def toy():
@@ -60,6 +62,53 @@ def test_former_seal_and_new_ink(tmp_path, monkeypatch):
     new.write_bytes(b"wrong")
     with pytest.raises(ValueError):
         layer.retrieve(*arguments)
+
+
+def test_local_restore_and_components():
+    image, boxes, lines = toy()
+    cells = boxes[:2].tolist()
+    target = [[43 + 4 * j, 4, 47 + 4 * j, 30] for j in range(4)]
+    refs = dict(
+        page=12,
+        group="group",
+        entries=[
+            dict(
+                id="k",
+                answer="0001",
+                donor=None,
+                extra=[],
+                date_cells=target,
+                heading_cells=cells,
+                heading_box=list(scores.recount.envelope(cells)),
+                date_box=list(scores.recount.envelope(target)),
+            )
+        ],
+    )
+    assert regions.Grid(boxes, lines).nearest(refs["entries"][0]["date_box"]).hit
+    queries = []
+    a, b = {}, {}
+    for f in (0, 7, 8, 9):
+        for mode in ("present", "absent", "unnamed", "blank"):
+            for task in ("date", "heading"):
+                key = str(len(queries))
+                queries.append(dict(form=f, id="k", view=mode, role=task, query=key))
+                positions = [64, 1] if task == "date" else [1, 64]
+                if mode != "present":
+                    positions = [-2, -2]
+                a[key] = {k: dict(stop="complete", positions=[-2, -2]) for k in layer.pages.MODES}
+                b[key] = {k: dict(stop="complete", positions=positions) for k in layer.pages.MODES}
+    page = dict(page=12, group="group", subjects=["k"], queries=queries)
+    before, _ = scores.analyse(page, refs, boxes, lines, a, set(), "original")
+    after, attained = scores.analyse(page, refs, boxes, lines, b, set(), "local")
+    assert attained == {"k": (True, True)}
+    assert scores.sides(before, after)["independent/familiar/turns/1"] == 2
+    result = scores.comparison([*before.values(), *after.values()], 606282)
+    for k, r in result["contrasts"].items():
+        assert r["operational"] and r["better"]
+        assert r["delta"]["changed/turns"]["ci"] == [1.0, 1.0]
+        assert r["delta"]["changed/two"]["empty"] == 10000
+        assert r["delta"]["familiar/strict"]["ci"] == [1.0, 1.0]
+        assert result["arms"]["local/" + k]["counts"]["familiar/absent"]["mean"] == 1.0
 
 
 def test_margin_reuses_same_weights():
