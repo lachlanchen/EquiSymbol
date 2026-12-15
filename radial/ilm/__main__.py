@@ -17,9 +17,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from .language import Model, Tape, Input
+from .language import Model, Input
 from ..glyph_input import Part
-from ..stream_scroll_input import assemble
+from .records import Media
 from ..stream_scroll import WINDOWS
 from ..stream_folio import Folio
 from ..stream_ink_sheet import unpack
@@ -86,10 +86,12 @@ def run(opts):
     else:
         net = Model(edition=opts.edition or "together", layer=Input(opts.press))
 
+    media = Media(net.input)
+
     def tape(parts):
         if not parts:
             return None
-        value = Tape(assemble(net.input, parts))
+        value = media.command(parts)
         return value.blind() if opts.pictures_only else value
 
     q, s = tape(opts.question), tape(opts.source)

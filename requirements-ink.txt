@@ -1,0 +1,12 @@
+# Glyph input, CPU span reader and protected visual output.
+# Requires Linux x86-64 with AVX2/FMA and a C++17 compiler.
+# Use PangoCairo and fonts for shaped text, Node 22 for ordinary photos.
+numpy>=1.26,<2.3
+opencv-python-headless==4.11.0.86
+Pillow>=10.4,<13
+safetensors>=0.4.3,<1
+tiktoken>=0.6,<1
+cffi>=1.15,<3
+regex>=2024.11.6
+# Optional only for Qwen3-VL byte merges, with the separately supplied tokenizer.
+# tokenizers>=0.21,<1

@@ -15,7 +15,7 @@ from ..stream_folio import Folio, Glyph, LIMIT, png
 from ..stream_ink_sheet import sheet
 from ..stream_scroll import Address, EXTENT
 from ..stream_scroll_input import Document, ranges
-from ..stream_token_marks import Pieces, vocabulary, partner_bytes
+from .tokens import Pieces, vocabulary, partner_bytes, compatible, lexicon
 from ..page_photograph import PageInput
 
 
@@ -66,6 +66,10 @@ class Input(PageInput):
         super().__init__()
 
     @cached_property
+    def symbols(self):
+        return lexicon()
+
+    @cached_property
     def shaper(self):
         if self.press == "shape":
             return super().shaper
@@ -106,6 +110,7 @@ class Input(PageInput):
             text.extend(names)
 
         for original, x in enumerate(parts):
+            x = compatible(x)
             if isinstance(x, Tape):
                 for piece in x.doc.index:
                     i, j = piece["start"], piece["stop"]

@@ -7,7 +7,6 @@ from pathlib import Path
 
 from .stream_folio import Folio, Glyph, LIMIT
 from .stream_scroll import Address, EXTENT
-from .stream_token_marks import build, token_file, vocabulary, partner_bytes
 
 
 @dataclass(frozen=True)
@@ -64,6 +63,8 @@ class Document:
         return out
 
     def interpret(self, answer, *, partner=False):
+        from .stream_token_marks import vocabulary, partner_bytes
+
         self.locate(answer)
         labels = self.readings[answer.left : answer.right]
         text = "".join(labels) if None not in labels else None
@@ -94,6 +95,8 @@ def ranges(value):
 
 
 def assemble(layer, parts):
+    from .stream_token_marks import build, token_file
+
     if not parts or len(parts) > 256:
         raise ValueError("Supply 1 to 256 source parts")
     cells = []
