@@ -24,12 +24,36 @@ def run(o):
         raise ValueError("Qwen conversion requires a text projection")
     if (not reading and (o.mode or o.edition or o.weights)) or (reading and o.maximum is not None):
         raise ValueError("Use edition, weights and mode for read, maximum for write")
+    writer = getattr(o, "feedback", None)
+    history = getattr(o, "prefix_stream", None)
+    events = getattr(o, "prefix_events", None)
+    keep = getattr(o, "keep_choices", False)
+    if keep and (not writer or o.pictures_only or o.renderer not in (None, "address")):
+        raise ValueError("--keep-choices requires Address feedback with projections enabled")
+    if writer and reading:
+        raise ValueError("--feedback is available in write mode")
+    if not writer and (history or events or getattr(o, "renderer", None)):
+        raise ValueError("Supply --feedback with a print writer folder")
+    if events and not history:
+        raise ValueError("--prefix-events requires --prefix-stream")
     layer = (BookInput if o.camera == "book" else DenseInput)(press=o.press)
-    net = (
-        ILM.load(o.weights, o.sha256, layer=layer)
-        if o.weights
-        else ILM(layer=layer, edition=o.edition or "together")
-    )
+    if writer:
+        import torch
+        from .feedback import feedback
+
+        torch.set_num_threads(1)
+        if keep:
+            from .choices import writer as recorded
+
+            net = recorded(writer, layer=layer)
+        else:
+            net = feedback(writer, mode=o.renderer or "address", layer=layer)
+    else:
+        net = (
+            ILM.load(o.weights, o.sha256, layer=layer)
+            if o.weights
+            else ILM(layer=layer, edition=o.edition or "together")
+        )
     partner = TokenBridge.qwen(o.qwen_tokenizer) if o.qwen_tokenizer else None
     if partner is None and (
         o.qwen_output or any(flag == "--qwen" for flag, _ in [*o.question, *(o.source or [])])
@@ -70,8 +94,23 @@ def run(o):
         import torch
 
         torch.set_num_threads(1)
-        settings = dict(maximum=128 if o.maximum is None else o.maximum, project=not o.pictures_only)
-        answer = net.write(question, page, **settings)
+        maximum = o.maximum if o.maximum is not None else 192 if writer else 128
+        settings = dict(maximum=maximum, project=not o.pictures_only)
+        context = {}
+        if history:
+            prefix = decoder.file("stream", history)
+            context["prefix"] = prefix
+            if events:
+                with events.open("rb") as file:
+                    payload = file.read(65537)
+                if len(payload) > 65536:
+                    raise ValueError("Too many events")
+                context["boundaries"] = json.loads(payload)
+        answer = net.write(question, page, **context, **settings)
+        if history:
+            settings["prefix"] = prefix.fingerprint
+            if events:
+                settings["prefix_events"] = sha256(payload).hexdigest()
     report = dict(
         task=o.task,
         settings=settings,
@@ -88,6 +127,23 @@ def run(o):
         corrections=answer.corrections,
     )
     files = {}
+    if writer:
+        trace = dict(answer.trace)
+        if "reading" in trace:
+            reading = trace.pop("reading")
+            report["estimate"] = dict(
+                text=reading.project(minimum=0), cautious=reading.project(), **asdict(reading)
+            )
+        if keep:
+            from .choices import chosen
+
+            c = chosen(answer, net.pen.choice_bank)
+            files["choices.bin"] = trace.pop("choices")
+            report["rendered"] = dict(cells=c.cells, holes=c.holes, text=c.text, native_ids=c.tokens())
+            if o.qwen_output:
+                report["rendered"]["qwen_ids"] = partner.project(c)
+        report["trace"] = trace
+        files["events.json"] = (json.dumps(trace["boundaries"], separators=(",", ":")) + "\n").encode()
     if answer.copy is not None:
         report["address"] = asdict(answer.copy)
         files["address.bin"] = report["address"].pop("packet")
@@ -118,6 +174,25 @@ def run(o):
 def main():
     p = parser()
     p.set_defaults(press="trained")
+    p.add_argument(
+        "--keep-choices",
+        action="store_true",
+        help="record selected bank identities separately from image-only readings",
+    )
+    p.add_argument("--feedback", type=Path, help="optional large print writer folder for write")
+    p.add_argument(
+        "--renderer", choices=("address", "distance", "raw"), help="feedback policy, default address"
+    )
+    p.add_argument(
+        "--prefix-stream",
+        type=Path,
+        help="writer history as a possibly edited HTML sheet. Write only the continuation.",
+    )
+    p.add_argument(
+        "--prefix-events",
+        type=Path,
+        help="corresponding events.json for history with multi-glyph strokes or controls",
+    )
     p.add_argument("--qwen-tokenizer", type=Path, help="Optional local Qwen3-VL tokenizer.json")
     p.add_argument("--camera", choices=("book", "dense"), default="book")
     try:

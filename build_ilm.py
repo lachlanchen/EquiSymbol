@@ -15,7 +15,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 BASE = Path(__file__).resolve().parent
 NAME = "equisymbol_ilm"
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 RELEASE = f"{NAME}-{VERSION}"
 INFO = RELEASE + ".dist-info/"
 TAG = "py3-none-any"
@@ -39,6 +39,10 @@ ENTRY = (
     "jepa",
     "alphabet",
     "impressions",
+    "relations",
+    "compact",
+    "feedback",
+    "choices",
 )
 ASSETS = (
     "tiles/fonts-hanazono.LICENSE.txt",
@@ -56,6 +60,8 @@ ASSETS = (
     "swaps/worst.safetensors",
     "landmarks/budget.safetensors",
     "impressions/604223-detached.safetensors",
+    "impressions/relations/604223-native.safetensors",
+    "reading/cuts/eye.safetensors",
 )
 KERNELS = (
     "stream_glance_cpu.cpp",
