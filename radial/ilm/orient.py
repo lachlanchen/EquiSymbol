@@ -53,7 +53,7 @@ class Compass(nn.Module):
         length = lengths[:, None]
         mask = i < length
         pos = (2 * i + 1 - length).float() / length
-        coords = torch.stack((pos, i == 0, i == length - 1), dim=-1)
+        coords = torch.stack((pos, (i == 0).expand_as(pos), i == length - 1), dim=-1)
         h = self.mix(torch.cat((local, coords), -1)) * mask[..., None]
         for layer in self.layers:
             h = layer(h, mask[..., None])

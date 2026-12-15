@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 import torch
 from radial.ilm import point, orient
-from research import prepare_ilm_role as training
+from research import prepare_ilm_role as training, train_ilm_role as fit
 
 
 def test_position_guard():
@@ -46,6 +46,9 @@ def test_ordered_prediction_and_padding():
     u = c(x[:, :10].flip(1), torch.tensor([10]))
     torch.testing.assert_close(a, b)
     assert not torch.allclose(a, u)
+    mixed = c(torch.cat([x, x.flip(1)], 0), torch.tensor([10, 15]))
+    torch.testing.assert_close(mixed[0], a[0])
+    torch.testing.assert_close(mixed[1], c(x.flip(1), torch.tensor([15]))[0])
 
 
 def test_scale_symmetry_ridge_and_degenerate():
@@ -68,3 +71,18 @@ def test_multi_address_and_damaged_answer():
     for a in [[0, 96], [0, 5], [-1], []]:
         with pytest.raises(ValueError):
             training.first(x, a)
+
+
+def test_matched_and_moved_are_paired_but_deranged():
+    x = np.arange(1337) % 4
+    seed = 606311
+    ix = fit.permutation(x, seed)
+    assert np.array_equal(ix, fit.permutation(x, seed))
+    assert np.array_equal(x, x[ix])
+    assert np.array_equal(np.flatnonzero(x == 3), np.flatnonzero(ix == np.arange(len(x))))
+    assert np.array_equal(np.sort(ix), np.arange(len(x)))
+    z = x + 10
+    blocks = list(fit.order(z, seed))
+    assert len(blocks) == 12 and all(len(b) == 6 for b in blocks)
+    assert fit.schedule(z, seed)["questions"] == len(z) * 12
+    assert fit.schedule(z, seed) != fit.schedule(z, seed + 1)
