@@ -1,5 +1,7 @@
 # Locate a heading and a year in a printed encyclopedia
 
+On dense pages, the [optional local spacing estimate](../../../evidence/stream-v1/ilm/book/biography/texture/) recovered 78 more test question pairs with the same weights. It is available from the source checkout. Version 0.1.0 uses the earlier camera.
+
 Give the reader a full upright page and a question. It can return two visual answers in the requested order, or refuse either field. The reader learned from 673 training pages. It is a specialist for illustrated reference work, with its current evidence restricted to biographies in one edition. [See the full comparison](../../../evidence/stream-v1/ilm/book/biography/pairs/).
 
 **Use familiar phrasing.** “Find the year for X.” returned both fields in order for 273 of 315 test people, with the full given name and surname in place of X. “When was X born?” failed for every test person. The English wording determines whether the model gives the year first. Inspect the pixels before relying on either answer.
