@@ -1,0 +1,76 @@
+<section class="card lens" id="lens" hidden>
+  <div class="row">
+    <div class="sketch">
+      <span class="film">JEPA</span>
+      <h2 data-zh="遮住字形再看问题" data-en="Cover the ink and ask again"></h2>
+    </div>
+    <div class="toolbar">
+      <button id="see" aria-pressed="false"></button>
+      <button id="numbers" data-zh="导出向量" data-en="Save vectors"></button>
+    </div>
+  </div>
+  <p
+    class="contextHint"
+    data-zh="上面用完整页面摘录。这里独立遮住一段，预测显示问题会怎样改变这些位置的 64 个特征。拖动滑块试一试。"
+    data-en="The quotation above uses the full page. Here the reader covers a block and predicts how showing the question would change 64 features at each hidden position. Move the slider to test another block."
+  ></p>
+  <div class="shiftbar">
+    <label for="offset" id="windowLabel"></label>
+    <input type="range" id="offset" min="1" step="1" value="1" />
+    <label class="width-choice"
+      ><span data-zh="宽度" data-en="Width"></span>
+      <select id="breadth">
+        <option>1</option>
+        <option>4</option>
+        <option selected>8</option>
+        <option>16</option>
+        <option>32</option>
+      </select>
+    </label>
+  </div>
+  <div class="seeThrough" id="sampleInk"></div>
+  <div class="heatbox">
+    <div class="layers">
+      <div class="stack">
+        <span id="c1" data-zh="有问题时的预测" data-en="Forecast with question"></span>
+        <canvas id="heatA" width="704" height="112" role="img" aria-labelledby="c1"></canvas>
+      </div>
+      <div class="stack">
+        <span id="c2" data-zh="擦掉问题后的预测" data-en="Forecast without question"></span>
+        <canvas id="heatB" width="704" height="112" role="img" aria-labelledby="c2"></canvas>
+      </div>
+      <div class="stack">
+        <span id="c3"></span>
+        <canvas id="heatC" width="704" height="112" role="img" aria-labelledby="c3"></canvas>
+      </div>
+    </div>
+    <div class="ruler">
+      <div class="legend-scale">
+        <span id="floor"></span>
+        <div class="diverging"></div>
+        <span id="ceiling"></span>
+      </div>
+      <span id="match" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="contextHint last" id="explanation"></p>
+  <details>
+    <summary data-zh="如何理解这个实验" data-en="Reading this experiment"></summary>
+    <div class="deep">
+      <div>
+        <h3 data-zh="只看余下的字" data-en="Predicting from the rest"></h3>
+        <p
+          data-zh="先把输入分格。被遮住的图在测量前就被拿掉，模型知道有哪些位置。预测时关闭重复片段提示。擦掉问题时保留它的长度。"
+          data-en="The page is first divided into cells. Covered cells lose their ink before measurement. Both forecasts omit repeat features. Erasure keeps the question length."
+        ></p>
+      </div>
+      <div>
+        <h3 data-zh="与揭开后的表示比较" data-en="Comparing with a visible reading"></h3>
+        <p
+          data-zh="同一模型看两次完整原文，一次显示问题并启用匹配提示，一次去掉两者。两个表示相减才得到参照。方向相近可能来自相同的笔画，不能证明读懂了句意。"
+          data-en="The same model reads the full passage with the question and visual matches, then without both. The reference is the difference. Similar directions can come from shape matches alone."
+        ></p>
+      </div>
+    </div>
+  </details>
+</section>

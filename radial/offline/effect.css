@@ -1,0 +1,183 @@
+.lens {
+  margin-top: 17px;
+}
+.lens .sketch,
+.lens .ruler,
+.shiftbar,
+.width-choice,
+.legend-scale {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.film {
+  letter-spacing: 2px;
+  font: 600 12px var(--code);
+  background: var(--ink);
+  color: var(--pale);
+  border-radius: 5px;
+  padding: 6px 10px;
+}
+.contextHint {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 10px 0 14px;
+  color: var(--quiet);
+  max-width: 95ch;
+}
+.shiftbar {
+  padding: 8px 0;
+  gap: 16px;
+}
+.shiftbar label {
+  font-size: 14px;
+  font-weight: 560;
+}
+.shiftbar input {
+  flex: 1;
+  accent-color: var(--green);
+  min-width: 50px;
+  cursor: pointer;
+}
+#windowLabel {
+  font-variant-numeric: tabular-nums;
+  min-width: 92px;
+}
+#sampleInk {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: auto;
+  min-height: 52px;
+  padding: 8px 0;
+  margin-bottom: 10px;
+  justify-content: safe center;
+}
+#sampleInk span {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 31px;
+  min-width: 26px;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+}
+#sampleInk span.hide {
+  background: repeating-linear-gradient(135deg, #165c54 0, #165c54 4px, #246d61 4px, #246d61 6px);
+  color: white;
+  font: 500 11px var(--code);
+}
+#sampleInk span.disclose {
+  background: #d9f4e8;
+  border: 1px solid #78ab96;
+}
+#sampleInk canvas {
+  max-width: 26px;
+  max-height: 30px;
+  mix-blend-mode: multiply;
+}
+.heatbox {
+  background: #f1f5f2;
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+.layers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.stack span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 620;
+  margin: 0 0 9px;
+}
+.stack canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  background: white;
+}
+.lens .ruler {
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #213f37;
+  flex-wrap: wrap;
+}
+.legend-scale {
+  font: 12px var(--code);
+  gap: 6px;
+}
+.diverging {
+  height: 9px;
+  width: 95px;
+  background: linear-gradient(to right, #bc471b, #fff, #006955);
+}
+.contextHint.last {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.lens details summary {
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 540;
+}
+.lens details {
+  border-top: 1px solid var(--rule);
+  padding-top: 11px;
+}
+#see {
+  background: var(--green);
+  color: white;
+}
+#see:hover {
+  background: #164638;
+}
+#see[aria-pressed="true"] {
+  color: #064533;
+  background: var(--pale);
+  border-color: #65a795;
+}
+#variant {
+  font-weight: 600;
+  color: var(--green);
+  max-width: 176px;
+}
+.tools {
+  flex-wrap: wrap;
+}
+@media (max-width: 740px) {
+  .layers {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .stack canvas {
+    max-height: 80px;
+  }
+  .shiftbar {
+    gap: 8px;
+  }
+  .lens > .row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .width-choice span {
+    display: none;
+  }
+  .lens .toolbar {
+    flex-wrap: wrap;
+  }
+  .heatbox {
+    padding: 12px;
+  }
+  .lens .ruler {
+    gap: 8px;
+  }
+  .contextHint {
+    font-size: 13px;
+  }
+}

@@ -4,6 +4,16 @@
 
 # EquiSymbol
 
+## Explore a visual prediction
+
+**[Try the local model](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=en&sample=ferry) · [试读中文](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=zh&sample=river) · [Use the browser API](evidence/stream-v1/jepa/inspect/) · [Python](evidence/stream-v1/ilm/) · [Train](evidence/stream-v1/ilm/adapt/)**
+
+Feed a passage as a picture, typed text, tokens or a mixture of named and unnamed glyphs. The reader selects ink by address. Cover a few positions and compare its prediction of the question's effect with the change measured when those positions are visible. Both models in this page run locally.
+
+[![English reading and the 64 predicted coordinates on a covered strip](evidence/stream-v1/jepa/inspect/ferry.png)](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=en&sample=ferry)
+
+The pictured example succeeds. In the [Chinese example](evidence/stream-v1/jepa/inspect/river.png) the model answers a question about the place of departure with the season. Across [15 matched continuations](evidence/stream-v1/jepa/), predictive training improved one Chinese panel by 1.23 percentage points and failed the full cross-print test. The model below remains available for comparison.
+
 ## Read a passage as a stream of glyphs
 
 **[试读繁体中文](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=zh&sample=traditional&compare=1) · [Try the English reader](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=en&sample=ferry&compare=1) · [Measurements and offline copy](evidence/stream-v1/page-encoder/glance/parallel/reader/)**
