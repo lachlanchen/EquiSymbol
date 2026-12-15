@@ -14,7 +14,10 @@ __all__ = ["Alphabet", "Alignment", "Gate", "Hit", "alphabet", "encoder", "proje
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE if (BASE / "radial").is_dir() else BASE.parent
-DEFAULT = None
+DEFAULT = (
+    ROOT / "models/glyph-stream/impressions/604223-detached.safetensors",
+    "bc32eef2e71524c536031f7995ceae356a953ffc61c7b32fa4135b9506117e4a",
+)
 
 
 def encoder(checkpoint=None, *, device="cpu"):
@@ -22,8 +25,6 @@ def encoder(checkpoint=None, *, device="cpu"):
     import torch
 
     if checkpoint is None:
-        if DEFAULT is None:
-            raise ValueError("Pass a trained (file, digest) pair")
         checkpoint = DEFAULT
     if not isinstance(checkpoint, (tuple, list)) or len(checkpoint) != 2:
         raise TypeError("Supply (file, sha256)")
@@ -32,7 +33,11 @@ def encoder(checkpoint=None, *, device="cpu"):
 
 
 def alphabet(reference, *variants, checkpoint=None, device="cpu", compact=False, batch=256):
-    """One column per address. Supply optional alternative impressions in order."""
+    """Build the floating-point reader. Supply optional alternatives in order.
+
+    The compact flag is for reproducing the experimental byte baseline only.
+    It missed the 99% address-agreement criterion in one of two test faces.
+    """
     return Alphabet(
         encoder(checkpoint, device=device), reference, *variants, compact=compact, batch=batch
     )
