@@ -75,3 +75,14 @@ def test_veto_and_equal_weight():
     assert not decision(summary)["qualified"]
     with pytest.raises((ValueError, AssertionError, RuntimeError)):
         uncertainty(dict(panels=scores, conditions=conditions, decision="align"), pages)
+
+
+def test_two_ledger_orders():
+    from research.replay_ilm_palette import index_pages
+
+    pages, _, _ = build()
+    keys = index_pages(pages)
+    assert keys == index_pages(pages[::-1])
+    assert keys["dev", 1, "fixed", "mono"]["n"] == 4
+    with pytest.raises(ValueError):
+        index_pages(pages + pages[:1])

@@ -85,7 +85,7 @@ def ledger(results, entry, rect, items, pages):
                 for m in MODES[:2]:
                     d = s["align"]["joint"] - s[m]["joint"]
                     sides[m].update(gains=int(d == 1), losses=int(d == -1))
-            public = next(pages)
+            public = pages.pop((results["split"], results["page"], parent, face))
             check(
                 public
                 == dict(
@@ -171,12 +171,19 @@ def uncertainty(report, sources):
     return len(errors), max(errors)
 
 
+def index_pages(page_rows):
+    # The public count ledger groups conditions, the request ledger groups leaves.
+    index = {(r["split"], r["page"], r["reader"], r["face"]): r for r in page_rows}
+    check(len(index) == len(page_rows), "nonunique public condition")
+    return index
+
+
 def main(pin):
     t = book.begin()
     check(not RECOUNT.exists(), "recorded replay")
     result = grade.graded(pin)
     page_rows = list(unpack(grade.BY_PAGE))
-    pi, ii, si = iter(page_rows), iter(unpack(grade.ITEMS)), iter(unpack(EMISSIONS))
+    pi, ii, si = index_pages(page_rows), iter(unpack(grade.ITEMS)), iter(unpack(EMISSIONS))
     tally = Counter()
     for split in book.COHORT:
         path = CACHE / (split + ".references.jsonl.gz")
@@ -191,12 +198,19 @@ def main(pin):
             with np.load(book.plan.data_path(data)) as disk:
                 rect = disk["phase_boxes"].tolist()
             tally.update(ledger(reply, target, rect, ii, pi))
-    check(all(next(it, None) is None for it in (si, pi, ii)), "excess records")
+    check(not pi and all(next(it, None) is None for it in (si, ii)), "excess records")
     n, err = uncertainty(result, page_rows)
     write(
         RECOUNT,
         dict(
             grade=pin,
+            first_recount=dict(
+                sha256="2e4a7222191ee12079541b15db85528ded27c462a231d98d17cb5396196b1f40",
+                exit=1,
+                error="public counts",
+                published=False,
+                reason="Public counts are condition-major, item records are page-major.",
+            ),
             kernel=sha(Path(__file__)),
             geometry=sha(Path(sys.modules[direct.__module__].__file__)),
             counts=tally,
