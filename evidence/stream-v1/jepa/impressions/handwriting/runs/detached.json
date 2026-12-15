@@ -1,0 +1,138 @@
+{
+  "bindings": {
+    "source": "863af2e56dc7f1766ecc92446b228f95a091ff318cdb2164024bfe4657a44df0",
+    "print_ledger": "3801fda6811c646ba90c9317ca32bfc88fd02346900b3ad61423f62fbedd4f23",
+    "programs": {
+      "research/emit_ilm_hands.py": "1f128d597b318a785ef6c11655e74af080901473411967537c649a3091c17989",
+      "research/measure_ilm_hands.py": "4a1491a864386f667f3ee9aeeb8f5c80947e3ca5518794d28ffcab70808e6627",
+      "research/emit_ilm_impressions.py": "22be21bea6cfc3bdec276aa6ec0cf48b7877b7f0274fd4c0d3b2a0bf80f31ba9",
+      "research/stream_writing_teacher.py": "6728199d6db93cc0db2fc68e8ab0b57aa8634403b8e5d6fca6d59932c05ee1d0",
+      "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+      "research/prepare_ilm_hands.py": "ecd0b931379de64099289f540421e234dff7e595cd8e2b3c717f7108345b3dd7"
+    },
+    "weights": {
+      "detached": "bc32eef2e71524c536031f7995ceae356a953ffc61c7b32fa4135b9506117e4a",
+      "predict": "9ec8be5e8a177277fe123d88921eaf5a5769c4253336db0d9e2a982af142ae4a",
+      "moved": "d424f608e370fdedfc56f0cb78f27dd210bfa98df7ba7b84dc4d2af29c6a1156"
+    }
+  },
+  "arm": "detached",
+  "encoder": {
+    "parameters": 310224,
+    "weight_bytes": 1240896,
+    "file_bytes": 1243520,
+    "sha256": "bc32eef2e71524c536031f7995ceae356a953ffc61c7b32fa4135b9506117e4a"
+  },
+  "checks": {},
+  "n": 55525,
+  "empty": 6,
+  "k": 20975,
+  "dim": 128,
+  "key_bytes": 10739200,
+  "query_bytes": 512,
+  "reference_drift": 5.960464477539063e-08,
+  "reading_seconds": 3.9448047187179327,
+  "restore_seconds": 0.008464349433779716,
+  "one_seconds": 0.3545429967343807,
+  "many_seconds": 0.5176457855850458,
+  "query_seconds": 0.15781047008931637,
+  "ranking": {
+    "one": {
+      "seconds": 0.031131217256188393,
+      "ties": 0,
+      "scores": 1164636875
+    },
+    "many": {
+      "seconds": 0.025548521429300308,
+      "ties": 0,
+      "scores": 1164636875
+    }
+  },
+  "benchmark": {
+    "batch": {
+      "n": 2048,
+      "step": 256,
+      "times": [
+        0.005838464945554733,
+        0.008471505716443062,
+        0.009448207914829254,
+        0.009571624919772148,
+        0.009452158585190773
+      ],
+      "median": 0.009448207914829254,
+      "queries_per_second": 216760.6829212131,
+      "choices": [
+        "5444b39b6c9fc46ba8d386ac003017f19555fe6803ddde6f31bc30a3ab6b9fef",
+        "5444b39b6c9fc46ba8d386ac003017f19555fe6803ddde6f31bc30a3ab6b9fef",
+        "5444b39b6c9fc46ba8d386ac003017f19555fe6803ddde6f31bc30a3ab6b9fef",
+        "5444b39b6c9fc46ba8d386ac003017f19555fe6803ddde6f31bc30a3ab6b9fef",
+        "5444b39b6c9fc46ba8d386ac003017f19555fe6803ddde6f31bc30a3ab6b9fef"
+      ],
+      "agreement": 2048
+    },
+    "single": {
+      "n": 64,
+      "step": 1,
+      "times": [
+        0.024436181411147118,
+        0.03443111106753349,
+        0.02657642588019371,
+        0.024526657536625862,
+        0.025640513747930527
+      ],
+      "median": 0.025640513747930527,
+      "queries_per_second": 2496.049830716263,
+      "choices": [
+        "d95ce86fac62eae92279cd68a25cfdee7523e43f07b35515e7d8bbb8b797afe5",
+        "d95ce86fac62eae92279cd68a25cfdee7523e43f07b35515e7d8bbb8b797afe5",
+        "d95ce86fac62eae92279cd68a25cfdee7523e43f07b35515e7d8bbb8b797afe5",
+        "d95ce86fac62eae92279cd68a25cfdee7523e43f07b35515e7d8bbb8b797afe5",
+        "d95ce86fac62eae92279cd68a25cfdee7523e43f07b35515e7d8bbb8b797afe5"
+      ],
+      "agreement": 64
+    }
+  },
+  "files": {
+    "active.npy": "f2d40d34e838ace9cef0b473a482297223a70672f38b7b086aca344ba60b3cc1",
+    "many.npy": "c6be199446ea974540af9bf191962533b71e3619b225f1892c6ba981075f991e",
+    "many_positions.npy": "1a8d8a997b95c2c262cf1a08764923cb5992f565c4cd4a7a7088c3d109cbb1b8",
+    "many_scores.npy": "2cedcef4fe1d67628ab84513682d0062598379468ce8fad7d25bcf080d6e08ee",
+    "one.npy": "45ce54e9de268967558fe676028e02cc89a6debcf326822efa26cb79bc6018d0",
+    "one_positions.npy": "edabb82f9e4e03b1932f1b115934ae419beebaabf0480f75a7ad94284ae51b99",
+    "one_scores.npy": "182816dabcaea48d28b7d4c845b7b88fc6abbf1121f307b61b95a1ed88a89879",
+    "queries.npy": "740c12b10a93a036068ce9f235bd8ea1342b87ad3c4312591d20eeab1da0e0a0",
+    "warm_batch.npy": "3cca224536490e3e1124a0f126c3e4b2e26f511c519b853d32159a82ccfa1389",
+    "warm_single.npy": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7"
+  },
+  "cost": {
+    "wall_seconds": 6.212915547192097,
+    "cpu_seconds": 7.77083579,
+    "allocated": 418604032,
+    "reserved": 497025024,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 1046265856,
+    "swap": 0
+  },
+  "energy_mJ": [
+    {
+      "time": 1797351360.9367406,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 683703959500
+        }
+      ]
+    },
+    {
+      "time": 1797351366.3118315,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 683704560075
+        }
+      ]
+    }
+  ]
+}
