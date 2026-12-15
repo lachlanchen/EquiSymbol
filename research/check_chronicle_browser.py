@@ -44,7 +44,7 @@ def record(x):
     return json.dumps(x, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
 
 
-def all_plates(p, src):
+def all_plates(p, src, count=3476):
     """Restore just the shared illustrated data for an independent operator-level check."""
     p.evaluate("""() => {
         const x=document.createElement("input");
@@ -57,7 +57,7 @@ def all_plates(p, src):
             """async (x,k)=>{
            const file=await x.files[0].text();
            const a=JSON.parse(file.split(k)[1].split("</script>")[0]);
-           return ChronicleReader.restore({book:a.book,labels:a.labels,token:a.token,font:a.font});
+           return ChronicleReader.restore({book:a.book,labels:a.labels,token:a.token,font:a.font,archive:!!a.archive});
         }""",
             KEY,
         )
@@ -66,7 +66,7 @@ def all_plates(p, src):
     verified = []
     start = perf_counter()
     try:
-        for j in range(0, 3476, 96):
+        for j in range(0, count, 96):
             rows = raw.evaluate(
                 """async (m,start)=>{
                const out=[];
@@ -75,7 +75,7 @@ def all_plates(p, src):
                  const match=await m.identify(g);
                  if(!match||match.ref!==k||m.rows[match.row].fields[match.stage]!==k)throw Error("digital entry "+k);
                  const changed={...g,rgba:g.rgba.slice()};
-                 const i=(k*337%16384)*4;
+                 const i=(k*337%(g.width*g.height))*4;
                  if(k%3===0)changed.rgba[i+3]^=1;
                  if(k%3===1)changed.rgba[i+1]^=1;
                  if(k%3===2)for(let c=0;c<3;c++)changed.rgba[i+c]^=1;
@@ -89,7 +89,7 @@ def all_plates(p, src):
             verified.extend(rows)
     finally:
         raw.dispose()
-    assert len(verified) == 3476
+    assert len(verified) == count
     return verified, perf_counter() - start
 
 
