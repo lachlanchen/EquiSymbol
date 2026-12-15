@@ -1,0 +1,40 @@
+<dialog id="pageRoom" aria-labelledby="roomTitle">
+<div class="dialogTop">
+<div><div class="eyebrow" data-en="Passage reader">篇章阅读</div><h2 id="roomTitle" data-en="From a passage to one mark">从一段话到一个字</h2></div>
+<button data-close aria-label="Close"><svg><use href="#close"/></svg></button>
+</div>
+<div class="inner">
+<div class="p-line"><span data-en="Try an example">例句</span>
+<button id="pZh">小明与小红</button><button id="pEn">Tom &amp; Lee</button>
+<button id="pReset" data-en="Clear">清空</button></div>
+<div id="pEditor"></div>
+<div class="p-confirm">
+<p id="pHelp" data-en="The reader always picks a passage, even when it is wrong. Check the original ink below.">模型总会选出原文中的一个片段，即使答案有误。请核对原图。</p>
+<button class="primary" id="pSubmit"><span data-en="Find an answer">在文中找答案</span><svg><use href="#right"/></svg></button></div>
+<p class="note" role="status" id="pMessage"></p>
+<section id="pResult" hidden>
+<div class="p-line p-heading"><h3 data-en="Selected ink">选中的原文</h3><span id="pScore"></span></div>
+<div class="p-response">
+<div id="pRaw"></div>
+<button id="pFollow"><span id="pFocus"></span><svg><use href="#right"/></svg></button>
+</div>
+<div class="p-line"><p id="pPosition"></p><button id="pShow" data-en="Locate">定位</button></div>
+<div id="pChart"></div>
+<div id="pMap" tabindex="0" role="group" aria-label="Source pictures"></div>
+<p class="note" id="pNote" data-en="The red line marks the selection. The outlined glyph goes to the atlas. Choose any picture for a separate reading. The graph shows the model’s mass for each starting position.">红线标出所选片段。方框内的字自动送入图册。点任意字形可另行查阅。上方的图示为各起点的模型概率。</p>
+<details class="p-raw">
+<summary data-en="Input pictures, addresses &amp; files">输入、地址与文件</summary>
+<div id="pQuery"></div>
+<p class="note" id="pBack"></p>
+<div class="tools">
+<button id="pSave" data-en="Selected sheet">所选字形流</button>
+<button id="pFull" data-en="Page sheet">全页字形流</button>
+<button id="pSaveQ" data-en="Question sheet">问题字形流</button>
+<button id="pJson" data-en="Both addresses">双层地址</button>
+<button id="pOut" data-en="Atlas reply">图册输出</button>
+</div>
+<a id="pDownload" hidden></a>
+</details>
+</section>
+</div>
+</dialog>

@@ -28,11 +28,14 @@ def script():
         "glyphs.js",
         "columns.js",
         "book_sheet.js",
+        "book_score.js",
         "forms_engine.js",
         "stroke_camera.js",
         "form_link.js",
         "form_export.js",
         "chronicle_reader.js",
+        "relay.js",
+        "relay_ui.js",
         "chronicle.js",
     ]
     parts = ['"use strict";', "const BookCarrierHead=" + json.dumps(_HEAD.decode()) + ";"]
@@ -183,11 +186,33 @@ def common_forms(font):
     return dict(font, chars=labels + "".join(extra), tiles=pack(bytes(masks)))
 
 
+PASSAGE = "81d1d2abd60e797ae3bac1d5b00b48f153da548378b4159445dd2236737ea3cd"
+
+
+def passage():
+    """Reuse the verified portable f32 kernel without another copy of the token table."""
+    raw = read(ROOT / "docs/reader.html", PASSAGE)
+    _, marker, spec = raw.partition(b'<script type="application/json" id="pack">')
+    if not marker:
+        raise ValueError("Missing portable passage weights")
+    model = json.loads(spec.partition(b"</script>")[0])
+    if (model["parameters"], model["format"], model["weights"]) != (381666, "f32", 1562688):
+        raise ValueError("Passage model changed")
+    if model.pop("dictionary_sha256") != sha(vocabulary()):
+        raise ValueError("Conflicting token tables")
+    del model["dictionary"]
+    return model
+
+
 def render(data):
     data["font"] = common_forms(data["font"])
+    if not data["preview"]:
+        data["passage"] = passage()
+        data["passage_sha256"] = PASSAGE
     src = script()
     body = (HOME / "chronicle.html").read_text()
-    style = (HOME / "chronicle.css").read_text()
+    body = replace1(body, "<!--RELAY-->", (HOME / "relay.html").read_text())
+    style = (HOME / "chronicle.css").read_text() + "\n" + (HOME / "relay.css").read_text()
     if re.search(r"</style", style, re.I):
         raise ValueError("Unexpected style terminator")
     body = replace1(body, "<!--STYLE-->", "<style>\n" + style + "</style>")

@@ -23,7 +23,7 @@
     source: "",
     busy: false,
   };
-  let model, pack;
+  let model, pack, pageRoom;
   const label = (i) => tr(labels[i], names[i]);
   const num = (n) => String(n).padStart(2, "0");
   const text = (id, t) => {
@@ -91,6 +91,7 @@
     });
     document.title = tr("字形册 · EquiSymbol", "Form atlas · EquiSymbol");
     text("language", tr("EN", "中文"));
+    pageRoom?.language();
     $("search").placeholder = tr("字、拼音或英文释义", "Character, pinyin or English gloss");
     $("q").placeholder = tr("输入一个汉字或问题", "Type a Chinese character or question");
     if (pack?.archive) {
@@ -154,6 +155,7 @@
     $("read").disabled = v || !model || !!pack?.preview;
     $("again").disabled = $("read").disabled;
     $("catalogue").disabled = v || !model;
+    $("openPage").disabled = v || !model;
     $("read").setAttribute("aria-busy", String(v));
   }
   function problem(e) {
@@ -677,7 +679,8 @@
     plate({ manual: true, row: i, items, reply: s });
     status();
   }
-  async function begin(arr, source) {
+  async function begin(arr, source, selected = null) {
+    off("returnPage", !["passage", "passage-mark"].includes(source));
     if (!arr.length || arr.length > 320)
       throw Error(
         tr("每次输入 1–320 个字形，请裁短图片。", "Please use 1–320 glyphs. Crop a shorter sample."),
@@ -689,6 +692,13 @@
     ui.answer = null;
     if (source !== "photo") off("cuts");
     if (pack.preview) return browsePreview(arr);
+    if (selected) {
+      ui.answer = selected;
+      stream();
+      plate(selected);
+      status();
+      return;
+    }
     stream();
     await run();
   }
@@ -968,15 +978,32 @@
     if (pack.preview) document.title = "PRIVATE PREVIEW / " + document.title;
     text("noticeText", pack.notice);
     text("receipts", JSON.stringify(pack.pins, null, 2));
+    text("pHash", pack.passage_sha256 || "");
     model = await reader.restore(pack);
     $("counts").getElementsByTagName("b")[0].textContent = model.rows.length.toLocaleString("en-US");
     $("counts").getElementsByTagName("b")[1].textContent = model.refs.length.toLocaleString("en-US");
+    if (pack.passage && !pack.preview) {
+      pageRoom = PassageRoom.attach({
+        model,
+        bundle: pack.passage,
+        tr,
+        task,
+        save,
+        adopt: async (arr, focus, manual) => {
+          $("q").value = "";
+          $("codes").value = "";
+          tab("ask");
+          await begin(arr, manual ? "passage-mark" : "passage", focus);
+        },
+      });
+    }
     applyLanguage();
     count();
     listen();
     ui.busy = false;
     document.body.dataset.ready = "true";
     await task(() => begin(model.convert($("q").value), "text"));
+    if (params.get("mode") === "page" && pageRoom) pageRoom.open();
   } catch (e) {
     problem(e);
   }

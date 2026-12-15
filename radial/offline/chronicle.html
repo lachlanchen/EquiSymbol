@@ -88,11 +88,13 @@
 </div>
 <button class="primary" id="read" disabled><span id="verb" data-en="Read the glyphs">读字形</span><svg><use href="#right"/></svg></button>
 <p role="status" id="status" data-en="Opening the illustrated edition…">正在载入字形册…</p>
+<button id="openPage" hidden><svg><use href="#book"/></svg><span data-en="Ask about a passage">读一段文章</span><svg><use href="#right"/></svg></button>
 <div id="cuts" hidden><canvas id="inputPreview" width="256" height="142"></canvas><p id="cutInfo" class="note"></p></div>
 </div>
 </section>
 
 <section class="folio" id="folio" aria-label="Reading">
+<button hidden id="returnPage"><svg><use href="#book"/></svg><span id="pageOrigin"></span><svg><use href="#lift"/></svg></button>
 <div class="topRule"><div id="entryTag" class="eyebrow" data-en="Visual reading">字形阅读</div><span class="number" id="ordinal"></span></div>
 <div id="empty" class="loading"><span class="loadingDot"></span><span data-en="Loading pictures…">正在打开图册…</span></div>
 <div id="answer" hidden>
@@ -142,6 +144,7 @@
 <div id="downloadBar" hidden><span data-en="Latest export">最近导出</span> <a id="savedFile"></a></div>
 <footer><span data-en="Runs on your device. No uploads.">本机运算，图片不上传。</span><a href="https://github.com/lachlanchen/EquiSymbol" target="_blank" rel="noopener noreferrer">EquiSymbol <svg><use href="#lift"/></svg></a></footer>
 </main>
+<!--RELAY-->
 <dialog id="browse">
 <div class="dialogTop"><h2 data-en="Browse the catalogue">字形索引</h2><button data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
 <div class="inner">
@@ -161,6 +164,12 @@
 <h3 data-en="Reading a photograph">从图片读字形</h3>
 <p data-en="A lightweight layout filter proposes cell boundaries. Each crop keeps up to 128 pixels per side. A separate eight-thousand-weight encoder can show visual neighbours. Similarity alone does not establish an identification.">轻量切分层提出字形边界。裁切图的长边至多 128 像素。独立的 8,004 参数识别器会显示相近的图形。相似度本身无法确定字的身份。</p>
 <p id="directReading" data-en="If a 128 × 128 drawing has the same pixels as exactly one plate, the edition also links its source. This check uses every colour and opacity value. It leaves the model’s choices intact.">如果一幅 128 × 128 的图形与本册中唯一一幅图版逐像素相同，另列图版出处。每个颜色和透明度值都参与核对。这一步保留模型给出的选择。</p>
+<section id="pageInfo" hidden>
+<h3 data-en="Reading a passage">从段落到图册</h3>
+<p data-en="The 381,666-parameter passage model scores contiguous spans up to 96 cells. Its 80-byte address selects the original pictures. The atlas then proposes a mark in that span using a separate 46-byte address. Both steps can fail, especially on Chinese prose or photographs. Scores describe the model’s preferences. They do not measure correctness.">381,666 参数的篇章模型为最多 96 个连续字形的片段评分。它输出 80 字节的地址，取回原始图片。字形册再从中建议一个字形，地址占 46 字节。两步都可能出错，尤其是中文段落和照片。分数只反映模型的偏好。</p>
+<p data-en="The passage reader accepts horizontal text, token IDs, unlabelled sheets and pictures. It replaces line breaks and tabs with spaces in typed passages. The letterpress here uses the atlas type case. The second model learned on requests about writing, so a proposed focus within prose is exploratory. Click any source picture to consult it separately.">篇章阅读接受文字、词元编号、无标签的字形流和图片。输入文字时，换行和制表符转为空格，并用本册的字模排印。第二个模型学习的是字形提问，在正文中选字只供探索。可点击原文中的任意字形单独查看。</p>
+<details><summary data-en="Passage reader SHA-256">篇章模型版本 SHA-256</summary><pre id="pHash"></pre></details>
+</section>
 <h3 data-en="What the plates mean">图版的含义</h3>
 <p id="drawingNotes" data-en="The plates are modern redrawings. Dating a form or inferring its ancestry requires separate historical evidence. Missing means absent from this edition. Select a drawing for the original file and attribution.">图版是现代摹图。要判断确切年代或字形传承关系，还需要另查文献与实物。缺图只表示本版未收录。点击图形可查原文件和署名。</p>
 <p id="publicSource"><a href="https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters" target="_blank" rel="noopener noreferrer">Wikimedia Commons · Ancient Chinese characters</a></p>

@@ -92,11 +92,11 @@ const ChronicleReader = (() => {
     }
     return {
       dictionary,
-      print(s) {
+      print(s, limit = 320) {
         const glyphs = Array.from(s);
         check(
-          glyphs.length >= 1 && glyphs.length <= 320 && !/[\u0000-\u001f\u007f\ud800-\udfff]/u.test(s),
-          "One line, 1–320 printable cells",
+          glyphs.length >= 1 && glyphs.length <= limit && !/[\u0000-\u001f\u007f\ud800-\udfff]/u.test(s),
+          "Use 1–" + limit + " printable cells",
         );
         return glyphs.map(glyph);
       },
@@ -271,7 +271,8 @@ const ChronicleReader = (() => {
       deliver,
       draw: drawing,
       identify,
-      convert: text.print,
+      convert: (s) => text.print(s),
+      passage: (s) => text.print(s.replace(/\r\n|[\t\n\r\u2028\u2029]/g, " "), 8192),
       photograph: (x, m) => photo(!!data.split, x, m),
       codec,
       rows,
