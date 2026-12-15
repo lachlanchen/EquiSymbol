@@ -46,6 +46,8 @@ Paste a picture between words, upload a printed page or type a passage. The writ
 
 [![The writer returns two Chinese pictures from a passage about a photograph](evidence/stream-v1/page-encoder/writing/browser/qa_ink.png)](evidence/stream-v1/page-encoder/writing/browser/)
 
+A [544,774-parameter writer](evidence/stream-v1/page-encoder/writing/whole-ink/) can also choose a complete printed mark or lift ink directly from the question or page. It answered 116 of 1,024 illustrated requests completely, compared with 21 for the compact [pixel pen](evidence/stream-v1/page-encoder/writing/reciprocal/) and 572 for the large visual writer. Its 37,729 stored pictures take 9.66 MB in addition to the learned weights. Translation remains unreliable. [Inspect the original correct and incorrect answers](evidence/stream-v1/page-encoder/writing/whole-ink/interface/) or [replay an edited picture](evidence/stream-v1/page-encoder/writing/reciprocal/interface/).
+
 ## Read a sign that might be missing from the alphabet
 
 [Try an 801-picture album](models/glyph-stream/reading/stencils/) · [Measure the 8,004-parameter filter](evidence/stream-v1/ancient/recurrent/) · [Inspect missing entries](evidence/stream-v1/ancient/recurrent/missing/)
