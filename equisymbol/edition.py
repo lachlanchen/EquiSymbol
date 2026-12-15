@@ -23,6 +23,10 @@ def attach(parent, file, pin, *, inspect=None):
     record = checked(file, pin)
     if record.keys() == {"left", "right", "gate", "offset"}:
         head = Refinement(**record).to(parent.writer.device)
+    elif "residual_left" in record:
+        from radial.ilm.residual import bind as correction
+
+        head = correction(parent.writer.model, file, pin)
     else:
         head = bind(parent.writer.model, file, pin)
     return SecondInk(parent, head, pin, inspect=inspect)
