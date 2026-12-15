@@ -15,7 +15,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 BASE = Path(__file__).resolve().parent
 NAME = "equisymbol_ilm"
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 RELEASE = f"{NAME}-{VERSION}"
 INFO = RELEASE + ".dist-info/"
 TAG = "py3-none-any"
@@ -43,8 +43,15 @@ ENTRY = (
     "compact",
     "feedback",
     "choices",
+    "library",
+    "consult",
+    "optics",
+    "edition",
+    "desk",
 )
 ASSETS = (
+    "access/subject.safetensors",
+    "access/full.safetensors",
     "tiles/fonts-hanazono.LICENSE.txt",
     "tiles/fonts-noto-cjk.LICENSE.txt",
     "tiles/manifest.json",
