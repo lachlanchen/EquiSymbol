@@ -13,6 +13,8 @@ The two examples were chosen for known errors. Move the slider to zero to keep o
 | Ubuntu Mono | qtyphs | qtyphs | glyphs |
 | Lato Italic | nnnlvsis | analvsis | analysis |
 
+[Original strips](examples/pixels.json) contain each output cell, including its original margins, in the order selected by the browser. The [exporter](../../../../../../../../research/collect_ilm_type_examples.py) checks the saved frames and all RGBA bytes.
+
 These are three ways of reading the same input pixels. The readout can change without a weight update. The gain depends on extra information about the print. Identical measurements share one choice. Repeated impressions that differ by a few pixels can occupy separate slots, which can make the joint reading worse. More than 26 distinct measurements are rejected. The alphabet in this experiment is limited to a–z.
 
 ## Keep the original image
