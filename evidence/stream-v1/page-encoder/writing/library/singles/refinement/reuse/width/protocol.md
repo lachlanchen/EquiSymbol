@@ -1,0 +1,21 @@
+# Can a tenth of the added weights retain the evidence?
+
+The [four-dimensional update](../) matched every strict grade of a full second pointer on both new intact cohorts, but missed the citation requirement on test and the earlier lookup. Its strict score concealed an error rate of 7/875 among full-layer cited answers on test. The width is the one intervention here.
+
+## Budget and method
+
+Use the largest integer width $r$ with
+$$385+(384+256)r \leq 82{,}305/10.$$
+The solution is 12, or 8,065 extra scalars. Width 13 would take 8,705. The old pointer and the same gate remain fixed. This is a storage target for the second layer. Count the 54,752,710 writer parameters as well, and include the original pointer in arithmetic. Do not claim a tenfold reduction for a complete model.
+
+Repeat the [frozen method](../protocol.md) at width 12. Reuse the authenticated moments of the entire 129,440-example first pass, the same whitening, ridge, matrix subtraction, singular truncation, factor balance, temperature, data schedule, loss, original pen, gate, gradients and stopping rule. Verify the warm start independently against its optimal rank-12 squared error. Use the calibrated comparisons of [permutation-dependent gates](../batching.md) and require the exact earlier pass masks, including the one site change. No rank, seed, checkpoint, corpus or optimizer search. Export the last update. Compare five policies on the same original drafts. Use the original, full, frozen distilled four, initial weighted twelve, and distilled twelve. Retain the narrower learned update as a diagnostic on these questions.
+
+## Selection and inference
+
+Enroll the next 256 eligible families in each of development and test, using the unchanged hash ordering and content, role, image and optical overlap exclusions from the earlier experiment. Exclude all earlier enrolled families, titles, questions, native images and measured images. Require 128 families per split before training. Preserve an intact page and the same rotated-picture version of each source with both questions in both orders. Present all 1,024 older search questions through the earlier lookup as a separate retention test. Retain missing and capacity failures. Pin all inputs before training. Seal both splits of all replies before interpreting either. Record raw output, stops, source positions, and separate learned and unique readbacks. Never substitute historical grades for changed replies. Record how many of the previous control pictures differ on replay.
+
+## Success
+
+Distilled twelve is the sole candidate. Use the [same endpoints](../protocol.md), split and layout definitions and the same published lookup floor of 871 complete and 863 complete with citations, each allowing a deficit of at most ten. Against full on each intact split, require lower paired limits above −1 percentage point on strict replies, complete replies and complete replies with citations. Require the same lower limit against full on exact picture order and on exactly two pictures on both layouts of each split. Against the original on each intact split require a positive lower paired limit on strict replies, with positive point improvements in both languages. Preserve every original copied span, control and end position. Use PCG64(8125239) restarted per layout and cohort, 10,000 paired resamples of families, central 95% intervals, no adjustment. Report all five methods and all of the smaller correction’s comparisons even if the test fails. Report both changes and ties, and the first agreement failures in original order. This tests engineering tolerances and does not establish exact equality. If any check fails retain the full illustrated option. Require real CPU replay before offering the correction. Check the first 64 earlier lookup replies on one CPU, the first English and first Chinese ordinary CLI calls, letter and photograph parity with each saved outcome, and cold and warm cost for full versus distilled twelve.
+
+One RTX 4090 D, up to 18 GiB allocated, three CPU cores and 16 GiB host, zero swap and three hours per training or generation stage. Other stages use one CPU, up to 5 GiB, zero swap and 45 minutes each. No changes to free conversation, translation or document reading.
