@@ -33,3 +33,35 @@ def test_actual_two_points():
     assert not score.drop_ok(counts(128, 3))
     assert score.drop_ok(counts(2048, 40))
     assert not score.drop_ok(counts(2048, 41))
+
+
+def test_recount_three_strata_and_opposite_face_effects():
+    from research.line_binding import recount
+    from research.line_binding import score
+    import numpy as np
+
+    rng = np.random.default_rng(8)
+    data = []
+    obs = {}
+    for g in recount.STRATA:
+        for i in range(128):
+            rank = f"{g}-{i}"
+            for e, f in score.VIEWS:
+                bits = list(map(int, rng.integers(0, 2, 5)))
+                obs[g, rank, e, f] = bits
+                data.append(
+                    dict(
+                        group=g,
+                        rank=rank,
+                        face=f,
+                        eye=e,
+                        scores={
+                            m: dict(calls=1, valid=1, matched=v, visible=1, equal_length=1)
+                            for m, v in zip(measure.ALL, bits, strict=True)
+                        },
+                    )
+                )
+    stats = score.summarize(data)
+    verified = recount.paired(obs, stats)
+    assert verified["intervals"] == 60
+    assert verified["max_error"] < 1e-12
