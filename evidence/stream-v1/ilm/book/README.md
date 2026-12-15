@@ -19,6 +19,8 @@ assert answer.copy.apply(page).visual == answer.visual
 
 A reply to a photograph can consist entirely of unnamed pictures. The selected boxes refer to the full photo after EXIF orientation. The default answer selector must choose a span and can pick the wrong one. The example above illustrates the API. The experiment below measures locations in the input. It does not grade answers to questions.
 
+For fine detail, [local pairing](local/) can retain the middle of a line even if its ends differ. It matched individual marks more often on four familiar test panels and produced more conflicts than the quarter-cell rule.
+
 ## Prepare pages without transcripts
 
 ```sh
