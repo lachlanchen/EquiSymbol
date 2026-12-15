@@ -1,0 +1,21 @@
+# Let the question point to a page
+
+## Observed failure
+
+The [visual writer](../) returned the correct title, tone and two requested drawings with a valid ending on 572 of 1,024 requests when the article was supplied. It retrieved a page on only four requests without the article. In the two archived question-only logs, the raw writer and the [Address variant](../feedback/) each have 1,020 cases with no completed lookup. A literal subject is often already in the question. Does reading that span as pictures before writing close the gap?
+
+## Fixed intervention
+
+Enter library mode explicitly. Use the [retained visual pointer](../../../illustrated/referents/insertion/retention/fit.json) with 329,522 weights, SHA-256 54c9ff488ea7886f187a990b276652d4357b42192db8f94ec487662b0ac4d17e. Run on the anonymous, ordered question images only. Its inputs include the optical thumbnail and a code derived from the image digest. Select the single winning contiguous span from all allowed intervals. Consult the unchanged [training index](../../../shelf/) once. Use the exact printed inverse on the selected pixels only, followed by the index's existing normalization. No token spelling, target cue, threshold sweep, next-best page, alternate query, answer repair or approved-title list. Unreadable, overlength and absent requests stay in the denominator. Preserve the question image and source positions. Store all shelf material and request-specific wording privately.
+
+Use the trained 54,752,710-parameter writer, unchanged [Address](../feedback/address/freeze.json) printing, ordinary article packing, 128 greedy actions and the standard stop and reader. Use **all** 1,024 existing question-only requests in the earlier order. Test a second input with the next family’s selected evidence from the same language and stage-order field, wrapping at the end. Keep the receiving question fixed. Do not use the reference, article identity or outcomes when making visits, forming controls or writing. There is no answer on a missing page. Seal the visit choices, then all raw outputs and stops before interpretation. Report question lengths, coverage, correct entries, name, tone, ordered drawings, natural ending, complete answer and cited complete answer. Verify the intact page bytes against the earlier supplied page whenever the correct record is recovered. Check the earlier baseline from its actual archived calls. Verify complete credit on both stage orders and all four requests per family.
+
+## What the contrasts measure
+
+Compare against the identical writer making its own Address lookup. Also report the older raw writer, the separate 79.5 M language assistant and a supplied-page measurement as context. Do not combine the assistant with the new system. The primary test uses the original scorer with an actual entry requirement. Also compare the answer criteria without that requirement on exchanged evidence to avoid counting the donor identity as a reading failure in itself. Apply the existing criterion for a supporting quotation, without inferring general factuality. Bootstrap 256 families with replacement 10,000 times with PCG64 seed 8125234. Report paired 95% percentile intervals, including language subsets and gains and losses.
+
+Keep the pointer available for explicit illustrated lookup only if lower bounds on the main gain over Address and on the response gain over exchange (entry requirement removed) both exceed zero in each language and at least one third of all original requests meet the full criterion. To recommend replacement of the larger assistant for this operation, also require the paired lower bound above −0.02 in each language. Leave general writing, arithmetic and translation unaffected by construction. Treat these as repeated diagnostic items with earlier subject and possible wording exposure. A fresh assessment is necessary for transfer. No current book, judgement or model state is changed by this comparison.
+
+## Resources
+
+One CPU core for the pointer, joins and independent recount, at most 5 GiB without swap and 30 minutes per phase. One RTX 4090 D on a single writing run, two host cores, 14 GiB host memory, 18 GiB peak allocated GPU memory, zero swap, up to 90 minutes. Time the real question and page passes and record index and weight bytes separately. No new training in this comparison.
