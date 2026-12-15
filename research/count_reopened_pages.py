@@ -88,9 +88,9 @@ def main():
     assert __debug__ and not file.exists() and sha(ROOT / "census.md") == PLAN
     totals = {k: count(k) for k in SOURCES}
     ok = {
-        l: totals[l + "_train"]["distinct_paired_pages"] >= 512
-        and totals[l + "_dev"]["distinct_paired_pages"] >= 24
-        for l in ("en", "zh")
+        lang: totals[lang + "_train"]["distinct_paired_pages"] >= 512
+        and totals[lang + "_dev"]["distinct_paired_pages"] >= 24
+        for lang in ("en", "zh")
     }
     write(
         file,
