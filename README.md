@@ -14,6 +14,10 @@ Feed a passage as a picture, typed text, tokens or a mixture of named and unname
 
 The pictured example succeeds. In the [Chinese example](evidence/stream-v1/jepa/inspect/river.png) the model answers a question about the place of departure with the season. Across [15 matched continuations](evidence/stream-v1/jepa/), predictive training improved one Chinese panel by 1.23 percentage points and failed the full cross-print test. The model below remains available for comparison.
 
+**[Read a whole typeface](https://lachlan.lazying.art/EquiSymbol/type.html?lang=en&style=mono&key=glyphs) · [试读斜体字](https://lachlan.lazying.art/EquiSymbol/type.html?lang=zh&style=italic&key=analysis) · [Use your own pictures](evidence/stream-v1/ilm/book/address/style/set/portable/)**
+
+Try the same word with and without extra examples of the print. A 13,476-byte map and a joint assignment recover 229 of 309 complete lowercase alphabets, up from 42 for the same map reading letters separately. The joint reader knows that different pictures should stand for different letters. Variable impressions can break that assumption.
+
 ## Read a passage as a stream of glyphs
 
 **[试读繁体中文](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=zh&sample=traditional&compare=1) · [Try the English reader](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=en&sample=ferry&compare=1) · [Measurements and offline copy](evidence/stream-v1/page-encoder/glance/parallel/reader/)**

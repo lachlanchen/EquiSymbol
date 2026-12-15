@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Reading a typeface · EquiSymbol</title>
+    <style>
+      <!--STYLE-->
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a href="https://github.com/lachlanchen/EquiSymbol" class="brand"
+        ><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M2 3H15V10H9V13H15V19H9V22H15V29H2Z M18 3H30V10H24V13H30V19H24V22H30V29H18Z"
+            fill="currentColor"
+          /></svg
+        >EquiSymbol</a
+      >
+      <div class="nav">
+        <a
+          data-zh="实验记录"
+          href="https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/ilm/book/address/style/set/"
+          target="_blank"
+          rel="noreferrer"
+          >Evidence</a
+        >
+        <button id="save" data-zh="保存离线版">Save offline</button><button id="lang">中文</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="kicker" data-zh="视觉语言实验室　／　字形">VISUAL LANGUAGE LAB　 /　 LETTERFORMS</p>
+          <h1 data-zh="一起看，能认得更准吗？">Can letters help each other?</h1>
+          <p data-zh="同一套图片，试两种读法。先逐字认，再让不同字形各自占用一个字母位置。">
+            Read each picture alone. Then let different shapes compete for distinct letters in the same
+            alphabet.
+          </p>
+        </div>
+      </section>
+      <section class="layout">
+        <aside>
+          <div class="tabs" aria-label="Input">
+            <button type="button" data-kind="text" data-zh="文字">Type</button>
+            <button type="button" data-kind="tokens" data-zh="编码">Tokens</button>
+            <button type="button" data-kind="image" data-zh="图片">Image</button>
+          </div>
+          <div id="typed">
+            <label id="label" for="key" data-zh="小写英文字母">Lowercase a–z</label>
+            <input
+              id="key"
+              maxlength="256"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="none"
+              value="glyphs"
+            />
+            <label for="style" data-zh="印刷字体">Typeface</label>
+            <select id="style">
+              <option value="mono">Ubuntu Mono</option>
+              <option value="italic">Lato Italic</option>
+              <option value="serif">DejaVu Serif</option>
+              <option value="native" data-zh="原型字形">Training print</option>
+            </select>
+            <div class="tries">
+              <button id="a">glyphs</button><button id="b">analysis</button
+              ><button id="c">alphabet</button>
+            </div>
+          </div>
+          <div id="upload" hidden>
+            <label class="drop" for="image" data-zh="选择一行印刷字或字形帧"
+              >Open a line of print or a glyph frame</label
+            >
+            <input id="image" type="file" accept="image/png,image/jpeg,image/webp" />
+            <label class="drop" for="extras" data-zh="可再加同字体样本">Optional same-face sample</label>
+            <input id="extras" type="file" accept="image/png,image/jpeg,image/webp" />
+            <button id="clear" class="link" data-zh="移除参照图">Clear sample</button>
+          </div>
+          <div class="supplement">
+            <div class="label">
+              <label for="amount" data-zh="额外字形">Other pictures</label><b id="n">26</b>
+            </div>
+            <input type="range" id="amount" value="26" min="0" max="26" step="1" />
+            <div id="grid"></div>
+            <p id="guide" data-zh="这些字形与输入同字体。模型只看到形状，顺序由像素决定。">
+              These samples share the typeface. The model receives their pictures in pixel order, without
+              labels.
+            </p>
+          </div>
+        </aside>
+        <article>
+          <div class="notice" role="alert" id="notice" hidden></div>
+          <div class="rubric"><span data-zh="字形流">GLYPH STREAM</span><span id="size"></span></div>
+          <div id="original" class="strip original"></div>
+          <div class="sheet">
+            <div class="split">
+              <h2 data-zh="逐字选择">One at a time</h2>
+              <output id="localText"></output>
+            </div>
+            <div id="local" class="strip"></div>
+            <div class="split">
+              <h2 data-zh="一起选择">Read together</h2>
+              <output id="jointText"></output>
+            </div>
+            <div id="joint" class="strip"></div>
+          </div>
+          <div class="facts">
+            <span id="summary" aria-live="polite"></span>
+            <div class="keyline"><i></i><span data-zh="两次不同">Choice changed</span></div>
+          </div>
+          <div class="inspector">
+            <div>
+              <h3 id="pos"></h3>
+              <p id="why"></p>
+            </div>
+            <div class="ranks" id="ranks"></div>
+          </div>
+          <details>
+            <summary data-zh="查看编码，保存字形">See token IDs and save glyphs</summary>
+            <p id="ids"></p>
+            <div class="buttons">
+              <button id="raw" data-zh="原图帧">Input frame</button>
+              <button id="aligned" data-zh="输出帧">Output frame</button>
+              <button id="support" data-zh="参照帧">Sample frame</button>
+            </div>
+          </details>
+        </article>
+      </section>
+      <footer>
+        <p
+          data-zh="这里使用一个 13,476 字节的字形映射。它只认 26 个小写拉丁字母，不查单词表。按任意字形可以查看分数。"
+        >
+          The 13,476-byte map knows 26 lowercase Latin letters. It uses no word list. Select any picture to
+          inspect its scores.
+        </p>
+        <p
+          data-zh="同一字母如果有不同印法，联合匹配会出错。照片只做自动切分，断笔、连笔和多种字体都可能误导模型。所有计算都在本机完成。"
+        >
+          Repeated letters need identical impressions. Mixed typefaces and imperfect photo cuts can force
+          mistakes. Images stay on this device.
+        </p>
+      </footer>
+    </main>
+    <script type="application/json" id="ink">
+      <!--ASSETS-->
+    </script>
+    <script>
+      <!--PROGRAM-->
+    </script>
+  </body>
+</html>

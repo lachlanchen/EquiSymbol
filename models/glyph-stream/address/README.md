@@ -4,6 +4,21 @@ A typed question, native token sequence, picture or an earlier answer supplies t
 
 [Browser reader](https://lachlan.lazying.art/EquiSymbol/address.html) · [Book experiment](../../../evidence/stream-v1/ilm/book/address/) · [Portable implementation](../../../evidence/stream-v1/ilm/book/address/portable/)
 
+## When a question comes in a different typeface
+
+[Read a set of letter pictures](https://lachlan.lazying.art/EquiSymbol/type.html?lang=en&style=mono&key=glyphs) · [Map and controls](../../../evidence/stream-v1/ilm/book/address/style/) · [Browser and API](../../../evidence/stream-v1/ilm/book/address/style/set/portable/)
+
+A 13,476-byte map aligns an isolated lowercase Latin question to the print learned by the reader. Use a typed word or the input and sample PNGs from the letter page. Choose a different unused output directory per run.
+
+```sh
+python -m radial.ilm.calibrated --source-image scan.png --question salt --output typed
+python -m radial.ilm.calibrated --source-image scan.png --question-frame EquiSymbol-raw.png --together --support-frame EquiSymbol-support.png --output pictured
+```
+
+The page reader accepts up to 24 cells per question. It measures the original scan separately and returns regions from it. Keeping the scan in memory allows several queries at once. Use `from radial.ilm.calibrated import Reader`, then `field = Reader.bundled().page(photo)` with a PIL image. Call `field.read(keys, together=True)` only for questions from the same consistent print. The positions of words, their labels and their order are unavailable to the letter assignment. Mixed fonts and accidental splits can create spurious distinct letters. The default processes questions separately.
+
+In the [CLI replay](../../../evidence/stream-v1/ilm/book/address/style/cli.json), all 20 fresh processes reproduced both original positions or refusals on two fixed scans across the two evaluation splits. They took 1.84–2.65 seconds each. On a single core with the page already measured, the median of the per-case median selection times was 30.21 ms independently and 35.94 ms with the extra glyphs. The new comparison costs time. On the [book test](../../../evidence/stream-v1/ilm/book/address/style/set/) it improved joint success on two difficult question faces from 163 and 167 to 288 and 279 out of 292, with the whole page's questions available as a set. The 20-call check replays that evidence using saved supporting shapes. It does not measure unseen pages.
+
 ## Read a scan
 
 Use the project root, [ink dependencies](../../../requirements-ink.txt) and Node 22. The visual filter loads two signed numeric arrays from [the bundled book reader](../../../docs/book.html).
