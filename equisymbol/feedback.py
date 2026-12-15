@@ -1,6 +1,6 @@
 """Attach an optional print feedback writer to any stream front end."""
 
-from radial.ilm.workbench import ILM
+from radial.ilm.focus import PageWriter
 
 
 def feedback(folder=None, *, device="cpu", mode="address", **options):
@@ -12,7 +12,7 @@ def feedback(folder=None, *, device="cpu", mode="address", **options):
     from radial.ilm.redraw import FeedbackPen, FOLDER
 
     pen = FeedbackPen(FOLDER if folder is None else folder, device=device, mode=mode)
-    return ILM(pen=pen, device=device, **options)
+    return PageWriter(pen=pen, device=device, **options)
 
 
 def readback(reply, *, minimum=0.8, opaque="\ufffc"):
