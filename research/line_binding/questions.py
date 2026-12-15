@@ -19,7 +19,7 @@ SEARCH = (
     ("english", "etymology", 12),
     ("chinese", "characters", 12),
     ("english", "meaning", 12),
-    ("chinese", None, 30),
+    ("chinese", None, 25),  # Anonymous API ceiling, https://api.stackexchange.com/docs
 )
 URL = "https://api.stackexchange.com/2.3/questions"
 LAST = 1796083199
