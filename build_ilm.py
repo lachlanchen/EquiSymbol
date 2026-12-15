@@ -15,7 +15,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 BASE = Path(__file__).resolve().parent
 NAME = "equisymbol_ilm"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 RELEASE = f"{NAME}-{VERSION}"
 INFO = RELEASE + ".dist-info/"
 TAG = "py3-none-any"
@@ -35,6 +35,8 @@ ENTRY = (
     "budget",
     "competition",
     "learning",
+    "documents",
+    "jepa",
 )
 ASSETS = (
     "tiles/fonts-hanazono.LICENSE.txt",
@@ -42,6 +44,7 @@ ASSETS = (
     "tiles/manifest.json",
     "tiles/palette.bin",
     "bytes.json",
+    "lines/ranker.json",
     "prediction/models.json",
     "prediction/effect.safetensors",
     "prediction/detached.safetensors",
@@ -55,6 +58,7 @@ KERNELS = (
     "stream_glance_cpu.cpp",
     "stream_thumbnail.cpp",
     "stream_budget_cpu.cpp",
+    "stream_field_cpu.cpp",
     "offline/frame.js",
     "offline/camera.js",
     "offline/columns.js",
@@ -162,6 +166,8 @@ def metadata():
         "Project-URL: Source, https://github.com/lachlanchen/EquiSymbol",
         "Requires-Python: >=3.10",
         "Provides-Extra: learn",
+        "Provides-Extra: regions",
+        'Requires-Dist: scipy>=1.10,<2; extra == "regions"',
         "Provides-Extra: qwen",
         'Requires-Dist: tokenizers>=0.21,<1; extra == "qwen"',
         'Requires-Dist: torch>=2.6,<3; extra == "learn"',

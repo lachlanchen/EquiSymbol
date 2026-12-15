@@ -4,7 +4,7 @@
 
 # EquiSymbol
 
-**[Install the visual language framework](evidence/stream-v1/ilm/distribution/) · [Compare seven readers on one page](evidence/stream-v1/ilm/distribution/readers/) · [Train on your own glyph streams](evidence/stream-v1/ilm/adapt/) · [Check the independent reading results](evidence/stream-v1/jepa/)**
+**[Install the visual language framework](evidence/stream-v1/ilm/distribution/) · [Read, mask and edit one document](evidence/stream-v1/ilm/distribution/readers/documents/) · [Train on your own glyph streams](evidence/stream-v1/ilm/adapt/) · [Check the independent reading results](evidence/stream-v1/jepa/)**
 
 Read a photograph, text, token IDs or a drawing with no character code. Edit the glyph stream and ask the reader to point into it, predict a covered representation or write a new strip of ink. The reader and free writer can disagree. The [installation test](evidence/stream-v1/ilm/distribution/#what-was-checked) keeps both outputs.
 

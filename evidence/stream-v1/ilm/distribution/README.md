@@ -14,6 +14,8 @@ These are separate trained heads. The caller selects one. The span model always 
 
 ## Install from source
 
+[Version 0.3.0](readers/documents/) keeps one page available for reading, regional ranking, editing, long quotations and masked feature prediction. Install the optional `regions` dependencies (SciPy 1.10 or later in the 1.x series) to fit a small scorer for your own labelled regions. Reading with the bundled scorer does not need SciPy.
+
 [Version 0.2.0](readers/) adds a named choice of seven readers. It also moves unknown images between answer positions for training. The same page, pen and optional vocabulary bridge work across these readers.
 
 Use Linux x86-64, AVX2, FMA, a C++17 compiler with glibc libmvec and Python 3.10 or later. The measured system used Python 3.10.13. Use Node 22 for automatic camera input. Pango, Cairo and fonts for the requested language are needed for the optional `press="shape"`. The default training press comes with the wheel. The first CPU read compiles its local kernel in a temporary directory.
@@ -22,7 +24,7 @@ Use Linux x86-64, AVX2, FMA, a C++17 compiler with glibc libmvec and Python 3.10
 git clone https://github.com/lachlanchen/EquiSymbol.git
 cd EquiSymbol
 python -m pip wheel --no-index --no-deps --no-build-isolation . -w build
-python -m pip install build/equisymbol_ilm-0.2.0-py3-none-any.whl
+python -m pip install build/equisymbol_ilm-0.3.0-py3-none-any.whl
 ```
 
 The base dependencies are listed in [requirements-ink.txt](../../../../requirements-ink.txt). With them already installed, add `--no-index --no-deps` to the install command for offline use. Install a compatible Torch 2.6 or later in the 2.x series for writing, training and prediction. CPU is sufficient. For the optional Qwen3-VL vocabulary install `tokenizers>=0.21,<1` and supply the original tokenizer file. There is no implicit download. The wheel builds from this checkout. No package registry publication is required.
