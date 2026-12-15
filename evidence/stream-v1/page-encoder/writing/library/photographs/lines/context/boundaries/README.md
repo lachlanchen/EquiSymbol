@@ -50,3 +50,39 @@ The teacher helped relative to continuing clean training without a teacher. That
 ## Verification
 
 [Inference records](emissions.json) bind the five checkpoints, both optical readers, screen archive and raw responses. The [paired results](fresh.json) retain both settings and all three strata. [Single-core replay](cpu.json) matched all 9,600 intervals and output fingerprints. Reconstructing every interval by counting the multiplicity of each title within each draw reproduced all 60 confidence intervals within 1.2 × 10⁻¹⁶. With a prepared question tape, median CPU selection time was 3.42 ms for the parent and 3.43 ms for Transport. This excludes segmentation, readout and answer generation.
+
+## Keeping the rest of the interface working
+
+The [earlier inputs](reused.json) include 6,144 photographed questions. Their typed controls reuse the same wording across print settings. Another 2,048 questions ask for one of two names or drawings. The decoder saw only the request stream. It did not see the expected selection. The CPU parent reproduced the archived intervals on both optical readings. The replay shared work for identical tapes, checked 320 uncached calls and took 268 seconds for the five readers together.
+
+| Measure | Requests | Parent | Clean | Guide | Damage | Transport |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Historical typed | 6,144 | 5,934 | 5,924 | 5,922 | 5,886 | 5,906 |
+| Historical Predict | 6,144 | 4,589 | 4,522 | 4,575 | 4,486 | 4,509 |
+| Historical Context | 6,144 | 5,444 | 5,462 | 5,433 | 5,561 | 5,616 |
+| Two competing marks | 2,048 | 2,045 | 2,040 | 2,043 | 2,048 | 2,048 |
+| Second Chinese mono, Predict | 256 | 112 | 107 | 112 | 171 | 189 |
+| Second Chinese mono, Context | 256 | 116 | 114 | 116 | 172 | 188 |
+
+The last two rows are subsets. They motivated the experiment. Transport reduced overlong selections from 138 to 48 on the targeted Predict images, gaining 77 correct selections. It fell three responses short of the required 192. Four other Predict groups lost more than two percentage points. In the first English Ming test, Transport got 50 correct where the original reader got 109. Changing the optical reader substantially changed the outcome. With Context on those same questions, Transport scored 243 against 244. A fixed rule for a particular script or font would obscure this failure.
+
+## Can the teacher's winning interval survive?
+
+Write $p$ for the parent distribution on a typed question. Embed its positions in an observed question by retaining as many original glyphs as possible, taking the earliest optimal injection. Let $q$ be the student's probabilities on the corresponding intervals, **without** renormalizing. Put $s=\sum q_i$ and $D=\sum_i p_i\log(p_i/q_i)$, using temperature two before the training multiplier. Then
+
+$$
+D=D_{\rm KL}(p\parallel q/s)-\log s
+   \ \ge\ \sum_i (\sqrt{p_i}-\sqrt{q_i})^2 + 1-s .
+$$
+
+Let $a,b$ be the teacher's top two probabilities. If $2D < (\sqrt a-\sqrt b)^2$, the transported leader beats every competing interval, including one that selects an inserted endpoint. The test certifies a **position**. A replacement at that position can carry different ink.
+
+The [numerical check](stability.json) used both stored optical readings and all five CPU pointers on the 384 questions. All eligible leader checks held, including ties as potential failures. Predict produced 424 shorter streams and Context produced 214. The [specified embedding](stability.md) cannot align every original cell in those cases. Of the remaining 344 and 554, respectively, only 23 and 30 actually lengthened.
+
+| Transport, by optical reader | Eligible | Same winning interval | Certified | Certified with a correct teacher and a correct image | Certified with a correct teacher but a wrong image |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Predict | 344 | 231 | 168 | 143 | 23 |
+| Context | 554 | 463 | 376 | 340 | 32 |
+
+In three of the 23 longer Predict streams the teacher and Transport agreed on the conditional winner, yet an inserted endpoint won when all positions competed. This is an observed consequence of conditioning away the additional positions. Most photographic length changes ran in the other direction. Robustness to missing and merged marks remains open.
+
