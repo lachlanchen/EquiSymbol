@@ -261,6 +261,20 @@ def glyph(z, key):
     return g
 
 
+def attach_origins(old, source):
+    """Restore provenance on the private assessment side only."""
+    for row, ref in zip(old, source, strict=True):
+        if row["head"] != ref["head"] or len(row["addresses"]) != len(ink.NAMES):
+            raise ValueError("Different private archive order")
+        if {k for k, v in zip(ink.NAMES, row["addresses"]) if v} != set(ref["slots"]):
+            raise ValueError("Different archived fields")
+        if not all(
+            x["c"] == ref["head"] and x["stage"] == k and x["source"] for k, x in ref["slots"].items()
+        ):
+            raise ValueError("Unexpected source address")
+        row["slots"] = ref["slots"]
+
+
 def create(reservation):
     start = perf_counter()
     corp.assert_hash(PUBLIC / "design.md", PROTOCOL)
@@ -268,6 +282,8 @@ def create(reservation):
         raise FileExistsError(LOCAL)
     meta = corp.held(reservation)
     books = catalog.Books(meta)
+    corp.assert_hash(corp.EDITION, meta["legacy"]["sha256"])
+    attach_origins(books.earlier, src(corp.EDITION))
     LOCAL.mkdir(parents=True)
     stats = Counter()
     with ZipFile(PICTURES, "x") as out:

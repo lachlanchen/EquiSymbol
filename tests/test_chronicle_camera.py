@@ -49,3 +49,22 @@ def test_whole_negative_unit():
     ]
     p = grade.aggregate(rows, interval=False, unknown=True)
     assert p["families"] == 3 and p["compact"]["totals"]["wrong"] == 2
+
+
+def test_private_provenance_bound_to_the_optical_index():
+    import pytest
+
+    rows = [dict(head="c", addresses=["hash", None, None, None, None, None])]
+    edition = [dict(head="c", slots=dict(oracle=dict(c="c", stage="oracle", source="old")))]
+    data.attach_origins(rows, edition)
+    assert rows[0]["slots"]["oracle"]["source"] == "old"
+    with pytest.raises(ValueError):
+        data.attach_origins(rows, [])
+    with pytest.raises(ValueError):
+        data.attach_origins(rows, [dict(head="d", slots=edition[0]["slots"])])
+    with pytest.raises(ValueError):
+        data.attach_origins(rows, [dict(head="c", slots={})])
+    with pytest.raises(ValueError):
+        data.attach_origins(
+            rows, [dict(head="c", slots=dict(oracle=dict(c="c", stage="seal", source="old")))]
+        )
