@@ -15,7 +15,12 @@ import numpy as np
 
 from radial.ilm import ink, paired_learning as learn, point, relation, train_pairs, language
 from radial.stream_folio import Glyph, Folio
-from research import ilm_biography_optics as optics, audit_biography_optics as audit
+from research import (
+    ilm_biography_optics as optics,
+    audit_display_intervals as audit,
+    ilm_display_intervals as displayed,
+    ilm_display_geometry as corrected,
+)
 from research.ilm_biography_data import sha, read, write, check, code, pack, unpack
 
 source = optics.source
@@ -121,8 +126,14 @@ def prompts(press, people, locs=None, compare=False):
 
 def configuration(data, geometry, proof, plan, method):
     check(sha(PLAN) == plan and sha(METHOD) == method, "pair registration")
-    measure = optics.verified(geometry)
-    check(measure["bindings"]["data"] == data and sha(audit.OUT) == proof, "optics join")
+    measure = displayed.verified(geometry)
+    ref = read(corrected.RECORD)
+    check(
+        ref["bindings"]["data"] == data
+        and sha(audit.OUT) == proof
+        and sha(corrected.RECORD) == measure["proof"],
+        "optics join",
+    )
     record = read(audit.OUT)
     check(
         record["original"] == geometry
@@ -143,6 +154,8 @@ def configuration(data, geometry, proof, plan, method):
         plan=plan,
         method=method,
         camera=tag,
+        display_geometry=measure["proof"],
+        superseded=measure["previous"],
         modules={p.name: sha(p) for p in deps},
         forms=code(TEMPLATES),
         width=relation.MAX_QUERY,
@@ -320,7 +333,7 @@ def run(*pins):
     with fitz.open(source.BOOK) as doc:
         for split in source.LABELS:
             book = list(source.inputs(config["data"], split, training=split == "fit"))
-            grids = unpack(optics.RETURNS) if split == "fit" else [None] * len(book)
+            grids = unpack(displayed.PLACES) if split == "fit" else [None] * len(book)
             rows = []
             for i, (p, op) in enumerate(zip(book, grids, strict=True)):
                 rows.append(render(p, sensor, doc[p["page"] - 1], press, tag, op, i < 3, clock))
