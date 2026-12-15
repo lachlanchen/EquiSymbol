@@ -1,0 +1,5176 @@
+{
+  "freeze": "33d6433d857dcf0e3331d1da4511cb12da00256edb44f026ca7c13dcb0b76622",
+  "verification": "05aa65d490981b393a37534914416656d562f65a5dbee1c028be75cb1da4371c",
+  "code": {
+    "research/grade_stream_votes.py": "625f580a0af038b9772b9cd8d1bbda11fa2a4ab90615b1d64d742262401d995f",
+    "research/audit_stream_votes.py": "584cdf77548b0ff861a7bdf965e48f4fc1e9bd1715a80d7a25210f8d10a20869",
+    "research/stream_exam_kit.py": "1771fa90a999f92968579d2755a3c8a623bfe1cf391488696822f0fafa670b4a"
+  },
+  "private": "c24f48b5661d365e7ddf798e67f194b6bf320501e3e3970f64fd7af807c9b7fa",
+  "seed": 834821,
+  "reps": 10000,
+  "draws_without_eligible_documents": 0,
+  "cost": {
+    "peak_bytes": 5368709120,
+    "swap_bytes": 0,
+    "seconds": 14.259135277941823,
+    "cpu_seconds": 10.971533259,
+    "cpu": 1
+  },
+  "views": {
+    "document": {
+      "n": 1,
+      "documents": 1,
+      "counts": {
+        "vote": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 1,
+          "excess_both": 0,
+          "both_missing": 0,
+          "left": 1,
+          "right": 0,
+          "mean_iou": 0.1111111111111111,
+          "mean_length": 27.0
+        },
+        "off": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 1,
+          "excess_both": 0,
+          "both_missing": 0,
+          "left": 1,
+          "right": 0,
+          "mean_iou": 0.1111111111111111,
+          "mean_length": 27.0
+        },
+        "teach": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 1,
+          "excess_both": 0,
+          "both_missing": 0,
+          "left": 1,
+          "right": 0,
+          "mean_iou": 0.1111111111111111,
+          "mean_length": 27.0
+        },
+        "together": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 0,
+          "excess_both": 0,
+          "both_missing": 1,
+          "left": 0,
+          "right": 0,
+          "mean_iou": 0.0,
+          "mean_length": 3.0
+        },
+        "shift": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 0,
+          "excess_both": 0,
+          "both_missing": 1,
+          "left": 0,
+          "right": 0,
+          "mean_iou": 0.0,
+          "mean_length": 65.0
+        },
+        "pages": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 1,
+          "excess_both": 0,
+          "both_missing": 0,
+          "left": 1,
+          "right": 0,
+          "mean_iou": 0.03260869565217391,
+          "mean_length": 92.0
+        },
+        "vote-erased": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 1,
+          "excess_both": 0,
+          "both_missing": 0,
+          "left": 1,
+          "right": 0,
+          "mean_iou": 0.1111111111111111,
+          "mean_length": 27.0
+        },
+        "off-erased": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 1,
+          "excess_both": 0,
+          "both_missing": 0,
+          "left": 1,
+          "right": 0,
+          "mean_iou": 0.1111111111111111,
+          "mean_length": 27.0
+        },
+        "teach-erased": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 0,
+          "excess_both": 0,
+          "both_missing": 1,
+          "left": 0,
+          "right": 0,
+          "mean_iou": 0.0,
+          "mean_length": 16.0
+        },
+        "together-erased": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 0,
+          "excess_both": 0,
+          "both_missing": 1,
+          "left": 0,
+          "right": 0,
+          "mean_iou": 0.0,
+          "mean_length": 9.0
+        },
+        "shift-erased": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 1,
+          "excess_both": 1,
+          "both_missing": 1,
+          "left": 0,
+          "right": 0,
+          "mean_iou": 0.03488372093023256,
+          "mean_length": 86.0
+        },
+        "pages-erased": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 1,
+          "excess_both": 1,
+          "both_missing": 1,
+          "left": 0,
+          "right": 0,
+          "mean_iou": 0.07317073170731707,
+          "mean_length": 41.0
+        }
+      },
+      "contrasts": {
+        "vote minus off": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 1,
+          "same_position": 1
+        },
+        "vote minus teach": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 1,
+          "same_position": 1
+        },
+        "vote minus together": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "vote minus shift": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "vote minus pages": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "off minus teach": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 1,
+          "same_position": 1
+        },
+        "off minus together": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "off minus shift": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "off minus pages": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "teach minus together": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "teach minus shift": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "teach minus pages": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "together minus shift": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "together minus pages": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "shift minus pages": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "vote minus vote-erased": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 1,
+          "same_position": 1
+        },
+        "off minus off-erased": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 1,
+          "same_position": 1
+        },
+        "teach minus teach-erased": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "together minus together-erased": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "shift minus shift-erased": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        },
+        "pages minus pages-erased": {
+          "gains": 0,
+          "losses": 0,
+          "same_ink": 0,
+          "same_position": 0
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "teach": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "together": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "shift": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "pages": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "together-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "vote minus teach": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "vote minus together": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "vote minus pages": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off minus teach": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off minus together": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off minus shift": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off minus pages": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "teach minus pages": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "together minus pages": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "shift minus pages": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "vote minus vote-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off minus off-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "teach minus teach-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "together minus together-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "shift minus shift-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "pages minus pages-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "all_paragraphs": {
+      "n": 1369,
+      "documents": 1369,
+      "counts": {
+        "vote": {
+          "exact": 136,
+          "pixel": 136,
+          "excess": 177,
+          "excess_both": 67,
+          "both_missing": 1078,
+          "left": 198,
+          "right": 230,
+          "mean_iou": 0.1812617511115998,
+          "mean_length": 9.114682249817385
+        },
+        "off": {
+          "exact": 33,
+          "pixel": 33,
+          "excess": 436,
+          "excess_both": 325,
+          "both_missing": 1221,
+          "left": 99,
+          "right": 82,
+          "mean_iou": 0.09278037453949778,
+          "mean_length": 35.99342585829072
+        },
+        "teach": {
+          "exact": 145,
+          "pixel": 145,
+          "excess": 177,
+          "excess_both": 70,
+          "both_missing": 1074,
+          "left": 219,
+          "right": 222,
+          "mean_iou": 0.18833658111967536,
+          "mean_length": 8.612856099342586
+        },
+        "together": {
+          "exact": 144,
+          "pixel": 144,
+          "excess": 151,
+          "excess_both": 46,
+          "both_missing": 1075,
+          "left": 217,
+          "right": 223,
+          "mean_iou": 0.1858469253587178,
+          "mean_length": 7.351351351351352
+        },
+        "shift": {
+          "exact": 38,
+          "pixel": 38,
+          "excess": 374,
+          "excess_both": 228,
+          "both_missing": 1173,
+          "left": 121,
+          "right": 114,
+          "mean_iou": 0.11204451239571019,
+          "mean_length": 23.56464572680789
+        },
+        "pages": {
+          "exact": 105,
+          "pixel": 105,
+          "excess": 353,
+          "excess_both": 214,
+          "both_missing": 1089,
+          "left": 205,
+          "right": 183,
+          "mean_iou": 0.17146691556316232,
+          "mean_length": 19.216216216216218
+        },
+        "vote-erased": {
+          "exact": 36,
+          "pixel": 36,
+          "excess": 229,
+          "excess_both": 113,
+          "both_missing": 1206,
+          "left": 90,
+          "right": 110,
+          "mean_iou": 0.08754046352979605,
+          "mean_length": 13.009495982468955
+        },
+        "off-erased": {
+          "exact": 2,
+          "pixel": 2,
+          "excess": 470,
+          "excess_both": 385,
+          "both_missing": 1282,
+          "left": 71,
+          "right": 19,
+          "mean_iou": 0.057364453357230026,
+          "mean_length": 41.488677867056246
+        },
+        "teach-erased": {
+          "exact": 21,
+          "pixel": 21,
+          "excess": 351,
+          "excess_both": 212,
+          "both_missing": 1206,
+          "left": 98,
+          "right": 87,
+          "mean_iou": 0.09357009404265279,
+          "mean_length": 18.55953250547845
+        },
+        "together-erased": {
+          "exact": 39,
+          "pixel": 39,
+          "excess": 251,
+          "excess_both": 140,
+          "both_missing": 1207,
+          "left": 97,
+          "right": 105,
+          "mean_iou": 0.09700682554878945,
+          "mean_length": 11.126369612856099
+        },
+        "shift-erased": {
+          "exact": 14,
+          "pixel": 14,
+          "excess": 548,
+          "excess_both": 363,
+          "both_missing": 1167,
+          "left": 118,
+          "right": 100,
+          "mean_iou": 0.10619931566584218,
+          "mean_length": 28.25712198685172
+        },
+        "pages-erased": {
+          "exact": 30,
+          "pixel": 30,
+          "excess": 258,
+          "excess_both": 199,
+          "both_missing": 1247,
+          "left": 94,
+          "right": 59,
+          "mean_iou": 0.07239155305891337,
+          "mean_length": 19.77355734112491
+        }
+      },
+      "contrasts": {
+        "vote minus off": {
+          "gains": 110,
+          "losses": 7,
+          "same_ink": 208,
+          "same_position": 207
+        },
+        "vote minus teach": {
+          "gains": 31,
+          "losses": 40,
+          "same_ink": 790,
+          "same_position": 786
+        },
+        "vote minus together": {
+          "gains": 54,
+          "losses": 62,
+          "same_ink": 530,
+          "same_position": 523
+        },
+        "vote minus shift": {
+          "gains": 116,
+          "losses": 18,
+          "same_ink": 79,
+          "same_position": 78
+        },
+        "vote minus pages": {
+          "gains": 113,
+          "losses": 82,
+          "same_ink": 52,
+          "same_position": 51
+        },
+        "off minus teach": {
+          "gains": 6,
+          "losses": 118,
+          "same_ink": 169,
+          "same_position": 167
+        },
+        "off minus together": {
+          "gains": 10,
+          "losses": 121,
+          "same_ink": 123,
+          "same_position": 121
+        },
+        "off minus shift": {
+          "gains": 26,
+          "losses": 31,
+          "same_ink": 104,
+          "same_position": 104
+        },
+        "off minus pages": {
+          "gains": 24,
+          "losses": 96,
+          "same_ink": 53,
+          "same_position": 53
+        },
+        "teach minus together": {
+          "gains": 49,
+          "losses": 48,
+          "same_ink": 599,
+          "same_position": 593
+        },
+        "teach minus shift": {
+          "gains": 124,
+          "losses": 17,
+          "same_ink": 80,
+          "same_position": 78
+        },
+        "teach minus pages": {
+          "gains": 118,
+          "losses": 78,
+          "same_ink": 58,
+          "same_position": 58
+        },
+        "together minus shift": {
+          "gains": 124,
+          "losses": 18,
+          "same_ink": 72,
+          "same_position": 71
+        },
+        "together minus pages": {
+          "gains": 116,
+          "losses": 77,
+          "same_ink": 55,
+          "same_position": 55
+        },
+        "shift minus pages": {
+          "gains": 28,
+          "losses": 95,
+          "same_ink": 40,
+          "same_position": 40
+        },
+        "vote minus vote-erased": {
+          "gains": 121,
+          "losses": 21,
+          "same_ink": 168,
+          "same_position": 165
+        },
+        "off minus off-erased": {
+          "gains": 32,
+          "losses": 1,
+          "same_ink": 329,
+          "same_position": 329
+        },
+        "teach minus teach-erased": {
+          "gains": 137,
+          "losses": 13,
+          "same_ink": 112,
+          "same_position": 110
+        },
+        "together minus together-erased": {
+          "gains": 127,
+          "losses": 22,
+          "same_ink": 198,
+          "same_position": 193
+        },
+        "shift minus shift-erased": {
+          "gains": 37,
+          "losses": 13,
+          "same_ink": 104,
+          "same_position": 104
+        },
+        "pages minus pages-erased": {
+          "gains": 92,
+          "losses": 17,
+          "same_ink": 309,
+          "same_position": 306
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.09934258582907232,
+          "ci": [
+            0.08400292184075968,
+            0.1154127100073046
+          ]
+        },
+        "off": {
+          "mean": 0.02410518626734843,
+          "ci": [
+            0.016800584368151936,
+            0.03287070854638422
+          ]
+        },
+        "teach": {
+          "mean": 0.10591672753834916,
+          "ci": [
+            0.08984660336011688,
+            0.12271731190650109
+          ]
+        },
+        "together": {
+          "mean": 0.10518626734842951,
+          "ci": [
+            0.08911614317019723,
+            0.1212563915266618
+          ]
+        },
+        "shift": {
+          "mean": 0.027757487216946677,
+          "ci": [
+            0.019722425127830533,
+            0.036523009495982466
+          ]
+        },
+        "pages": {
+          "mean": 0.07669831994156319,
+          "ci": [
+            0.06281957633308985,
+            0.09130752373995617
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.026296566837107377,
+          "ci": [
+            0.018261504747991233,
+            0.03506208911614317
+          ]
+        },
+        "off-erased": {
+          "mean": 0.0014609203798392988,
+          "ci": [
+            0.0,
+            0.003652300949598247
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.015339663988312637,
+          "ci": [
+            0.009495982468955442,
+            0.02191380569758948
+          ]
+        },
+        "together-erased": {
+          "mean": 0.028487947406866325,
+          "ci": [
+            0.019722425127830533,
+            0.037271731190649846
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.010226442658875092,
+          "ci": [
+            0.005113221329437546,
+            0.016070124178232285
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.02191380569758948,
+          "ci": [
+            0.014609203798392988,
+            0.029948867786705625
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.07523739956172389,
+          "ci": [
+            0.0606281957633309,
+            0.09057706355003653
+          ]
+        },
+        "vote minus teach": {
+          "mean": -0.006574141709276844,
+          "ci": [
+            -0.018261504747991233,
+            0.005113221329437546
+          ]
+        },
+        "vote minus together": {
+          "mean": -0.005843681519357195,
+          "ci": [
+            -0.020452885317750184,
+            0.009495982468955442
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.07158509861212564,
+          "ci": [
+            0.05551497443389335,
+            0.08765522279035792
+          ]
+        },
+        "vote minus pages": {
+          "mean": 0.022644265887509132,
+          "ci": [
+            0.002191380569758948,
+            0.042366691015339665
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.08181154127100074,
+          "ci": [
+            -0.09715120525931337,
+            -0.0664718772826881
+          ]
+        },
+        "off minus together": {
+          "mean": -0.08108108108108109,
+          "ci": [
+            -0.09642074506939372,
+            -0.06574141709276844
+          ]
+        },
+        "off minus shift": {
+          "mean": -0.003652300949598247,
+          "ci": [
+            -0.014609203798392988,
+            0.007304601899196494
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.052593133674214754,
+          "ci": [
+            -0.06866325785244703,
+            -0.03725346968590212
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.0007304601899196494,
+          "ci": [
+            -0.013148283418553688,
+            0.014609203798392988
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.07815924032140248,
+          "ci": [
+            0.061358655953250546,
+            0.09422936449963477
+          ]
+        },
+        "teach minus pages": {
+          "mean": 0.029218407596785977,
+          "ci": [
+            0.008765522279035792,
+            0.04894083272461651
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.07742878013148284,
+          "ci": [
+            0.061358655953250546,
+            0.09349890430971512
+          ]
+        },
+        "together minus pages": {
+          "mean": 0.028487947406866325,
+          "ci": [
+            0.008765522279035792,
+            0.04821037253469686
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.04894083272461651,
+          "ci": [
+            -0.06501095690284879,
+            -0.03360116873630387
+          ]
+        },
+        "vote minus vote-erased": {
+          "mean": 0.07304601899196493,
+          "ci": [
+            0.05697589481373265,
+            0.08984660336011688
+          ]
+        },
+        "off minus off-erased": {
+          "mean": 0.022644265887509132,
+          "ci": [
+            0.014609203798392988,
+            0.031409788166544925
+          ]
+        },
+        "teach minus teach-erased": {
+          "mean": 0.09057706355003653,
+          "ci": [
+            0.07377647918188458,
+            0.10737764791818846
+          ]
+        },
+        "together minus together-erased": {
+          "mean": 0.07669831994156319,
+          "ci": [
+            0.0606281957633309,
+            0.09349890430971512
+          ]
+        },
+        "shift minus shift-erased": {
+          "mean": 0.017531044558071585,
+          "ci": [
+            0.007304601899196494,
+            0.027757487216946677
+          ]
+        },
+        "pages minus pages-erased": {
+          "mean": 0.0547845142439737,
+          "ci": [
+            0.04017531044558072,
+            0.07012417823228634
+          ]
+        }
+      }
+    },
+    "clean": {
+      "n": 290,
+      "documents": 290,
+      "counts": {
+        "vote": {
+          "exact": 23,
+          "pixel": 23,
+          "excess": 32,
+          "excess_both": 12,
+          "both_missing": 239,
+          "left": 31,
+          "right": 43,
+          "mean_iou": 0.14981050777608668,
+          "mean_length": 9.075862068965517
+        },
+        "off": {
+          "exact": 10,
+          "pixel": 10,
+          "excess": 88,
+          "excess_both": 72,
+          "both_missing": 264,
+          "left": 21,
+          "right": 15,
+          "mean_iou": 0.09312656217639409,
+          "mean_length": 36.203448275862065
+        },
+        "teach": {
+          "exact": 27,
+          "pixel": 27,
+          "excess": 29,
+          "excess_both": 10,
+          "both_missing": 238,
+          "left": 41,
+          "right": 38,
+          "mean_iou": 0.1605030223093453,
+          "mean_length": 8.575862068965517
+        },
+        "together": {
+          "exact": 27,
+          "pixel": 27,
+          "excess": 26,
+          "excess_both": 9,
+          "both_missing": 234,
+          "left": 43,
+          "right": 40,
+          "mean_iou": 0.16593047089585955,
+          "mean_length": 7.820689655172414
+        },
+        "shift": {
+          "exact": 6,
+          "pixel": 6,
+          "excess": 86,
+          "excess_both": 55,
+          "both_missing": 253,
+          "left": 21,
+          "right": 22,
+          "mean_iou": 0.09698772483438346,
+          "mean_length": 24.427586206896553
+        },
+        "pages": {
+          "exact": 23,
+          "pixel": 23,
+          "excess": 67,
+          "excess_both": 37,
+          "both_missing": 228,
+          "left": 41,
+          "right": 44,
+          "mean_iou": 0.1704299637769319,
+          "mean_length": 18.25862068965517
+        },
+        "vote-erased": {
+          "exact": 11,
+          "pixel": 11,
+          "excess": 44,
+          "excess_both": 25,
+          "both_missing": 257,
+          "left": 21,
+          "right": 23,
+          "mean_iou": 0.09498389031255877,
+          "mean_length": 11.979310344827587
+        },
+        "off-erased": {
+          "exact": 0,
+          "pixel": 0,
+          "excess": 100,
+          "excess_both": 83,
+          "both_missing": 273,
+          "left": 15,
+          "right": 2,
+          "mean_iou": 0.05912469468434865,
+          "mean_length": 41.58620689655172
+        },
+        "teach-erased": {
+          "exact": 4,
+          "pixel": 4,
+          "excess": 73,
+          "excess_both": 45,
+          "both_missing": 257,
+          "left": 20,
+          "right": 17,
+          "mean_iou": 0.0956341493373671,
+          "mean_length": 17.93448275862069
+        },
+        "together-erased": {
+          "exact": 7,
+          "pixel": 7,
+          "excess": 52,
+          "excess_both": 28,
+          "both_missing": 256,
+          "left": 21,
+          "right": 20,
+          "mean_iou": 0.09266607817501428,
+          "mean_length": 10.727586206896552
+        },
+        "shift-erased": {
+          "exact": 2,
+          "pixel": 2,
+          "excess": 104,
+          "excess_both": 68,
+          "both_missing": 252,
+          "left": 23,
+          "right": 17,
+          "mean_iou": 0.09208184177353175,
+          "mean_length": 28.43448275862069
+        },
+        "pages-erased": {
+          "exact": 9,
+          "pixel": 9,
+          "excess": 55,
+          "excess_both": 39,
+          "both_missing": 260,
+          "left": 23,
+          "right": 16,
+          "mean_iou": 0.08201969154928064,
+          "mean_length": 18.99310344827586
+        }
+      },
+      "contrasts": {
+        "vote minus off": {
+          "gains": 17,
+          "losses": 4,
+          "same_ink": 48,
+          "same_position": 48
+        },
+        "vote minus teach": {
+          "gains": 3,
+          "losses": 7,
+          "same_ink": 165,
+          "same_position": 165
+        },
+        "vote minus together": {
+          "gains": 8,
+          "losses": 12,
+          "same_ink": 114,
+          "same_position": 113
+        },
+        "vote minus shift": {
+          "gains": 19,
+          "losses": 2,
+          "same_ink": 17,
+          "same_position": 17
+        },
+        "vote minus pages": {
+          "gains": 17,
+          "losses": 17,
+          "same_ink": 9,
+          "same_position": 8
+        },
+        "off minus teach": {
+          "gains": 2,
+          "losses": 19,
+          "same_ink": 38,
+          "same_position": 38
+        },
+        "off minus together": {
+          "gains": 4,
+          "losses": 21,
+          "same_ink": 29,
+          "same_position": 29
+        },
+        "off minus shift": {
+          "gains": 9,
+          "losses": 5,
+          "same_ink": 28,
+          "same_position": 28
+        },
+        "off minus pages": {
+          "gains": 8,
+          "losses": 21,
+          "same_ink": 17,
+          "same_position": 17
+        },
+        "teach minus together": {
+          "gains": 10,
+          "losses": 10,
+          "same_ink": 126,
+          "same_position": 125
+        },
+        "teach minus shift": {
+          "gains": 24,
+          "losses": 3,
+          "same_ink": 13,
+          "same_position": 13
+        },
+        "teach minus pages": {
+          "gains": 21,
+          "losses": 17,
+          "same_ink": 8,
+          "same_position": 8
+        },
+        "together minus shift": {
+          "gains": 24,
+          "losses": 3,
+          "same_ink": 14,
+          "same_position": 14
+        },
+        "together minus pages": {
+          "gains": 21,
+          "losses": 17,
+          "same_ink": 9,
+          "same_position": 9
+        },
+        "shift minus pages": {
+          "gains": 3,
+          "losses": 20,
+          "same_ink": 8,
+          "same_position": 8
+        },
+        "vote minus vote-erased": {
+          "gains": 20,
+          "losses": 8,
+          "same_ink": 36,
+          "same_position": 35
+        },
+        "off minus off-erased": {
+          "gains": 10,
+          "losses": 0,
+          "same_ink": 66,
+          "same_position": 66
+        },
+        "teach minus teach-erased": {
+          "gains": 26,
+          "losses": 3,
+          "same_ink": 25,
+          "same_position": 25
+        },
+        "together minus together-erased": {
+          "gains": 25,
+          "losses": 5,
+          "same_ink": 41,
+          "same_position": 39
+        },
+        "shift minus shift-erased": {
+          "gains": 6,
+          "losses": 2,
+          "same_ink": 30,
+          "same_position": 30
+        },
+        "pages minus pages-erased": {
+          "gains": 19,
+          "losses": 5,
+          "same_ink": 69,
+          "same_position": 67
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.07931034482758621,
+          "ci": [
+            0.04827586206896552,
+            0.1103448275862069
+          ]
+        },
+        "off": {
+          "mean": 0.034482758620689655,
+          "ci": [
+            0.013793103448275862,
+            0.05862068965517241
+          ]
+        },
+        "teach": {
+          "mean": 0.09310344827586207,
+          "ci": [
+            0.06206896551724138,
+            0.12758620689655173
+          ]
+        },
+        "together": {
+          "mean": 0.09310344827586207,
+          "ci": [
+            0.06206896551724138,
+            0.12758620689655173
+          ]
+        },
+        "shift": {
+          "mean": 0.020689655172413793,
+          "ci": [
+            0.006896551724137931,
+            0.03793103448275862
+          ]
+        },
+        "pages": {
+          "mean": 0.07931034482758621,
+          "ci": [
+            0.05172413793103448,
+            0.11379310344827587
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.03793103448275862,
+          "ci": [
+            0.017241379310344827,
+            0.06206896551724138
+          ]
+        },
+        "off-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.013793103448275862,
+          "ci": [
+            0.0034482758620689655,
+            0.027586206896551724
+          ]
+        },
+        "together-erased": {
+          "mean": 0.02413793103448276,
+          "ci": [
+            0.006896551724137931,
+            0.04482758620689655
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.006896551724137931,
+          "ci": [
+            0.0,
+            0.017241379310344827
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.03103448275862069,
+          "ci": [
+            0.013793103448275862,
+            0.05172413793103448
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.04482758620689655,
+          "ci": [
+            0.013793103448275862,
+            0.07586206896551724
+          ]
+        },
+        "vote minus teach": {
+          "mean": -0.013793103448275862,
+          "ci": [
+            -0.034482758620689655,
+            0.006896551724137931
+          ]
+        },
+        "vote minus together": {
+          "mean": -0.013793103448275862,
+          "ci": [
+            -0.04482758620689655,
+            0.013793103448275862
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.05862068965517241,
+          "ci": [
+            0.03103448275862069,
+            0.0896551724137931
+          ]
+        },
+        "vote minus pages": {
+          "mean": 0.0,
+          "ci": [
+            -0.041379310344827586,
+            0.03793103448275862
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.05862068965517241,
+          "ci": [
+            -0.0896551724137931,
+            -0.03103448275862069
+          ]
+        },
+        "off minus together": {
+          "mean": -0.05862068965517241,
+          "ci": [
+            -0.09310344827586207,
+            -0.027586206896551724
+          ]
+        },
+        "off minus shift": {
+          "mean": 0.013793103448275862,
+          "ci": [
+            -0.010344827586206896,
+            0.03793103448275862
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.04482758620689655,
+          "ci": [
+            -0.08275862068965517,
+            -0.010344827586206896
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.0,
+          "ci": [
+            -0.03103448275862069,
+            0.03103448275862069
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.07241379310344828,
+          "ci": [
+            0.03793103448275862,
+            0.10689655172413794
+          ]
+        },
+        "teach minus pages": {
+          "mean": 0.013793103448275862,
+          "ci": [
+            -0.027586206896551724,
+            0.05517241379310345
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.07241379310344828,
+          "ci": [
+            0.03793103448275862,
+            0.10689655172413794
+          ]
+        },
+        "together minus pages": {
+          "mean": 0.013793103448275862,
+          "ci": [
+            -0.027586206896551724,
+            0.05517241379310345
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.05862068965517241,
+          "ci": [
+            -0.09310344827586207,
+            -0.027586206896551724
+          ]
+        },
+        "vote minus vote-erased": {
+          "mean": 0.041379310344827586,
+          "ci": [
+            0.006896551724137931,
+            0.07586206896551724
+          ]
+        },
+        "off minus off-erased": {
+          "mean": 0.034482758620689655,
+          "ci": [
+            0.013793103448275862,
+            0.05862068965517241
+          ]
+        },
+        "teach minus teach-erased": {
+          "mean": 0.07931034482758621,
+          "ci": [
+            0.04482758620689655,
+            0.11379310344827587
+          ]
+        },
+        "together minus together-erased": {
+          "mean": 0.06896551724137931,
+          "ci": [
+            0.03103448275862069,
+            0.10689655172413794
+          ]
+        },
+        "shift minus shift-erased": {
+          "mean": 0.013793103448275862,
+          "ci": [
+            -0.0034482758620689655,
+            0.034482758620689655
+          ]
+        },
+        "pages minus pages-erased": {
+          "mean": 0.04827586206896552,
+          "ci": [
+            0.017241379310344827,
+            0.08275862068965517
+          ]
+        }
+      }
+    },
+    "flagged": {
+      "n": 1079,
+      "documents": 1079,
+      "counts": {
+        "vote": {
+          "exact": 113,
+          "pixel": 113,
+          "excess": 145,
+          "excess_both": 55,
+          "both_missing": 839,
+          "left": 167,
+          "right": 187,
+          "mean_iou": 0.18971481929259962,
+          "mean_length": 9.125115848007415
+        },
+        "off": {
+          "exact": 23,
+          "pixel": 23,
+          "excess": 348,
+          "excess_both": 253,
+          "both_missing": 957,
+          "left": 78,
+          "right": 67,
+          "mean_iou": 0.09268733059630972,
+          "mean_length": 35.936978683966636
+        },
+        "teach": {
+          "exact": 118,
+          "pixel": 118,
+          "excess": 148,
+          "excess_both": 60,
+          "both_missing": 836,
+          "left": 178,
+          "right": 184,
+          "mean_iou": 0.19581733371930066,
+          "mean_length": 8.622798887859128
+        },
+        "together": {
+          "exact": 117,
+          "pixel": 117,
+          "excess": 125,
+          "excess_both": 37,
+          "both_missing": 841,
+          "left": 174,
+          "right": 183,
+          "mean_iou": 0.1911998185878456,
+          "mean_length": 7.225208526413346
+        },
+        "shift": {
+          "exact": 32,
+          "pixel": 32,
+          "excess": 288,
+          "excess_both": 173,
+          "both_missing": 920,
+          "left": 100,
+          "right": 92,
+          "mean_iou": 0.11609128569764231,
+          "mean_length": 23.33271547729379
+        },
+        "pages": {
+          "exact": 82,
+          "pixel": 82,
+          "excess": 286,
+          "excess_both": 177,
+          "both_missing": 861,
+          "left": 164,
+          "right": 139,
+          "mean_iou": 0.17174561437503144,
+          "mean_length": 19.473586654309546
+        },
+        "vote-erased": {
+          "exact": 25,
+          "pixel": 25,
+          "excess": 185,
+          "excess_both": 88,
+          "both_missing": 949,
+          "left": 69,
+          "right": 87,
+          "mean_iou": 0.0855399132360044,
+          "mean_length": 13.28637627432808
+        },
+        "off-erased": {
+          "exact": 2,
+          "pixel": 2,
+          "excess": 370,
+          "excess_both": 302,
+          "both_missing": 1009,
+          "left": 56,
+          "right": 17,
+          "mean_iou": 0.056891357912499343,
+          "mean_length": 41.46246524559778
+        },
+        "teach-erased": {
+          "exact": 17,
+          "pixel": 17,
+          "excess": 278,
+          "excess_both": 167,
+          "both_missing": 949,
+          "left": 78,
+          "right": 70,
+          "mean_iou": 0.09301534331469438,
+          "mean_length": 18.727525486561632
+        },
+        "together-erased": {
+          "exact": 32,
+          "pixel": 32,
+          "excess": 199,
+          "excess_both": 112,
+          "both_missing": 951,
+          "left": 76,
+          "right": 85,
+          "mean_iou": 0.09817347683553161,
+          "mean_length": 11.233549582947173
+        },
+        "shift-erased": {
+          "exact": 12,
+          "pixel": 12,
+          "excess": 444,
+          "excess_both": 295,
+          "both_missing": 915,
+          "left": 95,
+          "right": 83,
+          "mean_iou": 0.10999363209658364,
+          "mean_length": 28.209453197405004
+        },
+        "pages-erased": {
+          "exact": 21,
+          "pixel": 21,
+          "excess": 203,
+          "excess_both": 160,
+          "both_missing": 987,
+          "left": 71,
+          "right": 43,
+          "mean_iou": 0.06980382352952827,
+          "mean_length": 19.983317886932344
+        }
+      },
+      "contrasts": {
+        "vote minus off": {
+          "gains": 93,
+          "losses": 3,
+          "same_ink": 160,
+          "same_position": 159
+        },
+        "vote minus teach": {
+          "gains": 28,
+          "losses": 33,
+          "same_ink": 625,
+          "same_position": 621
+        },
+        "vote minus together": {
+          "gains": 46,
+          "losses": 50,
+          "same_ink": 416,
+          "same_position": 410
+        },
+        "vote minus shift": {
+          "gains": 97,
+          "losses": 16,
+          "same_ink": 62,
+          "same_position": 61
+        },
+        "vote minus pages": {
+          "gains": 96,
+          "losses": 65,
+          "same_ink": 43,
+          "same_position": 43
+        },
+        "off minus teach": {
+          "gains": 4,
+          "losses": 99,
+          "same_ink": 131,
+          "same_position": 129
+        },
+        "off minus together": {
+          "gains": 6,
+          "losses": 100,
+          "same_ink": 94,
+          "same_position": 92
+        },
+        "off minus shift": {
+          "gains": 17,
+          "losses": 26,
+          "same_ink": 76,
+          "same_position": 76
+        },
+        "off minus pages": {
+          "gains": 16,
+          "losses": 75,
+          "same_ink": 36,
+          "same_position": 36
+        },
+        "teach minus together": {
+          "gains": 39,
+          "losses": 38,
+          "same_ink": 473,
+          "same_position": 468
+        },
+        "teach minus shift": {
+          "gains": 100,
+          "losses": 14,
+          "same_ink": 67,
+          "same_position": 65
+        },
+        "teach minus pages": {
+          "gains": 97,
+          "losses": 61,
+          "same_ink": 50,
+          "same_position": 50
+        },
+        "together minus shift": {
+          "gains": 100,
+          "losses": 15,
+          "same_ink": 58,
+          "same_position": 57
+        },
+        "together minus pages": {
+          "gains": 95,
+          "losses": 60,
+          "same_ink": 46,
+          "same_position": 46
+        },
+        "shift minus pages": {
+          "gains": 25,
+          "losses": 75,
+          "same_ink": 32,
+          "same_position": 32
+        },
+        "vote minus vote-erased": {
+          "gains": 101,
+          "losses": 13,
+          "same_ink": 132,
+          "same_position": 130
+        },
+        "off minus off-erased": {
+          "gains": 22,
+          "losses": 1,
+          "same_ink": 263,
+          "same_position": 263
+        },
+        "teach minus teach-erased": {
+          "gains": 111,
+          "losses": 10,
+          "same_ink": 87,
+          "same_position": 85
+        },
+        "together minus together-erased": {
+          "gains": 102,
+          "losses": 17,
+          "same_ink": 157,
+          "same_position": 154
+        },
+        "shift minus shift-erased": {
+          "gains": 31,
+          "losses": 11,
+          "same_ink": 74,
+          "same_position": 74
+        },
+        "pages minus pages-erased": {
+          "gains": 73,
+          "losses": 12,
+          "same_ink": 240,
+          "same_position": 239
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.10472659870250231,
+          "ci": [
+            0.08619091751621873,
+            0.12326227988878591
+          ]
+        },
+        "off": {
+          "mean": 0.021316033364226137,
+          "ci": [
+            0.012974976830398516,
+            0.030583873957367932
+          ]
+        },
+        "teach": {
+          "mean": 0.10936051899907322,
+          "ci": [
+            0.09082483781278962,
+            0.12882298424467098
+          ]
+        },
+        "together": {
+          "mean": 0.10843373493975904,
+          "ci": [
+            0.09082483781278962,
+            0.1278962001853568
+          ]
+        },
+        "shift": {
+          "mean": 0.029657089898053754,
+          "ci": [
+            0.020389249304911955,
+            0.03985171455050973
+          ]
+        },
+        "pages": {
+          "mean": 0.07599629286376275,
+          "ci": [
+            0.060240963855421686,
+            0.0917516218721038
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.023169601482854494,
+          "ci": [
+            0.014828544949026877,
+            0.03243744207599629
+          ]
+        },
+        "off-erased": {
+          "mean": 0.0018535681186283596,
+          "ci": [
+            0.0,
+            0.004633920296570899
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.015755329008341055,
+          "ci": [
+            0.008341056533827619,
+            0.023169601482854494
+          ]
+        },
+        "together-erased": {
+          "mean": 0.029657089898053754,
+          "ci": [
+            0.020389249304911955,
+            0.03985171455050973
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.011121408711770158,
+          "ci": [
+            0.005560704355885079,
+            0.017608897126969416
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.019462465245597776,
+          "ci": [
+            0.012048192771084338,
+            0.027803521779425393
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.08341056533827618,
+          "ci": [
+            0.06672845227062095,
+            0.1010194624652456
+          ]
+        },
+        "vote minus teach": {
+          "mean": -0.004633920296570899,
+          "ci": [
+            -0.019462465245597776,
+            0.009267840593141797
+          ]
+        },
+        "vote minus together": {
+          "mean": -0.0037071362372567192,
+          "ci": [
+            -0.022242817423540315,
+            0.014828544949026877
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.07506950880444857,
+          "ci": [
+            0.056533827618164965,
+            0.09453197405004633
+          ]
+        },
+        "vote minus pages": {
+          "mean": 0.028730305838739572,
+          "ci": [
+            0.006487488415199258,
+            0.051899907321594066
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.08804448563484708,
+          "ci": [
+            -0.10658016682113068,
+            -0.07043558850787766
+          ]
+        },
+        "off minus together": {
+          "mean": -0.0871177015755329,
+          "ci": [
+            -0.1056533827618165,
+            -0.06950880444856349
+          ]
+        },
+        "off minus shift": {
+          "mean": -0.008341056533827619,
+          "ci": [
+            -0.020389249304911955,
+            0.0037071362372567192
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.05468025949953661,
+          "ci": [
+            -0.07136237256719184,
+            -0.037998146431881374
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.0009267840593141798,
+          "ci": [
+            -0.014828544949026877,
+            0.016682113067655237
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.07970342910101946,
+          "ci": [
+            0.060240963855421686,
+            0.09916589434661724
+          ]
+        },
+        "teach minus pages": {
+          "mean": 0.033364226135310475,
+          "ci": [
+            0.011121408711770158,
+            0.056533827618164965
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.07877664504170528,
+          "ci": [
+            0.060240963855421686,
+            0.09823911028730306
+          ]
+        },
+        "together minus pages": {
+          "mean": 0.03243744207599629,
+          "ci": [
+            0.010194624652455977,
+            0.05560704355885079
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.04633920296570899,
+          "ci": [
+            -0.0639481000926784,
+            -0.027803521779425393
+          ]
+        },
+        "vote minus vote-erased": {
+          "mean": 0.08155699721964782,
+          "ci": [
+            0.06299814643188138,
+            0.10009267840593142
+          ]
+        },
+        "off minus off-erased": {
+          "mean": 0.019462465245597776,
+          "ci": [
+            0.011121408711770158,
+            0.028730305838739572
+          ]
+        },
+        "teach minus teach-erased": {
+          "mean": 0.09360518999073215,
+          "ci": [
+            0.07414272474513438,
+            0.11306765523632993
+          ]
+        },
+        "together minus together-erased": {
+          "mean": 0.07877664504170528,
+          "ci": [
+            0.05931417979610751,
+            0.09823911028730306
+          ]
+        },
+        "shift minus shift-erased": {
+          "mean": 0.018535681186283594,
+          "ci": [
+            0.006487488415199258,
+            0.029657089898053754
+          ]
+        },
+        "pages minus pages-erased": {
+          "mean": 0.056533827618164965,
+          "ci": [
+            0.03985171455050973,
+            0.0732159406858202
+          ]
+        }
+      }
+    },
+    "xquad_en": {
+      "n": 850,
+      "documents": 48,
+      "counts": {
+        "vote": {
+          "exact": 306,
+          "pixel": 306,
+          "excess": 86,
+          "excess_both": 12,
+          "both_missing": 397,
+          "left": 364,
+          "right": 395,
+          "mean_iou": 0.4647144183704487,
+          "mean_length": 15.374117647058824
+        },
+        "off": {
+          "exact": 135,
+          "pixel": 135,
+          "excess": 280,
+          "excess_both": 95,
+          "both_missing": 512,
+          "left": 205,
+          "right": 268,
+          "mean_iou": 0.30327444490238376,
+          "mean_length": 41.47882352941176
+        },
+        "teach": {
+          "exact": 310,
+          "pixel": 310,
+          "excess": 91,
+          "excess_both": 12,
+          "both_missing": 395,
+          "left": 367,
+          "right": 398,
+          "mean_iou": 0.46644828628431373,
+          "mean_length": 14.967058823529412
+        },
+        "together": {
+          "exact": 297,
+          "pixel": 297,
+          "excess": 91,
+          "excess_both": 10,
+          "both_missing": 390,
+          "left": 358,
+          "right": 399,
+          "mean_iou": 0.46589443021605415,
+          "mean_length": 14.928235294117647
+        },
+        "shift": {
+          "exact": 285,
+          "pixel": 285,
+          "excess": 92,
+          "excess_both": 13,
+          "both_missing": 418,
+          "left": 344,
+          "right": 373,
+          "mean_iou": 0.43804294165652397,
+          "mean_length": 14.554117647058824
+        },
+        "pages": {
+          "exact": 445,
+          "pixel": 445,
+          "excess": 126,
+          "excess_both": 10,
+          "both_missing": 221,
+          "left": 523,
+          "right": 551,
+          "mean_iou": 0.6558347900171777,
+          "mean_length": 19.63529411764706
+        },
+        "vote-erased": {
+          "exact": 25,
+          "pixel": 25,
+          "excess": 10,
+          "excess_both": 2,
+          "both_missing": 807,
+          "left": 31,
+          "right": 37,
+          "mean_iou": 0.04340068152372726,
+          "mean_length": 12.214117647058824
+        },
+        "off-erased": {
+          "exact": 17,
+          "pixel": 17,
+          "excess": 73,
+          "excess_both": 34,
+          "both_missing": 790,
+          "left": 36,
+          "right": 41,
+          "mean_iou": 0.05024276115675483,
+          "mean_length": 41.728235294117646
+        },
+        "teach-erased": {
+          "exact": 37,
+          "pixel": 37,
+          "excess": 16,
+          "excess_both": 3,
+          "both_missing": 781,
+          "left": 47,
+          "right": 59,
+          "mean_iou": 0.06595334953994449,
+          "mean_length": 15.15764705882353
+        },
+        "together-erased": {
+          "exact": 27,
+          "pixel": 27,
+          "excess": 29,
+          "excess_both": 5,
+          "both_missing": 791,
+          "left": 39,
+          "right": 47,
+          "mean_iou": 0.05050384403279213,
+          "mean_length": 17.674117647058825
+        },
+        "shift-erased": {
+          "exact": 29,
+          "pixel": 29,
+          "excess": 37,
+          "excess_both": 7,
+          "both_missing": 786,
+          "left": 41,
+          "right": 52,
+          "mean_iou": 0.055059920577314306,
+          "mean_length": 23.289411764705882
+        },
+        "pages-erased": {
+          "exact": 3,
+          "pixel": 3,
+          "excess": 2,
+          "excess_both": 0,
+          "both_missing": 811,
+          "left": 33,
+          "right": 9,
+          "mean_iou": 0.010927655001445045,
+          "mean_length": 2.46
+        }
+      },
+      "contrasts": {
+        "vote minus off": {
+          "gains": 198,
+          "losses": 27,
+          "same_ink": 244,
+          "same_position": 244
+        },
+        "vote minus teach": {
+          "gains": 37,
+          "losses": 41,
+          "same_ink": 618,
+          "same_position": 618
+        },
+        "vote minus together": {
+          "gains": 72,
+          "losses": 63,
+          "same_ink": 493,
+          "same_position": 491
+        },
+        "vote minus shift": {
+          "gains": 92,
+          "losses": 71,
+          "same_ink": 416,
+          "same_position": 412
+        },
+        "vote minus pages": {
+          "gains": 76,
+          "losses": 215,
+          "same_ink": 298,
+          "same_position": 293
+        },
+        "off minus teach": {
+          "gains": 30,
+          "losses": 205,
+          "same_ink": 209,
+          "same_position": 209
+        },
+        "off minus together": {
+          "gains": 41,
+          "losses": 203,
+          "same_ink": 196,
+          "same_position": 196
+        },
+        "off minus shift": {
+          "gains": 52,
+          "losses": 202,
+          "same_ink": 162,
+          "same_position": 161
+        },
+        "off minus pages": {
+          "gains": 34,
+          "losses": 344,
+          "same_ink": 134,
+          "same_position": 131
+        },
+        "teach minus together": {
+          "gains": 72,
+          "losses": 59,
+          "same_ink": 520,
+          "same_position": 518
+        },
+        "teach minus shift": {
+          "gains": 90,
+          "losses": 65,
+          "same_ink": 438,
+          "same_position": 435
+        },
+        "teach minus pages": {
+          "gains": 72,
+          "losses": 207,
+          "same_ink": 310,
+          "same_position": 305
+        },
+        "together minus shift": {
+          "gains": 76,
+          "losses": 64,
+          "same_ink": 452,
+          "same_position": 447
+        },
+        "together minus pages": {
+          "gains": 75,
+          "losses": 223,
+          "same_ink": 289,
+          "same_position": 284
+        },
+        "shift minus pages": {
+          "gains": 66,
+          "losses": 226,
+          "same_ink": 300,
+          "same_position": 297
+        },
+        "vote minus vote-erased": {
+          "gains": 288,
+          "losses": 7,
+          "same_ink": 50,
+          "same_position": 44
+        },
+        "off minus off-erased": {
+          "gains": 128,
+          "losses": 10,
+          "same_ink": 61,
+          "same_position": 61
+        },
+        "teach minus teach-erased": {
+          "gains": 283,
+          "losses": 10,
+          "same_ink": 55,
+          "same_position": 50
+        },
+        "together minus together-erased": {
+          "gains": 280,
+          "losses": 10,
+          "same_ink": 34,
+          "same_position": 31
+        },
+        "shift minus shift-erased": {
+          "gains": 268,
+          "losses": 12,
+          "same_ink": 43,
+          "same_position": 40
+        },
+        "pages minus pages-erased": {
+          "gains": 445,
+          "losses": 3,
+          "same_ink": 1,
+          "same_position": 1
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.36,
+          "ci": [
+            0.32018561484918795,
+            0.3980103593872742
+          ]
+        },
+        "off": {
+          "mean": 0.1588235294117647,
+          "ci": [
+            0.12814503895302498,
+            0.1895209807886754
+          ]
+        },
+        "teach": {
+          "mean": 0.36470588235294116,
+          "ci": [
+            0.32700390583843825,
+            0.4012806830309498
+          ]
+        },
+        "together": {
+          "mean": 0.34941176470588237,
+          "ci": [
+            0.31022727272727274,
+            0.3869901653333584
+          ]
+        },
+        "shift": {
+          "mean": 0.3352941176470588,
+          "ci": [
+            0.29597800252729156,
+            0.37393498331519504
+          ]
+        },
+        "pages": {
+          "mean": 0.5235294117647059,
+          "ci": [
+            0.48123537320121496,
+            0.5639192540036118
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.029411764705882353,
+          "ci": [
+            0.018497109826589597,
+            0.04124934869449429
+          ]
+        },
+        "off-erased": {
+          "mean": 0.02,
+          "ci": [
+            0.01090909090909091,
+            0.02958594976452119
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.04352941176470588,
+          "ci": [
+            0.029303912647861693,
+            0.058305830583058306
+          ]
+        },
+        "together-erased": {
+          "mean": 0.03176470588235294,
+          "ci": [
+            0.01965264725699493,
+            0.045045528360979
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.03411764705882353,
+          "ci": [
+            0.021351838671411626,
+            0.04659090909090909
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.0035294117647058825,
+          "ci": [
+            0.0,
+            0.007472146384817616
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.2011764705882353,
+          "ci": [
+            0.16273842989644877,
+            0.23785953695945036
+          ]
+        },
+        "vote minus teach": {
+          "mean": -0.004705882352941176,
+          "ci": [
+            -0.025059823300860824,
+            0.014778490650987868
+          ]
+        },
+        "vote minus together": {
+          "mean": 0.010588235294117647,
+          "ci": [
+            -0.016783533004463235,
+            0.03663023399014778
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.024705882352941175,
+          "ci": [
+            -0.0034092850486643193,
+            0.05256578189881916
+          ]
+        },
+        "vote minus pages": {
+          "mean": -0.1635294117647059,
+          "ci": [
+            -0.20204371923669873,
+            -0.12514895170925078
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.20588235294117646,
+          "ci": [
+            -0.2420814479638009,
+            -0.17086361976832953
+          ]
+        },
+        "off minus together": {
+          "mean": -0.19058823529411764,
+          "ci": [
+            -0.23233594854087447,
+            -0.14886341950034698
+          ]
+        },
+        "off minus shift": {
+          "mean": -0.17647058823529413,
+          "ci": [
+            -0.22321616146458584,
+            -0.13140206375772592
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.36470588235294116,
+          "ci": [
+            -0.4117663789065114,
+            -0.31919940658436946
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.015294117647058824,
+          "ci": [
+            -0.012547660871123857,
+            0.042008228006848475
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.029411764705882353,
+          "ci": [
+            0.0,
+            0.057501118925831186
+          ]
+        },
+        "teach minus pages": {
+          "mean": -0.1588235294117647,
+          "ci": [
+            -0.19691629612901718,
+            -0.12004662004662005
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.01411764705882353,
+          "ci": [
+            -0.00800026702269693,
+            0.03636416986769098
+          ]
+        },
+        "together minus pages": {
+          "mean": -0.17411764705882352,
+          "ci": [
+            -0.21348349072861378,
+            -0.13429133826044967
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.18823529411764706,
+          "ci": [
+            -0.22588072817479865,
+            -0.14896012480959167
+          ]
+        },
+        "vote minus vote-erased": {
+          "mean": 0.3305882352941176,
+          "ci": [
+            0.29306212408211463,
+            0.36570871707303415
+          ]
+        },
+        "off minus off-erased": {
+          "mean": 0.1388235294117647,
+          "ci": [
+            0.11224489795918367,
+            0.16581086588500846
+          ]
+        },
+        "teach minus teach-erased": {
+          "mean": 0.3211764705882353,
+          "ci": [
+            0.2838272678619213,
+            0.3580906337371854
+          ]
+        },
+        "together minus together-erased": {
+          "mean": 0.3176470588235294,
+          "ci": [
+            0.2797741421196477,
+            0.3526647428719097
+          ]
+        },
+        "shift minus shift-erased": {
+          "mean": 0.30117647058823527,
+          "ci": [
+            0.26234864200900776,
+            0.34035476718403546
+          ]
+        },
+        "pages minus pages-erased": {
+          "mean": 0.52,
+          "ci": [
+            0.4779041206297537,
+            0.5598515926451212
+          ]
+        }
+      }
+    },
+    "xquad_zh": {
+      "n": 1180,
+      "documents": 48,
+      "counts": {
+        "vote": {
+          "exact": 223,
+          "pixel": 223,
+          "excess": 133,
+          "excess_both": 63,
+          "both_missing": 856,
+          "left": 287,
+          "right": 260,
+          "mean_iou": 0.24513072004962466,
+          "mean_length": 10.610169491525424
+        },
+        "off": {
+          "exact": 41,
+          "pixel": 41,
+          "excess": 380,
+          "excess_both": 307,
+          "both_missing": 1066,
+          "left": 94,
+          "right": 61,
+          "mean_iou": 0.09250204604613821,
+          "mean_length": 41.25423728813559
+        },
+        "teach": {
+          "exact": 211,
+          "pixel": 211,
+          "excess": 123,
+          "excess_both": 57,
+          "both_missing": 875,
+          "left": 273,
+          "right": 243,
+          "mean_iou": 0.23597395855945888,
+          "mean_length": 9.627966101694915
+        },
+        "together": {
+          "exact": 227,
+          "pixel": 227,
+          "excess": 92,
+          "excess_both": 41,
+          "both_missing": 862,
+          "left": 281,
+          "right": 264,
+          "mean_iou": 0.24493768815845748,
+          "mean_length": 8.220338983050848
+        },
+        "shift": {
+          "exact": 85,
+          "pixel": 85,
+          "excess": 357,
+          "excess_both": 185,
+          "both_missing": 908,
+          "left": 206,
+          "right": 152,
+          "mean_iou": 0.16677499127413206,
+          "mean_length": 24.406779661016948
+        },
+        "pages": {
+          "exact": 230,
+          "pixel": 230,
+          "excess": 439,
+          "excess_both": 252,
+          "both_missing": 728,
+          "left": 360,
+          "right": 322,
+          "mean_iou": 0.328764896635022,
+          "mean_length": 20.485593220338984
+        },
+        "vote-erased": {
+          "exact": 56,
+          "pixel": 56,
+          "excess": 37,
+          "excess_both": 17,
+          "both_missing": 1093,
+          "left": 69,
+          "right": 74,
+          "mean_iou": 0.06398403712674211,
+          "mean_length": 9.251694915254237
+        },
+        "off-erased": {
+          "exact": 3,
+          "pixel": 3,
+          "excess": 276,
+          "excess_both": 217,
+          "both_missing": 1118,
+          "left": 50,
+          "right": 15,
+          "mean_iou": 0.037094205274757125,
+          "mean_length": 41.76949152542373
+        },
+        "teach-erased": {
+          "exact": 33,
+          "pixel": 33,
+          "excess": 83,
+          "excess_both": 44,
+          "both_missing": 1102,
+          "left": 59,
+          "right": 52,
+          "mean_iou": 0.05007779140804208,
+          "mean_length": 15.503389830508475
+        },
+        "together-erased": {
+          "exact": 30,
+          "pixel": 30,
+          "excess": 52,
+          "excess_both": 28,
+          "both_missing": 1121,
+          "left": 45,
+          "right": 44,
+          "mean_iou": 0.04100663231877826,
+          "mean_length": 8.95
+        },
+        "shift-erased": {
+          "exact": 13,
+          "pixel": 13,
+          "excess": 219,
+          "excess_both": 150,
+          "both_missing": 1096,
+          "left": 43,
+          "right": 54,
+          "mean_iou": 0.044344790869940975,
+          "mean_length": 30.753389830508475
+        },
+        "pages-erased": {
+          "exact": 5,
+          "pixel": 6,
+          "excess": 78,
+          "excess_both": 63,
+          "both_missing": 1139,
+          "left": 27,
+          "right": 19,
+          "mean_iou": 0.0231073416905525,
+          "mean_length": 12.751694915254237
+        }
+      },
+      "contrasts": {
+        "vote minus off": {
+          "gains": 191,
+          "losses": 9,
+          "same_ink": 156,
+          "same_position": 156
+        },
+        "vote minus teach": {
+          "gains": 47,
+          "losses": 35,
+          "same_ink": 768,
+          "same_position": 767
+        },
+        "vote minus together": {
+          "gains": 75,
+          "losses": 79,
+          "same_ink": 524,
+          "same_position": 524
+        },
+        "vote minus shift": {
+          "gains": 178,
+          "losses": 40,
+          "same_ink": 102,
+          "same_position": 101
+        },
+        "vote minus pages": {
+          "gains": 128,
+          "losses": 135,
+          "same_ink": 145,
+          "same_position": 144
+        },
+        "off minus teach": {
+          "gains": 12,
+          "losses": 182,
+          "same_ink": 127,
+          "same_position": 127
+        },
+        "off minus together": {
+          "gains": 11,
+          "losses": 197,
+          "same_ink": 95,
+          "same_position": 95
+        },
+        "off minus shift": {
+          "gains": 32,
+          "losses": 76,
+          "same_ink": 84,
+          "same_position": 83
+        },
+        "off minus pages": {
+          "gains": 25,
+          "losses": 214,
+          "same_ink": 78,
+          "same_position": 78
+        },
+        "teach minus together": {
+          "gains": 58,
+          "losses": 74,
+          "same_ink": 590,
+          "same_position": 589
+        },
+        "teach minus shift": {
+          "gains": 164,
+          "losses": 38,
+          "same_ink": 108,
+          "same_position": 107
+        },
+        "teach minus pages": {
+          "gains": 122,
+          "losses": 141,
+          "same_ink": 135,
+          "same_position": 133
+        },
+        "together minus shift": {
+          "gains": 188,
+          "losses": 46,
+          "same_ink": 92,
+          "same_position": 91
+        },
+        "together minus pages": {
+          "gains": 135,
+          "losses": 138,
+          "same_ink": 143,
+          "same_position": 141
+        },
+        "shift minus pages": {
+          "gains": 46,
+          "losses": 191,
+          "same_ink": 83,
+          "same_position": 83
+        },
+        "vote minus vote-erased": {
+          "gains": 200,
+          "losses": 33,
+          "same_ink": 87,
+          "same_position": 85
+        },
+        "off minus off-erased": {
+          "gains": 40,
+          "losses": 2,
+          "same_ink": 202,
+          "same_position": 202
+        },
+        "teach minus teach-erased": {
+          "gains": 194,
+          "losses": 16,
+          "same_ink": 85,
+          "same_position": 80
+        },
+        "together minus together-erased": {
+          "gains": 214,
+          "losses": 17,
+          "same_ink": 111,
+          "same_position": 109
+        },
+        "shift minus shift-erased": {
+          "gains": 85,
+          "losses": 13,
+          "same_ink": 39,
+          "same_position": 39
+        },
+        "pages minus pages-erased": {
+          "gains": 227,
+          "losses": 2,
+          "same_ink": 46,
+          "same_position": 37
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.18898305084745762,
+          "ci": [
+            0.16427810876415447,
+            0.21573609671150368
+          ]
+        },
+        "off": {
+          "mean": 0.03474576271186441,
+          "ci": [
+            0.02382859881832766,
+            0.04642864820046677
+          ]
+        },
+        "teach": {
+          "mean": 0.1788135593220339,
+          "ci": [
+            0.15270104981011276,
+            0.20720031066387518
+          ]
+        },
+        "together": {
+          "mean": 0.1923728813559322,
+          "ci": [
+            0.1638068385370302,
+            0.22349876737681873
+          ]
+        },
+        "shift": {
+          "mean": 0.07203389830508475,
+          "ci": [
+            0.0560343988997719,
+            0.08936179719734566
+          ]
+        },
+        "pages": {
+          "mean": 0.19491525423728814,
+          "ci": [
+            0.1727194332752658,
+            0.2191795660122029
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.04745762711864407,
+          "ci": [
+            0.03574542284219703,
+            0.05891854962675695
+          ]
+        },
+        "off-erased": {
+          "mean": 0.002542372881355932,
+          "ci": [
+            0.0,
+            0.005736176848572234
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.027966101694915254,
+          "ci": [
+            0.01962347490099883,
+            0.03700595214550236
+          ]
+        },
+        "together-erased": {
+          "mean": 0.025423728813559324,
+          "ci": [
+            0.0165501625409764,
+            0.035211411795918836
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.011016949152542373,
+          "ci": [
+            0.005249229117339354,
+            0.01811602018231609
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.00423728813559322,
+          "ci": [
+            0.0008968609865470852,
+            0.007764008649564038
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.15423728813559323,
+          "ci": [
+            0.1307813601531768,
+            0.18047894063874656
+          ]
+        },
+        "vote minus teach": {
+          "mean": 0.010169491525423728,
+          "ci": [
+            -0.003421874576223975,
+            0.02309473761154695
+          ]
+        },
+        "vote minus together": {
+          "mean": -0.003389830508474576,
+          "ci": [
+            -0.02540273970636777,
+            0.01914757397737162
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.11694915254237288,
+          "ci": [
+            0.0907563025210084,
+            0.14528466432645895
+          ]
+        },
+        "vote minus pages": {
+          "mean": -0.005932203389830509,
+          "ci": [
+            -0.029457498690097134,
+            0.017994858611825194
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.1440677966101695,
+          "ci": [
+            -0.1700985934341803,
+            -0.12057333993297843
+          ]
+        },
+        "off minus together": {
+          "mean": -0.1576271186440678,
+          "ci": [
+            -0.18672247598901248,
+            -0.13164551786952608
+          ]
+        },
+        "off minus shift": {
+          "mean": -0.03728813559322034,
+          "ci": [
+            -0.05550583887773654,
+            -0.020871103921723352
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.16016949152542373,
+          "ci": [
+            -0.18445158950982712,
+            -0.13720507013032787
+          ]
+        },
+        "teach minus together": {
+          "mean": -0.013559322033898305,
+          "ci": [
+            -0.034947020107044695,
+            0.008008401330228574
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.10677966101694915,
+          "ci": [
+            0.08184497045220966,
+            0.13366782842522973
+          ]
+        },
+        "teach minus pages": {
+          "mean": -0.016101694915254237,
+          "ci": [
+            -0.040955631399317405,
+            0.009042206115493
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.12033898305084746,
+          "ci": [
+            0.0919611598132713,
+            0.15077681317502326
+          ]
+        },
+        "together minus pages": {
+          "mean": -0.002542372881355932,
+          "ci": [
+            -0.02956545849071767,
+            0.024523448918150087
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.1228813559322034,
+          "ci": [
+            -0.14967915408851717,
+            -0.0966037060789145
+          ]
+        },
+        "vote minus vote-erased": {
+          "mean": 0.14152542372881355,
+          "ci": [
+            0.11755351535171928,
+            0.1685205832316106
+          ]
+        },
+        "off minus off-erased": {
+          "mean": 0.03220338983050847,
+          "ci": [
+            0.02101557785986549,
+            0.04395628078817734
+          ]
+        },
+        "teach minus teach-erased": {
+          "mean": 0.15084745762711865,
+          "ci": [
+            0.12583245780416066,
+            0.17758644243452043
+          ]
+        },
+        "together minus together-erased": {
+          "mean": 0.1669491525423729,
+          "ci": [
+            0.13811020019421827,
+            0.1986824575788668
+          ]
+        },
+        "shift minus shift-erased": {
+          "mean": 0.061016949152542375,
+          "ci": [
+            0.04408989304510215,
+            0.07860262008733625
+          ]
+        },
+        "pages minus pages-erased": {
+          "mean": 0.1906779661016949,
+          "ci": [
+            0.16750760027459055,
+            0.215938591278068
+          ]
+        }
+      }
+    },
+    "mlqa_en": {
+      "n": 374,
+      "documents": 374,
+      "counts": {
+        "vote": {
+          "exact": 126,
+          "pixel": 126,
+          "excess": 30,
+          "excess_both": 5,
+          "both_missing": 187,
+          "left": 153,
+          "right": 160,
+          "mean_iou": 0.43110928263750636,
+          "mean_length": 14.713903743315509
+        },
+        "off": {
+          "exact": 66,
+          "pixel": 66,
+          "excess": 108,
+          "excess_both": 33,
+          "both_missing": 228,
+          "left": 96,
+          "right": 116,
+          "mean_iou": 0.31689190651208465,
+          "mean_length": 39.52139037433155
+        },
+        "teach": {
+          "exact": 125,
+          "pixel": 125,
+          "excess": 34,
+          "excess_both": 4,
+          "both_missing": 183,
+          "left": 154,
+          "right": 162,
+          "mean_iou": 0.4359467873927888,
+          "mean_length": 14.1524064171123
+        },
+        "together": {
+          "exact": 122,
+          "pixel": 122,
+          "excess": 25,
+          "excess_both": 4,
+          "both_missing": 196,
+          "left": 148,
+          "right": 152,
+          "mean_iou": 0.412075072139897,
+          "mean_length": 14.788770053475936
+        },
+        "shift": {
+          "exact": 109,
+          "pixel": 109,
+          "excess": 28,
+          "excess_both": 6,
+          "both_missing": 205,
+          "left": 142,
+          "right": 136,
+          "mean_iou": 0.379952342964889,
+          "mean_length": 14.29144385026738
+        },
+        "pages": {
+          "exact": 196,
+          "pixel": 196,
+          "excess": 38,
+          "excess_both": 4,
+          "both_missing": 91,
+          "left": 237,
+          "right": 242,
+          "mean_iou": 0.6630213552368177,
+          "mean_length": 18.922459893048128
+        },
+        "vote-erased": {
+          "exact": 17,
+          "pixel": 17,
+          "excess": 1,
+          "excess_both": 0,
+          "both_missing": 343,
+          "left": 23,
+          "right": 25,
+          "mean_iou": 0.05993583298177246,
+          "mean_length": 12.037433155080214
+        },
+        "off-erased": {
+          "exact": 8,
+          "pixel": 8,
+          "excess": 56,
+          "excess_both": 23,
+          "both_missing": 330,
+          "left": 15,
+          "right": 37,
+          "mean_iou": 0.08455376595275405,
+          "mean_length": 40.0668449197861
+        },
+        "teach-erased": {
+          "exact": 20,
+          "pixel": 20,
+          "excess": 7,
+          "excess_both": 1,
+          "both_missing": 336,
+          "left": 28,
+          "right": 30,
+          "mean_iou": 0.07759656242653232,
+          "mean_length": 14.128342245989305
+        },
+        "together-erased": {
+          "exact": 18,
+          "pixel": 18,
+          "excess": 13,
+          "excess_both": 3,
+          "both_missing": 336,
+          "left": 30,
+          "right": 26,
+          "mean_iou": 0.07794287863620596,
+          "mean_length": 15.614973262032086
+        },
+        "shift-erased": {
+          "exact": 18,
+          "pixel": 18,
+          "excess": 24,
+          "excess_both": 6,
+          "both_missing": 332,
+          "left": 26,
+          "right": 34,
+          "mean_iou": 0.08931859102460564,
+          "mean_length": 21.307486631016044
+        },
+        "pages-erased": {
+          "exact": 1,
+          "pixel": 1,
+          "excess": 3,
+          "excess_both": 1,
+          "both_missing": 344,
+          "left": 19,
+          "right": 12,
+          "mean_iou": 0.015234197392810163,
+          "mean_length": 2.7058823529411766
+        }
+      },
+      "contrasts": {
+        "vote minus off": {
+          "gains": 70,
+          "losses": 10,
+          "same_ink": 119,
+          "same_position": 119
+        },
+        "vote minus teach": {
+          "gains": 15,
+          "losses": 14,
+          "same_ink": 274,
+          "same_position": 274
+        },
+        "vote minus together": {
+          "gains": 31,
+          "losses": 27,
+          "same_ink": 215,
+          "same_position": 215
+        },
+        "vote minus shift": {
+          "gains": 44,
+          "losses": 27,
+          "same_ink": 174,
+          "same_position": 174
+        },
+        "vote minus pages": {
+          "gains": 24,
+          "losses": 94,
+          "same_ink": 135,
+          "same_position": 135
+        },
+        "off minus teach": {
+          "gains": 12,
+          "losses": 71,
+          "same_ink": 108,
+          "same_position": 108
+        },
+        "off minus together": {
+          "gains": 15,
+          "losses": 71,
+          "same_ink": 103,
+          "same_position": 103
+        },
+        "off minus shift": {
+          "gains": 21,
+          "losses": 64,
+          "same_ink": 87,
+          "same_position": 87
+        },
+        "off minus pages": {
+          "gains": 14,
+          "losses": 144,
+          "same_ink": 66,
+          "same_position": 66
+        },
+        "teach minus together": {
+          "gains": 28,
+          "losses": 25,
+          "same_ink": 226,
+          "same_position": 226
+        },
+        "teach minus shift": {
+          "gains": 42,
+          "losses": 26,
+          "same_ink": 183,
+          "same_position": 183
+        },
+        "teach minus pages": {
+          "gains": 22,
+          "losses": 93,
+          "same_ink": 132,
+          "same_position": 132
+        },
+        "together minus shift": {
+          "gains": 36,
+          "losses": 23,
+          "same_ink": 192,
+          "same_position": 192
+        },
+        "together minus pages": {
+          "gains": 26,
+          "losses": 100,
+          "same_ink": 127,
+          "same_position": 127
+        },
+        "shift minus pages": {
+          "gains": 20,
+          "losses": 107,
+          "same_ink": 114,
+          "same_position": 114
+        },
+        "vote minus vote-erased": {
+          "gains": 116,
+          "losses": 7,
+          "same_ink": 30,
+          "same_position": 30
+        },
+        "off minus off-erased": {
+          "gains": 60,
+          "losses": 2,
+          "same_ink": 31,
+          "same_position": 31
+        },
+        "teach minus teach-erased": {
+          "gains": 114,
+          "losses": 9,
+          "same_ink": 29,
+          "same_position": 29
+        },
+        "together minus together-erased": {
+          "gains": 110,
+          "losses": 6,
+          "same_ink": 37,
+          "same_position": 36
+        },
+        "shift minus shift-erased": {
+          "gains": 98,
+          "losses": 7,
+          "same_ink": 30,
+          "same_position": 29
+        },
+        "pages minus pages-erased": {
+          "gains": 195,
+          "losses": 0,
+          "same_ink": 2,
+          "same_position": 2
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.33689839572192515,
+          "ci": [
+            0.2887700534759358,
+            0.3850267379679144
+          ]
+        },
+        "off": {
+          "mean": 0.17647058823529413,
+          "ci": [
+            0.13903743315508021,
+            0.21657754010695188
+          ]
+        },
+        "teach": {
+          "mean": 0.3342245989304813,
+          "ci": [
+            0.28609625668449196,
+            0.38235294117647056
+          ]
+        },
+        "together": {
+          "mean": 0.32620320855614976,
+          "ci": [
+            0.27807486631016043,
+            0.37433155080213903
+          ]
+        },
+        "shift": {
+          "mean": 0.2914438502673797,
+          "ci": [
+            0.24598930481283424,
+            0.33689839572192515
+          ]
+        },
+        "pages": {
+          "mean": 0.5240641711229946,
+          "ci": [
+            0.4732620320855615,
+            0.5748663101604278
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.045454545454545456,
+          "ci": [
+            0.026737967914438502,
+            0.06684491978609626
+          ]
+        },
+        "off-erased": {
+          "mean": 0.0213903743315508,
+          "ci": [
+            0.008021390374331552,
+            0.0374331550802139
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.053475935828877004,
+          "ci": [
+            0.03208556149732621,
+            0.07754010695187166
+          ]
+        },
+        "together-erased": {
+          "mean": 0.0481283422459893,
+          "ci": [
+            0.026737967914438502,
+            0.07219251336898395
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.0481283422459893,
+          "ci": [
+            0.026737967914438502,
+            0.06951871657754011
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.00267379679144385,
+          "ci": [
+            0.0,
+            0.008021390374331552
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.16042780748663102,
+          "ci": [
+            0.11764705882352941,
+            0.20320855614973263
+          ]
+        },
+        "vote minus teach": {
+          "mean": 0.00267379679144385,
+          "ci": [
+            -0.026737967914438502,
+            0.029411764705882353
+          ]
+        },
+        "vote minus together": {
+          "mean": 0.0106951871657754,
+          "ci": [
+            -0.029411764705882353,
+            0.05080213903743316
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.045454545454545456,
+          "ci": [
+            0.00267379679144385,
+            0.09090909090909091
+          ]
+        },
+        "vote minus pages": {
+          "mean": -0.18716577540106952,
+          "ci": [
+            -0.24064171122994651,
+            -0.13368983957219252
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.15775401069518716,
+          "ci": [
+            -0.20320855614973263,
+            -0.11497326203208556
+          ]
+        },
+        "off minus together": {
+          "mean": -0.1497326203208556,
+          "ci": [
+            -0.19518716577540107,
+            -0.10427807486631016
+          ]
+        },
+        "off minus shift": {
+          "mean": -0.11497326203208556,
+          "ci": [
+            -0.16310160427807488,
+            -0.06945187165775499
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.34759358288770054,
+          "ci": [
+            -0.40106951871657753,
+            -0.2914438502673797
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.008021390374331552,
+          "ci": [
+            -0.029411764705882353,
+            0.045454545454545456
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.0427807486631016,
+          "ci": [
+            0.0,
+            0.0855614973262032
+          ]
+        },
+        "teach minus pages": {
+          "mean": -0.18983957219251338,
+          "ci": [
+            -0.24064171122994651,
+            -0.13903743315508021
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.034759358288770054,
+          "ci": [
+            -0.0053475935828877,
+            0.0748663101604278
+          ]
+        },
+        "together minus pages": {
+          "mean": -0.19786096256684493,
+          "ci": [
+            -0.2540106951871658,
+            -0.14171122994652408
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.232620320855615,
+          "ci": [
+            -0.28609625668449196,
+            -0.17914438502673796
+          ]
+        },
+        "vote minus vote-erased": {
+          "mean": 0.2914438502673797,
+          "ci": [
+            0.24331550802139038,
+            0.3422459893048128
+          ]
+        },
+        "off minus off-erased": {
+          "mean": 0.15508021390374332,
+          "ci": [
+            0.11764705882352941,
+            0.19518716577540107
+          ]
+        },
+        "teach minus teach-erased": {
+          "mean": 0.2807486631016043,
+          "ci": [
+            0.22994652406417113,
+            0.3315508021390374
+          ]
+        },
+        "together minus together-erased": {
+          "mean": 0.27807486631016043,
+          "ci": [
+            0.22994652406417113,
+            0.32887700534759357
+          ]
+        },
+        "shift minus shift-erased": {
+          "mean": 0.24331550802139038,
+          "ci": [
+            0.19518716577540107,
+            0.2914438502673797
+          ]
+        },
+        "pages minus pages-erased": {
+          "mean": 0.5213903743315508,
+          "ci": [
+            0.47058823529411764,
+            0.5721925133689839
+          ]
+        }
+      }
+    },
+    "mlqa_zh": {
+      "n": 529,
+      "documents": 529,
+      "counts": {
+        "vote": {
+          "exact": 32,
+          "pixel": 32,
+          "excess": 82,
+          "excess_both": 36,
+          "both_missing": 423,
+          "left": 73,
+          "right": 65,
+          "mean_iou": 0.1888841777614699,
+          "mean_length": 12.330812854442344
+        },
+        "off": {
+          "exact": 5,
+          "pixel": 5,
+          "excess": 187,
+          "excess_both": 149,
+          "both_missing": 480,
+          "left": 30,
+          "right": 24,
+          "mean_iou": 0.12588242312737627,
+          "mean_length": 40.3875236294896
+        },
+        "teach": {
+          "exact": 36,
+          "pixel": 36,
+          "excess": 70,
+          "excess_both": 32,
+          "both_missing": 427,
+          "left": 73,
+          "right": 65,
+          "mean_iou": 0.183915270221214,
+          "mean_length": 10.748582230623818
+        },
+        "together": {
+          "exact": 29,
+          "pixel": 29,
+          "excess": 63,
+          "excess_both": 30,
+          "both_missing": 441,
+          "left": 61,
+          "right": 56,
+          "mean_iou": 0.16735799002662693,
+          "mean_length": 11.130434782608695
+        },
+        "shift": {
+          "exact": 14,
+          "pixel": 14,
+          "excess": 154,
+          "excess_both": 93,
+          "both_missing": 441,
+          "left": 55,
+          "right": 47,
+          "mean_iou": 0.14785051414782277,
+          "mean_length": 24.4593572778828
+        },
+        "pages": {
+          "exact": 49,
+          "pixel": 49,
+          "excess": 167,
+          "excess_both": 83,
+          "both_missing": 365,
+          "left": 114,
+          "right": 99,
+          "mean_iou": 0.26211221927616607,
+          "mean_length": 19.466918714555767
+        },
+        "vote-erased": {
+          "exact": 9,
+          "pixel": 9,
+          "excess": 38,
+          "excess_both": 25,
+          "both_missing": 496,
+          "left": 23,
+          "right": 19,
+          "mean_iou": 0.060167557027580365,
+          "mean_length": 13.177693761814744
+        },
+        "off-erased": {
+          "exact": 4,
+          "pixel": 4,
+          "excess": 144,
+          "excess_both": 116,
+          "both_missing": 493,
+          "left": 22,
+          "right": 18,
+          "mean_iou": 0.0883335274508746,
+          "mean_length": 42.933837429111534
+        },
+        "teach-erased": {
+          "exact": 9,
+          "pixel": 9,
+          "excess": 81,
+          "excess_both": 59,
+          "both_missing": 489,
+          "left": 28,
+          "right": 21,
+          "mean_iou": 0.07989088150478972,
+          "mean_length": 20.472589792060493
+        },
+        "together-erased": {
+          "exact": 8,
+          "pixel": 8,
+          "excess": 59,
+          "excess_both": 36,
+          "both_missing": 487,
+          "left": 34,
+          "right": 16,
+          "mean_iou": 0.06815804166759572,
+          "mean_length": 12.803402646502835
+        },
+        "shift-erased": {
+          "exact": 5,
+          "pixel": 5,
+          "excess": 131,
+          "excess_both": 92,
+          "both_missing": 479,
+          "left": 38,
+          "right": 17,
+          "mean_iou": 0.08636354263174528,
+          "mean_length": 32.039697542533084
+        },
+        "pages-erased": {
+          "exact": 2,
+          "pixel": 2,
+          "excess": 40,
+          "excess_both": 27,
+          "both_missing": 487,
+          "left": 32,
+          "right": 12,
+          "mean_iou": 0.031535778637315756,
+          "mean_length": 13.117202268431003
+        }
+      },
+      "contrasts": {
+        "vote minus off": {
+          "gains": 28,
+          "losses": 1,
+          "same_ink": 87,
+          "same_position": 87
+        },
+        "vote minus teach": {
+          "gains": 6,
+          "losses": 10,
+          "same_ink": 317,
+          "same_position": 317
+        },
+        "vote minus together": {
+          "gains": 13,
+          "losses": 10,
+          "same_ink": 231,
+          "same_position": 231
+        },
+        "vote minus shift": {
+          "gains": 28,
+          "losses": 10,
+          "same_ink": 38,
+          "same_position": 38
+        },
+        "vote minus pages": {
+          "gains": 23,
+          "losses": 40,
+          "same_ink": 46,
+          "same_position": 46
+        },
+        "off minus teach": {
+          "gains": 2,
+          "losses": 33,
+          "same_ink": 56,
+          "same_position": 56
+        },
+        "off minus together": {
+          "gains": 2,
+          "losses": 26,
+          "same_ink": 58,
+          "same_position": 58
+        },
+        "off minus shift": {
+          "gains": 4,
+          "losses": 13,
+          "same_ink": 40,
+          "same_position": 40
+        },
+        "off minus pages": {
+          "gains": 3,
+          "losses": 47,
+          "same_ink": 34,
+          "same_position": 34
+        },
+        "teach minus together": {
+          "gains": 17,
+          "losses": 10,
+          "same_ink": 238,
+          "same_position": 238
+        },
+        "teach minus shift": {
+          "gains": 33,
+          "losses": 11,
+          "same_ink": 33,
+          "same_position": 33
+        },
+        "teach minus pages": {
+          "gains": 25,
+          "losses": 38,
+          "same_ink": 43,
+          "same_position": 43
+        },
+        "together minus shift": {
+          "gains": 25,
+          "losses": 10,
+          "same_ink": 32,
+          "same_position": 32
+        },
+        "together minus pages": {
+          "gains": 20,
+          "losses": 40,
+          "same_ink": 46,
+          "same_position": 46
+        },
+        "shift minus pages": {
+          "gains": 8,
+          "losses": 43,
+          "same_ink": 34,
+          "same_position": 34
+        },
+        "vote minus vote-erased": {
+          "gains": 28,
+          "losses": 5,
+          "same_ink": 72,
+          "same_position": 71
+        },
+        "off minus off-erased": {
+          "gains": 3,
+          "losses": 2,
+          "same_ink": 130,
+          "same_position": 130
+        },
+        "teach minus teach-erased": {
+          "gains": 32,
+          "losses": 5,
+          "same_ink": 51,
+          "same_position": 51
+        },
+        "together minus together-erased": {
+          "gains": 24,
+          "losses": 3,
+          "same_ink": 58,
+          "same_position": 58
+        },
+        "shift minus shift-erased": {
+          "gains": 13,
+          "losses": 4,
+          "same_ink": 43,
+          "same_position": 43
+        },
+        "pages minus pages-erased": {
+          "gains": 48,
+          "losses": 1,
+          "same_ink": 36,
+          "same_position": 34
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.06049149338374291,
+          "ci": [
+            0.04158790170132325,
+            0.08128544423440454
+          ]
+        },
+        "off": {
+          "mean": 0.00945179584120983,
+          "ci": [
+            0.001890359168241966,
+            0.01890359168241966
+          ]
+        },
+        "teach": {
+          "mean": 0.06805293005671077,
+          "ci": [
+            0.04725897920604915,
+            0.09073724007561437
+          ]
+        },
+        "together": {
+          "mean": 0.054820415879017016,
+          "ci": [
+            0.035916824196597356,
+            0.07561436672967864
+          ]
+        },
+        "shift": {
+          "mean": 0.026465028355387523,
+          "ci": [
+            0.013232514177693762,
+            0.04158790170132325
+          ]
+        },
+        "pages": {
+          "mean": 0.09262759924385633,
+          "ci": [
+            0.06994328922495274,
+            0.11720226843100189
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.017013232514177693,
+          "ci": [
+            0.007561436672967864,
+            0.02835538752362949
+          ]
+        },
+        "off-erased": {
+          "mean": 0.007561436672967864,
+          "ci": [
+            0.001890359168241966,
+            0.015122873345935728
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.017013232514177693,
+          "ci": [
+            0.007561436672967864,
+            0.02835538752362949
+          ]
+        },
+        "together-erased": {
+          "mean": 0.015122873345935728,
+          "ci": [
+            0.005671077504725898,
+            0.026465028355387523
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.00945179584120983,
+          "ci": [
+            0.001890359168241966,
+            0.01890359168241966
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.003780718336483932,
+          "ci": [
+            0.0,
+            0.00945179584120983
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.05103969754253308,
+          "ci": [
+            0.03213610586011342,
+            0.07183364839319471
+          ]
+        },
+        "vote minus teach": {
+          "mean": -0.007561436672967864,
+          "ci": [
+            -0.022684310018903593,
+            0.007561436672967864
+          ]
+        },
+        "vote minus together": {
+          "mean": 0.005671077504725898,
+          "ci": [
+            -0.013232514177693762,
+            0.022684310018903593
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.034026465028355386,
+          "ci": [
+            0.011342155009451797,
+            0.05671077504725898
+          ]
+        },
+        "vote minus pages": {
+          "mean": -0.03213610586011342,
+          "ci": [
+            -0.06049149338374291,
+            -0.003780718336483932
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.05860113421550094,
+          "ci": [
+            -0.08128544423440454,
+            -0.03780718336483932
+          ]
+        },
+        "off minus together": {
+          "mean": -0.045368620037807186,
+          "ci": [
+            -0.06427221172022685,
+            -0.026465028355387523
+          ]
+        },
+        "off minus shift": {
+          "mean": -0.017013232514177693,
+          "ci": [
+            -0.03213610586011342,
+            -0.001890359168241966
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.0831758034026465,
+          "ci": [
+            -0.10775047258979206,
+            -0.05860113421550094
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.013232514177693762,
+          "ci": [
+            -0.005671077504725898,
+            0.034026465028355386
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.04158790170132325,
+          "ci": [
+            0.017013232514177693,
+            0.0661625708884688
+          ]
+        },
+        "teach minus pages": {
+          "mean": -0.024574669187145556,
+          "ci": [
+            -0.054820415879017016,
+            0.003780718336483932
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.02835538752362949,
+          "ci": [
+            0.007514177693761858,
+            0.05103969754253308
+          ]
+        },
+        "together minus pages": {
+          "mean": -0.03780718336483932,
+          "ci": [
+            -0.0661625708884688,
+            -0.00945179584120983
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.0661625708884688,
+          "ci": [
+            -0.09262759924385633,
+            -0.04158790170132325
+          ]
+        },
+        "vote minus vote-erased": {
+          "mean": 0.043478260869565216,
+          "ci": [
+            0.022684310018903593,
+            0.06427221172022685
+          ]
+        },
+        "off minus off-erased": {
+          "mean": 0.001890359168241966,
+          "ci": [
+            -0.005671077504725898,
+            0.00945179584120983
+          ]
+        },
+        "teach minus teach-erased": {
+          "mean": 0.05103969754253308,
+          "ci": [
+            0.02835538752362949,
+            0.07372400756143667
+          ]
+        },
+        "together minus together-erased": {
+          "mean": 0.03969754253308128,
+          "ci": [
+            0.020793950850661626,
+            0.05860113421550094
+          ]
+        },
+        "shift minus shift-erased": {
+          "mean": 0.017013232514177693,
+          "ci": [
+            0.001890359168241966,
+            0.03213610586011342
+          ]
+        },
+        "pages minus pages-erased": {
+          "mean": 0.0888468809073724,
+          "ci": [
+            0.0661625708884688,
+            0.11342155009451796
+          ]
+        }
+      }
+    }
+  },
+  "parallel": {
+    "n": 850,
+    "articles": 48,
+    "paragraphs": 184,
+    "counts": {
+      "vote": {
+        "en": 306,
+        "zh": 172,
+        "both": 89,
+        "en_only": 217,
+        "zh_only": 83,
+        "neither": 461
+      },
+      "vote-erased": {
+        "en": 25,
+        "zh": 48,
+        "both": 2,
+        "en_only": 23,
+        "zh_only": 46,
+        "neither": 779
+      },
+      "off": {
+        "en": 135,
+        "zh": 31,
+        "both": 8,
+        "en_only": 127,
+        "zh_only": 23,
+        "neither": 692
+      },
+      "off-erased": {
+        "en": 17,
+        "zh": 3,
+        "both": 0,
+        "en_only": 17,
+        "zh_only": 3,
+        "neither": 830
+      },
+      "teach": {
+        "en": 310,
+        "zh": 158,
+        "both": 80,
+        "en_only": 230,
+        "zh_only": 78,
+        "neither": 462
+      },
+      "teach-erased": {
+        "en": 37,
+        "zh": 30,
+        "both": 2,
+        "en_only": 35,
+        "zh_only": 28,
+        "neither": 785
+      },
+      "together": {
+        "en": 297,
+        "zh": 175,
+        "both": 85,
+        "en_only": 212,
+        "zh_only": 90,
+        "neither": 463
+      },
+      "together-erased": {
+        "en": 27,
+        "zh": 22,
+        "both": 0,
+        "en_only": 27,
+        "zh_only": 22,
+        "neither": 801
+      },
+      "shift": {
+        "en": 285,
+        "zh": 57,
+        "both": 27,
+        "en_only": 258,
+        "zh_only": 30,
+        "neither": 535
+      },
+      "shift-erased": {
+        "en": 29,
+        "zh": 10,
+        "both": 0,
+        "en_only": 29,
+        "zh_only": 10,
+        "neither": 811
+      },
+      "pages": {
+        "en": 445,
+        "zh": 152,
+        "both": 109,
+        "en_only": 336,
+        "zh_only": 43,
+        "neither": 362
+      },
+      "pages-erased": {
+        "en": 3,
+        "zh": 4,
+        "both": 0,
+        "en_only": 3,
+        "zh_only": 4,
+        "neither": 843
+      }
+    },
+    "intervals": {
+      "vote": {
+        "mean": 0.10470588235294118,
+        "ci": [
+          0.08188946770261649,
+          0.1279466831907465
+        ]
+      },
+      "vote en_only": {
+        "mean": 0.25529411764705884,
+        "ci": [
+          0.2226078017337186,
+          0.29024955321111495
+        ]
+      },
+      "vote zh_only": {
+        "mean": 0.0976470588235294,
+        "ci": [
+          0.07692307692307693,
+          0.11876507312456201
+        ]
+      },
+      "vote-erased": {
+        "mean": 0.002352941176470588,
+        "ci": [
+          0.0,
+          0.0060242780531050595
+        ]
+      },
+      "vote-erased en_only": {
+        "mean": 0.027058823529411764,
+        "ci": [
+          0.0165286980740525,
+          0.038278428568809676
+        ]
+      },
+      "vote-erased zh_only": {
+        "mean": 0.05411764705882353,
+        "ci": [
+          0.03905325443786982,
+          0.06969725774858855
+        ]
+      },
+      "off": {
+        "mean": 0.009411764705882352,
+        "ci": [
+          0.003432494279176201,
+          0.0168921298058622
+        ]
+      },
+      "off en_only": {
+        "mean": 0.14941176470588236,
+        "ci": [
+          0.11886514316596056,
+          0.18067830677617377
+        ]
+      },
+      "off zh_only": {
+        "mean": 0.027058823529411764,
+        "ci": [
+          0.01760995216582514,
+          0.03667488256409851
+        ]
+      },
+      "off-erased": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "off-erased en_only": {
+        "mean": 0.02,
+        "ci": [
+          0.01090909090909091,
+          0.02958594976452119
+        ]
+      },
+      "off-erased zh_only": {
+        "mean": 0.0035294117647058825,
+        "ci": [
+          0.0,
+          0.007853476592569087
+        ]
+      },
+      "teach": {
+        "mean": 0.09411764705882353,
+        "ci": [
+          0.07368362312030075,
+          0.11610509079290697
+        ]
+      },
+      "teach en_only": {
+        "mean": 0.27058823529411763,
+        "ci": [
+          0.2383936035460749,
+          0.30418740742016603
+        ]
+      },
+      "teach zh_only": {
+        "mean": 0.09176470588235294,
+        "ci": [
+          0.07333333333333333,
+          0.11083452279287628
+        ]
+      },
+      "teach-erased": {
+        "mean": 0.002352941176470588,
+        "ci": [
+          0.0,
+          0.005995203836930456
+        ]
+      },
+      "teach-erased en_only": {
+        "mean": 0.041176470588235294,
+        "ci": [
+          0.027396852576647097,
+          0.05555555555555555
+        ]
+      },
+      "teach-erased zh_only": {
+        "mean": 0.03294117647058824,
+        "ci": [
+          0.022222222222222223,
+          0.04424778761061947
+        ]
+      },
+      "together": {
+        "mean": 0.1,
+        "ci": [
+          0.0778158377492939,
+          0.12428187105402294
+        ]
+      },
+      "together en_only": {
+        "mean": 0.24941176470588236,
+        "ci": [
+          0.21263506335705606,
+          0.28603872342821085
+        ]
+      },
+      "together zh_only": {
+        "mean": 0.10588235294117647,
+        "ci": [
+          0.08525280163385003,
+          0.12817419014343262
+        ]
+      },
+      "together-erased": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "together-erased en_only": {
+        "mean": 0.03176470588235294,
+        "ci": [
+          0.01965264725699493,
+          0.045045528360979
+        ]
+      },
+      "together-erased zh_only": {
+        "mean": 0.02588235294117647,
+        "ci": [
+          0.015247590163128566,
+          0.038005092658471705
+        ]
+      },
+      "shift": {
+        "mean": 0.03176470588235294,
+        "ci": [
+          0.020269910101999657,
+          0.044872194513715706
+        ]
+      },
+      "shift en_only": {
+        "mean": 0.3035294117647059,
+        "ci": [
+          0.2678131867775667,
+          0.3382030733641771
+        ]
+      },
+      "shift zh_only": {
+        "mean": 0.03529411764705882,
+        "ci": [
+          0.024271844660194174,
+          0.04694876014391042
+        ]
+      },
+      "shift-erased": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "shift-erased en_only": {
+        "mean": 0.03411764705882353,
+        "ci": [
+          0.021351838671411626,
+          0.04659090909090909
+        ]
+      },
+      "shift-erased zh_only": {
+        "mean": 0.011764705882352941,
+        "ci": [
+          0.004566079880039362,
+          0.021028326547608025
+        ]
+      },
+      "pages": {
+        "mean": 0.12823529411764706,
+        "ci": [
+          0.10597781097034265,
+          0.15
+        ]
+      },
+      "pages en_only": {
+        "mean": 0.3952941176470588,
+        "ci": [
+          0.3586698337292161,
+          0.4326806870505458
+        ]
+      },
+      "pages zh_only": {
+        "mean": 0.05058823529411765,
+        "ci": [
+          0.03519417475728155,
+          0.06767813740426898
+        ]
+      },
+      "pages-erased": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "pages-erased en_only": {
+        "mean": 0.0035294117647058825,
+        "ci": [
+          0.0,
+          0.007472146384817616
+        ]
+      },
+      "pages-erased zh_only": {
+        "mean": 0.004705882352941176,
+        "ci": [
+          0.0011695906432748538,
+          0.009060022650056626
+        ]
+      },
+      "vote minus off": {
+        "mean": 0.09529411764705882,
+        "ci": [
+          0.07281495470028036,
+          0.11860380165216508
+        ]
+      },
+      "vote minus teach": {
+        "mean": 0.010588235294117647,
+        "ci": [
+          -0.001183502144356237,
+          0.022573545474404717
+        ]
+      },
+      "vote minus together": {
+        "mean": 0.004705882352941176,
+        "ci": [
+          -0.016355618407389187,
+          0.026178173675758247
+        ]
+      },
+      "vote minus shift": {
+        "mean": 0.07294117647058823,
+        "ci": [
+          0.05162064825930372,
+          0.09417613197540907
+        ]
+      },
+      "vote minus pages": {
+        "mean": -0.023529411764705882,
+        "ci": [
+          -0.04630893628623265,
+          0.0
+        ]
+      },
+      "off minus teach": {
+        "mean": -0.08470588235294117,
+        "ci": [
+          -0.10699320787637089,
+          -0.0639047439047439
+        ]
+      },
+      "off minus together": {
+        "mean": -0.09058823529411765,
+        "ci": [
+          -0.11377261135349342,
+          -0.06870203797634294
+        ]
+      },
+      "off minus shift": {
+        "mean": -0.02235294117647059,
+        "ci": [
+          -0.03695493793648234,
+          -0.00830355428892072
+        ]
+      },
+      "off minus pages": {
+        "mean": -0.1188235294117647,
+        "ci": [
+          -0.13866988680849296,
+          -0.09775259778660134
+        ]
+      },
+      "teach minus together": {
+        "mean": -0.0058823529411764705,
+        "ci": [
+          -0.022892671603846577,
+          0.0117036633238215
+        ]
+      },
+      "teach minus shift": {
+        "mean": 0.06235294117647059,
+        "ci": [
+          0.04368308620414343,
+          0.08163384373586072
+        ]
+      },
+      "teach minus pages": {
+        "mean": -0.03411764705882353,
+        "ci": [
+          -0.05491144140018343,
+          -0.011306355222439887
+        ]
+      },
+      "together minus shift": {
+        "mean": 0.06823529411764706,
+        "ci": [
+          0.04623437574933187,
+          0.09028663594470045
+        ]
+      },
+      "together minus pages": {
+        "mean": -0.02823529411764706,
+        "ci": [
+          -0.05180813114207984,
+          -0.003685277858071979
+        ]
+      },
+      "shift minus pages": {
+        "mean": -0.09647058823529411,
+        "ci": [
+          -0.12032767796887461,
+          -0.07142857142857142
+        ]
+      }
+    }
+  },
+  "switches": {
+    "en": {
+      "pairs": 180,
+      "articles": 48,
+      "counts": {
+        "vote": {
+          "both": 31,
+          "same_address": 9,
+          "same_ink": 10
+        },
+        "vote-erased": {
+          "both": 0,
+          "same_address": 61,
+          "same_ink": 61
+        },
+        "off": {
+          "both": 10,
+          "same_address": 13,
+          "same_ink": 13
+        },
+        "off-erased": {
+          "both": 0,
+          "same_address": 55,
+          "same_ink": 55
+        },
+        "teach": {
+          "both": 30,
+          "same_address": 10,
+          "same_ink": 10
+        },
+        "teach-erased": {
+          "both": 1,
+          "same_address": 64,
+          "same_ink": 65
+        },
+        "together": {
+          "both": 25,
+          "same_address": 9,
+          "same_ink": 9
+        },
+        "together-erased": {
+          "both": 1,
+          "same_address": 72,
+          "same_ink": 73
+        },
+        "shift": {
+          "both": 29,
+          "same_address": 17,
+          "same_ink": 17
+        },
+        "shift-erased": {
+          "both": 1,
+          "same_address": 78,
+          "same_ink": 79
+        },
+        "pages": {
+          "both": 60,
+          "same_address": 4,
+          "same_ink": 4
+        },
+        "pages-erased": {
+          "both": 0,
+          "same_address": 39,
+          "same_ink": 47
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.17222222222222222,
+          "ci": [
+            0.12087912087912088,
+            0.22413793103448276
+          ]
+        },
+        "vote repeated": {
+          "mean": 0.05,
+          "ci": [
+            0.021052631578947368,
+            0.08379888268156424
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "vote-erased repeated": {
+          "mean": 0.3388888888888889,
+          "ci": [
+            0.27710379981464317,
+            0.4032258064516129
+          ]
+        },
+        "off": {
+          "mean": 0.05555555555555555,
+          "ci": [
+            0.022853896103896106,
+            0.09090909090909091
+          ]
+        },
+        "off repeated": {
+          "mean": 0.07222222222222222,
+          "ci": [
+            0.03825136612021858,
+            0.10857142857142857
+          ]
+        },
+        "off-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off-erased repeated": {
+          "mean": 0.3055555555555556,
+          "ci": [
+            0.23836517165005539,
+            0.3728813559322034
+          ]
+        },
+        "teach": {
+          "mean": 0.16666666666666666,
+          "ci": [
+            0.11475409836065574,
+            0.21910112359550563
+          ]
+        },
+        "teach repeated": {
+          "mean": 0.05555555555555555,
+          "ci": [
+            0.021621621621621623,
+            0.09941601240670736
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.005555555555555556,
+          "ci": [
+            0.0,
+            0.01744186046511628
+          ]
+        },
+        "teach-erased repeated": {
+          "mean": 0.35555555555555557,
+          "ci": [
+            0.28488372093023256,
+            0.42857142857142855
+          ]
+        },
+        "together": {
+          "mean": 0.1388888888888889,
+          "ci": [
+            0.08771929824561403,
+            0.19318181818181818
+          ]
+        },
+        "together repeated": {
+          "mean": 0.05,
+          "ci": [
+            0.022727272727272728,
+            0.07909604519774012
+          ]
+        },
+        "together-erased": {
+          "mean": 0.005555555555555556,
+          "ci": [
+            0.0,
+            0.01744186046511628
+          ]
+        },
+        "together-erased repeated": {
+          "mean": 0.4,
+          "ci": [
+            0.32727272727272727,
+            0.4731182795698925
+          ]
+        },
+        "shift": {
+          "mean": 0.16111111111111112,
+          "ci": [
+            0.10856798623063683,
+            0.2159090909090909
+          ]
+        },
+        "shift repeated": {
+          "mean": 0.09444444444444444,
+          "ci": [
+            0.055248618784530384,
+            0.13736263736263737
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.005555555555555556,
+          "ci": [
+            0.0,
+            0.017241379310344827
+          ]
+        },
+        "shift-erased repeated": {
+          "mean": 0.43333333333333335,
+          "ci": [
+            0.3703652547575199,
+            0.4971751412429379
+          ]
+        },
+        "pages": {
+          "mean": 0.3333333333333333,
+          "ci": [
+            0.2569832402234637,
+            0.4105310150375939
+          ]
+        },
+        "pages repeated": {
+          "mean": 0.022222222222222223,
+          "ci": [
+            0.0053475935828877,
+            0.0449438202247191
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "pages-erased repeated": {
+          "mean": 0.21666666666666667,
+          "ci": [
+            0.1589705882352941,
+            0.2777777777777778
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.11666666666666667,
+          "ci": [
+            0.06593406593406594,
+            0.1676300578034682
+          ]
+        },
+        "vote minus teach": {
+          "mean": 0.005555555555555556,
+          "ci": [
+            -0.02273051948051948,
+            0.03550295857988166
+          ]
+        },
+        "vote minus together": {
+          "mean": 0.03333333333333333,
+          "ci": [
+            -0.021739130434782608,
+            0.08333333333333333
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.011111111111111112,
+          "ci": [
+            -0.049730662983425405,
+            0.07216638029782357
+          ]
+        },
+        "vote minus pages": {
+          "mean": -0.16111111111111112,
+          "ci": [
+            -0.244910479529235,
+            -0.07878447395301333
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.1111111111111111,
+          "ci": [
+            -0.15873015873015872,
+            -0.06285714285714286
+          ]
+        },
+        "off minus together": {
+          "mean": -0.08333333333333333,
+          "ci": [
+            -0.14204545454545456,
+            -0.02717391304347826
+          ]
+        },
+        "off minus shift": {
+          "mean": -0.10555555555555556,
+          "ci": [
+            -0.16853932584269662,
+            -0.04371584699453552
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.2777777777777778,
+          "ci": [
+            -0.3652775094971347,
+            -0.19148936170212766
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.027777777777777776,
+          "ci": [
+            -0.02454366431871544,
+            0.07692307692307693
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.005555555555555556,
+          "ci": [
+            -0.06282797307404638,
+            0.07291666666666667
+          ]
+        },
+        "teach minus pages": {
+          "mean": -0.16666666666666666,
+          "ci": [
+            -0.25925925925925924,
+            -0.07557358089522391
+          ]
+        },
+        "together minus shift": {
+          "mean": -0.022222222222222223,
+          "ci": [
+            -0.07526881720430108,
+            0.03208556149732621
+          ]
+        },
+        "together minus pages": {
+          "mean": -0.19444444444444445,
+          "ci": [
+            -0.28813808574277167,
+            -0.1
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.17222222222222222,
+          "ci": [
+            -0.25,
+            -0.0898876404494382
+          ]
+        }
+      }
+    },
+    "zh": {
+      "pairs": 236,
+      "articles": 48,
+      "counts": {
+        "vote": {
+          "both": 15,
+          "same_address": 19,
+          "same_ink": 19
+        },
+        "vote-erased": {
+          "both": 1,
+          "same_address": 86,
+          "same_ink": 87
+        },
+        "off": {
+          "both": 1,
+          "same_address": 49,
+          "same_ink": 49
+        },
+        "off-erased": {
+          "both": 0,
+          "same_address": 93,
+          "same_ink": 93
+        },
+        "teach": {
+          "both": 18,
+          "same_address": 19,
+          "same_ink": 19
+        },
+        "teach-erased": {
+          "both": 0,
+          "same_address": 74,
+          "same_ink": 76
+        },
+        "together": {
+          "both": 15,
+          "same_address": 19,
+          "same_ink": 19
+        },
+        "together-erased": {
+          "both": 0,
+          "same_address": 79,
+          "same_ink": 80
+        },
+        "shift": {
+          "both": 3,
+          "same_address": 4,
+          "same_ink": 4
+        },
+        "shift-erased": {
+          "both": 0,
+          "same_address": 88,
+          "same_ink": 88
+        },
+        "pages": {
+          "both": 14,
+          "same_address": 9,
+          "same_ink": 9
+        },
+        "pages-erased": {
+          "both": 0,
+          "same_address": 54,
+          "same_ink": 58
+        }
+      },
+      "intervals": {
+        "vote": {
+          "mean": 0.0635593220338983,
+          "ci": [
+            0.034782608695652174,
+            0.09322033898305085
+          ]
+        },
+        "vote repeated": {
+          "mean": 0.08050847457627118,
+          "ci": [
+            0.04347355543007717,
+            0.12133891213389121
+          ]
+        },
+        "vote-erased": {
+          "mean": 0.00423728813559322,
+          "ci": [
+            0.0,
+            0.01293103448275862
+          ]
+        },
+        "vote-erased repeated": {
+          "mean": 0.3644067796610169,
+          "ci": [
+            0.31666666666666665,
+            0.41201716738197425
+          ]
+        },
+        "off": {
+          "mean": 0.00423728813559322,
+          "ci": [
+            0.0,
+            0.012875536480686695
+          ]
+        },
+        "off repeated": {
+          "mean": 0.2076271186440678,
+          "ci": [
+            0.15677966101694915,
+            0.2616033755274262
+          ]
+        },
+        "off-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "off-erased repeated": {
+          "mean": 0.3940677966101695,
+          "ci": [
+            0.33476394849785407,
+            0.4525963380489241
+          ]
+        },
+        "teach": {
+          "mean": 0.07627118644067797,
+          "ci": [
+            0.04310344827586207,
+            0.1125
+          ]
+        },
+        "teach repeated": {
+          "mean": 0.08050847457627118,
+          "ci": [
+            0.04310344827586207,
+            0.12083333333333333
+          ]
+        },
+        "teach-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "teach-erased repeated": {
+          "mean": 0.3135593220338983,
+          "ci": [
+            0.260485103132162,
+            0.36752136752136755
+          ]
+        },
+        "together": {
+          "mean": 0.0635593220338983,
+          "ci": [
+            0.03389830508474576,
+            0.0970464135021097
+          ]
+        },
+        "together repeated": {
+          "mean": 0.08050847457627118,
+          "ci": [
+            0.0502092050209205,
+            0.11392405063291139
+          ]
+        },
+        "together-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "together-erased repeated": {
+          "mean": 0.3347457627118644,
+          "ci": [
+            0.2803347280334728,
+            0.39316239316239315
+          ]
+        },
+        "shift": {
+          "mean": 0.012711864406779662,
+          "ci": [
+            0.0,
+            0.027030084383025517
+          ]
+        },
+        "shift repeated": {
+          "mean": 0.01694915254237288,
+          "ci": [
+            0.0041841004184100415,
+            0.03389830508474576
+          ]
+        },
+        "shift-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "shift-erased repeated": {
+          "mean": 0.3728813559322034,
+          "ci": [
+            0.3125,
+            0.4351464435146444
+          ]
+        },
+        "pages": {
+          "mean": 0.059322033898305086,
+          "ci": [
+            0.029535864978902954,
+            0.09361702127659574
+          ]
+        },
+        "pages repeated": {
+          "mean": 0.038135593220338986,
+          "ci": [
+            0.016877637130801686,
+            0.0625
+          ]
+        },
+        "pages-erased": {
+          "mean": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "pages-erased repeated": {
+          "mean": 0.2288135593220339,
+          "ci": [
+            0.1794871794871795,
+            0.2777777777777778
+          ]
+        },
+        "vote minus off": {
+          "mean": 0.059322033898305086,
+          "ci": [
+            0.03346931659693166,
+            0.08898305084745763
+          ]
+        },
+        "vote minus teach": {
+          "mean": -0.012711864406779662,
+          "ci": [
+            -0.04201680672268908,
+            0.012875536480686695
+          ]
+        },
+        "vote minus together": {
+          "mean": 0.0,
+          "ci": [
+            -0.034482758620689655,
+            0.03418803418803419
+          ]
+        },
+        "vote minus shift": {
+          "mean": 0.05084745762711865,
+          "ci": [
+            0.01694915254237288,
+            0.0847457627118644
+          ]
+        },
+        "vote minus pages": {
+          "mean": 0.00423728813559322,
+          "ci": [
+            -0.03418803418803419,
+            0.04291845493562232
+          ]
+        },
+        "off minus teach": {
+          "mean": -0.07203389830508475,
+          "ci": [
+            -0.10833333333333334,
+            -0.0391304347826087
+          ]
+        },
+        "off minus together": {
+          "mean": -0.059322033898305086,
+          "ci": [
+            -0.09205020920502092,
+            -0.029914529914529916
+          ]
+        },
+        "off minus shift": {
+          "mean": -0.00847457627118644,
+          "ci": [
+            -0.025423728813559324,
+            0.008368200836820083
+          ]
+        },
+        "off minus pages": {
+          "mean": -0.05508474576271186,
+          "ci": [
+            -0.08898305084745763,
+            -0.02531645569620253
+          ]
+        },
+        "teach minus together": {
+          "mean": 0.012711864406779662,
+          "ci": [
+            -0.01694915254237288,
+            0.04219409282700422
+          ]
+        },
+        "teach minus shift": {
+          "mean": 0.0635593220338983,
+          "ci": [
+            0.02586206896551724,
+            0.1016949152542373
+          ]
+        },
+        "teach minus pages": {
+          "mean": 0.01694915254237288,
+          "ci": [
+            -0.02127659574468085,
+            0.058823529411764705
+          ]
+        },
+        "together minus shift": {
+          "mean": 0.05084745762711865,
+          "ci": [
+            0.02100840336134454,
+            0.08438818565400844
+          ]
+        },
+        "together minus pages": {
+          "mean": 0.00423728813559322,
+          "ci": [
+            -0.03829787234042553,
+            0.046610169491525424
+          ]
+        },
+        "shift minus pages": {
+          "mean": -0.046610169491525424,
+          "ci": [
+            -0.0811965811965812,
+            -0.01293103448275862
+          ]
+        }
+      }
+    }
+  },
+  "outcome": {
+    "required_documents": 200,
+    "actual_documents": 1,
+    "qualifies": false,
+    "paragraph_diagnostics": {
+      "clean vs teach": false,
+      "clean vs together": false,
+      "mlqa_en retention": true,
+      "mlqa_zh retention": true,
+      "clean erased": true,
+      "mlqa_en erased": true,
+      "mlqa_zh erased": true
+    },
+    "all_diagnostics": false,
+    "primary": "single empty document container"
+  }
+}
