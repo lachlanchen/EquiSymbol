@@ -28,7 +28,7 @@ FREEZE = PUBLIC / "freeze.json"
 DEST = PRIVATE / "replies"
 ARMS = ("budget", "copies", "substitute", "more", "pages")
 FILES = ("answers.gz", "logits.bin", "answers.zip")
-JOB = "312d0a760992cbe169d263d26ba3f9abf292a0546a4ff3d58a2935818b24dc5f"
+JOB = "0c694c6c37f9458e886157e6addeb879c31d26b99606df5ec34bf53f1f03edb4"
 PLAN = "b184208823af984fd6da1db110111ef9fd40fc729bac233cae4cbea484d212a3"
 CODE = (
     *data.CODE,
@@ -69,7 +69,11 @@ def authenticate(copies, budget, more):
         if fresh:
             assert fit["projection"] == meta["projection"] and fit["served"] == fit["parameters"]
             assert len(fit["precheck"]) == 2 and all(
-                c["initial_identical"] and c["max_features_error"] <= 2**-22 for c in fit["precheck"]
+                c["initial_identical"]
+                and c["frozen_identical"]
+                and c["trainable_identical"]
+                and c["max_features_error"] <= 2**-22
+                for c in fit["precheck"]
             )
         applied[name] = fit
     assert applied["copies"]["origin"] == applied["budget"]["origin"]

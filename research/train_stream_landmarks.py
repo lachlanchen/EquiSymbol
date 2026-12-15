@@ -20,7 +20,7 @@ from research.stream_legend import read, write, sha
 
 PUBLIC = Path("evidence/stream-v1/page-encoder/glance/landmarks/")
 PRIVATE = Path(".local/stream-v1/page-encoder/glance/landmarks/")
-REG = PUBLIC / "jobs.json"
+REG = PUBLIC / "jobs-v2.json"
 FIXED = "6adc6b6f2c776ab8c4d6eb54215a50fd3e0edd586e269aaa4a1ea0e1f852a323"
 CODE = (
     *prev.CODES,
@@ -123,9 +123,25 @@ def precheck(parent, net, sources):
         table = sources[1 + int(pairs)]
         ix = prev.interleave(ids[:1]) if pairs else ids[:1]
         page, _ = table.get(size, ix)
-        original = parent(page, table.bank)
-        prepared = net(page, table.bank)
-        assert torch.equal(prepared, original)
+        # Even under no_grad a strided linear projection can dispatch
+        # differently according to its weight's requires_grad bit. Test
+        # exact equality under BOTH matched metadata settings. Do not
+        # change the training path, optimizer or parent weights.
+        assert all(not w.requires_grad for w in parent.parameters())
+        assert all(w.requires_grad for w in net.parameters())
+        try:
+            original = parent(page, table.bank)
+            frozen = net.requires_grad_(False)(page, table.bank)
+            assert torch.equal(original, frozen)
+            prepared = net.requires_grad_(True)(page, table.bank)
+            trainable = parent.requires_grad_(True)(page, table.bank)
+            assert torch.equal(trainable, prepared)
+        finally:
+            parent.requires_grad_(False)
+            net.requires_grad_(True)
+        mask = torch.isfinite(original)
+        assert torch.equal(mask, torch.isfinite(prepared))
+        mixed = (original[mask] - prepared[mask]).abs().max().item()
         f = features(page.source, page.sizes, net.extension.method)
         ref = features(page.source.cpu(), page.sizes.cpu(), net.extension.method)
         err = (ref - f.cpu()).abs().max().item()
@@ -135,6 +151,9 @@ def precheck(parent, net, sources):
                 paired=pairs,
                 n=len(ix),
                 initial_identical=True,
+                trainable_identical=True,
+                frozen_identical=True,
+                mixed_flag_max_error=mixed,
                 max_features_error=err,
                 nonzero=ref.count_nonzero().item(),
             )
