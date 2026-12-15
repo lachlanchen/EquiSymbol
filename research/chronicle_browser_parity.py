@@ -68,9 +68,9 @@ def open_page(p, src):
     return endpoint
 
 
-def exercise(page, cases, d):
+def exercise(page, cases, d, src=DEFAULT):
     start = time.perf_counter()
-    reader = open_page(page, DEFAULT)
+    reader = open_page(page, src)
     restore = time.perf_counter() - start
     begin = time.perf_counter()
     try:

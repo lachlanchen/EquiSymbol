@@ -146,7 +146,45 @@ def release(pins, *, preview=False):
     return base
 
 
+def common_forms(font):
+    """Portable question ink, including unattested requests.
+
+    The catalogue and its lookup keys are fixed. This extends the type case for
+    running text, independently of any request list or answer vocabulary.
+    """
+    import base64
+    import gzip
+
+    labels = font["chars"]
+    known = set(labels)
+    masks = bytearray(gzip.decompress(base64.b64decode(font["tiles"]["data"], validate=True)))
+    if (
+        len(masks) != len(labels) * 1024
+        or len(known) != len(labels)
+        or sha(masks) != font["tiles"]["sha"]
+    ):
+        raise ValueError("Incomplete primary print case")
+    for name, digest in font["fonts"].items():
+        read(ink.load_font(name)[2], digest)
+    extra = []
+    for a, b in ((0x3400, 0x4DC0), (0x4E00, 0xA000)):
+        for c in range(a, b):
+            label = chr(c)
+            if label in known:
+                continue
+            try:
+                cell = ink.print_cell(label)
+            except ValueError:
+                continue
+            extra.append(label)
+            masks.extend(cell)
+    if set(extra).intersection(font["absent"]):
+        raise ValueError("Printed heading set changed")
+    return dict(font, chars=labels + "".join(extra), tiles=pack(bytes(masks)))
+
+
 def render(data):
+    data["font"] = common_forms(data["font"])
     src = script()
     body = (HOME / "chronicle.html").read_text()
     style = (HOME / "chronicle.css").read_text()
