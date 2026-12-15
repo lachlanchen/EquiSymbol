@@ -1,0 +1,435 @@
+{
+  "bindings": {
+    "protocol": "d7ae71b20cfbb7d238404b8fb0bed71fde500a2ab2bcb890edecb207ed942539",
+    "archive": "f3f8c79f3f8050e85073bcd2744c84695a39ca1dc06dd4f892b1d0def837b82a",
+    "program": "a70ee1132251e5bbe467f98405989e5e5d1102af88c80a0e843b6d1d8b81a18b",
+    "lookup": "6f43f6676e6c4f26782c9af113d916f82ec7a806e77de861073ba33373b828c6",
+    "verify": "eb98bae4f61540a79807b952dbd9af2ce61fb2e28f32dc6e3c554648febf3fdc"
+  },
+  "encoders": {
+    "detached": {
+      "parameters": 310224,
+      "weight_bytes": 1240896,
+      "file_bytes": 1243520,
+      "sha256": "bc32eef2e71524c536031f7995ceae356a953ffc61c7b32fa4135b9506117e4a"
+    },
+    "qwen": {
+      "parameters": 406957056,
+      "visual_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "sources": "3126c8479e515f6164aa36c6cb05c298a4f35b0a17f27671dc3cdcaf2d36c936",
+      "runtime": "dd63ed3b124232735b3dca1bfa28f9d6b0d3f7182afcb75dde8f3e724b2b22da",
+      "weight_bytes": 813914112
+    },
+    "half": {
+      "source": "detached",
+      "parameters": 310224,
+      "weight_bytes": 620448,
+      "layout": "channels_last",
+      "gallery": "unchanged_float32"
+    }
+  },
+  "validation": {
+    "qwen": [
+      {
+        "count": 262144,
+        "min_cos": 0.9999998807907104,
+        "max_abs": 0.0,
+        "reversed_min_cos": 0.9999998807907104
+      },
+      {
+        "count": 262144,
+        "min_cos": 0.9999998807907104,
+        "max_abs": 0.0,
+        "reversed_min_cos": 0.9999998807907104
+      }
+    ]
+  },
+  "device_load_and_validation_seconds": 12.284131422638893,
+  "n": 55525,
+  "keys": 20975,
+  "preparation": {
+    "single": {
+      "detached_eager": {
+        "seconds": 0.06167394295334816,
+        "allocated_change": 10740224
+      },
+      "qwen_eager": {
+        "seconds": 0.0039033032953739166,
+        "allocated_change": 343950336
+      },
+      "half_eager": {
+        "seconds": 0.0030664540827274323,
+        "allocated_change": 10740224
+      },
+      "detached_graph": {
+        "seconds": 0.1992286667227745,
+        "allocated_change": 19261440
+      },
+      "qwen_graph": {
+        "seconds": 0.07587990164756775,
+        "allocated_change": 353519104
+      },
+      "half_graph": {
+        "seconds": 0.21994748711585999,
+        "allocated_change": 19260416
+      }
+    },
+    "batch": {
+      "detached_eager": {
+        "seconds": 0.0005160439759492874,
+        "allocated_change": 11001344
+      },
+      "qwen_eager": {
+        "seconds": 0.0012621302157640457,
+        "allocated_change": 344211456
+      },
+      "half_eager": {
+        "seconds": 0.00029193609952926636,
+        "allocated_change": 11001344
+      },
+      "detached_graph": {
+        "seconds": 0.031946947798132896,
+        "allocated_change": 19524096
+      },
+      "qwen_graph": {
+        "seconds": 0.12444881349802017,
+        "allocated_change": 353781760
+      },
+      "half_graph": {
+        "seconds": 0.025055523961782455,
+        "allocated_change": 19523072
+      }
+    }
+  },
+  "timings": {
+    "single": {
+      "panel": 64,
+      "width": 1,
+      "schedule": [
+        [
+          "detached_eager",
+          "qwen_eager",
+          "half_eager",
+          "detached_graph",
+          "qwen_graph",
+          "half_graph"
+        ],
+        [
+          "qwen_eager",
+          "half_eager",
+          "detached_graph",
+          "qwen_graph",
+          "half_graph",
+          "detached_eager"
+        ],
+        [
+          "half_eager",
+          "detached_graph",
+          "qwen_graph",
+          "half_graph",
+          "detached_eager",
+          "qwen_eager"
+        ],
+        [
+          "detached_graph",
+          "qwen_graph",
+          "half_graph",
+          "detached_eager",
+          "qwen_eager",
+          "half_eager"
+        ],
+        [
+          "qwen_graph",
+          "half_graph",
+          "detached_eager",
+          "qwen_eager",
+          "half_eager",
+          "detached_graph"
+        ]
+      ],
+      "runs": {
+        "detached_eager": {
+          "warm": 0.08033196069300175,
+          "times": [
+            0.08314146287739277,
+            0.03137320652604103,
+            0.037409789860248566,
+            0.09179368242621422,
+            0.027554191648960114
+          ],
+          "median": 0.037409789860248566,
+          "per_second": 1710.782130535463,
+          "digest": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7"
+        },
+        "qwen_eager": {
+          "warm": 0.794933557510376,
+          "times": [
+            0.8002172093838453,
+            0.7532325927168131,
+            0.6104021314531565,
+            0.7982340436428785,
+            0.27059753239154816
+          ],
+          "median": 0.7532325927168131,
+          "per_second": 84.967114565715,
+          "digest": "c8543150a95252466fcbebbd3f76c6a4480cbecf905a33efbd01d41cf8d5f994"
+        },
+        "half_eager": {
+          "warm": 0.10139537043869495,
+          "times": [
+            0.0970919318497181,
+            0.08916981518268585,
+            0.039849935099482536,
+            0.07692427560687065,
+            0.09996646456420422
+          ],
+          "median": 0.08916981518268585,
+          "per_second": 717.7316659104943,
+          "digest": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7"
+        },
+        "detached_graph": {
+          "warm": 0.012095345184206963,
+          "times": [
+            0.011571742594242096,
+            0.011507358402013779,
+            0.011615388095378876,
+            0.011548105627298355,
+            0.011553900316357613
+          ],
+          "median": 0.011553900316357613,
+          "per_second": 5539.254991614478,
+          "digest": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7"
+        },
+        "qwen_graph": {
+          "warm": 0.1853143870830536,
+          "times": [
+            0.18247805908322334,
+            0.18243600241839886,
+            0.18250883929431438,
+            0.18262740969657898,
+            0.18234173022210598
+          ],
+          "median": 0.18247805908322334,
+          "per_second": 350.7270973920833,
+          "digest": "c8543150a95252466fcbebbd3f76c6a4480cbecf905a33efbd01d41cf8d5f994"
+        },
+        "half_graph": {
+          "warm": 0.01122465543448925,
+          "times": [
+            0.011013038456439972,
+            0.010986503213644028,
+            0.01095266081392765,
+            0.011104995384812355,
+            0.010934516787528992
+          ],
+          "median": 0.010986503213644028,
+          "per_second": 5825.329384195605,
+          "digest": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7"
+        }
+      }
+    },
+    "batch": {
+      "panel": 2048,
+      "width": 256,
+      "schedule": [
+        [
+          "detached_eager",
+          "qwen_eager",
+          "half_eager",
+          "detached_graph",
+          "qwen_graph",
+          "half_graph"
+        ],
+        [
+          "qwen_eager",
+          "half_eager",
+          "detached_graph",
+          "qwen_graph",
+          "half_graph",
+          "detached_eager"
+        ],
+        [
+          "half_eager",
+          "detached_graph",
+          "qwen_graph",
+          "half_graph",
+          "detached_eager",
+          "qwen_eager"
+        ],
+        [
+          "detached_graph",
+          "qwen_graph",
+          "half_graph",
+          "detached_eager",
+          "qwen_eager",
+          "half_eager"
+        ],
+        [
+          "qwen_graph",
+          "half_graph",
+          "detached_eager",
+          "qwen_eager",
+          "half_eager",
+          "detached_graph"
+        ]
+      ],
+      "runs": {
+        "detached_eager": {
+          "warm": 0.006131509318947792,
+          "times": [
+            0.011408811435103416,
+            0.010728241875767708,
+            0.012592140585184097,
+            0.012440526857972145,
+            0.010938169434666634
+          ],
+          "median": 0.011408811435103416,
+          "per_second": 179510.37333289362,
+          "digest": "3cca224536490e3e1124a0f126c3e4b2e26f511c519b853d32159a82ccfa1389"
+        },
+        "qwen_eager": {
+          "warm": 0.30689748004078865,
+          "times": [
+            0.3233156353235245,
+            0.31244498677551746,
+            0.3125461973249912,
+            0.3206872995942831,
+            0.32135009951889515
+          ],
+          "median": 0.3206872995942831,
+          "per_second": 6386.28346863447,
+          "digest": "75e76b71f5b37045d83abae175f0cc66bfe0b995e7ae89a93b1c4b812989ce53"
+        },
+        "half_eager": {
+          "warm": 0.005540680140256882,
+          "times": [
+            0.013133779168128967,
+            0.012850215658545494,
+            0.012117952108383179,
+            0.013155607506632805,
+            0.013140825554728508
+          ],
+          "median": 0.013133779168128967,
+          "per_second": 155933.7928392896,
+          "digest": "a83497133e68b9655c16db759f105fd6973269d1b91321ea4cfb69959112b2c7"
+        },
+        "detached_graph": {
+          "warm": 0.005805036053061485,
+          "times": [
+            0.0059889983385801315,
+            0.0060740187764167786,
+            0.005937857553362846,
+            0.006208833307027817,
+            0.00616484135389328
+          ],
+          "median": 0.0060740187764167786,
+          "per_second": 337173.80129802105,
+          "digest": "3cca224536490e3e1124a0f126c3e4b2e26f511c519b853d32159a82ccfa1389"
+        },
+        "qwen_graph": {
+          "warm": 0.30335218273103237,
+          "times": [
+            0.31386031024158,
+            0.31465268321335316,
+            0.3106733728200197,
+            0.31653264351189137,
+            0.3054945170879364
+          ],
+          "median": 0.31386031024158,
+          "per_second": 6525.1958695371295,
+          "digest": "75e76b71f5b37045d83abae175f0cc66bfe0b995e7ae89a93b1c4b812989ce53"
+        },
+        "half_graph": {
+          "warm": 0.004288395866751671,
+          "times": [
+            0.0040824152529239655,
+            0.004233589395880699,
+            0.004062781110405922,
+            0.004268864169716835,
+            0.004111083224415779
+          ],
+          "median": 0.004111083224415779,
+          "per_second": 498165.541343678,
+          "digest": "a83497133e68b9655c16db759f105fd6973269d1b91321ea4cfb69959112b2c7"
+        }
+      }
+    }
+  },
+  "full": {
+    "detached_eager": {
+      "seconds": 0.28069896437227726,
+      "digest": "bcf05109a8a54d7af893f6edba3cf3623043523da9c21ea7647f065d0137fa44"
+    },
+    "qwen_eager": {
+      "seconds": 8.671045251190662,
+      "digest": "56531702c05fd394cddb63a5f9e9552fb8563170c035dcfe895a0e73e913e02e"
+    },
+    "half_eager": {
+      "seconds": 0.3312883209437132,
+      "digest": "bf8d9a1d993ae873af53acee9fea6e30e174f795d5bda48b8a4b36eb2acf26fd"
+    },
+    "detached_graph": {
+      "seconds": 0.14301201701164246,
+      "digest": "bcf05109a8a54d7af893f6edba3cf3623043523da9c21ea7647f065d0137fa44"
+    },
+    "qwen_graph": {
+      "seconds": 8.50934143923223,
+      "digest": "56531702c05fd394cddb63a5f9e9552fb8563170c035dcfe895a0e73e913e02e"
+    },
+    "half_graph": {
+      "seconds": 0.09719608910381794,
+      "digest": "bf8d9a1d993ae873af53acee9fea6e30e174f795d5bda48b8a4b36eb2acf26fd"
+    }
+  },
+  "files": {
+    "batch_qwen_graph.npy": "75e76b71f5b37045d83abae175f0cc66bfe0b995e7ae89a93b1c4b812989ce53",
+    "qwen_eager.npy": "56531702c05fd394cddb63a5f9e9552fb8563170c035dcfe895a0e73e913e02e",
+    "single_qwen_eager.npy": "c8543150a95252466fcbebbd3f76c6a4480cbecf905a33efbd01d41cf8d5f994",
+    "single_detached_graph.npy": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7",
+    "batch_half_graph.npy": "a83497133e68b9655c16db759f105fd6973269d1b91321ea4cfb69959112b2c7",
+    "batch_detached_eager.npy": "3cca224536490e3e1124a0f126c3e4b2e26f511c519b853d32159a82ccfa1389",
+    "single_half_eager.npy": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7",
+    "half_eager.npy": "bf8d9a1d993ae873af53acee9fea6e30e174f795d5bda48b8a4b36eb2acf26fd",
+    "detached_graph.npy": "bcf05109a8a54d7af893f6edba3cf3623043523da9c21ea7647f065d0137fa44",
+    "batch_half_eager.npy": "a83497133e68b9655c16db759f105fd6973269d1b91321ea4cfb69959112b2c7",
+    "single_detached_eager.npy": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7",
+    "half_graph.npy": "bf8d9a1d993ae873af53acee9fea6e30e174f795d5bda48b8a4b36eb2acf26fd",
+    "batch_detached_graph.npy": "3cca224536490e3e1124a0f126c3e4b2e26f511c519b853d32159a82ccfa1389",
+    "detached_eager.npy": "bcf05109a8a54d7af893f6edba3cf3623043523da9c21ea7647f065d0137fa44",
+    "batch_qwen_eager.npy": "75e76b71f5b37045d83abae175f0cc66bfe0b995e7ae89a93b1c4b812989ce53",
+    "single_half_graph.npy": "5433cce36f0b8ae5502f73c6b545e904d8831daffae2c93976c45913b45fcde7",
+    "qwen_graph.npy": "56531702c05fd394cddb63a5f9e9552fb8563170c035dcfe895a0e73e913e02e",
+    "single_qwen_graph.npy": "c8543150a95252466fcbebbd3f76c6a4480cbecf905a33efbd01d41cf8d5f994"
+  },
+  "cost": {
+    "wall_seconds": 41.357208877801895,
+    "cpu_seconds": 39.841620578,
+    "allocated": 2162948608,
+    "reserved": 2736783360,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 6086610944,
+    "swap": 0
+  },
+  "energy_mJ": [
+    {
+      "time": 1797352306.9247124,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 683772523163
+        }
+      ]
+    },
+    {
+      "time": 1797352348.090735,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 683781007671
+        }
+      ]
+    }
+  ]
+}
