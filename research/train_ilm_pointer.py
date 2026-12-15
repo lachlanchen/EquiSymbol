@@ -4,6 +4,7 @@ from math import sqrt
 from time import perf_counter
 from hashlib import sha256
 import sys
+import numpy as np
 
 import torch
 from torch.nn import functional as F
@@ -45,6 +46,7 @@ def bindings(panel):
     return dict(
         panel=panel,
         study=data.PROTOCOL,
+        accounting=sha(BASE / "batching.md"),
         earlier=old.PIN,
         base=src.WRITER,
         base_weights=prior["base_weights"],
@@ -68,7 +70,10 @@ def verified(pin):
             and item["extra"] == (385 if arm == "shared" else 2945)
         )
     assert len(doc["passes"]) == 5 and all(
-        r["rows"] == 129440 and r["decisions"] == doc["decisions"] > 0 for r in doc["passes"]
+        r["rows"] == 129440
+        and r["actions"] == 1027331
+        and r["decisions"] == doc["decisions"] + r["gate"]["added"] - r["gate"]["removed"] > 0
+        for r in doc["passes"]
     )
     return doc
 
@@ -84,9 +89,10 @@ def observe(model, full, x, y, views, step):
         mem = model.encode(batch.pixels, batch.roles)
         hidden, _ = model.decode(mem, batch.history)
     h, k = hidden.float(), mem.visible.float()
-    gate = F.linear(h, full.gate, full.offset).squeeze(-1) > 0
-    mask = (batch.event == src.singles.DRAW) & gate & mem.cells.any(1)[:, None]
-    return h, k, mask, mem.cells
+    gate = F.linear(h, full.gate, full.offset).squeeze(-1)
+    enabled = (batch.event == src.singles.DRAW) & mem.cells.any(1)[:, None]
+    score = gate.masked_fill(~enabled, 0)
+    return h, k, score > 0, mem.cells, score
 
 
 def compare(pred, gold, mask, allowed):
@@ -209,16 +215,29 @@ def main(panel):
         evaluation = {}
         files = {}
         a = b = opt = None
+        sizes = stat[:, 0].astype("int64")
+        begin = sizes.cumsum() - sizes
+        assert sizes.sum() == 1027331
+        initial_scores = None
         for phase, order in enumerate([0, 0, 1, 2, 0]):
             tick = perf_counter()
             samples = hits = changes = 0
+            visited = np.zeros(len(index), dtype=bool)
+            scores = np.full(sizes.sum(), np.nan, dtype=np.float32)
             counters = {}
             if phase == 4:
                 test = {name: pu.bind(model, file(name), info["sha"]) for name, info in files.items()}
                 test["rank4"] = small
             for j, (s, t, ids) in enumerate(plans[order]):
                 x, y = archive.pack(table[ids], s, t)
-                h, k, active, cells = observe(model, full, x, y, views, j)
+                h, k, active, cells, scores0 = observe(model, full, x, y, views, j)
+                assert not visited[ids].any() and len(np.unique(ids)) == len(ids)
+                visited[ids] = True
+                js = np.arange(t, dtype=np.int64)[None, :]
+                index0 = begin[ids, None] + js
+                keep = js < sizes[ids, None]
+                assert np.array_equal(keep, y[:, :, 0] != src.singles.IGNORE)
+                scores[index0[keep]] = scores0.cpu().numpy()[keep]
                 samples += len(ids)
                 n = int(active.sum())
                 hits += n
@@ -258,7 +277,25 @@ def main(panel):
                         round(perf_counter() - tick, 2),
                         flush=True,
                     )
-            assert samples == len(index) and hits == int(moments.n) > 0
+            assert samples == len(index) and visited.all()
+            assert np.isfinite(scores).all() and hits == int((scores > 0).sum()) > 0
+            if initial_scores is None:
+                initial_scores = scores
+            added = (scores > 0) & (initial_scores <= 0)
+            removed = (scores <= 0) & (initial_scores > 0)
+            altered = added | removed
+            mask_audit = dict(
+                added=int(added.sum()),
+                removed=int(removed.sum()),
+                largest_change=float(np.abs(scores - initial_scores).max()),
+                largest_flip_margin=float(np.abs(initial_scores[altered]).max(initial=0)),
+                mask=sha256(np.packbits(scores > 0).tobytes()).hexdigest(),
+                scores=sha256(scores.tobytes()).hexdigest(),
+            )
+            print("training gate", phase, samples, hits, mask_audit, flush=True)
+            assert hits == int(moments.n) + mask_audit["added"] - mask_audit["removed"]
+            if order == 0:
+                assert not altered.any()
             if phase == 0:
                 xx, yy = moments.matrices()
                 summary = save({"query": xx, "keys": yy})
@@ -293,6 +330,8 @@ def main(panel):
                     order=orders[order],
                     rows=samples,
                     decisions=hits,
+                    actions=len(scores),
+                    gate=mask_audit,
                     stats=progress,
                     updates=changes,
                     seconds=perf_counter() - tick,
