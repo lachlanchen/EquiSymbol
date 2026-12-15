@@ -1,0 +1,824 @@
+{
+  "freeze": "0843229f5dd81d591f8b5c2dd6595b5592078a3de0829e64d7acb510b13ffc5e",
+  "audit": "3fac0b2c615bd05a1246dc1a105edeadc5ab0a59c53c61966f81f76f19fd0243",
+  "code": "c8e0fe59e230f1a674909bda0d12d9b192b7641441280882c51cad12e4aeca91",
+  "seed": 170402,
+  "reps": 10000,
+  "datasets": {
+    "mlqa_en": {
+      "n": 374,
+      "articles": 374,
+      "tally": {
+        "intact": {
+          "conditional": {
+            "exact": 118,
+            "picture": 118,
+            "begin": 145,
+            "end": 150,
+            "above_96": 0,
+            "maximum": 82
+          },
+          "greedy": {
+            "exact": 116,
+            "picture": 116,
+            "begin": 147,
+            "end": 146,
+            "above_96": 0,
+            "maximum": 82
+          },
+          "four": {
+            "exact": 118,
+            "picture": 118,
+            "begin": 145,
+            "end": 150,
+            "above_96": 0,
+            "maximum": 82
+          },
+          "more": {
+            "exact": 118,
+            "picture": 118,
+            "begin": 149,
+            "end": 158,
+            "above_96": 0,
+            "maximum": 63
+          }
+        },
+        "erased": {
+          "conditional": {
+            "exact": 15,
+            "picture": 15,
+            "begin": 24,
+            "end": 32,
+            "above_96": 0,
+            "maximum": 88
+          },
+          "greedy": {
+            "exact": 15,
+            "picture": 15,
+            "begin": 25,
+            "end": 30,
+            "above_96": 0,
+            "maximum": 88
+          },
+          "four": {
+            "exact": 15,
+            "picture": 15,
+            "begin": 24,
+            "end": 32,
+            "above_96": 0,
+            "maximum": 88
+          },
+          "more": {
+            "exact": 21,
+            "picture": 21,
+            "begin": 31,
+            "end": 32,
+            "above_96": 0,
+            "maximum": 88
+          }
+        }
+      },
+      "contrasts": {
+        "intact_greedy": {
+          "delta": 0.0053475935828877,
+          "ci": [
+            -0.008021390374331552,
+            0.01871657754010695
+          ],
+          "gains": 4,
+          "losses": 2
+        },
+        "intact_four": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "intact_more": {
+          "delta": 0.0,
+          "ci": [
+            -0.029411764705882353,
+            0.029411764705882353
+          ],
+          "gains": 17,
+          "losses": 17
+        },
+        "erased_conditional": {
+          "delta": 0.27540106951871657,
+          "ci": [
+            0.22727272727272727,
+            0.3235294117647059
+          ],
+          "gains": 110,
+          "losses": 7
+        }
+      },
+      "qualifies": true,
+      "strata": {
+        "over_960": {
+          "n": 0,
+          "exact": {
+            "conditional": 0,
+            "greedy": 0,
+            "four": 0,
+            "more": 0
+          }
+        },
+        "over_96": {
+          "n": 0,
+          "exact": {
+            "conditional": 0,
+            "greedy": 0,
+            "four": 0,
+            "more": 0
+          }
+        },
+        "within": {
+          "n": 374,
+          "exact": {
+            "conditional": 118,
+            "greedy": 116,
+            "four": 118,
+            "more": 118
+          }
+        }
+      },
+      "search": {
+        "total_starts": 171461,
+        "evaluated_starts": 1504,
+        "start_fraction": 0.008771674024996939,
+        "quantiles": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          8.0
+        ],
+        "legal": 47820609,
+        "visited": 430767,
+        "padded": 515380,
+        "terminated": 374,
+        "visited_fraction": 0.009007978129262219,
+        "processed_fraction": 0.010777361701939011,
+        "same_address": {
+          "four": 374,
+          "greedy": 337,
+          "more": 232
+        }
+      }
+    },
+    "mlqa_zh": {
+      "n": 529,
+      "articles": 529,
+      "tally": {
+        "intact": {
+          "conditional": {
+            "exact": 35,
+            "picture": 35,
+            "begin": 82,
+            "end": 63,
+            "above_96": 0,
+            "maximum": 92
+          },
+          "greedy": {
+            "exact": 34,
+            "picture": 34,
+            "begin": 87,
+            "end": 65,
+            "above_96": 0,
+            "maximum": 92
+          },
+          "four": {
+            "exact": 35,
+            "picture": 35,
+            "begin": 82,
+            "end": 63,
+            "above_96": 0,
+            "maximum": 92
+          },
+          "more": {
+            "exact": 36,
+            "picture": 36,
+            "begin": 75,
+            "end": 68,
+            "above_96": 0,
+            "maximum": 92
+          }
+        },
+        "erased": {
+          "conditional": {
+            "exact": 6,
+            "picture": 6,
+            "begin": 37,
+            "end": 18,
+            "above_96": 0,
+            "maximum": 82
+          },
+          "greedy": {
+            "exact": 5,
+            "picture": 5,
+            "begin": 41,
+            "end": 20,
+            "above_96": 0,
+            "maximum": 85
+          },
+          "four": {
+            "exact": 6,
+            "picture": 6,
+            "begin": 37,
+            "end": 18,
+            "above_96": 0,
+            "maximum": 82
+          },
+          "more": {
+            "exact": 8,
+            "picture": 8,
+            "begin": 28,
+            "end": 18,
+            "above_96": 0,
+            "maximum": 77
+          }
+        }
+      },
+      "contrasts": {
+        "intact_greedy": {
+          "delta": 0.001890359168241966,
+          "ci": [
+            -0.00945179584120983,
+            0.013232514177693762
+          ],
+          "gains": 5,
+          "losses": 4
+        },
+        "intact_four": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "intact_more": {
+          "delta": -0.001890359168241966,
+          "ci": [
+            -0.020793950850661626,
+            0.017013232514177693
+          ],
+          "gains": 13,
+          "losses": 14
+        },
+        "erased_conditional": {
+          "delta": 0.054820415879017016,
+          "ci": [
+            0.034026465028355386,
+            0.07750472589792061
+          ],
+          "gains": 33,
+          "losses": 4
+        }
+      },
+      "qualifies": true,
+      "strata": {
+        "over_960": {
+          "n": 0,
+          "exact": {
+            "conditional": 0,
+            "greedy": 0,
+            "four": 0,
+            "more": 0
+          }
+        },
+        "over_96": {
+          "n": 0,
+          "exact": {
+            "conditional": 0,
+            "greedy": 0,
+            "four": 0,
+            "more": 0
+          }
+        },
+        "within": {
+          "n": 529,
+          "exact": {
+            "conditional": 35,
+            "greedy": 34,
+            "four": 35,
+            "more": 36
+          }
+        }
+      },
+      "search": {
+        "total_starts": 112162,
+        "evaluated_starts": 2192,
+        "start_fraction": 0.019543160785292703,
+        "quantiles": [
+          4.0,
+          4.0,
+          4.0,
+          8.0,
+          8.0
+        ],
+        "legal": 16943507,
+        "visited": 277288,
+        "padded": 338376,
+        "terminated": 529,
+        "visited_fraction": 0.016365443116351297,
+        "processed_fraction": 0.019970836025859345,
+        "same_address": {
+          "four": 527,
+          "greedy": 429,
+          "more": 262
+        }
+      }
+    },
+    "xquad_en": {
+      "n": 1190,
+      "articles": 48,
+      "tally": {
+        "intact": {
+          "conditional": {
+            "exact": 428,
+            "picture": 428,
+            "begin": 523,
+            "end": 549,
+            "above_96": 0,
+            "maximum": 93
+          },
+          "greedy": {
+            "exact": 416,
+            "picture": 416,
+            "begin": 515,
+            "end": 542,
+            "above_96": 0,
+            "maximum": 93
+          },
+          "four": {
+            "exact": 428,
+            "picture": 428,
+            "begin": 523,
+            "end": 549,
+            "above_96": 0,
+            "maximum": 93
+          },
+          "more": {
+            "exact": 432,
+            "picture": 432,
+            "begin": 515,
+            "end": 563,
+            "above_96": 0,
+            "maximum": 77
+          }
+        },
+        "erased": {
+          "conditional": {
+            "exact": 33,
+            "picture": 33,
+            "begin": 47,
+            "end": 59,
+            "above_96": 0,
+            "maximum": 94
+          },
+          "greedy": {
+            "exact": 25,
+            "picture": 25,
+            "begin": 45,
+            "end": 56,
+            "above_96": 0,
+            "maximum": 94
+          },
+          "four": {
+            "exact": 33,
+            "picture": 33,
+            "begin": 47,
+            "end": 59,
+            "above_96": 0,
+            "maximum": 94
+          },
+          "more": {
+            "exact": 35,
+            "picture": 35,
+            "begin": 50,
+            "end": 63,
+            "above_96": 0,
+            "maximum": 75
+          }
+        }
+      },
+      "contrasts": {
+        "intact_greedy": {
+          "delta": 0.010084033613445379,
+          "ci": [
+            0.001561518231150039,
+            0.018867924528301886
+          ],
+          "gains": 22,
+          "losses": 10
+        },
+        "intact_four": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "intact_more": {
+          "delta": -0.0033613445378151263,
+          "ci": [
+            -0.026742508674367865,
+            0.02023634746930147
+          ],
+          "gains": 74,
+          "losses": 78
+        },
+        "erased_conditional": {
+          "delta": 0.3319327731092437,
+          "ci": [
+            0.2989315556814449,
+            0.36506718869032007
+          ],
+          "gains": 408,
+          "losses": 13
+        }
+      },
+      "qualifies": true,
+      "strata": {
+        "over_960": {
+          "n": 332,
+          "exact": {
+            "conditional": 123,
+            "greedy": 119,
+            "four": 123,
+            "more": 122
+          }
+        },
+        "over_96": {
+          "n": 13,
+          "exact": {
+            "conditional": 0,
+            "greedy": 0,
+            "four": 0,
+            "more": 0
+          }
+        },
+        "within": {
+          "n": 850,
+          "exact": {
+            "conditional": 305,
+            "greedy": 297,
+            "four": 305,
+            "more": 310
+          }
+        }
+      },
+      "search": {
+        "total_starts": 954479,
+        "evaluated_starts": 4764,
+        "start_fraction": 0.004991204625769661,
+        "quantiles": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          8.0
+        ],
+        "legal": 478913482,
+        "visited": 2225659,
+        "padded": 2592904,
+        "terminated": 1190,
+        "visited_fraction": 0.004647309135473451,
+        "processed_fraction": 0.005414138664820466,
+        "same_address": {
+          "four": 1190,
+          "greedy": 1078,
+          "more": 761
+        }
+      }
+    },
+    "xquad_zh": {
+      "n": 1190,
+      "articles": 48,
+      "tally": {
+        "intact": {
+          "conditional": {
+            "exact": 194,
+            "picture": 194,
+            "begin": 267,
+            "end": 234,
+            "above_96": 1,
+            "maximum": 105
+          },
+          "greedy": {
+            "exact": 183,
+            "picture": 183,
+            "begin": 251,
+            "end": 225,
+            "above_96": 1,
+            "maximum": 105
+          },
+          "four": {
+            "exact": 194,
+            "picture": 194,
+            "begin": 268,
+            "end": 234,
+            "above_96": 1,
+            "maximum": 105
+          },
+          "more": {
+            "exact": 216,
+            "picture": 216,
+            "begin": 278,
+            "end": 267,
+            "above_96": 0,
+            "maximum": 94
+          }
+        },
+        "erased": {
+          "conditional": {
+            "exact": 19,
+            "picture": 19,
+            "begin": 48,
+            "end": 44,
+            "above_96": 0,
+            "maximum": 78
+          },
+          "greedy": {
+            "exact": 18,
+            "picture": 18,
+            "begin": 52,
+            "end": 50,
+            "above_96": 0,
+            "maximum": 78
+          },
+          "four": {
+            "exact": 19,
+            "picture": 19,
+            "begin": 48,
+            "end": 44,
+            "above_96": 0,
+            "maximum": 78
+          },
+          "more": {
+            "exact": 33,
+            "picture": 33,
+            "begin": 51,
+            "end": 53,
+            "above_96": 0,
+            "maximum": 88
+          }
+        }
+      },
+      "contrasts": {
+        "intact_greedy": {
+          "delta": 0.009243697478991597,
+          "ci": [
+            0.0016420024489103156,
+            0.01927918334603034
+          ],
+          "gains": 16,
+          "losses": 5
+        },
+        "intact_four": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "intact_more": {
+          "delta": -0.018487394957983194,
+          "ci": [
+            -0.03967627401837928,
+            0.0035720709146968045
+          ],
+          "gains": 51,
+          "losses": 73
+        },
+        "erased_conditional": {
+          "delta": 0.14705882352941177,
+          "ci": [
+            0.12102392611662624,
+            0.1765810119248781
+          ],
+          "gains": 186,
+          "losses": 11
+        }
+      },
+      "qualifies": false,
+      "strata": {
+        "over_960": {
+          "n": 10,
+          "exact": {
+            "conditional": 0,
+            "greedy": 0,
+            "four": 0,
+            "more": 1
+          }
+        },
+        "over_96": {
+          "n": 0,
+          "exact": {
+            "conditional": 0,
+            "greedy": 0,
+            "four": 0,
+            "more": 0
+          }
+        },
+        "within": {
+          "n": 1180,
+          "exact": {
+            "conditional": 194,
+            "greedy": 183,
+            "four": 194,
+            "more": 215
+          }
+        }
+      },
+      "search": {
+        "total_starts": 308978,
+        "evaluated_starts": 4840,
+        "start_fraction": 0.015664545695810057,
+        "quantiles": [
+          4.0,
+          4.0,
+          4.0,
+          8.0,
+          8.0
+        ],
+        "legal": 49868198,
+        "visited": 748721,
+        "padded": 901596,
+        "terminated": 1190,
+        "visited_fraction": 0.015013997497964534,
+        "processed_fraction": 0.018079578492088286,
+        "same_address": {
+          "four": 1186,
+          "greedy": 1014,
+          "more": 605
+        }
+      }
+    }
+  },
+  "qualified": false,
+  "long": [
+    {
+      "rank": 1,
+      "target": 104,
+      "predicted": 19,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 2,
+      "target": 106,
+      "predicted": 7,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 3,
+      "target": 98,
+      "predicted": 7,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 4,
+      "target": 137,
+      "predicted": 7,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 5,
+      "target": 129,
+      "predicted": 29,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 6,
+      "target": 149,
+      "predicted": 41,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 7,
+      "target": 110,
+      "predicted": 3,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 8,
+      "target": 145,
+      "predicted": 29,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 9,
+      "target": 110,
+      "predicted": 14,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 10,
+      "target": 137,
+      "predicted": 4,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 11,
+      "target": 103,
+      "predicted": 4,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 12,
+      "target": 108,
+      "predicted": 21,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    },
+    {
+      "rank": 13,
+      "target": 129,
+      "predicted": 8,
+      "correct": {
+        "conditional": false,
+        "greedy": false,
+        "four": false,
+        "more": false
+      }
+    }
+  ],
+  "long_success": false,
+  "cost": {
+    "peak_bytes": 945438720,
+    "swap_bytes": 0,
+    "seconds": 38.009556427598,
+    "cpu_seconds": 39.27273587,
+    "cpu": 1
+  },
+  "private": "8fb2e9c7a6a2399763fdea25ca3e7173a4e334b6e9279a13359e74aef6a90ad0"
+}
