@@ -4,6 +4,16 @@
 
 # EquiSymbol
 
+## Follow the ink through a book page
+
+**[Open the old printed page](https://lachlan.lazying.art/EquiSymbol/book.html?lang=en&sample=leaf) · [Try a question](https://lachlan.lazying.art/EquiSymbol/book.html?lang=en) · [在线试读](https://lachlan.lazying.art/EquiSymbol/book.html)** · [Evidence and offline copy](evidence/stream-v1/page-encoder/scroll/book/)
+
+Paste a page or type a passage. Inspect the cuts, edit a glyph and ask a question. The reader returns a strip of the original ink, even if the shape has no name in a character table. It can search an 8,192-cell stream in overlapping windows. It sometimes slices a word in half. On the old printed leaf below, you can inspect the cuts directly. Reading the historical text remains an open problem.
+
+[![Vertical columns and editable cells on a page of Tsurezuregusa](evidence/stream-v1/page-encoder/scroll/book/leaf.png)](https://lachlan.lazying.art/EquiSymbol/book.html?lang=en&sample=leaf)
+
+[Old Movable Type Dataset](https://codh.rois.ac.jp/omt/dataset/), Tarin Clanuwat, National Diet Library, ROIS-DS CODH, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The viewer displays a scaled page and crops.
+
 ## Read a passage in your browser
 
 **[Open the visual reader](https://lachlan.lazying.art/EquiSymbol/reader.html?lang=en) · [在线试读](https://lachlan.lazying.art/EquiSymbol/reader.html)** · [Save the offline file](https://github.com/lachlanchen/EquiSymbol/raw/refs/heads/main/docs/reader.html) · [Review its errors and tests](evidence/stream-v1/page-encoder/glance/offline/)

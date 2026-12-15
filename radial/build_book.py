@@ -16,8 +16,8 @@ LOCAL = ROOT / ".local/stream-v1/column-phase"
 PHASE = ROOT / "evidence/stream-v1/column-phase"
 READER = "81d1d2abd60e797ae3bac1d5b00b48f153da548378b4159445dd2236737ea3cd"
 LEAF = "f4f6909692441d5d158d3daef38a0590aeba9137ce4fc1638a390cf3c9278cc9"
-FIT = None  # bound only after the original column fit
-DECISION = None
+FIT = "06bc32651931e953bc8b4065bbbe4e3ed597a1c34c1594f23cd71a91921b3494"
+DECISION = "c3a6f8fad940ccd66ce11e0b6ede384ec481315615f138b13449fab58fe37755"
 
 
 def original(path, expected):

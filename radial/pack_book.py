@@ -6,7 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PIN = None
+PIN = "c165367c0dd8fff45b3203333a5797266474d9397489b0f093559db40eec5478"
 
 
 def unique(document, first, last="</script>"):

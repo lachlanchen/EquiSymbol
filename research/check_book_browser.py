@@ -42,10 +42,13 @@ def run(p, d, source, preview):
         wait()
 
     screens = {}
+    shots = d / "screens"
+    shots.mkdir()
 
     def shot(name):
         wait()
-        path = d / (name + ".png")
+        path = shots / (name + ".png")
+        assert name + ".png" not in screens
         p.mouse.move(4, 4)
         p.evaluate("document.fonts.ready.then(()=>true)")
         p.screenshot(path=path, full_page=True, animations="disabled")
@@ -413,6 +416,7 @@ def main(mode):
                 raise
         finally:
             c.close()
+    assert {f.name: sha(f) for f in (d / "screens").iterdir()} == report["screens"]
     assert urls == ["file"] and not errors, (urls, errors)
     report.update(
         schema="equibook/browser/1",

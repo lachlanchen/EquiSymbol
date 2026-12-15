@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+## 从整页到字形流
+
+**[试读中文](https://lachlan.lazying.art/EquiSymbol/book.html) · [查看竖排古籍的自动切分](https://lachlan.lazying.art/EquiSymbol/book.html?sample=leaf) · [英文问答](https://lachlan.lazying.art/EquiSymbol/book.html?lang=en)** · [实测结果与离线包说明](../evidence/stream-v1/page-encoder/scroll/book/)
+
+粘贴一张书页，或者直接打字。模型会把图像切成字形，按阅读顺序排列。点选其中一格可以看原图、修改笔画，再看答案变不变。答案是一段从页面选出的原始字形，不认识的字也能保留。模型目前会漏字，比如把“小周”截成“小”。古籍页面用于检查切分，尚未验证释读能力。
+
 ## 没有编码，也能读回原图
 
 [打开中文问答](http://127.0.0.1:8180/read?example=river&pointer=glyphs) · [英文问答](http://127.0.0.1:8180/read?example=solar&pointer=glyphs) · [含未编码字形的页面](http://127.0.0.1:8180/read?example=ink) · [命令行和实测结果](../evidence/stream-v1/open-print/interface/)
