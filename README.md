@@ -8,6 +8,8 @@
 
 Read a photograph, text, token IDs or a drawing with no character code. Edit the glyph stream and ask the reader to point into it, predict a covered representation or write a new strip of ink. The reader and free writer can disagree. The [installation test](evidence/stream-v1/ilm/distribution/#what-was-checked) keeps both outputs.
 
+[Version 0.5.0](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/relations/README.md) lets the writer take a prefix back as a picture. A separate choice record can distinguish two symbols printed with the same ink. The larger optional [print writer](evidence/stream-v1/page-encoder/writing/feedback/external/) finished 468 of 512 new translation requests when it saw its own printed output, up from 4 with raw ink feedback. It reproduced four reference translations exactly. The text assistant still had higher character overlap in every translation group.
+
 ## Explore a visual prediction
 
 **[Try the local model](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=en&sample=ferry) · [试读中文](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=zh&sample=river) · [Use the browser API](evidence/stream-v1/jepa/inspect/) · [Python](evidence/stream-v1/ilm/) · [Train](evidence/stream-v1/ilm/adapt/)**

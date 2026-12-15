@@ -1,0 +1,274 @@
+{
+  "external": "05647037edbebbf58ae2f843a2d91085eba24a5314bd14cfa00516b8c5703d78",
+  "choice": "4bd514de40638c7bea38ba0b9ea87b18c0d0f2a8d84603d39753ea62810530d7",
+  "code": "9712f3a1aa5dbeda2d0ba2a85d5e8b2e85c93dec4daa006a4b1f9ece3e16820d",
+  "probe": "f47e2f976ce3168e62ae4fa4124e58d25e97acf61d12921984980177d83c96d6",
+  "archive": {
+    "path": "equisymbol_ilm-0.5.0-py3-none-any.whl",
+    "sha256": "9b2a47022a7aea61336af09832ddf21fc40e56a2897a27486fac049814e55332",
+    "archive": 25851219,
+    "unpacked": 39007170,
+    "members": 234,
+    "installed": 39007995,
+    "installed_files": 237,
+    "manifest": "da62bbee55d2fb5178aeaf80e9e0874c9689b780a2941f75794b18212dac07f2"
+  },
+  "earlier_install": {
+    "sha256": "a43591aa662ce131be96ff2681e6b1077b3f38786ac3649fc29c9023c56edd72",
+    "exit": 1,
+    "failed_at": "book query",
+    "reason": "ValueError: Use 1 to 4096 complete positions",
+    "evidence": "equisymbol-print-external-api.service",
+    "cpu_s": 33.125,
+    "peak_B": 1670959104,
+    "swap_B": 0
+  },
+  "weights": {
+    "writer.safetensors": "3f138e835b35974b4385f27bc71445dbdd387a15bee3530d75c862a552ff7409",
+    "projection.safetensors": "79e1ebe736ddb9dcfe518e9d672325ee0148586adac403cb6fea8e2d66fe153c"
+  },
+  "inputs": "63d8fd2b08422f9db84479b5e3cf943017d3d8e8efbbabff14ce2715cfca89e2",
+  "prompts": [
+    "Translate into English.\n这是一张图片。",
+    "请翻译成中文。\nThe river flows east.",
+    "What is the capital of France?",
+    "水字最早是什么形状？",
+    "What does the prefix un- mean in English?",
+    "What is twelve plus five?"
+  ],
+  "order": [
+    "stock",
+    "stock",
+    "stock",
+    "stock",
+    "stock",
+    "stock",
+    "opus_en",
+    "opus_zh",
+    "flores_en",
+    "flores_zh"
+  ],
+  "cases": [
+    {
+      "cells": 18,
+      "seconds": 0.22471983917057514,
+      "stop": "eos",
+      "choices": 90,
+      "unclaimed": 5,
+      "recovered": true,
+      "match": true,
+      "visual": "21645d4d10c6add1093a27e48663763ff07238a30c95ce80f415f7e15ba01511",
+      "answer": "This is a picture.",
+      "chosen": "This is a picture.",
+      "cli": true,
+      "rejoined": true
+    },
+    {
+      "cells": 7,
+      "seconds": 0.12738839909434319,
+      "stop": "eos",
+      "choices": 90,
+      "unclaimed": 1,
+      "recovered": true,
+      "match": false,
+      "visual": "cf2e69454f3ccd3080021953fda9ce5e30664ea75ec1c624382c4bc804541c06",
+      "answer": "河流ة东懎忆;",
+      "chosen": "河流丨东怿怛;"
+    },
+    {
+      "cells": 31,
+      "seconds": 0.15571586042642593,
+      "stop": "eos",
+      "choices": 94,
+      "unclaimed": 3,
+      "recovered": true,
+      "match": true,
+      "visual": "83ae229ef8cc7550578658114b414191f08774538ab06ffde05a1c63113d8e18",
+      "answer": "The capital of France is Paris.",
+      "chosen": "The capital of France is Paris."
+    },
+    {
+      "cells": 68,
+      "seconds": 0.45739234052598476,
+      "stop": "limit",
+      "choices": 99,
+      "unclaimed": 2,
+      "recovered": true,
+      "match": false,
+      "visual": "438eab14b92fd069ceb0d2518acb469816fcff57675acf9535619b74c1276804",
+      "answer": "水字最早是一种用于玫劻的玩具，它可以在ᢦ\\[1,2] 庭中楔担晄倳，并在聏卸丟悲恰的地方抻最。忙迟庄与歀侄肀肀，ᢦ\\[1,2] 歀元绠绕",
+      "chosen": "水字最早是一种用于玟屰的玩具，它可以在丶\\[1,2] 庭中忾扥昀佰，并在䠀卸丄怂恰的地方怌杕。忙䢌庄与丌伌朌朌，丶\\[1,2] 丌元缠绕"
+    },
+    {
+      "cells": 8,
+      "seconds": 0.1874065175652504,
+      "stop": "eos",
+      "choices": 91,
+      "unclaimed": 2,
+      "recovered": true,
+      "match": true,
+      "visual": "80ccf51cdc856854aea79e25dc53325c1b9d64ba5604b58515a95f0c1b536d82",
+      "answer": "un-entry",
+      "chosen": "un-entry"
+    },
+    {
+      "cells": 23,
+      "seconds": 0.13658673129975796,
+      "stop": "eos",
+      "choices": 93,
+      "unclaimed": 1,
+      "recovered": true,
+      "match": true,
+      "visual": "11e8e0b88204cc8aea10373a16038e923357c07a48069a8ba042ee815526bd09",
+      "answer": "Twelve plus five is 10.",
+      "chosen": "Twelve plus five is 10."
+    },
+    {
+      "cells": 190,
+      "seconds": 1.558731533586979,
+      "stop": "eos",
+      "choices": 122,
+      "unclaimed": 64,
+      "recovered": true,
+      "match": true,
+      "same_gpu_ink": true,
+      "same_gpu_stop": true,
+      "same_gpu_choices": true,
+      "same_gpu_reading": true
+    },
+    {
+      "cells": 39,
+      "seconds": 0.4621309097856283,
+      "stop": "eos",
+      "choices": 95,
+      "unclaimed": 1,
+      "recovered": true,
+      "match": false,
+      "same_gpu_ink": true,
+      "same_gpu_stop": true,
+      "same_gpu_choices": true,
+      "same_gpu_reading": true
+    },
+    {
+      "cells": 149,
+      "seconds": 1.173666998744011,
+      "stop": "eos",
+      "choices": 95,
+      "unclaimed": 48,
+      "recovered": true,
+      "match": true,
+      "same_gpu_ink": true,
+      "same_gpu_stop": true,
+      "same_gpu_choices": true,
+      "same_gpu_reading": true
+    },
+    {
+      "cells": 39,
+      "seconds": 0.4002955909818411,
+      "stop": "eos",
+      "choices": 90,
+      "unclaimed": 4,
+      "recovered": true,
+      "match": false,
+      "same_gpu_ink": true,
+      "same_gpu_stop": true,
+      "same_gpu_choices": true,
+      "same_gpu_reading": true
+    }
+  ],
+  "ready": 0.8272057976573706,
+  "cli_calls": 4,
+  "forbidden": [],
+  "picture": {
+    "source": "2cbc58a5bb7859120387951e2efdbb25b1ddd5743074bc1ebbd5dbdd8072acb4",
+    "count": 5360,
+    "input_changed": true,
+    "overflow": true,
+    "reader_matched": true,
+    "window_matched": true,
+    "question": "What word is printed here?",
+    "focused_seconds": 9.391639657318592,
+    "focus": {
+      "policy": "aligned",
+      "cue": [
+        [
+          0,
+          26
+        ]
+      ],
+      "search": {
+        "source": {
+          "search": [
+            0,
+            5360
+          ],
+          "selected": [
+            0,
+            17
+          ],
+          "score": 8.645821571350098,
+          "anchor": "0bff6a3f733bf2cb2b37b79a96aae1fbd00f11307acde391c6467f59a7ea9733",
+          "cue": "b755915ef4ce8ab215a9963cecb2f32b7f66994a5a9871cc29fc29d9676b95e6"
+        }
+      },
+      "ranges": {
+        "question": [
+          [
+            0,
+            26
+          ]
+        ],
+        "source": [
+          [
+            0,
+            4064
+          ]
+        ]
+      },
+      "original": {
+        "question": {
+          "size": 26,
+          "visual": "b755915ef4ce8ab215a9963cecb2f32b7f66994a5a9871cc29fc29d9676b95e6"
+        },
+        "source": {
+          "size": 5360,
+          "visual": "f8c9167dc5a71a434f140a4caa60d36331be4a73ef9e615fd15808689d1f6d35"
+        }
+      },
+      "visible": {
+        "question": {
+          "size": 26,
+          "visual": "b755915ef4ce8ab215a9963cecb2f32b7f66994a5a9871cc29fc29d9676b95e6"
+        },
+        "source": {
+          "size": 4064,
+          "visual": "4be44c5a1d1ac32baadde8e0c14fed37fd4e3b00c593331569db8764d4ab6902"
+        }
+      },
+      "event_coordinates": "local",
+      "origin_coordinates": "original"
+    },
+    "selected_changed": true,
+    "range_changed": false,
+    "answer": "4262127079480cb33836d0316f85fc7cc20a300d47423955f38560615470d343",
+    "end": "eos",
+    "lifted": 19,
+    "events_changed": true,
+    "answer_changed": false,
+    "stop_changed": false
+  },
+  "files": [
+    "equisymbol/models/glyph-stream/bytes.json",
+    "equisymbol/models/glyph-stream/reading/cuts/eye.safetensors",
+    "equisymbol/models/glyph-stream/tiles/manifest.json",
+    "equisymbol/models/glyph-stream/tiles/palette.bin"
+  ],
+  "torch": "2.11.0+cu130",
+  "cost": {
+    "peak_bytes": 1920557056,
+    "swap_bytes": 0,
+    "seconds": 65.69675613567233,
+    "cpu_seconds": 4.904547573,
+    "cpu": 1
+  }
+}

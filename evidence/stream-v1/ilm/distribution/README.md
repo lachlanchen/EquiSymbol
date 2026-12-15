@@ -14,6 +14,8 @@ These are separate trained heads. The caller selects one. The span model always 
 
 ## Install from source
 
+[Version 0.5.0](readers/documents/alphabet/relations/) adds the 64-coordinate reader and an optional page writer that accepts a visual prefix. Long pages are searched automatically. The answer can retain a compact record when several symbols print identically. The large writer requires a separate export.
+
 [Version 0.4.0](readers/documents/alphabet/) accepts a new alphabet as a tape of pictures. The optional visual encoder learns from paired impressions without memorizing a class list. Compare two drawings, inspect the proposed and original addresses, or fit and export your own metric. [Measured transfer and failure cases](../../jepa/impressions/) include missing characters.
 
 [Version 0.3.0](readers/documents/) keeps one page available for reading, regional ranking, editing, long quotations and masked feature prediction. Install the optional `regions` dependencies (SciPy 1.10 or later in the 1.x series) to fit a small scorer for your own labelled regions. Reading with the bundled scorer does not need SciPy.
@@ -26,7 +28,7 @@ Use Linux x86-64, AVX2, FMA, a C++17 compiler with glibc libmvec and Python 3.10
 git clone https://github.com/lachlanchen/EquiSymbol.git
 cd EquiSymbol
 python -m pip wheel --no-index --no-deps --no-build-isolation . -w build
-python -m pip install build/equisymbol_ilm-0.4.0-py3-none-any.whl
+python -m pip install build/equisymbol_ilm-0.5.0-py3-none-any.whl
 ```
 
 The base dependencies are listed in [requirements-ink.txt](../../../../requirements-ink.txt). With them already installed, add `--no-index --no-deps` to the install command for offline use. Install a compatible Torch 2.6 or later in the 2.x series for writing, training and prediction. CPU is sufficient. For the optional Qwen3-VL vocabulary install `tokenizers>=0.21,<1` and supply the original tokenizer file. There is no implicit download. The wheel builds from this checkout. No package registry publication is required.
