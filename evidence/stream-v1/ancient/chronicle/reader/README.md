@@ -1,6 +1,6 @@
 # One character through time
 
-[Open the bilingual atlas](https://lachlan.lazying.art/EquiSymbol/forms.html?lang=en) · [一个字的来路](https://lachlan.lazying.art/EquiSymbol/forms.html) · [Download the single HTML file](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/main/docs/forms.html)
+[Open the bilingual atlas](https://lachlan.lazying.art/EquiSymbol/forms.html?lang=en) · [一个字的来路](https://lachlan.lazying.art/EquiSymbol/forms.html) · [Ask about a passage](relay/) · [Local edition](../archive/) · [Download the single HTML file](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/main/docs/forms.html)
 
 Start with 水. Ask for small seal before bronze. Reverse the request and keep the same subject. Then drag a new mark onto the stream and read it again. The **input**, the model's **address** and the **returned images** are separate objects. An unencoded drawing remains available as a drawing even if there is no match. A named answer carries the selected question glyph and the pictures or missing fields the reader requested.
 

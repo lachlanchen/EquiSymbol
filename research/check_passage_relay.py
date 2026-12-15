@@ -91,7 +91,15 @@ def integration(p, src, board, channel, fixture):
         existing = [
             v for v in map(json.loads, gzip.decompress(raw).splitlines()) if v["section"] == "new"
         ]
-        before = {x["index"]: x for x in existing}
+        # emit_stream_glance.roster numbers the CURRENT rows consecutively.
+        # Their source indices include holes for the reserved extension.
+        current = [
+            v for v in json.loads(c.read(G / "fresh.json", FRESH))["pages"] if v["panel"] == "current"
+        ]
+        before = {}
+        for i, (info, previous) in enumerate(zip(current, existing, strict=True)):
+            assert previous["index"] == i and previous["cells"] == sum(info["sizes"])
+            before[info["index"]] = previous
         assert len(before) == len(existing) == 903
     tool = connection(p, src)
     groups = Counter()
@@ -135,6 +143,9 @@ def integration(p, src, board, channel, fixture):
                 )
                 if not fixture:
                     prior = before[index]
+                    assert prior["index"] == len(rows) and info["panel"] == "current"
+                    assert prior["cells"] == len(q) + len(page)
+                    flags["cpu_index"] = prior["index"]
                     flags.update(
                         interval=[a.left, a.right] == prior["selected"],
                         pixels=span.fingerprint == prior["picture"],
