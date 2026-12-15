@@ -1,0 +1,153 @@
+{
+  "bindings": {
+    "protocol": "c6436b80f610b28612e4b5b026a173252db549b57c452b2bb4892b5f51c99888",
+    "preparation": "f14c5a6bf99ae2146f120e65591a2c119bd967b37989d20dc240123f07324be4",
+    "check": "39c523589215db8f1bfe72f272cc2ebcac9a38146b750bae2a0c984adb8a649f",
+    "fit": "ebad8247cd955ab77502185ad96d04513df7bf950afb15389208ae03d6d1e88c",
+    "teachers": {
+      "604223-detached": {
+        "receipt": "d4a235b6ef485317a311b03e578e2027d2c87ca83ae2f8de277f81bbe099bc5c",
+        "weights": "bc32eef2e71524c536031f7995ceae356a953ffc61c7b32fa4135b9506117e4a",
+        "file_bytes": 1243520
+      },
+      "604224-detached": {
+        "receipt": "5e7a1361231299fb6973505440148f5bef8dc0af15bcae99883efdb447a26c9f",
+        "weights": "0f266c6760f45f6679968979489c6704f3eecb7f694bfb7fa8d944145a6c968b",
+        "file_bytes": 1243520
+      },
+      "604225-detached": {
+        "receipt": "eb44e610e6caeefd1ea4edff383aa95b9c0e96cca4e514b06a2fd1a31c44f3d9",
+        "weights": "981b4c01436c656cd67a590ba9a483d7bded1f4de355dc054e0b68656776c840",
+        "file_bytes": 1243520
+      }
+    },
+    "dependencies": {
+      "research/relate_ilm_impressions.py": "5bddb7e07bd96a75d9771d898532604aed0f21270569cfdb19f17d2321433865",
+      "research/emit_ilm_hands.py": "5b43bf07207ee61ece931ae1ffb87016b2ff6e8d618823ad9eede91da464d89a",
+      "research/measure_ilm_hands.py": "4a1491a864386f667f3ee9aeeb8f5c80947e3ca5518794d28ffcab70808e6627",
+      "research/emit_ilm_impressions.py": "22be21bea6cfc3bdec276aa6ec0cf48b7877b7f0274fd4c0d3b2a0bf80f31ba9",
+      "research/stream_writing_teacher.py": "6728199d6db93cc0db2fc68e8ab0b57aa8634403b8e5d6fca6d59932c05ee1d0",
+      "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+      "research/prepare_ilm_hands.py": "ecd0b931379de64099289f540421e234dff7e595cd8e2b3c717f7108345b3dd7",
+      "radial/ilm/mark_encoder.py": "19e0e185899762571a4427a365d60000349d017cd4975ddbbe4c4fae5e18f433",
+      "research/train_ilm_impressions.py": "a9a08f994998b559292c4c2d1dcbe2a5508ab16e5a4109c617ee56d4817bfe0b"
+    }
+  },
+  "files": {
+    "604223-detached": {
+      "shape": [
+        14831,
+        128
+      ],
+      "sha": "30b195013605966df57fbc4b70b13253cd1a72b11fc131b71b95184770881c47",
+      "bytes": 7593600,
+      "setup": 0.010662306100130081,
+      "encode": 0.35900853015482426,
+      "validation": {},
+      "model": {
+        "parameters": 310224,
+        "sha": "bc32eef2e71524c536031f7995ceae356a953ffc61c7b32fa4135b9506117e4a"
+      },
+      "centered": false,
+      "mean_norm": 0.15392887592315674
+    },
+    "604224-detached": {
+      "shape": [
+        14831,
+        128
+      ],
+      "sha": "dabe34aa449de6075f592776f75c2558a61e212e9a279bb38d9a907397f09ece",
+      "bytes": 7593600,
+      "setup": 0.009235452860593796,
+      "encode": 0.06834293901920319,
+      "validation": {},
+      "model": {
+        "parameters": 310224,
+        "sha": "0f266c6760f45f6679968979489c6704f3eecb7f694bfb7fa8d944145a6c968b"
+      },
+      "centered": false,
+      "mean_norm": 0.16180504858493805
+    },
+    "604225-detached": {
+      "shape": [
+        14831,
+        128
+      ],
+      "sha": "d0bf61a7c7b4756dcbb59291c4105d9ced6a04126ec1217c41f6a6e4d9814e22",
+      "bytes": 7593600,
+      "setup": 0.009088234975934029,
+      "encode": 0.0676234271377325,
+      "validation": {},
+      "model": {
+        "parameters": 310224,
+        "sha": "981b4c01436c656cd67a590ba9a483d7bded1f4de355dc054e0b68656776c840"
+      },
+      "centered": false,
+      "mean_norm": 0.13637426495552063
+    },
+    "qwen": {
+      "shape": [
+        14831,
+        4096
+      ],
+      "sha": "f86f3abbd4cde34698a95bbe8a509f34d375442e5771cb1ae0347e45d3dd7964",
+      "bytes": 242991232,
+      "setup": 6.2648112047463655,
+      "encode": 2.208377867937088,
+      "validation": [
+        {
+          "count": 262144,
+          "min_cos": 0.9999998211860657,
+          "max_abs": 0.0,
+          "reversed_min_cos": 0.9999998211860657
+        },
+        {
+          "count": 262144,
+          "min_cos": 0.9999998807907104,
+          "max_abs": 0.0,
+          "reversed_min_cos": 0.9999998807907104
+        }
+      ],
+      "model": {
+        "parameters": 406957056,
+        "visual_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "sources": "3126c8479e515f6164aa36c6cb05c298a4f35b0a17f27671dc3cdcaf2d36c936",
+        "runtime": "dd63ed3b124232735b3dca1bfa28f9d6b0d3f7182afcb75dde8f3e724b2b22da",
+        "weight_bytes": 813914112
+      },
+      "centered": true,
+      "mean_norm": 0.01163538545370102
+    }
+  },
+  "cost": {
+    "wall_seconds": 11.882527828216553,
+    "cpu_seconds": 12.108045299,
+    "allocated": 1753878528,
+    "reserved": 2048917504,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 3456798720,
+    "swap": 0
+  },
+  "energy_mJ": [
+    {
+      "time": 1797353299.7638102,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 683839813734
+        }
+      ]
+    },
+    {
+      "time": 1797353311.313776,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 683841273680
+        }
+      ]
+    }
+  ]
+}
