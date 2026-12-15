@@ -16,6 +16,19 @@ The [English passage](typed.png) yielded “Tom”. Exchanging the two names in 
 
 The old printed page is a **training example for segmentation**. It has no question or accepted reading. Eleven proposed columns contain 87 crops, including slivers and cuts through the stamp. One inspected 128 × 229 crop becomes 72 × 128 for the reader. Full-resolution source ink is available separately. Horizontal Chinese in two columns remains a known failure of the camera.
 
+## Long-page arithmetic
+
+The [numerical replay](numerical.json) retained the first 16 distinct articles per language in the [frozen comparison](../), with one question per article, once with the publisher's paragraph and once with the article. This gives 64 requests. One English article had 9,511 cells and exceeded the browser limit of 8,192. Of the remaining 63, 29 required more than one window. Every returned start, length, address packet and RGBA sequence agreed with the original model.
+
+| Input | Requested | Measured | Multiple windows | Largest absolute difference in raw scores |
+|---|---:|---:|---:|---:|
+| English paragraph |16|16|3|0.0000382|
+| English article |16|15|15|0.0000477|
+| Chinese paragraph |16|16|0|0.04765|
+| Chinese article |16|16|11|0.06510|
+
+Across 9,928,944 interval scores, the [replay program](../../../../../research/check_book_numerics.py) compared the WebAssembly reader to the previous Torch output. Given the same window scores, two independent reductions over 7,604,976 legal intervals agreed on all maxima and differed by at most 1.1 × 10⁻¹⁴ in normalized mass. See the [per-request measurements](rows.jsonl.gz). Agreement tests the implementation of the reader. Correctness of an answer and the quality of automatic page segmentation require separate tests.
+
 ## Reproduce the checks
 
 Run `python -m radial.pack_book /path/to/EquiSymbol-Book.html` in the checkout with a new output path, or save the portable copy in the interface. The [hosted file](../../../../../docs/book.html) verifies the companion reader before use. The self-contained file has SHA-256 `00fb2652c947f97e582f108754e52df3541eccea1dbfc4180320e78a2dca3551`. All computation stays in the browser. The offline check recorded only the local file request.
