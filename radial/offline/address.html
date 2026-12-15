@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Find a heading · EquiSymbol</title>
+<style><!--STYLE--></style>
+</head>
+<body>
+<header>
+ <a href="https://github.com/lachlanchen/EquiSymbol" rel="noreferrer" class="mark"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#194f46"/><path stroke="white" fill="none" stroke-width="2" d="M10 9v22m20-22v22M15 13h10M15 20h10M15 27h10"/></svg>EquiSymbol</a>
+ <nav><span data-zh="实验版">Experimental</span><button id="lang" type="button">中文</button></nav>
+</header>
+<main>
+<div class="intro">
+  <div><div class="overline" data-zh="图形语言模型  /  整页阅读">IMAGIZED LANGUAGE MODEL &nbsp; / &nbsp; DOCUMENTS</div>
+  <h1 data-zh="在书页中找词条和日期">Find a heading and its date</h1></div>
+  <p data-zh="上传一张印刷页，或试试这页新编的论文索引。在本机运行，图片不上传。">Try the new reading list or bring a printed page. Your browser runs the model locally. Images stay on this device.</p>
+</div>
+<article>
+<section class="page">
+ <div class="bar"><strong id="page-name" data-zh="论文索引">Reading list</strong><div class="twins"><button id="example" data-zh="示例">Example</button><button id="upload" data-zh="打开书页">Open page</button><input hidden id="picture" type="file" accept="image/png,image/jpeg,image/webp,text/html"></div></div>
+ <div id="photo"><canvas id="paper" width="1600" height="1830" aria-label="Printed input and highlighted model selections"></canvas></div>
+ <div class="bar small"><span id="measured" data-zh="正在读取…">Measuring…</span><label><input type="checkbox" id="boxes"><span data-zh="显示切分">Show cuts</span></label></div>
+</section>
+<aside>
+ <section class="controls">
+  <div class="step"><span>01</span><h2 data-zh="要找的词">Search key</h2></div>
+  <form id="form">
+   <div class="query"><input id="key" name="key" type="text" maxlength="8192" autocomplete="off" autocapitalize="off" spellcheck="false" value="prediction" aria-label="Key or encoded pieces"><button class="primary" id="submit" disabled data-zh="定位">Find</button></div>
+   <div class="format">
+    <select id="kind" aria-label="Input type">
+     <option value="text" data-zh="文字">Text</option><option value="native" data-zh="词元 ID">Token IDs</option>
+     <option value="utf8" data-zh="UTF-8 字节">UTF-8</option><option value="bytes" data-zh="Base64 片段">Base64 pieces</option>
+    </select>
+    <select id="face" aria-label="Type">
+     <option value="trained" data-zh="训练字体">Training print</option><option value="serif" data-zh="衬线">Serif</option>
+     <option value="sans" data-zh="无衬线">Sans</option>
+    </select>
+    <button type="button" id="use-image" data-zh="字形图片">Image key</button>
+    <input hidden id="query-image" type="file" accept="image/png,image/jpeg,image/webp,text/html">
+   </div>
+  </form>
+  <div id="presets"><button>prediction</button><button>pixels</button><button>vision</button><button>retrieval</button></div>
+  <div class="stage" id="prompt"></div>
+  <div id="status" aria-live="polite" role="status" data-zh="正在载入…">Loading…</div>
+ </section>
+ <section class="result">
+  <div class="step"><span>02</span><h2 data-zh="模型选中的原始字形">Selected pixels</h2></div>
+  <div class="block" id="first"></div><div class="block" id="second"></div>
+  <details><summary data-zh="字形流和地址">Glyph streams and addresses</summary>
+   <p data-zh="PNG 保留每个图块的原始像素，可重新作为图片输入。地址只对当前书页的这次切分有效。">A frame preserves the original pixels of each cut. Open it as an image key. A packet addresses only this page with this segmentation.</p>
+   <div id="exports"></div>
+  </details>
+ </section>
+ <p class="caution" data-zh="本模型只在一部英语词源词典上训练过这种定位。它也会选错或拒答。彩色框标记模型的选择，数字为未经校准的分布值。页面并不核对年份。">The locator learned this task on one English etymological dictionary. It can select the wrong passage or abstain. Colors show the model’s selections. Scores are uncalibrated. The page does not check the year.</p>
+</aside>
+</article>
+<section class="notes">
+  <details><summary data-zh="怎样读一整页">How a page is read</summary>
+    <p data-zh="先从纸面切出有顺序的图块，再比较提问和图块的形状，用周围版式选择两个区间。模型没有拿到候选词表或转录。每个选择也可以为空。">A visual filter cuts an ordered stream from the page. The reader compares the shapes of the key and the page, then uses the surrounding layout to select two intervals. It has no transcription or list of possible answers. Either interval can be empty.</p>
+    <p data-zh="适合清楚的横排词典页，最多 500 万像素。提问长度为 1 至 24 个图块。训练字体覆盖可打印的 ASCII，其他文字使用浏览器字体。">Use a clear dictionary page up to five megapixels and a key of 1 to 24 marks. The training face covers printable ASCII. Other scripts use the browser’s fonts.</p>
+    <a href="https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/ilm/book/address" data-zh="查阅原书实验与对照">Book experiment and controls</a>
+  </details>
+  <details><summary data-zh="阅读清单和论文链接">Reading list and sources</summary>
+  <p data-zh="这张新编的示例页用主题词做标题，方括号里是各论文首次上传到 arXiv 的年份。选一个链接阅读论文。">The new illustration uses subject labels and the year of the first arXiv version. The links open the original papers.</p>
+  <div class="refs"><!--PAPERS--></div></details>
+</section>
+</main>
+<footer><span>EquiSymbol &nbsp; · &nbsp; ILM</span><span id="size"></span></footer>
+<script id="weights" type="application/json"><!--ASSETS--></script>
+<script><!--PROGRAM--></script>
+</body></html>
