@@ -31,6 +31,7 @@ def script():
         "forms_engine.js",
         "stroke_camera.js",
         "form_link.js",
+        "form_export.js",
         "chronicle_reader.js",
         "chronicle.js",
     ]

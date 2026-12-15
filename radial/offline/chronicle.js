@@ -43,11 +43,20 @@
   const hex = (a) => Array.from(a, (x) => x.toString(16).padStart(2, "0")).join("");
   function save(data, filename, type = "application/octet-stream") {
     const blob = data instanceof Blob ? data : new Blob([data], { type });
-    const link = document.createElement("a");
+    const link = $("savedFile");
+    if (link.href) {
+      const old = link.href;
+      setTimeout(() => URL.revokeObjectURL(old), 60000);
+    }
     link.href = URL.createObjectURL(blob);
     link.download = filename;
+    link.textContent = filename;
+    off("downloadBar", false);
     link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    // The exact save payload is also available to local consumers and tests.
+    document.dispatchEvent(
+      new CustomEvent("equiform-export", { detail: Object.freeze({ blob, filename }) }),
+    );
   }
   function message(s, problem = false) {
     text("status", s);
@@ -66,7 +75,10 @@
       message(
         tr(
           ui.cells.length + " 个字形 · " + result.elapsed.toFixed(1) + " 毫秒",
-          ui.cells.length + " cells · " + result.elapsed.toFixed(1) + " ms",
+          ui.cells.length +
+            (ui.cells.length === 1 ? " cell · " : " cells · ") +
+            result.elapsed.toFixed(1) +
+            " ms",
         ) + extra,
       );
     } else message(tr("准备就绪，可重读改过的字形流。", "Ready to read the edited stream."));
@@ -172,6 +184,7 @@
       off(b.dataset.tab, !ok);
     }
     ui.tab = type;
+    if ($("status").classList.contains("error")) status();
     text(
       "verb",
       tr(
@@ -855,6 +868,8 @@
           const r = ui.answer;
           if (!r) return;
           const which = b.dataset.save;
+          if (which === "zip")
+            save(await FormExport.save(ui.cells, r.reply, trace(), r.wire), "EquiSymbol.zip");
           if (which === "sheet") save(await PocketSheet.sheet(r.reply), "glyphs.html", "text/html");
           if (which === "frame")
             save(await F.png(F.sheet(r.reply, Math.min(14, r.reply.length))), "glyphs.png");

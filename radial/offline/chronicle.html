@@ -113,6 +113,7 @@
 <section id="streamPanel" class="stream" hidden>
 <div class="streamTop"><h2 data-en="Glyph stream">字形流</h2>
 <span class="spacer"></span>
+<button data-save="zip" id="bundle"><svg><use href="#down"/></svg><span data-en="All · ZIP">全部 · ZIP</span></button>
 <button data-save="frame"><svg><use href="#down"/></svg> PNG</button>
 <button data-save="sheet"><svg><use href="#down"/></svg> HTML</button>
 <button data-save="metadata"><svg><use href="#down"/></svg> JSON</button></div>
@@ -137,6 +138,7 @@
 <output id="outTokens"></output>
 </details>
 </section>
+<div id="downloadBar" hidden><span data-en="Latest export">最近导出</span> <a id="savedFile"></a></div>
 <footer><span data-en="Runs on your device. No uploads.">本机运算，图片不上传。</span><a href="https://github.com/lachlanchen/EquiSymbol" target="_blank" rel="noopener noreferrer">EquiSymbol <svg><use href="#lift"/></svg></a></footer>
 </main>
 <dialog id="browse">
