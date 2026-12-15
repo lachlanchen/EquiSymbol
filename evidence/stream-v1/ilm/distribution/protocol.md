@@ -1,0 +1,15 @@
+# One installation for a visual language experiment
+
+A working framework needs a clean installation outside the training tree. The [input and response checks](../) used the project checkout. The [free picture writer](../../page-encoder/writing/whole-ink/) restored local training artifacts. The next engineering test changes the packaging boundary without changing any trained decision.
+
+## Scope
+
+Build a deterministic Python wheel on Linux x86-64. Include only the library and its dependency closure, two native kernel sources, the browser camera, the published printed alphabet and reader weights, the paired predictive reader and its control, and a weight-only export of the final 544,774-parameter writer. The writer uses 37,729 distinct 16 by 16 prints, stored as grayscale bytes. Include a separate optional 32-bit projection from each print to its single unambiguous code point or to an unknown flag. Check every physical class against the original training archive before release. No training sequences, source pages, frequencies, optimizer, raw teacher states, private paths or third-party checkpoint belong in the export. Keep font notices with the pictures. The page layer and shared input must support unencoded glyphs, tokens, mixed document parts and ordinary photos. Named output follows physical output.
+
+Preserve the existing reader and its portable import boundary. A plain span read must not load Torch or any external language model. The predictor, writer and training may load Torch. Do not make a text command choose a task. The caller explicitly selects a head. Test a custom ink-only head with an unnamed glyph, a cacheable page, changes to the intermediate stream and a failed projection. Exercise original book controls and the measured camera API where available. A paired-reader release depends on its [separate decision](../book/biography/pairs/protocol.md).
+
+## Check
+
+Build twice into different directories. Compare every byte. Install with pip without network access outside the repository from a temporary folder. Check every file against its build manifest and verify imports and opened resources come from the new installation or system dependencies. Reject any need for a training directory. Preserve line and answer hashes, including failures. Compare public author examples of both reading and writing in a fresh interpreter with unchanged source runs. Cover a genuine mixed-language passage, a photograph, a glyph with no code, a split UTF-8 scalar, a protected carrier, a masked prediction and one independent intervention. For the trainer verify a CPU update on a small public course, export its serving weights and reload, and check exact resume. Count installed bytes separately from runtime dependencies. No speed or quality improvement is inferred from parity.
+
+Limit each build, export and verification phase to one CPU with 5 GiB, zero swap and 30 minutes. Use no accelerator. A mismatch blocks the affected interface until isolated replay passes. Publish the builder, installation command, limitations and integrity receipt. No registry upload or claim of general language ability.
