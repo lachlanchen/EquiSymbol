@@ -2,6 +2,7 @@ from io import BytesIO
 from zipfile import ZipFile
 import numpy as np
 import torch
+import pytest
 from radial.stream_folio import Glyph, Folio
 from research import emit_stream_lanes as g
 from research.replay_stream_lanes import verify
@@ -56,3 +57,37 @@ def test_paired_physical_certificates():
                     assert p.take(range(saved["left"], saved["right"])).fingerprint == saved["picture"]
                 if len(p) == 1:
                     assert m["details"]["certified"]
+
+
+def test_pooled_delivery():
+    from radial.quote_lanes import Integrated
+    from research.time_stream_lanes import span
+
+    torch.manual_seed(77091)
+    gen = np.random.default_rng(213)
+    ink = [Glyph(16, 16, gen.bytes(16 * 16 * 4)) for _ in range(30)]
+    q, p = Folio(tuple(ink[:6])), Folio(tuple(ink[5:]))
+    m = g.lanes.reader().eval().requires_grad_(False)
+    w = Integrated(m)
+    assert [a.field.origin for a in w.executors] == list(range(4))
+    expected = [(id(x), x.data_ptr()) for x in m.parameters()]
+    assert all([(id(t), t.data_ptr()) for t in s.parameters()] == expected for s in w.executors)
+    v = w.observe([(q, p)])
+    x = torch.stack([net(v.page, v.bank) for net in w.executors]).double().softmax(-1).mean(0)
+    out = w.select(q, p)
+    assert x.max().item() == pytest.approx(out.probability, abs=1e-9)
+    assert (out.start + len(q)) * 96 + out.stop - out.start - 1 == x.argmax().item()
+    assert span(out) == span(w.select(q, p, w.page(p)))
+
+
+def test_metrics():
+    from research.grade_stream_lanes import metrics, measures
+
+    a = metrics(np.array([[2.0, 1.0], [3.0, 1.0], [1.0, 2.0], [2.0, 0.0]]), [0])
+    b = metrics(np.array([[1.0, 2.0]] * 4), [0])
+    assert a["hits"] == [1, 1, 0, 1, 1] and a["changed"]
+    assert b["hits"] == [0] * 5 and b["all_same_miss"]
+    rows = [dict(article=f, metrics=dict(lanes=a, more=b)) for f in ["x", "x", "y"]]
+    z = measures(rows)
+    assert z["articles"] == 2 and z["contrasts"]["exact"]["interval"] == [1.0, 1.0]
+    assert z["contrasts"]["fewer_disagreements"]["losses"] == 3
