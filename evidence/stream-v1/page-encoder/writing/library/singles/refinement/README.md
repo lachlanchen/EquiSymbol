@@ -1,6 +1,6 @@
 # Repairing one glyph while keeping the original draft
 
-On 2,048 new questions with the reference page supplied, a second output layer raised the number of strict answers from **1,376 to 1,766**. It gained 390 and lost none. Both writers returned the requested pair of pictures on exactly the same 1,804 questions. The [full layer](../../../../../../../models/glyph-stream/access/full.safetensors) qualified as an option for illustrated questions. Its four-dimensional approximation failed.
+On 2,048 new questions with the reference page supplied, a second output layer raised the number of strict answers from **1,376 to 1,766**. It gained 390 and lost none. [CPU replay and the position check](inference/) cover the first 64 earlier lookups. Both writers returned the requested pair of pictures on exactly the same 1,804 questions. The [full layer](../../../../../../../models/glyph-stream/access/full.safetensors) qualified as an option for illustrated questions. Its four-dimensional approximation failed.
 
 ## What the writer does
 
