@@ -1,0 +1,21 @@
+# Forty-six bytes between two sets of pictures
+
+A reader on one device can ask another to return a particular glyph and its illustrations. Receiving an integer for every address would suffice on a reliable channel. Here we ask how little space **separate equal-distance binary alphabets** require when each field can be corrected on its own. The result concerns delivery. Neither the fitted model nor its held questions, thresholds or recorded predictions change.
+
+Take the existing [question reader](../comparison.md). Allow all 320 question positions, and seven header or stop decisions. Every legal list without replacement has a final stop, with extra stops through step seven. Canonically sort the six header images by their actual ink bytes. Tie the meaning of each wire to this ordering. The two endpoints share the question cells, the directory, the keys, and any agreed edition and lookup policy. A different book can of course give a different illustration.
+
+## Construction and lower bound
+
+Use the order-20 quadratic-residue construction of [Paley, On Orthogonal Matrices (1933)](https://doi.org/10.1002/sapm1933121311). Number its rows and columns from zero. Set its first row and column to +1. In the remaining square put +1 exactly at nonzero square column-minus-row differences modulo 19, and −1 elsewhere. Tensor this matrix with the order-16 matrix of parity characters. Drop the all-positive first column of the product. The 320 resulting rows each have 319 signs. An address is a row number. Each pair disagrees in 160 bits.
+
+For seven decisions take parity rows 1 through 7 on three-bit columns 1 through 7. Each has four negative signs. Each distinct pair disagrees in four bits. Map a negative sign to one. Pack one address and seven successive blocks of seven bits with low bits first. The packet uses exactly 319 + 7 × 7 = 368 bits. It carries no lexical names or pictures.
+
+These lengths are minimal in this separate-field binary class. Convert any equal-distance binary alphabet into signs. For m distinct rows at Hamming distance d, the Gram matrix of the first m−1 differences from the last row is 2d times the sum of the identity and the all-ones matrix. Its positive definiteness forces at least m−1 coordinates. When equality holds the differences span the whole space. The sum of all rows is orthogonal to each difference, because all rows have equal norm and all distinct inner products are equal. Hence the sum vanishes. Seven signs in any coordinate cannot sum to zero. The 320-class field therefore needs at least 319 bits and each seven-class field at least seven. This does not bound a joint code across fields, unequal-distance codes, or a variable-length address. An ordinary whole-plan index needs only 20 bits for 320 × 1,957 possibilities.
+
+## Checks before distribution
+
+A nearest-row receiver accepts at radii 79 and one, respectively. By the Hamming triangle inequality the original row is the sole possible answer inside the radius. At exactly 80 or two flips respectively it must refuse. Beyond these conditions it may miscorrect. Check active length, stop, canonical padding and non-repetition even for otherwise valid rows. These flags do not authenticate a packet.
+
+Test all 51,040 position pairs, all 21 key pairs and all 626,240 legal packets in Python and the actual browser implementation under Node. Verify the same packet bytes in the same order, rerun every position with a fixed corruption of 79 and 80 bits and every symbol with every mask of one and two bits. Include every legal sequence with simultaneous in-radius errors in all fields. Verify failure on valid individual words encoding an invalid plan and exchange between permuted header orders. Require zero errors on these checks. Measure elapsed time and file sizes separately from model inference, on one CPU with 3 GiB and zero swap in 15 minutes. Use a passing link for the interactive reader and recheck against the native outputs. Keep the original stream and report failure if a check differs.
+
+The bits describe selected locations. All pictures, headers and source collections are additional costs. An incorrect visual choice is faithfully transmitted too. This experiment cannot demonstrate lower language loss or claim a shorter code than uncoded indices.
