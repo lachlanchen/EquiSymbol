@@ -1,0 +1,5 @@
+# Transport a whole predicted region
+
+An [evidence reader](../) can rank a sentence more than 96 glyphs long. The ordinary four-factor answer address cannot carry it. Test a six-factor binding and a full origin trace separately from sentence choice.
+
+Keep the old 296 WikiQA development requests and their rendering failures intact. Reopen all candidate bounds in those requests without examining relevance. For every available region, compare a direct crop, original evidence selection, new packet and every original cell and offset. Test independently corrected packet fields, including corruption in the length. Replacing the source, the address by a second valid address for the same repeated ink or the expected pixels must fail. Hold sentence selection, training and all old results fixed. Publish aggregate counts only. One CPU core, under 5 GiB, zero swap, at most 15 minutes. Offer the alternate path only on complete parity. A failure leaves the existing transport as the sole verified path.
