@@ -1,0 +1,117 @@
+{
+  "kind": "cpu",
+  "code": "3aaf1d45a50f90a45cdd057dd9ba5af991ce32804c6439b95786497f03c2ce5f",
+  "result": "8b79655da07f61ea6d65f12abf1a0d0f9dffb45d6ef7bb5f4cb8a604e1a922ef",
+  "inputs": "1fa09d5e8043deb4aba2f4988e0de87b24ff547f9deed180150e849a6d982965",
+  "queries": 256,
+  "views": 512,
+  "order": [
+    "small",
+    "large"
+  ],
+  "alternate": true,
+  "hardware": {
+    "cpu": [
+      8
+    ],
+    "torch": "2.11.0+cu130",
+    "invocation": "54877c2106a24ca8b9f45d1a6c25dc2a"
+  },
+  "cost": {
+    "peak_bytes": 1063919616,
+    "swap_bytes": 0,
+    "seconds": 77.80951631814241,
+    "cpu_seconds": 79.025791661,
+    "cpu": 1
+  },
+  "features": {
+    "1": {
+      "small": {
+        "warm": 262097889,
+        "sweeps": [
+          251288045,
+          248024863,
+          253874840,
+          233882490,
+          236935455
+        ],
+        "median_ns": 248024863,
+        "us_per_query": 968.84712109375
+      },
+      "large": {
+        "warm": 1716371715,
+        "sweeps": [
+          2003794304,
+          1660964011,
+          1911898190,
+          1739924872,
+          1686363289
+        ],
+        "median_ns": 1739924872,
+        "us_per_query": 6796.58153125
+      }
+    },
+    "256": {
+      "small": {
+        "warm": 322752395,
+        "sweeps": [
+          229806951,
+          209019467,
+          243110330,
+          236881596,
+          253496357
+        ],
+        "median_ns": 236881596,
+        "us_per_query": 925.318734375
+      },
+      "large": {
+        "warm": 2853236090,
+        "sweeps": [
+          2596832353,
+          2803355114,
+          2811056541,
+          2702905779,
+          2881319788
+        ],
+        "median_ns": 2803355114,
+        "us_per_query": 10950.6059140625
+      }
+    }
+  },
+  "delivery": {
+    "small": {
+      "prepare_ns": 2792857934,
+      "stored_bytes": 1185280,
+      "response": {
+        "warm": 1064872569,
+        "sweeps": [
+          617480128,
+          581631000,
+          655634116,
+          943041027,
+          962026261
+        ],
+        "median_ns": 655634116,
+        "us_per_query": 2561.070765625
+      },
+      "batch_changes": []
+    },
+    "large": {
+      "prepare_ns": 23935901299,
+      "stored_bytes": 1185280,
+      "response": {
+        "warm": 2174042798,
+        "sweeps": [
+          2104656118,
+          2298957609,
+          2170642414,
+          2755922209,
+          2175578426
+        ],
+        "median_ns": 2175578426,
+        "us_per_query": 8498.3532265625
+      },
+      "batch_changes": []
+    }
+  }
+}

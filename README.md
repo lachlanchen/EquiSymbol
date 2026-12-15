@@ -34,6 +34,12 @@ Paste a picture between words, upload a printed page or type a passage. The writ
 
 [![The writer returns two Chinese pictures from a passage about a photograph](evidence/stream-v1/page-encoder/writing/browser/qa_ink.png)](evidence/stream-v1/page-encoder/writing/browser/)
 
+## Read a sign that might be missing from the alphabet
+
+[Try an 801-picture album](models/glyph-stream/reading/stencils/) · [Measure the 8,004-parameter filter](evidence/stream-v1/ancient/recurrent/) · [Inspect missing entries](evidence/stream-v1/ancient/recurrent/missing/)
+
+When a sign has no entry, the reader can return its original pixels. On the fixed two-print test the larger encoder matched both pictures for 727 of 801 represented signs. It gave a wrong identification to at least one print of four of 648 missing signs. The compact filter uses about 1/113 of the learned weights and was 3.32 times as fast through a single CPU return with a prepared full gallery. With missing signs its cautious rule recovered both prints for only 414 of 801 represented signs.
+
 ## Compare a drawing without giving it a name
 
 [Open the local editor](http://127.0.0.1:8180/write?example=story&lang=en) · [Inspect, insert and save a cell](evidence/stream-v1/page-encoder/writing/browser/marks/) · [Training and results](evidence/stream-v1/heritage/oracle/eyes/)

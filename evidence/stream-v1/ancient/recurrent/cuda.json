@@ -1,0 +1,90 @@
+{
+  "kind": "cuda",
+  "code": "3aaf1d45a50f90a45cdd057dd9ba5af991ce32804c6439b95786497f03c2ce5f",
+  "result": "8b79655da07f61ea6d65f12abf1a0d0f9dffb45d6ef7bb5f4cb8a604e1a922ef",
+  "inputs": "1fa09d5e8043deb4aba2f4988e0de87b24ff547f9deed180150e849a6d982965",
+  "queries": 256,
+  "views": 512,
+  "order": [
+    "small",
+    "large"
+  ],
+  "alternate": true,
+  "hardware": {
+    "gpu": [
+      {
+        "physical": 0,
+        "name": "NVIDIA GeForce RTX 4090 D",
+        "peak": 626061824,
+        "reserved": 769654784
+      }
+    ],
+    "cpu": [
+      8
+    ],
+    "torch": "2.11.0+cu130",
+    "invocation": "0176ade690c242a78e427f4c724fdb65"
+  },
+  "cost": {
+    "peak_bytes": 945172480,
+    "swap_bytes": 0,
+    "seconds": 3.8633385561406612,
+    "cpu_seconds": 4.827870404,
+    "cpu": 1
+  },
+  "features": {
+    "1": {
+      "small": {
+        "warm": 260284801,
+        "sweeps": [
+          104338446,
+          127655764,
+          129313555,
+          132870599,
+          101705830
+        ],
+        "median_ns": 127655764,
+        "us_per_query": 498.655328125
+      },
+      "large": {
+        "warm": 202262481,
+        "sweeps": [
+          151396973,
+          213317843,
+          195370439,
+          337675441,
+          227958775
+        ],
+        "median_ns": 213317843,
+        "us_per_query": 833.27282421875
+      }
+    },
+    "256": {
+      "small": {
+        "warm": 7385859,
+        "sweeps": [
+          1474772,
+          1382682,
+          1457849,
+          1379426,
+          1504348
+        ],
+        "median_ns": 1457849,
+        "us_per_query": 5.69472265625
+      },
+      "large": {
+        "warm": 52817066,
+        "sweeps": [
+          12722500,
+          12663059,
+          12818698,
+          12751679,
+          12926800
+        ],
+        "median_ns": 12751679,
+        "us_per_query": 49.81124609375
+      }
+    }
+  },
+  "delivery": {}
+}
