@@ -283,5 +283,5 @@ const ChronicleReader = (() => {
       printable: text.dictionary.size,
     });
   }
-  return Object.freeze({ restore, cellInk, unpack, body });
+  return Object.freeze({ restore, cellInk, unpack, body, photo });
 })();
