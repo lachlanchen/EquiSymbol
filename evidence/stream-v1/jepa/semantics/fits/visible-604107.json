@@ -1,0 +1,119 @@
+{
+  "name": "visible-604107",
+  "registration": "444b1467ba46f4eec45b1e98d96dd79022832e4183b76df4c4105be376f8a9d7",
+  "initial": "07f037713358af9abbf35a2bac03945dcbf116c2511e753a91d2979d8e741a82",
+  "torch": "2.11.0+cu130",
+  "total": 14830,
+  "steps": 14830,
+  "file": ".local/stream-v1/jepa/semantics/fits/visible-604107/weights.safetensors",
+  "weights": "7e4e3fabdd34e648af2d55cbb5681fadbd3ef1540b23966cdce791b766dea0fc",
+  "history": "be9bbaca1c016b501594031ddd64347db652514905c60867c73def79fc75ed83",
+  "cursor": "81ae8816375e3e56d82c56d2147d83cc92d9120ba0e62c5a127c2b22d4900228",
+  "checkpoint": "6f622e568a06e365b72c37008ff01a74e8c7fb8c0e3959b57b371bb45191815e",
+  "runs": [
+    {
+      "invocation": "49d0d2f8f4e94a70bc0010f3e41c0516",
+      "start": 0,
+      "rank": 1,
+      "device": 1,
+      "batch": [
+        "detached-604107",
+        "visible-604107"
+      ],
+      "board_before": {
+        "time": 1797326973.6557393,
+        "boards": [
+          {
+            "id": 1,
+            "uuid": "GPU-d3004cd3-9ca5-3cc2-6fb3-592af2798380",
+            "millijoules": 249036904704
+          }
+        ]
+      },
+      "board_after": {
+        "time": 1797327350.9695535,
+        "boards": [
+          {
+            "id": 1,
+            "uuid": "GPU-d3004cd3-9ca5-3cc2-6fb3-592af2798380",
+            "millijoules": 249075762638
+          }
+        ]
+      }
+    }
+  ],
+  "probe": {
+    "batches": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "prediction": {
+      "n": 12262,
+      "width": 64,
+      "effective_rank": 8.180526842507334,
+      "mean_norm": 0.8080078115054432,
+      "centered_energy": 0.9260820445264633,
+      "largest": 0.3862242248712603
+    },
+    "effect": {
+      "n": 12262,
+      "width": 64,
+      "effective_rank": 58.669104330013575,
+      "mean_norm": 0.08256670600478408,
+      "centered_energy": 0.99318355985061,
+      "largest": 0.057856922275682426
+    },
+    "invariant": true,
+    "true": 0.10446470230817795,
+    "displaced": 0.03604886680841446
+  },
+  "final": "3b3ec498a48ec67bd547e39aa83a5a55a4fc233b5aed4cb96e6f601d0e18e854",
+  "parameters": {
+    "total": 381666,
+    "eye": 27840,
+    "field": 371264,
+    "question": 10402,
+    "passes": 3,
+    "blocks": 2,
+    "shifts": [
+      0,
+      2,
+      0
+    ]
+  },
+  "bytes": 1529632,
+  "loss": {
+    "mean_loss": 2.8625910553065212,
+    "questions": 3501,
+    "exact": 0.41359611539560126,
+    "nll": 2.7074665122970587,
+    "pairs": 716,
+    "mean_hellinger_squared": 0.18542086412120798,
+    "agreement": 0.4106145251396648,
+    "both": 0.23324022346368714,
+    "mean_gradient": 24.80938020185991,
+    "masked": 170326,
+    "active": 170326,
+    "control": 170326,
+    "at_target": 0.2057412893558827,
+    "at_control": 0.005559588568224852,
+    "predictor_gradient": 0.11620183316144077,
+    "joint_loss": 3.509722884134813,
+    "step": 14830,
+    "first": 14721,
+    "seconds": 2.7021190151572227
+  },
+  "train_seconds": 376.92857282422483,
+  "masks": 27241368,
+  "cost": {
+    "wall_seconds": 400.8565727137029,
+    "cpu_seconds": 395.491560496,
+    "allocated": 4147470848,
+    "reserved": 4263510016,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 10779557888,
+    "swap": 0
+  }
+}
