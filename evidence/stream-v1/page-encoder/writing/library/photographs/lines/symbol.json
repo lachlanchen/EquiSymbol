@@ -1,0 +1,419 @@
+{
+  "bindings": {
+    "protocol": "156280a4565a5fa8ed0fc4facc86186cf8e742dd304fc712ea6e3204cb9f199c",
+    "material": "19ae0542340e810261d194f3a7c060ae056ab6fbfbdf1b83443cd535f43fe252",
+    "browser": "a91ea15d2232cc6e192db23bb7c57c310980756d1f99a1df5c56dcd2caced63d",
+    "press": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "rendered": "38ae4f6cfcef5e60a0129e93846b8bdd93ff6351a955eae50f4970510971b99e",
+    "alphabet": "ce6118d24c41b09f355bba247ad052786d140bd8bdfc4787078ff1674b6e8b12",
+    "method": "symbol",
+    "seed": 8125241,
+    "batch": 224,
+    "passes": 14,
+    "files": {
+      "research/line_eye/material.py": "4627a515d487591183c1ee726c0b3cc3b51a265c1c9e0723f0ae0361d0f5ffc3",
+      "research/line_eye/train.py": "c34b510522fccd21d320fead332576bca7cb6b2b55d3fab766e223064c31e917",
+      "research/line_eye/objective.py": "cf4e4e6a2bd9f8c02955b4d1d64d4349d985fe526b5188537b5885205d86e4b1",
+      "research/line_eye/sources.py": "2ffe41dc51353c05594bd7675a95656e7c4f081c61b141118cc18d2724362928",
+      "radial/ilm/line_geometry.py": "e9f07a4ac1130beb7cff115eeeb6b9c53d83db500758acd3de53c9b623576ce1",
+      "radial/ilm/line_net.py": "79bc8821c83205c08545ef900d8344b443dc79b37827ec29c401a4a439186d3e",
+      "equisymbol/code.py": "6b93a90848eec2b3454c5eb24161d298090eabb7797064be8142934f3137d506",
+      "equisymbol/optics.py": "a51213dc6a6e4379c029f5263f90769d560f63547b8c71c1e31a3d55fbca7d12",
+      "equisymbol/relations.py": "d0dbc68f0a005077739042b7bc6e1ed160d821867349624ec4bd838cfbfd5a6e",
+      "radial/ilm/compact_lookup.py": "201576c141f4080d3b2ad76fc56c19d839dd9aa3495a2cbbb61d4d11e5ff9ee1",
+      "radial/ilm/miniature.py": "ea00731c875cc50719451ed20b961bde286456487d70c614bcbfdbf0e44f8786",
+      "radial/ilm/impressions.py": "351bf20cbce36dc24be22bd4d5afb7f79aed010c9bceac9f14175199fff9862a",
+      "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+      "radial/ilm/paper.py": "5b7efda77f503310a243229f9617297df4f2cc1d5c703b85f3a61749e5e1cab9",
+      "radial/ilm/language.py": "8c241be3498475b87f40d0766d87e0bd3c2e778800849e467db8d28253a20ef2",
+      "research/stream_legend.py": "ff0ebf3db8f0bfe11a3a63bd832217d647e3dd76479d1b89f7007f7b9801457e",
+      "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+      "research/train_stream_corpus.py": "69826de296465c56371b3708f2d81e71b537ee2896e3e570fb104bfed096368c",
+      "research/stream_foreign_features.py": "89cec90d30497d3a116cd291e985117951d8ecffe1daadfc297c17d202658356"
+    }
+  },
+  "initial": "7df24798e6b7d1a1918d61d5080560a2a2578296e987664dc4efd53a2f7682bc",
+  "teacher": null,
+  "parameters": {
+    "trunk": 237132,
+    "output": 10088,
+    "total": 247220,
+    "training": 247220
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 825,
+      "order": "3a4e01bf3885a9d201eaaa888a20f36b286cdb5d41bafe273422d7b17fc69469",
+      "rng": "598be19a3b982762d17154db8c933a88c7f4dd0afde61f6ce350eb5847ee310e",
+      "learning_rate": 0.0029929676080338824,
+      "peak_gradient": 8.028085708618164,
+      "clipped": 360,
+      "duration": 8.442826218903065,
+      "stats": {
+        "objective": 1.0185715682578809,
+        "presence": 0.14949350269454897,
+        "box": 0.10163305075782718,
+        "gap": 0.039358775683380594,
+        "identity": 0.747765627467271,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875463,
+        "hidden": 360623,
+        "ids": 0.6783168484518841,
+        "gaps": 0.9900033490258786
+      }
+    },
+    {
+      "epoch": 2,
+      "steps": 1650,
+      "order": "b378b8cb06a7c34cd8fc56e00a313f1d6108d8cf4ccf7c85be116d7cec1b9964",
+      "rng": "fe9c17c2a0eaa8a34fd80e7cfd51dc2dc238c6a45a72f6b15bfb07e15c25171e",
+      "learning_rate": 0.0029191347242694013,
+      "peak_gradient": 4.065896511077881,
+      "clipped": 11,
+      "duration": 8.549453038722277,
+      "stats": {
+        "objective": 0.23274820437937072,
+        "presence": 0.04663007891087821,
+        "box": 0.028752758132688926,
+        "gap": 0.0005995190480726622,
+        "identity": 0.1570656075622096,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2874970,
+        "hidden": 361116,
+        "ids": 0.9133535306455371,
+        "gaps": 0.9998396505007009
+      }
+    },
+    {
+      "epoch": 3,
+      "steps": 2475,
+      "order": "4cb4dc662c9f3e543d6b2c021488193000caf43ab2519731e55410f0f5d70c73",
+      "rng": "33d1fe1b61baeb87a97451fba6ce4ff05468d4b73c93830c00626bacc3c76ced",
+      "learning_rate": 0.002768655289649259,
+      "peak_gradient": 2.0300631523132324,
+      "clipped": 0,
+      "duration": 8.779263818636537,
+      "stats": {
+        "objective": 0.17183046385194317,
+        "presence": 0.03934875778176568,
+        "box": 0.021817840419032355,
+        "gap": 0.0003448881593640456,
+        "identity": 0.11049142165617509,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2874070,
+        "hidden": 362016,
+        "ids": 0.9375370119725686,
+        "gaps": 0.9999022292428508
+      }
+    },
+    {
+      "epoch": 4,
+      "steps": 3300,
+      "order": "9e82bdb69f25578503d8d0ef46ab6e29c88f94385121c31c14a6a103fd2e4a31",
+      "rng": "6081f9c81a6b04ccd29d6f17f5489605456be0676593255f7f19c1377c4b6fa4",
+      "learning_rate": 0.0025497434231173083,
+      "peak_gradient": 1.7188562154769897,
+      "clipped": 0,
+      "duration": 7.775815207511187,
+      "stats": {
+        "objective": 0.14620406503930236,
+        "presence": 0.03517618166452104,
+        "box": 0.018547387707865598,
+        "gap": 0.00019985854970207474,
+        "identity": 0.09238056671890345,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875126,
+        "hidden": 360960,
+        "ids": 0.9469699762723442,
+        "gaps": 0.9999481761842786
+      }
+    },
+    {
+      "epoch": 5,
+      "steps": 4125,
+      "order": "241be82912f6d95a4a9b759689d69f3b0fc259b19b4f3152ea4a3953cdf2567f",
+      "rng": "43f662d8e2ad0481320af85a772d9cdc770a7837fdf19c72e49d60e2cdc26c1a",
+      "learning_rate": 0.0022743487184134084,
+      "peak_gradient": 1.4338335990905762,
+      "clipped": 0,
+      "duration": 8.005172839388251,
+      "stats": {
+        "objective": 0.13144951005776723,
+        "presence": 0.033041925166140906,
+        "box": 0.016735964206357798,
+        "gap": 0.0001922269762519246,
+        "identity": 0.08157550730488516,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875648,
+        "hidden": 360438,
+        "ids": 0.9525320901584616,
+        "gaps": 0.9999443603667765
+      }
+    },
+    {
+      "epoch": 6,
+      "steps": 4950,
+      "order": "7953477820ff9446276ec618b24057365384fb993eed52aa13b21f55d96f37eb",
+      "rng": "f8c420162c99606fa177ddefca220e90189a3b0ca6221c4f855fd2a9f61bbda5",
+      "learning_rate": 0.001957503959696111,
+      "peak_gradient": 1.045090913772583,
+      "clipped": 0,
+      "duration": 8.47902132384479,
+      "stats": {
+        "objective": 0.11997519387440247,
+        "presence": 0.030971037156202575,
+        "box": 0.015141734159128232,
+        "gap": 0.00016369547532921194,
+        "identity": 0.07378057489792506,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875469,
+        "hidden": 360617,
+        "ids": 0.9568884241144662,
+        "gaps": 0.9999568765999564
+      }
+    },
+    {
+      "epoch": 7,
+      "steps": 5775,
+      "order": "59d4854429ad22df2c8c303828b42dc8b88ec9dc826ceee5aca2771bf67e4ee3",
+      "rng": "17f25032fb5d88432b152c8d1a790edb67c88b2cfe05dfe0e11feee1e142b9f6",
+      "learning_rate": 0.0016165045371388975,
+      "peak_gradient": 1.6349735260009766,
+      "clipped": 0,
+      "duration": 7.842428997159004,
+      "stats": {
+        "objective": 0.11084752336595997,
+        "presence": 0.029254230540810208,
+        "box": 0.013913564779090158,
+        "gap": 0.00013235302766561013,
+        "identity": 0.06761355137734702,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875319,
+        "hidden": 360767,
+        "ids": 0.9605250756524755,
+        "gaps": 0.9999666124002241
+      }
+    },
+    {
+      "epoch": 8,
+      "steps": 6600,
+      "order": "1ad332778385d008712c541b42d5746a56cf8daa078775ad11d1dc22f97b0535",
+      "rng": "7034fb887a42131691d7cc5ec9bd788a898bbb67e3582fc6f8b7cbca894eca21",
+      "learning_rate": 0.0012699643551848645,
+      "peak_gradient": 0.8453711271286011,
+      "clipped": 0,
+      "duration": 8.752164578065276,
+      "stats": {
+        "objective": 0.10323945981083495,
+        "presence": 0.027742452998504495,
+        "box": 0.012839397879486734,
+        "gap": 0.00010420359017051382,
+        "identity": 0.06260550722931371,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2874807,
+        "hidden": 361279,
+        "ids": 0.9637290433757814,
+        "gaps": 0.9999728677438172
+      }
+    },
+    {
+      "epoch": 9,
+      "steps": 7425,
+      "order": "555dac005f128bf30d86774ed1ae1607b4919e06a48d6ca09f8a443c2fec3395",
+      "rng": "f774afbf3a10cb72b2fde8f945d5bfc4d29aeb4a1592b16069315a9e517f3c7c",
+      "learning_rate": 0.0009367997679562911,
+      "peak_gradient": 0.8611129522323608,
+      "clipped": 0,
+      "duration": 7.9676904529333115,
+      "stats": {
+        "objective": 0.09721483958489967,
+        "presence": 0.026723222211003303,
+        "box": 0.01198819821079572,
+        "gap": 0.00010044244677401642,
+        "identity": 0.05845319791273637,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875278,
+        "hidden": 360808,
+        "ids": 0.9664488094716407,
+        "gaps": 0.9999746111506436
+      }
+    },
+    {
+      "epoch": 10,
+      "steps": 8250,
+      "order": "e4f06447c3631911fe2c04ac0839a520d4b4a0315ae379c058ab76aca14c0752",
+      "rng": "c2de393894f82a990dff0dc4cb5b0e5ce937c1ff26b66f0ef40b78c83501cde2",
+      "learning_rate": 0.0006351970050484948,
+      "peak_gradient": 0.7433858513832092,
+      "clipped": 0,
+      "duration": 8.717583898454905,
+      "stats": {
+        "objective": 0.09141742527936444,
+        "presence": 0.025380748413277397,
+        "box": 0.0111232147388386,
+        "gap": 6.340137539182526e-05,
+        "identity": 0.05488176129984133,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875092,
+        "hidden": 360994,
+        "ids": 0.9689682973623105,
+        "gaps": 0.9999826092521561
+      }
+    },
+    {
+      "epoch": 11,
+      "steps": 9075,
+      "order": "8ec1eb72b0babf39a51322350453653a44fb01f5726addd3f1db773a8dc00267",
+      "rng": "ca8f0298e3642895e7a47a0147b410721e4239f8e8d1e0be779c010698727348",
+      "learning_rate": 0.0003816194521365573,
+      "peak_gradient": 0.5379117131233215,
+      "clipped": 0,
+      "duration": 8.765223279595375,
+      "stats": {
+        "objective": 0.086983126085816,
+        "presence": 0.02414258399470286,
+        "box": 0.010432192039760676,
+        "gap": 7.51298115224155e-05,
+        "identity": 0.0523707851067637,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875448,
+        "hidden": 360638,
+        "ids": 0.9709426148551461,
+        "gaps": 0.9999784381425085
+      }
+    },
+    {
+      "epoch": 12,
+      "steps": 9900,
+      "order": "a2bbf0d3c3b7692280700720f01f6566848afc82135343f164c2076f7be6ff67",
+      "rng": "de433ee0d2cf6175c9e9ff443d57759bb2d438f6adcb68b84d86b040f0c41672",
+      "learning_rate": 0.0001899089752958509,
+      "peak_gradient": 0.547441840171814,
+      "clipped": 0,
+      "duration": 8.855078984051943,
+      "stats": {
+        "objective": 0.0834160012503465,
+        "presence": 0.02319984016544891,
+        "box": 0.009866827041136495,
+        "gap": 5.760249050333434e-05,
+        "identity": 0.05032053286153259,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875386,
+        "hidden": 360700,
+        "ids": 0.9724816076867593,
+        "gaps": 0.9999853932654607
+      }
+    },
+    {
+      "epoch": 13,
+      "steps": 10725,
+      "order": "f17eff8c4c73249ac966ca31202213d403c200651f37c79960527bbc64415e5e",
+      "rng": "b8d6575962f1681b90c2986f94638585706f0e2544ca58a90ce9ff65340cc5c9",
+      "learning_rate": 7.053034443681341e-05,
+      "peak_gradient": 0.38234665989875793,
+      "clipped": 0,
+      "duration": 8.41942249238491,
+      "stats": {
+        "objective": 0.08081390104510568,
+        "presence": 0.0224600441347469,
+        "box": 0.00943386259573427,
+        "gap": 5.9096262494869846e-05,
+        "identity": 0.0488904462912769,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875848,
+        "hidden": 360238,
+        "ids": 0.9735970051268357,
+        "gaps": 0.9999843524414364
+      }
+    },
+    {
+      "epoch": 14,
+      "steps": 11550,
+      "order": "4f9a6febdb38d707de80e518adf5c233f94563cd00c0fbba78482068cc6a2a4a",
+      "rng": "1d03aade66aa0f10e10a8f8dbd45cbe285c939c0c91befb986e88142d8a3bb4e",
+      "learning_rate": 3e-05,
+      "peak_gradient": 0.3483533561229706,
+      "clipped": 0,
+      "duration": 8.626518843695521,
+      "stats": {
+        "objective": 0.07950147982348095,
+        "presence": 0.02204733673596021,
+        "box": 0.009235250413079153,
+        "gap": 5.7274516269844205e-05,
+        "identity": 0.04819025535249349,
+        "target": 0.0,
+        "masked": 0.0,
+        "observed": 0.0,
+        "positions": 2875021,
+        "hidden": 361065,
+        "ids": 0.9741125369171216,
+        "gaps": 0.999986434881693
+      }
+    }
+  ],
+  "steps": 11550,
+  "seconds_in_loop": 117.98915870301425,
+  "board": [
+    {
+      "time": 1797367415.783527,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 684862135907
+        }
+      ]
+    },
+    {
+      "time": 1797367534.7547143,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 684887353798
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "wall_seconds": 120.97850421443582,
+    "cpu_seconds": 121.771832164,
+    "allocated": 3077083648,
+    "reserved": 3273654272,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 2163589120,
+    "swap": 0
+  },
+  "weights": "6a4d20a4efda10bf160645544ce16c40b0142e7e259b13d4b4c48d2a8171e22a",
+  "bytes": 1001880,
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 91900
+}
