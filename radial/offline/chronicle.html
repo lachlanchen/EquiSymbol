@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>字形册 · EquiSymbol</title>
+<link rel="icon" href="data:,">
+<!--STYLE-->
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+<symbol id="lift" viewBox="0 0 24 24"><path d="m7 8 9-6m-3 0h6v6M8 5H3v16h16v-8"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8" r="1.35"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M6 14 17 3c2-2 6 2 4 4L10 18l-6 2 2-6ZM6 14l4 4M14 6l4 4"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 3v18M8 6v12M12 3v18M16 6v12M20 3v18"/></symbol>
+<symbol id="reorder" viewBox="0 0 24 24"><path d="M4 8h16l-5-5M20 16H4l5 5"/></symbol>
+</svg>
+<header>
+<div class="edge top">
+<div class="brand"><span id="seal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 4Q14 3 35 4L36 35Q24 37 4 35L5 5Z M11 9V29 M15 9Q21 12 28 9L29 30L25 27 M18 13L17 30 M23 13V30 M8 18L32 17"/></svg></span>
+<span>EquiSymbol</span><span class="sub" data-en="Form atlas">字形册</span></div>
+<nav>
+<button id="catalogue"><svg><use href="#book"/></svg><span data-en="Browse">字目</span></button>
+<button id="about" data-en="Sources">来源与模型</button>
+<button id="language">EN</button>
+</nav>
+</div>
+</header>
+<main class="edge">
+<section class="headline">
+<div>
+<div class="eyebrow"><i></i><span data-en="Chinese writing">汉字与古文字</span></div>
+<h1 data-en="One character through time">一个字的来路</h1>
+</div>
+<div class="data" id="counts"><b>1,628</b><span data-en="entries">字目</span><i></i><b>3,476</b><span data-en="drawings">图形</span></div>
+</section>
+<div class="spread">
+<section id="request" class="request">
+<div class="tabs" role="group" aria-label="Input">
+<button data-tab="ask" aria-pressed="true" data-en="Ask">提问</button>
+<button data-tab="photo"><svg><use href="#picture"/></svg><span data-en="Image">图片</span></button>
+<button data-tab="write"><svg><use href="#pen"/></svg><span data-en="Draw">手写</span></button>
+<button data-tab="ids"><svg><use href="#bars"/></svg><span data-en="Tokens">编码</span></button>
+</div>
+<div class="requestBody">
+<div id="ask" class="section">
+<label for="q" data-en="Enter a character, or ask in English or Chinese">输入汉字，或用中文、英文提问</label>
+<div class="prompt"><textarea id="q" rows="2" maxlength="640" spellcheck="false" autocomplete="off">馬</textarea><span id="length">1 / 320</span></div>
+<div class="swatches" id="swatches" aria-label="Examples"></div>
+<button id="pair" class="promptExample"><svg><use href="#reorder"/></svg><span data-en="Show 水 in seal script, then bronze.">先看「水」的小篆，再看金文。</span></button>
+</div>
+<div id="photo" class="section" hidden>
+<label for="scope" data-en="Upload a mark, a line or a saved stream">上传单字、短句或已保存的字形流</label>
+<select id="scope">
+<option value="auto" data-en="Automatic layout">自动排版检测</option>
+<option value="single" data-en="One mark, keep the whole image">单字，保留整幅图</option>
+<option value="horizontal" data-en="Read across">横排</option>
+<option value="vertical" data-en="Read down, right to left">竖排，从右到左</option>
+<option value="plain" data-en="Use whitespace cuts">按空白分割</option>
+</select>
+<button class="drop" id="upload">
+<svg><use href="#picture"/></svg><span data-en="Select, drop or paste a picture">选择、拖放或粘贴图片</span>
+<small>PNG · JPEG · WebP · EquiSymbol HTML</small>
+</button>
+<div class="note" data-en="Use dark ink on a plain background. The reader can make mistakes when dividing lines or identifying forms.">建议用底色简单的深色字。自动切分和字形识别都可能出错。</div>
+</div>
+<div id="write" class="section" hidden>
+<label data-en="Draw one sign, including an unnamed shape">写下一个字形，可以没有对应的编码</label>
+<div class="pad"><canvas id="pad" width="384" height="384"></canvas></div>
+<div class="tools"><button id="undo" data-en="Undo stroke">撤回一笔</button><button id="clear" data-en="Clear">重写</button></div>
+</div>
+<div id="ids" class="section" hidden>
+<label for="format" data-en="Enter a JSON list of numbers or byte pieces">用 JSON 数组输入编号或字节块</label>
+<select id="format">
+<option value="native" data-en="EquiSymbol token IDs">EquiSymbol 词元编号</option>
+<option value="utf8" data-en="UTF-8 byte values">UTF-8 字节值</option>
+<option value="bytes" data-en="Base64 byte pieces">Base64 字节块</option>
+</select>
+<textarea id="codes" rows="4" spellcheck="false" aria-label="JSON"></textarea>
+<button id="fromText" data-en="Encode the question">从提问框转换</button>
+</div>
+<button class="primary" id="read" disabled><span id="verb" data-en="Read the glyphs">读字形</span><svg><use href="#right"/></svg></button>
+<p role="status" id="status" data-en="Opening the illustrated edition…">正在载入字形册…</p>
+<div id="cuts" hidden><canvas id="inputPreview" width="256" height="142"></canvas><p id="cutInfo" class="note"></p></div>
+</div>
+</section>
+
+<section class="folio" id="folio" aria-label="Reading">
+<div class="topRule"><div id="entryTag" class="eyebrow" data-en="Visual reading">字形阅读</div><span class="number" id="ordinal"></span></div>
+<div id="empty" class="loading"><span class="loadingDot"></span><span data-en="Loading pictures…">正在打开图册…</span></div>
+<div id="answer" hidden>
+<div class="titleLine">
+<div id="titleMark"></div>
+<div class="lexicon"><div class="roman"><strong id="reading"></strong><small id="spelling"></small></div><div id="definition" lang="en"></div><div id="attribution" class="sourceLine"></div></div>
+</div>
+<div id="figures"></div>
+<div class="note" id="notice"></div>
+<div id="provenance" hidden></div>
+<div id="neighbors" hidden></div>
+<div id="plateFooter">
+<span id="plateLegend" data-en="Wikimedia Commons · modern redrawings">维基共享资源 · 现代摹图</span>
+<button id="explore" data-en="All forms in this entry">看此字的全部图形</button>
+</div>
+</div>
+</section>
+</div>
+<section id="streamPanel" class="stream" hidden>
+<div class="streamTop"><h2 data-en="Glyph stream">字形流</h2>
+<span class="spacer"></span>
+<button data-save="frame"><svg><use href="#down"/></svg> PNG</button>
+<button data-save="sheet"><svg><use href="#down"/></svg> HTML</button>
+<button data-save="metadata"><svg><use href="#down"/></svg> JSON</button></div>
+<div class="chain"><div class="label" data-en="Input">输入</div><div id="questionMarks" class="marks"></div></div>
+<div id="cellTools" class="tools" hidden>
+<span id="index"></span>
+<button id="earlier" data-en="Move left">左移</button><button id="later" data-en="Move right">右移</button>
+<button id="sub" data-en="Replace with image">换成图片</button><button id="remove" data-en="Remove">删除</button>
+<button id="restore" data-en="Reset">复原</button>
+<button id="inputSheet" data-en="Save input">保存输入</button>
+</div>
+<div id="outputRow" class="chain"><div class="label" data-en="Output">输出</div><div id="replyMarks" class="marks"></div></div>
+<div class="streamNote">
+<span id="explain" class="note" data-en="Select an input cell to change what the reader sees. Re-read the images without any text labels.">点选输入字形可以改动中间层，改后直接用图像重读。</span><button id="again" data-en="Read this stream">重读字形流</button>
+</div>
+<details id="inspect">
+<summary data-en="Inspect the predicted addresses">检查模型选出的地址</summary>
+<div class="meterHead"><p id="meterLabel"></p><button id="wireDownload" data-en="Save 46 bytes">保存 46 字节</button></div>
+<div id="meter"></div>
+<code id="packet"></code><p id="wireNote"></p>
+<div class="tools"><button id="replay" data-en="Read an address file">读取地址文件</button><button id="sendBack" data-en="Use output as input">把输出作为输入</button><button id="toTokens" data-en="Selected text codes">选中字的编码</button></div>
+<output id="outTokens"></output>
+</details>
+</section>
+<footer><span data-en="Runs on your device. No uploads.">本机运算，图片不上传。</span><a href="https://github.com/lachlanchen/EquiSymbol" target="_blank" rel="noopener noreferrer">EquiSymbol <svg><use href="#lift"/></svg></a></footer>
+</main>
+<dialog id="browse">
+<div class="dialogTop"><h2 data-en="Browse the catalogue">字形索引</h2><button data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+<div class="inner">
+<div class="search"><input id="search" type="search" aria-label="Find entry"><select id="stage" aria-label="Script"><option value="-1" data-en="All forms">全部</option><option value="0" data-en="Oracle bone">甲骨文</option><option value="1" data-en="Bronze">金文</option><option value="4" data-en="Small seal">小篆</option></select></div>
+<p class="note" id="total"></p><div id="list"></div><button id="more" data-en="More entries">更多字目</button>
+</div></dialog>
+<dialog id="details">
+<div class="dialogTop"><h2 id="detailTitle"></h2><button data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+<div class="inner" id="detail"></div></dialog>
+<dialog id="info">
+<div class="dialogTop"><h2 data-en="The reader and its sources">模型与出处</h2><button data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
+<div class="inner info">
+<h3 data-en="What the reader does">阅读方式</h3>
+<p data-en="A small visual model selects a picture in the question, then a list of fields on its page. It compares pictures of headings without reading character codes. The chosen glyph stays visible even if the page is missing.">视觉模型先在问题中选一幅字形，再选择要返回的栏目与次序。它用图形比对字头，不按字符编码查询。找不到条目时，原来的提问字形会保留下来。</p>
+<p data-en="The request model has 476,098 parameters. It addresses existing drawings. It can choose the wrong subject, miss a form or reverse an instruction. Browse a page to check what the collection actually contains.">提问模型有 476,098 个参数，指向现存图形。它可能选错字、漏选图形或颠倒次序。可以通过字目查看完整收录。</p>
+<p id="limits"></p>
+<h3 data-en="Reading a photograph">从图片读字形</h3>
+<p data-en="A lightweight layout filter proposes cell boundaries. Each crop keeps up to 128 pixels per side. A separate eight-thousand-weight encoder can show visual neighbours. Similarity alone does not establish an identification.">轻量切分层提出字形边界。裁切图的长边至多 128 像素。独立的 8,004 参数识别器会显示相近的图形。相似度本身无法确定字的身份。</p>
+<p data-en="If a 128 × 128 drawing has the same pixels as exactly one plate, the edition also links its source. This check uses every colour and opacity value. It leaves the model’s choices intact.">如果一幅 128 × 128 的图形与本册中唯一一幅图版逐像素相同，另列图版出处。每个颜色和透明度值都参与核对。这一步保留模型给出的选择。</p>
+<h3 data-en="What the plates mean">图版的含义</h3>
+<p data-en="The plates are modern redrawings. Dating a form or inferring its ancestry requires separate historical evidence. Missing means absent from this edition. Select a drawing for the original file and attribution.">图版是现代摹图。要判断确切年代或字形传承关系，还需要另查文献与实物。缺图只表示本版未收录。点击图形可查原文件和署名。</p>
+<p><a href="https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters" target="_blank" rel="noopener noreferrer">Wikimedia Commons · Ancient Chinese characters</a></p>
+<p data-en="Mandarin readings, English definitions and variant mappings come from Unihan 17. These fields are supplied by the catalogue. Printed keys use Noto Serif CJK SC and Hanazono Mincho.">普通话注音、英文释义和异体映射来自 Unihan 17。文字释义取自资料库。字头使用 Noto Serif CJK SC 和花园明朝。</p>
+<p><a href="https://www.unicode.org/reports/tr38/" target="_blank" rel="noopener noreferrer">Unicode · Unihan</a></p>
+<details><summary data-en="Licences">许可文件</summary><pre id="noticeText"></pre></details>
+<details><summary data-en="Model and material digests">模型与资料核验值</summary><pre id="receipts"></pre></details>
+</div></dialog>
+<input hidden type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,text/html,.html">
+<input hidden type="file" id="cellFile" accept="image/png,image/jpeg,image/webp">
+<input hidden type="file" id="wireFile" accept=".bin">
+<script type="application/json" id="pack"><!--ASSETS--></script>
+<script><!--PROGRAM--></script>
+</body>
+</html>

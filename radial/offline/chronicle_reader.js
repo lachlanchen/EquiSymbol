@@ -129,6 +129,29 @@ const ChronicleReader = (() => {
       return r.fields;
     });
     const match = FormEngine.photoIndex(addresses);
+    // A separate, reversible bibliographic link for a full digital plate.
+    // Never turn it into a printed heading or feed it back to the selector.
+    const byRaster = new Map();
+    fields.forEach((field, row) =>
+      field.forEach((ref, stage) => {
+        if (ref === null) return;
+        const key = refs[ref].raster;
+        byRaster.set(key, byRaster.has(key) ? null : { row, stage, ref });
+      }),
+    );
+    async function identify(g) {
+      if (g.width !== 128 || g.height !== 128 || g.rgba.length !== 65536) return null;
+      const plane = new Uint8Array(128 * 128);
+      for (let i = 0, j = 0; i < plane.length; i++, j += 4) {
+        const x = g.rgba[j];
+        if (x !== g.rgba[j + 1] || x !== g.rgba[j + 2] || g.rgba[j + 3] !== 255) return null;
+        plane[i] = x;
+      }
+      const hit = byRaster.get(await sha(plane));
+      if (!hit) return null;
+      const original = await drawing(hit.ref);
+      return PocketEngine.same(original, g) ? { ...hit } : null;
+    }
     const net = data.net && (await FormEngine.restore(data.net));
     if (data.split) PocketColumn.load(unbase(data.split.kernel), unbase(data.split.state));
     let near = null;
@@ -178,7 +201,14 @@ const ChronicleReader = (() => {
           }
           items.push({ stage: i, ref: k, image: g });
         }
-      return { ...out, row, wire, items, reply };
+      return {
+        ...out,
+        row,
+        wire,
+        items,
+        reply,
+        exactPlate: row === null ? await identify(original) : null,
+      };
     }
     async function answer(question, exhaust = false) {
       check(net, "Preview has no fitted reader");
@@ -210,6 +240,7 @@ const ChronicleReader = (() => {
       answer,
       deliver,
       draw: drawing,
+      identify,
       convert: text.print,
       photograph: (x, m) => photo(!!data.split, x, m),
       codec,
