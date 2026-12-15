@@ -55,3 +55,17 @@ For the first eight English and eight Chinese page questions in identifier order
 
 [Verification program](../../../../../research/check_print_outputs.py) · [Native interface](../../../../../radial/trace_print.py) · [Projection proof](../../../../../research/formal/PrintProjection.lean)
 
+## A reply in five cells
+
+![An English question in sans](example/ensans-original.png)
+
+![Its internal serif view](example/ensans-projected.png)
+
+![A Chinese question in sans](example/zhsans-original.png)
+
+![Its internal serif view](example/zhsans-projected.png)
+
+![Original mark](example/water-head.png) ![Small seal heading](example/water-first-label.png) ![Seal](example/water-first.png) ![Bronze heading](example/water-second-label.png) ![Bronze](example/water-second.png)
+
+The two authored examples above use different question positions. Both browser addresses replay the same five images. The answer begins with the original mark. The [record](example/records.json) includes the source and projected cell hashes and locates both public-domain drawings, [small seal](https://commons.wikimedia.org/wiki/File:%E6%B0%B4-seal.svg) and [bronze](https://commons.wikimedia.org/wiki/File:%E6%B0%B4-bronze.svg). The [exporter](../../../../../research/export_print_example.py) decodes the earlier saved positions without running a selector.
+
