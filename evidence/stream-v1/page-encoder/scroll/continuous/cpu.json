@@ -1,0 +1,240 @@
+{
+  "freeze": "e3b57730d18c7d82891c7c34c934fcfee15d5c699bbb5a978859c7899639357a",
+  "grade": "f35f2fca17676f1233af7550390f6b2849a1c3720109943e4ad7709c016afbbe",
+  "ledger": "e5181bee42747c91758cb0f7740f28d14a2812fb532f9e97358ee0b2162c47f6",
+  "previous": "33d6433d857dcf0e3331d1da4511cb12da00256edb44f026ca7c13dcb0b76622",
+  "previous_grade": "ed3e4135aca6078dc1974509d4d583977c88c3ef738d016c162f70a08b9edabb",
+  "populations": {
+    "article": {
+      "readers": {
+        "original": {
+          "ms": [
+            960.6588280000001,
+            931.315748,
+            1031.1132049999999
+          ],
+          "sweep": 960.6588280000001,
+          "median": 28.57797,
+          "p95": 49.05923675,
+          "all_calls": 128,
+          "matched": {
+            "address": 128,
+            "ink": 128,
+            "equal": 128
+          }
+        },
+        "more": {
+          "ms": [
+            984.0555459999999,
+            933.2631160000001,
+            1072.823532
+          ],
+          "sweep": 984.0555459999999,
+          "median": 28.488675999999998,
+          "p95": 56.01097825,
+          "all_calls": 128,
+          "matched": {
+            "address": 128,
+            "ink": 128,
+            "equal": 128
+          }
+        },
+        "together": {
+          "ms": [
+            1110.4710260000002,
+            933.051447,
+            941.468922
+          ],
+          "sweep": 941.468922,
+          "median": 28.680203499999998,
+          "p95": 49.421098,
+          "all_calls": 128,
+          "matched": {
+            "address": 128,
+            "ink": 128,
+            "equal": 128
+          }
+        }
+      },
+      "ratios": {},
+      "count": 32,
+      "cells": 80649
+    },
+    "mixed": {
+      "readers": {
+        "pages": {
+          "ms": [
+            29309.46331,
+            29812.234021000004,
+            29369.605752,
+            29806.602819,
+            28507.880817,
+            29688.5109
+          ],
+          "sweep": 29529.058326,
+          "median": 399.45952050000005,
+          "p95": 849.97528545,
+          "all_calls": 448,
+          "matched": {
+            "address": 448,
+            "ink": 448,
+            "equal": 448
+          }
+        },
+        "together": {
+          "ms": [
+            478.89272199999994,
+            422.580879,
+            390.61267100000003,
+            637.854654,
+            414.987005,
+            499.815846
+          ],
+          "sweep": 450.73680049999996,
+          "median": 7.0328925,
+          "p95": 11.983445899999998,
+          "all_calls": 448,
+          "matched": {
+            "address": 448,
+            "ink": 448,
+            "equal": 448
+          }
+        },
+        "native": {
+          "ms": [
+            198.40526999999997,
+            188.44484,
+            281.967697,
+            325.94062299999996,
+            276.165432,
+            186.796201
+          ],
+          "sweep": 237.285351,
+          "median": 3.4209795,
+          "p95": 6.8117593,
+          "all_calls": 448,
+          "matched": {
+            "address": 448,
+            "ink": 448,
+            "equal": 448
+          }
+        }
+      },
+      "ratios": {
+        "native": 124.4453490346313,
+        "together": 65.51286314595029
+      },
+      "count": 64,
+      "cells": 22916
+    },
+    "xquad": {
+      "readers": {
+        "pages": {
+          "ms": [
+            27756.846606,
+            27465.526704,
+            26623.232425,
+            27851.357452,
+            26388.079772,
+            29970.40836
+          ],
+          "sweep": 27611.186654999998,
+          "median": 336.0415495,
+          "p95": 965.5663348999998,
+          "all_calls": 448,
+          "matched": {
+            "address": 448,
+            "ink": 448,
+            "equal": 448
+          }
+        },
+        "together": {
+          "ms": [
+            374.69212600000003,
+            399.767405,
+            403.36380499999996,
+            412.453971,
+            472.115743,
+            620.2776570000001
+          ],
+          "sweep": 407.908888,
+          "median": 6.3340165,
+          "p95": 11.350423449999992,
+          "all_calls": 448,
+          "matched": {
+            "address": 448,
+            "ink": 448,
+            "equal": 448
+          }
+        },
+        "native": {
+          "ms": [
+            170.19917600000002,
+            182.671425,
+            176.474581,
+            220.453657,
+            170.26705499999997,
+            255.151031
+          ],
+          "sweep": 179.573003,
+          "median": 2.9461,
+          "p95": 5.09646615,
+          "all_calls": 448,
+          "matched": {
+            "address": 448,
+            "ink": 448,
+            "equal": 448
+          }
+        }
+      },
+      "ratios": {
+        "native": 153.76023229393783,
+        "together": 67.68959311080272
+      },
+      "count": 64,
+      "cells": 20567
+    }
+  },
+  "above_100": true,
+  "same": true,
+  "python": "3.10.13",
+  "torch": "2.11.0+cu130",
+  "cpu": [
+    8
+  ],
+  "code": {
+    "research/time_continuous_page.py": "c678ec7e421c78f627fb2050d3eebe0dfa4d559b4268028b1f1e18563560555e",
+    "research/time_stream_votes.py": "d03068688dc9889e7d9dd7bcb604e1e4f0a29025bcbc3401516a3736471b6095",
+    "research/time_stream_scroll.py": "f58f996cc8129c642c53c893d3663254e3368edf9e846895e6e3a01f6ff652a5",
+    "research/grade_continuous_page.py": "b718504c035c4f757ede33f82bc0df4f9aec6f272b0055c738b20cf4b9952273",
+    "research/emit_stream_votes.py": "898dc4e3ef843dbb78358cf7e5e97dddd725416449eff1a426d6f573d421516b",
+    "radial/stream_glance_cpu.py": "78de31d4b00a9f527c7652e95fdd902d7bc0d75d93f824aa52325736d65683bf"
+  },
+  "size": {
+    "pages": {
+      "model_bytes": 162264712,
+      "parameters": 40566178
+    },
+    "together": {
+      "model_bytes": 1526664,
+      "parameters": 381666
+    },
+    "native": {
+      "package": 6536313,
+      "model_bytes": 1562688,
+      "parameters": 381666,
+      "packed_floats": 390672,
+      "omitted_unused": 96,
+      "padding": 910,
+      "positional": 8192,
+      "matches_repacked": true
+    }
+  },
+  "cost": {
+    "peak_bytes": 2115289088,
+    "swap_bytes": 0,
+    "seconds": 464.47064155340195,
+    "cpu_seconds": 465.694644469,
+    "cpu": 1
+  }
+}

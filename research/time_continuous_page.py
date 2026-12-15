@@ -132,7 +132,24 @@ def footprint(nets):
     for arm, net in nets.items():
         if arm == "native":
             w = net.eye.weights
-            out[arm] = dict(package=run.BOOK.stat().st_size, model_bytes=w.nbytes, parameters=w.size)
+            # The executable image includes a derived position table and
+            # SIMD padding. Its only special embedding is the live glyph row.
+            original = nets["together"].layer
+            state = {k: p.detach().cpu().numpy() for k, p in original.state_dict().items()}
+            learned = sum(p.numel() for p in original.parameters())
+            assert np.array_equal(w, run.live.local.packed(state))
+            omitted, padding, positional = 3 * 32, (80 - 66) * 65, 256 * 32
+            assert w.size == learned - omitted + padding + positional
+            out[arm] = dict(
+                package=run.BOOK.stat().st_size,
+                model_bytes=w.nbytes,
+                parameters=learned,
+                packed_floats=w.size,
+                omitted_unused=omitted,
+                padding=padding,
+                positional=positional,
+                matches_repacked=True,
+            )
         else:
             weights = list(net.layer.parameters())
             if arm == "pages":
@@ -179,7 +196,7 @@ def main(pin, score):
             "grade_continuous_page.py",
             "emit_stream_votes.py",
         )
-    ]
+    ] + [Path("radial/stream_glance_cpu.py")]
     write(
         OUTPUT,
         dict(
