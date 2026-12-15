@@ -13,6 +13,9 @@ from research.glyph_law import inputs as src, engine as train
 
 
 def contrast(arm, head, device):
+    if arm == "repeat":
+        # The retained continuous pen has no categorical vocabulary.
+        return {}
     # Exercise a full and a partial chunk. Use the exact training vocabulary.
     generator = torch.Generator(device=device).manual_seed(99)
     n = 2112
