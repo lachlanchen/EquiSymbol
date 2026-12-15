@@ -78,6 +78,12 @@ def record(visit, answer, *, gap=None, pictures_only=False):
             if Folio.read(png) != answer.visual:
                 raise ValueError("Answer PNG failed round trip")
             files["answer.png"] = png
+        if "emission" in trace:
+            from radial.ilm.second_ink import draft
+
+            restored = draft(answer.visual, trace["emission"])
+            details["draft"] = ink("draft", restored)
+            files["draft-events.json"] = _dump(trace["emission"]["boundaries"]).encode()
         if "boundaries" in trace:
             files["events.json"] = _dump(trace["boundaries"]).encode()
         if not pictures_only:
@@ -103,6 +109,10 @@ def run(options):
         raise FileExistsError("Use a new output directory")
     if not options.locate_only and not options.writer:
         raise ValueError("Use --writer DIRECTORY or --locate-only")
+    if (options.emission is None) != (options.emission_sha256 is None) or (
+        options.locate_only and options.emission is not None
+    ):
+        raise ValueError("--emission and --emission-sha256 require each other and the writer")
     if not 1 <= options.maximum <= 128:
         raise ValueError("Use a limit from one to 128 writer actions")
     collection = (
@@ -112,7 +122,12 @@ def run(options):
     )
     with collection as pages:
         pipe = library(
-            pages, folder=None if options.locate_only else options.writer, device=options.device
+            pages,
+            folder=None if options.locate_only else options.writer,
+            device=options.device,
+            emission=(options.emission, options.emission_sha256)
+            if options.emission is not None
+            else None,
         )
         visit = pipe.visit(_question(options, pipe.model.input))
     answer = None
@@ -149,6 +164,8 @@ def parser():
     p.add_argument("--locate-only", action="store_true", help="Stop after a single lookup")
     p.add_argument("--writer", type=Path, help="Visual writer folder with feedback projection")
     p.add_argument("--pictures-only", action="store_true")
+    p.add_argument("--emission", type=Path, help="Optional single-cell emission weights")
+    p.add_argument("--emission-sha256", help="Independent SHA-256 of the emission weights")
     p.add_argument("--device", default="cpu")
     p.add_argument("--maximum", type=int, default=128)
     p.add_argument("--output", required=True, type=Path)

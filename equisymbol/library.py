@@ -102,12 +102,16 @@ def collection(file, *, layer=None):
     return Collection(pages())
 
 
-def library(pages, *, folder=None, model=None, device="cpu", layer=None):
+def library(pages, *, folder=None, model=None, device="cpu", layer=None, emission=None):
     """Return the visual pointer with a read-only collection and optional visual pen.
 
     Pass either a callable or a JSON path. With no writer folder or custom ILM
     the small default model provides the pen. Use .select or .visit for reading.
     """
+    if emission is not None and (
+        folder is None or not isinstance(emission, tuple) or len(emission) != 2
+    ):
+        raise ValueError("Provide a (weights path, SHA-256) pair and the visual writer")
     if model is not None and (folder is not None or layer is not None):
         raise ValueError("A supplied ILM already defines the input and output layers")
     if model is None:
@@ -118,6 +122,10 @@ def library(pages, *, folder=None, model=None, device="cpu", layer=None):
             from .feedback import feedback
 
             model = feedback(folder, device=device, layer=layer)
+            if emission is not None:
+                from radial.ilm.second_ink import SecondInk
+
+                model.pen = SecondInk.load(model.pen, *emission)
     if not callable(pages):
         pages = collection(pages, layer=model.input)
     return Library.load(HERE / "subject.safetensors", POINTER, pages, device=device, model=model)
