@@ -127,7 +127,7 @@ def observations(summary, manifest, observed):
         for method, row in zip(run.train.net.METHODS, raws, strict=True):
             assert row["png"] == key
             raw_decisions, adjusted = slots(totals, row)
-            rectangles = [b for _, v in row.get("index", []) for b in v]
+            rectangles = [b for _, v in row.get("rectangles", []) for b in v]
             decoded = {}
             for view, seq in (("direct", raw_decisions), ("working", adjusted)):
                 g = grade["answers"][method][view]

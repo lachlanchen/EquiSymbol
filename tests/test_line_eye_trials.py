@@ -71,7 +71,8 @@ def test_audit_sees_both_pictures():
             return r
 
     row = json.loads(json.dumps(run.measure(Reader(), Eye(), "browser", png(im))))
-    row["cohort"] = "browser"
+    row = dict(**run.signature("browser", 5, "regular", sha256(png(im)).hexdigest()), **row)
+    assert row["index"] == 5 and row["rectangles"][0][0] == 0
     audit = object.__new__(measures.Audit)
     target = measures.cell_hash(token)
     audit.lookup = {target: ord("Y")}
@@ -79,6 +80,6 @@ def test_audit_sees_both_pictures():
     audit.forms = lambda s: (target,)
     a = audit.scores("Y", target, None, im, row)
     assert a["working"]["title"] and a["working"]["full"] and a["direct"]["exact"]
-    row["index"][0][1][0][2] = 23
+    row["rectangles"][0][1][0][2] = 23
     with pytest.raises(AssertionError):
         audit.scores("Y", target, None, im, row)

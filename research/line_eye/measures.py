@@ -155,7 +155,7 @@ class Audit:
             assert (
                 row["source"] == sha256(image.tobytes()).hexdigest() and list(image.size) == row["size"]
             )
-            for _, boxes in row["index"]:
+            for _, boxes in row["rectangles"]:
                 for box in boxes:
                     left, t, r, b = box
                     assert 0 <= left < r <= image.width and 0 <= t < b <= image.height

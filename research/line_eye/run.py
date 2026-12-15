@@ -164,7 +164,7 @@ def measure(reader, eye, cohort, png):
         size=pix.size,
         source=full,
         raw=q.original.fingerprint,
-        index=index,
+        rectangles=index,
         letters=decisions,
         direct=h,
         working=g,
