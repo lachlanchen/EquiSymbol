@@ -48,6 +48,8 @@ def parser():
     p.add_argument("--press", choices=("shape", "trained"), default="shape")
     p.add_argument("--edition", choices=("together", "more", "original"))
     p.add_argument("--mode", choices=WINDOWS)
+    p.add_argument("--weights", type=Path, help="path to an exported student")
+    p.add_argument("--sha256", help="digest of the exported weights")
     p.add_argument("--maximum", type=int, help="maximum number of visual actions in write mode")
     p.add_argument(
         "--pictures-only", action="store_true", help="detach text and token coordinates before inference"
@@ -77,7 +79,12 @@ def run(opts):
     if opts.task == "read" and opts.maximum is not None:
         raise ValueError("Only write has a maximum action count")
     then = perf_counter()
-    net = Model(edition=opts.edition or "together", layer=Input(opts.press))
+    if opts.weights or opts.sha256 is not None:
+        if opts.task != "read" or opts.edition or not opts.weights or not opts.sha256:
+            raise ValueError("For a custom reader supply --weights and --sha256 in place of --edition")
+        net = Model.load(opts.weights, opts.sha256, layer=Input(opts.press))
+    else:
+        net = Model(edition=opts.edition or "together", layer=Input(opts.press))
 
     def tape(parts):
         if not parts:

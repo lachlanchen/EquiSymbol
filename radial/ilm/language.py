@@ -288,6 +288,13 @@ class Model:
         self._pen = pen
         self.edition = edition
 
+    @classmethod
+    def load(cls, file, pin, **options):
+        """Use an exported student without importing the training system."""
+        from .weights import load_reader
+
+        return cls(reader=load_reader(file, pin), edition=pin, **options)
+
     @cached_property
     def reader(self):
         if self._reader is not None:
