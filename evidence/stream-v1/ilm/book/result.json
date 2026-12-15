@@ -1,0 +1,571 @@
+{
+  "binds": {
+    "evidence/stream-v1/ilm/book/protocol.md": "b9fd5603fcacb5fe18a0882b0cd4a7985df093f5299bcf2e0f5c797117f81306",
+    "evidence/stream-v1/column-phase/freeze.json": "c4186b2804719d145f3d69e1b5919706a92384ee259461853fa84cdbb04d594c",
+    "research/check_ilm_paper.py": "bafb56114066b949bf717ae9010bb05a0f58c15d95455c4c4f58a5610b9114dd",
+    "radial/offline/frame.js": "970c230d14c4b1ae3ef5f2b5c12cd1c9ff47ae33db1b415970aeac18634cdaae",
+    "radial/offline/camera.js": "23736e30424a50aa1b0a030ec4d93498aea745d6cbede2e833c23c5bb44221ba",
+    "radial/offline/columns.js": "d0e2de05584a0f77f379954852ba93731d43a714d232802d4398d61e3e3f3d0d",
+    "radial/ilm/paper.py": "5b7efda77f503310a243229f9617297df4f2cc1d5c703b85f3a61749e5e1cab9",
+    "radial/ilm/correspondence.py": "5790469754afa872e1ce4aca6d2cb58ce76e0893f5c73022e50b56392159a784",
+    "radial/ilm/recut.py": "74828c840dc279768ba8b41d20a018481209598ba15ffa56bac8cd16ef5979a1",
+    "research/assess_column_phase.py": "cc7214d6b142b6efd5b8c15d75544332abfddc21d237ba59e543b9ebc033f386",
+    "research/emit_column_phase.py": "ea45ee5781cde5249921f36e59d06e83d4fef05354f94cdd050ff50fb81fe7b8",
+    "research/column_phase_sources.py": "73845e9006866fa49694206ee771fe64382a9a8516ca8707c8a4fca0a42a66a0",
+    "tests/test_check_ilm_paper.py": "3b164d88db6f4e57dfb49fd6f6e8f29b416c42d7c996bed347dd94c039df8f50",
+    "tests/test_ilm_correspondence.py": "b8dd9994a76b35638df2949146a595e8f676df6fd346e518958184bcbd05ac01",
+    "tests/test_ilm_paper.py": "d6d3ee257ecf566293ebf1ac2dac5417f273014511ad15d71e860b609007e8b2",
+    "evidence/stream-v1/ilm/book/theory.json": "596104f119ec83e1484116b5f716da775b45228ddcebee0bad4b0fd089fd12d8"
+  },
+  "pages": 287,
+  "ledger": "b253d72c3c04a99732d33d244d63cd83e200adbe02c54b5ea94cefc0bfb91456",
+  "kernel": "cc4f16e50684a1ee8c4ba2c431d9e488a78a1a2269fd39500385256f7798a3ef",
+  "filter": "4fff50c05d08445a0faa490436fc42599c442f078edb5130e31d988d3fbeb2f9",
+  "seed": 20261228,
+  "draws": 10000,
+  "groups": {
+    "ayto/dev": {
+      "pages": 32,
+      "leaves": 32,
+      "targets": 53659,
+      "bands": 4173,
+      "phase": 170863,
+      "rate": 170809,
+      "rows": 182,
+      "methods": {
+        "aligned": {
+          "accepted": 3796,
+          "rejected": 377,
+          "groups": 141614,
+          "phase": 154830,
+          "rate": 154738,
+          "unequal": 388,
+          "empty": 94736,
+          "one": 45514,
+          "several": 1364,
+          "conflict": 0,
+          "covered": 48757,
+          "coverage": 0.9104118932996426,
+          "disagreement": 0.0
+        },
+        "exact": {
+          "accepted": 31,
+          "rejected": 4142,
+          "groups": 238,
+          "phase": 1051,
+          "rate": 1041,
+          "unequal": 10,
+          "empty": 185,
+          "one": 32,
+          "several": 21,
+          "conflict": 0,
+          "covered": 94,
+          "coverage": 0.0014122770100357062,
+          "disagreement": 0.0
+        },
+        "index": {
+          "accepted": 4173,
+          "rejected": 0,
+          "groups": 170623,
+          "phase": 170623,
+          "rate": 170623,
+          "unequal": 0,
+          "empty": 116960,
+          "one": 53353,
+          "several": 2,
+          "conflict": 308,
+          "covered": 53357,
+          "coverage": 0.9940975724036525,
+          "disagreement": 0.005739522576076626
+        },
+        "equal": {
+          "accepted": 3779,
+          "rejected": 394,
+          "groups": 154783,
+          "phase": 154783,
+          "rate": 154783,
+          "unequal": 0,
+          "empty": 101846,
+          "one": 52895,
+          "several": 2,
+          "conflict": 40,
+          "covered": 52899,
+          "coverage": 0.9851000268280059,
+          "disagreement": 0.0007556151651963654
+        }
+      },
+      "paired": {
+        "exact": {
+          "difference": 0.9089996162896068,
+          "lower": 0.8847391417197585,
+          "upper": 0.9302062563711546
+        },
+        "index": {
+          "difference": -0.08368567910400984,
+          "lower": -0.10757441050830441,
+          "upper": -0.06268851748170332
+        },
+        "equal": {
+          "difference": -0.07468813352836333,
+          "lower": -0.09910685830024535,
+          "upper": -0.05370971704117096
+        }
+      },
+      "qualifies": false
+    },
+    "ayto/test": {
+      "pages": 33,
+      "leaves": 33,
+      "targets": 61711,
+      "bands": 4305,
+      "phase": 177082,
+      "rate": 177009,
+      "rows": 185,
+      "methods": {
+        "aligned": {
+          "accepted": 3884,
+          "rejected": 421,
+          "groups": 146036,
+          "phase": 159370,
+          "rate": 159242,
+          "unequal": 386,
+          "empty": 92993,
+          "one": 51468,
+          "several": 1575,
+          "conflict": 0,
+          "covered": 55157,
+          "coverage": 0.8958950750492446,
+          "disagreement": 0.0
+        },
+        "exact": {
+          "accepted": 34,
+          "rejected": 4271,
+          "groups": 279,
+          "phase": 1222,
+          "rate": 1215,
+          "unequal": 11,
+          "empty": 240,
+          "one": 24,
+          "several": 15,
+          "conflict": 0,
+          "covered": 92,
+          "coverage": 0.001319862700083228,
+          "disagreement": 0.0
+        },
+        "index": {
+          "accepted": 4305,
+          "rejected": 0,
+          "groups": 176817,
+          "phase": 176817,
+          "rate": 176817,
+          "unequal": 0,
+          "empty": 115100,
+          "one": 61357,
+          "several": 0,
+          "conflict": 360,
+          "covered": 61357,
+          "coverage": 0.9943613537226388,
+          "disagreement": 0.005833076785974691
+        },
+        "equal": {
+          "accepted": 3890,
+          "rejected": 415,
+          "groups": 160072,
+          "phase": 160072,
+          "rate": 160072,
+          "unequal": 0,
+          "empty": 99778,
+          "one": 60294,
+          "several": 0,
+          "conflict": 0,
+          "covered": 60294,
+          "coverage": 0.9773476357423853,
+          "disagreement": 0.0
+        }
+      },
+      "paired": {
+        "exact": {
+          "difference": 0.8945752123491615,
+          "lower": 0.8748951318741364,
+          "upper": 0.9135982954081256
+        },
+        "index": {
+          "difference": -0.09846627867339411,
+          "lower": -0.11779284523311821,
+          "upper": -0.0795531142148109
+        },
+        "equal": {
+          "difference": -0.08145256069314066,
+          "lower": -0.0993530976480333,
+          "upper": -0.06392380850334381
+        }
+      },
+      "qualifies": false
+    },
+    "columns-zh/test": {
+      "pages": 60,
+      "leaves": 12,
+      "targets": 3075,
+      "bands": 224,
+      "phase": 2673,
+      "rate": 2564,
+      "rows": 60,
+      "methods": {
+        "aligned": {
+          "accepted": 224,
+          "rejected": 0,
+          "groups": 1394,
+          "phase": 2673,
+          "rate": 2564,
+          "unequal": 155,
+          "empty": 0,
+          "one": 906,
+          "several": 488,
+          "conflict": 0,
+          "covered": 3075,
+          "coverage": 1.0,
+          "disagreement": 0.0
+        },
+        "exact": {
+          "accepted": 55,
+          "rejected": 169,
+          "groups": 86,
+          "phase": 739,
+          "rate": 716,
+          "unequal": 35,
+          "empty": 0,
+          "one": 8,
+          "several": 78,
+          "conflict": 0,
+          "covered": 851,
+          "coverage": 0.2746054459025691,
+          "disagreement": 0.0
+        },
+        "index": {
+          "accepted": 224,
+          "rejected": 0,
+          "groups": 2546,
+          "phase": 2546,
+          "rate": 2546,
+          "unequal": 0,
+          "empty": 3,
+          "one": 1194,
+          "several": 186,
+          "conflict": 1163,
+          "covered": 1566,
+          "coverage": 0.5051300617182192,
+          "disagreement": 0.4573338576484467
+        },
+        "equal": {
+          "accepted": 105,
+          "rejected": 119,
+          "groups": 1171,
+          "phase": 1171,
+          "rate": 1171,
+          "unequal": 0,
+          "empty": 2,
+          "one": 752,
+          "several": 132,
+          "conflict": 285,
+          "covered": 1016,
+          "coverage": 0.32806882589591085,
+          "disagreement": 0.24379811804961504
+        }
+      },
+      "paired": {
+        "exact": {
+          "difference": 0.7253945540974309,
+          "lower": 0.6540629213785685,
+          "upper": 0.792204385388137
+        },
+        "index": {
+          "difference": 0.4948699382817809,
+          "lower": 0.4619908553104147,
+          "upper": 0.5281210463440293
+        },
+        "equal": {
+          "difference": 0.6719311741040891,
+          "lower": 0.6404996654070965,
+          "upper": 0.7041162128294904
+        }
+      },
+      "qualifies": true
+    },
+    "omt/dev": {
+      "pages": 34,
+      "leaves": 17,
+      "targets": 3775,
+      "bands": 349,
+      "phase": 3813,
+      "rate": 3846,
+      "rows": 34,
+      "methods": {
+        "aligned": {
+          "accepted": 340,
+          "rejected": 9,
+          "groups": 3511,
+          "phase": 3714,
+          "rate": 3741,
+          "unequal": 19,
+          "empty": 27,
+          "one": 3372,
+          "several": 110,
+          "conflict": 2,
+          "covered": 3685,
+          "coverage": 0.9755778014614916,
+          "disagreement": 0.000574052812858783
+        },
+        "exact": {
+          "accepted": 41,
+          "rejected": 308,
+          "groups": 58,
+          "phase": 384,
+          "rate": 407,
+          "unequal": 9,
+          "empty": 6,
+          "one": 8,
+          "several": 44,
+          "conflict": 0,
+          "covered": 377,
+          "coverage": 0.0978325284800967,
+          "disagreement": 0.0
+        },
+        "index": {
+          "accepted": 349,
+          "rejected": 0,
+          "groups": 3807,
+          "phase": 3807,
+          "rate": 3807,
+          "unequal": 0,
+          "empty": 45,
+          "one": 3669,
+          "several": 10,
+          "conflict": 83,
+          "covered": 3689,
+          "coverage": 0.977626990626634,
+          "disagreement": 0.022062732589048378
+        },
+        "equal": {
+          "accepted": 325,
+          "rejected": 24,
+          "groups": 3629,
+          "phase": 3629,
+          "rate": 3629,
+          "unequal": 0,
+          "empty": 27,
+          "one": 3588,
+          "several": 10,
+          "conflict": 4,
+          "covered": 3608,
+          "coverage": 0.9562360441745373,
+          "disagreement": 0.001110494169905608
+        }
+      },
+      "paired": {
+        "exact": {
+          "difference": 0.8777452729813948,
+          "lower": 0.8465275574576846,
+          "upper": 0.9082787625791731
+        },
+        "index": {
+          "difference": -0.002049189165142501,
+          "lower": -0.020117493089367642,
+          "upper": 0.017106794466950972
+        },
+        "equal": {
+          "difference": 0.019341757286954264,
+          "lower": -0.006977167093903712,
+          "upper": 0.05137883674414735
+        }
+      },
+      "qualifies": false
+    },
+    "omt/test": {
+      "pages": 68,
+      "leaves": 34,
+      "targets": 7482,
+      "bands": 693,
+      "phase": 7460,
+      "rate": 7524,
+      "rows": 68,
+      "methods": {
+        "aligned": {
+          "accepted": 683,
+          "rejected": 10,
+          "groups": 6750,
+          "phase": 7381,
+          "rate": 7433,
+          "unequal": 49,
+          "empty": 60,
+          "one": 6365,
+          "several": 309,
+          "conflict": 16,
+          "covered": 7338,
+          "coverage": 0.9800060606797549,
+          "disagreement": 0.002391629297458894
+        },
+        "exact": {
+          "accepted": 69,
+          "rejected": 624,
+          "groups": 91,
+          "phase": 599,
+          "rate": 638,
+          "unequal": 16,
+          "empty": 15,
+          "one": 8,
+          "several": 68,
+          "conflict": 0,
+          "covered": 577,
+          "coverage": 0.07766743519555674,
+          "disagreement": 0.0
+        },
+        "index": {
+          "accepted": 693,
+          "rejected": 0,
+          "groups": 7446,
+          "phase": 7446,
+          "rate": 7446,
+          "unequal": 0,
+          "empty": 92,
+          "one": 7085,
+          "several": 42,
+          "conflict": 227,
+          "covered": 7169,
+          "coverage": 0.956705375354109,
+          "disagreement": 0.030867555072069622
+        },
+        "equal": {
+          "accepted": 637,
+          "rejected": 56,
+          "groups": 7035,
+          "phase": 7035,
+          "rate": 7035,
+          "unequal": 0,
+          "empty": 64,
+          "one": 6903,
+          "several": 39,
+          "conflict": 29,
+          "covered": 6981,
+          "coverage": 0.9315497417706196,
+          "disagreement": 0.00416009180892268
+        }
+      },
+      "paired": {
+        "exact": {
+          "difference": 0.9023386254841983,
+          "lower": 0.8743786506488308,
+          "upper": 0.9251002290959007
+        },
+        "index": {
+          "difference": 0.023300685325646057,
+          "lower": 0.008854870391777786,
+          "upper": 0.03861549297765604
+        },
+        "equal": {
+          "difference": 0.04845631890913544,
+          "lower": 0.029913919714212565,
+          "upper": 0.06828399584343092
+        }
+      },
+      "qualifies": true
+    },
+    "vertical/test": {
+      "pages": 60,
+      "leaves": 12,
+      "targets": 3075,
+      "bands": 338,
+      "phase": 3109,
+      "rate": 3107,
+      "rows": 60,
+      "methods": {
+        "aligned": {
+          "accepted": 334,
+          "rejected": 4,
+          "groups": 2974,
+          "phase": 3073,
+          "rate": 3071,
+          "unequal": 12,
+          "empty": 3,
+          "one": 2943,
+          "several": 27,
+          "conflict": 1,
+          "covered": 3032,
+          "coverage": 0.9856666666666667,
+          "disagreement": 0.0003365870077415012
+        },
+        "exact": {
+          "accepted": 117,
+          "rejected": 221,
+          "groups": 316,
+          "phase": 877,
+          "rate": 874,
+          "unequal": 3,
+          "empty": 0,
+          "one": 158,
+          "several": 158,
+          "conflict": 0,
+          "covered": 857,
+          "coverage": 0.2697287902950547,
+          "disagreement": 0.0
+        },
+        "index": {
+          "accepted": 338,
+          "rejected": 0,
+          "groups": 3102,
+          "phase": 3102,
+          "rate": 3102,
+          "unequal": 0,
+          "empty": 39,
+          "one": 3027,
+          "several": 0,
+          "conflict": 36,
+          "covered": 3027,
+          "coverage": 0.9843110983091276,
+          "disagreement": 0.011753183153770812
+        },
+        "equal": {
+          "accepted": 326,
+          "rejected": 12,
+          "groups": 3026,
+          "phase": 3026,
+          "rate": 3026,
+          "unequal": 0,
+          "empty": 39,
+          "one": 2978,
+          "several": 0,
+          "conflict": 9,
+          "covered": 2978,
+          "coverage": 0.9681491161577879,
+          "disagreement": 0.003013056578506863
+        }
+      },
+      "paired": {
+        "exact": {
+          "difference": 0.7159378763716119,
+          "lower": 0.6185831538780707,
+          "upper": 0.8016573004575144
+        },
+        "index": {
+          "difference": 0.0013555683575391922,
+          "lower": -0.017229900043459364,
+          "upper": 0.015332312543585703
+        },
+        "equal": {
+          "difference": 0.017517550508878856,
+          "lower": 0.004693611473272491,
+          "upper": 0.03243753474222534
+        }
+      },
+      "qualifies": true
+    }
+  },
+  "passes": false,
+  "cost": {
+    "cpu": 66.967918069,
+    "wall": 151.16848419234157,
+    "peak": 639971328,
+    "swap.peak": 0,
+    "max": 5368709120,
+    "swap.max": 0
+  }
+}

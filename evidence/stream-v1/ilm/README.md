@@ -2,7 +2,7 @@
 
 A passage enters the reader as ordered pictures. A question uses the same representation. A reply can point to several of the original pictures, including marks that have no digital name. A separate writer can draw new marks. The [prediction experiment](../jepa/protocol.md) asks what the model can infer about a covered part of the page before it sees those marks.
 
-[Train on new pages](adapt/) with or without answer labels, inspect a covered representation, or [measure a CPU reader](portable/).
+[Read full photographs and pair their glyphs automatically](book/). [Train on new pages](adapt/) with or without answer labels, inspect a covered representation, or [measure a CPU reader](portable/).
 
 ## Try a page
 
