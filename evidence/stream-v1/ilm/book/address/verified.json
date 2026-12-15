@@ -1,0 +1,80 @@
+{
+  "release": "847b683fb1ce3dd5081f84ed30ddcadb314b3a9bf6cc632f7b602e51450aa71f",
+  "checked": true,
+  "scope": "address and same-precision posterior replay",
+  "original_cross_precision_pass": false,
+  "initial": "4e9265acd2f876c782f3290ed600363355b6e72c8080a092ab6be7951714ba1f",
+  "policy": "c097cc6961df52001701ca66be6217e7a62fd633279052ca3b2c0e9504f08753",
+  "checker": "b06f8924f2fd1bcc77aaf43a6bdc21faff382bb1f9eca44080d4113b3e0e5689",
+  "counts": {
+    "dev": {
+      "float_laws": 13488,
+      "action_pairs": 8992,
+      "returned": 2879,
+      "absent": 12857,
+      "conventional_boxes": 1124,
+      "conventional_absence": 1124,
+      "pages": 32
+    },
+    "test": {
+      "float_laws": 14016,
+      "action_pairs": 9344,
+      "returned": 3030,
+      "absent": 13322,
+      "conventional_boxes": 1168,
+      "conventional_absence": 1168,
+      "pages": 33
+    }
+  },
+  "exact_float32_laws": 27504,
+  "max_abs_posterior": 0.00013578362515886955,
+  "by_model": {
+    "predict": {
+      "selected_max": 6.902821284449079e-05,
+      "selected_over": 0,
+      "double_max": 1.1675105326958146e-12,
+      "empty_max": 2.1749247414049044e-05,
+      "empty_over": 0,
+      "laws": 9168,
+      "over": 0,
+      "sum_error": 6.961107481906481e-05,
+      "double_sum_error": 1.1675105326958146e-12,
+      "renormalized_max": 1.1943222966159794e-08,
+      "max": 6.902821284449079e-05
+    },
+    "fixed": {
+      "selected_max": 0.00013578362515886955,
+      "selected_over": 1,
+      "double_max": 1.127320459204384e-12,
+      "empty_max": 3.6568832771755044e-05,
+      "empty_over": 0,
+      "laws": 9168,
+      "over": 1,
+      "sum_error": 0.0001369747676094324,
+      "double_sum_error": 1.1286527268339341e-12,
+      "renormalized_max": 1.8035201332367023e-08,
+      "max": 0.00013578362515886955
+    },
+    "learned": {
+      "selected_max": 5.341642578771122e-05,
+      "selected_over": 0,
+      "double_max": 6.089573290068984e-13,
+      "empty_max": 7.600784154404572e-06,
+      "empty_over": 0,
+      "laws": 9168,
+      "over": 0,
+      "sum_error": 5.9308379704914316e-05,
+      "double_sum_error": 6.106226635438361e-13,
+      "renormalized_max": 1.049505615746682e-08,
+      "max": 5.341642578771122e-05
+    }
+  },
+  "cost": {
+    "seconds": 592.2740326765925,
+    "rss_kib": 882288,
+    "peak": 809144320,
+    "swap.peak": 0,
+    "max": 5368709120,
+    "swap.max": 0
+  }
+}
