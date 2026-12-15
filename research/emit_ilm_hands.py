@@ -95,11 +95,17 @@ def native(net, x):
     return net(x.float() / 255.0)
 
 
-def encode(encoder, raw):
+def encode(encoder, raw, *, uniform_tail=False):
     # Assign whole feature blocks without momentarily doubling the archival key set.
     result = None
     for j, batch in enumerate(raw.split(BATCH)):
-        view = encoder(batch)
+        # Keep the optical transformer's GEMM shapes fixed across archival
+        # banks. Attention is per image. Trim before storing any feature.
+        if uniform_tail and len(batch) < BATCH:
+            extra = batch.new_zeros((BATCH - len(batch), *batch.shape[1:]))
+            view = encoder(torch.cat((batch, extra)))[: len(batch)]
+        else:
+            view = encoder(batch)
         if result is None:
             result = torch.empty((len(raw), view.shape[1]), dtype=torch.float32, device=view.device)
         result[j * BATCH : j * BATCH + len(batch)].copy_(view)
@@ -140,7 +146,7 @@ def process(arm, b, root, device):
     # Build a genuinely independent One gallery. A single reference is not
     # charged the cost of encoding all the additional examples.
     t = perf_counter()
-    ref = encode(feature, firsts)
+    ref = encode(feature, firsts, uniform_tail=arm == VISION)
     center = ref.mean(0, keepdim=True) if arm == VISION else None
     one = kernel.panel(ref, center)
     one_time = kernel.measure(t)
@@ -148,19 +154,19 @@ def process(arm, b, root, device):
     timing, fast = kernel.serve(feature, q, one, center)
     print("warm", arm, timing["batch"]["median"], timing["single"]["median"], flush=True)
     t = perf_counter()
-    full = encode(feature, k)
+    full = encode(feature, k, uniform_tail=arm == VISION)
     reencoded, many, shift = kernel.make_gallery(full, widths, center=arm == VISION)
     multiple_time = kernel.measure(t)
     kernel.verify(many, data.N)
     diff = float((one - reencoded).abs().max())
     assert diff < 0.005
     if arm == VISION:
-        assert torch.allclose(center, shift, atol=5e-5, rtol=5e-5)
+        assert diff == 0 and torch.equal(center, shift)
         archive(root, "shift", center)
     del full, reencoded
     torch.cuda.synchronize()
     t = perf_counter()
-    coded = encode(feature, q)
+    coded = encode(feature, q, uniform_tail=arm == VISION)
     held = kernel.panel(coded, center)
     query_time = kernel.measure(t)
     kernel.verify(held, len(q))

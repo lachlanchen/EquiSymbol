@@ -129,3 +129,18 @@ def test_independent_dot_and_interval_checks():
     empirical, _ = count.empirical(matrix, tags)
     sums = np.stack([np.bincount(tags, weights=col) for col in matrix.T], 1).astype(int)
     assert np.allclose(empirical, assess.bootstrap(sites, sums), atol=1e-10, rtol=0)
+
+
+def test_padding_archived_features_only():
+    lengths = []
+
+    def observed(batch):
+        lengths.append(len(batch))
+        return batch.reshape(len(batch), -1).float()
+
+    q = torch.arange(519 * 4).reshape(519, 2, 2)
+    assert torch.equal(writer.encode(observed, q, uniform_tail=True), q.reshape(len(q), 4).float())
+    assert lengths == [256, 256, 256]
+    lengths.clear()
+    assert torch.equal(writer.encode(observed, q), q.reshape(len(q), 4).float())
+    assert lengths == [256, 256, 7]

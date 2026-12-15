@@ -93,7 +93,25 @@ def validate(source, model, pins):
     if len(pins) != len(run.ARMS):
         raise ValueError("Need all five measurement programs")
     ledger = dict(zip(run.ARMS, pins, strict=True))
-    rows = {arm: verify(arm, p, b) for arm, p in ledger.items()}
+    # The four completed runs preceded the short-batch correction. Bind
+    # them exclusively to the original producer, never to a wildcard.
+    first = "1f128d597b318a785ef6c11655e74af080901473411967537c649a3091c17989"
+    proof = "43077db7d2f6fd389b7cfe3478875297fda596aa6b35259e8586e30eeb323de7"
+    correction = data.PUB / "batches.json"
+    assert sha(correction) == proof
+    source_check = read(correction)
+    assert (
+        source_check["prior"] == first
+        and source_check["fixed"]["different"] == 0
+        and source_check["center_drift"] == 0
+    )
+    assert source_check["prep"] == source and source_check["freeze"] == model
+    names = dict(b["programs"])
+    assert "research/emit_ilm_hands.py" in names
+    names["research/emit_ilm_hands.py"] = first
+    original = dict(b, programs=names)
+    rows = {arm: verify(arm, p, b if arm == run.VISION else original) for arm, p in ledger.items()}
+    assert rows[run.VISION]["reference_drift"] == 0
     items = np.fromfile(data.BANK / data.QUERY, np.uint8).reshape(data.TOTAL, -1)
     active = np.flatnonzero(items.max(1))
     boards = []
@@ -108,6 +126,7 @@ def validate(source, model, pins):
         print_ledger=model,
         program=sha(Path(__file__)),
         receipts=ledger,
+        batch_validation=proof,
         active=len(active),
         empty=data.TOTAL - len(active),
         compared=compare(rows),
