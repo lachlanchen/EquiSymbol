@@ -4,6 +4,8 @@ A passage enters the reader as ordered pictures. A question uses the same repres
 
 [Read full photographs and pair their glyphs automatically](book/). [Train on new pages](adapt/) with or without answer labels, inspect a covered representation, or [measure a CPU reader](portable/).
 
+[Train an ordered pair of answers](pairs/) from the same glyph stream. Link intervals by the [automatic row](binding/) or score them independently. Each field can be unlabelled in training or absent from the page.
+
 ## Try a page
 
 The [interactive reader](https://lachlan.lazying.art/EquiSymbol/bilingual.html?lang=zh&sample=traditional&compare=1) works in a browser. For the Python interface run in the repository root on Linux x86-64 with AVX2, FMA, a C++17 compiler, Pango, Cairo and fonts for your writing. Use Node 22 for automatic photo segmentation. See the [CPU requirements](../../../requirements-ink.txt) and [measured startup costs](portable/). The base reader runs without Torch. Training, prediction experiments and the optional writer also use the [research libraries](../../../requirements-stream.txt).
