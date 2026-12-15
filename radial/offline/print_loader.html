@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self' blob:; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>字形册 · EquiSymbol</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;min-height:100dvh;background:#f5f2ea;color:#1f2d29;font:16px/1.5 system-ui,sans-serif;place-items:center}
+main{width:min(90vw,430px);padding:24px;border-top:2px solid #a53924}
+strong{font:20px/1.5 Georgia,serif}h1{font:36px/1.18 Georgia,"Noto Serif CJK SC",serif;margin:1em 0 .35em} .pair{display:flex;gap:12px}
+.pair b{display:grid;place-items:center;background:#fffefa;border:1px solid #d9d4c8;border-radius:7px;font:48px/1.4 "Noto Serif CJK SC",serif;width:1.5em}
+.pair b+b{font-family:"Noto Sans CJK SC",sans-serif;color:#174940}
+p{color:#55574d}a{color:#174940;text-underline-offset:4px}progress{width:100%;height:5px;accent-color:#174940}
+iframe {position:fixed;inset:0;border:none;width:100%;height:100%;background:#f5f2ea}
+</style>
+</head>
+<body>
+<main>
+<strong>EquiSymbol</strong>
+<h1>一个字，两种印刷体</h1>
+<div class="pair" aria-hidden="true"><b>水</b><b>水</b></div>
+<p id="status" role="status">正在核对图册和字形…</p>
+<progress aria-label="Loading"></progress>
+<p><a href="forms.html">打开基本版</a></p>
+</main>
+<script type="application/json" id="joined"><!--DIFF--></script>
+<script>
+(async()=>{
+ const params=new URLSearchParams(location.search),en=params.get("lang")==="en"
+ const phrase=(zh,eng)=>en?eng:zh
+ const status=document.querySelector("#status"),a=document.querySelector("a")
+ if(en){
+    document.documentElement.lang="en"
+    document.title="Two typefaces · EquiSymbol"
+    document.querySelector("h1").textContent="One mark, two typefaces"
+    status.textContent="Checking the atlas and print tables…"
+    a.textContent="Open the original edition"
+    a.href="forms.html?lang=en"
+ }
+ try {
+    const element=document.querySelector("#joined")
+    const record=JSON.parse(element.textContent)
+    element.remove()
+    const sha=async data=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),b=>b.toString(16).padStart(2,"0")).join("")
+    const res=await fetch("forms.html",{credentials:"omit",referrerPolicy:"no-referrer"})
+    if(!res.ok)throw new Error("No original edition")
+    const buf=new Uint8Array(await res.arrayBuffer())
+    if(await sha(buf)!==record.source)throw new Error("Different source")
+    let cursor=0
+    const pieces=[]
+    for(const [i,n,patch]of record.parts){
+       if(!Number.isSafeInteger(i)||!Number.isSafeInteger(n)||i<cursor||n<0||i+n>buf.length)throw new Error("Broken assembly")
+       pieces.push(buf.subarray(cursor,i),patch)
+       cursor=i+n
+    }
+    pieces.push(buf.subarray(cursor))
+    const page=new Blob(pieces,{type:"text/html;charset=utf-8"})
+    if(page.size!==record.bytes||await sha(await page.arrayBuffer())!==record.result)throw new Error("Incorrect edition")
+    status.textContent=phrase("载入本地模型…","Opening the local model…")
+    const frame=document.createElement("iframe")
+    frame.name="equiform-print"+location.search
+    frame.title=phrase("字形册","Character atlas")
+    frame.addEventListener("load",()=>document.querySelector("main")?.remove(),{once:true})
+    window.addEventListener("message",e=>{
+      if(e.source!==frame.contentWindow||e.origin!==location.origin||e.data!=="equiform-paired-save")return
+      const link=document.createElement("a")
+      link.href=URL.createObjectURL(page)
+      link.download="EquiSymbol-Print.html"
+      link.click()
+      setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+    })
+    frame.src=URL.createObjectURL(page)
+    document.body.append(frame)
+ } catch(e){
+    document.querySelector("progress").hidden=true
+    status.textContent=phrase("无法核对图册。请联网重试，或打开已下载的完整离线版。","The atlas could not be verified. Retry online or open the full offline copy you saved.")
+ }
+})();
+</script>
+</body>
+</html>
