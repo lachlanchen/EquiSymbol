@@ -43,7 +43,7 @@ def benchmark(eye):
         marks["shift"] = None
     sweeps = []
     for j in range(6):
-        rows, _ = timing.old.sweep("native/plain", eye, inputs, "plain", "cpu", j)
+        rows, _ = timing.old.sweep("native/plain", eye, inputs, "plain", timing.torch.device("cpu"), j)
         sweeps.append(rows)
     check(all(len(batch) == 64 for batch in sweeps), "64 timings")
     check(
@@ -56,6 +56,7 @@ def benchmark(eye):
     )
     return dict(
         repeated=6,
+        outputs=[{k: r[k] for k in ("index", "answer", "begin", "count", "wire")} for r in sweeps[0]],
         ms=[[r["ns"] / 1e6 for r in batch] for batch in sweeps],
         mean_ms=float(np.mean([r["ns"] / 1e6 for batch in sweeps[1:] for r in batch])),
     )
