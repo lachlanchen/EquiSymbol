@@ -1,0 +1,665 @@
+{
+  "bindings": {
+    "protocol": "5e28ae0be6766fa10b72a49f082bcef45a9762b04b0e2002545f2e122e3211d5",
+    "audit": "e3fcb7246cde2e8a640deacfc426c33ffd9b360aa3aed96c0e88b7550c3e73be",
+    "result": "40c0e94f8a7567ac5f26d561322532ef836a5bebdb1865761cbeeb5257c08c6a",
+    "freeze": "7e152650afd9da69981c5aa9c9d1701adc41c345c888c2eed76c20e9ffdb873c",
+    "preparation": "31777936ed41d102022b77e49a47ff1a8529b76dc156fa01357f5a550e2c2391",
+    "software": {
+      "research/serve_ilm_relations.py": "0e4d195dbf8f13cbe0013b54454e844c09b65481d60bb4bcfa3caaf79b9f5513",
+      "radial/ilm/compact_lookup.py": "201576c141f4080d3b2ad76fc56c19d839dd9aa3495a2cbbb61d4d11e5ff9ee1",
+      "radial/ilm/graph_lookup.py": "6f43f6676e6c4f26782c9af113d916f82ec7a806e77de861073ba33373b828c6",
+      "research/emit_ilm_relations.py": "c6eca5b384e1cba5a3a8af708bf9cd2a89f0d03cc5b9ce7dfed8559bb64bee89",
+      "research/verify_ilm_relations.py": "14a281c00265eac8393b14fd5fa55e346bc8a26c505de085d9c521e18470bcfc",
+      "research/emit_ilm_hands.py": "5b43bf07207ee61ece931ae1ffb87016b2ff6e8d618823ad9eede91da464d89a",
+      "research/measure_ilm_hands.py": "4a1491a864386f667f3ee9aeeb8f5c80947e3ca5518794d28ffcab70808e6627",
+      "research/emit_ilm_impressions.py": "22be21bea6cfc3bdec276aa6ec0cf48b7877b7f0274fd4c0d3b2a0bf80f31ba9",
+      "research/stream_writing_teacher.py": "6728199d6db93cc0db2fc68e8ab0b57aa8634403b8e5d6fca6d59932c05ee1d0",
+      "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+      "research/prepare_ilm_hands.py": "ecd0b931379de64099289f540421e234dff7e595cd8e2b3c717f7108345b3dd7"
+    }
+  },
+  "networks": {
+    "native": {
+      "parameters": 124208,
+      "buffers": 0,
+      "parameter_bytes": 496832,
+      "buffer_bytes": 0
+    },
+    "detached": {
+      "parameters": 310224,
+      "buffers": 0,
+      "parameter_bytes": 1240896,
+      "buffer_bytes": 0
+    },
+    "half": {
+      "parameters": 124208,
+      "buffers": 0,
+      "parameter_bytes": 248416,
+      "buffer_bytes": 0
+    },
+    "qwen": {
+      "parameters": 406957056,
+      "visual_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "sources": "3126c8479e515f6164aa36c6cb05c298a4f35b0a17f27671dc3cdcaf2d36c936",
+      "runtime": "dd63ed3b124232735b3dca1bfa28f9d6b0d3f7182afcb75dde8f3e724b2b22da",
+      "weight_bytes": 813914112
+    }
+  },
+  "sample": [
+    {
+      "count": 262144,
+      "min_cos": 0.9999998211860657,
+      "max_abs": 0.0,
+      "reversed_min_cos": 0.9999998211860657
+    },
+    {
+      "count": 262144,
+      "min_cos": 0.9999998807907104,
+      "max_abs": 0.0,
+      "reversed_min_cos": 0.9999998807907104
+    }
+  ],
+  "restore": 9.112207647413015,
+  "enrollment": {
+    "base": {
+      "detached": {
+        "encode": 0.2576798852533102,
+        "normalize": 7.2527676820755e-05,
+        "elements": 2684800,
+        "bytes": 10739200
+      },
+      "native": {
+        "encode": 0.04321625269949436,
+        "normalize": 6.424449384212494e-05,
+        "elements": 1342400,
+        "bytes": 5369600
+      },
+      "qwen": {
+        "encode": 3.1286860127002,
+        "normalize": 0.0025741811841726303,
+        "elements": 85913600,
+        "bytes": 343654400
+      }
+    },
+    "extended": {
+      "detached": {
+        "encode": 0.09874052368104458,
+        "normalize": 0.0003490522503852844,
+        "elements": 3526016,
+        "bytes": 14104064
+      },
+      "native": {
+        "encode": 0.117109514772892,
+        "normalize": 8.664093911647797e-05,
+        "elements": 1763008,
+        "bytes": 7052032
+      },
+      "qwen": {
+        "encode": 4.061298001557589,
+        "normalize": 0.003056023269891739,
+        "elements": 112832512,
+        "bytes": 451330048
+      }
+    }
+  },
+  "preparation": {
+    "single": {
+      "detached": {
+        "seconds": 0.07115128263831139,
+        "allocated": 19261440
+      },
+      "native": {
+        "seconds": 0.01005222275853157,
+        "allocated": 14681600
+      },
+      "qwen": {
+        "seconds": 0.05641951970756054,
+        "allocated": 353519104
+      },
+      "half": {
+        "seconds": 0.20546158961951733,
+        "allocated": 13891072
+      }
+    },
+    "batch": {
+      "detached": {
+        "seconds": 0.0170755498111248,
+        "allocated": 19524096
+      },
+      "native": {
+        "seconds": 0.005200948566198349,
+        "allocated": 14944256
+      },
+      "qwen": {
+        "seconds": 0.12998009659349918,
+        "allocated": 353781760
+      },
+      "half": {
+        "seconds": 0.020469574257731438,
+        "allocated": 14153728
+      }
+    },
+    "extended": {
+      "detached": {
+        "seconds": 0.043262725695967674,
+        "allocated": 22888960
+      },
+      "native": {
+        "seconds": 0.006272146478295326,
+        "allocated": 16411648
+      },
+      "qwen": {
+        "seconds": 0.13344578631222248,
+        "allocated": 461178880
+      },
+      "half": {
+        "seconds": 0.0052569471299648285,
+        "allocated": 15836160
+      }
+    }
+  },
+  "timings": {
+    "single": {
+      "n": 64,
+      "batch": 1,
+      "keys": 20975,
+      "measurements": {
+        "detached": {
+          "warm": 0.015033179894089699,
+          "seconds": [
+            0.014605019241571426,
+            0.014668257907032967,
+            0.014575406908988953,
+            0.014607645571231842,
+            0.014673873782157898,
+            0.014655986800789833,
+            0.014635711908340454,
+            0.014634622260928154
+          ],
+          "median": 0.014635167084634304
+        },
+        "native": {
+          "warm": 0.0062604621052742004,
+          "seconds": [
+            0.006214134395122528,
+            0.006104636937379837,
+            0.0062159039080142975,
+            0.006142549216747284,
+            0.006201222538948059,
+            0.006157591938972473,
+            0.0062083955854177475,
+            0.006185444071888924
+          ],
+          "median": 0.006193333305418491
+        },
+        "qwen": {
+          "warm": 0.18326855823397636,
+          "seconds": [
+            0.18282018788158894,
+            0.18268165178596973,
+            0.18274252489209175,
+            0.18274612724781036,
+            0.182778162881732,
+            0.18291465751826763,
+            0.18280009552836418,
+            0.18277332559227943
+          ],
+          "median": 0.1827757442370057
+        },
+        "half": {
+          "warm": 0.004390213638544083,
+          "seconds": [
+            0.004377745091915131,
+            0.0043881479650735855,
+            0.004338592290878296,
+            0.004305003210902214,
+            0.0043989866971969604,
+            0.004387775436043739,
+            0.004382910206913948,
+            0.004329519346356392
+          ],
+          "median": 0.004380327649414539
+        }
+      },
+      "passes": [
+        [
+          "detached",
+          "native",
+          "qwen",
+          "half"
+        ],
+        [
+          "native",
+          "qwen",
+          "half",
+          "detached"
+        ],
+        [
+          "qwen",
+          "half",
+          "detached",
+          "native"
+        ],
+        [
+          "half",
+          "detached",
+          "native",
+          "qwen"
+        ],
+        [
+          "detached",
+          "native",
+          "qwen",
+          "half"
+        ],
+        [
+          "native",
+          "qwen",
+          "half",
+          "detached"
+        ],
+        [
+          "qwen",
+          "half",
+          "detached",
+          "native"
+        ],
+        [
+          "half",
+          "detached",
+          "native",
+          "qwen"
+        ]
+      ]
+    },
+    "batch": {
+      "n": 2048,
+      "batch": 256,
+      "keys": 20975,
+      "measurements": {
+        "detached": {
+          "warm": 0.007159922271966934,
+          "seconds": [
+            0.007972002029418945,
+            0.008437281474471092,
+            0.008136050775647163,
+            0.00802718847990036,
+            0.008395995944738388,
+            0.008146069943904877,
+            0.008318755775690079,
+            0.008221946656703949
+          ],
+          "median": 0.008184008300304413
+        },
+        "native": {
+          "warm": 0.0026883967220783234,
+          "seconds": [
+            0.0029078498482704163,
+            0.002917122095823288,
+            0.0030027125030755997,
+            0.002930551767349243,
+            0.0030093230307102203,
+            0.003010578453540802,
+            0.0031145941466093063,
+            0.0028872303664684296
+          ],
+          "median": 0.0029666321352124214
+        },
+        "qwen": {
+          "warm": 0.3034770358353853,
+          "seconds": [
+            0.3063673544675112,
+            0.322764391079545,
+            0.31942700408399105,
+            0.30776335299015045,
+            0.3207993824034929,
+            0.318304093554616,
+            0.3099834304302931,
+            0.31747421622276306
+          ],
+          "median": 0.3178891548886895
+        },
+        "half": {
+          "warm": 0.0016150325536727905,
+          "seconds": [
+            0.001654166728258133,
+            0.0016922056674957275,
+            0.001667756587266922,
+            0.0015441961586475372,
+            0.0017136633396148682,
+            0.0017213448882102966,
+            0.0016938969492912292,
+            0.0015968680381774902
+          ],
+          "median": 0.0016799811273813248
+        }
+      },
+      "passes": [
+        [
+          "detached",
+          "native",
+          "qwen",
+          "half"
+        ],
+        [
+          "native",
+          "qwen",
+          "half",
+          "detached"
+        ],
+        [
+          "qwen",
+          "half",
+          "detached",
+          "native"
+        ],
+        [
+          "half",
+          "detached",
+          "native",
+          "qwen"
+        ],
+        [
+          "detached",
+          "native",
+          "qwen",
+          "half"
+        ],
+        [
+          "native",
+          "qwen",
+          "half",
+          "detached"
+        ],
+        [
+          "qwen",
+          "half",
+          "detached",
+          "native"
+        ],
+        [
+          "half",
+          "detached",
+          "native",
+          "qwen"
+        ]
+      ]
+    },
+    "base": {
+      "n": 6729,
+      "batch": 256,
+      "keys": 20975,
+      "measurements": {
+        "detached": {
+          "warm": 0.02784545347094536,
+          "seconds": [
+            0.02763761207461357,
+            0.027072133496403694,
+            0.027063123881816864,
+            0.02505483850836754,
+            0.027830082923173904,
+            0.027072498574852943,
+            0.027295967563986778,
+            0.02504892647266388
+          ],
+          "median": 0.02707231603562832
+        },
+        "native": {
+          "warm": 0.009856797754764557,
+          "seconds": [
+            0.009371139109134674,
+            0.010031083598732948,
+            0.00945439375936985,
+            0.008875705301761627,
+            0.009430397301912308,
+            0.009958533570170403,
+            0.009475694969296455,
+            0.008811736479401588
+          ],
+          "median": 0.009442395530641079
+        },
+        "qwen": {
+          "warm": 1.0675100665539503,
+          "seconds": [
+            1.0665851905941963,
+            1.0678713377565145,
+            1.0663556046783924,
+            1.0674861948937178,
+            1.0673505421727896,
+            1.0673358663916588,
+            1.0683050006628036,
+            1.0678737871348858
+          ],
+          "median": 1.0674183685332537
+        },
+        "half": {
+          "warm": 0.00536363385617733,
+          "seconds": [
+            0.005339980125427246,
+            0.0053602904081344604,
+            0.005317771807312965,
+            0.00493871234357357,
+            0.005310190841555595,
+            0.005259755998849869,
+            0.00530955009162426,
+            0.004889361560344696
+          ],
+          "median": 0.005309870466589928
+        }
+      },
+      "passes": [
+        [
+          "detached",
+          "native",
+          "qwen",
+          "half"
+        ],
+        [
+          "native",
+          "qwen",
+          "half",
+          "detached"
+        ],
+        [
+          "qwen",
+          "half",
+          "detached",
+          "native"
+        ],
+        [
+          "half",
+          "detached",
+          "native",
+          "qwen"
+        ],
+        [
+          "detached",
+          "native",
+          "qwen",
+          "half"
+        ],
+        [
+          "native",
+          "qwen",
+          "half",
+          "detached"
+        ],
+        [
+          "qwen",
+          "half",
+          "detached",
+          "native"
+        ],
+        [
+          "half",
+          "detached",
+          "native",
+          "qwen"
+        ]
+      ]
+    },
+    "extended": {
+      "n": 13144,
+      "batch": 256,
+      "keys": 27547,
+      "measurements": {
+        "detached": {
+          "warm": 0.04735247790813446,
+          "seconds": [
+            0.05191441997885704,
+            0.05181710235774517,
+            0.05200725048780441,
+            0.04830667935311794,
+            0.053409792482852936,
+            0.05197526514530182,
+            0.0523409079760313,
+            0.04817751608788967
+          ],
+          "median": 0.05194484256207943
+        },
+        "native": {
+          "warm": 0.01795792393386364,
+          "seconds": [
+            0.018196692690253258,
+            0.020072106271982193,
+            0.018257325515151024,
+            0.017932653427124023,
+            0.01854850910604,
+            0.020036606118083,
+            0.018267424777150154,
+            0.01783394068479538
+          ],
+          "median": 0.01826237514615059
+        },
+        "qwen": {
+          "warm": 2.077923698350787,
+          "seconds": [
+            2.080794909968972,
+            2.0869850162416697,
+            2.0835734512656927,
+            2.0879039727151394,
+            2.0852464605122805,
+            2.0850890055298805,
+            2.084648558869958,
+            2.0875197034329176
+          ],
+          "median": 2.0851677330210805
+        },
+        "half": {
+          "warm": 0.010867264121770859,
+          "seconds": [
+            0.01091000996530056,
+            0.01090039312839508,
+            0.01107778400182724,
+            0.009744144976139069,
+            0.011071251705288887,
+            0.011093532666563988,
+            0.011142082512378693,
+            0.009776569902896881
+          ],
+          "median": 0.010990630835294724
+        }
+      },
+      "passes": [
+        [
+          "detached",
+          "native",
+          "qwen",
+          "half"
+        ],
+        [
+          "native",
+          "qwen",
+          "half",
+          "detached"
+        ],
+        [
+          "qwen",
+          "half",
+          "detached",
+          "native"
+        ],
+        [
+          "half",
+          "detached",
+          "native",
+          "qwen"
+        ],
+        [
+          "detached",
+          "native",
+          "qwen",
+          "half"
+        ],
+        [
+          "native",
+          "qwen",
+          "half",
+          "detached"
+        ],
+        [
+          "qwen",
+          "half",
+          "detached",
+          "native"
+        ],
+        [
+          "half",
+          "detached",
+          "native",
+          "qwen"
+        ]
+      ]
+    }
+  },
+  "files": {
+    "extended_qwen.npy": "059a555abad69532ba804064067d4ae0939c1e50f54c6ee1ddf5504fdce452e0",
+    "extended_native.npy": "63020b110a472a5f7c7a54b45881930cad19d4c7c54c6b84348b477285a26197",
+    "single_detached.npy": "8968839cbb1a7aff1c37f2e39f4c8f6fba3f31fe3d17b08d69f1dda3703d4564",
+    "base_half.npy": "61866f6ef9d70422e4766a3af6341205c6491e8a17c1c37bd397e81c90760782",
+    "single_qwen.npy": "3f66fe75d3effdcb6daf8b2a5aa1cb58ae252a3a8835c7bc8f641f22fdbea19c",
+    "base_native.npy": "8ba083527feebc7b8f1450117d8fd8e433ee852c80963d686c98445183470a12",
+    "extended_half.npy": "63020b110a472a5f7c7a54b45881930cad19d4c7c54c6b84348b477285a26197",
+    "single_half.npy": "e20ea4f09cc740e81d06d562f3646f9c87bdf1d12557893f023981c344724c25",
+    "single_native.npy": "e20ea4f09cc740e81d06d562f3646f9c87bdf1d12557893f023981c344724c25",
+    "base_detached.npy": "a38c5a44f5c5425b4e2186fe6eeeb988902a323383dd6786cb1d5a3e8b89eb42",
+    "base_qwen.npy": "499a99af06e8bcbace9780eefdbfa115467f9261226e48708f298f9b6dfc16e8",
+    "batch_detached.npy": "474bd9fd7c3431e233d19ba44d711cc3d413012d435c06bc13bdb2dbabbc6b22",
+    "batch_native.npy": "713965615426e0c09c3a82442e85c8d5c6652b4b43c2ac3b96ce71ae5db47afe",
+    "batch_half.npy": "713965615426e0c09c3a82442e85c8d5c6652b4b43c2ac3b96ce71ae5db47afe",
+    "extended_detached.npy": "7f8bb718f7d5afe942ccf7405f2f4b7fc2af366e9b08927e462fbe65d6da7558",
+    "batch_qwen.npy": "ab5f32bcac72e5c1995a3bdd0c0a5c45efbb9fd74ac541389802d81a7a595e19"
+  },
+  "cost": {
+    "wall_seconds": 53.469940543174744,
+    "cpu_seconds": 52.129977361,
+    "allocated": 2361593856,
+    "reserved": 3735027712,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 6174404608,
+    "swap": 0
+  },
+  "energy_mJ": [
+    {
+      "time": 1797354868.5466821,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 683973135470
+        }
+      ]
+    },
+    {
+      "time": 1797354920.6657398,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 683986378182
+        }
+      ]
+    }
+  ]
+}
