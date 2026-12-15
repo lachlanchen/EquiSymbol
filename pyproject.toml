@@ -1,0 +1,15 @@
+[build-system]
+requires = []
+build-backend = "build_ilm"
+backend-path = ["."]
+
+[project]
+name = "equisymbol-ilm"
+version = "0.1.0"
+description = "Visual language streams, non-destructive quotation, masked prediction and ink generation"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+qwen = ["tokenizers>=0.21,<1"]
+learn = ["torch>=2.6,<3"]
