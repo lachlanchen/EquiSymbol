@@ -33,3 +33,19 @@ On development the candidate gained 218 strict replies and lost one against the 
 The picture-order requirement held when the pages changed. A secondary comparison was less favorable. The candidate lost four cited replies on substituted test pages against full, with a lower limit of −1.07 points. Applying the intact-page citation criterion here would have failed it. In the earlier lookup, both versions produced 871 complete replies, but the candidate lost three citations, starting at index 413. The initial twelve-dimensional projection also performed well. Distillation gained two strict replies on lookup while losing two citations there. These numbers give little reason to attribute the intact-page benefit to distillation alone.
 
 The [reading specification](interpretation.json), [grades](grades.jsonl.gz), [paired results](result.json) and [independent recount](recount.json) cover 5,120 drafts and five methods, two readbacks per method, 51,200 grades and 320 intervals. Each interval uses 10,000 resamples of families. [Historical replay](repeat.json) found changed first-step pixels in three original drafts at indices 116, 1014 and 1015. The earlier full and four-dimensional drawings repeated exactly. The actions and stops agreed for all three methods. The present scores use the newly emitted drawings.
+
+## Using the compact correction
+
+The [one-core replay](serving.json) matched all actions, stops and output pixels for the first 64 lookup questions under all five methods. Against the full pointer, distilled twelve selected 636 of the same 638 positions. One changed address retained identical ink and one changed the drawing. Across three alternating passes of 64 requests, median time was 64.21 s with the full layer and 63.45 s with the smaller one. The first English and Chinese command-line calls took 2.84 and 3.04 s for full, 2.72 and 2.81 s for distilled twelve. The small timing differences do not establish faster inference. Both processes reached about 938 MiB peak resident memory. The two observed code and asset bundles including the dictionary had 566,906,398 and 566,611,257 bytes.
+
+From the repository root, supply a visual question and the local writer and page collection. The [32,556-byte update](../../../../../../../../../models/glyph-stream/access/residual.safetensors) contains just the two factors and gate. The result keeps the original draft, returned pictures, stops, optional projection and page addresses. The full correction remains available for higher citation retention.
+
+```sh
+python -m equisymbol.edition --question-stream question.html \
+  --writer "$HOME/Downloads/EquiSymbol-Writer" \
+  --dictionary "$HOME/Downloads/EquiSymbol-Dictionary" \
+  --emission models/glyph-stream/access/residual.safetensors \
+  --emission-sha256 4b2c070d0d0733d73c2418f5bc3f19832f9c1a3ca524411ffabb121f13fc50f8 \
+  --output reading
+```
+
