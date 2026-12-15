@@ -3,6 +3,11 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from contextlib import contextmanager
+import json
+import subprocess
+import pymupdf
+import orjson
 from pathlib import Path
 import sys
 from time import perf_counter
@@ -24,6 +29,48 @@ FOLDER = source.ROOT_FOLDER / "baseline"
 FIXED = FOLDER / "fit-rects.jsonl.gz"
 REVIEW = FOLDER / "orientation.png"
 KEYS = ("heading", "date")
+
+
+# Repeated get_texttrace calls on this installation aborted under CPython
+# 3.10. Use the wheel's stable ABI from an isolated 3.12 worker. The parent
+# requests a single page at a time. Never transport the references to a model.
+PYTHON = "/usr/bin/python3.12"
+WORKER = """
+import json,sys
+sys.path.append(sys.argv[1])
+import pymupdf
+print(json.dumps([pymupdf.VersionBind,pymupdf.__file__]))
+with pymupdf.open(sys.argv[2]) as doc:
+    for msg in sys.stdin:
+        i=int(msg)
+        items=doc[i].get_texttrace()
+        print(json.dumps([i,[c for s in items if s['type']==0 for c in s['chars'] if c[1]>=0]],allow_nan=False,separators=(',',':')))
+"""
+
+
+@contextmanager
+def trace_document(path):
+    lib = Path(pymupdf.__file__).resolve()
+    command = [PYTHON, "-I", "-u", "-c", WORKER, str(lib.parents[1]), str(path)]
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stdin=subprocess.PIPE) as child:
+        version, name = json.loads(child.stdout.readline())
+        check(version == fitz.VersionBind and Path(name).resolve() == lib, "same PyMuPDF")
+
+        def load(index):
+            child.stdin.write(f"{index}\n".encode())
+            child.stdin.flush()
+            page, rows = orjson.loads(child.stdout.readline())
+            check(index == page, "drawing order")
+            table = defaultdict(list)
+            for u, gid, (x, y), rect in rows:
+                table[u, round(x), round(y)].append((x, y, gid, tuple(rect)))
+            return table
+
+        try:
+            yield load
+        finally:
+            child.stdin.close()
+            check(child.wait(timeout=30) == 0, "trace helper")
 
 
 def drawing(page):
@@ -105,8 +152,8 @@ def rectify(page, entry, table, traces, stats):
     return result, max(differences, default=0.0)
 
 
-def restore(page, record, stats):
-    t = drawing(page)
+def restore(page, record, stats, trace):
+    t = trace(page.number)
     table = page.get_text("rawdict", flags=0)["blocks"]
     check(record["page"] == page.number + 1, "leaf")
     entries = []
@@ -146,6 +193,8 @@ def pins(geometry, replay, plan):
         reader=sha(Path(__file__)),
         frame=sha(Path(baseline.__file__)),
         fitz=fitz.VersionBind,
+        trace=sha(PYTHON),
+        library=sha(Path(pymupdf.__file__).with_name("_extra.so")),
     )
 
 
@@ -183,10 +232,10 @@ def run(geometry, replay, plan):
     first = []
     ledger = []
     FOLDER.mkdir(exist_ok=False, parents=True)
-    with fitz.open(source.BOOK) as doc:
+    with fitz.open(source.BOOK) as doc, trace_document(source.BOOK) as trace:
         for n, record in enumerate(source.inputs(binding["data"], "fit", training=True), 1):
             p = doc[record["page"] - 1]
-            new = restore(p, record, stats)
+            new = restore(p, record, stats, trace)
             ledger.append(new)
             bitmap = opt.original(p)
             photo = np.asarray(bitmap)

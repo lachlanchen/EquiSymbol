@@ -68,3 +68,21 @@ def test_real_rotated_pdf():
             if expected is not None:
                 assert abs(expected - rect[0]) < 0.001
             expected = rect[2]
+
+
+def test_isolated_trace_reproduces_full_drawings(tmp_path):
+    from research.ilm_display_geometry import drawing, trace_document, fitz, PYTHON
+    from pathlib import Path
+
+    if not Path(PYTHON).exists():
+        pytest.skip("release helper unavailable")
+    edition = tmp_path / "rotated.pdf"
+    with fitz.open() as f:
+        p = f.new_page(width=500, height=700)
+        p.insert_text((430, 400), "Text 1234", fontname="tiro", fontsize=12, rotate=180)
+        p.set_rotation(180)
+        f.save(edition)
+    with fitz.open(edition) as source, trace_document(edition) as draw:
+        expected = drawing(source[0])
+        for _ in range(32):
+            assert draw(0) == expected
