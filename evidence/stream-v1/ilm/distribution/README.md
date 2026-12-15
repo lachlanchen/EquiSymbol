@@ -14,13 +14,15 @@ These are separate trained heads. The caller selects one. The span model always 
 
 ## Install from source
 
+[Version 0.2.0](readers/) adds a named choice of seven readers. It also moves unknown images between answer positions for training. The same page, pen and optional vocabulary bridge work across these readers.
+
 Use Linux x86-64, AVX2, FMA, a C++17 compiler with glibc libmvec and Python 3.10 or later. The measured system used Python 3.10.13. Use Node 22 for automatic camera input. Pango, Cairo and fonts for the requested language are needed for the optional `press="shape"`. The default training press comes with the wheel. The first CPU read compiles its local kernel in a temporary directory.
 
 ```sh
 git clone https://github.com/lachlanchen/EquiSymbol.git
 cd EquiSymbol
 python -m pip wheel --no-index --no-deps --no-build-isolation . -w build
-python -m pip install build/equisymbol_ilm-0.1.0-py3-none-any.whl
+python -m pip install build/equisymbol_ilm-0.2.0-py3-none-any.whl
 ```
 
 The base dependencies are listed in [requirements-ink.txt](../../../../requirements-ink.txt). With them already installed, add `--no-index --no-deps` to the install command for offline use. Install a compatible Torch 2.6 or later in the 2.x series for writing, training and prediction. CPU is sufficient. For the optional Qwen3-VL vocabulary install `tokenizers>=0.21,<1` and supply the original tokenizer file. There is no implicit download. The wheel builds from this checkout. No package registry publication is required.
@@ -83,6 +85,8 @@ Use new output directories. The first and third commands preserve the physical a
 Run `python -m equisymbol.train examples.jsonl --output next --press trained --batch 2` with the [sample course](../adapt/examples.jsonl) or a larger collection in the [same format](../adapt/). `--device cuda` selects one GPU. Keep a disjoint reading panel. Running with `--until 1` stops at a recoverable update. Resume using `--resume` and the digest of the saved status. The two-field trainer and reader use `python -m equisymbol.train_pairs` and `python -m equisymbol.read_pairs` with [their own course](../pairs/). Training a reader leaves the drawing model unchanged.
 
 ## What was checked
+
+The [latest installation](readers/isolation.json) reproduces the following historical checks. See [the current release](readers/) for its two build hashes and the additional learning exercises.
 
 Two builds of version 0.1.0 produced the same 17,897,827 bytes, SHA-256 `e2af2e1d83362f5fa70e3701a5ea7b2743fcdbc146c2b1ff4e446e55aa80eab0`. The test installation occupied 30,323,919 bytes excluding dependencies. Pip updates its installation index, which was checked separately from the original archive index. Python file-open attempts in the audit include misses for bytecode caches.
 

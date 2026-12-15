@@ -7,7 +7,15 @@ from radial.ilm.paper import BookInput
 from radial.ilm.texture import DenseInput
 from radial.ilm.forecast import PredictiveReader
 
+from .runtime import reader, restore, READERS
+from .competition import challenge, Challenge
+
 __all__ = [
+    "reader",
+    "restore",
+    "READERS",
+    "challenge",
+    "Challenge",
     "ILM",
     "TokenBridge",
     "SpanHead",

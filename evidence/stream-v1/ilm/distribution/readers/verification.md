@@ -1,0 +1,11 @@
+# Switching visual readers on a shared tape
+
+The earlier [installable reader](../) supplied a conventional span model, separate masked prediction and a free writer. Its archive lacked both the [exchange reader](../../../page-encoder/glance/swaps/) and the [reader that divides matching evidence among repetitions](../../../page-encoder/glance/landmarks/). Neither a change of visual reader nor a new training lesson should require a transcription, a second edition of the page or an external service.
+
+## Verification
+
+Keep the 0.1.0 archive and original records. Compare two new builds without a package index. In an isolated interpreter outside the repository, install one archive, verify every file record and forbid project-file access and network connections during the application probes. Run the earlier probes again, including the original dictionary photograph, byte and optional Qwen token boundaries, learned and analytical input, visual answer and inspection, training, interruptions and ink generation. Treat their previous evidence as an earlier release.
+
+Pass a single tape with an unencoded glyph and a bilingual question through the same public interface on at least the original, exchange, predictive and repetition-aware readers. Compare whole output strips, positions, protection bytes and stops with the source checkout. Require exact agreement within each reader, including re-entry of unnamed pixels. Separately move two drawings and then add competing marks. Check the actual paired training views and calls to the same learner, a parameter update, and an export with and without a predictor. Restore from caller-supplied pins and fail on changed bytes, bad reader names or a request for a missing prediction head. Never silently substitute a different model. Compare source and wheel, report runtime and model dependencies separately. These checks test the distribution of the software. No gain in language ability is inferred.
+
+Single pinned CPU, 5 GiB, no swap, no GPU. Allow 30 minutes for the complete comparison. Publish the install command and local wheel only after agreement. If the checks fail, retain 0.1.0 and resolve the discrepancy before repeating. The previous version can be built from revision `6b1449ba`.

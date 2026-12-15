@@ -15,7 +15,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 BASE = Path(__file__).resolve().parent
 NAME = "equisymbol_ilm"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 RELEASE = f"{NAME}-{VERSION}"
 INFO = RELEASE + ".dist-info/"
 TAG = "py3-none-any"
@@ -23,7 +23,19 @@ FILENAME = RELEASE + "-" + TAG + ".whl"
 PACKAGE = "equisymbol/"
 EYE = Path("models/glyph-stream")
 RECEIPTS = Path("evidence/stream-v1/page-encoder/writing/whole-ink")
-ENTRY = ("__init__", "__main__", "train", "train_pairs", "read_pairs", "predict")
+ENTRY = (
+    "__init__",
+    "__main__",
+    "train",
+    "train_pairs",
+    "read_pairs",
+    "predict",
+    "runtime",
+    "exchange",
+    "budget",
+    "competition",
+    "learning",
+)
 ASSETS = (
     "tiles/fonts-hanazono.LICENSE.txt",
     "tiles/fonts-noto-cjk.LICENSE.txt",
@@ -36,10 +48,13 @@ ASSETS = (
     "pen/paint.u8",
     "pen/unambiguous.i32",
     "pen/writer.safetensors",
+    "swaps/worst.safetensors",
+    "landmarks/budget.safetensors",
 )
 KERNELS = (
     "stream_glance_cpu.cpp",
     "stream_thumbnail.cpp",
+    "stream_budget_cpu.cpp",
     "offline/frame.js",
     "offline/camera.js",
     "offline/columns.js",
