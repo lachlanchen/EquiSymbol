@@ -24,7 +24,7 @@
 <header>
 <div class="edge top">
 <div class="brand"><span id="seal" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 4Q14 3 35 4L36 35Q24 37 4 35L5 5Z M11 9V29 M15 9Q21 12 28 9L29 30L25 27 M18 13L17 30 M23 13V30 M8 18L32 17"/></svg></span>
-<span>EquiSymbol</span><span class="sub" data-en="Form atlas">字形册</span></div>
+<span>EquiSymbol</span><span id="editionType" class="sub" data-en="Form atlas">字形册</span></div>
 <nav>
 <button id="catalogue"><svg><use href="#book"/></svg><span data-en="Browse">字目</span></button>
 <button id="about" data-en="Sources">来源与模型</button>
@@ -33,6 +33,7 @@
 </div>
 </header>
 <main class="edge">
+<div id="privateNotice" hidden></div>
 <section class="headline">
 <div>
 <div class="eyebrow"><i></i><span data-en="Chinese writing">汉字与古文字</span></div>
@@ -144,7 +145,7 @@
 <dialog id="browse">
 <div class="dialogTop"><h2 data-en="Browse the catalogue">字形索引</h2><button data-close aria-label="Close"><svg><use href="#close"/></svg></button></div>
 <div class="inner">
-<div class="search"><input id="search" type="search" aria-label="Find entry"><select id="stage" aria-label="Script"><option value="-1" data-en="All forms">全部</option><option value="0" data-en="Oracle bone">甲骨文</option><option value="1" data-en="Bronze">金文</option><option value="4" data-en="Small seal">小篆</option></select></div>
+<div class="search"><input id="search" type="search" aria-label="Find entry"><select id="stage" aria-label="Script"><option value="-1" data-en="All forms">全部</option><option value="0" data-en="Oracle bone">甲骨文</option><option value="1" data-en="Bronze">金文</option><option data-extra hidden value="2" data-en="Spring & Autumn">春秋文字</option><option data-extra hidden value="3" data-en="Warring States">战国文字</option><option value="4" data-en="Small seal">小篆</option><option data-extra hidden value="5" data-en="Clerical">隶书</option></select></div>
 <p class="note" id="total"></p><div id="list"></div><button id="more" data-en="More entries">更多字目</button>
 </div></dialog>
 <dialog id="details">
@@ -159,10 +160,10 @@
 <p id="limits"></p>
 <h3 data-en="Reading a photograph">从图片读字形</h3>
 <p data-en="A lightweight layout filter proposes cell boundaries. Each crop keeps up to 128 pixels per side. A separate eight-thousand-weight encoder can show visual neighbours. Similarity alone does not establish an identification.">轻量切分层提出字形边界。裁切图的长边至多 128 像素。独立的 8,004 参数识别器会显示相近的图形。相似度本身无法确定字的身份。</p>
-<p data-en="If a 128 × 128 drawing has the same pixels as exactly one plate, the edition also links its source. This check uses every colour and opacity value. It leaves the model’s choices intact.">如果一幅 128 × 128 的图形与本册中唯一一幅图版逐像素相同，另列图版出处。每个颜色和透明度值都参与核对。这一步保留模型给出的选择。</p>
+<p id="directReading" data-en="If a 128 × 128 drawing has the same pixels as exactly one plate, the edition also links its source. This check uses every colour and opacity value. It leaves the model’s choices intact.">如果一幅 128 × 128 的图形与本册中唯一一幅图版逐像素相同，另列图版出处。每个颜色和透明度值都参与核对。这一步保留模型给出的选择。</p>
 <h3 data-en="What the plates mean">图版的含义</h3>
-<p data-en="The plates are modern redrawings. Dating a form or inferring its ancestry requires separate historical evidence. Missing means absent from this edition. Select a drawing for the original file and attribution.">图版是现代摹图。要判断确切年代或字形传承关系，还需要另查文献与实物。缺图只表示本版未收录。点击图形可查原文件和署名。</p>
-<p><a href="https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters" target="_blank" rel="noopener noreferrer">Wikimedia Commons · Ancient Chinese characters</a></p>
+<p id="drawingNotes" data-en="The plates are modern redrawings. Dating a form or inferring its ancestry requires separate historical evidence. Missing means absent from this edition. Select a drawing for the original file and attribution.">图版是现代摹图。要判断确切年代或字形传承关系，还需要另查文献与实物。缺图只表示本版未收录。点击图形可查原文件和署名。</p>
+<p id="publicSource"><a href="https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters" target="_blank" rel="noopener noreferrer">Wikimedia Commons · Ancient Chinese characters</a></p>
 <p data-en="Mandarin readings, English definitions and variant mappings come from Unihan 17. These fields are supplied by the catalogue. Printed keys use Noto Serif CJK SC and Hanazono Mincho.">普通话注音、英文释义和异体映射来自 Unihan 17。文字释义取自资料库。字头使用 Noto Serif CJK SC 和花园明朝。</p>
 <p><a href="https://www.unicode.org/reports/tr38/" target="_blank" rel="noopener noreferrer">Unicode · Unihan</a></p>
 <details><summary data-en="Licences">许可文件</summary><pre id="noticeText"></pre></details>

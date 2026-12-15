@@ -93,7 +93,45 @@
     text("language", tr("EN", "中文"));
     $("search").placeholder = tr("字、拼音或英文释义", "Character, pinyin or English gloss");
     $("q").placeholder = tr("输入一个汉字或问题", "Type a Chinese character or question");
-    if (pack) {
+    if (pack?.archive) {
+      const suffix = tr("本机馆藏", "Local archive");
+      document.title += " · " + suffix;
+      text("editionType", suffix);
+      text("plateLegend", tr("本机馆藏 · 原书索引", "Local archive · indexed plates"));
+      off("privateNotice", false);
+      text(
+        "privateNotice",
+        tr(
+          "本机资料，不公开传播。图版取自 EVOBC、汉字源和 OBIMD。",
+          "Private collection. Keep this file local. The plates come from EVOBC, Hanziyuan and OBIMD.",
+        ),
+      );
+      off("publicSource");
+      all("[data-extra]").forEach((e) => (e.hidden = false));
+      text(
+        "drawingNotes",
+        tr(
+          "图版来自本机保存的 32 或 64 像素黑白字形。点击可查来源记录。分期沿用资料库标注，单个字形不能证明年代或语源。同一字的全部写法可能远多于所示例图。",
+          "Each 32 or 64 pixel monochrome plate has a local source record. Period and script names follow that collection. An isolated drawing cannot establish a date, ancestry or full range of forms.",
+        ),
+      );
+      text(
+        "directReading",
+        tr(
+          "像素完全一致时另列出处。相似候选供比对，没有为本机扩展图集校准识别阈值。",
+          "Exact digital matches have a separate attribution. Neighbour scores are suggestions. There is no calibrated threshold for this larger collection.",
+        ),
+      );
+      text(
+        "limits",
+        pack.preview
+          ? tr("排版预览", "Layout preview")
+          : tr(
+              "这版沿用公开版的提问模型，改用了本机图册。选字和顺序都可能出错。19 个字目没有可用的印刷字形，依然可以查阅图片。",
+              "The question model is shared with the public edition. Subject and order can be wrong. Nineteen entries without a printed heading remain available for browsing.",
+            ),
+      );
+    } else if (pack) {
       const c = pack.criteria;
       text(
         "limits",
@@ -211,8 +249,10 @@
     return x;
   }
   const real = (k) => model.refs[k];
+  const titleOf = (r) =>
+    pack.font.absent.includes(r.head) ? "U+" + r.head.codePointAt(0).toString(16).toUpperCase() : r.head;
   const stamp = (r) =>
-    r.head +
+    titleOf(r) +
     "   " +
     [r.pron, ...r.names.filter((t) => !pack.font.absent.includes(t))].filter(Boolean).join("  ·  ");
   function infoForGlyph(g) {
@@ -229,7 +269,19 @@
     const d = $("detail");
     d.replaceChildren(place(g));
     const tools = node("div", "", "tools");
-    if (k !== null) {
+    if (k !== null && pack.archive) {
+      const a = real(k);
+      d.append(
+        node("p", a.collection, "credit"),
+        small(a.record.map(String).join(" · ")),
+        small(a.side + " × " + a.side + " px · " + tr("本机图片", "local image")),
+      );
+      tools.append(
+        act(tr("保存图形", "Save plate"), () =>
+          save(model.raw(k), a.collection + "-" + a.bit_sha256.slice(0, 12) + ".png", "image/png"),
+        ),
+      );
+    } else if (k !== null) {
       const a = real(k);
       const page = node("a", a.file);
       page.href = a.page;
@@ -293,11 +345,20 @@
         "strong",
       ),
     );
-    details.append(bar);
+    if (!pack.font.absent.includes(rec.head)) details.append(bar);
     show("details");
   }
   function norm(s) {
     return s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+  }
+  function heading(i) {
+    const r = model.rows[i];
+    if (!pack.font.absent.includes(r.head))
+      return graphic(stamp(r), model.convert(r.head)[0], () => entry(i), "");
+    const b = act("", () => entry(i));
+    b.append(node("span", titleOf(r), "noFont"));
+    b.title = stamp(r);
+    return b;
   }
   function catalogue(refresh = true) {
     if (refresh) {
@@ -305,7 +366,7 @@
         stage = +$("stage").value;
       ui.results = model.rows.flatMap((s, i) =>
         (stage < 0 || s.fields[stage] !== null) &&
-        (!t || norm([s.head, ...s.names, s.meaning, s.pron].join(" ")).includes(t))
+        (!t || norm([s.head, titleOf(s), ...s.names, s.meaning, s.pron].join(" ")).includes(t))
           ? [i]
           : [],
       );
@@ -321,7 +382,7 @@
     );
     for (const i of ui.results.slice(ui.step, ui.step + 60)) {
       const r = model.rows[i];
-      const f = graphic(stamp(r), model.convert(r.head)[0], () => entry(i), "");
+      const f = heading(i);
       f.append(node("small", r.pron));
       $("list").append(f);
     }
@@ -348,9 +409,11 @@
     element.replaceChildren();
     if (!group) return;
     const pieces = node("div", "", "possibles");
-    const t = group.passes
-      ? tr("超过相似度阈值", "Above the similarity threshold")
-      : tr("未过相似度阈值", "Below the similarity threshold");
+    const t = pack.archive
+      ? tr("仅供比对", "Uncalibrated gallery")
+      : group.passes
+        ? tr("超过相似度阈值", "Above the similarity threshold")
+        : tr("未过相似度阈值", "Below the similarity threshold");
     element.append(
       node("strong", tr("相近的字形", "Visual neighbours")),
       pieces,
@@ -363,8 +426,7 @@
       ),
     );
     for (const item of group.candidates) {
-      const r = model.rows[item.row];
-      const f = graphic(stamp(r), model.convert(r.head)[0], () => entry(item.row), "");
+      const f = heading(item.row);
       f.append(node("small", item.score.toFixed(3)));
       pieces.append(f);
     }
@@ -540,6 +602,7 @@
     const r = ui.answer;
     return {
       schema: "equiform/1",
+      edition: pack.archive ? "private" : "commons",
       pins: pack.pins,
       source: ui.source,
       input: ui.cells.map(infoForGlyph),

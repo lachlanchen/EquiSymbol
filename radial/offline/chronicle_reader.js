@@ -140,8 +140,13 @@ const ChronicleReader = (() => {
       }),
     );
     async function identify(g) {
-      if (g.width !== 128 || g.height !== 128 || g.rgba.length !== 65536) return null;
-      const plane = new Uint8Array(128 * 128);
+      if (
+        g.width !== g.height ||
+        g.rgba.length !== 4 * g.width * g.height ||
+        !(data.archive ? [32, 64] : [128]).includes(g.width)
+      )
+        return null;
+      const plane = new Uint8Array(g.width * g.height);
       for (let i = 0, j = 0; i < plane.length; i++, j += 4) {
         const x = g.rgba[j];
         if (x !== g.rgba[j + 1] || x !== g.rgba[j + 2] || g.rgba[j + 3] !== 255) return null;
@@ -158,7 +163,20 @@ const ChronicleReader = (() => {
     if (data.camera) {
       const z = data.camera,
         encoder = await StrokeCamera.restore(z.eye);
-      const f = new Float32Array((await unpack(z.vectors)).buffer);
+      const raw = await unpack(z.vectors);
+      let f;
+      if (z.quantized) {
+        const codes = new Int8Array(raw.buffer);
+        check(codes.length % 128 === 0, "Incomplete direction");
+        f = new Float32Array(codes.length);
+        for (let i = 0; i < codes.length; i += 128) {
+          let m = 0;
+          for (let j = i; j < i + 128; j++) m += codes[j] * codes[j];
+          check(m > 0, "Expected a nonzero direction");
+          const r = 1 / Math.sqrt(m);
+          for (let j = i; j < i + 128; j++) f[j] = codes[j] * r;
+        }
+      } else f = new Float32Array(raw.buffer);
       const rank = StrokeCamera.gallery(z.counts, f, z.cutoff);
       near = (cell) => {
         const r = rank(encoder.measure(cell));
@@ -177,10 +195,22 @@ const ChronicleReader = (() => {
       const bytes = unbase(art[h]);
       check((await sha(bytes)) === h, "Drawing digest mismatch");
       const g = await PocketCamera.from(new Blob([bytes], { type: "image/png" }));
-      check(g.width === 128 && g.height === 128, "Original drawing has changed");
-      const plane = new Uint8Array(128 * 128);
-      for (let i = 0; i < plane.length; i++) plane[i] = g.rgba[i * 4];
+      const size = data.archive ? refs[k].side : 128;
+      check(
+        g.width === size && g.height === size && (data.archive ? [32, 64] : [128]).includes(size),
+        "Original drawing has changed",
+      );
+      const plane = new Uint8Array(size * size);
+      for (let i = 0; i < plane.length; i++) {
+        const x = g.rgba[i * 4];
+        check(
+          g.rgba[i * 4 + 1] === x && g.rgba[i * 4 + 2] === x && g.rgba[i * 4 + 3] === 255,
+          "Expected a grey plate",
+        );
+        plane[i] = x;
+      }
       check((await sha(plane)) === refs[k].raster, "Drawing pixels changed");
+      if (cache.size >= 256) cache.delete(cache.keys().next().value);
       cache.set(h, g);
       return g;
     }
