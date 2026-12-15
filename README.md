@@ -4,6 +4,16 @@
 
 # EquiSymbol
 
+## One character through time
+
+**[Try the illustrated reader](https://lachlan.lazying.art/EquiSymbol/forms.html?lang=en) · [一个字的来路](https://lachlan.lazying.art/EquiSymbol/forms.html) · [Model and measurements](evidence/stream-v1/ancient/chronicle/)**
+
+Ask for 水 in seal script and then bronze. Change the order, change the character, or draw a mark that has no keyboard equivalent. A 476,098-parameter reader selects positions in the question and pictures on the page. You can edit the glyphs and feed the answer back as images.
+
+[![A request for two forms of 水 and the model's returned glyph stream](evidence/stream-v1/ancient/chronicle/reader/two-forms-en.png)](https://lachlan.lazying.art/EquiSymbol/forms.html?lang=en&q=Show%20%E6%B0%B4%20in%20seal%20script%2C%20then%20bronze.)
+
+The [offline atlas](evidence/stream-v1/ancient/chronicle/reader/) includes 3,476 [Commons drawings](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters) under 1,628 headings. Pronunciations and English definitions come from [Unihan](https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip). The reader can choose a wrong entry or order. Visual neighbours for an unfamiliar shape are suggestions.
+
 ## Follow the ink through a book page
 
 **[Open the old printed page](https://lachlan.lazying.art/EquiSymbol/book.html?lang=en&sample=leaf) · [Try a question](https://lachlan.lazying.art/EquiSymbol/book.html?lang=en) · [在线试读](https://lachlan.lazying.art/EquiSymbol/book.html)** · [Evidence and offline copy](evidence/stream-v1/page-encoder/scroll/book/)
