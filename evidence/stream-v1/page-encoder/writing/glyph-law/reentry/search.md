@@ -1,0 +1,11 @@
+# Does exact search open the whole hierarchy?
+
+The [hierarchical writer](../design.md) uses an upper bound at inference. Each member probability is at most the mass of its group. A trained distribution could put so much mass in groups that this bound fails to discard any work. Evaluate it at actual inputs to the drawing head, including steps when a different action wins. This analysis cannot change any reply.
+
+During the [re-entry comparison](protocol.md), record each Shared and Dense head input to the first CPU generation, the maximizing picture and whether DRAW won. Exclude hook time from speed claims about the full model by identifying these timings as instrumented. Audit the saved hidden vectors only after the corresponding CPU release is closed. Keep all vectors private.
+
+1. For Shared, reconstruct the full hierarchical law using double precision and all 37,729 physical outcomes. Check normalization, the equivalent flat softmax, distance to the second best, omitted mass bounds and ties. Compare the chosen IDs, tie sets and actual ink with exhaustive binary32 search as well. Dense uses the ordinary linear reference. Preserve any discrepancies, including numerical near-ties.
+2. Count groups whose mass equals or exceeds the best single direct outcome, including all equalities, and count projected member rows, including the unused positions of the last group. Report the total and the separate DRAW subset. Include the root and projection costs. Count linear multiply-adds separately from activation and normalizing costs. Do not infer elapsed time savings from a parameter or row count.
+3. Compare the exact trained head implementation with its exhaustive implementation on the same hidden states. Use a single CPU, one decision at a time. Alternate order on five passes after one warm pass per implementation. Include image selection, report each pass and its median, and recheck winners. Dense and Shared receive histories produced by their own models. This is a comparison of the heads on their respective workloads. It does not measure end-to-end speed or quality.
+
+Limit to a single CPU core, 8 GiB of host memory, no swap and 90 minutes per head. Preserve code, scalar results and raw records. Disclose numerical differences before making any statement about exactness.
