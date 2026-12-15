@@ -224,7 +224,8 @@ def atlas():
     return data
 
 
-def bundle():
+def bundle(*, original=False):
+    from .ilm.spacing import source
     from .ilm.paper import assets, PROGRAM
     from .stream_ink_sheet import _HEAD
 
@@ -249,13 +250,15 @@ def bundle():
             '"use strict";',
             "const BookCarrierHead=" + json.dumps(_HEAD.decode()) + ";",
             src("core"),
-            js.removesuffix(PROGRAM),
+            js.removesuffix(PROGRAM) if original else source(),
             *(
                 src(n)
                 for n in ("glyphs", "book_score", "book_sheet", "address", "address_api", "address_ui")
             ),
         ]
     )
+    if not original:
+        js = replace1(js, "grid = PocketColumn.bands(s);", 'grid = PocketColumn.bands(s,"auto",{});')
     if re.search(r"</script", js, re.I):
         raise ValueError("unsafe script")
     links = " ".join(
@@ -276,8 +279,14 @@ def bundle():
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, default=ROOT / "docs/address.html")
-    out = p.parse_args().output
-    doc, assets = bundle()
+    p.add_argument(
+        "--original",
+        action="store_true",
+        help="Use the archived page filter without a local pitch estimate",
+    )
+    opts = p.parse_args()
+    out = opts.output
+    doc, assets = bundle(original=opts.original)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(doc)
     print(json.dumps(dict(bytes=len(doc), sha256=sha256(doc).hexdigest(), assets=assets)))
