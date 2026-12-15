@@ -1,0 +1,363 @@
+{
+  "bindings": {
+    "fit": "6b3f76948422ed7897ef5c1c8be166002ec9ed3db79d4a943bfb1f1757ad07aa",
+    "panel": "22bed0cfef8002ec71451b7c75c07033904ee18babc0cc1b7820ccc9d3b4d821",
+    "registration": "50e4c4fc07e96014b89c4cb805b1df0fcdff91943e3f4150fd339679b00db5ba",
+    "training": {
+      "panel": "22bed0cfef8002ec71451b7c75c07033904ee18babc0cc1b7820ccc9d3b4d821",
+      "study": "50e4c4fc07e96014b89c4cb805b1df0fcdff91943e3f4150fd339679b00db5ba",
+      "accounting": "d7a3b417be7ade4a85670621f199952377dd4dfdd954acfd2eeb968d4e8e8ac1",
+      "earlier": "aad8d8dcc3212f5f3932958358175fe7f3ebe8aa26676c58f22581afee8c4dec",
+      "base": "f9396a21b4ff61ae76f6e9751379d80164d59844764a89a75f974522cd707415",
+      "base_weights": "3f138e835b35974b4385f27bc71445dbdd387a15bee3530d75c862a552ff7409",
+      "heads": "8252793dc965a4d824f5a5c1182124291c40b7d0b9456393119433ff30e30b22",
+      "controls": {
+        "full": "e639be633562f9fcf570309a6b3828bce8286e0dddbe1a78374bc4d41ce13352",
+        "rank4": "461186d655d1a2ba183cc61c58d468ed8f72ab2379fd1d740af6b2bd4a7284b1"
+      },
+      "code": {
+        "research/train_ilm_singles.py": "a51b8b0bb7a23e1f142022f5cb1789c7d05a3a6b50b4237d642f5065747b4dde",
+        "radial/ilm/singles.py": "a585c09fea28e9f0e1049408a1cc1e3f227fd3c5d2b8477e6f00cd560af1960f",
+        "research/stream_visible_training.py": "ef87db398d0f6f57de386dc8590eaadb6d215e39e7636550fc6ef8ab45d257a0",
+        "research/stream_reply_illustrations.py": "af78e4e1b5e637521ab27751e7370817b014aa8504092b2f45b3e54fb447a1b5",
+        "research/stream_reply_illustrations.cpp": "7ac260e7261489bb60f9d9e5ba404fd6da7bd3e6f575c54bd12d126c047910d5",
+        "research/stream_reply_spans.cpp": "b34f0344e3adee3f6afdc8099ea3f61e954880251ce2c687c70f80c236f33598",
+        "radial/stream_visible_reply.py": "107f7e208f98bf25a8426d549cc3930165894d908ab983be084f5d3e717a1031",
+        "radial/stream_written_page.py": "f4ce520700c46eea5de2131f7474bf271b72b9744b454ddd7706f08adbd6b056",
+        "radial/stream_visible_steps.py": "419c4a480b20ac1b6bfc85840fcfca30dd8a621ca3f4b59b6167d4bb13e2edf6",
+        "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+        "research/train_ilm_pointer.py": "56d801ae13f25dc2afa36f125a5437f59c384d12c8b9376259daa505b3738443",
+        "radial/ilm/pointer_update.py": "168e97ef30b585b150eb20748f25e276b6937a94a7905bc2669638a66af3bfcd",
+        "radial/ilm/refinement.py": "07ef58916d9e624ce73a37011cb767b744fb1bd78589c31f32d48910ffa16143"
+      },
+      "seed": 8125237
+    },
+    "earlier": "acca259af82637450e89f4075cd8bff493457f3e85dc593ab38082c021502e49",
+    "projection": {
+      "shared": "e68789902752c325225a422c045a23d0735c59abc8f9199611b164d5c90c2f6f",
+      "replacement": "2503331a3b43c2ffe5a7a6c7ba533616cf378104b5744cd49636d70f59dc613d",
+      "correction": "a5e561da048d19e491ccdf44702dc9c226d88f0ba131d65dd0e4c6a18d57e262",
+      "distilled": "33deccecd1fefeb7a554f9ea7a17c11eee5a8e531efeb5e58ecd667a4adfa54c"
+    },
+    "families": {
+      "dev": 256,
+      "test": 256
+    },
+    "method": "address",
+    "code": {
+      "research/emit_ilm_pointer.py": "ff8c3c7b024fd7ce992ce589f11d0d565638f898a8d19295a3bd4a150a68bec6",
+      "research/emit_ilm_refinement.py": "3d9b0e8adbee8a5b8b141af7463fae3e8693925164a194a820f4aa4fd9bce20d",
+      "research/issue_ilm_singles.py": "aa5a61388eb38e49a366a1b5308b0734f134a8fa5e49e46c91f3ff22f9a6f422"
+    },
+    "options": {
+      "positions": 16384,
+      "batch": 32,
+      "lookahead": 96,
+      "width": 4096,
+      "cache_bytes": 67108864,
+      "max_items": 8192
+    }
+  },
+  "events": {
+    "dev": {
+      "original": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39755,
+        "cells": 354732,
+        "selected": 55168,
+        "ties": 0,
+        "lift": 13792,
+        "draw": 23915,
+        "halt": 2048
+      },
+      "full": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39755,
+        "cells": 354732,
+        "selected": 24496214,
+        "ties": 0,
+        "lift": 35426,
+        "draw": 2281,
+        "halt": 2048
+      },
+      "rank4": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39755,
+        "cells": 354732,
+        "selected": 24496214,
+        "ties": 0,
+        "lift": 35426,
+        "draw": 2281,
+        "halt": 2048
+      },
+      "shared": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39755,
+        "cells": 354732,
+        "selected": 24496214,
+        "ties": 0,
+        "lift": 35426,
+        "draw": 2281,
+        "halt": 2048
+      },
+      "replacement": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39755,
+        "cells": 354732,
+        "selected": 24496214,
+        "ties": 0,
+        "lift": 35426,
+        "draw": 2281,
+        "halt": 2048
+      },
+      "correction": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39755,
+        "cells": 354732,
+        "selected": 24496214,
+        "ties": 0,
+        "lift": 35426,
+        "draw": 2281,
+        "halt": 2048
+      },
+      "distilled": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39755,
+        "cells": 354732,
+        "selected": 24496214,
+        "ties": 0,
+        "lift": 35426,
+        "draw": 2281,
+        "halt": 2048
+      }
+    },
+    "test": {
+      "original": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39070,
+        "cells": 387712,
+        "selected": 55672,
+        "ties": 0,
+        "lift": 13918,
+        "draw": 23104,
+        "halt": 2048
+      },
+      "full": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39070,
+        "cells": 387712,
+        "selected": 24316337,
+        "ties": 0,
+        "lift": 34701,
+        "draw": 2321,
+        "halt": 2048
+      },
+      "rank4": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39070,
+        "cells": 387712,
+        "selected": 24316337,
+        "ties": 0,
+        "lift": 34701,
+        "draw": 2321,
+        "halt": 2048
+      },
+      "shared": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39070,
+        "cells": 387712,
+        "selected": 24316337,
+        "ties": 0,
+        "lift": 34701,
+        "draw": 2321,
+        "halt": 2048
+      },
+      "replacement": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39070,
+        "cells": 387712,
+        "selected": 24316337,
+        "ties": 0,
+        "lift": 34701,
+        "draw": 2321,
+        "halt": 2048
+      },
+      "correction": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39070,
+        "cells": 387712,
+        "selected": 24316337,
+        "ties": 0,
+        "lift": 34701,
+        "draw": 2321,
+        "halt": 2048
+      },
+      "distilled": {
+        "eos": 2048,
+        "observed": 2048,
+        "actions": 39070,
+        "cells": 387712,
+        "selected": 24316337,
+        "ties": 0,
+        "lift": 34701,
+        "draw": 2321,
+        "halt": 2048
+      }
+    },
+    "previous": {
+      "original": {
+        "eos": 1024,
+        "observed": 1024,
+        "actions": 19529,
+        "cells": 185052,
+        "selected": 27824,
+        "ties": 0,
+        "lift": 6956,
+        "draw": 11549,
+        "halt": 1024
+      },
+      "full": {
+        "eos": 1024,
+        "observed": 1024,
+        "actions": 19529,
+        "cells": 185052,
+        "selected": 11480830,
+        "ties": 0,
+        "lift": 17297,
+        "draw": 1208,
+        "halt": 1024
+      },
+      "rank4": {
+        "eos": 1024,
+        "observed": 1024,
+        "actions": 19529,
+        "cells": 185052,
+        "selected": 11480830,
+        "ties": 0,
+        "lift": 17297,
+        "draw": 1208,
+        "halt": 1024
+      },
+      "shared": {
+        "eos": 1024,
+        "observed": 1024,
+        "actions": 19529,
+        "cells": 185052,
+        "selected": 11480830,
+        "ties": 0,
+        "lift": 17297,
+        "draw": 1208,
+        "halt": 1024
+      },
+      "replacement": {
+        "eos": 1024,
+        "observed": 1024,
+        "actions": 19529,
+        "cells": 185052,
+        "selected": 11480830,
+        "ties": 0,
+        "lift": 17297,
+        "draw": 1208,
+        "halt": 1024
+      },
+      "correction": {
+        "eos": 1024,
+        "observed": 1024,
+        "actions": 19529,
+        "cells": 185052,
+        "selected": 11480830,
+        "ties": 0,
+        "lift": 17297,
+        "draw": 1208,
+        "halt": 1024
+      },
+      "distilled": {
+        "eos": 1024,
+        "observed": 1024,
+        "actions": 19529,
+        "cells": 185052,
+        "selected": 11480830,
+        "ties": 0,
+        "lift": 17297,
+        "draw": 1208,
+        "halt": 1024
+      }
+    }
+  },
+  "predictions": "a2aec0f32376550b50b460e643b34c55a06734206b346f4a3e7985fdad7ec11a",
+  "cost": {
+    "wall_seconds": 591.4817273449153,
+    "cpu_seconds": 600.857259188,
+    "allocated": 471567872,
+    "reserved": 555745280,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 2110361600,
+    "swap": 0
+  },
+  "seconds": {
+    "base_draft": 94.06153880059719,
+    "full_extra": 2.396126616746187,
+    "rank4_extra": 1.8214949015527964,
+    "shared_extra": 1.7926017176359892,
+    "replacement_extra": 1.6193417981266975,
+    "correction_extra": 1.7708413023501635,
+    "distilled_extra": 1.720320364460349
+  },
+  "replays": {
+    "requests": 1024,
+    "original_pixels": 1,
+    "original_stop": 0,
+    "original_trace": 1024,
+    "full_pixels": 0,
+    "full_stop": 0,
+    "full_trace": 1024,
+    "rank4_pixels": 2,
+    "rank4_stop": 0,
+    "rank4_trace": 1024
+  },
+  "device": [
+    {
+      "physical": 0,
+      "name": "NVIDIA GeForce RTX 4090 D",
+      "peak": 471567872,
+      "reserved": 555745280
+    }
+  ],
+  "board": [
+    {
+      "time": 1797362918.9415283,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 684553594217
+        }
+      ]
+    },
+    {
+      "time": 1797363508.4281168,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 684605221772
+        }
+      ]
+    }
+  ],
+  "preparation": 1.7895010206848383,
+  "precision": "highest"
+}
