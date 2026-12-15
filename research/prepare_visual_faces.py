@@ -6,7 +6,9 @@ from time import perf_counter
 from radial import form_ink as ink
 from radial.form_archive import prints
 from radial.visual_faces import Faces
-from radial.form_material import BASE, ROOT, PREPARED, sha, read
+from radial.form_material import BASE, ROOT, sha, read
+from radial.build_chronicle import DEFAULT
+from radial.trace_forms import KEY
 
 PLAN = "1d1af532cbfc89f8204f852dabc81b4f5f563c5b71e16f410eb6941a0df7cb44"
 BOUND = "fbf33d61ac7f40ef6f76832f2a831b90d444bc8050e862fea2347d75aed4c064"
@@ -35,7 +37,11 @@ def main():
     t = perf_counter()
     read(OUT / "design.md", PLAN)
     m = json.loads(read(BASE / "reader/bindings.json", BOUND))
-    doc = json.loads(read(PREPARED, m["material"]))
+    raw = read(DEFAULT, HTML)
+    doc = json.loads(raw.split(KEY, 1)[1].split(b"</script>", 1)[0])
+    if doc["pins"] != m or doc["preview"] or len(doc["font"]["chars"]) != 28599:
+        raise ValueError("Need the published expanded alphabet")
+    del raw
     first = prints(doc["font"])
 
     def other():
@@ -51,6 +57,7 @@ def main():
     result.update(
         protocol=PLAN,
         bindings=BOUND,
+        edition=HTML,
         print_bank=doc["font"]["tiles"]["sha"],
         fonts={n: sha(ink.load_font(n)[2].read_bytes()) for n in (*ink.FACE, *ink.FALLBACK)},
         code={
