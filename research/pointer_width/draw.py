@@ -100,6 +100,16 @@ def blank():
     return {s: {k: Counter() for k in ARMS} for s in GROUPS}
 
 
+def restrict(row):
+    # prior.draw initializes both historical names, even for heads it never runs.
+    if "rank4" not in row or row["rank4"] is not None:
+        raise ValueError("Unexpected historical response")
+    kept = {k: v for k, v in row.items() if k != "rank4"}
+    if set(kept) != set(ARMS):
+        raise ValueError("Incomplete width comparison")
+    return kept
+
+
 def produce(net, heads, stats, times, replay, panel):
     done = 0
     for asks in (generate_pages(raw.plan.Sources(), panel), history()):
@@ -110,6 +120,8 @@ def produce(net, heads, stats, times, replay, panel):
                 if q.page is None:
                     assert info["length"] > 4096 and not any(r.values())
                     r = dict.fromkeys(ARMS)
+                else:
+                    r = restrict(r)
                 assert set(r) == set(ARMS)
                 if old is not None:
                     replay["requests"] += 1
