@@ -62,7 +62,9 @@ def audit(split, method, source, row, prev, answers, doc, counts, error):
         counts["reused"] += number
         return
     if row.get("control"):
-        check(answers["answers"] == emit.original(prev, method), "real control")
+        check(prev["scores"][method] == answers["scores"], "identical control tensor")
+        for name, d in emit.control_delta(emit.original(prev, method), answers["answers"]).items():
+            error["control_" + name] = max(error["control_" + name], d)
         counts["control"] += 1
     else:
         check(row["changed"], "recomputed")

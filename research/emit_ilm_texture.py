@@ -79,6 +79,27 @@ def original(record, training):
     }
 
 
+def control_delta(ref, alt):
+    """Identical raw inputs and winners. CUDA scatter_add may reassociate marginals."""
+    check(ref.keys() == alt.keys(), "control inputs")
+    worst = Counter()
+    for k in ref:
+        check(ref[k].keys() == alt[k].keys(), "both decoders")
+        for mode, old in ref[k].items():
+            new = alt[k][mode]
+            check(old.keys() == new.keys(), "complete measures")
+            for key, value in old.items():
+                if key in ("log_probability", "probabilities", "absence") and mode == "grouped":
+                    expected, actual = np.asarray(value, dtype=float), np.asarray(new[key], dtype=float)
+                    check(expected.shape == actual.shape, "same channels")
+                    d = float(np.abs(expected - actual).max())
+                    check(d < 3e-4, "group sum " + key)
+                    worst[key] = max(worst[key], d)
+                else:
+                    check(value == new[key], "unchanged " + mode + " " + key)
+    return dict(worst)
+
+
 @torch.inference_mode()
 def page(split, old, claims, record, method, model, gpu, doc, counts, timing):
     num = old["page"]
@@ -138,7 +159,8 @@ def page(split, old, claims, record, method, model, gpu, doc, counts, timing):
                 picture(photo, boxes, address, pixels)
     digest = sha(file)
     if claims.get("control"):
-        check(not claims["changed"] and original(record, method) == answers, "unchanged control")
+        check(not claims["changed"] and digest == record["scores"][method], "identical raw values")
+        print("unchanged", split, num, control_delta(original(record, method), answers), flush=True)
         check(all(record["cells"][k] == v for k, v in pixels.items()), "same control pixels")
         counts["control"] += 1
         counts["same_logits_file"] += int(digest == record["scores"][method])

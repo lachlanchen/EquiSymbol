@@ -244,7 +244,7 @@ def evaluate(split, config, trained, seed):
             _, boxes, lines = images.retrieve(split, claim, page)
             alternative, now = analyse(page, ref, boxes, lines, local_outputs, trained, "local")
         else:
-            check(local_outputs == old_outputs, "unchanged control")
+            emit.control_delta(old_outputs, local_outputs)
             alternative = {k: dict(c, arm="local/" + k[-1]) for k, c in control.items()}
             now = can
         for view, value in zip(VIEWS, (can, now), strict=True):
