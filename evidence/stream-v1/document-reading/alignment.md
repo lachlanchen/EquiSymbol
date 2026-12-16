@@ -1,0 +1,12 @@
+# From a word measurement to a whole-page reading
+
+[Optical training](optics.md) · [Sources](geometry.md)
+
+Before accessing any benchmark validation scan, freeze the learned word measurements on the **training collection**. Make one prediction per original page, keep every word box and run of marks, preserve empty pages and bind the original pixel hashes. A training page is intended for subsequent learning by the answer selector. The 256 reserved training documents remain outside every fit. Rerender no pages. Record calls, counts and time. Private data include scan coordinates, optical predictions and reference measurements.
+
+1. On all positive-area boxes of each reserved training page with a nonempty printable target of at most 32 nonspace marks, use the supplied geometry for both cameras. Use exactly the same law and alignment for the adapted and original line weights. Report whole word accuracy, ignoring case separately, and the total character edits per target character. Ignore no detection on account of spelling.
+2. On the same pages match predicted and annotated rectangles by decreasing detection confidence. At each prediction take the largest still unmatched IoU at least 0.5, breaking exact ties by original annotation order. Include every positive-area rectangle even for an empty or long recognition. Compute one-to-one precision, recall and F1 for both detection and the conjunction of detection and exact reading. Count missing words as deletions and spurious words as insertions for a joint edit measure. This check does not measure the order across lines.
+3. For the reader's training inputs use all and only the pages kept by the image and document separation. Count positions of the original question authors' answers among the emitted characters with no spaces removed and with case and spacing variation. Reserve no question on the basis of the result. Do not fit on words from the 256 diagnostic documents. Never interpret a string's presence as understanding the question.
+4. Use one GPU, one CPU core, 20 GiB of host memory, zero swap, 21 GiB of allocated device memory and 60 minutes. Limit the word camera to batches of at most 512 words. A recognized word records the original rectangle, horizontal alignment, confidence and addresses of its selected pictured marks. No OCR engine, spell correction or user intervention may enter either output path.
+
+No changes to optical training follow from this diagnostic. An optical shortfall calls for a separate experiment while leaving the downstream comparison intact.
