@@ -51,7 +51,9 @@ def material():
         def digest(self):
             return "unregistered"
 
-    raw, _ = prepare.pack([r, repeated], Demo())
+    raw, counts = prepare.pack([r, repeated], Demo())
+    evidence = dict(**counts, sources="private digest", pages="page digest")
+    assert sum(evidence["groups"].values()) == 2
     b = obj.Packed.__new__(obj.Packed)
     b.device = torch.device("cpu")
     b.encoded = torch.from_numpy(raw["positions"])

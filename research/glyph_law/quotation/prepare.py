@@ -179,7 +179,7 @@ def pack(lessons, pool):
     )
     assert len(rows) == len(batches) and out["aligned"][:, 1].tolist() == list(range(len(rows)))
     stats = dict(
-        sources=group,
+        groups=group,
         questions=len(distinct),
         training_decisions_per_pass=len(batches),
         ink_addresses=len(ink),
