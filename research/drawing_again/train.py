@@ -11,6 +11,7 @@ import numpy as np
 import torch
 from torch import nn
 from equisymbol import visual_recall as recall
+from equisymbol.context_reader import EYE
 from research.glyph_context import train as base, drawing, emit
 from research.stream_legend import read, write, sha
 
@@ -165,7 +166,7 @@ def fit(route, protocol):
         assert net.model.canvas is not view.layer.canvas
         n = sum(p.numel() for p in net.parameters() if p.requires_grad)
         fixed = invariant(net.model, view.layer)
-        assert n + fixed + recall.EYE == net.model.size()
+        assert n + fixed + EYE == net.model.size()
         start_sig = base.io.signature(net.model)
         info = base.io.plan.data.authenticated(base.io.plan.SOURCE)
         data = base.Windows(info, STEPS * 8, run.device)
@@ -222,7 +223,7 @@ def fit(route, protocol):
             inventory=net.model.inventory(),
             trainable=n,
             fixed=fixed,
-            eye=recall.EYE,
+            eye=EYE,
             curriculum=curriculum,
             step=i,
             before=b,
