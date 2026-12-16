@@ -37,4 +37,4 @@ The input here consists of separated RGBA glyphs. The timer includes the observa
 
 The ratios use summed wall time over the same requests. They fall short of a hundredfold gain. The earlier More reader was faster on CPU (7.44 ms median) with a lower average exact score. The best choice depends on the task and device.
 
-[Reading a supplied page image](transfer/protocol.md) adds a camera and tests four other domains.
+[Changing the predicted appearance alone](capacity/) cannot repair at least 500 of 1,809 questions while the location scores and keys stay fixed. [Reading a full page image](transfer/) adds a camera and tests four other domains.
