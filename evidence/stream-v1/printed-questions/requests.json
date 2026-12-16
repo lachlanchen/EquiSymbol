@@ -1,0 +1,75 @@
+{
+  "bindings": {
+    "protocol": "c39f89384e3ef97581a09f2680e32d93c662e9af4012dc5fd64659ec01099502",
+    "cohort": "1a8558fffb418785b6c769b00dcc67b6bc6136e33539dc83d6348161017486bd",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "assets": "3126c8479e515f6164aa36c6cb05c298a4f35b0a17f27671dc3cdcaf2d36c936",
+    "files": {
+      "README.md": "5fc5be1ca9a3910399bd6239ee5086ab5d82a2a59c5d2b00e887a8835cc110e4",
+      "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+      "config.json": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+      "generation_config.json": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+      "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "code": {
+      "research/printed_questions/prepare.py": "49fe8be7914bd977f4e71acfe98ffab12d80f44c2aa1235345720ff6b98fe4cf",
+      "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+      "research/answer_transfer/sources.py": "e0b0ef953c00f6e71218cf5b9ac64ee20582e1c4b021faa15dcb13b816d0c6af",
+      "research/answer_transfer/printer.py": "da121eb0b1bb9eab093d5e4a28f5757a0425cbe43bc2f31fb55c14ef6cc4a966",
+      "research/answer_transfer/emit.py": "93e3717f93104fd5a4c66a1ab7fd9b439848dac672831e9d3b734d61d634e2ab",
+      "research/stream_exam_kit.py": "1771fa90a999f92968579d2755a3c8a623bfe1cf391488696822f0fafa670b4a"
+    },
+    "views": [
+      "image",
+      "text",
+      "question"
+    ],
+    "transforms": {
+      "tokenizers": "0.22.2",
+      "transformers": "4.57.6",
+      "pillow": "10.4.0",
+      "torchvision": "0.26.0",
+      "torch": "2.11.0"
+    },
+    "instructions": {
+      "en": "Copy the shortest continuous passage fragment that exactly answers the question. Give only that fragment in the original language. Question — ",
+      "zh": "从原文中摘录能准确回答问题的最短连续片段。只输出原文中的这个片段。问题——"
+    },
+    "maximum": 96
+  },
+  "requests": "6c1fb785ccc9d6b1e167a02737776c602169db9db2aca27214acd788b496565e",
+  "counts": {
+    "image": {
+      "n": 512,
+      "pieces": 198778,
+      "max_pieces": 636,
+      "visual": 177210
+    },
+    "text": {
+      "n": 512,
+      "pieces": 106399,
+      "max_pieces": 582,
+      "visual": 0
+    },
+    "question": {
+      "n": 512,
+      "pieces": 20544,
+      "max_pieces": 52,
+      "visual": 0
+    }
+  },
+  "time_subset": 64,
+  "cost": {
+    "peak_bytes": 754262016,
+    "swap_bytes": 0,
+    "seconds": 15.453606279566884,
+    "cpu_seconds": 20.293477328,
+    "cpu": 1
+  }
+}
