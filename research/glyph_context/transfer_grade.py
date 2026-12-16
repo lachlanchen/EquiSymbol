@@ -253,8 +253,8 @@ def main(pin, anchor_result, generator_result):
     assert len(records) == 256 and doc["calls"] == 10240
     results = {k: statistics(records, k) for k in VIEWS}
     for k, vals in results["image"]["collections"].items():
-        for name, other in (("pages", "pages"), ("predict", "predict"), ("anchor", "linked")):
-            control = base["collections"][k]["arms"][other]
+        for name, stored_arm in (("pages", "pages"), ("predict", "predict"), ("anchor", "linked")):
+            control = base["collections"][k]["arms"][stored_arm]
             assert all(
                 vals["arms"][name][m] == control[m]
                 for m in ("exact", "both", "failed", "interval", "all_cells")
