@@ -1,0 +1,23 @@
+# One question for two visual readers
+
+This is the browser implementation of the [registered writing comparison](../protocol.md). An [inventory check](../complete/) recovered the last 175 question images using fallback drawings. Its extended converter is the public default. We retain the earlier converter for the writing comparison. The original choices of 16 English and 16 Chinese requests predate both sets of results. Verify the two converted questions and both returned addresses on all 32 before transferring any observation.
+
+## What the writer sees
+
+For each item use the same compact Guided writer and the same prepared question in all three conditions. The typed question, the single-byte content tokens derived by the original alphabet, and anonymous RGBA cells must produce identical picture sequences. Only the pictures proceed to the next step. No query or image is sent to a language service.
+
+* **Question** uses the original question cells.
+* **Page** gives the writer the complete entry, two printed line breaks and the question as a single visual query. Start with the heading of the returned row. For each available entry field in directory order, print a line break, its bilingual caption in the [training format](../../../../../../radial/stream_edition.py), a space and the original 128-pixel drawing. Include each available field exactly once. Pass no scores, predicted stage order, requested list, gloss, pronunciation or expected answer to the writer.
+* **Rotated page** assigns the next available drawing to each caption, cycling within that entry. The heading, positions, captions and question are unchanged. Retain no-entry cases as question only and count any one-image entry in which rotation is impossible.
+
+The three inputs use no prior reply. Allow 192 new decisions in each. Preserve the actual halt, length cap or width cap, all events, the origin of each quotation, the input and response pixels, the atlas selection and all 96 predictions locally. Seal the collection before computing any writing score. Run on a single CPU with the browser offline after the two original browser releases and the compact comparison close. No training, extra generation for missed cases or changing an original decision.
+
+## Scoring the pictures
+
+Use the original requested stages and original edition, including the availability of each field. Read only **the illustrations the writer actually lifts**. A drawing counts when its source position is an illustration on the supplied page and its bytes match that drawing. Check the dimensions and exact original grey bytes against the edition. Record repeated drawings, wrong drawings and provenance failures. Compare the ordered sequence of lifted illustration pixels to the complete sequence of available requested illustrations on the correct page. Require a natural stop, a nonempty requested sequence and exact equality, with no insertions, omissions or substitutions. Report the raw counts over all 32 questions as well as the available subset, the number of choices that change when the artwork moves, and all failures. These are descriptive counts over a small reused sample. The condition with no supplied pictures has no liftable catalogue illustrations. Score no verbal meaning here. Separate actual free writing from the atlas reader's direct delivery.
+
+For all three conditions independently reconstruct action boundaries and quoted pixels from the serialized records. Compare the answer reconstructed without GPU or network access to the original event ledger. Keep raw requests private and publish aggregate results, checksums, runtimes, memory and separately authored demonstrations. Use the same per-stage resources, release restrictions and stop rules as the parent comparison.
+
+## Interactive checks
+
+Check the self-contained and hosted versions separately. A network build may request only two pinned application assets from the same origin. It must extract data without executing downloaded scripts and must reject a damaged download. The self-contained version runs with networking disabled. Try an authored question on both a narrow and a desktop display. Inspect the selected input mark, the sources behind each drawing, a changed question, an uncoded mark, learned cropping on an unmarked picture and a saved and reloaded PNG draft. Check that changing a drawing in the intermediate stream changes the supplied pixels and that a loaded reply can continue from its own visual history. Keep the old applications available. Withhold the combined release if a pixel, provenance, privacy or prefix check fails.
