@@ -1,0 +1,259 @@
+{
+  "binding": {
+    "procedure": "a8e877de76d2855d7e71f51a7d8c50ed77005eea631b6270d6233ef6584a5846",
+    "features": "f831d45623af95513e2c0b0a6b26a8a800ec7534157bb04f3e361dcac2112361",
+    "recipe": {
+      "batch": 256,
+      "epochs": 24,
+      "seed": 603001,
+      "lr": 0.002,
+      "low": 0.0001,
+      "warmup": 0.05,
+      "wd": 0.02,
+      "betas": [
+        0.9,
+        0.98
+      ]
+    },
+    "parameters": 13025,
+    "code": {
+      "research/reading_across_pages/fit.py": "b82e7c64fc6ff976bbfbac9baefebaa0e9f970e9fb02ed332f1a7a7265a3209e",
+      "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+      "research/train_stream_corpus.py": "69826de296465c56371b3708f2d81e71b537ee2896e3e570fb104bfed096368c",
+      "research/answer_prediction/train.py": "0a33c0de0bbbfb951d628954cbb6e80a6162bc6e16ac081c0fa8e2fba69b2721"
+    },
+    "torch": "2.11.0+cu130"
+  },
+  "arm": "individual",
+  "control": null,
+  "initial": "b38260d682ee8386408ce51f9badfca89f82a79cc47c974151b0782d2f8bb557",
+  "terminal": "ada5a90202c61cde0454f1434c58afc25ac8fdc1c1dade0fd44668531b9ca043",
+  "records": [
+    {
+      "epoch": 1,
+      "order": "db1dfd54816826aa62a7927324826ffb4f5918442a79d2fa2cecb331e5e24621",
+      "nll": 1.9302784516366895,
+      "correct": 43626,
+      "maximum_gradient": 2.309436798095703,
+      "seconds": 0.5541092362254858
+    },
+    {
+      "epoch": 2,
+      "order": "a5d4d44d8aec35c27da6b96d3ff9a398f59422014765fa723495dc90e9032464",
+      "nll": 0.7511786229563508,
+      "correct": 59461,
+      "maximum_gradient": 2.9658427238464355,
+      "seconds": 0.3122210968285799
+    },
+    {
+      "epoch": 3,
+      "order": "527f97b00e7becf22df2271c0c03d53d7e5893f1063cdb9d8fb3c74e37fc0ec1",
+      "nll": 0.6527058115030675,
+      "correct": 61341,
+      "maximum_gradient": 3.092350959777832,
+      "seconds": 0.2991564366966486
+    },
+    {
+      "epoch": 4,
+      "order": "5d111a8f73f4156006fe8ad3cb8f2415c034e3b8d3997d0f279fdb4b81fd694d",
+      "nll": 0.5960015048575817,
+      "correct": 62557,
+      "maximum_gradient": 2.7343175411224365,
+      "seconds": 0.3053355794399977
+    },
+    {
+      "epoch": 5,
+      "order": "4a36829e5bd30b9435ad387b31bf307a13e97c05f74a318a71ad2655e7988ed4",
+      "nll": 0.5756120287618781,
+      "correct": 63076,
+      "maximum_gradient": 2.245635986328125,
+      "seconds": 0.3043099846690893
+    },
+    {
+      "epoch": 6,
+      "order": "4a2bf2296cfb0f22bd8e4d3a32475630e119acc09dc3a2e3f2ba6c29432b089e",
+      "nll": 0.5657043552474101,
+      "correct": 63287,
+      "maximum_gradient": 2.639216184616089,
+      "seconds": 0.3241374157369137
+    },
+    {
+      "epoch": 7,
+      "order": "cb0c6f8ac2bdd2205e765f46364ed6918605b6e29f10860c1bf6161b955696ba",
+      "nll": 0.5540026730750733,
+      "correct": 63521,
+      "maximum_gradient": 2.2633352279663086,
+      "seconds": 0.3239025790244341
+    },
+    {
+      "epoch": 8,
+      "order": "d85df99311d0b995ee98686149f8ede110ae70bacefa49c639f7bdd483d1f3f8",
+      "nll": 0.5483091754111268,
+      "correct": 63618,
+      "maximum_gradient": 3.1500720977783203,
+      "seconds": 0.2968625854700804
+    },
+    {
+      "epoch": 9,
+      "order": "e49f906184aed82607e1d696f83021bce894952a3fda4dbd4d44ef4f18a7a616",
+      "nll": 0.5402504979499833,
+      "correct": 63791,
+      "maximum_gradient": 2.5267701148986816,
+      "seconds": 0.3011460527777672
+    },
+    {
+      "epoch": 10,
+      "order": "b5b2afc5f040bb489a780057282269b0753abd8df12fed701c763bde7ac4ec83",
+      "nll": 0.5331883273845603,
+      "correct": 64048,
+      "maximum_gradient": 2.047985792160034,
+      "seconds": 0.34776220843195915
+    },
+    {
+      "epoch": 11,
+      "order": "e2f667b6763f76e6e37efc63bdf21929662c81573dbce0dac490904fcd996243",
+      "nll": 0.5284407787430704,
+      "correct": 64141,
+      "maximum_gradient": 1.7619736194610596,
+      "seconds": 0.3065395262092352
+    },
+    {
+      "epoch": 12,
+      "order": "a2169af0835550e0c0483023a5ad482f5874ef6baa4488dec4f80325a6214f41",
+      "nll": 0.5247564131002956,
+      "correct": 64221,
+      "maximum_gradient": 1.9534810781478882,
+      "seconds": 0.34489944390952587
+    },
+    {
+      "epoch": 13,
+      "order": "88e5573cb53e3a37980d62797c834892402546a68a40f223d2c75731f044a546",
+      "nll": 0.5197439907840684,
+      "correct": 64296,
+      "maximum_gradient": 1.9627411365509033,
+      "seconds": 0.3851995039731264
+    },
+    {
+      "epoch": 14,
+      "order": "dfa1e2fb084c3ea7d5d98708e33f5d4467d673e3b3893cc4519497373cba8f25",
+      "nll": 0.51599634326189,
+      "correct": 64364,
+      "maximum_gradient": 2.0280566215515137,
+      "seconds": 0.511232441291213
+    },
+    {
+      "epoch": 15,
+      "order": "fd83cb90bda00301804c47c9f4a4ae09d19bb0e1c57461bfe35bd9c3c05d2a00",
+      "nll": 0.5125917878117531,
+      "correct": 64483,
+      "maximum_gradient": 2.3927619457244873,
+      "seconds": 0.4020374398678541
+    },
+    {
+      "epoch": 16,
+      "order": "c28521ad025bfbfaa8365ad28386bb0ce44d4e52cbc107824c48460977814ea5",
+      "nll": 0.5088228573565645,
+      "correct": 64485,
+      "maximum_gradient": 1.7859889268875122,
+      "seconds": 0.40350961685180664
+    },
+    {
+      "epoch": 17,
+      "order": "144b2dac5565ac527004761ec6e853732f456b3a99775040053c11da6f48d848",
+      "nll": 0.5066541911210862,
+      "correct": 64580,
+      "maximum_gradient": 1.813012719154358,
+      "seconds": 0.5165340434759855
+    },
+    {
+      "epoch": 18,
+      "order": "b758a0ff234493c6a9cc0c5a0dccc70df91562e25617a0f748c1cd473f5de9c6",
+      "nll": 0.5033951450842152,
+      "correct": 64648,
+      "maximum_gradient": 1.8443773984909058,
+      "seconds": 0.4006471987813711
+    },
+    {
+      "epoch": 19,
+      "order": "72a6bee75463d4793af73d80c36d4e05073be661900e6a49af8bfcc8106a85a9",
+      "nll": 0.5017380567870824,
+      "correct": 64636,
+      "maximum_gradient": 1.7714709043502808,
+      "seconds": 0.35624196380376816
+    },
+    {
+      "epoch": 20,
+      "order": "70878a7da86c4cdce8cb133972a41910a467b3db3a6a7b2b785575263a6e57dd",
+      "nll": 0.5002066967584009,
+      "correct": 64633,
+      "maximum_gradient": 2.6739189624786377,
+      "seconds": 0.3270898759365082
+    },
+    {
+      "epoch": 21,
+      "order": "1510ece96eec6651980b2c855e0d6c05e6b53ccdc327a657e766045ea15ff3c0",
+      "nll": 0.4978407804057388,
+      "correct": 64761,
+      "maximum_gradient": 1.8579695224761963,
+      "seconds": 0.37089608423411846
+    },
+    {
+      "epoch": 22,
+      "order": "0ec704b3330e9a47ee37d0ed3055d9e94d2e6110fe58ed7543eab6d4c63315e9",
+      "nll": 0.496846617667467,
+      "correct": 64712,
+      "maximum_gradient": 1.9322184324264526,
+      "seconds": 0.31358745507895947
+    },
+    {
+      "epoch": 23,
+      "order": "a018f6ef7ac341744c46efdc91cea2b889434060247c9221e3ee66edb12c0e6d",
+      "nll": 0.4959560345317525,
+      "correct": 64710,
+      "maximum_gradient": 2.0845210552215576,
+      "seconds": 0.35289535857737064
+    },
+    {
+      "epoch": 24,
+      "order": "0eebb4f2e0e3f130084d876e6e48615ff6edab8f2ea868fd12ea7523e146f798",
+      "nll": 0.4953041001552476,
+      "correct": 64751,
+      "maximum_gradient": 1.7445327043533325,
+      "seconds": 0.4249532073736191
+    }
+  ],
+  "steps": 7176,
+  "examples": 76502,
+  "max_articles": 10,
+  "weight": "bd07a66cfbf08c6a33c1deaedbe406f51256b8f4e8b681186d8e3d59e042e002",
+  "bytes": 52876,
+  "cost": {
+    "wall_seconds": 10.847521055489779,
+    "cpu_seconds": 13.83238521,
+    "allocated": 3304178688,
+    "reserved": 3334471680,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 1145954304,
+    "swap": 0
+  },
+  "before": {
+    "time": 1797454022.4421046,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 704313422366
+      }
+    ]
+  },
+  "after": {
+    "time": 1797454031.6093063,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 704314673834
+      }
+    ]
+  }
+}
