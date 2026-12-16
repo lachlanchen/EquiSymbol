@@ -1,0 +1,17 @@
+# Can one image carry a working glyph sequence?
+
+An [ordinary saved picture](../protocol.md) keeps visible cells but loses which were drawn in the writer's own coordinates and which were read together as a strip. Those two ways of returning pictures to a model can give different states. A [Python history](../../../reentry/) keeps the grouping in a separate file. We want an editable picture that can move between two implementations on its own.
+
+## Format and claim
+
+Test a one-page PNG that shows the question, optional evidence and a reply in reading order. Use **visible colour bars** in the gutters of a regular glyph sheet. They mark the roles of input cells, the starts and continuations of strips, single drawn stamps, lookups and field breaks. Preserve all RGBA samples, including RGB under zero opacity. Strip all names, text, token IDs, source addresses, scores and recurrent caches. A halt does not feed back. A resumed prefix can have an entirely new source and no authenticated provenance. This is an interchange record of inputs, never evidence of what a particular model said.
+
+The portable profile accepts 1 to 960 tiles total including one per control, individual rectangles up to 128 by 128, at most 256 decision groups, a five-megapixel page and a 16,384-pixel side limit. Leave at least one vacant step to continue. A control has fixed ink. An edited model stamp must remain 16 by 16, opaque and grayscale, or change its bar to a new strip. Reject malformed rails, broken grouping, invalid ink, missing questions and oversize inputs. A validly edited image can describe another legitimate draft. No watermark or claim of tamper detection.
+
+## Verification
+
+Before either student fit, fix the transfer sample to the first four original requests per language and corpus of the [browser comparison](../protocol.md), keeping short outputs. Use the same terminal Guided weights, CPU and browser engine. Retain up to the first four visible or control decisions of each original CPU reply. Convert that prefix from Python to PNG to browser state, write the browser's own PNG, and recover it in Python. Require exact return of every anonymous input, input boundary, response mark and response grouping. Compare new continuations up to 16 decisions with and without transport in each runtime. Also compare them **across** runtimes, counting each divergence in detail. In a separate direction take the browser's first four nonterminal decisions on the same prompts. Repeat the round trip with Python as the receiver. Require equality within each runtime after transport. No score transfer across runtimes.
+
+On each of the three original authored interface prompts save and reload through the visible controls. Try a glyph edit and check the resumed history. Also try a nameless picture with transparent pixels, a stamp, a three-mark run, a two-mark run and both controls in one document. Verify negative fixtures for broken files, valid input permutations, moved crops and blocked malformed layout. Keep original model outputs and raw evaluation images private. Publish only hashes, counts, resource costs and authored demonstrations. Report any limits and discrepancies. Keep the prior save-as-picture command and the original writer measurements intact.
+
+One CPU, zero GPU, zero swap, at most eight GiB and one hour for the terminal transport run. A successful test permits shipping the draft controls on the separately qualified portable page. It cannot qualify an otherwise unsuccessful model or establish semantic accuracy.
