@@ -223,3 +223,63 @@ def test_interchangeable_camera(system, tmp_path, monkeypatch):
     assert joint.read("月", "人月ab").visual == system.read("月", "人月ab").visual
     assert joint.complete("月ab", [2]).visual == system.complete("月ab", [2]).visual
     assert system.inventory()["line_camera"] == 247220
+
+
+def test_installed_default(tmp_path, files, system, monkeypatch):
+    import os
+    import json
+    from equisymbol import ilm, visual_features
+    from research.visual_features.train import seal
+    from equisymbol.vision import PREDICT
+
+    root = tmp_path / "ink"
+    root.mkdir()
+    for f, name in ((files[0], "reader"), (files[2], "writer")):
+        os.link(f, root / (name + ".safetensors"))
+    joint = seal(
+        visual_features.Camera(), root / "joint.safetensors", dict(context=files[1], arm="joint")
+    )
+    spec = dict(
+        format="equisymbol/visual/1",
+        default_camera="local",
+        weights=dict(reader=files[1], writer=files[3], local=PREDICT[1], joint=joint["weights"]),
+        parameters=dict(local=20732233, joint=21156826),
+    )
+    raw = json.dumps(spec).encode()
+    (root / "model.json").write_bytes(raw)
+    h = sha256(raw).hexdigest()
+    args = ilm.parser().parse_args(
+        [
+            "read",
+            "--question",
+            "Which?",
+            "--source",
+            "film",
+            "--output",
+            str(root / "out"),
+            "--bundle",
+            str(root),
+            "--bundle-sha256",
+            h,
+        ]
+    )
+    assert ilm.restore(args).inventory() == system.inventory()
+    with pytest.raises(ValueError):
+        VisualLanguage.pretrained(directory=root)
+    # Use a small reference set in the unit suite. The release replay checks every row.
+    builder = visual_features.Space.build
+    monkeypatch.setattr(
+        visual_features.Space,
+        "build",
+        staticmethod(lambda reader: builder(reader, system.layer.eye.register[:60])),
+    )
+    with torch.inference_mode():
+        loaded = VisualLanguage.pretrained(camera="joint", directory=root, checksum=h)
+        assert loaded.inventory()["total"] == 21156826
+        assert loaded.read("Which?", "water").visual == system.read("Which?", "water").visual
+    args.writer = files[2]
+    with pytest.raises(ValueError):
+        ilm.restore(args)
+    (root / "model.json").write_bytes(raw + b"\n")
+    with pytest.raises(ValueError):
+        VisualLanguage.pretrained(camera="local", directory=root, checksum=h)

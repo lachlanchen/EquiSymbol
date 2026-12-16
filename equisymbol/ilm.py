@@ -23,11 +23,22 @@ from .visual_language import VisualLanguage
 def parser():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("task", choices=["read", "write", "complete"])
-    p.add_argument("--reader", required=True, type=Path)
-    p.add_argument("--reader-sha256", required=True)
-    p.add_argument("--arm", choices=["direct", "shared", "shifted", "text"], required=True)
-    p.add_argument("--writer", required=True, type=Path)
-    p.add_argument("--writer-sha256", required=True)
+    p.add_argument("--bundle", type=Path, help="directory with a released model.json")
+    p.add_argument("--bundle-sha256", help="expected SHA-256 of that model.json")
+    p.add_argument(
+        "--reuse",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="reuse frozen optical measurements of exactly matching glyphs",
+    )
+    p.add_argument("--camera", choices=["joint", "local"], help="override the installed line reader")
+    p.add_argument("--features", type=Path, help="line model for an explicit reader and writer")
+    p.add_argument("--features-sha256", help="expected SHA-256 of --features")
+    p.add_argument("--reader", type=Path)
+    p.add_argument("--reader-sha256")
+    p.add_argument("--arm", choices=["direct", "shared", "shifted", "text"])
+    p.add_argument("--writer", type=Path)
+    p.add_argument("--writer-sha256")
     for field in ("question", "source"):
         for tag, help_text in (
             ("", "text"),
@@ -120,20 +131,33 @@ def record(model, args):
     return out
 
 
+def restore(args):
+    manual = (args.reader, args.reader_sha256, args.writer, args.writer_sha256, args.arm)
+    if any(x is not None for x in (*manual, args.features, args.features_sha256)):
+        if args.bundle or args.bundle_sha256 or args.camera or args.reuse is not None:
+            raise ValueError("Select a bundle or explicit model files")
+        if not all(manual):
+            raise ValueError("Provide both model paths, checksums and the reader arm")
+        if (args.features is None) != (args.features_sha256 is None):
+            raise ValueError("Provide both the camera path and checksum")
+        model = VisualLanguage.load(*manual[:4], arm=args.arm, device=args.device)
+        return model.with_features(args.features, args.features_sha256) if args.features else model
+    return VisualLanguage.pretrained(
+        device=args.device,
+        camera=args.camera,
+        directory=args.bundle,
+        checksum=args.bundle_sha256,
+        reuse=args.reuse,
+    )
+
+
 def main(argv=None):
     p = parser()
     args = p.parse_args(argv)
     if args.device == "cpu":
         torch.set_num_threads(1)
     try:
-        model = VisualLanguage.load(
-            args.reader,
-            args.reader_sha256,
-            args.writer,
-            args.writer_sha256,
-            arm=args.arm,
-            device=args.device,
-        )
+        model = restore(args)
         report = record(model, args)
     except (ValueError, OSError, TypeError) as e:
         p.error(str(e))

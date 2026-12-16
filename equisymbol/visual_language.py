@@ -107,6 +107,75 @@ class VisualLanguage(Model):
         pen = _IntegratedPen(writer_weights, writer_sha256, context, device)
         return cls(context, pen, VisualInput(device=device, match=False), device)
 
+    @classmethod
+    def pretrained(cls, *, device="cpu", camera=None, directory=None, checksum=None, reuse=None):
+        """Restore the complete local model. This method performs no downloads.
+
+        An installed visual release contains both the measurements and the
+        selected camera. A caller can also supply the distribution directory
+        and its independent model.json digest. The optional camera selection
+        changes only the optical line reader.
+        """
+        import json
+        from hashlib import sha256
+        from radial.ilm.tokens import ROOT
+
+        if directory is None:
+            root = ROOT / "models/glyph-stream/visual"
+        else:
+            root = Path(directory)
+            if not checksum:
+                raise ValueError("Provide the expected digest for an external model.json")
+        if checksum is None:
+            try:
+                checksum = (root / "model.sha256").read_text(encoding="ascii").strip()
+            except FileNotFoundError as exc:
+                raise FileNotFoundError(
+                    "This installation has no visual model. Install the visual release, "
+                    "or use VisualLanguage.load with explicit checkpoint hashes."
+                ) from exc
+
+        raw = (root / "model.json").read_bytes()
+        if not checksum or sha256(raw).hexdigest() != checksum:
+            raise ValueError("Changed visual manifest")
+        data = json.loads(raw)
+        if data.get("format") != "equisymbol/visual/1":
+            raise ValueError("Incompatible visual manifest")
+        if camera is None:
+            camera = data["default_camera"]
+        if camera not in ("local", "joint"):
+            raise ValueError("Choose the local or joint line camera")
+        weights = data["weights"]
+        model = cls.load(
+            root / "reader.safetensors",
+            weights["reader"],
+            root / "writer.safetensors",
+            weights["writer"],
+            arm="shared",
+            device=device,
+        )
+        if reuse is None:
+            reuse = data.get("reuse", {}).get(camera, False)
+        if not isinstance(reuse, bool):
+            raise ValueError("Use a Boolean for reuse")
+        if reuse:
+            from .visual_cache import compile_reader
+
+            if "optical" not in weights:
+                raise ValueError("This bundle contains no compiled optical table")
+            features = (root / "joint.safetensors", weights["joint"]) if camera == "joint" else None
+            model = compile_reader(model, root / "optical.bin", weights["optical"], camera=features)
+        elif camera == "joint":
+            model = model.with_features(root / "joint.safetensors", weights["joint"])
+        totals = model.inventory()
+        if (
+            totals["camera_mode"] != camera
+            or totals["camera_file"] != weights[camera]
+            or totals["total"] != data["parameters"][camera]
+        ):
+            raise ValueError("Incorrect model inventory")
+        return model
+
     def with_features(self, weights, sha256):
         """Exchange the line layer. Both instances still share the entire reader and writer."""
         from .visual_features import FeatureReader
@@ -226,6 +295,7 @@ class VisualLanguage(Model):
             reader_weights=self.context.fit,
             writer_weights=self.writer.digest,
             camera_file=self.layer.weights[1],
+            optical_table=getattr(getattr(self.context, "fixed", None), "signature", None),
             camera_mode=self.layer.eye.learning if features else "local",
             visual_cache=self.layer.eye.space.memory() if features else None,
             palette=checkpoint.BANK,
