@@ -1,0 +1,7 @@
+# Does the estimator survive a rare picture?
+
+On the first [16 training drawings](transfer.json) in the [registered test](protocol.md), every target had its own root class. The empirical mean mass left for the sampled branch was below one part per million. This is a poor stress test of transfer on a large alphabet. The first all-task [drawing census](../../whole-ink/atlas.json) also puts no training labels in the short final group.
+
+Keep the primary check and all training choices. As a numerical supplement before fitting, scan at most the first 1,024 logical updates of the complete training schedule in order, first half then second half, row then position. Take the first drawing in each of 16 distinct groups beyond the singleton classes, plus the first 16 distinct physical targets seen one to eight times in that original all-task census. Retain coincidences across the two probes. Do not require disjoint articles. Report shortages. Rebuild the same augmented batch before extracting each retained row. Use the larger writer on its intact prefix and the untrained student's original noisy prefix.
+
+Compare exhaustive cross-entropy and gradients as before. For each set of actual prefixes, separately force the anchor to the final group by substituting the last valid label at the supervised loss only. No changed label enters either model's prefix. These substitutions test indexing and the sampling law only. They provide no evidence that the system can freely write an unobserved symbol. Keep the CPU, memory and time limits in the original protocol.
