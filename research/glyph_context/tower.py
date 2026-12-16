@@ -66,6 +66,7 @@ def bindings(pin):
         transformers=version("transformers"),
         torchvision=version("torchvision"),
         columns=COLUMNS,
+        extraction="bfloat16_single_page_graph",
         capacity=CAP,
         depths=list(DEPTHS),
         scale=SCALE,
@@ -236,9 +237,46 @@ class Tower:
                     max_abs=float((a - b).abs().max()),
                 )
             )
+            if layers[-1]["max_abs"] != 0.0:
+                raise ArithmeticError("Single-page capture differs from the original visual block")
             if layers[-1]["minimum"] < 0.99 or layers[-1]["mean"] < 0.999:
-                raise ArithmeticError("Packed tower diverges from actual publisher block")
+                raise ArithmeticError("Tower diverges from actual publisher block")
         return dict(patches=ink.shape[1], batch=len(ink), processor_max_abs=drift, layers=layers)
+
+
+class SinglePage:
+    """Capture one geometry, replay once per page, and copy out before reuse.
+
+    Keeping the GEMM shapes of the unmodified single-image path matters in
+    low precision. Group only the host transfer and sign projection.
+    """
+
+    def __init__(self, tower, example):
+        if not torch.is_inference_mode_enabled() or not example.is_cuda or example.size(0) != 1:
+            raise ValueError("One CUDA page in inference mode required")
+        self.fixed = example.contiguous().clone()
+        worker = torch.cuda.Stream(device=example.device)
+        worker.wait_stream(torch.cuda.current_stream())
+        with torch.cuda.stream(worker):
+            for _ in range(2):
+                tower.forward(self.fixed)
+        torch.cuda.current_stream().wait_stream(worker)
+        self.graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(self.graph, stream=worker):
+            self.values = tower.forward(self.fixed)
+        self.worker = worker
+        self.example = example.shape[1:]
+
+    def __call__(self, pages):
+        if pages.shape[1:] != self.example or pages.size(0) == 0 or pages.dtype != self.fixed.dtype:
+            raise ValueError("Bad image group")
+        out = [x.new_empty((pages.size(0), *x.shape[1:])) for x in self.values]
+        for i, image in enumerate(pages):
+            self.fixed[0].copy_(image)
+            self.graph.replay()
+            for group, fresh in zip(out, self.values, strict=True):
+                group[i].copy_(fresh[0])
+        return out
 
 
 def quantize(raw, valid):
@@ -288,6 +326,8 @@ def main(pin):
         flags = np.zeros(len(rows), "u1")
         stats = torch.zeros(3, dtype=torch.float64, device=run.device)
         seen = set()
+        single = None
+        active_width = None
         tested = []
         total = padded = 0
         clock = perf_counter()
@@ -295,9 +335,19 @@ def main(pin):
             at, valid, addresses = gather(rows[part], keys, width)
             assert not flags[part].any() and len(set(part)) == len(part)
             ink = bank[torch.from_numpy(addresses.astype("i4")).to(run.device)]
-            values = layer.forward(ink)
+            if active_width != width:
+                single = SinglePage(layer, ink[:1])
+                active_width = width
+            values = single(ink)
             if width not in seen:
                 tested.append(dict(first=int(part[0]), **layer.check(proc, ink, values)))
+                if len(part) > 1:
+                    tested.append(
+                        dict(
+                            first=int(part[-1]), **layer.check(proc, ink[-1:], [x[-1:] for x in values])
+                        )
+                    )
+                print("verified", width, len(part), flush=True)
                 seen.add(width)
             raw = layer.project(values)
             quantized, stats1 = quantize(raw, valid)
