@@ -48,3 +48,5 @@ There are 512 possible endings in each group. The minimum for the [decision](tra
 On OPUS and FLORES, 54 and 87 of Ahead’s English replies reached the 192-decision limit. Against Shared this saved nine capped replies in one corpus and added eighteen in the other. All Chinese groups met the minimum for endings. The fixed lower limit for parity with the separately trained text model was −0.02 per group. All four lower endpoints fell below that limit. Ahead met 14 of 19 translation requirements. The separate text comparison and the other language tasks have their own criteria. Character overlap, valid termination and exact matches answer different questions. None is a bilingual judgment of meaning.
 
 The [new output archive](translations/freeze.json) binds all three sets of replies to the [earlier release](../translations/freeze.json). The scorer rechecked every original group against its [published scores](../translations/result.json). The raw answers remain private. See [the scorer](../../../../../../research/glyph_law/future/translations.py) for the complete calculation.
+
+[Reading, arithmetic and illustrated entry results](retention/)
