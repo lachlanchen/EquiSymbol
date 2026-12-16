@@ -14,7 +14,7 @@ import gc
 
 import torch
 
-from equisymbol.visual_cache import compile_reader
+from equisymbol import continuation_camera as compatible
 from research.stream_exam_kit import save_rows, load_rows
 from research.stream_legend import read, sha, write
 from research.visual_language import measure, cache, parity
@@ -28,6 +28,7 @@ CODE = (
     "research/reading_transfer/emit.py",
     "research/visual_language/measure.py",
     "equisymbol/visual_cache.py",
+    "equisymbol/continuation_camera.py",
     "research/visual_reading/emit.py",
     "research/visual_language/parity.py",
 )
@@ -72,6 +73,7 @@ def bind(trial, ordinary, interaction, original, grades, compiled, reuse):
     return dict(
         inputs=[trial, ordinary, interaction, original, grades, compiled, reuse],
         fits=fits,
+        common=compatible.certificate(base.model_files()[0], spec["reader"]),
         camera=spec["cameras"]["joint"],
         writer=spec["writer"],
         reuse=bool(previous["delivery"]["reuse"]["joint"]),
@@ -87,10 +89,9 @@ def load(b, arm, device):
         path, spec["reader"], base.model_files()[1], b["writer"], arm="shared", device=device
     )
     channel = (base.fit.paths("joint")[1], b["camera"])
-    if b["reuse"]:
-        model = compile_reader(model, cache.PATH, b["table"], camera=channel)
-    else:
-        model = model.with_features(*channel)
+    table = (cache.PATH, b["table"]) if b["reuse"] else None
+    model = compatible.attached(model, b["common"], channel, table=table)
+    assert model.layer.eye.training_context == b["common"]["parent"]
     inventory = model.inventory()
     assert inventory["locked"] and inventory["total"] == 21_156_826
     assert inventory["camera_mode"] == "joint" and inventory["camera_file"] == b["camera"]
