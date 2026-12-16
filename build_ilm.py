@@ -15,7 +15,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 BASE = Path(__file__).resolve().parent
 NAME = "equisymbol_ilm"
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 RELEASE = f"{NAME}-{VERSION}"
 INFO = RELEASE + ".dist-info/"
 TAG = "py3-none-any"
@@ -60,6 +60,26 @@ ENTRY = (
     "horizon",
     "ink_view",
     "writer",
+    "automatic",
+    "decide",
+    "draft",
+    "drawing",
+    "edges",
+    "layout",
+    "lessons",
+    "model",
+    "one",
+    "one_law",
+    "paths",
+    "printable",
+    "quotation",
+    "rapid",
+    "recover",
+    "revise",
+    "spell",
+    "teach",
+    "tilt",
+    "tune",
 )
 ASSETS = (
     "access/subject.safetensors",
@@ -83,6 +103,9 @@ ASSETS = (
     "impressions/604223-detached.safetensors",
     "impressions/relations/604223-native.safetensors",
     "reading/cuts/eye.safetensors",
+    "lessons/aliases.json",
+    "spell/readings.bin",
+    "spell/compatible.u8",
 )
 KERNELS = (
     "stream_glance_cpu.cpp",
