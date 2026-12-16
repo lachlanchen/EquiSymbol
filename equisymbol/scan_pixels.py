@@ -29,8 +29,8 @@ def picture(source):
     if isinstance(source, bytes):
         with Image.open(io.BytesIO(source)) as opened:
             return picture(opened)
-    if not isinstance(source, Image.Image) or not 0 < source.width * source.height <= 64_000_000:
-        raise ValueError("One complete image of up to 64 million pixels expected")
+    if not isinstance(source, Image.Image) or not 0 < source.width * source.height <= 72_000_000:
+        raise ValueError("One complete image of up to 72 million pixels expected")
     original = ImageOps.exif_transpose(source)
     if "A" in original.getbands() or "transparency" in original.info:
         fg = original.convert("RGBA")
