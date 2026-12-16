@@ -41,7 +41,9 @@ def bindings(trial, proofs):
     if not __debug__ or sha(train.TRIAL) != trial or sha(prior.FREEZE) != PREVIOUS:
         raise ValueError("Wrong trial or reference roster")
     contract = read(train.TRIAL)["bindings"]
-    assert train.signature(contract["teacher"]) == contract
+    # This identity check includes a small autograd fixture, even for inference.
+    with torch.inference_mode(False), torch.enable_grad():
+        assert train.signature(contract["teacher"]) == contract
     draw = train.paths(train.task.DRAW)[0]
     pretrain = sha(draw)
     terminals = dict(zip(NAMES, proofs, strict=True))

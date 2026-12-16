@@ -122,7 +122,9 @@ def run(trial, *pins):
     fits = dict(zip(M, pins, strict=True))
     assert sha(train.TRIAL) == trial
     schedule = read(train.TRIAL)["bindings"]
-    assert schedule == train.signature(schedule["teacher"])
+    # Replaying the immutable course signature includes a CPU gradient fixture.
+    with torch.inference_mode(False), torch.enable_grad():
+        assert schedule == train.signature(schedule["teacher"])
     with train.job(0.78) as worker, TemporaryDirectory(dir=train.PRIVATE) as tmp:
         assert worker.world == 1
         begin = train.energy(worker.gpus)
