@@ -86,3 +86,33 @@ def test_bad_configuration(tmp_path):
     a, _, _ = system(tmp_path)
     with pytest.raises(ValueError):
         Automatic(a.pipeline, tmp_path / "policy", "no")
+
+
+def test_rechecking_public_decision(tmp_path):
+    from research.glyph_law.consult import serve as v
+
+    a, _, _ = system(tmp_path, 1.0)
+    r = a.route("xy")
+    z = v.compare(a, [(r.question.working.visual, r.choice.record())])
+    assert z["positives"] == 1
+    # The explicit consultation API checks for a configured writer before generation.
+    a.pipeline.writer = tmp_path
+    a.pipeline.correction = None
+    x, _ = v.call(a, "xy")
+    assert x["route"]["status"] == "located"
+    assert len(x["reply"]["citations"]) == 64
+    with pytest.raises(AssertionError):
+        v.compare(a, [(r.question.working.visual, None)])
+
+
+def test_counts_keep_invalid_screens():
+    from research.glyph_law.consult import serve as v
+
+    stats = v.report(
+        [
+            dict(group="a", status="invalid", seconds=1.0),
+            dict(group="b", status="absent", seconds=3.0, requested=True),
+        ]
+    )
+    assert stats["a"]["cases"] == stats["all"]["requested"] == 1
+    assert stats["all"]["cases"] == 2 and stats["all"]["median"] == 2.0
