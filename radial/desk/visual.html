@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EquiSymbol · Visual reader</title>
+    <link rel="stylesheet" href="/visual.css" />
+    <script src="/visual.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap across">
+        <a class="brand" href="/"
+          ><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true">
+            <path
+              d="M1.5 13V1.5H13M27 1.5h11.5V13M1.5 27v11.5H13M27 38.5h11.5V27M11 13h18M8 20h24M11 27h18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.2"
+            /></svg
+          >EquiSymbol</a
+        >
+        <div class="links">
+          <a id="classic" href="/library?sample=mountain" data-zh="字源工作台">Origins desk</a
+          ><button id="lang" class="tiny">中文</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading across">
+        <h1 data-zh="视觉阅读器">Visual reader</h1>
+        <span id="device"><i></i><span data-zh="本机推理 · CPU">Local inference · CPU</span></span>
+      </div>
+      <nav id="tabs" aria-label="Operation"></nav>
+      <div id="workspace">
+        <form id="controls">
+          <fieldset id="lock">
+            <div class="across">
+              <h2 data-zh="输入">Input</h2>
+              <label class="choice"><select id="sample" aria-label="Example inputs"></select></label>
+            </div>
+            <p id="guide"></p>
+            <div id="question"></div>
+            <div id="source"></div>
+            <div id="hidden" hidden>
+              <label for="sites" data-zh="原文中需要补画的位置">Positions to redraw</label>
+              <input id="sites" type="text" value="1, 2" inputmode="numeric" />
+              <small data-zh="从 1 开始，最多 16 个。模型在预测前一起遮盖这些位置。"
+                >Count from 1. The model hides up to 16 positions together before predicting.</small
+              >
+            </div>
+            <div id="length" class="across" hidden>
+              <label for="limit" data-zh="最多书写步数">Action limit</label>
+              <input id="limit" type="number" min="1" max="128" value="64" />
+            </div>
+            <div class="actions">
+              <label class="check"
+                ><input id="ink" type="checkbox" /><span data-zh="仅显示字形，关闭释读"
+                  >Glyphs only · skip spelling</span
+                ></label
+              >
+              <div class="row">
+                <button id="run" class="primary" type="submit">
+                  <span></span><span aria-hidden="true">→</span>
+                </button>
+                <button id="see" type="button" data-zh="检查输入">Inspect</button>
+              </div>
+            </div>
+          </fieldset>
+          <div id="error" role="alert" hidden></div>
+        </form>
+        <section id="results" aria-label="Output" aria-live="polite">
+          <div class="across output-title">
+            <h2 data-zh="模型输出">Model output</h2>
+            <span id="status" role="status"></span>
+          </div>
+          <div id="empty">
+            <div id="preview"></div>
+            <h3 data-zh="每一格都保留图像">Every cell keeps its image</h3>
+            <p
+              data-zh="模型可以从整张图片定位文字。点选输出字形可检查来源，保存下来的像素也能直接作为下次输入。"
+            >
+              The model locates the writing on a whole page. Select an answer glyph to trace its source or
+              reuse the pixels as your next input.
+            </p>
+          </div>
+          <div id="result" hidden>
+            <div id="answer"></div>
+            <div id="streams"></div>
+            <details id="about">
+              <summary data-zh="模型与运行记录">Model & run record</summary>
+              <div id="facts"></div>
+              <button type="button" id="download" data-zh="保存 JSON 记录">Save JSON record</button>
+            </details>
+          </div>
+        </section>
+      </div>
+      <footer class="across">
+        <span data-zh="EquiSymbol · 研究预览">EquiSymbol · Research preview</span
+        ><span data-zh="请核对原图。选取的文字与模型生成的内容都可能出错。"
+          >Check the source. Selections and generated answers can be wrong.</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
