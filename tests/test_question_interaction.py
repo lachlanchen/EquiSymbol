@@ -34,3 +34,45 @@ def test_exact_marginal_invariance_for_single_occurrence():
     _, e, f = losses(x + delta, sizes, y, 1)
     assert torch.allclose(b, e) and torch.allclose(d, f)
     assert not losses(x, sizes, y, 0)[1].numel()
+
+
+def test_unequal_lengths_and_paired_schedule(tmp_path, monkeypatch):
+    import numpy as np
+    from research.reading_transfer import corpus as c, batches as b
+
+    monkeypatch.setattr(c, "ROOT", tmp_path)
+    rows = []
+    k = []
+    s = []
+    for j in range(133):
+        q = 1 + j % 23
+        n = 7 + 10 * (j // 2)
+        rows.append((0, len(k), q, n, len(s), 1 + int(j % 2 == 0)))
+        k.extend([60001] * q + [5 + j // 2] * n)
+        s.extend([0] + ([96] if j % 2 == 0 else []))
+    r = np.asarray(rows, c.FORMAT)
+    p = np.arange(90, dtype="<u4").reshape(-1, 2)
+    np.save(tmp_path / "pairs.npy", p, allow_pickle=False)
+    r.tofile(tmp_path / "index")
+    np.array(k, "<u2").tofile(tmp_path / "keys")
+    np.array(s, "<u4").tofile(tmp_path / "sites")
+    np.zeros((len(k), b.SIDE), "u1").tofile(tmp_path / "layout")
+    course = b.Course(tmp_path / "layout", "cpu")
+    assert b.digest(course.plans[0]) != b.digest(course.plans[1])
+    for e in range(2):
+        order = b.plan(r, p, e)
+        assert order == course.plans[e]
+        for i, u in enumerate(order):
+            page, labels, n = course[e * len(order) + i]
+            assert n == u.pairs
+            assert page.source.shape == (len(u.rows), u.width)
+            assert (page.source[:, 0] == 60001).all()
+            for j, x in enumerate(u.rows):
+                _, _, m, width, at, g = rows[x]
+                assert (page.source[j, m : m + width] == 5 + x // 2).all()
+                assert page.source[j, m + width :].count_nonzero() == 0
+                assert labels[j, :g].tolist() == s[at : at + g]
+                assert labels[j, g:].eq(-1).all()
+                if j < n * 2:
+                    assert u.rows[j] ^ 1 == u.rows[j ^ 1]
+    assert b.rate(5, 100) == 1e-4 and math.isclose(b.rate(100, 100), 1e-5)
