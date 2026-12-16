@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>EquiSymbol · Writer</title>
+  <style>
+    :root {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      color: #1c3030;
+      background: #f5f3ec;
+      --teal: #006f6b;
+      --edge: #d0d8cf;
+      --slate: #536664;
+      --gold: #a44e20;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1300px;
+      padding: 24px clamp(18px, 5vw, 76px) 50px;
+    }
+    header,
+    .controls,
+    .bar,
+    .line,
+    .labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 720;
+      letter-spacing: -0.3px;
+    }
+    .logo svg {
+      height: 32px;
+      width: 32px;
+    }
+    .mono,
+    dt,
+    label,
+    .markLabel,
+    .pill {
+      font:
+        600 12px/1.55 ui-monospace,
+        SFMono-Regular,
+        monospace;
+      letter-spacing: 0.075em;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(270px, 0.39fr);
+      gap: clamp(22px, 4vw, 64px);
+      align-items: start;
+    }
+    header {
+      border-bottom: 1px solid var(--edge);
+      padding-bottom: 16px;
+    }
+    h1 {
+      font:
+        400 clamp(2.3rem, 5vw, 4.5rem) / 1.08 Georgia,
+        serif;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+    h2 {
+      font:
+        400 25px/1.25 Georgia,
+        serif;
+      margin: 0;
+    }
+    .controls {
+      margin: 30px 0;
+    }
+    .slides {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+    .panel {
+      background: white;
+      border: 1px solid var(--edge);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .piece,
+    .paper {
+      padding: 22px;
+    }
+    .paper {
+      padding-bottom: 26px;
+    }
+    .piece {
+      border-top: 1px solid var(--edge);
+    }
+    .ink {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 18px -3px 0;
+      max-height: 370px;
+      overflow: auto;
+      padding: 4px;
+    }
+    #reply {
+      border-top: 4px solid var(--teal);
+    }
+    code {
+      font:
+        14px/1.45 ui-monospace,
+        monospace;
+      overflow-wrap: anywhere;
+    }
+    button {
+      font: inherit;
+      background: white;
+      cursor: pointer;
+      color: var(--teal);
+      border: 1px solid #bbccc5;
+      border-radius: 7px;
+      padding: 6px 12px;
+    }
+    button:disabled {
+      cursor: default;
+      color: #92a39e;
+    }
+    button:focus-visible {
+      outline: 3px solid #866fdb;
+      outline-offset: 2px;
+    }
+    .pil {
+      display: flex;
+      gap: 6px;
+    }
+    .tile {
+      padding: 2px;
+      width: var(--tile, 36px);
+      height: var(--tile, 36px);
+      border: 1px solid transparent;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border-radius: 4px;
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+      max-width: calc(var(--tile, 36px) - 6px);
+      max-height: calc(var(--tile, 36px) - 6px);
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .tile.new:after {
+      position: absolute;
+      bottom: -2px;
+      left: 22%;
+      right: 22%;
+      height: 2px;
+      content: "";
+      background: var(--teal);
+    }
+    .tile.lift:after {
+      background: var(--gold);
+    }
+    .tile:hover,
+    .tile.active {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px #b5e6dc;
+    }
+    .tile.match {
+      outline: 2px solid var(--gold);
+    }
+    .labels {
+      font-size: 13px;
+      justify-content: flex-start;
+      gap: 20px;
+      color: var(--slate);
+      margin-top: 10px;
+    }
+    .dot::before {
+      content: "";
+      display: inline-block;
+      background: var(--teal);
+      width: 12px;
+      height: 3px;
+      vertical-align: middle;
+      margin-right: 7px;
+    }
+    .dot.lift::before {
+      background: var(--gold);
+    }
+    aside {
+      position: sticky;
+      top: 12px;
+    }
+    #size {
+      accent-color: var(--teal);
+    }
+    #related {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 9px;
+      align-items: center;
+      color: var(--slate);
+      font-size: 13px;
+      margin: 12px 0 0 0;
+      line-height: 1.4;
+    }
+    #related img {
+      width: 58px;
+      height: 58px;
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+    #large {
+      display: flex;
+      justify-content: center;
+      background: #fff;
+      min-height: 170px;
+      margin: 15px 0 18px;
+      padding: 4px;
+    }
+    #large img {
+      width: 82%;
+      height: 176px;
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+    dl {
+      margin: 0;
+    }
+    dt {
+      margin-top: 14px;
+      color: var(--slate);
+    }
+    dd {
+      margin: 2px 0 0;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .pill {
+      background: #e7f2ec;
+      color: #236655;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .small {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--slate);
+      margin: 9px 0;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #eef4ef;
+      border-top: 1px solid var(--edge);
+      padding: 16px 20px;
+    }
+    .summary strong {
+      display: block;
+      font:
+        500 27px/1.25 Georgia,
+        serif;
+    }
+    #transcript {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 19px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+    #help {
+      color: var(--teal);
+      padding: 0 2px;
+    }
+    footer {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--edge);
+    }
+    kbd {
+      font: 600 0.92em monospace;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 760px) {
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .slides,
+      aside {
+        width: 100%;
+      }
+      aside {
+        position: static;
+      }
+      aside.mobile {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        top: auto;
+        z-index: 3;
+        max-height: 43vh;
+        overflow: auto;
+        box-shadow: 0 -2px 30px #26332b22;
+      }
+      aside.mobile .panel {
+        display: grid;
+        grid-template-columns: 30% auto;
+        column-gap: 14px;
+        padding: 14px;
+      }
+      aside.mobile .bar {
+        grid-column: 1/-1;
+      }
+      aside.mobile dl {
+        font-size: 14px;
+      }
+      aside.mobile dt {
+        margin-top: 6px;
+      }
+      aside.mobile #large,
+      aside.mobile #large img {
+        height: 92px;
+        min-height: 0;
+      }
+      aside.mobile .small {
+        display: none;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      body.mobile {
+        padding-bottom: 46vh;
+      }
+      .mono,
+      dt,
+      label,
+      .pill {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="#006f6b" aria-hidden="true">
+        <rect width="40" height="40" rx="10" />
+        <path d="M9 9h22v4H9zm0 9h13v4H9zm0 9h22v4H9z" fill="#fff" />
+        <circle cx="29" cy="20" r="3" fill="#fbcc72" />
+      </svg>
+      EquiSymbol
+    </div>
+    <span class="mono">Visual writer &nbsp;/&nbsp; Offline record</span>
+  </header>
+  <div class="controls">
+    <h1>Inside the reply</h1>
+    <div class="line">
+      <label for="size">Glyph size</label
+      ><input id="size" type="range" min="24" max="76" step="2" value="36" />
+    </div>
+  </div>
+  <main>
+    <section class="slides">
+      <div class="panel" id="reply">
+        <div class="paper">
+          <div class="bar">
+            <h2>New ink</h2>
+            <span id="stop" class="pill"></span>
+          </div>
+          <div class="ink" id="new" aria-label="New output"></div>
+          <div id="empty" class="small" hidden>The writer made no new marks.</div>
+          <div class="labels">
+            <span class="dot">Drawn</span><span class="dot lift">Returned from input</span>
+          </div>
+        </div>
+        <div id="words" class="piece" hidden>
+          <div class="mono">Exact readings after writing</div>
+          <div id="transcript"></div>
+          <div class="small" id="unknown"></div>
+        </div>
+        <div class="summary">
+          <div><span class="mono">New cells</span><strong id="count"></strong></div>
+          <div><span class="mono">Drawn</span><strong id="draw"></strong></div>
+          <div><span class="mono">Returned</span><strong id="lift"></strong></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="paper" id="questionBox">
+          <div class="bar">
+            <h2>Question</h2>
+            <span id="questionCount" class="mono"></span>
+          </div>
+          <div id="page" class="ink"></div>
+        </div>
+        <div class="piece" id="sourceBox">
+          <div class="bar">
+            <h2>Source</h2>
+            <span id="sourceCount" class="mono"></span>
+          </div>
+          <div id="source" class="ink"></div>
+        </div>
+        <div class="piece" id="prefixBox">
+          <div class="bar">
+            <h2>Resumed from</h2>
+            <span id="prefixCount" class="mono"></span>
+          </div>
+          <div id="prefix" class="ink"></div>
+        </div>
+      </div>
+      <div class="small" id="help">
+        Select a mark to inspect its pixels. Use the arrow keys to move along the same strip.
+      </div>
+    </section>
+    <aside id="side">
+      <div class="panel paper">
+        <div class="bar">
+          <span class="mono">Selected cell</span>
+          <div class="pil">
+            <button id="prev" aria-label="Previous cell">←</button
+            ><button id="next" aria-label="Next cell">→</button><button id="close" hidden>Close</button>
+          </div>
+        </div>
+        <div id="large"></div>
+        <div>
+          <dl id="info" aria-live="polite"></dl>
+          <div id="related" hidden></div>
+        </div>
+        <p class="small">
+          Positions and decisions start at zero. Returning a run can add several cells in one decision.
+        </p>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <div class="bar"><strong id="model"></strong><span class="mono" id="param"></span></div>
+    <p class="small">Weight digest &nbsp;<code id="weight"></code></p>
+    <p class="small">
+      A local record of a single generation. Text readings can leave unknown marks blank or ambiguous. A
+      cited position identifies a source cell. It gives no guarantee that the answer is true.
+    </p>
+  </footer>
+  <script type="application/json" id="report">
+    %%REPORT%%
+  </script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      d = JSON.parse($("report").textContent);
+    const title = { new: "New ink", page: "Question", prefix: "History", source: "Source" };
+    let group, index;
+    function put(id, value) {
+      $(id).textContent = value;
+    }
+    function show(g, i, reveal = true) {
+      const key = d[g][i];
+      if (!key) return;
+      group = g;
+      index = i;
+      document.querySelectorAll(".active,.match").forEach((v) => {
+        v.classList.remove("active", "match");
+        v.setAttribute("aria-pressed", "false");
+      });
+      const tile = $(g).children[i];
+      tile.classList.add("active");
+      tile.setAttribute("aria-pressed", "true");
+      if (reveal) {
+        const strip = $(g);
+        if (
+          tile.offsetTop + tile.clientHeight > strip.scrollTop + strip.clientHeight ||
+          tile.offsetTop < strip.scrollTop
+        )
+          strip.scrollTop = tile.offsetTop - 20;
+      }
+      $("prev").disabled = i === 0;
+      $("next").disabled = i === d[g].length - 1;
+      $("large").replaceChildren(tile.firstChild.cloneNode());
+      $("related").replaceChildren();
+      $("related").hidden = true;
+      const panel = $("info");
+      panel.replaceChildren();
+      function line(name, value) {
+        const label = document.createElement("dt"),
+          val = document.createElement("dd");
+        label.textContent = name;
+        val.textContent = value;
+        panel.append(label, val);
+      }
+      line(title[g] + " · " + i, d.bank[key].w + " × " + d.bank[key].h + " pixels");
+      if (g === "new") {
+        const a = d.origins[i];
+        line(
+          "Decision " + (d.kept + d.where[i]),
+          a.action === "lift" ? "Return from input" : "Draw one picture",
+        );
+        if (a.field) {
+          const f = a.field === "question" ? "page" : a.field;
+          line("From", (title[f] || f) + " · " + a.position);
+          if (title[f] && $(f).children[a.position]) $(f).children[a.position].classList.add("match");
+          if (a.observed !== key) {
+            const original = document.createElement("img");
+            original.src = "data:image/png;base64," + d.bank[a.observed].src;
+            original.alt = "Original mark";
+            $("related").append(original, "Observed cell before the optical correction.");
+            $("related").hidden = false;
+          }
+        }
+        if (d.cells)
+          line("Exact reading", d.cells[i] === null ? "No unique code" : JSON.stringify(d.cells[i]));
+      }
+      line("Image digest", key.slice(0, 18) + "…");
+      if (reveal && window.matchMedia("(max-width:760px)").matches) {
+        $("side").classList.add("mobile");
+        document.body.classList.add("mobile");
+        $("close").hidden = false;
+      }
+    }
+    $("close").onclick = () => {
+      document.body.classList.remove("mobile");
+      $("side").classList.remove("mobile");
+      $("close").hidden = true;
+    };
+    $("size").oninput = () => document.body.style.setProperty("--tile", $("size").value + "px");
+    for (const g of Object.keys(title)) {
+      const items = d[g];
+      const dest = $(g);
+      dest.style.position = "relative";
+      items.forEach((key, i) => {
+        const t = document.createElement("button");
+        t.className = "tile" + (g === "new" ? " new " + d.origins[i].action : "");
+        t.setAttribute("aria-pressed", "false");
+        t.setAttribute("aria-label", title[g] + " " + i);
+        const im = document.createElement("img");
+        im.alt = "";
+        im.src = "data:image/png;base64," + d.bank[key].src;
+        t.append(im);
+        t.onclick = () => show(g, i);
+        dest.append(t);
+      });
+    }
+    for (const [k, id] of [
+      ["page", "question"],
+      ["source", "source"],
+      ["prefix", "prefix"],
+    ]) {
+      $(id + "Box").hidden = !d[k].length;
+      put(id + "Count", d[k].length + (d[k].length === 1 ? " cell" : " cells"));
+    }
+    $("prev").onclick = () => show(group, index - 1);
+    $("next").onclick = () => show(group, index + 1);
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Escape") $("close").click();
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        const el = e.target;
+        show(group, index + (e.key === "ArrowLeft" ? -1 : 1));
+        if (el.classList.contains("tile")) $(group).children[index].focus({ preventScroll: true });
+      }
+    });
+    put("stop", d.stop);
+    put("count", d.new.length);
+    put("draw", d.origins.filter((v) => v.action === "draw").length);
+    put("lift", d.origins.filter((v) => v.action === "lift").length);
+    put("model", "EquiSymbol / " + d.head);
+    put("weight", d.sha);
+    put("param", d.n.toLocaleString("en") + " writer parameters");
+    $("empty").hidden = !!d.new.length;
+    if (d.cells) {
+      $("words").hidden = !d.cells.length;
+      put("transcript", d.cells.map((x) => (x === null ? "□" : x)).join(""));
+      const holes = d.cells.filter((x) => x === null).length;
+      put(
+        "unknown",
+        holes
+          ? holes + (holes === 1 ? " unassigned cell shown as □." : " unassigned cells shown as □.")
+          : "All cells have readings in this print bank.",
+      );
+    }
+    show(d.new.length ? "new" : "page", 0, false);
+  </script>
+</html>

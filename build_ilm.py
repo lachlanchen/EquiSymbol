@@ -15,7 +15,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 BASE = Path(__file__).resolve().parent
 NAME = "equisymbol_ilm"
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 RELEASE = f"{NAME}-{VERSION}"
 INFO = RELEASE + ".dist-info/"
 TAG = "py3-none-any"
@@ -55,6 +55,11 @@ ENTRY = (
     "scene",
     "pipeline",
     "stream",
+    "continuation",
+    "continue_ink",
+    "horizon",
+    "ink_view",
+    "writer",
 )
 ASSETS = (
     "access/subject.safetensors",
@@ -160,6 +165,7 @@ def encode(x):
 
 def collect():
     body = dict(modules())
+    body[PACKAGE + "ink_view.html"] = read("equisymbol/ink_view.html")
     for p in ("radial/__init__.py", "radial/ilm/__init__.py"):
         body[PACKAGE + p] = read(p)
     for p in (
