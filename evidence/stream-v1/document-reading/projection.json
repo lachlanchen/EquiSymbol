@@ -1,0 +1,99 @@
+{
+  "format": "two-view-document-training/1",
+  "binding": {
+    "design": "f2fa347bfec43c9df3d127b0e34dbf58b1584d5668a8389ece0442cbd84bf1e9",
+    "summary": "2fecafa7a612a0ca6ed30a90863244a28161032049ee49f6e3c096db8178eec7",
+    "index": "89c6f57098e17f85c7007e4c5f35677065727fefbdbf2e64b4158e3d88e2df68",
+    "files": {
+      "train-00.parquet": "37bde9b3f93add0cf47c980897eee7971cbf6b661b632a168359e35ff3c136f4",
+      "train-01.parquet": "99b528d5a28d3496eb198e21ef10377d4fc94dcc0c5d4e9de03f816074933414",
+      "train-02.parquet": "357128e27abad13d59f2ff1725005079078c3de5e8976bdd6c18d9300ef84441",
+      "train-03.parquet": "9f05b9bb30aa9467178d7505757cd7582d07cb44d421e31556f8d27334642e42",
+      "train-04.parquet": "09af2ebb14b99e4fea2a80314a6ed98705c54dc39ddbe02daf15d41f50ebd733",
+      "train-05.parquet": "0ba8fef50a814c9a50fb4b60b2547ae0484d995599b0f488565800e01ecb5282",
+      "train-06.parquet": "fdf114fe2552cedbd7fffa5a72e91c0fd494ab7e35d850c8b8c8e18d2a7f0e99",
+      "train-07.parquet": "72c7d97cb713070ee24a8b7588ac6c861ac36bd516d2e6abb892afac74bc7ada",
+      "train-08.parquet": "adabcb963a6e5fa219a2407401a5cf4765933ba748ee23517a0e58eb4f31e992",
+      "train-09.parquet": "738a196376279e188264db1163e43dc4d21b1982e60a65d46d6ce7ac6a0765e2",
+      "train-10.parquet": "66ce2781f362621ca0bf32e55ba39a384708c76331b31aaee67a3bae19c5927d",
+      "train-11.parquet": "58c475ce1f8e49650ec56fb2ab5d8041ac0106fca954b775ca03c705d22cefe3"
+    },
+    "code": {
+      "research/document_reading/projection.py": "d2cd84d2b8eef7c87a460ec10ebfb56e788208b97e1d9cca8a102f6c8fbe5f38",
+      "equisymbol/scan_pixels.py": "f4b8be02b257b65ca6a665b4ae23f0d6dacc69cabc33ffe91d49c4546296f54b",
+      "research/document_reading/geometry.py": "79640d2c2b4173f00536189e0ddc65dc85695e0942875621b6520b81e7d07337",
+      "research/document_reading/archives.py": "18dd5a9479023e69a084f9fcf1f4524a5d29d3a0adc07706a84cb4aa719da0aa",
+      "research/document_reading/training_words.py": "989ea32e7c7020aac01b0bf61079e2f4d5a5794d1b7cb7053e909d2195bd7c00"
+    },
+    "ocr": {
+      "annotations/train_v1.0_withQT.json": {
+        "size": 11565103,
+        "sha256": "43387cf83475e60577c0081336b410f39d29dfc454320ded0f85e5c93a9e6436"
+      },
+      "ocr/spdocvqa_ocr.tar.gz": {
+        "size": 62947099,
+        "sha256": "a7bff42f316f7576e9c17afaeb7220df332757367f9c019e937b76459354fabe"
+      }
+    }
+  },
+  "cohort": {
+    "training": {
+      "pages": 9675,
+      "documents": 5016,
+      "questions": 37366,
+      "pictures": 9670,
+      "words": 1728405,
+      "degenerate": 20,
+      "labels": 1721334,
+      "eligible": 8976105,
+      "cells": 11927162,
+      "placed": 1726034
+    },
+    "diagnostic": {
+      "pages": 519,
+      "documents": 256,
+      "questions": 2097,
+      "pictures": 519,
+      "words": 95678,
+      "degenerate": 2,
+      "labels": 95271,
+      "eligible": 471642,
+      "cells": 617941,
+      "placed": 95485
+    },
+    "overlap": {
+      "pages": 0,
+      "documents": 0,
+      "questions": 0,
+      "pictures": 0,
+      "words": 0,
+      "degenerate": 0,
+      "labels": 0,
+      "eligible": 0,
+      "cells": 0,
+      "placed": 0
+    }
+  },
+  "n_pages": 10194,
+  "n_crops": 1816605,
+  "sha256": {
+    "page.u8": "8344ec7cfdad0dd43d11f625e4eb0b3ec52555370245ea4e06421323c4b6e31d",
+    "owner.i16": "cc5936cc5fe3bccb58cbcea3c2a9dcecbcae5aa28b75c139ab4a581c25265718",
+    "box.f32": "c1a4e419b572f02d7f1316c0a80f628507e72024f83350bb922c23d92d44a9de",
+    "crops.u8": "ad3b53007277f7f4ca9266fb2aef0cfdac00eec7033a67e67c9930790d25ffb1",
+    "codes.u8": "6ecc52fba104bd05dbf97bd57bcd4a4055368453185e2434ef51ee90387115ec",
+    "order.jsonl.gz": "aa7e131713f0eb184e11eebcac32be3c3315c6476e1cbbb417cdaa8048aa96d1"
+  },
+  "bytes": {
+    "page.u8": 10689183744,
+    "owner.i16": 1336147968,
+    "box.f32": 334036992,
+    "crops.u8": 7440814080,
+    "codes.u8": 58131360,
+    "order.jsonl.gz": 1169337
+  },
+  "seconds": 370.10780217684805,
+  "complete": true,
+  "peak": 5368709120,
+  "swap": 0
+}
