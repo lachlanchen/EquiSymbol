@@ -204,9 +204,13 @@ def trial(root, name, cases, report, owner):
         checked["command"] = fresh(root, config)
         shutil.copytree(root / "command", dest / "command")
         shutil.copytree(root / "continued", dest / "continued")
-        # Tests use disposable private tuning states. Only retain the visible results.
-        for tmp in ("export", "step-one"):
-            shutil.rmtree(dest / tmp)
+        # Retain the final local writer for the separately registered browser test.
+        saved = dest / "export"
+        metadata = authenticated(saved / "manifest.json", checked["correction"]["export"])
+        for f, digest in metadata["files"].items():
+            assert sha(saved / f) == digest
+        shutil.rmtree(dest / "step-one")
+        (saved / "course.safetensors").unlink()
     checked.update(
         reference_seconds=elapsed,
         isolated_seconds=cold,
