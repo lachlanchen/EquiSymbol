@@ -152,3 +152,34 @@ def test_training_order_covers_edges_and_one_epoch():
         assert all(q.width(k) == h for k in n[order[start:end]])
     assert train.schedule(n, train.SEED)[2] == a
     assert train.schedule(n, train.SEED + 1)[2]["addresses"] != a["addresses"]
+
+
+def test_library_reading_counts_full_families_and_every_failure():
+    from research.asking_with_ink.assess import summary
+
+    rows = []
+    for i in range(1024):
+        flags = dict(query=i // 4 < 96, guided=i // 4 < 24, given=True, pointer=i % 2)
+        rows.append(
+            dict(
+                uid=i,
+                family=i // 4,
+                language="zh" if i % 4 < 2 else "en",
+                grades={k: dict(main=v, entry=v, grounded=v) for k, v in flags.items()},
+            )
+        )
+    scores, ok = summary(rows)
+    assert ok and scores["all"]["query_minus"]["guided"]["gain"] == 288
+    for lang in ("zh", "en"):
+        r = scores[lang]
+        assert r["outcomes"]["query"]["families_all"] == 96
+        assert r["outcomes"]["pointer"]["families_any"] == 256
+        assert r["outcomes"]["pointer"]["families_all"] == 0
+        assert r["query_minus"]["given"]["loss"] == 320
+        assert r["query_minus"]["guided"]["ci"][0] > 0
+    with pytest.raises(ValueError):
+        summary(rows[1:])
+    for r in rows:
+        if r["language"] == "en":
+            r["grades"]["guided"] = r["grades"]["query"]
+    assert not summary(rows)[1]
