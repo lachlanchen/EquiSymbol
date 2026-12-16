@@ -1,0 +1,127 @@
+{
+  "bindings": {
+    "protocol": "a2ef0faec5515ef2b0b9c28e5c0a21e71fcf780684ec8d88ec02c55231fb942c",
+    "previous": "1a8558fffb418785b6c769b00dcc67b6bc6136e33539dc83d6348161017486bd",
+    "earlier": {
+      "plan": "793f6096fd3ef0aaf4056aead14363f99dac399b052f0a5231d43d20ec23327c",
+      "geometry": "bcd4b7c69a469bb2b3da41a27e8838e122939920438902249667a7d50c8f742a",
+      "fonts": {
+        "en": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65",
+        "zh": "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77"
+      },
+      "code": {
+        "research/answer_transfer/sources.py": "e0b0ef953c00f6e71218cf5b9ac64ee20582e1c4b021faa15dcb13b816d0c6af",
+        "research/answer_transfer/printer.py": "da121eb0b1bb9eab093d5e4a28f5757a0425cbe43bc2f31fb55c14ef6cc4a966",
+        "research/reserve_external_drawing.py": "c4d3afd8ea92b17b5724336d2c0f8ad1ef903577f321af1b7de350e6ed1e9cdb",
+        "research/stream_held.py": "f48099d9e3d8a0fa3086045db5bc9d913c793a3ca3887b4431a66a4eb424a851"
+      },
+      "originals": {
+        "en-news": {
+          "url": "https://raw.githubusercontent.com/modestyachts/squadshifts-website/077771091a3993f5310cabc98f24a41d067c36cf/datasets/nyt_v1.0.json",
+          "sha256": "fd55ae252cc735a695fab4473d4cd605b154183ac3b3eb63068f53cfc86f36d6"
+        },
+        "en-reviews": {
+          "url": "https://raw.githubusercontent.com/modestyachts/squadshifts-website/077771091a3993f5310cabc98f24a41d067c36cf/datasets/amazon_reviews_v1.0.json",
+          "sha256": "9db7bdee84a91f0fb80b9e74f365042fbbb217cb8e0a7e73bb071245472589b6"
+        },
+        "zh-news": {
+          "url": "https://huggingface.co/datasets/UKPLab/m2qa/resolve/d1ea25a7bc1e145759b5bf0b9e605c1a4fa6e2c0/m2qa.chinese.news/validation-00000-of-00001.parquet",
+          "sha256": "a22ac1772da7774f991a7af784d0bab394e6d27602731f2415e0806e2ba1386c"
+        },
+        "zh-reviews": {
+          "url": "https://huggingface.co/datasets/UKPLab/m2qa/resolve/d1ea25a7bc1e145759b5bf0b9e605c1a4fa6e2c0/m2qa.chinese.product_reviews/validation-00000-of-00001.parquet",
+          "sha256": "a08c9ae9215a5a5bcee7f9ec9c1280c7e0c7bef0e0f79ea35a3ed3a65441b483"
+        },
+        "card": {
+          "url": "https://huggingface.co/datasets/UKPLab/m2qa/raw/d1ea25a7bc1e145759b5bf0b9e605c1a4fa6e2c0/README.md",
+          "sha256": "792a9d137b9a169d9a1129fc5d22829710065b7ce639a17190c3268236906cd1"
+        }
+      }
+    },
+    "implementation": "d17a29241da13e4dc9b58f3012b6316283e2713446dfb894dc63c8784557a7b4",
+    "fonts": {
+      "en": [
+        "truetype/liberation/LiberationSans-Regular.ttf",
+        0,
+        "4659bc0c58c5028dd488ec928d41d9265db43d9b669fc14ca8b0832daca7b144"
+      ],
+      "zh": [
+        "opentype/noto/NotoSansCJK-Regular.ttc",
+        2,
+        "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+      ]
+    },
+    "run": 47
+  },
+  "counts": {
+    "en-news": {
+      "source": 2017,
+      "first_document": 218,
+      "unsupported": 37,
+      "old_history": 1,
+      "candidates": 1761,
+      "visited": 184,
+      "enrolled": 128,
+      "too_long": 174,
+      "unpaired": 35,
+      "not_extractable": 4,
+      "selected_overlap": 21,
+      "previous_question": 3
+    },
+    "en-reviews": {
+      "source": 2050,
+      "first_document": 319,
+      "candidates": 1731,
+      "visited": 215,
+      "enrolled": 128,
+      "too_long": 238,
+      "unpaired": 52,
+      "selected_overlap": 35,
+      "previous_question": 4
+    },
+    "zh-news": {
+      "source": 300,
+      "first_document": 64,
+      "candidates": 236,
+      "visited": 128,
+      "not_extractable": 256,
+      "enrolled": 128
+    },
+    "zh-reviews": {
+      "source": 299,
+      "unsupported": 3,
+      "first_document": 65,
+      "first_passage_run": 5,
+      "candidates": 226,
+      "visited": 132,
+      "previous_question": 33,
+      "not_extractable": 264,
+      "enrolled": 128,
+      "unpaired": 4
+    }
+  },
+  "prior": {
+    "quoref": 3771,
+    "cjrc": 8000,
+    "squad": 18896,
+    "cmrc": 2403,
+    "drcd": 8014,
+    "xquad-en": 240,
+    "mlqa-en": 9916,
+    "xquad-zh": 240,
+    "mlqa-zh": 4546,
+    "prior": 64
+  },
+  "passages": 512,
+  "questions": 1024,
+  "qualified": true,
+  "inputs": "3ac4d72c0502977c809a6afa814bb3b92d1ea18e7fd5489d4b6d292e3cfe31b1",
+  "targets": "9eee2675f775827826c089b8fd861d6d7a9bc70f4aeea6c7e67901716987e678",
+  "cost": {
+    "peak_bytes": 1772810240,
+    "swap_bytes": 0,
+    "seconds": 17.866583667695522,
+    "cpu_seconds": 23.258369021,
+    "cpu": 1
+  }
+}
