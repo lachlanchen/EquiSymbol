@@ -159,7 +159,9 @@ def scanner(reader, selected, state, root, assets, state_digest):
         if assets["camera"] != PREDICT[1]:
             raise ValueError("Wrong local camera")
         return reader, VisualInput(device=reader.device, match=False)
-    net = take(visual_features.Camera(), "joint", state, reader.device)
+    net = take(visual_features.Camera(), "joint", state, reader.device).to(
+        memory_format=torch.channels_last
+    )
     with torch.inference_mode():
         space = reader.fixed.space(reader) if selected.reuse else visual_features.Space.build(reader)
     cam = visual_features.FeatureReader(net, space, assets["camera"])

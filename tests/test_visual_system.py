@@ -83,3 +83,43 @@ def test_strict_tensors():
     a = take(q)
     assert not q and not a.training and not a.weight.requires_grad
     assert a(torch.ones(1, 2)).item() == 0.25
+
+
+def test_disjoint_updates():
+    from research.one_model.pack import assemble
+
+    original = {
+        k: torch.tensor(i, dtype=torch.float32)
+        for i, k in enumerate(
+            ("encoder.h", "canvas.x", "names.z", "late.x", "length", "ends.w", "blocks.y")
+        )
+    }
+    drawing = {"canvas.x": torch.tensor(88.0), "gains": torch.ones(4, 2368)}
+    changed = {**original, "ends.w": torch.tensor(18.0)}
+    ready, root = assemble(original, changed, drawing, "recall")
+    assert ready["encoder.h"] is original["encoder.h"]
+    assert ready["canvas.x"] is drawing["canvas.x"]
+    assert ready["ends.w"] is changed["ends.w"]
+    assert root == m.signature({k: original[k] for k in ("encoder.h", "names.z")})
+    with pytest.raises(ValueError):
+        assemble(original, changed, {**drawing, "blocks.y": torch.zeros(1)}, "recall")
+    with pytest.raises(ValueError):
+        assemble(original, changed, drawing, "canvas")
+    with pytest.raises(ValueError):
+        assemble(original, {**changed, "encoder.h": torch.tensor(-0.0)}, drawing, "recall")
+    with pytest.raises(ValueError):
+        assemble(original, {**changed, "canvas.x": torch.tensor(3.0)}, drawing, "recall")
+
+
+def test_duplicate_weight_rejected():
+    from research.one_model.pack import signatures
+
+    t = torch.zeros(2, 3)
+    with pytest.raises(ValueError):
+        signatures({"reader": {"a": t}, "pen": {"x": t[0]}})
+
+
+def test_wrong_manifest_rejected_before_loading(tmp_path):
+    (tmp_path / "model.json").write_text("not a model")
+    with pytest.raises(ValueError, match="Changed model"):
+        m.VisualSystem.load(tmp_path, "e" * 64)
