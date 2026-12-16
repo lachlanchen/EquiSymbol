@@ -131,3 +131,31 @@ def test_actual_optimizer_and_paired_curriculum(base):
         assert not torch.equal(pupil.model.canvas.paint[0].weight, base.canvas.paint[0].weight)
         if route == "recall":
             assert (pupil.model.gains != 1).any()
+
+
+def test_comparisons_resample_windows_and_protect_different_masks():
+    import numpy as np
+    from research.drawing_again.evaluate import bootstrap, decide, NAMES, prior
+
+    expected = np.full((15, 168), 0x5361)
+    group = np.repeat(np.arange(3), 5)
+    valid = np.ones((15, 168), bool)
+    valid[:3, 1::2] = False
+    data = {}
+    for model, n in zip(NAMES, [4, 0, 4, 5], strict=True):
+        z = expected.copy()
+        z[np.arange(15) % 5 >= n] = 32
+        addresses = dict.fromkeys(prior.ADDRESSES, None)
+        addresses.update(dict(collection=group, valid=valid.copy(), target=expected, network=z))
+        data[model] = addresses
+    table = bootstrap(data, 4096)
+    reps = table["all/hidden"]["paired"]
+    assert reps["canvas-pretrain"]["gains"] == reps["canvas-pretrain"]["losses"] == 0
+    assert reps["recall-canvas"]["gains"] == 3 * 144
+    assert 0 < reps["canvas-shared"]["ci"][0] < 1
+    assert reps["recall-shared"]["ci"] == [1.0, 1.0]
+    ok = decide(table, {k: dict(retained=True) for k in ["canvas", "recall"]})
+    assert ok["preferred"] == "canvas"
+    data["canvas"]["valid"][0, 0] = False
+    with pytest.raises(ValueError):
+        bootstrap(data, 12)
