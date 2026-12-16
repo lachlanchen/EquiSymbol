@@ -4,6 +4,8 @@ The [atlas](../../../ancient/chronicle/) needs two decisions. A neural reader fi
 
 A conversion based only on exact cell images gave **5,328 complete replies**, compared with 5,497 on the atlas's own print. The gain measures compatibility between two known printing systems. It does not measure a general improvement in reading or in the free composition of answers.
 
+A [follow-up on fallback drawings](complete/) recovered all 175 mismatched question images. It matched every original atlas reply on these prompts, including the errors. The first comparison below remains the control for the writing study.
+
 ## Complete replies on the registered questions
 
 | Request | Cases | Atlas print | Writer print | Converted | Gain over writer print, 95% interval (pp) |
