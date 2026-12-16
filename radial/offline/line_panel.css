@@ -1,0 +1,100 @@
+#scanControls {
+  margin: 1rem 0 0.5rem;
+  padding: 0.8rem 1rem 0.9rem;
+  border-radius: 12px;
+  background: var(--field);
+  border: 1px solid var(--line);
+}
+#scanControls > label {
+  display: inline;
+  margin: 0 0.45rem 0 0;
+}
+#scanControls select {
+  max-width: 100%;
+  margin: 0.1rem 0;
+  font-size: 0.92rem;
+  color: var(--teal);
+  border-bottom: 1px solid #c3d8cb;
+  padding: 0.1rem 0;
+}
+#scanHint,
+.scanReport {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0.4rem 0 0;
+  color: var(--gray);
+}
+.scanReport {
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+  margin-top: 0.6rem;
+}
+.scanReport summary {
+  font-weight: 600;
+  color: var(--teal);
+}
+.scanReport summary::marker {
+  color: var(--teal);
+}
+.scanPairs {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 3rem 3rem minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.55rem 0 0.15rem;
+  overflow-wrap: anywhere;
+}
+.scanPairs canvas {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  object-fit: contain;
+  background: white;
+}
+.scanReport input {
+  width: 100%;
+  padding: 0;
+  margin: 0.3rem 0 0;
+  height: 22px;
+  accent-color: var(--teal);
+}
+.scanPairs > span {
+  white-space: pre-line;
+  font-size: 12px;
+  color: var(--gray);
+  font-variant-numeric: tabular-nums;
+}
+.scanReport small {
+  display: block;
+  padding-top: 0.35rem;
+  font-size: 12px;
+}
+
+.scanSheet {
+  position: relative;
+  margin: 0.65rem 0 0.25rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  outline: 1px solid var(--line);
+  background: white;
+  cursor: crosshair;
+}
+.scanSheet canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scanSheet span {
+  position: absolute;
+  pointer-events: none;
+  background: #e57f2c30;
+  outline: 2px solid #da691a;
+}
+.scanSheet input[type="range"] {
+  margin-top: 0;
+}
+#page-pane .examples {
+  margin-top: 0.55rem;
+}
