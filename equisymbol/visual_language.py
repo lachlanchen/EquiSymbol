@@ -107,6 +107,16 @@ class VisualLanguage(Model):
         pen = _IntegratedPen(writer_weights, writer_sha256, context, device)
         return cls(context, pen, VisualInput(device=device, match=False), device)
 
+    def with_features(self, weights, sha256):
+        """Exchange the line layer. Both instances still share the entire reader and writer."""
+        from .visual_features import FeatureReader
+
+        camera = FeatureReader.load(self.context, weights, sha256)
+        scans = VisualInput(
+            device=self.device, weights=(Path(weights), sha256), reader=camera, match=False
+        )
+        return type(self)(self.context, self.writer, scans, self.device)
+
     @cached_property
     def model(self):
         return PageWriter(layer=self.layer, reader=self.selector, pen=self.writer, device=self.device)
@@ -195,9 +205,17 @@ class VisualLanguage(Model):
             for t in net.buffers():
                 if t.numel():
                     fixed[t.untyped_storage().data_ptr()] = t.untyped_storage().nbytes()
+        from .visual_features import FeatureReader, PARAMETERS as CAMERA
+
+        features = isinstance(self.layer.eye, FeatureReader)
+        if features and self.layer.eye.context != self.context.fit:
+            raise ValueError("Stale visual references")
         n = sum(counts.values())
         if counts != dict(
-            eye=EYE, trunk_and_heads=PARAMETERS - EYE, writer=small_pen.PARAMETERS, line_camera=247220
+            eye=EYE,
+            trunk_and_heads=PARAMETERS - EYE,
+            writer=small_pen.PARAMETERS,
+            line_camera=CAMERA if features else 247220,
         ):
             raise ValueError("Unexpected visual model size")
         return dict(
@@ -208,6 +226,8 @@ class VisualLanguage(Model):
             reader_weights=self.context.fit,
             writer_weights=self.writer.digest,
             camera_file=self.layer.weights[1],
+            camera_mode=self.layer.eye.learning if features else "local",
+            visual_cache=self.layer.eye.space.memory() if features else None,
             palette=checkpoint.BANK,
             arm=self.context.arm,
             shared_spelling=sum(p.numel() for p in self.writer.readout.net.parameters()),

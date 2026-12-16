@@ -202,3 +202,24 @@ def test_command_and_reentry(tmp_path, system, files):
         "fourth", "write", *q, "--maximum", "3", "--history", str(tmp_path / "third"), "--pictures-only"
     )
     assert "hypothesis" not in again and "exact_display" not in again
+
+
+def test_interchangeable_camera(system, tmp_path, monkeypatch):
+    from equisymbol import visual_features as camera
+    from research.visual_features.train import seal
+
+    target = tmp_path / "features.safetensors"
+    fit = seal(camera.Camera(), target, dict(context=system.context.fit, arm="joint"))
+    # Keep aliases in the cell stream. Only the visual feature matrix is deduplicated.
+    sample = system.prepare(" a月aa人").working.cells
+    build = camera.Space.build
+    monkeypatch.setattr(camera.Space, "build", staticmethod(lambda reader: build(reader, sample)))
+    joint = system.with_features(target, fit["weights"])
+    detail = joint.inventory()
+    assert detail["locked"] and detail["camera_mode"] == "joint"
+    assert detail["total"] == 21156826
+    assert detail["visual_cache"]["positions"] == 6 and detail["visual_cache"]["distinct"] == 4
+    assert joint.writer is system.writer and joint.context is system.context
+    assert joint.read("月", "人月ab").visual == system.read("月", "人月ab").visual
+    assert joint.complete("月ab", [2]).visual == system.complete("月ab", [2]).visual
+    assert system.inventory()["line_camera"] == 247220
