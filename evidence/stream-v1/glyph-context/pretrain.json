@@ -1,0 +1,188 @@
+{
+  "job": {
+    "arm": "pretrain",
+    "trial": "72652e6d8de5b8fbd67ed0a5b79ef12aa9a4bf16424b876f181ecc4d67945cf5",
+    "teacher": "35aa022fa4a9ae12b2c3b562a038f4f4935106eb59afe2fb5801aa110101cfe1",
+    "seed": 602901,
+    "total": 32768,
+    "parameters": 16377335,
+    "parent": null,
+    "initial_model": "95b4d26af92af24e5a57cac46cff24f125e2afe78eb17d173052031af2435369",
+    "initial": "1f703829eca05918bf1b5c5f728fb94f79e533942ef75f0b2a2386791e7cba9c",
+    "windows": {
+      "steps": 32768,
+      "seed": 8122701,
+      "bytes_sha256": "b2de9f46106003e484b05db788fcf8ba4468f4a48236489e593936954b7ec689",
+      "slots": 3221225472,
+      "groups": {
+        "early-books": {
+          "available": 40160,
+          "unique": 40160,
+          "repeated": 0,
+          "windows": 40160
+        },
+        "minimind": {
+          "available": 626838,
+          "unique": 175060,
+          "repeated": 0,
+          "windows": 175060
+        },
+        "wikipedia-en": {
+          "available": 1357713,
+          "unique": 315980,
+          "repeated": 0,
+          "windows": 315980
+        },
+        "wikipedia-zh": {
+          "available": 1353607,
+          "unique": 504038,
+          "repeated": 0,
+          "windows": 504038
+        },
+        "cosmopedia": {
+          "available": 1665038,
+          "unique": 310002,
+          "repeated": 0,
+          "windows": 310002
+        },
+        "csg": {
+          "available": 872375,
+          "unique": 292359,
+          "repeated": 0,
+          "windows": 292359
+        },
+        "fineweb": {
+          "available": 4867281,
+          "unique": 906207,
+          "repeated": 0,
+          "windows": 906207
+        },
+        "stories": {
+          "available": 2847978,
+          "unique": 307543,
+          "repeated": 0,
+          "windows": 307543
+        },
+        "library": {
+          "available": 95181,
+          "unique": 95181,
+          "repeated": 0,
+          "windows": 95181
+        },
+        "finemath": {
+          "available": 1787046,
+          "unique": 332718,
+          "repeated": 0,
+          "windows": 332718
+        },
+        "more-wiki": {
+          "available": 1111881,
+          "unique": 258767,
+          "repeated": 0,
+          "windows": 258767
+        },
+        "more-csg": {
+          "available": 869961,
+          "unique": 291550,
+          "repeated": 0,
+          "windows": 291550
+        },
+        "textbooks": {
+          "available": 1660196,
+          "unique": 364739,
+          "repeated": 0,
+          "windows": 364739
+        }
+      }
+    },
+    "torch": "2.11.0+cu130"
+  },
+  "step": 32768,
+  "runs": [
+    {
+      "invocation": "4ff2c6e40067426fa82b545d4bf721b7",
+      "device": 0,
+      "start": 0,
+      "before": {
+        "time": 1797454781.06541,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 704472405006
+          }
+        ]
+      },
+      "cursor": null,
+      "after": {
+        "time": 1797457924.4896846,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 705406605709
+          }
+        ]
+      },
+      "cost": {
+        "wall_seconds": 3145.866412114352,
+        "cpu_seconds": 3130.905807915,
+        "allocated": 3335898624,
+        "reserved": 3430940672,
+        "name": "NVIDIA GeForce RTX 4090 D",
+        "cgroup_peak": 8688361472,
+        "swap": 0
+      }
+    }
+  ],
+  "parameters": 16377335,
+  "examples": 0,
+  "paired": 0,
+  "cells": 0,
+  "visual_positions": 3221225472,
+  "time_updates": 3113.195251217112,
+  "final": "6cd8cd0e63b880da03dd33cf8888063e12f709a7593338302508bf576155475a",
+  "weights": "31393f413f5f00c1de66a79c252fa24e397fcba38a07b8613dba256d011c96fb",
+  "file": ".local/stream-v1/glyph-context/pretrain/weights.safetensors",
+  "bytes": 61882220,
+  "history": "39ce9f1ec598d9d42c893b23e4bf3a41a669b136d9e7f82b0718e68ac175e375",
+  "cursor": "3bb0dc50ff93241034ddd9501ee76c0a6a1353cdd295729fdc87a875820ea424",
+  "checkpoint": "291c4a07170e5047748a57794d7f6b13785a39e02139958c4dc38d5f35de6e6b",
+  "last": {
+    "first": 32641,
+    "last": 32768,
+    "seconds": 12.15091172978282,
+    "norm": 2.8136824928224087,
+    "restoration": {
+      "steps": 128,
+      "loss": 3.818933571688831,
+      "probes": 2747206,
+      "clean": 0.9969201435931634,
+      "latent_distance": 0.09153731065673947,
+      "teacher_kl": 0.5398717481549322,
+      "hidden": {
+        "n": 2354736,
+        "exact": 1269210,
+        "rate": 0.5390030984365126,
+        "pixel_mse": 0.016130680840941942,
+        "nll": 2.8805869498713177
+      },
+      "visible": {
+        "n": 392470,
+        "exact": 390922,
+        "rate": 0.996055749484037,
+        "pixel_mse": 0.0029854597588400934,
+        "nll": 0.03367837615312854
+      }
+    }
+  },
+  "inventory": {
+    "trunk": 13147520,
+    "camera": 908352,
+    "drawing": 262912,
+    "spelling": 460117,
+    "selection": 1598434
+  },
+  "readout": "c790ed00f69a9d45717fe30ae70a45b81c4dced43065d01a9631f8d360c09fee",
+  "trainable": 15083394
+}
