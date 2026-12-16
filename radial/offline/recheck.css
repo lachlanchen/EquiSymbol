@@ -1,0 +1,60 @@
+#checks {
+  margin-top: 10px;
+  color: var(--mute);
+  line-height: 1.55;
+  font-size: 13px;
+}
+#checks .decisions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+#checks button.second {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--lift);
+  color: var(--jade);
+}
+#checks button.second canvas {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  background: white;
+  max-width: none;
+}
+#checks button.second:hover,
+#checks button.second:focus-visible {
+  background: var(--soft);
+  border-color: var(--jade);
+}
+#checks .second span:last-child {
+  font-size: 11px;
+  font-family: var(--mono);
+  min-width: 1.5em;
+}
+#checks .smallbtn {
+  margin: 0 8px 4px;
+}
+#checks .mono {
+  font-size: 12px;
+}
+#detail > .spread {
+  flex-wrap: wrap;
+}
+#detail figure {
+  flex: 1 1 22%;
+  min-width: 64px;
+}
+#detail .comparison {
+  font: 13px/1.5 var(--sans);
+  color: var(--mute);
+  flex-basis: 100%;
+  text-align: center;
+}
