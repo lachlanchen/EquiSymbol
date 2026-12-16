@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'">
+<link rel="icon" href="data:,">
+<title>EquiSymbol · Visual writer</title>
+<style>/*PEN_CSS*/</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mastin">
+    <div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="currentColor"/><path fill="none" d="M9 11h20M9 19h13M9 27h20" stroke="white" stroke-width="3.3"/><rect x="26" y="17" width="4" height="4" fill="#feb564"/></svg>EquiSymbol</div>
+    <span class="divide"></span><span class="section" data-i="lab">Visual language</span>
+    <nav>
+      <button id="about" data-i="about" class="quiet">About this model</button>
+      <button id="language" class="pill">中文</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="titlebar">
+    <div><h1 data-i="title">Glyph writer</h1><p data-i="subtitle">Give the model a line of print. Inspect every mark it writes or copies.</p></div>
+    <div class="machine"><span class="lamp"></span><span id="status" aria-live="polite"></span></div>
+  </div>
+  <div class="spread">
+    <section class="paper input" aria-labelledby="input-title">
+      <div class="head"><h2 id="input-title" data-i="input">Input</h2><button id="reset" data-i="reset" class="quiet">Clear</button></div>
+      <div class="tabs" role="group" aria-label="Input">
+        <button data-tab="text" data-i="text" aria-pressed="true">Text</button>
+        <button data-tab="page" data-i="image" aria-pressed="false">Image</button>
+        <button data-tab="ids" data-i="tokens" aria-pressed="false">Token IDs</button>
+      </div>
+      <div id="text-pane">
+        <label for="q" data-i="question">Question or instruction</label>
+        <textarea id="q" maxlength="2048" rows="3" spellcheck="false"></textarea>
+        <div class="examples"><span data-i="try">Try</span><button data-sample="picture" data-i="translation">Translation</button><button data-sample="passage" data-i="reading">Reading</button><button data-sample="sum" data-i="sum">Addition</button></div>
+      </div>
+      <div id="page-pane" hidden>
+        <label data-i="qimage" for="question-file">Question image</label>
+        <label class="upload" for="question-file"><span id="qfile" data-i="upload">Choose a printed line or a glyph sheet</span><input id="question-file" type="file" accept="image/png,image/webp,image/jpeg"></label>
+        <label class="check"><input type="checkbox" id="whole"><span data-i="whole">Keep the question image as one mark</span></label>
+      </div>
+      <div id="ids-pane" hidden>
+        <label for="ids" data-i="native">Native content IDs</label>
+        <textarea id="ids" rows="3" inputmode="numeric" maxlength="32768" spellcheck="false"></textarea>
+        <div class="examples"><button id="encode" data-i="encode">Use IDs from the Text tab</button></div>
+      </div>
+      <details id="withSource">
+        <summary data-i="extra">Add a source passage or image</summary>
+        <div class="inner">
+          <textarea id="source" rows="3" maxlength="2048" spellcheck="false" aria-label="Source"></textarea>
+          <label for="source-file" class="miniUpload">
+            <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><rect x="2" y="2" width="16" height="16" rx="2"/><circle cx="7" cy="7" r="1.4"/><path d="M2 15l5-4 3 2 4-5 4 4"/></svg>
+            <span id="sfile" data-i="sfile">Attach source image</span><input id="source-file" type="file" accept="image/png,image/webp,image/jpeg">
+          </label>
+          <button class="quiet" id="remove-source" data-i="remove">Remove source</button>
+        </div>
+      </details>
+      <div class="strip-head"><span data-i="stream">Input glyphs</span><span id="size" class="digits"></span></div>
+      <div class="strip" id="incoming"></div>
+      <div class="actionbar">
+        <button id="run" class="primary"><span data-i="run">Write</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15M10 3l7 7-7 7" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+        <label class="limit" for="limit"><span data-i="limit">Step limit</span><select id="limit"><option>32</option><option>64</option><option>128</option><option selected>192</option><option>256</option></select></label>
+      </div>
+    </section>
+    <section class="paper output" aria-labelledby="output-title">
+      <div class="head"><h2 id="output-title" data-i="output">Visual reply</h2>
+       <button id="save" class="quiet icon" disabled><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 1v12m-5-5 5 5 5-5M2 13v4h16v-4"/></svg><span data-i="save">Save PNG</span></button></div>
+      <div class="canvas" id="output"><div id="events"></div><p id="pending" data-i="pending">The model will write here.</p></div>
+      <div class="legend"><span><b class="key painted"></b><span id="draw"></span></span><span><b class="key taken"></b><span id="lift"></span></span><span id="stop"></span></div>
+      <div class="focus" id="focus" hidden>
+        <div class="choice"><div id="letter"></div><div><strong id="selected"></strong><p id="origin"></p></div><button class="quiet" id="dismiss" data-i="close">Close</button></div>
+        <div class="edit"><input id="replace" type="text" maxlength="2" aria-label="Replace one glyph"><button id="continue" data-i="resume">Continue from here</button></div>
+      </div>
+      <div class="reading">
+        <div class="strip-head"><span data-i="optional">Exact reading</span><button id="reveal" class="quiet" data-i="reveal" disabled>Show text</button></div>
+        <p id="words" aria-live="polite"></p>
+        <details id="codes" hidden><summary data-i="bytes">Native byte IDs</summary><pre id="encoded"></pre></details>
+      </div>
+      <div class="stats"><span id="progress"></span><span id="duration"></span></div>
+    </section>
+  </div>
+  <p id="warning" role="alert" hidden></p>
+  <footer>
+    <p><span id="version"></span> · <span data-i="private">Runs on this device</span></p>
+    <p data-i="caution">Research model. It can misread, repeat or invent an answer.</p>
+  </footer>
+</main>
+<dialog id="card">
+  <form method="dialog"><button class="pill" data-i="close">Close</button></form>
+  <h2 data-i="about"></h2>
+  <p data-i="design"></p>
+  <h3 data-i="instructions"></h3><p data-i="how"></p>
+  <p data-i="scope"></p>
+  <pre id="cardinfo"></pre>
+  <details><summary data-i="api">Browser API</summary>
+<pre>const pen = window.EquiSymbolWriter
+const q = await pen.prepare("水")
+const r = await pen.write(q, { maximum: 64 })
+const spelling = await pen.read(r)</pre>
+  </details>
+  <details><summary data-i="credits">Type and font licences</summary><pre id="notices">/*PEN_NOTICES*/</pre></details>
+</dialog>
+<script type="application/json" id="pen-card">/*PEN_CARD*/</script>
+<script type="application/json" id="pen-data">/*PEN_DATA*/</script>
+<script type="text/plain" id="pen-worker">/*PEN_WORKER*/</script>
+<script>/*PEN_FRAME*/</script>
+<script>/*PEN_BRIDGE*/</script>
+<script>/*PEN_UI*/</script>
+</body></html>

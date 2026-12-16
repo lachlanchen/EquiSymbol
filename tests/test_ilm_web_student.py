@@ -159,3 +159,65 @@ def test_browser_actions(sample, verb):
         assert item["groups"] > 0
     if verb == 1:
         assert item["where"]["section"] in ("question", "source")
+
+
+def test_offline_session(sample):
+    sync = pytest.importorskip("playwright.sync_api")
+    net, folder, *_ = sample
+    # This changes only the page fixture. The export CLI requires a signed terminal receipt.
+    with torch.no_grad():
+        net.choose.bias.zero_()
+        net.choose.bias[0] = 20
+    data = web.pack_blobs(web.payload(camera(), net))
+    f = folder / "fixture.html"
+    f.write_bytes(
+        web.html_bytes(data, dict(display="Layout test", writer=4107678, eye=908352, sha256="fixture"))
+    )
+    errors = []
+    requests = []
+    with sync.sync_playwright() as w:
+        browser = w.chromium.launch(
+            headless=True, args=["--disable-gpu", "--disable-background-networking"]
+        )
+        try:
+            p = browser.new_page(viewport=dict(width=390, height=844), offline=True)
+            p.set_default_timeout(15000)
+            p.on("pageerror", lambda e: errors.append(str(e)))
+            p.on(
+                "request",
+                lambda r: requests.append(r.url) if r.url.startswith(("http:", "https:")) else None,
+            )
+            p.goto(f.as_uri() + "?lang=zh")
+            p.locator("#size:not(:empty)").wait_for()
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            p.select_option("#limit", "32")
+            p.click("#run")
+            p.locator("#save:enabled").wait_for()
+            p.locator("#events button").nth(1).click()
+            p.fill("#replace", "火")
+            p.click("#continue")
+            p.locator("#events .held.ink").wait_for()
+            p.locator("#save:enabled").wait_for()
+            assert p.locator("#events button").count() == 34
+            p.click("#reveal")
+            p.locator("#codes:not([hidden])").wait_for(state="attached")
+            assert "火" in p.inner_text("#words")
+            p.click("[data-tab=ids]")
+            p.click("#encode")
+            p.locator("#size:not(:empty)").wait_for(state="attached")
+            assert p.locator("#size").inner_text() == str(len(p.input_value("#q")))
+            assert p.evaluate("""async () => {
+              const pen=window.EquiSymbolWriter
+              const source=await pen.prepare("山水")
+              const e=await pen.cut(await pen.save(source))
+              if(!e.cells.every((g,i)=>source[i].rgba.every((v,j)=>g.rgba[j]===v)))throw Error("Image mismatch")
+              const q=await pen.prepare({tokens:[15]},source)
+              const request=pen.write(q,{maximum:64}).catch(e=>e.name)
+              pen.cancel()
+              const reason=await request
+              const f=await pen.restore()
+              return [q.length,e.cells.length,reason,f.sha256.length]
+            }""") == [3, 2, "AbortError", 64]
+            assert not requests and not errors
+        finally:
+            browser.close()

@@ -183,3 +183,107 @@ def pack_blobs(blobs):
         files=fields,
         payload=base64.b64encode(compressed).decode("ascii"),
     )
+
+
+STATIC = (
+    "pen.html",
+    "pen.css",
+    "core.js",
+    "frame.js",
+    "camera.js",
+    "pen_input.js",
+    "pen_engine.js",
+    "pen_worker.js",
+    "pen_bridge.js",
+    "pen_ui.js",
+    "pen.cpp",
+)
+FONT = ("fonts-hanazono.LICENSE.txt", "fonts-noto-cjk.LICENSE.txt")
+
+
+def credits():
+    return "\n\n".join(
+        (ROOT / "models/glyph-stream/tiles" / name).read_text(encoding="utf8") for name in FONT
+    )
+
+
+def html_bytes(pack, card):
+    from html import escape
+
+    parts = {k: (HOME / k).read_text(encoding="utf8") for k in STATIC}
+
+    def bundle(data):
+        return json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(",", ":")).replace(
+            "<", "\\u003c"
+        )
+
+    def join(*names):
+        code = "\n".join(parts[n + ".js"] for n in names)
+        if "</script" in code.lower():
+            raise ValueError("Inline script end")
+        return code
+
+    body = parts["pen.html"]
+    content = dict(
+        CSS=parts["pen.css"],
+        CARD=bundle(card),
+        WORKER=join("pen_input", "pen_engine", "pen_worker"),
+        FRAME=join("core", "frame", "camera"),
+        BRIDGE=join("pen_bridge"),
+        UI=join("pen_ui"),
+        NOTICES=escape(credits()),
+        DATA=bundle(pack),
+    )
+    for label, value in content.items():
+        token = "/*PEN_" + label + "*/"
+        if body.count(token) != 1:
+            raise ValueError("Invalid template", token)
+        body = body.replace(token, value)
+    return body.encode("utf8")
+
+
+def build(pin):
+    record = small_pen.SmallPen("guided", pin)
+    writer = record.writer
+    spec = pack_blobs(payload(writer.camera, writer.model))
+    card = dict(
+        display="EquiSymbol · Guided",
+        writer=small_pen.PARAMETERS,
+        eye=908352,
+        sha256=record.card["weights"],
+        fit=pin,
+    )
+    data = html_bytes(spec, card)
+    details = {k: v for k, v in spec.items() if k != "payload"}
+    public = small_pen.model.PUBLIC / "student" / "browser"
+    if signature((ROOT / public / "protocol.md").read_bytes()) != PROTOCOL:
+        raise ValueError("Registration mismatch")
+    paths = [HOME / n for n in STATIC] + [ROOT / "models/glyph-stream/tiles" / n for n in FONT]
+    paths.extend([Path(__file__).resolve(), ROOT / public / "protocol.md"])
+    return data, dict(
+        model=card,
+        binary=details,
+        html_bytes=len(data),
+        html_sha256=signature(data),
+        payload_base64_bytes=len(spec["payload"]),
+        wasm_memory_bytes=WASM_BYTES,
+        bindings={str(f.relative_to(ROOT)): signature(f.read_bytes()) for f in paths},
+    )
+
+
+if __name__ == "__main__":
+    import argparse
+
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("fit_sha256")
+    cli.add_argument("directory", type=Path)
+    args = cli.parse_args()
+    torch.set_num_threads(1)
+    data, report = build(args.fit_sha256)
+    dest = args.directory
+    dest.mkdir(parents=True, exist_ok=False)
+    (dest / "writer.html").write_bytes(data)
+    (dest / "browser.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf8"
+    )
+    print(signature((dest / "browser.json").read_bytes()))
