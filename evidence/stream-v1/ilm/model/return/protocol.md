@@ -1,0 +1,15 @@
+# Returning a locally trained writer to a browser
+
+The [portable writer](../../../page-encoder/writing/glyph-law/student/browser/protocol.md) accepts a single research checkpoint. [Visual drafts](../../../../../guides/visual-drafts.md) carry question, evidence and corrected glyphs into a Python training session, but its updated weights cannot return to that document. A corrected page should change the model that reads the next page. Transferring a screenshot or a table of corrections would not do this.
+
+## Intervention
+
+Change only the learned writer parameters inside a trusted, separately hashed browser file, plus the model identity and digests. Reuse the camera, picture bank, input renderer, layout, scripts and compiled kernel. Require the original compressed packet and each member to verify, correct geometry and the new checkpoint's externally supplied digest. Support the released compact architecture on CPU through the installed Python package. Put no training pages, optimizer tensors, predictor, example-specific answer or additional code into the returned document. Mark private weights visibly. A digest identifies particular bytes and gives no guarantee about what a model learned.
+
+## Check
+
+Use the [two-step correction test](../protocol.md) on the compact Guided model. Retain the second exported writer privately and bind its file in the receipt. Perform no extra training or selection. Verify first that packing the unmodified Guided checkpoint leaves every uncompressed payload byte unchanged. Reopen the corrected file in a process outside the project without any browser compiler. Independently recompile the same layout from the recovered weight tensors with the original compiler. Require identical executable, all inference tensors and static resources. Verify the unchanged surrounding document separately. Report all differences.
+
+Use the ten registered training lessons, in their existing order, with only the prescribed visible history before the supervised suffix. The target is absent from that history except where a lesson repeats an unnamed picture. For every case, open an actual draft, complete up to 32 new actions and compare updated Python and updated browser output, including halt, lift addresses, boundaries and returned pixels. Keep every short or failed answer. Compare before and after using the same Python runtime and record whether any answer changes and whether every target event was returned. The original full correction score remains a different measure.
+
+Test the whole path in a fresh offline Chromium process with the network blocked, on one CPU core, zero swap and at most 8 GiB, within one hour. Keep all pages and responses private. Publish hashes and counts. Expose the return path as a research feature only if the original release, draft and installed-package checks pass, the exact artifact tests pass, and the two runtimes agree on all ten responses. If any fail, keep the test and report the failure. Agreement with the local model is a transport result. Training performance says nothing about unseen questions.
