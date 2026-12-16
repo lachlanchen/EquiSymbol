@@ -1,0 +1,7 @@
+# Separators in the independent reading comparison
+
+The initial run stopped after 1,024 calls, before a joint release or access to answers. Its private log has SHA-256 `6725efa95dfda3da8d1e523040d48b17bf0e6da015902cc1760173586ad73255`. Two thin spaces in one English document had a valid advance on a printed page. The separate glyph control tried to render each as a complete paragraph, which the printer rejects.
+
+For this cohort the separated input keeps a single anonymous space for each supported whitespace stamp with positive advance and no ink, whenever the canonical table has no entry. Unknown ink, unsupported characters and whole-page printing retain their original behavior. This change applies across languages and inputs. All images, questions, document order, weights, decoding, scoring and criteria stay fixed. The interrupted run contributes no observations. The replacement starts at document one.
+
+Run `python -m research.visual_reading.spacing check` on the original inputs and archive the printed digest before inference. The check covers every passage and question, cell positions, ordinary glyph identities and both original page encodings. To reproduce the comparison or replay this cohort, use `python -m research.visual_reading.spacing visual_reading.emit CHECK_SHA new ...` or substitute the relevant research module and its arguments. The independent receipt links this change to the full release. The earlier page cohort retains its original printer.
