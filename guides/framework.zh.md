@@ -1,6 +1,6 @@
 # 用字形流读写语言
 
-[English](framework.md) · [在浏览器里试读](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=zh&sample=river) · [查看汉字的历史字形](https://lachlan.lazying.art/EquiSymbol/forms.html)
+[English](framework.md) · [在浏览器里试读](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=zh&sample=river) · [查看汉字的历史字形](https://lachlan.lazying.art/EquiSymbol/forms.html) · [对照印刷原图](browser-lines.md#在浏览器里看模型读到了什么)
 
 如果问题是“请先给我看水字的小篆，再看金文”，答案里最重要的是两幅图和它们的先后顺序。把两幅图都转写成“水”，读者想看的区别就消失了。EquiSymbol 让图形一直保留到回答出来。需要文字时，还可以再读出字形对应的编码。
 

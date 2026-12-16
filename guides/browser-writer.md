@@ -4,6 +4,8 @@ The application reads pictures, writes a sequence of pictures and can reuse its 
 
 The [release test](../evidence/stream-v1/page-encoder/writing/glyph-law/student/browser/protocol.md) compares responses with the full Python path. [The print check](../evidence/stream-v1/page-encoder/writing/glyph-law/student/browser/press.json) covers all 28,535 printed input characters, including space and line break. Both optical images for every character agree byte for byte with the Python training press on the recorded platform. The 37,729 possible drawings include 214 with multiple readings. These checks concern image handling. They cannot establish answer quality.
 
+The [optional page reader](browser-lines.md) locates marks in horizontal print and lets you compare proposed glyphs with the original cuts.
+
 ## From a question to a reply
 
 Open the exported file in an up-to-date browser with WebAssembly SIMD, workers and gzip decompression. Select **Text**, **Image** or **Token IDs**, enter a question and press **Write**. The input strip shows the actual units supplied to the model. A separate source field accommodates a short passage or image. The examples supply prompts only.

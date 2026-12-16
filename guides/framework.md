@@ -1,6 +1,6 @@
 # Build with the visual language model
 
-[中文](framework.zh.md) · [Ask the reader](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=en&sample=ferry) · [Compare historical forms](https://lachlan.lazying.art/EquiSymbol/forms.html?lang=en)
+[中文](framework.zh.md) · [Ask the reader](https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=en&sample=ferry) · [Compare historical forms](https://lachlan.lazying.art/EquiSymbol/forms.html?lang=en) · [Inspect printed input](browser-lines.md)
 
 An illustration of a character can be the answer. For example, a question about the seal and bronze forms of 水 calls for two different pictures in a specified order. Converting both pictures to the same character code would erase the distinction. EquiSymbol keeps the pictures through prediction. A spelling is an optional reading of the result.
 
