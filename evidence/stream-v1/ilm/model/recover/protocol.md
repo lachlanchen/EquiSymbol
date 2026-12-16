@@ -1,0 +1,10 @@
+# Move from a browser copy to a trainable writer
+
+The same compact writer should work in the [browser](../../../page-encoder/writing/glyph-law/student/browser/), in the [Python package](../protocol.md) and after [local training](../return/protocol.md). Publishing the writer twice would leave two files to synchronize. Test whether the installed package can recover the exact training checkpoint from the one portable file.
+
+## Procedure
+
+- Read a local document as bytes with a separately supplied file digest. Execute none of its code. Require the expected package layout, input and drawing alphabets, camera and fixed geometry. Use the compiler's layout function on distinct, exactly representable parameter indices to invert the packing. Verify a permutation, finite values, exact repacking and the separately supplied SHA-256 of the serialized writer. A changed alphabet, camera or target checkpoint must block the export. Never replace the source or an existing output.
+- On the terminal Guided browser release and the separately trained local edition, use the installed wheel in an isolated directory. For each document compare the emitted checkpoint with the actual original file byte for byte. Restore it using the public CPU loader. Confirm the writer count, camera count, returned checkpoint fingerprint and exact prediction history on the same authored request as the original. Check an unnamed image as well as a typed request. Also check the optional printed-line edition if released.
+- Preserve the original browser and Python evidence. If a release fails, do not advertise it as recoverable. A failed instruction to the model remains an incorrect answer even if its replays agree. A recovered model can start a new optimizer. The browser document contains no optimizer moments, learning schedule, text of old lessons or claim about their source.
+- Allow one core, eight GiB of host memory, zero swap and no GPU for at most one hour. Record all digests, requests, cost and applicable failures. Use only new authored questions in this check. It changes no language grade or choice of deployed model.
