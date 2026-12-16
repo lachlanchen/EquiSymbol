@@ -101,3 +101,29 @@ def test_real_partition_short_final_group():
     assert torch.isfinite(terms.transferred).all()
     terms.transferred.sum().backward()
     assert t.grad is None and all(torch.isfinite(p.grad).all() for p in a.parameters())
+
+
+def test_uniform_over_pictures_can_favor_single_symbol_for_loss_variance():
+    # Same probability for every picture despite a short last group.
+    # Root and local surprises cancel for a sampled joint symbol.
+    a, b, h, t = heads(TOTAL, 1)
+    with torch.no_grad():
+        for net in (a, b):
+            for p in net.parameters():
+                p.zero_()
+    tr = PartitionTutor(a, b)
+    plan = _plan(b.root(t) + b.bias, torch.tensor([DIRECT]), DIRECT, FAN)
+    by_group = torch.arange(a.groups)
+    expand = type(plan)(*(v.expand(a.groups, *v.shape[1:]) for v in plan))
+    scores = tr._score(h.expand(a.groups, -1), t.expand(a.groups, -1), expand, by_group)
+    full = -a.log_distribution(h)
+    assert (full.max() - full.min()).item() < 2e-6
+    mass = plan.others.softmax(-1)[0]
+    x = scores.transferred
+    v = mass @ ((x - mass @ x) ** 2)
+    assert v > 0.001 and full.var() < 1e-10
+    # A known conditional offset removes that size effect in the value.
+    # Leave the pre-registered transfer objective unchanged.
+    adjusted = x - plan.remainder * (a.log_size - mass @ a.log_size)
+    torch.testing.assert_close(mass @ adjusted, mass @ x)
+    assert (mass @ ((adjusted - mass @ adjusted) ** 2)).item() < 1e-10
