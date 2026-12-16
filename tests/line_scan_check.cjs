@@ -22,6 +22,31 @@ const digest = (cell) =>
 
 async function run() {
   const api = await scanner.restore(blob, read("atlas"));
+  let count = 0;
+  for (let n = 1; n <= 16384; n++) {
+    const tiles = scanner.windows(n);
+    let next = 0,
+      work = 0;
+    assert.equal(tiles.length, Math.max(1, Math.ceil((n - 23) / 489)));
+    for (const { a, b, at, to } of tiles) {
+      assert.equal(next, at);
+      assert.ok(
+        at < to && a <= at && to <= b && 0 <= a && b <= n && b - a <= 512,
+      );
+      assert.ok(a === 0 || 2 * at - 23 >= 2 * a);
+      assert.ok(b === n || 2 * (to - 1) + 23 < 2 * b);
+      next = to;
+      work += b - a;
+    }
+    assert.equal(next, n);
+    assert.equal(work, n + 23 * (tiles.length - 1));
+    const old = scanner.windows(n, 256);
+    assert.ok(work <= old.reduce((s, t) => s + t.b - t.a, 0));
+    count += tiles.length;
+  }
+  console.log("widths", 16384, "windows", count);
+  for (const invalid of [0, 16385, -1, 1.5, NaN])
+    assert.throws(() => scanner.windows(invalid));
   const specs = JSON.parse(fs.readFileSync(file("inventory.json"), "utf8"));
   const encode = read("codes");
   for (let i = 0; i < 28534; i++) {
@@ -34,7 +59,10 @@ async function run() {
     assert.equal(d.slot, i || null);
     assert.equal(d.errors, 2);
   }
-  for (const width of [2, 16, 128, 508, 512, 514, 672, 988, 1024, 2048]) {
+  for (const width of [
+    2, 16, 128, 508, 512, 514, 672, 988, 1024, 1026, 2000, 2002, 2004, 2048,
+    2980, 2982,
+  ]) {
     const band = {
       width,
       pixels: Uint8Array.from(
@@ -43,7 +71,7 @@ async function run() {
       ),
     };
     const first = api.predict(band, width > 1024 ? 373 : width / 2);
-    for (const cut of [51, 62, 256]) {
+    for (const cut of [0, 51, 62, 256]) {
       const other = api.predict(band, cut);
       assert.deepEqual(other.loc, first.loc);
       assert.deepEqual(other.symbols, first.symbols);

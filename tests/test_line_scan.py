@@ -75,7 +75,7 @@ def test_detector(tmp_path):
         check=True,
     )
     diffs = []
-    for w in [2, 16, 128, 508, 512, 514, 672, 988, 1024, 2048]:
+    for w in [2, 16, 128, 508, 512, 514, 672, 988, 1024, 1026, 2000, 2002, 2004, 2048, 2980, 2982]:
         i = np.arange(32 * w)
         band = ((i * 407 + 5641 + (i >> 3) * 23) % 256).reshape(1, 32, w)
         coords, h = net(torch.tensor(band, dtype=torch.float32) / 255)

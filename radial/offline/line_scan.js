@@ -324,6 +324,36 @@ const LineScan = (() => {
     return { width: 32, height: 32, rgba };
   }
 
+  // A length-n output has 2n input columns. A center at i depends on
+  // [2i-23,2i+23]. Keep 12 positions on the left and 11 on the right.
+  // A 512-site block may keep its outer margins at true page edges.
+  // See IlmTheory.LineHalo.optimal for the sharp count of independent
+  // windows. A positive override retains the old symmetric test path.
+  function windows(n, core = 0) {
+    requireValue(
+      Number.isInteger(n) && n > 0 && n <= 16384,
+      "Unsupported stride-two width",
+    );
+    requireValue(
+      Number.isInteger(core) &&
+        core >= 0 &&
+        (core <= 488 || (core === n && n <= 512)),
+      "Incorrect tile width",
+    );
+    const tiles = [];
+    for (let at = 0; at < n; ) {
+      const a = Math.max(0, at - 12);
+      const b = Math.min(n, core ? at + core + 12 : a + 512);
+      const to = core ? Math.min(n, at + core) : b === n ? n : b - 11;
+      requireValue(
+        a <= at && at < to && to <= b && b - a <= 512,
+        "Invalid retained region",
+      );
+      tiles.push({ a, b, at, to });
+      at = to;
+    }
+    return tiles;
+  }
   async function restore(files, atlas) {
     const { wasm, weights, checks } = files;
     requireValue(
@@ -343,7 +373,7 @@ const LineScan = (() => {
 
     // The location head sees the columns [2j-23, 2j+23]. Copy complete
     // halos before inference, then suppress neighboring peaks once per line.
-    function predict(band, core = 256) {
+    function predict(band, core = 0) {
       const { width: w, pixels } = band;
       requireValue(
         w > 0 && w <= 32768 && w % 2 === 0 && pixels.length === w * 32,
@@ -352,17 +382,8 @@ const LineScan = (() => {
       const n = w / 2,
         loc = new Float32Array(4 * n),
         symbols = new Float32Array(104 * n);
-      requireValue(
-        Number.isInteger(core) &&
-          core > 0 &&
-          (core <= 488 || (core === n && n <= 512)),
-        "Incorrect tile width",
-      );
-      for (let at = 0; at < n; at += core) {
-        const to = Math.min(at + core, n),
-          a = Math.max(0, at - 12),
-          b = Math.min(n, to + 12),
-          width = 2 * (b - a);
+      for (const { a, b, at, to } of windows(n, core)) {
+        const width = 2 * (b - a);
         for (let y = 0; y < 32; y++) {
           const row = w * y + 2 * a;
           for (let k = 0; k < width; k++)
@@ -463,6 +484,7 @@ const LineScan = (() => {
     normalize,
     centers,
     boxes,
+    windows,
     correct,
     restore,
   });
