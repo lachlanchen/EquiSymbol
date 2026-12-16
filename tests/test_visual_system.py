@@ -150,3 +150,43 @@ def test_one_predeclared_choice():
         choose(d, reading, paint, dict(ctx, eligible=False))
     with pytest.raises(ValueError):
         choose(d, reading, paint, ctx, dict(folded, passes="yes"))
+
+
+def test_end_to_end_uses_images_intervals_and_stops_not_timing():
+    from copy import deepcopy
+    from research.one_model.verify import compare
+
+    urls = [
+        {
+            "value": {
+                "call": "read",
+                "view": view,
+                "scan": {"boxes": [[i, 1, 3, 4]]},
+                "encoded": ["x", "y"],
+                "result": {"left": i, "spelling": "a"},
+            },
+            "seconds": 0.012,
+        }
+        for view in ("glyph", "clean", "jpeg")
+        for i in range(64)
+    ] + [
+        {"value": {"call": kind, "stop": "complete", "pixels": "p"}}
+        for kind in ("draw", "write")
+        for _ in range(16)
+    ]
+    second = deepcopy(urls)
+    second[0]["seconds"] = 100
+    assert compare(urls, second)["passed"]
+    second[0]["value"]["scan"]["boxes"][0][0] += 1
+    second[65]["value"]["result"]["left"] += 1
+    second[66]["value"]["result"]["spelling"] = "b"
+    second[129]["value"]["encoded"][1] = "z"
+    second[-17]["value"]["pixels"] = "f"
+    second[-1]["value"]["stop"] = "limit"
+    out = compare(urls, second)
+    assert not out["passed"]
+    assert out["equal"] == {"read-clean": 62, "read-jpeg": 63, "read-glyph": 63, "draw": 15, "write": 15}
+    with pytest.raises(ValueError):
+        compare(urls, second[:-1])
+    with pytest.raises(AssertionError):
+        compare(urls[:-1], second[:-1])
