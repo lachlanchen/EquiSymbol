@@ -170,7 +170,7 @@ def execute(fit, guided):
         inventory.update(
             task_vector=query.vector.numel(), with_query=inventory["total"] + query.vector.numel()
         )
-        storage = read(located.plan.app.BASE)["library"]
+        storage = read(located.Path(located.plan.app.BASE))["library"]
         resources = {s: located.Path(storage[s]).stat().st_size for s in ("file", "pictures")}
         with closing(old.plan.app.library()) as shelf:
             library = Library(query, located.Index(shelf, source.joint), model=model.context)
