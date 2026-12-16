@@ -1,0 +1,19 @@
+# Keep the native print of both applications
+
+## Which question marks were lost?
+
+The [two-model comparison](../) left 175 questions with changed pixels. The compact writer has 28,535 normal pictures. For other code points the same press constructs a six-digit boxed picture. We expect at least some of those pictures to appear in the historical questions. A second problem is startup. Building the original bridge cost about one second in the [inventory audit](../map.json).
+
+Keep the primary comparison and the registered writer experiment unchanged. This engineering follow-up reuses the same public edition, original decision archive and questions. It tests compatibility and cost. No claim of learning from these questions is possible.
+
+## A single visual conversion
+
+Build one relation on the full destination inventory. Use the public writer's usual mark for every character in the historical print, even when that mark is the fallback picture. Use a short index to find possible source pictures. Decide equality from the full physical cells, never just the index. A request supplies only RGBA values and dimensions. No code point, keyboard input, token or accessible name can choose a match. Preserve the original view. If there are no matching pictures or more than one distinct destination, leave the image untouched. Compare with a plain enumeration of the same relation. Typed marks missing from both lists and unassigned user pictures may still share ink with a known item. Preserve them in the original view.
+
+1. Check all native writer cells, every extra fallback image with a destination and one changed pixel per source cell. Confirm dimensions, opacity, exact recovery or preservation, deliberate index collisions, conflicting renderings, unlisted or malformed cells and a synthetic destination alias. Count unresolved pictures, collisions with a normal source and conflicting targets. Compare all indices and output bytes to an independent Python enumeration.
+2. On one CPU process in Node.js measure construction then conversion of every destination's native writer mark. Compare the new algorithm and the initial public algorithm on the original common characters. Use five trials in alternating order and report the median wall time of each operation. Time input rasterization outside each comparison. Report implementation sizes, algorithmic buffer lengths and the combined audit peak separately. Make a speed claim only on identical outputs for the common set.
+3. Use the same previously scored 6,882 questions. Independently verify the correspondence of every reconstructed question cell against the earlier handoff, including those that differed from atlas print. Count writer fallback occurrences separately from characters outside the atlas. Bind the complete extended browser outputs before joining earlier replies. Replay the 46-byte visual addresses and returned pictures. Check both full scores and semantic addresses. No selection or retraining.
+
+Require identical portable question pixels, physical deliveries, stop decisions and address scores on all 6,882, exact agreement on the complete conversion test including all unknown cases, and no increase in the median conversion or construction time before preferring this extension over the original for the separate user interface. A failure leaves the earlier handoff available. For the original 32 paired requests keep the initial handoff for all three writing conditions. If the chosen atlas page changes under this follow-up, retain the earlier cases and report any affected examples separately.
+
+Use one CPU core, no accelerator, 8 GiB memory, zero swap and an hour per stage. Record any stage error. Preserve completed comparisons, including negative results. Publish aggregate measurements and hashes, keeping original questions and individual answers local.
