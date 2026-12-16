@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src /*STUDY_NETWORK*/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>EquiSymbol · Glyph study</title>
+<style>/*STUDY_CSS*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 6-6 5 5 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
+</defs></svg>
+<div id="fixture" hidden>Interface test · Development weights</div>
+<header>
+  <div class="wrap mast">
+    <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" rx="9" width="42" height="42" fill="currentColor"/><path stroke="#fffaf0" fill="none" stroke-width="3.3" stroke-linecap="square" d="M11 12h23M11 22h13M11 32h23M32 19v6"/></svg>EquiSymbol</div>
+    <span class="mast-label" data-t="study">Glyph study</span>
+    <nav>
+      <span id="local" class="chip"><span></span><b id="net">Loading</b></span>
+      <button id="lang" type="button">中文</button>
+      <button id="about" type="button"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span data-t="about">About</span></button>
+    </nav>
+  </div>
+  <div class="bar"><i id="progress"></i></div>
+</header>
+<main class="wrap">
+  <div class="status" id="status" role="status" hidden></div>
+  <div id="desk">
+    <section class="left">
+      <div class="overline"><span>01</span><h1 data-t="query">Question</h1></div>
+      <div class="tabs" role="group" aria-label="Input">
+        <button data-tab="text" aria-pressed="true" data-t="typed">Text</button>
+        <button data-tab="image" aria-pressed="false" data-t="image">Image</button>
+        <button data-tab="tokens" aria-pressed="false" data-t="tokens">Tokens</button>
+        <button data-tab="draft" aria-pressed="false" data-t="draft">Draft</button>
+      </div>
+      <div class="editor">
+        <div data-mode="text">
+          <textarea id="question" rows="3" maxlength="2048" aria-label="Question" lang="" spellcheck="false"></textarea>
+          <div class="samples"><span data-t="try">Try</span><div id="examples"></div></div>
+        </div>
+        <div data-mode="image" hidden>
+          <label class="upload" id="drop"><svg class="icon" aria-hidden="true"><use href="#box"/></svg><span id="fileName">Choose a page or paste a picture</span><input id="photo" type="file" accept="image/png,image/webp,image/jpeg"></label>
+          <div class="spread">
+            <select id="layout" aria-label="Layout">
+              <option value="lines" data-t="lines">Printed lines</option>
+              <option value="flat" data-t="flat">Print, no line breaks</option>
+              <option value="mark" data-t="shapemode">One whole sign</option>
+              <option value="cuts" data-t="cuts">Original crops</option>
+              <option value="geometry" data-t="geo">Spacing only</option>
+            </select>
+            <button id="tryPrint" class="textlink" data-t="tryPrint">Sample page</button>
+          </div>
+        </div>
+        <div data-mode="tokens" hidden>
+          <textarea id="codes" rows="3" aria-label="Content IDs" spellcheck="false"></textarea>
+          <p class="note" data-t="codes">Native content IDs, separated by spaces or commas.</p>
+        </div>
+        <div data-mode="ink" hidden>
+          <p class="note" data-t="hand">The marks below are the question. Change them directly or choose another input above.</p>
+        </div>
+        <div data-mode="draft" hidden>
+          <label class="upload"><svg class="icon" aria-hidden="true"><use href="#box"/></svg><span id="draftName">Open a draft PNG</span><input id="draftFile" type="file" accept="image/png"></label>
+          <p class="note" data-t="draftNote">Restore the pictures and decisions exactly as saved.</p>
+        </div>
+      </div>
+      <div class="readbar">
+        <button id="ask" class="mainbtn" disabled><span id="askLabel">Read question</span><svg class="icon"><use href="#go"/></svg></button>
+        <button id="crop" class="square" type="button" title="Upload a page"><svg class="icon"><use href="#box"/></svg></button>
+      </div>
+      <div id="input" hidden>
+        <div class="striptitle"><h2 data-t="stream">Input glyphs</h2><span id="count" class="mono"></span></div>
+        <div id="smallView"><div id="measure" hidden><canvas id="page"></canvas><p class="note" id="boxes"></p></div></div>
+        <div id="instrip" class="inline"></div>
+        <p id="inputHint" class="note"></p>
+        <details id="compare">
+          <summary data-t="compare">See both readers’ inputs</summary>
+          <span class="hint" data-t="atlasPrint">Atlas print</span>
+          <div id="converted" class="inline"></div>
+          <p class="note" id="deskMeta"></p>
+          <span class="hint" data-t="inputCodes">Exact token reading</span>
+          <code id="tokens" dir="ltr"></code>
+        </details>
+        <div class="links">
+          <button id="toCode" data-t="toCode">Use IDs</button>
+          <button id="edit" data-t="edit">Edit a mark</button>
+          <button id="saveQ"><svg class="icon"><use href="#down"/></svg><span data-t="sheet">Sheet</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="right" id="atlas">
+      <div class="overline"><span>02</span><h2 data-t="entry">Historical forms</h2><div class="hint" id="vlabel" data-t="atlas">Atlas reader</div></div>
+      <div id="waiting"><span class="emptycross" aria-hidden="true"></span><p id="wait" role="status">Opening the readers…</p></div>
+      <div id="selection" hidden>
+        <div class="heading"><div id="subject"></div>
+        <div><p class="headtext" id="head"></p><p id="gloss"></p></div>
+        <button id="saveAtlas" class="smallbtn"><svg class="icon"><use href="#down"/></svg><span data-t="response">Reply</span></button></div>
+        <div id="forms"></div>
+        <div id="sampleView" hidden><h3 id="measureText"></h3><p id="measured" dir="auto"></p></div>
+        <div id="visualMatches" hidden></div>
+        <p class="note" id="atlasNote"></p>
+        <details id="directory"><summary data-t="all">Complete entry and image credits</summary>
+          <div id="all"></div>
+        </details>
+      </div>
+    </section>
+  </div>
+  <section id="writing">
+    <div class="overline"><span>03</span><h2 data-t="writer">Visual writer</h2><div class="hint" id="writerSize">4.11 M</div></div>
+    <div class="controls">
+      <p id="writerNote"></p>
+      <div class="action">
+        <select id="mode" aria-label="Writer context">
+          <option value="page" data-t="context">Include entry</option>
+          <option value="question" data-t="alone">Question only</option>
+        </select>
+        <button id="write" class="mainbtn dark" disabled><span data-t="write">Write</span><svg class="icon"><use href="#go"/></svg></button>
+        <button id="cancel" class="smallbtn" hidden data-t="cancel">Stop</button>
+      </div>
+    </div>
+    <div id="answer" hidden>
+      <div id="outstrip" class="inline"></div>
+      <div id="reading" dir="auto"></div>
+      <p class="note" id="stop"></p>
+      <details id="trace"><summary data-t="trace">Source positions and output IDs</summary>
+        <div id="used" class="inline"></div><code id="outcodes" dir="ltr"></code><ol id="events"></ol>
+      </details>
+      <div id="continue">
+        <label><span data-t="through">Keep decisions</span> <input id="through" type="number" min="0" value="0" max="256"></label>
+        <button id="resume" class="smallbtn" data-t="resume">Continue</button>
+        <div class="links">
+          <button id="editOut" data-t="editInk">Edit ink</button><button id="asQ" data-t="reuse">Use as question</button>
+          <button id="saveA" data-t="saveA">Reply PNG</button>
+          <button id="saveDraft" data-t="saveDraft">Save draft</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><span data-t="foot">Your inputs stay in this browser.</span><button id="credits" data-t="sources">Model and sources</button></footer>
+</main>
+<dialog id="viewer">
+  <div class="spread"><h2 id="caption"></h2><button class="square" data-close aria-label="Close"><svg class="icon"><use href="#exit"/></svg></button></div>
+  <div id="detail"></div>
+</dialog>
+<dialog id="information">
+  <div class="spread"><h2 data-t="sources">Model and sources</h2><button class="square" data-close aria-label="Close"><svg class="icon"><use href="#exit"/></svg></button></div>
+  <section id="origin"></section>
+  <details><summary data-t="credit">Illustration credits</summary><div id="sourceList"></div></details>
+  <details><summary data-t="license">Licences</summary><pre id="notice"></pre><pre>/*STUDY_NOTICES*/</pre></details>
+</dialog>
+<script id="study-manifest" type="application/json">/*STUDY_META*/</script>
+<!--STUDY_ASSETS-->
+<script type="text/plain" id="pen-worker">/*STUDY_WORKER*/</script>
+<script>/*STUDY_BOOT*/</script>
+<script>
+"use strict";
+window.EquiSymbolStudy = (() => {
+  let pending;
+  async function assemble(){
+    await StudyAssets.ensure("pen");
+    /*STUDY_MODELS*/
+  }
+  return Object.freeze({open:()=>pending??(pending=assemble().catch(e=>{pending=null;throw e;}))});
+})();
+</script>
+<script>/*STUDY_APP*/</script>
+</body></html>
