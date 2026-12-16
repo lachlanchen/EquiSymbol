@@ -1,0 +1,215 @@
+{
+  "job": {
+    "arm": "text",
+    "trial": "72652e6d8de5b8fbd67ed0a5b79ef12aa9a4bf16424b876f181ecc4d67945cf5",
+    "teacher": "35aa022fa4a9ae12b2c3b562a038f4f4935106eb59afe2fb5801aa110101cfe1",
+    "seed": 602901,
+    "total": 14830,
+    "parameters": 16377335,
+    "parent": "fc02972288c7ee77983c893c56577fa00903c213f0dadaf433b9e1a2926aa565",
+    "initial_model": "6cd8cd0e63b880da03dd33cf8888063e12f709a7593338302508bf576155475a",
+    "initial": "393ade964067fe5b7c95c7b6620362913d73c3bda9cdcad4a0961a52dedb8ae6",
+    "windows": {
+      "steps": 32768,
+      "seed": 8122701,
+      "bytes_sha256": "b2de9f46106003e484b05db788fcf8ba4468f4a48236489e593936954b7ec689",
+      "slots": 3221225472,
+      "groups": {
+        "early-books": {
+          "available": 40160,
+          "unique": 40160,
+          "repeated": 0,
+          "windows": 40160
+        },
+        "minimind": {
+          "available": 626838,
+          "unique": 175060,
+          "repeated": 0,
+          "windows": 175060
+        },
+        "wikipedia-en": {
+          "available": 1357713,
+          "unique": 315980,
+          "repeated": 0,
+          "windows": 315980
+        },
+        "wikipedia-zh": {
+          "available": 1353607,
+          "unique": 504038,
+          "repeated": 0,
+          "windows": 504038
+        },
+        "cosmopedia": {
+          "available": 1665038,
+          "unique": 310002,
+          "repeated": 0,
+          "windows": 310002
+        },
+        "csg": {
+          "available": 872375,
+          "unique": 292359,
+          "repeated": 0,
+          "windows": 292359
+        },
+        "fineweb": {
+          "available": 4867281,
+          "unique": 906207,
+          "repeated": 0,
+          "windows": 906207
+        },
+        "stories": {
+          "available": 2847978,
+          "unique": 307543,
+          "repeated": 0,
+          "windows": 307543
+        },
+        "library": {
+          "available": 95181,
+          "unique": 95181,
+          "repeated": 0,
+          "windows": 95181
+        },
+        "finemath": {
+          "available": 1787046,
+          "unique": 332718,
+          "repeated": 0,
+          "windows": 332718
+        },
+        "more-wiki": {
+          "available": 1111881,
+          "unique": 258767,
+          "repeated": 0,
+          "windows": 258767
+        },
+        "more-csg": {
+          "available": 869961,
+          "unique": 291550,
+          "repeated": 0,
+          "windows": 291550
+        },
+        "textbooks": {
+          "available": 1660196,
+          "unique": 364739,
+          "repeated": 0,
+          "windows": 364739
+        }
+      }
+    },
+    "torch": "2.11.0+cu130"
+  },
+  "step": 14830,
+  "runs": [
+    {
+      "invocation": "6743b4b132804db587cc102cd2a904cf",
+      "device": 0,
+      "start": 0,
+      "before": {
+        "time": 1797459160.4141355,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 705737783568
+          }
+        ]
+      },
+      "cursor": null,
+      "after": {
+        "time": 1797459550.0213954,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 705846696747
+          }
+        ]
+      },
+      "cost": {
+        "wall_seconds": 392.4898444805294,
+        "cpu_seconds": 392.529608947,
+        "allocated": 8205170688,
+        "reserved": 8497659904,
+        "name": "NVIDIA GeForce RTX 4090 D",
+        "cgroup_peak": 4850360320,
+        "swap": 0
+      }
+    }
+  ],
+  "parameters": 16377335,
+  "examples": 472448,
+  "paired": 120584,
+  "cells": 271483020,
+  "visual_positions": 45539328,
+  "time_updates": 356.06821601465344,
+  "final": "200fbe6ff7f2d6db6300cfb5f4a86d3e7a3f87af589828d076ff3d96f042fcea",
+  "weights": "84e488aa48528bce3ac93c63629a76b4672fdbdd823d6e16d1301055827eb97a",
+  "file": ".local/stream-v1/glyph-context/text/weights.safetensors",
+  "bytes": 61882220,
+  "history": "9ceef9852038931860fa3a9b763d337bebb7a1a592e11f51c3d3eae4144bc7d3",
+  "cursor": "3007b28c046136861672af4aa0e1563de0e09f621eb1f08f1aad2f366b920abb",
+  "checkpoint": "8bd7cac8bced277669df912ef2e3934cd3a419dc61bf7a3945030e879c4e791a",
+  "last": {
+    "first": 14721,
+    "last": 14830,
+    "seconds": 2.715428499504924,
+    "norm": 24.55701873952692,
+    "restoration": {
+      "steps": 13,
+      "loss": 3.994402610338651,
+      "probes": 69779,
+      "clean": 0.996030324309606,
+      "latent_distance": 0.0,
+      "teacher_kl": 0.0,
+      "hidden": {
+        "n": 59816,
+        "exact": 24726,
+        "rate": 0.4133676608265347,
+        "pixel_mse": 0.0189758209967272,
+        "nll": 3.497274731703265
+      },
+      "visible": {
+        "n": 9963,
+        "exact": 9791,
+        "rate": 0.9827361236575328,
+        "pixel_mse": 0.004518947794675995,
+        "nll": 0.10119326291978809
+      }
+    },
+    "examples": 3501,
+    "cells": 2135592,
+    "paired": 716,
+    "exact": 2670,
+    "rate": 0.7626392459297343,
+    "nll": 0.9232019706645443,
+    "both": 518,
+    "same": 552,
+    "hellinger": 0.1677134845343382,
+    "supervised": 1.0606207945130088,
+    "total": 2.1364731766960836,
+    "mask": 127425,
+    "repeated": 1897688,
+    "hidden_repeated": 114413,
+    "target_energy": 0.9655273891125593,
+    "forecast_energy": 0.37865213496708416,
+    "distance": 0.5846538053136484,
+    "inner": 0.3797628589729205
+  },
+  "inventory": {
+    "trunk": 13147520,
+    "camera": 908352,
+    "drawing": 262912,
+    "spelling": 460117,
+    "selection": 1598434
+  },
+  "readout": "c790ed00f69a9d45717fe30ae70a45b81c4dced43065d01a9631f8d360c09fee",
+  "trainable": 15083394,
+  "forecasts": {
+    "target_energy": 0.9075584276438295,
+    "forecast_energy": 0.2859174598272459,
+    "inner": 0.2873373794316591,
+    "distance": 0.6188011291253124,
+    "hidden_repeated": 13761247,
+    "repeated": 234672112,
+    "masked": 15656710
+  }
+}

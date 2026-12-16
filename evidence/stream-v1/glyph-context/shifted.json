@@ -1,0 +1,215 @@
+{
+  "job": {
+    "arm": "shifted",
+    "trial": "72652e6d8de5b8fbd67ed0a5b79ef12aa9a4bf16424b876f181ecc4d67945cf5",
+    "teacher": "35aa022fa4a9ae12b2c3b562a038f4f4935106eb59afe2fb5801aa110101cfe1",
+    "seed": 602901,
+    "total": 14830,
+    "parameters": 16377335,
+    "parent": "fc02972288c7ee77983c893c56577fa00903c213f0dadaf433b9e1a2926aa565",
+    "initial_model": "6cd8cd0e63b880da03dd33cf8888063e12f709a7593338302508bf576155475a",
+    "initial": "393ade964067fe5b7c95c7b6620362913d73c3bda9cdcad4a0961a52dedb8ae6",
+    "windows": {
+      "steps": 32768,
+      "seed": 8122701,
+      "bytes_sha256": "b2de9f46106003e484b05db788fcf8ba4468f4a48236489e593936954b7ec689",
+      "slots": 3221225472,
+      "groups": {
+        "early-books": {
+          "available": 40160,
+          "unique": 40160,
+          "repeated": 0,
+          "windows": 40160
+        },
+        "minimind": {
+          "available": 626838,
+          "unique": 175060,
+          "repeated": 0,
+          "windows": 175060
+        },
+        "wikipedia-en": {
+          "available": 1357713,
+          "unique": 315980,
+          "repeated": 0,
+          "windows": 315980
+        },
+        "wikipedia-zh": {
+          "available": 1353607,
+          "unique": 504038,
+          "repeated": 0,
+          "windows": 504038
+        },
+        "cosmopedia": {
+          "available": 1665038,
+          "unique": 310002,
+          "repeated": 0,
+          "windows": 310002
+        },
+        "csg": {
+          "available": 872375,
+          "unique": 292359,
+          "repeated": 0,
+          "windows": 292359
+        },
+        "fineweb": {
+          "available": 4867281,
+          "unique": 906207,
+          "repeated": 0,
+          "windows": 906207
+        },
+        "stories": {
+          "available": 2847978,
+          "unique": 307543,
+          "repeated": 0,
+          "windows": 307543
+        },
+        "library": {
+          "available": 95181,
+          "unique": 95181,
+          "repeated": 0,
+          "windows": 95181
+        },
+        "finemath": {
+          "available": 1787046,
+          "unique": 332718,
+          "repeated": 0,
+          "windows": 332718
+        },
+        "more-wiki": {
+          "available": 1111881,
+          "unique": 258767,
+          "repeated": 0,
+          "windows": 258767
+        },
+        "more-csg": {
+          "available": 869961,
+          "unique": 291550,
+          "repeated": 0,
+          "windows": 291550
+        },
+        "textbooks": {
+          "available": 1660196,
+          "unique": 364739,
+          "repeated": 0,
+          "windows": 364739
+        }
+      }
+    },
+    "torch": "2.11.0+cu130"
+  },
+  "step": 14830,
+  "runs": [
+    {
+      "invocation": "a566a76e9113449380bc5d106bb2dd51",
+      "device": 0,
+      "start": 0,
+      "before": {
+        "time": 1797458757.249833,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 705627936419
+          }
+        ]
+      },
+      "cursor": null,
+      "after": {
+        "time": 1797459147.571374,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 705737030120
+          }
+        ]
+      },
+      "cost": {
+        "wall_seconds": 392.70489416085184,
+        "cpu_seconds": 394.072583431,
+        "allocated": 8205170688,
+        "reserved": 8497659904,
+        "name": "NVIDIA GeForce RTX 4090 D",
+        "cgroup_peak": 3746496512,
+        "swap": 0
+      }
+    }
+  ],
+  "parameters": 16377335,
+  "examples": 472448,
+  "paired": 120584,
+  "cells": 271483020,
+  "visual_positions": 45539328,
+  "time_updates": 357.096333688125,
+  "final": "dc8a2cf13db8421b4ceba8afc349fde7921f3424bc7c78d3cfa3d33562ee10d7",
+  "weights": "4392d5c3a5e5610d92d75aadb387b0f4aaa66d62e1390d488d7722d4747d1488",
+  "file": ".local/stream-v1/glyph-context/shifted/weights.safetensors",
+  "bytes": 61882220,
+  "history": "4ef0a8c40ca0f4717fdd9c0b6665b4190b2496b2ce01f966410885f0c1cd873f",
+  "cursor": "b3ac5898f3539c384970617074e62430b355cb758bea59fd5862a72a86e8b850",
+  "checkpoint": "60b741a85df0d1aa778a3197efaebe2a32c68d9cc509cd86c383777388570df6",
+  "last": {
+    "first": 14721,
+    "last": 14830,
+    "seconds": 2.704474251717329,
+    "norm": 25.18010775826194,
+    "restoration": {
+      "steps": 13,
+      "loss": 4.004957510874822,
+      "probes": 69779,
+      "clean": 0.996030324309606,
+      "latent_distance": 0.0,
+      "teacher_kl": 0.0,
+      "hidden": {
+        "n": 59816,
+        "exact": 24553,
+        "rate": 0.410475458071419,
+        "pixel_mse": 0.01899376249702375,
+        "nll": 3.507332773630801
+      },
+      "visible": {
+        "n": 9963,
+        "exact": 9790,
+        "rate": 0.9826357522834488,
+        "pixel_mse": 0.004446967280103681,
+        "nll": 0.10321300900581909
+      }
+    },
+    "examples": 3501,
+    "cells": 2135592,
+    "paired": 716,
+    "exact": 2634,
+    "rate": 0.7523564695801199,
+    "nll": 0.9604566182384693,
+    "both": 505,
+    "same": 547,
+    "hellinger": 0.17150873536837166,
+    "supervised": 1.1007540447468107,
+    "total": 2.7032864716919986,
+    "mask": 127425,
+    "repeated": 1897688,
+    "hidden_repeated": 114413,
+    "target_energy": 0.9587826954544079,
+    "forecast_energy": 0.03714696246678483,
+    "distance": 0.9206080755662038,
+    "inner": 0.03766078661840287
+  },
+  "inventory": {
+    "trunk": 13147520,
+    "camera": 908352,
+    "drawing": 262912,
+    "spelling": 460117,
+    "selection": 1598434
+  },
+  "readout": "c790ed00f69a9d45717fe30ae70a45b81c4dced43065d01a9631f8d360c09fee",
+  "trainable": 15083394,
+  "forecasts": {
+    "target_energy": 0.8927461358165367,
+    "forecast_energy": 0.03220581005406556,
+    "inner": 0.03232012939430991,
+    "distance": 0.8603116878037387,
+    "hidden_repeated": 13761247,
+    "repeated": 234672112,
+    "masked": 15656710
+  }
+}
