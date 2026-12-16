@@ -39,6 +39,9 @@ MODULES = [
     "ilm",
     "visual_features",
     "visual_cache",
+    "visual_moments",
+    "visual_runs",
+    "uncertain_page",
 ]
 SIZES = {"local": 20_732_233, "joint": 21_156_826}
 OUT = cache.PUBLIC / "deployment.json"
@@ -83,6 +86,7 @@ def pin(result, proof):
 
 def payload(spec, assets):
     body = wheel.collect()
+    body[wheel.PACKAGE + "visual_runs.cpp"] = wheel.read("equisymbol/visual_runs.cpp")
     parent = wheel.PACKAGE + str(wheel.EYE / "visual") + "/"
     model = wheel.encode(spec)
     for name, p in assets.items():

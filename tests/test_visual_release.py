@@ -51,12 +51,29 @@ def test_package(tmp_path, monkeypatch):
     assert w.VERSION == version and b.name == a["filename"]
     assert a["reproducible"]
     with ZipFile(b) as z:
-        assert "equisymbol/visual_language.py" in z.namelist()
+        for mod in ("visual_language", "visual_moments", "visual_runs", "uncertain_page"):
+            assert f"equisymbol/{mod}.py" in z.namelist()
+        assert z.read("equisymbol/visual_runs.cpp") == w.read("equisymbol/visual_runs.cpp")
         assert "equisymbol/radial/ilm/small_pen.py" in z.namelist()
         assert all("research/" not in f for f in z.namelist())
         assert (
             z.read("equisymbol/models/glyph-stream/visual/model.sha256").decode().strip() == a["model"]
         )
+
+    # Load the installed model code and optional optical kernel in isolation.
+    release.old.invoke(
+        [
+            "-c",
+            release.old.BOOT
+            + """import pathlib
+import equisymbol.uncertain_page as inference
+assert pathlib.Path(inference.__file__).is_relative_to(pathlib.Path('package').resolve())
+p=inference.expected([0], [[1.]])
+assert p.shape==(2,18) and p[:,8:].sum()==4
+""",
+        ],
+        tmp_path,
+    )
 
 
 def test_transfer():
