@@ -149,7 +149,7 @@ class Reader(OpticalReader):
         return cls(model.eval().requires_grad_(False).to(device), frozen, arm, checksum)
 
     @torch.inference_mode()
-    def complete(self, folio, hidden):
+    def _predict(self, folio, hidden):
         """Hide arbitrary positions before measurement. Keep the caller's requested order."""
         if not isinstance(folio, Folio) or not 1 <= len(folio) <= CELLS:
             raise ValueError("Supply a glyph stream within capacity")
@@ -171,10 +171,22 @@ class Reader(OpticalReader):
         if visible:
             data[0, visible] = optical(self.eye, [folio.cells[i] for i in visible])
         sites = torch.tensor([indices], device=self.device)
-        ink, scores = self.layer.restore(data.to(self.device), roles.to(self.device), sites)
+        latent = self.layer.measurement(data.to(self.device), roles.to(self.device), sites)
+        ink = self.layer.canvas(latent)
         raw = (ink * 255).round().to(torch.uint8)[0]
         rgba = (255 - raw).reshape(-1, 16, 16, 1).expand(-1, -1, -1, 4).clone()
         rgba[..., 3] = 255
         pictures = Folio(tuple(Glyph(16, 16, x.tobytes(), method="context") for x in rgba.cpu().numpy()))
-        values, logp = modes(scores[0])
+        return pictures.strip_labels(), raw
+
+    @torch.inference_mode()
+    def render(self, folio, hidden):
+        """Return only committed glyphs. The spelling network does not run."""
+        return self._predict(folio, hidden)[0]
+
+    @torch.inference_mode()
+    def complete(self, folio, hidden):
+        """Obtain an optional name from exactly the bytes in each emitted image."""
+        pictures, raw = self._predict(folio, hidden)
+        values, logp = modes(self.layer.name(raw.float() / 255))
         return Reading(pictures, tuple(tuple(a) for a in values.tolist()), tuple(logp.tolist()))
