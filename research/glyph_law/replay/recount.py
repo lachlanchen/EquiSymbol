@@ -58,6 +58,11 @@ def check(row, route, index, idx, case):
         assert 1 <= cost["calls"] <= cost["examined"] <= cost["tentative"] <= 4 * cost["calls"]
         assert sum(e.begin is not None for e in answer.decisions.events) <= cost["copies"]
         assert 0 <= cost["drawings_repaired"] <= cost["examined"] - cost["copies"]
+        repairs = cost["copies"] + cost["drawings_repaired"]
+        assert repairs <= cost["calls"]
+        assert 4 * cost["calls"] <= cost["examined"] + 3 * (repairs + 1)
+        if not repairs:
+            assert cost["calls"] == (cost["examined"] + 3) // 4
     return answer
 
 
