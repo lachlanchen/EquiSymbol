@@ -26,4 +26,4 @@ The prediction gradient therefore changed the internal comparison in the intende
 
 ## Verification
 
-We restored the terminal forecast heads from the three training snapshots. On the first eligible pair in each group the native draw history also matched the public feedback path. A [separate calculation](recount.json) reproduced the [measured margins](result.json) to within $3.34\times10^{-16}$. Maximum error in the additive decomposition was $8.33\times10^{-17}$. The first pass took 510 seconds on one CPU core with peak group memory 2.94 GiB and zero swap. The deployed writer carries no forecast head.
+We restored the terminal forecast heads from the three training snapshots. On the first eligible pair in each group the native draw history also matched the public feedback path. A [separate calculation](recount.json) reproduced the [measured margins](result.json) to within $3.34\times10^{-16}$. Maximum error in the additive decomposition was $8.33\times10^{-17}$. The first pass took 510 seconds on one CPU core with peak group memory 2.93 GiB and zero swap. The deployed writer carries no forecast head.

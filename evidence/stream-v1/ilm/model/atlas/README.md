@@ -26,7 +26,7 @@ The [full enumeration](map.json) reached the ceiling of 28,032 correct matches. 
 
 ## What remains different
 
-We [recorded both views](freeze.json) for each of 6,882 questions before joining the earlier answers. The two runs made 13,764 decisions in one offline Chromium session. Its only page request was a local file. The run took 70.0 seconds with one CPU core and a peak of 2.05 GiB including the browser. A separate [replay](../../../../../research/ilm_model/atlas/score.py) reconstructed the input images, decoded the output addresses and verified the returned picture bytes for all three conditions.
+We [recorded both views](freeze.json) for each of 6,882 questions before joining the earlier answers. The two runs made 13,764 decisions in one offline Chromium session. Its only page request was a local file. The run took 70.0 seconds with one CPU core and a peak of 2.045 GiB including the browser. A separate [replay](../../../../../research/ilm_model/atlas/score.py) reconstructed the input images, decoded the output addresses and verified the returned picture bytes for all three conditions.
 
 Of 264,852 input positions, 227,864 were converted, 36,813 already matched and 175 had no destination. The converted question matched the original atlas image in 6,707 cases. All 6,707 preserved the complete decisions and scores. Across the full set, 169 correct atlas replies were lost and none gained. The simplified-character comparison covers 225 instructions in each language, with 35 changed question images in each set. Exact replies fell from 218 to 183 and from 206 to 174.
 
