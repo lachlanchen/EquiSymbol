@@ -49,4 +49,4 @@ On OPUS and FLORES, 54 and 87 of Ahead’s English replies reached the 192-decis
 
 The [new output archive](translations/freeze.json) binds all three sets of replies to the [earlier release](../translations/freeze.json). The scorer rechecked every original group against its [published scores](../translations/result.json). The raw answers remain private. See [the scorer](../../../../../../research/glyph_law/future/translations.py) for the complete calculation.
 
-[Reading, arithmetic and illustrated entry results](retention/)
+[Reading, arithmetic and illustrated entry results](retention/) · [Does the prediction identify the next marks?](direction/)
