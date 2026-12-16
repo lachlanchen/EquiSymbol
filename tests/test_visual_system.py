@@ -123,3 +123,30 @@ def test_wrong_manifest_rejected_before_loading(tmp_path):
     (tmp_path / "model.json").write_text("not a model")
     with pytest.raises(ValueError, match="Changed model"):
         m.VisualSystem.load(tmp_path, "e" * 64)
+
+
+def test_one_predeclared_choice():
+    from research.one_model.select import choose
+
+    d = dict(default_camera="local", reuse=dict(local=True, joint=False))
+    reading = dict(preferred="interaction")
+    paint = dict(preferred="pretrain", eligible=dict(canvas=False, recall=False))
+    ctx = dict(eligible=True, transfer=False, checks={"qa": True, "news": True})
+    folded = dict(passes=True, improvement={"news": True, "qa": True})
+    first = choose(d, reading, paint, ctx, folded)
+    assert first == m.Configuration("local", "original", "shared", "guided", True)
+    next_camera = dict(d, default_camera="joint")
+    ctx["transfer"] = True
+    eligible = dict(preferred="recall", eligible=dict(canvas=False, recall=True))
+    assert choose(next_camera, reading, eligible, ctx).pen == "context"
+    assert choose(next_camera, reading, eligible, ctx, folded) == m.Configuration(
+        "joint", "interaction", "recall", "folded", False
+    )
+    with pytest.raises(ValueError):
+        choose(next_camera, reading, paint, None, folded)
+    with pytest.raises(ValueError):
+        choose(d, reading, dict(paint, preferred="recall"), ctx)
+    with pytest.raises(ValueError):
+        choose(d, reading, paint, dict(ctx, eligible=False))
+    with pytest.raises(ValueError):
+        choose(d, reading, paint, ctx, dict(folded, passes="yes"))
