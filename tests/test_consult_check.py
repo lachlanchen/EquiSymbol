@@ -4,7 +4,7 @@ import numpy as np
 import torch
 import pytest
 
-from research.glyph_law.consult import score as s, emit
+from research.glyph_law.consult import score as s, emit, recount
 from equisymbol import decide as d
 from radial.stream_folio import Folio, Glyph
 from PIL import Image
@@ -37,6 +37,7 @@ def test_family_weights():
     assert opp["bag"] == dict(both=1, every=1)
     assert opp["context"] == dict(both=2, every=1)
     actual = s.intervals(grouped, 64)
+    np.testing.assert_allclose(recount.repeat(recount.aggregate(rows), 64), list(actual.values()))
     rng = np.random.default_rng(8126551)
     alt = []
     for _ in range(64):
@@ -78,7 +79,7 @@ def test_deployment_inclusive_limits():
     assert not s.deployment(groups)["passed"]
 
 
-def test_independent_reference():
+def test_independent_reference(tmp_path, monkeypatch):
     torch.set_num_threads(1)
     rng = np.random.default_rng(11)
     q = Folio(
@@ -98,3 +99,16 @@ def test_independent_reference():
     assert run.predict("numbers", q)[1] is None
     assert run.predict("search", Folio(q.cells * 23)) == (None, None)
     assert run.reverse == 2 and run.worst < 1e-8
+    monkeypatch.setattr(recount.fit, "CONTROL", tmp_path / "controls.bin")
+    monkeypatch.setattr(recount.fit, "WEIGHTS", tmp_path / "active.bin")
+    np.concatenate([weights["length"], weights["bag"]]).astype("<f8").tofile(recount.fit.CONTROL)
+    weights["context"].astype("<f8").tofile(recount.fit.WEIGHTS)
+    probe = recount.Forward()
+    try:
+        row = dict(task="search", scores=v, pointer=p, surface=q.fingerprint, width=len(q))
+        assert max(probe.check(q, row)) < 1e-8
+        row["scores"]["context"] *= -1
+        with pytest.raises(AssertionError):
+            probe.check(q, row)
+    finally:
+        probe.close()
