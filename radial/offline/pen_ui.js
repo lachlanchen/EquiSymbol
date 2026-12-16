@@ -36,6 +36,12 @@
     run: "开始书写",
     output: "字形回答",
     save: "保存图片",
+    draft: "草稿",
+    downloadDraft: "保存草稿",
+    openDraft: "打开 PNG 草稿",
+    keep: "保留到第几步",
+    draftNote:
+      "草稿保存了问题、原文和每步的字形。你可以改字或直接续写。请使用原始大小的 PNG 文件。",
     pending: "模型将在这里书写。",
     close: "关闭",
     resume: "从这里续写",
@@ -75,6 +81,7 @@
   };
   let tab = "text",
     busy = false,
+    draft = null,
     present = null,
     active = null,
     selection = null,
@@ -100,7 +107,9 @@
     document.body.classList.toggle("loading", busy || !loaded);
     $("run").querySelector("span").textContent = busy
       ? tr("Stop", "停止")
-      : tr("Write", "开始书写");
+      : tab === "draft"
+        ? tr("Continue", "续写")
+        : tr("Write", "开始书写");
     $("run").classList.toggle("interrupt", busy);
     $("run").disabled = false;
     all(".input :is(button,input,textarea,select)").forEach((n) => {
@@ -108,10 +117,33 @@
     });
     $("reveal").disabled = busy || !present?.size;
     $("save").disabled = busy || !present?.size;
+    $("withSource").hidden = tab === "draft";
+    draftLabel();
     if ($("question-file").files[0])
       $("qfile").textContent = $("question-file").files[0].name;
     if ($("source-file").files[0])
       $("sfile").textContent = $("source-file").files[0].name;
+  }
+  function draftLabel() {
+    const ready = !!(present && active && !busy);
+    $("save-draft").disabled = !ready;
+    $("draft-actions").hidden = !ready;
+    if ($("draft-file").files[0])
+      $("draft-name").textContent = $("draft-file").files[0].name;
+    if (!ready) return;
+    const count = selection
+      ? Number(selection.dataset.index) + 1
+      : present.events.filter((e) => e.action !== "halt").length;
+    const text = active.source
+      ? tr("Question + source", "问题和原文")
+      : tr("Question", "问题");
+    $("draft-scope").textContent =
+      text +
+      (selection
+        ? tr(" · through step ", " · 保留到第 ") + count + tr("", " 步")
+        : tr(" · ", " · ") +
+          count +
+          tr(count === 1 ? " step" : " steps", " 步"));
   }
   function translate() {
     document.documentElement.lang = zh ? "zh-Hans" : "en";
@@ -167,6 +199,34 @@
     $("size").textContent = String(question.length + (source?.length || 0));
   }
   async function input() {
+    if (tab === "draft") {
+      const file = $("draft-file").files[0];
+      if (!file) return null;
+      if (draft?.file !== file) {
+        const saved = await pen.openDraft(file);
+        if (tab !== "draft" || $("draft-file").files[0] !== file) return null;
+        draft = { file, ...saved };
+        $("draft-controls").hidden = false;
+        $("through").max = String(saved.history.length);
+        $("through").value = String(saved.history.length);
+        $("available").textContent = "/ " + saved.history.length;
+      }
+      const n = $("through").valueAsNumber;
+      if (!Number.isInteger(n) || n < 0 || n > draft.history.length)
+        throw Error(
+          tr(
+            "Choose a complete step between 0 and ",
+            "请输入从 0 到以下上限的整数 ",
+          ) + draft.history.length,
+        );
+      return {
+        question: draft.question,
+        source: draft.source,
+        history: draft.history
+          .slice(0, n)
+          .map((e) => ({ ...e, restored: true })),
+      };
+    }
     let q,
       s = $("source").value,
       file = $("source-file").files[0];
@@ -217,8 +277,20 @@
       if (k !== snapshot || busy) return;
       try {
         const state = await input();
-        if (state && k === snapshot && !busy)
+        if (state && k === snapshot && !busy) {
           drawInput(state.question, state.source);
+          if (state.history) {
+            active = state;
+            present = {
+              events: state.history,
+              held: state.history.length,
+              size: state.history.reduce((n, e) => n + e.cells.length, 0),
+            };
+            for (const [i, e] of state.history.entries()) show(e, i, true);
+            label();
+            describe();
+          }
+        }
       } catch (e) {
         if (k === snapshot && !busy) promptError(e);
       }
@@ -268,6 +340,7 @@
     if (selection) selection.classList.remove("picked");
     $("focus").hidden = !b;
     selection = b;
+    draftLabel();
     highlight(0, 0);
     if (!b) return;
     b.classList.add("picked");
@@ -280,9 +353,11 @@
     const title =
       ev.action === "lift"
         ? tr("Copied", "选取")
-        : ev.action === "draw"
-          ? tr("Drawn", "绘制")
-          : tr("Edited", "已修改");
+        : ev.restored
+          ? tr("Restored", "已恢复")
+          : ev.action === "draw"
+            ? tr("Drawn", "绘制")
+            : tr("Edited", "已修改");
     $("selected").textContent =
       tr("Step ", "第 ") + (k + 1) + tr(" · ", " 步 · ") + title;
     let info = g.width + " × " + g.height + " px";
@@ -392,7 +467,7 @@
     );
     load().catch(promptError);
   }
-  async function run(history = []) {
+  async function run(history = null) {
     if (busy) {
       interrupt();
       return;
@@ -409,13 +484,26 @@
       const data = await input();
       if (ticket !== epoch) return;
       if (!data) throw Error(tr("Add a question first.", "请先输入问题。"));
+      history ??= data.history || [];
       active = data;
       const { question, source } = data;
       drawInput(question, source);
       history.forEach((e, j) => show(e, j, true));
       const maximum = Math.min(+$("limit").value, 256 - history.length);
-      if (maximum < 1)
-        throw Error(tr("Choose an earlier step.", "请选择较早的一步。"));
+      if (maximum < 1) {
+        present = {
+          events: history.slice(),
+          size: history.reduce((n, e) => n + e.cells.length, 0),
+          held: history.length,
+        };
+        tell(
+          tr(
+            "Keep fewer than 256 steps to continue.",
+            "请保留少于 256 步再续写。",
+          ),
+        );
+        return;
+      }
       present = {
         events: history.slice(),
         size: history.reduce((n, e) => n + e.cells.length, 0),
@@ -481,6 +569,15 @@
   ]) {
     $(id).oninput = changed;
   }
+  $("draft-file").oninput = () => {
+    draft = null;
+    $("draft-controls").hidden = true;
+    $("draft-name").textContent = zh
+      ? translations.openDraft
+      : originals.get($("draft-name"));
+    changed();
+  };
+  $("through").oninput = changed;
   $("remove-source").onclick = () => {
     removeSource();
     changed();
@@ -502,6 +599,12 @@
   });
   $("reset").onclick = () => {
     $("q").value = $("ids").value = $("question-file").value = "";
+    draft = null;
+    $("draft-file").value = "";
+    $("draft-controls").hidden = true;
+    $("draft-name").textContent = zh
+      ? translations.openDraft
+      : originals.get($("draft-name"));
     $("qfile").textContent = zh
       ? translations.upload
       : originals.get($("qfile"));
@@ -513,7 +616,8 @@
     $("q").focus();
   };
   $("dismiss").onclick = () => focus(null);
-  $("continue").onclick = guard(async () => {
+  async function editedHistory() {
+    if (!selection) return present.events.slice();
     const k = +selection.dataset.index,
       j = +selection.dataset.position;
     const changes = present.events.slice(0, k + 1);
@@ -523,12 +627,33 @@
         throw Error(tr("Replace one glyph at a time.", "每次请替换一个字。"));
       const tentative = present;
       const [glyph] = await pen.prepare(value);
-      if (tentative !== present || busy) return;
+      if (tentative !== present || busy) return null;
       const cells = changes[k].cells.slice();
       cells[j] = glyph;
       changes[k] = { action: "ink", cells };
     }
-    await run(changes);
+    return changes;
+  }
+  $("continue").onclick = guard(async () => {
+    const changes = await editedHistory();
+    if (changes) await run(changes);
+  });
+  $("save-draft").onclick = guard(async () => {
+    const data = active;
+    if (!data || !present || busy) return;
+    const history = await editedHistory();
+    if (!history || data !== active || busy) return;
+    const output = await pen.saveDraft({
+      question: data.question,
+      source: data.source,
+      history,
+    });
+    const url = URL.createObjectURL(output);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "EquiSymbol-draft.png";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
   });
   $("run").onclick = () => run();
   $("save").onclick = guard(async () => {

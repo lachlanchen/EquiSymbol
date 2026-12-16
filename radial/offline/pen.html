@@ -32,6 +32,7 @@
         <button data-tab="text" data-i="text" aria-pressed="true">Text</button>
         <button data-tab="page" data-i="image" aria-pressed="false">Image</button>
         <button data-tab="ids" data-i="tokens" aria-pressed="false">Token IDs</button>
+        <button data-tab="draft" data-i="draft" aria-pressed="false">Draft</button>
       </div>
       <div id="text-pane">
         <label for="q" data-i="question">Question or instruction</label>
@@ -47,6 +48,15 @@
         <label for="ids" data-i="native">Native content IDs</label>
         <textarea id="ids" rows="3" inputmode="numeric" maxlength="32768" spellcheck="false"></textarea>
         <div class="examples"><button id="encode" data-i="encode">Use IDs from the Text tab</button></div>
+      </div>
+      <div id="draft-pane" hidden>
+        <label class="upload" for="draft-file"><span id="draft-name" data-i="openDraft">Open a draft PNG</span><input id="draft-file" type="file" accept="image/png"></label>
+        <div id="draft-controls" hidden>
+          <label for="through" data-i="keep">Keep through step</label>
+          <input id="through" type="number" min="0" max="255" step="1" inputmode="numeric" value="0">
+          <span id="available" class="digits"></span>
+        </div>
+        <p id="draft-note" data-i="draftNote">A draft holds the question, source and grouped marks. You can replace one or continue writing. Use the original PNG at its original size.</p>
       </div>
       <details id="withSource">
         <summary data-i="extra">Add a source passage or image</summary>
@@ -80,6 +90,10 @@
         <p id="words" aria-live="polite"></p>
         <details id="codes" hidden><summary data-i="bytes">Native byte IDs</summary><pre id="encoded"></pre></details>
       </div>
+      <div class="draft-actions" id="draft-actions" hidden>
+        <span id="draft-scope"></span>
+        <button id="save-draft" class="quiet" data-i="downloadDraft" disabled>Save draft</button>
+      </div>
       <div class="stats"><span id="progress"></span><span id="duration"></span></div>
     </section>
   </div>
@@ -100,7 +114,16 @@
 <pre>const pen = window.EquiSymbolWriter
 const q = await pen.prepare("水")
 const r = await pen.write(q, { maximum: 64 })
-const spelling = await pen.read(r)</pre>
+const spelling = await pen.read(r)
+const draft = await pen.saveDraft({
+  question: q, history: r.events
+})
+const saved = await pen.openDraft(draft)
+const next = await pen.write(saved.question, {
+  source: saved.source,
+  history: saved.history.slice(0, 2),
+  maximum: 32
+})</pre>
   </details>
   <details><summary data-i="credits">Type and font licences</summary><pre id="notices">/*PEN_NOTICES*/</pre></details>
 </dialog>

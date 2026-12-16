@@ -195,6 +195,43 @@ def test_offline_session(sample):
             p.locator("#save:enabled").wait_for()
             p.locator("#events button").nth(1).click()
             p.fill("#replace", "火")
+            from equisymbol.draft import Draft
+
+            with p.expect_download() as saved:
+                p.click("#save-draft")
+            f1 = folder / "draft.png"
+            saved.value.save_as(f1)
+            identity = Draft.load(f1.read_bytes())
+            assert identity.history.events == ("stamp", 1)
+            assert identity.source is None
+            p.click("#reset")
+            p.click("[data-tab=draft]")
+            p.set_input_files("#draft-file", f1)
+            p.locator("#events .held.ink").wait_for()
+            assert p.input_value("#through") == "2"
+            assert p.locator("#incoming canvas").count() == len(identity.question)
+            assert p.locator("#events .held").count() == 2
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            p.click("#run")
+            p.locator("#save:enabled").wait_for()
+            assert p.locator("#events button").count() == 34
+            p.click("#reveal")
+            p.locator("#codes:not([hidden])").wait_for(state="attached")
+            assert "火" in p.inner_text("#words")
+            p.fill("#through", "1")
+            p.locator("#save-draft:enabled").wait_for()
+            assert p.locator("#events button").count() == 1
+            with p.expect_download() as saved:
+                p.click("#save-draft")
+            saved.value.save_as(f1)
+            assert Draft.load(f1.read_bytes()) == identity.through(1)
+            p.click("[data-tab=text]")
+            p.click("[data-sample=picture]")
+            p.select_option("#limit", "32")
+            p.click("#run")
+            p.locator("#save:enabled").wait_for()
+            p.locator("#events button").nth(1).click()
+            p.fill("#replace", "火")
             p.click("#continue")
             p.locator("#events .held.ink").wait_for()
             p.locator("#save:enabled").wait_for()

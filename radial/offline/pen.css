@@ -560,6 +560,46 @@ select {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+.draft-actions,
+#draft-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--gray);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.draft-actions {
+  margin: 2px 0 11px;
+}
+#draft-controls {
+  justify-content: flex-start;
+}
+#through {
+  width: 76px;
+  padding: 7px 9px;
+  border: 1px solid #b6c8be;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--field);
+  font-family: var(--mono);
+}
+#draft-note {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 20px;
+}
+@media (max-width: 480px) {
+  .tabs button {
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  .draft-actions {
+    gap: 2px 6px;
+  }
+}
 .stats {
   border-top: 1px solid var(--line);
   color: var(--muted);
