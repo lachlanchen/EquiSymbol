@@ -1,0 +1,9 @@
+# Could the camera return a correct answer at all?
+
+Measure this for both cameras on the [same sealed queries](protocol.md), after their respective outputs are frozen. It is a diagnostic with the printed layout and gold answer locations. It cannot produce a new correct response or be used for model selection. Apply the same length, crop and ink rules as the primary score.
+
+For each possible starting cut *i* and each printed glyph *g*, find the earliest exclusive right boundary *r(i,g)* such that the union of the scanned rectangles from *i* up to that boundary covers at least half the glyph's ink. An unattainable glyph has an infinite boundary. Overlapping rectangles must not count ink twice. Blank cells have no ink and are omitted for this diagnostic.
+
+At a fixed start, coverage can only increase with the length of the answer. For a visible target set *T*, the earliest end of a complete answer is the maximum of *r(i,g)* over *T*. The first end that would include an unwanted glyph is the minimum over all other visible marks. A return is possible if and only if some start puts the former boundary within 96 crops and strictly before the latter. Test all accepted occurrences. Retain the first witness. Recount its ink directly on the page. Require the implied coverage of every actual returned interval to agree with direct measurement.
+
+Report losses to segmentation and length separately from decisions on reachable answers. A reachable interval need not be readable. As a separate diagnostic of the links, report how often a linked crop contains exactly one printed centre, and on that subset count how often the attached question pixels equal the canonical pictured glyph at that centre. Report spaces separately. A centre match never overrides the ink criterion. Keep the per-page evidence private.

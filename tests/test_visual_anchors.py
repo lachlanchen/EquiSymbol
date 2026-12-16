@@ -9,6 +9,7 @@ import torch
 
 from equisymbol import visual_anchors as va
 from equisymbol.answering import AnswerPipeline
+from equisymbol.anchor_reader import AnchorReader
 from equisymbol.answer_prediction import AnswerPredictor, Reader
 from research.visual_anchors import objective as loss, train
 from research.answer_transfer.printer import Typesetter
@@ -99,6 +100,16 @@ def test_physical_addresses_are_reversible():
     net = Reader(AnswerPredictor().eval().requires_grad_(False), arm="predict", compiled=False)
     pipe = AnswerPipeline(net)
     q = Folio((draw(0), draw(2), draw(1)))
+    reading = AnchorReader(net, lens)
+    for mode in ("aligned", "erased"):
+        res = reading.read(q, scan, mode=mode)
+        assert res.status == "quoted"
+        check = q if mode == "aligned" else None
+        assert res.source.working.cells == lens.match(scan, check).working.cells
+    assert reading.attach(q, scan).original is scan.original
+    with pytest.raises(ValueError):
+        reading.scan(q)
+    assert reading.read("What?", scan).status == "quoted"
     for mode, control in [("aligned", q), ("aligned", None), ("erased", None)]:
         view = lens.match(scan, control).scene()
         answer = pipe.read(q, view, mode=mode)
