@@ -1,6 +1,6 @@
 # Reading and drawing with 382,551 weights
 
-[Training and retention](../../../evidence/stream-v1/pooled-reader/training.md) · [Visual model](../../../equisymbol/pooled_reader.py) · [Inputs and supervision](../../../evidence/stream-v1/pooled-reader/learning.md)
+[Question results](../../../evidence/stream-v1/pooled-reader/) · [Training and retention](../../../evidence/stream-v1/pooled-reader/training.md) · [Visual model](../../../equisymbol/pooled_reader.py) · [Inputs and supervision](../../../evidence/stream-v1/pooled-reader/learning.md)
 
 The interval reader returns a contiguous run of source glyphs in response to a question. It can also predict covered pictures in a stream. Neither task requires Qwen at inference. The aligned, offset and fixed variants used projections of the [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) language model during training. The blocked variant withheld that gradient. The full training cost includes visual pretraining, reading labels and teacher computation.
 

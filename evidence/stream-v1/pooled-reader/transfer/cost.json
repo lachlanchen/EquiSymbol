@@ -1,0 +1,118 @@
+{
+  "answers": "994468c0f232d20ec3b72a915045c18c9dd64b83db95c708d333907201e52112",
+  "quality": "d7d68bfb26d5e8130423a946fc888afaac100f9d72e069215dd538ee91e0c0f8",
+  "labels": {
+    "linked": "aligned + question camera",
+    "predict": "predict + line camera",
+    "pages": "pages + line camera"
+  },
+  "board": [
+    {
+      "time": 1797451988.104175,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 704119093367
+        }
+      ]
+    },
+    {
+      "time": 1797452013.9987323,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 704121455263
+        }
+      ]
+    }
+  ],
+  "seconds_and_latency": {
+    "linked": {
+      "calls": 192,
+      "failures": 0,
+      "total_seconds": 6.782647961,
+      "median_ms": 32.6164085,
+      "p95_ms": 59.191929699999996,
+      "seconds": [
+        2.929435088,
+        1.899335437,
+        1.953877436
+      ],
+      "common_returns": 192,
+      "common_seconds": 6.782647961
+    },
+    "predict": {
+      "calls": 192,
+      "failures": 0,
+      "total_seconds": 7.307821091,
+      "median_ms": 35.711468,
+      "p95_ms": 63.70266069999998,
+      "seconds": [
+        2.978109647,
+        2.199645413,
+        2.130066031
+      ],
+      "common_returns": 192,
+      "common_seconds": 7.307821091
+    },
+    "pages": {
+      "calls": 192,
+      "failures": 0,
+      "total_seconds": 9.074501137,
+      "median_ms": 44.751042,
+      "p95_ms": 70.46415894999998,
+      "seconds": [
+        3.424494841,
+        2.832980215,
+        2.817026081
+      ],
+      "common_returns": 192,
+      "common_seconds": 9.074501137
+    }
+  },
+  "load": {
+    "predict": {
+      "load_seconds": 1.4032455533742905,
+      "learned": 633304,
+      "camera": 247220,
+      "learned_bytes": 2533216,
+      "all_buffers_bytes": 129440,
+      "frozen": true
+    },
+    "pages": {
+      "load_seconds": 1.1767083387821913,
+      "learned": 40813398,
+      "camera": 247220,
+      "learned_bytes": 163253592,
+      "all_buffers_bytes": 525864,
+      "frozen": true
+    },
+    "linked": {
+      "load_seconds": 0.01289203017950058,
+      "learned": 401421,
+      "camera": 18870,
+      "learned_bytes": 1605684,
+      "all_buffers_bytes": 33536,
+      "frozen": true
+    }
+  },
+  "speed_ratio": 1.3378994736536645,
+  "common_speed_ratio": 1.3378994736536645,
+  "speed_100x": false,
+  "ledger": "49550fd84d2e264cd2bda625adef0093c4253a2b2323721c66e5f2de37e22ddc",
+  "source": {
+    "research/visual_anchors/time.py": "3f3eef1384caa686a54b6638a245a79ec409408674fc0a39f09a3bff35f92cce",
+    "research/pooled_reader/transfer_time.py": "3147d3b10ed9ba3b626a369bb38718f4731633a3c937595331eac3e238443063"
+  },
+  "cost": {
+    "wall_seconds": 27.953297782689333,
+    "cpu_seconds": 30.885285049,
+    "allocated": 1217111552,
+    "reserved": 1459617792,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 1817296896,
+    "swap": 0
+  }
+}
