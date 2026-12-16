@@ -130,8 +130,8 @@ def execute(owner, now, arm, trial_pin, cursor=None):
     active = draw = 0
     tick = perf_counter()
     for k in range(history["done"], n):
-        report, count, strokes = worker.update(k)
-        payload.append(report)
+        metrics, count, strokes = worker.update(k)
+        payload.append(metrics)
         active += count
         draw += strokes
         step = k + 1
