@@ -167,7 +167,10 @@ class Continuation(Pipeline):
 
     @classmethod
     def load(cls, arm, pin, *, device="cpu", layer=None, pages=None, **assets):
-        pen = SurfacePen(arm, pin, device=device, **assets)
+        from radial.ilm.future_pen import ARMS, FuturePen
+
+        factory = FuturePen if arm in ARMS else SurfacePen
+        pen = factory(arm, pin, device=device, **assets)
         return cls(pen, device=device, layer=layer, pages=pages)
 
     @cached_property

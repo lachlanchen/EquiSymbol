@@ -18,7 +18,11 @@ from radial.stream_ink_sheet import sheet, unpack
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    p.add_argument("--writer", choices=("address", "repeat", "dense", "shared"), required=True)
+    p.add_argument(
+        "--writer",
+        choices=("address", "repeat", "dense", "shared", "ahead", "displaced", "detached"),
+        required=True,
+    )
     p.add_argument("--release", help="SHA256 of the selected continuation's fit receipt")
     for field in ("question", "source"):
         for kind in ("", "-tokens", "-ink", "-image", "-mark"):
