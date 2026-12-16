@@ -1,0 +1,9 @@
+# Checking shared supervision and terminal weights
+
+One visual continuation changes both the parameterization of the paint head and its objective. Its loss cannot be compared to another head's reported training loss as if the units were the same. The signed outcomes concern free writing and task retention.
+
+Before comparing outcomes, reconstruct the original training programs, including both physical lanes and ignored rows. Count actual positions, draw actions, illustrated presentations and positions with a real eight-step successor for each original update. Count positions that can move under the registered rotation. Also count the five supervised action types and ignored padding and appearances. Reindex these arrays with the independently regenerated permutations and compare every reported block in each arm. Check full coverage when a full pass is claimed. A shorter forecast prefix must have exactly the planned counts.
+
+Require agreement between each final recovery image, all optimizer step counters, its published curve and the promised terminal weight bytes. Verify finite moments, the sizes of all parameter groups and the final learning rates. Recount training time and measured board energy, including the individual contribution of each process if restarted. Training energy is a device-wide counter difference during the recorded interval, without host energy or idle subtraction.
+
+Report failures rather than promoting a damaged run. Do not reconstruct an answer, open assessment labels or touch an optimizer. One CPU core and 8 GiB host memory without swap, at most 90 minutes per study. Work from the terminal hashes and retain the private arrays. These checks verify consistency of the archived records. They cannot prove that an archived intermediate update occurred exactly as logged.
