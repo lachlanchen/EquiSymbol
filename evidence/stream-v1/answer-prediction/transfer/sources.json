@@ -1,0 +1,118 @@
+{
+  "bindings": {
+    "plan": "793f6096fd3ef0aaf4056aead14363f99dac399b052f0a5231d43d20ec23327c",
+    "geometry": "bcd4b7c69a469bb2b3da41a27e8838e122939920438902249667a7d50c8f742a",
+    "fonts": {
+      "en": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65",
+      "zh": "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77"
+    },
+    "code": {
+      "research/answer_transfer/sources.py": "e0b0ef953c00f6e71218cf5b9ac64ee20582e1c4b021faa15dcb13b816d0c6af",
+      "research/answer_transfer/printer.py": "da121eb0b1bb9eab093d5e4a28f5757a0425cbe43bc2f31fb55c14ef6cc4a966",
+      "research/reserve_external_drawing.py": "c4d3afd8ea92b17b5724336d2c0f8ad1ef903577f321af1b7de350e6ed1e9cdb",
+      "research/stream_held.py": "f48099d9e3d8a0fa3086045db5bc9d913c793a3ca3887b4431a66a4eb424a851"
+    },
+    "originals": {
+      "en-news": {
+        "url": "https://raw.githubusercontent.com/modestyachts/squadshifts-website/077771091a3993f5310cabc98f24a41d067c36cf/datasets/nyt_v1.0.json",
+        "sha256": "fd55ae252cc735a695fab4473d4cd605b154183ac3b3eb63068f53cfc86f36d6"
+      },
+      "en-reviews": {
+        "url": "https://raw.githubusercontent.com/modestyachts/squadshifts-website/077771091a3993f5310cabc98f24a41d067c36cf/datasets/amazon_reviews_v1.0.json",
+        "sha256": "9db7bdee84a91f0fb80b9e74f365042fbbb217cb8e0a7e73bb071245472589b6"
+      },
+      "zh-news": {
+        "url": "https://huggingface.co/datasets/UKPLab/m2qa/resolve/d1ea25a7bc1e145759b5bf0b9e605c1a4fa6e2c0/m2qa.chinese.news/validation-00000-of-00001.parquet",
+        "sha256": "a22ac1772da7774f991a7af784d0bab394e6d27602731f2415e0806e2ba1386c"
+      },
+      "zh-reviews": {
+        "url": "https://huggingface.co/datasets/UKPLab/m2qa/resolve/d1ea25a7bc1e145759b5bf0b9e605c1a4fa6e2c0/m2qa.chinese.product_reviews/validation-00000-of-00001.parquet",
+        "sha256": "a08c9ae9215a5a5bcee7f9ec9c1280c7e0c7bef0e0f79ea35a3ed3a65441b483"
+      },
+      "card": {
+        "url": "https://huggingface.co/datasets/UKPLab/m2qa/raw/d1ea25a7bc1e145759b5bf0b9e605c1a4fa6e2c0/README.md",
+        "sha256": "792a9d137b9a169d9a1129fc5d22829710065b7ce639a17190c3268236906cd1"
+      }
+    }
+  },
+  "counts": {
+    "en-news": {
+      "contexts": 2017,
+      "questions": 10065,
+      "eligible": 1518,
+      "too_long": 2384,
+      "no_pair": 461,
+      "previous_question": 8,
+      "not_extractable": 33,
+      "passage_print": 37,
+      "question_print": 1,
+      "prior_passage": 1,
+      "eligible_documents": 711,
+      "enrolled": 64
+    },
+    "en-reviews": {
+      "contexts": 2050,
+      "questions": 9885,
+      "eligible": 1558,
+      "too_long": 2354,
+      "no_pair": 492,
+      "not_extractable": 7,
+      "previous_question": 5,
+      "eligible_documents": 413,
+      "enrolled": 64
+    },
+    "zh-news": {
+      "contexts": 300,
+      "questions": 1500,
+      "not_extractable": 600,
+      "eligible": 300,
+      "eligible_documents": 300,
+      "enrolled": 64
+    },
+    "zh-reviews": {
+      "contexts": 299,
+      "questions": 1500,
+      "not_extractable": 594,
+      "eligible": 296,
+      "passage_print": 3,
+      "previous_question": 1,
+      "eligible_documents": 296,
+      "enrolled": 64
+    }
+  },
+  "prior": {
+    "quoref": 3771,
+    "cjrc": 8000,
+    "squad": 18896,
+    "cmrc": 2403,
+    "drcd": 8014,
+    "xquad-en": 240,
+    "mlqa-en": 9916,
+    "xquad-zh": 240,
+    "mlqa-zh": 4546,
+    "prior": 64
+  },
+  "prior_pins": {
+    "quoref-train-dev-v0.1.zip": "aacde0863c04ba6e9ab46995ea844a5b0c6cea58a77ab6fd86a128e33a3ad8fb",
+    "cjrc-dev.json": "5b93979df9085fcf1b3f72481aa19e6625c4b2da175925d4c9a90f6494c4ef8b",
+    "cjrc-train.json": "da5d236c94c9150c03aba54da02548f6f458eaeb39b8ea29e7897351d2a7b56e",
+    "panel.json": "90a4e1a258997387100c2f597311795f7c1d42154f9573335014ecdfb68df3ed",
+    "train-v1.1.json": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+    "xquad.en.json": "e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29",
+    "xquad.zh.json": "691d0b3359bc6b8faa8de931dfdfe21d50a65861ae348e32a0d1a0190b0c8835",
+    "MLQA_V1.zip": "246e8089933d13007fe80684d5c5c0713d6834cf8b3b4a0ec7c66f0a0d2baac8",
+    "DRCD_training.json": "5e6268091ab98f0bb858f03c77fba85e23b31e49a91638e4f22d0d8ec703f79a",
+    "cmrc2018_train.json": "5497aa2f81908e31d6b0e27d99b1f90ab63a8f58fa92fffe5d17cf62eba0c212"
+  },
+  "inputs": "342384598c66293deabcc14f307445d84e18dc5d24b9a438227beea4e5d18aa1",
+  "targets": "b3e335032c97ca149158e7f101513c6bb7d1cc5cd1bf2704a8ec5a01a5d38173",
+  "pairs": 256,
+  "qualified": true,
+  "cost": {
+    "peak_bytes": 1319813120,
+    "swap_bytes": 0,
+    "seconds": 17.611450504511595,
+    "cpu_seconds": 21.845967945,
+    "cpu": 1
+  }
+}
