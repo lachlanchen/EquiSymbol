@@ -30,3 +30,5 @@ Pass a Pillow image as the second argument to read a single-column page through 
 Use up to 960 cells for the question and passage together. Output spans have one to 96 cells. The reader must select an interval, even when no answer exists. It cannot give a reliable abstention, translate the answer or combine facts from several places. Check the returned evidence against the document. Results for other scripts and layouts require their own evaluation.
 
 Training used SQuAD, CMRC and DRCD training data with repeated presentations and two printings of the Chinese passages. See the [source protocol](../../../evidence/stream-v1/page-encoder/glance/parallel/inputs.md) for the original collections and the [training curves](../../../evidence/stream-v1/answer-prediction/curves/) for all conditions.
+
+The optional [18,870-weight camera](../../../evidence/stream-v1/answer-prediction/anchors/) uses a question as a temporary alphabet. On 512 questions it located 29 answers, against 88 here with the ordinary camera. The example there accepts a raw page and a typed question.
