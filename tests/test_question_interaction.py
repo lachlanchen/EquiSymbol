@@ -76,3 +76,36 @@ def test_unequal_lengths_and_paired_schedule(tmp_path, monkeypatch):
                 if j < n * 2:
                     assert u.rows[j] ^ 1 == u.rows[j ^ 1]
     assert b.rate(5, 100) == 1e-4 and math.isclose(b.rate(100, 100), 1e-5)
+
+
+def test_real_shared_architecture_the_writer_stays_frozen():
+    from equisymbol.context_reader import ContextReader
+    from research.reading_transfer import learning as task
+    from radial.stream_image_pointer import Page
+    from radial.stream_attention_transfer import SIDE
+    import copy
+
+    torch.manual_seed(32)
+    orig = ContextReader().requires_grad_(False).eval()
+    bank = torch.randn((10, 384)).half()
+    page = Page(
+        torch.tensor([[3, 8, 7, 6, 5, 4, 3, 2], [1, 4, 8, 7, 6, 5, 4, 3]]),
+        torch.zeros((2, 8, SIDE), dtype=torch.uint8),
+        None,
+        torch.tensor([[2, 5], [3, 5]]),
+    )
+    labels = torch.tensor([[1], [192]])
+    heads = []
+    before = task.backbone(orig)
+    for mode in task.ARMS:
+        model = copy.deepcopy(orig)
+        opt = task.configure(model)
+        trace = task.update(model, opt, bank, (page, labels, 1), 2, 10, mode)
+        rec = task.report(trace, 1)
+        assert rec["queries"] == 2 and rec["pairs"] == 1
+        assert rec["assignment"] > 0 and rec["gradient"] > 0
+        assert task.backbone(model) == before
+        assert all(p.grad is None for k, p in model.named_parameters() if not task.adaptable(k))
+        heads.append(model.ends[-1].weight.detach().clone())
+    assert not torch.equal(*heads)
+    assert all(not torch.equal(h, orig.ends[-1].weight) for h in heads)
