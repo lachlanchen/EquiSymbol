@@ -132,11 +132,11 @@ def specs(template: Path, pin: str, *, fixture=False):
     meta = dict(
         format=ALGORITHM,
         fixture=fixture,
-        pen=dict(file="writer-lines.html", bytes=len(data), sha=pin, keys=PEN),
+        pen=dict(file="writer-lines.html", bytes=len(data), sha=pin, keys=list(PEN)),
         atlas=dict(file="forms.html", bytes=len(atlas), sha=ATLAS_SHA, keys=["pack"]),
         fields={k: digest(v.encode()) for k, v in source.items()},
         tables=TABLES,
-        captions=list(CAPTIONS.values()),
+        captions=[list(pair) for pair in CAPTIONS.values()],
         stages=list(CAPTIONS),
         checkpoint=card["sha256"],
     )
