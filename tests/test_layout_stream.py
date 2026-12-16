@@ -104,6 +104,53 @@ def test_mixed_request_measured_once_in_both_fields():
     assert calls[-1] == ((30, 20), False)
 
 
+def test_all_short_ambiguity_counts_match_actual_emissions():
+    from collections import Counter
+    from equisymbol.layout import measure_breaks
+
+    mark = LineInput().stream("\n").cells[0]
+    plain = image(77)
+    seen = 0
+    # All 2^n fixed binary payloads crossed with all 2^(n-1) line maps.
+    for n in range(1, 7):
+        for cells in itertools.product((mark, plain), repeat=n):
+            group = []
+            for jumps in itertools.product((0, 1), repeat=n - 1):
+                ids = tuple(itertools.accumulate((0, *jumps)))
+                r = mock(ids)
+                records = tuple(
+                    dict(k, visual=Folio((g,)).fingerprint)
+                    for k, g in zip(r.original.doc.index, cells, strict=True)
+                )
+                measured = replace(r, original=Tape(Document(cells, records, (None,) * n)))
+                info = measure_breaks(measured, view="cuts")
+                result = paragraph(measured, view="cuts").working.cells
+                assert info.before == tuple(i + 1 for i, a in enumerate(jumps) if a)
+                assert info.separates_all == (mark not in cells[1:-1])
+                group.append((result, info))
+                seen += 1
+            counts = Counter(v for v, h in group)
+            for result, h in group:
+                assert (h.possible_streams, h.layouts_for_observation) == (len(counts), counts[result])
+    assert seen == 2730
+
+
+def test_one_occupied_gap_next_to_a_literal_return():
+    from equisymbol.layout import measure_breaks
+
+    mark = LineInput().stream("\n").cells[0]
+    measured = mock((2, 2, 3))
+    h = measured.hits[0]
+    new = replace(
+        measured, register=(image(33), mark), hits=(replace(h, local=None), h, replace(h, local=None))
+    )
+    info = measure_breaks(new)
+    assert not info.separates_all and info.interior_returns == (1,)
+    assert info.layouts_for_observation == 2 and info.possible_streams == 3
+    assert measure_breaks(new, view="flat").layouts_for_observation == 4
+    assert measure_breaks(new, view="cuts").separates_all
+
+
 def test_reject_invalid_layout():
     with pytest.raises(ValueError):
         LineInput(view="secret")

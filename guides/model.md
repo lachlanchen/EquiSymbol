@@ -16,7 +16,7 @@ python -m equisymbol.model --weights "$WEIGHTS" --sha256 "$PIN" \
   --source-image paragraph.png --pictures-only --output second
 ```
 
-Open `first/index.html` locally. Inspect the stopping reason in `result.json` before treating an answer as complete. `--question-mark` preserves a whole image as one sign. `--question-image` asks the camera to split it. The same options work for a source. Use `--question-tokens '[...]'` with a JSON array of native content IDs or `--question-ink page.html` for a saved visual page. Repeated parts enter in command order within a field. A wrong cut changes what the writer sees. Use individual marks or a prepared page when you know the boundaries.
+Open `first/index.html` locally. Inspect the stopping reason in `result.json` before treating an answer as complete. `--question-mark` preserves a whole image as one sign. `--question-image` asks the camera to split it. To keep a visual return between an instruction and the passage beneath it, use the [line-aware input layer](lines.md). The same image and glyph options work for a source. Use `--question-tokens '[...]'` with a JSON array of native content IDs or `--question-ink page.html` for a saved visual page. Repeated parts enter in command order within a field. A wrong cut changes what the writer sees. Use individual marks or a prepared page when you know the boundaries.
 
 For a [portable draft](visual-drafts.md) the output also includes `draft.png`. For example, if the first answer contains at least two decisions, keep its first two, change its first glyph, and continue with a fresh suffix.
 
