@@ -1,0 +1,14 @@
+# Can a writer resume the pixels that a reader has edited?
+
+The [checkpoint interface](../validation.md) accepts earlier marks and their decision boundaries. The workbench for the previous reader opened images, but using a particular new checkpoint on an edited prefix required local files and command-line switches. Give a reader the same intervention in the running Studio. Treat the page, grouped events and raw result as explicit inputs and outputs. Do not store the prompt or a conversation on the server.
+
+A browser may request a named profile in the operator's local catalogue. The writer must check the weight digest first. Show its name and fingerprint on the result. An optional address update must match the original weights and have its own recorded digest. Load one selected writer at a time for this tool. Use the existing loopback service and preserve the other routes. A failed load may never silently choose another writer.
+
+## Checks
+
+Use the previous Address writer while implementing the interface. After the primary comparison closes, verify the previous and three new writers. After the forecast comparison, extend to each of the three forecast writers. If address adaptations close, verify both separately on Shared. Keep each name distinct whatever its score. This is a functional check, with no inference about comparative quality.
+
+* For the same question, compare the response with a fresh direct call including the complete event sequence, stop, grouping and bytes of every mark. Compare a second call with an edited prefix. Use the public request to translate “这是一张图片。” into English and the first available ink event. Use an unlabelled replacement image. If necessary use a supplied one-event prefix, disclosed separately. Mark intervening ink separately from newly emitted ink.
+* Run once with character readings suppressed. The response must preserve decisions, stop and pictures. The wire reply must omit the optional text and token interpretations. For a continuous writer the in-loop projection remains in place. Compare native token IDs with the same typed stream. Load, truncate and return a stream across two writers without a transcription.
+* Check the live desktop and narrow page with the actual controls. Cover a question and a passage, printed image input, an unlabelled mark, a downloadable stream, a changed glyph, a continued answer, return to the original and an invalid edit. Reject stale weights, altered history, invalid cell positions and mismatched grouping. Require keyboard access and show a missing label explicitly.
+* Use a one-core host service with no GPU, no swap and at most 8 GiB for independent replay, 60 minutes per cohort. Browser checks use the existing Studio or a temporary isolated local test. Preserve original pages and the single active service. Publish only aggregate evidence and reproducible examples using public or newly drawn material. Do not post prompts to a remote model.
