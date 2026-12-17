@@ -30,6 +30,35 @@ from research.stream_exam_kit import save_rows
 from research.glyph_law.inputs import bounds, receipt
 
 
+def closed(stage, pin):
+    """Keep the producer fixed. Separate static resources from execution buffers.
+
+    The registration materializes the CPU graph without replay workspaces.
+    The two emissions materialize the CUDA graph with workspace capture.
+    Both reference footprints were measured on the original Deep release
+    before the compact models were trained. The graph layouts are shared.
+    """
+    out, folder = emit.paths(stage)
+    x = d.read(out, pin)
+    b = x["bindings"]
+    assert __debug__ and b == emit.binding(stage, b["models"], b["history"])
+    assert list(x["models"]) == list(b["methods"])
+    assert x["files"] == {f: sha(folder / f) for f in emit.previous.FILES}
+    old = d.read(
+        emit.original.paths("development")[0],
+        "0d9c0e1105c8ae0e30174b250ba894839e265b798463b2d5a2929b317aeb0c22",
+    )
+    assert old["bindings"]["models"] == c.ORIGINAL
+    cpu = old["bindings"]["methods"]["deep"]["inventory"]["auxiliary_bytes"]
+    cuda = old["models"]["deep"]["auxiliary_bytes"]
+    assert cuda == old["models"]["deep"]["inventory"]["auxiliary_bytes"] > cpu
+    for k, m in x["models"].items():
+        expected = b["methods"][k]["inventory"]
+        assert expected["auxiliary_bytes"] == cpu and m["auxiliary_bytes"] == cuda
+        assert m["inventory"] == (expected | {"auxiliary_bytes": cuda})
+    return x
+
+
 def history(stage, comparison):
     old = d.read(selection.DEV if stage == "development" else selection.RESULT, comparison)
     assert old["code"] == selection.code() and old["release"] == c.ORIGINAL
@@ -40,7 +69,7 @@ def history(stage, comparison):
 
 
 def validate(stage, pin, comparison):
-    a = emit.closed(stage, pin)
+    a = closed(stage, pin)
     _, folder = emit.paths(stage)
     plan = a["bindings"]["plan"]
     old = history(stage, comparison)
@@ -271,8 +300,8 @@ def main(development, fresh, prior_dev, prior_fresh):
         for k in (ledger(u), output(u), c.PUBLIC / "decision.json")
     ):
         raise ValueError("Require both complete and ungraded panels")
-    a = emit.closed("development", development)
-    b = emit.closed("fresh", fresh)
+    a = closed("development", development)
+    b = closed("fresh", fresh)
     assert a["bindings"]["models"] == b["bindings"]["models"]
     dev, _, _ = audit("development", development, prior_dev)
     data, native, generator = audit("fresh", fresh, prior_fresh)
