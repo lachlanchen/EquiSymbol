@@ -1,6 +1,6 @@
 # Do hidden words teach a reader which part of a page answers a question?
 
-[Training design](protocol.md) · [Objectives](theory.md) · [Training measurements](training.md) · [Test on other articles](fresh.md)
+[Training design](protocol.md) · [Objectives](theory.md) · [Training measurements](training.md) · [Test on other articles](confirmation.md)
 
 A smaller reader trained on intact pages located two answers on 84 of 512 clean prints and 101 of 512 compressed prints. The earlier Grouped reader succeeded on 75 and 78 respectively. Direct improved this measure by 3.13 percentage points on average. Teaching the model to predict a missing word's representation gave no clear additional benefit. The [prespecified decision](selection.json) advances **Direct** for testing on new articles.
 
