@@ -103,7 +103,8 @@ def main(trial, result):
         device = owner.device
         torch.cuda.reset_peak_memory_stats(device)
         t = perf_counter()
-        engine = Focus.load(release.header(ARM), b["model"]["manifest"], device=device)
+        # The measured pair shares the captured reference and its fallback buffers.
+        engine = Focus(release.restore(ARM, read(release.OUT), device, capture=True))
         torch.cuda.synchronize(device)
         elapsed = perf_counter() - t
         inventory = engine.inventory()
