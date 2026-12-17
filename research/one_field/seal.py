@@ -11,22 +11,23 @@ import sys
 from research.context_words import drawing
 from research.stream_legend import read, sha, write
 
-from . import common as c, documents as d, paragraphs as p, records, continuity
+from . import common as c, documents as d, paragraphs as p, records, continuity, warm
 
 OUT = c.PUBLIC / "freeze.json"
 CODE = tuple(
     str(Path(file).resolve().relative_to(Path.cwd()))
-    for file in (__file__, continuity.__file__, drawing.__file__)
+    for file in (__file__, continuity.__file__, drawing.__file__, warm.__file__)
 )
 
 
-def signature(documents, paragraphs, drawings, continuity):
+def signature(documents, paragraphs, drawings, continuity, control):
     return dict(
         **c.bind(c.RULE, *CODE),
         documents=documents,
         paragraphs=paragraphs,
         drawings=drawings,
         continuity=continuity,
+        control=control,
     )
 
 
@@ -145,6 +146,7 @@ def verified(pin):
     assert record["scans"]["answers"] == 5 * d.e.N
     assert sha(d.OUT) == b["documents"] and sha(p.PUBLIC) == b["paragraphs"]
     assert sha(continuity.OUT) == b["continuity"] and sha(drawing.OUT) == b["drawings"]
+    assert sha(warm.OUT) == b["control"] and sha(warm.LEDGER) == read(warm.OUT)["answers"]
     for module, at in [(d, d.OUT), (p, p.PUBLIC)]:
         x = read(at)
         assert x["bindings"]["model"] == record["model"]
@@ -152,14 +154,17 @@ def verified(pin):
     return record
 
 
-def main(documents, paragraphs, drawings, checked):
+def main(documents, paragraphs, drawings, checked, control):
     cg, t = c.setup([OUT], cpu=True)
-    pins = [documents, paragraphs, drawings, checked]
+    pins = [documents, paragraphs, drawings, checked, control]
     b = signature(*pins)
     x, a, h = d.saved(documents)
     model = x["bindings"]["model"]
     continuity.verified(checked, model, drawings)
     original = d.seal.check(x["bindings"]["prior"])
+    clock, _ = warm.saved(control)
+    assert clock["bindings"]["control"] == original["binding"]["pins"][2]
+    assert clock["bindings"]["roster"] == x["bindings"]["pages"]
     verified_scans = scans(x, a, h, d.seal.products(original["binding"]))
     del a, h
     y, a, h = p.saved(paragraphs)
