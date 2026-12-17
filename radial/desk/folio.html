@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Read a page · EquiSymbol</title>
+    <link rel="stylesheet" href="/folio.css" />
+    <script src="/folio.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="rail mast">
+        <div class="brand">
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path
+              d="M2 10V2h8 M22 2h8v8 M30 22v8h-8 M10 30H2v-8"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path d="M9 11h14M9 16h10M9 21h14" stroke="currentColor" stroke-width="2.5" />
+            <path d="M21 16h4" stroke="#b14821" stroke-width="2.5" />
+          </svg>
+          EquiSymbol
+        </div>
+        <nav>
+          <a id="writer" href="/visual" data-zh="补写与翻译 ↗">Visual writer ↗</a>
+          <button id="lang" class="quiet" type="button">中文</button>
+        </nav>
+      </div>
+    </header>
+    <main class="rail">
+      <div class="titlebar">
+        <h1 data-zh="一页，多问">Ask a page</h1>
+        <p id="model" data-zh="本地视觉阅读实验">Local visual reader</p>
+      </div>
+      <div class="spread">
+        <form id="form">
+          <fieldset id="inputs">
+            <legend class="small" data-zh="输入">Input</legend>
+            <div class="line">
+              <label for="sample" data-zh="从这里开始">Start with</label>
+              <select id="sample">
+                <option value="free" data-zh="自己的页面">Your own page</option>
+                <option value="letter" data-zh="旅行记录">Travel note</option>
+                <option value="river" data-zh="中文明信片">Chinese postcard</option>
+                <option value="coat" data-zh="面包师的外套">The baker’s coat</option>
+              </select>
+            </div>
+            <div class="line">
+              <label for="mode" data-zh="页面">Page</label>
+              <select id="mode">
+                <option value="print" data-zh="排印成图">Render to image</option>
+                <option value="image" data-zh="上传图片">Page image</option>
+                <option value="text" data-zh="输入文字">Typed text</option>
+                <option value="ink" data-zh="字形流">Glyph stream</option>
+                <option value="tokens" data-zh="原生词元编号">Native token IDs</option>
+              </select>
+            </div>
+            <textarea
+              rows="4"
+              id="source"
+              aria-label="Page contents"
+              data-aria-zh="页面内容"
+            ></textarea>
+            <input
+              hidden
+              type="file"
+              id="upload"
+              aria-label="Upload source"
+              data-aria-zh="上传原图或字形流"
+            />
+            <p id="hint" class="hint"></p>
+            <label for="questions" data-zh="问题">Questions</label>
+            <textarea rows="5" id="questions" aria-describedby="how"></textarea>
+            <p class="hint" id="how" data-zh="每行一问，最多八问。每个问题与原文合计最多 960 个字形。">
+              One per line, up to eight. Each question plus the page must fit in 960 glyphs.
+            </p>
+            <label class="check"
+              ><input id="spell" type="checkbox" checked />
+              <span data-zh="同时显示可识别的文字">Show available spellings</span>
+            </label>
+            <button class="go" data-zh="阅读整页 →">Read page →</button>
+            <p id="error" role="alert" hidden></p>
+          </fieldset>
+        </form>
+        <section id="result" aria-label="Model output" data-aria-zh="模型输出">
+          <div class="line">
+            <h2 data-zh="原页">Source</h2>
+            <div id="status" role="status"></div>
+          </div>
+          <div id="paper"></div>
+          <div id="quotes"></div>
+          <div id="traces"></div>
+          <p
+            class="hint"
+            id="limits"
+            data-zh="模型总会选择一段原文。问题可能没有答案，选段和文字辨认都可能出错。请与原图核对。"
+          >
+            This model always selects a passage. A question may have no answer. Both the selection and
+            the spelling can be wrong. Check the original marks.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <span data-zh="本地处理 · 图片和问题不保存"
+          >Local inference · Pages and questions stay out of storage</span
+        >
+        <span data-zh="每一问都使用相同的原始页面">One page observation shared across questions</span>
+      </footer>
+    </main>
+    <dialog id="editor">
+      <form method="dialog" id="change">
+        <div class="line">
+          <h2 id="heading"></h2>
+          <button type="button" id="cancel" data-zh="关闭">Close</button>
+        </div>
+        <div id="compare"></div>
+        <p data-zh="替换模型看到的一个位置后重新提问。原始图像不变。">
+          Change one position in the model’s view and ask again. The original image stays intact.
+        </p>
+        <label for="letter" data-zh="输入一个字形">Type a sign</label>
+        <input type="text" id="letter" autocomplete="off" />
+        <label for="mark" data-zh="或上传单个字形图，包括未编码的符号"
+          >Or supply one picture, even without a code point</label
+        >
+        <input type="file" id="mark" accept="image/png,image/jpeg,image/webp" />
+        <p id="problem" role="alert"></p>
+        <div class="line">
+          <button type="button" id="reset" data-zh="恢复此位置">Restore cell</button>
+          <button class="go" data-zh="替换并重读">Change and reread</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

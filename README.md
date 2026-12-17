@@ -6,7 +6,9 @@
 
 [**Visual reader and writer 0.10**](evidence/stream-v1/visual-language/) · [One offline model, with original replies](evidence/stream-v1/one-model/) · [Reading scores by collection](evidence/stream-v1/visual-reading/) · [Actual translation output](evidence/stream-v1/visual-language/studio/ink.png)
 
-[![The model selects station cafe in a pictured note, with each glyph linked to its source](evidence/stream-v1/visual-language/studio/letter.png)](evidence/stream-v1/visual-language/)
+[**Ask several questions about one page**](evidence/stream-v1/page-session/browser/) · [Chinese page](evidence/stream-v1/page-session/browser/river.png) · [A confident mistake](evidence/stream-v1/page-session/browser/coat.png)
+
+[![Three questions point to different marks in a printed note. The original cuts and the working glyph stream can be inspected separately.](evidence/stream-v1/page-session/browser/letter.png)](evidence/stream-v1/page-session/browser/)
 
 The default model has 20.7 million learned parameters. It can quote a passage as pictures, take those pictures back as input and write a new reply. Spelling is optional. The printed and typed examples show useful selections, boundary errors and a fluent mistranslation. The linked guide describes the locally installed model and the limits of the current weights.
 
