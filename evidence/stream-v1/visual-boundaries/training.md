@@ -1,0 +1,23 @@
+# Training the automatic drawing layer
+
+[Design](protocol.md) · [Sign sources](extension.md) · [Numbers](drawings.json)
+
+The detector sees a grayscale line. It predicts whether a drawing has its center at each column and how far both edges lie from that center. It has no output classes for letters, named drawings or writing systems. The page reader takes the resulting extra cells at their original spatial addresses. It may still select any ordinary span.
+
+## Training material
+
+Use the eight reading courses. Take questions and passages from the training roster. Split by a hash of the original passage before drawing any fragments, retaining a separate calibration pool. The detector only sees horizontal lines of print. Retain both languages and both font families. Sample 131,072 training and 8,192 calibration lines, width 384 pixels. One in four training lines and half the calibration lines receive no drawing. Replace one to four visible letters in the others with book stamps, using measured advance and randomized side margins, size and vertical placement. Do not expose a question-answer relation or label. For a space occupied by a drawing, the label consists of its horizontal extent and the distances to the nearest exterior ink on either side. Only the pixels determine how much whitespace can be included.
+
+The source bank has 55,829 entries, including historical forms, printed material and hand images. Remove 62 matches to the repeated diagnosis and two repeated entries before fitting. Of the rest, 52,324 are for training and 3,441 for calibration. Recover the original grayscale source for 16,336 which have usable historical book records. Use both these originals and the 48-pixel physical training planes. Split by the digest of the drawing. The calibration images share neither measured identities nor the 24-pixel audit keys with training or evaluation.
+
+Rendering software can let an overhanging letter enter the next drawing's cell. The first preparation pass detected seven such pixels in a distractor at a one-pixel margin. Preserve each letter and its full visible extent in the marked layouts by increasing its advance only when needed for overhang. Keep the original print of the intact page unchanged. Check all four drawing rasters at both placements and require identity of every exterior pixel between placements. No inference results entered this correction.
+
+## Fitting and decision
+
+Use a convolutional encoder, a single center score per column and 41 possible distances per side, zero through 40 inclusive. Run sixteen passes over the fitting lines in batches of 128. Fix the seed at 616851. Run AdamW with peak rate .002, linear warmup for 512 steps, cosine decay to .0001, weight decay .01 and global gradient norm clipping at 2. Use the final exponential moving average of network weights (coefficient .995, with a shorter initial warmup). Do not select an intermediate model.
+
+Centers are the floor of the midpoint of the first and last nonwhite columns. Train a focal logistic loss, exponent two, reducing the penalty near a true center using the complement of a Gaussian with width 1.5 pixels raised to power four. Train both side distributions by the negative log probability of all legal distances. Include direct supervision of positions up to two columns from center so the head can recover after a small miss. The two sides have equal weight. Average the center term per true peak and the two side costs per valid supervised column. Use their sum. Record every completed epoch. Require finite gradients, all scheduled batches and one final weight file.
+
+Measure local maxima in a seven-column window. Resolve adjacent overlapping candidates by center confidence. Fix the smallest threshold from .20 through .99 in .01 steps with at most one detection on the full set of 4,096 ordinary calibration lines. Include 1.0 and a reject-all threshold for a failure to reach this operating point. Use this one setting for both interpretations. No measured question is available for calibration. Report complete failures even at a conservative threshold.
+
+The line detector uses the original horizontal coordinates and a normalized 32-pixel vertical view. Give measured rows a small amount of neighboring whitespace up to the midpoint of the next band to preserve faint outer ink. Exclude neighboring lines and include partially filled columns. The returned original rectangle has one row and a contiguous range of columns. Count all source acquisition, reading, selection, decoding and storage costs separately. The [registered ceilings](protocol.md) apply to all stages.
