@@ -72,3 +72,70 @@ def test_insertions():
     assert iv.ordinary.tolist() == [0, -1, 3, 4, -2]
     assert iv.additions.tolist() == [1, 4]
     assert iv.regions[1].tolist() == [17, 2, 38, 29]
+
+
+def test_question_and_distractor_comparisons():
+    import json
+    from research.visual_boundaries import grade as g
+
+    data = {k: [] for k in g.e.PANELS}
+    for panel in data:
+        ordinary = panel == "ordinary"
+        for arm, face, collection in product(g.e.ARMS, g.s.rr.VIEWS, g.prior.NAMES):
+            for i, mode, j in product(range(2), ("plain",) if ordinary else g.s.MODES, range(2)):
+                moved = mode != "plain"
+                correct = moved and arm == "pooled"
+                q = dict(
+                    exact=correct,
+                    located=correct or not moved,
+                    spelling=not moved,
+                    failed=False,
+                    partner=False,
+                    distractor=moved and not correct,
+                    cut_match=correct,
+                )
+                data[panel].append(
+                    dict(
+                        key=collection,
+                        slot=j,
+                        i=i + 2 * g.prior.NAMES.index(collection),
+                        arm=arm,
+                        face=face,
+                        proposals=int(correct),
+                        possible=correct,
+                        mode=mode,
+                        changed=correct,
+                        hits=int(correct),
+                        asked=q,
+                        erased=dict(q, exact=False, located=False),
+                    )
+                )
+    grades = g.reduce(data)
+    assert grades["decision"] == dict(
+        coverage=False,
+        four=True,
+        question=True,
+        available=True,
+        pooling=True,
+        ordinary=True,
+        eligible=False,
+    )
+    assert grades["additional"]["zh"]["serif"]["contrasts"]["pooled"]["available_vs_single"][
+        "interval"
+    ] == [1.0, 1.0]
+    assert (
+        grades["additional"]["en"]["sans"]["results"]["unchanged"]["asked"]["exact_if_available"] is None
+    )
+    assert grades == json.loads(json.dumps(grades, allow_nan=False))
+
+
+def test_reject_empty_or_conflicting_drawing():
+    patch = np.zeros((14, 70), np.uint8)
+    patch[:, :18] = 1
+    columns = np.array([8, 11, 45])
+    p = np.array([0.6, 0.9, 0.8])
+    bounds = np.full((3, 2 * b.BINS), -1e3)
+    bounds[:, [8, 8 + b.BINS]] = 0.0
+    for mode in b.MODES:
+        items = b.choose(bounds, columns, p, 0, patch, mode)
+        assert len(items) == 1 and items[0].column == 11 and items[0].rect == (3, 0, 18, 14)
