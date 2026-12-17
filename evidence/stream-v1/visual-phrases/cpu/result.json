@@ -1,0 +1,1460 @@
+{
+  "bindings": {
+    "policy": "71dbfd99245bfd1ee915b3827389ce1795d0499cbbd59a654a13548d11e3514f",
+    "model": "93ca2c688c1c233b5423ff34fb0513e1e3acf10325d006782480fd47bc0a15fc",
+    "development": "0ce05cb2bdad284912fae963fbd93461b806ba9d61e53371baab78a8a0297635",
+    "benchmark": "151e49e8d95a3761e917afdf408111c10d06b34435c0a34afbb87844f237516c",
+    "code": {
+      "equisymbol/point_page.py": "a4e967cb9e45fd96c6aba75a393a98f4512f24dedf8d9b529b19c0336c1e977e",
+      "equisymbol/phrases.py": "f898cda8b8f283f788a8d5a8b7ad2c2ea808889bae8bc43c03429099a2bd5551",
+      "equisymbol/open_page.py": "29810902e1dc1f076d02c528bdcfdd53a96341bb4f4c0107279909b61ea3d8d6",
+      "equisymbol/phrase_system.py": "2b78409b07ac0abf58364a3e01e19228d40e6ded64746b31c7edd686f90adf3c",
+      "equisymbol/alphabet_attention.py": "afc7eba9f4c1da855a24eb1c4d7bffd49048c14e689130196b765532c2f90b9e",
+      "equisymbol/page_flow.py": "81b4483011e89db6f4c31392573c5250bfcfec8bc94dea42a844a281f814cf0d",
+      "equisymbol/phrase_execution.py": "3bf6e1bd87cf41e1ac92f71c862586bdff49d21a36e26b05a03b2a119bf9157a",
+      "equisymbol/extended_reading.py": "cf63fc0dc6c2c6647a50636e3e223791387a36f2996aa8920a7b9220fbd3cd8f",
+      "equisymbol/overlap_law.py": "d3a67719648a1a30d3e125d2273ef696bcd5da146aa7746de0240a5170923515",
+      "equisymbol/visual_cache.py": "deec18c7a0cf3e09dd60ac22573d1fd3b0948ffe30615d41c875bd8dbc17f476",
+      "equisymbol/reading_session.py": "d1e69ef092172b17d804d164971495caf061e4d294083bc1caabd909e8ed9b9a"
+    },
+    "torch": "2.11.0+cu130",
+    "cores": 1
+  },
+  "fit_read_seconds": 6.1190404035151005,
+  "warm_seconds": 4.416228048503399,
+  "warm": [
+    {
+      "method": "ordinary",
+      "timing": {
+        "open": 4.072289077565074,
+        "answer": 0.037618160247802734,
+        "total": 4.109907237812877
+      },
+      "record": {
+        "view": {
+          "n": 71,
+          "boxes": "4907ca5d3a50e22b7c2cc6c3695b0af560a10b4c54f81c250136ef11c5addf23",
+          "slots": "88993be58152f60e7b2825252d47faccd219f3e84159fe03e7fbae2409b2d53d",
+          "probability": "302a9d09ddc779adddb958fed7692f7e53fe68478f7848415ff6553a68481419",
+          "originals": "cd9d1b55fddcb480ef4409853f16c0be27d56670b9a25b97fbc9c555a2dfdcc7",
+          "working": "b6354e2168767c472e5dd251a83c82fc93eb579ef18603b92319238ba35b1a51",
+          "measurements": {
+            "keys": "24d6cb0ac977a4add78b001edde0d8582343730191a46a7b87e31b520955a7d3",
+            "gaps": "6f7c73d0c42c6366c4030c12f07af94f7bdb8319d059a017d9c4ddcdedc7270b",
+            "norm": "00389d61bd1d8a9056e186fa5af485cd3da4e41642238aa057bbbd3e3e4f4d70",
+            "mean": "4cf468a3f61824be2d4f1bbaeef1bdc406e2bdad9cb067eb3fff38717a19b3da"
+          }
+        },
+        "answers": [
+          "a0217155122bc165da1ccf87e788d26b2eeb6c44c077ea159ccea73f2b867f67",
+          "82c88dc74479578871b593b67c22de534985ad7f8ba93d64c6009844b2897f4c"
+        ]
+      }
+    },
+    {
+      "method": "point",
+      "timing": {
+        "open": 0.06081331707537174,
+        "answer": 0.0332877803593874,
+        "total": 0.09410109743475914
+      },
+      "record": {
+        "view": {
+          "n": 71,
+          "boxes": "4907ca5d3a50e22b7c2cc6c3695b0af560a10b4c54f81c250136ef11c5addf23",
+          "slots": "88993be58152f60e7b2825252d47faccd219f3e84159fe03e7fbae2409b2d53d",
+          "probability": "302a9d09ddc779adddb958fed7692f7e53fe68478f7848415ff6553a68481419",
+          "originals": "cd9d1b55fddcb480ef4409853f16c0be27d56670b9a25b97fbc9c555a2dfdcc7",
+          "working": "b6354e2168767c472e5dd251a83c82fc93eb579ef18603b92319238ba35b1a51",
+          "measurements": {
+            "keys": "24d6cb0ac977a4add78b001edde0d8582343730191a46a7b87e31b520955a7d3",
+            "gaps": "6f7c73d0c42c6366c4030c12f07af94f7bdb8319d059a017d9c4ddcdedc7270b",
+            "norm": "00389d61bd1d8a9056e186fa5af485cd3da4e41642238aa057bbbd3e3e4f4d70",
+            "mean": "4cf468a3f61824be2d4f1bbaeef1bdc406e2bdad9cb067eb3fff38717a19b3da"
+          }
+        },
+        "answers": [
+          "a0217155122bc165da1ccf87e788d26b2eeb6c44c077ea159ccea73f2b867f67",
+          "82c88dc74479578871b593b67c22de534985ad7f8ba93d64c6009844b2897f4c"
+        ]
+      }
+    }
+  ],
+  "signatures": {
+    "1908b27a491aa3bb44c852b07c4a5b0ba797582ff8b4042e17cd80f44b581c1a": {
+      "view": {
+        "n": 585,
+        "boxes": "f54739f0de0ce02e71fe725b5563cf3c4cde4bd6b1c0d21b4ebe0fe0949c360a",
+        "slots": "d25f258b77a36cf919f8bd836832a2ccbee6d62ce5e18b400292ae8c0d54420e",
+        "probability": "283a5cf7fc639f628589f8405ef383ff6e8501478e8a8f8cfae8d913b075ac10",
+        "originals": "f81b49d90216dc011a6669b8aee275fe9afe68ddbe4262445d650f3b50cc9767",
+        "working": "ad53e77eb9dc6d4a9a7e3653cc26ba07728b7e3224a087c6e348032294fdc173",
+        "measurements": {
+          "keys": "753a181285b21c1e9e57ecadfbd9bc67027e11b095770af9c1ad217c26037e76",
+          "gaps": "a3679315c545bf363969b8ad153b415701ae74a95d9ae5cfe3dfab0d13dfa9a4",
+          "norm": "98f2b4e2bfedcb4f5e703656019786ec8b9191e2abe300d7f3e6c5d6fca010b9",
+          "mean": "292f0989846c6aa6467ff1fd0a26febbfb0df6a4dc0ac4e8d1ec201b03078687"
+        }
+      },
+      "answers": [
+        "bcfc6f49fa31f5fbf4666cd2fd4cf9d079d2003d571c92960355562704f30ffb",
+        "26b37d4b3472587290706af729bfd695b63cb8c0ae10620e3f2b17af902d5b98",
+        "ab5b88fb630d1a7db7f2a6c80b62932c8e2b93c3f82cd9803960aa8e8b29ba6c",
+        "ea3991d1449fbdd0426184fbc422f13cb4ab2b09628031c564fa624bbfe8ba10"
+      ]
+    },
+    "12e2f8c6ee0ec5f191e8c4302103cbb153ea245bdab9e8ef9132493ec4a6a8b3": {
+      "view": {
+        "n": 587,
+        "boxes": "8fa77012d608a4fb651937da0568841a969324bf0162834cae3e446fc4a870bd",
+        "slots": "845d393d6a83f02b1341d510e6d62c612da6a7d1688018a91b3e6ea7b27039e2",
+        "probability": "6e587c3c000089b5deca6a6652bd1b8db60f93a68a4215167b6dfa69cbf2681f",
+        "originals": "5f5ee8aeae029bcb4474a86225ddd8728e867f83b7ccb377a25ea45057a63700",
+        "working": "508c6d1c379817d85a3ffeb14288ed20ffc228a5ba576a3c7027de22de5ca48e",
+        "measurements": {
+          "keys": "9a7246ccb309ccfadc472345f5b723dabf33329a4f609c462e85c254cdfc584b",
+          "gaps": "04eb5d193a186bad703f2ab5599308e0cf84b5e3ede3577bcd523be42491cf6c",
+          "norm": "787af5a6c2b4be401747d029dc9ae5ad1ab035589983d3f5e2f0731f473eb60d",
+          "mean": "3d34f1a10b918fda69cbb184477be752a0c9e4c607424f42165604732fd2311c"
+        }
+      },
+      "answers": [
+        "4a0ea406dd4d1310c8dfed6dac81dad2f5d51597223c3de0cc8d28dada361100",
+        "0c2815c9c8c0b9cdac3d4cc61d7b542eb7c6c07cc070618fd753a50d71e32898",
+        "5446b5335f78ac84a6c0f1661bfb7d431dc84135744095ca8429342b97f1b409",
+        "f34636d94f4555a0fdc61ad0c455010b774d1ef9f6bd7b90a696da0333f5aea7"
+      ]
+    },
+    "1931ca7d0fa4e137d9abbfce21377c6ed821b82a4897b3c75adb459035b4b931": {
+      "view": {
+        "n": 522,
+        "boxes": "9b0039349b9d3820057e4aea317df23af6bad82f8283d8699943267f67bb0dd9",
+        "slots": "b301eeda5a093df79702f2fa5ac676a6761fa1053eab313b07ebe31eb54837f0",
+        "probability": "4cdd631994ed7181c6d3afba511b7e604bdea9fe745f0169e08f583d112f16a1",
+        "originals": "22076fbf4f0a06cc37002a5f906bce69c9dc72d85bc1fa248d0967d9fa4d8ae3",
+        "working": "271a0153e93b38dfd7d03579464c649b52cf4de0d349aa53641ec47016ce5add",
+        "measurements": {
+          "keys": "8e6d534d7554a22455b1690a74878d6970b48ff2e7708ca51634650453ad6d2d",
+          "gaps": "4fac66b9d4c79272664c071020e5730aae7515a04d5cd10c7f66fce50b9864a2",
+          "norm": "4c73d2245fb5b0a129e0f66ee383f1d375cef9236d3ad006b90c02c71ee01ec7",
+          "mean": "774118b1973c1ab4fa4576f603793eab8cecca69005073f17077b4ebbf2d8aff"
+        }
+      },
+      "answers": [
+        "a2d4b4ebf24494c9e0b965a72b16ce2c203913122c859102cd1044ad0b8b4efa",
+        "950867935f2672130b2e56be314fd5f80dfdbd753a30614dfc26ef8b66b1dd72",
+        "00190139d41160ecc46d9c319b769529c572e2521cb301c9e38fc3e7bf3d47bd",
+        "aec525d69dc053adae58194dd7b2626364e7da96bf401478b954d4236c174763"
+      ]
+    },
+    "46f7240f0b247d546c0b54e7ec7bfa22db59699f113e21fdfc246de6f69298ed": {
+      "view": {
+        "n": 522,
+        "boxes": "0497150067d6c94d36672a541c1d6df6fb6467313280eb1598fd19c6feddac53",
+        "slots": "8a8bb891c99c1d5bab7b2bbdb166e0541ac5c82a6dcf392d8d2596490c8ed168",
+        "probability": "9794453df8f1ba23fbaa049ac0d05c8ddc501b05d60b90dc6b35f7dd9b92a46a",
+        "originals": "417c557fb5ac1d1843f5eed0d2288d24ad4445d66f47878647bc1588dc58e27c",
+        "working": "1319d315c9674843753679b0eddb802180b4140eb4a02a3ed4c5d9fd9a220546",
+        "measurements": {
+          "keys": "2fac90ab5022906e33c277e270daa7faaf3a5df52c222a906b29a29e9ea653e5",
+          "gaps": "597e15cffcd5cef98c4b9648aa07368602596a577e0c7d46b625cc8ccd5ba892",
+          "norm": "7c60eb34df9f2a90f3a65d750126f9cecd80c50c389462513b307ca5dc13c5a5",
+          "mean": "52c4fe27381bd8e844327133b7f517708b7a1abfd9dba76e801f68ed3259f815"
+        }
+      },
+      "answers": [
+        "56a34186b52cd7dd4e1325dd53b70d2dcccf9221e010d9d4de06947084be4cff",
+        "25b7dbfd50b3026f1858e08e792ed43ab683976d5fe66762c09266165a027344",
+        "fa8cea74ed4b1f3457014ca6db27a682efa6b1c346f2b18f97c0d93cb7d5559a",
+        "ae1dfa29ac35e885d70582112bf9f9ca80ab4de1d85a7506f1ac55ecfb95f4b7"
+      ]
+    },
+    "04afb3bd1a72da5b87bc9d16d0176827683a28c26856acab3fffac3aa52681d1": {
+      "view": {
+        "n": 191,
+        "boxes": "5ced7b2a530291e134c6e1af27f4e028eccfdb4b9fc291bdabc6938cc2350749",
+        "slots": "dfd03980ce4fbca909b7ebbcd007fdeb1bf6c1454ba5316c7c1e46927231c1fa",
+        "probability": "ffe5ca976ec11827d8287052c9c341d5e95f6e7872623e719574bdded5ff0e67",
+        "originals": "fd16ee336ef55543a91e3c06923fc51645e8cc7ccf0ee110c98ea55d8f47902b",
+        "working": "b80d8289c609b03d12dbf3813a2db4c11d0141e8010eca1be2a3e0eb9bd9c2b2",
+        "measurements": {
+          "keys": "9da48148399d438963732f085e29c015d0ddf7dec2249b82fcd05fc460a38307",
+          "gaps": "7e8672f490fd02b6ae2824a763c373e777073c839a7ddd9d081f38b33c92d3c4",
+          "norm": "3b160e6552baf7715891404f0a6a08caa2823c58892a5ca8d033b1a99b51f914",
+          "mean": "c9bbd3a20dfa4d0602120c863de4008cb77be1c1e64e2f12769267c37534d932"
+        }
+      },
+      "answers": [
+        "d9be3fa3cd0b91b1a7e2002c1e8aa4c91f76917ba9ed7cf40d816719adb85de2",
+        "d7c852bb74e80ae7144e2e0b34f2934f6f6d4a51d2fc422d46c3f8c8302a6260",
+        "226023540c7d3a2fc3f60f45e893bc0a4e09d7dd13964dbfeb2a1fa254e6b3fc",
+        "2682dc586f61300267ae1ca67ccf895ba356c96457f09a723917bd90408a7f1c"
+      ]
+    },
+    "61873b3f1560f9fda974b8c71e5d0b4d41336422021a7c328a739498dc299261": {
+      "view": {
+        "n": 190,
+        "boxes": "8771f27eb10165a441344c8f51d0e531025578e7d7575a031f93497266ca9d61",
+        "slots": "8c4253dd812b6d4d0b7c7d5ec1b1c1abedaf68a0027dd37a8bf6f8c8ee79c2d4",
+        "probability": "be2e68e22f70f808851b35db91ddefe4782f5a2d0188007f99032873aacb59a7",
+        "originals": "8b56c200890ebf6757517ba45e46a0ef9a7e904a77fccd81083ca650c9cd3d66",
+        "working": "58bb027b7ae6b937eedde84dd0aa348133ed7415885bcf8a487abcbdb626ffa6",
+        "measurements": {
+          "keys": "2bde89348db1ce2e473882c4e43d382a020483b9c3b8fab8f95e99fa0d500a4c",
+          "gaps": "5f28613a2ce7e1be39a08e64a04e3fe32fd3ff15284c588d3ffef8d749022406",
+          "norm": "b90eac94f238bf1ffaaaedc1586cc77efd287618bc3fb0f6b184a5ea94096b29",
+          "mean": "c0d8b0418d0724153a5b8d5ec8b6747a098df610c9ecbd0c4369a381c1d7ab4f"
+        }
+      },
+      "answers": [
+        "9a20207ecde6792221752b8bb63dea595484de9525f340b184a93378930bfbfb",
+        "f6fd8adcbfe902395a3134eb93900f001b1a3f1e2e8460bef648aa264b7667ec",
+        "d4436fdb36e80a83069256bfbf8850baf2ff1c8bb1b8b5122c61326c5590f990",
+        "e974dc1b485094c8d374a04aa69cc268cf719074db04c80c2995fbd2b9b1350c"
+      ]
+    },
+    "6d14661747676a6e0b5eb3715fcdde4c994fa08b187081256301935249bdf1bd": {
+      "view": {
+        "n": 106,
+        "boxes": "6db08add4f428cf48aa78fa14165fccf95c3cabebdc316ff7751d47d086b44c8",
+        "slots": "2a9fcd471dcd42c15d09e781dae7d76c2047db9b6c032b810493a7048e564106",
+        "probability": "02fa2c935877072e7db129f25c5c10a8ab705b9a2f5629c260a59462d3d6b899",
+        "originals": "16a6213246fd21a76f527d265d9c521039f2ddb7bba31873a954b02cd5b8aeda",
+        "working": "7e180780875e715b1889ff7cfcee42f8d18478633b74b1a2f30a432ffa2a3bf9",
+        "measurements": {
+          "keys": "f82e763a7ab7e3f2b4936325fed0ea7f966903316e89226f670e218bc9ea1af2",
+          "gaps": "e6c087c8be9325ff12090411f6eaea85b0a315be9c8c76d39456d1fd6c432043",
+          "norm": "0cd52a8057e05d008c591e8d6b33e8e2af23ff96b92d55ab8e51f4df5e210ec3",
+          "mean": "1403c224afd6bbd27f1ba824e11928b0071bbfd330037ba3b775e9b2d4830371"
+        }
+      },
+      "answers": [
+        "d2e6608459b87ad5e13f2e4342f24f66fbced7f9dc672996a3e591a4a9b898e7",
+        "04428571963bc5e77150c072ed4ccbbe1a2eb3c2a7f638d3e7a3ad559eb6317e",
+        "162a6e4a576a9ef9afc481747b27fa2bf87ada5bd89d8238834e47e2203d97ff",
+        "91c0b9d9dbe554534163afafc53624ee10b7f6c338b5af0a6f2ae0c49a7e12ba"
+      ]
+    },
+    "8b44863414e59930caca9ded6d6b52e0a85ebef86b87bf5f5fd188ef904c7694": {
+      "view": {
+        "n": 106,
+        "boxes": "fa5927c167949c35a27e53da1b099236c72f37b53e525c25dca6e54638cc84aa",
+        "slots": "2af198a166716fb9d1447f6ba3bc46ccca73847a161bd0328c01e258e4a8da9a",
+        "probability": "e6be8ad9299b622020b498d4007c2b82a388a72a34375cf42179ba2238ce5503",
+        "originals": "758e6031627c421d140b3f887f6eff200f2cd6aea667d848f5249f4c66253bc4",
+        "working": "9d4896173ead420abca791bb2beb01a988d9a0d81e04799f87cf7969e816c754",
+        "measurements": {
+          "keys": "3ea7b8db8a81643a9a4df2ccdca907fea3ca8665e8b02b2464716640acc8b002",
+          "gaps": "e6c087c8be9325ff12090411f6eaea85b0a315be9c8c76d39456d1fd6c432043",
+          "norm": "6b4c1aae7b07d14997182dcd7339f28d39e37e4403817034903c3d16eec00539",
+          "mean": "a2149bb681698430ff2edd93deb236491b8a193dc7acb393de05f43c69e4f37f"
+        }
+      },
+      "answers": [
+        "dc469caaa80ad8752622084967d838a09b55e2c4557d0be3fc91860b142ab0c4",
+        "40f56af03fcd577248715850a5e0f2161960673a399046d9ce2c78958b7ea0bf",
+        "d36a9214629a6c2a1fb99e42d5beb470bfcf598dddef8d4013f3f1f943a952f1",
+        "0c9d7622540250bd7d96953f800f3629d8c4f53c95a277e96b68e644a7c96dc0"
+      ]
+    },
+    "7522a1b6f307593a5d0488c96dc8b18b11ec0d9ac12b6d84cb2a0a697a12be6b": {
+      "view": {
+        "n": 2338,
+        "boxes": "65c36ff15ea2a136a4ae866f37fa11c7febb4cffe05b33718893a3f303c2b6a9",
+        "slots": "e9048101032effb1360bee9e55e0ad2609394a503124e687634fbc94b6f21162",
+        "probability": "ba2d50e543624720ca6d53e726770eeacc1c2453dc283a0d622c6999ff63f432",
+        "originals": "b28798978f627def6cf61567c2854da945cbba68b1469c8b484cc99e7041ef1e",
+        "working": "35637f36e248b762ceba9ca52a74965fb86583f34d424113542eaec7e8f16689",
+        "measurements": null
+      },
+      "answers": [
+        "370458c003c4a8e69462c1c495a43dd4babc683d9413660ad5a2fdf690d7ec1d"
+      ]
+    },
+    "e79bbe9a6861dbc372c3a567a2df3b3a3d3cac878a52e6155662b00868018de0": {
+      "view": {
+        "n": 2344,
+        "boxes": "a33898252d532c0b4933fefc732a7cbdf7c64e3e7b5ff28adec7b69f8b0a0e34",
+        "slots": "5fb6fa3c87f0e779f80cd390baa35d3ebf7513fda8257f89a6d5e0ab2cef0e04",
+        "probability": "c2b72a3d41b11aa755311b47a4b89e3af3b8033231ef243c42f2152cdc899d6d",
+        "originals": "61dcebeac749c8fb3f80cfa697ea0dc6a4d0823575ca00d43d78fde380ac6bdd",
+        "working": "ed2fcd3b624d246b6cd41d271cad4641651be6fc90fab51e5d16c41a0bee5770",
+        "measurements": null
+      },
+      "answers": [
+        "021ab778ec3b94ffcfdeaeaeb5e4fc690973ad73961b3ea9ea703270304dd32f"
+      ]
+    }
+  },
+  "calls": [
+    {
+      "group": "development",
+      "photo": "1908b27a491aa3bb44c852b07c4a5b0ba797582ff8b4042e17cd80f44b581c1a",
+      "width": 1068,
+      "height": 400,
+      "kind": "en-news",
+      "view": "sans",
+      "length": 593,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea",
+        "099a1a2220c1eaea74865d003852315cfe3f3d92c5d4d7bdec5b1941c5359e78"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 5.201574558392167,
+          "answer": 0.24244544096291065,
+          "total": 5.444019999355078
+        },
+        "point": {
+          "open": 0.5471950955688953,
+          "answer": 0.3234938457608223,
+          "total": 0.8706889413297176
+        }
+      },
+      "signatures": {
+        "ordinary": "526f099b3c22421c4d229db4f3caca984f05112b867d978292c48c81ee20c5be",
+        "point": "526f099b3c22421c4d229db4f3caca984f05112b867d978292c48c81ee20c5be"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "12e2f8c6ee0ec5f191e8c4302103cbb153ea245bdab9e8ef9132493ec4a6a8b3",
+      "width": 1068,
+      "height": 444,
+      "kind": "en-news",
+      "view": "serif",
+      "length": 593,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea",
+        "099a1a2220c1eaea74865d003852315cfe3f3d92c5d4d7bdec5b1941c5359e78"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.47753045707941055,
+          "answer": 0.21272014826536179,
+          "total": 0.6902506053447723
+        },
+        "ordinary": {
+          "open": 5.190734131261706,
+          "answer": 0.21703927032649517,
+          "total": 5.4077734015882015
+        }
+      },
+      "signatures": {
+        "point": "c81dec726e7901aaa783b18ff8e3304056a4ab142e16db2b79d35a4cea7f13b0",
+        "ordinary": "c81dec726e7901aaa783b18ff8e3304056a4ab142e16db2b79d35a4cea7f13b0"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "1931ca7d0fa4e137d9abbfce21377c6ed821b82a4897b3c75adb459035b4b931",
+      "width": 1068,
+      "height": 356,
+      "kind": "en-reviews",
+      "view": "sans",
+      "length": 529,
+      "questions": [
+        "c2f3904be71470411703a2ec8d4f9303b1bf762d47278797416b956d40f52ef1",
+        "37652ac78d2e80233c4eb1a2b083ec3b036a071fff2cd2f31cb87862cd14bcfb"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 4.538068285211921,
+          "answer": 0.2602267190814018,
+          "total": 4.798295004293323
+        },
+        "point": {
+          "open": 0.4314074441790581,
+          "answer": 0.17009249329566956,
+          "total": 0.6014999374747276
+        }
+      },
+      "signatures": {
+        "ordinary": "36d983199bfe65ed5abf9dba3edf991f77d63bfc430c6966c21aacdd38a0be5b",
+        "point": "36d983199bfe65ed5abf9dba3edf991f77d63bfc430c6966c21aacdd38a0be5b"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "46f7240f0b247d546c0b54e7ec7bfa22db59699f113e21fdfc246de6f69298ed",
+      "width": 1068,
+      "height": 400,
+      "kind": "en-reviews",
+      "view": "serif",
+      "length": 529,
+      "questions": [
+        "c2f3904be71470411703a2ec8d4f9303b1bf762d47278797416b956d40f52ef1",
+        "37652ac78d2e80233c4eb1a2b083ec3b036a071fff2cd2f31cb87862cd14bcfb"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.4121177066117525,
+          "answer": 0.16720184870064259,
+          "total": 0.5793195553123951
+        },
+        "ordinary": {
+          "open": 4.697017434984446,
+          "answer": 0.18985792994499207,
+          "total": 4.886875364929438
+        }
+      },
+      "signatures": {
+        "point": "cc36620788a395b06c2a4262cd9997a078c13b838fe449d67768a7e9a4575b8c",
+        "ordinary": "cc36620788a395b06c2a4262cd9997a078c13b838fe449d67768a7e9a4575b8c"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "04afb3bd1a72da5b87bc9d16d0176827683a28c26856acab3fffac3aa52681d1",
+      "width": 1068,
+      "height": 224,
+      "kind": "zh-news",
+      "view": "sans",
+      "length": 212,
+      "questions": [
+        "06e739308955d79be8cf887aa7f3efdab75559eb2b554dc6f3f9dfae34a80722",
+        "c118d1f777366d9b670b9f4cf9c046dd26f0887716e82b0335a7f3c5ea01d25c"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 1.2893325742334127,
+          "answer": 0.17735702358186245,
+          "total": 1.4666895978152752
+        },
+        "point": {
+          "open": 0.14143988490104675,
+          "answer": 0.17239248752593994,
+          "total": 0.3138323724269867
+        }
+      },
+      "signatures": {
+        "ordinary": "e916e92b7f6a0b7fdbc0ae12e81292482be4612796aa94cbc680cb67b9114340",
+        "point": "e916e92b7f6a0b7fdbc0ae12e81292482be4612796aa94cbc680cb67b9114340"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "61873b3f1560f9fda974b8c71e5d0b4d41336422021a7c328a739498dc299261",
+      "width": 1068,
+      "height": 268,
+      "kind": "zh-news",
+      "view": "serif",
+      "length": 212,
+      "questions": [
+        "06e739308955d79be8cf887aa7f3efdab75559eb2b554dc6f3f9dfae34a80722",
+        "c118d1f777366d9b670b9f4cf9c046dd26f0887716e82b0335a7f3c5ea01d25c"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.15888142958283424,
+          "answer": 0.17411702685058117,
+          "total": 0.3329984564334154
+        },
+        "ordinary": {
+          "open": 1.429292019456625,
+          "answer": 0.19990338943898678,
+          "total": 1.6291954088956118
+        }
+      },
+      "signatures": {
+        "point": "2323efbcac2a2452edae70a0ef20b77875899224541053c179fbadf15768af13",
+        "ordinary": "2323efbcac2a2452edae70a0ef20b77875899224541053c179fbadf15768af13"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "6d14661747676a6e0b5eb3715fcdde4c994fa08b187081256301935249bdf1bd",
+      "width": 1068,
+      "height": 180,
+      "kind": "zh-reviews",
+      "view": "sans",
+      "length": 106,
+      "questions": [
+        "8d1b0ec29cc32d8ebaa0ce95359a0294913a85d1425bba3b68f01291d4d95cd8",
+        "ee1eaa6644ccb753763d76fe597612c3019fd5ad0bc00728d5cf59ac67789a1a"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 0.638718256726861,
+          "answer": 0.10517776198685169,
+          "total": 0.7438960187137127
+        },
+        "point": {
+          "open": 0.07739505730569363,
+          "answer": 0.10785754024982452,
+          "total": 0.18525259755551815
+        }
+      },
+      "signatures": {
+        "ordinary": "fcf11a97ef1e79740d4d6e668bf1b79cb322e9787c9fddd53566f84440a5c9fa",
+        "point": "fcf11a97ef1e79740d4d6e668bf1b79cb322e9787c9fddd53566f84440a5c9fa"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "8b44863414e59930caca9ded6d6b52e0a85ebef86b87bf5f5fd188ef904c7694",
+      "width": 1068,
+      "height": 180,
+      "kind": "zh-reviews",
+      "view": "serif",
+      "length": 106,
+      "questions": [
+        "8d1b0ec29cc32d8ebaa0ce95359a0294913a85d1425bba3b68f01291d4d95cd8",
+        "ee1eaa6644ccb753763d76fe597612c3019fd5ad0bc00728d5cf59ac67789a1a"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.07749341614544392,
+          "answer": 0.10219767689704895,
+          "total": 0.17969109304249287
+        },
+        "ordinary": {
+          "open": 0.5368607472628355,
+          "answer": 0.10533670149743557,
+          "total": 0.6421974487602711
+        }
+      },
+      "signatures": {
+        "point": "8df866c04f4cad56dd9406585c42b71a1b1f3859eaf9a96de7093902d4fefd72",
+        "ordinary": "8df866c04f4cad56dd9406585c42b71a1b1f3859eaf9a96de7093902d4fefd72"
+      }
+    },
+    {
+      "group": "long",
+      "photo": "7522a1b6f307593a5d0488c96dc8b18b11ec0d9ac12b6d84cb2a0a697a12be6b",
+      "width": 1068,
+      "height": 1412,
+      "kind": "en-news",
+      "view": "sans",
+      "length": 2375,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 20.77979994751513,
+          "answer": 0.2787434011697769,
+          "total": 21.058543348684907
+        },
+        "point": {
+          "open": 1.9883244019001722,
+          "answer": 0.3863912019878626,
+          "total": 2.374715603888035
+        }
+      },
+      "signatures": {
+        "ordinary": "c671ea19c8b146f3aead04f43ab9af6156e3a0c64bbffb447ce019da42944ab3",
+        "point": "c671ea19c8b146f3aead04f43ab9af6156e3a0c64bbffb447ce019da42944ab3"
+      }
+    },
+    {
+      "group": "long",
+      "photo": "e79bbe9a6861dbc372c3a567a2df3b3a3d3cac878a52e6155662b00868018de0",
+      "width": 1068,
+      "height": 1588,
+      "kind": "en-news",
+      "view": "serif",
+      "length": 2375,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 0,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 1.9088904578238726,
+          "answer": 0.22917836531996727,
+          "total": 2.13806882314384
+        },
+        "ordinary": {
+          "open": 20.761544950306416,
+          "answer": 0.23397242836654186,
+          "total": 20.995517378672957
+        }
+      },
+      "signatures": {
+        "point": "5551c51e2dd7c83cf02bb154c4348c10e18c2ba7799ac4425cd1a26c2cde2a65",
+        "ordinary": "5551c51e2dd7c83cf02bb154c4348c10e18c2ba7799ac4425cd1a26c2cde2a65"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "1908b27a491aa3bb44c852b07c4a5b0ba797582ff8b4042e17cd80f44b581c1a",
+      "width": 1068,
+      "height": 400,
+      "kind": "en-news",
+      "view": "sans",
+      "length": 593,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea",
+        "099a1a2220c1eaea74865d003852315cfe3f3d92c5d4d7bdec5b1941c5359e78"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.4613345265388489,
+          "answer": 0.21889838948845863,
+          "total": 0.6802329160273075
+        },
+        "ordinary": {
+          "open": 5.117066262289882,
+          "answer": 0.23916108533740044,
+          "total": 5.356227347627282
+        }
+      },
+      "signatures": {
+        "point": "526f099b3c22421c4d229db4f3caca984f05112b867d978292c48c81ee20c5be",
+        "ordinary": "526f099b3c22421c4d229db4f3caca984f05112b867d978292c48c81ee20c5be"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "12e2f8c6ee0ec5f191e8c4302103cbb153ea245bdab9e8ef9132493ec4a6a8b3",
+      "width": 1068,
+      "height": 444,
+      "kind": "en-news",
+      "view": "serif",
+      "length": 593,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea",
+        "099a1a2220c1eaea74865d003852315cfe3f3d92c5d4d7bdec5b1941c5359e78"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 5.209212819114327,
+          "answer": 0.2404669802635908,
+          "total": 5.449679799377918
+        },
+        "point": {
+          "open": 0.6016791444271803,
+          "answer": 0.21045253798365593,
+          "total": 0.8121316824108362
+        }
+      },
+      "signatures": {
+        "ordinary": "c81dec726e7901aaa783b18ff8e3304056a4ab142e16db2b79d35a4cea7f13b0",
+        "point": "c81dec726e7901aaa783b18ff8e3304056a4ab142e16db2b79d35a4cea7f13b0"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "1931ca7d0fa4e137d9abbfce21377c6ed821b82a4897b3c75adb459035b4b931",
+      "width": 1068,
+      "height": 356,
+      "kind": "en-reviews",
+      "view": "sans",
+      "length": 529,
+      "questions": [
+        "c2f3904be71470411703a2ec8d4f9303b1bf762d47278797416b956d40f52ef1",
+        "37652ac78d2e80233c4eb1a2b083ec3b036a071fff2cd2f31cb87862cd14bcfb"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.4294917620718479,
+          "answer": 0.18430659174919128,
+          "total": 0.6137983538210392
+        },
+        "ordinary": {
+          "open": 4.724249770864844,
+          "answer": 0.18468989618122578,
+          "total": 4.90893966704607
+        }
+      },
+      "signatures": {
+        "point": "36d983199bfe65ed5abf9dba3edf991f77d63bfc430c6966c21aacdd38a0be5b",
+        "ordinary": "36d983199bfe65ed5abf9dba3edf991f77d63bfc430c6966c21aacdd38a0be5b"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "46f7240f0b247d546c0b54e7ec7bfa22db59699f113e21fdfc246de6f69298ed",
+      "width": 1068,
+      "height": 400,
+      "kind": "en-reviews",
+      "view": "serif",
+      "length": 529,
+      "questions": [
+        "c2f3904be71470411703a2ec8d4f9303b1bf762d47278797416b956d40f52ef1",
+        "37652ac78d2e80233c4eb1a2b083ec3b036a071fff2cd2f31cb87862cd14bcfb"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 4.684736983850598,
+          "answer": 0.1749693751335144,
+          "total": 4.859706358984113
+        },
+        "point": {
+          "open": 0.4095518011599779,
+          "answer": 0.1686041709035635,
+          "total": 0.5781559720635414
+        }
+      },
+      "signatures": {
+        "ordinary": "cc36620788a395b06c2a4262cd9997a078c13b838fe449d67768a7e9a4575b8c",
+        "point": "cc36620788a395b06c2a4262cd9997a078c13b838fe449d67768a7e9a4575b8c"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "04afb3bd1a72da5b87bc9d16d0176827683a28c26856acab3fffac3aa52681d1",
+      "width": 1068,
+      "height": 224,
+      "kind": "zh-news",
+      "view": "sans",
+      "length": 212,
+      "questions": [
+        "06e739308955d79be8cf887aa7f3efdab75559eb2b554dc6f3f9dfae34a80722",
+        "c118d1f777366d9b670b9f4cf9c046dd26f0887716e82b0335a7f3c5ea01d25c"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.1346935834735632,
+          "answer": 0.16642259806394577,
+          "total": 0.30111618153750896
+        },
+        "ordinary": {
+          "open": 1.2705642450600863,
+          "answer": 0.16708842292428017,
+          "total": 1.4376526679843664
+        }
+      },
+      "signatures": {
+        "point": "e916e92b7f6a0b7fdbc0ae12e81292482be4612796aa94cbc680cb67b9114340",
+        "ordinary": "e916e92b7f6a0b7fdbc0ae12e81292482be4612796aa94cbc680cb67b9114340"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "61873b3f1560f9fda974b8c71e5d0b4d41336422021a7c328a739498dc299261",
+      "width": 1068,
+      "height": 268,
+      "kind": "zh-news",
+      "view": "serif",
+      "length": 212,
+      "questions": [
+        "06e739308955d79be8cf887aa7f3efdab75559eb2b554dc6f3f9dfae34a80722",
+        "c118d1f777366d9b670b9f4cf9c046dd26f0887716e82b0335a7f3c5ea01d25c"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 1.265855798497796,
+          "answer": 0.16459120251238346,
+          "total": 1.4304470010101795
+        },
+        "point": {
+          "open": 0.14592527598142624,
+          "answer": 0.1817410159856081,
+          "total": 0.32766629196703434
+        }
+      },
+      "signatures": {
+        "ordinary": "2323efbcac2a2452edae70a0ef20b77875899224541053c179fbadf15768af13",
+        "point": "2323efbcac2a2452edae70a0ef20b77875899224541053c179fbadf15768af13"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "6d14661747676a6e0b5eb3715fcdde4c994fa08b187081256301935249bdf1bd",
+      "width": 1068,
+      "height": 180,
+      "kind": "zh-reviews",
+      "view": "sans",
+      "length": 106,
+      "questions": [
+        "8d1b0ec29cc32d8ebaa0ce95359a0294913a85d1425bba3b68f01291d4d95cd8",
+        "ee1eaa6644ccb753763d76fe597612c3019fd5ad0bc00728d5cf59ac67789a1a"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.09419878758490086,
+          "answer": 0.12742003612220287,
+          "total": 0.22161882370710373
+        },
+        "ordinary": {
+          "open": 0.6425094101577997,
+          "answer": 0.19705935195088387,
+          "total": 0.8395687621086836
+        }
+      },
+      "signatures": {
+        "point": "fcf11a97ef1e79740d4d6e668bf1b79cb322e9787c9fddd53566f84440a5c9fa",
+        "ordinary": "fcf11a97ef1e79740d4d6e668bf1b79cb322e9787c9fddd53566f84440a5c9fa"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "8b44863414e59930caca9ded6d6b52e0a85ebef86b87bf5f5fd188ef904c7694",
+      "width": 1068,
+      "height": 180,
+      "kind": "zh-reviews",
+      "view": "serif",
+      "length": 106,
+      "questions": [
+        "8d1b0ec29cc32d8ebaa0ce95359a0294913a85d1425bba3b68f01291d4d95cd8",
+        "ee1eaa6644ccb753763d76fe597612c3019fd5ad0bc00728d5cf59ac67789a1a"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 0.5184730403125286,
+          "answer": 0.0999539103358984,
+          "total": 0.618426950648427
+        },
+        "point": {
+          "open": 0.07163014262914658,
+          "answer": 0.09928397461771965,
+          "total": 0.17091411724686623
+        }
+      },
+      "signatures": {
+        "ordinary": "8df866c04f4cad56dd9406585c42b71a1b1f3859eaf9a96de7093902d4fefd72",
+        "point": "8df866c04f4cad56dd9406585c42b71a1b1f3859eaf9a96de7093902d4fefd72"
+      }
+    },
+    {
+      "group": "long",
+      "photo": "7522a1b6f307593a5d0488c96dc8b18b11ec0d9ac12b6d84cb2a0a697a12be6b",
+      "width": 1068,
+      "height": 1412,
+      "kind": "en-news",
+      "view": "sans",
+      "length": 2375,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 1.8350341115146875,
+          "answer": 0.2508831452578306,
+          "total": 2.085917256772518
+        },
+        "ordinary": {
+          "open": 20.463044449687004,
+          "answer": 0.2524710465222597,
+          "total": 20.715515496209264
+        }
+      },
+      "signatures": {
+        "point": "c671ea19c8b146f3aead04f43ab9af6156e3a0c64bbffb447ce019da42944ab3",
+        "ordinary": "c671ea19c8b146f3aead04f43ab9af6156e3a0c64bbffb447ce019da42944ab3"
+      }
+    },
+    {
+      "group": "long",
+      "photo": "e79bbe9a6861dbc372c3a567a2df3b3a3d3cac878a52e6155662b00868018de0",
+      "width": 1068,
+      "height": 1588,
+      "kind": "en-news",
+      "view": "serif",
+      "length": 2375,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 1,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 20.67128669284284,
+          "answer": 0.24113535694777966,
+          "total": 20.91242204979062
+        },
+        "point": {
+          "open": 1.9016834273934364,
+          "answer": 0.22667414136230946,
+          "total": 2.128357568755746
+        }
+      },
+      "signatures": {
+        "ordinary": "5551c51e2dd7c83cf02bb154c4348c10e18c2ba7799ac4425cd1a26c2cde2a65",
+        "point": "5551c51e2dd7c83cf02bb154c4348c10e18c2ba7799ac4425cd1a26c2cde2a65"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "1908b27a491aa3bb44c852b07c4a5b0ba797582ff8b4042e17cd80f44b581c1a",
+      "width": 1068,
+      "height": 400,
+      "kind": "en-news",
+      "view": "sans",
+      "length": 593,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea",
+        "099a1a2220c1eaea74865d003852315cfe3f3d92c5d4d7bdec5b1941c5359e78"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 5.0785439144819975,
+          "answer": 0.21225103363394737,
+          "total": 5.290794948115945
+        },
+        "point": {
+          "open": 0.5400815922766924,
+          "answer": 0.25796354934573174,
+          "total": 0.7980451416224241
+        }
+      },
+      "signatures": {
+        "ordinary": "526f099b3c22421c4d229db4f3caca984f05112b867d978292c48c81ee20c5be",
+        "point": "526f099b3c22421c4d229db4f3caca984f05112b867d978292c48c81ee20c5be"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "12e2f8c6ee0ec5f191e8c4302103cbb153ea245bdab9e8ef9132493ec4a6a8b3",
+      "width": 1068,
+      "height": 444,
+      "kind": "en-news",
+      "view": "serif",
+      "length": 593,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea",
+        "099a1a2220c1eaea74865d003852315cfe3f3d92c5d4d7bdec5b1941c5359e78"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.5793761964887381,
+          "answer": 0.21051832661032677,
+          "total": 0.7898945230990648
+        },
+        "ordinary": {
+          "open": 5.181822758167982,
+          "answer": 0.20987331680953503,
+          "total": 5.391696074977517
+        }
+      },
+      "signatures": {
+        "point": "c81dec726e7901aaa783b18ff8e3304056a4ab142e16db2b79d35a4cea7f13b0",
+        "ordinary": "c81dec726e7901aaa783b18ff8e3304056a4ab142e16db2b79d35a4cea7f13b0"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "1931ca7d0fa4e137d9abbfce21377c6ed821b82a4897b3c75adb459035b4b931",
+      "width": 1068,
+      "height": 356,
+      "kind": "en-reviews",
+      "view": "sans",
+      "length": 529,
+      "questions": [
+        "c2f3904be71470411703a2ec8d4f9303b1bf762d47278797416b956d40f52ef1",
+        "37652ac78d2e80233c4eb1a2b083ec3b036a071fff2cd2f31cb87862cd14bcfb"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 4.630788987502456,
+          "answer": 0.17441103421151638,
+          "total": 4.805200021713972
+        },
+        "point": {
+          "open": 0.4121762868016958,
+          "answer": 0.18554862402379513,
+          "total": 0.597724910825491
+        }
+      },
+      "signatures": {
+        "ordinary": "36d983199bfe65ed5abf9dba3edf991f77d63bfc430c6966c21aacdd38a0be5b",
+        "point": "36d983199bfe65ed5abf9dba3edf991f77d63bfc430c6966c21aacdd38a0be5b"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "46f7240f0b247d546c0b54e7ec7bfa22db59699f113e21fdfc246de6f69298ed",
+      "width": 1068,
+      "height": 400,
+      "kind": "en-reviews",
+      "view": "serif",
+      "length": 529,
+      "questions": [
+        "c2f3904be71470411703a2ec8d4f9303b1bf762d47278797416b956d40f52ef1",
+        "37652ac78d2e80233c4eb1a2b083ec3b036a071fff2cd2f31cb87862cd14bcfb"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.418625894933939,
+          "answer": 0.17606770806014538,
+          "total": 0.5946936029940844
+        },
+        "ordinary": {
+          "open": 4.672130640596151,
+          "answer": 0.17255183309316635,
+          "total": 4.844682473689318
+        }
+      },
+      "signatures": {
+        "point": "cc36620788a395b06c2a4262cd9997a078c13b838fe449d67768a7e9a4575b8c",
+        "ordinary": "cc36620788a395b06c2a4262cd9997a078c13b838fe449d67768a7e9a4575b8c"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "04afb3bd1a72da5b87bc9d16d0176827683a28c26856acab3fffac3aa52681d1",
+      "width": 1068,
+      "height": 224,
+      "kind": "zh-news",
+      "view": "sans",
+      "length": 212,
+      "questions": [
+        "06e739308955d79be8cf887aa7f3efdab75559eb2b554dc6f3f9dfae34a80722",
+        "c118d1f777366d9b670b9f4cf9c046dd26f0887716e82b0335a7f3c5ea01d25c"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 1.2672006469219923,
+          "answer": 0.16204765439033508,
+          "total": 1.4292483013123274
+        },
+        "point": {
+          "open": 0.1347038485109806,
+          "answer": 0.1698314007371664,
+          "total": 0.304535249248147
+        }
+      },
+      "signatures": {
+        "ordinary": "e916e92b7f6a0b7fdbc0ae12e81292482be4612796aa94cbc680cb67b9114340",
+        "point": "e916e92b7f6a0b7fdbc0ae12e81292482be4612796aa94cbc680cb67b9114340"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "61873b3f1560f9fda974b8c71e5d0b4d41336422021a7c328a739498dc299261",
+      "width": 1068,
+      "height": 268,
+      "kind": "zh-news",
+      "view": "serif",
+      "length": 212,
+      "questions": [
+        "06e739308955d79be8cf887aa7f3efdab75559eb2b554dc6f3f9dfae34a80722",
+        "c118d1f777366d9b670b9f4cf9c046dd26f0887716e82b0335a7f3c5ea01d25c"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.1423179730772972,
+          "answer": 0.16092274896800518,
+          "total": 0.3032407220453024
+        },
+        "ordinary": {
+          "open": 1.5013735499233007,
+          "answer": 0.1598089337348938,
+          "total": 1.6611824836581945
+        }
+      },
+      "signatures": {
+        "point": "2323efbcac2a2452edae70a0ef20b77875899224541053c179fbadf15768af13",
+        "ordinary": "2323efbcac2a2452edae70a0ef20b77875899224541053c179fbadf15768af13"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "6d14661747676a6e0b5eb3715fcdde4c994fa08b187081256301935249bdf1bd",
+      "width": 1068,
+      "height": 180,
+      "kind": "zh-reviews",
+      "view": "sans",
+      "length": 106,
+      "questions": [
+        "8d1b0ec29cc32d8ebaa0ce95359a0294913a85d1425bba3b68f01291d4d95cd8",
+        "ee1eaa6644ccb753763d76fe597612c3019fd5ad0bc00728d5cf59ac67789a1a"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 0.5231275297701359,
+          "answer": 0.09728902392089367,
+          "total": 0.6204165536910295
+        },
+        "point": {
+          "open": 0.07105700485408306,
+          "answer": 0.10098242945969105,
+          "total": 0.1720394343137741
+        }
+      },
+      "signatures": {
+        "ordinary": "fcf11a97ef1e79740d4d6e668bf1b79cb322e9787c9fddd53566f84440a5c9fa",
+        "point": "fcf11a97ef1e79740d4d6e668bf1b79cb322e9787c9fddd53566f84440a5c9fa"
+      }
+    },
+    {
+      "group": "development",
+      "photo": "8b44863414e59930caca9ded6d6b52e0a85ebef86b87bf5f5fd188ef904c7694",
+      "width": 1068,
+      "height": 180,
+      "kind": "zh-reviews",
+      "view": "serif",
+      "length": 106,
+      "questions": [
+        "8d1b0ec29cc32d8ebaa0ce95359a0294913a85d1425bba3b68f01291d4d95cd8",
+        "ee1eaa6644ccb753763d76fe597612c3019fd5ad0bc00728d5cf59ac67789a1a"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 0.07550189457833767,
+          "answer": 0.10104779526591301,
+          "total": 0.17654968984425068
+        },
+        "ordinary": {
+          "open": 0.5284543875604868,
+          "answer": 0.10342821478843689,
+          "total": 0.6318826023489237
+        }
+      },
+      "signatures": {
+        "point": "8df866c04f4cad56dd9406585c42b71a1b1f3859eaf9a96de7093902d4fefd72",
+        "ordinary": "8df866c04f4cad56dd9406585c42b71a1b1f3859eaf9a96de7093902d4fefd72"
+      }
+    },
+    {
+      "group": "long",
+      "photo": "7522a1b6f307593a5d0488c96dc8b18b11ec0d9ac12b6d84cb2a0a697a12be6b",
+      "width": 1068,
+      "height": 1412,
+      "kind": "en-news",
+      "view": "sans",
+      "length": 2375,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea"
+      ],
+      "order": [
+        "ordinary",
+        "point"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "ordinary": {
+          "open": 20.589400539174676,
+          "answer": 0.2639968413859606,
+          "total": 20.853397380560637
+        },
+        "point": {
+          "open": 2.1628329399973154,
+          "answer": 0.25322529673576355,
+          "total": 2.416058236733079
+        }
+      },
+      "signatures": {
+        "ordinary": "c671ea19c8b146f3aead04f43ab9af6156e3a0c64bbffb447ce019da42944ab3",
+        "point": "c671ea19c8b146f3aead04f43ab9af6156e3a0c64bbffb447ce019da42944ab3"
+      }
+    },
+    {
+      "group": "long",
+      "photo": "e79bbe9a6861dbc372c3a567a2df3b3a3d3cac878a52e6155662b00868018de0",
+      "width": 1068,
+      "height": 1588,
+      "kind": "en-news",
+      "view": "serif",
+      "length": 2375,
+      "questions": [
+        "78a128ea4cc96d3d08eddfddf6ac8946efa2ee0be2d0f25cbdb397acc79abbea"
+      ],
+      "order": [
+        "point",
+        "ordinary"
+      ],
+      "pass_id": 2,
+      "match": true,
+      "calls": {
+        "point": {
+          "open": 1.9001480862498283,
+          "answer": 0.2299791369587183,
+          "total": 2.1301272232085466
+        },
+        "ordinary": {
+          "open": 20.7702069375664,
+          "answer": 0.2298046573996544,
+          "total": 21.000011594966054
+        }
+      },
+      "signatures": {
+        "point": "5551c51e2dd7c83cf02bb154c4348c10e18c2ba7799ac4425cd1a26c2cde2a65",
+        "ordinary": "5551c51e2dd7c83cf02bb154c4348c10e18c2ba7799ac4425cd1a26c2cde2a65"
+      }
+    }
+  ],
+  "summary": {
+    "groups": {
+      "development": {
+        "seconds": {
+          "ordinary": {
+            "passes": [
+              {
+                "open": 23.521598007529974,
+                "answer": 1.4973442368209362,
+                "total": 25.01894224435091
+              },
+              {
+                "open": 23.432668330147862,
+                "answer": 1.4679802246391773,
+                "total": 24.90064855478704
+              },
+              {
+                "open": 23.383442414924502,
+                "answer": 1.2916610445827246,
+                "total": 24.675103459507227
+              }
+            ],
+            "median": {
+              "open": 23.432668330147862,
+              "answer": 1.4679802246391773,
+              "total": 24.90064855478704
+            }
+          },
+          "point": {
+            "passes": [
+              {
+                "open": 2.323460491374135,
+                "answer": 1.4300730675458908,
+                "total": 3.753533558920026
+              },
+              {
+                "open": 2.348505023866892,
+                "answer": 1.3571293149143457,
+                "total": 3.7056343387812376
+              },
+              {
+                "open": 2.373840691521764,
+                "answer": 1.3628825824707747,
+                "total": 3.7367232739925385
+              }
+            ],
+            "median": {
+              "open": 2.348505023866892,
+              "answer": 1.3628825824707747,
+              "total": 3.7367232739925385
+            }
+          }
+        },
+        "ratio": {
+          "open": 9.977695637016433,
+          "total": 6.66376574580587
+        }
+      },
+      "long": {
+        "seconds": {
+          "ordinary": {
+            "passes": [
+              {
+                "open": 41.541344897821546,
+                "answer": 0.5127158295363188,
+                "total": 42.054060727357864
+              },
+              {
+                "open": 41.134331142529845,
+                "answer": 0.49360640347003937,
+                "total": 41.627937545999885
+              },
+              {
+                "open": 41.359607476741076,
+                "answer": 0.49380149878561497,
+                "total": 41.85340897552669
+              }
+            ],
+            "median": {
+              "open": 41.359607476741076,
+              "answer": 0.49380149878561497,
+              "total": 41.85340897552669
+            }
+          },
+          "point": {
+            "passes": [
+              {
+                "open": 3.897214859724045,
+                "answer": 0.6155695673078299,
+                "total": 4.512784427031875
+              },
+              {
+                "open": 3.736717538908124,
+                "answer": 0.4775572866201401,
+                "total": 4.214274825528264
+              },
+              {
+                "open": 4.062981026247144,
+                "answer": 0.48320443369448185,
+                "total": 4.546185459941626
+              }
+            ],
+            "median": {
+              "open": 3.897214859724045,
+              "answer": 0.48320443369448185,
+              "total": 4.512784427031875
+            }
+          }
+        },
+        "ratio": {
+          "open": 10.612606429318008,
+          "total": 9.274409104237735
+        }
+      }
+    },
+    "identical": true,
+    "passed": true
+  },
+  "cost": {
+    "peak_bytes": 1422970880,
+    "swap_bytes": 0,
+    "seconds": 236.47384443879128,
+    "cpu_seconds": 236.968184395,
+    "cpu": 1
+  }
+}
