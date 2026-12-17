@@ -1,0 +1,971 @@
+{
+  "bindings": {
+    "single": "64bb1834b6298fc3cf1cb36537ca78cc336bef5de31e40a615c8a5d8846a9b45",
+    "protocol": "3636d7b5918819ffa29f3a38d5c8a4ad2cc1ba056c79061b48d2725d113d1b73",
+    "code": {
+      "equisymbol/alphabet_attention.py": "afc7eba9f4c1da855a24eb1c4d7bffd49048c14e689130196b765532c2f90b9e",
+      "equisymbol/alphabet_lines.cpp": "aa124a764d5940e53133adc383cf62e64296d4e076e6b9d514407eee60a69ade",
+      "equisymbol/alphabet_lines.py": "5d7d2fe3c27b2a28aa13825a10527ad42348c3ac3453427426e32136995099ba",
+      "equisymbol/alphabet_tiles.py": "ff880530021c13f12b6656167a5da994b39ca275cd0efa71baebcb7aff9a9356",
+      "equisymbol/continuation_camera.py": "0a517eb016c775016b184f451ebe123ecdfa6c68eb594b4fb6c3019b3618c0cb",
+      "equisymbol/open_page.py": "29810902e1dc1f076d02c528bdcfdd53a96341bb4f4c0107279909b61ea3d8d6",
+      "equisymbol/uncertain_page.py": "6b7a0fb50a21a39b9ee9f18ed342180ff1345d4fe954205ff55d2bf9cfee46d4",
+      "equisymbol/visual_cache.py": "deec18c7a0cf3e09dd60ac22573d1fd3b0948ffe30615d41c875bd8dbc17f476",
+      "equisymbol/visual_moments.py": "bdf05e2145521b0938b8b312aaf97c704e2db58b1f5664efe72348588f4b33af",
+      "equisymbol/visual_runs.cpp": "17cc6ba8988dc0d3db62231ec5e946f8a0f7951a8f189fb128624183a1db8a7b",
+      "equisymbol/visual_runs.py": "ed15e1412ab9ecb3fe940307779ac5e61031a384d8105968a31b8af4ef471e01",
+      "radial/ilm/line_geometry.py": "e9f07a4ac1130beb7cff115eeeb6b9c53d83db500758acd3de53c9b623576ce1",
+      "radial/stream_attention_transfer.py": "dfc9b2f18f14a6147d6a8f1d4e251fc04df288c67f9431241aeaff4c84d85603",
+      "radial/stream_image_pointer.py": "d6c07d190e28d4e61d59c7fde027bf4fb4e96adae30771621e97b490854bc071",
+      "radial/stream_pointer_vision.py": "6519c3fba3d153f117ec718fe745ee19c7077057beb1f0279db00e5890a09c4d",
+      "radial/stream_visual_encoder.py": "8332b54ac3d60ae2f9440e5671713447e8791dca25224d4185ab474007f69cff",
+      "radial/stream_visual_quotation.py": "741d3cc10b21e6ff125a9d3ecc2bf0638029083535b20d3765fcd1d3dbedbec6",
+      "research/alphabet_attention/emit.py": "800c3913e057a291b415528afd505e00df7d9728e26c0b616851dd8e90a7b284",
+      "research/open_page/compare.py": "848e7cb93511a438a771240ab89a6f340081cc516027db3c5c367ccfba972cd0",
+      "research/open_page/rank.py": "17b90e0f92cce5ab0b0ad93b4adbf949c237f06aa9b2701b4ed0dcfb37ba514c",
+      "research/reading_transfer/emit.py": "076ae3c6573f6bb49753d2eec9ca995ebe0e63d3ff75edd5d5ae842ed6e6e739",
+      "research/visual_language/measure.py": "899efb9723e2e3de52948d2136a5eeff6c10e456d2516cd7d36c09fe2de7c2db",
+      "research/visual_language/parity.py": "e4634db90d4e7b13a7353312c82d0df03d940ea9a4f91acb335b077d616f1e31",
+      "research/visual_reading/emit.py": "3a8c029f18e8425d658b77c0fc639dd988151ef407a32c48ac1aab3e05720f9b",
+      "research/visual_uncertainty/emit.py": "535f9e82f712abe9685e9094373fda8d129e2652c4393a1993317790f7972907"
+    }
+  },
+  "setup": {
+    "inventory": {
+      "eye": 908352,
+      "trunk_and_heads": 15468983,
+      "writer": 4107678,
+      "line_camera": 671813,
+      "total": 21156826,
+      "learned_bytes": 84627304,
+      "buffer_storage_bytes": 10621696,
+      "reader_weights": "a3f5679785962ac73dd1c9611838710853c283a786efa04f872be41ce67b3f56",
+      "writer_weights": "54feea16a25fb340540a3866f131e71f85b6e958206f06656c93fa6beeeee5f4",
+      "camera_file": "775e94b307d4267b1d217b0878a22687fb3cf7296993b1a1bd391f81b2ee970a",
+      "optical_table": "f14006294251b039424ecaf169d27338a7ca29775c584532f2271c4f3ef7a664",
+      "camera_mode": "joint",
+      "visual_cache": {
+        "positions": 28534,
+        "distinct": 28534,
+        "bytes": 73503584,
+        "bitmaps": 116875264
+      },
+      "palette": "29dd4569ff5dbb6265fdc206dd9bb170924fe25b15a2deb03ed3359dc45e5791",
+      "arm": "shared",
+      "shared_spelling": 460117,
+      "locked": true
+    },
+    "seconds": 5.680176390334964,
+    "aux_bytes": 37704360
+  },
+  "rank": {
+    "keys": "4dc01838951f903e515a5c4a957746a722d835978f84c303f3326a2e850debd3",
+    "shape": [
+      28534,
+      256
+    ],
+    "scale": 16777216,
+    "prime": 65521,
+    "base": 0,
+    "rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256
+    ],
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "determinant": 41719,
+    "rank_at_least": 256,
+    "rank_at_most": 256
+  },
+  "practice": {
+    "counts": {
+      "fields": 64,
+      "reentry": 64,
+      "answers": 64,
+      "coordinates": 2987104
+    },
+    "dense_difference": 2.384185791015625e-07,
+    "signatures": "acdfd814592450be9b048633c9128c36315922f23f92f48a728fdc433e282bb3"
+  },
+  "warmup": {
+    "wall_seconds": 20.196478368714452,
+    "cpu_seconds": 21.875601266,
+    "allocated": 313621504,
+    "reserved": 486539264,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 2491555840,
+    "swap": 0
+  },
+  "before": {
+    "time": 1797470276.5940838,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 707247400962
+      }
+    ]
+  },
+  "sweeps": [
+    {
+      "task": "retained",
+      "sweep": -2,
+      "resident": 229756416,
+      "peak": 250142208,
+      "reserved": 486539264,
+      "energy": [
+        {
+          "time": 1797470288.564094,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707248420172
+            }
+          ]
+        },
+        {
+          "time": 1797470316.162592,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707250899493
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "retained",
+      "sweep": -1,
+      "resident": 229756416,
+      "peak": 250142208,
+      "reserved": 486539264,
+      "energy": [
+        {
+          "time": 1797470316.1658697,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707250899493
+            }
+          ]
+        },
+        {
+          "time": 1797470335.6502497,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707252708772
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "separate",
+      "sweep": 0,
+      "resident": 229756416,
+      "peak": 246792192,
+      "reserved": 486539264,
+      "energy": [
+        {
+          "time": 1797470335.653404,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707252708772
+            }
+          ]
+        },
+        {
+          "time": 1797470338.2877321,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707252966593
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "retained",
+      "sweep": 0,
+      "resident": 229756416,
+      "peak": 246792192,
+      "reserved": 486539264,
+      "energy": [
+        {
+          "time": 1797470338.2908976,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707252966593
+            }
+          ]
+        },
+        {
+          "time": 1797470340.4791667,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707253162983
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "retained",
+      "sweep": 1,
+      "resident": 229756416,
+      "peak": 246792192,
+      "reserved": 486539264,
+      "energy": [
+        {
+          "time": 1797470340.4871182,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707253170813
+            }
+          ]
+        },
+        {
+          "time": 1797470342.93878,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707253392888
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "separate",
+      "sweep": 1,
+      "resident": 229756416,
+      "peak": 246792192,
+      "reserved": 486539264,
+      "energy": [
+        {
+          "time": 1797470342.9464297,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707253392888
+            }
+          ]
+        },
+        {
+          "time": 1797470346.1108654,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707253689213
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "separate",
+      "sweep": 2,
+      "resident": 229756416,
+      "peak": 246792192,
+      "reserved": 486539264,
+      "energy": [
+        {
+          "time": 1797470346.1142704,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707253689213
+            }
+          ]
+        },
+        {
+          "time": 1797470348.890884,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707253953564
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "retained",
+      "sweep": 2,
+      "resident": 229756416,
+      "peak": 246792192,
+      "reserved": 486539264,
+      "energy": [
+        {
+          "time": 1797470348.894104,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707253953564
+            }
+          ]
+        },
+        {
+          "time": 1797470351.4486706,
+          "boards": [
+            {
+              "id": 0,
+              "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+              "millijoules": 707254182047
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pairs": "71715a2e925d6f396cbb7bf409549867db06d767fa2049c63af52e7b325b3964",
+  "result": {
+    "tasks": {
+      "separate": {
+        "checks": 768,
+        "failures": 0,
+        "identical": 768,
+        "score_equal": 768,
+        "score_drift": 0.0,
+        "timing": {
+          "clean": {
+            "n": 192,
+            "first_ns": 5197357.5,
+            "second_ns": 4961514.5,
+            "pair_ns": 10172291.0,
+            "physical_ns": 10101675.0,
+            "opening_ns": null,
+            "pairs_by_pass_ns": [
+              9851914.0,
+              10815400.5,
+              10092965.5
+            ],
+            "failures": 0
+          },
+          "jpeg": {
+            "n": 192,
+            "first_ns": 5347968.0,
+            "second_ns": 5113903.0,
+            "pair_ns": 10660191.0,
+            "physical_ns": 10590500.5,
+            "opening_ns": null,
+            "pairs_by_pass_ns": [
+              9876676.0,
+              11046336.5,
+              10489578.0
+            ],
+            "failures": 0
+          }
+        }
+      },
+      "retained": {
+        "checks": 4864,
+        "failures": 0,
+        "identical": 4864,
+        "score_equal": 4864,
+        "score_drift": 0.0,
+        "timing": {
+          "clean": {
+            "n": 192,
+            "first_ns": 5259675.0,
+            "second_ns": 1800421.5,
+            "pair_ns": 7058132.5,
+            "physical_ns": 6987287.0,
+            "opening_ns": 3263652.5,
+            "pairs_by_pass_ns": [
+              6870552.0,
+              7076105.0,
+              7413472.0
+            ],
+            "failures": 0
+          },
+          "jpeg": {
+            "n": 192,
+            "first_ns": 5037132.5,
+            "second_ns": 1696146.0,
+            "pair_ns": 6706864.5,
+            "physical_ns": 6614567.0,
+            "opening_ns": 3233014.5,
+            "pairs_by_pass_ns": [
+              6462385.0,
+              6821771.5,
+              6910740.0
+            ],
+            "failures": 0
+          }
+        }
+      }
+    },
+    "complete": true,
+    "median_speedup": {
+      "clean": 1.4412156473401427,
+      "jpeg": 1.5894448143390998
+    },
+    "qualified": true,
+    "opened": 1024,
+    "retained_states": 1024,
+    "stored": {
+      "positions": {
+        "sum": 439036,
+        "median": 428.0,
+        "max": 911
+      },
+      "pixels": {
+        "sum": 390930720,
+        "median": 380208.0,
+        "max": 615168
+      },
+      "alignment": {
+        "sum": 10536864,
+        "median": 10272.0,
+        "max": 21864
+      },
+      "features": {
+        "sum": 458792620,
+        "median": 447260.0,
+        "max": 951995
+      }
+    }
+  },
+  "cost": {
+    "wall_seconds": 90.36479894071817,
+    "cpu_seconds": 92.028628106,
+    "allocated": 246792192,
+    "reserved": 486539264,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 2657722368,
+    "swap": 0
+  }
+}
