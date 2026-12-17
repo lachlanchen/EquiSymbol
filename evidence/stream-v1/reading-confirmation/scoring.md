@@ -9,3 +9,5 @@ The original aggregation stopped at the first article because it passed the enti
 The separate grader `questions.py` differs from the original `grade.py` by the three bytes `[j]` at the argument to `local_score`. It uses the same per-question indexing as [the preceding comparison](../../../research/visual_reading/replay.py). The reader and generator use the same question-specific alternatives. Full page reachability still uses both questions. The selection check still verifies the original files. The new result records the digest of the program that calculated it. Both prediction files, all controls, system identities and scoring criteria are fixed.
 
 The two regression tests verify the byte difference and exercise distinct question alternatives through both page layouts.
+
+A [separate recount](../../../research/reading_confirmation/text_check.py) read the 5,632 saved response texts directly and recreated all 88 collection-level individual and paired spelling rates. This check does not load a model or reuse the scoring functions. Source locations require the original geometric scoring.
