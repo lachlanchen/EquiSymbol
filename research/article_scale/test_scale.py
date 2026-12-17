@@ -62,3 +62,20 @@ def test_objective():
     shifted = Objective(x + np.arange(17)[None, :], *args)
     assert abs(shifted(v)[0] - value) < 1e-12
     np.testing.assert_allclose(grad, shifted(v)[1], atol=1e-12)
+
+
+def test_residual_with_heterogeneous_gate_sizes():
+    rng = np.random.default_rng(114)
+    x = rng.normal(size=(9, 11))
+    obj = Objective(
+        x,
+        np.array([0, 2, 5]),
+        np.log([3, 2, 9, 3, 8, 7, 5, 7, 7]),
+        np.array([0.7, 0.3, 1, 0, 0, 0, 0.5, 0.5, 0]),
+    )
+    for _ in range(10):
+        v, u = rng.normal(size=(2, 11))
+        cost, g = obj(v)
+        alt, _ = obj(u)
+        assert cost <= alt + 50 * (g @ g) + 1e-13
+        assert alt >= cost + g @ (u - v) + 0.005 * ((u - v) @ (u - v)) - 1e-13

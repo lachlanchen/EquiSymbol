@@ -28,6 +28,7 @@ def bindings(pin):
         model=x["bindings"]["model"],
         rule=r.RULE,
         solver=sha(Path(__file__)),
+        theory=sha(r.PUBLIC / "theory.json"),
         objective=sha(Path(__file__).with_name("optimum.py")),
     )
 
@@ -88,6 +89,8 @@ def solve(x, meta):
         unpenalized=float(value - 0.005 * (fit.x @ fit.x)),
         trace=trace,
         gradient_max=float(abs(gradient).max()),
+        gradient_l2=float(np.linalg.norm(gradient)),
+        residual_estimate=float(50 * (gradient @ gradient)),
         norm=float(np.linalg.norm(fit.x)),
     )
     return w, record
