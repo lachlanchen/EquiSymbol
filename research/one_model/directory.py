@@ -21,6 +21,7 @@ DATA = (
     "tiles/palette.bin",
     "bytes.json",
     "pen/paint.u8",
+    "pen/unambiguous.i32",
     "reading/cuts/eye.safetensors",
 )
 KERNELS = (
@@ -92,6 +93,15 @@ def required(model, pin):
     for name in KERNELS:
         yield "code", Path(name), BASE / name, None
     yield "requirements", Path("requirements-ink.txt"), BASE / "requirements-ink.txt", None
+    # The pen validates the size and digest of paint.u8 against this inventory.
+    atlas = Path("evidence/stream-v1/page-encoder/writing/whole-ink/atlas.json")
+    yield (
+        "assets",
+        atlas,
+        BASE / atlas,
+        "29dd4569ff5dbb6265fdc206dd9bb170924fe25b15a2deb03ed3359dc45e5791",
+    )
+    yield "requirements", Path("requirements-stream.txt"), BASE / "requirements-stream.txt", None
     for name in DATA:
         path = GLYPH / name
         kind = "eye" if name.endswith(".safetensors") else "assets"

@@ -72,9 +72,11 @@ def verify(work, model, pin):
     records = {}
     for mode in ("checkout", "application"):
         r, duration = execute(["-I", "-", mode, str(model), pin, str(Path.cwd())], work, body=expected)
+        if missing := set(r["resources"]).difference(files["files"]):
+            raise ValueError(f"Resources absent from release {sorted(missing)}")
         records[mode] = dict(**r, process_seconds=duration)
     a, b = records.values()
-    for key in ("checks", "inputs", "inventory", "images", "imports", "versions"):
+    for key in ("checks", "inputs", "inventory", "images", "imports", "versions", "resources"):
         if a[key] != b[key]:
             raise ValueError("Changed " + key)
     assert b["inputs"].keys() == {"en", "zh"} and len(b["checks"]) >= 19
@@ -107,6 +109,7 @@ def verify(work, model, pin):
     }
     return dict(
         verification=index,
+        resources=b["resources"],
         bytes=files["bytes"],
         manifest_bytes=(root / "system.json").stat().st_size,
         files=len(files["files"]),

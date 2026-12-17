@@ -26,7 +26,15 @@ def calculation(mode, origin, pin, checkout):
     assert not any(Path(p).resolve().is_relative_to(checkout) for p in sys.path)
     sys.path[:0] = [str(root), site.getusersitepackages()]
 
+    required_assets = set()
+
     def guard(action, args):
+        if action == "open" and args and isinstance(args[0], (str, bytes)):
+            f = Path(args[0].decode() if isinstance(args[0], bytes) else args[0])
+            if f.is_absolute() and f.is_relative_to(root):
+                name = f.relative_to(root)
+                if name.parts and name.parts[0] in {"models", "evidence"}:
+                    required_assets.add(str(name))
         if action == "socket.connect":
             raise RuntimeError("Unexpected network connection")
         if installed and action == "open" and args and isinstance(args[0], (str, bytes)):
@@ -202,6 +210,7 @@ def calculation(mode, origin, pin, checkout):
         timings=durations,
         commands=commands,
         imports=paths,
+        resources=sorted(required_assets),
         versions={
             n: importlib.metadata.version(n)
             for n in ("numpy", "Pillow", "torch", "safetensors", "cffi", "regex", "tiktoken")
