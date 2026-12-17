@@ -66,16 +66,40 @@ def compare(model, net, lesson, i):
     addr = pos.clamp_min(0) + modified.sizes[:, :1]
     assert (v.signs(modified).gather(1, addr) | (pos < 0)).all()
     with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16, enabled=gold.is_cuda):
-        baseline = model(modified)
-        revised, estimate = net(model, modified, trace)
-        assert torch.equal(revised, baseline)
+        # The two scalar paths share floating scatter reductions. Compare
+        # them under a fixed reduction order for the exact identity test.
+        # Also record both the ordinary self-drift and ordinary pair drift.
+        assert not model.training
+        x = model(modified)
+        y = model(modified)
+        z, _ = net(model, modified, trace)
+        assert torch.equal(x.argmax(1), z.argmax(1))
+
+        def drift(a, b):
+            assert torch.equal(torch.isfinite(a), torch.isfinite(b))
+            return float(torch.where(torch.isfinite(a), (a.float() - b.float()).abs(), 0).max())
+
+        ordinary = dict(self_drift=drift(x, y), score_drift=drift(y, z))
+        previous = torch.get_deterministic_debug_mode()
+        try:
+            torch.use_deterministic_algorithms(True)
+            baseline = model(modified)
+            revised, estimate = net(model, modified, trace)
+            assert torch.equal(revised, baseline), drift(revised, baseline)
+        finally:
+            torch.set_deterministic_debug_mode(previous)
         original = learn.reference(model, clean, trace)
         assert torch.isfinite(original).all()
         torch.testing.assert_close(original.norm(dim=-1), (pos >= 0).float(), atol=1e-5, rtol=0)
         if estimate is not None:
             assert torch.isfinite(estimate).all()
         return dict(
-            n=len(gold), signs=int((pos >= 0).sum()), original_score=io.signature(model), same=True
+            n=len(gold),
+            signs=int((pos >= 0).sum()),
+            original_score=io.signature(model),
+            same=True,
+            fixed_order=True,
+            **ordinary,
         )
 
 
@@ -137,6 +161,7 @@ def rehearsal(arm, lesson, model):
 
 
 def trial(course):
+    os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     bounds(20, True)
     t = perf_counter()
     if TRIAL.exists():
