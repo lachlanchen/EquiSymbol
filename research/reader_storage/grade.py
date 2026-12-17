@@ -152,7 +152,11 @@ def grade(mode, data):
         sha(r.OUT) == read(q.stock.q.OUT)["bindings"]["selection"] and sha(r.Y) == read(r.OUT)["targets"]
     )
     labels = {x["id"]: x for x in read(r.Y)}
-    assert set(labels) == set(answers) == set(replies)
+    # The availability screen preceded rendering and preserved the wider label pool.
+    assert len(labels) == read(r.OUT)["passages"] == 448
+    eligible = {doc["id"] for doc in docs}
+    assert len(eligible) == len(docs) == 357 and eligible.issubset(labels)
+    assert eligible == set(answers) == set(replies) == {p["id"] for p in photos}
     machines = {
         (k, v): fonts.printer(("en" if k == "de" else k), v) for k in ("en", "de", "zh") for v in r.VIEWS
     }
