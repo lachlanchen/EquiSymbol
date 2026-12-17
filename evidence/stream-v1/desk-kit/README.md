@@ -49,3 +49,25 @@ python "$D" check
 ```
 
 An independent SHA-256 of the entire inventory can be passed to `check`. The installer accepts an optional measured long-page decision for this same model. Short fields are limited to 960 marks including the question. Use a computer with the dependencies installed, including the Python packages used by the camera. The runtime does not download libraries or model weights.
+
+## Offline check on one CPU
+
+The [verified private installation](release.json) used the same reader and the optional training catalogue. Its 315 files and inventory occupy 432,070,897 bytes. The catalogue accounts for 323,449,728 bytes. The phrase reader has 20,519,132 learned entries including discrete assignments. The title reader adds 8,688, giving **20,527,820**. The inventory covers project code, assets and model files. The Python environment, host libraries and compiler are additional requirements.
+
+Five fresh Python processes ran from a temporary directory outside the checkout with an empty Python import path setting. The verifier blocked Python network connections and attempts to open other checkout files. All loaded project modules came from the installed directory. CUDA stayed uninitialized. Ten original streams matched byte for byte. Start-to-exit times include Python, model loading and saving the results. Use the browser process to keep the model loaded between questions.
+
+| Request | Observed result | Cold time |
+|---|---|---:|
+| Two questions on the printed page | First nine marks, then “red” | 6.54 s |
+| A drawing replaces the third letter | All nine marks returned, including the drawing | 6.56 s |
+| The answer becomes the next page | Input matches the edited reply, original question preserved | 4.43 s |
+| Chinese text | Selected glyphs match the browser's 小陈 | 4.56 s |
+| Look up the origin of *water* | Found the title, 1,513 marks, field limit | 3.96 s |
+
+The last request is a real failure to answer. The [long-page comparison](../overlap-reading/) did not establish which method to use across windows. This release consequently reports the limit without cutting the article. The five examples check installation and evidence transport. Only the larger held studies estimate quality.
+
+The inventory SHA-256 below belongs to the local edition with `--catalogue` and the recorded CPU implementation. Omitting the catalogue changes the digest.
+
+```bash
+python "$D" check a7ca0e0737027ade74593bff21dacd94892ea285eb6ff97531e76246792ad752
+```

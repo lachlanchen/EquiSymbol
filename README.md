@@ -16,7 +16,7 @@ In the [Book desk](evidence/stream-v1/visual-phrases/study/) you can open a page
 
 [Reopen this answer](evidence/stream-v1/visual-phrases/study/streams/selection.eqg) or [check the pixels without model weights](evidence/stream-v1/visual-phrases/study/#a-drawing-inside-the-answer). The reader kept the drawing when it selected the edited passage.
 
-The [offline installation](evidence/stream-v1/reading-kit/) opens the same trained reader from one folder. Its weights are local research assets. For a packaged reader and writer with the earlier weights, see version 0.10.
+The [offline Book desk](evidence/stream-v1/desk-kit/) opens the same trained reader from one folder. Five fresh processes tested images, Chinese text, an unfamiliar drawing, a saved answer and a book lookup. The title reader found *water* but could not read the 1,513-mark article in one view. [Long paragraphs](evidence/stream-v1/overlap-reading/) are evaluated separately. The weights and private catalogue are local research assets.
 
 [**Visual reader and writer 0.10**](evidence/stream-v1/visual-language/) · [One offline model, with original replies](evidence/stream-v1/one-model/) · [Reading scores by collection](evidence/stream-v1/visual-reading/) · [Actual translation output](evidence/stream-v1/visual-language/studio/ink.png)
 
@@ -24,7 +24,7 @@ The [offline installation](evidence/stream-v1/reading-kit/) opens the same train
 
 [![Three questions point to different marks in a printed note. The original cuts and the working glyph stream can be inspected separately.](evidence/stream-v1/page-session/browser/letter.png)](evidence/stream-v1/page-session/browser/)
 
-The default model has 20.7 million learned parameters. It can quote a passage as pictures, take those pictures back as input and write a new reply. Spelling is optional. The printed and typed examples show useful selections, boundary errors and a fluent mistranslation. The linked guide describes the locally installed model and the limits of the current weights.
+The version 0.10 model has 20.7 million learned parameters. It can quote a passage as pictures, take those pictures back as input and write a new reply. Spelling is optional. The printed and typed examples show useful selections, boundary errors and a fluent mistranslation. The linked guide describes the locally installed model and the limits of the current weights.
 
 [How the visual model works](guides/framework.md) · [用字形流读写语言](guides/framework.zh.md) · [Read, write and train](guides/model.md) · [Edit a visual draft](guides/visual-drafts.md)
 
