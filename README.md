@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+[**Visual reader and writer 0.10**](evidence/stream-v1/visual-language/) · [Reading scores by collection](evidence/stream-v1/visual-reading/) · [Actual translation output](evidence/stream-v1/visual-language/studio/ink.png)
+
+[![The model selects station cafe in a pictured note, with each glyph linked to its source](evidence/stream-v1/visual-language/studio/letter.png)](evidence/stream-v1/visual-language/)
+
+The default model has 20.7 million learned parameters. It can quote a passage as pictures, take those pictures back as input and write a new reply. Spelling is optional. The printed and typed examples show useful selections, boundary errors and a fluent mistranslation. The linked guide describes the locally installed model and the limits of the current weights.
+
 [How the visual model works](guides/framework.md) · [用字形流读写语言](guides/framework.zh.md) · [Read, write and train](guides/model.md) · [Edit a visual draft](guides/visual-drafts.md)
 
 **[Install the visual language framework](evidence/stream-v1/ilm/distribution/) · [Supply an alphabet of pictures](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/) · [Read, mask and edit one document](evidence/stream-v1/ilm/distribution/readers/documents/) · [Train on your own glyph streams](evidence/stream-v1/ilm/adapt/) · [Check the independent reading results](evidence/stream-v1/jepa/)**
