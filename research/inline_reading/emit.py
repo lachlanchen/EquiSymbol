@@ -103,6 +103,10 @@ def apply(reader, raw, questions, put):
 
 
 def collect(arm, model, rows, folder, pages, start):
+    return capture(arm, model, work(rows), folder, pages, start, 24 * len(rows))
+
+
+def capture(arm, model, requests, folder, pages, start, expected_count):
     names = lexicon()
     counts = Counter()
     seen = set()
@@ -119,7 +123,7 @@ def collect(arm, model, rows, folder, pages, start):
             return k
 
         def items():
-            for i, face, mode, key, questions in work(rows):
+            for i, face, mode, key, questions in requests:
                 raw = pages.read(key)
                 assert s.h(raw) == key
                 data = apply(model, raw, questions, put)
@@ -131,7 +135,7 @@ def collect(arm, model, rows, folder, pages, start):
                 yield dict(i=i, face=face, mode=mode, page=key, **data)
 
         save_rows(path / "cases.jsonl.gz", items())
-    assert sum(counts.values()) == 24 * len(rows)
+    assert sum(counts.values()) == expected_count
     save(path / "vocabulary.json", [names.known(g) for g in model.register])
     return dict(
         queries=counts,

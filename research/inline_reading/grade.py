@@ -127,6 +127,11 @@ def actual(pages, docs, poses, refs, labels, faces):
 
 
 def replay(release):
+    return compare_archives(release["arms"], {arm: e.REPLIES / arm for arm in e.ARMS})
+
+
+def compare_archives(arm_data, paths):
+    assert set(arm_data) == set(paths) and len(paths) > 0
     info = read(s.OUT)
     assert sha(s.rr.Y) == read(s.rr.OUT)["targets"] and sha(s.Y) == info["placements"]
     labels = {d["id"]: d for d in read(s.rr.Y)}
@@ -142,10 +147,9 @@ def replay(release):
     alphabets = {}
     with ExitStack() as stack:
         pages = stack.enter_context(ZipFile(s.PICS))
-        for arm in e.ARMS:
-            path = e.REPLIES / arm
+        for arm, path in paths.items():
             streams[arm] = iter(
-                load_rows(path / "cases.jsonl.gz", release["arms"][arm]["files"]["cases.jsonl.gz"])
+                load_rows(path / "cases.jsonl.gz", arm_data[arm]["files"]["cases.jsonl.gz"])
             )
             sets[arm] = set()
             archive[arm] = stack.enter_context(ZipFile(path / "answers.zip"))
@@ -155,7 +159,7 @@ def replay(release):
             pages, docs, positions, refs, labels, faces
         ):
             first = None
-            for arm in e.ARMS:
+            for arm in paths:
                 y = next(streams[arm])
                 i = source["i"]
                 assert (y["i"], y["face"], y["mode"], y["page"]) == (i, face, mode, address)
@@ -205,7 +209,7 @@ def replay(release):
                         transcribed=bool(spelled),
                         **routes,
                     )
-        for k in e.ARMS:
+        for k in paths:
             assert next(streams[k], None) is None and set(archive[k].namelist()) == sets[k]
 
 
