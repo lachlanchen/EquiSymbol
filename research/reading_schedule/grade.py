@@ -35,7 +35,7 @@ def native(kind, x, docs, old, archive):
 
         for row in rows + [v["change"] for v in sweeps if not v["verified"]]:
             assert row["comparison"] == [
-                obs.traces.equivalent(old[row["id"], row["format"], j], y, get)
+                orig.traces.equivalent(old[row["id"], row["format"], j], y, get)
                 for j, y in enumerate(row["replies"])
             ]
         assert len(used) == len(z.namelist()) and used == set(z.namelist())
