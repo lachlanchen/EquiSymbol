@@ -1,0 +1,163 @@
+{
+  "job": {
+    "trial": "5af0cf858d10e5f680e0f714e9aa842139af9d73e9cb64c58662a879a37e3792",
+    "arm": "predict",
+    "start": "ac9c25ad11c910196ae30e786f6c0b56442b91a1207cf4fbcd12567a565f4721",
+    "data": {
+      "orders": [
+        "e6db1ded712f352cba80e095bf2a1cc2f6b18b3caeb6706667451fd3ada15831",
+        "863f9575d5e84fb4f68bd7cb1cf13523250fd88b0193a1f3a52270fde12c3ca5",
+        "7311b4012bee7969192f37942d6c5012a582ce397e5226a232cdb0737ce8287a"
+      ],
+      "count": 32388,
+      "glyphs": 243335268,
+      "runs": 75826913,
+      "questions": 335002,
+      "pairs": 45842,
+      "above_512": 6652
+    },
+    "seed": 617510,
+    "parameters": 11500964
+  },
+  "runs": [
+    {
+      "invocation": "83823d2d32c3427f8247fc3dc2ab36dd",
+      "before": {
+        "time": 1797546342.985278,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 722697366625
+          }
+        ]
+      },
+      "cursor": null,
+      "start": 0,
+      "cost": {
+        "wall_seconds": 822.7754170037806,
+        "cpu_seconds": 824.546150223,
+        "allocated": 7795292160,
+        "reserved": 8210350080,
+        "name": "NVIDIA GeForce RTX 4090 D",
+        "cgroup_peak": 4021182464,
+        "swap": 0
+      },
+      "after": {
+        "time": 1797547164.8603468,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 722936075587
+          }
+        ]
+      }
+    }
+  ],
+  "traversals": [
+    {
+      "questions": 335002,
+      "pairs": 45842,
+      "located": 133172,
+      "both": 8354,
+      "assigned": 43204,
+      "nll": 1037236.2393918037,
+      "binding": 7709.301708307229,
+      "used": 75826913,
+      "questions_long": 6652,
+      "double_weight": 44331,
+      "covered_runs": 4748498,
+      "covered_marks": 14224307,
+      "divergence": 382406.7937759161,
+      "distance": 93910.24245750904,
+      "lexical": 111660,
+      "grid": 223342
+    },
+    {
+      "questions": 335002,
+      "pairs": 45842,
+      "located": 156919,
+      "both": 10409,
+      "assigned": 44323,
+      "nll": 829332.236392498,
+      "binding": 4439.115298892199,
+      "used": 75826913,
+      "questions_long": 6652,
+      "double_weight": 44331,
+      "covered_runs": 4719050,
+      "covered_marks": 14136137,
+      "divergence": 271569.5000078082,
+      "distance": 86458.74329727888,
+      "lexical": 111792,
+      "grid": 223210
+    },
+    {
+      "questions": 335002,
+      "pairs": 45842,
+      "located": 165713,
+      "both": 11077,
+      "assigned": 44561,
+      "nll": 763530.3343653679,
+      "binding": 3726.1731034683803,
+      "used": 75826913,
+      "questions_long": 6652,
+      "double_weight": 44331,
+      "covered_runs": 4714977,
+      "covered_marks": 14124099,
+      "divergence": 241178.38191461563,
+      "distance": 83125.10558193922,
+      "lexical": 111726,
+      "grid": 223276
+    }
+  ],
+  "steps": 32388,
+  "inventory": {
+    "floating": 11353508,
+    "assignments": 3145728,
+    "groups": {
+      "book": 100224,
+      "pixels": 36960,
+      "coordinates": 2400,
+      "fuse": 36864,
+      "start": 768,
+      "dropout": 0,
+      "layers": 10646784,
+      "extra": 0,
+      "pick": 72356,
+      "triples": 260544,
+      "sequence": 196608
+    }
+  },
+  "grid": {
+    "floating": 11253284,
+    "assignments": 0,
+    "groups": {
+      "pixels": 36960,
+      "coordinates": 2400,
+      "fuse": 36864,
+      "start": 768,
+      "dropout": 0,
+      "layers": 10646784,
+      "extra": 0,
+      "pick": 72356,
+      "triples": 260544,
+      "sequence": 196608
+    }
+  },
+  "weights": "1400a77b9a947cc705fc769b4f1d68b5f38767f332c6ad4b1529e40903960020",
+  "bytes": 45021720,
+  "book_weights": "49ca651b38e74a78b91ae11b32bef35b0794610932281b85e3c95c3fe379474d",
+  "book_bytes": 3546872,
+  "grid_final": "a538e2110182dd4c8a767d6fc2bc3684a10f315b55a5f225d904a26eb6cb06ac",
+  "final": "a41fdb17fb21a3c394b35e2ccd206253c6aede8f1f7f0cb75e3d27a8f0a7f764",
+  "export_check": {
+    "rows": 32,
+    "precision": "cpu-float32",
+    "logits_equal": true,
+    "grid_equal": true
+  },
+  "history": "69834d7a5e64a9f774df5f1f3c626e4d5f9f12a1db0d5778d88f2b44062d5135",
+  "cursor": "c38fa8a3b2e989748e3a280479be01172698d65790f748e0d71ae15e8f963275",
+  "mask_state": "43f1f6a6020083533985e46f08d2b7734bc105d1108d62cbfee989bcc41fae92"
+}
