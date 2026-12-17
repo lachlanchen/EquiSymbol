@@ -20,7 +20,7 @@ from research.reading_time import stages
 from research.stream_legend import sha, write, read
 from research.stream_exam_kit import save_rows
 from equisymbol.phrase_system import System
-from . import pack as p
+from . import pack as p, projection
 
 
 def paths(mode):
@@ -36,6 +36,10 @@ def bind(mode, pin, pages, questions):
     assert sha(Path("evidence/stream-v1/first-response/stages.json")) == questions
     files = [
         __file__,
+        projection.__file__,
+        "equisymbol/alphabet_attention.py",
+        p.PUBLIC / "installed.json",
+        projection.OUT,
         stock.__file__,
         stock.one.__code__.co_filename,
         execution.__file__,
@@ -54,7 +58,7 @@ def bind(mode, pin, pages, questions):
         mode=mode,
         manifest=x["weights"],
         install=x["inventory"],
-        execution="ordinary" if mode == "cpu" else "focus",
+        execution="ordinary, empty unused value axis" if mode == "cpu" else "focus",
         code={str(Path(k).resolve().relative_to(Path.cwd())): sha(k) for k in files},
     ), f
 
@@ -81,17 +85,29 @@ def offline(dest, release):
             timeout=600,
         ).stdout.strip()
 
-    assert (
-        call([p.UNPACKER.resolve(), p.BUNDLE.resolve(), "--sha256", release["bundle"], "--dest", dest])
-        == release["inventory"]
-    )
-    installed = perf_counter() - tic
+    # Use the single installed image, binding the actual independent installer run.
+    receipt = p.PUBLIC / "installed.json"
+    assert sha(receipt) == "7ee1380622cf64a1298cea26be3eb79ed60b465c53cca35daf42cb337a004359"
+    prior = read(receipt)
+    assert prior["pack"] == sha(p.OUT) and prior["projection"] == sha(projection.OUT)
+    assert prior["inventory"] == release["inventory"] and prior["installer"] == sha(p.UNPACKER)
+    assert read(projection.OUT)["visible_fields_identical"]
+    installed = prior["installation_seconds"]
+    if not dest.exists():
+        assert (
+            call(
+                [p.UNPACKER.resolve(), p.BUNDLE.resolve(), "--sha256", release["bundle"], "--dest", dest]
+            )
+            == release["inventory"]
+        )
+        installed = perf_counter() - tic
     assert not dest.is_symlink() and sha(dest / "inventory.json") == release["inventory"]
     files = {str(k.relative_to(dest)): k.stat().st_size for k in dest.rglob("*") if k.is_file()}
     assert sum(files.values()) == next(
         x["expanded_bytes"] for x in release["profiles"] if x["profile"] == release["chosen"]
     )
     demo = call([dest, "check", release["inventory"]])
+    assert sha256(demo.encode()).hexdigest() == prior["verification_sha256"]
     for name, h in read(dest / "inventory.json")["members"].items():
         assert not (dest / name).is_symlink() and sha(dest / name) == h["sha256"]
     return dict(
@@ -144,6 +160,8 @@ def read_arm(arm, dest, device, cfg, docs, photos, archive, t0):
     if device.type == "cuda":
         model = execution.deploy(model, "focus")
         torch.cuda.synchronize()
+    else:
+        model = projection.project(model)
     load_s = perf_counter() - start
     assert model.inventory()["total"] == 20519132
     rows = []
@@ -151,7 +169,7 @@ def read_arm(arm, dest, device, cfg, docs, photos, archive, t0):
     for j, case in enumerate(stock.work(docs, photos, arm), 1):
         item = stock.one("runs", model, case, docs, archive, checks, device)
         rows.append(item)
-        if j % 512 == 0:
+        if j % 128 == 0:
             print(device, arm, j, round(perf_counter() - t0, 3), flush=True)
     assert len(rows) == 2856
     metrics = dict(
@@ -181,10 +199,10 @@ def main(mode, pin, pages, questions):
     assert len(docs) == len(photos) == 357
     cfg = read(p.START / "inventory.json")
     with TemporaryDirectory(dir=p.LOCAL) as tmp:
-        dest = Path(tmp).resolve() / "reader"
+        dest = (p.LOCAL / "installation").absolute()
         installation = offline(dest, p.selection(pin))
         print("verified", installation, flush=True)
-        root = dest.parent / "records"
+        root = Path(tmp).resolve() / "records"
         root.mkdir()
         models = {}
         ledger = []
