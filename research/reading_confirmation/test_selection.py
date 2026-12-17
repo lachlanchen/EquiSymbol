@@ -41,3 +41,14 @@ def test_faces():
         images = [r.printer(k, v).print(s) for v in r.VIEWS]
         assert all(len(pos) == len(s) for im, pos in images)
         assert images[0][0].tobytes() != images[1][0].tobytes()
+
+
+def test_exposure_before_prefix():
+    from research.reading_confirmation import exposure as ex
+
+    k = r.NAMES[0]
+    x = [dict(key=k, passage="y" * 90, id=j) for j in range(70)]
+    x[2]["passage"] = "1" * 46 + "!" * 50
+    v, c = ex.choose(x, [True] + [False] * 69)
+    assert [d["id"] for d in v] == [1] + list(range(3, 66))
+    assert c[k] == dict(source=70, pretraining=1, short=1, surplus=4, kept=64)
