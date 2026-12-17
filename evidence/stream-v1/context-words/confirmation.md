@@ -14,8 +14,8 @@ Across four equally weighted collections the spelling advantage over Qwen3-VL-2B
 
 A site hit requires the annotated visible marks on the original page. A site pair requires both questions on one article to locate their respective marks. Text requires the entire spelling after whitespace removal. Text pairs require both spellings. The control erases the question for a reader and omits the page for Qwen. The generator must finish to earn text credit and cannot earn location credit. Individual counts are out of 770, pairs out of 385. The last column weights the four collections equally.
 
-| Reader | Print | Sites | Site pairs | Text | Text pairs | Control | Mean text (%) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reader | Print | Sites | Site pairs | Text | Text pairs | Correct site and spelling | Control | Mean text (%) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Interaction | Sans | 310 | 68 | 287 | 59 | 287 | 66 | 27.52 |
 | Interaction | Serif | 333 | 88 | 330 | 87 | 330 | 73 | 29.27 |
 | Direct | Sans | 360 | 89 | 330 | 82 | 330 | 61 | 31.19 |
