@@ -8,6 +8,7 @@ Keying a shape for equality uses its raster and dimensions, never its name.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from io import BytesIO
 import numpy as np
 from PIL import Image
 import torch
@@ -180,6 +181,16 @@ class _Separated:
         self.model = QuestionInput(language)
 
 
+def _frame_or_image(raw):
+    """Keep grayscale bytes on the compact decoder. A frame has coloured ticks."""
+    if isinstance(raw, bytes) and 0 < len(raw) <= 24 << 20:
+        with Image.open(BytesIO(raw)) as header:
+            if header.mode in ("1", "L", "LA", "I", "I;16", "F"):
+                return raw
+    view = opened.image(raw)
+    return Folio.read(view) if _framed(view) else view
+
+
 class Session:
     """One loaded visual model with a policy chosen for that checkpoint.
 
@@ -203,11 +214,11 @@ class Session:
         )
         boxes = None
         if photo and self.soft:
-            view = opened.image(source[0])
-            if view.mode == "L" or not _framed(view):
-                page = opened.open_page(self.engine.reader, source[0])
+            view = _frame_or_image(source[0])
+            if not isinstance(view, Folio):
+                page = opened.open_page(self.engine.reader, view)
                 return Page(Layer(page.field), self.engine, page)
-            source = (Folio.read(view),)
+            source = (view,)
         if photo and not self.soft:
             observed = self.model.layer.separate(source[0])
             if not isinstance(observed, Folio):

@@ -59,3 +59,16 @@ def test_equal_code_distinct_ink():
     _, actual = s._intervene(np.zeros((2, 1), "f4"), torch.zeros((1, 8)), q, [(0, mark(11))], reader)
     expected = s.expected(np.array([0, 1]), np.asarray([[0], [1]], dtype="f4"))
     np.testing.assert_array_equal(expected, actual)
+
+
+def test_classify_frame_without_redecoding():
+    from radial.stream_folio import png
+
+    f = s.Folio((mark(7), mark(43)))
+    assert s._frame_or_image(f.framed()) == f
+    gray = png(Image.new("L", (20, 8), 123))
+    assert s._frame_or_image(gray) is gray
+    photo = png(Image.new("RGB", (20, 8), (248, 190, 56)))
+    assert s._frame_or_image(photo).getpixel((0, 0)) == (248, 190, 56, 255)
+    with pytest.raises(ValueError):
+        s._frame_or_image(b"")
