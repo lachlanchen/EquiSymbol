@@ -1,0 +1,201 @@
+{
+  "job": {
+    "arm": "next",
+    "trial": "6acef8007da98228dcbf800bbdde2ee6265a3271d06d5f326cc58431149a80c9",
+    "schedule": 41908,
+    "torch": "2.11.0+cu130",
+    "seed": 412971,
+    "active": 13801442,
+    "counts": {
+      "body": 12981760,
+      "selection": 819682,
+      "auxiliary": 32768
+    },
+    "stored": 15598583,
+    "inventory": {
+      "trunk": 13147520,
+      "camera": 908352,
+      "drawing": 262912,
+      "spelling": 460117,
+      "selection": 819682
+    },
+    "initial": "6062b5aa1c8e4fd18171bb89e35ba7cb42cd46cbaf0df243e787d4cc5a025463",
+    "stationary": "92852e42a4f9e8f4ca568b423165937b74d2bd901a7b89ae85f4832d9446d4b9",
+    "training": "50fa876684188eb5a207aa50db1ef7b6e744e83a6fd4cdb4cb024c689b507d41",
+    "roster": {
+      "scheduled": [
+        "a536c9bb763d98871e329172278a1f199f1a166aeda373469b7aaa53f16d6f8f",
+        "d6e79f663dd6e83882bf5bd429ca8d10559758ec69c729173d765822e5d1c26b",
+        "b7e40073e522e9dc43bea7568c5257b2488d850cfea6459cd29fbd1dde97dc84",
+        "f372000a4d06884483063a354c5590711393404c5706fb6d4b3f3cbee897de7c"
+      ],
+      "corpus": {
+        "early-books": 1537,
+        "minimind": 6882,
+        "wikipedia-en": 12676,
+        "wikipedia-zh": 20451,
+        "cosmopedia": 12462,
+        "csg": 11700,
+        "fineweb": 36121,
+        "stories": 12222,
+        "library": 3727,
+        "finemath": 13261,
+        "more-wiki": 10327,
+        "more-csg": 11627,
+        "textbooks": 14623
+      },
+      "books": "268a06af462ab8fe8fe94cc54664dd47fb789833c3410053b1d3d2312e0afabb",
+      "windows": 167616,
+      "positions": 128729088
+    },
+    "targets": {
+      "rows": 335002,
+      "supported": 328674,
+      "pieces": 15642772,
+      "marks": 48445557,
+      "groups": {
+        "SQuAD": {
+          "rows": 57784,
+          "supported": 57784,
+          "pieces": 2766756,
+          "marks": 10050939
+        },
+        "CMRC": {
+          "rows": 9608,
+          "supported": 7914,
+          "pieces": 379872,
+          "marks": 527723
+        },
+        "DRCD": {
+          "rows": 20537,
+          "supported": 19062,
+          "pieces": 914976,
+          "marks": 1239271
+        },
+        "NewsQA": {
+          "rows": 70116,
+          "supported": 70116,
+          "pieces": 3365308,
+          "marks": 11748839
+        },
+        "NaturalQuestionsShort": {
+          "rows": 95757,
+          "supported": 93304,
+          "pieces": 4352637,
+          "marks": 13469225
+        },
+        "HotpotQA": {
+          "rows": 59946,
+          "supported": 59946,
+          "pieces": 2877408,
+          "marks": 9252157
+        },
+        "AdversarialQA": {
+          "rows": 7068,
+          "supported": 7068,
+          "pieces": 338837,
+          "marks": 1216790
+        },
+        "DuReader": {
+          "rows": 14186,
+          "supported": 13480,
+          "pieces": 646978,
+          "marks": 940613
+        }
+      }
+    },
+    "target_bytes": 4352345984
+  },
+  "runs": [
+    {
+      "invocation": "61164c592930431390e6edd5ea962006",
+      "start": 0,
+      "cursor": null,
+      "before": {
+        "time": 1797489578.4743323,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 710952514079
+          }
+        ]
+      },
+      "cost": {
+        "wall_seconds": 1587.2645665649325,
+        "cpu_seconds": 1560.210144803,
+        "allocated": 11671153152,
+        "reserved": 11888754688,
+        "name": "NVIDIA GeForce RTX 4090 D",
+        "cgroup_peak": 12140249088,
+        "swap": 0
+      },
+      "after": {
+        "time": 1797491157.5625856,
+        "boards": [
+          {
+            "id": 0,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+            "millijoules": 711414198557
+          }
+        ]
+      }
+    }
+  ],
+  "step": 41908,
+  "final": "14259db2205837e552363e70f366bd1953ed364007af5d79a90f27ae984e8dc7",
+  "origin": "103c8c116d06dc40b4c26dfbd4a5c0234b45097d59cc239e893fb04f1da4b811",
+  "history": "29f02016780b685ba1d22a6bef44239badb5c69310186aebf0a7d33801af6e7f",
+  "weights": "12205e653e25922c12490d80a32845581cafbeeb5943874febd6a03cde9e429c",
+  "trained": "a7cf27ed42dc25f4641d821bfa769e463c667305b7a4a3915b653fe50fc05ad6",
+  "bytes": 58766668,
+  "counts": {
+    "questions": 1340008,
+    "pairs": 183368,
+    "transfers": 1314696,
+    "located": 902771,
+    "both": 112845,
+    "predicted_rows": 1314696,
+    "pieces": 15642772,
+    "covered": 48445557,
+    "book_hidden": 24093036,
+    "book_hidden_exact": 9726372,
+    "book_visible": 4015554,
+    "book_visible_exact": 3954589
+  },
+  "cursor": "5d3913fa7f29842baec3bf6447aa5332be3d59e92b6842c39443f9940b5051b2",
+  "last": {
+    "first": 41857,
+    "last": 41908,
+    "seconds": 2.03060781955719,
+    "questions": 1664,
+    "pairs": 192,
+    "nll": 0.8543953471458875,
+    "assignment": 0.002448991412162558,
+    "conditional": 4.2018892627495985,
+    "transfers": 1633,
+    "located": 1297,
+    "both": 136,
+    "ordered": 192,
+    "predicted_rows": 1633,
+    "pieces": 19561,
+    "covered": 61521,
+    "cosine": 0.4976156600326099,
+    "objective": 6.268949086849506,
+    "predictor_norm": 0.10890960679031335,
+    "gradient": 21.646665774858914,
+    "book_loss": 26.15390419960022,
+    "book_hidden": 27602,
+    "book_hidden_exact": 11916,
+    "book_hidden_nll": 96093.8017578125,
+    "book_hidden_pixel": 522.8014678955078,
+    "book_visible": 4600,
+    "book_visible_exact": 4531,
+    "book_visible_nll": 415.2003173828125,
+    "book_visible_pixel": 20.32002830505371,
+    "book_valid": 32202,
+    "book_clean_exact": 32098,
+    "book_teacher_kl": 12074.103637695312,
+    "book_distance": 2239.5723571777344
+  }
+}
