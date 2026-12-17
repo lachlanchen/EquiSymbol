@@ -12,6 +12,10 @@ The 20.52-million-parameter phrase reader keeps a source image and a working seq
 
 In the [Book desk](evidence/stream-v1/visual-phrases/study/) you can open a page image, text, token IDs or a glyph stream. Replace one position with a drawing, preserve the original and reopen an answer as input. A [faster CPU implementation](evidence/stream-v1/visual-phrases/cpu/) cut the median warm pass over eight printings from 24.90 to 3.74 seconds with the same tested outputs.
 
+[![Nine selected glyphs include an unencoded drawing in place of the letter e](evidence/stream-v1/visual-phrases/study/streams/selection.png)](evidence/stream-v1/visual-phrases/study/#a-drawing-inside-the-answer)
+
+[Reopen this answer](evidence/stream-v1/visual-phrases/study/streams/selection.eqg) or [check the pixels without model weights](evidence/stream-v1/visual-phrases/study/#a-drawing-inside-the-answer). The reader kept the drawing when it selected the edited passage.
+
 The [offline installation](evidence/stream-v1/reading-kit/) opens the same trained reader from one folder. Its weights are local research assets. For a packaged reader and writer with the earlier weights, see version 0.10.
 
 [**Visual reader and writer 0.10**](evidence/stream-v1/visual-language/) · [One offline model, with original replies](evidence/stream-v1/one-model/) · [Reading scores by collection](evidence/stream-v1/visual-reading/) · [Actual translation output](evidence/stream-v1/visual-language/studio/ink.png)

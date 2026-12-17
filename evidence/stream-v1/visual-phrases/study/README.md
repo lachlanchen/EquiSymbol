@@ -27,6 +27,36 @@ The research installation uses local weights and a local book collection. Omit `
 
 [![An unencoded drawing replaces a letter while the original letter remains visible in its own box](edited.png)](edited.png)
 
+## A drawing inside the answer
+
+What happens if a reader changes one working mark to a drawing with no text code? In the [printed example](../../one-model/examples/print.png), we asked “Who wore a coat?” Then we replaced the third mark with a [drawing](../../one-model/examples/mark.png) and asked again. The reader selected positions 1–9 both times.
+
+| View | Original pixels from the run | Reopen |
+|---|---|---|
+| Working answer | ![The baker](streams/answer.png) | [Answer](streams/answer.eqg) |
+| Answer after replacement | ![Nine positions with a drawing at the third position](streams/selection.png) | [Answer with drawing](streams/selection.eqg) |
+| Source region in both runs | ![The original nine marked rectangles](streams/evidence.png) | [Source pixels](streams/evidence.eqg) |
+
+In **Open a page**, choose **.eqg** to load a saved answer or the [entire edited page](streams/marked.eqg). The saved answer retains the nine images. Its eight known marks have a text spelling and the remaining mark travels as pixels. We checked that the third image in the reply exactly matches the inserted drawing. The original cuts stayed unchanged. The experiment tests transport through a selected region. It cannot tell us whether the reader can interpret an unfamiliar sign.
+
+The PNGs also contain a geometric frame. This check uses no model weights and reconstructs the exact RGBA cells from each image.
+
+```python
+from pathlib import Path
+from radial.stream_folio import Folio
+
+root = Path("evidence/stream-v1/visual-phrases/study/streams")
+def open_marks(name):
+    return Folio.read((root / f"{name}.png").read_bytes()).strip_labels()
+
+page, reply = open_marks("marked"), open_marks("selection")
+assert reply.cells == page.cells[:9]
+assert open_marks("evidence") == open_marks("source_cut")
+assert reply.cells[2] != open_marks("answer").cells[2]
+```
+
+[Every stream and file digest](streams/examples.json) · [Reproduction with the original weights](../../../../research/visual_study/streams.py)
+
 ## What the test establishes
 
 A Chromium session used 20,519,132 reader parameters and 8,688 additional title parameters. The test checked returned image bytes, mark order, native symbol addresses and stream reconstructions. It saved the edited page, restored the original, reopened the edited stream, and recovered a nine-mark selected answer as another page. The English picture yielded **The baker**. A short typed Chinese message and its token sequence both yielded **小陈**. The Chinese reply also reopened as a two-mark page. Free generation returned 15 marks whose meaning was ungraded. No book page appears in these screenshots.
