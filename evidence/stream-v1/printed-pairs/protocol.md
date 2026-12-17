@@ -1,0 +1,29 @@
+# Two photographs, one language model
+
+[Page reader](../evidence-geometry/) · [Current visual interface](../visual-phrases/study/) · [Matching uncertain page marks](../page-flow/) · [Transfer across fonts](../page-encoder/glance/parallel/paired-ink/)
+
+The phrase reader can open an uncut page. On a typed question the printer gives each mark its canonical image. On a second photograph those shapes can change with font, layout and image quality. A literal bitmap comparison can turn every letter into an unfamiliar sign. The two streams should share their visual alphabet before the reader computes what they have in common. The question may itself have more than one plausible reading.
+
+## Test fixed before making question images
+
+Use all [357 articles](../evidence-geometry/population.md), two questions per article and both archived prints. Keep the existing 128 English comments and 128 Chinese stories as the main estimate, with English Wikipedia and German separate. The documents and questions were evaluated before. Only the second input and its interventions are new. Use the original screen and order. For each passage use the *other* typeface for the question. Render every complete question at the original printer settings and encode it twice, once as a PNG and once after the established reduction to two thirds, resampling and JPEG compression at quality 60. The page stays intact. Use the English typefaces for German. Keep unsupported inputs, excessive lengths, empty outputs and failed requests in the denominators as misses. Publish counts and hashes. Do not release any text, scans, answers or model weights from this comparison.
+
+The model sees a pair of uncut images, without the typeface name, text, token codes, glyph identities, answer hints, boxes, reference or crop locations. The only exception is the typed control. Use the terminal six-stage Bound throughout. No new parameters, fitting, threshold selection, word correction or external model inference.
+
+* **Typed** uses the original question and page. Verify against the earlier measured answers and disclose differences.
+* **Original** gives the two photographs to the existing reader using its ordinary picture input for the question.
+* **Point** reads both pictures with the same trained camera. It uses the most probable visual vector at each site and the existing threshold for grouping marks into runs. For the match features it fixes the question's winning identity at every position and retains uncertainty in the page.
+* **Paired** keeps these vectors and grouping decisions and accounts for uncertainty in **both** streams when estimating the probability of shared stretches of ink. It uses the midpoint of the interval below. This is the sole change from Point.
+* **Erased** removes the question's mark content and all agreement channels from Paired. Its length can survive.
+
+Take independent draws from each camera site's distribution conditional on the detected positions. A gap is certain. For each consecutive window of 1, 2, 4, 8 or 16 positions, estimate the probability of at least one identical window anywhere in the other image. For each of the four highest probability strings at the fixed window, compute the other image's first-occurrence probability with overlaps and the expected occurrence count. Weight and sum the former to obtain a lower bound. The omitted probability is at most the omitted mass and at most the remainder of the expected count. Compute the full expected count by summing diagonal products of between-image inner products. Apply the same rule in both directions. Check exact formulas on finite examples. Report numerical widths. These bounds refer to matching under a model of optical uncertainty. They do not bound the error in answering a question.
+
+[HMM keyword spotting](https://www.sciencedirect.com/science/article/pii/S0020025516305461) estimated the probabilities of candidate words from handwritten material. [Guibas and Odlyzko](https://www.sciencedirect.com/science/article/pii/0097316581900054) studied the role of string overlaps. Here both arguments are uncertain. The match probabilities feed a contextual reader that can quote a region containing none of the words of the question.
+
+## Decision
+
+Seal the questions and paired addresses before generation. Preserve all outcomes and exact returned images before assessment. Use the original passage location and spelling rules. Also count articles with both questions located, physical failures, exact simultaneous location and spelling, and returns with no complete reading. Use a paired percentile bootstrap over whole articles within each language with PCG64 seed 617820 and 10,000 draws. Use the same indices for all conditions. For the primary estimate average over the four views of each article and weight the two main languages equally. Report both languages, typefaces and quality conditions individually as well.
+
+To offer a two-image reader require a positive 95% lower limit against Original and Erased on location and a lower limit of at least −3 percentage points against Typed on spelling and location. Require the loss on each main language and quality, averaged over page fonts, to be at most five points on both metrics. Require no new learned entries. Prefer Paired if it passes and its location advantage over Point has a positive lower limit. Otherwise choose Point if it passes, then Paired if only Paired passes. Report the separate uncertainty contrast even if it fails. A pass requires a separate product replay before promotion. Otherwise keep the existing release. Never transfer a speed claim from typed questions.
+
+Each GPU phase uses one 4090 D with 19 GiB allocated device memory, one CPU and up to 20 GiB host. Offline steps have one core and up to 8 GiB. Use zero swap and at most two hours per phase. Report peak storage, camera and matching costs, and complete times from raw images through visible evidence and spelling.
