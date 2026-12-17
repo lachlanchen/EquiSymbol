@@ -10,7 +10,7 @@ The 20.52-million-parameter phrase reader keeps a source image and a working seq
 
 [![The phrase reader finds 小陈 in a printed Chinese paragraph. The answer appears as both the original image and a spelling.](evidence/stream-v1/visual-phrases/browser/river.png)](evidence/stream-v1/visual-phrases/reading-room.md)
 
-The experimental reader uses a trained local export. For a packaged reader and writer with the earlier weights, see version 0.10.
+The [offline installation](evidence/stream-v1/reading-kit/) opens the same trained reader from one folder. Its weights are local research assets. For a packaged reader and writer with the earlier weights, see version 0.10.
 
 [**Visual reader and writer 0.10**](evidence/stream-v1/visual-language/) · [One offline model, with original replies](evidence/stream-v1/one-model/) · [Reading scores by collection](evidence/stream-v1/visual-reading/) · [Actual translation output](evidence/stream-v1/visual-language/studio/ink.png)
 
