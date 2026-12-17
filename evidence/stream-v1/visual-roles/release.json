@@ -1,0 +1,81 @@
+{
+  "bindings": {
+    "mixed": "d15886f2e1357d6f2a6e2e9d815ab25213ff9b9907ea4e96f860d2c59e169da5",
+    "training": [
+      "4371fe4d1ce374b2d112c2d0b2e375d7566e8e2c34a0ea03807fa475cf0dbfaa",
+      "b9ba249632607a5000e58a0b0c98d907332be02895daff847d77cfa70eefcf16",
+      "ba5ddf5ac0c4d87f30b0a43767b349ca2757c31b00a2c742d65af45cb9820634"
+    ],
+    "reader": {
+      "path": "../visual-phrases/bound/model.json",
+      "sha256": "93ca2c688c1c233b5423ff34fb0513e1e3acf10325d006782480fd47bc0a15fc",
+      "bytes": 2450
+    },
+    "detector": {
+      "path": "../visual-boundaries/weights.safetensors",
+      "sha256": "8521e22b149b0f6a57be60a79d86baf320e4616da47b19b323ced2a17c9c0c1b",
+      "bytes": 1644276
+    },
+    "adapters": {
+      "direct": {
+        "path": "direct/adapter.safetensors",
+        "sha256": "3bf1fe4f61233d500780ab86338f968c67721b63debea387ca28bf9807317822",
+        "bytes": 1186000
+      },
+      "predict": {
+        "path": "predict/adapter.safetensors",
+        "sha256": "85ba1f257e0efc780ae1ac376d0b9584c48bddbf85a054a7f75d24476a877060",
+        "bytes": 1186000
+      }
+    },
+    "detector_fit": "59bd293fe4d76479e6aa2ea93361fd758435d60647778d86778299b7f7c48439",
+    "previous": "4d5ca0e428bdbc6a8a00c0d70c12e86670cf7fe5f2cb1fd6d942797690ec524d",
+    "reference": "b7084f217e834fd91b20a78c7f101069338e064e8f380be201c77052bb4b0095",
+    "threshold": 0.22,
+    "base": 20519132,
+    "trained": 295392,
+    "camera": 406339,
+    "resources": 89198994,
+    "support": 106595628,
+    "code": {
+      "research/visual_roles/release.py": "4b3e03a2e016f94f1da5918cb0662854f1e5e7c1b28a3432e79db68a4f6c314c",
+      "equisymbol/illustrated_reader.py": "b98821b3a50e2b3f7579765c60a4551fae17fedea10ce133422c4ec41e319188",
+      "equisymbol/visual_roles.py": "38338fa91b8ee330910aee24d5ab5df01ef17800b2d670690f1fe7582976a2e8",
+      "equisymbol/phrase_execution.py": "3bf6e1bd87cf41e1ac92f71c862586bdff49d21a36e26b05a03b2a119bf9157a",
+      "equisymbol/visual_boundaries.py": "462a4a750e29ca87cddb173b923c6bfffa5b6c9a2442c688cf24e974c8c9c17c",
+      "equisymbol/drawing_stream.py": "68c12c13b4dc8077394236e7c9dc8c68892c02193be6ef050f2c7a1386f8c19e",
+      "equisymbol/phrase_system.py": "2b78409b07ac0abf58364a3e01e19228d40e6ded64746b31c7edd686f90adf3c"
+    }
+  },
+  "sizes": {
+    "base": {
+      "manifest": "5075265dcb5563729b1884f76356cbcae24cc96e1d420302182fba8f06b6ebd6",
+      "entries": 20925471,
+      "assets": 90843768,
+      "assets_with_support": 108240402,
+      "within_budget": true
+    },
+    "direct": {
+      "manifest": "469ba013ffaf34e858012a64069fb1873969895db70b65d655fec930e0a6fc32",
+      "entries": 21220863,
+      "assets": 92029945,
+      "assets_with_support": 109426579,
+      "within_budget": true
+    },
+    "predict": {
+      "manifest": "ac6cbdadbb8da2f56f93d5d1fa8df3de549d0a3698553e7f1a2f13dde55909ea",
+      "entries": 21220863,
+      "assets": 92029947,
+      "assets_with_support": 109426581,
+      "within_budget": true
+    }
+  },
+  "budget": 21275320,
+  "cost": {
+    "peak_bytes": 1111654400,
+    "swap_bytes": 0,
+    "seconds": 11.830441864207387,
+    "cpu_seconds": 15.337583302,
+    "cpu": 1
+  }
+}
