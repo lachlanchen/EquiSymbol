@@ -51,20 +51,26 @@ def binding(choice, fields, prior):
     src = supervision.verify(fields)
     assert set(study["fits"]) == set(c.ORDER)
     assert src["active"] == 37120 and src["questions"] == 37366
+    assert src["views"] == 73412 and src["inventory"]["fields"] == 137542
     return dict(
         **c.bind(c.RULE, *CODE),
         choice=choice,
         fields=fields,
         prior=prior,
         bodies=study["fits"],
-        windows=src["views"],
+        questions=src["active"],
+        views=src["views"],
+        windows=src["inventory"]["fields"],
         seed=c.SEED,
         torch=str(torch.__version__),
     )
 
 
 def orders(data):
-    assert len(data.orders) == 6 and len(data.queries) == 37120
+    # A question can occur in both the observed and supplied views.
+    assert len(data.orders) == 6 and len(data.queries) == 73412
+    assert len(data.windows) == 137542
+    assert [int((data.queries[:, 5] == i).sum()) for i in range(2)] == [36600, 36812]
     return [(k, b) for k, traverse in enumerate(data.orders) for b in traverse]
 
 
@@ -331,7 +337,7 @@ def fit(arm, trial_pin, cursor=None):
                     ticket = io.save(folder, holder, opt, state)
                     print("cursor", j, ticket["tensors"], sha(folder / "cursor.json"), flush=True)
         count = sum(r["cases"] for r in state["history"])
-        assert count == choice["epochs"] * 37120
+        assert count == choice["epochs"] * b["views"]
         assert io.signature(net.base) == config["parent"] and io.signature(holder) != config["initial"]
         final = io.signature(net)
         file = folder / "delta.safetensors"
@@ -348,7 +354,8 @@ def fit(arm, trial_pin, cursor=None):
             dict(
                 **state,
                 updates=total,
-                questions=count,
+                questions=b["questions"],
+                view_exposures=count,
                 weights=sha(file),
                 bytes=file.stat().st_size,
                 final=final,

@@ -72,8 +72,17 @@ def verified(pin):
 
 
 def table(keys, views, fields):
-    questions = {int(r["questionId"]): r["question"] for r in originals.source()}
-    assert len(questions) == 37366
+    # The original training archive includes a reserved optical diagnostic.
+    # Print only the admitted training IDs, in their authenticated order.
+    with open(s.DIR / "ledger.jsonl") as source:
+        admitted = {json.loads(line)["question"] for line in source}
+    assert len(admitted) == 37366
+    questions = {
+        int(r["questionId"]): r["question"]
+        for r in originals.source()
+        if int(r["questionId"]) in admitted
+    }
+    assert set(questions) == admitted
     photos = plane.Table()
     printer = BookInput("trained")
     total = 0
