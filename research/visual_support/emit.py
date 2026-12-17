@@ -96,7 +96,34 @@ def run(model, path, raw, question):
     )
 
 
-def timed(model, context, chosen):
+def compare_repeat(answer, reference, reply, rules):
+    """Measure repeatability without substituting a timed response for an original."""
+    numeric = answer.get("scores", {})
+    defined = reference.get("scores", {})
+    drift = {k: abs(v - defined[k]) for k, v in numeric.items() if k in defined}
+    if not all(math.isfinite(x) for x in drift.values()):
+        raise ArithmeticError("Nonfinite difference in a repeated call")
+    visible = {k: v for k, v in answer.items() if k != "scores"}
+    if reply is not None:
+        visible["original"] = pictures.rawsha(serialize(reply.evidence))
+        visible["working"] = pictures.rawsha(serialize(reply.visual))
+    same = all(k in reference and reference[k] == v for k, v in visible.items())
+    same_policy = (
+        same
+        and len(drift) == len(numeric)
+        and all((v >= rules[k]["threshold"]) == reference["decisions"][k] for k, v in numeric.items())
+    )
+    return dict(
+        identical=same_policy and not any(drift.values()),
+        policy=same_policy,
+        visible=same,
+        drift=drift,
+        repeated=visible,
+        scores=numeric,
+    )
+
+
+def timed(model, context, chosen, rules):
     """First sixteen cases of each development language and view, including failures."""
     assert len(chosen) == 64
     paths = {
@@ -115,13 +142,10 @@ def timed(model, context, chosen):
                 reply, answer = run(model, paths[mode], raw, q)
                 torch.cuda.synchronize()
                 elapsed = perf_counter_ns() - start
-                if reply:
-                    assert pictures.rawsha(serialize(reply.evidence)) == reference["original"]
-                    assert pictures.rawsha(serialize(reply.visual)) == reference["working"]
-                    scores = answer.pop("scores")
-                    assert all(reference["scores"][k] == v for k, v in scores.items())
-                assert all(reference[k] == v for k, v in answer.items())
-                calls.append(dict(arm=mode, ns=elapsed, pass_id=j, i=i, failure=reference["failure"]))
+                replica = compare_repeat(answer, reference, reply, rules)
+                calls.append(
+                    dict(arm=mode, ns=elapsed, pass_id=j, i=i, failure=reference["failure"], **replica)
+                )
     return calls
 
 
@@ -134,6 +158,15 @@ def summarize(calls):
             p95_ns=float(np.quantile(x, 0.95)),
             median_pass_ns=int(np.median(x.sum(1))),
             calls=int(x.size),
+            exactly=sum(b["identical"] for b in calls if b["arm"] == arm),
+            same_decision=sum(b["policy"] for b in calls if b["arm"] == arm),
+            same_output=sum(b["visible"] for b in calls if b["arm"] == arm),
+            max_distance={
+                k: max((b["drift"].get(k, 0.0) for b in calls if b["arm"] == arm), default=0.0)
+                for k in KEYS
+                if any(k in b["drift"] for b in calls if b["arm"] == arm)
+            },
+            checks=sum(b["arm"] == arm for b in calls),
         )
     return answer
 
@@ -202,7 +235,7 @@ def seal(key):
 
             save_rows(folder / FILES[1], entries())
         assert counts["total"] == 20618 and len(chosen) == 64
-        clock = timed(model, heads["context"], chosen)
+        clock = timed(model, heads["context"], chosen, rules)
         save_rows(folder / FILES[2], clock)
         detail = dict(
             bindings=auth,
