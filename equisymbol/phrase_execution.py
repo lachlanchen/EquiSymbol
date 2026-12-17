@@ -38,6 +38,7 @@ class Execution:
         if len(net.book.codes) != len(lexicon.scores):
             raise ValueError("The phrase table and the reader use different addresses")
         self.buffers = {}
+        self.last_layout = None
         self.bytes = lexicon.bytes
         if capture:
             if self.device.type != "cuda":
@@ -90,6 +91,7 @@ class Execution:
             raise ValueError("Incomplete optical record")
         group = self.lexicon.group(keys, [[q, n - q]])
         length = int(group.lengths[0])
+        self.last_layout = (n, length)
         words = group.words[0, :length].astype("i4")
         owners = group.owners.astype("i4")
         # One small contiguous copy of the variable-length visual metadata.

@@ -30,7 +30,7 @@ from .page_flow import FlowReader
 from .phrase_execution import Execution
 from .phrase_reader import Reader
 from .phrase_runs import Lexicon, LIMIT
-from .reading_session import _Fixed
+from .reading_session import Layer, _Fixed, _PageReader
 from .uncertain_page import Reply
 from .vision import VisualInput
 from .visual_language import _IntegratedPen
@@ -108,7 +108,7 @@ class Observed:
         rows = torch.cat((features, self.optics), 0)
         i, j, prob, _ = execution(key, rows, detail, q)
         original = self.field.stream(i, j)
-        if isinstance(self.field, _Fixed):
+        if isinstance(self.field, (_Fixed, Layer)):
             proposed = self.field.stream(i, j, proposed=True)
         else:
             proposed = Folio(
@@ -120,7 +120,9 @@ class Observed:
         return Reply(original, proposed, i, j, prob, self.field)
 
 
-class System(FlowReader):
+# FlowReader supplies the fast page geometry. _PageReader computes identical
+# entries of a repeated CPU question once before extending the columns.
+class System(FlowReader, _PageReader):
     """Serial requests with one image reader, one language path and one pen."""
 
     @torch.inference_mode()
@@ -199,6 +201,40 @@ class System(FlowReader):
         result.inventory()
         return result
 
+    @classmethod
+    def load(cls, manifest, checksum, *, device="cpu", capture=False):
+        """Verify the complete inference package before allocating the reader."""
+        from radial.stream_unlabelled_reader import CAMERA, CAMERA_SHA
+
+        path = verified(manifest, checksum)
+        saved = json.loads(path.read_bytes())
+        if saved["format"] != "equisymbol.phrase.v1" or saved["eye"] != CAMERA_SHA:
+            raise ValueError("Incorrect manifest or pen camera")
+        verified(CAMERA, CAMERA_SHA)
+        table = saved["files"]
+        if set(table) != {"phrases", "reader", "pen", "projection", "vision", "table"}:
+            raise ValueError("Incomplete phrase system")
+        parts = {}
+        for k, info in table.items():
+            file = path.parent / info["path"]
+            if file.stat().st_size != info["bytes"]:
+                raise ValueError("Incorrect asset size")
+            parts[k] = (file, info["sha256"])
+        for k, info in saved["alphabet"].items():
+            file = verified(k, info["sha256"])
+            if file.stat().st_size != info["bytes"]:
+                raise ValueError("Incorrect printed glyph table")
+        result = cls.assemble(**parts, device=device, capture=capture)
+        if result.inventory()["parameters"] != saved["parameters"]:
+            raise ValueError("Incompatible reader size")
+        return result
+
+    def open(self, source):
+        """Read the page once before any questions, preserving raw and editable views."""
+        from .phrases import open_page
+
+        return open_page(self, source)
+
     def inventory(self):
         modules = dict(
             eye=self.language.writer.writer.camera,
@@ -229,6 +265,7 @@ class System(FlowReader):
             groups=counts,
             floating=weight,
             assignments=voc["assignments"],
+            parameters=weight + voc["assignments"],
             total=weight + voc["assignments"],
             shape_types=len(self.shapes),
             prefixes=len(lex.nodes) - 1,
