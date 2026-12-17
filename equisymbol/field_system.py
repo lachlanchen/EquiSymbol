@@ -40,6 +40,8 @@ FAILED = (
     "No visible line",
     "Image band exceeds limit",
     "Page too wide",
+    "Supply one photograph up to 32 megapixels",
+    "Use a photograph of at most 24 MiB",
 )
 
 
@@ -311,7 +313,13 @@ class OneField:
     @torch.inference_mode()
     def read(self, question, source, *, erased=False):
         """Return the answer picture, optional spelling, route and original coordinates."""
-        view = self.route(source)
+        return self.read_view(question, self.route(source), erased=erased)
+
+    @torch.inference_mode()
+    def read_view(self, question, view: View, *, erased=False):
+        """Receive an existing camera decision. A scan may contain previously measured marks."""
+        if not isinstance(view, View) or view.camera not in ("marks", "scan", "lines"):
+            raise ValueError("Invalid observation type")
         if view.camera == "marks":
             if erased:
                 raise ValueError("The erasure control takes a page image")
