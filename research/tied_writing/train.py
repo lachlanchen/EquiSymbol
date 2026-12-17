@@ -15,6 +15,7 @@ from research.stream_runtime import job
 from research.train_stream_corpus import energy
 from . import engine as e
 from research.folded_writing.train import describe
+from research.folded_writing.engine import original
 
 old = e.student.old
 
@@ -43,7 +44,7 @@ def probe(owner, start, meta, n):
     gc.collect()
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
-    plan, summary = e.original(n)
+    plan, summary = original(n)
     data = old.Batches.open(plan, owner.device)
     worker = e.Worker(data, meta)
     initial = worker.check()
@@ -158,7 +159,7 @@ def fit(run, start, pin, cursor=None):
     old.admit(run)
     trial = approved(pin)
     steps = trial["steps"]
-    plan, summary = e.original(steps)
+    plan, summary = original(steps)
     assert summary == trial["runs"][-1]["schedule"] and len(plan.batch) == steps
     io = old.Batches.open(plan, run.device)
     worker = e.Worker(io, trial["meta"])
