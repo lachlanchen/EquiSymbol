@@ -122,6 +122,7 @@ def _agreements(
     Keep,
     Gaps,
     Normalizer,
+    Summary,
     Out,
     M,
     Q,
@@ -143,7 +144,13 @@ def _agreements(
     k = tl.load(K + ix[:, None] * 256 + key[None, :], keep[:, None], 0.0)
     z = tl.dot(x, tl.trans(k)).to(tl.float16).to(tl.float32) * tl.load(Scale)
     p = tl.exp(tl.minimum(z - peak[:, None], 0.0)) / denom[:, None]
-    p = tl.where(gap[:, None], (ix[None, :] == 0).to(tl.float32), p)
+    # Querying a winning class must reproduce the mass used for the decision.
+    # A second half-precision contraction can round the very same dot differently.
+    # Use the stored posterior entry, including the forced gap at class zero.
+    winner = tl.load(Summary + row, row < M, -1.0).to(tl.int64)
+    confidence = tl.load(Summary + 2 * M + row, row < M, 0.0)
+    p = tl.where(gap[:, None], 0.0, p)
+    p = tl.where(ix[None, :] == winner[:, None], confidence[:, None], p)
     p = tl.where(keep[None, :], p, 0.0)
     tl.store(Out + (col[None, :] + 3) * M + row[:, None], p, (row[:, None] < M) & (col[None, :] < Q))
 
@@ -210,7 +217,22 @@ def contract(x, keys, values, scale, slots, gaps, query, keep, threshold):
         num_warps=4,
         num_stages=1,
     )
-    _agreements[(grid, triton.cdiv(q, 32))](
-        x, keys, scale, query, keep, gaps, norm, out, m, q, n, ROWS, 32, num_warps=4, num_stages=1
+    _agreements[(grid, triton.cdiv(q, COLUMNS))](
+        x,
+        keys,
+        scale,
+        query,
+        keep,
+        gaps,
+        norm,
+        out,
+        out,
+        m,
+        q,
+        n,
+        ROWS,
+        COLUMNS,
+        num_warps=4,
+        num_stages=1,
     )
     return out, which, mean

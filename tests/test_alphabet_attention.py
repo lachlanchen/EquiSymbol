@@ -171,6 +171,11 @@ def test_real_kernels():
     dev = "cpu" if os.environ.get("TRITON_INTERPRET") == "1" else "cuda"
     for m, n, q in [(2, 1, 1), (1, 35, 3), (5, 146, 9), (33, 673, 36), (14, 2061, 12)]:
         check(contract, fixture(m, n, q, dev), 3e-4, 4e-6)
+    values = fixture(33, 146, 69, dev)
+    out, choices, _ = contract(*values)
+    exact = (values[6][:, None] == choices[None, :]) & values[7][:, None]
+    assert exact.any()
+    assert torch.equal(out[3:][exact], out[2][None, :].expand_as(exact)[exact])
     assert scratch(960, 28534) == scratch(960, 2**24) < 16 * (1 << 20)
     data = list(fixture(8, 33, 4, dev))
     data[2] = data[2][:, 2:]

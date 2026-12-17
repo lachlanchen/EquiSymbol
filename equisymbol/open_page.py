@@ -24,8 +24,14 @@ class _State:
     norm: torch.Tensor  # per-center maximum, rescaled sum
     mean: torch.Tensor  # expectation of the visual language projection
 
+    summary: torch.Tensor | None = None  # CUDA reuses the actual winning probability.
+
     def bytes(self):
-        return sum(v.untyped_storage().nbytes() for v in (self.keys, self.gaps, self.norm, self.mean))
+        return sum(
+            v.untyped_storage().nbytes()
+            for v in (self.keys, self.gaps, self.norm, self.mean, self.summary)
+            if v is not None
+        )
 
 
 def _measure(x, keys, values, scale, slots, gaps, threshold, block=1024):
@@ -123,7 +129,7 @@ def _measure_cuda(x, keys, values, scale, slots, gaps, threshold):
         num_warps=4,
         num_stages=1,
     )
-    return picks, _State(x, gaps, norm, mean)
+    return picks, _State(x, gaps, norm, mean, picks)
 
 
 def _look_cuda(state, keys, scale, query, keep):
@@ -142,7 +148,7 @@ def _look_cuda(state, keys, scale, query, keep):
         raise ValueError("Invalid question tensor")
     # Three header rows are reserved by the original joint contraction kernel.
     out = torch.empty((q + 3, m), dtype=torch.float32, device=keys.device)
-    grid = (t.triton.cdiv(m, t.ROWS), t.triton.cdiv(q, 32))
+    grid = (t.triton.cdiv(m, t.ROWS), t.triton.cdiv(q, t.COLUMNS))
     t._agreements[grid](
         state.keys,
         keys,
@@ -151,12 +157,13 @@ def _look_cuda(state, keys, scale, query, keep):
         keep,
         state.gaps,
         state.norm,
+        state.summary,
         out,
         m,
         q,
         n,
         t.ROWS,
-        32,
+        t.COLUMNS,
         num_warps=4,
         num_stages=1,
     )

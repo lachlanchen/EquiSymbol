@@ -91,6 +91,9 @@ def verify_blocks(first, second, states, gap, question):
     assert ((0 <= b[2:]) & (b[2:] <= 1)).all()
     good = a[0] == b[0]
     errors = np.abs(a[2:] - b[2:])
+    winners = (labels[:, None] == b[0][None, :]) & (labels[:, None] >= 0)
+    if not np.array_equal(b[3:][winners], np.broadcast_to(b[2], winners.shape)[winners]):
+        raise ArithmeticError("Query disagrees with the probability used to select the class")
     support = min(64, len(states))
     keys = second.eye.key(states[:support]).to(second.keys.dtype)
     # A complete dense reference for normalization at the first centers,
