@@ -91,6 +91,28 @@ class Layer:
         return Layer(self.base, tuple(sorted(values.items())))
 
 
+def _classes(query, keep):
+    """Give each distinct optical class exactly one inner product.
+
+    A GEMM may accumulate the last columns differently from a full block.
+    Expand duplicate references only after the probability calculation.
+    Unregistered pictures are not the blank class.
+    """
+    label = query.masked_fill(~keep, -1)
+    distinct, inverse = label.unique(sorted=True, return_inverse=True)
+    return distinct.clamp_min(0), distinct >= 0, inverse
+
+
+class _PageReader(AlphabetReader):
+    def _moments(self, states, gaps, query, keep, recover):
+        if not recover or self.device.type == "cuda":
+            return super()._moments(states, gaps, query, keep, recover)
+        q, k, index = _classes(query, keep)
+        result, winner, mean = super()._moments(states, gaps, q, k, True)
+        col = result[3:][index.numpy()]
+        return np.concatenate((result[:3], col)), winner, mean
+
+
 def _intervene(probs, mean, question, changes, reader):
     """Splice point observations into a soft page and recompute match columns."""
     fixed = Folio(tuple(g for _, g in changes))
@@ -126,25 +148,31 @@ class Page:
         return replace(self, field=self.field.replace(position, glyph))
 
     @torch.inference_mode()
-    def _edited(self, question):
+    def _optical(self, question):
         reader = self.engine.reader
         q = reader.model.prepare(question).working.visual
         if not 0 < len(q) or len(q) + len(self) > MAX_CELLS:
             raise ValueError("Complete request exceeds the reading window")
-        _, query, keep, head = reader._question(q)
+        labels, query, keep, head = reader._question(q)
         state = self._open._state
         if reader.device.type == "cuda":
             with torch.cuda.device(reader.device):
                 m = opened._look_cuda(state, reader.keys, reader.scale, query, keep)
         else:
-            m = opened._look(state, reader.keys, reader.scale, query, keep)
-        mean, layout = _intervene(m.cpu().numpy(), state.mean, q, self.field.changes, reader)
+            query, keep, index = _classes(query, keep)
+            distinct = opened._look(state, reader.keys, reader.scale, query, keep)
+            m = distinct.index_select(0, index)
+        p = m.cpu().numpy()
+        if self.field.changes:
+            mean, layout = _intervene(p, state.mean, q, self.field.changes, reader)
+        else:
+            mean, layout = state.mean, expected(labels, p)
         return Observation(self.field, q, head, None, mean, None, layout, reader.empty)
 
     @torch.inference_mode()
     def proposal(self, question):
         if self._open is not None:
-            obs = self._edited(question) if self.field.changes else self._open.observe(question)
+            obs = self._optical(question)
             return self.engine.propose(obs)
         reader = self.engine.reader
         q = reader.model.prepare(question).working.visual.strip_labels()
@@ -203,7 +231,7 @@ class Session:
             raise TypeError("Expected a calibrated or unconditional selection policy")
         self.model = model
         self.soft = isinstance(model.layer.eye, FeatureReader)
-        camera = AlphabetReader(model) if self.soft else _Separated(model)
+        camera = _PageReader(model) if self.soft else _Separated(model)
         self.engine = EvidenceReader(camera, policy, capture=capture and self.soft)
 
     def open(self, *source):

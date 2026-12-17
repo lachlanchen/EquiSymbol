@@ -82,6 +82,33 @@ def typed(model, session, q, p):
     )
 
 
+def audit_classes(page, question):
+    """Measure the discrepancy before and after sharing a dot product."""
+    reader = page.engine.reader
+    q = reader.model.prepare(question).working.visual
+    labels, query, keep, _ = reader._question(q)
+    state = page._open._state
+    raw = sessions.opened._look(state, reader.keys, reader.scale, query, keep)
+    x, k, inv = sessions._classes(query, keep)
+    fixed = sessions.opened._look(state, reader.keys, reader.scale, x, k).index_select(0, inv)
+
+    def delta(a):
+        return max(
+            [
+                float((a[i] - a[j]).abs().max())
+                for i in range(len(q))
+                for j in range(i)
+                if labels[i] == labels[j]
+            ]
+            + [0.0]
+        )
+
+    expect(delta(fixed) == 0 and torch.isfinite(fixed).all(), "Repeated optical address drift")
+    change = float((fixed - raw).abs().max())
+    expect(change <= 1e-4, "Unexpected optical change")
+    return dict(rows=len(query), distinct=len(x), before=delta(raw), after=delta(fixed), change=change)
+
+
 def photo(session, raw, mark):
     start = perf_counter()
     page = session.open(raw)
@@ -95,6 +122,7 @@ def photo(session, raw, mark):
         for cell, rect in zip(raw_crops.cells, boxes, strict=True):
             expect(Glyph.from_image(picture.crop(tuple(rect))) == cell.anonymous(), "Crop drift")
     start = perf_counter()
+    checks = [audit_classes(page, x) for x in queries] if page._open is not None else []
     before = [readback(page, x) for x in queries]
     duration = perf_counter() - start
     if page._open is not None:
@@ -135,6 +163,7 @@ def photo(session, raw, mark):
     expect(reentered.glyphs().cells == mixed.glyphs().cells, "Unknown sign lost on transfer")
     expect(session.open(page.glyphs().framed()).glyphs() == page.glyphs(), "Picture transfer drift")
     return dict(
+        repeated_class_check=checks,
         measured=len(page),
         read_seconds=opened,
         two_questions_seconds=duration,

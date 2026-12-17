@@ -72,3 +72,14 @@ def test_classify_frame_without_redecoding():
     assert s._frame_or_image(photo).getpixel((0, 0)) == (248, 190, 56, 255)
     with pytest.raises(ValueError):
         s._frame_or_image(b"")
+
+
+def test_repeated_column_aliases_single_and_missing_sites():
+    query = torch.tensor([0, 2, 0, 5, 0, 5, 2, 5, 0])
+    keep = torch.tensor([True, True, False, True, False, True, True, True, True])
+    unique, k, index = s._classes(query, keep)
+    assert torch.equal(unique[index], query) and torch.equal(k[index], keep)
+    assert len(unique) == 4 and index[2] != index[0] and index[2] == index[4]
+    assert index[3] == index[-2] and index[0] == index[-1]
+    probs = torch.tensor([[0.0], [0.15], [0.5], [0.25]])[index].numpy()
+    s.expected(query.masked_fill(~keep, -1).numpy(), probs)
