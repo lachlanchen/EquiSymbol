@@ -1,0 +1,217 @@
+{
+  "bindings": {
+    "protocol": "9c26a77387855799810e117622f091002c02f2932d1def4ad0f7e359669b637f",
+    "engine": {
+      "model": "bound",
+      "source": "6ac8eee95583e7e9bed4046f76358b231d8cef51efc96d9eec61f7b7ff3e2bce",
+      "attempt": "",
+      "manifest": "93ca2c688c1c233b5423ff34fb0513e1e3acf10325d006782480fd47bc0a15fc",
+      "protocol": "069833d0d3bb27ef234f295032652db146f915790e690c2ea67f9d6114ac550d",
+      "code": {
+        "equisymbol/focused.py": "a01b81815af46200f5e087d16a752fb63a543a78620246d77eddc9d700959fa4",
+        "equisymbol/focused_tiles.py": "39aaf1c0817e1cc9f80849699676a215ad5e2a6f4b657944d173f7fd6e4f38aa",
+        "equisymbol/reading_program.py": "a32eade6cb2fb8e98d215c8dfa66b8c28b6a19a96c779938449f606076a68ace",
+        "research/visual_phrases/focus.py": "42e93ab2c219ae273cdcc05b0f43a96c2b420855a09a382f3ea38c94ebd62c31",
+        "research/reading_program/benchmark.py": "c1bb9e673f5ed8d440225f98934573643bb3119856bc8d4c0f4cb89b6d61a2b2",
+        "research/reading_time/stages.py": "066a14faa6b35530e3c2889eb59de1a38a32e9e1f0731b30011535799ce42cf9",
+        "research/visual_uncertainty/emit.py": "535f9e82f712abe9685e9094373fda8d129e2652c4393a1993317790f7972907",
+        "research/evidence_geometry/program.py": "0c02bfaf5993a1d1e0aa573a13defe52cc3a5be611da3ea600edc5a3430a1418",
+        "equisymbol/line_packing.py": "7eab74953f3d19bfedb289fc8e8732cf01f20934005a80a18ceb60644dc9ff75"
+      }
+    },
+    "sources": {
+      "research/first_response/stages.py": "57b8f2c15b8a01b6f10ac0a1a8b93bb9fa6c4f0c75ff145b8dfa894abeeddfc5",
+      "equisymbol/phrase_system.py": "2b78409b07ac0abf58364a3e01e19228d40e6ded64746b31c7edd686f90adf3c",
+      "equisymbol/phrase_execution.py": "3bf6e1bd87cf41e1ac92f71c862586bdff49d21a36e26b05a03b2a119bf9157a",
+      "equisymbol/phrase_reader.py": "b8dc120149f1490a32e44c95be01f36b218eca6366afdd9534ab9295e7d2d55f",
+      "equisymbol/page_flow.py": "81b4483011e89db6f4c31392573c5250bfcfec8bc94dea42a844a281f814cf0d",
+      "equisymbol/flow_planes.cpp": "eaa1581cb79b86af06c24dbfe70e11550d55091c4df0f883929eac47a9eb4d53",
+      "equisymbol/flow_runs.cpp": "9526c3545510ba0c87c5feb431525c55db1d082b655e9327907a406556dec51e",
+      "equisymbol/alphabet_lines.cpp": "aa124a764d5940e53133adc383cf62e64296d4e076e6b9d514407eee60a69ade",
+      "equisymbol/alphabet_lines.py": "5d7d2fe3c27b2a28aa13825a10527ad42348c3ac3453427426e32136995099ba"
+    }
+  },
+  "rows": "39f34a2e542a2896c01ddc8e5748881c571856d081b9fdb2be194a8c7c4650b0",
+  "timing": {
+    "clean": {
+      "questions": 32,
+      "calls": 320,
+      "timings": {
+        "original": {
+          "median_us": 3751.925,
+          "mean_us": 4183.26744375
+        },
+        "instrumented": {
+          "median_us": 3839.1695,
+          "mean_us": 4240.319925
+        }
+      },
+      "stages": {
+        "question": {
+          "mean_us": 17.68720625,
+          "median_us": 15.8145,
+          "share": 0.004171196174543363
+        },
+        "read_file": {
+          "mean_us": 265.60080625,
+          "median_us": 262.0365,
+          "share": 0.06263697337648409
+        },
+        "geometry": {
+          "mean_us": 181.29761875,
+          "median_us": 180.48,
+          "share": 0.042755646261761725
+        },
+        "centers": {
+          "mean_us": 1195.21890625,
+          "median_us": 1147.178,
+          "share": 0.281869983253681
+        },
+        "visual_keys": {
+          "mean_us": 271.34875624999995,
+          "median_us": 280.69,
+          "share": 0.06399251967998618
+        },
+        "agreement": {
+          "mean_us": 188.89610625,
+          "median_us": 179.9275,
+          "share": 0.044547607159617794
+        },
+        "phrases": {
+          "mean_us": 147.04528125,
+          "median_us": 139.8865,
+          "share": 0.03467787427619627
+        },
+        "reading": {
+          "mean_us": 864.60961875,
+          "median_us": 857.8755,
+          "share": 0.20390197769098756
+        },
+        "interval": {
+          "mean_us": 144.81079375000002,
+          "median_us": 137.818,
+          "share": 0.03415091226872463
+        },
+        "spelling": {
+          "mean_us": 36.0817,
+          "median_us": 34.4675,
+          "share": 0.008509192852942576
+        },
+        "other": {
+          "mean_us": 927.7231312499999,
+          "median_us": 423.1455,
+          "share": 0.2187861170050748
+        }
+      },
+      "drift": 0.0
+    },
+    "jpeg": {
+      "questions": 32,
+      "calls": 320,
+      "timings": {
+        "original": {
+          "median_us": 4745.084,
+          "mean_us": 5027.81355625
+        },
+        "instrumented": {
+          "median_us": 4709.2895,
+          "mean_us": 5111.4834375
+        }
+      },
+      "stages": {
+        "question": {
+          "mean_us": 17.645925,
+          "median_us": 15.608,
+          "share": 0.0034522121054999504
+        },
+        "read_file": {
+          "mean_us": 819.1807937499999,
+          "median_us": 821.226,
+          "share": 0.16026282854408644
+        },
+        "geometry": {
+          "mean_us": 214.77081875000002,
+          "median_us": 210.734,
+          "share": 0.0420173167684259
+        },
+        "centers": {
+          "mean_us": 1444.1219125,
+          "median_us": 1366.788,
+          "share": 0.2825250106271131
+        },
+        "visual_keys": {
+          "mean_us": 276.0769,
+          "median_us": 285.4915,
+          "share": 0.05401111113352795
+        },
+        "agreement": {
+          "mean_us": 192.97555624999998,
+          "median_us": 182.4185,
+          "share": 0.03775333689516626
+        },
+        "phrases": {
+          "mean_us": 148.48713125,
+          "median_us": 139.903,
+          "share": 0.02904971385814062
+        },
+        "reading": {
+          "mean_us": 868.45559375,
+          "median_us": 863.1885,
+          "share": 0.16990284804185085
+        },
+        "interval": {
+          "mean_us": 149.5832125,
+          "median_us": 141.8805,
+          "share": 0.02926414891665195
+        },
+        "spelling": {
+          "mean_us": 35.53993125,
+          "median_us": 34.8245,
+          "share": 0.006952958311331709
+        },
+        "other": {
+          "mean_us": 944.6456625,
+          "median_us": 430.3245,
+          "share": 0.1848085147982053
+        }
+      },
+      "drift": 0.0
+    }
+  },
+  "routes": {
+    "listed": 506,
+    "unlisted": 176,
+    "long_question": 22
+  },
+  "cost": {
+    "wall_seconds": 13.805727306753397,
+    "cpu_seconds": 13.249006226,
+    "allocated": 308141568,
+    "reserved": 836763648,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 4377092096,
+    "swap": 0
+  },
+  "energy": [
+    {
+      "time": 1797527813.4631271,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 720493565903
+        }
+      ]
+    },
+    {
+      "time": 1797527826.8659754,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 720494771170
+        }
+      ]
+    }
+  ]
+}
