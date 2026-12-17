@@ -4,7 +4,7 @@
 
 # EquiSymbol
 
-[**Visual reader and writer 0.10**](evidence/stream-v1/visual-language/) · [Reading scores by collection](evidence/stream-v1/visual-reading/) · [Actual translation output](evidence/stream-v1/visual-language/studio/ink.png)
+[**Visual reader and writer 0.10**](evidence/stream-v1/visual-language/) · [One offline model, with original replies](evidence/stream-v1/one-model/) · [Reading scores by collection](evidence/stream-v1/visual-reading/) · [Actual translation output](evidence/stream-v1/visual-language/studio/ink.png)
 
 [![The model selects station cafe in a pictured note, with each glyph linked to its source](evidence/stream-v1/visual-language/studio/letter.png)](evidence/stream-v1/visual-language/)
 
