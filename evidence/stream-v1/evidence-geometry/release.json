@@ -1,0 +1,410 @@
+{
+  "bindings": {
+    "inputs": [
+      "8b4b9a41899acf57ece2f39dd4197ccf3a2aabb8cd691592e04a0fff01084c5f",
+      "cd2e03c20918655928000e3d66bbe161509299d36209b64153b9071bbc4b468f",
+      "0d663af37bd355c16f0e1f8ec6d6fe2e96cd30eff0249aa89638f1a1991915e6",
+      "c64b2d64510255b9fa0e2be154904d6fb2cab34ae7410bc48180d9c06d3e262c",
+      "51a5a5747bf122d1b79fe0e53e6fbb4b352b56dffa21cee68963037f7dbc3ae7",
+      "c74895c4f86f65e56d3836c995b3b484f97d50db68c7b7fcdfd143fdd1012260"
+    ],
+    "training": {
+      "deep": {
+        "fit": "cd2e03c20918655928000e3d66bbe161509299d36209b64153b9071bbc4b468f",
+        "weights": "fdb2f161144e6760e556c4b9d5533b13fedf1d7c6c1b89fa05a43226fc3055ac",
+        "history": "6455f9713cc65f09188b8dd4a5a95436703247d75a45c883f9a012a691e2c9db",
+        "assignment": "8b848017c5cbb4625b4dda06f0ef6d40baceaac124c75ed969f254707f2f6485",
+        "signature": "8a686eecd1903ce8d2ff1a567aa3eb5a9ce9e2d5dab05db08a4d4b920b7a7d59"
+      },
+      "posterior": {
+        "fit": "c64b2d64510255b9fa0e2be154904d6fb2cab34ae7410bc48180d9c06d3e262c",
+        "weights": "7578e58ae87fd6a5e967d7116a98b053905d0b8a81442bbe5108971f3c8d9a49",
+        "history": "e1f7026942080c40946794104cecda8e98f047634d7969ce2df7da7ec6913dad",
+        "assignment": "8b848017c5cbb4625b4dda06f0ef6d40baceaac124c75ed969f254707f2f6485",
+        "signature": "1a1c20fcc8ee10023565ba8dad9aaedb7ac224e3f656a79440ca7f96a7be6d29"
+      },
+      "forecast": {
+        "fit": "51a5a5747bf122d1b79fe0e53e6fbb4b352b56dffa21cee68963037f7dbc3ae7",
+        "weights": "426143fe8f81d2a5564df900ffa6411ea6460fd5d5766e6d736ce02676f0d010",
+        "history": "b03843d3a95aefa440126db825bdfa77ca82db127fc8f56fbb67ec07df18d857",
+        "assignment": "8b848017c5cbb4625b4dda06f0ef6d40baceaac124c75ed969f254707f2f6485",
+        "signature": "8f14e9950e69597a9bd8b24292385411a41e8ac0c85a2d6f517f6ad70753eba5"
+      },
+      "shifted": {
+        "fit": "c74895c4f86f65e56d3836c995b3b484f97d50db68c7b7fcdfd143fdd1012260",
+        "weights": "c4abc158ee9b13399c562f6ea6623c18cdc097e50c6e2812ee2a0722be7023ce",
+        "history": "1bfdcd3308e9d43a4544e254905ec8ca359cab234bc5cd9f77baa3989a16757a",
+        "assignment": "8b848017c5cbb4625b4dda06f0ef6d40baceaac124c75ed969f254707f2f6485",
+        "signature": "8d427071dbcc7b2d52d18631096a98b84d6796e72393ec0e42e63a2786b69b27"
+      }
+    },
+    "common": {
+      "reader": {
+        "sha256": "76dc387a8005a11bf5f0a25e2e668c606627ce2b15d0527230e2bf99170339c1",
+        "path": "reader.safetensors",
+        "bytes": 47525896
+      },
+      "phrases": {
+        "sha256": "32c17abde9858ae1bd24110482cb2c9caa2d71d3e529580db410e3700e9adfe2",
+        "path": "../lexicon.json",
+        "bytes": 1889120
+      },
+      "projection": {
+        "sha256": "0d0e4f23e2e7e78841924d285159a560101bdbb2b7de3146d8aa7e9591995a38",
+        "path": "../shared.safetensors",
+        "bytes": 2371612
+      },
+      "vision": {
+        "sha256": "775e94b307d4267b1d217b0878a22687fb3cf7296993b1a1bd391f81b2ee970a",
+        "path": "../../../../evidence/stream-v1/visual-features/joint.safetensors",
+        "bytes": 2704844
+      },
+      "pen": {
+        "sha256": "54feea16a25fb340540a3866f131e71f85b6e958206f06656c93fa6beeeee5f4",
+        "path": "../../page-encoder/writing/glyph-law/student/guided/writer.safetensors",
+        "bytes": 16441608
+      },
+      "table": {
+        "sha256": "f14006294251b039424ecaf169d27338a7ca29775c584532f2271c4f3ef7a664",
+        "path": "../../visual-language/optical.bin",
+        "bytes": 14609440
+      }
+    },
+    "reference": "6ac8eee95583e7e9bed4046f76358b231d8cef51efc96d9eec61f7b7ff3e2bce",
+    "code": {
+      "equisymbol/alphabet_attention.py": "afc7eba9f4c1da855a24eb1c4d7bffd49048c14e689130196b765532c2f90b9e",
+      "equisymbol/alphabet_tiles.py": "ff880530021c13f12b6656167a5da994b39ca275cd0efa71baebcb7aff9a9356",
+      "equisymbol/context_reader.py": "45d3e2ab8fa7f378cf89c10ed10a9fcbacf3e1ab022ac0ba2d0afc2f407f3b49",
+      "equisymbol/evidence_reader.py": "53d95bf8e3745db3b939f969bc11d160da8e9a86b3824655008bf2ff89459414",
+      "equisymbol/field.py": "ab5d596943cfc2d1a5d0860f9c26d315b5dd8dd437c11034a4569b63e3c1cab9",
+      "equisymbol/field_system.py": "f81c6f386794312b06850553024a21f3669deb9d0f9fb2dcbc4ae0f2b285ef93",
+      "equisymbol/flow_planes.cpp": "eaa1581cb79b86af06c24dbfe70e11550d55091c4df0f883929eac47a9eb4d53",
+      "equisymbol/flow_runs.cpp": "9526c3545510ba0c87c5feb431525c55db1d082b655e9327907a406556dec51e",
+      "equisymbol/geometry_system.py": "db38bf0ea51a95f573dbf231f79a8d8681e50ba6c5d15a990f911afa4c50d0a7",
+      "equisymbol/model.py": "728444eff0a9e1e9dd0648f6f72e94a9394fecdb36d6be999af1aaaf48669e3f",
+      "equisymbol/open_page.py": "29810902e1dc1f076d02c528bdcfdd53a96341bb4f4c0107279909b61ea3d8d6",
+      "equisymbol/page_flow.py": "81b4483011e89db6f4c31392573c5250bfcfec8bc94dea42a844a281f814cf0d",
+      "equisymbol/phrase_execution.py": "3bf6e1bd87cf41e1ac92f71c862586bdff49d21a36e26b05a03b2a119bf9157a",
+      "equisymbol/phrase_reader.py": "b8dc120149f1490a32e44c95be01f36b218eca6366afdd9534ab9295e7d2d55f",
+      "equisymbol/phrase_runs.cpp": "da54c78c2b30119a50514b85609b76e93a565a5ec342857a07ef3d2736c6bdfb",
+      "equisymbol/phrase_runs.py": "48de297ec0cf463fa4482ba5c08c0445f13adbbb5c7cfd5674f29743b99bacc2",
+      "equisymbol/phrase_system.py": "2b78409b07ac0abf58364a3e01e19228d40e6ded64746b31c7edd686f90adf3c",
+      "equisymbol/phrases.py": "f898cda8b8f283f788a8d5a8b7ad2c2ea808889bae8bc43c03429099a2bd5551",
+      "equisymbol/reading_session.py": "d1e69ef092172b17d804d164971495caf061e4d294083bc1caabd909e8ed9b9a",
+      "equisymbol/uncertain_page.py": "6b7a0fb50a21a39b9ee9f18ed342180ff1345d4fe954205ff55d2bf9cfee46d4",
+      "equisymbol/vision.py": "2d17f8c17e9632a09af16b5ea816c2bef03cc72578b27f246f307d762667d1e5",
+      "equisymbol/visual_cache.py": "deec18c7a0cf3e09dd60ac22573d1fd3b0948ffe30615d41c875bd8dbc17f476",
+      "equisymbol/visual_features.py": "b46bde462bcf98516475ef4817b9dd1a87e155cd40f9f5b33ed9659bad05c4c9",
+      "equisymbol/visual_language.py": "9a047ed8f2b145b19c1dcd6d9cc29120e9108131d41fd53864f5406db3df24f7",
+      "equisymbol/visual_moments.py": "bdf05e2145521b0938b8b312aaf97c704e2db58b1f5664efe72348588f4b33af",
+      "equisymbol/visual_runs.cpp": "17cc6ba8988dc0d3db62231ec5e946f8a0f7951a8f189fb128624183a1db8a7b",
+      "equisymbol/visual_runs.py": "ed15e1412ab9ecb3fe940307779ac5e61031a384d8105968a31b8af4ef471e01",
+      "radial/ilm/checkpoint.py": "ac7adbce44a5bdf8e94811d9b205e2cdb4d3bc921537a841003c6c9c30429999",
+      "radial/ilm/pen.py": "90c17a74ca6db77939f92dd1ea91d10163e614cf386d8085fe2562c7e774ac34",
+      "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+      "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+      "radial/stream_image_pointer.py": "d6c07d190e28d4e61d59c7fde027bf4fb4e96adae30771621e97b490854bc071",
+      "radial/stream_unlabelled_reader.py": "d9c69504bf9819b200aa8399c9f6f68bf5ddd48f41c193bd678ca38daa3443ac",
+      "research/evidence_geometry/geometry.py": "26e6e761bbd255d74e287586842193804b283ddd661d62f2dd915d603557d82b",
+      "research/evidence_geometry/learning.py": "f5059650a3b57976901d39a2db72fd67dab4d4fa6c10066662c68a0b5001954d",
+      "research/evidence_geometry/release.py": "9eb0372ab57085375326ab24fb33a1126c0c03ea458290e11e600a2540f92469",
+      "research/evidence_geometry/requests.py": "d2cb1e2cf90b0f4dc3fb05daee4f98e1da827cdb9ee0a81304d595b90a7e6bb9",
+      "research/evidence_geometry/train.py": "e14bb57abd313d2fa5746fa57ef4c3d692a7ada8608778a67cd24bc831ebe3f5",
+      "research/question_change/align.py": "16f2d7e5fc1e1153fdde0d1113b53e7fc44a12ebfbdd5c9e94b78a0eddc341ca",
+      "research/question_change/paths.py": "90aea975360e71d6474c259d1beb2f4efc7844b9a08aa7a7ea649d59b532d97a",
+      "research/reading_transfer/batches.py": "e9e255bc47c8e680b1a8d755e00fafc4147cec6efe76979b3f1895fe749c4dd8",
+      "research/reading_transfer/interaction.py": "48fa601f35f4ec078a3d9d43450a38f3f5d0a810b2c16157d5ea0175a0fcd8d4",
+      "research/train_stream_glance.py": "59216f7bc238de9b60ec9f26e7efe558783216b9a01dfbdee637096bd534f301",
+      "research/visual_phrases/initialize.py": "df6bfe55719d476a11d2c6f909fe505941df4b5384d300f01e40cd7e73c1841c",
+      "research/visual_phrases/learning.py": "09cb38da7297714f306bfe89240b42280e56627d65dd014c46cd5e19e67c72bc",
+      "research/visual_phrases/prepare.py": "c21b25f8423b1c54a77ba87673c88d41afa903c04bda00bf5ce78185547b2273",
+      "research/visual_phrases/release.py": "52f80e6641a075210b3cde2d91f51e68138d49a42c414499ce149dffc7d8c0a9",
+      "research/visual_phrases/train.py": "334c0bb0cc20356c225d70138c1a112d1e531bbb2e42358071d68fcdbf5d49f6"
+    },
+    "protocol": "6fb142a2c2309cfbe50cdacfc7d5c90cdd2ed9622aca64d7581564cf06bd8427",
+    "plan": "ed368ff9294957aa29aa3083d97679a3229beace642a22ab43f90d5beb79d79d"
+  },
+  "models": {
+    "deep": {
+      "manifest": "c448686f53912fba9a4672d86f43682892e2b82bf1221d10c4c0c3e84cdb7bc3",
+      "layers": 12,
+      "inventory": {
+        "groups": {
+          "eye": 908352,
+          "pen": 4107678,
+          "spelling": 460117,
+          "projection": 132480,
+          "lines": 671813,
+          "reader": 21739748
+        },
+        "floating": 28020188,
+        "assignments": 3145728,
+        "parameters": 31165916,
+        "total": 31165916,
+        "shape_types": 11190,
+        "prefixes": 49168,
+        "lexical_keys": 32764,
+        "stored_scores": 32768,
+        "auxiliary_bytes": 135671470,
+        "parameter_bytes": 115226480
+      },
+      "cpu_restore": 2.163255324587226,
+      "assets": {
+        "reader": {
+          "path": "reader.safetensors",
+          "sha256": "fdb2f161144e6760e556c4b9d5533b13fedf1d7c6c1b89fa05a43226fc3055ac",
+          "bytes": 90119408
+        },
+        "phrases": {
+          "path": "../../visual-phrases/lexicon.json",
+          "sha256": "32c17abde9858ae1bd24110482cb2c9caa2d71d3e529580db410e3700e9adfe2",
+          "bytes": 1889120
+        },
+        "projection": {
+          "path": "../../visual-phrases/shared.safetensors",
+          "sha256": "0d0e4f23e2e7e78841924d285159a560101bdbb2b7de3146d8aa7e9591995a38",
+          "bytes": 2371612
+        },
+        "vision": {
+          "path": "../../../../evidence/stream-v1/visual-features/joint.safetensors",
+          "sha256": "775e94b307d4267b1d217b0878a22687fb3cf7296993b1a1bd391f81b2ee970a",
+          "bytes": 2704844
+        },
+        "pen": {
+          "path": "../../page-encoder/writing/glyph-law/student/guided/writer.safetensors",
+          "sha256": "54feea16a25fb340540a3866f131e71f85b6e958206f06656c93fa6beeeee5f4",
+          "bytes": 16441608
+        },
+        "table": {
+          "path": "../../visual-language/optical.bin",
+          "sha256": "f14006294251b039424ecaf169d27338a7ca29775c584532f2271c4f3ef7a664",
+          "bytes": 14609440
+        }
+      },
+      "eye_bytes": 3654024,
+      "header_bytes": 2485,
+      "model_bytes": 131792541,
+      "with_alphabet_and_fonts": 149189175
+    },
+    "posterior": {
+      "manifest": "841474bdbe2549c30fc41c82284e1ac14b1773b5c721ba447525bb243f51ec98",
+      "layers": 4,
+      "inventory": {
+        "groups": {
+          "eye": 908352,
+          "pen": 4107678,
+          "spelling": 460117,
+          "projection": 132480,
+          "lines": 671813,
+          "reader": 7544036
+        },
+        "floating": 13824476,
+        "assignments": 3145728,
+        "parameters": 16970204,
+        "total": 16970204,
+        "shape_types": 11190,
+        "prefixes": 49168,
+        "lexical_keys": 32764,
+        "stored_scores": 32768,
+        "auxiliary_bytes": 135671470,
+        "parameter_bytes": 58443632
+      },
+      "cpu_restore": 2.058274555951357,
+      "assets": {
+        "reader": {
+          "path": "reader.safetensors",
+          "sha256": "7578e58ae87fd6a5e967d7116a98b053905d0b8a81442bbe5108971f3c8d9a49",
+          "bytes": 33328064
+        },
+        "phrases": {
+          "path": "../../visual-phrases/lexicon.json",
+          "sha256": "32c17abde9858ae1bd24110482cb2c9caa2d71d3e529580db410e3700e9adfe2",
+          "bytes": 1889120
+        },
+        "projection": {
+          "path": "../../visual-phrases/shared.safetensors",
+          "sha256": "0d0e4f23e2e7e78841924d285159a560101bdbb2b7de3146d8aa7e9591995a38",
+          "bytes": 2371612
+        },
+        "vision": {
+          "path": "../../../../evidence/stream-v1/visual-features/joint.safetensors",
+          "sha256": "775e94b307d4267b1d217b0878a22687fb3cf7296993b1a1bd391f81b2ee970a",
+          "bytes": 2704844
+        },
+        "pen": {
+          "path": "../../page-encoder/writing/glyph-law/student/guided/writer.safetensors",
+          "sha256": "54feea16a25fb340540a3866f131e71f85b6e958206f06656c93fa6beeeee5f4",
+          "bytes": 16441608
+        },
+        "table": {
+          "path": "../../visual-language/optical.bin",
+          "sha256": "f14006294251b039424ecaf169d27338a7ca29775c584532f2271c4f3ef7a664",
+          "bytes": 14609440
+        }
+      },
+      "eye_bytes": 3654024,
+      "header_bytes": 2490,
+      "model_bytes": 75001202,
+      "with_alphabet_and_fonts": 92397836
+    },
+    "forecast": {
+      "manifest": "0628c97cc64fdc03416973b86a4974484b4c50e6b661cedefacead39455adb98",
+      "layers": 4,
+      "inventory": {
+        "groups": {
+          "eye": 908352,
+          "pen": 4107678,
+          "spelling": 460117,
+          "projection": 132480,
+          "lines": 671813,
+          "reader": 7544036
+        },
+        "floating": 13824476,
+        "assignments": 3145728,
+        "parameters": 16970204,
+        "total": 16970204,
+        "shape_types": 11190,
+        "prefixes": 49168,
+        "lexical_keys": 32764,
+        "stored_scores": 32768,
+        "auxiliary_bytes": 135671470,
+        "parameter_bytes": 58443632
+      },
+      "cpu_restore": 1.8793209865689278,
+      "assets": {
+        "reader": {
+          "path": "reader.safetensors",
+          "sha256": "426143fe8f81d2a5564df900ffa6411ea6460fd5d5766e6d736ce02676f0d010",
+          "bytes": 33328064
+        },
+        "phrases": {
+          "path": "../../visual-phrases/lexicon.json",
+          "sha256": "32c17abde9858ae1bd24110482cb2c9caa2d71d3e529580db410e3700e9adfe2",
+          "bytes": 1889120
+        },
+        "projection": {
+          "path": "../../visual-phrases/shared.safetensors",
+          "sha256": "0d0e4f23e2e7e78841924d285159a560101bdbb2b7de3146d8aa7e9591995a38",
+          "bytes": 2371612
+        },
+        "vision": {
+          "path": "../../../../evidence/stream-v1/visual-features/joint.safetensors",
+          "sha256": "775e94b307d4267b1d217b0878a22687fb3cf7296993b1a1bd391f81b2ee970a",
+          "bytes": 2704844
+        },
+        "pen": {
+          "path": "../../page-encoder/writing/glyph-law/student/guided/writer.safetensors",
+          "sha256": "54feea16a25fb340540a3866f131e71f85b6e958206f06656c93fa6beeeee5f4",
+          "bytes": 16441608
+        },
+        "table": {
+          "path": "../../visual-language/optical.bin",
+          "sha256": "f14006294251b039424ecaf169d27338a7ca29775c584532f2271c4f3ef7a664",
+          "bytes": 14609440
+        }
+      },
+      "eye_bytes": 3654024,
+      "header_bytes": 2489,
+      "model_bytes": 75001201,
+      "with_alphabet_and_fonts": 92397835
+    },
+    "shifted": {
+      "manifest": "f2a37bff2fef574e13e37ccdd52ceec2295943629e43206b2867d22a4d0a25d8",
+      "layers": 4,
+      "inventory": {
+        "groups": {
+          "eye": 908352,
+          "pen": 4107678,
+          "spelling": 460117,
+          "projection": 132480,
+          "lines": 671813,
+          "reader": 7544036
+        },
+        "floating": 13824476,
+        "assignments": 3145728,
+        "parameters": 16970204,
+        "total": 16970204,
+        "shape_types": 11190,
+        "prefixes": 49168,
+        "lexical_keys": 32764,
+        "stored_scores": 32768,
+        "auxiliary_bytes": 135671470,
+        "parameter_bytes": 58443632
+      },
+      "cpu_restore": 2.0655510146170855,
+      "assets": {
+        "reader": {
+          "path": "reader.safetensors",
+          "sha256": "c4abc158ee9b13399c562f6ea6623c18cdc097e50c6e2812ee2a0722be7023ce",
+          "bytes": 33328064
+        },
+        "phrases": {
+          "path": "../../visual-phrases/lexicon.json",
+          "sha256": "32c17abde9858ae1bd24110482cb2c9caa2d71d3e529580db410e3700e9adfe2",
+          "bytes": 1889120
+        },
+        "projection": {
+          "path": "../../visual-phrases/shared.safetensors",
+          "sha256": "0d0e4f23e2e7e78841924d285159a560101bdbb2b7de3146d8aa7e9591995a38",
+          "bytes": 2371612
+        },
+        "vision": {
+          "path": "../../../../evidence/stream-v1/visual-features/joint.safetensors",
+          "sha256": "775e94b307d4267b1d217b0878a22687fb3cf7296993b1a1bd391f81b2ee970a",
+          "bytes": 2704844
+        },
+        "pen": {
+          "path": "../../page-encoder/writing/glyph-law/student/guided/writer.safetensors",
+          "sha256": "54feea16a25fb340540a3866f131e71f85b6e958206f06656c93fa6beeeee5f4",
+          "bytes": 16441608
+        },
+        "table": {
+          "path": "../../visual-language/optical.bin",
+          "sha256": "f14006294251b039424ecaf169d27338a7ca29775c584532f2271c4f3ef7a664",
+          "bytes": 14609440
+        }
+      },
+      "eye_bytes": 3654024,
+      "header_bytes": 2488,
+      "model_bytes": 75001200,
+      "with_alphabet_and_fonts": 92397834
+    }
+  },
+  "alphabet": {
+    "models/glyph-stream/bytes.json": {
+      "sha256": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+      "bytes": 175990
+    },
+    "models/glyph-stream/tiles/manifest.json": {
+      "sha256": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+      "bytes": 85579
+    },
+    "models/glyph-stream/tiles/palette.bin": {
+      "sha256": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+      "bytes": 7304448
+    },
+    "models/glyph-stream/tiles/fonts-hanazono.LICENSE.txt": {
+      "sha256": "79d939010df236c3b257bec8b3efdc17c9fb603970695a73a0e155fab6672ed2",
+      "bytes": 6365
+    },
+    "models/glyph-stream/tiles/fonts-noto-cjk.LICENSE.txt": {
+      "sha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+      "bytes": 14712
+    },
+    "models/glyph-stream/pen/paint.u8": {
+      "sha256": "36cccd2e0a7c58ea46e0a95aed85dad094b8a154a1ea6732b8026115509189bb",
+      "bytes": 9658624
+    },
+    "models/glyph-stream/pen/unambiguous.i32": {
+      "sha256": "54dda71bb430e8b860558e00f0adf7ab6f62d3b97ba5d76f03668acf5a502979",
+      "bytes": 150916
+    }
+  },
+  "cost": {
+    "peak_bytes": 1198260224,
+    "swap_bytes": 0,
+    "seconds": 17.209755459800363,
+    "cpu_seconds": 20.196525276,
+    "cpu": 1
+  }
+}
