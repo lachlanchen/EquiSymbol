@@ -1,0 +1,167 @@
+{
+  "align": "437f869d6e13b762c42e971f921e46e1d05aab4e55a8ea705f4d27dfdc856211",
+  "code": {
+    "teacher.py": "3fc668a0e1e6f6800ce4d0a4704bad6fddd1556b579aca2f049d77c64135c6d3",
+    "targets.py": "2cc7cf32abcc4304d4efedd585e876ebdf956f1043339a29faab12c58459365d",
+    "align.py": "16f2d7e5fc1e1153fdde0d1113b53e7fc44a12ebfbdd5c9e94b78a0eddc341ca",
+    "paths.py": "90aea975360e71d6474c259d1beb2f4efc7844b9a08aa7a7ea649d59b532d97a"
+  },
+  "model": "deepset/xlm-roberta-large-squad2",
+  "revision": "dafe59921a75cdffc06ed3ad6e45c581b22b85cc",
+  "parameters": 558842882,
+  "archived_parameters": 559892482,
+  "unused_shapes": {
+    "roberta.pooler.dense.bias": [
+      1024
+    ],
+    "roberta.pooler.dense.weight": [
+      1024,
+      1024
+    ]
+  },
+  "order": "484c34dbd93f1b0f33911b64a5533fd26ef523d518ea510b7c8630b7840ddf97",
+  "steps": 10280,
+  "projector": "3ca100705ac779ba3912d3b7bad824f85659887bd7eeb8c00cc8d5150f21c25c",
+  "plan": "b8423e39ba05eef3fee4026bf582e74606b94c519d28996908f5689068bbf358",
+  "protocol": "e1bc669aebe33c526c447671358c18bbe62a09d13fc9fbafb11fdb4a2cd853b0",
+  "positions": 75066592,
+  "timing": "8a01a4950f063aa2c4093cb2f5ef83b061858e46904aa4f72f1e5237c93f8b63",
+  "inference": 498.9769359230995,
+  "board": [
+    {
+      "time": 1797477553.3702476,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 708246908041
+        }
+      ]
+    },
+    {
+      "time": 1797478057.347376,
+      "boards": [
+        {
+          "id": 0,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+          "millijoules": 708396562023
+        }
+      ]
+    }
+  ],
+  "private": {
+    "routes.npy": "6edda3ec468c021de7535a831a1ca319ee84919bc552869c066a50dfeb38bc59",
+    "mass.npy": "34ff89afd3e45e76ce20511d5c9f23a49c977244380d557cfecfe17babff8def",
+    "retained.npy": "70a076de8d851859b0c32fccdd2301da5085280c96b29307900ef1ce354e11ac",
+    "locations.npy": "38a66bbde0fa73cebc049d01ce54f6af65881fdb40ba9045d3cc093ce213df3b",
+    "vectors.npy": "d758e9c686def8af04e90c1d91fb29097f22cc9049c669ba6e9a36482c055b6a"
+  },
+  "bytes": 1487896100,
+  "score": {
+    "collections": {
+      "SQuAD": {
+        "all": 57784,
+        "usable": 57784,
+        "top": 45613,
+        "pooled": 45613,
+        "first": 34,
+        "retained": 0.9564668638061793
+      },
+      "CMRC": {
+        "all": 9608,
+        "usable": 7914,
+        "top": 2864,
+        "pooled": 2864,
+        "first": 7,
+        "retained": 0.6263862139796511
+      },
+      "DRCD": {
+        "all": 20537,
+        "usable": 19062,
+        "top": 12252,
+        "pooled": 12252,
+        "first": 278,
+        "retained": 0.6191239183926538
+      },
+      "NewsQA": {
+        "all": 70116,
+        "usable": 70116,
+        "top": 19194,
+        "pooled": 19194,
+        "first": 2,
+        "retained": 0.7723971239191088
+      },
+      "NaturalQuestionsShort": {
+        "all": 95757,
+        "usable": 93304,
+        "top": 39481,
+        "pooled": 39481,
+        "first": 1,
+        "retained": 0.6480654587167941
+      },
+      "HotpotQA": {
+        "all": 59946,
+        "usable": 59946,
+        "top": 38938,
+        "pooled": 38938,
+        "first": 3,
+        "retained": 0.791106298923566
+      },
+      "AdversarialQA": {
+        "all": 7068,
+        "usable": 7068,
+        "top": 1621,
+        "pooled": 1621,
+        "first": 2,
+        "retained": 0.6350413377232845
+      },
+      "DuReader": {
+        "all": 14186,
+        "usable": 13480,
+        "top": 4722,
+        "pooled": 4722,
+        "first": 203,
+        "retained": 0.3086992444463616
+      }
+    },
+    "overall": {
+      "all": 335002,
+      "usable": 328674,
+      "top": 164685,
+      "pooled": 164685,
+      "first": 530,
+      "retained": 0.7384987384894248,
+      "earliest_length": 4,
+      "route_collisions": 0,
+      "median_retained": 0.8431500196456909,
+      "minimum_retained": 0.015790844336152077
+    },
+    "languages": {
+      "zh": {
+        "total": 44331,
+        "usable": 40456
+      },
+      "en": {
+        "total": 290671,
+        "usable": 288218
+      }
+    },
+    "changes": {
+      "pairs": 44494,
+      "aligned": 44494,
+      "selected": 1423542,
+      "zero": 0,
+      "mean_squared_length": 33.54082104241954
+    },
+    "qualified": true
+  },
+  "cost": {
+    "wall_seconds": 511.11583898961544,
+    "cpu_seconds": 512.287025527,
+    "allocated": 1514819072,
+    "reserved": 3435134976,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 3114876928,
+    "swap": 0
+  }
+}
