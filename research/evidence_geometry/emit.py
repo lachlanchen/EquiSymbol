@@ -62,15 +62,21 @@ def history():
     return ticket
 
 
-def binding(models, decision=None):
+def binding(models, decision=None, acceleration=None):
     book = release.verify(models)
     code = {k: sha(k) for k in CODE}
+    if (acceleration is None) != (decision is None):
+        raise ValueError("Choose the execution before answering the independent questions")
     if decision is None:
         history()
+        ways = {k: "ordinary" for k in release.ARMS}
         plan = STUDY
         chosen = book["models"]
     else:
-        from . import selection
+        from . import selection, execution
+
+        ways = execution.verify(acceleration, decision)
+        code["research/evidence_geometry/execution.py"] = sha(execution.__file__)
 
         x = selection.verify(decision)
         assert x["release"] == models
@@ -83,8 +89,12 @@ def binding(models, decision=None):
     return dict(
         models=models,
         decision=decision,
+        acceleration=acceleration,
         plan=plan,
-        methods={k: {f: v[f] for f in ("inventory", "manifest")} for k, v in chosen.items()},
+        methods={
+            k: dict(execution=ways[k], inventory=v["inventory"], manifest=v["manifest"])
+            for k, v in chosen.items()
+        },
         code=code,
         history=HISTORY,
         study=r.DESIGN,
@@ -98,7 +108,7 @@ def closed(stage, pin):
     x = d.read(out, pin)
     b = x["bindings"]
     assert (stage == "development") == (b["decision"] is None)
-    assert binding(b["models"], b["decision"]) == b
+    assert binding(b["models"], b["decision"], b["acceleration"]) == b
     files = previous.FILES if stage == "development" else base.FILES
     assert x["files"] == {f: sha(folder / f) for f in files}
     assert list(x["models"]) == list(b["methods"])
@@ -137,7 +147,7 @@ def answers(arm, book, docs, photos, files, owner, t, config):
     tic = perf_counter()
     model = release.restore(arm, book, device, capture=True)
     assert model.inventory()["total"] == config["inventory"]["total"]
-    if config.get("execution"):
+    if config.get("execution", "ordinary") != "ordinary":
         from .execution import deploy
 
         model = deploy(model, config["execution"])
@@ -199,13 +209,16 @@ def answers(arm, book, docs, photos, files, owner, t, config):
         peak=costs["allocated"],
         reserved=costs["reserved"],
         auxiliary_bytes=aux,
+        execution=config.get("execution", "ordinary"),
+        routes=dict(getattr(model, "routes", {})),
+        extra_host_bytes=getattr(model, "host_bytes", 0),
         errors=dict(Counter(x["reply"]["error"] or "returned" for x in rows)),
     )
     return rows, aligned, runinfo
 
 
 @torch.inference_mode()
-def main(models, decision=None):
+def main(models, decision=None, acceleration=None):
     t = perf_counter()
     base.train.bounds(20, True)
     base.numerical()
@@ -213,7 +226,7 @@ def main(models, decision=None):
     out, folder = paths(stage)
     if not __debug__ or out.exists() or folder.exists():
         raise FileExistsError("Retain earlier readings")
-    b = binding(models, decision)
+    b = binding(models, decision, acceleration)
     book = read(release.OUT)
     inputs = q if decision else dev
     _, docs = inputs.inputs(b["plan"])
@@ -251,7 +264,7 @@ def main(models, decision=None):
         for k, values in [("calls.gz", raw), ("clock.gz", clock)]:
             h = save_rows(root / k, values)
             assert values == list(load_rows(root / k, h))
-        assert b == binding(models, decision)
+        assert b == binding(models, decision, acceleration)
         files = {f: sha(root / f) for f in (base.FILES if decision else previous.FILES)}
         cost = base.train.guard(t)
         assert cost["wall_seconds"] < 7200

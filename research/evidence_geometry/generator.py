@@ -28,7 +28,9 @@ def bind(plan, earlier, deployment):
         earlier == controls["bindings"]["earlier"] and plan == release.PLAN == stage["bindings"]["plan"]
     )
     assert stage["bindings"]["decision"] is not None
-    assert stage["bindings"] == emit.binding(stage["bindings"]["models"], stage["bindings"]["decision"])
+    assert stage["bindings"] == emit.binding(
+        stage["bindings"]["models"], stage["bindings"]["decision"], stage["bindings"]["acceleration"]
+    )
     assert stage["files"] == {k: sha(emit.paths("fresh")[1] / k) for k in emit.base.FILES}
     if not __debug__ or sha(q.OUT) != plan or sha(primary.OUT) != earlier:
         raise ValueError("Need the original generator completion and independent request seals")
