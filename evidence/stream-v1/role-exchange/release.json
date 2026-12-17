@@ -1,0 +1,106 @@
+{
+  "bindings": {
+    "mixed": "67aebec472b5d343bdab70b2a27b80185a6813bac5866ae116b218b542a1fc81",
+    "training": [
+      "c5b7efafaf4adb144acc6fd3c2068d5d898bfb7542f463d72d527ed19c89fc17",
+      "46bcb167eab5d4a4349cafe0753d67473b5385ff73c38986fbb4ac8b62dfac88",
+      "a19c61f78cb93cee60c6df3a082d2982a5e34d0552e528afdb3cec65bc054480",
+      "c2dea0f008c8cad7a07427bf4d43758aefbfa0b9652c4d41c9386fd6b0ee768b"
+    ],
+    "reader": {
+      "path": "../visual-phrases/bound/model.json",
+      "sha256": "93ca2c688c1c233b5423ff34fb0513e1e3acf10325d006782480fd47bc0a15fc",
+      "bytes": 2450
+    },
+    "detector": {
+      "path": "../visual-boundaries/weights.safetensors",
+      "sha256": "8521e22b149b0f6a57be60a79d86baf320e4616da47b19b323ced2a17c9c0c1b",
+      "bytes": 1644276
+    },
+    "adapters": {
+      "predict": {
+        "path": "../visual-roles/predict/adapter.safetensors",
+        "sha256": "85ba1f257e0efc780ae1ac376d0b9584c48bddbf85a054a7f75d24476a877060",
+        "bytes": 1186000
+      },
+      "balanced": {
+        "path": "balanced/adapter.safetensors",
+        "sha256": "1080deabec19ff75669cb610edfa36fa27f3c9bd0777e8949e8b48177c1166bb",
+        "bytes": 1186000
+      },
+      "mapped": {
+        "path": "mapped/adapter.safetensors",
+        "sha256": "a3dfdc1e09488585b8d61ace8118b586349d87ff8e6c003bbdef2bdb4b9064f6",
+        "bytes": 1186000
+      },
+      "coupled": {
+        "path": "coupled/adapter.safetensors",
+        "sha256": "f307f0241c9bc0ee9163994af13cd630c0a88c42b8a5e43900ae50df986884d4",
+        "bytes": 1186000
+      }
+    },
+    "detector_fit": "59bd293fe4d76479e6aa2ea93361fd758435d60647778d86778299b7f7c48439",
+    "previous": "4d5ca0e428bdbc6a8a00c0d70c12e86670cf7fe5f2cb1fd6d942797690ec524d",
+    "reference": "b7084f217e834fd91b20a78c7f101069338e064e8f380be201c77052bb4b0095",
+    "threshold": 0.22,
+    "base": 20519132,
+    "trained": 295392,
+    "camera": 406339,
+    "resources": 89198994,
+    "support": 106595628,
+    "code": {
+      "research/role_exchange/release.py": "dc0aa4e4e63b9cc58c1913e0bb686e8cc4d80c128d76088a35702c1c889a4d5f",
+      "equisymbol/illustrated_reader.py": "b98821b3a50e2b3f7579765c60a4551fae17fedea10ce133422c4ec41e319188",
+      "equisymbol/visual_roles.py": "38338fa91b8ee330910aee24d5ab5df01ef17800b2d670690f1fe7582976a2e8",
+      "equisymbol/phrase_execution.py": "3bf6e1bd87cf41e1ac92f71c862586bdff49d21a36e26b05a03b2a119bf9157a",
+      "equisymbol/visual_boundaries.py": "462a4a750e29ca87cddb173b923c6bfffa5b6c9a2442c688cf24e974c8c9c17c",
+      "equisymbol/drawing_stream.py": "68c12c13b4dc8077394236e7c9dc8c68892c02193be6ef050f2c7a1386f8c19e",
+      "equisymbol/phrase_system.py": "2b78409b07ac0abf58364a3e01e19228d40e6ded64746b31c7edd686f90adf3c"
+    }
+  },
+  "sizes": {
+    "base": {
+      "manifest": "5075265dcb5563729b1884f76356cbcae24cc96e1d420302182fba8f06b6ebd6",
+      "entries": 20925471,
+      "assets": 90843768,
+      "assets_with_support": 108240402,
+      "within_budget": true
+    },
+    "predict": {
+      "manifest": "db29f3b1a8d836ca413db62db1d0228a6351f49582fe438ba1e28e4e70b6f9da",
+      "entries": 21220863,
+      "assets": 92029963,
+      "assets_with_support": 109426597,
+      "within_budget": true
+    },
+    "balanced": {
+      "manifest": "d784172ed070aedebe11f21617b6015738528e379e9a06105ced7a020a2a4069",
+      "entries": 21220863,
+      "assets": 92029949,
+      "assets_with_support": 109426583,
+      "within_budget": true
+    },
+    "mapped": {
+      "manifest": "02635885b5d552cd3e464ec074cd89cb92d38d29527fd7a9f9e2ee0a9866e841",
+      "entries": 21220863,
+      "assets": 92029945,
+      "assets_with_support": 109426579,
+      "within_budget": true
+    },
+    "coupled": {
+      "manifest": "67533761e836a71b318100b7679fe13abdc2ade86a269e51f0c8c18a1e7766cf",
+      "entries": 21220863,
+      "assets": 92029947,
+      "assets_with_support": 109426581,
+      "within_budget": true
+    }
+  },
+  "budget": 21275320,
+  "cost": {
+    "peak_bytes": 1188708352,
+    "swap_bytes": 0,
+    "seconds": 20.448397785425186,
+    "cpu_seconds": 24.068923618,
+    "cpu": 1
+  }
+}
