@@ -12,7 +12,7 @@ from research.stream_legend import read, write, sha
 from research.emit_stream_inline import receipt
 from research.stream_exam_kit import load_rows, save_rows
 from research.context_words import requests as q, reserve as r
-from research.reading_confirmation import grade as judge
+from research.reading_confirmation import questions as judge
 from research.context_words.confirmation import emit as original, grade as prior, generator
 from research.glyph_law.inputs import bounds
 from . import emit, analysis, prepare as p
