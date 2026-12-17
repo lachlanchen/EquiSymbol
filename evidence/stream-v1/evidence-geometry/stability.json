@@ -1,0 +1,288 @@
+{
+  "scope": "descriptive after the registered decision",
+  "result": "61e74b636d3abfae20b8b165fe8b0aa3aab19f588e60121e69cc01041e992fe5",
+  "program": "e5b5115ca1d982049f5a443426ca8dc3c7288721076d2d763cc27bb885427d30",
+  "repeats": {
+    "counts": {
+      "bound": 768,
+      "posterior": 768
+    },
+    "qwen": 768,
+    "disagreements": [
+      {
+        "arm": "bound",
+        "collection": "en-reddit",
+        "view": "sans",
+        "sweep": 0,
+        "position": 36,
+        "keys": [
+          "score"
+        ],
+        "absolute": 3.2782554626464844e-07
+      },
+      {
+        "arm": "bound",
+        "collection": "de-writing",
+        "view": "sans",
+        "sweep": 0,
+        "position": 2364,
+        "keys": [
+          "score"
+        ],
+        "absolute": 2.2351741790771484e-08
+      },
+      {
+        "arm": "bound",
+        "collection": "en-reddit",
+        "view": "sans",
+        "sweep": 2,
+        "position": 36,
+        "keys": [
+          "score"
+        ],
+        "absolute": 3.2782554626464844e-07
+      },
+      {
+        "arm": "bound",
+        "collection": "de-writing",
+        "view": "sans",
+        "sweep": 2,
+        "position": 2364,
+        "keys": [
+          "score"
+        ],
+        "absolute": 2.2351741790771484e-08
+      }
+    ]
+  },
+  "bilingual": {
+    "sans": {
+      "all": {
+        "events": 64,
+        "methods": {
+          "qwen": {
+            "calls": 192,
+            "median_ms": 153.6679065,
+            "seconds": 66.661898958,
+            "median_pass_s": 22.043873187,
+            "correct": 13
+          },
+          "bound": {
+            "calls": 192,
+            "median_ms": 3.620865,
+            "seconds": 0.716876919,
+            "median_pass_s": 0.233136847,
+            "correct": 34
+          },
+          "posterior": {
+            "calls": 192,
+            "median_ms": 3.92838,
+            "seconds": 0.823830325,
+            "median_pass_s": 0.257549951,
+            "correct": 30
+          }
+        },
+        "ratio_pass": 94.55336413209706,
+        "ratio_median": 42.43955698431176
+      },
+      "stopped": {
+        "events": 54,
+        "methods": {
+          "qwen": {
+            "calls": 162,
+            "median_ms": 139.9393305,
+            "seconds": 32.755852525,
+            "median_pass_s": 10.916911284,
+            "correct": 13
+          },
+          "bound": {
+            "calls": 162,
+            "median_ms": 3.6242515,
+            "seconds": 0.608085925,
+            "median_pass_s": 0.194848799,
+            "correct": 31
+          },
+          "posterior": {
+            "calls": 162,
+            "median_ms": 4.020966,
+            "seconds": 0.718725836,
+            "median_pass_s": 0.222724245,
+            "correct": 28
+          }
+        },
+        "ratio_pass": 56.02760366000511,
+        "ratio_median": 38.611925938362724
+      },
+      "both_correct": {
+        "events": 9,
+        "methods": {
+          "qwen": {
+            "calls": 27,
+            "median_ms": 71.941836,
+            "seconds": 1.989536336,
+            "median_pass_s": 0.658637666,
+            "correct": 9
+          },
+          "bound": {
+            "calls": 27,
+            "median_ms": 3.580969,
+            "seconds": 0.101131949,
+            "median_pass_s": 0.032477343,
+            "correct": 9
+          },
+          "posterior": {
+            "calls": 27,
+            "median_ms": 4.224993,
+            "seconds": 0.143789604,
+            "median_pass_s": 0.039373488,
+            "correct": 8
+          }
+        },
+        "ratio_pass": 20.27991224528435,
+        "ratio_median": 20.090047135286564
+      },
+      "limited": {
+        "events": 10,
+        "methods": {
+          "qwen": {
+            "calls": 30,
+            "median_ms": 1060.4827025,
+            "seconds": 33.906046433,
+            "median_pass_s": 11.126961903,
+            "correct": 0
+          },
+          "bound": {
+            "calls": 30,
+            "median_ms": 3.515082,
+            "seconds": 0.108790994,
+            "median_pass_s": 0.038288048,
+            "correct": 3
+          },
+          "posterior": {
+            "calls": 30,
+            "median_ms": 3.43406,
+            "seconds": 0.105104489,
+            "median_pass_s": 0.034825706,
+            "correct": 2
+          }
+        },
+        "ratio_pass": 290.6118876313569,
+        "ratio_median": 301.69501095564766
+      }
+    },
+    "serif": {
+      "all": {
+        "events": 64,
+        "methods": {
+          "qwen": {
+            "calls": 192,
+            "median_ms": 198.550411,
+            "seconds": 75.476999422,
+            "median_pass_s": 24.351217808,
+            "correct": 10
+          },
+          "bound": {
+            "calls": 192,
+            "median_ms": 3.2602565,
+            "seconds": 0.627717508,
+            "median_pass_s": 0.207178334,
+            "correct": 35
+          },
+          "posterior": {
+            "calls": 192,
+            "median_ms": 3.8201415,
+            "seconds": 0.774006101,
+            "median_pass_s": 0.262050691,
+            "correct": 33
+          }
+        },
+        "ratio_pass": 117.53747285177032,
+        "ratio_median": 60.90024235823163
+      },
+      "stopped": {
+        "events": 54,
+        "methods": {
+          "qwen": {
+            "calls": 162,
+            "median_ms": 168.25003,
+            "seconds": 41.502020678,
+            "median_pass_s": 13.510802275,
+            "correct": 10
+          },
+          "bound": {
+            "calls": 162,
+            "median_ms": 3.3077835,
+            "seconds": 0.539973726,
+            "median_pass_s": 0.178464911,
+            "correct": 31
+          },
+          "posterior": {
+            "calls": 162,
+            "median_ms": 4.0648755,
+            "seconds": 0.673648915,
+            "median_pass_s": 0.22601841,
+            "correct": 30
+          }
+        },
+        "ratio_pass": 75.70565103971614,
+        "ratio_median": 50.86488580646224
+      },
+      "both_correct": {
+        "events": 8,
+        "methods": {
+          "qwen": {
+            "calls": 24,
+            "median_ms": 92.571689,
+            "seconds": 2.139809993,
+            "median_pass_s": 0.731237622,
+            "correct": 8
+          },
+          "bound": {
+            "calls": 24,
+            "median_ms": 3.4348725,
+            "seconds": 0.086824936,
+            "median_pass_s": 0.02736988,
+            "correct": 8
+          },
+          "posterior": {
+            "calls": 24,
+            "median_ms": 4.467048,
+            "seconds": 0.113714953,
+            "median_pass_s": 0.036158134,
+            "correct": 8
+          }
+        },
+        "ratio_pass": 26.716873512050473,
+        "ratio_median": 26.950545908181457
+      },
+      "limited": {
+        "events": 10,
+        "methods": {
+          "qwen": {
+            "calls": 30,
+            "median_ms": 1072.941033,
+            "seconds": 33.974978744,
+            "median_pass_s": 10.840415533,
+            "correct": 0
+          },
+          "bound": {
+            "calls": 30,
+            "median_ms": 2.922727,
+            "seconds": 0.087743782,
+            "median_pass_s": 0.028713423,
+            "correct": 4
+          },
+          "posterior": {
+            "calls": 30,
+            "median_ms": 3.1199285,
+            "seconds": 0.100357186,
+            "median_pass_s": 0.032246685,
+            "correct": 3
+          }
+        },
+        "ratio_pass": 377.53825216171543,
+        "ratio_median": 367.1027205072523
+      }
+    }
+  }
+}
