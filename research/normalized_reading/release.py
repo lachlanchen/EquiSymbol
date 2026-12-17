@@ -1,0 +1,174 @@
+"""Publish uncompounded model sizes. Deployment does not load Deep."""
+
+from __future__ import annotations
+
+import os
+import sys
+from time import perf_counter
+from types import SimpleNamespace
+import torch
+
+from equisymbol.normalized_system import System
+from radial.stream_unlabelled_reader import CAMERA, CAMERA_SHA
+from research.glyph_law.inputs import bounds, receipt
+from research.train_stream_glance import signature
+from research.question_change import paths as d
+from research.visual_phrases import release as prior, initialize as init
+
+
+from research.evidence_geometry import release as parent
+from . import train, calibrate as c
+
+ARMS = c.ARMS
+OUT = c.PUBLIC / "release.json"
+CODE = ["equisymbol/normalized_system.py", str(c.ROOT / "release.py")]
+alphabet = prior.alphabet
+
+
+def depth(arm):
+    if arm not in ARMS:
+        raise ValueError(arm)
+    return 12
+
+
+def header(arm):
+    return train.paths(arm)[0] / "model.json"
+
+
+def bindings(trial, mean, project):
+    baseline = parent.verify(c.ORIGINAL)
+    ref = baseline["bindings"]["training"]["posterior"]
+    assignment = ref["assignment"]
+    second = d.read(train.CHECK, trial)
+    assert second["bindings"] == train.binding(second["bindings"]["reduction"])
+    fitted = {}
+    jobs = []
+    masks = []
+    for arm, seal in zip(ARMS, (mean, project), strict=True):
+        root, path = train.paths(arm)
+        record = d.read(path, seal)
+        assert second["admitted"] and record["job"] == dict(trial=trial, **second["checks"][arm]["job"])
+        data = record["job"]["data"]
+        assert record["steps"] == data["count"] == 32388
+        assert record["export_check"]["logits_equal"]
+        weights = d.check(root / "reader.safetensors", record["weights"])
+        assert weights.stat().st_size == record["bytes"]
+        history = d.read(root / "history.json", record["history"])
+        course = SimpleNamespace(length=record["steps"] // 3, plan=range(record["steps"]), roster=data)
+        traversals = train.summarize(course, history, arm)
+        assert traversals == record["traversals"]
+        assert all(x["questions"] == 335002 and x["pairs"] == 45842 for x in traversals)
+        jobs.append(data)
+        masks.append((record["mask_state"], [(x["covered_runs"], x["covered_marks"]) for x in history]))
+        fitted[arm] = dict(
+            fit=seal,
+            weights=record["weights"],
+            history=record["history"],
+            assignment=assignment,
+            signature=record["final"],
+        )
+    other = d.read(parent.train.paths("posterior")[1], ref["fit"])
+    original = d.read(parent.train.paths("posterior")[0] / "history.json", ref["history"])
+    observed = (other["mask_state"], [(x["covered_runs"], x["covered_marks"]) for x in original])
+    assert jobs[0] == jobs[1] == other["job"]["data"] and masks[0] == masks[1] == observed
+    return dict(
+        inputs=[trial, mean, project],
+        training=fitted,
+        common=baseline["models"]["deep"]["assets"],
+        parent=c.ORIGINAL,
+        code={f: d.digest(f) for f in CODE},
+        protocol=c.DESIGN,
+    )
+
+
+def files(arm, b):
+    root = header(arm).parent
+    parts = {}
+    for name, item in b["common"].items():
+        if name == "reader":
+            path = root / "reader.safetensors"
+            pin = b["training"][arm]["weights"]
+        else:
+            path = parent.header("deep").parent / item["path"]
+            pin = item["sha256"]
+        d.check(path, pin)
+        parts[name] = dict(path=os.path.relpath(path, root), sha256=pin, bytes=path.stat().st_size)
+    return parts
+
+
+def create(arm, b):
+    file = header(arm)
+    data = files(arm, b)
+    net = System.assemble(**{k: (file.parent / v["path"], v["sha256"]) for k, v in data.items()})
+    count = net.inventory()
+    assert len(net.reader.layers) == depth(arm)
+    del net
+    marks = alphabet()
+    spec = dict(
+        format="equisymbol.phrase.v1",
+        eye=CAMERA_SHA,
+        arm=arm,
+        files=data,
+        alphabet=marks,
+        parameters=count["parameters"],
+    )
+    d.save(file, spec)
+    pin = d.digest(file)
+    since = perf_counter()
+    net = System.load(file, pin)
+    elapsed = perf_counter() - since
+    assert signature(net.reader) == b["training"][arm]["signature"]
+    assert init.digest(net.reader.book.codes) == b["training"][arm]["assignment"]
+    assert count == net.inventory()
+    pack = sum(x["bytes"] for x in data.values()) + CAMERA.stat().st_size + file.stat().st_size
+    return dict(
+        manifest=pin,
+        layers=depth(arm),
+        inventory=count,
+        cpu_restore=elapsed,
+        assets=data,
+        eye_bytes=CAMERA.stat().st_size,
+        header_bytes=file.stat().st_size,
+        model_bytes=pack,
+        with_alphabet_and_fonts=pack + sum(x["bytes"] for x in marks.values()),
+    )
+
+
+def verify(pin):
+    book = d.read(OUT, pin)
+    b = book["bindings"]
+    assert tuple(book["models"]) == ARMS and b == bindings(*b["inputs"])
+    for arm, m in book["models"].items():
+        spec = d.read(header(arm), m["manifest"])
+        assert spec["files"] == m["assets"] == files(arm, b)
+        assert spec["alphabet"] == book["alphabet"] == alphabet()
+        assert spec["arm"] == arm and m["layers"] == depth(arm)
+        assert spec["parameters"] == m["inventory"]["total"]
+    return book
+
+
+def restore(arm, book, device="cpu", capture=False):
+    if arm in ("bound", "posterior", "deep"):
+        return parent.restore(arm, d.read(parent.OUT, c.ORIGINAL), device, capture)
+    return System.load(header(arm), book["models"][arm]["manifest"], device=device, capture=capture)
+
+
+def main(*args):
+    t = perf_counter()
+    root = bounds(8, False)
+    assert __debug__ and torch.get_num_threads() == 1
+    if any(x.exists() for x in (OUT, *map(header, ARMS))):
+        raise FileExistsError("Preserve earlier reader manifests")
+    b = bindings(*args)
+    reports = {arm: create(arm, b) for arm in ARMS}
+    short = reports["project"]["inventory"]
+    assert reports["mean"]["inventory"] == short and short["total"] == 21124316
+    cost = receipt(root, t)
+    assert not cost["swap_bytes"] and cost["seconds"] < 5400
+    d.save(OUT, dict(bindings=b, models=reports, alphabet=alphabet(), cost=cost))
+    assert verify(d.digest(OUT))["models"] == reports
+    print("released", short["total"], d.digest(OUT), flush=True)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
