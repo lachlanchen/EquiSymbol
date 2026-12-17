@@ -143,6 +143,7 @@ class Reader:
         from .phrase_execution import Execution
 
         self.core = core
+        self.lexicon = core.lexicon
         self.overlay = Execution(
             Adapted(core.net, weights).eval(), Vocabulary(core.lexicon), capture=capture
         )
