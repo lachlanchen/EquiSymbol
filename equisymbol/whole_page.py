@@ -125,7 +125,7 @@ class Scanner:
         result = self.choose(self.prepare(question), sheet, erased=erased)
         if result["status"] == "ok":
             return dict(**result, **sheet.slice(result["start"], result["end"]))
-        return result
+        return {k: v for k, v in result.items() if k != "unknown"}
 
 
 class Page(Open):
