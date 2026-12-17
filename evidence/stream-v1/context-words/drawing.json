@@ -1,0 +1,1661 @@
+{
+  "prior": "c1fada399fdcaee28c620f02ffcef597bb7ca3ce74b0497bc5dc1e9316d7877e",
+  "release": "ae36cf835a1e694f41b4189abf5b409f184c6ff4fdfd664bd9cdd44a8b237455",
+  "reference": {
+    "hidden": {
+      "n": 110525,
+      "covered": 108900,
+      "correct": 45854,
+      "accuracy": 0.4148744627912237,
+      "mse": 0.019740635408728936,
+      "clean": 110141,
+      "nearest": 32141,
+      "both": 31857,
+      "ties": 11258,
+      "same_as_nearest": 37345,
+      "exact_match_in_gallery": 0,
+      "bits": 5.330878489256797
+    },
+    "visible": {
+      "n": 18403,
+      "covered": 18128,
+      "correct": 18090,
+      "accuracy": 0.9829919034939956,
+      "mse": 0.004614210702270872,
+      "clean": 18340,
+      "nearest": 16166,
+      "both": 16152,
+      "ties": 4024,
+      "same_as_nearest": 16162,
+      "exact_match_in_gallery": 0,
+      "bits": 0.15660954455989548
+    }
+  },
+  "code": {
+    "research/pooled_reader/drawing.py": "b9c0fa65180ad7c5c34c3cd508eb977bdb543585142c4c74de79bb0e59649855",
+    "research/glyph_context/drawing.py": "1de108ba140f142bd37f815060ffa1e933d97838fe542fdcd50976a4dbf60e1f",
+    "research/replay_stream_page_ink.py": "1280a9b16925225b097db34c2e58c687ba3568bc19479d06b1fd36dfd30f07f6",
+    "radial/stream_picture_check.py": "a98704a2644b998f7960caf75766902db12e60fbfe1e16d2ed4b44c538fda103",
+    "radial/stream_scalar.py": "5fe55a70231757904d6f8d1d2dab1a2b5ef83d09dede80024b798ac39b93dd1b",
+    "equisymbol/context_reader.py": "45d3e2ab8fa7f378cf89c10ed10a9fcbacf3e1ab022ac0ba2d0afc2f407f3b49",
+    "research/context_words/emit.py": "00a144fe7392891470c0a9f20c01a1acb6e6c4cffb55817cee05becf978ff94c",
+    "research/grouped_reading/emit.py": "1d1d232b665d2c45aef3d1350fc5a75b7cb09b42789efc8594f147f18bc4efc9",
+    "equisymbol/grouped_model.py": "5e2e7a381253495ebd1e5f1e9c56f3035fc1833565602a689c3fafc580f17952",
+    "equisymbol/context_words.py": "e2771cd121cb8502cfdf8d9609744a6a4febdb941472a192838c904c09315743",
+    "equisymbol/grouped_reading.py": "786bf1d51a6e0007a5c1f148f59131e8ec9d933e315986827625cde3a73c8d19",
+    "research/visual_language/measure.py": "899efb9723e2e3de52948d2136a5eeff6c10e456d2516cd7d36c09fe2de7c2db",
+    "equisymbol/visual_cache.py": "deec18c7a0cf3e09dd60ac22573d1fd3b0948ffe30615d41c875bd8dbc17f476",
+    "equisymbol/layout_camera.py": "226defd234019984929bfc03324b7cc982de81603e99c73193a948e6514c85a5",
+    "equisymbol/continuation_camera.py": "0a517eb016c775016b184f451ebe123ecdfa6c68eb594b4fb6c3019b3618c0cb",
+    "research/visual_reading/emit.py": "3a8c029f18e8425d658b77c0fc639dd988151ef407a32c48ac1aab3e05720f9b",
+    "research/visual_language/parity.py": "e4634db90d4e7b13a7353312c82d0df03d940ea9a4f91acb335b077d616f1e31",
+    "research/context_words/drawing.py": "f74b11f92341aca11989d55b87a360fde5278ffcd11dcc04c1590f8ee513a47e"
+  },
+  "models": {
+    "direct": {
+      "scores": {
+        "hidden": {
+          "n": 110525,
+          "covered": 108900,
+          "correct": 43901,
+          "accuracy": 0.3972042524315766,
+          "mse": 0.020084210926544655,
+          "clean": 110141,
+          "nearest": 29492,
+          "both": 29217,
+          "ties": 10501,
+          "same_as_nearest": 34401,
+          "exact_match_in_gallery": 0,
+          "bits": 5.42363702524571
+        },
+        "visible": {
+          "n": 18403,
+          "covered": 18128,
+          "correct": 18116,
+          "accuracy": 0.9844047166222899,
+          "mse": 0.004583380343799758,
+          "clean": 18340,
+          "nearest": 16160,
+          "both": 16143,
+          "ties": 4032,
+          "same_as_nearest": 16149,
+          "exact_match_in_gallery": 0,
+          "bits": 0.15518944852912067
+        }
+      },
+      "groups": {
+        "early-books": {
+          "hidden": {
+            "n": 392,
+            "covered": 364,
+            "correct": 51,
+            "accuracy": 0.13010204081632654,
+            "mse": 0.034965868686784383,
+            "clean": 359,
+            "nearest": 21,
+            "both": 21,
+            "ties": 0,
+            "same_as_nearest": 22,
+            "exact_match_in_gallery": 0,
+            "bits": 12.57298408846409
+          },
+          "visible": {
+            "n": 64,
+            "covered": 59,
+            "correct": 51,
+            "accuracy": 0.796875,
+            "mse": 0.0173037975605439,
+            "clean": 60,
+            "nearest": 28,
+            "both": 28,
+            "ties": 4,
+            "same_as_nearest": 28,
+            "exact_match_in_gallery": 0,
+            "bits": 2.050098806036658
+          }
+        },
+        "minimind": {
+          "hidden": {
+            "n": 9166,
+            "covered": 9102,
+            "correct": 1545,
+            "accuracy": 0.16855771328823915,
+            "mse": 0.03389977907478564,
+            "clean": 9140,
+            "nearest": 493,
+            "both": 488,
+            "ties": 162,
+            "same_as_nearest": 609,
+            "exact_match_in_gallery": 0,
+            "bits": 10.118166778171581
+          },
+          "visible": {
+            "n": 1513,
+            "covered": 1496,
+            "correct": 1476,
+            "accuracy": 0.9755452742894911,
+            "mse": 0.010283264619518194,
+            "clean": 1512,
+            "nearest": 1106,
+            "both": 1101,
+            "ties": 181,
+            "same_as_nearest": 1101,
+            "exact_match_in_gallery": 0,
+            "bits": 0.204504396774033
+          }
+        },
+        "wikipedia-en": {
+          "hidden": {
+            "n": 9182,
+            "covered": 9078,
+            "correct": 4811,
+            "accuracy": 0.5239599215857111,
+            "mse": 0.012014034604876163,
+            "clean": 9182,
+            "nearest": 3398,
+            "both": 3364,
+            "ties": 1279,
+            "same_as_nearest": 4002,
+            "exact_match_in_gallery": 0,
+            "bits": 2.554653395055418
+          },
+          "visible": {
+            "n": 1529,
+            "covered": 1515,
+            "correct": 1528,
+            "accuracy": 0.999345977763244,
+            "mse": 0.0007088236899834156,
+            "clean": 1529,
+            "nearest": 1506,
+            "both": 1506,
+            "ties": 439,
+            "same_as_nearest": 1507,
+            "exact_match_in_gallery": 0,
+            "bits": 0.0103144999078339
+          }
+        },
+        "wikipedia-zh": {
+          "hidden": {
+            "n": 9188,
+            "covered": 8825,
+            "correct": 1701,
+            "accuracy": 0.18513278188942098,
+            "mse": 0.0326904662798474,
+            "clean": 9087,
+            "nearest": 715,
+            "both": 693,
+            "ties": 143,
+            "same_as_nearest": 886,
+            "exact_match_in_gallery": 0,
+            "bits": 9.975502401134385
+          },
+          "visible": {
+            "n": 1533,
+            "covered": 1468,
+            "correct": 1461,
+            "accuracy": 0.9530332681017613,
+            "mse": 0.010909545371006866,
+            "clean": 1517,
+            "nearest": 1029,
+            "both": 1024,
+            "ties": 186,
+            "same_as_nearest": 1024,
+            "exact_match_in_gallery": 0,
+            "bits": 0.4491978960367758
+          }
+        },
+        "cosmopedia": {
+          "hidden": {
+            "n": 9213,
+            "covered": 9148,
+            "correct": 4845,
+            "accuracy": 0.5258873331162488,
+            "mse": 0.01159670479282412,
+            "clean": 9213,
+            "nearest": 3396,
+            "both": 3364,
+            "ties": 1287,
+            "same_as_nearest": 4016,
+            "exact_match_in_gallery": 0,
+            "bits": 2.532904720061227
+          },
+          "visible": {
+            "n": 1534,
+            "covered": 1523,
+            "correct": 1533,
+            "accuracy": 0.999348109517601,
+            "mse": 0.0005339525112547188,
+            "clean": 1534,
+            "nearest": 1516,
+            "both": 1516,
+            "ties": 434,
+            "same_as_nearest": 1516,
+            "exact_match_in_gallery": 0,
+            "bits": 0.01041589847502677
+          }
+        },
+        "csg": {
+          "hidden": {
+            "n": 9210,
+            "covered": 9115,
+            "correct": 995,
+            "accuracy": 0.10803474484256244,
+            "mse": 0.03886515754553106,
+            "clean": 9171,
+            "nearest": 116,
+            "both": 113,
+            "ties": 22,
+            "same_as_nearest": 147,
+            "exact_match_in_gallery": 0,
+            "bits": 11.669433808481031
+          },
+          "visible": {
+            "n": 1534,
+            "covered": 1520,
+            "correct": 1487,
+            "accuracy": 0.969361147327249,
+            "mse": 0.012921933913039148,
+            "clean": 1532,
+            "nearest": 1028,
+            "both": 1026,
+            "ties": 111,
+            "same_as_nearest": 1027,
+            "exact_match_in_gallery": 0,
+            "bits": 0.23121748090934882
+          }
+        },
+        "fineweb": {
+          "hidden": {
+            "n": 9216,
+            "covered": 9168,
+            "correct": 3897,
+            "accuracy": 0.4228515625,
+            "mse": 0.013388706501337092,
+            "clean": 9214,
+            "nearest": 2706,
+            "both": 2678,
+            "ties": 1053,
+            "same_as_nearest": 3295,
+            "exact_match_in_gallery": 0,
+            "bits": 3.0638969067330653
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1526,
+            "correct": 1534,
+            "accuracy": 0.9986979166666666,
+            "mse": 0.0005824267945298741,
+            "clean": 1535,
+            "nearest": 1522,
+            "both": 1521,
+            "ties": 449,
+            "same_as_nearest": 1521,
+            "exact_match_in_gallery": 0,
+            "bits": 0.03146109905979807
+          }
+        },
+        "stories": {
+          "hidden": {
+            "n": 9197,
+            "covered": 9170,
+            "correct": 6608,
+            "accuracy": 0.7184951614656954,
+            "mse": 0.00825650098361489,
+            "clean": 9197,
+            "nearest": 5362,
+            "both": 5333,
+            "ties": 1744,
+            "same_as_nearest": 5903,
+            "exact_match_in_gallery": 0,
+            "bits": 1.4589218821408743
+          },
+          "visible": {
+            "n": 1526,
+            "covered": 1520,
+            "correct": 1526,
+            "accuracy": 1.0,
+            "mse": 0.0005137676296677099,
+            "clean": 1526,
+            "nearest": 1520,
+            "both": 1520,
+            "ties": 433,
+            "same_as_nearest": 1520,
+            "exact_match_in_gallery": 0,
+            "bits": 0.0023651117120568636
+          }
+        },
+        "library": {
+          "hidden": {
+            "n": 8934,
+            "covered": 8623,
+            "correct": 4497,
+            "accuracy": 0.5033579583613164,
+            "mse": 0.013878249928996864,
+            "clean": 8812,
+            "nearest": 3185,
+            "both": 3161,
+            "ties": 1166,
+            "same_as_nearest": 3647,
+            "exact_match_in_gallery": 0,
+            "bits": 3.408050156058601
+          },
+          "visible": {
+            "n": 1494,
+            "covered": 1427,
+            "correct": 1440,
+            "accuracy": 0.963855421686747,
+            "mse": 0.0023079778026139975,
+            "clean": 1463,
+            "nearest": 1381,
+            "both": 1380,
+            "ties": 414,
+            "same_as_nearest": 1382,
+            "exact_match_in_gallery": 0,
+            "bits": 0.48271728392200364
+          }
+        },
+        "finemath": {
+          "hidden": {
+            "n": 9195,
+            "covered": 8976,
+            "correct": 4976,
+            "accuracy": 0.5411636759108212,
+            "mse": 0.01193282471211402,
+            "clean": 9188,
+            "nearest": 3476,
+            "both": 3447,
+            "ties": 1157,
+            "same_as_nearest": 4016,
+            "exact_match_in_gallery": 0,
+            "bits": 2.675618794189777
+          },
+          "visible": {
+            "n": 1533,
+            "covered": 1509,
+            "correct": 1529,
+            "accuracy": 0.9973907371167645,
+            "mse": 0.0011215101227726747,
+            "clean": 1531,
+            "nearest": 1480,
+            "both": 1480,
+            "ties": 399,
+            "same_as_nearest": 1480,
+            "exact_match_in_gallery": 0,
+            "bits": 0.05622266552456499
+          }
+        },
+        "more-wiki": {
+          "hidden": {
+            "n": 9207,
+            "covered": 9067,
+            "correct": 4631,
+            "accuracy": 0.5029868578255675,
+            "mse": 0.012287524162367636,
+            "clean": 9193,
+            "nearest": 3402,
+            "both": 3365,
+            "ties": 1256,
+            "same_as_nearest": 4038,
+            "exact_match_in_gallery": 0,
+            "bits": 2.718033883217256
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1522,
+            "correct": 1535,
+            "accuracy": 0.9993489583333334,
+            "mse": 0.0007766458051192693,
+            "clean": 1536,
+            "nearest": 1516,
+            "both": 1516,
+            "ties": 437,
+            "same_as_nearest": 1517,
+            "exact_match_in_gallery": 0,
+            "bits": 0.007625110528002947
+          }
+        },
+        "more-csg": {
+          "hidden": {
+            "n": 9210,
+            "covered": 9114,
+            "correct": 904,
+            "accuracy": 0.09815418023887079,
+            "mse": 0.03904407783617161,
+            "clean": 9170,
+            "nearest": 79,
+            "both": 75,
+            "ties": 11,
+            "same_as_nearest": 111,
+            "exact_match_in_gallery": 0,
+            "bits": 11.868242948654286
+          },
+          "visible": {
+            "n": 1535,
+            "covered": 1516,
+            "correct": 1481,
+            "accuracy": 0.9648208469055375,
+            "mse": 0.013271319259212393,
+            "clean": 1529,
+            "nearest": 1010,
+            "both": 1007,
+            "ties": 99,
+            "same_as_nearest": 1008,
+            "exact_match_in_gallery": 0,
+            "bits": 0.2961903086838656
+          }
+        },
+        "textbooks": {
+          "hidden": {
+            "n": 9215,
+            "covered": 9150,
+            "correct": 4440,
+            "accuracy": 0.48182311448724907,
+            "mse": 0.012387503675482168,
+            "clean": 9215,
+            "nearest": 3143,
+            "both": 3115,
+            "ties": 1221,
+            "same_as_nearest": 3709,
+            "exact_match_in_gallery": 0,
+            "bits": 2.6931097989838464
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1527,
+            "correct": 1535,
+            "accuracy": 0.9993489583333334,
+            "mse": 0.0005351939902313122,
+            "clean": 1536,
+            "nearest": 1518,
+            "both": 1518,
+            "ties": 446,
+            "same_as_nearest": 1518,
+            "exact_match_in_gallery": 0,
+            "bits": 0.009509391770205322
+          }
+        }
+      },
+      "reference": {
+        "hidden": {
+          "n": 110525,
+          "gains": 4030,
+          "losses": 5983,
+          "delta": -0.017670210359647137,
+          "retained": true
+        },
+        "visible": {
+          "n": 18403,
+          "gains": 50,
+          "losses": 24,
+          "delta": 0.0014128131282942998,
+          "retained": true
+        }
+      },
+      "ideographs": {
+        "hidden": {
+          "n": 28334,
+          "covered": 28333,
+          "correct": 2361,
+          "accuracy": 0.0833274511187972,
+          "mse": 0.039503320020705286,
+          "clean": 28057,
+          "nearest": 187,
+          "both": 185,
+          "ties": 52,
+          "same_as_nearest": 272,
+          "exact_match_in_gallery": 0,
+          "bits": 12.455567857304182
+        },
+        "visible": {
+          "n": 4607,
+          "covered": 4606,
+          "correct": 4383,
+          "accuracy": 0.9513783373127849,
+          "mse": 0.01558693116760347,
+          "clean": 4570,
+          "nearest": 2720,
+          "both": 2712,
+          "ties": 362,
+          "same_as_nearest": 2712,
+          "exact_match_in_gallery": 0,
+          "bits": 0.4633437877517811
+        }
+      },
+      "files": {
+        "decisions.npz": "2f0b067660d8c099fea1e06c4972c5179c7e8c5d63ba0365be8cb3c437a417c1",
+        "returned-0000.png": "c085b2bb34b6018c6f82aa2138bf544424bc7f51866b1ebbfd85fe5e961c726a",
+        "returned-0001.png": "eb5b9554bf9ef1e93d609261fb16e54a7b2518ce1ea321fb1f6b5e813dea003c",
+        "returned-0002.png": "3566118f8f084b9cff882f98f0a886cb2c3ccaac6d27750a7253b4d40566752c",
+        "returned-0003.png": "102740a1b91195af6ecccf5c858160c3628dd95e2a659be0ef7b02d6591e79c1",
+        "returned-0004.png": "8727b20a4229219790180ca5c71ce3ef013d40344fd0398e84b4ed514971b8c5",
+        "returned-0005.png": "629039da48a430b08f0d833b720e0fbda326bf24b8f6c6014575cb348eea6ab2",
+        "returned-0006.png": "2fbd93611d4ec3d3f4216e4bbbedb0be5dd68c29c49b2274acf2f41066da12ee",
+        "returned-0007.png": "485b02d31b67dadfd0e79cd02c5b78ffbb4b66db6e790a1bb632c3de0cc81740",
+        "returned-0008.png": "7aeccca51c4035355b5e30d656314249baf732b4c61612017ee15ea9fbc5c225",
+        "returned-0009.png": "e35020148d58242f38f9a698be0f826e68dd8afc91ed915002596953b5997ed4",
+        "returned-0010.png": "4062be2093d93672dd4ecb5d3c0bf2709315cb74cb3afc119598d2041a658190",
+        "returned-0011.png": "98f8d7c20aa2ffbda7ed75840494c700ebaf03a038cf954b6025f93ba439b4b8",
+        "returned-0012.png": "e35f1d3761eb67e87fabdb959b476282a308942816e6c8ce3a00b18b1647ba55",
+        "returned-0013.png": "80e4e91b153e1d876694f8a45335c7717a5078419301cec5973e520b4f4f9795",
+        "returned-0014.png": "3fb1399ff4d463bd3bc1066581b7f5c6d3c89632449872024320269199f47e10",
+        "returned-0015.png": "e06aef81d51cdbdf9c24af63e452dffa010c8cbfdcb70e44a87f87a9b8ac69d3",
+        "returned-0016.png": "1146bdae352bcf6580d82fb80d4020442a76db6b814fab28b9b972fa1aa9b4e5",
+        "returned-0017.png": "78ffd4963441953c786f3605a17e1f1968cd9fade30f873a30d0828487acf842",
+        "returned-0018.png": "83f043ebae4864e1c9688c92ae8f8912b9b22f06b3e76439ff1ea527a856e9a4",
+        "returned-0019.png": "861a415a329446c589100ad9450213bf240a6efb7086704a0c15023a577add66",
+        "returned-0020.png": "89df4a0b729bec5c7c366c3546e6f9b879735333b989c21720a9b25304254148",
+        "returned-0021.png": "b3c5e54cda581db0ce7de4534c6563933c7805429d2cff5f8730ae3389cfed01",
+        "returned-0022.png": "256a5a12b4f9eb19419710c854cdaae6cc2591d083fa1be0b07362bb8375accf",
+        "returned-0023.png": "a1f0675e88f30d3b9147812f1f0cabd5a07fab3c149618ca96bae159594e3524",
+        "returned-0024.png": "3a37efef7124e85f05cbba30edad8399246a7a56d5c5a5ec2dc60c0aee1159e2",
+        "returned-0025.png": "4e2cc2333fab265e1964d263c981b98c50dfdc82a59f432f74abe37c1f3bbff8",
+        "returned-0026.png": "1f1d600aa73db88753ba2ace6e654f6b5f9883caa0b55aa32728bd37735dec8e",
+        "returned-0027.png": "98c202a4d7cb7672a883340b1e57b5a41385571fc9e3404698530765f609f324",
+        "returned-0028.png": "9ef9ffed3331aea5ea59b8303b9ea1d28926ebe0065c4944bcca15da93cb9853",
+        "returned-0029.png": "bc29a048797cdd61eb72316cf22bf7cf6631dcf15ce5c754e3e2ddc5bb710c66",
+        "returned-0030.png": "453bdd098d89a457b2b16be2a990e27db2271188ffbb4628df74e0eb76edf0b3",
+        "returned-0031.png": "bef06981fa7536c938d0dac09bf656f23d8af2e69fdf6d949ec6230a60284e17",
+        "returned-0032.png": "38fee7c58c28468ca6a8c2e7130314f7bd308b0cc21825d3b9872be1a025eb61",
+        "returned-0033.png": "b290089f14db751404c0246ca7515837b96b0e267b365e16a33f4cd9e2010c0d",
+        "returned-0034.png": "dcd2dbbb532d55845e0e0502aecf881a23f450f426d72225d6006c729db8499b",
+        "returned-0035.png": "de5a50c7b3483f4073600d80668d27e4f09ef5411a2324336bb85e4e1316eabb",
+        "returned-0036.png": "0113269176fd42bfcebbcda1764feb4d12c8e1b11f96d0e53ced2e2c76a53e75",
+        "returned-0037.png": "de83a97e69b38d91db7d35cff1d164824d54cf145ff7470cf2478f079f573257",
+        "returned-0038.png": "5a9618eb67939fd74d7aad1e9c3413232a6e652806a6e87d3b36c728f39096c4",
+        "returned-0039.png": "a3c5ed91ef7339b3fa72d229c7d27181c78ba154ba9f08444ae8b3bf07678f8f",
+        "returned-0040.png": "5d3aa598524e716e4e61407688c87ab68ef1559251665c50fa1a466c556e2c98",
+        "returned-0041.png": "4f91ae632afe4d9735385b59950edafe7fd9bcb59b353b2ba35265944f505980",
+        "returned-0042.png": "ad5db85d79b2b4dff33aa01e1028e2be2df9e896e3beeadd448438cf136dfe73",
+        "returned-0043.png": "b044a5cbcddac3d4ed2d1bca5f81f2c85d9b6e0ab0015d35b83e243957df47bb",
+        "returned-0044.png": "9dd6e097e011cf6edd16d7da1b82d8d517f9b60f2f621316f865cfabf81a2560",
+        "returned-0045.png": "001c6adf58936b3cc7fb2c763ef685dc2e5e091a9924795e92115878ba86bdbc",
+        "returned-0046.png": "5e39123a6536c5f78c148bc3206960f5de899e4545ad492498be3eca15e1df1f",
+        "returned-0047.png": "cd48d21e6cf46df4d4a917f87bab5fde26ae7dcde5ec9c8003c4b61a1242a16d",
+        "returned-0048.png": "648c543304272a1ef382c23b4c365c951c48bbe27e8afeb6c390661c010b27a4"
+      },
+      "seconds": 2.75383422896266
+    },
+    "next": {
+      "scores": {
+        "hidden": {
+          "n": 110525,
+          "covered": 108900,
+          "correct": 43463,
+          "accuracy": 0.393241348111287,
+          "mse": 0.020172245117612342,
+          "clean": 110141,
+          "nearest": 28878,
+          "both": 28606,
+          "ties": 10321,
+          "same_as_nearest": 33738,
+          "exact_match_in_gallery": 0,
+          "bits": 5.457853128184539
+        },
+        "visible": {
+          "n": 18403,
+          "covered": 18128,
+          "correct": 18105,
+          "accuracy": 0.9838069879910885,
+          "mse": 0.004588077911099571,
+          "clean": 18340,
+          "nearest": 16164,
+          "both": 16148,
+          "ties": 4029,
+          "same_as_nearest": 16156,
+          "exact_match_in_gallery": 0,
+          "bits": 0.15656833750098606
+        }
+      },
+      "groups": {
+        "early-books": {
+          "hidden": {
+            "n": 392,
+            "covered": 364,
+            "correct": 51,
+            "accuracy": 0.13010204081632654,
+            "mse": 0.03502796727828966,
+            "clean": 359,
+            "nearest": 19,
+            "both": 19,
+            "ties": 0,
+            "same_as_nearest": 20,
+            "exact_match_in_gallery": 0,
+            "bits": 12.619893875419713
+          },
+          "visible": {
+            "n": 64,
+            "covered": 59,
+            "correct": 50,
+            "accuracy": 0.78125,
+            "mse": 0.017554046294890213,
+            "clean": 60,
+            "nearest": 28,
+            "both": 28,
+            "ties": 4,
+            "same_as_nearest": 29,
+            "exact_match_in_gallery": 0,
+            "bits": 2.251896970652524
+          }
+        },
+        "minimind": {
+          "hidden": {
+            "n": 9166,
+            "covered": 9102,
+            "correct": 1510,
+            "accuracy": 0.1647392537639101,
+            "mse": 0.03398002882617323,
+            "clean": 9140,
+            "nearest": 481,
+            "both": 472,
+            "ties": 161,
+            "same_as_nearest": 588,
+            "exact_match_in_gallery": 0,
+            "bits": 10.174088709768789
+          },
+          "visible": {
+            "n": 1513,
+            "covered": 1496,
+            "correct": 1475,
+            "accuracy": 0.9748843357567746,
+            "mse": 0.010268576093246367,
+            "clean": 1512,
+            "nearest": 1105,
+            "both": 1102,
+            "ties": 183,
+            "same_as_nearest": 1102,
+            "exact_match_in_gallery": 0,
+            "bits": 0.20045636298968272
+          }
+        },
+        "wikipedia-en": {
+          "hidden": {
+            "n": 9182,
+            "covered": 9078,
+            "correct": 4807,
+            "accuracy": 0.5235242866477892,
+            "mse": 0.012107012496766802,
+            "clean": 9182,
+            "nearest": 3331,
+            "both": 3302,
+            "ties": 1255,
+            "same_as_nearest": 3918,
+            "exact_match_in_gallery": 0,
+            "bits": 2.576427025259545
+          },
+          "visible": {
+            "n": 1529,
+            "covered": 1515,
+            "correct": 1528,
+            "accuracy": 0.999345977763244,
+            "mse": 0.0007149250556863084,
+            "clean": 1529,
+            "nearest": 1506,
+            "both": 1506,
+            "ties": 439,
+            "same_as_nearest": 1507,
+            "exact_match_in_gallery": 0,
+            "bits": 0.0110239334028965
+          }
+        },
+        "wikipedia-zh": {
+          "hidden": {
+            "n": 9188,
+            "covered": 8825,
+            "correct": 1701,
+            "accuracy": 0.18513278188942098,
+            "mse": 0.03269678420017357,
+            "clean": 9087,
+            "nearest": 715,
+            "both": 697,
+            "ties": 135,
+            "same_as_nearest": 877,
+            "exact_match_in_gallery": 0,
+            "bits": 10.00748998044968
+          },
+          "visible": {
+            "n": 1533,
+            "covered": 1468,
+            "correct": 1460,
+            "accuracy": 0.9523809523809523,
+            "mse": 0.010908033837724767,
+            "clean": 1517,
+            "nearest": 1030,
+            "both": 1024,
+            "ties": 185,
+            "same_as_nearest": 1024,
+            "exact_match_in_gallery": 0,
+            "bits": 0.45222924733719727
+          }
+        },
+        "cosmopedia": {
+          "hidden": {
+            "n": 9213,
+            "covered": 9148,
+            "correct": 4798,
+            "accuracy": 0.5207858460870509,
+            "mse": 0.011671432802536448,
+            "clean": 9213,
+            "nearest": 3331,
+            "both": 3310,
+            "ties": 1254,
+            "same_as_nearest": 3978,
+            "exact_match_in_gallery": 0,
+            "bits": 2.561635098654974
+          },
+          "visible": {
+            "n": 1534,
+            "covered": 1523,
+            "correct": 1533,
+            "accuracy": 0.999348109517601,
+            "mse": 0.0005473429362755304,
+            "clean": 1534,
+            "nearest": 1516,
+            "both": 1516,
+            "ties": 435,
+            "same_as_nearest": 1516,
+            "exact_match_in_gallery": 0,
+            "bits": 0.010059459231480859
+          }
+        },
+        "csg": {
+          "hidden": {
+            "n": 9210,
+            "covered": 9115,
+            "correct": 988,
+            "accuracy": 0.10727470141150923,
+            "mse": 0.03890578607868314,
+            "clean": 9171,
+            "nearest": 99,
+            "both": 96,
+            "ties": 22,
+            "same_as_nearest": 123,
+            "exact_match_in_gallery": 0,
+            "bits": 11.697418044767181
+          },
+          "visible": {
+            "n": 1534,
+            "covered": 1520,
+            "correct": 1486,
+            "accuracy": 0.9687092568448501,
+            "mse": 0.01291613248955641,
+            "clean": 1532,
+            "nearest": 1028,
+            "both": 1027,
+            "ties": 111,
+            "same_as_nearest": 1029,
+            "exact_match_in_gallery": 0,
+            "bits": 0.23461871660545572
+          }
+        },
+        "fineweb": {
+          "hidden": {
+            "n": 9216,
+            "covered": 9168,
+            "correct": 3905,
+            "accuracy": 0.4237196180555556,
+            "mse": 0.013376445592901989,
+            "clean": 9214,
+            "nearest": 2668,
+            "both": 2637,
+            "ties": 1036,
+            "same_as_nearest": 3232,
+            "exact_match_in_gallery": 0,
+            "bits": 3.0617441391230624
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1526,
+            "correct": 1534,
+            "accuracy": 0.9986979166666666,
+            "mse": 0.000596933178810044,
+            "clean": 1535,
+            "nearest": 1519,
+            "both": 1518,
+            "ties": 447,
+            "same_as_nearest": 1518,
+            "exact_match_in_gallery": 0,
+            "bits": 0.031495876465811014
+          }
+        },
+        "stories": {
+          "hidden": {
+            "n": 9197,
+            "covered": 9170,
+            "correct": 6561,
+            "accuracy": 0.7133847993911058,
+            "mse": 0.008413742067313405,
+            "clean": 9197,
+            "nearest": 5248,
+            "both": 5223,
+            "ties": 1704,
+            "same_as_nearest": 5816,
+            "exact_match_in_gallery": 0,
+            "bits": 1.4926374582733677
+          },
+          "visible": {
+            "n": 1526,
+            "covered": 1520,
+            "correct": 1526,
+            "accuracy": 1.0,
+            "mse": 0.0005155484720616714,
+            "clean": 1526,
+            "nearest": 1517,
+            "both": 1517,
+            "ties": 433,
+            "same_as_nearest": 1517,
+            "exact_match_in_gallery": 0,
+            "bits": 0.002143386385577874
+          }
+        },
+        "library": {
+          "hidden": {
+            "n": 8934,
+            "covered": 8623,
+            "correct": 4381,
+            "accuracy": 0.4903738526975599,
+            "mse": 0.014219310404599195,
+            "clean": 8812,
+            "nearest": 3025,
+            "both": 2991,
+            "ties": 1123,
+            "same_as_nearest": 3464,
+            "exact_match_in_gallery": 0,
+            "bits": 3.514542610018773
+          },
+          "visible": {
+            "n": 1494,
+            "covered": 1427,
+            "correct": 1433,
+            "accuracy": 0.9591700133868809,
+            "mse": 0.002335687338168246,
+            "clean": 1463,
+            "nearest": 1384,
+            "both": 1382,
+            "ties": 415,
+            "same_as_nearest": 1385,
+            "exact_match_in_gallery": 0,
+            "bits": 0.4866699270919895
+          }
+        },
+        "finemath": {
+          "hidden": {
+            "n": 9195,
+            "covered": 8976,
+            "correct": 4891,
+            "accuracy": 0.5319195214790647,
+            "mse": 0.012103372247488657,
+            "clean": 9188,
+            "nearest": 3419,
+            "both": 3392,
+            "ties": 1142,
+            "same_as_nearest": 3987,
+            "exact_match_in_gallery": 0,
+            "bits": 2.7102610232061495
+          },
+          "visible": {
+            "n": 1533,
+            "covered": 1509,
+            "correct": 1530,
+            "accuracy": 0.9980430528375733,
+            "mse": 0.0011168530411832264,
+            "clean": 1531,
+            "nearest": 1482,
+            "both": 1482,
+            "ties": 399,
+            "same_as_nearest": 1482,
+            "exact_match_in_gallery": 0,
+            "bits": 0.055546298300844836
+          }
+        },
+        "more-wiki": {
+          "hidden": {
+            "n": 9207,
+            "covered": 9067,
+            "correct": 4622,
+            "accuracy": 0.5020093407190181,
+            "mse": 0.012299616083370268,
+            "clean": 9193,
+            "nearest": 3364,
+            "both": 3318,
+            "ties": 1258,
+            "same_as_nearest": 3954,
+            "exact_match_in_gallery": 0,
+            "bits": 2.723559879520306
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1522,
+            "correct": 1535,
+            "accuracy": 0.9993489583333334,
+            "mse": 0.0007869682738707399,
+            "clean": 1536,
+            "nearest": 1514,
+            "both": 1514,
+            "ties": 435,
+            "same_as_nearest": 1514,
+            "exact_match_in_gallery": 0,
+            "bits": 0.007176908477845356
+          }
+        },
+        "more-csg": {
+          "hidden": {
+            "n": 9210,
+            "covered": 9114,
+            "correct": 855,
+            "accuracy": 0.09283387622149837,
+            "mse": 0.039063628826252576,
+            "clean": 9170,
+            "nearest": 75,
+            "both": 71,
+            "ties": 18,
+            "same_as_nearest": 110,
+            "exact_match_in_gallery": 0,
+            "bits": 11.911873199381683
+          },
+          "visible": {
+            "n": 1535,
+            "covered": 1516,
+            "correct": 1480,
+            "accuracy": 0.9641693811074918,
+            "mse": 0.013263920493292664,
+            "clean": 1529,
+            "nearest": 1015,
+            "both": 1012,
+            "ties": 98,
+            "same_as_nearest": 1013,
+            "exact_match_in_gallery": 0,
+            "bits": 0.2998338869110407
+          }
+        },
+        "textbooks": {
+          "hidden": {
+            "n": 9215,
+            "covered": 9150,
+            "correct": 4393,
+            "accuracy": 0.4767227346717309,
+            "mse": 0.012469530107691097,
+            "clean": 9215,
+            "nearest": 3103,
+            "both": 3078,
+            "ties": 1213,
+            "same_as_nearest": 3671,
+            "exact_match_in_gallery": 0,
+            "bits": 2.7171593905520015
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1527,
+            "correct": 1535,
+            "accuracy": 0.9993489583333334,
+            "mse": 0.0005418655385174276,
+            "clean": 1536,
+            "nearest": 1520,
+            "both": 1520,
+            "ties": 445,
+            "same_as_nearest": 1520,
+            "exact_match_in_gallery": 0,
+            "bits": 0.008659708042811964
+          }
+        }
+      },
+      "reference": {
+        "hidden": {
+          "n": 110525,
+          "gains": 4125,
+          "losses": 6516,
+          "delta": -0.021633114679936664,
+          "retained": false
+        },
+        "visible": {
+          "n": 18403,
+          "gains": 46,
+          "losses": 31,
+          "delta": 0.0008150844970928653,
+          "retained": true
+        }
+      },
+      "ideographs": {
+        "hidden": {
+          "n": 28334,
+          "covered": 28333,
+          "correct": 2296,
+          "accuracy": 0.08103338744970706,
+          "mse": 0.039557519593547454,
+          "clean": 28057,
+          "nearest": 173,
+          "both": 172,
+          "ties": 58,
+          "same_as_nearest": 251,
+          "exact_match_in_gallery": 0,
+          "bits": 12.496681831036744
+        },
+        "visible": {
+          "n": 4607,
+          "covered": 4606,
+          "correct": 4373,
+          "accuracy": 0.9492077273713914,
+          "mse": 0.015576545615627298,
+          "clean": 4570,
+          "nearest": 2731,
+          "both": 2723,
+          "ties": 363,
+          "same_as_nearest": 2724,
+          "exact_match_in_gallery": 0,
+          "bits": 0.46607734353921326
+        }
+      },
+      "files": {
+        "decisions.npz": "08599f7a14689608b630eb93d32b3de04b5f350ec546266a11171c06caf026f5",
+        "returned-0000.png": "1f82c2e3aa05bcb59500937e3b394046318458910d978c5bf9540f61583f1d40",
+        "returned-0001.png": "ec258f4176f36e97f60754b71acb59a18c1f0b19e3db33f54469ffa5e90c1418",
+        "returned-0002.png": "bc17c842575ffa3a4e81b8ed44236f7517f7db97c1a06463704ef979615d290c",
+        "returned-0003.png": "90166d4c0e41abb75b931fb4e53e8c20444021f241cc4434c37af5ced803f374",
+        "returned-0004.png": "e1d27e1113c15f770b536cf60a2f5a49423f418a4136fbebd5c6614c4f52349e",
+        "returned-0005.png": "72923b3af768e725e5a6f5456ef149f8c6e857619462e6c9ddad8bcf6c666e01",
+        "returned-0006.png": "ddc6aaeb3aa766c12d219e77351542a177c74e2f7ea6157a471af66d4d8570d5",
+        "returned-0007.png": "221bbd1b6a45c6b2face36e8e0c04ce9bf4580f7c9f69da60ddedfd656006f26",
+        "returned-0008.png": "494edb4a84ada610f18cf235140c7a1fe4c0ca95622d2e76070c973ea9cd1e77",
+        "returned-0009.png": "2bbe43312a6f25b346aa1ad6252343bc06a2d41402b2c3f1d55ef1e4e47ce72a",
+        "returned-0010.png": "b7e4fff3470a1612b842a0f73b8d9b85562036e6aac5caf7837f779e66ff2ec2",
+        "returned-0011.png": "f0857c13b29b0b65bc2dad79b0eda36faca23442b011f08be0011c5cdc1c7c6e",
+        "returned-0012.png": "5d8078fc1fee35b696388df6efb4f5ba5b3e7a4b2921da4f9ec83016575551e4",
+        "returned-0013.png": "b28ae9694cd145e16347d2cc5f051f7a754efe80362e7598841a42d85682cef3",
+        "returned-0014.png": "b6c565d0760235266ba94c6218ae92cb6d16264beb19bf59a59eb3ef7de20642",
+        "returned-0015.png": "0e2b7d3752d02112d29c29433127b1986546b4a7a8350d417577b7398791c321",
+        "returned-0016.png": "3bd67d92bce0ca4ab6d71639b42f26a01207c456ce897b81d26d28c7a514917a",
+        "returned-0017.png": "94e8a5e5c146de517be36e2e5e8edc5917d366c19e988384f1dbdc5ee7cc31c7",
+        "returned-0018.png": "2dc511a204d1671f9da14c7734ac52ab1680c8b61e40221c4b052094cd7074e0",
+        "returned-0019.png": "275c07a73ca91117b1c693715968f5c660a0c18e7091d046bec25d881c0303c0",
+        "returned-0020.png": "6693ee6e7c64390cb01bc9d0db503e26bb4f4f579975b58f47f07b15bec91367",
+        "returned-0021.png": "aa7e405ead50726b9a01f33452df1ad89d9adc8670da4d8a5a65331f46b62d7e",
+        "returned-0022.png": "782ff15a24a2195550b28721c2748a302b0ff13de504821f397791e2895d4347",
+        "returned-0023.png": "7072df46cbce9effeded2a3b297e66e5a2f74098eec7baa05084f0b577fb90cf",
+        "returned-0024.png": "4c47917029a0d47ac850ac56f526bfe679ae23779378c48604410fb4c9058a01",
+        "returned-0025.png": "8408020c0eb1839b30f289ee2a1f0416c77d08725c64bcc37fa5e6445d604166",
+        "returned-0026.png": "ba01d37ec3a3e33ec93db60ad7820d160307a1cccb1d0f5f3b7e52c9ac3dc70c",
+        "returned-0027.png": "c836868dec663f4ee393f53aa7d167e0e90837d7aaf2e365488ee985d77ab414",
+        "returned-0028.png": "80804bad07d741518a32aa628d694b1e89ad261f92935d3f4561f3ac6a33a950",
+        "returned-0029.png": "823e690bae0e7f01d261fccb6caf4c89f1bb565d1109fa2bd70cf055d251c787",
+        "returned-0030.png": "7d5ce76658efac2eb590f5601e1cbe178ff7e0bc612e65c7a16ad58ab91352a1",
+        "returned-0031.png": "3866af4282d1e1bb04339860fa89e53cb8812e649d0251531c89b79e9bb7423f",
+        "returned-0032.png": "60143d5f6c7b8d1edd53a41a0445df899a74e89dc33ceb3057fb8f36be008945",
+        "returned-0033.png": "ff86ed288e00de07985f565434e7562d7a77b908ef5af0c4c1f025402b318f99",
+        "returned-0034.png": "254280de5176d2f3abfaf2a3c561a4273ab55f729d22d1255112b4d25352a839",
+        "returned-0035.png": "47b66a139db4e738826434f843f30201069fc5bf61d1b75ef0199a074355eb9c",
+        "returned-0036.png": "6203943047583413dc2fff106ef70643cbabca03f27e37f02a3e66dd8577c003",
+        "returned-0037.png": "192e1d478e2cfe7ebbe8f44e3cf36d3ed4a131918698d992bb052a3974728d02",
+        "returned-0038.png": "ef06d2376b6eb7bf6576198d5c99193afa2fc6f3710bb51a09ecf60f85ab081e",
+        "returned-0039.png": "126cf0cba11db01d777da6eab407b738801360e3903c8055346a7e677eb2d67e",
+        "returned-0040.png": "b5a26197971d6cda9d6370614c760ffadd53c935465fa5546122d63a9f30cd29",
+        "returned-0041.png": "e128aa8b6456d35c331bdbccdd80d70cbc23baea06efe0cf379d3c530adb6016",
+        "returned-0042.png": "e0fc1f3c1bc0eda1abd89f3a21883dd61d2f36e682b3f875ab7b0129cc69bb67",
+        "returned-0043.png": "0876342544858c64ed4e24e857c3322a9bf4fdc73f07bfa60be477716fa06b79",
+        "returned-0044.png": "b4d50611ad6591e2c4d2a1fa6eeb8f16c4233f78734b00a1fb21e5d08393a19f",
+        "returned-0045.png": "37f3020c69c7d269ac75a765c83a5b9679a6e35ef351e50d6041ae049ff7c18f",
+        "returned-0046.png": "b42b99b2f053fabed780e6d383848f491a712e153152232cd4e2b79be827c39c",
+        "returned-0047.png": "4735eecfca93beeedfcfbecf338f7e71796d19d8a47228e6da9a50627a9f196d",
+        "returned-0048.png": "3ffe27ee64eade33f14d8d79e1b0087554038c4461beec43575343993f742d7a"
+      },
+      "seconds": 1.953301828354597
+    },
+    "aligned": {
+      "scores": {
+        "hidden": {
+          "n": 110525,
+          "covered": 108900,
+          "correct": 43727,
+          "accuracy": 0.39562994797557116,
+          "mse": 0.020123056049950922,
+          "clean": 110141,
+          "nearest": 29315,
+          "both": 29017,
+          "ties": 10583,
+          "same_as_nearest": 34152,
+          "exact_match_in_gallery": 0,
+          "bits": 5.443874109161651
+        },
+        "visible": {
+          "n": 18403,
+          "covered": 18128,
+          "correct": 18106,
+          "accuracy": 0.9838613269575612,
+          "mse": 0.004586220897396903,
+          "clean": 18340,
+          "nearest": 16157,
+          "both": 16142,
+          "ties": 4024,
+          "same_as_nearest": 16149,
+          "exact_match_in_gallery": 0,
+          "bits": 0.15486468797034292
+        }
+      },
+      "groups": {
+        "early-books": {
+          "hidden": {
+            "n": 392,
+            "covered": 364,
+            "correct": 54,
+            "accuracy": 0.1377551020408163,
+            "mse": 0.03520863980312632,
+            "clean": 359,
+            "nearest": 20,
+            "both": 20,
+            "ties": 0,
+            "same_as_nearest": 23,
+            "exact_match_in_gallery": 0,
+            "bits": 12.644960400425088
+          },
+          "visible": {
+            "n": 64,
+            "covered": 59,
+            "correct": 49,
+            "accuracy": 0.765625,
+            "mse": 0.017324753400771442,
+            "clean": 60,
+            "nearest": 28,
+            "both": 28,
+            "ties": 4,
+            "same_as_nearest": 29,
+            "exact_match_in_gallery": 0,
+            "bits": 2.139482027169379
+          }
+        },
+        "minimind": {
+          "hidden": {
+            "n": 9166,
+            "covered": 9102,
+            "correct": 1509,
+            "accuracy": 0.16463015492035785,
+            "mse": 0.03392363243477345,
+            "clean": 9140,
+            "nearest": 486,
+            "both": 477,
+            "ties": 154,
+            "same_as_nearest": 606,
+            "exact_match_in_gallery": 0,
+            "bits": 10.159290612106197
+          },
+          "visible": {
+            "n": 1513,
+            "covered": 1496,
+            "correct": 1475,
+            "accuracy": 0.9748843357567746,
+            "mse": 0.010264227115208708,
+            "clean": 1512,
+            "nearest": 1108,
+            "both": 1107,
+            "ties": 183,
+            "same_as_nearest": 1107,
+            "exact_match_in_gallery": 0,
+            "bits": 0.20541423803079736
+          }
+        },
+        "wikipedia-en": {
+          "hidden": {
+            "n": 9182,
+            "covered": 9078,
+            "correct": 4825,
+            "accuracy": 0.5254846438684383,
+            "mse": 0.012044187909591615,
+            "clean": 9182,
+            "nearest": 3379,
+            "both": 3340,
+            "ties": 1277,
+            "same_as_nearest": 3954,
+            "exact_match_in_gallery": 0,
+            "bits": 2.5607269061235005
+          },
+          "visible": {
+            "n": 1529,
+            "covered": 1515,
+            "correct": 1528,
+            "accuracy": 0.999345977763244,
+            "mse": 0.0007126664141632681,
+            "clean": 1529,
+            "nearest": 1508,
+            "both": 1508,
+            "ties": 441,
+            "same_as_nearest": 1509,
+            "exact_match_in_gallery": 0,
+            "bits": 0.010244678325021269
+          }
+        },
+        "wikipedia-zh": {
+          "hidden": {
+            "n": 9188,
+            "covered": 8825,
+            "correct": 1682,
+            "accuracy": 0.18306486721811058,
+            "mse": 0.03274865073435775,
+            "clean": 9087,
+            "nearest": 724,
+            "both": 703,
+            "ties": 152,
+            "same_as_nearest": 887,
+            "exact_match_in_gallery": 0,
+            "bits": 10.01493737023718
+          },
+          "visible": {
+            "n": 1533,
+            "covered": 1468,
+            "correct": 1459,
+            "accuracy": 0.9517286366601435,
+            "mse": 0.010905678166114706,
+            "clean": 1517,
+            "nearest": 1030,
+            "both": 1025,
+            "ties": 184,
+            "same_as_nearest": 1025,
+            "exact_match_in_gallery": 0,
+            "bits": 0.4470772754522278
+          }
+        },
+        "cosmopedia": {
+          "hidden": {
+            "n": 9213,
+            "covered": 9148,
+            "correct": 4817,
+            "accuracy": 0.5228481493541735,
+            "mse": 0.01164385905546982,
+            "clean": 9213,
+            "nearest": 3373,
+            "both": 3350,
+            "ties": 1299,
+            "same_as_nearest": 4007,
+            "exact_match_in_gallery": 0,
+            "bits": 2.5439261128413597
+          },
+          "visible": {
+            "n": 1534,
+            "covered": 1523,
+            "correct": 1532,
+            "accuracy": 0.9986962190352021,
+            "mse": 0.000555497024289321,
+            "clean": 1534,
+            "nearest": 1511,
+            "both": 1511,
+            "ties": 431,
+            "same_as_nearest": 1511,
+            "exact_match_in_gallery": 0,
+            "bits": 0.011917282270891085
+          }
+        },
+        "csg": {
+          "hidden": {
+            "n": 9210,
+            "covered": 9115,
+            "correct": 992,
+            "accuracy": 0.10770901194353963,
+            "mse": 0.038846850845885406,
+            "clean": 9171,
+            "nearest": 119,
+            "both": 118,
+            "ties": 25,
+            "same_as_nearest": 153,
+            "exact_match_in_gallery": 0,
+            "bits": 11.686325852603254
+          },
+          "visible": {
+            "n": 1534,
+            "covered": 1520,
+            "correct": 1489,
+            "accuracy": 0.970664928292047,
+            "mse": 0.012909742155056818,
+            "clean": 1532,
+            "nearest": 1028,
+            "both": 1027,
+            "ties": 112,
+            "same_as_nearest": 1029,
+            "exact_match_in_gallery": 0,
+            "bits": 0.2310468535594397
+          }
+        },
+        "fineweb": {
+          "hidden": {
+            "n": 9216,
+            "covered": 9168,
+            "correct": 3955,
+            "accuracy": 0.4291449652777778,
+            "mse": 0.013395054695885101,
+            "clean": 9214,
+            "nearest": 2693,
+            "both": 2660,
+            "ties": 1063,
+            "same_as_nearest": 3267,
+            "exact_match_in_gallery": 0,
+            "bits": 3.0548386171874173
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1526,
+            "correct": 1534,
+            "accuracy": 0.9986979166666666,
+            "mse": 0.0005883198467109274,
+            "clean": 1535,
+            "nearest": 1520,
+            "both": 1519,
+            "ties": 446,
+            "same_as_nearest": 1519,
+            "exact_match_in_gallery": 0,
+            "bits": 0.029635734928585306
+          }
+        },
+        "stories": {
+          "hidden": {
+            "n": 9197,
+            "covered": 9170,
+            "correct": 6573,
+            "accuracy": 0.7146895726867457,
+            "mse": 0.00835030033672756,
+            "clean": 9197,
+            "nearest": 5291,
+            "both": 5257,
+            "ties": 1757,
+            "same_as_nearest": 5843,
+            "exact_match_in_gallery": 0,
+            "bits": 1.4774999740878767
+          },
+          "visible": {
+            "n": 1526,
+            "covered": 1520,
+            "correct": 1526,
+            "accuracy": 1.0,
+            "mse": 0.0005302742923915054,
+            "clean": 1526,
+            "nearest": 1519,
+            "both": 1519,
+            "ties": 433,
+            "same_as_nearest": 1519,
+            "exact_match_in_gallery": 0,
+            "bits": 0.0026361528544411863
+          }
+        },
+        "library": {
+          "hidden": {
+            "n": 8934,
+            "covered": 8623,
+            "correct": 4418,
+            "accuracy": 0.4945153346765167,
+            "mse": 0.014065399947110879,
+            "clean": 8812,
+            "nearest": 3100,
+            "both": 3068,
+            "ties": 1167,
+            "same_as_nearest": 3538,
+            "exact_match_in_gallery": 0,
+            "bits": 3.4802770488774275
+          },
+          "visible": {
+            "n": 1494,
+            "covered": 1427,
+            "correct": 1436,
+            "accuracy": 0.9611780455153949,
+            "mse": 0.0023349111384013523,
+            "clean": 1463,
+            "nearest": 1383,
+            "both": 1380,
+            "ties": 413,
+            "same_as_nearest": 1382,
+            "exact_match_in_gallery": 0,
+            "bits": 0.47670831646098455
+          }
+        },
+        "finemath": {
+          "hidden": {
+            "n": 9195,
+            "covered": 8976,
+            "correct": 4931,
+            "accuracy": 0.5362697117998912,
+            "mse": 0.011992993984845757,
+            "clean": 9188,
+            "nearest": 3459,
+            "both": 3429,
+            "ties": 1144,
+            "same_as_nearest": 3982,
+            "exact_match_in_gallery": 0,
+            "bits": 2.6877200555968335
+          },
+          "visible": {
+            "n": 1533,
+            "covered": 1509,
+            "correct": 1528,
+            "accuracy": 0.9967384213959556,
+            "mse": 0.001126679718699712,
+            "clean": 1531,
+            "nearest": 1480,
+            "both": 1479,
+            "ties": 400,
+            "same_as_nearest": 1479,
+            "exact_match_in_gallery": 0,
+            "bits": 0.057878709866512536
+          }
+        },
+        "more-wiki": {
+          "hidden": {
+            "n": 9207,
+            "covered": 9067,
+            "correct": 4634,
+            "accuracy": 0.5033126968610839,
+            "mse": 0.012285801754972592,
+            "clean": 9193,
+            "nearest": 3413,
+            "both": 3369,
+            "ties": 1298,
+            "same_as_nearest": 4029,
+            "exact_match_in_gallery": 0,
+            "bits": 2.7196493094871266
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1522,
+            "correct": 1535,
+            "accuracy": 0.9993489583333334,
+            "mse": 0.0007773554965938937,
+            "clean": 1536,
+            "nearest": 1516,
+            "both": 1516,
+            "ties": 438,
+            "same_as_nearest": 1516,
+            "exact_match_in_gallery": 0,
+            "bits": 0.006434501987102104
+          }
+        },
+        "more-csg": {
+          "hidden": {
+            "n": 9210,
+            "covered": 9114,
+            "correct": 887,
+            "accuracy": 0.09630836047774159,
+            "mse": 0.039013761432763555,
+            "clean": 9170,
+            "nearest": 87,
+            "both": 82,
+            "ties": 9,
+            "same_as_nearest": 118,
+            "exact_match_in_gallery": 0,
+            "bits": 11.900816190544461
+          },
+          "visible": {
+            "n": 1535,
+            "covered": 1516,
+            "correct": 1480,
+            "accuracy": 0.9641693811074918,
+            "mse": 0.013254686132195305,
+            "clean": 1529,
+            "nearest": 1012,
+            "both": 1009,
+            "ties": 97,
+            "same_as_nearest": 1010,
+            "exact_match_in_gallery": 0,
+            "bits": 0.29452537469578016
+          }
+        },
+        "textbooks": {
+          "hidden": {
+            "n": 9215,
+            "covered": 9150,
+            "correct": 4450,
+            "accuracy": 0.48290830168204013,
+            "mse": 0.012393026963969475,
+            "clean": 9215,
+            "nearest": 3171,
+            "both": 3144,
+            "ties": 1238,
+            "same_as_nearest": 3745,
+            "exact_match_in_gallery": 0,
+            "bits": 2.692842427214243
+          },
+          "visible": {
+            "n": 1536,
+            "covered": 1527,
+            "correct": 1535,
+            "accuracy": 0.9993489583333334,
+            "mse": 0.0005400641242479706,
+            "clean": 1536,
+            "nearest": 1514,
+            "both": 1514,
+            "ties": 442,
+            "same_as_nearest": 1514,
+            "exact_match_in_gallery": 0,
+            "bits": 0.010457232886304199
+          }
+        }
+      },
+      "reference": {
+        "hidden": {
+          "n": 110525,
+          "gains": 4297,
+          "losses": 6424,
+          "delta": -0.019244514815652567,
+          "retained": true
+        },
+        "visible": {
+          "n": 18403,
+          "gains": 49,
+          "losses": 33,
+          "delta": 0.0008694234635657229,
+          "retained": true
+        }
+      },
+      "ideographs": {
+        "hidden": {
+          "n": 28334,
+          "covered": 28333,
+          "correct": 2295,
+          "accuracy": 0.08099809416249029,
+          "mse": 0.03954059372336573,
+          "clean": 28057,
+          "nearest": 183,
+          "both": 183,
+          "ties": 55,
+          "same_as_nearest": 276,
+          "exact_match_in_gallery": 0,
+          "bits": 12.500801346167716
+        },
+        "visible": {
+          "n": 4607,
+          "covered": 4606,
+          "correct": 4375,
+          "accuracy": 0.9496418493596701,
+          "mse": 0.015569684925534713,
+          "clean": 4570,
+          "nearest": 2720,
+          "both": 2714,
+          "ties": 362,
+          "same_as_nearest": 2715,
+          "exact_match_in_gallery": 0,
+          "bits": 0.4624032639388275
+        }
+      },
+      "files": {
+        "decisions.npz": "7a0ff736bc63c9768c68f7ba8bfae0ad7b99448423f457ebc68c3ad40e571952",
+        "returned-0000.png": "c6136cf816e59a8b7c2612dbc581bd4f9ccead7c269f2b8bdfed0e9af014af7b",
+        "returned-0001.png": "0cf9e61a814826e6f6211a184a0011ac8affb079766f8be4572759daa978dee3",
+        "returned-0002.png": "9ef58b0160fe89bef15131328698a98181494883ded590ec3f4d52f9fd811d51",
+        "returned-0003.png": "6194258b603b273d94b10b3bfc1420501f1840706b2acc345f90ee9c5c43f2f0",
+        "returned-0004.png": "36e1b5921ac99222b1f747206688492b05c49b0e044b82e370e5d4bd41134779",
+        "returned-0005.png": "372e7a0450f92d4fabb0ebd6520567bc3a85dfa7833a00af86fd2e53891bbcef",
+        "returned-0006.png": "64a4e344b9e0771306627091f04b874fcc622a300432dbe0257ca85e9a5822e7",
+        "returned-0007.png": "c5502d6835fb0ffb6e64f9ae9794cc3a8c941f7dde3aaf8679240dc22d49ab3e",
+        "returned-0008.png": "ae1b89e1573f7051883c3783de103d8804627d46a818809f190171eb7c189837",
+        "returned-0009.png": "4495979dbe8c090067a823c39ec98612ba47459ea987a8dcd12c0a4530139264",
+        "returned-0010.png": "3cd2db1fc80604ceb8a1d6e79836908760af93c01b205460798922ec368eeb42",
+        "returned-0011.png": "e39b16f942281cc8c1eb9b9b1dc901854a7ca7b80dd5a9d39c49e8be919237cc",
+        "returned-0012.png": "508ff3c3329f4ebfc5d5ad5abd6225f1e15bd6cde9f20662938f7253ecd6a090",
+        "returned-0013.png": "49e602aa06c098bcaa77fc1f006bd13d83424589981d24ecf606ed26c595890f",
+        "returned-0014.png": "166ef01378073e086f1364afc3357dfba4ac9ad0b715ecc4e40b4268517c9b1f",
+        "returned-0015.png": "f33f9a50da22b22e1d4748c59adbb4552231ef0496f3371c7a8999b72217a0f4",
+        "returned-0016.png": "429ec2de89f00351b799231248e2e74b12998d18a78c6ec1102264f8c1998292",
+        "returned-0017.png": "1cc9a3975233613350168b3aef4b2b00f62ca667a0112317af7582aecde8b5a4",
+        "returned-0018.png": "f83b6824a0e2ed9afe9108a7caa50f950662b0e070089da1d410dadae716d396",
+        "returned-0019.png": "b2471cf6a3a07cbad01d2c72ff941dc40cd743cb204bd82b40b34db96b948707",
+        "returned-0020.png": "c20e9824b9f75a9d691f9b4a3aeddac95b9a6ad259e0051ff8e33f0cff9b2b40",
+        "returned-0021.png": "8df5be38bcfe596eb23622fad8fa64b5b03285a343f61b1a77bd3bda29855e3d",
+        "returned-0022.png": "0650e4134cff3c62024638e4e2f35d5a8ee122b75feb9b8b63fd3bb5a061e938",
+        "returned-0023.png": "398a98080220c9b364df7df31b6db661af83cb378040038509e7e2557cf03dbe",
+        "returned-0024.png": "80c53ac0c720b7d6eaf6fa3d2aa3248b419e607c3ac54c70864f6ebda01ba746",
+        "returned-0025.png": "fcaf6ce0739e196dc265423e2f449e8f3b456d816ea558af4c01c1d439dc0763",
+        "returned-0026.png": "680166b0142cc6e7f123ba76448b41f7e24e7547993f9a887578318379866d05",
+        "returned-0027.png": "e9e48219f7e11a37f806c302b036fa3298f1554833d6f6bdd174a1d9f88f4843",
+        "returned-0028.png": "db31dc45525d612ef4fbe54294819b6da14e240e95b40a952c13f8c7ea068de6",
+        "returned-0029.png": "155e411b67e117d8a1940a77b9c350ed1a5e4080d24b37f92def650a9f3a1b30",
+        "returned-0030.png": "6848e93d9b9b292ad646f3a43bd56ec188d28529d8f7e453eadac36c481dc388",
+        "returned-0031.png": "a5e7eb7dcfbaf9e7835d8818ccf76d25979d773f5fd4af788182d34226ccd415",
+        "returned-0032.png": "e8f39582e006e5e6f07a865c30c46724f37776386897249f45c1a2558ddd9490",
+        "returned-0033.png": "2f21510b199a3d28d78faf658fa2403da30c547896ae1fe8ce9d14eb1a6182bd",
+        "returned-0034.png": "69386cca9ef94ca59946e61dad6a24adc949eea04470b2dd89e8d2ed485b2182",
+        "returned-0035.png": "32dc38284b7a4930da6e6dfae60e3da042ee8b6d76a66d57912c5e1d07a8fb90",
+        "returned-0036.png": "883048775ab61b1f747fdf0371bad5e0783b957ec3f6c6f8fbb59caa0d0cb79e",
+        "returned-0037.png": "4fbacdb38c528841846cd00a0faff7cdfd391cfac90e88ce93ae5952b5e7775d",
+        "returned-0038.png": "4fcbd0c30f179396243cfe138ee6a5f35a5e5ded98ae1b10d9b0424c82b893f3",
+        "returned-0039.png": "633c04ff6a4157c9058f6589abaaa6c16e0dc3a99590f50c4164d2d2ee311593",
+        "returned-0040.png": "a36831fda32c530d99e3eb2c122fc425e78b9fa23fa4f9e958517a9e7eea1e29",
+        "returned-0041.png": "d27bbb017909fde7649bf7bf0fb17baa3d9e181da7d54e15fd7460d1c88121a4",
+        "returned-0042.png": "4dc6bec81f692ab97128ddf34bf4951c538e7974b886885c2aab39bf1aade500",
+        "returned-0043.png": "d0dbc4c8fd873800cb65037cd1d75437c59d540061ad0e77e92aa416ae588699",
+        "returned-0044.png": "cb56aae1e642396d4d3c43bfa723043afbed43d8acb5aa72f9d44577191ce48a",
+        "returned-0045.png": "65a28306675db8279eb8ed8451643bd7be3086ebd37be188a07dc7e9e41cfce3",
+        "returned-0046.png": "e06d769699965143966f2485e8904d3d7a419441a0e2871a7164705807a5b27b",
+        "returned-0047.png": "e9b14fa076b509575cd68243890e8a43e68b748f0ae7e899e1cbdd2a546d91b9",
+        "returned-0048.png": "8ec6d7f9dcb6e37e3f3cd233582436958483821b40ff93818bc729038fe7342c"
+      },
+      "seconds": 1.9433797225356102
+    }
+  },
+  "observer": {
+    "rows": 48568,
+    "unique": 48348,
+    "in_collision": 432,
+    "largest": 4,
+    "published_rows": 0
+  },
+  "begin": {
+    "time": 1797493883.7873287,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 711966223636
+      }
+    ]
+  },
+  "end": {
+    "time": 1797493909.2621958,
+    "boards": [
+      {
+        "id": 0,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b",
+        "millijoules": 711968670804
+      }
+    ]
+  },
+  "cost": {
+    "wall_seconds": 43.40874283015728,
+    "cpu_seconds": 39.047892474,
+    "allocated": 943996928,
+    "reserved": 1400897536,
+    "name": "NVIDIA GeForce RTX 4090 D",
+    "cgroup_peak": 10923614208,
+    "swap": 0
+  }
+}
