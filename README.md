@@ -4,11 +4,13 @@
 
 # EquiSymbol
 
-[**Reading room**](evidence/stream-v1/visual-phrases/reading-room.md) · [What the camera keeps](evidence/stream-v1/visual-phrases/theory.md) · [385 articles, two typefaces](evidence/stream-v1/visual-phrases/) · [When the same computation runs faster](evidence/stream-v1/visual-phrases/focused-result.md)
+[**Book desk**](evidence/stream-v1/visual-phrases/study/) · [Reading room](evidence/stream-v1/visual-phrases/reading-room.md) · [What the camera keeps](evidence/stream-v1/visual-phrases/theory.md) · [385 articles, two typefaces](evidence/stream-v1/visual-phrases/) · [When the same computation runs faster](evidence/stream-v1/visual-phrases/focused-result.md)
 
 The 20.52-million-parameter phrase reader keeps a source image and a working sequence of marks. You can edit one mark, ask about the page and carry a selection directly into a new page. In a comparison on 770 questions it spelled 426 and 450 answers on two prints. Qwen3-VL-2B-Instruct spelled 298 and 291. The study covers passage selection. Accuracy was low on Chinese reviews and the full comparison missed its target for matching quality across every collection.
 
 [![The phrase reader finds 小陈 in a printed Chinese paragraph. The answer appears as both the original image and a spelling.](evidence/stream-v1/visual-phrases/browser/river.png)](evidence/stream-v1/visual-phrases/reading-room.md)
+
+In the [Book desk](evidence/stream-v1/visual-phrases/study/) you can open a page image, text, token IDs or a glyph stream. Replace one position with a drawing, preserve the original and reopen an answer as input. A [faster CPU implementation](evidence/stream-v1/visual-phrases/cpu/) cut the median warm pass over eight printings from 24.90 to 3.74 seconds with the same tested outputs.
 
 The [offline installation](evidence/stream-v1/reading-kit/) opens the same trained reader from one folder. Its weights are local research assets. For a packaged reader and writer with the earlier weights, see version 0.10.
 

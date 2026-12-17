@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Book desk · EquiSymbol</title>
+    <link rel="stylesheet" href="/study.css" />
+    <script defer src="/study.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/study" aria-label="EquiSymbol book desk">
+        <svg
+          width="31"
+          height="32"
+          viewBox="0 0 36 36"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+        >
+          <path d="M3 14V4h10M23 4h10v10M33 22v10H23M13 32H3V22" />
+          <path d="M10 17h16M10 22h16M10 12h10" stroke-linecap="square" />
+          <path d="M23 12h3" stroke="#dc672d" />
+        </svg>
+        <strong>EquiSymbol</strong> <span>Book desk</span>
+      </a>
+      <nav>
+        <span id="model">Loading reader…</span><a href="/">Reading room</a
+        ><button class="text" id="guide">Guide</button>
+      </nav>
+    </header>
+    <main>
+      <section class="controls" aria-label="Input">
+        <div class="row spread actions">
+          <div class="row modes" aria-label="Question source">
+            <button id="books" aria-pressed="false">Find in books</button>
+            <button id="here" aria-pressed="false">This page</button>
+          </div>
+          <div class="row">
+            <button id="open">＋ Open a page</button>
+            <button id="clear" class="text" hidden>Clear</button>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="row question">
+            <label for="query" class="sr">Question</label>
+            <textarea
+              id="query"
+              autocomplete="off"
+              rows="1"
+              placeholder="Ask a question in English or Chinese"
+              spellcheck="false"
+            ></textarea>
+            <div id="attachment" hidden></div>
+          </div>
+          <div class="row spread">
+            <div class="row methods">
+              <button id="attach" class="text">Image or glyphs</button>
+              <label class="sr" for="method">Answer method</label>
+              <select id="method">
+                <option value="find">Find a passage</option>
+                <option id="compose" value="compose" disabled>Assemble glyphs</option>
+                <option value="generate">Write freely · experimental</option>
+              </select>
+            </div>
+            <button id="submit" class="primary" disabled>
+              Ask <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+        <div class="row spread status">
+          <span id="state" role="status">Connecting to the local reader…</span
+          ><span id="time"></span>
+        </div>
+      </section>
+      <p id="warning" role="alert" hidden></p>
+
+      <section id="welcome" class="panel" aria-label="Getting started">
+        <div class="intro">
+          <div class="eyebrow">Visual language reader</div>
+          <h1>From ink to an answer</h1>
+          <p id="introline">
+            Ask the model to locate evidence on a page. Every returned mark keeps a link to its
+            source.
+          </p>
+          <button class="dark" id="start">Add text or an image</button>
+        </div>
+        <button class="try" id="example">
+          <span class="row spread"
+            ><b>Try a printed page</b><span aria-hidden="true">↗</span></span
+          >
+          <span class="sheet"
+            ><img src="/print.png" alt="English page for the print reading example"
+          /></span>
+          <span>Open the original example and ask your own question.</span>
+        </button>
+      </section>
+
+      <section id="selection" hidden class="row selected" aria-label="Catalogue result">
+        <div class="eyebrow">Selected title</div>
+        <div class="title" id="title"></div>
+        <span id="found"></span>
+      </section>
+
+      <div id="workspace" hidden>
+        <section class="panel source" id="paper">
+          <div class="rail spread">
+            <div>
+              <div class="eyebrow">Source</div>
+              <h2 id="heading">Page</h2>
+            </div>
+            <button id="savePage" class="text">Save .eqg</button>
+          </div>
+          <div class="row tabs" aria-label="Page representation" id="tabs">
+            <button data-view="page">Reading</button>
+            <button data-view="working">Glyphs</button>
+            <button data-view="observed">Originals</button>
+            <button data-view="photo">Image</button>
+          </div>
+          <div id="viewport" tabindex="0" aria-label="Select a mark to inspect or edit">
+            <div id="flow" class="flow"></div>
+            <canvas
+              id="scan"
+              hidden
+              aria-label="Original picture with the returned region highlighted"
+            ></canvas>
+          </div>
+          <div class="row spread footer">
+            <div id="pageStats"></div>
+            <button class="text" id="go" hidden>Show evidence ↑</button>
+          </div>
+          <div id="inspect" hidden>
+            <div class="row spread">
+              <h3 id="position"></h3>
+              <button id="unpick" aria-label="Close glyph inspector" class="text">Close</button>
+            </div>
+            <div class="row changer">
+              <figure>
+                <img id="before" alt="Source glyph" />
+                <figcaption>Original</figcaption>
+              </figure>
+              <figure>
+                <img id="after" alt="Current glyph" />
+                <figcaption>Working</figcaption>
+              </figure>
+              <div class="replace">
+                <div class="row">
+                  <input
+                    type="text"
+                    id="replace"
+                    aria-label="Replacement sign"
+                    placeholder="One sign"
+                    autocomplete="off"
+                  /><button id="apply">Replace</button>
+                </div>
+                <div class="row">
+                  <button class="text" id="uploadMark">Use an image</button
+                  ><button class="text" id="restore">Restore</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <details id="pageCodes">
+            <summary>EquiSymbol addresses</summary>
+            <div id="sourceCodes" class="code"></div>
+          </details>
+        </section>
+
+        <aside>
+          <section class="panel answer">
+            <div class="rail spread">
+              <div>
+                <div class="eyebrow" id="replyKind">Model reply</div>
+                <h2 id="answerTitle">Answer</h2>
+              </div>
+              <button id="saveReply" class="text" hidden>Save .eqg</button>
+            </div>
+            <div id="pending">Ask a question about this page.</div>
+            <div id="answered" hidden>
+              <div class="row tabs" id="formats" aria-label="Answer representation">
+                <button data-mode="page">Reading</button>
+                <button data-mode="working">Glyphs</button>
+                <button data-mode="observed">Originals</button>
+              </div>
+              <div class="flow" id="reply" aria-live="polite"></div>
+              <div id="resultStats"></div>
+              <div class="row" id="use">
+                <button id="reuse">Open as page</button><button id="copy">Copy text</button>
+              </div>
+              <details id="addresses">
+                <summary>EquiSymbol addresses</summary>
+                <div id="targetCodes" class="code"></div>
+              </details>
+              <details id="steps">
+                <summary>Writing steps</summary>
+                <div id="decisions"></div>
+              </details>
+            </div>
+          </section>
+          <div id="methodInfo" class="detail"></div>
+          <div id="windowBox" class="detail" hidden>
+            <p>Writing range in the open page, from the first mark through the last.</p>
+            <div class="row">
+              <input type="number" min="1" id="begin" aria-label="First mark" /><span>to</span
+              ><input type="number" min="1" id="end" aria-label="Last mark" />
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        <div>Local inference · <span id="version"></span></div>
+        <span>One open page, shared across tabs.</span>
+      </footer>
+    </main>
+    <dialog id="upload">
+      <div class="rail spread">
+        <h2 id="uploadTitle">Open a page</h2>
+        <button class="text" id="cancel">Cancel</button>
+      </div>
+      <div class="row tabs" id="sources">
+        <button data-type="text">Type</button><button data-type="image">Image</button
+        ><button data-type="mark">One glyph</button><button data-type="packet">.eqg</button
+        ><button data-type="tokens">Token IDs</button>
+      </div>
+      <div id="materials">
+        <p id="hint"></p>
+        <textarea id="paste" rows="6" spellcheck="false" aria-label="Your source"></textarea>
+        <label id="drop" for="file" hidden
+          ><b id="filename">Drop a file here or browse</b><input id="file" type="file"
+        /></label>
+      </div>
+      <p id="error" role="alert" hidden></p>
+      <button class="primary" id="import">Open page</button>
+    </dialog>
+    <dialog id="info">
+      <div class="rail spread">
+        <h2>Reading with glyphs</h2>
+        <button class="text" id="ok">Close</button>
+      </div>
+      <p>
+        <b>Find in books</b> asks the title reader to select a span of your question. The catalogue
+        uses that image as a key. Some titles have no entry. Inspect the selected title before
+        relying on a result.
+      </p>
+      <p>
+        <b>This page</b> keeps the current source while you ask a new question. You can open an
+        image, text, native token IDs or an EquiSymbol file. The camera reads ordinary printed lines
+        automatically. Choose <b>One glyph</b> for a whole drawing.
+      </p>
+      <p>
+        <b>Find a passage</b> returns one region. A highlight shows what the model chose. It can
+        still be wrong. <b>Write freely</b> can repeat words or produce unsupported text. A sequence
+        that reaches its limit is marked incomplete.
+      </p>
+      <p>
+        <b>Glyphs</b> shows the working marks, including forms without a Unicode spelling. Select a
+        mark to edit it. Its source remains visible under <b>Originals</b>. Open or save a reply
+        directly as a glyph stream with <b>.eqg</b>.
+      </p>
+      <p>
+        Files stay on this computer. Use a single tab for each session. Enter sends a question, and
+        Shift + Enter adds a line.
+      </p>
+    </dialog>
+  </body>
+</html>

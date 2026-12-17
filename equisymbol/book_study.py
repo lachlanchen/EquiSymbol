@@ -32,11 +32,15 @@ TITLES = (
 )
 
 
-def reader(kind, manifest, digest, device):
+def reader(kind, manifest, digest, device, *, point=False):
+    if point and (kind != "phrase" or str(device) != "cpu"):
+        raise ValueError("The value-free path requires the CPU phrase model")
     if kind == "page":
         from .whole_page import Reader as Net
     elif kind == "evidence":
         from .geometry_system import System as Net
+    elif point:
+        from .point_page import PointSystem as Net
     elif kind == "phrase":
         from .phrase_system import System as Net
     else:
@@ -114,6 +118,7 @@ class Study(room.Workspace):
         self.joint = lexicon()[1]
         self.selector, self.books, binding = attach(model, self.joint, bundle=bundle)
         self.collection = collection
+        self.long_rule = None
         self.lookup = (
             Library(self.selector, collection, model=self.selector.reader)
             if collection is not None
@@ -138,9 +143,24 @@ class Study(room.Workspace):
         )
 
     @classmethod
-    def load(cls, kind, manifest, digest, *, device="cpu", catalogue=False, bundle=None):
-        model = reader(kind, manifest, digest, device)
+    def load(
+        cls,
+        kind,
+        manifest,
+        digest,
+        *,
+        device="cpu",
+        catalogue=False,
+        bundle=None,
+        point=False,
+        long_rule=None,
+    ):
+        if long_rule is not None and (kind != "phrase" or long_rule not in ("overlap", "raw")):
+            raise ValueError("Unknown long-page implementation")
+        model = reader(kind, manifest, digest, device, point=point)
         instance = cls(model, digest, kind=kind, bundle=bundle)
+        instance.long_rule = long_rule
+        instance.info.update(long_rule=long_rule, point=point)
         instance.stock = None
         if catalogue:
             if catalogue not in (True, "training", "interactive"):
@@ -243,9 +263,17 @@ class Study(room.Workspace):
         view = Display(self.joint)
         extra = {}
         if op == "find":
-            r = active.ask(q)
+            if self.long_rule is not None and len(q) + len(active) > 960:
+                from .extended_reading import ask
+
+                r = ask(active, q, method=self.long_rule)
+            elif self.info["kind"] == "phrase" and len(q) + len(active) > 960:
+                r = dict(status="field_limit", stop=None)
+                extra.update(marks=len(q) + len(active), limit=960)
+            else:
+                r = active.ask(q)
             seconds = perf_counter() - t
-            for k in ("start", "end", "locations", "probability", "word"):
+            for k in ("start", "end", "locations", "probability", "word", "method", "windows"):
                 if k in r:
                     extra[k] = r[k]
             if r["status"] == "ok":
