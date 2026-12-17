@@ -2,7 +2,7 @@
 
 [Comparison specified before enrollment](questions.md) · [Two-picture sample](sources.json) · [Ordinary exercises](dictionary.json) · [Source preparation](../../../research/glyph_composition/dictionary.py)
 
-The new picture sample comprises 37 development and 91 test families. Each has four requests, two questions in each language, with the order of the two requested forms reversed. Each request is asked again after moving the drawings but leaving the surrounding text in place. At least one requested picture in each family is absent from the illustrated training material. In 18 development and 34 test families both are absent. The title occurs in the training text for 21 and 45 families respectively. A repeated title can come with a new drawing.
+The new picture sample comprises 37 development and 91 test families. Each has four requests, two questions in each language, with the order of the two requested forms reversed. Each request is asked again after moving the drawings but leaving the surrounding text in place. At least one requested picture in each family is absent from the illustrated training material. In 18 development and 34 test families both are absent. The bibliographic family occurs among training catalogue exercises for 21 and 45 families respectively. This indicator alone does not establish that the identical title was present.
 
 The broader development set includes all 2,048 archived exercises in 1,033 families. There are 399 single-picture questions, 664 pairs, 299 series, 599 field requests and 87 formations. The longest combined input takes 1,684 visual positions. Each original prompt and answer was restored and checked before the two sets of records were stored separately. The answers do not enter the inference input.
 
