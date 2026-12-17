@@ -1,0 +1,29 @@
+# Does a smaller visual writer answer faster?
+
+[Weight sharing](../tied-writing/protocol.md) · [News](../tied-writing/news.md) · [First implementation](../../../radial/stream_visible_steps.py) · [Earlier recurrent writer](../folded-writing/)
+
+The recurrent writer took 89.6 s on a batched English–Chinese news translation pass. A larger visual writer took 70.2 s. This comparison combined different output lengths, weights and execution. Here we hold the actual writer fixed. We ask whether a **single interactive answer** can avoid repeated dispatch of the layers that perceive and generate pen strokes.
+
+## Intervention
+
+Use only the terminal Tied writer from the registered training run. Preserve the input camera, prompt, page encoder, event representations, weights, candidate support and spelling layer. Compare the standard single-request API with a single-owner GPU execution of the same event loop. Use the ordinary precision of that API. Do not carry any state or answer from one input to the next. Reuse the allocated arrays. A prefix for a resumed answer must consist of its genuine ink and event boundaries.
+
+[CUDA graphs](https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/) reduce kernel dispatch costs. [Static transformer caches](https://huggingface.co/docs/transformers/en/kv_cache) use preallocated histories. Our history also needs to distinguish two kinds of addresses. One chooses a drawing from a hierarchical distribution over pictures. The other locates a whole interval in the observed source. The model consumes the pixels of either event on its next step.
+
+Record the eight causal layers on a fixed memory with hidden unused history and page slots. Use one time position per decision. Permit a fixed-width group search on the drawing distribution **only with a certificate**. Every untouched group's probability is an upper bound for every drawing in it. Recompute the original drawing decision if the bound does not exclude a tie. Use the original interval decision, including its strict frontier check, for lifted regions. Do not speculate past the end of a reply or feed a proposed spelling. Check feedback of drawings, lifts, both controls and a changed visible prefix before relying on the method. The mathematical argument applies to exact distributions. Masking or changing a matrix dimension can alter a floating computation.
+
+## Fixed evaluation
+
+After the primary Tied decisions and interface check have closed, bind those receipts, the terminal weights and the following inputs, with no reading of the target files for this test. The documents have already served in the main study. This is an implementation comparison.
+
+* Take the first 32 distinct documents per direction of the [screened WMT20](../tied-writing/news.json) sequence. Use the first eligible sentence per document, the existing input and the 192-decision cap.
+* In each of the four article collections used for the writer's reading test, take the first 16 articles in the existing order. Use the first question, once with the original clean print and once with the original degraded print. Use the same continuation of the printed passage and the existing 48-decision cap.
+* Keep the 64 translations and all 128 photographed requests, including errors, caps and unusual lengths. Keep the two prints of an article together. A request begins with its actual typed prompt or original encoded image and question. Time ends after the complete answer and optional spelling are available in memory, without file writing. Include input preparation and every required output conversion. No model batching or reuse of earlier questions.
+
+Use the same restored model on one RTX 4090 D. Account separately for model loading, capture, warm-up, learned entries, physical tables, temporary storage and GPU peak. Perform one full warm-up, then three timed passes per implementation. Alternate the order of the two complete passes, reference first for the first timed repetition. Bracket each pass with the board counter. Report both median passes and individual response latencies, including the 95th percentile and any extra cost of rare choices. Store all records privately. Publish only aggregate statistics, code and hashes.
+
+Check each run against the first ordinary response on that input. Compare the input stream, action sequence, source intervals, stop condition, answer images and spelling. Preserve and report numerical differences, including event log probabilities and interval certificates. Require every comparison above to agree on discrete outputs before transferring any quality interpretation. Count discrepancies from accelerator precision separately. This is a comparison with the ordinary **single-call** execution. No assumption of identity with a batched training evaluator.
+
+For a serving recommendation require the discrete check, repeat agreement and a lower 95% limit above 1.5 for total time ratio on **each** of translations and the printed requests. Resample complete documents 10,000 times within direction or collection with PCG64 seed 618402. Take the median pass sum on each resample separately for each implementation, then divide ordinary by capture. Require a lower median response in each direction and each article collection. Report board measurements independently. Otherwise retain the ordinary execution. A speed ratio here is conditional on this writer and these hardware and input choices. It does not compare translation quality with a much larger model.
+
+Any preflight before final training may only use a disconnected fixture and original training assets. Never select the trained checkpoint by the speed or accuracy of an example. Allow one CPU core, no swap, 20 GiB host and 19 GiB allocated device memory for a single GPU phase of at most 90 minutes. CPU preparation and readback have one core, at most 8 GiB and one hour each. Keep previous schedules and outcomes unchanged.
