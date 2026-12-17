@@ -8,6 +8,7 @@ from equisymbol.visual_system import VisualSystem
 from research.alphabet_attention import emit as stream
 from research.emit_stream_inline import cpu, receipt
 from research.stream_legend import sha, read, write
+from research.page_flow import compare as cost
 from . import requests as q, reserve as r, analysis as a
 
 OUT = r.PUBLIC / "selection.json"
@@ -16,6 +17,45 @@ MODEL = r.PRIVATE.parent / "one-model" / "reading" / "model"
 STOCK_SHA = "2da2f00523ea2eb7fcaf41e7587ffc85eea10e7896c4bff65098cddf999fb7c3"
 FAST = stream.PUBLIC / "result.json"
 FAST_SHA = "17d1a19180323651fe7790a2da3a30e54c31659028336edad1efaf919722662d"
+
+
+RULE = "9a101a546f252e4e2deea91c4127a41f6b1e2f0f61b58cdb48287fc498e312b8"
+
+
+def execution(receipt):
+    """Allow an alternate execution only on byte parity and paired acceleration."""
+    if sha(r.PUBLIC / "model.md") != RULE:
+        raise ValueError("The visual deployment rule changed")
+    trial = read(cost.t.TRIAL)
+    if sha(cost.t.TRAIN) != trial["ledger"] or trial["bindings"]["previous"] != read(FAST)["answers"]:
+        raise ValueError("Training trial on different inputs")
+    if not trial["admitted"]:
+        if sha(cost.t.TRIAL) != receipt:
+            raise ValueError("The failed preflight itself must be supplied")
+        return False
+    if sha(cost.OUT) != receipt:
+        raise ValueError("The signed performance check is required")
+    evidence = read(cost.OUT)
+    assert evidence["bindings"] == cost.authenticate(sha(cost.t.TRIAL), FAST_SHA)[2]
+    assert evidence["ledger"] == sha(cost.LOG)
+    return permitted(evidence)
+
+
+def permitted(evidence):
+    d = evidence["decision"]
+    agree = evidence["result"]
+    paired = evidence["comparison"]
+    permit = (
+        agree["calls"] == agree["identical"] == 4096
+        and agree["scans"] == 1024
+        and d["same_device"]
+        and d["repeatable"]
+        and d["parameters"] == 21_156_826
+        and all(paired[v]["ratio"] > 1 for v in ("clean", "jpeg"))
+    )
+    if permit is not d["deploy"]:
+        raise ValueError("Inconsistent page reader deployment test")
+    return permit
 
 
 def sources(winner):
@@ -37,10 +77,9 @@ def sources(winner):
         parameters=v["inventory"]["total"],
         storage=sum(z["bytes"] for z in v["files"].values()),
     )
-    if winner == STOCK_SHA:
-        return {a.CANDIDATE: old}
-    if winner != FAST_SHA or sha(FAST) != winner:
-        raise ValueError("Unrecognized deployment")
+    if sha(FAST) != FAST_SHA:
+        raise ValueError("The Interaction benchmark changed")
+    use_flow = execution(winner)
     studied = read(FAST)
     assert (
         studied["decision"]["deploy"] is True
@@ -52,6 +91,8 @@ def sources(winner):
     return {
         a.CANDIDATE: dict(
             inference="runs",
+            page="flow" if use_flow else "streamed",
+            clock=winner,
             release=FAST_SHA,
             archive=studied["answers"],
             parameters=spec["inventory"]["total"],
@@ -70,7 +111,8 @@ def restore(spec, device):
     if spec["release"] == FAST_SHA:
         bundle = read(stream.STUDY.freeze)
         model, inventory = stream.transfer.load(bundle["bindings"]["assembly"], "interaction", device)
-        reader = stream.AlphabetReader(model, capture=device.type == "cuda")
+        cls = {"flow": cost.t.f.FlowReader, "streamed": stream.AlphabetReader}[spec["page"]]
+        reader = cls(model, capture=device.type == "cuda")
         register = stream.base.hash_cells(reader.register)
         assert register == bundle["register"] and inventory == bundle["models"]["streamed"]["inventory"]
         return reader, inventory, register, reader.aux_bytes
@@ -89,6 +131,9 @@ def choice(plan, winner):
             for p in [
                 __file__,
                 *stream.CODE,
+                *cost.t.CODE,
+                cost.__file__,
+                r.PUBLIC / "model.md",
                 str(r.PUBLIC / "protocol.md"),
                 *(
                     str(Path(__file__).with_name(f + ".py"))
