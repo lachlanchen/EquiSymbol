@@ -1,6 +1,6 @@
 # Where does the answer start and end?
 
-[Registration](protocol.md) · [Model](release.json) · [Address preservation](positions.md) · [Answers](freeze.json) · [Analysis](result.json) · [Original inputs](../context-words/fresh.md) · [Camera speed](focused-result.md) · [Training](training.md) · [Code](../../../equisymbol/phrases.py)
+[Ask the reader](reading-room.md) · [Registration](protocol.md) · [Model](release.json) · [Address preservation](positions.md) · [Answers](freeze.json) · [Analysis](result.json) · [Original inputs](../context-words/fresh.md) · [Camera speed](focused-result.md) · [Training](training.md) · [Code](../../../equisymbol/phrases.py)
 
 With the original mapping between runs of marks and word representations, Bound located both answers on **152 and 149** articles in the two typefaces, against 98 and 97 for Permuted. Bound spelled 426 and 450 of 770 answers. The 2.13-billion-parameter generator spelled 298 and 291.
 

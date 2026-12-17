@@ -4,6 +4,14 @@
 
 # EquiSymbol
 
+[**Reading room**](evidence/stream-v1/visual-phrases/reading-room.md) · [What the camera keeps](evidence/stream-v1/visual-phrases/theory.md) · [385 articles, two typefaces](evidence/stream-v1/visual-phrases/) · [When the same computation runs faster](evidence/stream-v1/visual-phrases/focused-result.md)
+
+The 20.52-million-parameter phrase reader keeps a source image and a working sequence of marks. You can edit one mark, ask about the page and carry a selection directly into a new page. In a comparison on 770 questions it spelled 426 and 450 answers on two prints. Qwen3-VL-2B-Instruct spelled 298 and 291. The study covers passage selection. Accuracy was low on Chinese reviews and the full comparison missed its target for matching quality across every collection.
+
+[![The phrase reader finds 小陈 in a printed Chinese paragraph. The answer appears as both the original image and a spelling.](evidence/stream-v1/visual-phrases/browser/river.png)](evidence/stream-v1/visual-phrases/reading-room.md)
+
+The experimental reader uses a trained local export. For a packaged reader and writer with the earlier weights, see version 0.10.
+
 [**Visual reader and writer 0.10**](evidence/stream-v1/visual-language/) · [One offline model, with original replies](evidence/stream-v1/one-model/) · [Reading scores by collection](evidence/stream-v1/visual-reading/) · [Actual translation output](evidence/stream-v1/visual-language/studio/ink.png)
 
 [**Ask several questions about one page**](evidence/stream-v1/page-session/browser/) · [Chinese page](evidence/stream-v1/page-session/browser/river.png) · [A confident mistake](evidence/stream-v1/page-session/browser/coat.png)
