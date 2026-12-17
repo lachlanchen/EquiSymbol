@@ -1,11 +1,9 @@
-from types import SimpleNamespace
 
 import numpy as np
 import pytest
 import torch
-from torch import nn
 
-from equisymbol.reading_schedule import Camera, Lines, RunOrder, lengths, reduce_by_run, split
+from equisymbol.reading_schedule import RunOrder, lengths, reduce_by_run, split
 from equisymbol.phrase_reader import Field, Reader, distribute
 
 
@@ -64,20 +62,3 @@ def test_full_net():
     assert torch.equal(s(f).argmax(-1), r(f).argmax(-1))
     with pytest.raises(ValueError):
         RunOrder(r.train())
-
-
-def test_dynamic_camera():
-    bands = SimpleNamespace(
-        body=nn.Sequential(nn.Conv2d(1, 4, (32, 3), stride=(1, 2), padding=(0, 1)), nn.SiLU()),
-        locate=nn.Conv2d(4, 3, 1),
-        dtype=torch.float32,
-        device=torch.device("cpu"),
-    )
-    reference = Camera(bands)
-    actual = Lines(bands)
-    for b, w in [(1, 72), (3, 46), (10, 78), (1, 2000)]:
-        x = torch.randint(0, 256, (b, 32, w), dtype=torch.uint8)
-        a = actual(x.numpy())
-        assert all(torch.equal(i, j) for i, j in zip(a, reference(x), strict=True))
-    with pytest.raises(ValueError):
-        actual(torch.zeros(1, 31, 75, dtype=torch.uint8))

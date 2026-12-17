@@ -77,47 +77,6 @@ class RunOrder(nn.Module):
         return joint(a, b, left, right, select.length, field.sizes[:, 0], field.sizes.sum(-1))
 
 
-class Camera(nn.Module):
-    """Retain the existing convolution shapes. No dummy columns or invalid guard bands."""
-
-    def __init__(self, bands):
-        super().__init__()
-        self.body = bands.body
-        self.locate = bands.locate
-        self.precision = bands.dtype
-
-    def forward(self, raw):
-        x = raw.to(self.precision) / 255.0
-        z = self.body(x.unsqueeze(1))
-        return self.locate(z).squeeze(2).transpose(1, 2).float(), z.squeeze(2).transpose(1, 2)
-
-
-class Lines:
-    """One sequence of tensor operators, replayed at each actual image size."""
-
-    @torch.inference_mode()
-    def __init__(self, bands):
-        self.device = bands.device
-        code = Camera(bands).eval()
-        example = torch.zeros((2, 32, 192), dtype=torch.uint8, device=bands.device)
-        # Only the camera's tensor path is traced. Shape logic, thresholds
-        # and all image-dependent branching stay in the original decoder.
-        self.compiled = torch.jit.trace(code, example, check_trace=False)
-        for n, w in ((2, 192), (1, 74), (3, 256)):
-            test = torch.arange(n * 32 * w, device=self.device, dtype=torch.uint8).view(n, 32, w)
-            expected = code(test)
-            for a, b in zip(self.compiled(test), expected, strict=True):
-                if not torch.equal(a, b):
-                    raise ArithmeticError("Changed camera states")
-
-    @torch.inference_mode()
-    def __call__(self, grid):
-        x = torch.as_tensor(grid, device=self.device)
-        if x.ndim != 3 or x.shape[1] != 32 or x.dtype != torch.uint8:
-            raise ValueError("Expected 32-row grey line images")
-        return self.compiled(x)
-
-
 class Schedule(Engine):
     """Each open page owns only the same optical packet as Engine.
 
@@ -130,7 +89,7 @@ class Schedule(Engine):
         if base.device.type != "cuda":
             raise ValueError("Use the ordinary CPU reader without recorded graphs")
         planned = copy(base)
-        planned.bands = Lines(base.bands)
+        # Preserve the original camera including every crop and input conversion.
         execution = prepared(base.attention)
         execution.net = RunOrder(execution.net).eval()
         # The original attention may own additional compiled views. Its
