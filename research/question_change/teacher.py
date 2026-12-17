@@ -25,7 +25,11 @@ FILES = ("teacher.py", "targets.py", "align.py", "paths.py")
 BLOCK = 32
 BATCH = 32
 LIMIT = 7200
-TALLY = 559892482
+CHECKPOINT = 559892482
+# This release also stores the old 1024 x 1024 sentence pooler. QA uses
+# the hidden states at every token. The two tensors are absent by design.
+UNUSED = {"roberta.pooler.dense.bias": (1024,), "roberta.pooler.dense.weight": (1024, 1024)}
+TALLY = CHECKPOINT - (1024 * 1024 + 1024)
 
 
 @dataclass
@@ -101,8 +105,16 @@ def restore(device):
         local_files_only=True,
         output_loading_info=True,
     )
-    if any(details.get(k) for k in ("missing_keys", "unexpected_keys", "mismatched_keys", "error_msgs")):
+    if set(details["unexpected_keys"]) != set(UNUSED) or any(
+        details.get(k) for k in ("missing_keys", "mismatched_keys", "error_msgs")
+    ):
         raise ValueError("Instructor failed strict restoration")
+    from safetensors import safe_open
+
+    with safe_open(str(d.assets() / "model.safetensors"), framework="pt") as weights:
+        shapes = {name: tuple(weights.get_slice(name).get_shape()) for name in weights.keys()}
+    if shapes != {name: tuple(t.shape) for name, t in net.state_dict().items()} | UNUSED:
+        raise ValueError("Expected the complete QA network plus the two archived sentence projections")
     assert sum(p.numel() for p in net.parameters()) == TALLY
     return net.eval().requires_grad_(False).to(device)
 
@@ -250,6 +262,8 @@ def main(pin, trial=None):
         model=d.MODEL,
         revision=d.REVISION,
         parameters=TALLY,
+        archived_parameters=CHECKPOINT,
+        unused_shapes={name: list(shape) for name, shape in UNUSED.items()},
         order=signature(batches),
         steps=len(batches),
         projector=hashlib.sha256(projection.numpy().tobytes()).hexdigest(),
