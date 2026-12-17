@@ -12,14 +12,15 @@ from research.answer_prediction import train
 from research.printed_questions import emit as primary
 from research.stream_legend import read, write, sha
 from research.stream_exam_kit import load_rows, save_rows
-from . import reserve as r, requests as q
+from . import reserve as r, requests as q, selection
 
 OUT = r.PUBLIC / "generator.json"
 PATH = r.PRIVATE / "generator.jsonl.gz"
 CLOCK = r.PRIVATE / "generator-clock.jsonl.gz"
 
 
-def bind(plan, earlier):
+def bind(plan, earlier, deployment):
+    assert selection.verified(deployment)["plan"] == plan
     if not __debug__ or sha(q.OUT) != plan or sha(primary.OUT) != earlier:
         raise ValueError("Need the original generator completion and independent request seals")
     old = read(primary.OUT)
@@ -27,7 +28,11 @@ def bind(plan, earlier):
     assert b["requests"] == q.EARLIER and b == primary.bind(q.EARLIER, b["earlier"])
     assert old["parameters"]["sha256"] == read(q.prep.OUT)["bindings"]["files"]["model.safetensors"]
     return dict(
-        plan=plan, earlier=earlier, code=sha(__file__), dependencies={k: sha(k) for k in primary.CODE}
+        plan=plan,
+        deployment=deployment,
+        earlier=earlier,
+        code=sha(__file__),
+        dependencies={k: sha(k) for k in primary.CODE},
     )
 
 
@@ -50,7 +55,7 @@ def check(pin):
         raise ValueError("Unverified response plan")
     data = read(OUT)
     b = data["bindings"]
-    assert b == bind(b["plan"], b["earlier"])
+    assert b == bind(b["plan"], b["earlier"], b["deployment"])
     p = data["parameters"]
     assert p == read(primary.OUT)["parameters"]
     assert data["storage"] == inventory(p["sha256"])
@@ -75,12 +80,12 @@ def check(pin):
 
 
 @torch.inference_mode()
-def main(plan, earlier):
+def main(plan, earlier, deployment):
     start = perf_counter()
     train.bounds(20, True)
     if any(p.exists() for p in (PATH, CLOCK, OUT)):
         raise FileExistsError("Keep original predictions")
-    b = bind(plan, earlier)
+    b = bind(plan, earlier, deployment)
     calls, docs = q.inputs(plan)
     documents = {d["id"]: d for d in docs}
     photos = q.page_bytes(docs)
@@ -126,7 +131,7 @@ def main(plan, earlier):
             )
         last = train.energy(owner.gpus)
         assert len(rows) == 6 * len(docs) and len(timings) == 768
-        assert b == bind(plan, earlier)
+        assert b == bind(plan, earlier, deployment)
         h = save_rows(PATH, rows)
         t = save_rows(CLOCK, timings)
         assert rows == list(load_rows(PATH, h)) and timings == list(load_rows(CLOCK, t))
