@@ -105,3 +105,34 @@ def test_training():
             assert net.book.centers.grad is None and net.triples.roles.grad is not None
             assert net.predict.weight.grad.norm() > 0 and table[-1] > 0
     assert not any(p.grad is not None for p in teacher.parameters())
+
+
+def test_export_and_independent_grid(tmp_path):
+    from equisymbol.grid_reader import GridExecution
+    from . import train
+    import numpy as np
+
+    w = basic()
+    model = Reader(49, train_projection=True)
+    file = tmp_path / "reader.safetensors"
+    joint = train.export(model, file)
+    raw = train.load_file(str(file))
+    assert not any(k.startswith(("book.", "predict.")) for k in raw)
+    optical = Reader().eval().requires_grad_(False)
+    optical.load_state_dict(raw)
+    a = GridExecution(joint)
+    b = GridExecution(optical)
+    assert not optical.inventory()["assignments"]
+    assert joint.inventory()["assignments"] > 0
+
+    class Unexpected:
+        def __len__(self):
+            raise AssertionError("Read a lexical property")
+
+    x = w.optics[0, :23]
+    structure = w.layout[0, :23].numpy()
+    assert a(Unexpected(), x, structure, 4) == b(None, x, structure, 4)
+    erased = GridExecution(optical, blind=True)
+    assert erased(None, x, structure, 4) == erased(None, torch.randn_like(x), np.ones_like(structure), 4)
+    with pytest.raises(FileExistsError):
+        train.export(model, file)

@@ -168,8 +168,12 @@ def export(model, file):
     check = Reader(len(model.book.codes)).eval().requires_grad_(False)
     if file.exists():
         raise FileExistsError(file)
-    save_file(state, str(file))
-    check.load_state_dict(load_file(str(file)))
+    extension = file.with_name("book.safetensors")
+    if extension.exists():
+        raise FileExistsError(extension)
+    save_file({k: v for k, v in state.items() if not k.startswith("book.")}, str(file))
+    save_file({k: v for k, v in state.items() if k.startswith("book.")}, str(extension))
+    check.load_state_dict(load_file(str(file)) | load_file(str(extension)))
     assert all(torch.equal(state[k], v) for k, v in check.state_dict().items())
     assert check.inventory()["floating"] == sum(v.numel() for v in check.parameters())
     return check
@@ -253,9 +257,7 @@ def fit(arm, trial, cursor=None):
             replay = frozen.cpu()(sample)
             assert torch.equal(replay, model.cpu()(sample))
             grid = Reader().eval().requires_grad_(False)
-            grid.load_state_dict(
-                {k: v for k, v in frozen.state_dict().items() if not k.startswith("book.")}
-            )
+            grid.load_state_dict(load_file(str(weights)))
             optic = grid(sample)
             assert torch.equal(optic, frozen.images(sample.optics, sample.layout, sample.sizes))
             assert torch.equal(optic, model.images(sample.optics, sample.layout, sample.sizes))
@@ -276,6 +278,9 @@ def fit(arm, trial, cursor=None):
             grid=grid.inventory(),
             weights=d.digest(weights),
             bytes=weights.stat().st_size,
+            book_weights=d.digest(root / "book.safetensors"),
+            book_bytes=(root / "book.safetensors").stat().st_size,
+            grid_final=save.signature(grid),
             final=save.signature(frozen),
             export_check=dict(
                 rows=len(replay), precision="cpu-float32", logits_equal=True, grid_equal=True
