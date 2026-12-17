@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Reading room · EquiSymbol</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="35"
+          height="36"
+          viewBox="0 0 36 36"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+        >
+          <path d="M3 14V4h10M23 4h10v10M33 22v10H23M13 32H3V22" />
+          <path d="M10 17h16M10 22h16M10 12h10" stroke-linecap="square" />
+          <path d="M23 12h3" stroke="#de5e36" />
+        </svg>
+        <b>EquiSymbol</b><span>Reading room</span>
+      </div>
+      <div class="system">
+        <span class="dot"></span
+        ><span id="model" title="Single model loaded on this computer">Checking weights…</span>
+        <button id="help" aria-label="Guide to the reading room">?</button>
+      </div>
+    </header>
+    <main>
+      <section class="rack" aria-label="Page sources">
+        <div class="row">
+          <button class="primary" id="add"><span aria-hidden="true">＋</span> Open a page</button>
+          <span class="examples">Try</span>
+          <button data-demo="letter">Lost notebook</button>
+          <button data-demo="river" lang="zh">明信片</button>
+          <button data-demo="coat">Red coat</button>
+        </div>
+        <button class="minimal" id="discard" disabled>Clear page</button>
+      </section>
+      <aside role="alert" hidden id="error"></aside>
+      <div id="waiting" role="status" class="caption">Opening the model…</div>
+      <div id="surface" hidden>
+        <section class="column">
+          <article class="panel" id="source">
+            <div class="label">
+              <div><span>01</span> Source page</div>
+              <strong id="input-kind"></strong>
+            </div>
+            <div id="paper" class="paper">
+              <canvas
+                id="photograph"
+                aria-label="Original input, with any selected span highlighted"
+              ></canvas>
+            </div>
+            <div class="foot">
+              <span id="spatial"></span><button class="minimal" id="unmark">Show unmarked</button>
+            </div>
+          </article>
+          <article class="panel" id="field">
+            <div class="label">
+              <div><span>02</span> Glyph stream</div>
+              <div class="tabs" id="layer" aria-label="Visible layer">
+                <button data-layer="observed">Original</button>
+                <button data-layer="working" aria-pressed="true">Working</button>
+              </div>
+            </div>
+            <div class="foot compact">
+              <span class="caption" id="extent"></span><span id="offset"></span>
+            </div>
+            <div id="marks" aria-label="Select a mark to examine or replace"></div>
+            <div class="foot">
+              <span class="caption"><i></i> Selection <i class="changed"></i> Edited</span>
+              <button id="export" class="minimal">Save glyphs ↓</button>
+            </div>
+            <section id="inspector" aria-label="Edit this working mark" hidden>
+              <div class="row">
+                <figure>
+                  <img id="original" alt="Original mark" />
+                  <figcaption>Original</figcaption>
+                </figure>
+                <span aria-hidden="true">→</span>
+                <figure>
+                  <img id="proposal" alt="Working mark" />
+                  <figcaption>Working</figcaption>
+                </figure>
+                <div class="grow">
+                  <b id="which"></b>
+                  <p class="caption" id="coords"></p>
+                  <button id="undo" class="minimal">Restore mark</button>
+                </div>
+                <button class="minimal" id="done" aria-label="Close inspector">✕</button>
+              </div>
+              <form id="revise">
+                <label for="replacement">Replace with</label>
+                <input id="replacement" size="3" maxlength="4" autocomplete="off" placeholder="字" />
+                <button class="primary">Apply</button><span>or</span>
+                <button type="button" id="swap">Image…</button>
+              </form>
+              <input type="file" accept="image/png,image/jpeg,image/webp" id="insert" hidden />
+              <p class="caption">Only the working mark changes. Ask again to see its effect.</p>
+            </section>
+          </article>
+        </section>
+        <section class="column">
+          <article class="panel" id="tools">
+            <div class="label">
+              <div><span>03</span> Ask this page</div>
+              <div class="tabs" id="action" aria-label="Task">
+                <button data-action="read" aria-pressed="true">Point</button>
+                <button data-action="write">Write</button>
+                <button data-action="fill" hidden>Fill</button>
+              </div>
+            </div>
+            <form id="inquiry">
+              <label for="prompt" id="mode">Find a passage in the source.</label>
+              <textarea
+                rows="2"
+                id="prompt"
+                required
+                placeholder="Ask about something visible here…"
+              ></textarea>
+              <div id="alternates" class="row"></div>
+              <div id="window" hidden>
+                <label for="left">From</label> <input type="number" id="left" min="0" />
+                <label for="right">to</label> <input type="number" id="right" min="1" />
+                <span class="caption">End excluded</span>
+              </div>
+              <div class="row split">
+                <label><input type="checkbox" id="spell" checked /> Suggest spelling</label>
+                <button id="send" class="primary">
+                  Read page <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </form>
+          </article>
+          <article class="panel" id="result">
+            <div class="label">
+              <div><span>04</span> Visual reply</div>
+              <strong id="duration"></strong>
+            </div>
+            <div id="answer" aria-live="polite"></div>
+          </article>
+          <div id="history"></div>
+        </section>
+      </div>
+      <div id="empty" hidden>
+        <h1>Read a page as pictures.</h1>
+        <p>Open an image, type a passage or bring back a saved glyph stream.</p>
+      </div>
+    </main>
+    <footer>
+      <span id="version">EquiSymbol</span
+      ><span>Local inference · One open page · Experimental answers</span>
+    </footer>
+    <dialog id="picker">
+      <div class="label">
+        <h2>Open a page</h2>
+        <button class="minimal" data-dismiss aria-label="Close">✕</button>
+      </div>
+      <form id="load">
+        <label for="encoding">Input</label>
+        <select id="encoding">
+          <option value="image">Page image</option>
+          <option value="text">Typed passage</option>
+          <option value="print">Render type as an image</option>
+          <option value="tokens">Native token IDs</option>
+          <option value="frames">Numbered glyph frames</option>
+          <option value="walsh">EquiSymbol packet</option>
+        </select>
+        <p class="caption" id="instructions"></p>
+        <input type="file" id="document" />
+        <textarea
+          rows="5"
+          id="passage"
+          hidden
+          placeholder="Text for the source page…"
+          aria-label="Source text"
+        ></textarea>
+        <button class="primary">Read marks</button>
+      </form>
+    </dialog>
+    <dialog id="manual">
+      <div class="label">
+        <h2>How to read a page</h2>
+        <button class="minimal" data-dismiss aria-label="Close">✕</button>
+      </div>
+      <p>
+        Open an image or paste it into the main window. A camera finds the marks. The original row
+        retains the actual cuts. The working row can contain proposed shapes, blank positions and
+        unknown marks.
+      </p>
+      <p>
+        <b>Point</b> returns a selection of the page. <b>Write</b> generates new marks, which can be
+        wrong even when they are legible. If spelling would lose an unknown mark, use the pictures
+        instead. A spelling alone cannot recover the original shapes.
+      </p>
+      <p>
+        Click a mark to inspect or replace it. Positions start at zero. Orange tracks the selected
+        answer. Save the numbered PNG frames to reuse the marks on another page. A packet holds token
+        IDs for an unambiguous spelling.
+      </p>
+      <p class="caption">
+        All processing is local. The next opened page replaces the previous one, including other tabs.
+        Clear the page before leaving a shared browser. The examples use the same model as your own
+        input.
+      </p>
+    </dialog>
+  </body>
+</html>
