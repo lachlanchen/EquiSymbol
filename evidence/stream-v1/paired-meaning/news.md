@@ -1,0 +1,14 @@
+# Fresh translation of pictured news
+
+Use the [WMT21 news test set](https://www.statmt.org/wmt21/translation-task.html) from the [official archive](https://github.com/wmt-conference/wmt21-news-systems/tree/f41750dadbf2ba6ab01ca5380347d253298a3427/xml). Keep only the main task's original-language news documents. The two XML files include challenge sets, candidate systems and, in one direction, a second reference. Exclude all testsuite documents and take only src and ref A in publication order. Verify each document, original language, reference language, segment number and count.
+
+| File | Documents | Segments | SHA-256 |
+|---|---:|---:|---|
+| newstest2021.zh-en.all.xml | 156 | 1,948 | e9bf89d6f3baeade332814d323bd1819bda82abb873a99d1d38bc36b25464344 |
+| newstest2021.en-zh.all.xml | 68 | 1,002 | 3a8d1efb8e0a7a2847ec236eac5677d8b48523611e702699eee694d1e5cce8ba |
+
+Follow the [WMT20 protocol](../tied-writing/news.md), adding both sides of its selected rows to the exclusion list. Screen the full earlier learning collections for exposures, then retain first occurrences, Chinese source first. Freeze the addresses of both directions before fitting on the established training mix. No later addition to that mix can be evaluated on this reservation without screening it first. At least 48 documents and 256 admitted sentences per direction are needed for the paired comparison. Only 68 English documents exist before screening. Report all exclusions. An exact match screen cannot rule out related events, partial matches or prior exposure of unrelated models.
+
+Use the published pictured request and greedy 192-action budget. Seal all models' original answers in both directions before opening any reference for scoring. Give a failed stop zero and an ended answer its sentence chrF₂ on a zero-to-one scale. Report endings and exact matches. Compare with the next admitted answer from a different document in the same direction in circular order. Use direction-specific sentence means and their equal-weight average. Resample whole documents with replacement 10,000 times, pairing all models on common draws with PCG64 seed 603521, Chinese source first. Use the sampled sentence denominator and percentile 95% limits. This evaluation differs from the WMT system ranking.
+
+For a claim about cross-language prediction require positive lower limits on the macro gain over an equally trained control, a nonnegative point difference in both directions, positive lower limits against the wrong-document control in each direction and at least 90% valid endings in each direction. Report the comparison to the larger writer separately. Preservation requires both directional lower limits against it to exceed −0.02. Record all trainable and deployed parameters and elapsed training and decoding times. Keep this evaluation separate from the WMT19 and WMT20 development comparisons.
