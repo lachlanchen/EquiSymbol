@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Writing desk · EquiSymbol</title>
+    <link rel="stylesheet" href="/write.css" />
+    <script src="/write.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="/write"
+          ><svg
+            width="32"
+            height="32"
+            viewBox="0 0 36 36"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+          >
+            <path d="M3 14V4h10M23 4h10v10M33 22v10H23M13 32H3V22" />
+            <path
+              d="M10 17h16M10 22h16M10 12h10"
+              stroke-linecap="square"
+            /></svg
+          >EquiSymbol</a
+        >
+        <nav>
+          <a href="/study">Book desk</a><a href="/">Reading room</a
+          ><button class="quiet" id="guide">How to use</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <p class="label">Visual language &nbsp; / &nbsp; Experimental</p>
+          <h1>Writing desk</h1>
+          <p class="lead">
+            Read a page, follow the ink and change a mark before the next
+            decision.
+          </p>
+        </div>
+        <span id="model">Connecting locally…</span>
+      </div>
+      <div id="message" role="status" aria-live="polite" hidden></div>
+      <div class="cols">
+        <section class="card" aria-labelledby="prompt">
+          <div class="line">
+            <h2 id="prompt"><em>01</em> Your input</h2>
+            <button id="clear" class="quiet">Reset</button>
+          </div>
+          <p class="support">
+            Add a page above your question or type the whole prompt. Input order
+            and line breaks are preserved.
+          </p>
+          <div id="question"></div>
+          <details id="other">
+            <summary>Second field <small>optional</small></summary>
+            <p>
+              The model reads this separately. For passage questions, keep the
+              page and question together above.
+            </p>
+            <div id="source"></div>
+          </details>
+          <div class="rule settings">
+            <label
+              >New decisions
+              <input
+                type="number"
+                id="maximum"
+                min="1"
+                max="256"
+                value="48" /></label
+            ><label
+              ><input type="checkbox" id="spell" checked /> Read as text</label
+            >
+          </div>
+          <div class="controls">
+            <button type="button" id="preview">Inspect input</button
+            ><button class="primary" id="write">Write <span>→</span></button>
+          </div>
+          <div id="inview" hidden>
+            <h3>What the model sees</h3>
+            <p>
+              Select any cell to change its image. Gold dots mark your edits.
+              Positions start at one.
+            </p>
+            <div id="inputs"></div>
+            <div class="line">
+              <span id="edits"></span
+              ><button id="undo" class="quiet">Undo last edit</button>
+            </div>
+          </div>
+        </section>
+        <section class="card output" aria-labelledby="reply">
+          <div class="line">
+            <h2 id="reply"><em>02</em> Visual reply</h2>
+            <span id="stop"></span>
+          </div>
+          <div id="empty">
+            <svg
+              width="168"
+              height="84"
+              viewBox="0 0 168 84"
+              stroke="currentColor"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 20V10H16M6 64v10h10m146-54V10h-10m10 54v10h-10"
+                stroke-width="2"
+              />
+              <path
+                d="M3 58H165M3 26H165M16 9v66M62 9v66M108 9v66M154 9v66"
+                stroke-dasharray="2 4"
+              />
+              <path
+                stroke-width="3"
+                stroke-linejoin="round"
+                d="M24 58l13-32h4l13 32M29 47h20M73 39v-9h26v9m-14-15v6m-9 8h17l-8 6v11q0 5-7 2m-8-10h31"
+              />
+              <path stroke-width="2" stroke="#c78338" d="M121 26v32" />
+            </svg>
+            <strong>Your answer will appear here</strong>
+            <p>
+              Each mark comes from a learned drawing or a region the writer
+              selected in your input.
+            </p>
+          </div>
+          <div id="result" hidden>
+            <p id="stats"></p>
+            <div id="replyMarks"></div>
+            <div class="legend"><span>Drawn</span><span>From input</span></div>
+            <p id="trace">Select a mark to see its origin.</p>
+            <div id="reading">
+              <h3>Optional reading</h3>
+              <output id="transcript" dir="auto"></output>
+              <p id="readingNote"></p>
+            </div>
+            <div class="downloads" id="downloads"></div>
+            <details id="events">
+              <summary>Decision trace</summary>
+              <ol id="actions"></ol>
+            </details>
+            <div id="branch" class="rule">
+              <h3>Continue from the ink</h3>
+              <p>
+                Choose how many decisions to keep. A copied run stays together.
+                You can edit any retained mark.
+              </p>
+              <div class="line">
+                <label for="through">Keep</label
+                ><input
+                  id="through"
+                  type="range"
+                  min="0"
+                  max="1"
+                  value="1"
+                /><output for="through" id="howMany"></output>
+              </div>
+              <div id="kept"></div>
+              <div class="controls">
+                <button id="again">Use reply as input</button
+                ><button class="primary" id="continue">
+                  Continue <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span>Local inference · one CPU thread · no external chat service</span
+        ><span>Experimental answers can be wrong or incomplete.</span>
+      </footer>
+    </main>
+    <dialog id="help">
+      <button class="quiet close">Close ×</button>
+      <h2>Working with glyphs</h2>
+      <h3>Ask about a passage</h3>
+      <p>
+        Attach an upright, horizontal page. In the same field, add a line break
+        and a question, then another line with “Answer briefly using the
+        passage.” The camera finds the lines and marks. Check its cuts with
+        <b>Inspect input</b>.
+      </p>
+      <h3>Try translation</h3>
+      <p>
+        Type “Translate into English.” followed by a new line and a Chinese
+        sentence, or “Translate into Chinese.” and English. The model receives
+        exactly what you enter. Short prompts usually fit best.
+      </p>
+      <h3>Keep an unknown shape</h3>
+      <p>
+        Choose <b>One glyph</b> to keep a single photo intact. A framed PNG
+        preserves all original marks. A reading may miss a glyph or give it the
+        wrong name. Token IDs and EquiSymbol files require a complete reading.
+        They represent the spelling only.
+      </p>
+      <h3>Make a change</h3>
+      <p>
+        Click an input mark to replace it, then write again. To change a reply,
+        choose a boundary and edit the retained ink before continuing. A limit
+        means the model ran out of decisions. A lookup request stays visible and
+        no search is run.
+      </p>
+      <small id="hash"></small>
+    </dialog>
+    <dialog id="edit">
+      <button class="quiet close">Cancel ×</button>
+      <h2 id="editTitle">Replace mark</h2>
+      <div class="editor">
+        <canvas id="sample" width="96" height="96"></canvas
+        ><label
+          >Replacement<input
+            id="replacement"
+            autocomplete="off"
+            placeholder="One character"
+        /></label>
+      </div>
+      <div class="controls">
+        <button id="upload">Use one image</button
+        ><button id="change" class="primary">Apply</button>
+      </div>
+      <p id="editMessage" role="status"></p>
+    </dialog>
+  </body>
+</html>
