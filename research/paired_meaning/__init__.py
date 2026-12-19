@@ -1,0 +1,1 @@
+"""Predict across pictured translations."""
