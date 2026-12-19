@@ -1,0 +1,336 @@
+{
+  "inputs": [
+    "bf9b7d45ab8792afc6aaaf4e13361d11cf438ce5c8aad6f3d879a61b2d4200b1",
+    "ed2d089e656d12443643c45731059d3c12f7e464cb1962907674366228f8dcc2",
+    "0b1deddf5faf690170267d87ba9ec28c305e26a7d12e0e0f3c074f56c3ece414",
+    "61e74b636d3abfae20b8b165fe8b0aa3aab19f588e60121e69cc01041e992fe5"
+  ],
+  "code": {
+    "research/evidence_geometry/grade.py": "0c4673e572b020fca0cd29b8081127ad32f923ffe3af880a4b511b00c7d4eca1",
+    "research/evidence_geometry/emit.py": "8cc3f5a6bedd4dc8ba30260b6f66d3a215197dfa092e67ddc1bc8f3f6e00e437",
+    "research/evidence_geometry/analysis.py": "d04215222f7e1a88cb20f277b76de89483f3c707fcf5b12f5741fd2621910759",
+    "research/reading_confirmation/questions.py": "2f36aa3d78c5495f27862472f35940e63e846b9860c73dfa230854c70dce0acf",
+    "research/reading_confirmation/analysis.py": "fca1cb3312e170b419fd7180d180ac75d0d6782d795943424aecb1337fbc9e83",
+    "research/visual_reading/replay.py": "ef84beeffc5307b1b4722a4b8531dcf3767e4afca3336e3200b7d2702161f2ef",
+    "research/answer_transfer/verify.py": "6168d2acf28eea17d1e2437ce65a5cd0cc3cfebfab3820a94f756036aacf987e",
+    "research/answer_transfer/grade.py": "de3c1d9668b27885bd01144dfdfaf40929f529d6ee5864510ab5da07f4b57818",
+    "research/evidence_geometry/generator.py": "a3f2ad17dd24706bce8fa610e83252e2a61f9afc70e6ff7fee69a434ccf5d74f",
+    "research/printed_questions/emit.py": "4908640f35d9cc44a3abcb5f201a1225968b268562e45648d195a9a0c6241174",
+    "research/context_words/confirmation/generator.py": "9bb8d11e4d6ef36798d3fad5e9484524b9b0f75a326b602e1521233e42a41fc9",
+    "research/visible_language/grade.py": "0ea5b7cf0f0fc21fc6c5bf3f045b196805e1fdd4b18f3494c4cc3ea4471ce35a",
+    "research/visible_language/emit.py": "c80a8561513a8743862e1a06846b87b0d69c2e9074a996b84c405a25b9d6386e",
+    "research/visible_language/release.py": "71df00e64ea120018983b12cdc08140a254ba438ac036a057209e9105243121b"
+  },
+  "release": "95b5a7bc921dc3a9102c6b6a8586df67e7120dba3942326fea202a08ff4683e1",
+  "method": "2b919f2969b7540977d207075f0b15a18445da5885a786cfe8690094e900fa10",
+  "contrasts": {
+    "sans-answer": {
+      "value": 0.001953125,
+      "interval": [
+        -0.021484375,
+        0.025390625
+      ]
+    },
+    "sans-moved": {
+      "value": 0.0,
+      "interval": [
+        -0.021484375,
+        0.021484375
+      ]
+    },
+    "serif-answer": {
+      "value": 0.00390625,
+      "interval": [
+        -0.021484375,
+        0.029296875
+      ]
+    },
+    "serif-moved": {
+      "value": 0.0,
+      "interval": [
+        -0.021484375,
+        0.021484375
+      ]
+    }
+  },
+  "prediction_supported": false,
+  "readers": {
+    "answer": {
+      "tests": {
+        "answer_lexical-sans": {
+          "floor": {
+            "floors": {
+              "exact": -0.021484375,
+              "spelling": -0.021484375,
+              "exact:pair": -0.02734375
+            },
+            "response": 0.34375,
+            "passed": true
+          },
+          "spelling": {
+            "en-reddit": 0.0,
+            "zh-writing": 0.0078125
+          },
+          "versus_blind": null,
+          "parameters": 20779676,
+          "passed": true
+        },
+        "answer_lexical-serif": {
+          "floor": {
+            "floors": {
+              "exact": -0.03125,
+              "spelling": -0.03125,
+              "exact:pair": -0.06640625
+            },
+            "response": 0.33203125,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.03515625,
+            "zh-writing": 0.01953125
+          },
+          "versus_blind": null,
+          "parameters": 20779676,
+          "passed": false
+        },
+        "answer_grid-sans": {
+          "floor": {
+            "floors": {
+              "exact": -0.283203125,
+              "spelling": -0.275390625,
+              "exact:pair": -0.2421875
+            },
+            "response": 0.15234375,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.2421875,
+            "zh-writing": -0.21875
+          },
+          "versus_blind": {
+            "value": 0.232421875,
+            "interval": [
+              0.1953125,
+              0.26953125
+            ]
+          },
+          "parameters": 17533724,
+          "passed": false
+        },
+        "answer_grid-serif": {
+          "floor": {
+            "floors": {
+              "exact": -0.279296875,
+              "spelling": -0.279296875,
+              "exact:pair": -0.22265625
+            },
+            "response": 0.140625,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.265625,
+            "zh-writing": -0.2109375
+          },
+          "versus_blind": {
+            "value": 0.23046875,
+            "interval": [
+              0.193359375,
+              0.267578125
+            ]
+          },
+          "parameters": 17533724,
+          "passed": false
+        }
+      },
+      "retained": false
+    },
+    "predict": {
+      "tests": {
+        "predict_lexical-sans": {
+          "floor": {
+            "floors": {
+              "exact": -0.025390625,
+              "spelling": -0.02734375,
+              "exact:pair": -0.0390625
+            },
+            "response": 0.341796875,
+            "passed": true
+          },
+          "spelling": {
+            "en-reddit": 0.0,
+            "zh-writing": -0.00390625
+          },
+          "versus_blind": null,
+          "parameters": 20779676,
+          "passed": true
+        },
+        "predict_lexical-serif": {
+          "floor": {
+            "floors": {
+              "exact": -0.044970703124999956,
+              "spelling": -0.044970703124999956,
+              "exact:pair": -0.07421875
+            },
+            "response": 0.3203125,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.046875,
+            "zh-writing": 0.0
+          },
+          "versus_blind": null,
+          "parameters": 20779676,
+          "passed": false
+        },
+        "predict_grid-sans": {
+          "floor": {
+            "floors": {
+              "exact": -0.28125,
+              "spelling": -0.2734375,
+              "exact:pair": -0.234375
+            },
+            "response": 0.15625,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.234375,
+            "zh-writing": -0.22265625
+          },
+          "versus_blind": {
+            "value": 0.234375,
+            "interval": [
+              0.1953125,
+              0.2734375
+            ]
+          },
+          "parameters": 17533724,
+          "passed": false
+        },
+        "predict_grid-serif": {
+          "floor": {
+            "floors": {
+              "exact": -0.27734375,
+              "spelling": -0.27734375,
+              "exact:pair": -0.22265625
+            },
+            "response": 0.162109375,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.25390625,
+            "zh-writing": -0.21484375
+          },
+          "versus_blind": {
+            "value": 0.234375,
+            "interval": [
+              0.197265625,
+              0.271484375
+            ]
+          },
+          "parameters": 17533724,
+          "passed": false
+        }
+      },
+      "retained": false
+    },
+    "moved": {
+      "tests": {
+        "moved_lexical-sans": {
+          "floor": {
+            "floors": {
+              "exact": -0.017578125,
+              "spelling": -0.01953125,
+              "exact:pair": -0.03125
+            },
+            "response": 0.34765625,
+            "passed": true
+          },
+          "spelling": {
+            "en-reddit": 0.0078125,
+            "zh-writing": 0.00390625
+          },
+          "versus_blind": null,
+          "parameters": 20779676,
+          "passed": true
+        },
+        "moved_lexical-serif": {
+          "floor": {
+            "floors": {
+              "exact": -0.041015625,
+              "spelling": -0.041015625,
+              "exact:pair": -0.0625
+            },
+            "response": 0.3203125,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.04296875,
+            "zh-writing": 0.0078125
+          },
+          "versus_blind": null,
+          "parameters": 20779676,
+          "passed": false
+        },
+        "moved_grid-sans": {
+          "floor": {
+            "floors": {
+              "exact": -0.28125,
+              "spelling": -0.26953125,
+              "exact:pair": -0.2421875
+            },
+            "response": 0.146484375,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.22265625,
+            "zh-writing": -0.23046875
+          },
+          "versus_blind": {
+            "value": 0.232421875,
+            "interval": [
+              0.1953125,
+              0.26953125
+            ]
+          },
+          "parameters": 17533724,
+          "passed": false
+        },
+        "moved_grid-serif": {
+          "floor": {
+            "floors": {
+              "exact": -0.27734375,
+              "spelling": -0.27734375,
+              "exact:pair": -0.21484375
+            },
+            "response": 0.14453125,
+            "passed": false
+          },
+          "spelling": {
+            "en-reddit": -0.2421875,
+            "zh-writing": -0.2265625
+          },
+          "versus_blind": {
+            "value": 0.232421875,
+            "interval": [
+              0.1953125,
+              0.26953125
+            ]
+          },
+          "parameters": 17533724,
+          "passed": false
+        }
+      },
+      "retained": false
+    }
+  },
+  "eligible_for_replay": null,
+  "development": "073044b80b99eb9888c4b8f91666211594894304f3ae69344fc2fb3ed3c17491",
+  "fresh": "3fa3f150d4f097d1cbb3e57e864b263dd14751106676bad175776e04f6e34cbf",
+  "cost": {
+    "peak_bytes": 1806106624,
+    "swap_bytes": 0,
+    "seconds": 482.2368396613747,
+    "cpu_seconds": 485.194808406,
+    "cpu": 1
+  }
+}
