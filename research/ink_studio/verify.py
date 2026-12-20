@@ -146,7 +146,7 @@ def compare(
     answer = post(url, req)
     assert answer["writer"] == binding
     fields = dict(question=question, source=None, history=prior)
-    result = model(**fields, maximum=cap, pictures_only=not spell)
+    result = model.write(**fields, maximum=cap, pictures_only=not spell)
     pages = Pages()
     record = json_form(ink.archive(pages, fields, result, spell=spell, walsh=spell))
     for name, value in record.items():
@@ -261,7 +261,15 @@ def verify(url, ws, samples, cli):
         assert modified.working.cells[0] == symbol.anonymous()
         changed = stage(key + "-change", parts, modified, limit, edits=[patch], spell=False)[0]
         assert changed["input"] != rec["input"] and changed["observed"] == rec["observed"]
-        restored = stage(key + "-restore", parts, modified.observe_again(0), limit)[0]
+        # Undo on the stateless wire drops the edit and reruns the original camera.
+        # observe_again is a different operation: insert the unprocessed scan as
+        # an explicit Edit. Its decision metadata must remain distinguishable.
+        observed = modified.observe_again(0)
+        assert observed.working.cells[0].digest == question.original.cells[0].digest
+        assert observed.hits != question.hits
+        clean = model.prepare(image, text)
+        assert clean.working.visual == question.working.visual
+        restored = stage(key + "-restore", parts, clean, limit)[0]
         assert all(restored[k] == rec[k] for k in ("input", "answer", "stop", "decision_sha256"))
         if visible:
             assert events and frames
