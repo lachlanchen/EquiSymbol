@@ -20,14 +20,17 @@ WRITER = "e5f16d98cb35619cdea80cee831c70c88cc4cc8989200855955305e62ddd7130"
 def inputs(rep, drop):
     first = original.check("split", WRITER)
     a, b = [fit.check(k, pin) for k, pin in zip(prepare.ARMS, (rep, drop), strict=True)]
-    for key in ("trial", "bindings", "parent", "initial"):
+    for key in ("trial", "parent", "initial"):
         assert a[key] == b[key]
     assert a["order"]["assignments"] == b["order"]["assignments"]
     assert first["parent"] == a["parent"] and a["terminal"] != b["terminal"]
+    # The two trained states share one signed trial with the full source table.
+    trial = c.read(fit.TRIAL, a["trial"])
     names = [d.P / s for s in ("capture.py", "views.py", "grade.py")]
     files = {
         **first["bindings"],
-        **a["bindings"],
+        **trial["bindings"],
+        str(fit.TRIAL): a["trial"],
         **c.pins(names),
         str(original.files("split")[0]): WRITER,
         str(fit.locations("repetition")[0]): rep,
