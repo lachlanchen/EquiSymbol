@@ -109,9 +109,10 @@ def _body(manifest, assets):
 class Workspace:
     """One tab. No text is recovered before a question takes the visual path."""
 
-    def __init__(self, model, *, library=None):
+    def __init__(self, model, *, library=None, automatic=None):
         self.model = model
         self.library = library
+        self.automatic = automatic
         self.consultation = None
         self.session = model.stream()
         self.revision = 0
@@ -428,6 +429,21 @@ class Workspace:
             raise ValueError("The page has changed. Reload to start a new session.")
         op = request["op"]
         result = {}
+        if op == "auto":
+            if self.automatic is None:
+                raise ValueError("No automatic writer installed")
+            decision = self.automatic.choose(
+                input_value(request["question"]), self.session.source
+            )
+            op = decision["operation"]
+            request = {
+                **request,
+                "typed": False,
+                "quote": False,
+                "mixed": decision["action"] == "compose",
+            }
+            send(dict(event="decision", **decision))
+            result["decision"] = decision
         if op in ("book", "scan"):
             result["consultation"] = self.consult(request, send, scan=op == "scan")
         elif op == "book-reply":

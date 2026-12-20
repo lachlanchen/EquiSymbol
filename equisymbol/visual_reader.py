@@ -116,7 +116,14 @@ def main():
         action="store_true",
         help="Show the selected weights without opening a model",
     )
+    ap.add_argument(
+        "--automatic",
+        action="store_true",
+        help="Read each question and select a writing alphabet (requires --books)",
+    )
     args = ap.parse_args()
+    if args.automatic and not args.books:
+        ap.error("Provide --books with --automatic")
     if not 1024 <= args.port <= 65535:
         ap.error("Choose a port between 1024 and 65535")
     if not RECEIPT.is_file():
@@ -133,7 +140,13 @@ def main():
     from .visual_dialogue.web import Studio
 
     with open_reader(args.device, books=args.books, edition=edition) as (model, reader):
-        with Studio(args.port, model, library=reader) as server:
+        automatic = None
+        if args.automatic:
+            from .visual_dialogue.automatic import Reader as Automatic
+
+            automatic = Automatic.load(reader)
+            print("Question-image decision", automatic.about, flush=True)
+        with Studio(args.port, model, library=reader, automatic=automatic) as server:
             root = f"http://127.0.0.1:{server.server_port}/"
             print(root, flush=True)
             if reader:

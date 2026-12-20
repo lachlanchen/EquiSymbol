@@ -237,6 +237,12 @@
                 ></span>
               </div>
               <div class="row checks">
+                <label id="autoLabel" hidden
+                  ><input type="checkbox" id="autoMode" /><span
+                    data-zh="自动选择写法"
+                    >Choose output visually</span
+                  ></label
+                >
                 <label id="directLabel"
                   ><input type="checkbox" id="direct" /><span
                     data-zh="直接输入文字"
@@ -265,10 +271,11 @@
                   Look up in books
                 </button>
                 <button class="action" id="ask" disabled>
-                  <span data-zh="开始写">Write reply</span
+                  <span id="askText" data-zh="开始写">Write reply</span
                   ><span aria-hidden="true">↗</span>
                 </button>
               </div>
+              <p hidden id="autoGuide"></p>
               <p
                 id="scanGuide"
                 hidden
@@ -346,6 +353,9 @@
             </div>
           </div>
           <div class="pad">
+            <div id="choice" hidden role="status">
+              <strong id="choiceTitle"></strong><span id="choiceDetail"></span>
+            </div>
             <section id="entryView" hidden>
               <div class="row split">
                 <strong class="index" id="entryHeading" data-zh="图典摘录"

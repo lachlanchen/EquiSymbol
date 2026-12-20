@@ -18,8 +18,8 @@ from . import interact, device, common as c
 
 
 @contextmanager
-def open_tab(model, folder, library=None):
-    with web.Studio(0, model, library=library) as server:
+def open_tab(model, folder, library=None, *, automatic=None):
+    with web.Studio(0, model, library=library, automatic=automatic) as server:
         events = []
 
         class Receipt(web.Handler):

@@ -38,7 +38,12 @@ class Studio(ThreadingHTTPServer):
     daemon_threads = False
     block_on_close = True
 
-    def __init__(self, port, model, *, library=None):
+    def __init__(self, port, model, *, library=None, automatic=None):
+        if automatic is not None and (
+            automatic.library is not library or automatic.model is not model
+        ):
+            raise ValueError("Select one shared reader")
+        self.automatic = automatic
         super().__init__(("127.0.0.1", port), Handler)
         self.model = model
         self.library = library
@@ -57,7 +62,9 @@ class Studio(ThreadingHTTPServer):
                     self.sessions.pop(key)[1].close()
                 while len(self.sessions) >= 2:
                     self.sessions.popitem(last=False)[1][1].close()
-                active = workspace.Workspace(self.model, library=self.library)
+                active = workspace.Workspace(
+                    self.model, library=self.library, automatic=self.automatic
+                )
                 self.sessions[key] = monotonic(), active
                 return dict(
                     **active.state(),
@@ -65,6 +72,7 @@ class Studio(ThreadingHTTPServer):
                     selector=self.model.locator is not None,
                     library=self.library.about if self.library else None,
                     scans=workspace.plates.available(self.library),
+                    automatic=self.automatic.about if self.automatic else None,
                 )
             if key not in self.sessions:
                 raise ValueError("This tab has expired. Please reload.")

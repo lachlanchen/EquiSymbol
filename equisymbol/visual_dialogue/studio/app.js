@@ -132,6 +132,7 @@ async function call(op, fields = {}) {
     for (const line of lines) {
       const result = JSON.parse(line);
       if (result.event === "error") throw Error(result.message);
+      if (result.event === "decision") decision(result);
       if (result.event === "mark") mark(result);
       if (result.event === "letterhead") {
         put("entryName", result.text || "—");
@@ -216,17 +217,59 @@ async function save(kind) {
   const f = await call("download", { kind });
   download(f.name, f.file);
 }
+function autoMode() {
+  return !$("autoLabel").hidden && $("autoMode").checked;
+}
 function mode() {
+  const active = autoMode();
+  show("directLabel", !active && !question);
+  show("selectLabel", !active && hasSelector && !!page);
+  show("autoGuide", active);
+  put("askText", active ? lang("Ask", "提问") : lang("Write reply", "开始写"));
   put(
     "mode",
     question
       ? lang("Reading visible marks", "使用字形输入")
-      : $("direct").checked
+      : !active && $("direct").checked
         ? lang("Text goes directly to the model", "问题直接以文字输入")
         : lang("Text is printed before reading", "文字先印成图再读"),
   );
 }
 $("direct").onchange = mode;
+$("autoMode").onchange = mode;
+function decision(d) {
+  const labels = {
+    write: lang("Write", "书写"),
+    quote: lang("Quote", "原图"),
+    compose: lang("Transcribe and illustrate", "照录与配图"),
+  };
+  put("choiceTitle", lang("Selected ", "已选写法 · ") + labels[d.action]);
+  put(
+    "choiceDetail",
+    lang("Scores · ", "分数 · ") +
+      Object.keys(labels)
+        .map((k) => labels[k] + " " + d.scores[k].toFixed(2))
+        .join("   ·   ") +
+      "   ·   " +
+      (d.elapsed * 1000).toFixed(0) +
+      " ms",
+  );
+  show("choice", true);
+  if (d.operation !== "ask") {
+    show("busy", false);
+    bookVisible(true);
+    for (const k of ["entryOptions", "seenQuery", "entryLog"]) show(k, false);
+    put("entryName", "");
+    entryTitle(d.action === "compose");
+    put(
+      "entryStage",
+      d.operation === "scan"
+        ? lang("Reading this page…", "正在读原页…")
+        : lang("Reading the heading…", "正在辨认词头…"),
+    );
+    $("rows").replaceChildren();
+  }
+}
 function attach(item = null, label = "") {
   question = item;
   $("question").value = "";
@@ -329,7 +372,8 @@ async function display(data) {
   show("restore", !!data.can_restore);
   show("flip", false);
   show("otherQ", false);
-  show("selectLabel", hasSelector && !!page);
+  mode();
+  show("choice", false);
   if (!page) $("select").checked = false;
   if (page) {
     show("inspect", page.count > 0);
@@ -826,6 +870,7 @@ function paintBook(entry) {
   show("seenQuery", !!entry.question);
 }
 async function illustrate(source) {
+  show("choice", false);
   const item = question || text($("question").value);
   if (item.kind === "text" && !item.value.trim())
     throw Error(lang("Type or upload a question.", "请输入问题或上传图片。"));
@@ -888,19 +933,31 @@ async function ask() {
   if (matchMedia("(max-width:780px)").matches)
     $("answers").scrollIntoView({ block: "start" });
   try {
-    const data = await call("ask", {
+    show("choice", false);
+    const data = await call(autoMode() ? "auto" : "ask", {
       question: item,
       typed: !question && $("direct").checked,
       follow,
       quote,
       limit: Number($("limit").value),
     });
-    output(data, title);
-    if (!question) $("question").value = "";
+    if (data.consultation) {
+      lastEntry = data.consultation;
+      bookVisible(true);
+      paintBook(lastEntry);
+    } else {
+      output(data, title);
+      if (!question) $("question").value = "";
+    }
+  } catch (e) {
+    bookVisible(false);
+    throw e;
   } finally {
     show("busy", false);
-    show("empty", !answer);
-    show("output", !!answer);
+    if ($("entryView").hidden) {
+      show("empty", !answer);
+      show("output", !!answer);
+    }
   }
 }
 op("ask", ask);
@@ -946,6 +1003,21 @@ work(async () => {
   const about = await call("hello");
   hasSelector = about.selector;
   hasScans = !!about.scans;
+  if (about.automatic) {
+    show("autoLabel", true);
+    $("autoMode").checked = about.automatic.recommended;
+    put(
+      "autoGuide",
+      (about.automatic.recommended
+        ? ""
+        : lang("Experimental. ", "试验功能。")) +
+        lang(
+          "The question image selects writing, original marks, or a transcription with optional pictures. For book requests, an open page replaces the index.",
+          "模型看问题的图像决定写字、摘取原图，或照录文字并配图。查询字形时优先使用打开的页面。",
+        ),
+    );
+    mode();
+  }
   if (about.library) {
     show("book", true);
     show("shelf", true);
