@@ -8,7 +8,7 @@ On 86 additional English articles, the chosen projection passed on **39**. It re
 
 ## Predicting a place and predicting a representation
 
-The same 262,144 parameters project the last prompt state and the visual page states onto a 64-dimensional sphere. Each output uses only the prefix through the first 18 language layers. Place learns a distribution over the cells covered by the given answer. Predict learns the corresponding weighted mean of the visual vectors. The combined model minimises their combined loss. All three use training answer locations. [The formal analysis](principle.md) explain why accurate prediction of a mean can leave positions undecided.
+The same 262,144 parameters project the last prompt state and the visual page states onto a 64-dimensional sphere. Each output uses only the prefix through the first 18 language layers. Place learns a distribution over the cells covered by the given answer. Predict learns the corresponding weighted mean of the visual vectors. The combined model minimises their combined loss. All three use training answer locations. [The formal analysis](principle.md) explains why accurate prediction of a mean can leave positions undecided.
 
 | Panel and question language | Articles | Place | Predict | Both | Write | Follow |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
