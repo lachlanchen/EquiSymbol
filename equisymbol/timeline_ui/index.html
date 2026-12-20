@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-review="testing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character histories · EquiSymbol</title>
+<link rel="stylesheet" href="/timeline.css"><script src="/timeline.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+  <a href="/timeline" class="brand" aria-label="EquiSymbol">
+    <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M2 10V3h7m11 0h8v7M2 20v7h7m11 0h8v-7"/><path d="M8 12h14M8 18h14" stroke-width="3"/>
+    </svg>EquiSymbol
+  </a>
+  <nav><a href="/see" hidden data-word="Read a page|整页阅读"></a><button id="lang" type="button">中文</button></nav>
+</div></header>
+<main>
+<section class="intro">
+<div><div class="eyebrow"><span class="seal" aria-hidden="true">字</span><span data-word="Illustrated dictionary|字形图鉴"></span></div>
+<h1 data-word="How did a character change?|一个字是怎样演变的？"></h1>
+<p data-word="Ask about one Chinese character. The reader looks for it in the question and returns the drawings it selects from the book.|输入或拍下一个汉字的演变问题。模型从问题图中找出这个字，再从书页中选取原图，按你的要求排列。"></p></div>
+<div class="mode"><i></i><span data-word="Local CPU|本机 CPU"></span><span class="probe" data-word="Experimental|实验版"></span></div>
+</section>
+<form id="composer">
+  <div class="entry">
+    <textarea rows="2" maxlength="256" id="query" aria-label="Question" required></textarea>
+    <div id="upload" hidden><img id="preview" alt="" hidden><span id="filename"></span><button id="detach" type="button" data-word="Remove|移除"></button></div>
+    <div class="tools">
+      <input id="attach" type="file" accept=".png,.jpg,.jpeg,.webp,.eqg,.json" hidden>
+      <button id="choose" type="button"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m7 11 6-6a2 2 0 1 1 3 3l-8 8a4 4 0 1 1-6-6l8-8"/></svg><span data-word="Upload|上传"></span></button>
+      <select aria-label="Operation" id="mode"><option value="explicit" data-word="Ask for history|查看字形史"></option><option value="optical" data-word="Detect task|识别任务"></option></select>
+      <button class="primary" type="submit" id="ask"><span data-word="Read|读取"></span><span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+  <div class="presets"><span data-word="Try a question|示例问题"></span><button id="early" type="button" data-word="水 · earliest first|水 · 从早到晚"></button><button id="late" type="button" data-word="火 · latest first|火 · 从晚到早"></button><button id="camera" type="button" data-word="Attach an example photo|载入问题图片"></button></div>
+  <p id="hint" data-word="Short questions in English or Chinese. Drop a PNG, JPEG, WebP, EQG stream or token JSON here. Images stay on this computer.|支持中、英文短问题。可拖入 PNG、JPEG、WebP、EQG 字形流或词元 JSON 文件，图片只在本机处理。"></p>
+</form>
+<div id="status" role="status" aria-live="polite" hidden></div>
+<section id="result" hidden>
+  <div class="title"><h2 id="direction"></h2><div class="links"><a id="strip" download="answer.png" href="#">PNG</a><a id="save" download="answer.eqg" href="#" data-word="Glyph stream ↓|字形流 ↓"></a></div></div>
+  <div id="forms"></div>
+  <div class="info"><p id="note"></p><div id="elapsed"></div></div>
+  <div id="detail" hidden>
+    <div class="detailHead"><h3 id="stamp"></h3><div class="links"><a id="picture" download="original.png" href="#" data-word="Original|原图"></a><a id="cell" download="original.eqg" href="#" data-word="One glyph ↓|单个字形 ↓"></a></div></div>
+    <div class="evidence"><div><span data-word="Printed caption|书页题签"></span><img id="caption" alt=""></div>
+      <div><span data-word="Source|出处"></span><p id="origin"></p></div>
+      <div><span data-word="Row scores|行分数"></span><p id="scores"></p></div>
+    </div>
+  </div>
+  <div class="documents">
+    <article><div class="detailHead"><h3 data-word="Question as seen|问题图像"></h3><a id="paper" download="question.eqg" data-word="Question stream ↓|问题字形流 ↓"></a></div>
+      <canvas id="question"></canvas>
+      <div class="focus"><img id="crop" alt=""><div><strong id="head"></strong><p id="route"></p></div><a id="glyph" download="focus.eqg" data-word="Crop ↓|焦点字形 ↓"></a></div>
+      <details><summary data-word="Inspect the prediction|检查模型输出"></summary>
+      <p data-word="The outline marks the optical focus. Inclusion and order scores come from each pictured caption. The caption and source shown above are read from the page after selection.|方框标出模型看到的目标。每个题签图像产生入选和先后分数。上方文字标签及出处在模型选中原图后，才从书页记录中取出。"></p><a href="#" download="record.json" id="record" data-word="Model record ↓|输出记录 ↓"></a></details>
+    </article>
+    <article id="source" hidden><div class="detailHead"><h3 data-word="Illustrated entry|图鉴书页"></h3><a id="pagefile" href="#" download="entry.png" data-word="Open page ↓|原页 ↓"></a></div><canvas id="page"></canvas></article>
+  </div>
+</section>
+<footer><span data-word="The drawings come from an indexed collection. Coverage varies, and the order can be wrong. The reader cannot date an object.|字形取自已收录的资料，可能缺期、误认或排错。模型不能鉴定实物年代。"></span></footer>
+</main></body>
+</html>
