@@ -50,7 +50,7 @@
     for (const [k, data] of order) {
       const cel = make("div", previewBar, "miniature");
       const pic = make("img", cel);
-      pic.src = "data:" + data.mime + ";base64," + data.value;
+      pic.src = "data:" + data.mime + ";base64," + (data.preview || data.value);
       pic.alt = k;
       make("span", cel, "", k);
       const drop = make("button", cel, "", "×");
@@ -70,7 +70,9 @@
         "button",
         previewBar,
         "swapPictures",
-        tr("Swap pictures", "交换图片"),
+        order.values().next().value.preview || [...order.values()][1].preview
+          ? tr("Swap inserts", "交换位置")
+          : tr("Swap pictures", "交换图片"),
       );
       switcher.id = "reversePictures";
       switcher.type = "button";
@@ -86,7 +88,7 @@
       };
     }
   }
-  function add(value, mime) {
+  function add(value, mime, preview = null) {
     for (const k of photos.keys())
       if (!promptBox.value.includes(k)) photos.delete(k);
     if (photos.size >= 8)
@@ -94,7 +96,7 @@
     let token;
     do token = "〔" + ++next + "〕";
     while (promptBox.value.includes(token));
-    photos.set(token, { value, mime });
+    photos.set(token, { value, mime, preview });
     promptBox.setRangeText(
       token,
       promptBox.selectionStart,
@@ -103,6 +105,7 @@
     );
     pictures();
   }
+  connectStrips(add);
   function values() {
     const result = [];
     let at = 0,
@@ -115,7 +118,10 @@
           kind: "text",
           value: promptBox.value.slice(at, m.index),
         });
-      result.push({ kind: "image", value: data.value });
+      result.push({
+        kind: data.preview ? "glyphs" : "image",
+        value: data.value,
+      });
       used++;
       at = m.index + m[0].length;
     }
@@ -228,7 +234,7 @@
     for (const [key, data] of orderedPictures()) {
       const frame = make("figure", images);
       const img = make("img", frame);
-      img.src = "data:" + data.mime + ";base64," + data.value;
+      img.src = "data:" + data.mime + ";base64," + (data.preview || data.value);
       img.alt = key;
       make("figcaption", frame, "", key);
     }

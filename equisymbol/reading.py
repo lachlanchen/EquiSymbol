@@ -8,6 +8,10 @@ from dataclasses import dataclass, field
 
 from .visual_dialogue import (
     flow,
+    intake,
+    photograph,
+    paper_view,
+    response,
     perception,
     printed_question,
     print_page,
@@ -30,12 +34,16 @@ class Reader:
         with self.model.lock:
             if self.camera is None:
                 raise ValueError("Open the reader with its line layer enabled")
-            return self.camera.observe(self.ingest(image))
+            return self.camera.observe(self.ingest(image, page=True))
 
-    def ingest(self, value):
+    def sheet(self, image, *, adaptive=False, budget=768):
+        """Inspect source marks or choose an explicit visual budget for a picture."""
+        return paper_view.view(self, image, adaptive=adaptive, budget=budget)
+
+    def ingest(self, value, *, page=False):
         """Return an editable stream. Raw bytes are an image. A packet keeps its own type."""
         with self.model.lock:
-            return print_page.take(value, self.model.detector, self.camera)
+            return photograph.take(value, self.model, self.camera, page=page)
 
     def ask(self, question, *, page=None, sight=False, limit=192, before_feedback=None):
         """Ask without a book lookup. To use a book explicitly call books.find first."""
@@ -50,24 +58,40 @@ class Reader:
 
     def compose(self, *parts):
         """Insert images and writing into one anonymous, editable stream."""
-        from .visual_dialogue import mixed
-
-        return mixed.splice(*parts)
+        with self.model.lock:
+            return intake.splice(self.model.proc, *parts)
 
     def read_stream(
         self, *parts, page=None, limit=192, sight=False, before_feedback=None
     ):
         """Answer directly from one or more inputs. Return a turn and the actual routing."""
+        reply = self.read(
+            *parts, page=page, limit=limit, sight=sight, before_feedback=before_feedback
+        )
+        return reply.turn, reply.view
+
+    def read(
+        self, *parts, page=None, limit=192, sight=False, before_feedback=None
+    ) -> response.Response:
+        """One independent turn. The result can be inspected, saved or reused."""
         if not parts:
             raise ValueError("Supply a question")
         with self.model.lock:
             q = self.ingest(parts[0]) if len(parts) == 1 else self.compose(*parts)
-            source = self.ingest(page) if page is not None else None
+            source = self.ingest(page, page=True) if page is not None else None
             scene = perception.look(self.camera, q, source, sight=sight)
             with self.model.stream(
                 source.visual() if source is not None else None, reuse=False
             ) as stream:
-                return scene.write(stream, limit=limit, before_feedback=before_feedback)
+                turn, view = scene.write(
+                    stream, limit=limit, before_feedback=before_feedback
+                )
+                return response.Response(
+                    turn,
+                    view,
+                    dict(getattr(self.model, "about", {})),
+                    getattr(stream, "trail", None),
+                )
 
     def serve(self, port=8193, *, interleave=True):
         """Run the same reader in a loopback web application until interrupted."""
@@ -76,9 +100,10 @@ class Reader:
         if not interleave and isinstance(self.camera, print_page.Camera):
             raise ValueError("Use the current browser with the public line camera")
         if interleave:
-            from . import stream_room
+            from . import page_room, stream_room
 
-            server = stream_room.Room(port, self)
+            browser = page_room if self.books is None else stream_room
+            server = browser.Room(port, self)
         elif self.books is None:
             server = reading_room.Room(port, self.model)
         else:
@@ -93,25 +118,63 @@ class Reader:
                 pass
 
 
+def _edition(model, books, print_mode, selector, expected, interleave=True):
+    """Use the downloadable edition unless a private-model option is requested."""
+    if model is not None:
+        return model
+    local = (
+        books is not None
+        or print_mode == "off"
+        or selector is not None
+        or expected is not None
+        or not interleave
+    )
+    return "predict" if local else "public"
+
+
 @contextmanager
 def open_reader(
     *,
-    model="predict",
+    model=None,
     device="cpu",
     books=None,
     replay=False,
+    continuous=False,
     expected=None,
     print_mode="photo",
     selector=None,
+    fast_camera=False,
 ):
-    """Acquire the device once. Select replay only for the two measured configurations."""
+    """Open the public reader by default. Use model="page" for shorter page answers.
+
+    Books, custom selectors, an expected private update or disabling the camera
+    select the local prediction reader unless the caller specifies a model.
+    """
+    model = _edition(model, books, print_mode, selector, expected)
     if books not in (None, "index", "expanded"):
         raise ValueError("Choose the local index, the expanded edition or no books")
-    if replay and (device == "cpu" or model not in ("untouched", "predict", "public")):
-        raise ValueError("Replay requires CUDA and the frozen or prediction reader")
+    if replay and continuous:
+        raise ValueError("Choose either segmented or continuous replay")
+    if replay and (
+        device == "cpu"
+        or model not in ("untouched", "predict", "public", "paired", "page")
+    ):
+        raise ValueError("Replay needs a compatible CUDA reader")
+    if continuous and (
+        device == "cpu" or model not in ("untouched", "predict", "public")
+    ):
+        raise ValueError(
+            "Continuous replay needs the original or prediction reader on CUDA"
+        )
+    if fast_camera and (
+        model not in ("public", "page") or device == "cpu" or print_mode != "photo"
+    ):
+        raise ValueError(
+            "Use the shared camera only with a CUDA public or page reader in photo mode"
+        )
     lens = None
-    if model == "public":
-        if books or print_mode != "photo" or selector or expected:
+    if model in ("public", "page"):
+        if books or print_mode == "off" or selector is not None or expected:
             raise ValueError(
                 "The public edition uses its own line camera, pinned backbone and no private updates or books"
             )
@@ -123,15 +186,50 @@ def open_reader(
     elif selector is not None:
         raise ValueError("Select choice to use fitted reading weights")
     with runtime.machine(device) as d:
-        if model == "public":
+        if model in ("public", "page"):
             from .visual_dialogue import public
+            from . import print_choice
 
-            lens = print_page.Camera(eye=printed_question.Eye())
+            if fast_camera:
+                from .camera_device import DeviceEye
+
+                eye = DeviceEye(d)
+            else:
+                eye = printed_question.Eye()
+            lens = print_choice.camera(print_mode, eye)
             owner = public.load(d, lens.eye)
+            if model == "page":
+                from .visual_dialogue import fitted_page
+
+                owner = fitted_page.activate(owner)
+        elif model == "paired":
+            from .visual_dialogue import paired
+
+            owner = paired.load(d, expected=expected)
         else:
             owner = runtime.load(model, device=d, expected=expected)
         if replay:
-            owner = flow.Reader(owner)
+            if model == "page":
+                from .visual_dialogue.live_layer import Reader as PageSteps
+
+                owner = PageSteps(owner)
+            else:
+                owner = flow.Reader(owner)
+        elif continuous:
+            from .visual_dialogue.continuous import Reader as WholeStep
+
+            owner = WholeStep(owner)
+        if model in ("public", "page") and print_mode != "photo":
+            n = print_choice.parameter_count(lens)
+            owner.about = dict(
+                owner.about,
+                print_mode=print_mode,
+                print_selector=print_choice.DIGEST if n else None,
+                parameters=owner.about["parameters"] + n,
+                components=dict(owner.about["components"], view_selector=n),
+            )
+        if fast_camera:
+            owner.about = dict(owner.about, detector="line reader on CUDA (float32)")
         shelf = nullcontext()
         if books is not None:
             from .visual_dialogue import consult
@@ -172,18 +270,16 @@ def write_answer(reader, parts, *, page, out, limit, sight):
 
     if Path(out).exists():
         raise FileExistsError("Choose a fresh output directory")
-    turn, view = reader.read_stream(*parts, page=page, limit=limit, sight=sight)
-    data, assets = turn.export(reader.model)
-    data["reading"] = view
-    reading.exchange.save(out, data, assets)
+    reply = reader.read(*parts, page=page, limit=limit, sight=sight)
+    data = reply.save(out)
     print(
         json.dumps(
             dict(
                 text=data["text"],
-                complete=turn.result.answer.complete,
+                complete=reply.complete,
                 stop=data["stop"],
                 glyphs=str(Path(out) / "answer.eqg"),
-                reading=view,
+                reading=reply.view,
             ),
             ensure_ascii=False,
         )
@@ -195,13 +291,23 @@ def main(argv=None):
     parser.add_argument("--device", choices=("cpu", "0", "1"), default="cpu")
     parser.add_argument(
         "--model",
-        choices=(*runtime.ARMS, "public"),
-        default="predict",
-        help="Use public with the published camera and original backbone. Other variants require local fitted assets.",
+        choices=(*runtime.ARMS, "public", "paired", "page"),
+        help="The public reader uses the published camera and original backbone. Page adds a short-answer update only with an attached page. Predict and paired require local training assets.",
     )
     parser.add_argument("--expected", help="Require this SHA-256 of the trained update")
     parser.add_argument("--port", type=int, default=8193)
     parser.add_argument(
+        "--fast-camera",
+        action="store_true",
+        help="Experimental float32 camera on the writer GPU for public and page in photo mode.",
+    )
+    acceleration = parser.add_mutually_exclusive_group()
+    acceleration.add_argument(
+        "--continuous",
+        action="store_true",
+        help="Use one CUDA graph per step with public, predict or untouched",
+    )
+    acceleration.add_argument(
         "--replay",
         action="store_true",
         help="Reuse the fixed CUDA operations between attention steps",
@@ -226,7 +332,8 @@ def main(argv=None):
         help="Read pictures with the original vision path and save automatic cuts (photo). Off skips character cuts. Other routes are experimental.",
     )
     parser.add_argument(
-        "--selector", help="Local selector.npz for experimental print mode choice"
+        "--selector",
+        help="File for a private reader only. Public and page use the installed selector with --print-mode choice.",
     )
     one = parser.add_argument_group("Answer once instead of opening the browser")
     for name, help_text in (
@@ -238,7 +345,11 @@ def main(argv=None):
         one.add_argument(
             name, dest="parts", action=Segment, metavar="VALUE", help=help_text
         )
-    one.add_argument(
+    pages = one.add_mutually_exclusive_group()
+    pages.add_argument(
+        "--page-text", help="Typeset a page directly from your own words"
+    )
+    pages.add_argument(
         "--page",
         help="Keep a separate photograph, EQG strip or positioned page beside the request",
     )
@@ -251,6 +362,13 @@ def main(argv=None):
     )
     opt = vars(parser.parse_args(argv))
     parts = opt.pop("parts")
+    typed_page = opt.pop("page_text")
+    if typed_page is not None and (
+        not parts or not typed_page.strip() or len(typed_page) > 8192
+    ):
+        parser.error(
+            "Use --page-text with a question and a page of 1 to 8192 characters"
+        )
     spec = {k: opt.pop(k) for k in ("page", "out", "limit", "sight")}
     if not parts and any(x is not None and x is not False for x in spec.values()):
         parser.error("Supply a question using --text, --image, --glyphs or --tokens")
@@ -264,29 +382,65 @@ def main(argv=None):
         if not 1 <= spec["limit"] <= 1024:
             parser.error("Use 1 to 1024 decisions")
         parts = [file_input(*part) for part in parts]
-        if spec["page"] is not None:
+        if typed_page is not None:
+            spec["page"] = typed_page
+        elif spec["page"] is not None:
             spec["page"] = file_input("--page", spec["page"])
     interleave = opt.pop("interleave")
     port = opt.pop("port")
     if not 1024 <= port <= 65535:
         parser.error("Choose a local port from 1024 to 65535")
-    if opt["replay"] and (opt["device"] == "cpu" or opt["model"] == "answers"):
+    opt["model"] = _edition(
+        opt["model"],
+        opt["books"],
+        opt["print_mode"],
+        opt["selector"],
+        opt["expected"],
+        interleave,
+    )
+    if not opt["continuous"]:
+        del opt["continuous"]
+    elif opt["device"] == "cpu" or opt["model"] not in (
+        "untouched",
+        "predict",
+        "public",
+    ):
         parser.error(
-            "Choose --device 0 or 1 with --model predict, public or untouched for --replay"
+            "Continuous replay needs --device 0 or 1 with public, predict or untouched"
         )
-    if opt["model"] == "public" and (
+    if opt["replay"] and (
+        opt["device"] == "cpu"
+        or opt["model"] not in ("public", "predict", "paired", "page", "untouched")
+    ):
+        parser.error(
+            "Choose --device 0 or 1 with --model predict, public, paired, page or untouched for --replay"
+        )
+    if opt["model"] in ("public", "page") and (
         opt["books"]
-        or opt["print_mode"] != "photo"
+        or opt["print_mode"] == "off"
+        or opt["selector"] is not None
         or opt["expected"]
         or not interleave
     ):
         parser.error(
-            "Use --model public with the current browser and no book, print or adapter overrides"
+            "The public editions require the installed line camera and no book, custom selector or adapter override"
         )
-    if (opt["print_mode"] == "choice") != bool(opt["selector"]):
+    if opt["model"] not in ("public", "page") and (
+        opt["print_mode"] == "choice"
+    ) != bool(opt["selector"]):
         parser.error("Supply --selector only and always for --print-mode choice")
     if not parts and not interleave and opt["print_mode"] not in ("off", "photo"):
         parser.error("Automatic print choices need the current browser")
+    if not opt["fast_camera"]:
+        del opt["fast_camera"]
+    elif (
+        opt["model"] not in ("public", "page")
+        or opt["device"] == "cpu"
+        or opt["print_mode"] != "photo"
+    ):
+        parser.error(
+            "Use --fast-camera with --model page or public, --device 0 or 1 and --print-mode photo"
+        )
     with open_reader(**opt) as reader:
         if parts:
             write_answer(reader, parts, **spec)

@@ -11,7 +11,7 @@ def test_plain_conversation_and_unknown_input(caller, prepared, monkeypatch):
     caller.detector = layout.detector()
     caller.about = {"model": "random"}
     monkeypatch.setattr(reader.runtime, "load", lambda *args, **kwargs: caller)
-    with reader.open_reader() as model:
+    with reader.open_reader(model="predict") as model:
         assert model.books is None
         text = "Where is it?"
         a = model.ingest(text)

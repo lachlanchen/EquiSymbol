@@ -1,0 +1,56 @@
+.pick-ink {
+  width: min(92vw, 660px);
+  max-height: 90dvh;
+  border: 1px solid var(--edge);
+  background: #f7f7f2;
+  color: inherit;
+  border-radius: 18px;
+  padding: clamp(12px, 3vw, 24px);
+}
+.pick-ink::backdrop {
+  background: #142a2977;
+}
+.pick-ink select {
+  max-width: 100%;
+  font: inherit;
+}
+.pick-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.pick-ink .stats {
+  font-size: 14px;
+}
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 5px;
+  margin: 12px 0 18px;
+  overflow: auto;
+  max-height: 46dvh;
+  padding: 4px;
+}
+.pick-grid button {
+  padding: 2px;
+  background: white;
+  min-width: 0;
+  border: 1px solid var(--edge);
+}
+.pick-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pick-grid button[aria-pressed="true"] {
+  border-color: var(--sea);
+  box-shadow: 0 0 0 2px var(--sea);
+}
+.pick-ink .fault {
+  overflow-wrap: anywhere;
+}
+.pick-ink output {
+  font-variant-numeric: tabular-nums;
+}

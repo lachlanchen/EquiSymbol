@@ -46,7 +46,10 @@ CODE = [
     ],
     *[HERE / "book_chat_ui" / n for n in ("forms.js", "books.js", "books.css")],
     *[HERE / "reading_ui" / n for n in ("index.html", "read.js", "read.css")],
-    *[HERE / "interleaved_ui" / n for n in ("insert.js", "insert.css")],
+    *[
+        HERE / "interleaved_ui" / n
+        for n in ("insert.js", "insert.css", "strips.js", "strips.css")
+    ],
 ]
 
 

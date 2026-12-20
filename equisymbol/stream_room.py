@@ -5,12 +5,19 @@ from pathlib import Path
 from time import monotonic
 
 from . import book_chat, reading_room as ui
-from .visual_dialogue import exchange, mixed, perception, print_page, reading, workspace
+from .visual_dialogue import (
+    exchange,
+    intake,
+    photograph,
+    perception,
+    reading,
+    workspace,
+)
 
 ASSETS = Path(__file__).with_name("interleaved_ui")
 
 
-def compose(parts):
+def compose(parts, proc=None):
     """Make one anonymous, recoverable question before inspecting it."""
     if not isinstance(parts, list) or not 1 <= len(parts) <= 32:
         raise ValueError("Supply one to 32 pieces.")
@@ -29,7 +36,7 @@ def compose(parts):
         else:
             raise ValueError("Insert a picture, text, token list or EQG strip.")
         blocks.append(value)
-    return mixed.splice(*blocks)
+    return intake.splice(proc, *blocks)
 
 
 def sheet(observation):
@@ -62,6 +69,10 @@ class Chat(ui.Chat):
         self.camera = camera
 
     def process(self, msg, send):
+        if msg.get("op") in ("thumbnails", "excerpt"):
+            from .visual_dialogue import mark_range
+
+            return mark_range.request(self, msg)
         if msg.get("op") == "save" and msg.get("field") in (
             "page-crops",
             "question-crops",
@@ -80,10 +91,10 @@ class Chat(ui.Chat):
             return dict(**self.state, input=ui.packet(item))
         return super().process(msg, send)
 
-    def unpack(self, item):
+    def unpack(self, item, *, page=False):
         if isinstance(item, dict) and item.get("kind") == "image":
-            return print_page.take(
-                workspace.input_value(item), self.model.detector, self.camera
+            return photograph.take(
+                workspace.input_value(item), self.model, self.camera, page=page
             )
         return ui.unpack(self.model, item)
 
@@ -98,13 +109,13 @@ class Chat(ui.Chat):
             raise ValueError("Start a new conversation to change the page.")
         item = msg["question"]
         q = (
-            compose(item["value"])
+            compose(item["value"], self.model.proc)
             if isinstance(item, dict) and item.get("kind") == "sequence"
             else self.unpack(item)
         )
         page = self.page if follow else None
         if msg.get("page") is not None:
-            page = self.unpack(msg["page"])
+            page = self.unpack(msg["page"], page=True)
         scene = perception.look(self.camera, q, page, follow=follow, sight=sight)
         first = None
         typed = not sight and q.lexical(self.model.proc.tokenizer) is not None
@@ -193,7 +204,12 @@ class Handler(ui.Handler):
             mime = "text/html"
         elif path in ("/insert.js", "/insert.css"):
             mime = "text/css" if path.endswith(".css") else "text/javascript"
-            data = (ASSETS / path[1:]).read_bytes()
+            ext = path.split(".")[-1]
+            data = (
+                (ASSETS / path[1:]).read_bytes()
+                + b"\n"
+                + (ASSETS / ("strips." + ext)).read_bytes()
+            )
         elif self.server.books is not None and path in ("/books.css", "/books.js"):
             mime = "text/css" if path.endswith(".css") else "text/javascript"
             data = (book_chat.UI / path[1:]).read_bytes()

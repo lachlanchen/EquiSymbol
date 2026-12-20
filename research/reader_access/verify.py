@@ -271,6 +271,7 @@ def validate(model, pin, policy, acceleration):
                 "reading_room",
                 "page_room",
                 "stream_room",
+                "print_choice",
                 "setup_reader",
             )
         ],

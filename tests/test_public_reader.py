@@ -101,7 +101,8 @@ def test_ingest_reuse_and_invalidate():
     assert lens.observe(pic).reason == "no_optical_reading" and eye.calls == 3
 
 
-def test_public_ordinary_interface(monkeypatch):
+@pytest.mark.parametrize("options", [{}, {"model": "public"}])
+def test_public_ordinary_interface(monkeypatch, options):
     owner = SimpleNamespace(lock=RLock(), detector=None)
     monkeypatch.setattr(public, "load", lambda device, eye: owner)
     monkeypatch.setattr(api.printed_question, "Eye", lambda: object())
@@ -110,7 +111,7 @@ def test_public_ordinary_interface(monkeypatch):
         pytest.fail("Attempted to load a private detector")
 
     monkeypatch.setattr(api.runtime, "load", old)
-    with api.open_reader(model="public") as reader:
+    with api.open_reader(**options) as reader:
         assert isinstance(reader.camera, camera.Camera)
         original = reader.ingest("What is a mountain?")
         assert reader.ingest(original).assets() == original.assets()
