@@ -65,7 +65,7 @@ class Reader:
         self.about = identity
 
     @classmethod
-    def open(cls, model, arm, *, expected=None):
+    def open(cls, model, arm, *, expected=None, characters=None):
         if arm not in ("untouched", "adapted"):
             raise ValueError("Select untouched or adapted")
         net = None
@@ -106,7 +106,17 @@ class Reader:
             if net is None
             else sum(p.numel() for p in net.parameters()),
         )
-        return cls(model, volume.library(), net, identity)
+        book = volume.library()
+        if characters is not None:
+            from .characters import Characters
+
+            try:
+                book = Characters.open(book, characters)
+            except BaseException:
+                book.close()
+                raise
+            identity["characters"] = book.edition
+        return cls(model, book, net, identity)
 
     def close(self):
         self.book.close()
@@ -173,12 +183,15 @@ def main():
     cli.add_argument("--arm", choices=["untouched", "adapted"], required=True)
     cli.add_argument("--device", choices=["0", "1", "cpu"], default="cpu")
     cli.add_argument("--expected", help="Expected SHA-256 of the book weights")
+    cli.add_argument("--characters", help="SHA-256 of the private character edition")
     cli.add_argument("--out", required=True)
     args = cli.parse_args()
     question = exchange.read(args.kind, args.question)
     with runtime.machine(args.device) as device:
         model = runtime.load("untouched", device=device)
-        with Reader.open(model, args.arm, expected=args.expected) as reader:
+        with Reader.open(
+            model, args.arm, expected=args.expected, characters=args.characters
+        ) as reader:
             result = reader.consult(question)
             manifest, assets = result.export(reader.about)
             exchange.save(args.out, manifest, assets)

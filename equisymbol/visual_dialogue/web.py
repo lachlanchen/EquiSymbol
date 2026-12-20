@@ -211,7 +211,10 @@ def main():
         help="Also read pictured dictionary questions",
     )
     ap.add_argument("--book-expected", help="Expected SHA-256 of trained book weights")
+    ap.add_argument("--characters", help="SHA-256 of the private character edition")
     args = ap.parse_args()
+    if args.characters and not args.library:
+        ap.error("Provide --library when adding the character edition")
     if args.book_expected and args.library != "adapted":
         ap.error("Provide --library adapted for this checksum")
     if not 1024 <= args.port < 65536:
@@ -226,7 +229,12 @@ def main():
                 from .reference import Reader
 
                 library = stack.enter_context(
-                    Reader.open(model, args.library, expected=args.book_expected)
+                    Reader.open(
+                        model,
+                        args.library,
+                        expected=args.book_expected,
+                        characters=args.characters,
+                    )
                 )
             server = stack.enter_context(Studio(args.port, model, library=library))
             print(

@@ -619,18 +619,24 @@ on("recallBook", () => {
 function bookDemo(name) {
   attach();
   $("question").value =
-    name === "ox"
+    name === "water"
       ? lang(
-          "For 牛, show me oracle bone script first, then seal script, then pinyin.",
-          "牛字的甲骨文和篆文是什么样的？先给甲骨文，再给篆文，最后写拼音。",
+          "Show the character 水 in oracle bone and seal script, then give its Mandarin reading.",
+          "请按顺序给我看水字的甲骨文、篆文和拼音。",
         )
-      : lang(
-          "Which parts make up the word nautical?",
-          "请给我看 nautical 这个词的构成部分。",
-        );
+      : name === "ox"
+        ? lang(
+            "For 牛, show me oracle bone script first, then seal script, then pinyin.",
+            "牛字的甲骨文和篆文是什么样的？先给甲骨文，再给篆文，最后写拼音。",
+          )
+        : lang(
+            "Which parts make up the word nautical?",
+            "请给我看 nautical 这个词的构成部分。",
+          );
   $("question").focus();
 }
 on("bookSign", () => bookDemo("ox"));
+on("bookWater", () => bookDemo("water"));
 on("bookWord", () => bookDemo("nautical"));
 function rowPreview(raw) {
   const img = new Image();
@@ -831,6 +837,15 @@ work(async () => {
         : lang("trained book reader", "图典阅读模型")) +
       " · " +
       (b.weights || b.base).slice(0, 12);
+    if (b.characters) {
+      show("moreCharacters", true);
+      show("bookWater", true);
+      bookNote +=
+        " · " +
+        lang("local edition", "本机增订版") +
+        " " +
+        b.characters.slice(0, 12);
+    }
   }
   const m = about.model;
   put("model", m.source.split("/").at(-1) + " · " + m.model + " · " + m.device);
@@ -846,6 +861,7 @@ work(async () => {
   );
   ready = true;
   const name = query.get("sample");
+  if (about.library?.characters && name === "water") bookDemo(name);
   if (about.library && (name === "ox" || name === "nautical")) bookDemo(name);
   if ([...$("example").options].some((t) => t.value === name)) {
     $("example").value = name;

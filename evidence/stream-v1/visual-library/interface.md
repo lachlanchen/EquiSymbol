@@ -1,5 +1,7 @@
 # Look up an illustrated entry
 
+For queries about additional characters such as 水 and 木, see the [local edition and its source checks](characters.md).
+
 Open the [visual desk](../visual-dialogue/interface.md) with the book option enabled. The same reader handles the picture of your question, spelling the headword and choosing the patches. A lookup consults a local reference book. This mode needs the private book files and the original vision model.
 
 ```sh
