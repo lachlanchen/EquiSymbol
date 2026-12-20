@@ -16,7 +16,7 @@ from radial.ilm.tokens import lexicon
 from radial.stream_folio import Folio, png
 from . import ordered_history as core, visual_workspace as wire
 from .visible_reply import Carrier
-from .visual_dialogue import exchange, ink, volume
+from .visual_dialogue import exchange, ink, reference_book
 
 UI = Path(__file__).with_name("timeline_ui")
 OBSERVATIONS = core.REPORTS / "illustrated-order"
@@ -271,7 +271,7 @@ def main(argv=None):
     reader, card = load(
         options.result, browser=options.browser, experimental=options.experimental
     )
-    with volume.library() as book:
+    with reference_book.open_book() as book:
         if options.action == "serve":
             with serve(reader, card, book, options.port) as server:
                 print(server.url + "/timeline", flush=True)

@@ -20,7 +20,7 @@ from radial.ilm.tokens import lexicon, vocabulary
 from radial.stream_folio import Glyph, png
 from research.script_history import browser as previous
 from . import choose as d
-from .choose import c, ink, v, vl, history
+from .choose import c, ink, vl, history
 
 BASE = d.W / "browser"
 REPORT = d.E / "browser.json"
@@ -322,10 +322,17 @@ def run(result, protocol, earlier):
             "equisymbol/lightbox.py",
             "equisymbol/visual_workspace.py",
             c.M / "exchange.py",
+            c.M / "reference_book.py",
+            c.M / "characters.py",
+            "radial/stream_shelf.py",
             *[UI / k for k in FILES],
         ]
     )
     c.verify(bindings)
+    assert (
+        c.read(history.E / "browser.json", earlier)["combined"]
+        == app.reference_book.PRIOR
+    )
     held = c.read(d.E / "result.json", result)
     reader, edition = app.load(result, experimental=True)
     assert (
@@ -336,7 +343,7 @@ def run(result, protocol, earlier):
     with TemporaryDirectory(dir=d.W) as name:
         base = Path(name) / "captures"
         base.mkdir()
-        with v.library() as book, app.serve(
+        with app.reference_book.open_book() as book, app.serve(
             reader, edition, book
         ) as http, sync_playwright() as pw:
             actor = Thread(target=http.serve_forever, daemon=True)
@@ -379,6 +386,7 @@ def run(result, protocol, earlier):
         c.verify(bindings)
         c.verify(interface)
         output = dict(
+            interactive_book=book.edition,
             weights=held["weights"],
             result=result,
             interface=interface,
