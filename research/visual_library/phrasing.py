@@ -24,6 +24,7 @@ NAMES = {
     "suffix": ("suffix", "后缀"),
     "base": ("base", "词基"),
     "root": ("root", "词根"),
+    "root gloss": ("root gloss", "词根释义"),
     "root form": ("root form", "词根原形"),
     "ancestor": ("ancestor", "祖形"),
     "examples": ("related examples", "相关例词"),

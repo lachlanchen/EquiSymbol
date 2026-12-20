@@ -56,3 +56,15 @@ def test_new_questions_change_only_the_terms():
             s, t = phrasing.NAMES["oracle"][lang], phrasing.NAMES["bronze"][lang]
             swap = a["text"].replace(s, "X").replace(t, s).replace("X", t)
             assert b["text"] == swap
+
+
+def test_all_supported_field_questions():
+    from research.visual_library import choose
+
+    for k, pairs in choose.KINDS.items():
+        for pair in pairs:
+            row = dict(title="written", pool="word", rank=v.rank(k), targets=pair)
+            for held in (False, True):
+                asks = list(phrasing.questions(row, held))
+                assert len(asks) == (4 if held else 2)
+                assert {item["fields"][0] for item in asks} == set(pair)
