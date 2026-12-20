@@ -773,6 +773,18 @@ code {
   }
 }
 
+#rows figure[tabindex] {
+  cursor: crosshair;
+}
+#rows figure[tabindex]:is(:hover, :focus-visible) {
+  outline: 2px solid #a3412b;
+  outline-offset: 3px;
+}
+#scanGuide {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
 #shelf {
   margin-top: 14px;
   padding-top: 12px;

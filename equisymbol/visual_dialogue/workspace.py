@@ -19,7 +19,7 @@ from equisymbol.visible_reply import Carrier
 from radial.ilm.tokens import lexicon
 from radial.stream_folio import Folio, Glyph, png
 
-from . import exchange, ink
+from . import exchange, ink, plates
 
 
 def encoded(raw):
@@ -253,7 +253,7 @@ class Workspace:
         self.previous = previous if follow else None
         return data
 
-    def consult(self, request, send):
+    def consult(self, request, send, *, scan=False):
         if not self.library:
             raise ValueError("No books available in this process")
 
@@ -289,23 +289,42 @@ class Workspace:
             )
 
         mixed = flag(request, "mixed")
-        item = self.library.consult(
-            input_value(request["question"]),
-            head_event=heading,
-            mark_event=mark if mixed else draw,
-            mixed=mixed,
-        )
-        data = dict(
-            question=encoded(png(item.request.picture)),
-            title=item.title.text,
-            titleInk=encoded(exchange.preview(item.title.displayed.ink)),
-            status=item.status,
-            headStop=item.title.stop,
-            mixed=mixed,
-            elapsed=item.elapsed,
-        )
+        if scan:
+            item = plates.quote(
+                self.library,
+                self.source(),
+                input_value(request["question"]),
+                mixed=mixed,
+                mark_event=mark if mixed else draw,
+            )
+            data = dict(
+                scan=True,
+                source=item.source,
+                source_boxes=item.rectangles,
+                turns=item.leaf.turns,
+                status="opened" if item.reply is not None else item.leaf.status,
+                elapsed=item.elapsed,
+                mixed=mixed,
+                question=encoded(png(item.request.picture)) if item.request else None,
+            )
+        else:
+            item = self.library.consult(
+                input_value(request["question"]),
+                head_event=heading,
+                mark_event=mark if mixed else draw,
+                mixed=mixed,
+            )
+            data = dict(
+                question=encoded(png(item.request.picture)),
+                title=item.title.text,
+                titleInk=encoded(exchange.preview(item.title.displayed.ink)),
+                status=item.status,
+                headStop=item.title.stop,
+                mixed=mixed,
+                elapsed=item.elapsed,
+            )
         if item.reply:
-            entry, boxes = item.page.render()
+            entry, boxes = (item.board if scan else item.page).render()
             seq = item.reply.packet.ink.cells
             if mixed:
                 from .inline_reading import runs
@@ -342,8 +361,12 @@ class Workspace:
                 raise ValueError("Ask a dictionary question first")
             if kind == "book":
                 manifest, assets = item.export(self.library.about)
-                return "library.zip", _body(manifest, assets)
+                return (
+                    "scan.zip" if isinstance(item, plates.Quotation) else "library.zip"
+                ), _body(manifest, assets)
             if kind == "title":
+                if isinstance(item, plates.Quotation):
+                    raise ValueError("An uploaded scan uses no headword")
                 return "headword.eqg", item.title.displayed.payload
             if item.reply is None:
                 raise ValueError("No page was returned")
@@ -351,7 +374,8 @@ class Workspace:
                 return "answer.png", exchange.preview(item.reply.packet.ink)
             if kind == "marks":
                 return "marks.eqg", item.reply.packet.payload
-            return "entry.png", png(item.page.render()[0])
+            sheet = item.board if isinstance(item, plates.Quotation) else item.page
+            return "entry.png", png(sheet.render()[0])
         if kind == "page":
             page = self.source()
             if page.positions is not None:
@@ -404,8 +428,8 @@ class Workspace:
             raise ValueError("The page has changed. Reload to start a new session.")
         op = request["op"]
         result = {}
-        if op == "book":
-            result["consultation"] = self.consult(request, send)
+        if op in ("book", "scan"):
+            result["consultation"] = self.consult(request, send, scan=op == "scan")
         elif op == "book-reply":
             item = self.consultation
             if item is None or item.reply is None or not len(item.reply.packet.ink):
@@ -416,7 +440,8 @@ class Workspace:
             item = self.consultation
             if item is None or item.reply is None:
                 raise ValueError("No illustrated entry to discuss")
-            self.load(png(item.page.render()[0]))
+            sheet = item.board if isinstance(item, plates.Quotation) else item.page
+            self.load(png(sheet.render()[0]))
             result["page"] = page_view(self.session.source)
         elif op == "ask":
             result["answer"] = self.read(request, send)

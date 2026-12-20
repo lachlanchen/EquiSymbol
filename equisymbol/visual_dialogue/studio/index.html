@@ -258,6 +258,9 @@
                 <span id="mode" data-zh="文字先印成图再读"
                   >Text is printed before reading</span
                 >
+                <button hidden id="scan" data-zh="从原页摘图">
+                  Quote a drawing
+                </button>
                 <button hidden id="book" data-zh="查图典">
                   Look up in books
                 </button>
@@ -266,6 +269,15 @@
                   ><span aria-hidden="true">↗</span>
                 </button>
               </div>
+              <p
+                id="scanGuide"
+                hidden
+                data-zh="汉字演变图表可用「从原页摘图」。上传整页，输入要看的字形，模型会自动切出字形和题签。"
+              >
+                For illustrated Chinese script tables, upload the full page and
+                ask for a form. Quote a drawing locates the figures and their
+                captions on this page.
+              </p>
               <div id="shelf" hidden>
                 <p
                   data-zh="查图典时，模型只看问题图像，从本机藏书中选取原文和字形。"
@@ -371,7 +383,7 @@
                 </details>
               </div>
               <details id="entryLog">
-                <summary data-zh="查看词头、选择顺序和来源">
+                <summary id="sourceSummary" data-zh="查看词头、选择顺序和来源">
                   Headword, actions and sources
                 </summary>
                 <img id="seenTitle" alt="Generated headword" />

@@ -11,7 +11,8 @@ const session = [...crypto.getRandomValues(new Uint8Array(16))]
 let revision = 0,
   ready = false,
   pending = false,
-  hasSelector = false;
+  hasSelector = false,
+  hasScans = false;
 let page = null,
   original = null,
   question = null,
@@ -268,6 +269,18 @@ function frame(coords, stroke, fill, line = 2) {
   ctx.fillRect(x, y, x2 - x, y2 - y);
   ctx.strokeRect(x, y, x2 - x, y2 - y);
 }
+let traced = null;
+function traceDrawing(entry, i) {
+  if (!entry.scan || entry.source !== page?.fingerprint) return;
+  traced = entry.source_boxes[entry.actions[i] - 1];
+  render();
+}
+function releaseTrace() {
+  if (traced) {
+    traced = null;
+    render();
+  }
+}
 function render() {
   if (!page || !original) return;
   ctx.drawImage(original, 0, 0);
@@ -280,6 +293,7 @@ function render() {
   if (answer?.quote)
     answer.quote.boxes.forEach((rect) => frame(rect, "#b04822", "#fd9b3950"));
   if (clip) frame(clip, "#395cb2", "#789bef33");
+  if (traced) frame(traced, "#a3412b", "#ff995526", 3);
   picture.classList.toggle("clip", !$("clipper").hidden);
   picture.classList.toggle("boxes", !!boxes);
 }
@@ -304,7 +318,10 @@ function compose(editing) {
 async function display(data) {
   clearTurns();
   example = null;
+  traced = null;
   page = data.page;
+  show("scan", hasScans && !!page?.boxes);
+  show("scanGuide", hasScans && !!page?.boxes);
   tools(null);
   compose(false);
   show("drop", !page);
@@ -609,6 +626,7 @@ function output(result, caption) {
 let lastEntry = null,
   bookNote = "";
 function bookVisible(live) {
+  releaseTrace();
   show("entryView", live);
   show("recallBook", !live && !!lastEntry);
   show("forget", !live && history.length > 0);
@@ -672,13 +690,27 @@ function rowPreview(raw) {
 function paintBook(entry) {
   entryTitle(entry.mixed);
   $("entryLog").open = false;
-  $("seenQuery").src = png(entry.question);
-  $("seenTitle").src = png(entry.titleInk);
-  put("entryName", entry.title || "—");
+  releaseTrace();
+  if (entry.question) $("seenQuery").src = png(entry.question);
+  show("getTitle", !entry.scan);
+  show("seenTitle", !entry.scan);
+  if (!entry.scan) $("seenTitle").src = png(entry.titleInk);
+  put(
+    "sourceSummary",
+    entry.scan
+      ? lang("Selections and coordinates", "选择顺序与原页位置")
+      : lang("Headword, actions and sources", "查看词头、选择顺序和来源"),
+  );
+  put(
+    "entryName",
+    entry.scan ? lang("On your page", "原页摘图") : entry.title || "—",
+  );
   put(
     "entryDecision",
     [
-      bookNote,
+      entry.scan
+        ? lang("Automatic cuts on the displayed page", "本页自动裁切")
+        : bookNote,
       entry.headStop,
       entry.actions?.map((k) => k ?? lang("type", "文字")).join(" → "),
       entry.stop,
@@ -688,6 +720,19 @@ function paintBook(entry) {
       .join(" · "),
   );
   const msg = {
+    no_plate: lang(
+      "No script table detected. Try a whole illustrated page.",
+      "没有检测到字形表。请使用完整图页。",
+    ),
+    no_column: lang("No column of forms detected.", "未发现成列的字形。"),
+    too_many: lang(
+      "More than nine drawings. This reader supports up to nine.",
+      "本阅读器至多支持九个字形。",
+    ),
+    same_pixels: lang(
+      "Two positions have the same pixels. Their addresses are ambiguous.",
+      "两个位置的图像完全相同，无法区分。",
+    ),
     incomplete_title: lang(
       "The reader did not finish a valid headword.",
       "未能完整写出词头。",
@@ -711,7 +756,9 @@ function paintBook(entry) {
           : entry.patches?.length
             ? entry.mixed
               ? lang("Model writing and source labels", "模型书写与来源标注")
-              : lang("From the local collection", "本机藏书摘录")
+              : entry.scan
+                ? lang("Original drawings from your page", "从原页中摘取的字形")
+                : lang("From the local collection", "本机藏书摘录")
             : lang("Stopped without a quotation.", "未摘录任何内容。"),
   };
   put("entryStage", msg[entry.status]);
@@ -741,6 +788,21 @@ function paintBook(entry) {
         notes.append(heading, el);
         return;
       }
+      if (entry.scan) {
+        const rect = entry.source_boxes[entry.actions[i] - 1];
+        lab.textContent = lang("Drawing ", "原图 ") + entry.actions[i];
+        const note = document.createElement("p");
+        note.textContent = lab.textContent + " · " + rect.join(", ") + " px";
+        notes.append(note);
+        box.tabIndex = 0;
+        box.append(lab);
+        box.title = lang("Locate on this page", "查看原页位置");
+        for (const name of ["mouseenter", "focus", "click"])
+          box.addEventListener(name, () => traceDrawing(entry, i));
+        for (const name of ["mouseleave", "blur"])
+          box.addEventListener(name, releaseTrace);
+        return;
+      }
       lab.textContent =
         (entry.mixed ? lang("Original ", "原图 ") : "") +
         entry.actions[i] +
@@ -761,9 +823,9 @@ function paintBook(entry) {
     });
   }
   show("entryLog", true);
-  show("seenQuery", true);
+  show("seenQuery", !!entry.question);
 }
-op("book", async () => {
+async function illustrate(source) {
   const item = question || text($("question").value);
   if (item.kind === "text" && !item.value.trim())
     throw Error(lang("Type or upload a question.", "请输入问题或上传图片。"));
@@ -777,7 +839,7 @@ op("book", async () => {
   if (matchMedia("(max-width:780px)").matches)
     $("answers").scrollIntoView({ block: "start" });
   try {
-    const data = await call("book", { question: item, mixed });
+    const data = await call(source, { question: item, mixed });
     lastEntry = data.consultation;
     paintBook(lastEntry);
   } catch (e) {
@@ -785,7 +847,9 @@ op("book", async () => {
     else bookVisible(false);
     throw e;
   }
-});
+}
+op("book", () => illustrate("book"));
+op("scan", () => illustrate("scan"));
 op("getEntry", () => save("book"));
 op("getLeaf", () => save("entry"));
 op("getMarks", () => save("marks"));
@@ -881,6 +945,7 @@ window.addEventListener("resize", render);
 work(async () => {
   const about = await call("hello");
   hasSelector = about.selector;
+  hasScans = !!about.scans;
   if (about.library) {
     show("book", true);
     show("shelf", true);

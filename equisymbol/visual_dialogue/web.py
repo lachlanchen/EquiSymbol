@@ -64,6 +64,7 @@ class Studio(ThreadingHTTPServer):
                     model=self.model.about,
                     selector=self.model.locator is not None,
                     library=self.library.about if self.library else None,
+                    scans=workspace.plates.available(self.library),
                 )
             if key not in self.sessions:
                 raise ValueError("This tab has expired. Please reload.")
