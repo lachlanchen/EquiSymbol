@@ -1,0 +1,67 @@
+.insertions,
+.sentPictures {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.insertions:empty {
+  display: none;
+}
+.insertions {
+  padding: 6px 8px 12px;
+}
+.miniature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 3px 6px;
+  border: 1px solid #bfd5d0;
+  padding: 6px;
+  border-radius: 10px;
+  background: #f6f9f8;
+  font-size: 14px;
+  color: #14534b;
+}
+.miniature img {
+  grid-row: 1/3;
+  max-width: 180px;
+  max-height: 62px;
+}
+.miniature button {
+  background: #e6efec;
+  border-radius: 6px;
+  font-size: 18px;
+  padding: 0 0.4em;
+}
+.sentPictures {
+  margin: 14px 0;
+}
+.sentPictures figure {
+  margin: 0;
+  max-width: 100%;
+  border: 1px solid #d3dfdb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+}
+.sentPictures img {
+  display: block;
+  max-height: 240px;
+  max-width: 100%;
+}
+.sentPictures figcaption {
+  background: #f1f7f5;
+  color: #14534b;
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .miniature img {
+    max-width: 96px;
+    max-height: 48px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+}

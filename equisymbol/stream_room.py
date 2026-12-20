@@ -1,0 +1,176 @@
+"""One conversational interface for user text, token IDs, glyphs and pictures."""
+
+from __future__ import annotations
+from pathlib import Path
+from time import monotonic
+
+from . import book_chat, reading_room as ui
+from .visual_dialogue import exchange, mixed, reading, workspace
+
+ASSETS = Path(__file__).with_name("interleaved_ui")
+
+
+def compose(parts):
+    """Make one anonymous, recoverable question before inspecting it."""
+    if not isinstance(parts, list) or not 1 <= len(parts) <= 32:
+        raise ValueError("Supply one to 32 pieces.")
+    blocks = []
+    for part in parts:
+        if not isinstance(part, dict) or set(part) != {"kind", "value"}:
+            raise ValueError("Invalid stream section.")
+        if part["kind"] == "text":
+            value = part["value"]
+            if not isinstance(value, str):
+                raise ValueError("A text section must be a string.")
+        elif part["kind"] == "glyphs":
+            value = reading.opaque(ui.decoded(part["value"]))
+        elif part["kind"] in ("image", "tokens"):
+            value = workspace.input_value(part)
+        else:
+            raise ValueError("Insert a picture, text, token list or EQG strip.")
+        blocks.append(value)
+    return mixed.splice(*blocks)
+
+
+class Chat(ui.Chat):
+    """Keep a single history across image, mixed and textual turns."""
+
+    def write(self, msg, send):
+        start = monotonic()
+        follow = workspace.flag(msg, "follow")
+        sight = workspace.flag(msg, "sight")
+        limit = msg.get("limit", 192)
+        if not workspace.integer(limit) or not 1 <= limit <= ui.LIMIT:
+            raise ValueError("Use 1 to 512 steps.")
+        if follow and (msg.get("page") is not None or not self.state["follow"]):
+            raise ValueError("Start a new conversation to change the page.")
+        item = msg["question"]
+        q = (
+            compose(item["value"])
+            if isinstance(item, dict) and item.get("kind") == "sequence"
+            else ui.unpack(self.model, item)
+        )
+        page = self.page if follow else None
+        if msg.get("page") is not None:
+            page = ui.unpack(self.model, msg["page"])
+        first = None
+        typed = not sight and q.lexical(self.model.proc.tokenizer) is not None
+        send(
+            dict(
+                event="reading",
+                path="readback" if typed else "vision",
+                question=ui.preview(q),
+                source=ui.preview(page) if page is not None and not follow else None,
+            )
+        )
+
+        def stroke(i, mark):
+            nonlocal first
+            if first is None:
+                first = monotonic() - start
+            send(
+                dict(
+                    event="mark",
+                    index=i,
+                    boundary=mark.boundary,
+                    count=len(mark.surface),
+                    image=ui.encoded(exchange.preview(mark.surface))
+                    if len(mark.surface)
+                    else None,
+                )
+            )
+
+        stream = (
+            self.stream
+            if follow
+            else self.model.stream(None if page is None else page.visual(), reuse=True)
+        )
+        previous = stream.history
+        try:
+            result, view = mixed.write(
+                stream,
+                q,
+                mode="compact" if sight else "auto",
+                limit=limit,
+                follow=follow,
+                before_feedback=stroke,
+            )
+            turn = reading.Turn(q, page, view["route"] == "lexical", result)
+            a = result.answer
+            note = dict(
+                text=a.text,
+                stop=a.stop,
+                complete=a.complete,
+                count=len(a.feedback),
+                cells=len(turn.glyphs.ink),
+                preview=ui.encoded(exchange.preview(turn.glyphs.ink)),
+                fingerprint=turn.glyphs.ink.fingerprint,
+                positions=result.prompt_positions,
+                reused=result.reused,
+                first_s=first,
+                seconds=monotonic() - start,
+                view=view,
+            )
+            if hasattr(self.model, "decision"):
+                note["decision"] = self.model.decision()
+        except BaseException:
+            stream.history = previous
+            if not follow:
+                stream.close()
+            raise
+        if not follow:
+            self.close()
+        self.page, self.stream, self.last = page, stream, turn
+        self.revision += 1
+        return dict(**self.state, answer=note)
+
+
+class Handler(ui.Handler):
+    def do_GET(self):
+        if self.headers.get("Host") not in self.server.allowed:
+            return self.begin(403, "text/plain", 0)
+        path = self.path.split("?", 1)[0]
+        if path == "/":
+            additions = b'<link rel="stylesheet" href="/insert.css"><script src="/insert.js" defer></script>'
+            if self.server.books is not None:
+                additions = (
+                    b'<link rel="stylesheet" href="/books.css"><script src="/books.js" defer></script>'
+                    + additions
+                )
+            data = (
+                (ui.UI / "index.html")
+                .read_bytes()
+                .replace(b"</head>", additions + b"</head>", 1)
+            )
+            mime = "text/html"
+        elif path in ("/insert.js", "/insert.css"):
+            mime = "text/css" if path.endswith(".css") else "text/javascript"
+            data = (ASSETS / path[1:]).read_bytes()
+        elif self.server.books is not None and path in ("/books.css", "/books.js"):
+            mime = "text/css" if path.endswith(".css") else "text/javascript"
+            data = (book_chat.UI / path[1:]).read_bytes()
+        else:
+            return super().do_GET()
+        self.begin(200, mime, len(data))
+        self.wfile.write(data)
+
+
+class Room(book_chat.Room):
+    def __init__(self, port, reader):
+        ui.Room.__init__(self, port, reader.model)
+        self.RequestHandlerClass = Handler
+        self.books = reader.books
+
+    def dispatch(self, key, msg, send):
+        if msg["op"] == "hello":
+            with self.running:
+                if key in self.tabs:
+                    self.tabs.pop(key)[1].close()
+                while len(self.tabs) >= 2:
+                    self.tabs.popitem(last=False)[1][1].close()
+                active = Chat(self.model)
+                self.tabs[key] = monotonic(), active
+                return dict(**active.state, model=self.model.about)
+        if msg["op"] == "consult" and self.books is None:
+            raise ValueError("No collection was opened.")
+        return super().dispatch(key, msg, send)
