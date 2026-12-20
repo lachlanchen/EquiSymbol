@@ -24,7 +24,25 @@ W = c.HOME / "reader-kit"
 
 class Tab(interact.Browser):
     def click(self, key):
-        # Collect the actual network stream. This server is a separate process.
+        # Chromium need not retain a no-store stream for Network.getResponseBody.
+        # Read one clone of the real POST response. The UI gets the unmodified
+        # response and consumes its own stream. Never send the request twice.
+        self.page.evaluate(
+            """op=>{
+            const original=window.fetch;
+            window.fetch=async function(...args) {
+                const [url,options]=args;
+                const response=await original.apply(this,args);
+                if(url==='/turn' && options?.body && JSON.parse(options.body).op===op) {
+                    window.fetch=original;
+                    window.measuredStream=response.clone().text();
+                }
+                return response;
+            };
+            delete window.measuredStream;
+        }""",
+            key,
+        )
         wall = perf_counter()
         with self.page.expect_response(
             lambda r: r.url == self.base + "turn"
@@ -32,7 +50,10 @@ class Tab(interact.Browser):
         ) as wait:
             self.tap(key)
         res = wait.value
-        events = [json.loads(line) for line in res.body().splitlines()]
+        body = self.page.evaluate(
+            "async()=>{ const s=await window.measuredStream;delete window.measuredStream;return s }"
+        )
+        events = [json.loads(line) for line in body.splitlines()]
         assert res.status == 200 and events[-1]["event"] == "done"
         return events, perf_counter() - wall, res.request.post_data_json
 
