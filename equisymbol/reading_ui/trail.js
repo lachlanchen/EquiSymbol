@@ -71,7 +71,7 @@
     );
     pane.classList.add("sight-trail");
     pane.open = true;
-    t.response.querySelector(".actions")?.before(pane);
+    t.response.querySelector(":scope > .actions")?.before(pane);
     const bar = make("div", pane, "steps");
     const prior = make("button", bar, "", "←");
     prior.setAttribute("aria-label", tr("Previous step", "上一步"));
