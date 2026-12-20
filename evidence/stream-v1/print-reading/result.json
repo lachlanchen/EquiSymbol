@@ -1,0 +1,1617 @@
+{
+  "bindings": {
+    ".local/public-qa-v1/ifeval/instruction_following_eval/data/input_data.jsonl": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+    ".local/public-qa-v1/ifeval/instruction_following_eval/evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+    ".local/public-qa-v1/ifeval/instruction_following_eval/instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+    ".local/public-qa-v1/ifeval/instruction_following_eval/instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+    ".local/public-qa-v1/ifeval/instruction_following_eval/instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
+    "evidence/stream-v1/print-reading/decision.json": "a392ff2dc0918a799f36d90a15549d80870fb2fc922ee24470c016b565f63e70",
+    "evidence/stream-v1/print-reading/freeze-held.json": "c54573905b62192f0ca1fcd62add73a5b696e037a9ccda624fb0e04c7474cf0c",
+    "evidence/stream-v1/print-reading/selection.json": "47387d7d5253a9f798cce5db7f7fa8c7a977c5416d804c9dd2b947835024cb5a",
+    "research/print_reading/closure.py": "42fd470d8c9fb848d7d5b157c3e066f331d554990c313e34a1ac58024c9882f3",
+    "research/print_reading/evaluate.py": "158eea6294b999115a00e58c39eb6e0bd859ceaeb5ea88438eb5bcb6baeed5cc",
+    "research/print_reading/learn.py": "6f3376ca3a71b83ece718fec1365e61d1bfee6b51664b82a1b0bd35c01984ce2",
+    "research/public_qa_score.py": "b08b844d16e6826de634f614003bb1159cef81992337f2c4fa635b6aa17b8594",
+    "research/visual_retention/report.py": "85dd6fd708f219201a5ced4a3304036c4c177bc87aec6c5eb9ab794b202e4a61"
+  },
+  "chinese_pattern_check": {
+    "novel": {
+      "best_fixed": 114,
+      "exact": {
+        "choice": 107,
+        "marks": 114,
+        "photo": 14,
+        "together": 13,
+        "typed": 123
+      },
+      "gap": 5,
+      "n": 229,
+      "paired": {
+        "choice-marks": {
+          "ci95": [
+            -0.05240174672489083,
+            -0.008733624454148471
+          ],
+          "gains": 0,
+          "losses": 7,
+          "mean": -0.03056768558951965,
+          "n": 229
+        },
+        "choice-photo": {
+          "ci95": [
+            0.34497816593886466,
+            0.47161572052401746
+          ],
+          "gains": 93,
+          "losses": 0,
+          "mean": 0.40611353711790393,
+          "n": 229
+        },
+        "choice-together": {
+          "ci95": [
+            0.3406113537117904,
+            0.48034934497816595
+          ],
+          "gains": 99,
+          "losses": 5,
+          "mean": 0.4104803493449782,
+          "n": 229
+        },
+        "marks-photo": {
+          "ci95": [
+            0.37117903930131,
+            0.5021834061135371
+          ],
+          "gains": 100,
+          "losses": 0,
+          "mean": 0.4366812227074236,
+          "n": 229
+        },
+        "together-photo": {
+          "ci95": [
+            -0.043668122270742356,
+            0.034934497816593885
+          ],
+          "gains": 10,
+          "losses": 11,
+          "mean": -0.004366812227074236,
+          "n": 229
+        },
+        "typed-photo": {
+          "ci95": [
+            0.4104803493449782,
+            0.5414847161572053
+          ],
+          "gains": 110,
+          "losses": 1,
+          "mean": 0.4759825327510917,
+          "n": 229
+        }
+      },
+      "possible_one_choice_per_stem": 118,
+      "possible_per_image": 119
+    },
+    "repeated": {
+      "best_fixed": 17,
+      "exact": {
+        "choice": 15,
+        "marks": 17,
+        "photo": 0,
+        "together": 1,
+        "typed": 17
+      },
+      "gap": 1,
+      "n": 27,
+      "paired": {
+        "choice-marks": {
+          "ci95": [
+            -0.18518518518518517,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 2,
+          "mean": -0.07407407407407407,
+          "n": 27
+        },
+        "choice-photo": {
+          "ci95": [
+            0.37037037037037035,
+            0.7407407407407407
+          ],
+          "gains": 15,
+          "losses": 0,
+          "mean": 0.5555555555555556,
+          "n": 27
+        },
+        "choice-together": {
+          "ci95": [
+            0.2962962962962963,
+            0.7407407407407407
+          ],
+          "gains": 15,
+          "losses": 1,
+          "mean": 0.5185185185185185,
+          "n": 27
+        },
+        "marks-photo": {
+          "ci95": [
+            0.4444444444444444,
+            0.8148148148148148
+          ],
+          "gains": 17,
+          "losses": 0,
+          "mean": 0.6296296296296297,
+          "n": 27
+        },
+        "together-photo": {
+          "ci95": [
+            0.0,
+            0.1111111111111111
+          ],
+          "gains": 1,
+          "losses": 0,
+          "mean": 0.037037037037037035,
+          "n": 27
+        },
+        "typed-photo": {
+          "ci95": [
+            0.4444444444444444,
+            0.8148148148148148
+          ],
+          "gains": 17,
+          "losses": 0,
+          "mean": 0.6296296296296297,
+          "n": 27
+        }
+      },
+      "possible_one_choice_per_stem": 18,
+      "possible_per_image": 18
+    }
+  },
+  "choice_gain": {
+    "marks": {
+      "ci95": [
+        0.16666666666666666,
+        0.21223958333333334
+      ],
+      "mean": 0.19010416666666666
+    },
+    "photo": {
+      "ci95": [
+        0.21614583333333331,
+        0.28125
+      ],
+      "mean": 0.24869791666666666
+    },
+    "together": {
+      "ci95": [
+        0.18359375000000003,
+        0.24739583333333334
+      ],
+      "mean": 0.21614583333333334
+    }
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 3.6227459999999994,
+    "invocation": "377d340af65f4d3bbf99d6b4fe8dfeee",
+    "memory.max": "8589934592",
+    "memory.peak": "1093484544",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1463204,
+    "wall_s": 3.689217707142234
+  },
+  "decision": {
+    "arithmetic": true,
+    "conditions": {
+      "arc": true,
+      "en": true,
+      "ifeval": true,
+      "mgsm": true,
+      "science": true,
+      "zh": true
+    },
+    "default": "photo",
+    "learning": true,
+    "passed": true
+  },
+  "draws": 10000,
+  "freeze": "c54573905b62192f0ca1fcd62add73a5b696e037a9ccda624fb0e04c7474cf0c",
+  "n": 3019,
+  "primary": {
+    "en": {
+      "joint": {
+        "best_fixed": 99,
+        "exact": {
+          "choice": 94,
+          "marks": 99,
+          "photo": 31,
+          "together": 27,
+          "typed": 136
+        },
+        "gap": 23,
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              -0.0390625,
+              -0.00390625
+            ],
+            "gains": 0,
+            "losses": 5,
+            "mean": -0.01953125,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.1796875,
+              0.3125
+            ],
+            "gains": 76,
+            "losses": 13,
+            "mean": 0.24609375,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              0.1953125,
+              0.328125
+            ],
+            "gains": 78,
+            "losses": 11,
+            "mean": 0.26171875,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              0.19921875,
+              0.33203125
+            ],
+            "gains": 80,
+            "losses": 12,
+            "mean": 0.265625,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              -0.0625,
+              0.03125
+            ],
+            "gains": 17,
+            "losses": 21,
+            "mean": -0.015625,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              0.34375,
+              0.4765625
+            ],
+            "gains": 113,
+            "losses": 8,
+            "mean": 0.41015625,
+            "n": 256
+          }
+        },
+        "possible_one_choice_per_stem": 118,
+        "possible_per_image": 122
+      },
+      "plain": {
+        "metrics": {
+          "choice": {
+            "fallbacks": 0,
+            "hit": 109,
+            "loose": 192,
+            "stops": {
+              "cap": 19,
+              "close": 237
+            },
+            "valid": 237,
+            "working": 109
+          },
+          "marks": {
+            "fallbacks": 0,
+            "hit": 114,
+            "loose": 195,
+            "stops": {
+              "cap": 21,
+              "close": 235
+            },
+            "valid": 235,
+            "working": 114
+          },
+          "photo": {
+            "fallbacks": 0,
+            "hit": 49,
+            "loose": 156,
+            "stops": {
+              "cap": 11,
+              "close": 245
+            },
+            "valid": 245,
+            "working": 48
+          },
+          "together": {
+            "fallbacks": 0,
+            "hit": 35,
+            "loose": 173,
+            "stops": {
+              "cap": 7,
+              "close": 249
+            },
+            "valid": 249,
+            "working": 35
+          },
+          "typed": {
+            "fallbacks": 0,
+            "hit": 136,
+            "loose": 188,
+            "stops": {
+              "cap": 21,
+              "close": 235
+            },
+            "valid": 235,
+            "working": 136
+          }
+        },
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              -0.04296875,
+              0.0
+            ],
+            "gains": 1,
+            "losses": 6,
+            "mean": -0.01953125,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.1640625,
+              0.3046875
+            ],
+            "gains": 79,
+            "losses": 19,
+            "mean": 0.234375,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              0.22265625,
+              0.359375
+            ],
+            "gains": 88,
+            "losses": 14,
+            "mean": 0.2890625,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              0.18359375,
+              0.32421875
+            ],
+            "gains": 84,
+            "losses": 19,
+            "mean": 0.25390625,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              -0.109375,
+              0.0
+            ],
+            "gains": 19,
+            "losses": 33,
+            "mean": -0.0546875,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              0.26953125,
+              0.41015625
+            ],
+            "gains": 103,
+            "losses": 16,
+            "mean": 0.33984375,
+            "n": 256
+          }
+        },
+        "possible": 142,
+        "selection": {
+          "marks": 234,
+          "photo": 5,
+          "together": 17
+        },
+        "unit": "problem"
+      },
+      "second": {
+        "metrics": {
+          "choice": {
+            "fallbacks": 0,
+            "hit": 114,
+            "loose": 186,
+            "stops": {
+              "cap": 24,
+              "close": 232
+            },
+            "valid": 232,
+            "working": 114
+          },
+          "marks": {
+            "fallbacks": 0,
+            "hit": 118,
+            "loose": 187,
+            "stops": {
+              "cap": 26,
+              "close": 230
+            },
+            "valid": 230,
+            "working": 118
+          },
+          "photo": {
+            "fallbacks": 0,
+            "hit": 51,
+            "loose": 153,
+            "stops": {
+              "cap": 12,
+              "close": 244
+            },
+            "valid": 244,
+            "working": 51
+          },
+          "together": {
+            "fallbacks": 0,
+            "hit": 42,
+            "loose": 178,
+            "stops": {
+              "cap": 9,
+              "close": 247
+            },
+            "valid": 247,
+            "working": 42
+          },
+          "typed": {
+            "fallbacks": 0,
+            "hit": 136,
+            "loose": 188,
+            "stops": {
+              "cap": 21,
+              "close": 235
+            },
+            "valid": 235,
+            "working": 136
+          }
+        },
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              -0.03515625,
+              0.0
+            ],
+            "gains": 1,
+            "losses": 5,
+            "mean": -0.015625,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.17578125,
+              0.3203125
+            ],
+            "gains": 83,
+            "losses": 20,
+            "mean": 0.24609375,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              0.2109375,
+              0.3515625
+            ],
+            "gains": 86,
+            "losses": 14,
+            "mean": 0.28125,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              0.19140625,
+              0.33203125
+            ],
+            "gains": 86,
+            "losses": 19,
+            "mean": 0.26171875,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              -0.09375,
+              0.0234375
+            ],
+            "gains": 26,
+            "losses": 35,
+            "mean": -0.03515625,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              0.2578125,
+              0.40234375
+            ],
+            "gains": 100,
+            "losses": 15,
+            "mean": 0.33203125,
+            "n": 256
+          }
+        },
+        "possible": 147,
+        "selection": {
+          "marks": 229,
+          "photo": 7,
+          "together": 20
+        },
+        "unit": "problem"
+      }
+    },
+    "science": {
+      "joint": {
+        "best_fixed": 231,
+        "exact": {
+          "choice": 222,
+          "marks": 62,
+          "photo": 202,
+          "together": 231,
+          "typed": 66
+        },
+        "gap": 9,
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              0.55859375,
+              0.6875
+            ],
+            "gains": 165,
+            "losses": 5,
+            "mean": 0.625,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.03515625,
+              0.12109375
+            ],
+            "gains": 26,
+            "losses": 6,
+            "mean": 0.078125,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              -0.05859375,
+              -0.015625
+            ],
+            "gains": 0,
+            "losses": 9,
+            "mean": -0.03515625,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              -0.6171875,
+              -0.4765625
+            ],
+            "gains": 8,
+            "losses": 148,
+            "mean": -0.546875,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              0.07021484375000009,
+              0.16015625
+            ],
+            "gains": 33,
+            "losses": 4,
+            "mean": 0.11328125,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              -0.59765625,
+              -0.46484375
+            ],
+            "gains": 5,
+            "losses": 141,
+            "mean": -0.53125,
+            "n": 256
+          }
+        },
+        "possible_one_choice_per_stem": 239,
+        "possible_per_image": 240
+      },
+      "plain": {
+        "metrics": {
+          "choice": {
+            "fallbacks": 0,
+            "hit": 231,
+            "loose": 235,
+            "stops": {
+              "close": 256
+            },
+            "valid": 256,
+            "working": 0
+          },
+          "marks": {
+            "fallbacks": 0,
+            "hit": 68,
+            "loose": 241,
+            "stops": {
+              "close": 256
+            },
+            "valid": 256,
+            "working": 0
+          },
+          "photo": {
+            "fallbacks": 0,
+            "hit": 217,
+            "loose": 229,
+            "stops": {
+              "close": 256
+            },
+            "valid": 256,
+            "working": 0
+          },
+          "together": {
+            "fallbacks": 0,
+            "hit": 236,
+            "loose": 236,
+            "stops": {
+              "close": 256
+            },
+            "valid": 256,
+            "working": 0
+          },
+          "typed": {
+            "fallbacks": 0,
+            "hit": 66,
+            "loose": 238,
+            "stops": {
+              "cap": 1,
+              "close": 255
+            },
+            "valid": 255,
+            "working": 0
+          }
+        },
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              0.57421875,
+              0.69921875
+            ],
+            "gains": 166,
+            "losses": 3,
+            "mean": 0.63671875,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.01953125,
+              0.09375
+            ],
+            "gains": 19,
+            "losses": 5,
+            "mean": 0.0546875,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              -0.0390625,
+              -0.00390625
+            ],
+            "gains": 0,
+            "losses": 5,
+            "mean": -0.01953125,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              -0.65234375,
+              -0.51171875
+            ],
+            "gains": 8,
+            "losses": 157,
+            "mean": -0.58203125,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              0.0390625,
+              0.11328125
+            ],
+            "gains": 22,
+            "losses": 3,
+            "mean": 0.07421875,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              -0.65234375,
+              -0.5234375
+            ],
+            "gains": 4,
+            "losses": 155,
+            "mean": -0.58984375,
+            "n": 256
+          }
+        },
+        "possible": 241,
+        "selection": {
+          "marks": 4,
+          "photo": 30,
+          "together": 222
+        },
+        "unit": "problem"
+      },
+      "second": {
+        "metrics": {
+          "choice": {
+            "fallbacks": 0,
+            "hit": 227,
+            "loose": 229,
+            "stops": {
+              "close": 256
+            },
+            "valid": 256,
+            "working": 0
+          },
+          "marks": {
+            "fallbacks": 0,
+            "hit": 64,
+            "loose": 238,
+            "stops": {
+              "cap": 1,
+              "close": 255
+            },
+            "valid": 255,
+            "working": 0
+          },
+          "photo": {
+            "fallbacks": 0,
+            "hit": 207,
+            "loose": 226,
+            "stops": {
+              "close": 256
+            },
+            "valid": 256,
+            "working": 0
+          },
+          "together": {
+            "fallbacks": 0,
+            "hit": 233,
+            "loose": 233,
+            "stops": {
+              "close": 256
+            },
+            "valid": 256,
+            "working": 0
+          },
+          "typed": {
+            "fallbacks": 0,
+            "hit": 66,
+            "loose": 238,
+            "stops": {
+              "cap": 1,
+              "close": 255
+            },
+            "valid": 255,
+            "working": 0
+          }
+        },
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              0.5703125,
+              0.69921875
+            ],
+            "gains": 168,
+            "losses": 5,
+            "mean": 0.63671875,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.0390625,
+              0.1171875
+            ],
+            "gains": 24,
+            "losses": 4,
+            "mean": 0.078125,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              -0.04296875,
+              -0.0078125
+            ],
+            "gains": 0,
+            "losses": 6,
+            "mean": -0.0234375,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              -0.625,
+              -0.48828125
+            ],
+            "gains": 7,
+            "losses": 150,
+            "mean": -0.55859375,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              0.05859375,
+              0.14453125
+            ],
+            "gains": 29,
+            "losses": 3,
+            "mean": 0.1015625,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              -0.6171875,
+              -0.484375
+            ],
+            "gains": 4,
+            "losses": 145,
+            "mean": -0.55078125,
+            "n": 256
+          }
+        },
+        "possible": 240,
+        "selection": {
+          "marks": 3,
+          "photo": 42,
+          "together": 211
+        },
+        "unit": "problem"
+      }
+    },
+    "zh": {
+      "joint": {
+        "best_fixed": 131,
+        "exact": {
+          "choice": 122,
+          "marks": 131,
+          "photo": 14,
+          "together": 14,
+          "typed": 140
+        },
+        "gap": 6,
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              -0.05859375,
+              -0.015625
+            ],
+            "gains": 0,
+            "losses": 9,
+            "mean": -0.03515625,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.3631835937500001,
+              0.484375
+            ],
+            "gains": 108,
+            "losses": 0,
+            "mean": 0.421875,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              0.35546875,
+              0.48828125
+            ],
+            "gains": 114,
+            "losses": 6,
+            "mean": 0.421875,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              0.39453125,
+              0.51953125
+            ],
+            "gains": 117,
+            "losses": 0,
+            "mean": 0.45703125,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              -0.03515625,
+              0.03515625
+            ],
+            "gains": 11,
+            "losses": 11,
+            "mean": 0.0,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              0.4296875,
+              0.5546875
+            ],
+            "gains": 127,
+            "losses": 1,
+            "mean": 0.4921875,
+            "n": 256
+          }
+        },
+        "possible_one_choice_per_stem": 136,
+        "possible_per_image": 137
+      },
+      "plain": {
+        "metrics": {
+          "choice": {
+            "fallbacks": 0,
+            "hit": 134,
+            "loose": 190,
+            "stops": {
+              "cap": 37,
+              "close": 219
+            },
+            "valid": 219,
+            "working": 134
+          },
+          "marks": {
+            "fallbacks": 0,
+            "hit": 139,
+            "loose": 193,
+            "stops": {
+              "cap": 41,
+              "close": 215
+            },
+            "valid": 215,
+            "working": 139
+          },
+          "photo": {
+            "fallbacks": 0,
+            "hit": 32,
+            "loose": 134,
+            "stops": {
+              "cap": 29,
+              "close": 227
+            },
+            "valid": 227,
+            "working": 32
+          },
+          "together": {
+            "fallbacks": 0,
+            "hit": 27,
+            "loose": 150,
+            "stops": {
+              "cap": 18,
+              "close": 238
+            },
+            "valid": 238,
+            "working": 27
+          },
+          "typed": {
+            "fallbacks": 0,
+            "hit": 140,
+            "loose": 192,
+            "stops": {
+              "cap": 40,
+              "close": 216
+            },
+            "valid": 216,
+            "working": 140
+          }
+        },
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              -0.0390625,
+              0.0
+            ],
+            "gains": 1,
+            "losses": 6,
+            "mean": -0.01953125,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.33203125,
+              0.46484375
+            ],
+            "gains": 109,
+            "losses": 7,
+            "mean": 0.3984375,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              0.3515625,
+              0.48828125
+            ],
+            "gains": 115,
+            "losses": 8,
+            "mean": 0.41796875,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              0.3515625,
+              0.484375
+            ],
+            "gains": 114,
+            "losses": 7,
+            "mean": 0.41796875,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              -0.06640625,
+              0.02734375
+            ],
+            "gains": 16,
+            "losses": 21,
+            "mean": -0.01953125,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              0.35546875,
+              0.48828125
+            ],
+            "gains": 113,
+            "losses": 5,
+            "mean": 0.421875,
+            "n": 256
+          }
+        },
+        "possible": 154,
+        "selection": {
+          "marks": 237,
+          "photo": 10,
+          "together": 9
+        },
+        "unit": "problem"
+      },
+      "second": {
+        "metrics": {
+          "choice": {
+            "fallbacks": 0,
+            "hit": 135,
+            "loose": 185,
+            "stops": {
+              "cap": 37,
+              "close": 219
+            },
+            "valid": 219,
+            "working": 135
+          },
+          "marks": {
+            "fallbacks": 0,
+            "hit": 138,
+            "loose": 190,
+            "stops": {
+              "cap": 41,
+              "close": 215
+            },
+            "valid": 215,
+            "working": 138
+          },
+          "photo": {
+            "fallbacks": 0,
+            "hit": 21,
+            "loose": 131,
+            "stops": {
+              "cap": 31,
+              "close": 225
+            },
+            "valid": 225,
+            "working": 21
+          },
+          "together": {
+            "fallbacks": 0,
+            "hit": 26,
+            "loose": 145,
+            "stops": {
+              "cap": 21,
+              "close": 235
+            },
+            "valid": 235,
+            "working": 26
+          },
+          "typed": {
+            "fallbacks": 0,
+            "hit": 140,
+            "loose": 192,
+            "stops": {
+              "cap": 40,
+              "close": 216
+            },
+            "valid": 216,
+            "working": 140
+          }
+        },
+        "n": 256,
+        "paired": {
+          "choice-marks": {
+            "ci95": [
+              -0.02734375,
+              0.0
+            ],
+            "gains": 0,
+            "losses": 3,
+            "mean": -0.01171875,
+            "n": 256
+          },
+          "choice-photo": {
+            "ci95": [
+              0.3828125,
+              0.5078125
+            ],
+            "gains": 117,
+            "losses": 3,
+            "mean": 0.4453125,
+            "n": 256
+          },
+          "choice-together": {
+            "ci95": [
+              0.35546875,
+              0.49609375
+            ],
+            "gains": 118,
+            "losses": 9,
+            "mean": 0.42578125,
+            "n": 256
+          },
+          "marks-photo": {
+            "ci95": [
+              0.390625,
+              0.51953125
+            ],
+            "gains": 120,
+            "losses": 3,
+            "mean": 0.45703125,
+            "n": 256
+          },
+          "together-photo": {
+            "ci95": [
+              -0.0234375,
+              0.0625
+            ],
+            "gains": 20,
+            "losses": 15,
+            "mean": 0.01953125,
+            "n": 256
+          },
+          "typed-photo": {
+            "ci95": [
+              0.40234375,
+              0.52734375
+            ],
+            "gains": 122,
+            "losses": 3,
+            "mean": 0.46484375,
+            "n": 256
+          }
+        },
+        "possible": 148,
+        "selection": {
+          "marks": 233,
+          "photo": 13,
+          "together": 10
+        },
+        "unit": "problem"
+      }
+    }
+  },
+  "retention": {
+    "arc": {
+      "metrics": {
+        "choice": {
+          "fallbacks": 0,
+          "hit": 930,
+          "loose": 930,
+          "stops": {
+            "cap": 3,
+            "close": 1167
+          },
+          "valid": 1167,
+          "working": 0
+        },
+        "marks": {
+          "fallbacks": 0,
+          "hit": 387,
+          "loose": 387,
+          "stops": {
+            "cap": 19,
+            "close": 1151
+          },
+          "valid": 1151,
+          "working": 0
+        },
+        "photo": {
+          "fallbacks": 0,
+          "hit": 835,
+          "loose": 835,
+          "stops": {
+            "cap": 13,
+            "close": 1157
+          },
+          "valid": 1157,
+          "working": 0
+        },
+        "together": {
+          "fallbacks": 0,
+          "hit": 946,
+          "loose": 946,
+          "stops": {
+            "close": 1170
+          },
+          "valid": 1170,
+          "working": 0
+        },
+        "typed": {
+          "fallbacks": 0,
+          "hit": 406,
+          "loose": 406,
+          "stops": {
+            "cap": 25,
+            "close": 1145
+          },
+          "valid": 1145,
+          "working": 0
+        }
+      },
+      "n": 1170,
+      "paired": {
+        "choice-marks": {
+          "ci95": [
+            0.43333333333333335,
+            0.4948717948717949
+          ],
+          "gains": 568,
+          "losses": 25,
+          "mean": 0.4641025641025641,
+          "n": 1170
+        },
+        "choice-photo": {
+          "ci95": [
+            0.06068376068376068,
+            0.10170940170940171
+          ],
+          "gains": 126,
+          "losses": 31,
+          "mean": 0.0811965811965812,
+          "n": 1170
+        },
+        "choice-together": {
+          "ci95": [
+            -0.022222222222222223,
+            -0.005982905982905983
+          ],
+          "gains": 4,
+          "losses": 20,
+          "mean": -0.013675213675213675,
+          "n": 1170
+        },
+        "marks-photo": {
+          "ci95": [
+            -0.41623931623931626,
+            -0.34957264957264955
+          ],
+          "gains": 58,
+          "losses": 506,
+          "mean": -0.38290598290598293,
+          "n": 1170
+        },
+        "together-photo": {
+          "ci95": [
+            0.07435897435897436,
+            0.11623931623931624
+          ],
+          "gains": 138,
+          "losses": 27,
+          "mean": 0.09487179487179487,
+          "n": 1170
+        },
+        "typed-photo": {
+          "ci95": [
+            -0.4,
+            -0.3333333333333333
+          ],
+          "gains": 61,
+          "losses": 490,
+          "mean": -0.36666666666666664,
+          "n": 1170
+        }
+      },
+      "possible": 992,
+      "selection": {
+        "marks": 24,
+        "photo": 97,
+        "together": 1049
+      },
+      "unit": "pictured"
+    },
+    "ifeval": {
+      "metrics": {
+        "choice": {
+          "fallbacks": 0,
+          "hit": 26,
+          "loose": 26,
+          "stops": {
+            "cap": 21,
+            "close": 42
+          },
+          "valid": 42,
+          "working": 0
+        },
+        "marks": {
+          "fallbacks": 0,
+          "hit": 31,
+          "loose": 32,
+          "stops": {
+            "cap": 18,
+            "close": 45
+          },
+          "valid": 45,
+          "working": 0
+        },
+        "photo": {
+          "fallbacks": 0,
+          "hit": 20,
+          "loose": 20,
+          "stops": {
+            "cap": 22,
+            "close": 41
+          },
+          "valid": 41,
+          "working": 0
+        },
+        "together": {
+          "fallbacks": 0,
+          "hit": 25,
+          "loose": 25,
+          "stops": {
+            "cap": 18,
+            "close": 45
+          },
+          "valid": 45,
+          "working": 0
+        },
+        "typed": {
+          "fallbacks": 0,
+          "hit": 31,
+          "loose": 31,
+          "stops": {
+            "cap": 20,
+            "close": 43
+          },
+          "valid": 43,
+          "working": 0
+        }
+      },
+      "n": 63,
+      "paired": {
+        "choice-marks": {
+          "ci95": [
+            -0.1746031746031746,
+            0.0
+          ],
+          "gains": 2,
+          "losses": 7,
+          "mean": -0.07936507936507936,
+          "n": 63
+        },
+        "choice-photo": {
+          "ci95": [
+            0.0,
+            0.19047619047619047
+          ],
+          "gains": 8,
+          "losses": 2,
+          "mean": 0.09523809523809523,
+          "n": 63
+        },
+        "choice-together": {
+          "ci95": [
+            -0.09523809523809523,
+            0.12698412698412698
+          ],
+          "gains": 7,
+          "losses": 6,
+          "mean": 0.015873015873015872,
+          "n": 63
+        },
+        "marks-photo": {
+          "ci95": [
+            0.047619047619047616,
+            0.30158730158730157
+          ],
+          "gains": 15,
+          "losses": 4,
+          "mean": 0.1746031746031746,
+          "n": 63
+        },
+        "together-photo": {
+          "ci95": [
+            -0.015873015873015872,
+            0.19047619047619047
+          ],
+          "gains": 8,
+          "losses": 3,
+          "mean": 0.07936507936507936,
+          "n": 63
+        },
+        "typed-photo": {
+          "ci95": [
+            0.031746031746031744,
+            0.31746031746031744
+          ],
+          "gains": 18,
+          "losses": 7,
+          "mean": 0.1746031746031746,
+          "n": 63
+        }
+      },
+      "possible": 39,
+      "selection": {
+        "marks": 40,
+        "photo": 18,
+        "together": 5
+      },
+      "unit": "pictured"
+    },
+    "mgsm": {
+      "metrics": {
+        "choice": {
+          "fallbacks": 0,
+          "hit": 106,
+          "loose": 157,
+          "stops": {
+            "cap": 19,
+            "close": 231
+          },
+          "valid": 231,
+          "working": 0
+        },
+        "marks": {
+          "fallbacks": 0,
+          "hit": 138,
+          "loose": 181,
+          "stops": {
+            "cap": 20,
+            "close": 230
+          },
+          "valid": 230,
+          "working": 0
+        },
+        "photo": {
+          "fallbacks": 0,
+          "hit": 21,
+          "loose": 111,
+          "stops": {
+            "cap": 15,
+            "close": 235
+          },
+          "valid": 235,
+          "working": 0
+        },
+        "together": {
+          "fallbacks": 0,
+          "hit": 25,
+          "loose": 128,
+          "stops": {
+            "cap": 19,
+            "close": 231
+          },
+          "valid": 231,
+          "working": 0
+        },
+        "typed": {
+          "fallbacks": 0,
+          "hit": 137,
+          "loose": 166,
+          "stops": {
+            "cap": 32,
+            "close": 218
+          },
+          "valid": 218,
+          "working": 0
+        }
+      },
+      "n": 250,
+      "paired": {
+        "choice-marks": {
+          "ci95": [
+            -0.176,
+            -0.084
+          ],
+          "gains": 4,
+          "losses": 36,
+          "mean": -0.128,
+          "n": 250
+        },
+        "choice-photo": {
+          "ci95": [
+            0.28,
+            0.4
+          ],
+          "gains": 86,
+          "losses": 1,
+          "mean": 0.34,
+          "n": 250
+        },
+        "choice-together": {
+          "ci95": [
+            0.256,
+            0.388
+          ],
+          "gains": 89,
+          "losses": 8,
+          "mean": 0.324,
+          "n": 250
+        },
+        "marks-photo": {
+          "ci95": [
+            0.404,
+            0.532
+          ],
+          "gains": 121,
+          "losses": 4,
+          "mean": 0.468,
+          "n": 250
+        },
+        "together-photo": {
+          "ci95": [
+            -0.032,
+            0.064
+          ],
+          "gains": 20,
+          "losses": 16,
+          "mean": 0.016,
+          "n": 250
+        },
+        "typed-photo": {
+          "ci95": [
+            0.4,
+            0.528
+          ],
+          "gains": 119,
+          "losses": 3,
+          "mean": 0.464,
+          "n": 250
+        }
+      },
+      "possible": 149,
+      "selection": {
+        "marks": 145,
+        "photo": 89,
+        "together": 16
+      },
+      "unit": "pictured"
+    }
+  },
+  "scores": "f38ec0542b2ca9703bb957c370631711405aec07c32d6eb85ac943c87160ca4f",
+  "seed": 1200388
+}
