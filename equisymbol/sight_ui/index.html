@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EquiSymbol · Read a picture</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/see.css" />
+    <script src="/see.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 40 40"
+          width="32"
+          height="32"
+          stroke="currentColor"
+          stroke-width="2.7"
+          fill="none"
+          stroke-linecap="round"
+        >
+          <path
+            d="M4 16V4h12M24 4h12v12M4 24v12h12M24 36h12V24M12 17h16M12 23h10"
+          />
+          <path stroke="#ffad65" d="M27 23h2" /></svg
+        >EquiSymbol
+      </div>
+      <nav>
+        <a href="/study" data-t="Book desk|阅读桌"></a
+        ><a href="/write" hidden data-t="Free writing|自由书写"></a
+        ><button id="lang">中文</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="kicker" data-t="Visual reading|视觉阅读"></div>
+          <h1 data-t="Ask about a picture|看图阅读"></h1>
+        </div>
+        <div id="examples" role="group" aria-label="Samples">
+          <button data-try="train" data-t="Train trip|火车"></button
+          ><button data-try="parcel" data-t="Parcels|快递"></button
+          ><button data-try="calendar" data-t="Calendar|日程"></button
+          ><button data-try="umbrella" data-t="Umbrellas|雨伞"></button>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="page">
+          <div class="row">
+            <h2 data-t="Page|页面"></h2>
+            <button
+              id="flip"
+              class="action"
+              data-t="⇄  Swap facts|⇄  交换信息"
+            ></button>
+          </div>
+          <div id="pageBox" class="drop" tabindex="0">
+            <canvas
+              id="page"
+              role="img"
+              aria-label="Page and selected ink"
+            ></canvas>
+            <textarea
+              id="pageText"
+              rows="5"
+              hidden
+              data-p="Paste a paragraph…|输入一段文字…"
+              aria-label="Page text"
+            ></textarea>
+            <div id="pageFile" hidden></div>
+          </div>
+          <div class="row under">
+            <div>
+              <button
+                id="pagePick"
+                class="file"
+                data-t="＋  Open page|＋  打开页面"
+              ></button
+              ><button
+                id="typePage"
+                class="plain"
+                data-t="Type text|输入文字"
+              ></button>
+            </div>
+            <span id="count"></span>
+          </div>
+          <input
+            type="file"
+            accept=".eqg,image/png,image/jpeg,image/webp"
+            id="openPage"
+            aria-label="Open a page file"
+            hidden
+          />
+        </section>
+        <section class="prompt">
+          <div class="row">
+            <h2 data-t="Question|问题"></h2>
+            <button
+              id="other"
+              class="action"
+              data-t="Next question →|换个问题 →"
+            ></button>
+          </div>
+          <div id="qBox" class="drop" tabindex="0">
+            <img id="q" alt="Printed question" /><textarea
+              rows="2"
+              id="question"
+              data-p="Ask about a detail on this page…|输入关于这个页面的问题…"
+              hidden
+              aria-label="Question"
+            ></textarea>
+            <div id="qFile" hidden></div>
+          </div>
+          <div class="row under">
+            <div>
+              <button
+                id="qPick"
+                class="file"
+                data-t="＋  Open question|＋  打开问题"
+              ></button
+              ><button
+                id="typeQ"
+                class="plain"
+                data-t="Type text|输入文字"
+              ></button>
+            </div>
+          </div>
+          <input
+            type="file"
+            accept=".eqg,image/png,image/jpeg,image/webp"
+            id="openQ"
+            aria-label="Open a question file"
+            hidden
+          />
+          <button class="primary" id="ask">
+            <span data-t="Read the page|阅读并作答"></span
+            ><span aria-hidden="true">↗</span>
+          </button>
+        </section>
+      </div>
+      <div class="message" aria-live="polite" role="status">
+        <span id="label"></span><span id="meta"></span>
+      </div>
+      <section class="result" id="result" hidden>
+        <div class="first">
+          <h2 data-t="Selected ink|选中的原图"></h2>
+          <div class="strip">
+            <canvas
+              id="evidence"
+              role="img"
+              aria-label="The original selection"
+            ></canvas>
+          </div>
+          <button
+            id="saveOriginal"
+            class="link"
+            data-t="Save source pixels ↓|保存原始字形 ↓"
+          ></button>
+        </div>
+        <div>
+          <h2 data-t="Answer glyphs|回答字形"></h2>
+          <div class="strip">
+            <canvas id="answer" role="img" aria-label="Glyph reply"></canvas>
+          </div>
+          <div class="row">
+            <button
+              id="save"
+              class="link"
+              data-t="Save glyphs ↓|保存字形流 ↓"
+            ></button
+            ><button
+              id="reuse"
+              class="link"
+              data-t="Use as page ↗|作为新页面 ↗"
+            ></button>
+          </div>
+        </div>
+        <div>
+          <h2 data-t="Optional spelling|文字转写"></h2>
+          <div id="letters" class="strip"></div>
+          <button id="show" class="link"></button>
+        </div>
+      </section>
+      <details id="more" hidden>
+        <summary
+          data-t="Inspect the model’s reading|查看模型读到的内容"
+        ></summary>
+        <div class="trace">
+          <div class="traceink">
+            <strong data-t="Question glyphs|问题字形"></strong>
+            <div class="strip">
+              <canvas
+                id="queryInk"
+                role="img"
+                aria-label="Question glyphs"
+              ></canvas>
+            </div>
+          </div>
+          <div>
+            <strong data-t="Positions on the page|页面中的位置"></strong>
+            <p id="where"></p>
+          </div>
+        </div>
+      </details>
+      <footer>
+        <div
+          data-t="Drop a PNG, JPEG or .eqg stream into either box. You can also paste an image. For best results use upright text in horizontal lines.|支持拖入 PNG、JPEG、.eqg 字形流或粘贴图片。推荐正向横排文字。"
+        ></div>
+        <div
+          data-t="The local reader selects a passage. It can choose the wrong words. Check the highlighted area.|模型在本机运行，选出的片段可能有误，请核对高亮区域。"
+        ></div>
+      </footer>
+    </main>
+  </body>
+</html>

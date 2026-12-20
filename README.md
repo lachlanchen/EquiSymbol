@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+**[Ask with two pictures](evidence/stream-v1/sight/)** · [First page](evidence/stream-v1/sight/first.png) · [Same question after a change](evidence/stream-v1/sight/second.png) · [A wrong answer](evidence/stream-v1/sight/wrong.png)
+
+Give the local reader an image of a page and a photograph of a question. It selects original marks and returns a glyph stream you can save or read again. Change the destinations on this page and 李明’s answer changes from 武汉 to 苏州.
+
+[![A Chinese question image and a page image with the chosen region highlighted. The answer shows the original print and the returned glyphs.](evidence/stream-v1/sight/first.png)](evidence/stream-v1/sight/)
+
 [**Book desk**](evidence/stream-v1/visual-phrases/study/) · [Reading room](evidence/stream-v1/visual-phrases/reading-room.md) · [What the camera keeps](evidence/stream-v1/visual-phrases/theory.md) · [385 articles, two typefaces](evidence/stream-v1/visual-phrases/) · [When the same computation runs faster](evidence/stream-v1/visual-phrases/focused-result.md)
 
 The 20.52-million-parameter phrase reader keeps a source image and a working sequence of marks. You can edit one mark, ask about the page and carry a selection directly into a new page. In a comparison on 770 questions it spelled 426 and 450 answers on two prints. Qwen3-VL-2B-Instruct spelled 298 and 291. The study covers passage selection. Accuracy was low on Chinese reviews and the full comparison missed its target for matching quality across every collection.
