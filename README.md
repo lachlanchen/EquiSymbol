@@ -6,6 +6,10 @@
 
 **[Run the public reader](evidence/stream-v1/public-reader/)** · Type a question without uploading a file, or mix text, glyphs and pictures. Save the answer as a glyph stream and read it back. The public edition uses the original Qwen3-VL-2B-Instruct and the EquiSymbol line camera. The experiments below also use separately trained local models.
 
+[![Translation shown as the original answer marks](evidence/stream-v1/public-reader/examples/typed-answer.png)](evidence/stream-v1/public-reader/examples/)
+
+The public reader wrote these marks from an English request. Asked to read its own answer as a new page and find the time, it wrote **7:00**. [Open the actual conversation](evidence/stream-v1/public-reader/examples/again.png) · [Download the answer as glyphs](evidence/stream-v1/public-reader/examples/typed-answer.eqg) · [Inspect all 13 turns](evidence/stream-v1/public-reader/examples/).
+
 **[Start with a sentence](evidence/stream-v1/visual-input/room/)** · [Read a picture as individual glyphs](evidence/stream-v1/print-reading/camera.md) · [Edit one glyph](evidence/stream-v1/visual-input/#what-changes-when-one-glyph-changes) · [Use the Python interface](evidence/stream-v1/visual-input/) · [Faster single replies](evidence/stream-v1/visual-replay/) · [Read a picture](evidence/stream-v1/visual-input/room/predict/camera.png) · [Ask about the last answer](evidence/stream-v1/visual-input/room/predict/answer-as-source.png) · [A failed explanation of 水](evidence/stream-v1/visual-input/room/predict/origin.png)
 
 Type a question, open a glyph stream or show the reader a picture. The reply is a sequence of marks you can save and ask about again. The local writer uses Qwen3-VL-2B-Instruct. It can read the printed train time from its previous answer. Its account of the origin of 水 is unreliable.

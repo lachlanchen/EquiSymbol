@@ -48,3 +48,13 @@ with open_reader(model="public", device="0", replay=True) as reader:
 Typed text and token files produce glyphs. When the glyphs have a verified spelling the reader can reuse the corresponding token embeddings. Use `--sight` to send the whole question through vision. A photograph retains the original page, positions and editable regions. The camera also proposes a spelling. The picture remains available when that spelling is wrong. The [output layer](../../../equisymbol/visual_dialogue/surface.py) selects a path of glyphs from tied model scores and reads it back for the next decision. A picture with no Unicode name can survive as input. This edition cannot freely draw every new symbol it sees.
 
 The [isolated installation](installation.json) used checked-in code and assets with a local copy of the snapshot. It found 151,645 glyph paths and 4,044,182 optical parameters. The [camera check](camera.json) recovered every original RGB pixel in 80 of 80 views, including rotations and skew. Pixel preservation alone says nothing about whether a character was identified or a question was answered correctly. See the [test design](protocol.md).
+
+## A complete conversation
+
+[![Read the previous answer as a new page](examples/again.png)](examples/)
+
+No image is needed to start. In the [isolated browser run](result.json), a typed English sentence, its saved EQG and its token file produced the same visible Chinese answer and the same intermediate marks as the CLI. We passed that answer back as a page. A question about the time elicited **7:00**.
+
+[All 13 unedited displays and glyph streams](examples/) include photographed questions, two different train notes, the saved first page reopened and two pictures inside a single question. Every answer stopped. The original Qwen model read the two destinations in the right order here. The [receipt continuation](../linked-pages/examples/) on the same backbone reversed them. These are known examples, so the check establishes operation and reproducibility only.
+
+The public reader used 2,127,532,032 backbone and 4,044,182 optical parameters. One complete CLI invocation took 10.74 seconds. In a separate process, loading took 6.30 seconds, the browser session took 23.98 seconds and peak GPU allocation was 4.03 GiB. The [original environment](installation.json) included a shared local snapshot, public model assets and checked-in source files. The camera and rendering fonts ran on the host.
