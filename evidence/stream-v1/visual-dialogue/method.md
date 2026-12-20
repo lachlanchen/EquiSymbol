@@ -1,0 +1,37 @@
+# Predict what should change when the reader sees a different message
+
+[Comparison and decision rules](protocol.md) · [Training](training.json) · [Evaluation](panel.json) · [Glyph path](../../../equisymbol/visual_dialogue/surface.py) · [Question interface](../../../equisymbol/visual_dialogue/prompt.py)
+
+## What the writer sees
+
+The reader sees pixels of a source, followed by either a picture of the request or the request itself. For two images use one fixed English instruction describing the two roles. For a pictured instruction without a page, use a second fixed instruction. Neither describes the expected answer. In the primary comparisons the only changing evidence is in the photographs. The ceiling on the merged visual positions is 768 per page and 384 per question. Preserve the original page at full resolution separately.
+
+Print text as anonymous glyphs. Leave joining scripts in shaped groups. Include pictures made on the same surface from token streams and from individual rectangles without names. The usual print and an altered print share the source content. We omit three nonprinting controls (nine zero-width spaces, six byte order marks and five left-to-right marks in the training pages, one zero-width space in a training question) when painting. Preserve the originals. Render the evaluation questions in a second typeface with changes in inclination, contrast and JPEG compression, unaltered after enrollment. These are simulated photographs. Charts, diagrams and historical inputs in training include original images.
+
+We use 16,384 training pairs. The 8,192 translation pairs compare two sentences with the same requested output language. A further 4,096 pairs ask different questions about a common passage. Each of 1,536 headwords has two different fields to find. Other pairs contain character-formation examples (512), chart questions (768), science questions (512) or open instructions (768). These latter pairs can vary both the source and the request. They are paired within task. The [source report](training.json) separates the book sources appearing on a page from the tasks assigned to it. Printed dictionary questions use templates and corpus values. No correctness claim about the histories follows from accurate reading.
+
+## Two losses on one computation
+
+Use Qwen3-VL-2B-Instruct at the fixed revision in the protocol, BF16, with frozen preprocessing, visual encoder, language embedding and output table. Put rank-32 additive matrices on query, value, attention output and MLP down projections in the last ten language blocks. Initialize the input factors by PyTorch's Kaiming uniform rule with slope $\sqrt 5$ and the output factors to zero. The product has coefficient one. There are 6,225,920 adjustable scalar parameters. All three arms use the same vocabulary table, the same legal stops and the same Qwen vision backbone. The unchanged answer path is a substantial pretrained prior.
+
+For each answer, average negative log probabilities over its original byte pieces and the closing delimiter. Average these losses over the 16 requests in the update. The legal action set consists of 151,643 ordinary pieces and both stops. No other control is eligible. Every piece has a distinct route of actual marks and a boundary in the [visual path law](../visible-law/). The probability is conditional on the observed segmentation. The loss trains these routes. It does not reward a match to a different spelling or an alternative tokenization.
+
+Let $v_i$ be the final hidden state after reading the prompt, normalized to Euclidean length one. Let $t_i$ be the same measurement from the frozen model on a privileged view with the page and question supplied directly as text. A source that is inherently an image stays unchanged, and the question is then supplied as text. The target computation ends before **any** response is provided. No label word outside the request or source enters this pass. The predictive update adds 0.12 times the mean across eight pairs of
+
+$$
+\frac{\|(v_1-v_2)-(t_1-t_2)\|^2}{0.04+\|t_1-t_2\|^2}.
+$$
+
+Use the actual identity map between the two views of the same language state, without a learned predictor that can absorb the task on its own. The ordinary update omits this term. The two views are motivated by [joint embedding prediction](https://arxiv.org/abs/2301.08243). Here the target is a difference between two readings. We keep the target network frozen and learn no masked image reconstruction.
+
+## Execution
+
+Compute the common 18-block prefix once with causal attention. Cache the unrounded BF16 states, rotary coordinates, response addresses and typed-view states. Verify against an unsplit full forward pass and check that a later answer cannot affect its own first state. Use the same minibatch shapes for both optimizations. Run one epoch with AdamW, betas (0.9, 0.95), weight decay 0.01, gradient norm clipped at 1, with FP32 optimizer state and parameter copies. Start each arm at seed 1200356. Warm up linearly for 96 steps to 0.000075, then use a cosine schedule ending at 0.0000075 on update 2,048. Keep paired records adjacent. Sort random windows of 256 pairs by maximum length, shuffle the resulting eight-pair batches, and accumulate over integer numbers of pairs. Use at most 4,096 padded positions in a microbatch with at most 384 supervised positions. If the discarded device check shows insufficient memory, reduce the microbatch bound for both arms before training. Record any such decision.
+
+Use a single workstation GPU. Store eight independent blocks of 256 updates each. Check every block against the actual source order and hashes before an update. Long-lived checkpoints may recover a disrupted run. Never choose an earlier state for quality. Report the cost of forming the targets and the common prefix separately. Reusing those measurements should not hide their cost.
+
+## Generation and scoring
+
+Use greedy best-descendant selection on physical spelling paths. Break leaf ties by original table order. Recover each feedback address from painted marks plus a delimiter, with an equal-distance round trip before feeding it to the model. The deployment support for editing a mark is disabled for scoring. Archive the raw path, visible answer packet, actual stop and feedback for all three conditions. The printed source never supplies a list of permitted answers. Limit translations to 256 decisions, dictionary answers to 160, passages to 96 and figures to 96. Use identical length-grouped batches of up to eight, with at most 4,096 padded prompt positions. Check a separate sample of single requests because accelerated kernels may change numerical ties.
+
+The principal book and passage comparisons ask whether both replies on a common page are right. For figures report both panels separately and apply the loss limit only to the original test panel. Use case folding, NFKC and collapsed whitespace on figures and dictionary fields, and case-sensitive answers with whitespace removed on passages. Report every original denominator including malformed and capped answers. For translation, average character precision and recall separately over orders that have at least one gram on both sides and compute $5 P R/(4 P+R)$. Give empty replies zero. Compute all differences on matched families before resampling. Raw replies, personal source files and weights stay local. The public receipts give the evaluation population, aggregates and checksums.
