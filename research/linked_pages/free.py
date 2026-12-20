@@ -11,7 +11,7 @@ from research.visual_dialogue import capture, responses as r
 from research.visual_retention import collect as past
 from research.visual_retention import selection as retention
 from research.parallel_reading.cases import REPEATED, PANEL
-from . import fit
+from . import fit, readout
 from .fit import f, p, c, device, E, C, W, prepare, loss
 
 ARMS = ("predict", *loss.MODES)
@@ -62,6 +62,8 @@ def conditions(regular, fork):
         **c.pins(
             [
                 C / "free.py",
+                C / "readout.py",
+                E / "margins.md",
                 retention.C / "collect.py",
                 "research/parallel_reading/cases.py",
                 *capture.CODE,
@@ -156,7 +158,8 @@ def produce(trunk, delta, source, folder):
     records, times, seen = [], [], set()
     with p.Cache(source, training=False) as cache, ZipFile(
         folder / past.FILES[2], "w"
-    ) as outputs:
+    ) as outputs, (folder / readout.NAME).open("xb") as file:
+        monitor = readout.Observe(file)
         panel = cache.turns
         for j, (v, group) in enumerate(batches(panel)):
             x = group[0]
@@ -164,7 +167,7 @@ def produce(trunk, delta, source, folder):
             tick = device.tick()
             reqs = [cache.prompt(t["message"]) for t in group]
             entered = device.tick()
-            emitted = network.generate(trunk, reqs, delta, limit=limit)
+            emitted = network.generate(trunk, reqs, delta, limit=limit, inspect=monitor)
             wrote = device.tick()
             for address, answer in zip(group, emitted, strict=True):
                 records.append(
@@ -199,13 +202,13 @@ def produce(trunk, delta, source, folder):
                     round(device.tick() - start, 2),
                     flush=True,
                 )
-    assert len(records) == len(panel)
+    assert len(records) == len(panel) == monitor.calls
     c.rows(folder / past.FILES[0], records)
     c.rows(folder / past.FILES[1], times)
     return dict(
         n=len(records),
         batches=len(times),
-        files={k: c.sha(folder / k) for k in past.FILES},
+        files={k: c.sha(folder / k) for k in (*past.FILES, readout.NAME)},
         unique_packets=len(seen),
         summary=summary(times),
         init_s=start - ready,

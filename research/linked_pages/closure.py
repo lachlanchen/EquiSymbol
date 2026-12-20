@@ -5,7 +5,7 @@ from contextlib import ExitStack
 import sys
 from zipfile import ZipFile
 
-from . import free
+from . import free, readout
 from research.visual_retention import selection
 from .free import E, C, c, r, p, past, capture, prepare, TEST, EVERYDAY, PAGES
 
@@ -17,6 +17,8 @@ def read(task, arm, pin):
     meta = c.read(dest, pin)
     c.verify(meta["bindings"])
     files = capture.FILES if task == PAGES else past.FILES
+    if task == TEST:
+        files = (*files, readout.NAME)
     assert (
         meta["arm"] == arm and meta["task"] == task and set(meta["files"]) == set(files)
     )
@@ -61,7 +63,9 @@ def authenticate(task, arm, pin, refs, models, records, cache):
     ident = set()
     stops = Counter()
     n = 0
-    with ZipFile(home / files[2]) as z:
+    with ZipFile(home / files[2]) as z, ExitStack() as extra:
+        if task == TEST:
+            stream = extra.enter_context((home / readout.NAME).open("rb"))
         for j, (expected, t) in enumerate(
             zip(requests(task, records, cache), times, strict=True)
         ):
@@ -74,6 +78,8 @@ def authenticate(task, arm, pin, refs, models, records, cache):
                 ident.add((x["id"], x["view"]))
                 addresses.append(x)
                 out = r.replay(z, row, seen)
+                if task == TEST:
+                    readout.check(readout.restore(stream), out)
                 length = len(out.feedback)
                 if length > x["limit"] or (
                     out.stop not in c.STOP and length != x["limit"]
@@ -95,6 +101,8 @@ def authenticate(task, arm, pin, refs, models, records, cache):
                 assert t["padded"] == len(expected) * max(
                     x["prompt"]["n"] for x in expected
                 )
+        if task == TEST:
+            assert stream.read(1) == b""
         assert len(seen) == len(z.namelist()) == meta["unique_packets"]
         assert set(z.namelist()) == {d + ".eqg" for d in seen}
     assert next(rows, None) is None
