@@ -8,6 +8,10 @@
 
 The page asks you to follow two travellers. The question, also a picture, asks where Li Ming went. The trained writer answers 武汉. Exchange the destinations and it writes 苏州. You can save the resulting marks or read their text. The example uses a 6.23-million-parameter update to Qwen3-VL-2B-Instruct. On a larger assessment it answered both questions on 77 of 256 passage pages. Its Chinese-to-English translation score fell.
 
+[Install the local reader](evidence/stream-v1/reader-kit/) · [Return a drawing and its caption](evidence/stream-v1/paired-ink/) · [Why a complete timeline is harder](evidence/stream-v1/script-history/)
+
+The illustrated reader can send back the original pictures, including shapes that have no text code. A separate experimental reader bound a drawing to its caption in both requested orders on 326 of 512 question pairs from 64 new book scans. It also lost 25 correct drawing answers overall on 384 simpler questions, so the earlier reader remains available. When asked for an entire historical sequence, the previous writer often chose the correct drawings but placed them in the wrong order.
+
 [**Ask with a drawing**](evidence/stream-v1/visual-anchor/) · [Original question](evidence/stream-v1/visual-anchor/examples/first/source.png) · [Browser answer](evidence/stream-v1/visual-anchor/examples/first.png) · [Change the order](evidence/stream-v1/visual-anchor/examples/reverse.png) · [A wrong answer](evidence/stream-v1/visual-anchor/examples/swap.png)
 
 [![An oracle form in place of the subject](evidence/stream-v1/visual-anchor/examples/first/source.png)](evidence/stream-v1/visual-anchor/examples/first.png)
