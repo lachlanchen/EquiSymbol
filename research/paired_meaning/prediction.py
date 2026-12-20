@@ -5,6 +5,7 @@ here is called by the production writer. All negatives are other references
 or order alternatives in the same half of a training batch.
 """
 
+import math
 from typing import NamedTuple
 
 import torch
@@ -48,6 +49,28 @@ class Scores(NamedTuple):
         """Every request is paired with the candidate at the same index."""
         labels = torch.arange(len(self.positive), device=self.positive.device)
         return F.cross_entropy(torch.cat(self, dim=1), labels)
+
+    @torch.no_grad()
+    def gains(self) -> torch.Tensor:
+        """Log-probability gain from order for the same content scores, summed."""
+        a, b = self
+        content = (a + b) * 0.5
+        merged = torch.logaddexp(a, b)
+        penalty = (
+            torch.logsumexp(merged, 1) - torch.logsumexp(content, 1) - math.log(2.0)
+        )
+        # Compare to the same score matrix before revealing the signs.
+        identity = (merged.diagonal() - content.diagonal() - math.log(2.0)) - penalty
+        joint = (a.diagonal() - content.diagonal()) - penalty
+        sign = math.log(2.0) + a.diagonal() - merged.diagonal()
+        labels = torch.arange(len(a), device=a.device)
+        best_other = merged.masked_fill(
+            labels[:, None] == labels[None], -torch.inf
+        ).amax(1)
+        strict = merged.diagonal() > best_other
+        return torch.stack(
+            (strict.sum(), penalty.sum(), identity.sum(), sign.sum(), joint.sum())
+        )
 
     @torch.no_grad()
     def counts(self) -> torch.Tensor:

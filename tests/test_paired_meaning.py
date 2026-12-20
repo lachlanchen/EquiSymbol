@@ -85,6 +85,31 @@ def test_isolation(mode):
     )
 
 
+def test_score_decomposition():
+    from research.paired_meaning.prediction import Scores
+
+    torch.manual_seed(93)
+    g, h = torch.randn(2, 19, 19, dtype=torch.float64) * 5
+    equal = Scores(g, g)
+    for y in [h, torch.zeros_like(h), torch.full_like(h, math.log(2.0))]:
+        pair = Scores(g + y, g - y)
+        rev = Scores(g - y, g + y)
+        right, fee, identity, sign, joint = pair.gains().tolist()
+        assert abs(joint - identity - sign) < 1.0e-10
+        assert abs(joint - len(g) * (equal.loss() - pair.loss()).item()) < 1.0e-10
+        assert joint + rev.gains()[-1].item() <= 1.0e-10
+        assert fee >= -1.0e-10
+        p = torch.cat(pair, dim=1).softmax(1)
+        true = (p[:, :19] + p[:, 19:]).diagonal()
+        ratio = (true / g.softmax(1).diagonal()).log().sum().item()
+        assert abs(ratio - identity) < 1.0e-10
+        assert 0 <= right <= len(g)
+        if y.std() < 1.0e-12:
+            assert abs(identity) < 1.0e-10
+            if y[0, 0] > 0:
+                assert joint > 0
+
+
 def test_anchor_ambiguity():
     torch.manual_seed(214)
     p = torch.randn(6, 2, 7).requires_grad_(True)
