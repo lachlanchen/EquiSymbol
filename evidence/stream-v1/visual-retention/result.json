@@ -1,0 +1,970 @@
+{
+  "bindings": {
+    ".local/public-qa-v1/ifeval/instruction_following_eval/data/input_data.jsonl": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+    ".local/public-qa-v1/ifeval/instruction_following_eval/evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+    ".local/public-qa-v1/ifeval/instruction_following_eval/instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+    ".local/public-qa-v1/ifeval/instruction_following_eval/instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+    ".local/public-qa-v1/ifeval/instruction_following_eval/instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
+    "evidence/stream-v1/visual-retention/freeze.json": "185b2843c38ef7d61436533ee8cb7cc264e3a4a68db8e023817af85c634a650a",
+    "research/public_qa_score.py": "b08b844d16e6826de634f614003bb1159cef81992337f2c4fa635b6aa17b8594",
+    "research/visual_retention/report.py": "85dd6fd708f219201a5ced4a3304036c4c177bc87aec6c5eb9ab794b202e4a61"
+  },
+  "cohorts": {
+    "arc": {
+      "metrics": {
+        "answers": {
+          "both": 325,
+          "picture": {
+            "hit": 834,
+            "readable": 1158,
+            "stops": {
+              "cap": 12,
+              "close": 1158
+            }
+          },
+          "typed": {
+            "hit": 388,
+            "readable": 1147,
+            "stops": {
+              "cap": 23,
+              "close": 1147
+            }
+          }
+        },
+        "predict": {
+          "both": 349,
+          "picture": {
+            "hit": 833,
+            "readable": 1156,
+            "stops": {
+              "cap": 14,
+              "close": 1156
+            }
+          },
+          "typed": {
+            "hit": 410,
+            "readable": 1145,
+            "stops": {
+              "cap": 25,
+              "close": 1145
+            }
+          }
+        },
+        "untouched": {
+          "both": 0,
+          "picture": {
+            "hit": 17,
+            "readable": 972,
+            "stops": {
+              "cap": 198,
+              "close": 972
+            }
+          },
+          "typed": {
+            "hit": 1,
+            "readable": 1090,
+            "stops": {
+              "cap": 80,
+              "close": 1090
+            }
+          }
+        }
+      },
+      "n": 1170,
+      "paired": {
+        "answers-modalities": {
+          "ci95": [
+            0.34786324786324785,
+            0.4153846153846154
+          ],
+          "gains": 509,
+          "losses": 63,
+          "mean": 0.3811965811965812
+        },
+        "answers-picture": {
+          "ci95": [
+            0.6717948717948717,
+            0.7239316239316239
+          ],
+          "gains": 820,
+          "losses": 3,
+          "mean": 0.6982905982905983
+        },
+        "answers-typed": {
+          "ci95": [
+            0.30427350427350425,
+            0.3581196581196581
+          ],
+          "gains": 387,
+          "losses": 0,
+          "mean": 0.33076923076923076
+        },
+        "predict-modalities": {
+          "ci95": [
+            0.3282051282051282,
+            0.394017094017094
+          ],
+          "gains": 484,
+          "losses": 61,
+          "mean": 0.36153846153846153
+        },
+        "predict-picture": {
+          "ci95": [
+            0.6709401709401709,
+            0.7239316239316239
+          ],
+          "gains": 819,
+          "losses": 3,
+          "mean": 0.6974358974358974
+        },
+        "predict-typed": {
+          "ci95": [
+            0.32222222222222224,
+            0.37777777777777777
+          ],
+          "gains": 409,
+          "losses": 0,
+          "mean": 0.34957264957264955
+        },
+        "untouched-modalities": {
+          "ci95": [
+            0.006837606837606838,
+            0.021367521367521368
+          ],
+          "gains": 17,
+          "losses": 1,
+          "mean": 0.013675213675213675
+        }
+      }
+    },
+    "ifeval": {
+      "metrics": {
+        "answers": {
+          "both": 16,
+          "picture": {
+            "followed": 43,
+            "hit": 21,
+            "instructions": 105,
+            "loose": 21,
+            "readable": 42,
+            "stops": {
+              "cap": 21,
+              "close": 42,
+              "missing": 1
+            }
+          },
+          "typed": {
+            "followed": 55,
+            "hit": 28,
+            "instructions": 105,
+            "loose": 29,
+            "readable": 43,
+            "stops": {
+              "cap": 21,
+              "close": 43
+            }
+          }
+        },
+        "predict": {
+          "both": 16,
+          "picture": {
+            "followed": 43,
+            "hit": 23,
+            "instructions": 105,
+            "loose": 23,
+            "readable": 40,
+            "stops": {
+              "cap": 23,
+              "close": 40,
+              "missing": 1
+            }
+          },
+          "typed": {
+            "followed": 62,
+            "hit": 30,
+            "instructions": 105,
+            "loose": 32,
+            "readable": 47,
+            "stops": {
+              "cap": 17,
+              "close": 47
+            }
+          }
+        },
+        "untouched": {
+          "both": 15,
+          "picture": {
+            "followed": 43,
+            "hit": 24,
+            "instructions": 105,
+            "loose": 24,
+            "readable": 35,
+            "stops": {
+              "cap": 28,
+              "close": 35,
+              "missing": 1
+            }
+          },
+          "typed": {
+            "followed": 56,
+            "hit": 28,
+            "instructions": 105,
+            "loose": 29,
+            "readable": 42,
+            "stops": {
+              "cap": 22,
+              "close": 42
+            }
+          }
+        }
+      },
+      "n": 64,
+      "paired": {
+        "answers-modalities": {
+          "ci95": [
+            -0.234375,
+            0.015625
+          ],
+          "gains": 5,
+          "losses": 12,
+          "mean": -0.109375
+        },
+        "answers-picture": {
+          "ci95": [
+            -0.1875,
+            0.09375
+          ],
+          "gains": 9,
+          "losses": 12,
+          "mean": -0.046875
+        },
+        "answers-typed": {
+          "ci95": [
+            -0.09375,
+            0.09375
+          ],
+          "gains": 5,
+          "losses": 5,
+          "mean": 0.0
+        },
+        "predict-modalities": {
+          "ci95": [
+            -0.25,
+            0.03125
+          ],
+          "gains": 7,
+          "losses": 14,
+          "mean": -0.109375
+        },
+        "predict-picture": {
+          "ci95": [
+            -0.140625,
+            0.109375
+          ],
+          "gains": 8,
+          "losses": 9,
+          "mean": -0.015625
+        },
+        "predict-typed": {
+          "ci95": [
+            -0.078125,
+            0.140625
+          ],
+          "gains": 7,
+          "losses": 5,
+          "mean": 0.03125
+        },
+        "untouched-modalities": {
+          "ci95": [
+            -0.203125,
+            0.078125
+          ],
+          "gains": 9,
+          "losses": 13,
+          "mean": -0.0625
+        }
+      }
+    },
+    "mgsm": {
+      "metrics": {
+        "answers": {
+          "both": 14,
+          "picture": {
+            "hit": 18,
+            "last_number_correct": 105,
+            "readable": 237,
+            "stops": {
+              "cap": 13,
+              "close": 237
+            }
+          },
+          "typed": {
+            "hit": 135,
+            "last_number_correct": 163,
+            "readable": 221,
+            "stops": {
+              "cap": 29,
+              "close": 221
+            }
+          }
+        },
+        "predict": {
+          "both": 16,
+          "picture": {
+            "hit": 19,
+            "last_number_correct": 110,
+            "readable": 238,
+            "stops": {
+              "cap": 12,
+              "close": 238
+            }
+          },
+          "typed": {
+            "hit": 139,
+            "last_number_correct": 168,
+            "readable": 218,
+            "stops": {
+              "cap": 32,
+              "close": 218
+            }
+          }
+        },
+        "untouched": {
+          "both": 25,
+          "picture": {
+            "hit": 64,
+            "last_number_correct": 77,
+            "readable": 99,
+            "stops": {
+              "cap": 151,
+              "close": 99
+            }
+          },
+          "typed": {
+            "hit": 55,
+            "last_number_correct": 158,
+            "readable": 203,
+            "stops": {
+              "cap": 47,
+              "close": 203
+            }
+          }
+        }
+      },
+      "n": 250,
+      "paired": {
+        "answers-modalities": {
+          "ci95": [
+            -0.532,
+            -0.4
+          ],
+          "gains": 4,
+          "losses": 121,
+          "mean": -0.468
+        },
+        "answers-picture": {
+          "ci95": [
+            -0.24,
+            -0.128
+          ],
+          "gains": 9,
+          "losses": 55,
+          "mean": -0.184
+        },
+        "answers-typed": {
+          "ci95": [
+            0.256,
+            0.384
+          ],
+          "gains": 88,
+          "losses": 8,
+          "mean": 0.32
+        },
+        "predict-modalities": {
+          "ci95": [
+            -0.544,
+            -0.416
+          ],
+          "gains": 3,
+          "losses": 123,
+          "mean": -0.48
+        },
+        "predict-picture": {
+          "ci95": [
+            -0.24,
+            -0.124
+          ],
+          "gains": 10,
+          "losses": 55,
+          "mean": -0.18
+        },
+        "predict-typed": {
+          "ci95": [
+            0.272,
+            0.4
+          ],
+          "gains": 89,
+          "losses": 5,
+          "mean": 0.336
+        },
+        "untouched-modalities": {
+          "ci95": [
+            -0.028,
+            0.1
+          ],
+          "gains": 39,
+          "losses": 30,
+          "mean": 0.036
+        }
+      }
+    }
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 2.3114440000000003,
+    "invocation": "aad2e2b4c6dc450889f8507535fef0a9",
+    "memory.max": "8589934592",
+    "memory.peak": "736022528",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1110252,
+    "wall_s": 2.37974058277905
+  },
+  "freeze": "185b2843c38ef7d61436533ee8cb7cc264e3a4a68db8e023817af85c634a650a",
+  "retained": {
+    "answers": false,
+    "predict": false
+  },
+  "rows": "9248b56b78de55938e5e5984ed3604a3b7fdb1f39389d971e4333d06114fd829",
+  "seed": 1200369,
+  "sensitivity": {
+    "arc": {
+      "additional": {
+        "metrics": {
+          "answers": {
+            "both": 288,
+            "picture": {
+              "hit": 746,
+              "readable": 1038,
+              "stops": {
+                "cap": 12,
+                "close": 1038
+              }
+            },
+            "typed": {
+              "hit": 345,
+              "readable": 1027,
+              "stops": {
+                "cap": 23,
+                "close": 1027
+              }
+            }
+          },
+          "predict": {
+            "both": 310,
+            "picture": {
+              "hit": 748,
+              "readable": 1036,
+              "stops": {
+                "cap": 14,
+                "close": 1036
+              }
+            },
+            "typed": {
+              "hit": 364,
+              "readable": 1025,
+              "stops": {
+                "cap": 25,
+                "close": 1025
+              }
+            }
+          },
+          "untouched": {
+            "both": 0,
+            "picture": {
+              "hit": 15,
+              "readable": 866,
+              "stops": {
+                "cap": 184,
+                "close": 866
+              }
+            },
+            "typed": {
+              "hit": 0,
+              "readable": 974,
+              "stops": {
+                "cap": 76,
+                "close": 974
+              }
+            }
+          }
+        },
+        "n": 1050,
+        "paired": {
+          "answers-modalities": {
+            "ci95": [
+              0.3466666666666667,
+              0.41714285714285715
+            ],
+            "gains": 458,
+            "losses": 57,
+            "mean": 0.3819047619047619
+          },
+          "answers-picture": {
+            "ci95": [
+              0.6676190476190477,
+              0.7247619047619047
+            ],
+            "gains": 733,
+            "losses": 2,
+            "mean": 0.6961904761904761
+          },
+          "answers-typed": {
+            "ci95": [
+              0.30095238095238097,
+              0.35714285714285715
+            ],
+            "gains": 345,
+            "losses": 0,
+            "mean": 0.32857142857142857
+          },
+          "predict-modalities": {
+            "ci95": [
+              0.3314285714285714,
+              0.4
+            ],
+            "gains": 438,
+            "losses": 54,
+            "mean": 0.3657142857142857
+          },
+          "predict-picture": {
+            "ci95": [
+              0.6695238095238095,
+              0.7257142857142858
+            ],
+            "gains": 735,
+            "losses": 2,
+            "mean": 0.6980952380952381
+          },
+          "predict-typed": {
+            "ci95": [
+              0.319047619047619,
+              0.3761904761904762
+            ],
+            "gains": 364,
+            "losses": 0,
+            "mean": 0.3466666666666667
+          },
+          "untouched-modalities": {
+            "ci95": [
+              0.007619047619047619,
+              0.021904761904761906
+            ],
+            "gains": 15,
+            "losses": 0,
+            "mean": 0.014285714285714285
+          }
+        }
+      },
+      "no_match": "full",
+      "prior": {
+        "metrics": {
+          "answers": {
+            "both": 37,
+            "picture": {
+              "hit": 88,
+              "readable": 120,
+              "stops": {
+                "close": 120
+              }
+            },
+            "typed": {
+              "hit": 43,
+              "readable": 120,
+              "stops": {
+                "close": 120
+              }
+            }
+          },
+          "predict": {
+            "both": 39,
+            "picture": {
+              "hit": 85,
+              "readable": 120,
+              "stops": {
+                "close": 120
+              }
+            },
+            "typed": {
+              "hit": 46,
+              "readable": 120,
+              "stops": {
+                "close": 120
+              }
+            }
+          },
+          "untouched": {
+            "both": 0,
+            "picture": {
+              "hit": 2,
+              "readable": 106,
+              "stops": {
+                "cap": 14,
+                "close": 106
+              }
+            },
+            "typed": {
+              "hit": 1,
+              "readable": 116,
+              "stops": {
+                "cap": 4,
+                "close": 116
+              }
+            }
+          }
+        },
+        "n": 120,
+        "paired": {
+          "answers-modalities": {
+            "ci95": [
+              0.275,
+              0.48333333333333334
+            ],
+            "gains": 51,
+            "losses": 6,
+            "mean": 0.375
+          },
+          "answers-picture": {
+            "ci95": [
+              0.6333333333333333,
+              0.8
+            ],
+            "gains": 87,
+            "losses": 1,
+            "mean": 0.7166666666666667
+          },
+          "answers-typed": {
+            "ci95": [
+              0.26666666666666666,
+              0.43333333333333335
+            ],
+            "gains": 42,
+            "losses": 0,
+            "mean": 0.35
+          },
+          "predict-modalities": {
+            "ci95": [
+              0.225,
+              0.43333333333333335
+            ],
+            "gains": 46,
+            "losses": 7,
+            "mean": 0.325
+          },
+          "predict-picture": {
+            "ci95": [
+              0.6,
+              0.775
+            ],
+            "gains": 84,
+            "losses": 1,
+            "mean": 0.6916666666666667
+          },
+          "predict-typed": {
+            "ci95": [
+              0.2916666666666667,
+              0.4583333333333333
+            ],
+            "gains": 45,
+            "losses": 0,
+            "mean": 0.375
+          },
+          "untouched-modalities": {
+            "ci95": [
+              -0.016666666666666666,
+              0.041666666666666664
+            ],
+            "gains": 2,
+            "losses": 1,
+            "mean": 0.008333333333333333
+          }
+        }
+      }
+    },
+    "ifeval": {
+      "no_match": "full",
+      "prior": "full"
+    },
+    "mgsm": {
+      "additional": {
+        "metrics": {
+          "answers": {
+            "both": 6,
+            "picture": {
+              "hit": 8,
+              "last_number_correct": 67,
+              "readable": 143,
+              "stops": {
+                "cap": 7,
+                "close": 143
+              }
+            },
+            "typed": {
+              "hit": 82,
+              "last_number_correct": 98,
+              "readable": 131,
+              "stops": {
+                "cap": 19,
+                "close": 131
+              }
+            }
+          },
+          "predict": {
+            "both": 11,
+            "picture": {
+              "hit": 11,
+              "last_number_correct": 65,
+              "readable": 142,
+              "stops": {
+                "cap": 8,
+                "close": 142
+              }
+            },
+            "typed": {
+              "hit": 84,
+              "last_number_correct": 99,
+              "readable": 129,
+              "stops": {
+                "cap": 21,
+                "close": 129
+              }
+            }
+          },
+          "untouched": {
+            "both": 15,
+            "picture": {
+              "hit": 42,
+              "last_number_correct": 50,
+              "readable": 61,
+              "stops": {
+                "cap": 89,
+                "close": 61
+              }
+            },
+            "typed": {
+              "hit": 34,
+              "last_number_correct": 97,
+              "readable": 122,
+              "stops": {
+                "cap": 28,
+                "close": 122
+              }
+            }
+          }
+        },
+        "n": 150,
+        "paired": {
+          "answers-modalities": {
+            "ci95": [
+              -0.58,
+              -0.41333333333333333
+            ],
+            "gains": 2,
+            "losses": 76,
+            "mean": -0.49333333333333335
+          },
+          "answers-picture": {
+            "ci95": [
+              -0.30666666666666664,
+              -0.15333333333333332
+            ],
+            "gains": 4,
+            "losses": 38,
+            "mean": -0.22666666666666666
+          },
+          "answers-typed": {
+            "ci95": [
+              0.23316666666666683,
+              0.4066666666666667
+            ],
+            "gains": 55,
+            "losses": 7,
+            "mean": 0.32
+          },
+          "predict-modalities": {
+            "ci95": [
+              -0.5666666666666667,
+              -0.4066666666666667
+            ],
+            "gains": 0,
+            "losses": 73,
+            "mean": -0.4866666666666667
+          },
+          "predict-picture": {
+            "ci95": [
+              -0.2866666666666667,
+              -0.12666666666666668
+            ],
+            "gains": 7,
+            "losses": 38,
+            "mean": -0.20666666666666667
+          },
+          "predict-typed": {
+            "ci95": [
+              0.25333333333333335,
+              0.42
+            ],
+            "gains": 54,
+            "losses": 4,
+            "mean": 0.3333333333333333
+          },
+          "untouched-modalities": {
+            "ci95": [
+              -0.03333333333333333,
+              0.14
+            ],
+            "gains": 27,
+            "losses": 19,
+            "mean": 0.05333333333333334
+          }
+        }
+      },
+      "no_match": "full",
+      "prior": {
+        "metrics": {
+          "answers": {
+            "both": 8,
+            "picture": {
+              "hit": 10,
+              "last_number_correct": 38,
+              "readable": 94,
+              "stops": {
+                "cap": 6,
+                "close": 94
+              }
+            },
+            "typed": {
+              "hit": 53,
+              "last_number_correct": 65,
+              "readable": 90,
+              "stops": {
+                "cap": 10,
+                "close": 90
+              }
+            }
+          },
+          "predict": {
+            "both": 5,
+            "picture": {
+              "hit": 8,
+              "last_number_correct": 45,
+              "readable": 96,
+              "stops": {
+                "cap": 4,
+                "close": 96
+              }
+            },
+            "typed": {
+              "hit": 55,
+              "last_number_correct": 69,
+              "readable": 89,
+              "stops": {
+                "cap": 11,
+                "close": 89
+              }
+            }
+          },
+          "untouched": {
+            "both": 10,
+            "picture": {
+              "hit": 22,
+              "last_number_correct": 27,
+              "readable": 38,
+              "stops": {
+                "cap": 62,
+                "close": 38
+              }
+            },
+            "typed": {
+              "hit": 21,
+              "last_number_correct": 61,
+              "readable": 81,
+              "stops": {
+                "cap": 19,
+                "close": 81
+              }
+            }
+          }
+        },
+        "n": 100,
+        "paired": {
+          "answers-modalities": {
+            "ci95": [
+              -0.53,
+              -0.33
+            ],
+            "gains": 2,
+            "losses": 45,
+            "mean": -0.43
+          },
+          "answers-picture": {
+            "ci95": [
+              -0.21,
+              -0.03
+            ],
+            "gains": 5,
+            "losses": 17,
+            "mean": -0.12
+          },
+          "answers-typed": {
+            "ci95": [
+              0.23,
+              0.41
+            ],
+            "gains": 33,
+            "losses": 1,
+            "mean": 0.32
+          },
+          "predict-modalities": {
+            "ci95": [
+              -0.58,
+              -0.36
+            ],
+            "gains": 3,
+            "losses": 50,
+            "mean": -0.47
+          },
+          "predict-picture": {
+            "ci95": [
+              -0.22,
+              -0.06
+            ],
+            "gains": 3,
+            "losses": 17,
+            "mean": -0.14
+          },
+          "predict-typed": {
+            "ci95": [
+              0.24,
+              0.44
+            ],
+            "gains": 35,
+            "losses": 1,
+            "mean": 0.34
+          },
+          "untouched-modalities": {
+            "ci95": [
+              -0.08,
+              0.1
+            ],
+            "gains": 12,
+            "losses": 11,
+            "mean": 0.01
+          }
+        }
+      }
+    }
+  }
+}
