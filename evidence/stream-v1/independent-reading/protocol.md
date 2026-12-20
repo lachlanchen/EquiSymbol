@@ -1,0 +1,20 @@
+# Ask a second question without reading the page twice
+
+[Page update](../follow-ink/) · [Single answers and full attention maps](../live-layer/) · [Reader interface](../reader-access/protocol.md)
+
+A depot notice, a paragraph or an invoice often raises several questions. The installed short-answer writer repeats the entire question and page projection for independent requests, even when only the question changes. A conversational cache would also retain earlier questions and answers. Test one change for **independent reading**. Hold only the page fixed across requests. The user supplies no tags or transcription.
+
+## Two boundaries
+
+1. Open the positioned glyph stream once. Keep the source and the processor plane. Make a fresh generation from the whole prompt on each request.
+2. Additionally compute the causal prefix through the last image delimiter once and preserve the layer-18 memory for the visual update. Attach a private branch to the prefix for each question. Never predict from the final delimiter. Only the final question position and later answer decisions take a look. Release every answer branch after exporting its marks and weights. The first split evaluation must be charged to the page. Mark an explicitly requested split as a separate arithmetic path. Changing the matrix widths can change even the winning symbol.
+
+The [earlier optical reader](../page-inquiries/) could reuse per-mark directions for interval queries. Here the same page must support free visual writing through a full causal model. Both methods share the released model and its [continuation](../live-layer/). The control is a fresh whole prompt on the same pre-ingested source object, as in the earlier benchmark. Compare all three without counting line recognition repeatedly. Also report initial optical processing separately. No further training, search, alternate stopping, gold text, answer memory or grade-dependent routing.
+
+## Conditions
+
+Use the same 210 English and Chinese articles and all 1,260 single-user inputs from the [release comparison](../follow-ink/service.md). Use their existing individual output and feedback streams as the reference. The first method must reproduce **all** original and displayed marks, feedback, ties, stops, attention grid and weights. For the split comparison report all those quantities, requiring **all** discrete results to agree and separately report the number of identical attention arrays, changed maximum locations and largest element difference for aligned decisions. Include the first changed case as an opaque record. Split reuse with a changed letter is ineligible for the main interface, even if faster. Do not adjust the threshold after seeing an answer.
+
+Replay the first two articles of each language with the question order reversed. Compare the original feedback, stops and returned maps in the corresponding positions. Check the first edited page with a fresh stream. Verify that its pixels change and the old page is still intact. Prohibit a second generation in an active branch and prevent access after close.
+
+Measure the first 16 original articles of each language, each with both questions typed and pictured, as in the [timing study](../live-layer/protocol.md). Run four passes, alternating the order of methods. Charge the complete model call, input preparation after the line camera, generation and collection of all 128 replies and maps. Each page opens again on every pass. Time the initial opening and the remaining questions separately. Report seconds, board joules if measured, resident memory and peak device allocation. Require repeatable replies in each method and lower median time than the independent control to recommend a speed improvement. If the split fails, keep whole computation. No latency claim for conversations, single questions or different hardware. One RTX 4090 D, one CPU, 20 GiB host and 19 GiB allocated device memory, no swap, up to 90 minutes for the combined check. Keep text and raw material private.
