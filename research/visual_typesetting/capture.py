@@ -38,7 +38,9 @@ def inputs(rep, drop):
         str(d.SOURCE): prepare.SOURCE,
     }
     c.verify(files)
-    return files, dict(split=first, repetition=a, omission=b), d.inputs(prepare.SOURCE)
+    # The signed rank sequence already fixes the ordinal used by the old writer.
+    rows = [dict(r, ordinal=i) for i, r in enumerate(d.inputs(prepare.SOURCE))]
+    return files, dict(split=first, repetition=a, omission=b), rows
 
 
 def activate(trunk, arm, spec):

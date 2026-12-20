@@ -55,7 +55,7 @@ def join(source, refs, records):
     out = []
     with volume.library() as book:
         for i, (r, ref) in enumerate(zip(source, refs, strict=True)):
-            assert d.view(book, ref) == r
+            assert dict(d.view(book, ref), ordinal=i) == r
             original.verify_reference(ref, book)
             turns = []
             for j, q in enumerate(ref["questions"]):
