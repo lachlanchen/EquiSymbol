@@ -128,3 +128,26 @@ def test_empty_answer_still_preserves_eos():
     assert s.step(raw) == 151643
     a = s.finish()
     assert a.stop == "stop" and not a.text and not len(a.displayed.ink)
+
+
+def test_joined_scripts_keep_their_shapes():
+    for word in ["بستان", "शब्द", "אור", "é"]:
+        assert ink.supported(word)
+        assert len(ink.typeset(word)) == 1
+        pixels = ink.snapshot(word)
+        assert pixels.getextrema()[0][0] < 90
+    assert len(ink.typeset("茶壶")) == 2
+
+
+def test_donors_are_the_next_different_page():
+    from research.visual_dialogue.reserve import donors
+
+    rows = [
+        dict(task="reading", subset="one", id=n, slot=slot, family=f, page_rgb=f)
+        for n, (f, slot) in enumerate(
+            [("a", 0), ("a", 1), ("b", 0), ("b", 1), ("c", 0)]
+        )
+    ]
+    donors(rows)
+    assert [r["donor"] for r in rows] == [2, 2, 4, 4, 0]
+    assert [r["replacement"] for r in rows] == ["b", "b", "c", "c", "a"]

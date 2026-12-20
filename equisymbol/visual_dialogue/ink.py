@@ -11,6 +11,7 @@ from io import BytesIO
 from pathlib import Path
 
 import numpy as np
+import regex
 from PIL import Image, ImageFont, ImageOps
 
 from radial.ilm.tokens import Pieces
@@ -23,17 +24,23 @@ FACES = (
     ("opentype/noto/NotoSerifCJK-Regular.ttc", 2),
     ("truetype/hanazono/HanaMinA.ttf", 0),
     ("truetype/hanazono/HanaMinB.ttf", 0),
+    ("truetype/dejavu/DejaVuSans.ttf", 0),
+    ("truetype/noto/NotoSansDevanagari-Regular.ttf", 0),
+    ("truetype/noto/NotoNaskhArabic-Regular.ttf", 0),
 )
 WHITE = (255, 255, 255)
 LINE = Glyph.from_image(Image.fromarray(special()["\n"]))
 MAX_PIXELS = 32_000_000
 
 
-@lru_cache(maxsize=4)
-def face(index):
+@lru_cache(maxsize=14)
+def face(index, shaped=False):
     name, slot = FACES[index]
     font = ImageFont.truetype(
-        str(FONT_HOME / name), 28, slot, layout_engine=ImageFont.Layout.BASIC
+        str(FONT_HOME / name),
+        28,
+        slot,
+        layout_engine=ImageFont.Layout.RAQM if shaped else ImageFont.Layout.BASIC,
     )
     from fontTools.ttLib import TTFont
 
@@ -42,39 +49,50 @@ def face(index):
     return font, mapped
 
 
+# Select a cluster before painting. Splitting a joining run into letters
+# changes its shapes. Keep the entire run as a single anonymous picture.
+CLUSTERS = regex.compile(
+    r"[\p{Script=Arabic}\p{Script=Hebrew}\p{M}]+(?: [\p{Script=Arabic}\p{Script=Hebrew}\p{M}]+)*|[\p{Script=Devanagari}]+|\X"
+)
+
+
+@lru_cache(maxsize=32768)
 def face_index(c, serif=False):
     if c.isspace():
         return int(serif)
-    return next(
-        (i for i in (int(serif), 1 - int(serif), 2, 3) if ord(c) in face(i)[1]), None
-    )
+    order = (int(serif), 1 - int(serif), 4, 5, 6, 2, 3)
+    if 0x600 <= ord(c[0]) <= 0x8FF:
+        order = (6, 4)
+    return next((i for i in order if all(ord(mark) in face(i)[1] for mark in c)), None)
 
 
 def supported(text, serif=False):
     return (
         isinstance(text, str)
         and bool(text.strip())
-        and all(face_index(c, serif) is not None for c in set(text))
+        and all(face_index(c, serif) is not None for c in set(CLUSTERS.findall(text)))
     )
 
 
 @lru_cache(maxsize=8192)
 def letter(c, serif=False):
-    if c in "\n\r\u2028\u2029":
+    if c in ("\n", "\r", "\r\n", "\u2028", "\u2029"):
         return LINE.anonymous()
     if c.isspace():
         return Glyph.from_image(Image.new("L", (32 if c in "\t\u3000" else 8, 44), 255))
     i = face_index(c, serif)
     if i is None:
-        raise ValueError(f"U+{ord(c):04X} needs a picture of the mark")
-    font = face(i)[0]
+        raise ValueError(
+            f"Cluster beginning with U+{ord(c[0]):04X} needs a picture of the mark"
+        )
+    font = face(i, len(c) > 1 or i in (5, 6))[0]
     mask, (x, top) = font.getmask2(c, mode="L", anchor="ls")
     w, h = mask.size
     x0 = min(0, x)
     end = max(round(font.getlength(c)), x + w)
     y = 32 + top
     if not w or not h or end <= x0:
-        raise ValueError(f"No ink for U+{ord(c):04X}")
+        raise ValueError(f"No ink for U+{ord(c[0]):04X}")
     out = Image.new("L", (end - x0, max(44, y + h) - min(0, y)), 255)
     out.paste(
         0,
@@ -89,7 +107,7 @@ def typeset(value, serif=False):
         value = value.text
     if not isinstance(value, str) or not value.strip() or not 1 <= len(value) <= 8192:
         raise ValueError("Use a nonempty request up to 8192 characters")
-    return Folio(tuple(letter(c, serif) for c in value))
+    return Folio(tuple(letter(c, serif) for c in CLUSTERS.findall(value)))
 
 
 @lru_cache(maxsize=10000)
