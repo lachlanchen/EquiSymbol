@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/excerpts.css">
+<title>Illustrations · EquiSymbol</title>
+</head>
+<body>
+<header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13V3h10m6 0h10v10m0 6v10H19m-6 0H3V19M9 13h14M9 19h8"/><path d="M21 19h2" stroke="#ba4834"/></svg>EquiSymbol</strong>
+<nav><a href="/see" hidden data-i="Visual reading|看图阅读"></a><button id="lang" type="button">中文</button></nav></header>
+<main>
+<div class="intro"><h1 data-i="Illustrations|字形与题签"></h1><span class="state" id="state"></span></div>
+<div class="desk">
+<section class="input"><div class="controls"><h2 data-i="Book page|书页"></h2><button type="button" id="example" hidden data-i="Open example|示例原页"></button>
+<label class="file" for="scan" data-i="Choose a scan|选择书页"></label>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="scan"></div>
+<div class="sheet" id="drop"><div id="blank"><span data-i="Drop a whole page here|拖入整张书页"></span><p data-i="The reader finds the drawings and the narrow strip of captions printed beside them.|模型自动找出字形和字形旁的竖排题签。"></p></div>
+<canvas id="leaf" hidden></canvas></div>
+<footer id="where"></footer></section>
+<div class="reading">
+<section>
+<h2 data-i="What should come back?|要取出什么？"></h2>
+<form><label for="query" class="hint" data-i="Ask for a form, a position, or a caption|指定书体、位置或题签"></label>
+<textarea id="query" rows="3" maxlength="256" spellcheck="false"></textarea>
+<div class="controls actions"><button id="attachment" class="clip" type="button" data-i="Attach a question|使用文件提问"></button><input type="file" id="file" accept=".eqg,.json,image/png,image/jpeg,image/webp">
+<button id="ask" type="submit" class="primary" data-i="Read page|读取书页"></button></div></form>
+<div class="choices"><button data-example="0" data-i="Drawing first|先取字形"></button><button data-example="1" data-i="Caption first|先取题签"></button><button data-example="2" data-i="Original strip|题签原图"></button></div>
+</section>
+<section id="output" aria-live="polite">
+<div class="controls"><h2 data-i="Returned marks|输出字形"></h2><span id="elapsed"></span></div>
+<p id="status"></p><div class="runs" id="runs"></div>
+<div id="downloads" hidden class="downloads"><a id="stream" data-i="Glyph stream|字形流"></a><a id="preview" data-i="Answer image|答案图像"></a><a id="record" data-i="Source record|来源记录"></a></div>
+<details id="trace" hidden>
+<summary data-i="Inspect the question and addresses|查看问题字形与定位"></summary>
+<img id="seen" alt=""><div class="hint" id="decision"></div><a id="again" data-i="Save question as glyphs|保存问题字形流"></a>
+</details>
+</section>
+<aside><h3 data-i="Local reader|本机阅读器"></h3><p data-i="For the vertical drawing columns in the second edition and supplement of 汉字演变五百例. Type uses eleven script labels. Check each crop against the scan.|适用于《汉字演变五百例》第二版及续编中的竖列字形。可转写的题签限于十一种。请对照原页查看每个选区。"></p><p data-i="Questions can be text, pictures, .eqg glyphs or token JSON. Your scan stays on this computer.|可用文字、图片、.eqg 字形流或词元 JSON 提问。图像仅在本机处理。"></p></aside>
+</div>
+</div>
+</main>
+<script src="/excerpts.js"></script>
+</body>
+</html>
