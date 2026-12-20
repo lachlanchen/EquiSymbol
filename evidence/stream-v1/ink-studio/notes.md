@@ -1,0 +1,7 @@
+# Unassisted reading in the writing window
+
+The user can submit two images in order and inspect a reply as soon as the writer stops. Does the compact writer answer a question when the user supplies just the pictures? We reuse all four [authored note pairs](../sight/) and both questions on both versions. This is an interface check on previously demonstrated material. It cannot establish independent generalization.
+
+Use the ordinary local CPU writer after its frozen comparison, CLI test and HTTP check. Submit each note as an original PNG, a single visible line break, then the question as its original JPEG in the first field. No other question, template, source field, edit, lookup or conversation history. Use the interface default of 48 decisions and its normal optional spelling. Reload the tab between calls. Record the complete prompt, original response pixels, stop and spelling separately. Verify the uploaded bytes, downloaded frames and displayed text. Record exact stopped spelling as submitted, both questions correct per note, and changes on swapping each fact and question. Keep failures. Show the first example per language regardless of quality. Do not use these results to change the writer or choose its weights.
+
+Use the same running service as the public local interface, one client and no GPU. Each has one CPU, zero swap, and at most 4 GiB. Finish within 30 minutes. Keep detailed traces local and publish only the authored examples, outcomes and measurement receipts.
