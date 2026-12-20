@@ -1,0 +1,86 @@
+#books {
+  color: var(--sea);
+  background: #e5efeb;
+  font-weight: 650;
+}
+#books:hover {
+  background: #d9ece4;
+}
+.tools {
+  flex-wrap: wrap;
+}
+.citation {
+  border: 1px solid #d5dfd9;
+  background: #f1f6f2;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  color: #193b37;
+}
+.citation h2 {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.citation .proof {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.citation figure {
+  margin: 0;
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #d5dfd9;
+  background: white;
+  border-radius: 8px;
+}
+.citation canvas {
+  display: block;
+  max-height: 88px;
+  max-width: 100%;
+  margin: 2px auto 8px;
+}
+.citation figcaption {
+  font-size: 13px;
+}
+.citation details {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.citation .entry {
+  display: block;
+  width: 100%;
+  margin: 10px auto;
+}
+.citation .outline {
+  padding: 5px 9px;
+  background: white;
+  color: var(--sea);
+  border-radius: 6px;
+  font-size: 14px;
+}
+.citation summary {
+  cursor: pointer;
+  color: var(--sea);
+}
+.citation ol {
+  padding-left: 24px;
+}
+.citation li {
+  margin: 8px 0;
+}
+@media (max-width: 520px) {
+  .tools button:not(.primary) {
+    padding: 8px 6px;
+  }
+  .citation {
+    padding: 14px;
+  }
+  .citation figure {
+    width: calc(50% - 6px);
+  }
+}
