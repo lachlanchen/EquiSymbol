@@ -1,0 +1,1587 @@
+{
+  "bindings": {
+    "evidence/stream-v1/visual-dialogue/controls.md": "685fe4a0d137d6fd5f9640ffabdf29f50811e8c7d6e51142ad2b7ea3af1e3b54",
+    "evidence/stream-v1/visual-dialogue/freeze.json": "d34271b31a96c3c191c6770880592f966e75f4f1b0c8944ce7c12d68585610e9",
+    "evidence/stream-v1/visual-dialogue/result.json": "acc3f21aa12806e01d4f2ea8afa99a8e9995c0098f4ed70b9bcc1f60a27f2066",
+    "research/visual_dialogue/controls.py": "7c5c48da773b0fa5437c31f555f45b09f10f0f9f0fd35009f8a6bacd59a94a67"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 2.34935,
+    "invocation": "0f4ae318b3324f3e9003ff286b7c45b6",
+    "memory.max": "6442450944",
+    "memory.peak": "117477376",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 139640,
+    "wall_s": 2.357937728986144
+  },
+  "groups": {
+    "book": {
+      "families": 64,
+      "intervals": 9,
+      "n": 128,
+      "pair_controls": {
+        "answers": {
+          "both": 39,
+          "distinct_credit": 39,
+          "errors": 32,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 21,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.21875,
+            "mean": 0.328125,
+            "n": 64,
+            "ties": 43,
+            "upper": 0.453125,
+            "wins": 21
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.015625,
+            "n": 64,
+            "ties": 63,
+            "upper": 0.046875,
+            "wins": 1
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.234375,
+            "mean": 0.34375,
+            "n": 64,
+            "ties": 42,
+            "upper": 0.46875,
+            "wins": 22
+          }
+        },
+        "predict": {
+          "both": 39,
+          "distinct_credit": 39,
+          "errors": 31,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 22,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 128,
+          "errors_with_same_picture": 0,
+          "malformed": 1,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 35
+        }
+      }
+    },
+    "book/affixes": {
+      "families": 8,
+      "intervals": 9,
+      "n": 16,
+      "pair_controls": {
+        "answers": {
+          "both": 5,
+          "distinct_credit": 5,
+          "errors": 3,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 1,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.125,
+            "n": 8,
+            "ties": 7,
+            "upper": 0.375,
+            "wins": 1
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.125,
+            "n": 8,
+            "ties": 7,
+            "upper": 0.375,
+            "wins": 1
+          }
+        },
+        "predict": {
+          "both": 5,
+          "distinct_credit": 5,
+          "errors": 3,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 1,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 16,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 1
+        }
+      }
+    },
+    "book/books": {
+      "families": 8,
+      "intervals": 9,
+      "n": 16,
+      "pair_controls": {
+        "answers": {
+          "both": 3,
+          "distinct_credit": 3,
+          "errors": 6,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 3,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.125,
+            "mean": 0.375,
+            "n": 8,
+            "ties": 5,
+            "upper": 0.75,
+            "wins": 3
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.125,
+            "mean": 0.375,
+            "n": 8,
+            "ties": 5,
+            "upper": 0.75,
+            "wins": 3
+          }
+        },
+        "predict": {
+          "both": 3,
+          "distinct_credit": 3,
+          "errors": 7,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 3,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 16,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 6
+        }
+      }
+    },
+    "book/hanziyuan": {
+      "families": 8,
+      "intervals": 9,
+      "n": 16,
+      "pair_controls": {
+        "answers": {
+          "both": 1,
+          "distinct_credit": 1,
+          "errors": 11,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 1,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.125,
+            "n": 8,
+            "ties": 7,
+            "upper": 0.375,
+            "wins": 1
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.125,
+            "n": 8,
+            "ties": 7,
+            "upper": 0.375,
+            "wins": 1
+          }
+        },
+        "predict": {
+          "both": 1,
+          "distinct_credit": 1,
+          "errors": 9,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 1,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 16,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 8
+        }
+      }
+    },
+    "book/origin": {
+      "families": 8,
+      "intervals": 9,
+      "n": 16,
+      "pair_controls": {
+        "answers": {
+          "both": 6,
+          "distinct_credit": 6,
+          "errors": 2,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          }
+        },
+        "predict": {
+          "both": 6,
+          "distinct_credit": 6,
+          "errors": 2,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 16,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 3
+        }
+      }
+    },
+    "book/parts": {
+      "families": 8,
+      "intervals": 9,
+      "n": 16,
+      "pair_controls": {
+        "answers": {
+          "both": 7,
+          "distinct_credit": 7,
+          "errors": 1,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 4,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.125,
+            "mean": 0.5,
+            "n": 8,
+            "ties": 4,
+            "upper": 0.875,
+            "wins": 4
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.125,
+            "mean": 0.5,
+            "n": 8,
+            "ties": 4,
+            "upper": 0.875,
+            "wins": 4
+          }
+        },
+        "predict": {
+          "both": 6,
+          "distinct_credit": 6,
+          "errors": 2,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 4,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 16,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 2
+        }
+      }
+    },
+    "book/roots": {
+      "families": 8,
+      "intervals": 9,
+      "n": 16,
+      "pair_controls": {
+        "answers": {
+          "both": 7,
+          "distinct_credit": 7,
+          "errors": 1,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 3,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.125,
+            "mean": 0.375,
+            "n": 8,
+            "ties": 5,
+            "upper": 0.75,
+            "wins": 3
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.125,
+            "mean": 0.375,
+            "n": 8,
+            "ties": 5,
+            "upper": 0.75,
+            "wins": 3
+          }
+        },
+        "predict": {
+          "both": 7,
+          "distinct_credit": 7,
+          "errors": 1,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 3,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 16,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 2
+        }
+      }
+    },
+    "book/shuowen": {
+      "families": 8,
+      "intervals": 9,
+      "n": 16,
+      "pair_controls": {
+        "answers": {
+          "both": 3,
+          "distinct_credit": 3,
+          "errors": 7,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 3,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.125,
+            "mean": 0.375,
+            "n": 8,
+            "ties": 5,
+            "upper": 0.75,
+            "wins": 3
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.125,
+            "n": 8,
+            "ties": 7,
+            "upper": 0.375,
+            "wins": 1
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.125,
+            "mean": 0.5,
+            "n": 8,
+            "ties": 4,
+            "upper": 0.875,
+            "wins": 4
+          }
+        },
+        "predict": {
+          "both": 4,
+          "distinct_credit": 4,
+          "errors": 6,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 4,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 16,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 6
+        }
+      }
+    },
+    "book/unihan": {
+      "families": 8,
+      "intervals": 9,
+      "n": 16,
+      "pair_controls": {
+        "answers": {
+          "both": 7,
+          "distinct_credit": 7,
+          "errors": 1,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 6,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.375,
+            "mean": 0.75,
+            "n": 8,
+            "ties": 2,
+            "upper": 1.0,
+            "wins": 6
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 8,
+            "ties": 8,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.375,
+            "mean": 0.75,
+            "n": 8,
+            "ties": 2,
+            "upper": 1.0,
+            "wins": 6
+          }
+        },
+        "predict": {
+          "both": 7,
+          "distinct_credit": 7,
+          "errors": 1,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 6,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 16,
+          "errors_with_same_picture": 0,
+          "malformed": 1,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 0,
+          "unfinished": 7
+        }
+      }
+    },
+    "chart/test": {
+      "families": 24,
+      "intervals": 9,
+      "n": 24
+    },
+    "chart/validation": {
+      "families": 24,
+      "intervals": 9,
+      "n": 24
+    },
+    "reading": {
+      "families": 256,
+      "intervals": 15,
+      "n": 512,
+      "pair_controls": {
+        "answers": {
+          "both": 75,
+          "distinct_credit": 75,
+          "errors": 262,
+          "errors_with_same_picture": 13,
+          "malformed": 2,
+          "other_question": 6,
+          "overlap": 0,
+          "same_picture": 9,
+          "two_inputs": 72,
+          "unfinished": 6
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.2265625,
+            "mean": 0.28125,
+            "n": 256,
+            "ties": 184,
+            "upper": 0.3359375,
+            "wins": 72
+          },
+          "predict-answers": {
+            "losses": 4,
+            "lower": -0.015625,
+            "mean": 0.0078125,
+            "n": 256,
+            "ties": 246,
+            "upper": 0.03125,
+            "wins": 6
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.234375,
+            "mean": 0.2890625,
+            "n": 256,
+            "ties": 182,
+            "upper": 0.34375,
+            "wins": 74
+          }
+        },
+        "predict": {
+          "both": 77,
+          "distinct_credit": 77,
+          "errors": 262,
+          "errors_with_same_picture": 19,
+          "malformed": 1,
+          "other_question": 4,
+          "overlap": 0,
+          "same_picture": 11,
+          "two_inputs": 74,
+          "unfinished": 8
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 505,
+          "errors_with_same_picture": 160,
+          "malformed": 10,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 80,
+          "two_inputs": 0,
+          "unfinished": 311
+        }
+      },
+      "typed_exact": {
+        "answers": {
+          "both": 220,
+          "neither": 217,
+          "pictured_only": 30,
+          "typed_only": 45
+        },
+        "predict": {
+          "both": 220,
+          "neither": 220,
+          "pictured_only": 30,
+          "typed_only": 42
+        },
+        "untouched": {
+          "both": 6,
+          "neither": 369,
+          "pictured_only": 1,
+          "typed_only": 136
+        }
+      }
+    },
+    "reading/en": {
+      "families": 128,
+      "intervals": 15,
+      "n": 256,
+      "pair_controls": {
+        "answers": {
+          "both": 61,
+          "distinct_credit": 61,
+          "errors": 85,
+          "errors_with_same_picture": 2,
+          "malformed": 0,
+          "other_question": 2,
+          "overlap": 0,
+          "same_picture": 2,
+          "two_inputs": 60,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.3828125,
+            "mean": 0.46875,
+            "n": 128,
+            "ties": 68,
+            "upper": 0.5546875,
+            "wins": 60
+          },
+          "predict-answers": {
+            "losses": 2,
+            "lower": -0.0234375,
+            "mean": 0.015625,
+            "n": 128,
+            "ties": 122,
+            "upper": 0.0546875,
+            "wins": 4
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.3984375,
+            "mean": 0.484375,
+            "n": 128,
+            "ties": 66,
+            "upper": 0.5703125,
+            "wins": 62
+          }
+        },
+        "predict": {
+          "both": 63,
+          "distinct_credit": 63,
+          "errors": 84,
+          "errors_with_same_picture": 3,
+          "malformed": 0,
+          "other_question": 1,
+          "overlap": 0,
+          "same_picture": 2,
+          "two_inputs": 62,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 251,
+          "errors_with_same_picture": 124,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 62,
+          "two_inputs": 0,
+          "unfinished": 150
+        }
+      },
+      "typed_exact": {
+        "answers": {
+          "both": 151,
+          "neither": 63,
+          "pictured_only": 20,
+          "typed_only": 22
+        },
+        "predict": {
+          "both": 152,
+          "neither": 65,
+          "pictured_only": 20,
+          "typed_only": 19
+        },
+        "untouched": {
+          "both": 4,
+          "neither": 150,
+          "pictured_only": 1,
+          "typed_only": 101
+        }
+      }
+    },
+    "reading/en-news": {
+      "families": 64,
+      "intervals": 15,
+      "n": 128,
+      "pair_controls": {
+        "answers": {
+          "both": 34,
+          "distinct_credit": 34,
+          "errors": 38,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 34,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.40625,
+            "mean": 0.53125,
+            "n": 64,
+            "ties": 30,
+            "upper": 0.65625,
+            "wins": 34
+          },
+          "predict-answers": {
+            "losses": 1,
+            "lower": -0.03125,
+            "mean": 0.015625,
+            "n": 64,
+            "ties": 61,
+            "upper": 0.0625,
+            "wins": 2
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.421875,
+            "mean": 0.546875,
+            "n": 64,
+            "ties": 29,
+            "upper": 0.671875,
+            "wins": 35
+          }
+        },
+        "predict": {
+          "both": 35,
+          "distinct_credit": 35,
+          "errors": 38,
+          "errors_with_same_picture": 0,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 0,
+          "two_inputs": 35,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 125,
+          "errors_with_same_picture": 42,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 21,
+          "two_inputs": 0,
+          "unfinished": 63
+        }
+      },
+      "typed_exact": {
+        "answers": {
+          "both": 81,
+          "neither": 25,
+          "pictured_only": 9,
+          "typed_only": 13
+        },
+        "predict": {
+          "both": 82,
+          "neither": 23,
+          "pictured_only": 8,
+          "typed_only": 15
+        },
+        "untouched": {
+          "both": 3,
+          "neither": 70,
+          "pictured_only": 0,
+          "typed_only": 55
+        }
+      }
+    },
+    "reading/en-reviews": {
+      "families": 64,
+      "intervals": 15,
+      "n": 128,
+      "pair_controls": {
+        "answers": {
+          "both": 27,
+          "distinct_credit": 27,
+          "errors": 47,
+          "errors_with_same_picture": 2,
+          "malformed": 0,
+          "other_question": 2,
+          "overlap": 0,
+          "same_picture": 2,
+          "two_inputs": 26,
+          "unfinished": 0
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.28125,
+            "mean": 0.40625,
+            "n": 64,
+            "ties": 38,
+            "upper": 0.53125,
+            "wins": 26
+          },
+          "predict-answers": {
+            "losses": 1,
+            "lower": -0.03125,
+            "mean": 0.015625,
+            "n": 64,
+            "ties": 61,
+            "upper": 0.078125,
+            "wins": 2
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.296875,
+            "mean": 0.421875,
+            "n": 64,
+            "ties": 37,
+            "upper": 0.546875,
+            "wins": 27
+          }
+        },
+        "predict": {
+          "both": 28,
+          "distinct_credit": 28,
+          "errors": 46,
+          "errors_with_same_picture": 3,
+          "malformed": 0,
+          "other_question": 1,
+          "overlap": 0,
+          "same_picture": 2,
+          "two_inputs": 27,
+          "unfinished": 0
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 126,
+          "errors_with_same_picture": 82,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 41,
+          "two_inputs": 0,
+          "unfinished": 87
+        }
+      },
+      "typed_exact": {
+        "answers": {
+          "both": 70,
+          "neither": 38,
+          "pictured_only": 11,
+          "typed_only": 9
+        },
+        "predict": {
+          "both": 70,
+          "neither": 42,
+          "pictured_only": 12,
+          "typed_only": 4
+        },
+        "untouched": {
+          "both": 1,
+          "neither": 80,
+          "pictured_only": 1,
+          "typed_only": 46
+        }
+      }
+    },
+    "reading/zh": {
+      "families": 128,
+      "intervals": 15,
+      "n": 256,
+      "pair_controls": {
+        "answers": {
+          "both": 14,
+          "distinct_credit": 14,
+          "errors": 177,
+          "errors_with_same_picture": 11,
+          "malformed": 2,
+          "other_question": 4,
+          "overlap": 0,
+          "same_picture": 7,
+          "two_inputs": 12,
+          "unfinished": 6
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.046875,
+            "mean": 0.09375,
+            "n": 128,
+            "ties": 116,
+            "upper": 0.1484375,
+            "wins": 12
+          },
+          "predict-answers": {
+            "losses": 2,
+            "lower": -0.03125,
+            "mean": 0.0,
+            "n": 128,
+            "ties": 124,
+            "upper": 0.03125,
+            "wins": 2
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.046875,
+            "mean": 0.09375,
+            "n": 128,
+            "ties": 116,
+            "upper": 0.1484375,
+            "wins": 12
+          }
+        },
+        "predict": {
+          "both": 14,
+          "distinct_credit": 14,
+          "errors": 178,
+          "errors_with_same_picture": 16,
+          "malformed": 1,
+          "other_question": 3,
+          "overlap": 0,
+          "same_picture": 9,
+          "two_inputs": 12,
+          "unfinished": 8
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 254,
+          "errors_with_same_picture": 36,
+          "malformed": 10,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 18,
+          "two_inputs": 0,
+          "unfinished": 161
+        }
+      },
+      "typed_exact": {
+        "answers": {
+          "both": 69,
+          "neither": 154,
+          "pictured_only": 10,
+          "typed_only": 23
+        },
+        "predict": {
+          "both": 68,
+          "neither": 155,
+          "pictured_only": 10,
+          "typed_only": 23
+        },
+        "untouched": {
+          "both": 2,
+          "neither": 219,
+          "pictured_only": 0,
+          "typed_only": 35
+        }
+      }
+    },
+    "reading/zh-news": {
+      "families": 64,
+      "intervals": 15,
+      "n": 128,
+      "pair_controls": {
+        "answers": {
+          "both": 8,
+          "distinct_credit": 8,
+          "errors": 88,
+          "errors_with_same_picture": 3,
+          "malformed": 2,
+          "other_question": 1,
+          "overlap": 0,
+          "same_picture": 2,
+          "two_inputs": 8,
+          "unfinished": 3
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.046875,
+            "mean": 0.125,
+            "n": 64,
+            "ties": 56,
+            "upper": 0.21875,
+            "wins": 8
+          },
+          "predict-answers": {
+            "losses": 0,
+            "lower": 0.0,
+            "mean": 0.0,
+            "n": 64,
+            "ties": 64,
+            "upper": 0.0,
+            "wins": 0
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.046875,
+            "mean": 0.125,
+            "n": 64,
+            "ties": 56,
+            "upper": 0.21875,
+            "wins": 8
+          }
+        },
+        "predict": {
+          "both": 8,
+          "distinct_credit": 8,
+          "errors": 90,
+          "errors_with_same_picture": 7,
+          "malformed": 1,
+          "other_question": 1,
+          "overlap": 0,
+          "same_picture": 4,
+          "two_inputs": 8,
+          "unfinished": 5
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 126,
+          "errors_with_same_picture": 4,
+          "malformed": 10,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 2,
+          "two_inputs": 0,
+          "unfinished": 86
+        }
+      },
+      "typed_exact": {
+        "answers": {
+          "both": 36,
+          "neither": 73,
+          "pictured_only": 4,
+          "typed_only": 15
+        },
+        "predict": {
+          "both": 36,
+          "neither": 75,
+          "pictured_only": 2,
+          "typed_only": 15
+        },
+        "untouched": {
+          "both": 2,
+          "neither": 99,
+          "pictured_only": 0,
+          "typed_only": 27
+        }
+      }
+    },
+    "reading/zh-reviews": {
+      "families": 64,
+      "intervals": 15,
+      "n": 128,
+      "pair_controls": {
+        "answers": {
+          "both": 6,
+          "distinct_credit": 6,
+          "errors": 89,
+          "errors_with_same_picture": 8,
+          "malformed": 0,
+          "other_question": 3,
+          "overlap": 0,
+          "same_picture": 5,
+          "two_inputs": 4,
+          "unfinished": 3
+        },
+        "comparisons": {
+          "answers-untouched": {
+            "losses": 0,
+            "lower": 0.015625,
+            "mean": 0.0625,
+            "n": 64,
+            "ties": 60,
+            "upper": 0.125,
+            "wins": 4
+          },
+          "predict-answers": {
+            "losses": 2,
+            "lower": -0.0625,
+            "mean": 0.0,
+            "n": 64,
+            "ties": 60,
+            "upper": 0.0625,
+            "wins": 2
+          },
+          "predict-untouched": {
+            "losses": 0,
+            "lower": 0.015625,
+            "mean": 0.0625,
+            "n": 64,
+            "ties": 60,
+            "upper": 0.125,
+            "wins": 4
+          }
+        },
+        "predict": {
+          "both": 6,
+          "distinct_credit": 6,
+          "errors": 88,
+          "errors_with_same_picture": 9,
+          "malformed": 0,
+          "other_question": 2,
+          "overlap": 0,
+          "same_picture": 5,
+          "two_inputs": 4,
+          "unfinished": 3
+        },
+        "untouched": {
+          "both": 0,
+          "distinct_credit": 0,
+          "errors": 128,
+          "errors_with_same_picture": 32,
+          "malformed": 0,
+          "other_question": 0,
+          "overlap": 0,
+          "same_picture": 16,
+          "two_inputs": 0,
+          "unfinished": 75
+        }
+      },
+      "typed_exact": {
+        "answers": {
+          "both": 33,
+          "neither": 81,
+          "pictured_only": 6,
+          "typed_only": 8
+        },
+        "predict": {
+          "both": 32,
+          "neither": 80,
+          "pictured_only": 8,
+          "typed_only": 8
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 120,
+          "pictured_only": 0,
+          "typed_only": 8
+        }
+      }
+    },
+    "science/test": {
+      "families": 24,
+      "intervals": 9,
+      "n": 24
+    },
+    "science/validation": {
+      "families": 24,
+      "intervals": 9,
+      "n": 24
+    },
+    "wmt22/en-zh": {
+      "families": 178,
+      "intervals": 15,
+      "n": 178,
+      "typed_exact": {
+        "answers": {
+          "both": 2,
+          "neither": 175,
+          "pictured_only": 0,
+          "typed_only": 1
+        },
+        "predict": {
+          "both": 2,
+          "neither": 175,
+          "pictured_only": 0,
+          "typed_only": 1
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 175,
+          "pictured_only": 0,
+          "typed_only": 3
+        }
+      }
+    },
+    "wmt22/en-zh/conversation": {
+      "families": 90,
+      "intervals": 15,
+      "n": 90,
+      "typed_exact": {
+        "answers": {
+          "both": 0,
+          "neither": 89,
+          "pictured_only": 0,
+          "typed_only": 1
+        },
+        "predict": {
+          "both": 1,
+          "neither": 89,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 89,
+          "pictured_only": 0,
+          "typed_only": 1
+        }
+      }
+    },
+    "wmt22/en-zh/ecommerce": {
+      "families": 23,
+      "intervals": 15,
+      "n": 23,
+      "typed_exact": {
+        "answers": {
+          "both": 1,
+          "neither": 22,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "predict": {
+          "both": 1,
+          "neither": 22,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 22,
+          "pictured_only": 0,
+          "typed_only": 1
+        }
+      }
+    },
+    "wmt22/en-zh/news": {
+      "families": 31,
+      "intervals": 15,
+      "n": 31,
+      "typed_exact": {
+        "answers": {
+          "both": 0,
+          "neither": 31,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "predict": {
+          "both": 0,
+          "neither": 31,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 31,
+          "pictured_only": 0,
+          "typed_only": 0
+        }
+      }
+    },
+    "wmt22/en-zh/social": {
+      "families": 34,
+      "intervals": 15,
+      "n": 34,
+      "typed_exact": {
+        "answers": {
+          "both": 1,
+          "neither": 33,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "predict": {
+          "both": 0,
+          "neither": 33,
+          "pictured_only": 0,
+          "typed_only": 1
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 33,
+          "pictured_only": 0,
+          "typed_only": 1
+        }
+      }
+    },
+    "wmt22/zh-en": {
+      "families": 251,
+      "intervals": 15,
+      "n": 251,
+      "typed_exact": {
+        "answers": {
+          "both": 0,
+          "neither": 251,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "predict": {
+          "both": 0,
+          "neither": 251,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "untouched": {
+          "both": 1,
+          "neither": 249,
+          "pictured_only": 0,
+          "typed_only": 1
+        }
+      }
+    },
+    "wmt22/zh-en/conversation": {
+      "families": 159,
+      "intervals": 15,
+      "n": 159,
+      "typed_exact": {
+        "answers": {
+          "both": 0,
+          "neither": 159,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "predict": {
+          "both": 0,
+          "neither": 159,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "untouched": {
+          "both": 1,
+          "neither": 157,
+          "pictured_only": 0,
+          "typed_only": 1
+        }
+      }
+    },
+    "wmt22/zh-en/ecommerce": {
+      "families": 29,
+      "intervals": 15,
+      "n": 29,
+      "typed_exact": {
+        "answers": {
+          "both": 0,
+          "neither": 29,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "predict": {
+          "both": 0,
+          "neither": 29,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 29,
+          "pictured_only": 0,
+          "typed_only": 0
+        }
+      }
+    },
+    "wmt22/zh-en/news": {
+      "families": 38,
+      "intervals": 15,
+      "n": 38,
+      "typed_exact": {
+        "answers": {
+          "both": 0,
+          "neither": 38,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "predict": {
+          "both": 0,
+          "neither": 38,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 38,
+          "pictured_only": 0,
+          "typed_only": 0
+        }
+      }
+    },
+    "wmt22/zh-en/social": {
+      "families": 25,
+      "intervals": 15,
+      "n": 25,
+      "typed_exact": {
+        "answers": {
+          "both": 0,
+          "neither": 25,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "predict": {
+          "both": 0,
+          "neither": 25,
+          "pictured_only": 0,
+          "typed_only": 0
+        },
+        "untouched": {
+          "both": 0,
+          "neither": 25,
+          "pictured_only": 0,
+          "typed_only": 0
+        }
+      }
+    }
+  },
+  "intervals": 372,
+  "outputs": 9813
+}

@@ -1,5 +1,7 @@
 # Ask a question about a picture
 
+**Reproducing a reply.** The [grouped comparison](README.md) and the [single-request check](single.json) used identical input tensors. Individual requests reproduced the exact output packet in 29/52 original, 50/52 answer-trained and 48/52 prediction-trained cases. A batch score cannot guarantee the exact response you see here. Both updates improved paired reading and lost Chinese-to-English translation quality. Keep the original available when comparing an answer.
+
 [Page layers](../positioned/protocol.md) · [What changes in training](method.md) · [Following a conversation](../picture-conversation/protocol.md) · [Command line](../../../equisymbol/visual_dialogue/__main__.py)
 
 The local reader shows the page, the question and the marks selected by the model. The browser and the command line share one inference implementation. A photo stays a photo. A typed passage is printed first. This distinction matters if the original contains a sign that has no ordinary text name.
