@@ -8,6 +8,8 @@
 
 The page asks you to follow two travellers. The question, also a picture, asks where Li Ming went. The trained writer answers 武汉. Exchange the destinations and it writes 苏州. You can save the resulting marks or read their text. The example uses a 6.23-million-parameter update to Qwen3-VL-2B-Instruct. On a larger assessment it answered both questions on 77 of 256 passage pages. Its Chinese-to-English translation score fell.
 
+The [illustrated dictionary reader](evidence/stream-v1/visual-library/) can also answer with strokes that have no standard text encoding. It reads the question, writes the headword, opens a local reference and returns particular parts of the page. It answered 305 of 512 character requests and 345 of 384 word requests with the exact sequence of source images. Supplying the correct page raised those counts to 492 and 367. [Using the private book edition](evidence/stream-v1/visual-library/interface.md) · [Inspect the source coverage](evidence/stream-v1/visual-library/characters.md)
+
 [![The English and Chinese visual reader writes 武汉 from an uploaded railway note and a pictured question.](evidence/stream-v1/visual-dialogue/desk/predict/rail-0.png)](evidence/stream-v1/visual-dialogue/desk/)
 
 **[Ask with two pictures](evidence/stream-v1/sight/)** · [First page](evidence/stream-v1/sight/first.png) · [Same question after a change](evidence/stream-v1/sight/second.png) · [A wrong answer](evidence/stream-v1/sight/wrong.png)
