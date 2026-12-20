@@ -1,0 +1,19 @@
+# Reusing the drawing computation as the line grows
+
+[Single-request baseline](../visual-dialogue/single.json) · [Writing from several inputs](../visual-input/) · [Feedback alphabet](../visible-law/) · [Page and reply session](../../../equisymbol/visual_dialogue/session.py)
+
+A conversational answer costs another call through all 28 language blocks for each decision. The browser also transfers the entire vocabulary score vector to the host and scans it even when only one stroke path wins. A user can wait seconds for a paragraph. Can we reduce that delay **without changing a single answer mark**, keeping the actual video memory and compilation costs visible?
+
+## One execution change
+
+Keep the original detector, full-resolution sources, visual processor, prefill, model, low-rank update, attention, rotary positions, limits and output grammar. Specialize the single-user **continuation** to its fixed shape. Capture the fixed computations between attention calls using CUDA graphs. Keep unpadded variable-length key and value buffers and the original attention call outside graph capture. Static state may belong to exactly one model and one fixed weight configuration. A callback requesting arbitrary score changes must retain the ordinary path. Replies in other tabs never share a history.
+
+On each step identify the first maximum of the legal vocabulary and the exact tie count on the device. Send those two integers across the device boundary. Drive the original path of marks and recover the feedback code **from the marks**. A user edit must affect the next step. Use the original scorer on a nonfinite maximum or unsupported operation. Check ties on legal stops, on two ordinary roots with common prefixes and with an ineligible higher logit. Test true feedback, camera input, changing histories, and interleaving conversations. No response cache.
+
+## Comparisons
+
+Use all 52 original individual page and question pairs from the [single-request comparison](../visual-dialogue/single.md). Keep original limits, including long translations. Compare the unmodified and prediction-updated variants. Process one request at a time, from original PNG bytes without cached prompts. Start with one untimed pass of each implementation per model to record full float score differences, including ties, and compare against the historical single-request run separately. Retain complete marks, glyph packets, feedback IDs and stops. Keep the source images and individual documents and answers private. A repeated panel can establish numerical parity on those observations only. Do not transfer new quality grades.
+
+Next run four timed passes per implementation, alternating their order by pass. Count actual decisions and input positions. Measure the entire panel from opening the original byte strings in memory through complete output packets, including detection, inference and synchronization. Record per-question and panel seconds including and excluding preparation, graph construction time, peak device allocation, live memory overhead and whole-board energy when available. Report failures and the cold cost separately. Require matching decisions including exact ties, raw marks, displayed packet bytes, text and stops in **every** direct comparison, and lower median total seconds on both models before offering this route in the interface. Required parity is against the contemporaneous ordinary execution. Any discrepancy from previous versions also stays visible.
+
+Use one CPU, no swap, 20 GiB host, at most 19 GiB allocated on one RTX 4090 D. Allow 45 minutes for a separate developer check of the frozen runtime on synthetic and original project examples and 90 minutes for the panel. A separate interface comparison must exercise multi-turn operation, text, image input, the saved streams and the book action. Leave ordinary execution available even on success.
