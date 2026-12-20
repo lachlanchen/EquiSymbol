@@ -169,6 +169,40 @@ def ordinary(page, server, as_page=None):
     )
 
 
+def capture_turn(tab):
+    # Streaming responses can be evicted from the DevTools response cache.
+    # Clone the one POST in the browser before the page consumes it. Do not
+    # reissue the request or change the response read by the app.
+    tab.evaluate(
+        """() => {
+          const fetch = window.fetch;
+          window.captured = [];
+          window.fetch = async function(...args) {
+            const req = new Request(...args);
+            if (new URL(req.url).pathname !== "/turn" || req.method !== "POST")
+              return fetch.apply(this, args);
+            const response = await fetch.apply(this, args);
+            window.captured.push(response.clone().arrayBuffer().then(bytes => {
+              let s = "";
+              const view = new Uint8Array(bytes);
+              for (let i = 0; i < view.length; i += 32768)
+                s += String.fromCharCode(...view.subarray(i, i + 32768));
+              return btoa(s);
+            }));
+            return response;
+          };
+        }"""
+    )
+
+
+def captured_body(tab):
+    tab.wait_for_function("() => window.captured.length > 0")
+    value = tab.evaluate("() => Promise.all(window.captured)")
+    if len(value) != 1:
+        raise ValueError("Expected one browser response")
+    return b64decode(value[0], validate=True)
+
+
 def exercise(browser, forms, http, base):
     url = f"http://127.0.0.1:{http.server_port}"
     tab = browser.new_page(viewport=dict(width=1270, height=940), accept_downloads=True)
@@ -187,10 +221,12 @@ def exercise(browser, forms, http, base):
     def ask(key, user, title, rev):
         start()
         put(tab, user)
+        capture_turn(tab)
         tick = monotonic()
         with tab.expect_response(url + "/turn") as got:
             tab.click("#books:enabled")
-        data = got.value.body()
+        assert got.value.status == 200 and got.value.request.method == "POST"
+        data = captured_body(tab)
         elapsed = monotonic() - tick
         (base / (key + ".jsonl")).write_bytes(data)
         events = [json.loads(x) for x in data.splitlines()]
