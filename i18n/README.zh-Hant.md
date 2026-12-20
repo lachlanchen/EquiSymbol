@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+**[直接打字提問](../evidence/stream-v1/visual-input/room/)** · [讀圖](../evidence/stream-v1/visual-input/room/predict/camera.png) · [把回答當成下一頁](../evidence/stream-v1/visual-input/room/predict/answer-as-source.png) · [「水」的字源解釋有誤](../evidence/stream-v1/visual-input/room/predict/origin.png)
+
+開啟本機閱讀器，可以直接打字，也可以讀入字形串流或圖片。回答是一串能儲存、能再讀的字形。以 Qwen3-VL-2B-Instruct 為主幹的模型將末班車的時間譯成中文，又從自己寫出的字形中讀出了七點。單憑記憶解釋「水」字的演變時，它編造了細節。
+
+[![直接用英語提問，模型以中文字形回答](../evidence/stream-v1/visual-input/room/predict/typed.png)](../evidence/stream-v1/visual-input/room/)
+
 ## 從一頁圖像讀出一段文字
 
 [在本機工作臺上開啟中英雙語範例](http://127.0.0.1:8180/read?example=paper)，也可以[用 CPU 讀取自己的圖片](../models/glyph-stream/flow/)。點選內文中的一個字，就能看到原始筆畫。字形串流、模型的讀法和位置對照表都可以下載。在 [578 張清晰和受損的頁面圖片](../evidence/stream-v1/flow/)中，學習在換行處接續單字、加入空格或分段，讓整頁讀對的圖片從 9 張增加至 281 張。讀完受損頁面後，自行訓練的 7,952 萬參數語言模型答對了 91/192 道英文題和 34/152 道中文題。

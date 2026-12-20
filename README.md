@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+**[Start with a sentence](evidence/stream-v1/visual-input/room/)** · [Read a picture](evidence/stream-v1/visual-input/room/predict/camera.png) · [Ask about the last answer](evidence/stream-v1/visual-input/room/predict/answer-as-source.png) · [A failed explanation of 水](evidence/stream-v1/visual-input/room/predict/origin.png)
+
+Type a question, open a glyph stream or show the reader a picture. The reply is a sequence of marks you can save and ask about again. The local writer uses Qwen3-VL-2B-Instruct. It can read the printed train time from its previous answer. Its account of the origin of 水 is unreliable.
+
+[![Typed English question and Chinese glyphs produced in a local browser](evidence/stream-v1/visual-input/room/predict/typed.png)](evidence/stream-v1/visual-input/room/)
+
 [**Visual dialogue**](evidence/stream-v1/visual-dialogue/desk/) · [Change the pictured fact](evidence/stream-v1/visual-dialogue/desk/predict/rail-1.png) · [Try it locally](evidence/stream-v1/visual-dialogue/interface.md) · [Training and limits](evidence/stream-v1/visual-dialogue/)
 
 The page asks you to follow two travellers. The question, also a picture, asks where Li Ming went. The trained writer answers 武汉. Exchange the destinations and it writes 苏州. You can save the resulting marks or read their text. The example uses a 6.23-million-parameter update to Qwen3-VL-2B-Instruct. On a larger assessment it answered both questions on 77 of 256 passage pages. Its Chinese-to-English translation score fell.

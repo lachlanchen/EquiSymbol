@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+**[直接打字提问](../evidence/stream-v1/visual-input/room/)** · [读图](../evidence/stream-v1/visual-input/room/predict/camera.png) · [把答案当作下一页](../evidence/stream-v1/visual-input/room/predict/answer-as-source.png) · [“水”的字源解释有误](../evidence/stream-v1/visual-input/room/predict/origin.png)
+
+打开本地阅读器后，可以直接打字，也可以读入字形流或图片。回复是一串能保存、能再读的字形。以 Qwen3-VL-2B-Instruct 为主干的模型把末班车的时间译成了中文，再从自己写出的字形中读出了七点。单凭记忆解释“水”字的演变时，它编造了细节。
+
+[![直接用英语提问，模型给出中文的字形流](../evidence/stream-v1/visual-input/room/predict/typed.png)](../evidence/stream-v1/visual-input/room/)
+
 ## 从整页到字形流
 
 **[试读中文](https://lachlan.lazying.art/EquiSymbol/book.html) · [查看竖排古籍的自动切分](https://lachlan.lazying.art/EquiSymbol/book.html?sample=leaf) · [英文问答](https://lachlan.lazying.art/EquiSymbol/book.html?lang=en)** · [实测结果与离线包说明](../evidence/stream-v1/page-encoder/scroll/book/)
