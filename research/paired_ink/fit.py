@@ -150,13 +150,36 @@ def train(seal):
     assert all(torch.isfinite(v).all() for v in state.values())
     raw = save(state)
     assert initial != c.digest(raw)
+    # Retain a byte-identical final state even if a hardware check aborts.
+    backup = d.W / "restore_check"
+    backup.mkdir(exist_ok=False)
+    c.install(backup / "last.safetensors", lambda f: f.write(raw))
+    c.rows(backup / "updates.jsonl.gz", tally)
     final = model.Question().eval()
     final.load_state_dict(load(raw), strict=True)
     with torch.inference_mode():
         z = net.eval()(x[:8], widths[:8])
         test = final(x[:8].cpu(), widths[:8].cpu())
         diff = [float((a.cpu() - b).abs().max()) for a, b in zip(z, test, strict=True)]
+        ordinary = diff
+        accelerated = dict(
+            cudnn=torch.backends.cudnn.allow_tf32,
+            matmul=torch.backends.cuda.matmul.allow_tf32,
+        )
+        # The parameters are already on the CPU. Require the same absolute
+        # tolerance across devices using full float32 arithmetic.
+        torch.backends.cudnn.allow_tf32 = False
+        torch.backends.cuda.matmul.allow_tf32 = False
+        strict = net(x[:8], widths[:8])
+        diff = [
+            float((a.cpu() - b).abs().max()) for a, b in zip(strict, test, strict=True)
+        ]
+        print("restore differences", accelerated, ordinary, diff, flush=True)
         assert max(diff) < 0.001
+        assert all(
+            torch.equal(a.cpu().argmax(1), b.argmax(1))
+            for a, b in zip(strict[:2], test[:2], strict=True)
+        )
     assert len(tally) == steps
     c.verify(bindings)
     data.source(seal)
@@ -172,6 +195,15 @@ def train(seal):
         parameters=count,
         checks=checks,
         restore_differences=diff,
+        default_differences=ordinary,
+        original_precision=accelerated,
+        previous_attempt=dict(
+            invocation="3506707c24e249b1bba7660a69880758",
+            log="d4454c08975760a44deb51efdc738edf671e46b2c0dba69c8a3181c3d9c7f46b",
+            source="066df7fe638c6cd294c622ef35797c3f83df700c7be0b5a2c27a70ceac7bbc6b",
+            steps=3840,
+            status="restore assertion before save",
+        ),
         gpu=torch.cuda.get_device_name(0),
         torch=str(torch.__version__),
         peak=torch.cuda.max_memory_allocated(),
