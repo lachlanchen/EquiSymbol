@@ -45,6 +45,12 @@ class Response:
         """Visible output. Supply as a question, page or part of a new request."""
         return self.turn.glyphs
 
+    def take(self, start, stop, *, field="answer"):
+        """Reuse the original marks at [start, stop) from an input or output."""
+        from .mark_range import part
+
+        return part(self.turn, field, start, stop)
+
     def cut(self, step, *, pad=0):
         """Read the most attended cell plus an optional border from the original page."""
         if self.trail is None:
