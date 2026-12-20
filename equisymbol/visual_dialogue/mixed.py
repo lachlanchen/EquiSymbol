@@ -210,6 +210,7 @@ def write(
     follow=False,
     before_feedback=None,
     inspect=None,
+    observe_prompt=None,
 ):
     """Keep the same session, feedback channel, optional page and follow-up history."""
     if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 1024:
@@ -229,6 +230,8 @@ def write(
             past = dialog.head
         dialog.active = True
         try:
+            if observe_prompt is not None:
+                observe_prompt(target)
             with m.enabled():
                 output, history = dialog._generate(
                     target, past, limit, before_feedback, None, inspect

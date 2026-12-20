@@ -31,6 +31,24 @@ def reading_mode(condition):
     return "auto" if condition in ("inline", "donor") else condition
 
 
+def witness(target):
+    """Hash only after generation. Includes actual patch tensor and spatial grid."""
+    return dict(
+        ids=c.digest(c.orjson.dumps(target.ids)),
+        writing=c.digest(
+            c.orjson.dumps([x for x in target.ids if x < mixed.prompt.PAD])
+        ),
+        planes=[
+            dict(
+                grid=p.grid,
+                n=p.length,
+                values=c.digest(p.values.detach().contiguous().numpy().tobytes()),
+            )
+            for p in target.planes
+        ],
+    )
+
+
 def emit(owner, z, seen, item, data, condition):
     spec = item["donor" if condition == "donor" else "original"]
     now = device.tick()
@@ -38,6 +56,10 @@ def emit(owner, z, seen, item, data, condition):
     if data is None:
         return dict(**row, status="no_packet")
     first = []
+    views = []
+
+    def keep(target):
+        views.append((target, device.tick()))
 
     def mark(i, _):
         if not i:
@@ -53,9 +75,10 @@ def emit(owner, z, seen, item, data, condition):
                 mode=reading_mode(condition),
                 limit=LIMIT,
                 before_feedback=mark,
+                observe_prompt=keep,
             )
         except ValueError as exc:
-            if first:
+            if first or views:
                 raise
             return dict(
                 **row,
@@ -65,11 +88,18 @@ def emit(owner, z, seen, item, data, condition):
             )
         end = device.tick()
     reply = responses.archive(z, seen, result.answer)
-    assert len(first) == 1
+    assert len(first) == len(views) == 1
+    target, ready = views[0]
+    proof = witness(target)
+    assert len(target.ids) == receipt["positions"]
+    assert receipt["pictures"] == [v["n"] for v in proof["planes"]]
     return dict(
         **row,
         status="emitted",
         view=receipt,
+        proof=proof,
+        projection_s=ready - start,
+        generation_s=end - ready,
         **reply,
         read_s=start - now,
         first_s=first[0] - now,
