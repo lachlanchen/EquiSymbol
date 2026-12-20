@@ -1,0 +1,25 @@
+# Learning which page to answer first
+
+[Comparison](protocol.md) · [Sources](sources.md) · [I-JEPA](https://arxiv.org/abs/2301.08243) · [Prediction in the starting reader](../visual-dialogue/)
+
+On 778 of 800 CORD training photos the original parse identifies one total. Twenty-two do not give a usable string. Remove repeated images and any exact evaluation overlap before choosing training pairs. Each pair has two distinct amounts. Shuffle the training pool by a hash for each cycle and match without replacement within the cycle. Never reuse an unordered pair. Take 1,024 pairs with alternating English and Chinese requests. Add 512 photographed passage pairs and 256 book pairs split equally by language, plus 128 chart and 128 illustrated science pairs in English. These come from the starting reader's earlier training register. The source pictures and questions used together on each card are unchanged in content. Keep one per source family, one visible answer line, at most 32 characters and 72 UTF-8 bytes for these earlier answers. Keep the four order combinations of each pair together. Give one of 16 training instructions per pair by hashing its address.
+
+Store the lossless, anonymous EQG of each card once. Store the complete query as an ordered sequence of these streams and the glyphs for the instruction. Reconstruct the concatenation without supplied character labels. The same visual grid preparation as in the application must follow that reconstruction. Compare the complete mixed prompt and every input tensor against the public interpreter. For a separate one-page prediction during fitting, use the same card at the same visual resolution as in its two-page request. The final prompt position is the last hidden state before writing. It never includes a target answer token.
+
+## Cross two interventions
+
+Let u be the unit vector at this position after the final normalization layer. Subscripts 00, 01, 10 and 11 mean original vs reversed pictures followed by original vs reversed requested direction. The first answer must come from the first original page for 00 and 11 and the second for 01 and 10. Compute
+
+    D = (u00 − u01 − u10 + u11) / 2
+    T = normalize(teacher(A)) − normalize(teacher(B))
+    L = ||D − T||² / (0.04 + ||T||²).
+
+The teacher is the frozen Qwen3-VL-2B-Instruct backbone without adapters. Each single-card teacher sees an ordinary request for the printed amount or the answer to the pictured question. It never sees the other card or either answer. Only training needs the teacher vectors. This borrows prediction of representations from JEPA. It uses a text-conditioned difference between isolated pages and a supervised language loss. It does not reproduce the masking task in I-JEPA.
+
+Every additive explanation u(i,j) = a + b(i) + c(j) gives D = 0 by cancellation. If the joint state equals the isolated state of the page to answer first in all four cases, D = T. Zero prediction loss alone does not imply that the reader knows either answer. A deterministic decoder insensitive to either intervention is right at most twice in four trials with distinct targets. This bound fails when equal answers make the order unknowable. Report the unequal subset independently.
+
+## Two matched fits
+
+Use the 6,225,920 adapter parameters of the starting reader and leave all backbone weights frozen. Use the greedy alphabet and renderer from that release. For each answer take the mean cross entropy of all its decisions through the end mark. Train one continuation on those means alone (regular). For its matched peer (fork), add 0.12 times L per four-way unit, averaged over units. Both have identical cached BF16 inputs, single-page targets, AdamW initialization, clipping at norm 1, 16 answers per step, and a 64-step linear warmup to 0.00003 followed by the previous cosine schedule to 0.000003. One pass covers all 2,048 groups or 512 steps. Run the same pass twice. After each new step rehearse one distinct original 16-answer training batch in its original order with the ordinary answer loss. Thus each arm takes 2,048 updates, half on earlier tasks. Use the final weights. Validate split vs full computation, order, interaction gradients and largest inputs in a discarded preflight. Keep the same number of examples if microbatches must be split for memory.
+
+Use a single RTX 4090 D and the [original resource limits](protocol.md). Keep separate preparation, representation, fit and deployment measurements. Compare both candidates separately against the starting reader. A benefit from prediction requires improvement over ordinary continuation on both receipt splits. The same retention criteria apply to either candidate. For a narrow optional release, require both primary bounds against the starting reader and disclose every missed retention or transfer condition. Prefer the ordinary reader unless the extra objective improves both primary bounds against it or only the predictive version qualifies. A tie or an inconclusive interval does not count as superiority. Never switch the default for this test alone.
