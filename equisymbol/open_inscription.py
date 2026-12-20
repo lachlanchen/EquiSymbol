@@ -66,40 +66,36 @@ def checked(path, pin):
     return json.loads(data)
 
 
-def load(model, edition, score, experimental=False):
+def load(model, edition, score, experimental=False, *, mixed=False):
     from safetensors.torch import load_file
-    from .visual_dialogue import focus, subject, fovea, network, reference, runtime
+    from .visual_dialogue import (
+        focus,
+        subject,
+        fovea,
+        network,
+        reference,
+        runtime,
+        inline_reading,
+    )
 
-    # This route deliberately omits the private SQLite data and image tiles.
+    # No shelf database or private reference tiles.
     spec = checked(reference.RECEIPT, BOOK)
-    fit = checked(focus.PUBLIC / "fit.json", LOCATOR)
-    result = checked(E / "result.json", score)
     if (
-        result["base"] != BOOK
-        or result["locator"] != LOCATOR
-        or spec["weights"] != edition.book_weights
+        spec["weights"] != edition.book_weights
         or runtime.sha(reference.WEIGHTS) != edition.book_weights
         or spec["gpu"]["base"]["sha256"] != model.about["base"]
         or spec["gpu"]["revision"] != model.about["revision"]
     ):
-        raise ValueError("Different backbone, update or illustrated index")
-    if not (result["accepted"] or experimental):
-        raise ValueError(
-            "The illustrated index is experimental. Use --experimental to test it."
-        )
-    path = subject.ROOT / "point.safetensors"
-    if runtime.sha(path) != fit["weights"]:
-        raise ValueError("Different subject locator")
-    point = fovea.PointNet()
-    point.load_state_dict(load_file(path), strict=True)
-    update = network.Update(model.trunk)
-    update.load_state_dict(load_file(reference.WEIGHTS), strict=True)
-    for net, label in ((point, fit), (update, spec)):
-        if sum(p.numel() for p in net.parameters()) != label["parameters"]:
+        raise ValueError("Different backbone or book update")
+
+    def restore(net, record, path):
+        net.load_state_dict(load_file(path), strict=True)
+        if sum(p.numel() for p in net.parameters()) != record["parameters"]:
             raise ValueError("Missing weight tensors")
-        net.eval().requires_grad_(False).to(model.trunk.device)
+        return net.eval().requires_grad_(False).to(model.trunk.device)
+
+    update = restore(network.Update(model.trunk), spec, reference.WEIGHTS)
     atlas = open_forms.Atlas()
-    alphabet = atlas.alphabet(illustrated=True)
     info = dict(
         source=model.about["source"],
         base=model.about["base"],
@@ -111,6 +107,30 @@ def load(model, edition, score, experimental=False):
         device=str(model.trunk.device),
         extra_parameters=spec["parameters"],
     )
+    if mixed:
+        if score is not None:
+            raise ValueError("The mixed demonstration uses the release in reader.json")
+        writer, extra = inline_reading.restore(
+            model, edition.mixed, reference.RECEIPT, edition.mixed_weights
+        )
+        info.update(
+            inline=extra,
+            extra_parameters=info["extra_parameters"] + extra["parameters"],
+        )
+        return reference.Reader(model, atlas, update, info, writer)
+    fit = checked(focus.PUBLIC / "fit.json", LOCATOR)
+    result = checked(E / "result.json", score)
+    if result["base"] != BOOK or result["locator"] != LOCATOR:
+        raise ValueError("Different illustrated index")
+    if not (result["accepted"] or experimental):
+        raise ValueError(
+            "The illustrated index is experimental. Use --experimental to test it."
+        )
+    path = subject.ROOT / "point.safetensors"
+    if runtime.sha(path) != fit["weights"]:
+        raise ValueError("Different subject locator")
+    point = restore(fovea.PointNet(), fit, path)
+    alphabet = atlas.alphabet(illustrated=True)
     reader = reference.Reader(model, atlas, update, info)
     return focus.Focused(
         reader,
@@ -127,19 +147,21 @@ def load(model, edition, score, experimental=False):
 
 
 @contextmanager
-def open_atlas(device, score=None, *, experimental=False):
+def open_atlas(device, score=None, *, experimental=False, mixed=False):
     from . import visual_reader as app
 
     checked(app.RECEIPT, EDITION)
     edition = app.Edition.checked()
     with app.open_reader(device, edition=edition) as (model, _):
-        yield model, load(model, edition, score, experimental)
+        yield model, load(model, edition, score, experimental, mixed=mixed)
 
 
 def serve(args):
     from .visual_dialogue import web
 
-    with open_atlas(args.device, args.expected, experimental=args.experimental) as (
+    with open_atlas(
+        args.device, args.expected, experimental=args.experimental, mixed=args.mixed
+    ) as (
         model,
         reader,
     ):
@@ -175,6 +197,11 @@ def main():
         ap.add_argument("--device", choices=("0", "1", "cpu"), default="cpu")
         ap.add_argument("--expected", help="SHA-256 of the open-inscription result")
         ap.add_argument("--experimental", action="store_true")
+        ap.add_argument(
+            "--mixed",
+            action="store_true",
+            help="Enable Split with the original title generator",
+        )
     args = a.parse_args()
     if args.task == "prepare":
         b = prepare(
@@ -194,11 +221,13 @@ def main():
         from .visual_dialogue import exchange
 
         question = exchange.read(args.kind, args.question)
-        with open_atlas(args.device, args.expected, experimental=args.experimental) as (
+        with open_atlas(
+            args.device, args.expected, experimental=args.experimental, mixed=args.mixed
+        ) as (
             _,
             reader,
         ):
-            item = reader.consult(question)
+            item = reader.consult(question, mixed=args.mixed)
             record, assets = item.export(reader.about)
             exchange.save(args.out, record, assets)
             print(
@@ -208,7 +237,7 @@ def main():
                         title=item.title.text,
                         stop=item.reply.stop if item.reply else None,
                         marks=record.get("answer", {}).get("marks", []),
-                        original_crop=record["focus"]["crop"],
+                        original_crop=record.get("focus", {}).get("crop"),
                         seconds=item.elapsed["total_s"],
                     ),
                     ensure_ascii=False,
