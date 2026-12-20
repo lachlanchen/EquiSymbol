@@ -271,10 +271,80 @@ function listen(t, evt) {
     t.first.scrollTop = t.first.scrollHeight;
   }
 }
+function showOptics(t, answer) {
+  const reading = answer.view?.print;
+  if (reading) {
+    const name = {
+      marks: tr("Proposed glyphs", "估读字形"),
+      photo: tr("Original image", "原图"),
+      together: tr("Image and proposed glyphs", "原图和估读字形"),
+    };
+    t.route = name[reading.used];
+  }
+  for (const [key, reading] of Object.entries(answer.optics)) {
+    const field =
+      key === "question" ? tr("Question", "问题") : tr("Page", "书页");
+    const info = details(
+      t.response,
+      field + tr(" · Character cuts", " · 单字切分"),
+    );
+    if (!reading.preview) {
+      make(
+        "p",
+        info,
+        "stats",
+        tr(
+          "The character layer was unavailable. The original image was kept.",
+          "无法分字，原图已保留。",
+        ),
+      );
+      continue;
+    }
+    displayLayer(info, tr("Deskewed view", "校正视图"), reading);
+    if (reading.coverage !== null) {
+      make(
+        "p",
+        info,
+        "stats",
+        tr("Detected ink inside cuts", "切分区内的已检测笔画") +
+          " · " +
+          (100 * reading.coverage).toFixed(1) +
+          "%",
+      );
+    }
+    if (reading.proposed) {
+      make(
+        "p",
+        info,
+        "stats",
+        tr("Optical reading · may contain mistakes", "估读结果 · 可能有误"),
+      );
+      const proposal = make("div", info, "translated", reading.proposed);
+      proposal.dir = "auto";
+    }
+    const actions = make("div", info, "actions");
+    if (reading.cells) {
+      addAction(actions, tr("Save original cuts", "保存原始切片"), () =>
+        save(key + "-crops"),
+      );
+    }
+    if (reading.proposed) {
+      addAction(actions, tr("Save proposed glyphs", "保存估读字形"), () =>
+        save(key + "-proposed"),
+      );
+      addAction(actions, tr("Use as question", "用作问题"), async () => {
+        const ret = await call("save", { field: key + "-proposed" });
+        attach("question", ret.input, tr("Optical reading", "估读字形"));
+      });
+    }
+  }
+}
 function finish(t, result) {
   const previousNote = note,
     previousText = promptBox.value;
   const a = result.answer;
+  for (const other of document.querySelectorAll(".actions")) other.remove();
+  if (a.optics) showOptics(t, a);
   t.status.remove();
   const before = details(
     t.response,
@@ -331,7 +401,6 @@ function finish(t, result) {
         : tr("Unresolved spelling", "无法完整回读"),
   );
   stats.after(tag);
-  for (const other of document.querySelectorAll(".actions")) other.remove();
   const actions = make("div", t.response, "actions");
   if (previousNote !== null && !question) {
     const change = make(

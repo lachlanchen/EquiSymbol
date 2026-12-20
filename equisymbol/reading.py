@@ -4,9 +4,16 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager, nullcontext
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from .visual_dialogue import flow, reading, runtime, session
+from .visual_dialogue import (
+    flow,
+    perception,
+    printed_question,
+    reading,
+    runtime,
+    session,
+)
 
 
 @dataclass
@@ -15,6 +22,14 @@ class Reader:
 
     model: session.Model
     books: object | None = None
+    camera: perception.Camera | None = field(default_factory=perception.Camera)
+
+    def observe(self, image):
+        """Inspect actual rectified cuts and the proposed spelling, without generation."""
+        with self.model.lock:
+            if self.camera is None:
+                raise ValueError("Open the reader with its line layer enabled")
+            return self.camera.observe(self.ingest(image))
 
     def ingest(self, value):
         """Return an editable stream. Raw bytes are an image. A packet keeps its own type."""
@@ -42,26 +57,16 @@ class Reader:
         self, *parts, page=None, limit=192, sight=False, before_feedback=None
     ):
         """Answer directly from one or more inputs. Return a turn and the actual routing."""
-        from .visual_dialogue import mixed
-
         if not parts:
             raise ValueError("Supply a question")
         with self.model.lock:
             q = self.ingest(parts[0]) if len(parts) == 1 else self.compose(*parts)
             source = self.ingest(page) if page is not None else None
+            scene = perception.look(self.camera, q, source, sight=sight)
             with self.model.stream(
                 source.visual() if source is not None else None, reuse=False
             ) as stream:
-                result, receipt = mixed.write(
-                    stream,
-                    q,
-                    mode="compact" if sight else "auto",
-                    limit=limit,
-                    before_feedback=before_feedback,
-                )
-                return reading.Turn(
-                    q, source, receipt["route"] == "lexical", result
-                ), receipt
+                return scene.write(stream, limit=limit, before_feedback=before_feedback)
 
     def serve(self, port=8193, *, interleave=True):
         """Run the same reader in a loopback web application until interrupted."""
@@ -87,13 +92,28 @@ class Reader:
 
 @contextmanager
 def open_reader(
-    *, model="predict", device="cpu", books=None, replay=False, expected=None
+    *,
+    model="predict",
+    device="cpu",
+    books=None,
+    replay=False,
+    expected=None,
+    print_mode="photo",
+    selector=None,
 ):
     """Acquire the device once. Select replay only for the two measured configurations."""
     if books not in (None, "index", "expanded"):
         raise ValueError("Choose the local index, the expanded edition or no books")
     if replay and (device == "cpu" or model not in ("untouched", "predict")):
         raise ValueError("Replay requires CUDA and the frozen or prediction reader")
+    lens = None
+    if print_mode != "off":
+        weights = (
+            printed_question.Selector.load(selector) if selector is not None else None
+        )
+        lens = perception.Camera(print_mode, selector=weights)
+    elif selector is not None:
+        raise ValueError("Select choice to use fitted reading weights")
     with runtime.machine(device) as d:
         owner = runtime.load(model, device=d, expected=expected)
         if replay:
@@ -104,7 +124,7 @@ def open_reader(
 
             shelf = consult.Books(owner, expanded=books == "expanded")
         with shelf as index:
-            yield Reader(owner, index)
+            yield Reader(owner, index, lens)
 
 
 class Segment(argparse.Action):
@@ -180,6 +200,15 @@ def main(argv=None):
         default=True,
         help="Keep high-resolution pictures inside a typed or saved stream",
     )
+    parser.add_argument(
+        "--print-mode",
+        default="photo",
+        choices=("photo", "off", *printed_question.VIEWS[1:], "choice"),
+        help="Read pictures with the original vision path and save automatic cuts (photo). Off skips character cuts. Other routes are experimental.",
+    )
+    parser.add_argument(
+        "--selector", help="Local selector.npz for experimental print mode choice"
+    )
     one = parser.add_argument_group("Answer once instead of opening the browser")
     for name, help_text in (
         ("--text", "Type a question or part of one"),
@@ -226,6 +255,10 @@ def main(argv=None):
         parser.error(
             "Choose --device 0 or 1 with --model predict or untouched for --replay"
         )
+    if (opt["print_mode"] == "choice") != bool(opt["selector"]):
+        parser.error("Supply --selector only and always for --print-mode choice")
+    if not parts and not interleave and opt["print_mode"] not in ("off", "photo"):
+        parser.error("Automatic print choices need the current browser")
     with open_reader(**opt) as reader:
         if parts:
             write_answer(reader, parts, **spec)

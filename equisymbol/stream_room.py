@@ -5,7 +5,7 @@ from pathlib import Path
 from time import monotonic
 
 from . import book_chat, reading_room as ui
-from .visual_dialogue import exchange, mixed, reading, workspace
+from .visual_dialogue import exchange, mixed, perception, reading, workspace
 
 ASSETS = Path(__file__).with_name("interleaved_ui")
 
@@ -32,8 +32,53 @@ def compose(parts):
     return mixed.splice(*blocks)
 
 
+def sheet(observation):
+    """Report layout guesses separately from editable character and word images."""
+    layer = observation.inspection
+    rec = dict(
+        seconds=observation.elapsed,
+        reason=observation.reason,
+        cells=len(observation.cuts.glyphs) if observation.cuts else 0,
+    )
+    if layer:
+        scan = layer.capture
+        image = scan.plane.copy()
+        image.thumbnail((1280, 1280))
+        rec.update(
+            preview=ui.encoded(reading.png(image)),
+            info=dict(size=scan.plane.size),
+            regions=[c.box for c in scan.folio.cells if c.box is not None],
+            coverage=scan.fraction,
+            proposed=layer.marks.spelling() if layer.marks else None,
+        )
+    return rec
+
+
 class Chat(ui.Chat):
     """Keep a single history across image, mixed and textual turns."""
+
+    def __init__(self, model, camera=None):
+        super().__init__(model)
+        self.camera = camera
+
+    def process(self, msg, send):
+        if msg.get("op") == "save" and msg.get("field") in (
+            "page-crops",
+            "question-crops",
+            "page-proposed",
+            "question-proposed",
+        ):
+            if msg.get("tab") != self.token or msg.get("revision") != self.revision:
+                raise ValueError("This conversation changed. Start a new turn.")
+            key, kind = msg["field"].split("-")
+            observation = self.last.optics.get(key) if self.last else None
+            if observation is None:
+                raise ValueError("No such picture in this turn.")
+            item = observation.cuts if kind == "crops" else observation.marks
+            if item is None:
+                raise ValueError("This picture has no such strip.")
+            return dict(**self.state, input=ui.packet(item))
+        return super().process(msg, send)
 
     def write(self, msg, send):
         start = monotonic()
@@ -53,6 +98,7 @@ class Chat(ui.Chat):
         page = self.page if follow else None
         if msg.get("page") is not None:
             page = ui.unpack(self.model, msg["page"])
+        scene = perception.look(self.camera, q, page, follow=follow, sight=sight)
         first = None
         typed = not sight and q.lexical(self.model.proc.tokenizer) is not None
         send(
@@ -87,15 +133,8 @@ class Chat(ui.Chat):
         )
         previous = stream.history
         try:
-            result, view = mixed.write(
-                stream,
-                q,
-                mode="compact" if sight else "auto",
-                limit=limit,
-                follow=follow,
-                before_feedback=stroke,
-            )
-            turn = reading.Turn(q, page, view["route"] == "lexical", result)
+            turn, view = scene.write(stream, limit=limit, before_feedback=stroke)
+            result = turn.result
             a = result.answer
             note = dict(
                 text=a.text,
@@ -111,6 +150,8 @@ class Chat(ui.Chat):
                 seconds=monotonic() - start,
                 view=view,
             )
+            if turn.optics:
+                note["optics"] = {k: sheet(v) for k, v in turn.optics.items()}
             if hasattr(self.model, "decision"):
                 note["decision"] = self.model.decision()
         except BaseException:
@@ -160,6 +201,7 @@ class Room(book_chat.Room):
         ui.Room.__init__(self, port, reader.model)
         self.RequestHandlerClass = Handler
         self.books = reader.books
+        self.camera = getattr(reader, "camera", None)
 
     def dispatch(self, key, msg, send):
         if msg["op"] == "hello":
@@ -168,7 +210,7 @@ class Room(book_chat.Room):
                     self.tabs.pop(key)[1].close()
                 while len(self.tabs) >= 2:
                     self.tabs.popitem(last=False)[1][1].close()
-                active = Chat(self.model)
+                active = Chat(self.model, self.camera)
                 self.tabs[key] = monotonic(), active
                 return dict(**active.state, model=self.model.about)
         if msg["op"] == "consult" and self.books is None:
