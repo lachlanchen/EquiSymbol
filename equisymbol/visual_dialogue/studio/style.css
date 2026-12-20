@@ -772,3 +772,108 @@ code {
     flex-wrap: wrap;
   }
 }
+
+#shelf {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+}
+#shelf p,
+#entryStage,
+#entryDecision,
+#provenance,
+.citation {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#shelf p {
+  margin: 0 0 8px;
+}
+#entryStage {
+  font-variant-numeric: tabular-nums;
+}
+#entryName {
+  margin: 12px 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#entryView img {
+  background: #fff;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+}
+#entryView details {
+  margin-top: 14px;
+  border-top: 1px solid var(--edge);
+  padding: 12px 0;
+}
+#entryView summary {
+  color: var(--jade);
+  font-size: 14px;
+  cursor: pointer;
+}
+#seenQuery,
+#printedEntry {
+  margin: 10px auto 0;
+  max-height: 360px;
+}
+#seenTitle {
+  max-height: 90px;
+  margin-top: 12px;
+}
+#rows {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#rows figure {
+  display: flex;
+  flex: 1 1 140px;
+  flex-direction: column;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  background: white;
+  border: 1px solid #ccd8d1;
+  border-radius: 11px;
+  padding: 14px 10px 10px;
+}
+#rows figure.long {
+  flex-basis: 100%;
+}
+#rows figure img {
+  width: auto;
+  height: auto;
+  max-height: 420px;
+  margin: auto;
+}
+#rows figure.opaque img {
+  min-width: 74px;
+  max-height: 130px;
+  image-rendering: pixelated;
+}
+#rows figcaption {
+  font-size: 13px;
+  color: var(--jade);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  text-align: center;
+}
+#provenance {
+  margin: 12px 0;
+}
+#book {
+  color: var(--jade);
+  border-color: var(--jade);
+  background-color: var(--wash);
+}
+#book:hover {
+  background: #d1e5da;
+}

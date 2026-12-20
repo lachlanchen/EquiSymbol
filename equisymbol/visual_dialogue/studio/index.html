@@ -258,10 +258,28 @@
                 <span id="mode" data-zh="文字先印成图再读"
                   >Text is printed before reading</span
                 >
+                <button hidden id="book" data-zh="查图典">
+                  Look up in books
+                </button>
                 <button class="action" id="ask" disabled>
                   <span data-zh="开始写">Write reply</span
                   ><span aria-hidden="true">↗</span>
                 </button>
+              </div>
+              <div id="shelf" hidden>
+                <p
+                  data-zh="查图典时，模型只看问题图像，从本机藏书中选取原文和字形。"
+                >
+                  Book lookup reads just the pictured question and returns
+                  excerpts from the local collection.
+                </p>
+                <div class="row">
+                  <button id="bookSign" data-zh="训练字例">
+                    Practice character</button
+                  ><button id="bookWord" data-zh="训练词例">
+                    Practice word
+                  </button>
+                </div>
               </div>
             </div>
           </section>
@@ -273,12 +291,65 @@
               <h2 data-zh="回答">Reply</h2>
             </div>
             <div class="tools">
+              <button
+                class="simple"
+                hidden
+                id="recallBook"
+                data-zh="上次查图典"
+              >
+                Last lookup
+              </button>
               <button class="simple" hidden id="forget" data-zh="新对话">
                 New conversation
               </button>
             </div>
           </div>
           <div class="pad">
+            <section id="entryView" hidden>
+              <div class="row split">
+                <strong class="index" data-zh="图典摘录">BOOK EXCERPTS</strong>
+                <button class="simple" id="closeBook" data-zh="返回对话">
+                  Back to dialogue
+                </button>
+              </div>
+              <img id="seenQuery" alt="Question read by the dictionary model" />
+              <div class="row">
+                <h3 id="entryName"></h3>
+                <span id="entryStage" role="status"></span>
+              </div>
+              <div id="rows"></div>
+              <div id="entryOptions" hidden>
+                <div class="row">
+                  <button id="discuss" data-zh="把此页放到左侧">
+                    Use as source page
+                  </button>
+                  <button id="getMarks">EQG ↓</button
+                  ><button id="getLeaf" data-zh="图页 ↓">Entry PNG ↓</button>
+                </div>
+                <details open>
+                  <summary data-zh="模型看到的完整词条">
+                    Page shown to the model
+                  </summary>
+                  <img id="printedEntry" alt="Numbered dictionary page" />
+                </details>
+              </div>
+              <details id="entryLog">
+                <summary data-zh="查看词头、选择顺序和来源">
+                  Headword, actions and sources
+                </summary>
+                <img id="seenTitle" alt="Generated headword" />
+                <p id="entryDecision"></p>
+                <div id="provenance"></div>
+                <div class="row">
+                  <button id="getTitle" data-zh="词头 EQG ↓">
+                    Headword EQG ↓
+                  </button>
+                  <button id="getEntry" data-zh="保存本次记录 ↓">
+                    Download record ↓
+                  </button>
+                </div>
+              </details>
+            </section>
             <div id="empty">
               <div class="writing">
                 <div>⟂</div>

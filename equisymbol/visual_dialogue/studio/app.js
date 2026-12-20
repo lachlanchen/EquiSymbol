@@ -132,6 +132,12 @@ async function call(op, fields = {}) {
       const result = JSON.parse(line);
       if (result.event === "error") throw Error(result.message);
       if (result.event === "mark") mark(result);
+      if (result.event === "letterhead") {
+        put("entryName", result.text || "—");
+        $("seenTitle").src = png(result.ink);
+        put("entryStage", lang("Looking for the entry…", "查找中…"));
+      }
+      if (result.event === "row" && result.ink) rowPreview(result.ink);
       if (result.event === "done") done = result;
     }
     if (chunk.done) break;
@@ -237,6 +243,7 @@ function attach(item = null, label = "") {
   mode();
 }
 function clearTurns() {
+  bookVisible(false);
   put("last", "");
   history = [];
   current = null;
@@ -594,6 +601,146 @@ function output(result, caption) {
   $("follow").checked = result.can_follow;
   render();
 }
+let lastEntry = null,
+  bookNote = "";
+function bookVisible(live) {
+  show("entryView", live);
+  show("recallBook", !live && !!lastEntry);
+  show("forget", !live && history.length > 0);
+  show("output", !live && !!answer);
+  show("empty", !live && !answer);
+}
+on("closeBook", () => {
+  if (!pending) bookVisible(false);
+});
+on("recallBook", () => {
+  if (!pending) bookVisible(true);
+});
+function bookDemo(name) {
+  attach();
+  $("question").value =
+    name === "ox"
+      ? lang(
+          "For 牛, show me oracle bone script first, then seal script, then pinyin.",
+          "牛字的甲骨文和篆文是什么样的？先给甲骨文，再给篆文，最后写拼音。",
+        )
+      : lang(
+          "Which parts make up the word nautical?",
+          "请给我看 nautical 这个词的构成部分。",
+        );
+  $("question").focus();
+}
+on("bookSign", () => bookDemo("ox"));
+on("bookWord", () => bookDemo("nautical"));
+function rowPreview(raw) {
+  const img = new Image();
+  img.src = png(raw);
+  img.alt = lang("Original mark", "原始图像");
+  const fig = document.createElement("figure");
+  fig.append(img);
+  img.onload = () =>
+    fig.classList.add(img.naturalWidth > 140 ? "long" : "opaque");
+  $("rows").append(fig);
+  return fig;
+}
+function paintBook(entry) {
+  $("entryLog").open = false;
+  $("seenQuery").src = png(entry.question);
+  $("seenTitle").src = png(entry.titleInk);
+  put("entryName", entry.title || "—");
+  put(
+    "entryDecision",
+    [
+      bookNote,
+      entry.headStop,
+      entry.actions?.join(" → "),
+      entry.stop,
+      entry.elapsed.total_s.toFixed(2) + " s",
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  );
+  const msg = {
+    incomplete_title: lang(
+      "The reader did not finish a valid headword.",
+      "未能完整写出词头。",
+    ),
+    unprintable: lang(
+      "This record has no usable printed page.",
+      "词条缺少可用图页。",
+    ),
+    title_absent: lang(
+      "No such headword in this edition.",
+      "本版未收录此词头。",
+    ),
+    opened:
+      entry.stop === "cap"
+        ? lang("Limit reached. Incomplete reply.", "已达上限，回答未完成。")
+        : entry.patches?.length
+          ? lang("From the local collection", "本机藏书摘录")
+          : lang("Stopped without a quotation.", "未摘录任何内容。"),
+  };
+  put("entryStage", msg[entry.status]);
+  const list = $("rows");
+  list.replaceChildren();
+  const notes = $("provenance");
+  notes.replaceChildren();
+  show("entryOptions", !!entry.page);
+  show("getMarks", !!entry.patches?.length);
+  if (entry.page) {
+    $("printedEntry").src = png(entry.page);
+    entry.patches.forEach((img, i) => {
+      const slot = entry.index[entry.actions[i] - 1];
+      const box = rowPreview(img);
+      const lab = document.createElement("figcaption");
+      lab.textContent = entry.actions[i] + " · " + slot.label;
+      box.append(lab);
+      const el = document.createElement("p");
+      const cited = slot.addresses
+        .map((a) =>
+          [a.source, a.title, a.location, a.id]
+            .filter((v) => v != null)
+            .map((v) => (typeof v === "object" ? JSON.stringify(v) : String(v)))
+            .join(" · "),
+        )
+        .join(" / ");
+      el.textContent = lab.textContent + (cited ? " — " + cited : "");
+      notes.append(el);
+    });
+  }
+  show("entryLog", true);
+  show("seenQuery", true);
+}
+op("book", async () => {
+  const item = question || text($("question").value);
+  if (item.kind === "text" && !item.value.trim())
+    throw Error(lang("Type or upload a question.", "请输入问题或上传图片。"));
+  bookVisible(true);
+  for (const k of ["entryOptions", "seenQuery", "entryLog"]) show(k, false);
+  put("entryName", "");
+  put("entryStage", lang("Reading the question…", "正在读图…"));
+  $("rows").replaceChildren();
+  if (matchMedia("(max-width:780px)").matches)
+    $("answers").scrollIntoView({ block: "start" });
+  try {
+    const data = await call("book", { question: item });
+    lastEntry = data.consultation;
+    paintBook(lastEntry);
+  } catch (e) {
+    if (lastEntry) paintBook(lastEntry);
+    else bookVisible(false);
+    throw e;
+  }
+});
+op("getEntry", () => save("book"));
+op("getLeaf", () => save("entry"));
+op("getMarks", () => save("marks"));
+op("getTitle", () => save("title"));
+op("discuss", async () => {
+  await display(await call("entry"));
+  attach();
+  $("question").focus();
+});
 async function ask() {
   const item = question || text($("question").value);
   if (item.kind === "text" && !item.value.trim())
@@ -608,6 +755,7 @@ async function ask() {
       : lang("Pictured question ", "图片问题 ") + String(history.length + 1);
   const follow = !$("followLabel").hidden && $("follow").checked;
   const quote = !$("selectLabel").hidden && $("select").checked;
+  bookVisible(false);
   put("progress", lang("Reading…", "阅读中…"));
   $("strokes").replaceChildren();
   show("busy", true);
@@ -673,6 +821,17 @@ window.addEventListener("resize", render);
 work(async () => {
   const about = await call("hello");
   hasSelector = about.selector;
+  if (about.library) {
+    show("book", true);
+    show("shelf", true);
+    const b = about.library;
+    bookNote =
+      (b.arm === "untouched"
+        ? lang("original backbone", "原始主干")
+        : lang("trained book reader", "图典阅读模型")) +
+      " · " +
+      (b.weights || b.base).slice(0, 12);
+  }
   const m = about.model;
   put("model", m.source.split("/").at(-1) + " · " + m.model + " · " + m.device);
   put(
@@ -687,6 +846,7 @@ work(async () => {
   );
   ready = true;
   const name = query.get("sample");
+  if (about.library && (name === "ox" || name === "nautical")) bookDemo(name);
   if ([...$("example").options].some((t) => t.value === name)) {
     $("example").value = name;
     await demo(

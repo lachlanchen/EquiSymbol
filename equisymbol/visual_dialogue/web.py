@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import threading
+from contextlib import ExitStack
 from time import monotonic
 
 import torch
@@ -37,9 +38,10 @@ class Studio(ThreadingHTTPServer):
     daemon_threads = False
     block_on_close = True
 
-    def __init__(self, port, model):
+    def __init__(self, port, model, *, library=None):
         super().__init__(("127.0.0.1", port), Handler)
         self.model = model
+        self.library = library
         self.sessions = OrderedDict()
         self.running = threading.Lock()
         self.allowed = {f"{h}:{self.server_port}" for h in ("localhost", "127.0.0.1")}
@@ -55,12 +57,13 @@ class Studio(ThreadingHTTPServer):
                     self.sessions.pop(key)[1].close()
                 while len(self.sessions) >= 2:
                     self.sessions.popitem(last=False)[1][1].close()
-                active = workspace.Workspace(self.model)
+                active = workspace.Workspace(self.model, library=self.library)
                 self.sessions[key] = monotonic(), active
                 return dict(
                     **active.state(),
                     model=self.model.about,
                     selector=self.model.locator is not None,
+                    library=self.library.about if self.library else None,
                 )
             if key not in self.sessions:
                 raise ValueError("This tab has expired. Please reload.")
@@ -202,14 +205,30 @@ def main():
     ap.add_argument("--model", required=True, choices=runtime.ARMS)
     ap.add_argument("--expected", help="SHA-256 of the visual update")
     ap.add_argument("--pointer", help="SHA-256 of the visual location receipt")
+    ap.add_argument(
+        "--library",
+        choices=["untouched", "adapted"],
+        help="Also read pictured dictionary questions",
+    )
+    ap.add_argument("--book-expected", help="Expected SHA-256 of trained book weights")
     args = ap.parse_args()
+    if args.book_expected and args.library != "adapted":
+        ap.error("Provide --library adapted for this checksum")
     if not 1024 <= args.port < 65536:
         ap.error("Choose a local port from 1024 to 65535")
     with runtime.machine(args.device) as device:
         model = runtime.load(
             args.model, device=device, pointer=args.pointer, expected=args.expected
         )
-        with Studio(args.port, model) as server:
+        with ExitStack() as stack:
+            library = None
+            if args.library:
+                from .reference import Reader
+
+                library = stack.enter_context(
+                    Reader.open(model, args.library, expected=args.book_expected)
+                )
+            server = stack.enter_context(Studio(args.port, model, library=library))
             print(
                 f"Visual dialogue on http://127.0.0.1:{server.server_port}/  {model.name}",
                 flush=True,

@@ -109,8 +109,10 @@ def _body(manifest, assets):
 class Workspace:
     """One tab. No text is recovered before a question takes the visual path."""
 
-    def __init__(self, model):
+    def __init__(self, model, *, library=None):
         self.model = model
+        self.library = library
+        self.consultation = None
         self.session = model.stream()
         self.revision = 0
         self.last = None
@@ -121,6 +123,7 @@ class Workspace:
     def close(self):
         self.session.close()
         self.last = self.previous = self.original = None
+        self.consultation = None
 
     def state(self):
         return dict(
@@ -250,7 +253,73 @@ class Workspace:
         self.previous = previous if follow else None
         return data
 
+    def consult(self, request, send):
+        if not self.library:
+            raise ValueError("No books available in this process")
+
+        def heading(title, table, status):
+            send(
+                dict(
+                    event="letterhead",
+                    text=title.text,
+                    ink=encoded(exchange.preview(title.displayed.ink)),
+                    status=status,
+                )
+            )
+
+        def draw(i, t, g):
+            send(
+                dict(
+                    event="row",
+                    index=t,
+                    ink=None if g is None else encoded(png(g.original())),
+                )
+            )
+
+        item = self.library.consult(
+            input_value(request["question"]), head_event=heading, mark_event=draw
+        )
+        data = dict(
+            question=encoded(png(item.request.picture)),
+            title=item.title.text,
+            titleInk=encoded(exchange.preview(item.title.displayed.ink)),
+            status=item.status,
+            headStop=item.title.stop,
+            elapsed=item.elapsed,
+        )
+        if item.reply:
+            entry, boxes = item.page.render()
+            seq = item.reply.packet.ink.cells
+            data.update(
+                page=encoded(png(entry)),
+                boxes=boxes,
+                actions=item.reply.actions,
+                stop=item.reply.stop,
+                caption=item.page.title,
+                index=[
+                    dict(label=s.label, field=s.field, addresses=s.addresses)
+                    for s in item.page.rows
+                ],
+                patches=[encoded(png(g.original())) for g in seq],
+            )
+        self.consultation = item
+        return data
+
     def file(self, kind):
+        if kind in ("book", "marks", "entry", "title"):
+            item = self.consultation
+            if item is None:
+                raise ValueError("Ask a dictionary question first")
+            if kind == "book":
+                manifest, assets = item.export(self.library.about)
+                return "library.zip", _body(manifest, assets)
+            if kind == "title":
+                return "headword.eqg", item.title.displayed.payload
+            if item.reply is None:
+                raise ValueError("No page was returned")
+            if kind == "marks":
+                return "marks.eqg", item.reply.packet.payload
+            return "entry.png", png(item.page.render()[0])
         if kind == "page":
             page = self.source()
             if page.positions is not None:
@@ -303,7 +372,15 @@ class Workspace:
             raise ValueError("The page has changed. Reload to start a new session.")
         op = request["op"]
         result = {}
-        if op == "ask":
+        if op == "book":
+            result["consultation"] = self.consult(request, send)
+        elif op == "entry":
+            item = self.consultation
+            if item is None or item.reply is None:
+                raise ValueError("No illustrated entry to discuss")
+            self.load(png(item.page.render()[0]))
+            result["page"] = page_view(self.session.source)
+        elif op == "ask":
             result["answer"] = self.read(request, send)
         elif op == "forget":
             self.clear()
