@@ -115,7 +115,7 @@
     t.turn.scrollIntoView({ block: "start" });
     try {
       const result = await call(
-        "consult",
+        globalThis.bookForms?.request() ?? "consult",
         {
           question: value,
           sight: $("sight").checked,
@@ -131,7 +131,8 @@
         $("follow").checked = false;
         return;
       }
-      finish(t, result);
+      if (result.drawing) globalThis.bookForms.show(t, result.drawing);
+      else finish(t, result);
       state = result;
       $("follow").checked = result.follow;
       question = source = note = null;
