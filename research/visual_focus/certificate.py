@@ -51,7 +51,7 @@ def diagnose(p, locations, columns, t, entry, where):
         limit=float(bound),
         achieved=attained,
         reliable=reliable,
-        sufficient=enough,
+        sufficient=bool(enough),
         within=inside,
         accepted=where.accepted,
         strong_rival=bool(j != index and probabilities[j] > 0.50001),

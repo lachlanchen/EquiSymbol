@@ -1,3 +1,4 @@
+import orjson
 import torch
 import pytest
 from research.visual_focus.certificate import diagnose, f
@@ -17,4 +18,6 @@ def test_tight_barycentric_bound():
     weak = take([0.1, 0.85, 0.05], [[4.0, 4.0], [20.0, 4.0]], [4.0, 4.0])
     assert weak["accepted"] and weak["strong_rival"] and not weak["within"]
     overlap = take([0.49, 0.49, 0.02], [[4.0, 4.0], [12.0, 4.0]], [4.0, 4.0])
+    for item in (z, weak, overlap):
+        assert orjson.loads(orjson.dumps(item)) == item
     assert overlap["within"] and not overlap["sufficient"]
