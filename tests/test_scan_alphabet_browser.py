@@ -197,3 +197,32 @@ def test_uploaded_column(scene):
         finally:
             app.shutdown()
             worker.join()
+
+
+def test_private_ui_driver(scene, tmp_path):
+    from research.scan_alphabet import browser
+    from research.visual_dialogue import desk
+
+    f, reader = scene
+    emitted = s.Carrier.make(
+        s.lexicon(),
+        s.Folio((f.items[1].original.anonymous(), f.items[0].original.anonymous())),
+    )
+    history = dict(
+        camera=json.loads(json.dumps(f.evidence())),
+        board=s.ink.visual_hash(f.arrange().render()[0]),
+        outputs=[
+            dict(record=dict(stop="stop"), packet=sha256(emitted.payload).hexdigest()),
+            dict(record=dict(stop="close"), packet=sha256(emitted.payload).hexdigest()),
+        ],
+    )
+    q = s.Carrier.make(s.lexicon(), s.ink.typeset("取原图").strip_labels())
+    browser_api = pytest.importorskip("playwright.sync_api")
+    with browser_api.sync_playwright() as pw:
+        if not Path(pw.chromium.executable_path).exists():
+            pytest.skip("Requires Chromium")
+    with desk.open_tab(reader.model, tmp_path, reader) as tab:
+        for i, k in enumerate((False, True)):
+            info = browser.visit(tab, str(i), s.png(f.plane), q.payload, k, history, i)
+            assert info["same_packet"] != k and info["same_stop"]
+            assert info["reused"] and info["quoted"] == 2 - i
