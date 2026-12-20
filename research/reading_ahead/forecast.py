@@ -170,6 +170,7 @@ class Learner(nn.Module):
         count = decisions = 0
         totals = torch.zeros(4, dtype=torch.float64, device=trunk.device)
         classes = 0
+        comparisons = []
         with self.reader.apply_to(trunk):
             for g, (x, pos, teacher, starts, y) in stream:
                 if len(g) != len(starts) or len(g) != len(y):
@@ -183,7 +184,9 @@ class Learner(nn.Module):
                     prediction = self.probe(last(h, starts))
                     # The microbatch contributes to the same normalizer as every
                     # other example, irrespective of prompt lengths.
-                    branch, correct = partial_loss(prediction, bank, index, count)
+                    branch, correct = partial_loss(
+                        prediction, bank, index, count, comparisons
+                    )
                     totals[2] += branch.detach()
                     totals[3] += correct
                     loss = loss + WEIGHT * branch
@@ -215,13 +218,14 @@ class Learner(nn.Module):
             classes=classes,
             norm=norm.item(),
             predictor_norm=probe,
+            **binding(comparisons),
         )
         if not all(math.isfinite(v) for v in row.values()):
             raise ArithmeticError("Nonfinite step")
         return row
 
 
-def partial_loss(prediction, bank, update, start):
+def partial_loss(prediction, bank, update, start, save=None):
     if not len(prediction) or start < 0 or start + len(prediction) > len(update):
         raise ValueError("Invalid microbatch extent")
     if min(update) < 0 or max(update) >= len(bank):
@@ -233,6 +237,38 @@ def partial_loss(prediction, bank, update, start):
         device=prediction.device,
     )
     logits = (prediction @ bank[list(slots)].detach().T) / TEMPERATURE
+    if save is not None:
+        save.append((logits.detach(), y.detach()))
     return F.cross_entropy(logits, y, reduction="sum"), (
         logits.detach().argmax(-1) == y
     ).sum()
+
+
+@torch.no_grad()
+def binding(parts):
+    """Training diagnostic at time of presentation. No results enter the gradient."""
+    if not parts:
+        return {}
+    z = torch.cat([a for a, _ in parts]).double()
+    y = torch.cat([b for _, b in parts])
+    if len(y) % 2:
+        raise ValueError("Incomplete pair")
+    j = torch.arange(len(y), device=z.device)
+    active = y[0::2] != y[1::2]
+    d = z[j, y] - z[j, y[j ^ 1]]
+    margin = (d[::2] + d[1::2])[active]
+    p = z.softmax(-1)[j, y]
+    strong = (p[::2] * p[1::2])[active] > 0.25
+    same = active.numel() - len(margin)
+    wins = int((margin > 0).sum())
+    ties = int((margin == 0).sum())
+    assert not (strong & (margin <= 0.0)).any()
+    return dict(
+        distinct_pairs=len(margin),
+        same_pairs=same,
+        positive=wins,
+        tied=ties,
+        negative=len(margin) - wins - ties,
+        above_quarter=int(strong.sum()),
+        total_margin=margin.sum().item(),
+    )

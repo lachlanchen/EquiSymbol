@@ -87,3 +87,20 @@ def test_real_transformer_boundaries_and_changed_updates(monkeypatch):
         assert all(t.grad is None for t in trunk.parameters())
         assert fit.boundary_test(trunk, model, cache, groups[0])["changed"] > 0
     assert len(set(initial)) == 1 and len(set(terminal + initial)) == 3
+
+
+def test_forecast_pair_certificate():
+    bank = torch.eye(3)
+    parts = []
+    order = [0, 1, 1, 1, 2, 0, 2, 1]
+    for i, pred in [(0, [0, 1]), (2, [0, 1, 0, 2]), (6, [0, 0])]:
+        f.partial_loss(bank[pred], bank, order, i, parts)
+    check = f.binding(parts)
+    assert (
+        check["positive"],
+        check["negative"],
+        check["tied"],
+        check["same_pairs"],
+    ) == (1, 1, 1, 1)
+    assert check["above_quarter"] == 1
+    assert check["total_margin"] == pytest.approx(0.0)
