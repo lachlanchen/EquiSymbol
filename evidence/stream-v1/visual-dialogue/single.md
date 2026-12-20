@@ -1,0 +1,7 @@
+# Does an uploaded pair of images give the same answer?
+
+The [comparison](method.md) uses groups of up to eight prepared inputs. The reader in a browser must handle a fresh page and question by itself. Attention, the order of floating point operations, preprocessing or a different cached state could change an answer. Use the following check before offering a new edition.
+
+Take the first two photographed requests in the published [roster](panel.json) within each combination of task, subset and language. Retain the two pictured inputs, omit conversation history and page caching and keep the original stopping limits. The 26 combinations give 52 calls per writer. Use the original and both trained updates after the evaluation seal. Load the same trunk and detector once. Require that every reconstructed RGB picture, input sequence and visual processor tensor matches the original. Compare visible answer packets byte for byte, raw strokes, feedback, text, stops and changes of tie multiplicity. Report every mismatch without replacing any measured result. Save actual input and output addresses privately. No references or additional correctness scores enter the comparison.
+
+Limit the check to one RTX 4090 D, one CPU, 20 GiB of host memory, zero swap and 19 GiB allocated device memory for 45 minutes. Report wall time including asset checks and archive creation separately from model time. A positive result applies to these requests and precision settings. Any difference requires a disclosure in the inference instructions.
