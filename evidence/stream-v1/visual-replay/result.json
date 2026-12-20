@@ -1,0 +1,846 @@
+{
+  "bindings": {
+    ".local/stream-v1/document-reading/locate.safetensors": "969a0a4021e1abf45a4f5c805b664cb724b2e6ee8264fe0c3ed3c2d652a746d1",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/README.md": "5fc5be1ca9a3910399bd6239ee5086ab5d82a2a59c5d2b00e887a8835cc110e4",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/config.json": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/generation_config.json": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/multimodal/base/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/evidence/multimodal/assets.json": "3126c8479e515f6164aa36c6cb05c298a4f35b0a17f27671dc3cdcaf2d36c936",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc": "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "/usr/share/fonts/truetype/hanazono/HanaMinA.ttf": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+    "/usr/share/fonts/truetype/hanazono/HanaMinB.ttf": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+    "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf": "8c67eaa2f0086872628fc3f7f760386f83c8be5c5e9a1ba3a38891237b2ac7cb",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+    "equisymbol/visible_reply.py": "575e24d7cb091b328d21df2827f2025b4416b7f7298f7bccab2304aac8540d7d",
+    "equisymbol/visual_dialogue/flow.py": "2add0e7c8ab758f004f2d46d14a9e9ec822a7d15936dc970d5e007ce7c168a9e",
+    "equisymbol/visual_dialogue/ink.py": "4b3739d4f8c96a4ae3268ef2efbbe0d9c5882e6ac9d6c14b783bba3d9999a52f",
+    "equisymbol/visual_dialogue/layout.py": "d356c33e39af8848372d2caf33b75d53dbeb974fe8886c636bcd1cbc027a074e",
+    "equisymbol/visual_dialogue/network.py": "f436acc1c8bcfa30392c97bcae9a2aab67eba5428494c232af254e16bd72f80f",
+    "equisymbol/visual_dialogue/prompt.py": "835a3108773fb2f702af69522ead70bf91f1b90ea1487d6dc1b2d198ba288fd2",
+    "equisymbol/visual_dialogue/runtime.py": "651d2cd95a7483ae7ec9d30275151f4f556e0f106755944a7c55fdfb59aa6808",
+    "equisymbol/visual_dialogue/session.py": "eb4895f23fa98874c9037e99889fcacc3c356fd6a9c506a05edd3286d426477c",
+    "equisymbol/visual_dialogue/surface.py": "a6538d415b8a20566eb539670a18960e680efc37d4beb5575793afe848259856",
+    "equisymbol/visual_trace.py": "0711ddbc44e8bc45dc7bd318d8ec38cc4b323d652513201cbdfed65800095fa1",
+    "evidence/stream-v1/visual-dialogue/answers.json": "26f7b9e7ddb3a88b3af8383a90df194ba8323916d00c7f8198d283adb173e8c2",
+    "evidence/stream-v1/visual-dialogue/freeze.json": "d34271b31a96c3c191c6770880592f966e75f4f1b0c8944ce7c12d68585610e9",
+    "evidence/stream-v1/visual-dialogue/method.md": "c5b00ae1d26aa4b6b5ba0fde4ff4049997c054906f29fab504555081d00d9904",
+    "evidence/stream-v1/visual-dialogue/panel.json": "27ece977721b7e78f163ac923c476e43742deae3d1e9226645bd8750ca60ed45",
+    "evidence/stream-v1/visual-dialogue/planes-fit.json": "af3ff5debc2836f4fece7da01d0c74cd72f516018bc1b19eb1ca90620a1576ae",
+    "evidence/stream-v1/visual-dialogue/planes-panel.json": "8fe01c3084122a3ef2a30b329c278973561f09f0f5720af4091ed4ba3a4b4388",
+    "evidence/stream-v1/visual-dialogue/predict.json": "7d3e3d8896e8733bbf9c84b6cf7d4d50cc328f3c2e1061b239418fad18bdbc2e",
+    "evidence/stream-v1/visual-dialogue/prefix.json": "87552482e31752b45a248d846baa9a615e198e388ce4ab516ae863a1c0939919",
+    "evidence/stream-v1/visual-dialogue/prefix/0.json": "e33fc198a171cf0e4a5ef0ec894f993b4a2710a9a250c0beffdefbda154fcd91",
+    "evidence/stream-v1/visual-dialogue/prefix/1.json": "cb4e0af2324c78e6ed97a9ec9ca54dd0339b248dbf6ae58aea58f56e3b11178c",
+    "evidence/stream-v1/visual-dialogue/prefix/2.json": "1da83f3f5c00d08527b84ea664a1cde328f6f1f18cf165f1b744cf775f00fea8",
+    "evidence/stream-v1/visual-dialogue/prefix/3.json": "0eaeb61d02ecb957d1e9f5469952d37f058433326d99c321213f01ad446c2346",
+    "evidence/stream-v1/visual-dialogue/prefix/4.json": "b16739f3ce9bdbce5fe0ea1740e0e2f19b9704a0d2c98d13ab7f252ed34f6346",
+    "evidence/stream-v1/visual-dialogue/prefix/5.json": "f3ce2bb0df3e5a1b7b9e3977b234b7b293c836b516fff6306e8114d94016d3da",
+    "evidence/stream-v1/visual-dialogue/prefix/6.json": "c42aa82a4778a85cf110f90ca58b2713df8695756c387cfc5f98dd69120f5b3c",
+    "evidence/stream-v1/visual-dialogue/prefix/7.json": "c198e7c8eb4bf7258c369829694e0bdd5fc7a2ccbe54f92179ce33663c1b28dc",
+    "evidence/stream-v1/visual-dialogue/protocol.md": "247c901ecfb45398ffae5cdc48f5016422f33bf7550d2c9b71d85cfb21b4003b",
+    "evidence/stream-v1/visual-dialogue/replies/answers.json": "1e120eb6366e5e47c047feedc375c18199be9173a5bafec387491d3a6cfbb98c",
+    "evidence/stream-v1/visual-dialogue/replies/predict.json": "87bb9eda5e965d7cc73939eb5caec9b1d6a54dcb910d67397674919a8597990d",
+    "evidence/stream-v1/visual-dialogue/replies/untouched.json": "6c671a071cd33868dd7250ac4164de5458ee8625a2e3b6171be7625934e26c78",
+    "evidence/stream-v1/visual-dialogue/single.json": "d108e9ef19204f9456116b45fce80df7649c7033f520aaddd438c921666406c8",
+    "evidence/stream-v1/visual-dialogue/single.md": "9289c4b9598ed66451d817d53ee7ceb79859270773139e337a696743bed85c5f",
+    "evidence/stream-v1/visual-dialogue/trial.json": "6426825f875acc1d682acdcc0277390e140b10293e31f09ddcd678e15e537077",
+    "evidence/stream-v1/visual-replay/protocol.md": "064cce0601e8a3e37a8305bf2b4d2be9fb822990b0521959f4d517af77a06f34",
+    "evidence/stream-v1/visual-replay/trial.json": "9a1ad45fbb8b627640340a7f20f4a280d1af64711dcf2b6652b59aade6829877",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/stream_actions.py": "5fe4b77660f43f1dd3ad8e5789ba34cbf8eca9637c0c38582a88569370888775",
+    "radial/stream_exchange.py": "92d761cd3b0fe367c72c3a6fa6e01fc222c8aff4f679e5417ab74e4e47904fc8",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "radial/stream_tape.py": "0bcaff5e6531ba3e91cf68b4f479581b62ebf40eb7842262717e34e7a53a7b27",
+    "radial/stream_visible_law.py": "d0ec372cf7a84ee1a56e2bcd0a9ece531263033aadc2cb383ed3bc2a7d1367d3",
+    "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+    "research/printed_questions/emit.py": "4908640f35d9cc44a3abcb5f201a1225968b268562e45648d195a9a0c6241174",
+    "research/printed_questions/prepare.py": "49fe8be7914bd977f4e71acfe98ffab12d80f44c2aa1235345720ff6b98fe4cf",
+    "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+    "research/train_stream_corpus.py": "69826de296465c56371b3708f2d81e71b537ee2896e3e570fb104bfed096368c",
+    "research/visual_dialogue/blocks.py": "cb01876f4a8eca9255e7c7f5c25239dc9c03ae7c5f7e6cbdbc4a5ffdbddfafcd",
+    "research/visual_dialogue/capture.py": "3557046743a55c3f94decba85333c988f006343a03244166775e02bb1f177fc0",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "research/visual_dialogue/device.py": "986244d099a5e47b29b3613570c8438d3e5398c447e0957865e243fcf2a8fbdc",
+    "research/visual_dialogue/features.py": "f5a552c498e7c684955c119b4fd3faf91386fab000cc0b2100080e2463a041cb",
+    "research/visual_dialogue/fit.py": "452ac605d156d8de3fb3d26bf040bf12861375f66731eb9124c268b1c3eadd31",
+    "research/visual_dialogue/learn.py": "4fb755e1106d018e25eb32269ead283a96c5fd24569b8e8f9e47e10a96585584",
+    "research/visual_dialogue/prepare.py": "f88b6a3e84ff5b4fb14fe00d4ed74d8db63c1841bfbbc687158b8a653a3476bc",
+    "research/visual_dialogue/responses.py": "0ac1fefd5cfc3c2f27660464e88c49c0461bb7a2effb5c2380d4ef2a1e5f2d80",
+    "research/visual_dialogue/single.py": "f4996bf7549ef6e01328567ea6b1d9e868ec141bdd62550b2d752b189529e870",
+    "research/visual_replay/panel.py": "0508d7be0b3cfc42d98bc6de7e56ddb94cfccd120bd2d84a3fffd7f67c8e8f77",
+    "research/visual_replay/trial.py": "5a0167361ff9495613d9f9708084994d071c224cc7432f0cb98fc73d74421cb1"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 555.0852730000001,
+    "invocation": "aed6287ff3344a48a55c70a27a6a123b",
+    "memory.max": "21474836480",
+    "memory.peak": "4259328000",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 5422112,
+    "wall_s": 556.6261630114168
+  },
+  "eligible": true,
+  "files": {
+    "predict.jsonl.gz": "e808749442650f6c7461d90c862c8283261680008686b65c5bc05b8532087c02",
+    "predict.zip": "76c6c1b18f073495eac6dcc42ce69084343aba0e0fe5397058dd41616f67434e",
+    "untouched.jsonl.gz": "7d72e247b0fcdbda9d415cde65a4fdea4c2f968036f5d706866fae7d520c0229",
+    "untouched.zip": "ce6b70f58eff95f758968103dcc7a05de7ce0317b31e81f08ff77b8b354f3656"
+  },
+  "gpu": {
+    "allocated_peak": 4499837952,
+    "allocation_all_phases": 4787309056,
+    "base": {
+      "learned": 2127532032,
+      "learned_bytes": 4255064064,
+      "remaining": 1720574976,
+      "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+      "stops": [
+        151645,
+        151643
+      ],
+      "vision": 406957056
+    },
+    "device": "NVIDIA GeForce RTX 4090 D",
+    "final": {
+      "boards": [
+        {
+          "id": 0,
+          "millijoules": 743046894783,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+        }
+      ],
+      "time": 1797774072.5207567
+    },
+    "initial": {
+      "boards": [
+        {
+          "id": 0,
+          "millijoules": 742933341579,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+        }
+      ],
+      "time": 1797773516.8342218
+    },
+    "load_s": 1.3195678014308214,
+    "operation_s": 550.3615102451295,
+    "prepare_s": 5.472375167533755,
+    "reserved_peak": 6027214848,
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "verify_s": 4.002693651244044,
+    "versions": {
+      "numpy": "2.2.6",
+      "pillow": "10.4.0",
+      "safetensors": "0.4.3",
+      "torch": "2.11.0",
+      "transformers": "4.57.6"
+    },
+    "whole_board_j": 113553.204
+  },
+  "models": {
+    "predict": {
+      "eligible": true,
+      "historical": {
+        "replay": 52,
+        "standard": 52
+      },
+      "matched": true,
+      "ordinary": {
+        "decisions": 505.0,
+        "input_s": 2.0677117090672255,
+        "inputs": 29013.0,
+        "median_s": 10.670714592561126,
+        "panel_s": [
+          10.413260536268353,
+          10.928168648853898,
+          10.17564181983471,
+          11.042939158156514
+        ],
+        "passes": 4,
+        "peak": 4499837952,
+        "reply_s": 8.602400440722704,
+        "whole_panel_j": 2088.0705
+      },
+      "pairs": 52,
+      "passes": [
+        {
+          "arm": "predict",
+          "decisions": 505,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743033136159,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774006.7704263
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743031079282,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773996.354013
+          },
+          "input_positions": 29013,
+          "input_s": 2.0105816442519426,
+          "joules": 2056.877,
+          "method": "standard",
+          "panel_s": 10.413260536268353,
+          "peak_bytes": 4499837952,
+          "prior_peak": 4515418624,
+          "repeat": 0,
+          "reply_s": 8.402113413438201
+        },
+        {
+          "arm": "predict",
+          "decisions": 505,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743034984746,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774014.9443436
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743033136159,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774006.7926197
+          },
+          "input_positions": 29013,
+          "input_s": 2.2154671270400286,
+          "joules": 1848.587,
+          "method": "replay",
+          "panel_s": 8.144252736121416,
+          "peak_bytes": 4499837952,
+          "prior_peak": 4499837952,
+          "repeat": 0,
+          "reply_s": 5.9281623642891645
+        },
+        {
+          "arm": "predict",
+          "decisions": 505,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743036794383,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774022.953024
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743034984746,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774014.970482
+          },
+          "input_positions": 29013,
+          "input_s": 2.0235361382365227,
+          "joules": 1809.637,
+          "method": "replay",
+          "panel_s": 7.979300603270531,
+          "peak_bytes": 4499837952,
+          "prior_peak": 4499837952,
+          "repeat": 1,
+          "reply_s": 5.955187952145934
+        },
+        {
+          "arm": "predict",
+          "decisions": 505,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743038913647,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774033.9073827
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743036794383,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774022.9759464
+          },
+          "input_positions": 29013,
+          "input_s": 2.1248417738825083,
+          "joules": 2119.264,
+          "method": "standard",
+          "panel_s": 10.928168648853898,
+          "peak_bytes": 4499837952,
+          "prior_peak": 4499837952,
+          "repeat": 1,
+          "reply_s": 8.802687468007207
+        },
+        {
+          "arm": "predict",
+          "decisions": 505,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743040981176,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774044.117562
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743038934879,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774033.9382935
+          },
+          "input_positions": 29013,
+          "input_s": 1.9734262991696596,
+          "joules": 2046.297,
+          "method": "standard",
+          "panel_s": 10.17564181983471,
+          "peak_bytes": 4499837952,
+          "prior_peak": 4499837952,
+          "repeat": 2,
+          "reply_s": 8.201661489903927
+        },
+        {
+          "arm": "predict",
+          "decisions": 505,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743042811471,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774052.1844413
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743041002715,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774044.1449478
+          },
+          "input_positions": 29013,
+          "input_s": 2.068833937868476,
+          "joules": 1808.756,
+          "method": "replay",
+          "panel_s": 8.03625801205635,
+          "peak_bytes": 4499837952,
+          "prior_peak": 4499837952,
+          "repeat": 2,
+          "reply_s": 5.96683793514967
+        },
+        {
+          "arm": "predict",
+          "decisions": 505,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743044656846,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774060.4325578
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743042811471,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774052.2121518
+          },
+          "input_positions": 29013,
+          "input_s": 2.1868368554860353,
+          "joules": 1845.375,
+          "method": "replay",
+          "panel_s": 8.216318005695939,
+          "peak_bytes": 4499837952,
+          "prior_peak": 4499837952,
+          "repeat": 3,
+          "reply_s": 6.0288315042853355
+        },
+        {
+          "arm": "predict",
+          "decisions": 505,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743046781482,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774071.5061884
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743044656846,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797774060.458102
+          },
+          "input_positions": 29013,
+          "input_s": 2.1403958965092897,
+          "joules": 2124.636,
+          "method": "standard",
+          "panel_s": 11.042939158156514,
+          "peak_bytes": 4499837952,
+          "prior_peak": 4499837952,
+          "repeat": 3,
+          "reply_s": 8.901890847831964
+        }
+      ],
+      "probe_exact_scores": 76727680,
+      "probe_max_abs": 0.0,
+      "probe_outputs": 52,
+      "probe_score_count": 76727680,
+      "program": {
+        "additional_live_bytes": 9593856,
+        "build_s": 0.0578719861805439,
+        "graphs": 29
+      },
+      "replay": {
+        "decisions": 505.0,
+        "input_s": 2.1278353966772556,
+        "inputs": 29013.0,
+        "median_s": 8.090255374088883,
+        "panel_s": [
+          8.144252736121416,
+          7.979300603270531,
+          8.03625801205635,
+          8.216318005695939
+        ],
+        "passes": 4,
+        "peak": 4499837952,
+        "reply_s": 5.961012943647802,
+        "whole_panel_j": 1827.5059999999999
+      },
+      "speedup": 1.3189589325865811,
+      "timed_equal": 416,
+      "total_timed": 416
+    },
+    "untouched": {
+      "eligible": true,
+      "historical": {
+        "replay": 52,
+        "standard": 52
+      },
+      "matched": true,
+      "ordinary": {
+        "decisions": 4381.0,
+        "input_s": 2.1084179328754544,
+        "inputs": 29013.0,
+        "median_s": 54.173771442845464,
+        "panel_s": [
+          54.16125633381307,
+          56.01846053823829,
+          54.186286551877856,
+          52.05367979593575
+        ],
+        "passes": 4,
+        "peak": 4466414592,
+        "reply_s": 52.06463484838605,
+        "whole_panel_j": 10261.9125
+      },
+      "pairs": 52,
+      "passes": [
+        {
+          "arm": "untouched",
+          "decisions": 4381,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742962729096,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773668.0847933
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742952460904,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773613.9203236
+          },
+          "input_positions": 29013,
+          "input_s": 2.1035618763417006,
+          "joules": 10268.192000000001,
+          "method": "standard",
+          "panel_s": 54.16125633381307,
+          "peak_bytes": 4466414592,
+          "prior_peak": 4787309056,
+          "repeat": 0,
+          "reply_s": 52.05697908811271
+        },
+        {
+          "arm": "untouched",
+          "decisions": 4381,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742970901530,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773702.163959
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742962762551,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773668.3924117
+          },
+          "input_positions": 29013,
+          "input_s": 2.043267285451293,
+          "joules": 8138.979,
+          "method": "replay",
+          "panel_s": 33.767433853819966,
+          "peak_bytes": 4466414592,
+          "prior_peak": 4466414592,
+          "repeat": 0,
+          "reply_s": 31.723537601530552
+        },
+        {
+          "arm": "untouched",
+          "decisions": 4381,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742979072998,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773736.5915816
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742970934958,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773702.4546118
+          },
+          "input_positions": 29013,
+          "input_s": 2.0524035710841417,
+          "joules": 8138.04,
+          "method": "replay",
+          "panel_s": 34.13160470686853,
+          "peak_bytes": 4466414592,
+          "prior_peak": 4466414592,
+          "repeat": 1,
+          "reply_s": 32.07855626754463
+        },
+        {
+          "arm": "untouched",
+          "decisions": 4381,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742989569802,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773792.8737187
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742979113913,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773736.8515506
+          },
+          "input_positions": 29013,
+          "input_s": 2.1185253337025642,
+          "joules": 10455.889000000001,
+          "method": "standard",
+          "panel_s": 56.01846053823829,
+          "peak_bytes": 4466414592,
+          "prior_peak": 4466414592,
+          "repeat": 1,
+          "reply_s": 53.89927572198212
+        },
+        {
+          "arm": "untouched",
+          "decisions": 4381,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742999866515,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773847.376427
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742989610882,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773793.1835525
+          },
+          "input_positions": 29013,
+          "input_s": 2.1132739894092083,
+          "joules": 10255.633,
+          "method": "standard",
+          "panel_s": 54.186286551877856,
+          "peak_bytes": 4466414592,
+          "prior_peak": 4466414592,
+          "repeat": 2,
+          "reply_s": 52.07229060865939
+        },
+        {
+          "arm": "untouched",
+          "decisions": 4381,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743008039637,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773881.5279255
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 742999907450,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773847.6458073
+          },
+          "input_positions": 29013,
+          "input_s": 2.068251345306635,
+          "joules": 8132.187,
+          "method": "replay",
+          "panel_s": 33.878284838050604,
+          "peak_bytes": 4466414592,
+          "prior_peak": 4466414592,
+          "repeat": 2,
+          "reply_s": 31.809384809806943
+        },
+        {
+          "arm": "untouched",
+          "decisions": 4381,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743016216808,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773915.842932
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743008079687,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773881.7924278
+          },
+          "input_positions": 29013,
+          "input_s": 2.2636763714253902,
+          "joules": 8137.121,
+          "method": "replay",
+          "panel_s": 34.047267412766814,
+          "peak_bytes": 4466414592,
+          "prior_peak": 4466414592,
+          "repeat": 3,
+          "reply_s": 31.78296766988933
+        },
+        {
+          "arm": "untouched",
+          "decisions": 4381,
+          "energy_end": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743026339563,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773968.1592188
+          },
+          "energy_start": {
+            "boards": [
+              {
+                "id": 0,
+                "millijoules": 743016256520,
+                "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+              }
+            ],
+            "time": 1797773916.1008956
+          },
+          "input_positions": 29013,
+          "input_s": 1.9541214723140001,
+          "joules": 10083.043,
+          "method": "standard",
+          "panel_s": 52.05367979593575,
+          "peak_bytes": 4466414592,
+          "prior_peak": 4466414592,
+          "repeat": 3,
+          "reply_s": 50.09890735708177
+        }
+      ],
+      "probe_exact_scores": 665631616,
+      "probe_max_abs": 0.0,
+      "probe_outputs": 52,
+      "probe_score_count": 665631616,
+      "program": {
+        "additional_live_bytes": 9593856,
+        "build_s": 0.289843687787652,
+        "graphs": 29
+      },
+      "replay": {
+        "decisions": 4381.0,
+        "input_s": 2.0603274581953883,
+        "inputs": 29013.0,
+        "median_s": 33.96277612540871,
+        "panel_s": [
+          33.767433853819966,
+          34.13160470686853,
+          33.878284838050604,
+          34.047267412766814
+        ],
+        "passes": 4,
+        "peak": 4466414592,
+        "reply_s": 31.796176239848137,
+        "whole_panel_j": 8137.5805
+      },
+      "speedup": 1.5950925578876993,
+      "timed_equal": 416,
+      "total_timed": 416
+    }
+  },
+  "rows": [
+    0,
+    1,
+    128,
+    129,
+    256,
+    257,
+    384,
+    385,
+    512,
+    513,
+    514,
+    515,
+    528,
+    529,
+    530,
+    531,
+    544,
+    545,
+    546,
+    547,
+    560,
+    561,
+    562,
+    563,
+    576,
+    577,
+    578,
+    579,
+    592,
+    593,
+    594,
+    595,
+    608,
+    609,
+    610,
+    611,
+    624,
+    625,
+    626,
+    627,
+    640,
+    641,
+    818,
+    819,
+    1069,
+    1070,
+    1072,
+    1073,
+    1117,
+    1118,
+    1120,
+    1121
+  ]
+}
