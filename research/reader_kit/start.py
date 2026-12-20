@@ -129,6 +129,11 @@ def main():
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT))
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    p.add_argument(
+        "--meter",
+        action="store_true",
+        help="Report allocated GPU memory after inference",
+    )
     p.add_argument("--pin", help="Expected SHA-256 of inventory.json")
     commands = p.add_subparsers(dest="cmd", required=True)
     commands.add_parser("check", help="Verify installation and list measured files")
@@ -174,6 +179,21 @@ def main():
             )
         )
         return
+    if args.meter:
+        import atexit
+
+        def meter():
+            import torch
+
+            if torch.cuda.is_initialized():
+                print(
+                    "max_allocated",
+                    torch.cuda.max_memory_allocated(),
+                    file=sys.stderr,
+                    flush=True,
+                )
+
+        atexit.register(meter)
     if args.cmd == "answer":
         opt = options(rest, record["edition"], work)
         lock(opt.device)
