@@ -81,7 +81,8 @@ def reserve(plan):
     history = previous()
     known = {r["id"] for r in history}
     rasters = {r["raster"] for r in history}
-    prior = set().union(*(set(plates.existing(k)) for k in plates.SPLITS))
+    # The general rendered-page study released development and test only.
+    prior = set(plates.existing("dev")) | set(plates.existing("test"))
     binding = {
         str(STUDY): plan,
         str(old.SOURCE): PREVIOUS,
