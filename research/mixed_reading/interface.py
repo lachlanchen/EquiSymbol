@@ -267,10 +267,11 @@ def run(rules, last, result, recount):
         compare = {
             k: previous.compare(PRIOR / k, root / k) for k in ("regular", "books")
         }
-        statuses = all(
-            c.read(PRIOR / "books/records.json")[k]["status"]
-            == c.read(root / "books/records.json")[k]["status"]
-            for k in runs["cases"]
+        before = c.read(PRIOR / "books/records.json")
+        after = c.read(root / "books/records.json")
+        fields = ("state", "complete", "proposed", "entry", "drawings")
+        statuses = before.keys() == after.keys() == runs["cases"].keys() and all(
+            before[k][f] == after[k][f] for k in before for f in fields
         )
         decision = bool(
             statuses
