@@ -1,0 +1,21 @@
+# Can a visual answer depend on an editable reading of the page?
+
+[Input enrollment](../visual-dialogue/panel.json) · [Answer rules](../visual-dialogue/protocol.md) · [Word detector](../document-reading/detector.md)
+
+A scan may contain ordinary type, historical forms and drawings the detector missed. Throwing away the intervening surface would destroy some of the evidence. An earlier [book reading test](../shelf/answers/) also showed that opening the right entry does not guarantee the reader can report the requested field.
+
+## Intervention
+
+Keep **one frozen writer** for each comparison. The primary writer is the final predictive model from the linked study whatever its score. Keep the original unadapted visual model as the control. Make no update on any of these pages. Each model must see a photograph of the question. Keep both question and page inside the visual interface.
+
+Use the local 16,205-parameter DocVQA detector and its unchanged 0.45 threshold and reading order. First apply it to every distinct page and question in the enrollment, regardless of script. The detector returns a sequence of anonymous rectangular images, which can include several letters or a drawing. It does not certify character boundaries. Preserve each rectangle with its coordinates and retain the rest of the page as a separate layer. A rectangle in an overlap contains all of its own pixels. Erasing all detections removes the union. If the detector finds nothing, the entire picture survives. Keep the weights and user pages private.
+
+Measure byte-exact recovery of the original oriented RGB plane on all 1,643 images, including the chart and science items. Check all original rectangles and both layers after packing and independent restoration. Measure fraction of area covered, fraction of contrast retained (total RGB distance below white), counts, generation cost and output size. Report total file and parameter costs separately from the added detector. An exact reconstruction alone gives no evidence of useful interpretation. The complete image, including unrecognized marks, is always the default input.
+
+## Test of use
+
+Load all 512 original open-reading and 128 book requests. Both questions about each page belong together. Run the intact page reconstructed from the marks, the rectangles alone on white in their original locations, and the page with all rectangles removed. Reconstruct the original question from both layers every time. Use the same original order within each task with batches sorted by the existing prompt length (ties by enrollment). Limit to eight rows and 4,096 padded positions. Keep the original answer limits, spelling rule, model weights and glyph feedback. Count missing and capped replies as failures. Neither the source wording nor the correct spelling enters an intervention. For each request require identical prompt lengths and identical question and position tensors across the three conditions. Freeze all runs before opening references. The intact runs may differ numerically from the earlier report because of batch shapes.
+
+Report all six rates of exact spelling and both-correct families, plus changes in final visible ink. For each writer compare paired family success on the two one-layer interventions with each other and with the full page. Use 10,000 paired percentile draws of whole pages, PCG64(1200357), 95% intervals. On each task consider the layer a useful independent carrier of most of the response signal only if both lower limits hold, greater than zero against the remaining paper and greater than −0.05 against the full page. A failure preserves the two layers. A pass still does not warrant discarding the background of unfamiliar images. The experiment concerns visual dependence on the locations chosen by this detector. It cannot show unique causal necessity of any particular character, transcription accuracy or a reduction of model compute.
+
+No new human data collection. Use one process and one CPU. Bound preparation and scoring separately at 8 GiB host and one hour each. Allow 20 GiB host, 19 GiB peak GPU allocation and two hours per model on one 4090 D. No swap. Record all cases including empty word lists. Test the public writer with a changed rectangle and an anonymous mark separately. A mark is allowed to have no spelling.
