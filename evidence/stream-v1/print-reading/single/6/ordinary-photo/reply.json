@@ -1,0 +1,405 @@
+{
+  "version": "reading/1",
+  "model": {
+    "model": "predict",
+    "source": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "detector": "969a0a4021e1abf45a4f5c805b664cb724b2e6ee8264fe0c3ed3c2d652a746d1",
+    "adapter": "1869a510990bffcd56c9992eb8490a9032a8c151acb6652f31e59f82d3960398",
+    "components": {
+      "backbone": 2127532032,
+      "adapter": 6225920,
+      "page_detector": 16205
+    },
+    "parameters": 2133774157,
+    "pointer": null,
+    "device": "cuda:0",
+    "continuation": "segmented CUDA",
+    "decision_bytes": 16
+  },
+  "inputs": {
+    "question": {
+      "regions": 16,
+      "size": [
+        536,
+        96
+      ],
+      "positioned": true
+    }
+  },
+  "path": "vision",
+  "prompt_positions": 96,
+  "stop": "close",
+  "text": "图中没有显示汉字「木」早期的形状。",
+  "answer": {
+    "stop": "close",
+    "valid": true,
+    "text": "图中没有显示汉字「木」早期的形状。",
+    "feedback": [
+      28029,
+      15946,
+      80443,
+      54021,
+      114311,
+      12881,
+      75405,
+      10429,
+      105184,
+      9370,
+      107241,
+      1773,
+      151645
+    ],
+    "raw": "9d2fef37e849044dc3ce2568fc03a432224dfc62616b371cbbaa68688c1b5963",
+    "shapes": 17,
+    "visible": "9d2fef37e849044dc3ce2568fc03a432224dfc62616b371cbbaa68688c1b5963",
+    "size": 17,
+    "boundaries": [
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "word",
+        2,
+        1
+      ],
+      [
+        "word",
+        2,
+        1
+      ],
+      [
+        "word",
+        2,
+        1
+      ],
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "word",
+        2,
+        1
+      ],
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "word",
+        2,
+        1
+      ],
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "close",
+        0,
+        1
+      ]
+    ],
+    "anonymous": 0
+  },
+  "files": {
+    "answer.eqg": "84f7fcdefe0d449db0a3d3f7eb506967d8d2a230206aee93a96eda7612855196",
+    "answer.png": "50a31f856b208320adf9c1acd2e2095dce0b81ad60a915669edc0d86c177ee7e",
+    "decisions.eqg": "84f7fcdefe0d449db0a3d3f7eb506967d8d2a230206aee93a96eda7612855196",
+    "decisions.png": "50a31f856b208320adf9c1acd2e2095dce0b81ad60a915669edc0d86c177ee7e",
+    "question/positions.json": "126595769082e67a1d043cf95eb028aa7a68662a06f687448ed928dce1faa388",
+    "question/paper.png": "3f22418095f651a1c1b546f2dc6f8164dd2f36b8aa4a65a89d6fa7a1b8fa31a5",
+    "question/words.eqg": "aa499c308535103764f1d412e19958540a5b29110168f96e450d067c6f7b0bfc",
+    "question.png": "bea459deb75f04e26b41cf449fb1e88cd2fce5a9b2197413fdefd7c55f62328a",
+    "question/plane.png": "b6072c88409c71bc1f1a50036fec85a35c94eedb46725b0c4c3542fd5922b4ad",
+    "question/crops.eqg": "50776e2cbf15423ca07c3060ebe1e34213c3e5e33bb27d5f55d3c401ad41df96",
+    "question/proposed.eqg": "4e596f3f85f552718a96b9479ceefbfafd69b66126f1143d0c8ac64edd1111e4"
+  },
+  "optics": {
+    "question": {
+      "seconds": 0.036654483526945114,
+      "fallback": null,
+      "size": [
+        536,
+        96
+      ],
+      "turns": 0,
+      "deskew": 0.0,
+      "coverage": 1.0,
+      "proposed": "36e5a756ca8440f64647cafc32ecc09269f17be794da7c077f401cec3c5491df",
+      "crops": "6eafcaeb84c842b2e5e94242d2d582663ca3c3f9af138336b97cd9cfb8a977e3",
+      "corrected": "a07e997750a727de12de039d67fb7d0b170e189955088f03386671149eddc37a",
+      "locations": [
+        [
+          [
+            11,
+            19,
+            44,
+            55
+          ],
+          0,
+          "ink",
+          0.9999999
+        ],
+        [
+          [
+            44,
+            19,
+            71,
+            55
+          ],
+          0,
+          "ink",
+          1.0
+        ],
+        [
+          [
+            71,
+            19,
+            100,
+            55
+          ],
+          0,
+          "ink",
+          0.9999122
+        ],
+        [
+          [
+            100,
+            19,
+            128,
+            55
+          ],
+          0,
+          "ink",
+          1.0
+        ],
+        [
+          [
+            128,
+            19,
+            156,
+            55
+          ],
+          0,
+          "ink",
+          1.0
+        ],
+        [
+          [
+            156,
+            19,
+            184,
+            55
+          ],
+          0,
+          "ink",
+          1.0
+        ],
+        [
+          [
+            184,
+            19,
+            212,
+            55
+          ],
+          0,
+          "ink",
+          0.9999976
+        ],
+        [
+          [
+            212,
+            19,
+            240,
+            55
+          ],
+          0,
+          "ink",
+          0.9999988
+        ],
+        [
+          [
+            240,
+            19,
+            269,
+            55
+          ],
+          0,
+          "ink",
+          0.999998
+        ],
+        [
+          [
+            269,
+            19,
+            296,
+            55
+          ],
+          0,
+          "ink",
+          0.999864
+        ],
+        [
+          [
+            296,
+            19,
+            324,
+            55
+          ],
+          0,
+          "ink",
+          0.9998797
+        ],
+        [
+          [
+            324,
+            19,
+            351,
+            55
+          ],
+          0,
+          "ink",
+          1.0
+        ],
+        [
+          [
+            351,
+            19,
+            380,
+            55
+          ],
+          0,
+          "ink",
+          0.9999998
+        ],
+        [
+          [
+            380,
+            19,
+            408,
+            55
+          ],
+          0,
+          "ink",
+          1.0
+        ],
+        [
+          [
+            408,
+            19,
+            436,
+            55
+          ],
+          0,
+          "ink",
+          1.0
+        ],
+        [
+          [
+            436,
+            19,
+            464,
+            55
+          ],
+          0,
+          "ink",
+          0.9999957
+        ],
+        [
+          [
+            464,
+            19,
+            492,
+            55
+          ],
+          0,
+          "ink",
+          0.9999869
+        ],
+        [
+          [
+            492,
+            19,
+            509,
+            55
+          ],
+          0,
+          "ink",
+          0.9981681
+        ]
+      ],
+      "features": [
+        6.285998094508865,
+        4.574710978503383,
+        1.8845412026790211,
+        0.07124533582089553,
+        1.0,
+        0.6931471805599453,
+        2.9444389791664403,
+        2.9444389791664403,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.9981681,
+        0.99987499,
+        0.9998778166666666,
+        0.0004168678237763162,
+        0.0,
+        1.7265293509676256,
+        0.6950635770573224,
+        0.0,
+        1.0,
+        0.8333333333333334,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.16666666666666666,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "reading": {
+    "route": "compact",
+    "positions": 96,
+    "pictures": [
+      76
+    ],
+    "runs": [],
+    "fallback": null,
+    "print": {
+      "selected": "photo",
+      "used": "photo",
+      "fallback": null,
+      "estimates": null
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "version": "reading/1",
+  "model": {
+    "model": "predict",
+    "source": "Qwen/Qwen3-VL-2B-Instruct",
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "detector": "969a0a4021e1abf45a4f5c805b664cb724b2e6ee8264fe0c3ed3c2d652a746d1",
+    "adapter": "1869a510990bffcd56c9992eb8490a9032a8c151acb6652f31e59f82d3960398",
+    "components": {
+      "backbone": 2127532032,
+      "adapter": 6225920,
+      "page_detector": 16205
+    },
+    "parameters": 2133774157,
+    "pointer": null,
+    "device": "cuda:0",
+    "continuation": "segmented CUDA",
+    "decision_bytes": 16
+  },
+  "inputs": {
+    "question": {
+      "cells": 51,
+      "unknown": 0,
+      "escapes": 0,
+      "positioned": false
+    }
+  },
+  "path": "readback",
+  "prompt_positions": 24,
+  "stop": "close",
+  "text": "After the rain stopped, the kids returned to the playground.",
+  "answer": {
+    "stop": "close",
+    "valid": true,
+    "text": "After the rain stopped, the kids returned to the playground.",
+    "feedback": [
+      6025,
+      279,
+      11174,
+      10497,
+      11,
+      279,
+      6837,
+      5927,
+      311,
+      279,
+      41615,
+      13,
+      151645
+    ],
+    "raw": "28545dc2ecb5f2b59f7189fd56783e1620ca0f263882d234cf112b5d82a30b17",
+    "shapes": 60,
+    "visible": "28545dc2ecb5f2b59f7189fd56783e1620ca0f263882d234cf112b5d82a30b17",
+    "size": 60,
+    "boundaries": [
+      [
+        "word",
+        5,
+        1
+      ],
+      [
+        "word",
+        4,
+        1
+      ],
+      [
+        "word",
+        5,
+        1
+      ],
+      [
+        "word",
+        8,
+        1
+      ],
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "word",
+        4,
+        1
+      ],
+      [
+        "word",
+        5,
+        1
+      ],
+      [
+        "word",
+        9,
+        1
+      ],
+      [
+        "word",
+        3,
+        1
+      ],
+      [
+        "word",
+        4,
+        1
+      ],
+      [
+        "word",
+        11,
+        1
+      ],
+      [
+        "word",
+        1,
+        1
+      ],
+      [
+        "close",
+        0,
+        1
+      ]
+    ],
+    "anonymous": 0
+  },
+  "files": {
+    "answer.eqg": "076763e8292a785161f1ba6cb24fe54309b1fc3de69902e88afb1a9e3d900941",
+    "answer.png": "e9139b426afa4d4236c3bcfc52364afee7b0cdaafc1bcf451208e3f273d086f0",
+    "decisions.eqg": "076763e8292a785161f1ba6cb24fe54309b1fc3de69902e88afb1a9e3d900941",
+    "decisions.png": "e9139b426afa4d4236c3bcfc52364afee7b0cdaafc1bcf451208e3f273d086f0",
+    "question/glyphs.eqg": "146fa1598b4bcf81e085c32fdf410bacd263e2145c04099f6e0db0d45ac5fc34",
+    "question.png": "b50e057a6da19e2d8d21fe19efc01cca1b80744bf5ab18cef956a398e3cf6ab5"
+  },
+  "reading": {
+    "route": "lexical",
+    "positions": 24,
+    "pictures": [],
+    "runs": [],
+    "fallback": null
+  }
+}

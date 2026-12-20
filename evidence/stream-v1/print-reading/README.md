@@ -1,6 +1,6 @@
 # When should a reader look at the whole image?
 
-[Make a glyph stream from a photo](camera.md) · [Study design](protocol.md) · [Selection](selection.json) · [All comparisons](result.json) · [Answer format](format.json)
+[From a wrong number to the right result](reuse.md) · [Make a glyph stream from a photo](camera.md) · [Study design](protocol.md) · [Selection](selection.json) · [All comparisons](result.json) · [Answer format](format.json)
 
 We printed 768 questions twice. A small model chose how to show each image to the same writer. It chose the proposed glyphs alone for 933 of 1,024 arithmetic pictures. It used the picture together with the proposed glyphs for 433 of 512 science pictures. **The writer gave the required answer on both prints for 438 questions.** It did so for 247 when it saw the image alone.
 
