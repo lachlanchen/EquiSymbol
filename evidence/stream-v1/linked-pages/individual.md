@@ -1,0 +1,11 @@
+# Can the same model read the pages one request at a time?
+
+[Main comparison](protocol.md) · [Decisions](learning.md) · [Original travel notes](../mixed-reading/examples/)
+
+The application writes one answer at a time. The evaluation code collects independent requests into batches for throughput. Padding and different floating point kernels can change the answer. Before examining the first evaluation output, we fix a separate test of the application.
+
+After both continuations, their comparison and the first decision analysis are complete, restore each final reader in turn. Use the ordinary public mixed-stream path and the segmented implementation of the same greedy continuation. Do not change an image or a question. Rerun the original English and Chinese travel queries in Chromium, each with its pictures swapped as well, and compare with direct Python and saved requests. Publish all four travel answers from each reader. They test a known failure, so they cannot qualify a model for release.
+
+If a reader qualifies for explicit use with paired pages, compare that one reader with the earlier prediction model on **every** paired receipt, including ungradable cases. Reopen the original input cells separately, join them with the directive, require the same ordered cell fingerprint and visual positions and write each reply singly to the original limit of 128. Record all stops, every feedback decision and the early and visible EQG marks. Preserve the original batched answers. Compare raw decisions and visible packets individually with the batched run. Save both new sets before joining any label. Use the same all-four grade, denominators and paired resampling as in the main comparison. Require both lower bounds above zero again, packet readback and agreement between Python and Chromium on the travel notes. An ineligible reader stays available for analysis only. A reader that passes is an explicit option for two-page questions. No action here changes the ordinary model.
+
+Report restore time separately from complete single-request wall times, including output packet assembly, together with peak allocation and whole-board counts on the same one-GPU budget. Keep the measurements, original receipts and comparisons separate. Receipt photos, keys and replies remain local.
