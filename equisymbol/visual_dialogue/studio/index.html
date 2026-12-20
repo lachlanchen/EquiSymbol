@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EquiSymbol · Visual dialogue</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none">
+          <rect width="48" height="48" rx="11" fill="#123f3c" />
+          <path
+            d="M12 16v-5h7m10 0h7v5M12 32v5h7m17-5v5h-7M16 20h16M16 26h10"
+            stroke="#fffdf6"
+            stroke-width="3"
+          />
+          <circle cx="31.5" cy="26" r="2.5" fill="#ff9967" />
+        </svg>
+        <strong>EquiSymbol</strong><span class="divide"></span
+        ><span data-zh="视觉对话">Visual dialogue</span>
+      </div>
+      <nav>
+        <span class="monitor" id="status" role="status"
+          ><i></i><span data-zh="正在连接">Connecting</span></span
+        >
+        <button id="language" class="simple">中文</button
+        ><button class="simple" id="guide" data-zh="使用说明">Guide</button>
+      </nav>
+    </header>
+    <main>
+      <section class="lead">
+        <div>
+          <h1 data-zh="读图，提问，看它写。">Read, ask, watch it write.</h1>
+          <p data-zh="放入一张书页、一段文字或字形流，提问时也可以直接用图。">
+            Bring a page, a passage or a glyph stream. Your question can be a
+            picture too.
+          </p>
+        </div>
+        <div class="loaders">
+          <label for="example" data-zh="输入示例">Try a page</label>
+          <select id="example">
+            <option value="train" data-zh="火车 · 中文">Train · 中文</option>
+            <option value="parcel" data-zh="包裹 · 英文">Parcel · EN</option>
+            <option value="umbrella" data-zh="雨伞 · 中文">
+              Umbrella · 中文
+            </option>
+            <option value="calendar" data-zh="日程 · 英文">
+              Calendar · EN
+            </option>
+          </select>
+          <button id="demo" data-zh="载入">Load</button>
+        </div>
+      </section>
+      <div role="alert" hidden id="error"></div>
+      <div class="work">
+        <div class="left">
+          <section class="card" id="pagebox">
+            <div class="title">
+              <div>
+                <span class="index">01</span>
+                <h2 data-zh="原页">Page</h2>
+              </div>
+              <div class="tools">
+                <button id="upPage" class="simple" data-zh="上传">Upload</button
+                ><button class="simple" id="typePage" data-zh="输入文字">
+                  Type
+                </button>
+                <button id="reset" class="simple" data-zh="清空" hidden>
+                  Clear
+                </button>
+              </div>
+            </div>
+            <input
+              id="pageFile"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,.eqg,.json"
+              hidden
+            />
+            <div class="pad">
+              <div id="pageInput" hidden>
+                <textarea
+                  rows="5"
+                  id="source"
+                  data-zhp="输入将印在页面上的文字"
+                  placeholder="Type or paste a passage to print"
+                ></textarea>
+                <div class="row end">
+                  <button class="simple" id="cancel" data-zh="取消">
+                    Cancel
+                  </button>
+                  <button id="print" data-zh="制成字形">Print as glyphs</button>
+                </div>
+              </div>
+              <div id="pageView">
+                <button id="drop" class="drop">
+                  <svg viewBox="0 0 56 57" fill="none" aria-hidden="true">
+                    <rect
+                      x="8"
+                      y="10"
+                      width="34"
+                      height="40"
+                      rx="3"
+                      transform="rotate(-9 8 10)"
+                      fill="#dce7dc"
+                      stroke="currentColor"
+                    />
+                    <rect
+                      x="16"
+                      y="9"
+                      width="33"
+                      height="41"
+                      rx="3"
+                      fill="#fff"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M23 19h19M23 25h13M23 38h19M23 43h9"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M9 31h41"
+                      stroke="#c65329"
+                      stroke-width="2.2"
+                    /></svg
+                  ><strong data-zh="拖放、粘贴或选择文件"
+                    >Drop, paste or choose a file</strong
+                  ><span>PNG · JPEG · WebP · EQG · JSON</span>
+                </button>
+                <div id="paper" class="paper" hidden>
+                  <canvas
+                    id="picture"
+                    aria-label="Source and optional visual regions"
+                  ></canvas>
+                </div>
+                <div id="pageControls" hidden>
+                  <div class="row split cap">
+                    <span id="pageInfo"></span
+                    ><label id="showLabel"
+                      ><input id="show" type="checkbox" /><span
+                        data-zh="显示检测框"
+                        >Show boxes</span
+                      ></label
+                    >
+                  </div>
+                  <div class="row" id="pageActions">
+                    <button id="flip" hidden data-zh="切换原页">
+                      Swap page</button
+                    ><button id="inspect" hidden data-zh="编辑字形">
+                      Edit marks
+                    </button>
+                    <button id="restore" hidden data-zh="还原">Restore</button>
+                    <button id="region" data-zh="框选导出">Clip region</button
+                    ><button id="getPage" data-zh="下载字形">
+                      Save glyphs
+                    </button>
+                  </div>
+                  <div id="inspector" hidden class="editor">
+                    <div class="row split">
+                      <div class="stepper">
+                        <button id="prev" aria-label="Previous">−</button
+                        ><input
+                          type="number"
+                          id="index"
+                          min="1"
+                          aria-label="Position"
+                        /><button id="next" aria-label="Next">+</button
+                        ><span id="maximum"></span>
+                      </div>
+                      <img alt="Original mark" id="cell" />
+                      <div class="tools">
+                        <button id="change" data-zh="替换">Replace</button
+                        ><button id="remove" data-zh="移除">Remove</button>
+                      </div>
+                    </div>
+                    <input
+                      id="inkFile"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      hidden
+                    />
+                    <p data-zh="编辑原页会重新开始对话。">
+                      Editing the page starts a new conversation.
+                    </p>
+                  </div>
+                  <div id="clipper" hidden class="editor">
+                    <div class="row split">
+                      <span data-zh="在原页上拖出区域，无需文字编码。"
+                        >Drag over any mark, even one with no name.</span
+                      >
+                      <button id="getClip" data-zh="保存为 EQG">
+                        Save EQG
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="card" id="askbox">
+            <div class="title">
+              <div>
+                <span class="index">02</span>
+                <h2 data-zh="提问">Question</h2>
+              </div>
+              <div class="tools">
+                <button class="simple" id="otherQ" hidden data-zh="换个问题">
+                  Swap question</button
+                ><button id="attach" class="simple" data-zh="上传">
+                  Upload
+                </button>
+                <button id="detach" hidden class="simple" data-zh="输入文字">
+                  Type
+                </button>
+              </div>
+            </div>
+            <input
+              id="questionFile"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,.eqg,.json"
+              hidden
+            />
+            <div class="pad">
+              <textarea
+                id="question"
+                rows="3"
+                data-zhp="想问什么？输入文字或粘贴一张图片。"
+                placeholder="Ask anything, or paste a photo of your question."
+              ></textarea>
+              <div hidden id="attached" class="attachment">
+                <img id="questionPicture" alt="Pictured question" /><span
+                  id="questionLabel"
+                ></span>
+              </div>
+              <div class="row checks">
+                <label id="directLabel"
+                  ><input type="checkbox" id="direct" /><span
+                    data-zh="直接输入文字"
+                    >Direct text</span
+                  ></label
+                >
+                <label id="followLabel" hidden
+                  ><input type="checkbox" id="follow" /><span data-zh="接着提问"
+                    >Follow up</span
+                  ></label
+                >
+                <label id="selectLabel" hidden
+                  ><input type="checkbox" id="select" /><span data-zh="选取原文"
+                    >Quote page</span
+                  ></label
+                >
+              </div>
+              <div class="row split">
+                <span id="mode" data-zh="文字先印成图再读"
+                  >Text is printed before reading</span
+                >
+                <button class="action" id="ask" disabled>
+                  <span data-zh="开始写">Write reply</span
+                  ><span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="card answer" id="answers">
+          <div class="title">
+            <div>
+              <span class="index">03</span>
+              <h2 data-zh="回答">Reply</h2>
+            </div>
+            <div class="tools">
+              <button class="simple" hidden id="forget" data-zh="新对话">
+                New conversation
+              </button>
+            </div>
+          </div>
+          <div class="pad">
+            <div id="empty">
+              <div class="writing">
+                <div>⟂</div>
+                <span></span><span></span><span></span>
+              </div>
+              <h3 data-zh="这里将显示模型写出的字形">
+                The reply appears here in ink
+              </h3>
+              <p
+                data-zh="先看字形，再读文字。你可以保存模型给出的图像，或者用它继续提问。"
+              >
+                Watch the marks arrive before their text reading. Save the
+                actual pictures or ask about them again.
+              </p>
+            </div>
+            <div id="busy" hidden>
+              <div class="row split">
+                <strong data-zh="字形流">Glyph stream</strong
+                ><span id="progress" aria-live="polite"></span>
+              </div>
+              <div id="strokes"></div>
+            </div>
+            <div id="output" hidden>
+              <div class="row split meta">
+                <span id="position"></span><span id="stop"></span>
+              </div>
+              <div class="replyImage">
+                <img id="joined" alt="Answer in glyphs" />
+              </div>
+              <div class="row" id="results">
+                <button id="saveAnswer" data-zh="下载字形">Save EQG</button>
+                <button id="reuse" data-zh="用作原页">Use as page</button
+                ><button id="savePng" data-zh="下载图像">PNG</button
+                ><button id="saveAll" data-zh="完整记录">Files</button>
+              </div>
+              <details open id="textReading">
+                <summary data-zh="文字读法">Text reading</summary>
+                <p id="reading" dir="auto" aria-live="polite"></p>
+                <button class="simple" id="copy" data-zh="复制文字">
+                  Copy text
+                </button>
+              </details>
+              <div id="quote" hidden>
+                <div class="row split">
+                  <strong data-zh="单独选出的图像"
+                    >Independent visual selection</strong
+                  ><button id="getQuote" data-zh="保存原图字形">
+                    Save EQG
+                  </button>
+                </div>
+                <img
+                  id="quoteImage"
+                  alt="Original regions selected by the model"
+                />
+                <p id="quoteNote"></p>
+              </div>
+              <details>
+                <summary data-zh="查看生成过程">Inspect the writing</summary>
+                <p
+                  data-zh="原始字形先生成，再通过等距码返回模型。拼合字形后才得到上面的文字读法。"
+                >
+                  The writer chooses these marks before reading back a feedback
+                  ID. Joining the marks produces the text reading above.
+                </p>
+                <img id="raw" alt="Unjoined marks" />
+                <div id="stats"></div>
+                <div id="questionSeen" hidden>
+                  <strong data-zh="模型收到的提问图片">Question as seen</strong
+                  ><img id="seen" alt="Question image" />
+                </div>
+              </details>
+            </div>
+            <details hidden id="history">
+              <summary data-zh="近期对话">Recent turns</summary>
+              <div id="last"></div>
+            </details>
+          </div>
+          <div class="foot">
+            <div class="row split">
+              <span id="model"></span>
+              <select id="limit" aria-label="Decision limit">
+                <option value="64">64</option>
+                <option value="192" selected>192</option>
+                <option value="512">512</option>
+              </select>
+            </div>
+            <p data-zh="本机运行。图像识别和生成都可能出错。">
+              Runs locally. Both reading and generation can be wrong.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="help">
+      <div class="row split">
+        <h2 data-zh="如何使用">Using the reader</h2>
+        <button id="dismiss" data-zh="关闭">Close</button>
+      </div>
+      <p
+        data-zh="输入文字或上传图像、字形包 (.eqg) 或词元列表 (.json)。原页可留空。试用示例只载入原页和问题，点击“开始写”才会生成答案。"
+      >
+        Type or upload an image, an EQG packet or a JSON token list. The page is
+        optional. Examples load only a page and question. Press Write reply to
+        generate an answer.
+      </p>
+      <code>{"vocabulary":"native","ids":[65,66]}</code>
+      <p
+        data-zh="默认把文字印成图片。勾选直接输入文字后，只有问题走文字通道。可用 Ctrl + Enter 发送。每次编辑会清空之前的回答。"
+      >
+        By default the reader sees text as a picture. Direct text bypasses
+        printing for the question only. Press Ctrl + Enter to ask. Each page
+        edit clears the conversation.
+      </p>
+      <p
+        data-zh="复用先前回答可能延续错误。选取原文会根据当前问题，独立地选取页面上的字形，不等于确认答案。手动框选的内容由你指定。"
+      >
+        Follow-ups can carry forward mistakes. Quote page uses only the current
+        question and page. Its selection can differ from the answer. Clip region
+        is a manual selection.
+      </p>
+      <p
+        data-zh="右下角的数字限制生成步数。下载的记录仅包含当前轮次。关闭或刷新本页会结束会话。最多两个标签页，闲置超过 20 分钟后需重新载入。"
+      >
+        The number below the answer limits writing steps. Files contain the
+        current turn. Refreshing or closing ends the session. Up to two tabs can
+        share the model. Reload after 20 minutes of inactivity.
+      </p>
+      <p id="build"></p>
+    </dialog>
+  </body>
+</html>
