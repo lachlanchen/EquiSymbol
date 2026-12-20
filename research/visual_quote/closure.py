@@ -139,7 +139,9 @@ def run(read_pin, original):
                     )
                 ):
                     raise ValueError("Inconsistent source across methods")
-            for pred in r["arms"].values():
+            # JSON keys are sorted. The binary matrices follow the writer's ARMS order.
+            for arm in ARMS:
+                pred = r["arms"][arm]
                 verify(pred, im, s["grid"], z, f)
                 images.add(pred["png"] + ".png")
             count += 1
