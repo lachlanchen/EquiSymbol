@@ -99,8 +99,9 @@ def same(a, b):
 
 
 def screen(tab, dest):
-    tab.wait_for_function(
-        "Array.from(document.images).every(x=>!x.src||(x.complete && x.naturalWidth>0))"
+    tab.evaluate("Promise.all(Array.from(document.images, x=>x.src?x.decode():null))")
+    assert tab.evaluate(
+        "Array.from(document.images).every(x=>!x.src||x.naturalWidth>0)"
     )
     tab.evaluate("document.fonts.ready.then(()=>true)")
     assert tab.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -132,7 +133,7 @@ def exercise(tab, url, question, mode, file=None, bad=False):
     with tab.expect_response(url + "/page") as pending:
         tab.locator("#ask").click()
     res = pending.value
-    tab.wait_for_function("!document.getElementById('ask').disabled")
+    tab.locator("#ask:enabled").wait_for()
     if bad:
         assert (
             res.status == 422
@@ -270,9 +271,7 @@ def scan(pw, http, base, book, train):
     ui.set_viewport_size(dict(width=390, height=844))
     ui.locator("#lang").click()
     ui.locator("#camera").click()
-    ui.wait_for_function(
-        "document.getElementById('filename').textContent==='question.jpg'"
-    )
+    ui.locator("#filename").filter(has_text="question.jpg").wait_for(state="attached")
     with ui.expect_response(http.url + "/page") as pending:
         ui.locator("#ask").click()
     ui.wait_for_selector("#result:not([hidden])")
