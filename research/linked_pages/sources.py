@@ -294,7 +294,8 @@ def more(training, task, bank, unique, stats):
     already = set()
     data = defaultdict(list)
     targets = ("en", "zh") if task in ("reading", "book") else ("en",)
-    limit = NAMES[task] // len(targets)
+    # The register counts pairs. Each pair needs two distinct families.
+    limit = 2 * NAMES[task] // len(targets)
     drops = Counter()
     source = [(i, r) for i, r in enumerate(training) if r["task"] == task]
     source.sort(key=lambda p: c.digest(DOMAIN + "reuse/" + str(p[0])))
@@ -331,6 +332,7 @@ def more(training, task, bank, unique, stats):
             raise ValueError((task, lang, len(cards), limit))
         for i in range(0, limit, 2):
             result.append((lang, cards[i : i + 2]))
+    assert len(result) == NAMES[task]
     stats[task] = dict(
         candidates=len(source), unique_families=len(already), skipped=drops
     )

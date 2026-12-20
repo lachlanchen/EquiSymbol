@@ -42,3 +42,33 @@ def test_real_unlabelled_photo_round_trip(tmp_path):
         b = bank.store({"id": "b"}, mark)
         assert a["card"] == b["card"]
         assert bank.physical["cells"] == 1 and len(z.namelist()) == 1
+
+
+def test_registered_quotas_are_pairs(monkeypatch):
+    from collections import Counter
+
+    class Sink:
+        def store(self, rec, image):
+            return dict(**rec, image=image)
+
+    monkeypatch.setattr(s, "render", lambda r: r["family"])
+    monkeypatch.setattr(s.ink, "visual_hash", lambda x: x)
+    for task, pairs in s.NAMES.items():
+        fixtures = [
+            dict(
+                task=task,
+                answer=str(i),
+                family=i,
+                source="CMRC" if i % 2 else "reference",
+                question="查阅词典" if i % 2 else "question",
+            )
+            for i in range(2 * pairs)
+        ]
+        pool = s.more(fixtures, task, Sink(), set(), {})
+        assert len(pool) == pairs
+        assert len({p["family"] for lang, x in pool for p in x}) == 2 * pairs
+        if task in ("book", "reading"):
+            assert Counter(lang for lang, x in pool) == {
+                "en": pairs // 2,
+                "zh": pairs // 2,
+            }
