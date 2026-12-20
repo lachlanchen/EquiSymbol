@@ -8,6 +8,14 @@
 
 The page asks you to follow two travellers. The question, also a picture, asks where Li Ming went. The trained writer answers 武汉. Exchange the destinations and it writes 苏州. You can save the resulting marks or read their text. The example uses a 6.23-million-parameter update to Qwen3-VL-2B-Instruct. On a larger assessment it answered both questions on 77 of 256 passage pages. Its Chinese-to-English translation score fell.
 
+[**Ask with a drawing**](evidence/stream-v1/visual-anchor/) · [Original question](evidence/stream-v1/visual-anchor/examples/first/source.png) · [Browser answer](evidence/stream-v1/visual-anchor/examples/first.png) · [Change the order](evidence/stream-v1/visual-anchor/examples/reverse.png) · [A wrong answer](evidence/stream-v1/visual-anchor/examples/swap.png)
+
+[![An oracle form in place of the subject](evidence/stream-v1/visual-anchor/examples/first/source.png)](evidence/stream-v1/visual-anchor/examples/first.png)
+
+[![Bronze and seal forms, followed by the reading](evidence/stream-v1/visual-anchor/examples/first/answer.png)](evidence/stream-v1/visual-anchor/examples/first/desk.zip)
+
+A reader can ask about a drawing without knowing how to type it. The model finds a pictured subject in a local atlas, reads the requested order and returns original pieces of the page. Its output can become the next input. Searching the whole question raised complete answers from 160 to 241 out of 256 on known pictures in a fixed layout. For ordinary print, [checking the whole heading](evidence/stream-v1/verified-heading/) recovered 434 of 512 character answers and 352 of 384 English word answers on a separate set.
+
 The [illustrated dictionary reader](evidence/stream-v1/visual-library/) can also answer with strokes that have no standard text encoding. It reads the question, writes the headword, opens a local reference and returns particular parts of the page. It answered 305 of 512 character requests and 345 of 384 word requests with the exact sequence of source images. Supplying the correct page raised those counts to 492 and 367. [Using the private book edition](evidence/stream-v1/visual-library/interface.md) · [Inspect the source coverage](evidence/stream-v1/visual-library/characters.md)
 
 [![The English and Chinese visual reader writes 武汉 from an uploaded railway note and a pictured question.](evidence/stream-v1/visual-dialogue/desk/predict/rail-0.png)](evidence/stream-v1/visual-dialogue/desk/)
