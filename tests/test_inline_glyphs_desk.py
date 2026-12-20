@@ -147,3 +147,24 @@ def test_browser_reuse(inline_desk):
         finally:
             host.shutdown()
             worker.join()
+
+
+@pytest.mark.parametrize("k", [1, 2, 3])
+def test_delivered_receipt(inline_desk, k, monkeypatch, tmp_path):
+    from research.visual_dialogue import desk as browser
+    from research.inline_glyphs import visit
+    from equisymbol.visual_dialogue import layout
+
+    reader, table, seq, typed, a, b = inline_desk
+    monkeypatch.setattr(
+        layout,
+        "read",
+        lambda detector, pic: layout.Page.take(
+            pic, [layout.Place((10, 10, 50, 50), 0, 0.7)]
+        ),
+    )
+    case = visit.CASES[k]
+    with browser.open_tab(reader.model, tmp_path, reader) as tab:
+        r = visit.read(tab, reader.book, *case)
+        assert r["reused"] and r["valid"] and r["title_matches"] == (case[1] == "牛")
+        assert r["fields"] == ["oracle", "typed", "seal"]
