@@ -117,6 +117,13 @@ def summary(s):
     )
 
 
+def archive(z, seen, answer, source):
+    """The limit belongs to the request and cannot be inferred from the reply."""
+    out = responses.archive(z, seen, answer)
+    out["limit"] = source["limit"]
+    return c.orjson.loads(c.orjson.dumps(out))
+
+
 def do_arm(root, trunk, arm, info, proc, sensor, rows, originals, planes, board):
     base, fast, build = t.make(trunk, arm, info, proc, sensor)
     traces, pairs = observations(base, fast, rows, originals, planes)
@@ -129,12 +136,12 @@ def do_arm(root, trunk, arm, info, proc, sensor, rows, originals, planes, board)
     with ZipFile(root / (arm + ".zip"), "w") as z:
         seen = set()
 
-        def record(a):
-            return c.orjson.loads(c.orjson.dumps(responses.archive(z, seen, a)))
+        def record(a, row):
+            return archive(z, seen, a, row)
 
         sides = []
         for i, (row, p) in enumerate(zip(rows, pairs, strict=True)):
-            a, b = map(record, p)
+            a, b = [record(item, row) for item in p]
             eq = single.change(a, b)
             passed &= eq["all"]
             for j, out in enumerate((a, b)):
@@ -149,8 +156,8 @@ def do_arm(root, trunk, arm, info, proc, sensor, rows, originals, planes, board)
                 details.append(
                     dict(arm=arm, method=label[j], repeat=repetition, **stats)
                 )
-                for case, a, cost in zip(sides, answers, times, strict=True):
-                    result = record(a)
+                for case, a, cost, row in zip(sides, answers, times, rows, strict=True):
+                    result = record(a, row)
                     same = single.change(case["ordinary"], result)
                     passed &= same["all"]
                     timed_same += int(same["all"])
