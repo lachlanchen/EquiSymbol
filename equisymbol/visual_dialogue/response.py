@@ -51,10 +51,17 @@ class Response:
 
         return part(self.turn, field, start, stop)
 
-    def cut(self, step, *, pad=0):
+    def cut(self, step, *, pad=0, original=False):
         """Read the most attended cell plus an optional border from the original page."""
         if self.trail is None:
             raise ValueError("This reply has no page path")
+        if original:
+            from . import photograph
+
+            if photograph.linked(self.turn.page) is not None:
+                return photograph.original(
+                    self.turn.page, self.trail.box(step, pad=pad)
+                )
         return self.trail.cut(self.turn.page.picture(), step, pad=pad)
 
     def export(self):

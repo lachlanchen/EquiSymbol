@@ -9,6 +9,8 @@ PANEL = 48
 
 def layers(turn):
     """Full glyphs at each stage. Keep automatic cuts separate from optical guesses."""
+    from .photograph import linked
+
     channels = {"answer": turn.glyphs.ink, "question": turn.question.glyphs}
     if turn.page is not None:
         channels["page"] = turn.page.glyphs
@@ -16,6 +18,9 @@ def layers(turn):
         for label, items in (("crops", seen.cuts), ("proposed", seen.marks)):
             if items is not None:
                 channels[kind + "-" + label] = items.glyphs
+    for key, item in (("page", turn.page), ("question", turn.question)):
+        if (source := linked(item)) is not None:
+            channels[key + "-source"] = source
     channels["decisions"] = turn.result.answer.raw
     return {name: stream for name, stream in channels.items() if len(stream)}
 
@@ -53,9 +58,9 @@ def request(chat, msg):
             **chat.state, streams={k: len(v) for k, v in streams.items()}, limit=PANEL
         )
     start, stop = msg.get("start"), msg.get("stop")
-    piece = part(chat.last, field, start, stop)
-    if stop - start > PANEL:
+    if workspace.integer(start) and workspace.integer(stop) and stop - start > PANEL:
         raise ValueError("Select a shorter run of marks")
+    piece = part(chat.last, field, start, stop)
     if msg["op"] == "thumbnails":
         return dict(
             **chat.state,
