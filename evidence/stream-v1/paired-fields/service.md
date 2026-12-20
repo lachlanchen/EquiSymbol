@@ -1,0 +1,11 @@
+# Read the same two pages in the application
+
+[Study design](protocol.md) · [Choices that change together](method.md) · [Mixed questions](requests.md)
+
+Batches with left padding measure the common research path. When an update qualifies for both kinds of document, repeat the decision with the selected update and the original public model in the application. Use one prompt at a time. Repeat every primary trial on the same 179 pairs of receipts in two languages and the 64 English and 41 Chinese pairs of passages. Each method answers 3,704 questions. Use the original sample order and all eight presentations. Images can be prepared once per pair. Require the unlabelled strip, the actual grid, every image sample and every input position to agree with the fixed test. Stop after 96 decisions if the reader has not stopped earlier.
+
+Use the [same uncertainty rule](protocol.md) with the same analysis units. Require both lower limits to be positive again to offer this as an optional two-picture reader. Regardless of significance, report the fraction of answers with identical displayed glyphs and stops across padded and individual use. This checks deployment on the same material and cannot provide independent replication.
+
+The first request in a fresh session can have two inline pictures. Only this physical arrangement admits the update. A follow-up continues with the weights that computed its original conversation. A new question without history chooses afresh. A book or separate page, a single input image and requests without pictures all retain their existing paths. There is no test for a particular word or for whether an answer looks correct. Account for the full backbone, the optical layer and all model weights. Never replace a public answer with a more favourable output.
+
+Finally run the English and Chinese travel questions from the original [mixed requests](../mixed-reading/examples/), keeping both physical orders and all original glyphs. Run each terminal version, even if neither qualifies. Compare actual answers without admitting these four familiar examples to training, selection or statistical tests. Include a plain question, a glyph re-entry and a change of task on the same loaded model in the interface check. Preserve failures.
