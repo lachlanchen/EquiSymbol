@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EquiSymbol · Reading room</title>
+    <link rel="stylesheet" href="/read.css" />
+    <script defer src="/read.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <rect width="40" height="40" fill="#14534b" rx="12" />
+          <path
+            d="M9 15V9h6m10 0h6v6m0 10v6h-6m-10 0H9v-6m4-8h14M13 23h9"
+            stroke="white"
+            stroke-width="2"
+            fill="none"
+          />
+          <circle cx="27" cy="23" r="2" fill="#ffb374" /></svg
+        >EquiSymbol
+      </div>
+      <nav>
+        <button id="reset" data-zh="新对话">New chat</button
+        ><button id="language">中文</button>
+      </nav>
+    </header>
+    <main>
+      <section id="intro">
+        <div class="eyebrow" data-zh="视觉阅读室">Reading room</div>
+        <h1 data-zh="想读点什么？">What shall we read?</h1>
+        <p data-zh="直接输入问题即可。也可以把一页书、照片或字形流放在旁边。">
+          Type a question. Add a page, a photograph or a glyph stream if it
+          helps.
+        </p>
+      </section>
+      <section id="feed" aria-label="Conversation"></section>
+      <div id="work">
+        <section id="composer">
+          <div id="examplePage" hidden>
+            <img id="note" alt="Travel note" /><button
+              id="swap"
+              data-zh="更换便条"
+            >
+              Change note
+            </button>
+          </div>
+          <div id="pageTag" class="attachment" hidden>
+            <span></span><button id="dropPage" data-zh="移除">Remove</button>
+          </div>
+          <div id="questionTag" class="attachment" hidden>
+            <span></span
+            ><button id="dropQuestion" data-zh="改用文字">Type instead</button>
+          </div>
+          <textarea
+            id="question"
+            aria-label="Question"
+            data-en="Ask in your own words…"
+            data-zh="直接打字提问…"
+            placeholder="Ask in your own words…"
+            rows="3"
+            maxlength="8192"
+            autofocus
+          ></textarea>
+          <div class="tools">
+            <button id="addPage">
+              <b>＋</b> <span data-zh="附上书页">Add page</span>
+            </button>
+            <button id="addQuestion" data-zh="打开问题图像或字形流">
+              Open question
+            </button>
+            <button id="send" class="primary" disabled>
+              <span data-zh="发送">Send</span> <b>↑</b>
+            </button>
+          </div>
+          <input
+            id="open"
+            type="file"
+            accept="image/png,image/jpeg,image/webp,.eqg,.json"
+            hidden
+          />
+        </section>
+        <div id="options">
+          <label
+            ><input id="sight" type="checkbox" />
+            <span data-zh="把输入的文字也按图片读"
+              >Read typed words as a picture</span
+            ></label
+          >
+          <label id="followBox" hidden
+            ><input id="follow" type="checkbox" />
+            <span data-zh="延续上文">Continue chat</span></label
+          >
+          <details id="optionsMore">
+            <summary data-zh="设置">Settings</summary>
+            <label
+              ><span data-zh="最多生成步数">Decision limit</span>
+              <select id="limit">
+                <option>32</option>
+                <option>96</option>
+                <option selected>192</option>
+                <option>384</option>
+                <option>512</option>
+              </select>
+            </label>
+          </details>
+        </div>
+        <div id="pending" role="status"></div>
+        <div id="error" role="alert"></div>
+      </div>
+      <div id="examples">
+        <button id="translation" data-zh="翻译一句话">
+          Translate a sentence
+        </button>
+        <button id="origin" data-zh="汉字的来源">Explore a character</button>
+        <button id="compare" data-zh="读一张行程便条">
+          Read a travel note
+        </button>
+      </div>
+      <details id="guide">
+        <summary data-zh="这里的字形是怎么读写的？">
+          How the glyphs work
+        </summary>
+        <p
+          data-zh="文字先变成一串字形。能从笔画完整还原时，模型可以直接使用读出的符号。勾选按图片读，会把问题排成一张图。照片中的文字区域由模型自动定位，连同纸面一起保留。"
+        >
+          Typed words enter as glyphs. If their pixels can be read back exactly,
+          the reader can use those symbols directly. The picture switch sends a
+          typeset question through vision. For photographs the model keeps the
+          detected regions and the paper between them.
+        </p>
+        <p
+          data-zh="可打开 PNG、JPEG、WebP、EQG 字形流，或读取室导出的 JSON 页面。把图片粘贴或拖到输入框会将它作为书页。生成时首先显示原始字形，合并后的字形和文字可能不同。再次使用回答时，模型读取的是已经生成的字形。"
+        >
+          Open PNG, JPEG, WebP, EQG or exported page JSON. Paste or drop a
+          picture to use it as the source. During writing, the first marks can
+          look different from the rejoined glyphs. Reusing an answer sends its
+          glyph stream back through the input layer.
+        </p>
+        <p
+          data-zh="这是本机运行的研究模型。回答可能有错，尤其是字源和年代，请核对原始文献。达到步数上限时会标出截断。"
+        >
+          This local research model can make mistakes. Check dates and
+          etymologies against original sources. A reply cut short by the limit
+          is marked incomplete.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <i></i><span id="status" data-zh="连接中">Connecting</span
+      ><span id="model"></span>
+    </footer>
+  </body>
+</html>
