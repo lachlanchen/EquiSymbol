@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+[**Visual dialogue**](evidence/stream-v1/visual-dialogue/desk/) · [Change the pictured fact](evidence/stream-v1/visual-dialogue/desk/predict/rail-1.png) · [Try it locally](evidence/stream-v1/visual-dialogue/interface.md) · [Training and limits](evidence/stream-v1/visual-dialogue/)
+
+The page asks you to follow two travellers. The question, also a picture, asks where Li Ming went. The trained writer answers 武汉. Exchange the destinations and it writes 苏州. You can save the resulting marks or read their text. The example uses a 6.23-million-parameter update to Qwen3-VL-2B-Instruct. On a larger assessment it answered both questions on 77 of 256 passage pages. Its Chinese-to-English translation score fell.
+
+[![The English and Chinese visual reader writes 武汉 from an uploaded railway note and a pictured question.](evidence/stream-v1/visual-dialogue/desk/predict/rail-0.png)](evidence/stream-v1/visual-dialogue/desk/)
+
 **[Ask with two pictures](evidence/stream-v1/sight/)** · [First page](evidence/stream-v1/sight/first.png) · [Same question after a change](evidence/stream-v1/sight/second.png) · [A wrong answer](evidence/stream-v1/sight/wrong.png)
 
 Give the local reader an image of a page and a photograph of a question. It selects original marks and returns a glyph stream you can save or read again. Change the destinations on this page and 李明’s answer changes from 武汉 to 苏州.
