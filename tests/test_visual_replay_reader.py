@@ -38,7 +38,8 @@ def test_invalid_replay_does_not_load():
         reader.main(["--port", "-8"])
 
 
-def test_cli(monkeypatch):
+@pytest.mark.parametrize("flags, mixed", [([], True), (["--no-interleave"], False)])
+def test_cli(monkeypatch, flags, mixed):
     seen = []
 
     @contextmanager
@@ -46,14 +47,22 @@ def test_cli(monkeypatch):
         seen.append(kwargs)
 
         class Loopback:
-            def serve(self, port):
-                seen.append(port)
+            def serve(self, port, *, interleave):
+                seen.append((port, interleave))
 
         yield Loopback()
 
     monkeypatch.setattr(reader, "open_reader", server)
-    reader.main(["--device", "0", "--books", "expanded", "--replay"])
+    reader.main(["--device", "0", "--books", "expanded", "--replay", *flags])
     assert seen == [
-        dict(device="0", model="predict", books="expanded", replay=True, expected=None),
-        8193,
+        dict(
+            device="0",
+            model="predict",
+            books="expanded",
+            replay=True,
+            expected=None,
+            print_mode="photo",
+            selector=None,
+        ),
+        (8193, mixed),
     ]
