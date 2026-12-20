@@ -141,3 +141,27 @@ def test_browser_local_io(model, tmp_path):
         finally:
             server.shutdown()
             worker.join()
+
+
+def test_replay_operator(tmp_path, model, monkeypatch):
+    from research.visual_input import room
+    from equisymbol.visual_dialogue import session, prompt
+
+    # Limit a randomly initialized test writer to two free decisions, then stop
+    # so this interface test also follows an earlier turn. No target is prescribed.
+    old = session.network.projector
+    steps = []
+
+    def bounded(trunk, z):
+        y = old(trunk, z)
+        steps.append(True)
+        if len(steps) % 3 == 0:
+            y[:, prompt.END] = 99999.0
+        else:
+            y[:, prompt.PAD :] = -99999.0
+        return y
+
+    monkeypatch.setattr(session.network, "projector", bounded)
+    run = room.visit(model, tmp_path)
+    assert run["stream_equal"] and run["page_equal"]
+    assert len(run["cases"]) >= 10
