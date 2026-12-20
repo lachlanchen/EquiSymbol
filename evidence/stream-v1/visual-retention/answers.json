@@ -1,0 +1,154 @@
+{
+  "arm": "answers",
+  "batches": 188,
+  "bindings": {
+    "evidence/stream-v1/visual-dialogue/freeze.json": "d34271b31a96c3c191c6770880592f966e75f4f1b0c8944ce7c12d68585610e9",
+    "evidence/stream-v1/visual-retention/sources.json": "4deb16cabf0ee927df4453bd2a33a81750f47a5a00b5cd86c815c2b5b0c63352",
+    "radial/stream_exchange.py": "92d761cd3b0fe367c72c3a6fa6e01fc222c8aff4f679e5417ab74e4e47904fc8",
+    "research/visual_dialogue/capture.py": "3557046743a55c3f94decba85333c988f006343a03244166775e02bb1f177fc0",
+    "research/visual_dialogue/fit.py": "452ac605d156d8de3fb3d26bf040bf12861375f66731eb9124c268b1c3eadd31",
+    "research/visual_dialogue/prepare.py": "f88b6a3e84ff5b4fb14fe00d4ed74d8db63c1841bfbbc687158b8a653a3476bc",
+    "research/visual_dialogue/responses.py": "0ac1fefd5cfc3c2f27660464e88c49c0461bb7a2effb5c2380d4ef2a1e5f2d80",
+    "research/visual_retention/collect.py": "b0d18cfe383cad70c69d0f4bc2703dad4a5f0b56e61535024c8428a87b95b662"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 333.1366459999999,
+    "invocation": "afe0c1a88de14e2eb51262600be1f8f8",
+    "memory.max": "21474836480",
+    "memory.peak": "4436615168",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 5372220,
+    "wall_s": 334.66286945715547
+  },
+  "files": {
+    "outputs.zip": "cf87af098c8120e7d732f4ed77eb0b26021b43615ae7dfa7cba2a2ae63027814",
+    "responses.jsonl.gz": "2f0a613d204a4075285ed5faec071e9be1c60707bc6f19a1c411ff9971dcf9cf",
+    "runtime.jsonl.gz": "b2c6dc87b8aabcb79a59f2c964a6e9d1e30ab01ac40cbf725feefadcba8d67d4"
+  },
+  "gpu": {
+    "allocated_peak": 5967311360,
+    "base": {
+      "learned": 2127532032,
+      "learned_bytes": 4255064064,
+      "remaining": 1720574976,
+      "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+      "stops": [
+        151645,
+        151643
+      ],
+      "vision": 406957056
+    },
+    "device": "NVIDIA GeForce RTX 4090 D",
+    "final": {
+      "boards": [
+        {
+          "id": 0,
+          "millijoules": 742765757496,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+        }
+      ],
+      "time": 1797772526.7908633
+    },
+    "initial": {
+      "boards": [
+        {
+          "id": 0,
+          "millijoules": 742702570973,
+          "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+        }
+      ],
+      "time": 1797772192.5634305
+    },
+    "load_s": 1.9819514993578196,
+    "operation_s": 327.9672197531909,
+    "prepare_s": 6.404480684548616,
+    "reserved_peak": 13499367424,
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "verify_s": 4.272739900276065,
+    "versions": {
+      "numpy": "2.2.6",
+      "pillow": "10.4.0",
+      "safetensors": "0.4.3",
+      "torch": "2.11.0",
+      "transformers": "4.57.6"
+    },
+    "whole_board_j": 63186.523
+  },
+  "init_s": 3.6611737571656704,
+  "n": 2967,
+  "production_s": 324.22728014178574,
+  "summary": {
+    "arc": {
+      "picture": {
+        "decisions": 2669,
+        "generate_s": 40.72087550535798,
+        "glyphs": 2170,
+        "n": 1170,
+        "padded": 386476,
+        "prefix": 384889,
+        "prepare_s": 15.619221137836576,
+        "store_s": 0.042471492663025856
+      },
+      "typed": {
+        "decisions": 6532,
+        "generate_s": 20.78845301270485,
+        "glyphs": 19084,
+        "n": 1170,
+        "padded": 90430,
+        "prefix": 89235,
+        "prepare_s": 0.37324744649231434,
+        "store_s": 0.27502804808318615
+      }
+    },
+    "ifeval": {
+      "picture": {
+        "decisions": 13721,
+        "generate_s": 48.70315878652036,
+        "glyphs": 54234,
+        "n": 63,
+        "padded": 15714,
+        "prefix": 13259,
+        "prepare_s": 0.5432315282523632,
+        "store_s": 0.6487464755773544
+      },
+      "typed": {
+        "decisions": 17563,
+        "generate_s": 45.95678827352822,
+        "glyphs": 67915,
+        "n": 64,
+        "padded": 6032,
+        "prefix": 3598,
+        "prepare_s": 0.015845859423279762,
+        "store_s": 0.8967297673225403
+      }
+    },
+    "mgsm": {
+      "picture": {
+        "decisions": 16152,
+        "generate_s": 65.00956978835166,
+        "glyphs": 19470,
+        "n": 250,
+        "padded": 51484,
+        "prefix": 50076,
+        "prepare_s": 2.141113705933094,
+        "store_s": 0.5779673662036657
+      },
+      "typed": {
+        "decisions": 32067,
+        "generate_s": 79.32553646713495,
+        "glyphs": 40063,
+        "n": 250,
+        "padded": 22832,
+        "prefix": 21913,
+        "prepare_s": 0.06750172190368176,
+        "store_s": 2.3782230839133263
+      }
+    }
+  },
+  "unique_packets": 1622,
+  "weights": "a31d0f9f2977554d1f305410a42ed6f305406eba9002dbf7cf8c83f099895804"
+}
