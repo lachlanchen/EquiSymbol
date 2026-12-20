@@ -276,8 +276,24 @@ class Workspace:
                 )
             )
 
+        def mark(i, t, stroke):
+            send(
+                dict(
+                    event="inline",
+                    index=t,
+                    boundary=stroke.boundary,
+                    ink=encoded(exchange.preview(stroke.surface))
+                    if len(stroke.surface)
+                    else None,
+                )
+            )
+
+        mixed = flag(request, "mixed")
         item = self.library.consult(
-            input_value(request["question"]), head_event=heading, mark_event=draw
+            input_value(request["question"]),
+            head_event=heading,
+            mark_event=mark if mixed else draw,
+            mixed=mixed,
         )
         data = dict(
             question=encoded(png(item.request.picture)),
@@ -285,28 +301,42 @@ class Workspace:
             titleInk=encoded(exchange.preview(item.title.displayed.ink)),
             status=item.status,
             headStop=item.title.stop,
+            mixed=mixed,
             elapsed=item.elapsed,
         )
         if item.reply:
             entry, boxes = item.page.render()
             seq = item.reply.packet.ink.cells
+            if mixed:
+                from .inline_reading import runs
+
+                runs_and_images = list(runs(item.reply, item.page))
+                data.update(
+                    segments=[p for p, img in runs_and_images],
+                    valid=item.reply.valid,
+                    patches=[encoded(img) for p, img in runs_and_images],
+                    actions=[p["address"] for p, img in runs_and_images],
+                )
+            else:
+                data.update(
+                    actions=item.reply.actions,
+                    patches=[encoded(png(g.original())) for g in seq],
+                )
             data.update(
                 page=encoded(png(entry)),
                 boxes=boxes,
-                actions=item.reply.actions,
                 stop=item.reply.stop,
                 caption=item.page.title,
                 index=[
                     dict(label=s.label, field=s.field, addresses=s.addresses)
                     for s in item.page.rows
                 ],
-                patches=[encoded(png(g.original())) for g in seq],
             )
         self.consultation = item
         return data
 
     def file(self, kind):
-        if kind in ("book", "marks", "entry", "title"):
+        if kind in ("book", "marks", "entry", "title", "illustration"):
             item = self.consultation
             if item is None:
                 raise ValueError("Ask a dictionary question first")
@@ -317,6 +347,8 @@ class Workspace:
                 return "headword.eqg", item.title.displayed.payload
             if item.reply is None:
                 raise ValueError("No page was returned")
+            if kind == "illustration":
+                return "answer.png", exchange.preview(item.reply.packet.ink)
             if kind == "marks":
                 return "marks.eqg", item.reply.packet.payload
             return "entry.png", png(item.page.render()[0])
@@ -374,6 +406,12 @@ class Workspace:
         result = {}
         if op == "book":
             result["consultation"] = self.consult(request, send)
+        elif op == "book-reply":
+            item = self.consultation
+            if item is None or item.reply is None or not len(item.reply.packet.ink):
+                raise ValueError("Ask a dictionary question and return marks first")
+            self.load(item.reply.packet)
+            result["page"] = page_view(self.session.source)
         elif op == "entry":
             item = self.consultation
             if item is None or item.reply is None:

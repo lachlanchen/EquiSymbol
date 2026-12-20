@@ -212,7 +212,19 @@ def main():
     )
     ap.add_argument("--book-expected", help="Expected SHA-256 of trained book weights")
     ap.add_argument("--characters", help="SHA-256 of the private character edition")
+    ap.add_argument(
+        "--inline",
+        choices=["split", "flat"],
+        help="Enable the optional mixed reply writer",
+    )
+    ap.add_argument("--inline-expected", help="SHA-256 of the mixed writer weights")
     args = ap.parse_args()
+    if (
+        args.inline
+        and args.library != "adapted"
+        or (args.inline_expected and not args.inline)
+    ):
+        ap.error("Provide --library adapted and --inline split or flat")
     if args.characters and not args.library:
         ap.error("Provide --library when adding the character edition")
     if args.book_expected and args.library != "adapted":
@@ -234,6 +246,8 @@ def main():
                         args.library,
                         expected=args.book_expected,
                         characters=args.characters,
+                        mixed=args.inline,
+                        inline_expected=args.inline_expected,
                     )
                 )
             server = stack.enter_context(Studio(args.port, model, library=library))

@@ -138,6 +138,11 @@ async function call(op, fields = {}) {
         put("entryStage", lang("Looking for the entry…", "查找中…"));
       }
       if (result.event === "row" && result.ink) rowPreview(result.ink);
+      if (result.event === "inline" && result.ink) {
+        const card = rowPreview(result.ink);
+        card.classList.add("unjoined");
+        put("entryStage", lang("Writing the next mark…", "正在书写…"));
+      }
       if (result.event === "done") done = result;
     }
     if (chunk.done) break;
@@ -618,24 +623,39 @@ on("recallBook", () => {
 });
 function bookDemo(name) {
   attach();
+  $("inlineMode").checked = name === "interleave";
   $("question").value =
-    name === "water"
+    name === "interleave"
       ? lang(
-          "Show the character 水 in oracle bone and seal script, then give its Mandarin reading.",
-          "请按顺序给我看水字的甲骨文、篆文和拼音。",
+          "For 牛, show the original oracle bone form, type its Mandarin reading, then show the original seal form.",
+          "查牛字，请先给我甲骨文的原图，再写出拼音，最后给我篆文的原图。",
         )
-      : name === "ox"
+      : name === "water"
         ? lang(
-            "For 牛, show me oracle bone script first, then seal script, then pinyin.",
-            "牛字的甲骨文和篆文是什么样的？先给甲骨文，再给篆文，最后写拼音。",
+            "Show the character 水 in oracle bone and seal script, then give its Mandarin reading.",
+            "请按顺序给我看水字的甲骨文、篆文和拼音。",
           )
-        : lang(
-            "Which parts make up the word nautical?",
-            "请给我看 nautical 这个词的构成部分。",
-          );
+        : name === "ox"
+          ? lang(
+              "For 牛, show me oracle bone script first, then seal script, then pinyin.",
+              "牛字的甲骨文和篆文是什么样的？先给甲骨文，再给篆文，最后写拼音。",
+            )
+          : lang(
+              "Which parts make up the word nautical?",
+              "请给我看 nautical 这个词的构成部分。",
+            );
   $("question").focus();
 }
 on("bookSign", () => bookDemo("ox"));
+on("interleave", () => bookDemo("interleave"));
+function entryTitle(mixed) {
+  put(
+    "entryHeading",
+    mixed
+      ? lang("TYPE AND PICTURES", "文字与原图")
+      : lang("BOOK EXCERPTS", "图典摘录"),
+  );
+}
 on("bookWater", () => bookDemo("water"));
 on("bookWord", () => bookDemo("nautical"));
 function rowPreview(raw) {
@@ -650,6 +670,7 @@ function rowPreview(raw) {
   return fig;
 }
 function paintBook(entry) {
+  entryTitle(entry.mixed);
   $("entryLog").open = false;
   $("seenQuery").src = png(entry.question);
   $("seenTitle").src = png(entry.titleInk);
@@ -659,7 +680,7 @@ function paintBook(entry) {
     [
       bookNote,
       entry.headStop,
-      entry.actions?.join(" → "),
+      entry.actions?.map((k) => k ?? lang("type", "文字")).join(" → "),
       entry.stop,
       entry.elapsed.total_s.toFixed(2) + " s",
     ]
@@ -682,9 +703,16 @@ function paintBook(entry) {
     opened:
       entry.stop === "cap"
         ? lang("Limit reached. Incomplete reply.", "已达上限，回答未完成。")
-        : entry.patches?.length
-          ? lang("From the local collection", "本机藏书摘录")
-          : lang("Stopped without a quotation.", "未摘录任何内容。"),
+        : entry.mixed && !entry.valid
+          ? lang(
+              "Incomplete text at a picture boundary.",
+              "出现不完整的文字编码。",
+            )
+          : entry.patches?.length
+            ? entry.mixed
+              ? lang("Model writing and source labels", "模型书写与来源标注")
+              : lang("From the local collection", "本机藏书摘录")
+            : lang("Stopped without a quotation.", "未摘录任何内容。"),
   };
   put("entryStage", msg[entry.status]);
   const list = $("rows");
@@ -692,14 +720,32 @@ function paintBook(entry) {
   const notes = $("provenance");
   notes.replaceChildren();
   show("entryOptions", !!entry.page);
-  show("getMarks", !!entry.patches?.length);
+  for (const key of ["getMarks", "getIllustration", "answerSource"])
+    show(key, !!entry.patches?.length);
   if (entry.page) {
     $("printedEntry").src = png(entry.page);
     entry.patches.forEach((img, i) => {
       const slot = entry.index[entry.actions[i] - 1];
       const box = rowPreview(img);
       const lab = document.createElement("figcaption");
-      lab.textContent = entry.actions[i] + " · " + slot.label;
+      if (entry.mixed && entry.actions[i] === null) {
+        box.classList.add("typedRun");
+        lab.textContent = lang("Written by the model", "模型书写");
+        const el = document.createElement("p");
+        el.textContent =
+          entry.segments[i].text ??
+          lang("Invalid byte sequence", "不完整的字节序列");
+        box.append(lab);
+        const heading = document.createElement("strong");
+        heading.textContent = lab.textContent;
+        notes.append(heading, el);
+        return;
+      }
+      lab.textContent =
+        (entry.mixed ? lang("Original ", "原图 ") : "") +
+        entry.actions[i] +
+        " · " +
+        slot.label;
       box.append(lab);
       const el = document.createElement("p");
       const cited = slot.addresses
@@ -724,12 +770,14 @@ op("book", async () => {
   bookVisible(true);
   for (const k of ["entryOptions", "seenQuery", "entryLog"]) show(k, false);
   put("entryName", "");
+  const mixed = $("inlineMode").checked;
+  entryTitle(mixed);
   put("entryStage", lang("Reading the question…", "正在读图…"));
   $("rows").replaceChildren();
   if (matchMedia("(max-width:780px)").matches)
     $("answers").scrollIntoView({ block: "start" });
   try {
-    const data = await call("book", { question: item });
+    const data = await call("book", { question: item, mixed });
     lastEntry = data.consultation;
     paintBook(lastEntry);
   } catch (e) {
@@ -741,6 +789,12 @@ op("book", async () => {
 op("getEntry", () => save("book"));
 op("getLeaf", () => save("entry"));
 op("getMarks", () => save("marks"));
+op("getIllustration", () => save("illustration"));
+op("answerSource", async () => {
+  await display(await call("book-reply"));
+  attach();
+  $("question").focus();
+});
 op("getTitle", () => save("title"));
 op("discuss", async () => {
   await display(await call("entry"));
@@ -837,6 +891,15 @@ work(async () => {
         : lang("trained book reader", "图典阅读模型")) +
       " · " +
       (b.weights || b.base).slice(0, 12);
+    if (b.inline) {
+      show("inlineOptions", true);
+      bookNote +=
+        " · " +
+        lang("mixed option ", "图文选项 ") +
+        b.inline.law +
+        " " +
+        b.inline.weights.slice(0, 12);
+    }
     if (b.characters) {
       show("moreCharacters", true);
       show("bookWater", true);
@@ -862,6 +925,7 @@ work(async () => {
   ready = true;
   const name = query.get("sample");
   if (about.library?.characters && name === "water") bookDemo(name);
+  if (about.library?.inline && name === "interleave") bookDemo(name);
   if (about.library && (name === "ox" || name === "nautical")) bookDemo(name);
   if ([...$("example").options].some((t) => t.value === name)) {
     $("example").value = name;

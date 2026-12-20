@@ -13,7 +13,17 @@ from safetensors.torch import load_file
 from radial.ilm.tokens import lexicon
 from radial.stream_folio import png
 from equisymbol.visible_reply import Carrier
-from . import library, network, volume, session, prompt, exchange, runtime
+from . import (
+    library,
+    network,
+    volume,
+    session,
+    prompt,
+    exchange,
+    runtime,
+    inline,
+    inline_reading,
+)
 
 STUDY = "visual-library"
 WEIGHTS = runtime.MODELS.parent / STUDY / "book.safetensors"
@@ -26,8 +36,9 @@ class Consultation:
     title: object
     status: str
     page: volume.Table | None
-    reply: library.Reply | None
+    reply: library.Reply | inline.Mixed | None
     elapsed: dict
+    mixed: bool = False
 
     def export(self, about):
         assets = {
@@ -37,6 +48,7 @@ class Consultation:
         }
         record = dict(
             reader=about,
+            output_mode="mixed" if self.mixed else "originals",
             elapsed=self.elapsed,
             status=self.status,
             question=exchange.view(assets, "question", self.request),
@@ -53,19 +65,46 @@ class Consultation:
             for j, g in enumerate(self.reply.packet.ink.cells):
                 assets[f"returned/{j+1}.png"] = png(g.original())
             record["answer"] = self.reply.record()
+            if self.mixed:
+                assets["answer-raw.eqg"] = Carrier.make(
+                    lexicon(), self.reply.raw.strip_labels()
+                ).payload
+                record["segments"] = []
+                for i, (part, image) in enumerate(
+                    inline_reading.runs(self.reply, self.page), 1
+                ):
+                    name = f"runs/{i}.png"
+                    assets[name] = image
+                    record["segments"].append(dict(**part, file=name))
         record["files"] = {k: sha256(b).hexdigest() for k, b in assets.items()}
         return record, assets
 
 
 class Reader:
-    def __init__(self, model, book, update, identity):
+    def __init__(self, model, book, update, identity, writer=None):
+        self.writer = writer
         self.model = model
         self.book = book
         self.update = update
         self.about = identity
 
     @classmethod
-    def open(cls, model, arm, *, expected=None, characters=None):
+    def open(
+        cls,
+        model,
+        arm,
+        *,
+        expected=None,
+        characters=None,
+        mixed=None,
+        inline_expected=None,
+    ):
+        if (mixed is not None and arm != "adapted") or (
+            mixed is None and inline_expected is not None
+        ):
+            raise ValueError(
+                "A mixed writer requires a trained page reader and an explicit law"
+            )
         if arm not in ("untouched", "adapted"):
             raise ValueError("Select untouched or adapted")
         net = None
@@ -106,6 +145,13 @@ class Reader:
             if net is None
             else sum(p.numel() for p in net.parameters()),
         )
+        writer = None
+        if mixed is not None:
+            writer, info = inline_reading.restore(
+                model, mixed, RECEIPT, inline_expected
+            )
+            identity["inline"] = info
+            identity["extra_parameters"] += info["parameters"]
         book = volume.library()
         if characters is not None:
             from .characters import Characters
@@ -116,7 +162,7 @@ class Reader:
                 book.close()
                 raise
             identity["characters"] = book.edition
-        return cls(model, book, net, identity)
+        return cls(model, book, net, identity, writer)
 
     def close(self):
         self.book.close()
@@ -128,11 +174,15 @@ class Reader:
         self.close()
 
     @torch.inference_mode()
-    def consult(self, question, *, head_event=None, mark_event=None, intervene=None):
+    def consult(
+        self, question, *, head_event=None, mark_event=None, intervene=None, mixed=False
+    ):
+        if mixed and self.writer is None:
+            raise ValueError("This session has no mixed writer")
         with self.model.lock:
-            return self._consult(question, head_event, mark_event, intervene)
+            return self._consult(question, head_event, mark_event, intervene, mixed)
 
-    def _consult(self, question, head_event, mark_event, intervene):
+    def _consult(self, question, head_event, mark_event, intervene, mixed):
         start = perf_counter()
         model = self.model
         view = session.show(model.proc, model.detector, question, prompt.ASK)
@@ -146,14 +196,25 @@ class Reader:
         answer = None
         if table is not None:
             page = library.photograph(model.proc, table)
-            (answer,) = library.select(
-                model.trunk,
-                model.proc,
-                [(view.plane, page, table)],
-                self.update,
-                before_feedback=mark_event,
-                intervene=intervene,
-            )
+            jobs = [(view.plane, page, table)]
+            if mixed:
+                (answer,) = inline.generate(
+                    model.trunk,
+                    model.proc,
+                    self.writer,
+                    jobs,
+                    before_feedback=mark_event,
+                    intervene=intervene,
+                )
+            else:
+                (answer,) = library.select(
+                    model.trunk,
+                    model.proc,
+                    jobs,
+                    self.update,
+                    before_feedback=mark_event,
+                    intervene=intervene,
+                )
         end = perf_counter()
         return Consultation(
             view,
@@ -168,6 +229,7 @@ class Reader:
                 write_s=end - arranged,
                 total_s=end - start,
             ),
+            mixed=mixed,
         )
 
 
@@ -184,15 +246,32 @@ def main():
     cli.add_argument("--device", choices=["0", "1", "cpu"], default="cpu")
     cli.add_argument("--expected", help="Expected SHA-256 of the book weights")
     cli.add_argument("--characters", help="SHA-256 of the private character edition")
+    cli.add_argument(
+        "--inline",
+        choices=inline.ARMS,
+        help="Interleave type and original pieces (requires --arm adapted)",
+    )
+    cli.add_argument("--inline-expected", help="SHA-256 of the mixed writer weights")
     cli.add_argument("--out", required=True)
     args = cli.parse_args()
+    if (
+        args.inline
+        and args.arm != "adapted"
+        or (args.inline_expected and not args.inline)
+    ):
+        cli.error("Provide --arm adapted and --inline split or flat")
     question = exchange.read(args.kind, args.question)
     with runtime.machine(args.device) as device:
         model = runtime.load("untouched", device=device)
         with Reader.open(
-            model, args.arm, expected=args.expected, characters=args.characters
+            model,
+            args.arm,
+            expected=args.expected,
+            characters=args.characters,
+            mixed=args.inline,
+            inline_expected=args.inline_expected,
         ) as reader:
-            result = reader.consult(question)
+            result = reader.consult(question, mixed=bool(args.inline))
             manifest, assets = result.export(reader.about)
             exchange.save(args.out, manifest, assets)
     print(
@@ -200,7 +279,8 @@ def main():
             dict(
                 headword=result.title.text,
                 status=result.status,
-                actions=result.reply.actions if result.reply else None,
+                actions=getattr(result.reply, "actions", None),
+                segments=manifest.get("segments"),
                 stop=result.reply.stop if result.reply else None,
                 seconds=result.elapsed["total_s"],
             ),

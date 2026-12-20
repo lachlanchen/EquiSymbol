@@ -281,6 +281,24 @@
                   Local edition on. More character entries and historical
                   drawings are available, with one example per script.
                 </p>
+                <div id="inlineOptions" hidden>
+                  <label>
+                    <input id="inlineMode" type="checkbox" />
+                    <span data-zh="在原图之间写字 · 实验功能"
+                      >Mix type and pictures · experimental</span
+                    >
+                  </label>
+                  <p
+                    data-zh="用「查图典」提问。模型可以自行写字，也可以摘录图像。每一项下方会标明来源。"
+                  >
+                    Use Look up in books. The model can write words and quote
+                    original pieces in one answer. Check the labels under each
+                    piece.
+                  </p>
+                  <button id="interleave" data-zh="例问 · 图形与读音">
+                    Try a picture and reading
+                  </button>
+                </div>
                 <div class="row">
                   <button id="bookWater" hidden data-zh="例问 · 水">
                     Try 水
@@ -318,7 +336,9 @@
           <div class="pad">
             <section id="entryView" hidden>
               <div class="row split">
-                <strong class="index" data-zh="图典摘录">BOOK EXCERPTS</strong>
+                <strong class="index" id="entryHeading" data-zh="图典摘录"
+                  >BOOK EXCERPTS</strong
+                >
                 <button class="simple" id="closeBook" data-zh="返回对话">
                   Back to dialogue
                 </button>
@@ -333,6 +353,12 @@
                 <div class="row">
                   <button id="discuss" data-zh="把此页放到左侧">
                     Use as source page
+                  </button>
+                  <button id="answerSource" data-zh="把回答用作原页">
+                    Use reply as page
+                  </button>
+                  <button id="getIllustration" data-zh="回答 PNG ↓">
+                    Reply PNG ↓
                   </button>
                   <button id="getMarks">EQG ↓</button
                   ><button id="getLeaf" data-zh="图页 ↓">Entry PNG ↓</button>
