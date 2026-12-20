@@ -62,3 +62,35 @@ def test_question_family():
     assert [t["text"] for t in answers["answers"]] == ["Latin", "ratio-nale"]
     assert "Latin" not in str(row) and "ratio-nale" not in str(row)
     assert all(s.photograph(q).mode == "RGB" for q in row["questions"])
+
+
+def test_field_prefilter():
+    def page(values):
+        return SimpleNamespace(
+            sections=[{"facts": values, "abridged": []}], head="labial", group="A"
+        )
+
+    def allowed(d):
+        return s.independent_values(page(d), "composition", 0, "fixture")
+
+    # The first pair overlaps. A later pair must survive when the first cannot print.
+    assert allowed({"parts": "lips", "base": "lip", "prefix": "behind"})
+    assert not allowed({"parts": "lips", "base": "lip"})
+    assert not allowed({"parts": "letter", "base": "LAB"})
+    assert not allowed({"other": "term"})
+    for x in ("LIP", "lips", "sound", "lab", "LAB", "Ｐart", "letter", "聲音"):
+        for y in ("lip", "mouth", "sound", "lab", "LAB", "part", "letter", "聲音"):
+            if x == y:
+                continue
+            p = page({"parts": x, "base": y})
+            rows = (one(x, "parts"), one(y, "base"))
+            result = s.eligible(
+                p,
+                v.Table(p.head, rows),
+                "word",
+                "composition",
+                0,
+                "fixture",
+                Tokenizer(),
+            )
+            assert allowed({"parts": x, "base": y}) or isinstance(result, str)

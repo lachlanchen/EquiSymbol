@@ -97,6 +97,27 @@ def question(head, field, lang, key):
     )
 
 
+def independent_values(page, kind, ordinal, rank):
+    """Necessary before painting. A unique print row can only drop a source field."""
+    raw = {field: c.normalize(v0) for field, (v0, _) in v.facts(page)}
+    for a, b in vl.KINDS[kind]:
+        if a not in raw or b not in raw:
+            continue
+        # Preserve later choices if the first collides or cannot be rendered.
+        x, z = raw[a], raw[b]
+        if not x or not z or x in z or z in x:
+            continue
+        prompts = [
+            c.normalize(question(page.head, k, (ordinal + i) % 2, rank)["text"])
+            for i, k in enumerate((a, b))
+        ]
+        if not any(
+            t == c.normalize(page.head) or any(t in p for p in prompts) for t in (x, z)
+        ):
+            return True
+    return False
+
+
 def eligible(page, table, pool, kind, ordinal, rank, tokenizer):
     fields = {
         slot.field: slot
@@ -191,6 +212,11 @@ def build(spec):
                         page = book.lookup(key)
                         if page.group in groups or c.identity(page.head) in seen:
                             counts[pool + " earlier family"] += 1
+                            continue
+                        if pool == "word" and not independent_values(
+                            page, kind, len(items), rank
+                        ):
+                            counts["word no admissible field combination"] += 1
                             continue
                         try:
                             table, _ = v.table(book, page)
