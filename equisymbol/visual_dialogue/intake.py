@@ -65,6 +65,9 @@ def _foreign(item):
 
 def splice(proc, *parts):
     """Keep the original order and let the ordinary glyph reader choose its route."""
+    parts = tuple(
+        reading.take(p) if isinstance(p, reading.Carrier) else p for p in parts
+    )
     images = [i for i, p in enumerate(parts) if isinstance(p, bytes)]
     if not images:
         return mixed.splice(*parts)
