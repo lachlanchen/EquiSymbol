@@ -10,6 +10,7 @@ from .visual_dialogue import (
     flow,
     perception,
     printed_question,
+    print_page,
     reading,
     runtime,
     session,
@@ -34,7 +35,7 @@ class Reader:
     def ingest(self, value):
         """Return an editable stream. Raw bytes are an image. A packet keeps its own type."""
         with self.model.lock:
-            return reading.take(value, self.model.detector)
+            return print_page.take(value, self.model.detector, self.camera)
 
     def ask(self, question, *, page=None, sight=False, limit=192, before_feedback=None):
         """Ask without a book lookup. To use a book explicitly call books.find first."""
@@ -72,6 +73,8 @@ class Reader:
         """Run the same reader in a loopback web application until interrupted."""
         from . import reading_room
 
+        if not interleave and isinstance(self.camera, print_page.Camera):
+            raise ValueError("Use the current browser with the public line camera")
         if interleave:
             from . import stream_room
 
@@ -104,10 +107,15 @@ def open_reader(
     """Acquire the device once. Select replay only for the two measured configurations."""
     if books not in (None, "index", "expanded"):
         raise ValueError("Choose the local index, the expanded edition or no books")
-    if replay and (device == "cpu" or model not in ("untouched", "predict")):
+    if replay and (device == "cpu" or model not in ("untouched", "predict", "public")):
         raise ValueError("Replay requires CUDA and the frozen or prediction reader")
     lens = None
-    if print_mode != "off":
+    if model == "public":
+        if books or print_mode != "photo" or selector or expected:
+            raise ValueError(
+                "The public edition uses its own line camera, pinned backbone and no private updates or books"
+            )
+    elif print_mode != "off":
         weights = (
             printed_question.Selector.load(selector) if selector is not None else None
         )
@@ -115,7 +123,13 @@ def open_reader(
     elif selector is not None:
         raise ValueError("Select choice to use fitted reading weights")
     with runtime.machine(device) as d:
-        owner = runtime.load(model, device=d, expected=expected)
+        if model == "public":
+            from .visual_dialogue import public
+
+            lens = print_page.Camera(eye=printed_question.Eye())
+            owner = public.load(d, lens.eye)
+        else:
+            owner = runtime.load(model, device=d, expected=expected)
         if replay:
             owner = flow.Reader(owner)
         shelf = nullcontext()
@@ -179,7 +193,12 @@ def write_answer(reader, parts, *, page, out, limit, sight):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", choices=("cpu", "0", "1"), default="cpu")
-    parser.add_argument("--model", choices=runtime.ARMS, default="predict")
+    parser.add_argument(
+        "--model",
+        choices=(*runtime.ARMS, "public"),
+        default="predict",
+        help="Use public with the published camera and original backbone. Other variants require local fitted assets.",
+    )
     parser.add_argument("--expected", help="Require this SHA-256 of the trained update")
     parser.add_argument("--port", type=int, default=8193)
     parser.add_argument(
@@ -253,7 +272,16 @@ def main(argv=None):
         parser.error("Choose a local port from 1024 to 65535")
     if opt["replay"] and (opt["device"] == "cpu" or opt["model"] == "answers"):
         parser.error(
-            "Choose --device 0 or 1 with --model predict or untouched for --replay"
+            "Choose --device 0 or 1 with --model predict, public or untouched for --replay"
+        )
+    if opt["model"] == "public" and (
+        opt["books"]
+        or opt["print_mode"] != "photo"
+        or opt["expected"]
+        or not interleave
+    ):
+        parser.error(
+            "Use --model public with the current browser and no book, print or adapter overrides"
         )
     if (opt["print_mode"] == "choice") != bool(opt["selector"]):
         parser.error("Supply --selector only and always for --print-mode choice")

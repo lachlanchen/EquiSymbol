@@ -5,7 +5,7 @@ from pathlib import Path
 from time import monotonic
 
 from . import book_chat, reading_room as ui
-from .visual_dialogue import exchange, mixed, perception, reading, workspace
+from .visual_dialogue import exchange, mixed, perception, print_page, reading, workspace
 
 ASSETS = Path(__file__).with_name("interleaved_ui")
 
@@ -80,6 +80,13 @@ class Chat(ui.Chat):
             return dict(**self.state, input=ui.packet(item))
         return super().process(msg, send)
 
+    def unpack(self, item):
+        if isinstance(item, dict) and item.get("kind") == "image":
+            return print_page.take(
+                workspace.input_value(item), self.model.detector, self.camera
+            )
+        return ui.unpack(self.model, item)
+
     def write(self, msg, send):
         start = monotonic()
         follow = workspace.flag(msg, "follow")
@@ -93,11 +100,11 @@ class Chat(ui.Chat):
         q = (
             compose(item["value"])
             if isinstance(item, dict) and item.get("kind") == "sequence"
-            else ui.unpack(self.model, item)
+            else self.unpack(item)
         )
         page = self.page if follow else None
         if msg.get("page") is not None:
-            page = ui.unpack(self.model, msg["page"])
+            page = self.unpack(msg["page"])
         scene = perception.look(self.camera, q, page, follow=follow, sight=sight)
         first = None
         typed = not sight and q.lexical(self.model.proc.tokenizer) is not None
