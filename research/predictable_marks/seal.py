@@ -49,6 +49,13 @@ def verify_positions(v, proof, method):
     )
 
 
+def replay_fixed(archive, row, visited):
+    """The producer records one common horizon in sources.py and collect.py."""
+    if row.get("limit", s.DECISIONS) != s.DECISIONS or collect.DECISIONS != s.DECISIONS:
+        raise ValueError("Mismatched answer limit")
+    return responses.replay(archive, {**row, "limit": s.DECISIONS}, visited)
+
+
 def outputs(trial, info, items, name, mode, key, replay):
     tag = collect.receipt(name, mode)
     record = s.verified(tag, key)
@@ -74,7 +81,7 @@ def outputs(trial, info, items, name, mode, key, replay):
             if r["status"] == "emitted":
                 assert src["status"] == "ok"
                 if replay:
-                    responses.replay(z, r, visited)
+                    replay_fixed(z, r, visited)
                 assert r["wall_s"] >= r["model_s"] > 0
                 assert len(r["record"]["feedback"]) <= s.DECISIONS
                 verify_positions(r["view"], r["proof"], mode)

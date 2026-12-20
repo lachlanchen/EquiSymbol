@@ -44,3 +44,12 @@ def test_cross_panel_guard():
             s.compatible(p, {**p, "request": "other"}, arm)
     with pytest.raises(AssertionError):
         s.compatible(p, {**p, "proof": dict(writing="other")}, "displaced")
+
+
+def test_replay_gets_original_bound_without_altering_record(monkeypatch):
+    monkeypatch.setattr(s.responses, "replay", lambda z, r, seen: r)
+    raw = {"id": 7}
+    assert s.replay_fixed(None, raw, set()) == {"id": 7, "limit": 48}
+    assert raw == {"id": 7}
+    with pytest.raises(ValueError):
+        s.replay_fixed(None, dict(raw, limit=47), set())
