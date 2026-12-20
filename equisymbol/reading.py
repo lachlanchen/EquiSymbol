@@ -23,14 +23,14 @@ class Reader:
 
     def ask(self, question, *, page=None, sight=False, limit=192, before_feedback=None):
         """Ask without a book lookup. To use a book explicitly call books.find first."""
-        return reading.ask(
-            self.model,
+        turn, _ = self.read_stream(
             question,
             page=page,
             sight=sight,
             limit=limit,
             before_feedback=before_feedback,
         )
+        return turn
 
     def compose(self, *parts):
         """Insert images and writing into one anonymous, editable stream."""
@@ -63,7 +63,7 @@ class Reader:
                     q, source, receipt["route"] == "lexical", result
                 ), receipt
 
-    def serve(self, port=8193, *, interleave=False):
+    def serve(self, port=8193, *, interleave=True):
         """Run the same reader in a loopback web application until interrupted."""
         from . import reading_room
 
@@ -176,7 +176,8 @@ def main(argv=None):
     )
     parser.add_argument(
         "--interleave",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
+        default=True,
         help="Keep high-resolution pictures inside a typed or saved stream",
     )
     one = parser.add_argument_group("Answer once instead of opening the browser")

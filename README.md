@@ -8,6 +8,10 @@
 
 Type a question, open a glyph stream or show the reader a picture. The reply is a sequence of marks you can save and ask about again. The local writer uses Qwen3-VL-2B-Instruct. It can read the printed train time from its previous answer. Its account of the origin of 水 is unreliable.
 
+**[Put pictures inside a sentence](evidence/stream-v1/mixed-reading/examples/)** · [A saved question](evidence/stream-v1/mixed-reading/examples/en-notes-input.eqg) · [Swap the two notes](evidence/stream-v1/mixed-reading/examples/en-reversed.png) · [487 illustrated questions](evidence/stream-v1/mixed-reading/)
+
+The browser accepts ordinary writing, token files, glyph streams and pictures. The reader keeps a diagram at its own scale among the words. It answered 243 of 487 illustrated questions correctly, up from 176 with a larger picture of the complete question. In the [two-note example](evidence/stream-v1/mixed-reading/examples/en-notes.png) it named both cities in reverse order.
+
 [![Typed English question and Chinese glyphs produced in a local browser](evidence/stream-v1/visual-input/room/predict/typed.png)](evidence/stream-v1/visual-input/room/)
 
 [**Visual dialogue**](evidence/stream-v1/visual-dialogue/desk/) · [Change the pictured fact](evidence/stream-v1/visual-dialogue/desk/predict/rail-1.png) · [Try it locally](evidence/stream-v1/visual-dialogue/interface.md) · [Training and limits](evidence/stream-v1/visual-dialogue/)

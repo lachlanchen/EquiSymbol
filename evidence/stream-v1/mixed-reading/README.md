@@ -1,6 +1,6 @@
 # A diagram does not have to fit inside a line of type
 
-[Decision](protocol.md) · [Original MMMU paper](https://arxiv.org/abs/2311.16502) · [Validation files](https://huggingface.co/datasets/MMMU/MMMU/tree/876ce5cb130f7f7e290ce4d9984357737d4db5cf) · [Scoring](result.json) · [Independent reading of the outputs](recount.json)
+[Try a mixed question](examples/) · [Chromium and Python](browser.json) · [Decision](protocol.md) · [Original MMMU paper](https://arxiv.org/abs/2311.16502) · [Validation files](https://huggingface.co/datasets/MMMU/MMMU/tree/876ce5cb130f7f7e290ce4d9984357737d4db5cf) · [Scoring](result.json) · [Independent reading of the outputs](recount.json)
 
 Reading the writing and pictures separately within one editable stream raised the number of correct answers from **176 to 243 of 487** compared with a larger image of the whole request. Replacing the pictures cost 44 correct answers. The pictures could also come first. Putting them in their original positions gave eight fewer successes than putting them first, with a paired interval that includes zero.
 

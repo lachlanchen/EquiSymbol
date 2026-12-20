@@ -50,9 +50,13 @@ def test_stream_and_typed(reader):
     photo, proof = reader.read_stream("A ", im, " B", limit=2)
     assert len(proof["pictures"]) == 1 and proof["route"] == "inline"
     assert reader.compose("A ", im, " B") == photo.question
+    reopened = reader.ask(reading.restore(photo.question.assets()), limit=2)
+    assert reopened.result.answer.record() == photo.result.answer.record()
+    assert reopened.glyphs == photo.glyphs
     for view, opts in [("lexical", {}), ("compact", {"sight": True})]:
-        old = reader.ask("A train.", limit=2, **opts)
+        old = reading.ask(reader.model, "A train.", limit=2, **opts)
         new, meta = reader.read_stream("A train.", limit=2, **opts)
+        assert new.glyphs == reader.ask("A train.", limit=2, **opts).glyphs
         assert meta["route"] == view
         assert (
             old.result.answer.record() == new.result.answer.record()
