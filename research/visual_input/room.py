@@ -100,7 +100,7 @@ class Browser:
         start = perf_counter()
         self.tab.locator("#send").click()
         card = self.tab.locator(".turn").nth(count)
-        card.locator(".actions").or_(
+        card.locator(".response > .actions").or_(
             self.tab.locator("#error:not(:empty)")
         ).first.wait_for()
         assert not self.tab.locator("#error").inner_text(), self.tab.locator(
@@ -120,7 +120,7 @@ class Browser:
             record["stop"] == result["stop"] and result["complete"] == expected.complete
         )
         assert record["text"] == result["text"] and events[0]["path"] == record["path"]
-        assert card.locator(".translated").text_content() == (
+        assert card.locator(".response > .translated").text_content() == (
             record["text"] if record["text"] is not None else "No exact spelling."
         )
         assert (

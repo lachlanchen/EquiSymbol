@@ -164,7 +164,7 @@ class Browser(standard.Browser):
         start = perf_counter()
         self.tab.locator("#books").click()
         self.tab.locator(
-            ".actions,.citation + .no-response,#error:not(:empty),.turn:not(:has(.response)) .citation"
+            ".response > .actions,.citation + .no-response,#error:not(:empty),.turn:not(:has(.response)) .citation"
         ).first.wait_for()
         self.ready()
         elapsed = perf_counter() - start
