@@ -6,7 +6,13 @@
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
-**[Try the page reader](evidence/stream-v1/reader-access/)** · [Small checkout](evidence/stream-v1/reader-access/#try-the-small-checkout) · [Original replies](evidence/stream-v1/reader-access/#four-notices-and-two-ways-to-read-each-question)
+**[Try Sightline on one 24 GB GPU](evidence/stream-v1/sightline/#run-locally)** · [Read the full research page](evidence/stream-v1/sightline/examples/table.png) · [Change one glyph](evidence/stream-v1/sightline/#one-change-to-a-page) · [中文操作](evidence/stream-v1/sightline/#直接输入或读一张图片)
+
+Type a question or show it as ink. The reader below uses two images, a notice and a question. It writes the answer in glyphs that can become the next input. EquiSymbol supplies the optical reader, editable stream and feedback path. This edition uses Qwen3-VL-8B-Instruct for vision and language. [See what it gets wrong.](evidence/stream-v1/sightline/#what-the-model-gets-wrong)
+
+[![Two pictures in, a glyph answer out. The reader identifies Tuesday from the workshop notice.](evidence/stream-v1/sightline/examples/calendar.png)](evidence/stream-v1/sightline/)
+
+**[Try the smaller page reader](evidence/stream-v1/reader-access/)** · [Small checkout](evidence/stream-v1/reader-access/#try-the-small-checkout) · [Original replies](evidence/stream-v1/reader-access/#four-notices-and-two-ways-to-read-each-question)
 
 Select any mark from a reply and put it into the next question. On the page below the reader returned “gate 37”. With the assignments exchanged it returned “gate 12”. The highlighted area shows the strongest attention cell at one step and can miss the evidence.
 
