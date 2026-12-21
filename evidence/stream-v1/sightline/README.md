@@ -69,6 +69,8 @@ python -m equisymbol.sightline --sight --view full2560 \
 
 `answer.eqg` contains the returned stream. `answer.png` shows its marks. `reply.json` records the route, prompt length, decisions, boundaries and file hashes. Use `--page my-reading/answer.eqg` with a new question, or use `--glyphs` in place of `--text` to supply a question as a stream.
 
+The [installation check](install.json) ran this command in an isolated 262-file directory with an existing snapshot. The input raster, printed question, complete reply, glyph stream and reply image matched the live browser run exactly. On this workstation, setup took 27.0 seconds and the fresh command took 34.0 seconds, including model loading. The same Python environment and cached model were available to both runs. The [four short questions](table-answers.md) use this page in document mode.
+
 ## Scope of this run
 
 The [original Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/tree/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b) contributes 8,767,123,696 parameters. The project supplies automatic page segmentation with a 4,044,182-parameter optical model, editable marks, retained page positions, exact alphabet readback and the visual feedback path. The language model scores its existing vocabulary. At every decision the reader commits the corresponding path of glyphs and a boundary. It recovers the next input address from that path. The downloaded stream and the display can be checked separately. A person can insert unnamed ink. The vocabulary still limits the marks this decoder generates unaided.
