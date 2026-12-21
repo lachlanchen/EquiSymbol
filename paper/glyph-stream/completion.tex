@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{How much could a longer answer repair?}
+
+A strict score of zero can mean that a translation was one stop away from a good answer. It can also hide a long string of repetitions. We bound the best score any writer could achieve by appending to the unfinished text. We even allow suffixes containing letters the writer cannot draw. Completed answers retain their score. An invalid control still disqualifies the answer. Only valid replies that reach the limit can gain.
+
+\microheading{One order}
+Freeze the normalized prefix of length $L$ and consider a reference of length $R$. At window order $k\le\min(6,R)$ there are $t_k=R-k+1$ reference windows. Appending $m$ characters produces $u_k(m)=\max(0,L+m-k+1)$ output windows. If a type $x$ occurs $a_x$ times in the prefix and $r_x$ times in the reference, the old excess $E_k^0=\sum_x(a_x-r_x)_+$ can never earn a match.
+
+At most $k-1$ new windows can straddle the join. The $j$th new character, for $j<k$, finishes such a window if $L\ge k-j$. It must begin with the last $k-j$ old characters. If no type $x$ with $r_x>a_x$ has that beginning, this occurrence too is lost. Add these losses up to step $m$ to obtain $E_k(m)$. A crossing counted this way has no remaining reference occurrence even before we match any other crossing. Distinct losses therefore count separately even when their spellings coincide. The number of matches can be at most both $t_k$ and $u_k(m)-E_k(m)$.
+
+\microheading{One common completion}
+Average the following bound over the orders, then maximize over a single value of $m$.
+\[
+B_k(m)=
+\frac{5\min\{t_k,u_k(m)-E_k(m)\}}{u_k(m)+4t_k}
+\le \frac{5t_k}{5t_k+E_k^0}.
+\]
+The right side follows by maximizing over each order's length separately while ignoring crossings. The left side needs only a finite search. Take
+\[
+H=\max_k\big\{\max(k-1,\ t_k+E_k(k-1)-L+k-1)\big\}.
+\]
+At $H$ all crossing losses have appeared and every possible numerator has reached its upper bound. Every denominator increases thereafter. Thus $0\le m\le H$ suffices. The bound need not be attainable. Two windows credited by this argument can require conflicting next characters.
+
+\microheading{Checks}
+We checked the count inequalities and the common horizon in Lean and compared a separate implementation using rational arithmetic with an exhaustive short-string test of 14,415 prefix, reference and suffix triples. The argument concerns the visible normalized characters. A new reading that changes an old character must be checked separately. The calculation uses the reference only after scoring and adds no terms to decoding.

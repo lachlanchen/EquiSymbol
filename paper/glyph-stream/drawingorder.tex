@@ -1,0 +1,20 @@
+\subsection*{Predicting the order of the drawings before writing}
+An answer can give both illustrations in the wrong order. Our 1,516,966-parameter writer did so in 66 of 364 test replies. On 16,732 requests in training the same pair also occurred in the opposite order on another question about the same page. We compared four continuations. Each practised the original visible loss for 26,976 updates on the same eight passes over 129,440 examples. Rehearse had no further objective. Three alternatives added a 74,304-parameter head at the start of the response to predict up to six future illustrations. All three discarded the head before evaluation.
+
+Plan sums attention at positions with identical pixels. Each distinct picture has one local unit coordinate. For an order $u$, write $E(u)=\sum_j\|p_j-e_{u_j}\|^2$, with $p_j$ the predicted distribution. Expanding about each midpoint gives $E(u)+E(v)\geq \#\{j:u_j\ne v_j\}$. Thus a loss below one strictly prefers the right order to any reversal of distinct pictures. Bag predicts the same mean target at every slot. Its loss can vanish on two different orders of the same pair. Optical uses the encoder's unit features in place of the local coordinates. Their separation depends on the page. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/drawing-order/theory.md}{loss guarantee} concerns the auxiliary predictor alone.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Writer & Earlier & New & Two & In order & Reversed & EN & ZH & All & Changed\\
+\midrule
+\rowsfrom ./drawingpairs.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two columns of counts give strict successes on 364 ordinary test questions, before and after rewording. The next three count new replies containing two drawings, the requested pair in order and the requested pair reversed. EN and ZH count articles with both orders correct in that language out of 91. The column labelled All counts complete sets of four new answers among 128 articles (37 development, 91 test). Changed repeats that measure after replacing the drawings on the page. A correct answer starts with the character and contains its tonal reading, the requested pictures in order and a natural stop. Explanations were outside this measure. Only the question forms were new.
+
+On ordinary pages, Plan and Rehearse each produced four correct replies for 12 articles, compared with 102 for the larger writer. Their difference was zero with 95\% limits of $-5.5$ to $5.5$ percentage points, resampling whole articles within the two splits 10,000 times. Substitution gave the same estimate and limits. On the two layouts Plan trailed Bag by 3.9 and 2.3 points and tied Optical. All four intervals included zero. Each compact continuation retained at least 1,903 of 2,048 dictionary answers. Each missed the 80\% individual-answer minimum for these illustrated questions. We retained the larger writer.

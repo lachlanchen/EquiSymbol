@@ -1,0 +1,30 @@
+\mainpage
+\suppheading{Does the reader need to infer the missing word?}
+
+A passage may suggest what kind of answer to give regardless of the question. We asked whether predicting a missing state improves the choice of two different answers on one article. Across eight corpora all 335,002 training questions supplied annotated answer regions. A frozen \href{https://huggingface.co/deepset/xlm-roberta-large-squad2}{multilingual text model} supplied targets on 328,674. We left the other questions in the supervised task. No text instructor runs at inference.
+
+\microheading{Change the question or hide a word}
+Over two passes Full matched the instructor's location distribution. Conditional matched relative preference outside the labelled answers. Change also predicted the centred difference in the instructor's state when the question changed. It gained 0.39 percentage points over Conditional on both locations correct (paired 95\% interval $-0.39$ to 1.17).
+
+In a separate four-pass experiment we updated all four visual blocks and included practice restoring signs from books. Direct trained only on these common objectives. Inspired by \href{https://arxiv.org/abs/2301.08243}{I-JEPA}, Aligned predicted hidden states from 15.64 million fully covered word pieces. Unlike the original method, the targets came from a text model with the complete sentence in view. Next rotated the same targets among hidden sites on the same input. For predicted unit vectors $x_i$, target directions $y_i$, permutation $\pi$ and any constant vector $z$, the excess cosine loss for rotation at fixed predictions is
+\[
+  L(x,y_\pi)-L(x,y)=\sum_i(x_i-z)^\top(y_i-y_{\pi(i)}).
+\]
+A single prediction broadcast to all sites cannot exploit the alignment.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Reader & Split & Site 1 & Site 2 & Pair 1 & Pair 2 & Text 1 & Text 2 & Blank 1 & Blank 2\\
+\midrule
+\rowsfrom ./pairedtransfer.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+On 512 reused development articles Pair requires both locations correct. Site and Text count correct locations and complete spellings among 1,024 questions. Blank erases the question before location. Prints 1 and 2 use clean PNG and reduced JPEG. Split supplies separated glyphs.
+
+\microheading{What transferred}
+Direct gained 3.13 points over Grouped on Pair (0.98 to 5.27), averaging prints and collections equally with 10,000 paired resamples of articles within collection. Removing four possible training matches gave 3.14 points (0.97 to 5.32). Aligned gained 0.20 over Direct ($-0.98$ to 1.37) and lost 0.39 against Next ($-1.76$ to 0.98 for Aligned minus Next). Training took 1,588 versus 1,024 seconds for Aligned and Direct on one RTX 4090 D. Direct restored 43,901 of 110,525 covered signs, 1.77 points below Shared. Only Direct advanced to new articles. The comparison against Grouped includes several training changes. It cannot isolate which change helped.

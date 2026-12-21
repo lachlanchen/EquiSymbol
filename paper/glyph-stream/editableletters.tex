@@ -1,0 +1,34 @@
+\subsection*{One picture or separate letters}
+A printed field can be returned as a single drawing or as individually editable cells. The second form must reconstruct the first exactly after line wrapping and cropping. If a row has probability $p$ and the cell decision has probability $s$ given the row, its alternatives have masses $ps$ and $p(1-s)$. They sum to the same row probability, even when the complete pictures look alike. We selected the row first to preserve that decision. This can disagree with joint maximization. The \sourcefile{evidence/stream-v1/visual-typesetting/units.md}{proof and print census} cover the two choices and the possibility of identical letters.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+&&\multicolumn{3}{c}{Complete pairs /128}&\multicolumn{2}{c}{Stopped empty /256}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Book & Reader & Find & Given & Reordered & Intact & Missing\\
+\midrule
+\rowsfrom ./page_lettering.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each new writer used the same 12,288 training requests from 3,072 families. Repeat saw a second intact view. For Omit we removed one requested field from the second view and trained the stop. We tested 64 other families per collection in two languages. Find includes locating the subject. Given supplies the correct page. Reordered changes the row positions. Each correct pair requires the exact material in the requested form and order with a proper stop on both requests. The last two columns separate incorrect and appropriate refusals.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Subject & Request & Omit\\
+\midrule
+Water & \ink{.58\linewidth}{letters-water-question} & Empty\\[2pt]
+Water & \ink{.58\linewidth}{letters-water-back-question} & \ink{.14\linewidth}{letters-water-back-answer}\\[2pt]
+Tree & \ink{.58\linewidth}{letters-tree-question} & \ink{.14\linewidth}{letters-tree-answer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three of six \sourcefile{evidence/stream-v1/visual-typesetting/README.md}{familiar browser requests} arrived as text, marks and a photograph. The second request yields a seal form, the reading and an oracle form. The first names the same character in another language and reverses the order. It gets no answer. These original drawings come from Wikimedia Commons and readings from Unihan. Omit exceeded the 5\% false refusal limit in both collections. Of 320 requested English spellings, 136 could be fully recovered by exact recognition of isolated cells.
+
+A \sourcefile{evidence/stream-v1/paired-ink/README.md}{separate reader} learned to return a drawing and the printed or transcribed caption beside it. On 64 additional book scans it answered both requests in 326 of 512 order pairs. Shifting captions by one position left 21 (gain 59.6 percentage points, 95\% interval 54.9 to 63.9 by page). A drawing alone was correct in 308 of 384 cases, down from 333. The complete smaller reader has 365,796 parameters. The evaluations used model review of page labels and automatic agreement with the selected evidence.

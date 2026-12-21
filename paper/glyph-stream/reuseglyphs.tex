@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{Which computations can be shared?}
+
+An optical feature and an answer have different domains of validity. An encoder applied independently to a picture repeats the same calculation whenever its input recurs. A language model can choose different answers even when some pictures repeat. We stored only the first calculation. A table lookup requires the same width, height and every red, green, blue and alpha value. Other pictures take the ordinary optical path. Even equivalent feature vectors do not establish that two pictures are the same, so we kept the equality measurements on the original ink.
+
+We stored 128 half-precision coordinates and the reduced image of 256 bytes for each of 28,534 reference glyphs. A 32-byte header brought this to 14,609,440 bytes. Measuring the reference images took 156.52\,s on one CPU core. Restoring a table from memory took 136\,ms.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+&& \multicolumn{2}{c}{Pass, seconds} & \multicolumn{2}{c}{Query, ms} &\multicolumn{2}{c}{Pass ratios}\\
+Camera & View & Original & Table & Median & 95th & Original & Qwen\\
+\midrule
+\rowsfrom ./repeatpictures.tex
+\bottomrule
+\end{tabular}
+\end{center}
+We repeated all 10,240 requests including controls. The timing panel contains the same 128 questions on each view as before, repeated three times, giving another 1,536 calls across the two cameras. Ratios divide each reference time by the new median pass with spelling. Individual latency includes the complete answer. A new question requires reading even the same page again.
+
+\microheading{Different scores, identical replies}
+In exact arithmetic, substitution of a deterministic measurement at an identical input leaves every following operation unchanged. In practice, varying the batch size can change numerical results. The recorded answer scores changed on 9,437 requests, by at most 0.000153. The locations, original pixels, proposed pictures and spellings all agreed. We enabled the table on both cameras. The first camera remained the default because the comparison on the new clean pages did not pass the rule established before fitting Joint.

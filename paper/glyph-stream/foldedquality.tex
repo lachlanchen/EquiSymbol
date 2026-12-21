@@ -1,0 +1,20 @@
+\subsection*{A visual writer can improve reading without closing the translation gap}
+We continued the compact Guided writer with local features (Shape) or the reader's contextual interpretation (Context). Both received the same additional practice. On 256 further OPUS pairs translated in both directions, Context scored 0.1548 and Shape 0.1539 (difference 0.0009, 95\% interval $-0.0066$ to 0.0084). Improving the compact model called for a change in the writer itself.
+
+Following \href{https://mlanthology.org/aaai/2019/dabre2019aaai-recurrent/}{recurrent stacking}, Folded alternates two causal blocks for eight layers and gives each layer an independent history. A frozen four-block reader supplies the contextual features. We initialized compatible matrices from the larger visual writer Shared. The recurrent model made 165,707 updates over 34,164,584 presentations and 2,004,016,578 target decisions including repetitions. This took 5.32 hours on one RTX 4090 D with peak allocation 4.30 GiB. The board used 5.67 MJ. Both teacher training and reader training cost extra.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Writer & Glyphs & PNG & JPEG & Erased & News & Other & EN ends & ZH ends\\
+\midrule
+\rowsfrom ./writelanguage.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first four columns count freely written, naturally ended answers with a normalized match on 1,024 questions about 512 previously studied articles. Erased replaces the question with blank marks. Folded gained 130 answers and lost 41 against Context on separated glyphs (8.69 points, 6.25 to 11.13). On the two printings its gains were 8.01 and 6.15 points. Only 8 of 256 compressed Chinese review questions succeeded. English questions requiring both placements of a new illustration fell from 185 to 168 of 464. This missed the two-point retention limit, even though Chinese XQuAD rose from 206 to 362 of 1,190.
+
+We screened the \href{https://aclanthology.org/W19-5301/}{WMT19} test pairs for fit, overlap and prior use. News gives the mean sentence \href{https://aclanthology.org/W15-3049/}{chrF}$_2$ in each direction, averaged equally. Other substitutes a reference from a different article. A reply without a valid end in 192 decisions scores zero. EN and ZH count valid ends out of 971 and 1,631. We resampled whole articles 10,000 times within reading collection or translation direction. Folded gained 0.0022 over Context ($-0.0033$ to 0.0077). The 2,031 sentences completed by both Shared and Folded accounted for 58\% of their 0.1474 difference. Folded used 21,256,994 parameters including camera and spelling. Its news pass took 89.6 s against Shared's 70.2 s.

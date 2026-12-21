@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{Can a small writer keep what it learns from the teacher?}
+
+The first comparison reuses the 1,024 sentence pairs from the large writers. The second uses another 224 pairs drawn before either student was fitted. A pair contributes a translation in each direction. Within each sample the models receive the same source images. Only the first sample has a result from the separate text assistant.
+
+\begin{center}
+\setlength{\tabcolsep}{4.5pt}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{OPUS}&\multicolumn{2}{c}{FLORES}& & & \\
+Writer & En & Zh & En & Zh & Mean & Ended & Min.\\
+\midrule
+\rowsfrom ./smallquality.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small The first five rows report 512 translations per group. The last four report 112 per group. We report chrF$_2$ including a zero for an invalid or unfinished reply. Ended counts valid stops across the sample. Min. counts them in the group with the fewest valid stops.}
+
+\microheading{Guided versus Solo}
+Guidance increased the mean by 0.0101 on the first sample (paired 95\% interval 0.0061 to 0.0141). The increase was 0.0064 on the second ($-0.0031$ to 0.0161). Completion depended on direction. Guided stopped on 578 of 1,024 replies in English and 977 of 1,024 in Chinese in the first sample.
+
+\microheading{What the compression test requires}
+To qualify on translation, the lower 95\% limit on each student's difference from each larger visual reference must exceed $-0.02$ in every group. We also require a positive lower limit against a mismatched reference and at least 90\% valid stops in each group. We apply the same rules to the second sample. Both students fell short. On the second sample Guided trailed Shared by 0.214 on average (0.194 to 0.233). Even in the better direction for stopping, Guided scored 0.082 on OPUS in Chinese against 0.283 for Shared.
+
+The two samples share languages, training weights and source collections. Their separate comparisons test sensitivity to the sampled sentences. Neither provides a second training seed.

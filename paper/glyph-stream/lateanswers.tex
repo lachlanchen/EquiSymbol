@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Evidence outside the opening window}
+\label{sec:late_answers}
+
+We tested whether a reader with a short working memory could recover a quotation later in an article. Each example in \cleanurl{https://github.com/mrqa/MRQA-Shared-Task-2019}{MRQA NewsQA} presents a news article with a question about its contents. We screened questions and shared normalized runs of 47 characters against reading material used earlier. Of 258 candidate articles we excluded 34 after screening 9,258,002 training records. Earlier exposure in multilingual pretraining is unknown. The 224 articles retained have 961--4,096 characters and two questions each.
+
+Every window contains the question. Consecutive windows share 192 marks. A legal interval can contain at most 96. Let $k_a$ count the views of interval $a$ and $s_{wa}$ its score in window $w$. We use a local law proportional to $\exp(s_{wa})/k_a$, normalized within each window. With outer window weights proportional to $\sum_{a\in w}1/k_a$, a constant score within every window makes every distinct interval equally likely (Zero). The \sourcefile{evidence/stream-v1/article-scale/theory.md}{learned law} fits relative window weights and sums contributions to the same interval before choosing. Its 2,310 coefficients were fitted on 60,564 training questions spanning 255,704 windows. The complete reader uses 20,521,442 entries.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+View & First & Raw & Local & Link & Zero & Fit & Erase & Both & Spell\\
+\midrule
+\rowsfrom ./late.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+First uses the opening window, Raw compares unadjusted scores, Local uses separate local normalizations and Link aligns scores on shared intervals. Fit uses learned weights and Erase removes the question content. These columns count correct locations in 448 requests. Both counts articles with both locations correct under Fit. Spell counts correct answer text in the 448 responses by Fit.
+
+On glyphs the learned rule gained 33 locations and lost three against First, a gain of 6.70 points (95\% interval 4.24 to 9.38, resampling articles 10,000 times). Of 126 questions with accepted answers beyond the opening window, 27 were answered correctly. Relative to Link the changes on the three inputs were $-1,-1,+6$ answers. All three intervals crossed zero. Replay verified 25,344 decisions including controls. In the browser check one cut-number mismatch across devices remained. Both devices nevertheless pointed to the same rectangles and returned the same ink.

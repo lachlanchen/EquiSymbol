@@ -1,0 +1,18 @@
+\subsection*{Predict the representation of a future answer}
+A question can evoke a general topic without determining which fact to write. We tested a prediction target derived from the correct answer alone. We used the 32,768 examples of the preceding comparison. Lowering the update rank from 32 to eight gave a new pair of readers with identical initial weights and order.
+
+For each distinct target we removed the terminal address and encoded the answer alone with the first 18 frozen blocks. We averaged normalised token states, centred by answer frequency across training and normalised each resulting direction $h$. A two-layer map with 128 hidden units and a GELU nonlinearity predicted a unit vector $u$ at the end of the supplied request. With scores $u^\top h/0.07$ over distinct replies in each update, we added one tenth of the negative log probability of the paired target to the writing loss. A control learnt to write alone. Altering 368 later input positions left all 16 checked forecasts unchanged. The predictor and target directions were discarded after training.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Training & English & Chinese & Pairs & Books & To ZH & To EN\\
+\midrule
+\rowsfrom ./answer_target.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+During training, the predicted directions assigned two candidate answers to their questions correctly on 15,624 of 16,384 pairs. A sufficient condition, that the product of the two correct probabilities exceed one quarter, held on 9,737. The table instead requires both complete answers from free writing on 128 passages in each language and separately on 64 entries. The two final columns give sentence chrF2 on the two translation directions. These are repeated development pages. Forecast gained four and lost three passages against the smaller writing control (95\% interval $-1.56$ to $+2.34$ percentage points). Neither smaller reader met the retention criteria. Each needed 1,556,480 update parameters in use. Shrinking the update by three quarters saved 0.219\% including the backbone. The writing and forecasting fits took 525 and 534 seconds respectively. Computing and checking the target bank took a further 17 seconds. \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-ahead}{All scores and assignment proof}.

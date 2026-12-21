@@ -1,0 +1,39 @@
+\subsection*{Ask with a picture and answer with pictures}
+In place of a spelling we embedded a historical drawing directly in the question. We then changed just that rectangle. We excluded the earlier test subjects and oracle images and selected 64 pairs of different subjects with different complete answers. Each pair supplied two questions in each language. Wording was familiar and the characters could occur in earlier language training.
+
+\paragraph{Search before committing to a window.}
+The local procedure nominates one neighbourhood. A miss there can prevent the book from ever opening at the right place. The global procedure tests eligible windows throughout the question against an index of 3,476 pictured forms. For a partition into blocks, Cauchy--Schwarz gives
+\[
+ \sum_i \langle x_i,y_i\rangle \leq \sum_i \|x_i\|\|y_i\|.
+\]
+With normalized vectors we can reject candidates by their block lengths before evaluating the full score. Replacement requires a score of at least 0.94 and a lead of 0.017 over every rival heading. Candidates strictly below 0.923 cannot reach either decision boundary. The \sourcefile{evidence/stream-v1/visual-anchor}{proof and numerical checks} distinguish bounds on rounding from the coverage of window proposals. This procedure uses a known grid. It supplies no guarantee for arbitrary handwriting, rotations, scales or unidentified historical forms.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Title /256}&\multicolumn{2}{c}{Complete /256}&\multicolumn{2}{c}{Both /128}&\multicolumn{2}{c}{Gain (pp)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Subject & Local & Global & Local & Global & Local & Global & Low & High\\
+\midrule
+\rowsfrom ./drawn_subject.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+A complete response needs the correct heading, three exact original regions and a natural stop. Both requires both subjects within a language. The interval gives the central 95\% of paired bootstrap changes in complete responses, in percentage points, resampling subject pairs. Global added 81 correct answers with no losses on inserted drawings and 26 on simulated camera damage. It changed none on modern type. The index uses 29.8 MB of arrays. Its search took 11.1 seconds for 768 questions on a CPU. The backbone selects the reply.
+
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Subject & Question & Reply\\
+\midrule
+Water & \ink{.50\linewidth}{anchor-first-source} & \ink{.21\linewidth}{anchor-first-answer}\\[4pt]
+Fire & \ink{.50\linewidth}{anchor-swap-source} & \ink{.21\linewidth}{anchor-swap-answer}\\[4pt]
+Water & \ink{.50\linewidth}{anchor-reverse-source} & \ink{.21\linewidth}{anchor-reverse-answer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These three illustrated questions and a fourth typeset control formed a separate browser check. Both Chinese questions ask for bronze and seal forms, then the Mandarin reading. Fire opens the right article but returns an oracle form second. The English question switches the requested order. The two water responses swap their first two drawings while preserving the reading. All four answers re-entered the reader with identical bytes, including the mistake.

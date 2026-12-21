@@ -1,0 +1,18 @@
+\mainpage
+\suppheading{Predicting the change over eight decisions}
+
+A mark may be easy to guess from the preceding mark even when the rest of a reply is hard to plan. One way to train for a longer horizon is to predict several later tokens~\cite{multiple}. Another is to predict internal features, as in contextual self-supervision~\cite{data2vec} and speculative generation~\cite{eagle}. Recent language models constrain the geometry of hidden trajectories~\cite{tube} or predict future reasoning steps~\cite{semanticstep,stepjepa}. We ask whether an auxiliary forecast helps a visual writer when a single operation can return a mark, an entire illustrated interval, or a control signal.
+
+\microheading{Only the teacher looks ahead}
+Freeze the terminal Shared writer. For one training page let $h_t$ be its 384-dimensional state just before decision $t$ with clean feedback from the real answer. The student's state $a_t$ uses the same page and the usual corrupted feedback from earlier decisions. Let $D(v)=v/\max(10^{-6},\|v\|_2)$. Train a predictor $g$ to match a direction over the next eight decisions,
+\[
+ d_t=D(h_{t+8}-h_t),\quad
+ \mathcal L=\frac{1}{N}\left(\sum_{t=1}^N\ell_t+
+ \frac12\sum_{t\in E}\big[1-D(g(a_t))^\mathsf T d_t\big]\right).
+\]
+Here $\ell_t$ includes the supervised action and any applicable source or picture choice. $N$ counts actual decisions in the batch. $E$ contains decisions with a valid eighth successor in the same example. That successor may be a stop, and the teacher has seen only the events through $t+7$. A short reply still contributes every supervised term. A difference removes any time-independent component of the state common to that example. The target can still encode page content or the length of the remaining answer.
+
+\microheading{Three continuations}
+All arms start from the identical teacher weights. In Detached the predictor learns on the true direction with its input detached. In Displaced the student receives the auxiliary gradient after a cyclic shift of $\lfloor |E_i|/2\rfloor$ valid targets within each reply $i$. This preserves the exact multiset of directions. In Ahead the gradient uses the original alignment. Each predictor applies affine layer normalization, an affine map, SiLU and a bias-free map at constant width. Its 296,064 learned values and the full teacher are absent at inference.
+
+The forecast is supervised through the history that produced the targets. It adds no opportunities for the writer to consult a future reply during generation. Only a gain over both controls would support an effect of aligning the target to its decision. A gain solely over the frozen teacher could come from additional training.

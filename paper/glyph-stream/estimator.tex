@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Distillation without a vector of 37,729 scores}
+
+A visual teacher can assign probability to marks that share no spelling with the answer. Sampling individual outcomes saves storage~\cite{sparsekd}, but the picture partition already computes all members of the supervised group. We use that computation twice.
+
+\microheading{Proposition 4}
+Let $p_i$ be the teacher root probabilities, $q_{ij}$ the teacher probabilities within group $i$ and $u_i,y_{ij}$ the corresponding student surprises. For singleton groups $y_{ij}=0$. Put $c=\sum_i p_i u_i$ and $m_i=\sum_j q_{ij}y_{ij}$. Evaluate exactly one multi-picture group, the group of the label when possible and otherwise the teacher's most probable multi-picture group. Write $a$ for the total probability of the remaining multi-picture groups. On these groups set $r_i=p_i/a$, with $r_i=0$ elsewhere. For $a=0$ use any sampling law. With $I\sim r$,
+\[
+ X=c+\sum_i(p_i-a r_i)m_i+a m_I
+\]
+is an unbiased estimate of the teacher cross-entropy. If $Y=y_{ij}$ for $i\sim p$ and $j\sim q_i$, then $\mathrm{Var}(X)\le a\,\mathrm{Var}(Y)$. This compares two estimators that both integrate the root exactly.
+
+\noindent\emph{Proof.}
+Expectation cancels the two terms containing $r$. For $\mu=\sum_i p_i m_i$, centering at $\mu$ instead of the residual mean can only increase the second moment. Since $a r_i\le p_i$,
+\[
+ \mathrm{Var}(X)=a^2\mathrm{Var}_r(m_I)
+ \le a^2\sum_i r_i(m_i-\mu)^2
+ \le a\sum_i p_i\sum_j q_{ij}(y_{ij}-\mu)^2 .
+\]
+With the teacher and group selection fixed, the same proof applies to each student gradient coordinate. The expectations concern drawings in the supplied program.
+
+\microheading{A counterexample and a check}
+A sampled joint surprise $u_i+y_{ij}$ can have lower variance. With a student uniform over pictures the sum is constant, whereas $X$ fluctuates if the residual contains groups of both 256 and 97 members. On 16 distinct training pictures seen one to eight times, mean loss variance at initialization was 0.0091 squared nats for $X$ and 0.692 for one joint sample. The mean residual probability was 0.726. These selected prefixes measure estimator behavior. The entire last group had zero occurrences in the census, so its numerical checks used substituted labels.

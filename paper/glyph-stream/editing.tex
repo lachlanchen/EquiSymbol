@@ -1,0 +1,20 @@
+\mainpage
+\suppheading{What changes when a quotation is edited?}
+
+A copied passage enters the history in a single step. The writer sees its width, first image, average image and last image. Reversing the interior of 44 strips changed the returned pictures in all 44 cases. Neither the measured summaries nor the next decisions changed. This is a property of the history representation. The encoder that reads the source page has access to its order.
+
+\microheading{A bounded change to one average}
+Consider one pixel of each camera image scaled to $[0,1]$. For a strip of length $n=d+3$ with $d\geq1$, denote the $d+1$ interior values by $x_0,\ldots,x_d$. Keep unit weights at both endpoints and divide the sum by $n$. Give interior value $x_j$ weight
+\[
+       w_j=1+\frac{2j-d}{4d}.
+\]
+This changes neither the total weight nor the number of input features. We leave shorter strips alone. Swapping two interior images at $i<j$ changes the weighted average at this pixel by
+\[
+       \frac{(j-i)(x_i-x_j)}{2dn}.
+\]
+Thus a single exchange of distinct camera images is visible in exact arithmetic. For any $d+1$ weights in $[3/4,5/4]$, the $d$ consecutive gaps after sorting sum to at most $1/2$. Their minimum is at most $1/(2d)$. The linear weights attain that maximum minimum separation.
+
+\microheading{Distortion and ambiguity}
+The difference from an ordinary average has absolute value at most $1/16$. With $k=\lfloor d/2\rfloor+1$, the sum of the positive numerators $2j-d$ is $k(d+1-k)\leq d(d+3)/4$. Dividing by $4dn$ gives the bound. Complementing the pixel values bounds the other direction. Width four with one white and one black interior pixel attains equality.
+
+The guarantee concerns one transposition. The interior byte string $(0,3,0,1)$ and its reversal have the same sum and first moment. Distinct original pictures can also yield the same camera image, and rounding can erase a small difference. A changed input need not change a decision.

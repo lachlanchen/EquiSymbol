@@ -1,0 +1,56 @@
+\iftechnical
+\clearpage
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theHsection}{supp.\arabic{section}}
+\else
+\clearpage
+\entrypoint{0}{Methods and additional results}
+\section*{Methods}
+\fi
+\suppheading{Data and independent units}
+
+\microheading{Two fonts}
+We intersected the nonempty unified-ideograph inventories of Noto Sans CJK in the Simplified Chinese region and the HanaMin fonts from the GlyphWiki Project. Of 29,871 shared characters, 27,546 belonged to earlier inventories. A further six had previously seen normalized pictures and four were ambiguous. We retained 2,315. We used the first available HanaMin face for each reference, 64-pixel masks with a four-pixel border on each side and independently hashed bank orders. Nearest-direction scoring compares a frozen 128-component optical representation with all alternatives. Its control uses normalized ink. The identities for this test are outside earlier label inventories. Related shapes, character components and typefaces can still be familiar.
+
+\microheading{Picture exchanges}
+We began with a graph linking article titles and questions across the seven languages of MLQA. We removed previously nominated families, including earlier nominations in five other scripts, before pairing the two retained languages. We required disjoint answer alternatives, no answer in the question, exact localization and room for both requests. We screened for a 47-character contiguous run from the passage in the indexed page training stream or fitting dialogue fields after single-scalar folding and retention of letters, numbers and combining marks. Every candidate hash match was checked on values. This screen cannot detect a paraphrase, shorter overlap or exposure in an unindexed collection.
+
+We used one original illustration record per family. The picture order was randomized independently of which question came first. Inputs, answers and their bindings were separated before inference. For each family the two positions accommodate either drawing without changing the cell count. In the secondary study we paired paragraphs from different families, retaining the two paragraphs as a unit. Two such English pairs and one Chinese pair had equal question lengths. The control erased the question's ink and kept its length. No retries, answer normalization or substitute text enter the exact picture test.
+
+\microheading{Source extraction}
+We removed article components, questions, paragraphs and identifiers already nominated for the picture study. We required that a question have a uniquely located first reference outside the question itself. We excluded missing or ambiguous rendering, requests exceeding 960 visual positions and first references that could not align to a real interval of up to 96 cells. Of 1,203 eligible article pairs of question and passage, we set aside every fourth within each language, leaving 374 English and 529 Chinese. The other 300 were kept apart from the initial comparison. We accepted any exact reference spelling at a valid location. The comparison on 188 earlier English and 325 earlier Chinese articles uses two questions each. A picture is never replaced with gold ink in the evaluation.
+
+\microheading{Uncertainty}
+We report paired percentile intervals with 10,000 draws of whole articles or whole joined families within language. The picture study used PCG64 seed 8122953 and extraction used seed 821441. Both readers were evaluated on the same input within a pair. These intervals capture resampling of the selected families conditional on the trained weights. They omit variation from the optimizer, the choice of scripts and fonts, earlier development on related pages and the construction of the panels. The principal tests required all comparisons in both languages. Other intervals are descriptive.
+
+\mainpage
+\suppheading{Visual learning and selection}
+
+\microheading{Inputs and architecture}
+Shaping supplies clusters and a relation to the original bytes. A supplied picture has no spelling unless separately provided. Thumbnails derive from ink mass in a normalized field. We retain the full source image outside the neural activations. This makes the cost of the answer depend on its area and length. The smaller model packs four 32-channel cells into each attention position, or four 64-channel cells in its wider variant. It clears invalid positions between passes and uses short local connections. Each cell sees ten features of visual runs shared across the fields. A rank-32 endpoint interaction scores intervals in addition to the individual endpoint evidence. The output distribution is normalized over legal starts and lengths jointly.
+
+For cell $i$ define its group on pass $s$ as $B_s(i)=\lfloor(i+s)/4\rfloor$. The local slot is $(i+s)\bmod4$. Ignoring attention and local skips, interaction by grouping alone in passes $(0,2,0)$ connects exactly the pairs of original groups at distance at most one. A shifted group spans at most two original groups. Across a boundary choose the last real position to its left and the first to its right. They share the shifted group, giving the converse even for a short last group. Fixed groups connect only members of the same group along this path. Both models also have global paths.
+
+\microheading{Visual pretraining}
+The page training stream covers 13 collections. For each compact pretrained variant we used 2,097,152 windows of 768 positions, including all 95,181 library and 40,160 early-book windows in the small allocation. Repeats, padding and document breaks are included in the 1,610,612,736 positions. A frozen page teacher provided contextual targets. We used its canvas and interpreter to train for reconstruction and transferred soft information. Each batch comprised two microbatches of 64 windows. The shifted model trained 454,208 parameters during this phase. Its 16,384 updates took 947.4 seconds on one RTX 4090 D with 1.31 GiB peak allocated memory. This excludes the production of the teacher.
+
+\microheading{Supervised questions}
+The question stage used 67,442 training records from SQuAD and CMRC~\cite{squad,cmrc}, 433,430 presentations and 13,575 updates. The target loss is the negative log of the summed mass over correct intervals. We add half the temperature-scaled teacher divergence over legal intervals. Even the direct variant receives teacher distributions here. The shifted run took 380.2 seconds of updates, with 1.53 GiB peak allocated memory. We used AdamW with moments 0.9 and 0.95, weight decay 0.1 for multidimensional weights, unit gradient clipping, BF16 arithmetic with FP32 weights, 5\% linear warm-up and cosine decay to a tenth of the peak. Peak learning rates were 0.0012 in visual training, 0.0003 on a pretrained field and 0.0008 on new layers or a fresh field.
+
+\mainpage
+\suppheading{Free generation and validation}
+
+\microheading{Training}
+The large model starts from a page encoder and adds eight causal layers of width 384. Four layers attend to the page with shared keys and values. Its 54,752,710 parameters exclude the 908,352-parameter fixed optical encoder and the 460,117-parameter interpreter. For each training target the longest prefix matching a visible source field gives a lift. Ties use the earlier position, and structural boundaries terminate a match. This training alignment uses both sides. During generation an action is selected by the model. A learned conditional last address follows the first address of a lift.
+
+The schedule admitted 8,267,140 ordinary pairs in eleven collections and 129,440 illustrated pairs. We excluded 12,384 ordinary pairs beyond the limits of 4,096 input positions or 2,048 target actions. A row address need not represent an independent document. Additional passes emphasized extraction, transduction and illustrated work. The large model completed 165,707 updates on two RTX 4090 D boards in 5 hours and 4 minutes, exposing 34,164,584 requests, 8,656,392,405 source positions and 2,004,016,578 target decisions. Upstream optical and page training are separate expenses.
+
+\microheading{Testing}
+We retained terminal checkpoints and compared autonomous outputs before interpreting their spelling. Ordinary tests include earlier MLQA and XQuAD~\cite{xquad}, short arithmetic, the final number in MGSM~\cite{mgsm} and translation. Decision limits were 48 for passage questions and MGSM, 24 for short arithmetic, 128 for illustrated cases and lookup, and 192 for translation. A copied strip can contain several cells in one decision. Failure to stop is recorded even on a correct prefix. The special exchange test uses exact original picture bytes and end status. The older question, translation and illustration panels measure retention on known tasks. They are unsuitable for independent confirmation of newly chosen interventions.
+
+\microheading{Numerics and timing}
+If scores $s$ become $s'$ and $\ell\leq s'_i-s_i\leq h$ for every legal choice, a best-to-second gap strictly above $h-\ell$ suffices to preserve the unique winner. Indeed, the winner loses at most $h-\ell$ relative to any competitor. We checked this condition with outward numerical bounds over 192,382,981 stored legal scores. All 5,631 compact decisions were certified, with answer pixels also compared directly. This is a finite comparison on the scored requests, independent of gold accuracy. We used one pinned host core, one synchronization per timed GPU request, a warm-up and rotating method order. The resource reports separate whole-board counters from memory, time and parameter counts.
+
+\microheading{Availability}
+The \project{} links the \offline{}, the \sourcefile{evidence/stream-v1/page-encoder}{training records and results}, the \sourcefile{research/formal}{Lean sources} and \sourcefile{evidence/stream-v1/theory}{audit reports}. The article build checks hashes and reconstructs tables from the released records. Some source images, evaluation texts, outputs and model states are restricted to the research host. The open materials support an independent inspection of the reported aggregates and selected pixels, not an unrestricted reconstruction of every training run. No participants were recruited to read the pictures in these experiments. The comparisons do not estimate human performance.

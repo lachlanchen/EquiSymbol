@@ -1,0 +1,24 @@
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{blueblack}{HTML}{142A3A}
+\definecolor{bronze}{HTML}{A34927}
+\definecolor{washed}{HTML}{F4F7F8}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\project}{\href{https://github.com/lachlanchen/EquiSymbol}{EquiSymbol repository}}
+\newcommand{\offline}{\href{https://lachlan.lazying.art/EquiSymbol/reader.html?lang=en}{offline reader}}
+\newcommand{\sourcefile}[2]{\href{https://github.com/lachlanchen/EquiSymbol/tree/main/#1}{#2}}
+\newcommand{\ink}[2]{\raisebox{\dimexpr.42ex-.5\height\relax}{\includegraphics[width=#1]{images/#2.png}}}
+\newcommand{\labels}[1]{{\sffamily\bfseries\color{blueblack}#1}}
+\newcommand{\microheading}[1]{\iftechnical\paragraph{#1.}\else\smallskip\noindent\textbf{#1.}\enspace\fi}
+\newcommand{\axisname}[1]{{\footnotesize\sffamily\color{blueblack}#1}}
+\newcommand{\mainpage}{\iftechnical\else\clearpage\fi}
+\newcounter{entrymark}
+\newcommand{\entrypoint}[2]{\stepcounter{entrymark}\pdfbookmark[#1]{#2}{paper.entry.\arabic{entrymark}}}
+\newcommand{\chapterheading}[1]{\iftechnical\section{#1}\else\entrypoint{0}{#1}\section*{#1}\fi}
+\newcommand{\suppheading}[1]{\iftechnical\section{#1}\else\entrypoint{1}{#1}\subsection*{#1}\fi}
+\newcommand{\cleanurl}[2]{\href{#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\hspace{.23em}#1}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\hypersetup{pdftitle={Reading and returning glyphs before transcription},pdfauthor={EquiSymbol}}

@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{What changed in the forecast?}
+
+All 256 adjacent pairs in each translation group qualified. The two initial states agreed on all 2,048 questions. We recovered the ending predictors from the completed fits for this test only. The frozen writer read each supplied opening from a sequence of drawing actions. This keeps the input history the same size even where a single copy operation could have reproduced the same pixels.
+
+\microheading{Mean preference for the matching eight marks}
+
+\begin{center}
+\setlength{\tabcolsep}{3.3pt}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{OPUS} & \multicolumn{2}{c}{FLORES} & &\\
+System or difference & En & Zh & En & Zh & Mean & 95\% interval\\
+\midrule
+\rowsfrom ./futurealignment.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small Each entry gives the mean of $m$ or the corresponding difference. The last two columns weight the four groups equally. We used 10,000 paired draws. The second comparison shifts the hidden targets within each reply during training.}
+
+\microheading{A similarity that largely survives without a forecast}
+The direction of the teacher's change had mean cosine 0.6555 to the prediction from Ahead, 0.6468 to that from Detached and 0.5309 to the reverse of the initial state. The last direction requires no prediction of the next mark. On comparing two supplied histories, the mean raw margin for Ahead was $-0.00188$ (interval $-0.00441$ to $+0.00062$). The component parallel to the start contributed $-0.00390$. Removing it left $+0.00203$. Each of the three prespecified lower limits on the residual exceeded zero. An independent calculation reproduced the margins within $3.34\times10^{-16}$.
+
+\microheading{Variation across questions}
+Ahead preferred the matching history after projection on 285, 268, 265 and 238 of 512 questions in table order. There were no ties or zero directions. In the last group the mean remained negative ($-0.00998$ to $-0.00383$). Thus the advantage over controls was compatible with local preference for the other ending. The result concerns a small change in how the student anticipates a representation, with no corresponding gain established in free translation.
+
+\microheading{Did the writer preserve the other tasks?}
+Ahead met 23 of 28 comparisons, Detached 25 and Displaced 26. Relative to Shared, Ahead lost 17 exact English MLQA readings and 19 Chinese arithmetic answers. From the question alone it supplied a complete illustrated entry in 14 of 1,024 cases, against three for Shared. It returned 568 complete entries with the source present. The strongest evidence of a deficit here concerns access to the page. The comparison leaves open how closely a model can imitate the retrieved material when the wording changes.

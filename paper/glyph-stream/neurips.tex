@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\newif\iftechnical\technicaltrue
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\input{common}
+\makeatletter\renewcommand{\@noticestring}{Research manuscript.}\makeatother
+\title{Reading and returning glyphs before transcription\\
+\large Visual pointers, image feedback and the cost of selecting evidence}
+\author{EquiSymbol research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+A visual reader can preserve a mark exactly while discarding the information needed to choose it. We separate a compressed decision state from a lossless, addressable sequence of glyphs. An independent writer returns both correct drawings and stops before and after a role exchange on 21 of 52 English paragraphs, versus zero with erased questions. No Chinese paragraph qualified for this test. On ordinary printed English, a 2.61-million-parameter update to a pretrained visual reader increases exact answers from 31 to 106 of 172 under matched short-answer instructions. Counting correct strings inside longer replies reverses the ranking. In a separate extraction task, recurrent reuse reduces inference parameters by a factor of 106 and uncached single-core latency by a factor of 138 with native compilation. The reductions cost 23.3 and 6.6 percentage points in exact English and Chinese answers. The interventions distinguish visual transport, evidence selection and control of the response.
+\end{abstract}
+
+\section{Introduction}
+A visual model can recognize a mark, spell it, assign it a meaning or return it without transcription. These capabilities have different failure modes. A model that reads every occurrence of a character as the same token discards distinctions needed to quote a particular occurrence. A pointer over all source cells preserves that information, but its success on a page with only one distinctive image may require no understanding of the question. A generative model can appear to read correctly even if the selected image changes during decoding.
+
+We study a boundary at which the ordered input and output are both accessible sequences of glyph images. Our contributions are (i) a paired intervention on two questions and two movable source pictures, with an exact test of a free writer including its stopping decision, (ii) a visual extractor that repeatedly regroups cells while keeping the originals at their addresses, with matched accuracy and latency measurements, and (iii) an image feedback construction with a provable separation property for the quantized drawings it can issue. We evaluate the components separately to measure loss of capability. We make no claim to an unrestricted language model based on extraction or typeface matching.
+\input{body}
+\input{reporting}
+\end{document}

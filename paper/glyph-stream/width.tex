@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Which errors matter for a small pointer?}
+Low-rank adaptation~\cite{lora} and compression with activation statistics~\cite{asvd,svd} provide a way to constrain the number of extra weights. For an address distribution, a change that shifts every logit by the same amount is irrelevant. We remove this degree of freedom separately on each source. A copied image can play two roles. A response may still name the right historical subject after a substitution corrupts a different part of the quotation.
+
+\microheading{A weighted approximation}
+Let $D=A-B$ be the difference between the full and existing source matrices, using the same scale. Weight each eligible decision once, dividing its contribution to the key moment across its available positions. Let $P^2$ and $Q^2$ be the positive definite damped second moments of queries and page-centred keys, using symmetric square roots. For independent draws $u,v$ with these second moments, expanding the square gives
+\[
+ {\mathbb E}\,[u^\top (D-R)v]^2
+       =\operatorname{tr}((D-R)^\top P^2(D-R)Q^2)=\|P(D-R)Q\|_F^2 .
+\]
+Multiplication by $P,Q$ is invertible and preserves rank. Truncating the singular value decomposition of $PDQ$ at $r$ and applying both inverses therefore yields a minimizer at rank at most $r$. The optimum is for a product of moments. Actual keys and queries on the same page can depend on each other. Our later training uses their actual pairing.
+
+\microheading{Testing the next 512 families}
+The correction and its gate use $385+(384+256)r$ parameters. Rank twelve retained 99.23\% of the weighted squared singular values. Fitting on the same examples took 193.2\,s on a single RTX 4090 D. The next 512 families in the original order included 228 with two unfamiliar pictures. Of all 512, 294 had other training material. The lookup panel remains the same. Each column has 1,024 questions.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Strict}&\multicolumn{2}{c}{Cited}&\multicolumn{2}{c}{Earlier lookup}\\
+Method& Dev& Test& Dev& Test& Strict& Cited\\
+\midrule
+\rowsfrom ./widthfit.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The smaller correction retained 1,758 of 1,761 strict successes and passed all 22 specified checks. The unrefined writer passed 1,353. Its 54,752,710 weights dominate both versions. Replacing the 82,305 extra weights by 8,065 saves only 0.14\% overall. On the first 64 earlier lookup questions, median time across three passes on one CPU core was 64.21\,s for Full and 63.45\,s at rank twelve. At 636 of 638 revised sites the two chose the same address. One of the remaining two returned the same picture.

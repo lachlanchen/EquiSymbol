@@ -1,0 +1,37 @@
+\mainpage
+\suppheading{Length uncertainty limits the effect of indexing}
+
+For each question let $Z$ be the state before the first reply and $N$ the number of visible marks in a short answer. Conditional on a fixed state $z$, let $A_j$ count marks from the beginning and $B_j$ from the end. Each is vacant at $j>N$. For clarity, answers $\mathtt{a}$ and $\mathtt{ab}$ with equal probability require one bit of parallel prediction in the first order and two in the second. Changing $\mathtt{ab}$ to $\mathtt{ba}$ reverses the advantage.
+
+\microheading{Fixed representation}
+For $K$ slots let $R_A$ and $R_B$ be the minimum sums of marginal log losses over unrestricted parallel classifiers at $z$. These are sums of marginal entropies. The target slots may be dependent. At a fixed length, counting from either edge only permutes the slots. Subtracting the two decompositions into conditional entropy and mutual information gives
+\[
+  R_A-R_B=\sum_{j=1}^K\{I(A_j;N\mid z)-I(B_j;N\mid z)\}.
+\]
+Consequently the two directions have equal optimal costs when length is known.
+
+\microheading{A sharp bound}
+Let $b_j=\Pr(N\ge j\mid z)$ and let $w_j$ be the law of length given $z$ and $N\ge j$. Give an always vacant position zero weight. Then
+\[
+ |R_A-R_B|\ \le\ \sum_{j=1}^K b_j H(w_j).
+\]
+The occupancy entropy of each slot is common. Among occupied marks, the entropy sum conditional on length is also common, since each active slot carries weight $\Pr(N=n\mid z)$ at length $n$. Each residual is a sum of mutual informations between the occupied mark and length, weighted by $b_j$. Each sum lies between zero and the stated bound.
+
+Take a list of $K$ distinct marks and return its first $N$ marks. Counting forwards, every occupied position has a fixed value. Counting backwards, each occupied position identifies $N$. This attains the bound for any length mixture. Reversing every prefix gives the opposite sign.
+
+The result concerns a sum of losses. Divide by six for the auxiliary average used here. An affine layer can have approximation error and its gradients can change the representation. The result gives no direction of improvement in free writing. We checked the identity and bound with finite sums in Lean 4.12.0 and tested attainment separately.
+
+\microheading{A change of sign on training strips}
+We counted 589,824 arithmetic draws, once per pair of English and Chinese questions. Each summary treats the indicated information as $Z$. Costs are bits per answer. Known gives the common cost with length supplied.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Information & First & Last & First $-$ Last & Known & Bound\\
+\midrule
+\rowsfrom ./edgecost.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+For addition alone, starting with the first mark saved 0.1595 bit. Within each of three operand bands, starting with the last mark saved 0.661 to 0.670 bit. Pooling the bands changed the marginal law at each position enough to reverse the sign. A second implementation checked every equation and the occupied positions directly. The writer receives neither label.

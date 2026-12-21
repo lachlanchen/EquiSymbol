@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{Predicting the ink that a question needs}
+
+When two questions concern the same page, what representation would distinguish the passages that answer them? We adapted the idea of predicting hidden visual representations~\cite{ijepa,vljepa,tcjepa} to the difference between the two answers. This experiment used supervised pairs. It tested a training objective within our own reader.
+
+\microheading{Two holes on the same page}
+For each training pair, we hid every occurrence of each accepted answer on a second copy of the passage. The union of both sets was hidden for both questions. We suppressed all layout features in that copy. The two questions remained visible. The positions and lengths of the holes could still give clues, but neither question received an indication of which hole to use.
+
+A frozen visual encoder read the intact passage without a question. We averaged its 256 channels at the locations for each answer, obtaining $t_1$ and $t_2$. Denote by $h_i$ the mean of the question states after the reader saw question $i$ with the damaged passage. For $N(x)=x/\max(10^{-4},\|x\|_2)$ the paired loss was
+\[
+  1 - N\big(W(h_1-h_2)\big)^\top N(t_1-t_2).
+\]
+A shared offset in either representation cancels. Equal question states incur loss one. We divided the sum over pairs by the number of requests in the batch. We discarded the 65,536 weights in $W$ and the target pass before reading the original evaluation pages.
+
+\microheading{An earlier point of entry}
+Both fits also applied the interaction and location losses to the intact page. We trained the input layout projection through six recurrent passes, keeping the recurrent matrices fixed. Early gave the paired prediction loss zero weight. Missing included it. The fits adjusted the same 1,598,434 inference parameters. They took 580 and 584 seconds (168.25 and 169.48 kJ on the board), with 20,954 updates apiece. The counts use the preceding definitions. Erased gives location hits with the question removed.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+View & Reader & Hits & Both & Erased & Text\\
+\midrule
+\rowsfrom ./learningholes.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The mean paired change for Missing over Early was $-0.10$ percentage points (95\% interval $-0.78$ to 0.59). Early gained 2.10 points on individual questions over the original reader (0.68 to 3.52) and 1.07 points on pairs ($-0.39$ to 2.54). The 98 answers found on clean pages with no question, up from 27, illustrate how individual accuracy can improve without establishing better correspondence. We retained the original reader.

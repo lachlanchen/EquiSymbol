@@ -1,0 +1,30 @@
+\mainpage
+\suppheading{Transfer to new questions and fonts}
+
+We made two printings of 385 articles with two questions each. \href{https://proceedings.mlr.press/v119/miller20a.html}{SQuADShifts} supplied 192 English news and 149 review articles. \href{https://github.com/UKPLab/m2qa}{M2QA} supplied 24 Chinese news and 20 review articles. We checked titles, questions and long passages against earlier tests and 9.26 million pretraining records. External pretraining overlap remains possible. Direct used these articles for confirmation. The phrase experiment specified the same articles before scoring Direct.
+
+A sequence of pictures can inherit a word representation without making the word an indivisible answer. We assigned each visual key 96 one-byte indices into learned tables. Bound transferred the assignments from \href{https://huggingface.co/microsoft/Multilingual-MiniLM-L12-H384}{multilingual MiniLM}. Permuted began with the same tables and contextual blocks but shuffled the assignments. Each reader saw 335,002 training questions three times. We removed six of twelve blocks progressively in the first traversal. On the printed articles, 945,934 marks occupied 272,170 positions for attention. The final endpoints still refer to individual marks.
+
+For run $u$, with local start scores $a_i$ and a run score $s_u$, we score position $i\in u$ by
+\[
+ s_u + a_i-\log\sum_{j\in u}\exp a_j.
+\]
+Exponentiating and summing within $u$ gives exactly $\exp s_u$, regardless of the length of the run. The identity precedes joint span scoring and masking. A restriction to whole runs would have made every accepted span unreachable for 4,581 training questions.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Print & Model & Site & Pair & Text & Both & Control & Mean (\%) & Pass (s) & ms \\
+\midrule
+\rowsfrom ./readingphrases.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Site and Pair count correct locations on 770 questions and both locations on 385 articles. Text and Both use complete spellings. Mean weights the four collections equally. Control counts locations when question content is erased, or correct spellings without the page for Qwen3-VL-2B. Pass and request medians include the camera, selection and spelling or generation, on one RTX 4090 D. Each of three warm passes starts each of 128 requests from its PNG bytes.
+
+\microheading{What the visual correspondence contributes}
+For both locations correct, Bound gained 10.46 points over Permuted on the first print (95\% interval 5.29 to 15.67) and 9.21 on the second (4.31 to 14.02). Against Interaction it gained 13.13 (8.01 to 18.50) and 9.68 (4.51 to 14.93). We used 10,000 resamples of whole articles within each collection. Direct gained 1.14 ($-2.62$ to 4.24) and lost 0.15 ($-3.33$ to 2.51 for Direct minus Interaction).
+
+Bound used 20,519,132 learned entries including the camera, optional pen and 3,145,728 one-byte assignments. It gained 16.57 and 15.53 points over Qwen on mean spelling. Chinese news on the serif print gave 14 correct spellings in 48 questions against 11, with a lower difference limit of $-6.25$ points. The required floor was $-3$ in every collection. Bound produced just six and five correct spellings on the forty Chinese review questions. These results establish an advantage of the visual mapping for selecting answers. They leave broad language ability and matched hundredfold savings unresolved.

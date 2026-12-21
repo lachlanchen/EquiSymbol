@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{Implementation checks and limits}
+
+\microheading{The English timing question}
+Figure~\ref{fig:solar} reproduces the other authored prompt. The full reader selected the article and noun together. The compact reader selected only the noun. Two selections can therefore disagree on their first image despite giving the same answer to a human reader. We retain the registered grading rule.
+
+\begin{figure}[!ht]
+\centering
+\begin{tabular}{@{}ll@{}}
+\axisname{Passage} & \ink{.755\linewidth}{solar-source}\\[4pt]
+\axisname{Question} & \ink{.598\linewidth}{solar-question}\\[6pt]
+\axisname{Full reader} & \ink{.128\linewidth}{solar-pages}\\[4pt]
+\axisname{Compact reader} & \ink{.065\linewidth}{solar-native}\\
+\end{tabular}
+\caption{\textbf{A difference of four cells.} The full reader returned seven letters and a space. The compact reader returned four letters. These timings used typed input, so the software could read the spelling at the chosen location after selection.}
+\label{fig:solar}
+\end{figure}
+
+\microheading{Paired comparisons under training exposure}
+The initial comparison on the 903 additional articles preceded the later comparison of architectures on those same articles. The results of later comparisons on that set are therefore development evidence. We keep both signs of every contrast and count an answer only under the same stopping rule as its control. An inspection of the saved replies after a failed criterion can identify a useful next intervention but cannot make its evaluation independent.
+
+\microheading{A finite budget for a stamp}
+We apply a 96-to-256 linear map at the root. Another projection reduces 96 coordinates to 48, a modulation vector for the group multiplies these coordinates by $1+\tanh(e_j)$, and a single 48-to-256 map scores the valid leaves. All 192 modulation vectors enter the count. Thus $256(96)+48(96)+192(48)+256(48)=50,688$. The source file of 37,729 stamp rasters contains 9,658,624 intensity bytes before compression. These fixed data are necessary for painting even though they are absent from the parameter count. Among the physical classes, 214 correspond to more than one label. No function of that single stamp can name all labels correctly.
+
+\microheading{A mode can lie outside the most likely group}
+A two-picture group of mass 0.6 that divides evenly gives each picture only 0.3. A singleton of mass 0.4 wins. For exact search we retain all groups whose mass could equal or exceed the best individual mass so far. This preserves ties. An unfortunate distribution can still require all groups. With a centered basis, zero-state equality and number of predicted classes are separate from the rank of the score matrix.
+
+\microheading{Audit scope}
+The Lean results establish the stated algebraic implications. Numerical restoration, transfer across input forms, training and model quality are separate experiments. The public article ledger binds the deposits used to reconstruct each table, including the measured elapsed times, and identifies the exact original image files used for each figure.

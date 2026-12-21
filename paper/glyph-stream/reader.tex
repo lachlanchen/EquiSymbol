@@ -1,0 +1,26 @@
+\mainpage
+\chapterheading{Compressing the decision, preserving the evidence}
+
+A reader that only quotes can dispense with a text vocabulary, a generative decoder and an image synthesizer. It must still locate evidence. We compared a full visual reader with a compact reader trained to imitate its distribution. Each selected a contiguous interval of at most 96 cells. Every legal position was eligible within a joint question and passage limit of 960 cells. The response was the interval of original images recovered from its encoded address.
+
+The full model takes 256 area averages and 128 learned optical measurements per cell. The compact model sees the area averages, position and evidence of repeated visual sequences in the request. Four consecutive cells enter different channels of the same attention position. A pair of attention blocks sees the whole sequence. We reuse the blocks three times. On the middle pass we move the group boundaries by two cells. Thus a character at the right edge can share a group with its next neighbour without another set of weights. Global attention remains available in the fixed-boundary control.
+
+\positiontable
+
+We measured each endpoint once on 903 additional MLQA articles, one eligible question per article. A correct location matches an interval for any accepted spelling. Short passages are overrepresented. The small reader gained 20 and lost 107 English answers relative to the full reader. The paired difference was $-23.3$ percentage points (95\% interval $[-28.6,-17.9]$). In Chinese it gained eight and lost 43, a difference of $-6.6$ points $[-9.3,-4.0]$. Both missed the planned three-point tolerance. Relative to blank questions the compact model gained 24.3 points $[19.5,29.1]$ in English and 1.7 points $[0.2,3.4]$ in Chinese. The position of a group boundary made little absolute difference on these articles. The wider model recovered some ground at nearly four times the size.
+
+\rivers
+
+\mainpage
+\chapterheading{What a hundredfold reduction buys}
+
+The compact visual reader used 0.94\% of the full reader's inference parameters. Both measurements include the model that inspects each supplied glyph. Neither includes the process that cuts up a photograph. We measured the time from anonymous, segmented pixels to the original cells at the chosen address. Each model received the same 64 requests, including two questions on each of 16 articles per language. Each timed answer had to match its own earlier result.
+
+\clocktable
+
+On a single Intel Core i9-14900K core, moving from the full to the compact network in the same framework reduced time by a factor of 67.9. Native compilation with AVX2 brought the total reduction to a factor of 137.8. The latter is a comparison of complete implementations. With passage measurements already cached the corresponding ratio was 39.9. On a single RTX 4090 D the uncached gain within the shared framework was 3.7-fold. The 106.3-fold parameter change does not predict any one of these times. Memory traffic, repeated passes through shared weights, parallelism and the cost of converting the input all affect elapsed time.
+
+For the compact reader we checked the native CPU implementation against the original floating-point decisions on 5,631 requests. Every address and every returned image agreed. The compiler cost 1.25 seconds once, outside the warm measurements. The first uncached process with an existing native binary took 0.188 and 0.144 seconds for the first Chinese and English requests. The full process took 2.974 and 2.290 seconds respectively. These measurements exclude a network server and the time taken by a user to supply the page.
+
+\microheading{Reading through different interfaces}
+The same requests can start as typed text, byte sequences, either of two tokenizations, framed pixels, a sheet of pictures or a binary stream. We compared the 64 requests across all seven forms. A token boundary inside a multibyte character need not become a visual boundary. Where text is available the display can project the selected pixels back to the source spelling. Where it is absent the response is the image itself. Each of 27,574 cells survived all seven routes. The reader can run locally in a browser. Its compactness makes inspection practical even though its mistakes (Fig.~\ref{fig:river}) rule out using it as a substitute for the full reader.

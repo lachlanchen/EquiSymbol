@@ -1,0 +1,20 @@
+\subsection*{What if both readers are told to be brief?}
+We tested each printed passage with two questions and repeated both with an unrelated page. We compared the ordinary request with the same instruction added to each model, \emph{Copy the shortest continuous fragment of the page that answers the question. Return only that fragment.} The \sourcefile{evidence/stream-v1/visual-quote/protocol.md}{cross-language screen} gave 86 additional English MLQA articles, six Spanish and nine German. No further Chinese article qualified. Pretraining exposure is unknown.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Reader & Request & Exact & Contains & Valid & Both & Swap & Strict\\
+\midrule
+\rowsfrom ./copy_accuracy.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three counts refer to 172 responses to the original English pages. Contains requires the answer anywhere within a valid completed reply. Both counts articles with two exact answers. Swap counts individual exact matches after exchanging passages. Strict counts articles with both original answers exact and neither exact with the donor page. The same request for brevity leaves 26 strict article gains and no losses for Write, a difference of 30.23 percentage points (paired 95\% interval 20.93 to 39.53). The original model includes the answer more often, but often in a longer response. Adding the instruction to Write alone gains five articles and loses three. We retain the ordinary prompt. No condition passes a strict article in either further language.
+
+\paragraph{Returning a region.}
+The separate \sourcefile{evidence/stream-v1/visual-quote/README.md}{early quotation predictor} learns two linear projections of width 64 on the frozen prompt and page states before language block 18. From a softmax of scaled cosines it selects a $3\times7$ window with the highest predicted mass. We fitted its 262,144 parameters on the original 13,888 presentations. Training minimised divergence from the distribution of answer locations, squared error of the predicted mean visual state, or their sum. Each window must cover at least half its answer's character area and strictly more than the partner window contains of that same answer. The three methods passed both questions on 39, 35 and 41 further English articles. The first was selected on earlier articles. It captured 62.67\% of the answer area on average with 4.51\% of the page, compared with an expected capture of 5.22\% at random. It contained the entire answer in 56 of 172 trials. Of the 31 strict articles with ordinary Write, only 21 passed the region test too. A map merits separate evaluation from the writing it accompanies.
+
+All four answer conditions and all three maps were closed before opening the additional references. A \sourcefile{evidence/stream-v1/asked-to-copy/verification.json}{second calculation} verified the 202 question addresses in the publisher's archive, all 1,616 writing trials and 72 paired intervals.

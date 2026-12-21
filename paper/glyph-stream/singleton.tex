@@ -1,0 +1,17 @@
+\mainpage
+\suppheading{What changes when the requested answer is one picture?}
+
+Suppose that the reader asks for a particular seal form. One picture suffices. This gives the writer information about the format of the reply. It tells the writer neither which image to produce nor where to find it. A free answer may give several pictures, print a name or ask for another page. We keep those outcomes separate.
+
+\microheading{A probability on visible answers}
+For a given cell $x$, collect every first route $r$ that starts with its exact width, height and RGBA values. A route is either one drawing or the start of a quotation. Let $p_r$ be its initial probability and $a_r$ the part spent on a single cell at this step. For a drawing $a_r=p_r$. For a quotation the second factor is the conditional probability that its two endpoints coincide. Denote the probability of stopping immediately after that single cell by $t_r$. Then
+\[
+  S_x=\sum_{r\to x}a_rt_r\ \le\ A_x=\sum_{r\to x}a_r
+       \ \le\ P_x=\sum_{r\to x}p_r .
+\]
+Only $S_x$ counts a complete single-cell answer. Copies of identical cells share a stop factor if their measured feedback agrees. A drawing that looks identical can produce a different recurrent input. We evaluate its stop probability separately. There is no restriction to the two marks used to construct a question. The competition includes every visible input cell and all 37,729 drawings.
+
+\microheading{A stopping rule for search}
+Visit candidates in descending order of $A_x$. A measured $S_x$ exceeding both every measured rival and the largest remaining $A_y$ is a unique maximum among one-cell replies. Every particular longer reply beginning with a measured $y$ has probability at most $P_y-S_y$, including for $y=x$. Its paths are disjoint from those yielding just $y$ and a stop. For an unchecked $y$ use $P_y$. If $S_x$ also exceeds all these bounds and the probabilities of an initial stop or other control, it beats every competing finite visible reply. This \href{https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/one_picture.md}{sufficient condition} treats requests and field boundaries as visible events. We use a strict margin of $10^{-6}$ in natural log units at the recorded precision.
+
+We inspect eight distinct cells at a time up to 64 and count unresolved decisions as incorrect. The primary comparison is the change from $A$ to $S$ in the proportion of pages with all four assignments correct for Shared. We also compare $S$ on intact questions with $S$ on erased questions. We resample articles within the three original strata and keep the original stratum proportions. The pages have been evaluated before. This comparison tests a decoding rule on a known task.

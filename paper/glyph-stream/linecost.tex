@@ -1,0 +1,18 @@
+\mainpage
+\suppheading{How many passes does a long line require?}
+
+A narrow strip of closely set print can demand more memory than a page of large letters. A line of very small print becomes long when the reader normalizes its height. Consider a normalized band of $2n$ pixel columns. The detector evaluates $n$ sites, each centred at an even pixel. Our browser kernel holds at most 512 sites per call.
+
+\microheading{A sharp limit for independent tiles}
+A column includes all heights and channels. An extra flag distinguishes a missing column from a present one. A local rule of stride $s$ and radius $r$ gives identical results at two sites whenever the windows of radius $r$ at their centres agree after translation. A following stride-one rule of radius $q$ raises the radius to at most $r+sq$. The first operator in our reader has stride two and radius one. Four convolutions add eight pixels, and three residual branches of two convolutions each add twelve. The optical code uses these features directly. The location head needs two additional pixels on either side.
+
+A crop of sites $[a,b)$ contains pixels $[2a,2b)$. The most distant required pixels for site $i$ are $2i-23$ and $2i+23$. At an interior seam this requires twelve extra sites on the left and eleven on the right. At the real page edge the padding already agrees. These margins are necessary for a guarantee over all such rules. A rule reading just the most distant required real column can distinguish a shorter crop from the original even on a constant line.
+
+For $n>0$ the least possible number of independent calls contributing consecutive output intervals is
+\[
+  \max\left(1,\left\lceil\frac{n-23}{489}\right\rceil\right).
+\]
+Indeed, after $j$ calls, either $n\le489j+23$ or the exclusive end of the computed prefix is at most $489j+12$. In the latter case the next crop starts at or before $489j$. Its right edge is at most $489j+512$. Either it reaches the end, or it must leave eleven sites for the next crop. This proves the invariant by induction. Starting at zero and advancing each crop by 489 sites until it reaches the end attains the bound. One suppression step over the assembled line retains the original competition between peaks.
+
+\microheading{Scope of the saving}
+At 32,768 pixels the earlier 256-site core needs 64 calls and the new schedule needs 34. Repeated sites fall from 1,512 to 759, reducing the total number of sites evaluated by 4.21\%. These are operation counts for the detector. The proof allows arbitrary deterministic operations on each neighbourhood. Reusing hidden features across calls or exploiting specific weights may change the bound. The accompanying Lean proof covers local composition, the margin conditions and optimality. Execution tests separately check all 16,384 supported widths and compare the actual numerical arrays on 16 fixtures.

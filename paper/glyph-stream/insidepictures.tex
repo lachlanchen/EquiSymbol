@@ -1,0 +1,33 @@
+\subsection*{Text and pictures in the same question}
+A drawing can occupy a single cell in the stream while retaining hundreds of visual positions in the reader. We grouped adjacent cells that the visible alphabet can reproduce exactly. Each group entered the reader in its original spelling. Each intervening rectangle kept its own grid. The same transformer then attended across the mixed sequence. The reader can still accept a page with regions, or a typed sentence without a picture.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Adapted}&\multicolumn{2}{c}{Frozen}&\multicolumn{2}{c}{Adapted cost}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Presentation & Letter & Right & Letter & Right & Positions & ms\\
+\midrule
+\rowsfrom ./card_order.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+We chose 17 \href{https://arxiv.org/abs/2311.16502}{MMMU} subjects before opening their questions. We used all 487 illustrated multiple-choice validation items and omitted the 23 open questions. The columns give complete single-letter responses, correct answers, total input positions and median warm response time. Adapted uses the existing prediction update. Frozen uses the untouched backbone. Neither received training on these items in this study. Earlier exposure is unknown.
+
+The adapted reader gained 119 answers and lost 52 against the larger single image. The difference was 13.8 percentage points (paired 95\% interval 8.6 to 18.9, 486 groups). Replacing pictures within subject cost 44 answers. Moving all pictures to the front changed 371 inputs while preserving their image tensors and all written words. It gained eight answers overall (interval $-1.2$ to $4.5$ points). Separate grids and recoverable spelling helped together. Their exact order showed no measurable advantage. Collecting the compact, large and interleaved runs took 42.9, 57.9 and 50.5 seconds, respectively.
+
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+Note A & Note B\\
+\ink{.414\linewidth}{train-page-0} & \ink{.414\linewidth}{train-page-1}\\[2pt]
+English, A before B & English, B before A\\
+\ink{.20\linewidth}{en-notes-answer} & \ink{.19\linewidth}{en-reversed-answer}\\
+\multicolumn{2}{c}{Chinese, either order}\\
+\multicolumn{2}{c}{\ink{.132\linewidth}{zh-notes-answer}}\\
+\end{tabular}
+\end{center}
+
+In a separate \sourcefile{evidence/stream-v1/mixed-reading/examples/README.md}{browser check} we asked for Li Ming's Saturday destinations in the order of the notes. A gives Wuhan and B gives Suzhou. Both English requests elicited the two cities in reverse order. In Chinese the model returned Suzhou alone. The browser and direct calls agreed on all four replies. Reloading the two original input streams reproduced the same errors.

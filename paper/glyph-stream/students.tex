@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{A smaller body with the same drawing alphabet}
+
+The weight saving from sharing pen parameters is limited when the reader and decoder carry most of the weights. We therefore designed a second comparison that changes the body. The small writer encodes groups of four glyphs at width 160 and uses six page layers and five causal layers, each with five attention heads and inner width 384. Both students start with the same learned pen from Shared. They share its frozen camera and the original writing alphabet. The body starts afresh. The 256-dimensional interface allows the pen to pass from teacher to student unchanged at initialization.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Learned weights at inference & Shared & Small\\
+\midrule
+\rowsfrom ./bodies.tex
+\midrule
+Total with interpreter & 56,051,707 & 5,476,147\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ratio is $10.24$ including the interpreter. Both require the same picture bank. Neither teacher computation during training nor the byte cost of the rendering and interpretation assets enters this ratio.
+
+\microheading{Two training signals}
+Solo learns from the supplied visual programs. Guided also learns from a frozen Shared writer, building on distillation and intermediate targets~\cite{kd,fitnets}. We use an online teacher on a clean history up to the current decision. The student sees the same source with the usual corruption of preceding answer marks. This allows a comparison at every step of a supplied reply without generating a new training sentence~\cite{seqdistill}.
+
+In Guided the teacher and label cross-entropies each carry half the original weight. We match the action distribution on every real decision, the first and conditional last position given the correct start on copies, and the entire picture law on drawings. We also charge cosine distance with coefficient 0.1 at the drawing interface and at the encoded page, averaged over real source positions and weighted by the number of real decisions. The comparison estimates the combined effect of these hints.
+
+\microheading{Control for inherited knowledge}
+The teacher saw the same underlying supervision. Its pen supplies learned features even to Solo. The comparison asks what additional guidance achieves at a fixed small inference size. The registered schedule requires 165,707 updates, 34,164,584 presentations and 2,004,016,578 non-padding decisions per student. Both use the original page order, two logical halves, view seeds and AdamW groups. Separate translation checks use another 224 bilingual pairs after excluding both earlier panels.

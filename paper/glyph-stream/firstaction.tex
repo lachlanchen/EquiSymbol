@@ -1,0 +1,14 @@
+\mainpage
+\suppheading{Learning when to open an illustrated entry}
+
+The Shared writer reached three correct records in 1,024 autonomous visits. With the right article in view, it met the full criterion on 567 requests. A separate visual pointer reached 934 correct entries when given the task explicitly. We therefore test whether the question can tell the pointer when to act.
+
+\microheading{Training actions}
+We use the first assistant action recorded in a training dialogue. A request for an article counts as positive. An ordinary answer counts as negative. This labels an observed action. It cannot establish that the article was necessary or sufficient. We require an initial user request containing one to 256 cells and an observable first supervised response. We remove duplicate questions, cases with conflicting actions for the same sampled ink and the 256 illustrated evaluation families.
+
+A hash of the original training family assigns a fifth of the space to an internal check before sampling. A fixed permutation of up to 100,000 retained rows per task supplies up to 2,048 fit and 512 check examples per task and action, at most one per family in each cell. The archive covers historical writing, pronunciation, English word origins, meanings, morphology, affixes, books and direct language and number work. Earlier exposure of the underlying model and repeated forms of instruction limit this comparison.
+
+\microheading{One decision from the pointer pass}
+The existing reader computes 96 channels at each position. We concatenate the mean, population deviation, maximum, minimum, first and last state. After absorbing the fitted standardization into a linear score, the decision uses 577 coefficients including the intercept. We fit weighted logistic loss with equal total weight per action and add 0.0005 times the squared norm of the standardized slopes. Only a strictly positive score triggers a visit. The pointer must still find the physical title interval. Only an available page can accompany the answer.
+
+Length alone and four order-independent summaries of the projected images are fitted controls. The latter have no access to positions or contextual interactions. We compare balanced accuracy with 10,000 paired draws of families. The other tests ask how often the learned decision needlessly requests an article and which previously successful replies remain reachable. A reachable reply is credited separately from a new generation.

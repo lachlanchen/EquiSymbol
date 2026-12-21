@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{Where the smaller reader loses information}
+\label{sec:narrow}
+
+Can a student keep the teacher's twelve stages using fewer weights per stage? We retained eight attention heads and 704 hidden units in each block. Both students replaced the average contribution of deleted channels. Project also estimated the missing variation from channels still present, using weighted least squares on 917,841 training positions. This follows the strategy of compensating for deleted channels in structured pruning \cleanurl{https://proceedings.neurips.cc/paper_files/paper/2023/hash/ced46a50befedcb884ccf0cbe8c3ad23-Abstract.html}{(ZipLM)}.
+
+\microheading{Which channel errors matter?}
+An error common to every channel vanishes under layer normalization. Let $P$ subtract the mean, $z$ the teacher input to normalization, $e$ the perturbation and $a^2=\|Pz\|^2/d+\epsilon$ for width $d$. For gain $\gamma$ the squared deviation after normalization is at most $4\|\gamma\|_\infty^2\|Pe\|^2/a^2$. To see this, append $\sqrt{d\epsilon}$ to both centred vectors. Their normalized directions have norms $\sqrt d$. If their squared distance is $s$ and the two scales are $a,b$, then $4\|Pe\|^2-a^2s=(4d-s)(a-b)^2+(b^2+2ab)s\geq 0$. Thus the \sourcefile{evidence/stream-v1/normalized-reading/theory.md}{local error bound} gives greater weight to positions of low variance.
+
+On the next 3,985 training questions Project reduced local squared error at all 24 branches. Before further training it located 2,328 answers against 1,536 for Mean and 2,850 for Deep. Each compact student then took 32,388 updates on the same 335,002 questions per traversal.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Sans serif}&\multicolumn{4}{c}{Serif}\\
+Reader & EN & ZH & Both & ms & EN & ZH & Both & ms\\
+\midrule
+\rowsfrom ./preserve.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+On a reused panel of English comments and Chinese fiction, EN and ZH count spellings among 256 questions each. Both counts articles with two correct locations among 256. The clock is median time per request in three runs of 64. Against Mean the spelling gains of Project were 0.00 and 0.59 points, with 95\% paired intervals of $[-1.95,1.95]$ and $[-1.56,2.93]$. Against Bound the interval for both locations on serif reached $-5.08$ points, below the $-5$ limit. Compression to 21,124,316 entries preserved more Chinese answers than Bound at a cost to English answers and speed.

@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{How much supervision does one pass contain?}
+
+A drawing, a source interval and a stop each occupy one decision. A returned interval may supply several letters or an unfamiliar picture. Dividing run time by the number of visible letters therefore answers a different question from dividing by the number of supervised decisions. We use the latter denominator to compare execution on a fixed action schedule.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Seconds & Board MJ & Peak GiB & Decisions/s\\
+\midrule
+\rowsfrom ./writingschedule.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small Each condition completed 45,147 updates on a single RTX 4090 D. Peak denotes allocated device memory. Energy is the change in the board counter during each measured session. This includes concurrent board activity. It excludes the host, all earlier training and the separate verification and inference passes.}
+
+\microheading{Counting decisions}
+We reconstructed 8,396,580 request presentations per continuation, including repeats. Of these presentations, 129,440 used illustrated training material. The two physical partitions of each batch contained 564,935,430 drawing positions, 58,741,948 source returns, 8,396,580 ends, 1,029,273 requests to find an entry and 1,029,273 field decisions. They sum to 634,132,504 supervised actions. We excluded 80,294,816 ignored positions.
+
+Moving forward by eight left 577,204,136 available targets. Of these, 1,105,814 belonged to a response with only one eligible position. Within such a response, the control permutation cannot move the target. On the remaining 576,098,322 positions it changes the address. A different address can still give the same representation.
+
+\microheading{Recount and limits}
+One independently regenerated permutation applied to the first three conditions and a second to the three forecast conditions. We checked each logged block against these arrays, the full count, the optimizer steps and moments and each terminal model. Each continuation finished in one session. The six sessions took 9.81 device hours and 10.435 MJ. The two CPU audits used one core without swap and peaked at 6.38 GiB of group memory. This verifies consistency between the logs and the surviving states. It cannot establish the value of every intermediate weight.
+
+Shared used 14.8\% fewer learned writer parameters than Dense and completed the same schedule in 12.8\% less time. Each forecast continuation took longer than Shared. Removing the prediction head eliminates it from inference but leaves the cost of computing its targets during training.

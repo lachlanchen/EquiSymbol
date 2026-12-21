@@ -1,0 +1,32 @@
+\mainpage
+\suppheading{Does the reader learn the glyph or its occurrence?}
+
+A teacher that sees a clean line can supply a different target for each occurrence of the same glyph. We separated these two sources of information. Each of four continuations took the same 13,200 updates from Predict. Repeat revisited the original lines. Print saw a different rendering on three of four visits. Context added a cosine loss against the fixed teacher's 96-dimensional feature at the corresponding centre in the original printing. Hidden and visible nonspace positions each contributed their mean with weight $1/4$. Rotate used the same targets, shifted cyclically within each glyph by a fresh uniform offset per epoch. All four readers had 247,220 parameters at inference.
+
+\microheading{Results under a change of question and print}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+Questions & Language & Face & Predict & Flat & Repeat & Print & Context & Rotate\\
+\midrule
+\rowsfrom ./mentions.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry counts correct subjects out of 256. The first panel informed the choice of Ming. The second changed the questions and rendering while keeping the underlying subjects. Its monospaced typefaces were absent from the additional printings. Both panels permitted font fallback. We resampled the 256 subjects per language with both reworded views together. The intervals below describe subject variability at one seed. The unit is percentage points.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Difference & English, 95\% interval & Chinese, 95\% interval\\
+\midrule
+\rowsfrom ./deltas.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Additional printing helped both languages. Correct pairing of occurrences showed no clear gain over rotation. Context tied Rotate on both English settings and its lower limit in Chinese was zero.

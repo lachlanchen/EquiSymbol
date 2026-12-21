@@ -1,0 +1,19 @@
+\subsection*{Which mistakes survive a successful lookup?}
+We asked about 64 Chinese characters and 64 English entries from distinct further families in the \sourcefile{evidence/stream-v1/consultation/README.md}{local reference collection}. Each entry supplied a Chinese question and a different English question. We presented these in type and again as pictures in another font with simulated damage. A pair requires both complete values and two natural stops, ignoring case, normalising Unicode by NFKC and collapsing whitespace. Lookup also requires a correct opening. Every condition used the same weights.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Entry & Prompt & Alone & Lookup & Given page & Next page\\
+\midrule
+\rowsfrom ./book_fields.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row counts pairs out of 64. The 95\% paired intervals for lookup against either control without the correct page all exclude zero. There were 493 correct openings, eight incorrect openings and eleven misses. Of 512 individual answers, 35 were correct alone, 356 with lookup, 371 given the right page and 19 given the next page. In one browser example the reader counted nine historical forms of fire. The actual page had nine rows and only five drawings.
+
+We trained a \sourcefile{evidence/stream-v1/visual-evidence-selection/README.md}{visual selector} with 1,371,224 parameters on 32,768 question pictures from 4,096 separate entries. It scores each heading against the request and keeps the title and selected rows, in sequence. No selection retains the full page. On the same 512 questions it kept the target row on 482 correct openings. Accuracy still fell by 4.69 points (95\% interval 0.98 to 8.40 points, resampling entries). There were 22 gains and 46 losses. In 43 losses the desired row was the only row chosen. This changes both context and visual scale. Selection for the other question in the pair gave 133 correct answers.
+
+On 128 other entries previously used to test order, counting drawings improved from 21 to 66 in English. The Chinese wording always retained the full page and scored 14 in both conditions. Moving the selection by one row gave 18 and 14. Each language had one question form, limiting comparisons between languages. Only four entries received correct counts in both languages with selection. We retained the full page.

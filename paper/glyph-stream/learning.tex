@@ -1,0 +1,31 @@
+\mainpage
+\suppheading{Predicting what the question changes}
+A mark can have two roles. Its identity may matter when quoting an answer. Its relevance to a question may be predictable from neighbouring marks even when its identity is unknown. We trained the reader to predict this second property, leaving the original images available for quotation. Joint-embedding predictive architectures learn representations of missing regions~\cite{ijepa} or answers~\cite{vljepa}. Text conditioning has also been used to guide visual prediction~\cite{tcjepa}. Here both inputs are pictures and the prediction target is a difference at the same site.
+
+\microheading{A local intervention}
+Let $h_i(q,p)$ be the 64-dimensional state of a moving copy of the reader at position $i$ on the fully visible page $p$. Replace the question $q$ by white cells of the same length and suppress all explicit matches. Define the target as
+\[
+d_i=h_i(q,p)-h_i(\emptyset,p).
+\]
+Any term depending on $p$ and $i$ alone cancels. An association between question and page shapes can survive. The subtraction cannot on its own isolate semantic content. The target copy receives exponential updates with decay 0.996 and no gradient.
+
+We hid each successive block of eight passage glyphs with probability one quarter and sampled a block if the mask was empty. The masked pass had no explicit matches or repetition indicators. A two-layer predictor with 128 hidden units minimized cosine dissimilarity on the covered sites, weighted by two alongside the intact reading loss. Where two printings were available we kept the mask fixed and predicted the target on the companion printing. English had only one printing.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Panel & $n$ & Detach & Whole & Same & Displaced & Effect & Difference (pp)\\
+\midrule
+\rowsfrom ./hiding.tex
+\bottomrule
+\end{tabular}
+\caption{\textbf{Mean exact replies over three continuations.} Detach blocks the auxiliary gradient to the reader. Whole predicts the full state, Same predicts the difference in the original print, and Displaced moves the difference by half the passage. The last column compares Effect with Detach. Both-print correctness is required for the last two rows. The last row uses only the Chinese MLQA cases with a changed written form. Paired 95\% intervals use 10,000 article resamples, averaging the three runs within question. Each panel uses the same initial reader across seeds.}
+\label{tab:predict}
+\end{table}
+
+\microheading{A limited gain}
+Chinese MLQA~\cite{mlqa} rose from 40, 46 and 47 exact answers to 51, 57 and 51. The interval excluded zero. Comparisons against Whole and Displaced remained inconclusive. On the traditional Chinese development pages of DRCD~\cite{drcd}, neither the first printing nor agreement across both printings improved reliably. The joint criterion failed. These are repeated benchmarks. Intervals do not account for other pretraining samples or model selection across studies.
+
+The 15 runs totalled 222,450 updates and 9,195 GPU seconds. Median training took 614 seconds on an RTX 4090 D, compared with 236 seconds for the earlier run without predictive training. Removing the target copy and the 16,704-parameter predictor still leaves 381,666 parameters for reading. The \href{https://lachlan.lazying.art/EquiSymbol/ilm.html?lang=en&sample=ferry}{interactive reader} retains the predictor to inspect missing sites. The \sourcefile{evidence/stream-v1/jepa}{full comparison} includes all five conditions and the audit of 101,280 answers.

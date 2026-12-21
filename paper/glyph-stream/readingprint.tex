@@ -1,0 +1,24 @@
+\subsection*{Choosing how to read a printed question}
+The same photograph can reach the writer through the vision encoder, as a stream of proposed marks or as both. An optical reader estimates regions, line order and a spelling. The second route interprets its anonymous glyphs with the ordinary alphabet. The third includes a common instruction introducing the uncertain reading. All routes preserve the original picture. We used the same prediction update throughout. For comparison the typed route receives the source wording once.
+
+We fitted a separate decision on 192 questions each from English and Chinese arithmetic and school science. Each question appeared in two prints. Regularized least squares predicts three indicators of complete success from standardized properties of the image, the inferred spacing, script counts and the eye's confidence. We included all second-order products. We penalized squared coefficients by 32 against summed squared residuals and left the intercept free. The decision uses the highest estimate before any answer. The selector stores 1,747 numbers in 17,334 bytes. The 4,044,182 optical weights and the writer are additional.
+
+We selected 256 further problems each from GSM8K, Ape210K and ARC Easy. Success requires a completed answer on both an ordinary print and an altered print. The latter changes the typeface, lighting, tilt and compression. For arithmetic we check the number on its own final line, for science the required label alone. Relaxing these checks allows the last number or a leading label with other text. We applied both checks to the same original replies. Gains and losses compare the learned choice with the photograph. Intervals give percentage points from 10,000 paired resamples of whole questions.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Check & Set & Photo & Marks & Both & Choice & Type & Gains & Losses & 95\% interval\\
+\midrule
+\rowsfrom ./print_views.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+With equal weights the selector beat each fixed visual presentation on the strict check. Its advantage over Marks was 19.0 points (16.7 to 21.2). Selecting by collection using training results, which requires knowing the source, gave 461 of 768 against 438 for the learned rule. Excluding 27 repeated patterns after masking numbers left 107 Chinese successes in 229 questions against 14 with the photo. Earlier training exposure is uncertain.
+
+Under the relaxed check Marks led with 605, compared with 579 for Choice. Even when the proposed stream was identical to the keyboard input, science questions often elicited extra text. Only 41 of those 163 pictures passed through Marks against 156 through the combined route. The instruction also changes. We cannot attribute this whole effect to layout.
+
+An \sourcefile{evidence/stream-v1/print-reading/wording.json}{independent count} checked strict grades and paired intervals. On 3,019 images including 1,483 repeated requests, Marks reduced input positions from 851,286 to 229,036 but increased writing decisions from 114,694 to 172,107. The separate GPU runs took 653 and 696 seconds respectively on one RTX 4090 D, after preparation. Camera processing and checks took another 881 seconds on one core.

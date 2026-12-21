@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{A fast wrong answer can cost more}
+
+On the 256 uncut pages, Pages found the exact answer 140 times. A much larger generator returned the correct string 136 times. The paired difference was 0.78 percentage points ($95\%$ interval $-3.32$ to $4.88$). The similar totals hide opposite results across languages. Pages led 123 to 100 on English and trailed 17 to 36 on Chinese. Of the 64 Chinese reviews, neither system answered both questions on a single page.
+
+\microheading{Selecting a place and producing a string}
+We asked the original Qwen3-VL-2B-Instruct~\cite{qwen} to copy the shortest continuous answer in the original language. It received the same PNG as the reader, and a typed question. The reader received the question as pictures. The generator used greedy decoding up to 96 pieces including termination. We also supplied the passage as text after the same question, or omitted it. All three sets of answers were fixed before scoring.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{English} & \multicolumn{2}{c}{Chinese} & & \\
+Method & News & Reviews & News & Reviews & Total & Both \\
+\midrule
+\rowsfrom ./questionprice.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Each collection has 128 questions. Both counts pages with two successes. Readers had to return the visible ink at the right address. The generator had to stop and match an accepted string exactly after removing whitespace. Of 477 stopped replies to an image, 118 matched including whitespace. Twenty of the 136 accepted strings occurred at multiple places. The single-occurrence row removes these cases. The image advantage over the question alone was 25.78 points (22.26 to 29.49), and over text 13.48 (9.96 to 16.99). The instruction and ordering of the text are specific to this comparison. Past exposure of the generator to these public articles is unknown.
+
+\microheading{What the parameter ratio omits}
+The planned comparison was Aligned against the generator. Aligned fell 16.41 points behind overall (12.11 to 20.70). Its lower paired limit missed $-3$ points in every collection. Pages was a descriptive control. On one RTX 4090 D we ran the first eight pages per collection, both questions, three times. Each call began with the encoded page and question, without retained page state. All 192 returns per method repeated the original results. The generator took 60.40 seconds, Pages 9.07 and Aligned 6.78. The methods answered 16, 15 and 6 questions correctly per pass, for 1.258, 0.202 and 0.377 seconds per success. Model loading took an additional 5.99, 1.18 and 0.013 seconds respectively.
+
+The generator carried 2,127,532,032 learned parameters against 40,813,398 for Pages and 401,421 for Aligned, including each camera. A factor of 5,300 in weights translated to a factor of 8.91 in measured time and 3.34 in time per correct answer. Neither reader showed a hundredfold speed advantage at retained quality. An address in a visible source also covers a narrower task than open generation.

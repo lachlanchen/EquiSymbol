@@ -1,0 +1,24 @@
+\subsection*{Reading and writing with the same matrices}
+The smaller writer lost much of the larger writer's translation quality when two causal blocks were repeated across eight layers. Tied restores eight distinct layers. Each learns both to read a pictured page with bidirectional attention and to continue an answer causally. Rank-32 updates separate the page matrices from those used for writing. Cross-attention is confined to the writing path. This differs from \href{https://cdn.aaai.org/ojs/4487/4487-13-7526-1-10-20190706.pdf}{Tied Transformers} in how it treats visual features and from the original \href{https://arxiv.org/abs/2106.09685}{LoRA} setting because gradients from both passes reach the common weights.
+
+We retained the 165,707 updates and 2.004 billion supervised decisions of Folded. Training took 21,303 s on one RTX 4090 D. Including visual input, output and spelling, Tied has 21,132,480 parameters. Its size is just under a hundredth of the 2,127,532,032 parameters in the external vision-language model used for comparison.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{WMT20}&WMT19&\multicolumn{2}{c}{Ends}&\multicolumn{4}{c}{Reading, out of 1,024}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(l){7-10}
+Writer & True & Other & True & EN & ZH & Glyph & Clean & JPEG & Erased\\
+\midrule
+\rowsfrom ./tied_language.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The new comparison used 996 translations into English from 150 documents and 802 into Chinese from 130 documents. We excluded overlaps with the WMT19 panel before scoring. True and Other use the actual reference and a reference from another document. The score averages sentence chrF$_2$ equally by direction. An invalid ending scores zero. The last four columns repeat the earlier reading task with the same questions. A dash indicates an untested condition.
+
+On WMT20, Tied gained 0.1110 over Folded (95\% document interval 0.1038 to 0.1183) and lost 0.0484 against Shared (0.0427 to 0.0540). Only 86.2\% of the translations into English finished. Even perfect replacements of the 28 incomplete translations into Chinese would give at most 0.1639 in that direction, against 0.1832 for Shared. For this bound we added the fraction of unfinished answers to the observed mean. On earlier articles, 53 of 512 gave two correct replies from glyphs against 89 for Folded. Tied cleared eight of fourteen skill comparisons against Folded. We retained the larger writer.
+
+Generating the WMT20 answers in batches took 56.0 s for Tied, 63.4 s for Folded and 56.7 s for Shared on the same device. On fourteen requests repeated individually on one CPU core, the batched and individual answers agreed on the output pictures and stops. Scores or search effort differed on every request. The parameter ratio does not predict the measured speed.

@@ -1,0 +1,19 @@
+\mainpage
+\suppheading{Predicting the two ends of a quotation together}
+\label{sec:predictingmarks}
+
+A reader can predict the beginning and the end of a quotation correctly in distribution yet never select the right words. On four consecutive marks, suppose one reader divides its probability equally between $[0,2]$ and $[1,3]$, and another between $[0,3]$ and $[1,2]$. Their start distributions, end distributions and expected lengths agree. Their possible answers are disjoint.
+
+We used the idea of predicting representations from an incomplete view~\cite{ijepa}, with a supervised reader as the teacher. The teacher sees the entire printed field. A student sees the question, and sometimes only part of the passage. With probability one half we select a request for masking, then hide each eligible run of marks in its passage independently with probability 0.2. We remove optical and layout features at the covered sites and replace the run code by the unknown code. Run boundaries and lengths can still supply information.
+
+\microheading{A representation of the selected evidence}
+Let $h_i$ be the teacher's 96-dimensional state at site $i$, before mixing with its two neighbours. We subtract the passage mean and divide each result by its norm floored at $10^{-6}$. After a contraction we average the normalized states within each inverse image. With teacher and student interval probabilities $q$ and $p$ on the same grid, write $d_{ij}=p_{ij}-q_{ij}$. We compare the means of each endpoint and of their ordered outer product,
+\[
+ D=\tfrac13\left(\left\|\sum_{ij}d_{ij}h_i\right\|^2+
+ \left\|\sum_{ij}d_{ij}h_j\right\|^2+
+ \left\|\sum_{ij}d_{ij}h_i h_j^\top\right\|_F^2\right).
+\]
+For the exchange above only the third term changes. Its matrix is, up to sign, $(h_0-h_1)(h_2-h_3)^\top/2$. It detects the exchange whenever each pair of feature vectors differs. The same calculation gives a \href{https://www.jmlr.org/papers/v13/gretton12a.html}{kernel mean distance} on intervals. Computing $\sum_j d_{ij}h_j$ first costs $O(TWC+TC^2)$ operations for $T$ sites, width limit $W$ and $C$ features. No matrix indexed by all pairs of intervals enters training.
+
+\microheading{Why retain a probability target?}
+Consider two equally likely pages giving the same incomplete input. For a binary answer let the two teachers give probabilities $a,b$ and the squared distances between their two alternatives be $s,t$. Minimizing $s(p-a)^2+t(p-b)^2$ gives $(sa+tb)/(s+t)$ when $s+t>0$. Large feature separations can bias a forecast away from the average probability. Our \sourcefile{research/formal/StreamGeometry.lean}{formal analysis} therefore motivates a comparison against ordinary probability transfer and one that rotates the teacher features by half a passage. We retain the likelihood of the annotated answers throughout.

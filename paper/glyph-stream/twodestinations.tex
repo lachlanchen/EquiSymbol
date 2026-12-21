@@ -1,0 +1,25 @@
+\subsection*{Keeping both replies in order}
+To test whether two answers follow their pages, we crossed the order of two photographs with the order requested in the question. A reversal along either axis should exchange the two answers. A reversal along both should restore the original order.
+
+We continued the Prediction update with 2,048 groups, each containing the four combinations. Half the groups used CORD training receipts. The rest used 512 photographed passage pairs, 256 book pairs, 128 chart pairs and 128 illustrated science pairs. Each training step used four groups. After each such step we trained on a separate earlier batch, for 2,048 steps across two passes. The two fits used the same initial weights and data order. Each updated 6,225,920 parameters.
+
+In one fit we added a representation prediction loss to the answer loss. Let $u_{ij}$ be the normalised last state before the first answer mark. If $u_{ij}=a+b_i+c_j$ then $D=(u_{00}-u_{01}-u_{10}+u_{11})/2$ vanishes. If each state equals the unit state of the page to read first, $D$ equals the difference $T$ of the two single-page states. We obtained $T$ from the frozen backbone reading the pages in isolation without answers. The auxiliary term was $0.12\|D-T\|^2/(0.04+\|T\|^2)$. This adapts latent prediction~\cite{ijepa} to a supervised change of request. The isolated states are unnecessary at inference.
+
+We paired the 100 development and 100 test photographs of \href{https://github.com/clovaai/cord}{CORD v2} (Park et al., NAVER) within each split before scoring. Each English or Chinese request asked for the printed totals on separate lines. We required natural termination and two complete amounts in order. We normalised Unicode, case and spaces, retaining punctuation. Unresolved references remained in the denominator, leaving 96 possible successes on development and 90 on test.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Dev & Test & Both & Lines & Exact & First & Full\\
+\midrule
+\rowsfrom ./destinations.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Dev and Test count all four correct per pair and language out of 100. Both requires all eight correct out of 50 test pairs. Lines and Exact count two lines and both amounts correct respectively out of 400 test replies. The final columns restrict the same test to 76 cases with distinct initial actions. They count four correct first choices and four complete successes. Even though all 76 had a positive interaction in the first-action contrast before training, only 24 had four correct beginnings. Other words can outrank both alternatives. After ordinary continuation 13 of the 61 correct beginnings still failed later in the reply.
+
+Answer supervision gained 67 percentage points on development (95\% interval 55 to 78) and 59 on test (46 to 72), resampling 50 photo pairs 10,000 times within each split. The extra prediction loss gave three fewer successes on each split (difference $-3$ points, interval $-7$ to $0$). Isolated test receipts improved from 154 to 169 correct readings of 200. The ordinary continuation gained eight complete passage groups in 256, three book groups in 64 and 29 printed science groups in 128. The passages and books reused familiar questions. The science set used a new arrangement of 256 \href{https://huggingface.co/datasets/allenai/sciq}{SciQ} test questions after excluding repeated training questions. All 13 earlier single-request scores stayed within the allowed two-point decline.
+
+A second \sourcefile{evidence/stream-v1/linked-pages/README.md}{application comparison} reopened the same 800 receipt requests individually without batch padding. The trained reader solved 65 of 100 development sets and 59 on test, against zero for the starting reader. The trained answers matched the batched marks on 784 of 800 requests. Median times rose from 230 to 275 ms on one RTX 4090 D. The reader made 11,851 decisions against 8,788. Across the separate train notes, both continuations gave both cities for all four requests. All four placed the cities in the wrong order. We retained the ordinary continuation as a two-page option.

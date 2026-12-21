@@ -1,0 +1,34 @@
+\mainpage
+\suppheading{What sharing saves in the full writer}
+
+A model can give each picture equal standing without storing a separate classifier for each one. We tested the cost of this choice on the same 54,489,798-parameter body. The three continuations start with the same body weights. Repeat keeps the original pen. Dense and Shared both draw from the same 37,729 distinct $16\times16$ pictures. Collectively they represent 37,951 spellings, with 214 pictures admitting more than one. Returning an interval of the source remains a separate action and can reproduce writing outside this set.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Readout & Pen weights & All writer weights & Pen share (\%)\\
+\midrule
+\rowsfrom ./lawsize.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Shared uses 49.93 times fewer weights in the readout than Dense. This cuts the writer by 14.8\%. Both new pens also require 9,658,624 picture bytes. Neither count includes the camera, optional spelling reader or training state. The weight difference from Repeat is small.
+
+\microheading{Proposition 2}
+The partition in equation~\eqref{eq:mass} can represent any positive law on the bank with unrestricted logits. Tying the final map restricts the attainable laws, even if the features supplied to that map are arbitrary.
+
+\noindent\emph{Proof.}
+For group $j$ of size $b_j$, the flat logits
+\[
+ a_{jk}=s_j+t_{jk}-\log\!\left(b_j^{-1}\sum_{u=1}^{b_j} e^{t_{ju}}\right)
+\]
+give the same law, since $\sum_k \exp a_{jk}=b_j e^{s_j}$. For any strictly positive law $p$, put $t_{jk}=\log p_{jk}$ and $s_j=\log(\sum_k p_{jk}/b_j)$. Then $a_{jk}=\log p_{jk}$.
+
+Shared assigns the most frequent 256 pictures to singletons, followed by 146 full groups of 256 and a last group of 97. It projects a 256-vector to 112 components, applies a gain and offset specific to each nonsingleton group, and passes the result through SiLU. A common map scores the members from this vector $z_j$. In a full group,
+\[
+ \log(P(j,k)/P(j,1))=(w_k-w_1)^\mathsf{T} z_j,\qquad k=2,\ldots,256 .
+\]
+The vector of 255 ratios in log space therefore obeys at least 143 independent linear restrictions for any fixed readout. Changing $s_j$ cannot remove them. $\square$
+
+\microheading{Decoding}
+A member's mass cannot exceed its group's mass. Once a picture is available, pruning branches strictly below its probability preserves every maximizer. Equality matters when the lowest address breaks ties. The real-arithmetic argument gives no guarantee about near ties on a particular device. We check this separately on saved histories. The comparison with Dense changes both the partition and the tying, so the experiment cannot isolate their individual effects.

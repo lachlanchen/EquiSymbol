@@ -1,0 +1,13 @@
+\mainpage
+\suppheading{Giving a committed mark a printable name}
+
+A picture may carry several possible names, or none. The writer can return it before choosing a spelling. We tested the cost of making that final choice on a fixed bank of $16\times16$ pictures. As in the original scorer, copied passages retain their own source information. An unfamiliar sign without a name can still be returned as pixels.
+
+\microheading{Two reading rules}
+The ordinary interpreter computes three sets of logits for each new drawing independently. We compiled its highest-scoring permitted Unicode scalar at each address on the CPU. We then required the selected scalar to reproduce its input pixels in this face. For a single-name stamp this fixes the reading. For a collision we maximized the sum of the same three logits over the names of this stamp, breaking ties in scalar order. We checked both maps with a second batch size and independent sums.
+
+\microheading{Which successes are protected?}
+Let $p$ print a scalar, $r$ give the ordinary reading and $s$ return an allowed maximizer. For a drawing $g$ with a name, keep $r(g)$ if $p(r(g))=g$, and use $s(g)$ otherwise. Printing now recovers $g$. In particular, whenever $r(p(c))=c$ the restricted rule also returns $c$ on $p(c)$. A sentence score has a different target. The new rule may lose credit if the spelling of an incorrectly drawn mark happened to match the reference word. This statement also gives no probability of identifying the intended reading of a collision.
+
+\microheading{Marginal storage}
+The bank contains 37,515 drawings with a unique inverse. Its other 214 drawings comprise 207 pairs of names, six triples and one set of four. One selection per list admits $M=2^{207}\cdot3^6\cdot4$ possible tables. Write the first choice as the remainder $d$ on division by its list size $m$. Recursively encode the rest as $a$. Then $d+ma$ identifies the table. Repeated division recovers it, and every integer below $M$ gives one selection by induction. Thus $\lceil\log_2 M\rceil=219$ bits are necessary and sufficient for a fixed-width code of arbitrary selections given the catalogue. We checked the bounds and the preceding implication in Lean. The 28 stored bytes exclude the drawings, unique inverse, candidate lists and reader.

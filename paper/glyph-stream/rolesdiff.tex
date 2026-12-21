@@ -1,0 +1,22 @@
+\subsection*{Two questions when only one answer is drawn}
+Two questions about the same paragraph often require different media. A model that has learned to select a picture can return it even when asked for the other answer in words. On 80 articles the Predict reader located and copied 513 of 640 pictured answers, but found and spelled only 146 of 640 written ones. It selected the other question's picture alone on 204 of the verbal requests.
+
+In 45,842 training paragraphs we varied each of two answers independently between a drawing and ordinary words. When the answer was in words, its drawing appeared elsewhere on the page. Each method continued the same 295,392 parameters of Predict for 24,168 updates. Balanced used the average answer loss and paired assignment. Mapped also learned from the original six-layer reader's distribution of intervals, adding the probabilities of intervals that coincide after substitution. Coupled gave half of each question's answer loss to its hardest placement. Training times were 382, 468 and 464 s on one RTX 4090 D. Each reader used 21,220,863 learned entries at inference.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{English}&\multicolumn{3}{c}{Chinese}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Reader & Four & Mark & Word & Four & Mark & Word & Other & All 16\\
+\midrule
+\rowsfrom ./mixedroles.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each language, 64 previously tested articles gave new mixed layouts in two prints. Either question could require a drawing. Four counts success on both questions before and after exchanging the drawing with a distractor, out of 256 groups. Each mark and word column counts 512 individual requests. Other counts returns of the companion picture on a word request, pooled over languages. The last column requires all 16 mixed requests on an article to succeed. We assessed the visible location and original drawing or normalized spelling. Erasing the question gave no complete group.
+
+Mapped exceeded Balanced by 5.86 points in English and 3.52 in Chinese (95\% intervals 2.34 to 9.77 and 0.78 to 7.03, respectively, 10,000 article resamples). The additional 1.56 points for Coupled had intervals of $-1.17$ to 4.30 and 0.39 to 3.13. Against Predict, Coupled gained 102 word answers but lost 92 drawings. On the earlier 80 articles the complete count fell from 50 to 46 of 320. Ordinary reading stayed within three points of Base. Each new method missed at least one retention threshold for each of the three tests with drawings, so we kept Base.

@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{When the page does not contain the answer}
+
+The best passage on a page may still be irrelevant. We used the original unanswerable questions in \href{https://arxiv.org/abs/1806.03822}{SQuAD 2.0} and \href{https://github.com/baidu/DuReader/tree/master/DuReader-Checklist}{DuReader Checklist}. Among valid development pages the English sample contained 4,058 answerable and 4,180 unanswerable requests. The Chinese sample contained 460 and 587 respectively. Length and font coverage limit this population.
+
+\microheading{A competing prediction of absence}
+Let $s_i$ score the $i$th of $N$ candidate quotations. Positive learned only from answerable questions. We used the largest conditional probability of a quotation as its confidence. Evidence also learned from questions without an answer, with probability $N/(N+\sum_i\exp s_i)$ of absence. This assigns equal total mass to answering and declining at zero scores regardless of page length. Evidence compares the strongest quotation with absence by $\max_i s_i-\log N$. Each fit started from the same reader and took 6,292 updates. We chose one threshold per model on separately supplied calibration glyphs, retaining at least 90\% of correct regions in each language on that split.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllrrrrr}
+\toprule
+Language & Print & Model & Found & Lost & Refused & Pairs & Mean (\%)\\
+\midrule
+\rowsfrom ./declines.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Found counts questions with the exact region. Lost counts answerable requests declined. Refused counts correct decisions on unanswerable requests. The mean gives equal weight to the fraction found and the fraction correctly refused. Always declining scores 50\% on this measure. Pairs require both decisions to succeed on the same picture. There were 3,644 pairs in English and only three in Chinese.
+
+\microheading{Costs on questions with answers}
+Evidence gained 7.48 and 8.70 percentage points on the Chinese mean and lost 1.40 and 1.80 points in English. Paired 95\% intervals from 10,000 family resamples excluded zero in all four comparisons. There were only 35 English families, and all English passages had been evaluated previously. Excluding known training and evaluation matches left 1,032 Chinese requests with the same direction of change. On the earlier, fully answerable pages Evidence retained 259 and 269 correct regions out of 1,024. We kept the prior reader. Longer pages alone cannot justify answering a question.

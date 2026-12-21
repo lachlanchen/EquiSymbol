@@ -1,0 +1,45 @@
+\subsection*{Can a change in one picture teach the reader which fact to return?}
+The small writer read a photograph and wrote its own answer. Its ability to copy the wrong name from the right page made it important to distinguish reading the page from binding a question to a fact. We kept the physical writing interface and used Qwen3-VL-2B-Instruct as a prior \cite{qwen}. An unmodified run measures what that prior could already do. The update learns from questions, reference entries, figures and translations. The three writers have the same vision encoder, language vocabulary and two permitted stops. They choose a path through pictured spellings. The intermediate sequence includes the end of each piece and can be inspected before conversion back to codes. The original code table still supplies the scores.
+
+\paragraph{A signed prediction.}
+One training pair can give a single page with two questions or two source sentences with a common translation instruction. With an image of the source and question we obtain normalized prompt states $u$ and $v$. We compare them with states $a,b$ from a frozen reading of the same information with the available wording supplied directly. A photograph without equivalent text stays a photograph. All four states precede the first answer. We combine the ordinary answer loss with
+\[
+0.12\frac{\|x-y\|^2}{1/25+\|y\|^2},\qquad x=u-v,\quad y=a-b.
+\]
+An ordinary answer update omits the second term. Both use the same pictures, labels, initial weights, batches and number of steps. Unlike prediction of a masked image region \cite{ijepa}, this comparison predicts the change induced by the prompt. The direct-text teacher does not generate supervision at inference.
+
+\paragraph{Which error can this term exclude?}
+To beat the loss at $u=v$ requires $2x^\top y>\|x\|^2$. This does not require that the two replies differ. Let $w$ be the difference of two answer rows in the output matrix. The two readings prefer their respective answers to each other precisely when $w^\top x>|w^\top(u+v)|$. For $w=(1,1,0)$ take $a,b=(\pm3/5,0,4/5)$ and $u,v=(\pm3/5,4/5,0)$. The changes are identical, yet $w^\top u=7/5$ and $w^\top v=1/5$ favour the same row. A paired reading test therefore requires both actual answers, through the final stop. The \href{https://github.com/lachlanchen/EquiSymbol/blob/19d2cf37/research/formal/VisualChange.lean}{checked statements} also give a sufficient bound for this two-row comparison.
+
+
+\paragraph{Exposure.}
+Of 32,768 requests, 16,384 were translations, 8,192 reading questions, 3,072 dictionary requests, 1,024 questions about written forms, 1,536 chart questions, 1,024 science questions and 1,536 examples of dialogue. The question itself was an image in 25,764 cases. Dictionary entries combined the local English roots, affix and word-history collections with sources on Chinese writing, including Hanziyuan and the \emph{Shuowen}. The entry inventory counts sources visible on a page. A pictured entry can contain many fields with supervision on only one.
+
+Both runs shared the vision encoder and eighteen initial layers. We stored their bfloat16 outputs once. This took 1,769 s across eight jobs on one RTX 4090 D, recorded 420 kJ of whole-board energy and used 58.5 GB of private storage. The full device clock includes loading and storage, while the energy samples bracket work on the card. These resources precede both fits. In the ten later layers each model learned rank-32 changes to the query, value, output and feed-forward down projections, with 6,225,920 adjustable parameters. Each received 2,048 AdamW updates on eight pairs per step, covering 589,192 supervised positions including stop. The unchanged 2,127,532,032 parameters remain necessary at inference.
+
+\paragraph{Evaluation.}
+We asked two questions about each of 256 passages and 64 dictionary entries, examined 429 \href{https://aclanthology.org/2022.wmt-1.1/}{WMT22} translations, and included 48 chart and 48 science questions. The source and request were pictured separately. We retained all replies, including failures to stop. For each request we also replaced the source with another in the same task and language, leaving the question unchanged. A reference that the substituted page no longer supports need not be an appropriate answer. On passages and translations, a further comparison retained the original photographed source and supplied the question as text. Previous exposure of the pretrained model to public examples is unknown.
+
+\paragraph{Two questions on the same page.}
+Each column labelled pair requires two complete answers on the same source. The adjacent column, loss, counts pairs with two different replies that both lost credit after the page was exchanged. For translation we report mean sentence chrF2 \cite{chrf}. Arrows indicate the target language. The last two columns count exact answers on test examples.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Passages /256}&\multicolumn{2}{c}{Entries /64}&\multicolumn{2}{c}{Translation}&\multicolumn{2}{c}{Test /24}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Writer & Pair & Loss & Pair & Loss & $\to$ ZH & $\to$ EN & Chart & Science\\
+\midrule
+\rowsfrom ./visual_exam.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The original model completed seven individual passage answers out of 512. Each trained model completed 250. Prediction improved the proportion of passages with both correct by 30.1 percentage points over the original (paired 95\% interval 24.6 to 35.9). Relative to training on the answers alone the gain was 0.8 points ($-1.6$ to 3.1). Six passages changed in its favour and four against. Typing the question while keeping the source as an image gave 76 complete pairs with prediction. On the book requests 96 and 97 individual answers were right after training, with 39 complete pairs each. These results concern selection from a visible page. They leave open whether a reader can find that page.
+
+Answer supervision thus accounts for most of the observed change. The prediction model gained 0.1520 in English to Chinese translation, yet lost 0.0268 in the reverse direction ($-0.0482$ to $-0.0043$). This missed the condition for replacing the general writer. The translation result also limits what can be inferred from the exchange control. A response may depend on the supplied image and still be wrong.
+
+\paragraph{Runtime and repeatability.}
+We retained the 9,813 original calls and checked their intermediate pictures, recovered inputs and stops. The three groups of 3,271 calls took 739.1, 313.6 and 309.9 s respectively on the same device. The number of output decisions fell from 169,643 to 41,207 and 42,577. Shorter answers explain much of the elapsed time difference. With the same inputs run singly, exact returned packets matched the grouped evaluation for 29, 50 and 48 of 52 calls respectively. The \href{https://github.com/lachlanchen/EquiSymbol/tree/f29ae6fc/evidence/stream-v1/visual-dialogue}{measurements} keep the grouped scores and the separate repetitions.

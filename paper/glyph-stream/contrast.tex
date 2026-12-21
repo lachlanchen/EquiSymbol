@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{Can a predictor learn which site belongs to each question?}
+On a page with two questions and two answer sites, let $h_{ij}$ be the mean state for question $i$ at site $j$. Each question has its own site. Exchange the drawings in the two places. For each arrangement train a projection of the reader to anticipate the teacher's response to the original writing. We used the contrast
+\[
+             D(h)=h_{00}-h_{01}-h_{10}+h_{11}.
+\]
+Adding any question vector $a_i$ and any site vector $b_j$ leaves $D$ unchanged. A correct direction can still tell little about the page. For example, set $h_{ij}=a_i+b_j+(-1)^{i+j}c v$ with $c>0$ and a fixed unit vector $v$. Every such page has the same contrast direction.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Training}&\multicolumn{3}{c}{CJRC}&\multicolumn{3}{c}{DROP}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Gradient&Cosine&Rank&Full&Blank&Page&Full&Blank&Page\\
+\midrule
+\rowsfrom ./fourviews.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Each continuation ran for 8,192 updates with the same answer objective. Detached blocks the predictor's gradient to the reader. Displaced moves the target sites half a page. Whole matches the individual states. Interaction matches the contrast. The teacher followed the reader with decay 0.996. We measured cosine at the original sites on examples from the first 128 updates after training. Rank is the exponential entropy of the normalized squared singular values of the centred 64-dimensional predictions.
+
+Full and Blank count exact replies with the actual and erased question over 1,024 Chinese and 1,016 English requests. Page requires eight successes out of eight on the repeated rotation test (128 and 127 pages). The single Quoref page gave 3, 4, 2 and 3 of eight in table order. Interaction changed Full relative to Detached by $+0.10$ points in Chinese (95\% interval $-1.75$ to $1.92$) and $-1.38$ in English ($-3.35$ to $0.49$). The changes after subtracting Blank were $-0.20$ and $-2.26$ points. Neither supports a gain. These paired intervals omit variation across training runs. An earlier nominally matched control scored 528 and 460 on Full. Its logged training trajectory diverged after update 512 for reasons we could not establish.
+
+\microheading{Reusing a measurement}
+The first 32 measurements of a glyph do not depend on its neighbours or the question. Keeping these measurements once per distinct input and recomputing the later interactions preserved all 6,566 ordinary and erased answers on the XQuAD and MLQA comparisons. All 311,110,122 native candidate scores matched. On one core, preparing each of four training paragraphs once for four questions changed median time from 23.0 to 22.6\,ms in English and 26.2 to 20.4\,ms in Chinese. Larger ratios for inspecting hidden states (3.15 and 4.15) include replacing PyTorch with C++.

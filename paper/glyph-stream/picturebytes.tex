@@ -1,0 +1,35 @@
+\mainpage
+\suppheading{An answer that carries its own pictures}
+
+The camera found 26 positions in a printed sentence about a baker wearing a red coat. For the question \emph{Who wore a coat?} the phrase reader selected the first nine marks. We replaced the third working mark with a drawing outside the alphabet and asked again. The model chose the same interval. Its answer occupied 603 bytes with this replacement and 304 without it.
+
+\begin{figure}[!ht]
+\centering
+\begin{tabular}{lll}
+\axisname{Reply}&\axisname{Original rectangles}&\axisname{Without a spelling}\\
+\toprule
+First reading & \ink{51mm}{answer} & 0 of 9 \\
+With the new drawing & \ink{55mm}{selection} & 1 of 9 \\
+Evidence in both & \ink{50mm}{source_cut} & 9 of 9 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{A working mark can change while the original remains available.}
+The first two lines display the selected working positions and the third shows the corresponding cuts from the image. The frames preserve pixel boundaries. Reopening the second answer as input recovered all nine working marks. This example tests a reversible operation on a familiar sentence. It does not establish understanding of the inserted mark.}
+\end{figure}
+
+A separate installation of the same reader occupied 108.30\,MB and replayed 58 stored streams, including three without a complete spelling. The \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-phrases/study}{local interface} added 8,688 parameters for book titles. A typed Chinese passage and its native token stream gave the same two-mark reply. The browser could reopen the changed page or a saved answer from its pictures alone.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Device & Pass & $n$ & Full (s) & Reduced (s) & Saved (\%) & Ratio & Median ratio\\
+\midrule
+\rowsfrom ./speedink.tex
+\bottomrule
+\end{tabular}
+\caption{\textbf{Retaining the answers while discarding intermediate values.} Each time is a median of three warm passes. On the RTX 4090 D the unit is a question starting from original page bytes and ending with spelling. Ratios compare Qwen3-VL-2B to the reduced computation, by pass and median request. One CPU core opened two printings each of four articles. Reading includes two original and two erased questions per image. The CPU comparison uses only Bound.}
+\end{table}
+
+\microheading{Two ways to avoid forming an unused value}
+The GPU implementation normalizes over the full alphabet. It keeps the most likely mark, its confidence and the probabilities needed to compare the question with the page. The locations, spellings and pictures matched on 3,080 calls, including controls. The serif saving missed the required 10\% on each typeface. The one-core implementation omitted a matrix product. Bound uses the vector of the winning mark in place of a distributional average. All 30 paired runs matched, including the longer controls. Opening became 9.98 times as fast and the complete measured pass 6.66 times as fast. These changes leave the uncertainty in reading accuracy unchanged.

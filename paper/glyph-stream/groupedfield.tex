@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Reasoning inside groups of four marks}
+
+The earlier experiments devoted two full attention blocks to the 960 individual positions after recurrent reading in groups of four. We tested whether moving the trainable transformations into the grouped representation could improve the response to questions. A deletion control removes the last full attention block and keeps the grouped projections fixed. The candidate also removes this block, then learns a rank-16 update $B A$ to each of four projections in each of four grouped blocks. Recurrent visits share one update. With the joint attention, output, feedforward expansion and contraction shapes, this adds
+\[
+  4\cdot16\,(2048+1024+3200+1856)=520{,}192
+\]
+weights after removing 778,752. Each position still has its own channels within a group. The remaining full attention block sees every restored location before selecting the endpoints.
+
+\microheading{An independent writing path}
+The grouped updates apply to reading questions. We keep the original shared matrices available for other operations. Merging the updates into the matrices used for reading occupies an additional 49,807,360 bytes. The full model contains 20,898,266 learned parameters, 1,339,874 adapted here. Both continuations made 20,954 updates under the Early objective, with 670,004 questions and 91,684 paired examples. Deletion took 396\,s (110.18\,kJ) and Grouped 479\,s (133.62\,kJ) on the same board.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+View & Reader & Hits & Both & Erased & Text & Pass (s)\\
+\midrule
+\rowsfrom ./readgroups.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Pass is the median over three passes of 128 individual requests through spelling. All three readers use the ordinary camera path here. Against the original reader, Grouped gained 2.98 percentage points on individual selections (1.27 to 4.69) and 1.66 points on pairs ($-0.20$ to 3.52). Against Early the paired advantage was 0.59 points ($-1.07$ to 2.44). A clear paired gain and faster reading in both formats were required. Neither condition held.

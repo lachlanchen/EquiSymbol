@@ -1,0 +1,28 @@
+\mainpage
+\chapterheading{A picture in place of a word}
+
+A first experiment isolates what can be done with no question. We built a visual dictionary of characters outside two previously used inventories. One typeface supplied a query and the other a single reference per identity. An optical encoder with 908,352 parameters selected the closest direction among the 2,315 references by cosine similarity. It found 2,312 counterparts against 1,968 by normalized pixels. Only 14 queries belonged to the Basic Multilingual Plane. Figure~\ref{fig:faces} shows both directions of disagreement.
+
+\faces
+
+The test used the identities to construct and grade the pairs. The network received no such labels. Reordering the reference bank moved all 2,315 selections with the pictures. Reordering just the pictures returned for those selections changed every output while keeping every address fixed. This distinguishes the learned optical decision from the way an address is drawn. A closed bank guarantees a neighbour even for an unrelated query. Neither agreement between the typefaces nor these interventions measure the meaning of a sign.
+
+\microheading{How to keep an unnamed form}
+We call the ordered pictures a glyph stream. In the experiments a cell can contain a rendered character, a cluster of marks or an entire image. Text is shaped into visible cells before reading. Encoded pieces can cross cell boundaries. We keep the relation between their byte ranges and visible clusters for optional interpretation. A digital label is unnecessary when a source is already a sequence of pictures. A portable image sheet carries the boundaries, and its visible pixels can be read again after removal of file metadata. A photograph with neither boundaries nor framing requires a separate segmentation step.
+
+\mainpage
+\chapterheading{Can a question decide which drawing to return?}
+Two answers in one paragraph supply competing places. We chose two non-overlapping spans, each uniquely occurring in the source. We replaced each entire answer by one original illustration from a book. The two pictures were distinct, had no name in the released alphabet and had no exact normalized image match in illustrated training. The drawings had appeared in an earlier evaluation. They were assigned unrelated roles in passages from MLQA~\cite{mlqa}. No labels identifying their new roles entered the prompt.
+
+The same model answered the two questions independently, then answered them again after the pictures were exchanged. Write $a,b$ for the pictures, $D[a,b]$ for the resulting page and $F$ for the model including its stop rule. In the order $(q_1,q_2)$ the required outputs were
+\[
+  F(q_1,D[a,b])=a,\quad F(q_2,D[a,b])=b,\quad
+  F(q_1,D[b,a])=b,\quad F(q_2,D[b,a])=a .
+\]
+Each equality includes dimensions, all colour and opacity bytes and a natural end with no extra cell. The writer was free to draw, copy a strip or keep writing. It received no list of possible responses. Swapping identities defeats a preference for the same drawing. Asking both questions defeats a preference for the same location.
+
+\pairtable
+
+The large writer passed all four conditions on 21 English paragraphs (Table~\ref{tab:swaps}). On the original text it answered 52 of 104 questions exactly. After substitution, 69 replies contained the requested picture. Seven of these failed the complete-answer test. Erasing a question left the same number of blank cells. A deterministic reader of two identical requests could never return different correct drawings on the same page, but the two question lengths differed in every primary family. Thus the measured blank control is necessary.
+
+The planned evidence required at least 32 families and a majority of complete successes in each language, with positive lower bounds against erasure. English fell short of a majority. No Chinese family survived the primary screen. We report a second design joining two paragraphs, one per question, where a topic difference can suffice. It contributes a Chinese comparison but leaves the original question open. Even for English we cannot infer that the model understood the illustrations. A reader can solve the task by identifying a role from its neighbouring words.

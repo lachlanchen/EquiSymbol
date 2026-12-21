@@ -1,0 +1,28 @@
+\mainpage
+\suppheading{Can two questions lead to two different answers?}
+
+Suppose a passage names two people. A reader could always choose the more prominent name, even for a question about the other person. We tested this failure with pairs of questions whose accepted answer locations in the same passage were disjoint. Credit for the pair required two correct selections with no choices supplied. The four collections each contributed 128 pages. These are the same pages used to study print and optical uncertainty.
+
+\microheading{Learning a correspondence}
+Both continuations began with the same visual reader. We trained the final layout, attention and selection layers, 1,596,130 parameters, for two traversals of 335,002 questions. A traversal included 45,842 pairs. Ordinary minimized the loss of the accepted answers. Interaction added a preference for assigning two sets of accepted locations to their own questions. For scores $s_{ij}$ of set $j$ under question $i$, the margin
+\[
+             s_{11}+s_{22}-s_{12}-s_{21}
+\]
+is invariant to every additive row and column offset. Preferences for a particular location shared by both questions cancel. The margin may still be positive when a third location wins both questions. We evaluated the unrestricted replies.
+
+\begin{center}
+\small\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+View & Reader & Hits & Both & Text & Erased & ZH news & ZH reviews\\
+\midrule
+\rowsfrom ./continuedqa.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Hits count correct source locations, Text exact spellings and Erased locations after removing the question, each out of 1,024. Both counts pages out of 512. The last two columns give Chinese location hits out of 256. All rows use the Joint camera. The installed control uses the separately selected Local camera.
+
+\microheading{The effect of further supervision}
+Relative to the original reader, Ordinary gained 1.81 percentage points per question (95\% interval 0.49 to 3.13) and Interaction gained 1.76 (0.44 to 3.08). Chinese gains accounted for the change. Erasing the question also yielded more correct locations after training. The gain on two correct replies for Interaction over Ordinary was 0.20 points ($-0.29$ to 0.78). For Interaction over the original reader it was 0.98 ($-0.49$ to 2.44). We retained the original selection rule. Intervals use 10,000 draws of whole pages within collections, averaging the two views within page and giving the four collections equal weight.
+
+The two fits each took 20,954 updates, respectively 334 and 339 seconds on one 4090 D. Board counters advanced by 96.70 and 97.68 kJ over those intervals. These figures exclude preparation, earlier learning and host energy.

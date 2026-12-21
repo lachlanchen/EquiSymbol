@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{Do forecasts help the writer finish a translation?}
+
+A forecast of a particular future should do better than predicting a change at the wrong position. A second comparison is just as important. Allowing the predictive loss to move the writer should do better than devoting the same time to learning a probe on features that cannot receive its gradient. Detached controls for this path. Displaced controls for the temporal correspondence within a training answer.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{OPUS}&\multicolumn{2}{c}{FLORES}& & & \\
+Writer & En & Zh & En & Zh & Mean & Ended & Min.\\
+\midrule
+\rowsfrom ./futurequality.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small We scored complete responses against the references using chrF$_2$. Each of four groups has 512 requests. Min. is the smallest count of valid endings in any one group. The mean includes unfinished responses at zero credit. Shared is the common initialization. Dense and the separate text assistant are earlier comparison models.}
+
+\microheading{The effect of the prediction loss}
+Ahead and Detached differed by $+0.0006$ (95\% interval $-0.0038$ to $+0.0049$). Ahead and Displaced differed by $-0.0010$ ($-0.0052$ to $+0.0031$). Both estimates allow small effects in either direction. Counting wins alone would give a different impression. Ahead improved on 439 bilingual pairs relative to Displaced and lost on 416. The losses outweighed the gains. All three continuations missed the requirement of 461 valid endings in both English groups. Ahead finished 458 OPUS and 425 FLORES requests. It reached 511 and 505 for Chinese.
+
+\microheading{A control for further practice}
+Detached gained 0.0011 over Shared ($-0.0040$ to $+0.0063$). Ahead gained 0.0017 ($-0.0033$ to $+0.0068$). Comparing Ahead with the earlier Address writer instead gives a much larger gain, 0.0606 ($+0.0539$ to $+0.0674$). This includes the prior training of Shared. Our comparison gives no clear evidence that predicting the correctly timed change improved free translation.
+
+The three fits use the same ordered presentations, teaching signals, corrupted histories, forecast dimension and teacher. Detached also evaluates the prediction loss. Thus it is a control for gradient flow, and does not time the cost of omitting the teacher. The separate comparison with Shared includes an additional training period for all three writers. Each interval concerns variation across the sampled bilingual sentence pairs for a single fitted model.

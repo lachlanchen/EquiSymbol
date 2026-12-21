@@ -1,0 +1,37 @@
+\mainpage
+\suppheading{Predicting what changes around identical ink}
+
+A reader must tell \emph{which} occurrence to quote when a passage repeats the same mark. We trained a second student to predict how the surrounding passage changes a mark's representation. The student saw glyphs. A frozen vision--language model supplied two training signals for each position, one from its visual blocks before patch merging and one from its language blocks\cite{qwen}. Neither received the answer.
+
+Let $x_i$ and $y_i$ be these two measurements. Group identical images separately inside each question and its passage. For a group $G$ of size $n$, the cross-product of the centred views satisfies
+\[
+ \sum_{i\in G}(x_i-\bar{x})(y_i-\bar{y})^\top
+   =\frac1n\sum_{\substack{i<j\\i,j\in G}}(x_i-x_j)(y_i-y_j)^\top .
+\]
+Expanding the right side proves the identity. Subtraction removes every component fixed by the local image and field. Computing one sum per group avoids a quadratic list of pairs. Singletons contribute zero. Position, punctuation and nearby typography remain possible cues.
+
+On 43,635,857 repeated training positions we fitted 32 pairs of directions by regularized canonical correlation\cite{multiview}. On 4,851,320 positions excluded from the projection fit, mean correlation was 0.231, falling to $-0.036$ when one view was rotated among occurrences of the same picture. These passages remained available for supervised learning. Holding the passage and both sets of addresses fixed while varying only the question left just 29 eligible pages, below the required 32. Their mean cosine between changes in the two views was 0.0024 ($95\%$ interval $-0.0034$ to $0.0088$). Agreement across positions offered little evidence that the two views changed together when the question changed.
+
+We reused blocks 1, 4, 8 and 12 of the twelve-block painter in the order 1, 4, 8, 4, 8, 12. The student learnt to restore missing images, predict hidden features and recover the spelling where available\cite{ijepa}. A second loss compared predicted differences within each group. Shared used the standardized sum of the two whitened projections. Shifted displaced this same target within each group. Text used only language features. Direct blocked the second gradient. Each reader started with the same visual weights and saw the same 472,448 presentations. The deployed reader drops the training projection and both teachers.
+
+
+\microheading{An advantage on Chinese passages}
+The pretraining schedule covered 3.22 billion positions. It included 1,029,608 library entries, of which 19,093 came from nine books, in 95,181 windows. This establishes exposure. On 110,525 masked sites the pretrained model restored 57,822 marks and Shared retained 45,854 after learning to answer questions.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Supplied boundaries} & Mean & \multicolumn{3}{c}{Same 256 pages}\\
+Reader & En & Zh & DRCD & \% & Given & Found & Both\\
+\midrule
+\rowsfrom ./glyphagreement.tex
+\bottomrule
+\end{tabular}
+\end{center}
+En and Zh give exact spans on 498 English and 705 Chinese MLQA questions. DRCD uses 606 development questions. Given and Found count answers to the same 512 questions with supplied or inferred boundaries. Both counts pages with two exact answers after finding the marks.
+
+Shared gained 13.76 percentage points over Pages on the mean of three collections ($95\%$ interval 11.47 to 16.06). It lost 16 answers on English MLQA and gained 219 on DRCD. Of 144 questions on 40 Chinese articles surviving overlap screens, Shared answered 102 correctly and Pages 44. This is a subset of the original development evaluation. Among the four matched readers the differences from Shared all included zero. The language target alone gave the highest mean.
+
+\microheading{The price of finding the glyphs}
+On uncut pages Shared lost 40 previously correct answers and gained 21. Erasing the question left 10. Shared trailed Qwen by 0.59 points (interval $-5.08$ to $3.91$). None of the four collections ruled out a loss of more than three points. With its camera Shared used 16,624,555 learned parameters, a factor of 128 below the generator. It took 9.74 seconds for the 192 calls, against 60.40 for the generator. The observed speed ratio was 6.20. The same reader on separated glyphs took a median of 18.32\,ms per GPU question, against 19.40 for Pages.

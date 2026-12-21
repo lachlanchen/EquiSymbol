@@ -1,0 +1,31 @@
+\mainpage
+\suppheading{A visual state for later questions}
+
+A reader may have to consult a printed page for a question it has yet to receive. A single transcription commits the reader to its first interpretation of every letter. Storing a probability for each of 28,534 alternative shapes at each of 960 positions takes 109.6 MB at four bytes per entry. There is a smaller sufficient state for this camera.
+
+Let $x$ be the optical vector at one position, $s>0$ the scale, and $k_i,v_i$ the fixed key and language value of shape $i$. Compute a maximum $h$, a normalizer $Z$ and a feature $\mu$ by reduction over blocks of alternatives,
+\[
+ h=\max_i s\,x^\top k_i,\quad Z=\sum_i e^{s\,x^\top k_i-h},
+ \qquad \mu=Z^{-1}\sum_i e^{s\,x^\top k_i-h}v_i.
+\]
+A later query needs $\mu$ and the probabilities of its own shapes. Each is recovered from a dot product with $x$, using $h$ and $Z$. The first winner and original page are retained for visual answers. Gaps are deterministic. On this device the state occupies 1,045 bytes per mark plus 24 bytes of alignment and the page image.
+
+\microheading{How much of the measurement can be dropped?}
+For any two measurements the log odds against class one differ by $s(x-x')^\top(k_i-k_1)$. All probabilities agree precisely when every such difference vanishes. A linear summary sufficient for arbitrary later probability queries must therefore have rank at least that of the matrix of key differences. A nonzero minor modulo a prime after clearing binary denominators certified rank 256 on the fitted keys, the full dimension of $x$. This statement concerns exact recovery for all possible inputs.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+View & Execution & Hits & Both & Text & Pass, s & Query, ms & Ratio\\
+\midrule
+\rowsfrom ./imageread.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\microheading{Opening the page on every call}
+Dense and Streamed used the same Interaction weights. They agreed on all cuts and 4,041 of 4,096 responses including erased questions. Each was scored separately. Hits counts locations per 1,024 answers. Both counts pages with both locations correct, or both texts for Qwen. Each of three warm passes used 128 serial calls through spelling. The pass ratios exceed the individual median ratios of 26.79 and 29.01 against Streamed because some generator replies were long. The system had 100.56 times fewer learned weights. Lower bounds for relative spelling in the weakest collection were $-11.33$ and $-8.98$ points, below the allowed $-3$.
+
+\microheading{Returning to the same page}
+Answering in both orders from the open state reproduced every reply and probability on all 1,024 images. Median pair times fell from 10.17 to 7.06 ms and from 10.66 to 6.71 ms. These savings apply only within a document.

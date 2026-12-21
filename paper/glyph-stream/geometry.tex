@@ -1,0 +1,47 @@
+\mainpage
+\chapterheading{Reading back a picture the model drew}
+The translation failure raises a question independent of semantics. Can the writer guarantee that its own eye will distinguish two pictures that it can draw? A 96-dimensional linear measurement cannot separate all real images with 256 independent intensities. Restricting the set to those produced by the writer changes the problem.
+
+We use $A\in\mathbb R^{96\times 256}$ to read a stamp. The pen has logits $p(u)=A^{\mathsf T}u+b$ with fixed bias $b$. Its drawing is $X(u)=f(p(u))$, applying the same nondecreasing scalar transfer to each coordinate. This includes a sigmoid followed by eight-bit quantization. We read the drawing through $R(x)=Ax$ before any further nonlinear operations.
+
+\microheading{Proposition 1}
+On the range of this pen, $R$ is injective in exact arithmetic, with no assumption on the rank of $A$.
+\par
+\noindent\emph{Proof.}
+Take $x=X(u)$ and $y=X(v)$. The fixed pixel bias cancels. Hence
+\begin{equation}
+\langle u-v,R(x)-R(y)\rangle
+=\sum_i \big[p_i(u)-p_i(v)\big]\big[x_i-y_i\big].
+\label{eq:work}
+\end{equation}
+Every summand is nonnegative. If $x\ne y$, at least one shade differs. Its two logits must be strictly ordered in the same direction, so the sum is positive. Equal readings would make the left side zero, a contradiction. $\square$
+
+\iftechnical
+This also gives an error certificate. Suppose the two measured vectors have perturbations $e_x,e_y$. If the right side of (\ref{eq:work}) exceeds $\|u-v\|_2(\|e_x\|_2+\|e_y\|_2)$, Cauchy--Schwarz preserves strict positivity after adding the perturbations to the readings. This bound alone does not cover a change to the pen logits before quantization.
+\else
+The proposition only requires a changed shade to have come from a change in the same direction in the pen. A broad plateau in the transfer function is harmless to this argument. It can still collapse many motor states to the very same drawing.
+\fi
+
+There are three limits. A separate pen can write in the null space of the reader. For example, the eye $(1,0)$ cannot detect a change confined to the second pixel. Even with tied weights, arbitrary copied images can differ only in that pixel. Finally, the later stages of a network can collapse distinct first measurements and report the same spelling. Weight sharing is familiar in autoencoders~\cite{auto}. Our claim concerns distinct \emph{committed pictures} under quantization, before a learned nonlinear reader can discard them.
+
+\microheading{Experimental comparison}
+We trained a tied writer and a writer with a separately learned pen initialized to the same transpose. Starting with the compact visual encoder before question training, a 96-dimensional causal block attends to the page and the preceding drawings at four depths with shared weights. The controller writes a stamp or copies a strip before a three-factor projection reads its ink. Including the interpreter, the tied model uses 537,019 parameters. Freeing the transpose adds $96\times256=24,576$. The design also permits another interpreter to read exactly the same images. Independent readings are important because the writer can learn to appeal to its own recognizer.
+
+\mainpage
+\chapterheading{What equidistant symbols can protect}
+
+\microheading{A source address}
+We use two integers, the origin $a$ and the length minus one $b$, to quote an interval. Their ranges have sizes 1,024 and 128. For a factor of size $M=2^m$, form the Walsh word $w_i(t)$ as the parity of the bitwise intersection of $i$ and $t$, for $0\leq t<M$~\cite{hadamard}. Replace each bit with itself and its complement. All words now have weight $M$, even the constant word. For two different indices, toggling a coordinate on which they differ pairs every agreement with a disagreement in the original words. Complementing doubles their distance to $M$. Nearest decoding therefore corrects up to $M/2-1$ bit flips.
+
+The 288-byte packet tolerates 511 changes to the first factor and 63 to the second under these separate limits. The sum of factor distances varies with which fields change. If a single equidistant representation of the entire pair is needed, the array $w_a(t)\oplus w_b(s)$ is itself a Walsh word on the concatenated index. Its complemented representation has constant pairwise distance $1024\times128$. We can reconstruct it without carrying that array through attention. These codes are redundant relative to raw indices. They protect the movement of a decision. Encoding the wrong location delivers the wrong picture just as faithfully.
+
+\microheading{A picture to be drawn}
+Another way to keep ink visible is to predict one whole printed shape. We obtained 37,729 distinct stamps from 37,951 labels in the training alphabet and additional draw actions. The 64 most frequent pictures have direct choices. The rest fall into groups of at most 256. Let $b_j$ be the number of distinct pictures under choice $j$, with $b_j=1$ for a direct choice. Given branch scores $s_j$ and local scores $t_{jk}$, set
+\begin{equation}
+ P(j,k)=\frac{b_j e^{s_j}}{\sum_i b_i e^{s_i}}
+             \frac{e^{t_{jk}}}{\sum_{u=1}^{b_j}e^{t_{ju}}}.
+\label{eq:mass}
+\end{equation}
+When all scores are zero every distinct picture has the same probability. This requires each branch to receive mass proportional to its size. Giving every branch the same mass instead would make a singleton 256 times as likely as one member of a full group. A trained hidden state can favour any of the legal choices subject to the shared score function.
+
+Scoring a local choice by its centred basis vector $e_i-\mathbf 1/m$ in an $m$-way decision merely subtracts a common logit. All distinct pairs have squared distance two. This symmetry adds no classifier capacity. The saving comes from sharing a 48-dimensional projection and within-group map, with separate branch modulations. The head needs 50,688 learned scalars, plus the stored pictures. This is a finite repertoire for drawing. A source pointer can still return a form outside it.

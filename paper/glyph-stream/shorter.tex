@@ -1,0 +1,30 @@
+\mainpage
+\suppheading{Learning across a change in the number of marks}
+\label{sec:reach}
+
+The written word \emph{river} takes five positions. A drawing can take one. A teacher who sees the word can guide a reader who sees the drawing if a prediction about the first page has a precise interpretation on the second. Two features matter here. Several possible selections may become one, and a selection on the new page can extend beyond what the teacher could originally quote.
+
+Let $f$ map the original $n$ positions in order onto $m$ positions, numbered from zero. Adjacent positions stay together or advance by one. With inclusive endpoints and limit $W$, the old interval $(i,j)$ satisfies $0\leq j-i<W$. Its image $F(i,j)=(f(i),f(j))$ also satisfies that limit. For the original probabilities $r$ and any measured property $z$ of the new intervals,
+\[
+ q_b=\sum_{a:\,F(a)=b}r_a,\qquad
+ \sum_b q_b z_b=\sum_a r_a z_{F(a)} .
+\]
+Taking $z=1$ gives normalization. Taking $z_b=\log p_b$ shows why all coincident intervals must contribute. If the student assigns positive probability wherever $q$ is positive, its expected log score is uniquely maximized over distributions by $p=q$. Indeed, $q_b\log(p_b/q_b)\leq p_b-q_b$ for $q_b>0$, with equality only at $p_b=q_b$. Probability placed outside the support makes the sum strictly negative.
+
+\microheading{Which selections remain possible?}
+For a new start $u$, let $r(u)$ be the last old position mapped to $u$. The greatest reachable end is $B(u)=f(\min\{r(u)+W-1,n-1\})$. Earlier starts cannot extend further. Starting at $r(u)$ visits every position from $u$ through $B(u)$ because $f$ cannot skip a position. The new reader has $\min\{u+W-1,m-1\}-B(u)$ additional choices. A single start acquired as many as 94.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Course & Pairs & Original & Images & Edited & Added & Added (\%) & Lost with first\\
+\midrule
+\rowsfrom ./answergrid.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Original, Images, Edited and Added give millions of intervals, counting each shared passage once per question pair. Images counts distinct endpoint pairs after mapping. The final column counts individual reachable intervals lost by using only the first original start at each new position.
+
+With $W=96$, on 45,799 of 45,842 training pairs the new page admits choices with no antecedent. We keep these choices in the student normalization. All 120,188 annotated intervals remaining after five mergers within questions have an antecedent. We checked the count by direct enumeration on two pairs from each of eight sources and on 2,048 small maps and widths. The \sourcefile{research/formal/StreamMarkTransport.lean}{proofs} cover the range, probability law, composition and optimality in exact arithmetic. A finite network need not realize the optimum.

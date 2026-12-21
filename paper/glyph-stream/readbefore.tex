@@ -1,0 +1,23 @@
+\subsection*{Reading the page before the question}
+For repeated questions we would like to reuse more of the computation on the page. We initialized each reader from the same five layers of Bound and ran 32,388 updates per reader. Joint allowed the question to affect the page from the start. Page kept the two pictures separate for the first three layers. Predict added a loss on the common part of the teacher's two readings and on the difference after each question arrived. The separation also changes how positions and visual matches enter the model.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Sans}&\multicolumn{3}{c}{Serif}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Reader & Layers & Location & Spelling & Pair & Location & Spelling & Pair\\
+\midrule
+\rowsfrom ./stored_page.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The columns count 512 questions or 256 paired articles per print. Using the same 128 English comments and 128 Chinese stories, Page lost 3.52 and 3.32 percentage points in spelling relative to Joint (95\% paired intervals $[-6.05,-0.98]$ and $[-6.05,-0.59]$, resampling articles within each collection). Predict gained one pair and lost one pair, respectively, relative to Page. We retained Bound.
+
+\microheading{What full passes conceal}
+A cached version of Page reproduced all 1,428 optical scans in four collections. It returned different pictures on 17 calls, and just four calls matched the complete record including probabilities to $10^{-5}$. All 384 repeats on timed examples reproduced the cache's own answers. Comparing only repeated runs would have hidden the error.
+
+The cached model's median session, from opening the PNG to the second reply, took 5.96 and 5.73 ms on one RTX 4090 D. The six-layer reader took 4.82 and 4.93 ms. Qwen3-VL-2B-Instruct, which could generate beyond the page, took 106.3 and 118.8 times as long as cached Page over full passes. Restricting to sessions where both generated replies ended naturally left 24 and 23 of the 32 timed pages per print and reduced the pass ratios to 53.7 and 61.5. Median session ratios on this subset were 38.6 and 46.4. These measurements establish neither equal accuracy nor a hundredfold general speedup.

@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Finding a subject before writing about it}
+
+Can the reader take a question in pictures and point to the marks that identify the required article? We started with a single learned vector in the reader's question slot, adapting the idea of a continuous prompt~\cite{prompt,vpt}. The reader's other weights stayed fixed. One pass through 2,651,441 pictured requests gave the right interval in 38,650 of 102,634 repeated development cases. A vector of zeros gave 17,241.
+
+A second model learnt two boundaries at once. It combined the first visual projection with glyph geometry, then passed 24 channels five times through the same block. Five local samples per channel doubled their spacing at each pass. Global attention linked distant marks. Endpoint vectors, two scalars and a learned length term scored every interval of up to 96 marks. The 8,688 new parameters trained for two passes. We changed initialization, learning rate and training time as well as architecture.
+
+The second model found 97,933 titles (95.42\%), including 12,875 of 13,114 single marks. Neither method had access to the reference index while choosing an interval.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Right article} &\multicolumn{3}{c}{Complete} & All four\\
+System & Eng. & Chin. & Eng. & Chin. & Total & in family\\
+\midrule
+\rowsfrom ./boundaries.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each of 256 characters supplied questions in both languages and both orders of the pictures. A complete reply had to identify the article, give the name and pronunciation including tone, return the two original pictures in order and stop. Other prose was ungraded. The last row uses a different pointer as well as a larger writer.
+
+\microheading{When the right page is still insufficient}
+The new boundaries opened 917 pages in 1,024 visits. The writer completed 84 more English requests and 117 more Chinese requests than with one query. Paired family intervals gave gains of 12.30 to 20.70 and 17.97 to 27.93 percentage points respectively.
+
+The compact writer matched its supplied-page answers in English but lost 60 in Chinese. Its deficit of 11.72 points (8.20 to 15.43) exceeded the three-point limit. Even with all pages supplied the writer missed 547 requests. The new system has 20,740,921 learned parameters including the camera and needs a separate 323.45 MB collection.

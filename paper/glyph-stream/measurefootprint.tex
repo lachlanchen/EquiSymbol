@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{A compact writer still needs an eye and a store of ink}
+
+Each student uses a 4,107,678-parameter writer. Shared uses 54,683,238 parameters. The same 908,352-parameter visual front end serves both widths. Adding the 460,117-parameter interpreter for reading marks as text reduces the ratio from 11.08 to 10.24. The camera is already included in both ratios.
+
+\begin{center}
+\setlength{\tabcolsep}{3.5pt}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Learned parameters}&\multicolumn{2}{c}{Files (MB)}&\multicolumn{3}{c}{Fit}\\
+& Ink & Text & Ink & Text & Hours & GiB & MJ\\
+\midrule
+\rowsfrom ./smallcost.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small Ink includes camera and writer. The files also include the drawing bank. Text adds the interpreter, reading aids and spelling assets. File lengths exclude runtime libraries. GiB measures peak allocated GPU memory. Energy covers the board during each training run. Shared required the earlier writer. The small models inherit a fitted pen. Guided additionally uses the full teacher during training.}
+
+\microheading{How much work goes into a smaller model?}
+The students both trained on 34,164,584 presentations. The Shared row measures only its last 8,396,580 presentations. This makes Solo and Guided a matched comparison of training cost. The comparison to Shared describes the measured runs at the two scales, without matching data exposure. Teacher guidance increased training time by 70\% and more than doubled measured board energy. With the interpreter, the ratio of file sizes fell to 4.81 because the visual bank and spelling assets remain.
+
+\microheading{A separate test for speed}
+On one RTX 4090 D the first 2,048 translations took 60.77 seconds with Shared, 64.60 with Solo and 66.18 with Guided, including startup. On the 15,280 retention requests Guided took 238.32 seconds against 259.95 for Shared. Reply lengths varied and unfinished answers ran to their caps. The runs show no consistent advantage in latency.
+
+The accompanying model files preserve training conditions separately from the shape of the network. A preset layer width cannot establish whether a teacher contributed to training. We require the identities of the fitted parameters and the input process before interpreting an apparent gain from compression.

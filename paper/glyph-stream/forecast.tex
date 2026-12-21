@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Would any change of state have looked predictable?}
+
+A forecast may have a large cosine with a future displacement even when it uses nothing but the starting state. To see the problem, let $x$ be the initial teacher state and $y$ a later one. A forecast directed towards the origin satisfies
+\[
+ 2\langle -x,y-x\rangle=\|y-x\|^2+\|x\|^2-\|y\|^2 .
+\]
+With equal nonzero norms and distinct states the cosine is $\|y-x\|/(2\|x\|)$. Orthogonal endpoints already give $1/\sqrt{2}$. A large cosine alone therefore gives weak evidence of anticipating the particular writing on the page.
+
+\microheading{Proposition 3}
+Keep a page fixed. Let $y$ and $z$ be the states after two possible eight-picture openings. Write $N(v)$ for unit normalization with $N(0)=0$. Set $a=N(x)$, $b=N(y-z)$ and let $u$ be the unit-normalized forecast, with the same zero convention. The score
+\[
+  m=(u-\langle u,a\rangle a)^\mathsf T b
+\]
+is zero for forecasts parallel to the starting state. It changes sign on interchanging the openings and satisfies $m^2\leq 1-\langle u,a\rangle^2$.
+
+\noindent\emph{Proof.}
+If $a\ne 0$, subtracting the projection leaves a vector of squared norm $\|u\|^2-\langle u,a\rangle^2$. This expression also holds when $a=0$. Apply Cauchy--Schwarz and use $\|b\|\leq 1$. Only $b$ changes on exchange and $N(z-y)=-b$. Thus any equally weighted collection invariant under reversal has mean zero. $\square$
+
+\microheading{Two openings on one page}
+Within each corpus we paired adjacent examples before inspecting predictions. For each translation direction we printed the first eight code points from both reference replies. We required two different complete strings of eight available pictures. On the same page we fed the teacher one opening and then, from a fresh state, the other. We repeated the comparison on the neighbouring page with the roles reversed. Each student saw the page and the start signal alone. Its predictor was recovered for this analysis from the terminal training state.
+
+Averaging the two reciprocal scores tests preference for the opening attached to each page. This comparison can reward script or topic cues. A positive margin does not establish that the writer would produce either opening freely. We kept both directions of each adjacent pair together when drawing bootstrap samples. We required at least 128 eligible pairs per group and positive lower endpoints for Ahead's margin and its differences from both controls.

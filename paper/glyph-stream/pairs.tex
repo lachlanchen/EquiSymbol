@@ -1,0 +1,15 @@
+\mainpage
+\suppheading{Measuring whether a better pen helps translation}
+
+The common writer already knew how to return part of a page. For translation the page contains a request and one sentence. No translated passage, candidate answers or dictionary are available. We asked whether changing how the writer selects new pictures helped it produce a whole reply.
+
+\microheading{Continuing the same model}
+We compared the original writer with projected feedback (Address) to three further fits. Each fit revisited all 8,396,580 presentations of the original joint stage. We permuted the 45,147 updates once and held their order fixed across conditions. Within an update we summed the losses across both halves, divided by the number of supervised actions and clipped the gradient norm at one. We retained the same input corruption, reference ink, source interval selection and control losses. We used AdamW with $\beta=(0.9,0.95)$ and weight decay 0.08 on matrices. The peak rates were $2.5\times 10^{-5}$ on the reader and $1.5\times 10^{-4}$ on the decoder. Repeat retained the old pen at $3\times 10^{-5}$. Dense and Shared used $10^{-3}$ on their new pens. After a 3\% linear warmup each rate decayed on a cosine to 8\% of its peak. We took only terminal weights.
+
+\microheading{Sampling whole pairs}
+We sampled 512 pairs each from the English--Chinese test set of OPUS-100~\cite{opus} and the English--Simplified Chinese devtest set of FLORES-101~\cite{flores}. The same question had to fit in both directions. We removed repeated sentences and earlier evaluation material. We also removed both directions for any match of 47 consecutive normalized characters in the accessible training text or a complete match for shorter sentences. This check covered print documents, dialogue and available text from illustrated material. It cannot detect paraphrases or exclude prior exposure in every component.
+
+\microheading{A score that charges for failing to finish}
+A greedy reply must stop within 192 decisions. We saved the pictures before applying the same spelling reader to the visual replies. For each valid translation we used a sentence-level variant of chrF$_2$~\cite{chrf}. Fold case and collapse whitespace to single spaces. Let $M_n$ count shared character $n$-grams with multiplicity capped at the smaller count, $C_n$ the number in the candidate and $R_n$ the number in the reference. Average $5M_n/(C_n+4R_n)$ over orders one to six that fit the reference. This averages the F-scores themselves. An invalid reply or missing stop gets zero. We also scored each result against the next reference cyclically within the same corpus and direction.
+
+We weighted the four groups equally and drew 10,000 paired bootstrap samples of sentence pairs within corpus. The two directions and every model stayed together. Intervals are the central 95\% of the draws, conditional on one training run per condition. A higher score measures character overlap. Different faithful translations may share little wording.

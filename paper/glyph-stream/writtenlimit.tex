@@ -1,0 +1,29 @@
+\suppheading{How much can the target change during an answer?}
+\label{supp:moving}
+Fix the original page features $x_i$ and write $\mu(t)=\sum_i t_i x_i$ for the average feature under a distribution over the page. Let $t_a$ be the location target for output piece $a$. We measure the loss of holding one reading $p$ fixed for a group of pieces. For nonnegative $r$, let
+\[
+ L(t,p)=D_{\rm KL}(t\Vert p)+r\|\mu(t)-\mu(p)\|^2.
+\]
+We work on the closed simplex with $p$ positive on the weighted target support. Terms of weight zero can be omitted. Natural logarithms are used throughout this calculation.
+
+\paragraph{Optimal shared reading.}
+For group weights $w_a$ summing to one, $m=\sum_a w_a t_a$ is the unique minimiser for every $r\geq0$. Indeed
+\[
+ \sum_a w_a L(t_a,p)=\sum_a w_a L(t_a,m)+L(m,p).
+\]
+To see this, collect the coefficients of $\log p_i$, which are $-m_i$. For the feature error, expand each square about $\mu(m)$. The cross term vanishes because $\sum_a w_a (\mu(t_a)-\mu(m))=0$. The log term in $L(m,p)$ is strictly positive unless $m=p$, even if the feature representation identifies two different pictures. A finite softmax may not attain the optimum when the mean gives some cells zero mass.
+
+Refining a group into subgroups of weight $v_g$ and means $m_g$ therefore saves exactly $\sum_g v_g L(m_g,m)$. Only subgroups with positive weight and a different mean can provide an improvement. A feature loss can reweight the errors of a restricted model without changing the target of an unrestricted one. A \sourcefile{research/formal/WrittenEvidence.lean}{formal derivation} checks both identities and the strict condition.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Set & Pages & Decisions & Question & Piece & Occurrence\\
+\midrule
+\rowsfrom ./writing_positions.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three columns report the percentage of the initial joint loss removed at each refinement, for $r=1/2048$. We start with a single prediction on each training page, separate its two questions, distinguish the pieces within each answer, then distinguish repeated occurrences. We average over pages giving equal weight to questions and to both presentations within each question. A presentation gives equal weight to all pieces except closing. Counting each answer once, 6,077 of 47,158 positions belonged to a repeated piece in that same answer. The comparison uses the true answers to partition the training positions. It measures the possible reduction under each information constraint and says nothing by itself about a learned reader's accuracy on new pages.

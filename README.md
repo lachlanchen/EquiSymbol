@@ -4,6 +4,8 @@
 
 # EquiSymbol
 
+[Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md)
+
 **[Run the public reader](evidence/stream-v1/public-reader/)** · Type a question without uploading a file, or mix text, glyphs and pictures. Save the answer as a glyph stream and read it back. The public edition uses the original Qwen3-VL-2B-Instruct and the EquiSymbol line camera. The experiments below also use separately trained local models.
 
 [![Translation shown as the original answer marks](evidence/stream-v1/public-reader/examples/typed-answer.png)](evidence/stream-v1/public-reader/examples/)

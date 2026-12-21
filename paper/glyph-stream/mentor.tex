@@ -1,0 +1,30 @@
+\mainpage
+\suppheading{Does a language teacher locate better evidence?}
+
+The preceding system learns its targets from another visual reader. A frozen language model offers a different source of supervision. If it responds strongly to the same question at the location of the answer, a small visual student might learn to predict where to look. We tested that premise without asking a language model to write any answers.
+
+\microheading{Aligning a difference to printed cells}
+We ran the embedding table and the first 14 blocks of \href{https://huggingface.co/Qwen/Qwen3-0.6B}{Qwen3-0.6B} on the 30,146 Chinese training requests. A second pass replaced the question with a repeated neutral token at the same positions. Passage tokens and causal positions were identical. For each original scalar we averaged the state differences over all covering tokens. Every one of the 13,620,767 printed positions was covered, with 145,280 additional links. Subtracting the passage mean removed a spatially constant response. A fixed orthogonal projection with 64 outputs and unit normalization gave the regression targets for both printings. Original pretraining overlap is unknown.
+
+\microheading{Controls}
+Each fit used the same labelled span task. Hidden predicted these targets across holes of eight cells. Moved shifted them by half a passage. Detached blocked the regression gradient at the student state. Visible saw the ink at the sampled positions. The teacher's text was confined to training. The reader still received only the page and question images.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+&&\multicolumn{4}{c}{Mean exact, three runs}&\multicolumn{2}{c}{Hidden minus control (points)}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+Panel & $n$ & Hidden & Moved & Detached & Visible & Moved & Detached\\
+\midrule
+\rowsfrom ./mentorrows.tex
+\end{tabular}
+\end{center}
+
+\noindent The first four panels use MLQA. All four primary article-bootstrap intervals on Chinese MLQA include zero. The intervals comparing Hidden with Visible also include zero. Hidden answered both questions on just 5 of 325 Chinese articles in each run. The erased-question and retention controls passed. There was no basis to change the reader.
+
+\microheading{What the predictors learned}
+On 12,262 covered training sites, Hidden averaged cosine 0.144 with the local target and 0.027 with its displaced counterpart. Moved gave 0.018 and 0.144 respectively. The exponential entropy of the trace-normalized covariance spectrum gave an effective rank of 58.67 for the target and only 3.33 and 1.34 for the predictions. This concentration may limit what the student learns. The measurement does not establish why it missed answers.
+
+The 375,815,680-parameter prefix took 246 seconds to produce the targets. Twelve students ran for 177,960 updates in total (4,597 summed GPU seconds, 517\,kJ from whole-board counters). We reproduced all 81,024 decisions and 181 intervals in a \sourcefile{evidence/stream-v1/jepa/semantics}{separate audit}.

@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{A picture can be visible and still answer the wrong question}
+\label{sec:unknowncuts}
+
+We replaced two answers to different questions in each paragraph by drawings. The two questions referred to roles in the paragraph. We exchanged the drawings and asked both questions again. In a second collection, two further signs replaced distractors. Each collection contained 64 English and 64 Chinese articles in two typefaces. The text had been used in previous comparisons. These artificial placements test the roles assigned to unfamiliar drawings. They cannot test knowledge of what a historical sign meant.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Signs & Reader & Located & Exact & Erased & Four & Intact \\
+\midrule
+\rowsfrom ./decidepicture.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Located counts correct source positions. Exact also requires one intact original sign at that address. Erased scores exact replies without the question content. These columns use 1,024 requests. Four requires four exact replies on one article and typeface (256 groups). Intact describes 512 questions before substitution. The final three rows isolate boundary detection with the same language weights within each pair.
+
+\microheading{Training on changes of unit}
+Initial denotes Posterior. Repeat repeats the intact input. Contract sums the probability of all reference intervals mapping to one interval on the changed page. Predict also learns the corresponding endpoint means and cross moments. Both variants returned both signs under exchange on the same nine groups. They lost correct locations on intact pages. The \sourcefile{evidence/stream-v1/mark-transport/}{additional prediction loss} gave no advantage here.
+
+\microheading{Learning a better cut}
+The \sourcefile{evidence/stream-v1/visual-boundaries/}{new detector} added 406,339 entries to Contract and trained for 16,384 steps. On four-sign pages the number of accessible target signs rose from 511 to 1,023. Of 372 wrong replies, 193 selected the sign assigned to the other question and 81 selected a distractor. Both answers were accessible under exchange in 255 groups. Only 75 passed all four requests, versus zero with the questions erased. Choosing one boundary mode and pooling coincident cuts yielded identical aggregate availability and accuracy.

@@ -1,0 +1,82 @@
+\makeatletter\let\rowsfrom\@@input\makeatother
+\newcommand{\facerow}[2]{\axisname{#2} &
+  \ink{11mm}{#1-source} & \ink{11mm}{#1-raw} &
+  \ink{11mm}{#1-learned}&\ink{11mm}{#1-gold}\\}
+\newcommand{\faces}{%
+\begin{figure}[!ht]
+\centering
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\axisname{Case} & \axisname{Query} & \axisname{Pixel match} &
+\axisname{Learned} & \axisname{Reference}\\
+\midrule
+\facerow{first}{First query}
+\facerow{win}{First gain}
+\facerow{loss}{First loss}
+\facerow{both_wrong}{First joint error}
+\bottomrule
+\end{tabular}
+\caption{\textbf{A picture can serve as an answer.} The first column of images shows Noto Sans CJK. The remaining columns show HanaMin. Each query competed against the entire bank of 2,315 reference images. Rows follow the first occurrence of each indicated outcome relative to normalized pixel matching. The visible borders belong to the exported image streams. All panels preserve the original output pixels.}
+\label{fig:faces}
+\end{figure}}
+\newcommand{\pairtable}{%
+\begin{table}[!ht]
+\caption{\textbf{Returning a drawing for the right question.} Each of $n$ families contributes two questions. A correct initial or swapped answer consists of just the required picture and a stop. All four counts families, as does the same test with blank questions. The interval is the paired 95\% interval for the difference in family success, in percentage points.}
+\centering\small
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+Design & $n$ & Initial & Swapped & All four & Blank & Difference interval\\
+\midrule
+\rowsfrom ./swaps.tex \bottomrule
+\end{tabular}\label{tab:swaps}
+\end{table}}
+\newcommand{\rivers}{%
+\begin{figure}[!ht]
+\centering
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}ll@{}}
+\axisname{Passage} & \ink{.72\linewidth}{river-source}\\[3pt]
+\axisname{Question} & \ink{.255\linewidth}{river-question}\\[5pt]
+\axisname{Full reader} & \ink{.076\linewidth}{river-pages}\\[3pt]
+\axisname{Compact reader} & \ink{.434\linewidth}{river-native}\\
+\end{tabular}
+\caption{\textbf{Faithfully returning the wrong evidence.} Asked where the Yangtze flows, the full reader selected the East China Sea. The compact native reader quoted the clause about the river crossing China from west to east. This is the complete authored Chinese timing example, outside the evaluation. The source and both replies use the same magnification.}
+\label{fig:river}
+\end{figure}}
+\newcommand{\positiontable}{%
+\begin{table}[!ht]
+\caption{\textbf{Reading accuracy at a fixed visual boundary.} Exact answers out of $n$ questions. The compact reader shifts group boundaries. Fixed keeps them stationary. Wider doubles the channels. Direct omits visual pretraining but retains the question teacher. Blank uses the compact reader and erases the question. Earlier rows show the mixed printing of repeatedly examined articles.}
+\centering\small\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Language, articles & $n$ & Full & Compact & Fixed & Wider & Direct & Blank\\
+\midrule
+\rowsfrom ./positions.tex \bottomrule
+\end{tabular}\label{tab:positions}
+\end{table}}
+\newcommand{\clocktable}{%
+\begin{table}[!ht]
+\caption{\textbf{Cost per answer from segmented glyphs.} Milliseconds per request, batch size one. Results use the median of five sweep times divided by 64, measured after one warm-up sweep. The cache retains the passage measurements. The GPU time includes synchronization. A dash marks an unmeasured implementation.}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reader & Parameters & CPU & CPU cached & GPU\\
+\midrule
+\rowsfrom ./elapsed.tex \bottomrule
+\end{tabular}\label{tab:elapsed}
+\end{table}}
+\newcommand{\skilltable}{%
+\begin{table}[!ht]
+\caption{\textbf{A test for displaced capabilities.} Exact free replies from the earlier assistant and the large visual writer on previously examined data. Each language has $n$ questions. The single-message request is the primary presentation for MLQA.}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{English} & \multicolumn{2}{c}{Chinese}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Task & $n$ & Earlier & Writer & Earlier & Writer\\
+\midrule
+\rowsfrom ./skills.tex \bottomrule
+\end{tabular}\label{tab:skills}
+\end{table}}

@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Reading a printed line before choosing a subject}
+A question about a Chinese character can fail in two places before the dictionary opens. The reader can point to the wrong position. It can also point to the intended position and propose the wrong form. We kept each original rectangle and its location alongside the proposed character. A pointer on the second stream therefore returns a verifiable crop on the first. We never used dictionary membership to repair a query.
+
+\microheading{What equal-size codes guarantee}
+There are 28,533 visible forms and one gap. Write each address as four base-13 digits, in increasing order of place value, and treat the digits as the coefficients of a polynomial $p$ of degree at most three over $\mathbb{F}_{13}$. Predict the eight values $p(1),\ldots,p(8)$ with separate 13-way heads. This is a subset of a Reed--Solomon code~\cite{rscode}. Each one-hot concatenation has squared norm eight. Two distinct addresses agree in at most three places because their difference has at most three roots. Thus their squared distance is at least ten. The distances can vary and the symbol frequencies need not be uniform.
+
+A decoder can correct any two substitutions in six trials. Partition the eight sites into four disjoint pairs. At least two pairs are intact. Interpolate from each choice of two pairs, retain only valid addresses, and check all eight predictions. Two distinct addresses within two substitutions of the observation would be at distance at most four, a contradiction. More errors can produce a confident wrong answer. This guarantee concerns the eight decisions at one measured centre. It gives no protection against a missed centre or an incorrect gap.
+
+\microheading{Visual prediction}
+We learned the centres, offsets, advances, gap decisions and shapes jointly from 184,800 printed lines drawn from 6,656 training documents. Each of four fits used the same initial visual trunk and the same sequence of training examples. The flat head predicted every address, the factored head used the eight groups, and two further factored heads learned to predict a frozen optical embedding of the canonical shape. One used the correct target and the other a cyclic reassignment. Equal means over covered and visible sites let the loss use both visual context and local shape. The projection was removed after training. We used one matched seed and 11,550 updates per fit. We evaluated only the final weights.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Task & Text & $n$ & Prior & Typed & Flat & Symbol & Predict & Exchange\\
+\midrule
+\rowsfrom ./wholelines.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each image reader could recheck uncertain cuts with the same independent alphabet. The first four rows score the exact dictionary record on earlier screenshots. The last four score the title alone on other questions rendered by Chromium. Within a language the two faces repeat each question. Prior uses the previous segmentation. Typed supplies the same question without camera error. Predict and Exchange use matched and reassigned embedding targets respectively.
+
+
+The eight heads reduced the line model from 3,004,930 to 247,220 parameters. The comparison excludes the common alphabet and question reader.

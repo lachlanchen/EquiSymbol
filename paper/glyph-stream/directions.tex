@@ -1,0 +1,49 @@
+\mainpage
+\suppheading{Can a better prediction recover the answer?}
+
+A reader that has located the right paragraph still has to decide where an answer starts and ends. We asked whether it could do so by predicting two local visual representations. The design borrows masked prediction from joint embedding methods~\cite{ijepa,vljepa}. Here accepted answer positions provide supervision, and the target is a representation of the printed page.
+
+\microheading{Separating a location from its appearance}
+Without seeing the question, a local encoder assigns a pair of normalized keys to each passage cell. A second path reads the question and the passage, then predicts two unit directions $p,q$. For a candidate running from $i$ to $j$ we add
+\[
+4\langle p,k_i^{\rm first}\rangle+4\langle q,k_j^{\rm last}\rangle
+\]
+to a joint interval score that includes a learned interaction and a length preference. Each answer returns the original pictures. All three training conditions retain these terms at inference. Removing them after training measures their immediate effect on selection.
+
+\microheading{Three matched fits}
+We hid four-cell blocks with probability $1/4$ on a random quarter of the examples, clearing the channels for repeated pictures on those examples. A moving average of the local encoder, with decay 0.996, read the intact passage. When a pair of printings was available the target came from the other printing. For each endpoint we normalized its agreement with all target keys by softmax at scale 10 and summed probability over distinct accepted positions. Predict added one quarter of the mean negative log probability for the two endpoints. Direct blocked this update. Displaced moved the positions by half a passage, rounding down and wrapping at the end. We used the same interval labels for the principal loss throughout.
+
+\microheading{An obstruction to learning the directions alone}
+For an accepted candidate and rival $r$, write $m_r$ for their score difference before adding the two agreements, and $a_r,b_r$ for their key differences. For any distribution $w$ on rivals the least resulting lead is bounded above by
+\[
+\sum_r w_r m_r
++4\left(\left\|\sum_r w_r a_r\right\|_2+
+        \left\|\sum_r w_r b_r\right\|_2\right).
+\]
+Indeed, the minimum cannot exceed the weighted mean, and Cauchy--Schwarz bounds each inner product in that mean. A strictly negative bound rules out a win even allowing arbitrary directions of norm at most one. Rivals with opposed keys can jointly exclude a candidate that could beat each one in isolation. We searched for witnesses and verified strict exclusions by integer arithmetic on the stored coefficients. An entire question is excluded only when every acceptable interval is excluded. The argument fixes the keys and base scores. Retraining them can change the conclusion.
+
+\mainpage
+\suppheading{Prediction helped most in traditional Chinese}
+
+The three matched readers were trained on 87,966 distinct training requests, with 944,896 presentations per run and a common initial state. Each made 29,660 updates on one RTX 4090 D. The runs took 446--454\,s apiece with peak allocation 2.61\,GiB. We then used the same three development panels, giving each equal weight.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+Reader & English & Chinese & DRCD & Mean (\%) & CPU (ms) & GPU (ms)\\
+\midrule
+\rowsfrom ./quoteraccuracy.tex
+\bottomrule
+\end{tabular}
+\end{center}
+English and Chinese denote additional MLQA questions, 498 and 705 respectively. DRCD has 606 development questions. Each credit requires an accepted location and the corresponding pixels. Pages and More are earlier fits with different schedules. Pages did not see the additional DRCD training examples.
+
+\microheading{A gain concentrated in one collection}
+Predict exceeded Direct by 2.59 percentage points on the mean of the three rates (paired 95\% interval 0.65 to 4.51), and Displaced by 1.93 (0.10 to 3.77). It gained 43 answers over Direct on DRCD, gained nine on English MLQA and lost eight on Chinese MLQA. With weights fixed, removing the agreement scores reduced its mean by 3.51 points (2.28 to 4.77). Erasure of the question left 14, five and 17 correct answers. On separate mixed-print pages with two questions, both answers were correct on 31 of 188 English pages and three of 325 Chinese pages. Intervals use 10,000 resamples of whole articles within collection, conditional on one fit per method.
+
+\microheading{Which cost falls with model size?}
+Predict used 386,084 weights against 40,566,178 in Pages. Its mean score exceeded that of Pages by 4.21 points (1.88 to 6.57). In English it fell short by 11.45 points (7.03 to 15.87), beyond the three-point tolerance for any one panel. Timing included observation of separated glyphs and return of the selected pictures, without page segmentation. We timed the first 16 requests per panel singly, with three alternating passes on one CPU core or one GPU. The table shows medians. Ratios of total elapsed times for Pages over Predict were 38.26 and 4.42 respectively. All 1,440 timed replies matched the stored locations and pixels.
+
+\microheading{Limits of changing only the predicted keys}
+Together the three panels yielded 583 correct answers from 1,809 questions. Giving the predictor the keys of the accepted endpoints recovered 253 misses and lost six hits. A search found other directions with a numerical win for another 469 questions. The bound above excluded 500 questions outright, including 316 of the 705 Chinese MLQA questions. In 87 of the exclusions at least one accepted interval required a mixture in our certificates. Four questions remained undecided. These tests used answer locations. Their gains cannot be credited to the reader.

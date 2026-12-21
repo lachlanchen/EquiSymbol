@@ -1,0 +1,19 @@
+\mainpage
+\suppheading{Searching over ink and replaying a single answer}
+
+Two questions arise when a writer feeds its own pictures back. Does retaining alternatives improve a translation? Can one avoid a host decision after every mark while preserving the original answer? We separate these questions. Only the first procedure is intended to change the reply.
+
+\microheading{Keeping alternative drawings}
+At each decision in Shared we take the most probable action. For a copy, we keep the best interval. For a drawing, we keep up to $k$ different pictures, each with its own subsequent cache and visible feedback. Rank histories by the summed log probability of all choices divided by $((5+n)/6)^{0.6}$, adapting a length penalty used for translation~\cite{gnmt}. Here $n$ counts actions including a real stop. Keep the best $k$ histories after each step. Stopped histories remain eligible at a fixed score. We test widths 1, 2 and 4 with 4 versus 1 primary. An unfinished answer receives zero translation credit. Search can favor shorter or less faithful sentences~\cite{beamcurse}. Multiple paths need not lead to distinct pictures.
+
+\microheading{One answer with fewer host inspections}
+Speculative decoding can use a separate proposal model and a parallel verifier~\cite{speculative}. Here one visual model runs its own tentative steps sequentially inside a device computation graph. Every step tests the direct pictures and the strongest members of the four most probable groups. A root score bounds all its joint scores. Approve a drawing only if its best score strictly exceeds the largest excluded root score. On a copy or uncertain drawing, restore the first unresolved state, complete the ordinary search and discard any dependent proposals. Honor the earliest ending or width limit.
+
+\microheading{Proposition 5}
+If each approved observation and its visible successor agree with ordinary decoding, the checked blocks return the same suffix for any prefix and budget. Indeed, at the next step either the approved choice agrees or the full solver supplies it. At a stop there is no tail. Otherwise the induction hypothesis applies to the remaining budget. Only the accepted cache prefix is visible.
+
+For $N$ examined actions, $C$ block inspections, $T$ tentative steps and $R$ repairs,
+\[
+ R\le C\le N\le T\le4C\le N+3(R+1).
+\]
+Every nonfinal short block costs a repair. Floating-point kernels can change decisions, so the timing comparison requires matching programs, pictures and stops across all 72 requests. A work bound by itself establishes no time saving.

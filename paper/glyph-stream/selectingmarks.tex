@@ -1,0 +1,21 @@
+\subsection*{Visual prediction as a guide to compression}
+We tested whether a poorly predictable visual feature is more useful for answering questions. The target in I-JEPA is a learned visual representation~\cite{ijepa}. ApET uses approximation error to select visual tokens~\cite{apet}. Here we learned to predict withheld features after encoding. The retained vectors already carry information from the whole image. We fixed the same anchor positions for interpolation and for prediction and trained only on the latter task.
+
+For each anchor with two even coordinates, project its 2,048-dimensional unit feature to 96 dimensions with normalisation and SiLU. For each other site, use the four surrounding corners with boundary replication. Concatenate these projections and four parity and boundary indicators. A 256-unit hidden layer and linear output add a residual to the mean of the original unit vectors. We fitted 823,328 parameters by squared error for 12 passes over 1,032,437 positions from 3,681 pictures. The prediction loss uses no questions, answers or class labels. On 112,943 positions from another 414 pictures the learned prediction was closer on 99,361 positions. Mean squared error fell from 0.432 to 0.314.
+
+Retain anchors and fill the remaining places in decreasing order of error, ties in scan order, up to half the original count rounded up. The grid keeps the same number at positions with even coordinate sum. Resizing instead reduces the original image to about half as many positions. All methods preserve images with at most 64 positions. The exchanged condition applies learned selection to a different picture.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Chart & Relaxed & MMMU & Chart ms & MMMU ms\\
+\midrule
+\rowsfrom ./surprises.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \sourcefile{evidence/stream-v1/predictable-marks/README.md}{17,922 replies} cover 2,500 ChartQA questions~\cite{chartqa} and 487 illustrated MMMU questions~\cite{mmmu}. Relaxed scoring also accepts complete numerical answers within 5\% after converting percentages. Each score requires stopping. Times are model medians for one request at a time, including image preparation and generation on one RTX 4090 D.
+
+On charts learned selection gained 50 and lost 268 answers against full reading, a loss of 8.72 percentage points (95\% paired interval 7.33 to 10.15, resampling 1,509 chart groups). Excluding 41 earlier overlaps left 1,495 against 1,707 of 2,459. The change on MMMU was $-1.85$ points ($-4.12$ to $0.41$, 486 groups). Total chart model time fell from 210.94 to 196.58 seconds as visual positions fell from 1,099,009 to 550,570. Resizing was faster and more accurate than learned selection on both sets, yet it lost 100 exact chart answers. We retained full reading.

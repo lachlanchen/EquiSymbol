@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{Finding glyphs and choosing an answer}
+
+For each reference glyph we measured a shape and its projection into the reader. We centred the two views separately across the alphabet, normalized each and joined them with equal weight. The 28,534 distinct pairs, including white space, serve as comparison vectors. This design lets a detector compare a mark with an entire reference table even when no natural training line contains the mark. The table itself takes memory.
+
+We trained a 671,813-parameter line encoder on 184,800 lines in each of two printings. A third source supplied shuffled glyphs in six styles without lexical context. The network learnt where to cut the original page and how to find a reference shape. When no proposed nonblank mark reached probability one half it retained the crop. All proposals kept their source rectangles.
+
+We compared three cameras from the same initialization. The first (Joint) blanked regions and predicted missing context from visible features. A frozen reader saw the corresponding clean line. Subtracting its mean output for each distinct mark left 19.92\% of the squared output norm on 2,885,942 sites. The other cameras stopped gradients from the context loss (Blocked) or reassigned targets among occurrences of the same mark (Rotated). Training used the same 19,800 batches of 256 lines per camera. Neither the 209,088-parameter predictor nor the target archive was needed to read a new page.
+
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{English} &\multicolumn{2}{c}{Chinese}&\multicolumn{2}{c}{Answers}& Marks\\
+Camera & News & Reviews & News & Reviews & Located & Spelled & Edits\\
+\midrule
+\rowsfrom ./locatingmarks.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The 512 earlier questions contain 128 in each collection. Located requires all and only the answer's visible ink. Spelled requires the same location and a correct spelling. The final column counts insertions, deletions and replacements among 88,517 visible marks across these pages.
+
+\microheading{Two different limits}
+Joint reduced mark edits by $90.3\%$. It gained 14 physical answers and lost 12 against the original camera, a difference of 0.39 percentage points (paired interval $-1.56$ to 2.34). The number of located answers lost to spelling fell from 11 to one. Blanking the question left 10 exact answers.
+
+For 511 of the 512 questions, the returned rectangles still permitted an exact answer. Joint missed 376 of those reachable answers. Reading errors elsewhere on the page could still affect where the model looked. Cleaner local images alone left most of the problem unresolved.
+
+Joint gained eight and lost fifteen against Blocked ($-1.37$ points, interval $-3.13$ to 0.39). Against Rotated it gained and lost eleven (interval $-1.76$ to 1.76). These comparisons do not isolate a benefit from the predictive loss. The second print comparison fixed Joint before these outcomes were known.

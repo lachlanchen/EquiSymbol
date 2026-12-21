@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{How long should a letter remain uncertain?}
+
+A blurred letter can interrupt a match between a question and its source. We fixed the Joint camera's cuts and spaces. At each remaining position the first reader took the most probable visual class (Point). The second averaged the class features while keeping binary indicators of common runs of letters (Mean). The third also averaged those indicators (Runs). No model had access to a supplied answer.
+
+For example, let $p_i(c)$ be the camera probability of class $c$ at position $i$. For a page interval of length $k$, sum $\prod_{r=0}^{k-1} p_{i+r}(v_{r+1})$ over the distinct question strings $v$ of length $k$. The alternatives at that location are disjoint. In the other direction a given question string may occur at several places on the page. To avoid counting it twice we sum the probabilities of its first occurrence. If $f_j$ is the first-occurrence mass at $j$, subtract from the unconditional match probability at $i$ the sum, over $j<i$, of $f_j$ times the conditional probability of the new match. An incompatible overlap contributes zero. A compatible overlap needs only the new suffix. A disjoint match uses its unconditional probability.
+
+This calculation is exact for independent optical readings, conditional on the cuts and gaps. We used widths 1, 2, 4, 8 and 16. Attention on the resulting average features need not agree with the average answer of the nonlinear model.
+
+\begin{center}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+View & Reader & Hits & Both & Text & Erased & Pass, s & Query, ms & Ratio\\
+\midrule
+\rowsfrom ./readinguncertainty.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Hits and Text give correct locations and spellings per 1,024 questions. Both gives pages with two correct locations per 512 documents. Erased counts hits with the question removed. Times are medians for 128 individual requests together and for a single request, through spelling. The ratio divides Qwen's median pass time by the reader's.
+
+\microheading{A faster path through the camera}
+We folded frozen camera normalization into its convolutions, reused projections and recorded fixed shapes of the attention computation. Each question required a new reading of the whole image. We recovered source ink only at selected locations. Every one of 2,304 timed repeats reproduced its original decision. The individual median ratios for Runs were 19.8 and 21.1. The larger pass ratios reflect long generator responses. Changes in precision and the treatment of ambiguous marks preclude attributing the speed difference from the earlier Joint path to a single operation.
+
+\microheading{No gain from retaining alternatives}
+On compressed pages Runs changed accuracy by $-0.29$ percentage points against Point ($-0.78$ to 0.10) and by $-0.29$ against Mean ($-0.68$ to 0.00). Against the earlier Joint reader the difference was $-0.59$ ($-1.07$ to $-0.20$). Intervals use 10,000 paired resamples of documents within the four collections. English reviews again missed the margin against the generator. We kept the previous reader.

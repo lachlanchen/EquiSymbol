@@ -1,0 +1,18 @@
+\subsection*{A visible response between recurrent updates}
+We tested the \sourcefile{evidence/stream-v1/public-reader/README.md}{public reader} in a separate installation using the original Qwen3-VL-2B weights (2,127,532,032 parameters) and a line recogniser (4,044,182 parameters). The reader needs no image to begin. We entered an English sentence, then its saved glyphs, then a list of its native tokens. All three led to the same visible Chinese translation, including the original sequence of decisions. We supplied this answer as a page and asked about the time of the last train. The response was 7:00. All 13 demonstrations terminated. The sentences were familiar.
+
+Does keeping the glyphs accessible require the host to dispatch each attention layer? The first version dispatched a sequence of 29 graphs at each recurrent update. We \sourcefile{equisymbol/visual_dialogue/continuous.py}{kept the keys and values in place} and stored the length of valid history on the device. This allowed a single graph to run the update. Across 99 tested history lengths all 202,752 attention entries agreed. Perturbing the unused history never changed the result.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Seconds}&\multicolumn{2}{c}{Board kJ}&\\
+Reader&Steps&29 calls&One&29 calls&One&Passes\\
+\midrule
+\rowsfrom ./relay.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+We timed each path on the same 52 requests, four times each on one RTX 4090 D. The \sourcefile{evidence/stream-v1/continuous-ink/README.md}{medians} include input and output. Compare costs within rows as the weights change the reply lengths. Passes gives the estimated number of complete panels to recover additional setup time (0.600 and 0.885 s, respectively). The additional memory for graphs and workspace rose from 9.6 to 497.7 MB. All 742,359,296 scores agreed at the 4,886 decisions compared directly. All 832 timed answers and 29 additional browser tests preserved the original responses. On the shorter replies, timing ranges overlapped.

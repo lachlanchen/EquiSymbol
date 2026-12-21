@@ -1,0 +1,53 @@
+\mainpage
+\suppheading{From pages to anonymous cells}
+
+\microheading{A clock along the line}
+A visual pointer assumes an ordered source. For print of varying width, each column can vote either for the local rate of advance or for a phase within a single cell. Our column network learns both. Rate integration counts one cell per unit of mass. The phase head predicts the two coordinates of a point on the unit circle. We follow the signed change between successive points in turns and locate the next crossing. Both estimates see the same lines. A projection of the ink supplies the third estimate.
+
+Let $a_i$ be true unwrapped phase and $e_i$ the error of the predicted phase in turns. If $|e_i|\leq\epsilon$ and $0\leq a_{i+1}-a_i<1/2-2\epsilon$, the measured increment is strictly within half a turn. Summing principal increments therefore gives $a_j-a_0+e_j-e_0$ after $j$ steps, with error at most $2\epsilon$. Integrated rate with constant error $b$ incurs error $jb$. The phase guarantee can fail at a single large jump. These are conditional bounds. The training objective does not enforce them.
+
+\begin{table}[!ht]
+\centering\scriptsize
+\begin{tabular}{@{}lrlrrrcc@{}}
+\toprule
+Print & Pages & Lines & Phase & Rate & Projection & vs.\ rate & vs.\ projection\\
+\midrule
+\rowsfrom ./cuts.tex
+\bottomrule
+\end{tabular}
+\caption{\textbf{Locating a printed cell.} Mean page F1 with lines given and with the line detector in the loop. The last two columns give 95\% paired intervals for phase minus the indicated competitor, in percentage points.}
+\label{tab:cuts}
+\end{table}
+
+A proposed box must cover the reference centre across the line and overlap at least half the union of the intervals along it. We maximize the number of one-to-one matches on each page. On Ayto's \emph{Word Origins}, indexed ranges cover only part of the print. The automatic comparison counts proposals centred in scored bands. On the Japanese pages we score all proposals. We resample 10,000 sets of English pages or Japanese leaves within book (PCG64 seed 851603). The Japanese pages come from Tarin Clanuwat's second edition of the \href{https://doi.org/10.20676/00000416}{Old Movable Type Dataset}, from the National Diet Library copy of \emph{Tsurezuregusa}, distributed by ROIS-DS CODH under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+All four lower limits exceed zero with inferred lines. Given the English lines, the lower limit against rate is zero. On English pages, 115,376 proposals outside the scored bands were excluded. The detector preserved 1,426 of 1,432 indexed lines and 574 of 680 Japanese columns in order. Upright Chinese arranged in two horizontal columns exposed a different problem. Only 4 of 48 lines survived automatic grouping intact, against 48 with line locations given.
+
+\mainpage
+\suppheading{Recognizing an isolated mark}
+A second test gives the optical encoder separated pictures. A residual filter is reused twice at each of two spatial scales. The compact encoder has 8,004 learned parameters including the normalizers. The previous encoder had 908,352. Both use the same 20,400 training identities and the same 10,485,760 training presentations. The stored reference gallery and the proxy used only in training carry separate costs.
+
+\begin{table}[!ht]
+\centering\scriptsize
+\begin{tabular}{@{}lrrrrrcc@{}}
+\toprule
+Views & Identities & Queries & Small & Large & Pixels & vs.\ large & vs.\ pixels\\
+\midrule
+\rowsfrom ./eyes.tex
+\bottomrule
+\end{tabular}
+\caption{\textbf{Returning the right reference picture.} Counts are correct selections. Intervals compare the small encoder with each alternative in percentage points, giving every identity equal weight within a panel. The light face uses Noto Serif CJK ExtraLight for Hong Kong. The final panel includes repeated identities.}
+\label{tab:eyes}
+\end{table}
+
+For each panel we used 10,000 paired draws of identities (PCG64 seed 20270131). To support the change we required all lower limits above $-2$ points against the larger encoder and above zero against direct pixel matching. Changing the optical basis inside a pretrained language model would require a further test.
+
+
+All three comparisons cleared those margins. On one CPU core with a prepared gallery the medians through image return were 2.56 and 8.50\,ms over five sweeps of 256 queries. Both required 1,185,280 bytes for 2,315 reference directions. The optical files took 35,448 and 3,654,024 bytes. For the larger reference set, the stored directions alone occupy 11,141,208 bytes in each system.
+
+\microheading{A symbol outside the dictionary}
+From the 2,257 common identities we retained 801 references by hash. Of 1,456 missing identities, 808 drawn without replacement calibrated an option to return the query itself. For leading cosine scores $s_1,s_2$ use $(s_1-s_2)/(s_1-s_2+\max(1-s_1,2^{-20}))$. A unique winner must exceed the fourth largest calibration value, taking the larger value of each identity's two prints. Both models avoided wrong replacements on the 801 represented identities. The small encoder matched both prints on only 414, against 727 for the larger one. It retained at least one print on the remainder. At least one wrong substitution occurred for 3 and 4 of the 648 missing identities respectively. A near match on a complete alphabet thus concealed a substantial difference in the ability to replace a glyph safely.
+
+
+\microheading{Opening a historical entry}
+The same two networks then indexed 5,362 pictures of titles, aliases and historical forms under 1,628 headings. Different pictures can lead to the same entry. Among 2,765 requests from other collections after excluding near matches, the larger model ranked the correct entry first 1,871 times. It accepted 1,107 correct and 20 incorrect entries. The smaller one ranked 1,671 first and accepted 655 correct and nine incorrect entries. These are raw totals over 1,351 families. The separate \sourcefile{evidence/stream-v1/ancient/chronicle/camera}{comparison and thresholds} disqualified automatic substitution for both models. We keep the input image available even when the system suggests a name.

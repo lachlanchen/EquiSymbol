@@ -1,0 +1,23 @@
+\subsection*{Short or extended answers to printed and typed questions}
+Two continuations trained the same 6,225,920 weights for 1,536 updates on one RTX 4090 D. We used 2,048 questions from ARC, 2,048 from Ape210K and 8,192 earlier requests. Training excluded known matches, including numerical variants in Chinese. Each new problem appeared in type and in an image, under both short and extended instructions. Science required a label alone or the label and option text. Arithmetic required a final decimal number alone or working and then the number on its own line.
+
+Both fits minimised cross entropy averaged within each reply. At the first decision where the two desired replies differ, let $p_i$ denote the correct action probability in view $i$, given the correct common prefix. One continuation added
+\[
+\frac{1}{4}\log\left(\frac{1}{4}\sum_{i=1}^4 p_i^{-1}\right).
+\]
+If the logarithm is below $\log(5/4)$, each probability exceeds one half. A probability at or below one half would make one reciprocal at least two and the other three at least one. Free writing may never reach this prefix.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Collection & Reader & Problems & Answer & Form & Complete\\
+\midrule
+\rowsfrom ./short_long.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+All columns require success in all four views. Answer checks the initial label or last number. Form checks structure. Complete requires the correct reply including its requested details and stop. Arithmetic working must include a digit and operation or equality sign. Its validity is unknown. The \sourcefile{evidence/stream-v1/parallel-reading/README.md}{comparison} uses OpenBookQA test, CMATH development and sixty originals with six distractor variants apiece. No reader succeeded on all seven versions of any original. We counted 31 development, one original and six variant references outside decimal notation as misses. Among 485 science problems without an identified earlier match the complete counts were 32, 262 and 263. Foundation training exposure remains possible.
+
+Against ordinary learning the penalty changed science success by $+0.2$ percentage points (95\% interval $-0.4$ to $1.0$) and arithmetic by $-2.8$ ($-4.5$ to $-1.3$), resampling problems. Ordinary learning raised earlier typed science accuracy from 410 to 956 of 1,170. It also lost 25 typed MGSM answers and three pairs of dictionary answers. Neither continuation met the two-point retention criterion.

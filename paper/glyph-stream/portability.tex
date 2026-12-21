@@ -1,0 +1,36 @@
+\iftechnical\clearpage\else\mainpage\fi
+\suppheading{Which parts of a visual interface must agree?}
+
+A change of printer can hide an otherwise correct answer. A change of host can also change the answer itself. We tested the two boundaries separately.
+
+\microheading{The source picture}
+The first conversion between the compact writer and the atlas left 175 of 6,882 questions with different pixels. Every one of the 175 questions had a single boxed fallback mark. The 175 marks used 12 distinct pictures. We extended the conversion to all 567 fallback drawings required by the atlas. For each mark, an index locates candidate matches and a complete pixel comparison decides equality. Changing one pixel on each of the 29,102 source drawings agreed with an independent enumeration. A hash collision alone cannot give a positive match.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Operation & Initial (ms) & Indexed (ms) & Ratio\\
+\midrule
+\rowsfrom ./atlascost.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small Medians of five alternating trials on one CPU core. We timed the same 28,032 common marks after drawing. The index requires 494,960 additional buffer bytes. These timings exclude both neural readers.}
+
+With the extension, all 264,852 question cells reached the atlas in its own print. All 6,882 replies, including the mistakes, reproduced its earlier choices and scores. Of the 175 repairs, 169 recovered a complete answer. The first 32 questions chosen for the free writer were identical under either conversion. In both cases the writer retains the unconverted pictures.
+
+\microheading{The reply}
+We built the same 28.42 MB installation archive four times and installed it outside the project. The archive carries a camera and picture bank. A separate file supplies one writer. All seven trained states reproduced the original decisions and visual feedback on typed, token, anonymous picture and illustrated inputs. Shared also reproduced a continuation after we changed a prior drawing.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Writer & Millions & File (MB) & Load (s) & Write (s) & Fresh (s)\\
+\midrule
+\rowsfrom ./installedpens.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small Millions counts writer parameters only. Load and write are individual one-core times for restoration and 64 decisions from the same typed request. Fresh includes interpreter startup and saving the reply from an anonymous image of that request. The timing includes access to a 10.90 MB spelling projection. Five categorical writers also reproduced the pictures without this file. Address and Repeat require it. No run here tests translation quality.}

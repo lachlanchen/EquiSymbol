@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm,footskip=12mm]{geometry}
+\newif\iftechnical\technicalfalse
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\input{common}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\title{\textbf{Reading and returning glyphs before transcription}}
+\author{EquiSymbol\\[2pt]\small Research article}
+\date{}
+\begin{document}
+\entrypoint{0}{Reading and returning glyphs before transcription}
+\maketitle
+\begin{abstract}
+Recognising an ancient character can erase precisely the difference between two forms that a reader wishes to quote. Models can read pixels~\cite{pixel} or point to positions~\cite{pointer}. We ask whether a reader can use a question to select a particular image and return it intact. We keep the original marks beside a compressed view of the page. When two answers were replaced with unnamed drawings, an independent writer answered both questions before and after the drawings traded places on 21 of 52 English paragraphs. Erasing the questions removed all successes. On ordinary print a trained addition to a pretrained reader~\cite{qwen} increased exact answers from 31 to 106 of 172 English questions under the same request for brevity. Giving credit for the answer anywhere in a completed reply reversed that ordering. A smaller reader transported original images quickly but chose the wrong evidence more often. These interventions distinguish the fidelity of the returned image from the reader's choice of what to return.
+\end{abstract}
+
+A dictionary entry for an ancient character may include a translation, a contemporary spelling and several forms that have no convenient digital name. Under transcription, two of these shapes can become the same modern character. A reader asked for the earlier of them must retain precisely what the transcription discards. We asked how much of this work can take place while the evidence is still pictorial.
+
+We use a sequence of visible cells. Each cell keeps its pixels, its dimensions and its place in the source. A reader may take a coarse view of the sequence and later retrieve a mark at full resolution. A writer may also draw a new mark, hand the picture back to its own eye and continue. An optional transcription is a reading of this intermediate object. It can be absent or ambiguous.
+
+We distinguish three questions. Can a model match a character across typefaces without using a name? Can a question determine which picture should appear in an answer when the picture has no learned label? How much can we remove from the reader before it chooses the wrong evidence? We approach the first by changing the typeface, the second by changing the role of a picture, and the third by training much smaller models on the same visual material.
+
+\input{body}
+\end{document}

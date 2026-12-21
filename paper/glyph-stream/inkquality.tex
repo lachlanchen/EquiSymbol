@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Sharing a drawing rule helped most in Chinese}
+
+Shared raised the mean score by 0.0436 over the matched continuation, Repeat (95\% interval 0.0378 to 0.0493). The increase came mainly from Chinese. The respective gains were 0.0829 and 0.0871 on OPUS and FLORES. In English the two estimates were $-0.0065$ and $+0.0108$ and both intervals included zero.
+
+\begin{center}
+\setlength{\tabcolsep}{3.5pt}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{OPUS}&\multicolumn{2}{c}{FLORES}& & & &\\
+Writer & En & Zh & En & Zh & Mean & Ended & Exact & s\\
+\midrule
+\rowsfrom ./written_quality.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each direction contains 512 sentences. En and Zh name the language of the reply. Ended and Exact count responses out of 2,048. Seconds cover batched generation and serialization on a single RTX 4090 D. Text denotes the project's 79.5-million-parameter text model. Its units of generation and its training history differ. Every system returned zero exact FLORES translations.
+
+\microheading{Cost of sharing}
+Dense outscored Shared by 0.0069 (0.0020 to 0.0117), within the prespecified margin of 0.02. The smaller readout reduced the writer from 64.15 to 54.68 million weights. Over the same 634,132,504 supervised actions, training time fell from 5,829.8 to 5,084.4 seconds, peak allocated GPU memory from 7.72 to 6.89 GiB and measured board energy from 1.724 to 1.497 MJ. Repeat took 4,833.4 seconds and 1.426 MJ. The smaller readout did not accelerate translation relative to Dense.
+
+\microheading{Two separate limits}
+Shared returned 449 and 443 valid English endings, below 461 in both groups. In Chinese the counts were 510 and 505. Against the text model the mean deficit was 0.0949 (0.0879 to 0.1019). Both findings limit the use of the writer for translation.
+
+The ordinary interpreter can name a mark even when several names print alike. A strict inverse also changes some names with only one possible printed form. We separate these effects below. The picture alone cannot tell us which spelling the author intended.

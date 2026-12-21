@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Where a better pointer can change the answer}
+
+A page contains two drawings in place of two answer phrases. Two questions concern different drawings. We can score four responses by exchanging the drawings and asking both questions again. A correct answer has to move with the evidence. The drawings make the locations conspicuous, but give the model no reason to prefer one location to the other.
+
+\microheading{Learning from a change of role}
+We fixed the visual writer with the shared output layer and varied only the weights scoring the two ends of a quotation. We drew paired questions from the training partitions of SQuAD~\cite{squad} and CMRC~\cite{cmrc}. A pair concerns either a single paragraph or two paragraphs from different articles. In the latter case we put both paragraphs on the same page. We replaced two disjoint answer strings with different images from the training books. A second page interchanged these images. This assigns each drawing a temporary role. It makes no claim about the historical meaning of the mark.
+
+One writer saw the original page three times. The other saw the original once and each picture assignment once. Both also saw questions whose answer occurred several times on a page. For a target strip $u$, let $I(u)$ contain every legal interval with exactly its pixels. Conditional on choosing to copy, we minimized
+\[
+  -\log \sum_{(i,j)\in I(u)}
+          P_\theta(i\mid x)\,P_\theta(j\mid i,x).
+\]
+Each factor is normalized over the full legal support. Overlapping occurrences can both receive credit. At evaluation, the model saw neither the correct verb nor the answer positions.
+
+\microheading{Two conditions that no change of pointer can weaken}
+Let $g(s)$ be the next action at state $s$, and let $F(s,i)$ denote the state after copying the single picture at $i$. The gate chooses to copy before the interval scores are used. With the input fixed, all versions therefore agree until the first request for an interval. A run without a copy stays unchanged. For a unique unlabelled picture at $i$, the only credited sequence is its return followed by a stop. It requires both
+\[
+       g(s)=\mathrm{copy},\qquad g(F(s,i))=\mathrm{stop}.
+\]
+The first action is fixed. So is the second action conditional on the correct visible return. These conditions suffice for an unrestricted selector on this input because it can be made to choose $i$.
+
+For repeated input $x$, some requests may ask for different drawings. Let $C_x(i)$ count requests for $i$ that pass both tests. A deterministic selector can answer at most $\sum_x\max_i C_x(i)$ requests, attained by a separate best interval on each distinct input. This uses reference answers to compute an upper bound. The \href{https://github.com/lachlanchen/ImagizedLanguageModel/blob/main/references/quotation_ceiling.md}{proof and decoder conditions} include the extension to multiple acceptable positions. We evaluate the second condition separately after recording the free replies.

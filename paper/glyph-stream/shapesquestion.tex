@@ -1,0 +1,35 @@
+\subsection*{Type, glyphs and full pictures}
+The same alphabet can carry an input question or an answer. After discarding labels we decoded a flat stream only when every glyph could be read from its bitmap and the complete string survived tokenization unchanged. An unrecognized mark routed the question to the image encoder. A page always retained its measured positions. The layer returned 81,255 regions on 1,483 available pictures. Retaining the paper as well as the regions reproduced every input pixel. It took 103.95 MB in aggregate compared with 56.91 MB of encoded pictures. A rectangle can contain several letters. Reconstructing a page leaves the full visual encoding cost in place.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Science /1,170}&\multicolumn{2}{c}{Maths /250}&\multicolumn{2}{c}{Instructions /64}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Reader & Typed & Printed & Typed & Printed & Typed & Printed\\
+\midrule
+\rowsfrom ./paralleled.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \sourcefile{evidence/stream-v1/visual-retention/README.md}{full comparison} kept all three readers' 8,901 actual replies. Neither update met the five-point retention requirement in all six conditions. On \href{https://arxiv.org/abs/1803.05457}{ARC Challenge} science questions, a later check found that Prediction had begun 936 typed and 850 printed replies with the right label. More printed replies contained that label alone. On \href{https://arxiv.org/abs/2210.03057}{Chinese MGSM}, 168 typed and 110 printed replies gave the right last number. Only 19 of the printed answers gave the right number alone on the last line. A missing printed \href{https://arxiv.org/abs/2311.07911}{IFEval} case counts as a miss. Public tasks can overlap pretraining. Earlier project work included 120 science, 100 maths and all 64 instruction prompts.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Saved request & Reply\\
+\midrule
+City & \ink{.59\linewidth}{edit-3-0-question} & \ink{.08\linewidth}{edit-3-0-answer}\\[3pt]
+Edited & \ink{.59\linewidth}{edit-3-1-question} & \ink{.08\linewidth}{edit-3-1-answer}\\[3pt]
+Day & \ink{.59\linewidth}{edit-2-0-question} & \ink{.08\linewidth}{edit-2-0-answer}\\[3pt]
+Edited & \ink{.59\linewidth}{edit-2-1-question} & \ink{.08\linewidth}{edit-2-1-answer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two Chinese pairs from four \sourcefile{evidence/stream-v1/visual-input/edits.md}{authored examples} show a single glyph modification after saving. The city changes from Hangzhou to Suzhou. The lecture changes from Wednesday to Friday but both responses say Sunday, the day of the other event. In the separate individual check on 12 questions the answers agreed for typed and reopened streams. Pictures and reopened positioned streams also agreed. Seven per view reproduced the earlier batched answer.
+
+Repeated warm execution on 52 requests took a median 10.67 seconds for Prediction and 8.09 with \sourcefile{evidence/stream-v1/visual-replay/README.md}{partial GPU replay}. We cached operations on fixed shapes, retained attention to the actual variable history and sent the maximum and tie information back to the host. All measured replies agreed exactly. No answer text was cached.

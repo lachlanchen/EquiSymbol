@@ -1,0 +1,39 @@
+\subsection*{A page can supply a temporary output alphabet}
+
+A question about the history of a character can call for a drawing that the word table lacks. The reader writes the title from a picture of the question. If the title occurs in the book, the model sees the illustrated entry with numbered fields. At each decision it can return a particular field in its original pixels. Training on 16,384 questions teaches the last ten blocks to change both the title and the answer. An entry can be present without having a particular form.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{5}{c}{Quotation alone}&\multicolumn{4}{c}{Quotation and typing, each /128}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-10}
+Family & Pairs & Fit & Page & Moved & Hidden & Split & Flat & Page S & Page F\\
+\midrule
+\rowsfrom ./bound_marks.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each count requires correct answers to both questions in the same language, with the exact marks and order up to a natural stop. Chinese and English questions share a family. Before fitting, the backbone solved no complete pair in the first experiment. Page supplies the right entry. Moving the drawings and renumbering them leaves most replies correct. Hiding field names removes every character success. The title is also a bottleneck. On a separate set, requiring a proposed visual correction of the heading to appear in the question gave 434/512 complete character answers against 290 without correction and 389 with the unchecked proposal. On English words the corresponding counts were 352, 352 and 307 out of 384.
+
+\paragraph{Mixing a drawing with a spelling.}
+Keep the pretrained embedding table. A sequence can use thirteen byte values unavailable in legal UTF-8 for controls and locations. For a printed digit of mass $p$ with a partner on the current page, share the mass as $(1-g)p,gp$ for digit and original, respectively. A single learned sigmoid gives $g$. The split is unique given the odds and the unchanged sum. Flat imposes these odds with one normalizer across all actions. If partnered digits have total mass $a$, the ratio of Flat to Split probability on the stop is $(1-g)/(1-g+ga)$. A digit and the drawing it selects can have the same pixels, so the feedback channel also retains the address.
+
+We continued training for 768 updates per condition. Page S and Page F give the correct entry to each writer. In this separate assessment the paired differences between writers were inconclusive. Neither met the target of half the pairs on both collections. The \sourcefile{evidence/stream-v1/inline-glyphs}{model and proof} report the paired intervals.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+First requested form & Pictured question & Complete reply\\
+\midrule
+Water, oracle & \ink{.44\linewidth}{water-question-image} & \ink{.20\linewidth}{water-answer}\\[4pt]
+Earth, oracle & \ink{.44\linewidth}{earth-missing-question-image} & \ink{.20\linewidth}{earth-missing-answer}\\[4pt]
+Earth, bronze & \ink{.44\linewidth}{earth-question-image} & \ink{.20\linewidth}{earth-answer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are the first water question and matched earth requests in a six-question check on \sourcefile{evidence/stream-v1/open-inscription}{a public edition}. The drawing comes from Wikimedia Commons, the reading from Unihan. Each question asks for a drawing, a reading in type and a seal form. Earth has no oracle form in this edition. The writer still returned its bronze form in both replies. A faithful quotation alone does not establish correct attribution.

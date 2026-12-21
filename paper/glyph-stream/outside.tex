@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Question shapes do not suffice to read the page}
+
+We chose 64 documents each from the newspaper and product review portions of English SQuADShifts~\cite{shifts} and from the corresponding Chinese domains in M2QA~\cite{m2qa}. We rendered the passages as single-column pages. Two original questions per page had disjoint answers. We kept every literal occurrence of each accepted answer. With separated glyphs the entire interval must match. With a page the printed centres of exactly the required ink-bearing positions must fall in the returned crops. We also required the gaps in a stricter count.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Reader & Separated & Page & With gaps & Both & Erased \\
+\midrule
+\rowsfrom ./outsideanswers.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Counts are out of 512 questions except for Both, which counts the 256 pages on which the reader had to answer both questions correctly. Erased gives the single-answer counts without the question. Page columns include automatic segmentation. An independent reconstruction checked the positions for all 10,240 replies.
+
+\microheading{The advantage changes sign on unfamiliar text}
+On pages Predict lost 3.71 percentage points to Direct (95\% interval 0.98 to 6.45). The loss was 0.78 points with separated glyphs ($-1.95$ to 3.52). Predict got 15 of 256 Chinese questions right even with complete separation. Successful alignment to the appearance of answers in familiar development collections gave little assurance on another source of language.
+
+\microheading{How much of the alphabet does the camera need?}
+A second camera learned to place centres and compare crops to the glyphs in the current question. Matching crops took the corresponding question glyph as input to Predict. We retained all original pixels for the reply. After 11,550 updates the new route selected 29 answers, against two using raw crops and 18 exchanging the two questions at the matching step alone. Matching gained 2.15 points over exchange (0.39 to 3.91, 10,000 resamples of whole pages within collection). The gains came from English. On 475 questions the recovered geometry admitted a correct interval.
+
+The camera and reader together had 404,954 weights, against 40,813,398 for Pages with the previous camera. The first eight documents per collection provided 64 questions, timed singly over three passes without page reuse. From question glyphs and page PNG through returned evidence, the systems took 6.62 and 9.01\,s respectively on one RTX 4090 D. All 576 timed calls, including Predict with the original camera, reproduced the saved locations and ink. Saving a factor of 101 in weights saved a factor of 1.36 in time and cost 111 answers.

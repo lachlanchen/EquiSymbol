@@ -1,0 +1,27 @@
+\subsection*{Watching a passage while producing a short answer}
+We gave the frozen public model a separate 2,605,056-parameter update active only with a page. We used 1,736 paragraphs each from \sourcefile{evidence/stream-v1/follow-ink/method.md}{SQuAD 1.1 and CMRC 2018}. Each paragraph gave two questions with disjoint answer regions, once as print and once as typing. We repeated the 13,888 requests twice. Both fits used identical initial states, rank-eight updates to the last ten blocks, and the same probability law for marks and closing. Before the final three blocks the reader can inspect the frozen visual positions of the page again. The current query yields weights $p_i$ over those positions and returns a weighted value through an additional residual. Write used only the loss of the next output. Follow also learned to predict the next answer region by adding
+\[
+  0.1\left[D_{\mathrm{KL}}(w\Vert p)+
+  \|\textstyle\sum_i (p_i-w_i) U_i\|_2^2/2048\right].
+\]
+Here $U_i$ are normalised, centred image states before block 18 (zero based). We computed $w_i$ by overlap with the printed characters covered by the next piece, excluding closing. The teacher uses training addresses. No answer boxes enter generation.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Language & Fit & Pages & Location & Exact & Both & Strict\\
+\midrule
+\rowsfrom ./visual_answers.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each article we measured two questions in pictures. Location counts first attention peaks touching the first addressed answer piece. Exact requires the first wording after compatibility normalisation and trimming, with natural termination by 64 decisions. Both counts articles with both correct, Strict additionally requires neither after page exchange. The table uses the original batches. These are selected \sourcefile{evidence/stream-v1/follow-ink/README.md}{MLQA subsets}, printed in different faces from training. Unknown overlap with pretraining and the short-answer filter limit these comparisons. Follow improved location sharply. Strict accuracy changed by $-1.17$ percentage points against Write (paired 95\% article interval $-4.39$ to $2.00$, equal language weights). The image residual itself had no clear gain when muted and restored.
+
+We retained Write. In a separate single-request run on the same articles, Strict was 46/128 English and 12/82 Chinese against zero on the original weights, a gain of 25.29 points (19.94 to 31.07). The original often gave a longer response. Even without training, a short-answer instruction with typed questions brought both replies to exact agreement on 27 English and 5 Chinese pages. The new reader can also shorten a response when asked to explain. We restrict its use to requests with an attached page.
+
+Preparing the training images took 365 s. The shared prefix took 868 s. The two 1,736-step fits took 716 and 714 s, peaking at 8.40 GB of device allocation. On 1,260 single requests per model, whole-board energy fell from 193 to 62 kJ and time through reply collection from 1,103 to 402 s. This includes 632 prepared scans per model. Output decisions fell from 71,468 to 9,269. The \sourcefile{evidence/stream-v1/follow-ink/examples/printed-0.png}{browser demonstration} changes the count of lamps on Friday from 54 to 71. The complete request, returned glyphs and timing are archived with ten further checks.
+
+
+On an unchanged output path, we captured the recurrent GPU operations before and after layer 25 and applied this layer anew with the current page. The \sourcefile{evidence/stream-v1/live-layer/result.json}{replay} preserved every response and 4,829,357 spatial values in those 1,260 requests. The first 16 English and 16 Chinese pages, each with two questions both presented as text and printed, supplied 128 prepared requests. Across four alternating passes with 811 decisions each, median time fell from 20.40 to 16.11 s and median board energy from 4.33 to 3.85 kJ. Capturing took 0.37 s and required 19.2 MB beyond normal operation. Constructing the panel took 25.90 s separately.

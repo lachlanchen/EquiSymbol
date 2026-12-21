@@ -1,0 +1,35 @@
+\mainpage
+\suppheading{Which picture should the reader keep?}
+
+A projected image can guide reading while the original supplies the answer (Fig.~\ref{fig:water}). The projection preserves serif images and maps a sans image only if it has a unique serif partner.
+
+\begin{figure}[!ht]
+\centering
+\begin{tabular}{@{}ll@{}}
+\axisname{Question}&\ink{.805\linewidth}{ensans-original}\\[3pt]
+\axisname{Read as}&\ink{.805\linewidth}{ensans-projected}\\[5pt]
+\axisname{Question}&\ink{.432\linewidth}{zhsans-original}\\[3pt]
+\axisname{Read as}&\ink{.432\linewidth}{zhsans-projected}\\[6pt]
+\axisname{Either reply}&\ink{.052\linewidth}{water-head}\hspace{1.6em}\ink{.052\linewidth}{water-first-label}\quad\ink{.123\linewidth}{water-first}\hspace{1.6em}\ink{.052\linewidth}{water-second-label}\quad\ink{.123\linewidth}{water-second}
+\end{tabular}
+\caption{\textbf{Two ways to ask for the historical forms of water.} Both authored examples returned the original mark and two labelled drawings in the requested order, small seal then bronze. \sourcefile{evidence/stream-v1/ancient/chronicle/faces/example}{Original pixels and sources} include two public-domain drawings from Wikimedia Commons.}
+\label{fig:water}
+\end{figure}
+
+\microheading{Selecting a heading and an order}
+A 476,098-parameter reader points to one image and selects an ordered subset of six fields. There are 1,957 lists including the empty list. Two readers saw the same 393,216 largely constructed exercises in six passes of training. One maximized local probabilities through the stop and one normalized over complete legal lists. We tested both on 256 held headings from 1,628 entries. Each contributed five questions per language. Joint training worked poorly with local decisions (Table~\ref{tab:water}). The paired gain over independent local decisions was 15.3 percentage points [13.5, 17.1] in English and 0.55 [$-0.86$, 1.88] in Chinese.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & English & Chinese & Head alone\\
+\midrule
+\rowsfrom ./twoprints.tex
+\bottomrule
+\end{tabular}
+\caption{\textbf{Correct heading, order, stop and delivery.} The first four rows use serif print. The last three use sans questions with the serif directory and joint list decoder. Only the lookup mark or all question cells are projected in the final two rows. Denominators are 1,280, 1,280 and 256.}
+\label{tab:water}
+\end{table}
+
+On the repeated English questions in sans, 1,277 positions were correct but only 25 headings matched. Projecting all cells gained 56 English and 100 Chinese answers over lookup alone. When only the subject changed face, lookup alone led by twelve Chinese answers. The 8.26 MB projection retained all 6,882 original decisions, including 14 erroneous entries on 1,056 absent requests.

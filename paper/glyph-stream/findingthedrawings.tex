@@ -1,0 +1,19 @@
+\subsection*{Choosing a set of drawings and arranging it}
+On 128 characters with three to six stages, an initial visual reader returned no complete pair of histories. A pair requires a forward and a backward answer to the same question, including every original drawing and both stops. Continued training on 8,192 requests gave four correct pairs of 256. Training with stage deletions gave two. Given the right page, the latter reader made 450 errors on 512 requests. In 403 of them it had all the right parts.
+
+We trained a question reader and a caption reader on 49,152 rendered requests and 4,096 layouts. Each pictured caption yields a membership probability and a rank score. Training combined Bernoulli membership with successive choices among the remaining rows, with probabilities proportional to the exponential of each score. The predicted direction selects the sign of the scores. At inference we included rows above one half and sorted them according to that sign. This maximises the conditional probability of the order given those membership decisions. It need not maximise the joint probability of the reply. With the 1,100,544 weights, the local collection and a visual index, one CPU can find the requested page and return its drawings.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Start & Reader & Set & Order & English & Chinese & Sum\\
+\midrule
+\rowsfrom ./caption_orders.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \sourcefile{evidence/stream-v1/illustrated-order/README.md}{new sample} comprised 128 further families. Captions and layout conventions recur. The two languages each contribute 128 pairs. Set and Order count individual replies out of 512, with each repeated piece counted separately. Reorder preserves the earlier writer's entire selection. Reselect learns membership as well, using the same heading decision. Automatic finds the heading and recognises the task. Task given specifies the operation. Supplying the page removes the heading decision.
+
+Reordering on supplied pages gained 41.4 percentage points (95\% family interval 35.9 to 46.9). Covering the captions reduced Reselect from 137 pairs to zero. The automatic reader found 468 of 512 titles. It lost 26 older word pairs and nine older sign pairs relative to the book reader. We therefore retain it as a separate operation. Its order is that of the source collection. It cannot establish dates.

@@ -1,0 +1,34 @@
+\mainpage
+\suppheading{A typeface as context for answering a question}
+
+On the same printed page a different-looking question can cause a large loss. We asked for a heading and its adjacent date label in John Ayto's \emph{Word Origins}. The reader saw a printed key and a 1,600-pixel-wide page. It assigned two intervals independently, with refusal available for each. Each rectangle had to cover the vertical midpoint of the target and overlap at least half the union in both horizontal extent and area. This measures localization. It does not establish that the reader can interpret the date.
+
+\microheading{An independent key}
+A 130,530-parameter reader with fixed length coordinates trained on 4,188 headings from 484 pages for 29,664 updates. The test had 292 positive requests on 33 different pages and 292 absent controls. It located 291 pairs in the original print but only 93 with a serif key. A comparator given the actual spelling used OCR and a bracket rule to locate 291 in either condition. A matched reader trained with an additional prediction loss scored 289 and 36. Erasing the key left both readers with zero joint hits. Even granting knowledge of all reference positions, one decision per page and key length permits at most 81 hits with at most 29 false acceptances.
+
+\microheading{Sharing information across questions}
+We used 4,160 labelled renderings in 20 font files to map 258 measurements onto 26 regular-simplex vertices. Ridge regression with penalty one fixed the original anchors by equality constraints. The map adds 6,450 coefficients. At inference, each letter can take the highest-scoring anchor or let different marks take distinct anchors, maximizing their total score. The page condition uses all the requests of one print for a given page, including absent controls. This supplies extra information about the typeface. The alignment study followed inspection of the original and serif trials. All questions refer to the same layout.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Development, 281}&\multicolumn{5}{c}{Test, 292}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-8}
+Question & Local & Page & Raw & Nearest & Local & Page & Centres\\
+\midrule
+\rowsfrom ./keys.tex
+\end{tabular}
+\end{center}
+\noindent Nearest uses the closest ordinary measurement. Local and Page use the same learned map. Centres counts complete coverage of the two sets of character centres under Page. All 292 absent controls were rejected under Page on each print. Across the three changed prints, weighting each page equally, Page gained 27.09 percentage points over Local [22.05, 32.33] on test, resampling pages 10,000 times.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}cccc@{}}
+\labels{Input}&\labels{Local}&\labels{Key alone}&\labels{Alphabet}\\
+\ink{.21\linewidth}{type-analysis-input}&\ink{.21\linewidth}{type-analysis-isolated}&\ink{.21\linewidth}{type-analysis-word}&\ink{.21\linewidth}{type-analysis-set}\\
+\ink{.158\linewidth}{type-glyphs-input}&\ink{.158\linewidth}{type-glyphs-isolated}&\ink{.158\linewidth}{type-glyphs-word}&\ink{.158\linewidth}{type-glyphs-set}
+\end{tabular}
+\end{center}
+\noindent These two \cleanurl{https://lachlan.lazying.art/EquiSymbol/type.html}{interactive examples} were chosen for known local mistakes. Key alone uses distinctness within the key. Alphabet adds all 26 pictures without their names. A separate study covered 103 unseen font files at three sizes. Complete lowercase alphabets rose from 42 to 229 of 309, with 723 letters corrected and 80 lost. This application of alphabet matching~\cite{alphabets} requires consistent measurements within a closed set. Variable impressions of the same letter can force errors.

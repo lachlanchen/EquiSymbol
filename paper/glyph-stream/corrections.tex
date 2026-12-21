@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Teaching from a visible correction}
+
+The answer to an illustrated question may contain a form for which a keyboard has no key. We represented a lesson by the pictures in the question, the source page, a sequence of grouped answer marks and the position of the first decision to supervise. The prefix is visible to the model. The loss starts at the chosen position and includes the decision to stop. A target picture may be drawn if it belongs to the drawing bank or copied as part of a specified strip from the page. An image outside both sets can still serve as a prefix.
+
+\microheading{Two questions in each language}
+We took the first eligible training source in each language. We asked for a printed excerpt as one copy, a single book image as one copy, and the two written answers one mark at a time. In the fifth task we inserted a picture from the page and trained the writer to repeat it once and end. Both of these pictures lay outside the drawing bank. The resulting ten lessons had 99 drawings, six copies and ten ends. Each target strip had one occurrence.
+
+We updated the decoder of Shared twice with AdamW at learning rate $10^{-4}$. A training head predicted changes in the original writer's state one decision ahead, with weight 0.5 and 105 eligible sites per update. Each cell in the table gives a count of supervised decisions or their summed negative log likelihood in nats, omitting the auxiliary loss. We pooled the two written answers in each language.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{\quad}rrr@{}}
+\toprule
+&\multicolumn{3}{c}{Chinese}&\multicolumn{3}{c}{English}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Target & Count & Before & After & Count & Before & After\\
+\midrule
+\rowsfrom ./correctioncost.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The total fell from 539.91 to 162.11 nats. Three individual targets became less likely. Restarting from the first update reproduced the second update, including the optimizer tensors. A separate inference load returned the same ten answers as the updated writer, including their copy addresses and stopping decisions. Nine ended naturally. The English continuation from an intervening sign reached 48 decisions. Learning and keeping a correction are distinct from applying it to another question.

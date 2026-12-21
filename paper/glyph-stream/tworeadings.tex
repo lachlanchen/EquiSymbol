@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{How much time does the second question need?}
+\label{sec:repeat_question}
+
+On the same RTX 4090 D, the six-stage reader stored one optical direction and its normalization at each detected mark. A later question needs only its own comparisons with these directions. We reduced neighbouring contributions in reading order. Qwen3-VL-2B-Instruct reused its prefix through the end of the image. Each method saw the second question only after completing the first answer. A traced camera changed 36 of 128 training observations in their rectangle coordinates. We restored the ordinary optical computation before measuring this schedule.
+
+The accepted schedule reproduced the 1,428 original answers on 714 page images. All 384 timed repetitions matched the new schedule's full records, including probabilities. Qwen gave the same first reply in 714 sessions and the same second in 681 as on independent calls. We scored the actual cached replies.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Print & System & Q1 & Q2 & First & Second & Both & p95 & Pass\\
+\midrule
+\rowsfrom ./second.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Q1 and Q2 count exact spellings on 256 questions each, equally split between English comments and Chinese stories. First, Second and Both give median times in milliseconds. The 95th percentile also measures a full session. Pass reports seconds for 32 sessions, the median of three runs. Timing starts at the image bytes, after loading. The task rewards short passages copied from the image. The reader can select up to 96 consecutive marks.
+
+Ratios of pass totals reached 128 and 152. Median session ratios were 61 and 87. Restricting each comparison to sessions with two natural Qwen stops left 24 and 23, with pass ratios of 63 and 80. This selection depends on the generator. Compared with the earlier reader holding an open page, reductions of 13.8\% and 9.6\% missed the required 20\%. The new schedule used 556 board joules for all 384 repeated sessions across four collections, versus 531 before changing reduction order.
+
+The reader uses 20,519,132 learned entries including discrete assignments. A separate installation at reduced precision needed 41,308,649 bytes in transit and 108,563,000 on disk against the supplied generator's 4,266,647,442 bytes. The packed reader changed 17 CPU and 43 GPU replies among 2,856 per device, including question erasures, and one of 32 writing samples. We retained the original precision.

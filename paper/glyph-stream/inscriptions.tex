@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{A type count can mislead about a reading error}
+
+Among 37,515 stamps with exactly one printable name, 33,723 ordinary readings printed back as a different stamp. The same held for 60 of the 214 stamps with several names. Giving each stamp one vote would suggest that requiring a printable name changes most replies.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Writer & Drawn & Several & Changed & Unique & Ordinary & Printable\\
+\midrule
+\rowsfrom ./spoken_map.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Drawn counts occurrences in the 2,048 translations by each writer, excluding copies. Several counts those with multiple names. Changed counts new spellings under the printing requirement. The three right columns give mean stopped chrF on the same drawings. Unique leaves a placeholder for a stamp with several names. Printable and Unique differ only in filling these places. Both use the same single name on other stamps and the same rule for lifted marks.
+
+\microheading{The marks that carry the answers}
+On the actual drawings of Shared, just 26 changes affected 25 replies. Filling places that had several names raised the mean by 0.1300 over Unique. Requiring a printable name instead of the ordinary network prediction changed the score by 0.00019 (paired 95\% interval 0.00007 to 0.00034). The corresponding change for Dense was 0.00029 (0.00012 to 0.00049). These are spelling effects on a previously scored sample. No mark, source or stop changed.
+
+\microheading{Cost at the end of a reply}
+The table of ordinary readings matched the original interpreter's text in all 4,096 replies. Across the first 64 Shared replies with new drawings, reading those 3,396 marks took 0.55 ms with the table and 33.56 ms with the network (warm medians over five alternating passes on one CPU core). Loading took 83.7 and 7.2 ms respectively. This timing excludes generation, copies and serialization. The separate 28-byte selection code matched every printable choice, with 9,813,898 bytes including the pictures and lists. Neither speed nor size ratio applies to the whole writer.

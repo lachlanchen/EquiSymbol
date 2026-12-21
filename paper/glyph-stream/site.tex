@@ -1,0 +1,28 @@
+\mainpage
+\suppheading{A question pointer can select too much ink}
+We reserved 384 other titles from the \cleanurl{https://chinese.stackexchange.com/}{Chinese Language} and \cleanurl{https://english.stackexchange.com/}{English Language \& Usage} sites on Stack Exchange. Typography identified one Han character, a group of two to eight Han characters, or a quoted English expression. An indicated expression can differ from the complete subject of a question. We evaluate selection of the indicated glyphs. The \sourcefile{evidence/stream-v1/page-encoder/writing/library/photographs/lines/context/boundaries}{source ledger} records question identifiers and eligibility rules. The titles never entered training.
+
+We continued the question pointer for 21,856 updates on each of four schedules. Clean and Damage differ in exposure to simulated print errors. Guide and Transport add supervision from the original reader on clean inputs to these respective conditions. For added marks we move both endpoints of each teacher interval and normalize over all student intervals.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Input & Target & $n$ & Visible & Parent & Clean & Guide & Damage & Transport\\
+\midrule
+\rowsfrom ./endpoints.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Visible requires the complete sequence somewhere in the measured question. The five readers must select exactly that sequence. Each optical reader saw two browser renderings per title. Transport lost 31 single-character selections under Predict, with 93 overlong selections against 54. Its gain of 11 English expressions did not compensate. The overall change was $-1.43$ percentage points [$-4.17,1.30$] in 10,000 paired title resamples within strata.
+
+\microheading{A sufficient condition for preserving the address}
+Map original positions in order and injectively into the measured question. Write $p_i$ for the teacher mass on interval $i$, $q_i$ for student mass at its image and $s=\sum_i q_i$. The cost is
+\[
+ D=\sum_i p_i\log(p_i/q_i)
+ =D_{\mathrm{KL}}(p\Vert q/s)-\log s
+ \ \ge\ \sum_i(\sqrt{p_i}-\sqrt{q_i})^2+1-s .
+\]
+Apply $x\log(x/z)\ge x-z$ with $z=\sqrt{xy}$ and double. For largest teacher masses $a>b$, a reversal needs two square-root changes whose absolute sum is at least $\sqrt a-\sqrt b$. This holds even for all new positions pooled into one competitor of teacher mass zero. Thus $2D<(\sqrt a-\sqrt b)^2$ suffices. Shortened streams are outside this argument. Of 344 eligible Predict readings, 168 satisfied this test. In 23 of those the teacher chose correctly yet the returned picture was wrong. For Context the counts were 376 of 554 and 32.

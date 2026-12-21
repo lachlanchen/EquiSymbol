@@ -1,0 +1,36 @@
+\mainpage
+\chapterheading{What does the reader learn to select?}
+\label{sec:page-test}
+\microheading{A page with many plausible answers}
+Two conspicuous drawings give the reader a shortcut. We therefore asked two questions about a printed paragraph with no marked answers. In this experiment we added 2,605,056 trainable parameters to a frozen Qwen3-VL-2B-Instruct reader~\cite{qwen}. The reader can consult the visual positions on the page again as it writes. Training used two questions per paragraph on 3,472 English and Chinese paragraphs~\cite{squad,cmrc}. At inference the reader sees neither the answer boxes nor the expected length. This reader has 2.13 billion parameters in all.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Reader & Request & Exact & Contains & Closed & Both & Swap & Strict\\
+\midrule
+\rowsfrom ./copy_accuracy.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Two questions per article.} The first three counts concern 172 replies on 86 additional English articles~\cite{mlqa}. Contains allows surrounding text in a completed reply. Both requires two exact answers. Swap counts exact replies after substituting the page of a different article. Strict requires both originals correct and neither correct after substitution.
+
+The original model often answered in a sentence. Asking both readers for the shortest continuous answer separated some of the effect of brevity from the effect of training. Training gained 26 strict articles and lost none under this instruction (difference 30.2 percentage points, paired 95\% interval 20.9 to 39.5). Yet more of the original reader's replies contained the answer. Neither reader passed a strict article in the small transfers to Spanish or German. These observations support learning to return a precise span. They do not establish an increase in general comprehension.
+
+\microheading{When to read the whole picture}
+We also tested a different choice, made before any answer. A rule fitted on 576 other questions selects the photograph, the proposed glyph sequence or both from geometry, spacing and confidence. A separate adaptation of the same pretrained backbone writes the reply. Across 768 problems in arithmetic and science, the correct answer in the requested format appeared on both prints for 438 questions, versus 247 with the photograph and 292 with the glyphs alone. If we allow extra words around a valid number or after a science label, the glyphs alone lead by 605 to 579. The combined presentation also adds an instruction. The view, the instruction and the format of the reply all matter.
+
+\iftechnical
+\microheading{Pointing, writing and the direction of a history}
+The visual update in this section contains two training interventions that should be distinguished. In one, Write, the only loss is that of the next output. Follow adds a loss for the position and mean visual feature of the next piece. On an earlier English panel, the first attention peak touched that piece on 176 of 256 questions with Follow, up from three with Write. Yet strict paragraph successes changed from 47 to 44 of 128. The corresponding Chinese counts were 10 of 82 for both. These results motivated the separate comparisons with matched instructions above.
+
+Why might the additional loss fail? For a fixed page the mean of the target distributions uniquely minimises both location loss and location loss augmented with squared error of the mean feature. An auxiliary prediction can change the penalty for missing the target, but cannot identify a different optimum in an unrestricted model. On 3,472 training pages, allowing a separate prediction for each question removed 36.4\% of the joint cost of a fixed page distribution. Distinguishing individual answer pieces removed another 61.1\% and distinguishing repeated occurrences just 2.6\% (\hyperref[supp:moving]{supplementary derivation}). The latter two comparisons use the true output. They suggest measuring whether writing states can guide a second look at the source.
+
+A second test requires more than a short spelling. Given a request for all stages of one Chinese character in a local book, the reader must choose the direction and return the original drawings. A learned decision on the frozen reader's visual states improved both directions together on Chinese questions from 53 to 77 of 128 characters over the earlier convolutional decision. English remained at 86. The paired interval for the change averaged across languages excluded zero when resampling characters, but included it when resampling ways of asking the question. Moving the rows left performance unchanged. Erasing the stage captions abolished every pair success. We cannot infer that the reader knows the historical order from inspecting the drawings themselves.
+
+\microheading{A reason to retain the original marks}
+The purpose of keeping the entire source is to separate what a model needs to identify a mark from what a person wants returned. With explicit drawing selected, the browser answered in both directions for 11 of 12 previously shown characters. In one regression, the question about water could be presented in type, in two token alphabets, as saved glyphs or as a picture of the same glyphs. All five routes recovered the same six drawings, which became the visual page of a subsequent question. A separate automatic switch sent 57 of 256 ordinary requests to the drawing operation. It is disabled in the interface.
+\fi

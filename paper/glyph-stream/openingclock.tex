@@ -1,0 +1,31 @@
+\mainpage
+\suppheading{The first question on a compressed page}
+
+We timed the complete path from the question and encoded image to a selected visual strip and its spelling. In a diagnostic on the first 32 training requests, the five operations from decoding to determining glyph boundaries together took 43--48\% of the instrumented time. We therefore kept one grayscale plane available for locating lines, reading the contents and returning the original crops. We kept both roundings of the separable resampling kernel. All 550 line grids in the training check agreed exactly.
+
+\microheading{A bound for overlapping matches}
+In estimating the probability that a pattern in the question occurs somewhere on the page, omit starts with occurrence probability at most $2^{-36}$. Let $H$ mean at least one occurrence and $R$ one at a retained start. Since $R\subseteq H$,
+\[
+ 0\le P(H)-P(R)\le \sum_{i\ {\rm omitted}}P(H_i)
+       \le 960\cdot 2^{-36}<2^{-26}.
+\]
+Overlapping occurrences need not be independent. The optical product law supplies the individual window probabilities. This bound applies to exact arithmetic and a single feature. Two nearly equal final scores may still exchange order.
+
+\microheading{Identical answers under separate clocks}
+We repeated the streamed baseline with the new implementation, alternating their order. Pass times are medians for 128 original queries, with no saved page state between calls. Individual times are in milliseconds. Board energy covers a wider interval, including comparisons of answer records. It excludes the host.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+View & Reader & Pass (s) & Median & 95th & Board (J)\\
+\midrule
+\rowsfrom ./firstvisual.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 4,096 answers matched, including their scores and original evidence, and the 1,536 timed repetitions also agreed. Using the recorded Qwen passes on this board gives ratios of 87.47 and 69.10 for the shared plane. The individual medians give 39.02 and 31.86. We adopted the execution change. The earlier quality shortfall remains.
+
+\microheading{Two changes that did not transfer}
+Packing the lines into a single raster preserved all 64 training answers but moved boxes on seven of 32 JPEGs. A separate compiled execution preserved every answer and all boxes. In five alternating passes on the same 32 training pages, it saved 10.33\% on clean pages and 7.65\% on reduced JPEGs. Both printings had to save 10\%. Neither change entered the measurement on new pages.

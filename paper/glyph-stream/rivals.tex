@@ -1,0 +1,30 @@
+\mainpage
+\suppheading{Separating the attraction of a picture from the effect of a question}
+
+Two questions identify two disjoint spans. Replace each span by a different image. Changing the assignment leaves the locations that answer the two questions fixed in the new layout. A reader that follows its favourite shape must then lose at least one answer. A reader that recognizes the sites may succeed without interpreting either picture.
+
+\microheading{Training across assignments}
+From the same 381,666-parameter checkpoint we made three continuations of 8,192 updates each. A batch contained two clean and two intervention packets, one of each kind in each language. Every packet asked two questions on each of two versions of a passage. Interventions replaced complete spans, initial cells or cells away from both answers. The repeat control kept the original writing. On the interventions we minimized either the mean of the four log losses or the largest one, $-\log\min_j p_j$, where $p_j$ is the mass assigned to the correct interval on request $j$. A loss below $\log 2$ suffices for all four greedy choices to be correct. The converse need not hold.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & First & \multicolumn{2}{c}{MLQA} & \multicolumn{3}{c}{CJRC} & \multicolumn{3}{c}{DROP}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Reader & All 4 & EN & ZH & Ask & Blank & All 8 & Ask & Blank & All 8\\
+\midrule
+\rowsfrom ./rotations.tex
+\midrule
+Total & 93 & 64 & 64 & 1,024 & 1,024 & 128 & 1,016 & 1,016 & 127\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The first panel counts complete sets among 93 eligible cases of 180. Four drawings on the subsequent panels rotate through two answer and two distractor sites. MLQA columns count reused pages with all eight requests correct. Ask and Blank count individual correct selections with the question intact or erased at fixed width. Every returned drawing must occupy the right interval.
+
+\microheading{New passages}
+We screened normalized questions and 64-character runs against previous collections. The Chinese panel sampled one document per case from \href{https://github.com/china-ai-law-challenge/CAIL2019}{CJRC} development. Only one \href{https://aclanthology.org/D19-1606/}{Quoref} development passage qualified. Both trained exchange readers got two of eight on it. We then fixed a separate English sample from the training split of \href{https://aclanthology.org/N19-1246/}{DROP}, excluding its validation material. The frozen readers had never trained on these passages. Eighty-two of 127 articles concerned American football. We used extractive questions only. Neither experiment is a benchmark score for the original task.
+
+Resampling the 93 case headings or 127 articles 10,000 times gave gains for largest over mean loss on individual requests of 4.59 percentage points in Chinese (95\% interval 2.08 to 7.14) and 7.97 in English (5.71 to 10.33). Neither advantage survived the complete-page criterion. With the largest loss, erasing the question still left 284 English successes. In Chinese, 158 choices included the requested drawing together with unwanted marks. A single-core implementation reproduced all 4,608 original addresses and output images for this reader across the three new collections.

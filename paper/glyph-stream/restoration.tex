@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{Drawing and reading with the same weights}
+Learning to locate an answer cost Shared 11,968 correctly restored marks. To measure the cost of recovering them we kept the question function fixed and trained a second time on the same 524,288 visual windows from 13 sources. The teacher was our own checkpoint from before question training. We matched its representation at masked sites as well as teaching spelling and reconstruction. Both treatments received the same 75,361,318 hidden probes and 12,560,415 visible checks.
+
+Canvas updated only the 262,912 parameters that produce the output image. Recall also learnt one scale for each key, value and feed-forward channel in the four recurrent blocks\cite{iachannels}. These 9,472 scalars applied only while drawing. A block revisited later used the same parameters. Both treatments reproduced the first 256 recorded answers with the original intervals, pixels and probabilities.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{2}{c}{All hidden}&\multicolumn{2}{c}{Hidden ideographs}&\multicolumn{2}{c}{Visible}\\
+Model & Read & Near & Read & Near & Read & Near\\
+\midrule
+\rowsfrom ./redrawing.tex
+\bottomrule
+\end{tabular}
+\end{center}
+There were 110,525 hidden positions including 28,334 ideographs, and 18,403 visible checks. Read uses the trained spelling head on each returned image. Near uses the nearest reference image. Both take the quantized pixels. Neither measures human legibility.
+
+Recall exceeded Canvas by 887 hidden spellings, 0.80 percentage points (paired interval 0.67 to 0.94). It remained 9.59 points behind pretraining (9.24 to 9.94). Both refits missed the three-point retention limit. On the hidden ideographs the gain over Canvas was 110 readings under the trained head and only one under image matching.
+
+\microheading{What scaling can undo}
+Each gain rescales a row or column. For a current vector $v\ne0$ and earlier vector $u$, the smallest squared distance obtainable by scaling $v$ is
+$\lVert u\rVert^2-\langle u,v\rangle^2/\lVert v\rVert^2$.
+Computing the dot products exactly on the stored weights shows that these gains could remove only $1.92\%$ of squared displacement across the affected linear maps. This limits recovery of the weights. It gives no corresponding bound on the function they represent.

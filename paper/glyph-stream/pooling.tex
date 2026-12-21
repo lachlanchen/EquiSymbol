@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{Which neighboring marks belong together?}
+
+A reader that replaces four pictures by a single vector before global attention must still decide where an answer begins. Like \href{https://aclanthology.org/2022.tacl-1.5/}{CANINE}, our reader moves between two resolutions. Each glyph sends a share $W_{ia}$ to its own site and each available neighbor, retaining a positive share at home. Each site averages the arriving measurements. The same shares return global context to each glyph alongside its local features. Grouping cannot cross the boundary between a question and its source.
+
+\microheading{A limit on predicting language from grouped pictures}
+We ran Qwen3-VL-2B-Instruct~\cite{qwen} on the text of 87,966 training examples, without answers. We assigned each mark to the first piece containing its last byte. This registered 53,646,087 glyph sites to 19,858,198 language pieces. Projections of layers 8 and 18 supplied target directions $v_i$. With weights $c_i$ giving each field unit mass, let $C=\sum_i c_i$ and $r_a=\sum_i c_i W_{ia}v_i$. For unit predictions $z_a$, the total cosine cost satisfies
+\[
+ \sum_{i,a}c_iW_{ia}(1-z_a^\top v_i)
+ =\big(C-\sum_a\|r_a\|\big)+\sum_a(\|r_a\|-z_a^\top r_a).
+\]
+Taking $z_a=r_a/\|r_a\|$ where $r_a\ne0$ gives equality with the first term. For fixed shares, a better predictor can reduce only the second. The bound concerns training representations, leaving the answer to be tested.
+
+\microheading{Training and reading}
+After 32,768 updates on 13 visual collections, each reader saw 1,417,344 question presentations in 44,490 updates. The language gradient was absent (Blocked), aligned, or shifted by half a field (Offset). Fixed retained the initial position-dependent shares and aligned targets. Mean within-site variation divided by $C$ fell from 0.298 for Fixed to 0.213 for Aligned. Excess cost was 0.379 and 0.412 respectively.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lrrrrrrr}
+\toprule
+Reader & English & Chinese & DRCD & Mean (\%) & Separated & Page & Both\\
+\midrule
+\rowsfrom ./poolanswer.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The first three counts use the same 498, 705 and 606 questions as before. The final three use the 512 transfer questions and 256 paired pages. Aligned gained 2.42 percentage points over Pages in the primary mean (0.23 to 4.69), but lost 52 English answers. It failed to improve on Blocked, Offset or Fixed. The 382,551 weights reduced the count by a factor of 106.0. On 48 segmented questions repeated three times, the time ratios were 64.0 on one CPU core and 3.45 on one GPU. The GPU ratio on complete pages was 1.34.
+
+The original question links at the camera gave Aligned 52 correct, compared with seven without links and 34 with links to the companion question (gain over exchange 3.52 points, 1.76 to 5.47). Only 31 of the 117 separated successes survived. Recovery of hidden drawings through the spelling reader fell from 33,128 to 12,193 of 110,525 positions after question training. All four fits lost more than 18 points. Continued drawing practice during question training did not preserve this ability.

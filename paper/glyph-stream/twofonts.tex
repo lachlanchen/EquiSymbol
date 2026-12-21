@@ -1,0 +1,33 @@
+\mainpage
+\suppheading{Can two readers share a question image?}
+
+The compact writer and the historical atlas use distinct print inventories. The same question, typed twice, reaches the two models as two different sheets. A more demanding interface accepts one question entirely in pixels. It should let the writer see the person's original marks even if the atlas needs a different view.
+
+\microheading{What a drawing can determine}
+Let $C$ comprise the characters printed by both systems. Draw character $c$ as $u(c)$ for the writer and $v(c)$ for the atlas. For the resulting pairs of pixel arrays set
+\[
+N_{ab}=\#\{c\in C:u(c)=a,\;v(c)=b\},\qquad
+M=\sum_a\max_b N_{ab}.
+\]
+A deterministic converter can match at most $M$ of the atlas images. Each class permits just one choice, with credit $N_{ab}$, and choosing a most frequent destination separately in every class attains the bound. A randomized choice averages these counts and cannot raise the maximum. The reverse mapping can have a different bound.
+
+We use a more conservative rule. Convert a picture only if the set of observed destination pictures has size one. Otherwise keep the original. Both paths preserve the input view. The rule sees the exact dimensions and colour samples. It sees no question text, subject label or language tag. The correspondence uses the two public character lists at construction time. It cannot identify unknown handwriting.
+
+The writer had 28,535 distinct keys. Of the 28,032 characters in common, only one already had the same image. Conversion matched all 28,032 and left 503 other images unchanged. The atlas had 28,555 images for 28,599 entries. A reconstruction in the opposite direction may therefore encounter ambiguous labels.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Question & $n$ & Atlas print & As drawn & Converted & Gain, 95\% interval \\
+\midrule
+\rowsfrom ./twoalphabets.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small Exact answers identify the right character position, retrieve its entry, stop after the requested stages in order, and return the right pictures or record a missing field. Paired intervals for conversion against the unchanged drawing use percentage points and 10,000 resamples of 256 characters with five requests apiece.}
+
+Of 6,882 original questions, conversion matched the atlas print in 6,707. The outputs and scores agreed on every one of these. In the unchanged writer print the reader located 6,019 subjects but no selected drawing matched an entry. Conversion gave 5,328 complete replies against 5,497 in the atlas print. The two main losses were 1.88 and 1.80 percentage points. Their intervals allow losses up to 3.67 and 3.52 points.
+
+A matched cell sequence induces the same deterministic atlas decision with the same model. Cell agreement establishes interoperability. It provides no independent evidence about the historical interpretation of a form. The test reuses the earlier requests, including constructed instructions and character substitutions.

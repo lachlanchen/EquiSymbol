@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{When the right picture is already present}
+\microheading{Where the information was lost}
+The line reader with prediction opened 1,837 entries against 584 previously. The Symbol reader, trained without the auxiliary task, also passed all four screen thresholds.
+
+The English Ming rendering exposed the distinction between visibility and selection. The intended mark appeared in 245 of 256 working streams, yet only 109 selections matched. Among the 238 unambiguously aligned positions the reader missed a correctly interpreted mark 133 times. On 624 paragraph images from 312 other documents, Predict made 1,610 errors in 222,208 nonspace positions. Including spaces raised the error count to 2,856 in 253,100 positions. Only 74 complete paragraphs matched.
+
+
+On the Chinese monospaced questions, 253 intended marks were visible but the model selected only 116. In 136 unambiguous misses the mark had survived at the correct location. The selected interval included that position in 131 of them. This error prompted a direct test of how the pointer chooses the boundaries of a subject.
+
+\microheading{An identity-preserving control}
+Write $s_i$ and $t_i$ for the unit student and teacher directions at site $i$, $y_i$ for the glyph and $w_i$ for the weight. Hold the model, sampled occlusions and weights fixed. Every shift permutes each glyph's targets. As the offset ranges over a group, each site receives each member once. Thus the mean assigned target is the within-glyph mean $\bar t_{y_i}$ and
+\[
+  \mathbb E L(\pi)-L(\mathrm{id})
+    =\sum_i w_i s_i^\top (t_i-\bar t_{y_i}),\qquad
+  L(\pi)=\sum_i w_i(1-s_i^\top t_{\pi(i)}).
+\]
+If the teacher encodes only the glyph, the right side vanishes. Each group contributes one unchanged address in expectation. The realized shifts retained 101,694 of 46,175,072 addresses across 16 passes. Repeated contexts can still give similar features. The identity holds at a fixed student and implies no equality of trained models.
+
+
+\microheading{Execution}
+The main counts use the accelerator. One-core replay changed 134 of 4,720 working streams without changing the screen and transfer decisions. A 7,533,072-byte precomputed alphabet reduced the median cold single-page time from 10.24 to 2.24\,s on the three measured examples. This is an initialization saving.

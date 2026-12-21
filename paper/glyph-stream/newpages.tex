@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{New articles in two typefaces}
+
+From previously unused news and review articles in English and Chinese we retained 64 per collection. We screened 288 candidate passages against 9,258,002 pretraining records for shared runs of 47 characters and removed three matches. The check cannot exclude paraphrases or exposure in the larger model. Each document had two questions and two independently laid out pages. Each system received the complete image and a typed question. The visual readers returned the source region and a proposed spelling. Qwen generated an answer with no location requirement.
+
+\microheading{Exact answers to both questions remain rare}
+The four collection columns give spellings out of 128, followed by the total and by correct locations out of 512. Pairs require both spellings on a document (256 possible). Times cover 128 first requests per pass and a median single request in milliseconds.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{English} & \multicolumn{2}{c}{Chinese} & & & & & \\
+Print & Method & News & Review & News & Review & All & Site & Pairs & Pass (s) & ms\\
+\midrule
+\rowsfrom ./twofaces.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Interaction added 47 and 35 spellings over the installed model. It located both answers on 27 and 25 documents, compared with 23 and 17. The changes were 1.56 percentage points (95\% interval $-1.95$ to 5.08) and 3.13 (0.39 to 5.86). We resampled documents within collection, preserving paired questions and printings. Removing the question reduced correct locations to 42 and 44. Removing the page left Qwen with four spellings.
+
+\microheading{A hundredfold difference depends on the measure}
+The ratio of learned parameter counts was 100.56. Three warm passes on one RTX 4090 D gave median pass ratios of 98.37 and 108.25. Median single requests gave 47.63 and 52.32. The lowest collection limits for the change in spelling relative to Qwen were $-21.88$ and $-11.72$ points. Both missed the required $-3$ points. A comparison of totals alone would conceal this uncertainty.

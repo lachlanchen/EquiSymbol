@@ -1,0 +1,22 @@
+\subsection*{Reading without a word table}
+How far can a reader that groups marks by position alone get? We trained three matched models with two views of the same sequence. In the first, a dictionary supplies boundaries and codes for groups of marks. The second partitions the question and the page separately into consecutive triples. It retains the character alphabet, visual agreement, order and geometry. It removes the table and its boundaries together.
+
+Answer learned both the annotated interval and the instructor's probability over intervals. Predict also learned centered representations at masked positions using the instructor's view of the complete page. Coordinates connect a triple to the corresponding locations in the instructor's grouping. Moved shifted those targets by half a passage. Each course had 32,388 updates and 42,484,543 masked marks, including repeated exposures.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Correct location} & \multicolumn{2}{c}{Triples with input removed} & \multicolumn{2}{c}{Triples}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Course & Print & Bound & Words & Triples & No question & No vision & Spelling & Both\\
+\midrule
+\rowsfrom ./mixgrid.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The comparison reuses 128 English comments and 128 Chinese stories. Each has two questions. Both counts articles with two correct locations. The other columns count questions, out of 512 per print. A correct spelling may occur elsewhere in the article. Bound is the earlier reader. Removing visual features leaves the positions and lengths available and allows copying from the chosen interval.
+
+Predict with triples gained 0.20 and 0.39 percentage points over Answer in the two prints (paired 95\% intervals $[-2.15,2.54]$ and $[-2.15,2.93]$). Its gains over Moved were zero, both intervals $[-2.15,2.15]$. The triple reader made use of both fields, but we found no measurable advantage for the specific alignment of its prediction targets. Predict with words used 17,633,948 floating entries and 3,145,728 assignments. With triples it used 17,533,724 floating entries and no assignments. In sans type, dispensing with grouping and lookup saved 5.44 MB and 0.68 ms per median request while losing 121 correct locations. These costs include the visual front end and the pen.

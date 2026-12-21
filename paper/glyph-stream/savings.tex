@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{What does a source sentence tell the pen?}
+
+A writer can learn the appearance of English without learning which English sentence a Chinese page calls for. Holding the answer fixed lets the two effects be separated. We asked how many bits an author would save when describing a given translation to the writer if the writer could see the right page.
+
+\microheading{One path to the same picture}
+For request $x$ and a reference sequence $y_1,\ldots,y_n$ of drawn pictures, let $s_t$ include the encoded request and exactly the first $t-1$ marks. Write $D$ for drawing one glyph and $H$ for ending. The cost of this program in bits is
+\[
+ C(x,y)=-\log_2 P(H\mid s_{n+1})-
+ \sum_{t=1}^n\big[\log_2 P(D\mid s_t)+\log_2 P(y_t\mid D,s_t)\big].
+\]
+A repeated mark enters as pixels on every occurrence. The bank pools identical shapes even if they have different spellings. If the writer can also quote a strip, several action histories may produce $y$. Summing their probabilities can only lower the cost. We measure the specified drawing program because it is available to every categorical writer on the same eligible sentences.
+
+\microheading{Which assignment is cheaper?}
+Pair two bilingual records in sequence within each corpus. For one direction the two source pages $x_1,x_2$ share the request language. Let $C_{ij}=C(x_i,y_j)$. The saving per decision is
+\[
+ G=\frac{C_{12}+C_{21}-C_{11}-C_{22}}{|y_1|+|y_2|+2}.
+\]
+Adding $u(x_i)+v(y_j)$ to each entry leaves $G$ unchanged. This removes any page-only or answer-only cost, including a preference for a particular target sentence regardless of the source. Interactions such as matching sentence lengths can still contribute. We also track the first drawing and the marks absent from both source requests. Those checks reduce the influence of long prefixes and direct copying, respectively.
+
+\microheading{Symmetric exclusions}
+A bilingual record required two nonempty references, each expressible with the original pictures and a stop within 192 decisions. We removed any unmatched final record. We kept the two directions and all five writers together in 10,000 paired resamples within each corpus, averaging $G$ over units and then equally over directions and corpora. For assignment counts we treated gaps of at most $10^{-4}$ bit before division as ties. Means retain every measured gap. The panel is the one used for free writing. A positive saving here need not make the desired wording the most likely reply.

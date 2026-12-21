@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{Which operations preserve the guarantee?}
+
+The hypotheses of Proposition~1 are tests on a particular layer. In the released shared model, the motor has 96 coordinates and applies the transpose of the reader's first weight matrix. It then adds a learned, input-independent pixel bias. Both the logistic function and rounding to the nearest of 256 shades preserve weak order. Reading a byte as a fraction of 255, or adding an input-independent bias to the reading, preserves the sign in equation~(\ref{eq:work}).
+
+A separate pen of the same dimensions can violate the conclusion. Take $A=(1,0)$ and let the pen put its only varying logit in the second pixel. As it crosses a rounding threshold that pixel changes, yet the first coordinate and hence the reading stay fixed. For our control we copied the initial transposed weights into an independent pen, which could learn its own direction during training. We tested both readers on the distinct images each produced.
+
+\microheading{Finite precision}
+The shared writer produced 255,704 distinct images in 256,983 drawing events. Its first linear layer separated them all in both float32 and bfloat16. Eight pairs collided in the bfloat16 output of the local nonlinear encoder. Recomputing 80 drawings from the first 16 training requests at double precision changed no pixels. The maximum discrepancy between sides of the identity on 64 adjacent draws was below $3\times10^{-14}$. We release the \sourcefile{research/formal/StreamCursive.lean}{formal argument} and the \sourcefile{evidence/stream-v1/page-encoder/writing/reciprocal}{measurement records}.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Device & Pen & Parameters & Reply & First action & Cells & Replays\\
+\midrule
+\rowsfrom ./pencost.tex
+\bottomrule
+\end{tabular}
+\caption{\textbf{A smaller writer also changes the work done.} Milliseconds per request on one CPU core or one RTX 4090 D, including the image reader. After one warm-up we rotated the order and divided the median of five panel times by 34 requests. The last columns give the total cells returned per pass and the number matching all the earlier action signatures, images and stops.}
+\label{tab:pencost}
+\end{table}
+
+\microheading{A comparable unit of work}
+All three systems read the same segmented pages. Full replies include character interpretation. We separately read the page again, stopped after one action and synchronized the accelerator. That action agreed with the start of the complete reply in all 34 cases for every model and device. The shared writer reduced the parameter count 104.5-fold relative to the full route including its camera and spelling reader. It reduced the time for one action 44.2-fold on CPU and 2.95-fold on GPU. Its answers were shorter and less accurate. A small weight count, an injective layer and a useful language model are three distinct requirements.

@@ -1,0 +1,21 @@
+\subsection*{Asking for the same history in reverse}
+Direction changes the order of every stage in the answer but should leave its membership alone. A separate \sourcefile{evidence/stream-v1/reading-intention/README.md}{book experiment} trained a three-way decision on the last prompt position of a frozen vision--language reader. The decision sees a photograph of the instruction. It chooses ordinary reading or drawings in either direction. In a second operation the user requests drawings, leaving the model to choose the direction. Both share a heading check, an expanded local library, a visual caption reader and the rule that each returned stage must come from the page.
+
+We prepared 20,480 requests using entries for 2,048 Chinese characters and 2,048 English headwords. Normalised wording and image checks found no overlap with the evaluation questions. We concatenated image-conditioned states from four depths. A 256-unit hidden layer gave three action scores. A matched training run also predicted the centred state of the typed question relative to three other requests about the same character. The serving decision needs no typed question or alternative. Both runs made 1,280 updates each.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Drawings requested} &\multicolumn{2}{c}{Wrongly diverted}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Reader & English & Chinese & Both & Other & Signs\\
+\midrule
+\rowsfrom ./direction_choices.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three columns require correct answers in both directions on 128 further characters. Each answer must reproduce every requested illustration in order and stop. Moving the rows or removing a stage and changing the reference accordingly left these pair counts unchanged. Hiding the captions abolished every pair success. The action model gained 49 language pairs over the convolutional control and lost 25. Its advantage of 9.38 points had a 95\% paired interval of 3.91 to 14.84 by character but $-2.34$ to 20.70 by wording group ($n=16$). Adding the prediction loss changed the score by $-1.17$ points ($-3.52$ to 1.17).
+
+The last columns count automatic diversions to drawing on 256 other requests and 512 sign questions. Both new decisions exceeded the 5\% limit. We therefore enable only explicit drawing. A browser check passed both directions for 11 of 12 familiar characters. The same first answer survived changing from typing to input tokens, glyphs or a picture of those glyphs. We returned the answer as a page to the reader. These tests use original book illustrations and the collection's order. They cannot date an unlabelled manuscript.

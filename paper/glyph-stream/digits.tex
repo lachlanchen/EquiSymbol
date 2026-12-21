@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{One expression in two languages}
+
+The four visual writers sometimes failed to follow an instruction to give a number alone. We counted the original 5,120 answers again, retaining the same requests and the same limit of 24 decisions. The question presents identical operands and symbols in English and Chinese. We grouped 640 arithmetic families by the underlying pair of positive integers and the relation joining them, including reversed orders and inverse operations.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Writer & & Exact & Other numeral & Extra & Other & Failed & Both\\
+\midrule
+\rowsfrom ./numberforms.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row covers 640 replies. Failed includes every invalid ending. Among the remaining replies, Exact denotes the requested digit string after removing surrounding whitespace. Other numeral denotes an incorrect answer containing digits alone. Extra means that the reference occurs as a complete run of digits in a longer reply. Other collects all remaining answers. Both counts families with two exact answers.
+
+\microheading{An extraction limit}
+Even a perfect selector of a complete, already written run of digits could recover at most 197 of the 640 Chinese answers from Shared, including its 45 exact answers. This bound is below its 251 exact answers in English. Selecting a number within a longer reply cannot explain the whole difference. On multiplication, Shared returned five exact English answers and no exact Chinese answer in 160 pairs.
+
+\microheading{Do errors start at the same edge?}
+Of 334 incorrect bare numerals in English, 271 ended with the correct digit, 144 began with the correct digit and 219 had the right width. The sets overlap. In Chinese, the counts were 67, 16 and 66 of 105. These observations motivated a prospective comparison of how the pen learns the two ends.
+
+\microheading{A common response}
+Multi-token predictors send gradients from several future positions~\cite{multiple}. Other arithmetic systems encode digit positions on the input side~\cite{positions}. We keep the original page and attach a zero-initialized linear map to the state immediately before the first response. Six categorical predictions each distinguish the ten actual answer rasters and a vacancy. This adds $6\times11\times385=25{,}410$ learned parameters during training. The map is removed before generation. The writer reads and draws the same kinds of pictures as before.

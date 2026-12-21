@@ -1,0 +1,26 @@
+\mainpage
+\chapterheading{Writing under a parameter budget}
+
+\begin{table}[!ht]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{MLQA}&\multicolumn{2}{c}{XQuAD}&\multicolumn{2}{c}{Illustrated question}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Writer & English & Chinese & English & Chinese & Images & Complete\\
+\midrule
+\rowsfrom ./pens.tex
+\midrule
+Requests & 512 & 512 & 1,190 & 1,190 & 1,024 & 1,024\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Free responses to the same input.} The first four outcomes require an exact answer. The illustrated task supplies an article. The image score requires both requested images in order. A complete answer adds the name, pronunciation and natural ending. Rows marked \emph{fixed} read the pictures through the same frozen classifier with 460,117 parameters. The \emph{unique} reading accepts a printed name only when it has a unique exact visual match. Different readings of the same images are dependent measurements.}
+\label{tab:pens}
+\end{table}
+
+
+\microheading{Learning a stroke pattern or selecting a print}
+The tied pen, independent pen and stamp selector saw the same 34,164,584 training presentations each. These were repeated exposures to a common schedule. Each model subsequently produced responses to 15,280 requests, including control layouts. Four illustrated requests shared each of 256 subjects. Relative to the tied pen under a common optical readout, selecting complete marks recovered 107 complete replies and lost 12. The net gain was 9.3 percentage points (paired 95\% interval 7.1 to 11.5, resampling subjects). Names, pronunciations and locations were all required. The stamp writer still missed 908 of the 1,024 replies, and the English MLQA score fell by two.
+
+\microheading{Translation exposes the cost of a small writer}
+The stamp writer reached a valid ending on 19 of 128 translations into English and 104 of 128 into Chinese. The earlier assistant finished 255 of 256. Giving no credit to unfinished replies, their respective mean character scores (chrF$_2$, unit scale) were 0.022 and 0.399. Comparing the same reply with the next reference in the same corpus and direction reduced the stamp writer's English score by 0.0033 (95\% interval $-0.0012$ to 0.0085). The evidence for agreement with the intended reference was inconclusive in this direction. The parameter comparison is therefore a budget experiment, with no evidence of equivalent general language performance.
