@@ -2,6 +2,23 @@ import numpy as np
 from research.quotation_transfer import replay, score, emit
 
 
+def test_independent_choice_matrix_keeps_every_presentation():
+    records = []
+    labels = {}
+    for q in range(112):
+        labels[q] = "12"
+        for photo in ("plain", "second"):
+            choices = {(k, b): (0, 2) for k in replay.press.TEST for b in emit.READERS}
+            choices["mixed", "prints"] = (1, 2)
+            records.append(
+                (dict(mode="choice", group="en", q=q, photo=photo), "12", choices)
+            )
+    arr = dict(replay.matrix(records, labels))["choice", "en"]
+    assert arr.shape == (112, 2, 6, 3)
+    assert arr[:, :, 0:4].all() and arr[:, :, 4:, 0].all()
+    assert arr[:, :, 4:, 2].all() and not arr[:, :, 4:, 1].any()
+
+
 def test_independent_intervals():
     rng = np.random.default_rng(900)
     counts = {}

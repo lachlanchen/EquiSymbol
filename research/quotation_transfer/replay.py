@@ -23,8 +23,15 @@ def matrix(roster, truth):
         assert addr["photo"] == ["plain", "second"][len(ix)]
         flags = np.zeros((6, 3), bool)
         if chars:
-            grades = ind.grades(chars, k[1] == "science", truth[addr["q"]], pred)
-            flags[:5] = np.array([[grades[m, r] for r in names] for m in variants])
+            grades = ind.grades(
+                chars,
+                k[1] == "science",
+                truth[addr["q"]],
+                {"%s/%s" % parts: interval for parts, interval in pred.items()},
+            )
+            flags[:5] = np.array(
+                [[grades[f"{m}/{r}"] for r in names] for m in variants]
+            )
             flags[5] = np.logical_and.reduce(flags[2:5], axis=0)
         ix[addr["photo"]] = flags
     for k, q in indexes.items():
