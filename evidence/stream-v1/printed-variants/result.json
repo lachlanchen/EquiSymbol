@@ -1,0 +1,1268 @@
+{
+  "actions": {
+    "answer": 39042,
+    "early": 87837,
+    "full": 121468,
+    "ink": 39322,
+    "mixed": 40202,
+    "original": 43104,
+    "shuffle": 39367,
+    "typed": 19665
+  },
+  "bindings": {
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc": "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "/usr/share/fonts/truetype/hanazono/HanaMinA.ttf": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+    "/usr/share/fonts/truetype/hanazono/HanaMinB.ttf": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+    "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf": "8c67eaa2f0086872628fc3f7f760386f83c8be5c5e9a1ba3a38891237b2ac7cb",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+    "equisymbol/visual_dialogue/checked_answers.py": "94aac6bd64c3fae63c5baf41dc625cc77fb3cba97713f07249f908c74bd2777a",
+    "equisymbol/visual_dialogue/ink.py": "4b3739d4f8c96a4ae3268ef2efbbe0d9c5882e6ac9d6c14b783bba3d9999a52f",
+    "equisymbol/visual_dialogue/ink_prediction.py": "facf0c89199a3acc10c487a14b4072ecba3ff1990a5466bfd70c129a944557cc",
+    "equisymbol/visual_dialogue/ink_writer.py": "23273a47057ef0f1bf064c66fe1205764fadf2b0c9d835b59bbecf5a59a22e77",
+    "equisymbol/visual_dialogue/network.py": "f436acc1c8bcfa30392c97bcae9a2aab67eba5428494c232af254e16bd72f80f",
+    "equisymbol/visual_dialogue/prompt.py": "835a3108773fb2f702af69522ead70bf91f1b90ea1487d6dc1b2d198ba288fd2",
+    "equisymbol/visual_dialogue/surface.py": "a6538d415b8a20566eb539670a18960e680efc37d4beb5575793afe848259856",
+    "equisymbol/visual_trace.py": "0711ddbc44e8bc45dc7bd318d8ec38cc4b323d652513201cbdfed65800095fa1",
+    "evidence/stream-v1/checked-answers/proof.json": "050e37a5d21c1bb4bfdd5ac8c83b15c4c1e084a001f971604881883bae4681dc",
+    "evidence/stream-v1/checked-answers/protocol.md": "179c98f54d3faf9812f38899275d35be299f666ff7a04a0049dc31044ac558fa",
+    "evidence/stream-v1/checked-answers/recount.json": "dab499aaa3ac46ed683ae96ba762e706fe2f7b5c394cd7b1e41821a3f295d6d0",
+    "evidence/stream-v1/checked-answers/result.json": "b0beff60c74e9bd315b5bfb15abe361d57d82d4329aaca2bf344c1cd241dbf63",
+    "evidence/stream-v1/ink-prediction/edition.json": "6637e9185ce89e0d9e1010b0dcccb60274fa75dcf333508a0010a795a8a3984c",
+    "evidence/stream-v1/ink-prediction/emit-answer.json": "966fc340f1b7d3de87bce85f9364199f96dd60d50e879fad8bbee9ba3836135a",
+    "evidence/stream-v1/ink-prediction/emit-ink.json": "7d7dde1d590213b77a22ff86b59bf4ff0efa2ede74ff09b11f8732818228c244",
+    "evidence/stream-v1/ink-prediction/emit-original.json": "7dd1f7586515e8f60a4a5265848bb9f7049fb08cf102fd6d05030f1a3e25f8f3",
+    "evidence/stream-v1/ink-prediction/emit-shuffle.json": "a0024e76e9eaa9882e7ef65c63c351b56410a37c45bcd166dc9e0b1f547e0ddc",
+    "evidence/stream-v1/ink-prediction/fit-answer.json": "f5be5729857a62b5b008efcfb1b78198e027e5f6bdc8e82598ced8abe803440e",
+    "evidence/stream-v1/ink-prediction/fit-ink.json": "50a78febd052017cf887d1a77949440996110cee3c16d6a888d16a6ea828b54e",
+    "evidence/stream-v1/ink-prediction/fit-shuffle.json": "a781360fd001e933b55780361821bf7a907536112b0601061a1cf699d062617a",
+    "evidence/stream-v1/ink-prediction/preflight.json": "68ad2a4a05de4177dde8b45eef2e65454e32563b7a4818e4c0ecb80828b92848",
+    "evidence/stream-v1/ink-prediction/proof.json": "141f959e3b64d542200f293ba21d1d6b8381fa7d7132b8d9620d0cacaa7e1ea1",
+    "evidence/stream-v1/ink-prediction/protocol.md": "eeac971dbf3bd3869129dcde761c4e1b237047fa312e2970b05329408fc2632a",
+    "evidence/stream-v1/ink-prediction/recount.json": "062004d695885ca584c1d39482d9f2ac10b40865f1eea1cf7cc99f78b3b7bdbc",
+    "evidence/stream-v1/ink-prediction/result.json": "2b8dde822dbbafb66ffd3d2e7e237c2ac2666df1da75545895531618295eabcc",
+    "evidence/stream-v1/ink-prediction/sealed.json": "ba44a9bc1c2e2b3c8bfb9014742f35f50ca5f526124cce004ca304a770e4e483",
+    "evidence/stream-v1/ink-prediction/sources.json": "ef1553d4041d16b0c874f538d7bd4ff271fdeeabce588fe209876d8464fe3e96",
+    "evidence/stream-v1/printed-variants/protocol.md": "d87c940c910fda8d2ee5d4b54ab6f44d7aa35ea99b656cc9ed46c8b624095441",
+    "evidence/stream-v1/reading-field/source.json": "53012dfdde6d03021c07b7ae34f4533f1bd64470c00ab0a23ef501d6e990bc2c",
+    "evidence/stream-v1/visual-dialogue/panel.json": "27ece977721b7e78f163ac923c476e43742deae3d1e9226645bd8750ca60ed45",
+    "evidence/stream-v1/visual-dialogue/planes-fit.json": "af3ff5debc2836f4fece7da01d0c74cd72f516018bc1b19eb1ca90620a1576ae",
+    "evidence/stream-v1/visual-dialogue/planes-panel.json": "8fe01c3084122a3ef2a30b329c278973561f09f0f5720af4091ed4ba3a4b4388",
+    "evidence/stream-v1/visual-dialogue/protocol.md": "247c901ecfb45398ffae5cdc48f5016422f33bf7550d2c9b71d85cfb21b4003b",
+    "evidence/stream-v1/visual-dialogue/training.json": "2ce318888d859f7f13a87c11b5bf0a06a368e3361e774f102b56986686ae1d37",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/stream_actions.py": "5fe4b77660f43f1dd3ad8e5789ba34cbf8eca9637c0c38582a88569370888775",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "radial/stream_tape.py": "0bcaff5e6531ba3e91cf68b4f479581b62ebf40eb7842262717e34e7a53a7b27",
+    "radial/stream_visible_law.py": "d0ec372cf7a84ee1a56e2bcd0a9ece531263033aadc2cb383ed3bc2a7d1367d3",
+    "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+    "research/checked_answers/assess.py": "0f001d8e1f46bc87c53647084971bc50c05c44cf656ab1f9c88fc9faead45c0d",
+    "research/checked_answers/study.py": "6a1da8ee538266586d47a8ec820b49a0e498a1aacf30262b20cc6ec8cfe952cd",
+    "research/follow_ink/machine.py": "cc5519f9fa8325e228dc46c8c5f15beed605288da12e3565aa24780c05399e02",
+    "research/formal/InkPrediction.lean": "a9dcdbd3dcaea3e142c19f4aa173a2bdb148761f56426db22b9a98cf994d2c9b",
+    "research/ink_prediction/__init__.py": "32b72d0d5aa2f2339584871b495340f90dc09f4029c31837c6d55b05c409ee24",
+    "research/ink_prediction/assess.py": "9a77610a2d112b26186333cc702253db81f67245d24cfd9a1da60cf466078497",
+    "research/ink_prediction/audit.py": "75be6e1c11bc3a93638dc56d0704dd89c01ba134ae040988e4facf1668710a53",
+    "research/ink_prediction/bank.py": "f5a87b39f379c5a97d396283ebef11484c3c4995fe9e5eec6cb0804a3d612c3f",
+    "research/ink_prediction/edition.py": "d0e019eb5560cd92b44a98e121e7bb07c78fb60fcbb8eff0d015897bc747b83e",
+    "research/ink_prediction/emit.py": "d43ca87debe8b9ce7d2c7d8fbef79cfbb47861e2e90fe4947c74ffb19d1fda08",
+    "research/ink_prediction/fit.py": "0cc669f0788e472da04befb765f03c7ab7a1aabb55292b3a7d091913f34d8156",
+    "research/ink_prediction/learner.py": "269f8e8101b52f1aa613edf4a7df9da1de3ae5b701219a7cf091a61a01e616db",
+    "research/ink_prediction/preflight.py": "9fbc987908dfe7126d27a04f670577cdaee9211ce44e6169d9d1804f54a9801c",
+    "research/ink_prediction/sources.py": "2e229095b89bded9dac458791b8d7dd161e2708d6e538969f6b48d959078a853",
+    "research/ink_prediction/study.py": "69a5e48bb7816a2d17a3e326ed3d6fae2394a9da5bd8230158495f330c2ef93b",
+    "research/ink_prediction/tenths.py": "5d7a89bcb1f89ff33e13168f433157f7627c2ff5ef7d456f9656ba9033dc76b7",
+    "research/printed_questions/prepare.py": "49fe8be7914bd977f4e71acfe98ffab12d80f44c2aa1235345720ff6b98fe4cf",
+    "research/printed_variants/__init__.py": "d665c61feee429db849bef280eb1e61708f31bb3097f8a720ad47635f2bd8923",
+    "research/printed_variants/assess.py": "5fd21eafd4cd5f22b4cc42e6b00cdeabf0432b0359a2301de0ea379bf2211d33",
+    "research/reading_field/fetch.py": "3751105ece1510961577e21e94dc1739c15764cada589db115f98fc0495fdc8f",
+    "research/reading_field/study.py": "77cc802882572a08888ba6f827a97ce899ba046dba11df6918b8fd4c5ad91131",
+    "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+    "research/visual_dialogue/blocks.py": "cb01876f4a8eca9255e7c7f5c25239dc9c03ae7c5f7e6cbdbc4a5ffdbddfafcd",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "research/visual_dialogue/corpus.py": "2cbb9b8705460004d9a848c70fe400613e5828896395b4a4a3ec152f4ba91f08",
+    "research/visual_dialogue/features.py": "f5a552c498e7c684955c119b4fd3faf91386fab000cc0b2100080e2463a041cb",
+    "research/visual_dialogue/fit.py": "452ac605d156d8de3fb3d26bf040bf12861375f66731eb9124c268b1c3eadd31",
+    "research/visual_dialogue/learn.py": "4fb755e1106d018e25eb32269ead283a96c5fd24569b8e8f9e47e10a96585584",
+    "research/visual_dialogue/prepare.py": "f88b6a3e84ff5b4fb14fe00d4ed74d8db63c1841bfbbc687158b8a653a3476bc",
+    "research/visual_dialogue/responses.py": "0ac1fefd5cfc3c2f27660464e88c49c0461bb7a2effb5c2380d4ef2a1e5f2d80",
+    "tests/test_ink_prediction.py": "da5086bc03ae61e9c24cbf01307d62b6b5ab103922b59b24b40b34abcb99982c",
+    "tests/test_ink_prediction_learner.py": "d57661c867ec00d078db8bbba04dbbced5f5d2cdf83e22d07f6367bcad605f64"
+  },
+  "calls": {
+    "answer": 10000,
+    "early": 21410,
+    "full": 30000,
+    "ink": 10000,
+    "mixed": 10000,
+    "original": 10000,
+    "shuffle": 10000,
+    "typed": 5000
+  },
+  "conditions": {
+    "coverage": true,
+    "letters": false,
+    "typed": true,
+    "visible": true,
+    "zero": false
+  },
+  "conflict": {
+    "answer": 0,
+    "edges": 0,
+    "ink": 0,
+    "letters": 0,
+    "mixed": 0,
+    "nfc": 0,
+    "original": 0,
+    "shuffle": 0,
+    "spaces": 0,
+    "text": 0,
+    "visible": 0
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 6.438545,
+    "invocation": "a39a5c31e4234fa7adbe7514b1c30e5b",
+    "memory.max": "5368709120",
+    "memory.peak": "1188704256",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1543628,
+    "wall_s": 6.518202401697636
+  },
+  "draws": 10000,
+  "increment": {
+    "edges": {
+      "full": 0,
+      "n": 0,
+      "tenths": 0,
+      "zero": 0
+    },
+    "letters": {
+      "full": 2039,
+      "n": 2421,
+      "tenths": 22025,
+      "zero": 126
+    },
+    "nfc": {
+      "full": 0,
+      "n": 0,
+      "tenths": 0,
+      "zero": 0
+    },
+    "spaces": {
+      "full": 0,
+      "n": 0,
+      "tenths": 0,
+      "zero": 0
+    },
+    "text": {
+      "full": 0,
+      "n": 0,
+      "tenths": 0,
+      "zero": 0
+    },
+    "visible": {
+      "full": 1056,
+      "n": 1274,
+      "tenths": 11361,
+      "zero": 98
+    }
+  },
+  "ledger": "a8ddd3881f3e1d2d7d6515698353d7eec9b616beb32e38e5947fec81ea8043a4",
+  "metrics": {
+    "answer": {
+      "answered_credit": {
+        "lower": 0.8921745995608907,
+        "mean": 0.9010043431053204,
+        "upper": 0.9097011273501763
+      },
+      "answered_full": {
+        "lower": 0.8227369778300127,
+        "mean": 0.8349619978284474,
+        "upper": 0.8466975688697707
+      },
+      "answered_zero": {
+        "lower": 0.054801860883025216,
+        "mean": 0.06270358306188925,
+        "upper": 0.07070720754004417
+      },
+      "coverage": {
+        "lower": 0.7240486022852639,
+        "mean": 0.7368,
+        "upper": 0.7493524864119885
+      },
+      "credit": {
+        "lower": 0.6507216457566796,
+        "mean": 0.66386,
+        "upper": 0.6772289669094359
+      },
+      "equal_cost": {
+        "lower": 0.5740458085378232,
+        "mean": 0.5909200000000001,
+        "upper": 0.6076747990491556
+      },
+      "value": {
+        "lower": 0.33900970839145517,
+        "mean": 0.3721,
+        "upper": 0.40521045672008427
+      }
+    },
+    "answer-letters": {
+      "answered_credit": {
+        "lower": -0.004955761449881838,
+        "mean": -0.0025409884237729274,
+        "upper": -0.00023062227968501938
+      },
+      "answered_full": {
+        "lower": -0.005965393588841838,
+        "mean": -0.0026564054191845488,
+        "upper": 0.0006523434912306265
+      },
+      "answered_zero": {
+        "lower": 6.563308894556016e-05,
+        "mean": 0.002081120274338509,
+        "upper": 0.004217629296863041
+      },
+      "coverage": {
+        "lower": -0.006180346594011649,
+        "mean": -0.0021999999999999797,
+        "upper": 0.0018021806456208819
+      },
+      "credit": {
+        "lower": -0.007063923065338867,
+        "mean": -0.0038599999999999746,
+        "upper": -0.0006846212605848284
+      },
+      "equal_cost": {
+        "lower": -0.009045033319204181,
+        "mean": -0.005519999999999858,
+        "upper": -0.002046087159273375
+      },
+      "value": {
+        "lower": -0.018597560681145677,
+        "mean": -0.01050000000000001,
+        "upper": -0.002701553459064624
+      }
+    },
+    "answer-typed": {
+      "answered_credit": {
+        "lower": 0.0581725538161761,
+        "mean": 0.06616950827048562,
+        "upper": 0.07429595904393023
+      },
+      "answered_full": {
+        "lower": 0.07520058802324416,
+        "mean": 0.08481184767829719,
+        "upper": 0.09465630188216843
+      },
+      "answered_zero": {
+        "lower": -0.06065638128830062,
+        "mean": -0.05281193245362627,
+        "upper": -0.04509324897921756
+      },
+      "coverage": {
+        "lower": -0.2750602732473146,
+        "mean": -0.2622,
+        "upper": -0.24960063897763574
+      },
+      "credit": {
+        "lower": -0.1811780498695163,
+        "mean": -0.17013999999999996,
+        "upper": -0.15923371156197366
+      },
+      "equal_cost": {
+        "lower": -0.09258380595406769,
+        "mean": -0.07807999999999993,
+        "upper": -0.06354144266353287
+      },
+      "value": {
+        "lower": 0.1627314121262132,
+        "mean": 0.1981,
+        "upper": 0.23466378993763456
+      }
+    },
+    "answer-visible": {
+      "answered_credit": {
+        "lower": -0.003650112642159728,
+        "mean": 0.009246101347078706,
+        "upper": 0.021850116654957084
+      },
+      "answered_full": {
+        "lower": -0.011205620976303803,
+        "mean": 0.006076597514475646,
+        "upper": 0.023432015800638216
+      },
+      "answered_zero": {
+        "lower": -0.02578513743271186,
+        "mean": -0.014219493861187676,
+        "upper": -0.0022242236658236796
+      },
+      "coverage": {
+        "lower": 0.4674043158953722,
+        "mean": 0.482,
+        "upper": 0.49618967281048804
+      },
+      "credit": {
+        "lower": 0.4224609800337915,
+        "mean": 0.43664000000000003,
+        "upper": 0.45063696046943613
+      },
+      "equal_cost": {
+        "lower": 0.3753763342708049,
+        "mean": 0.3912800000000002,
+        "upper": 0.40716007444668
+      },
+      "value": {
+        "lower": 0.2284506800142933,
+        "mean": 0.2552,
+        "upper": 0.2820210027190352
+      }
+    },
+    "edges": {
+      "answered_credit": {
+        "lower": 0.8754024297586319,
+        "mean": 0.8917582417582417,
+        "upper": 0.9080463142841725
+      },
+      "answered_full": {
+        "lower": 0.8071813492434016,
+        "mean": 0.8288854003139717,
+        "upper": 0.8496422807911778
+      },
+      "answered_zero": {
+        "lower": 0.06193300201725559,
+        "mean": 0.07692307692307693,
+        "upper": 0.09232149184975194
+      },
+      "coverage": {
+        "lower": 0.24252221497470502,
+        "mean": 0.2548,
+        "upper": 0.26702740909322725
+      },
+      "credit": {
+        "lower": 0.21567830491664944,
+        "mean": 0.22721999999999998,
+        "upper": 0.23864184911427144
+      },
+      "equal_cost": {
+        "lower": 0.18690429577695702,
+        "mean": 0.19963999999999996,
+        "upper": 0.21214185533961133
+      },
+      "value": {
+        "lower": 0.09545171173160645,
+        "mean": 0.1169,
+        "upper": 0.13840457663576286
+      }
+    },
+    "ink": {
+      "answered_credit": {
+        "lower": 0.8931824224657263,
+        "mean": 0.9020210185933711,
+        "upper": 0.9106013464008789
+      },
+      "answered_full": {
+        "lower": 0.8235760161466217,
+        "mean": 0.83589329021827,
+        "upper": 0.8476564969205037
+      },
+      "answered_zero": {
+        "lower": 0.0537054681843766,
+        "mean": 0.06143896523848019,
+        "upper": 0.06933930892424162
+      },
+      "coverage": {
+        "lower": 0.7294,
+        "mean": 0.7422,
+        "upper": 0.7546260914465082
+      },
+      "credit": {
+        "lower": 0.6560580541691938,
+        "mean": 0.66948,
+        "upper": 0.6826317269442814
+      },
+      "equal_cost": {
+        "lower": 0.579775994896727,
+        "mean": 0.5967600000000001,
+        "upper": 0.6132855172697113
+      },
+      "value": {
+        "lower": 0.34471371073416934,
+        "mean": 0.3786,
+        "upper": 0.41170138997889466
+      }
+    },
+    "ink-letters": {
+      "answered_credit": {
+        "lower": -0.0029407879078180627,
+        "mean": -0.001524312935722194,
+        "upper": -0.00027886580324583426
+      },
+      "answered_full": {
+        "lower": -0.003393135396700833,
+        "mean": -0.0017251130293619577,
+        "upper": -0.00017713100451861893
+      },
+      "answered_zero": {
+        "lower": -0.0002859688074411209,
+        "mean": 0.0008165024509294502,
+        "upper": 0.00212787813648712
+      },
+      "coverage": {
+        "lower": 0.001391650099403563,
+        "mean": 0.0031999999999999806,
+        "upper": 0.005163853028798404
+      },
+      "credit": {
+        "lower": 0.000396900210888218,
+        "mean": 0.0017599999999999838,
+        "upper": 0.003206561711062161
+      },
+      "equal_cost": {
+        "lower": -0.0013575767374219227,
+        "mean": 0.000320000000000098,
+        "upper": 0.001967506052932696
+      },
+      "value": {
+        "lower": -0.008703524936090137,
+        "mean": -0.0040000000000000036,
+        "upper": 0.00019880814536129136
+      }
+    },
+    "ink-typed": {
+      "answered_credit": {
+        "lower": 0.05931498287139096,
+        "mean": 0.06718618375853636,
+        "upper": 0.07520690071396958
+      },
+      "answered_full": {
+        "lower": 0.07621934701636911,
+        "mean": 0.08574314006811978,
+        "upper": 0.09529574885531886
+      },
+      "answered_zero": {
+        "lower": -0.06179398877106906,
+        "mean": -0.054076550277035326,
+        "upper": -0.04654920949855195
+      },
+      "coverage": {
+        "lower": -0.269599200095677,
+        "mean": -0.25680000000000003,
+        "upper": -0.2443014020712752
+      },
+      "credit": {
+        "lower": -0.17534290899400756,
+        "mean": -0.16452,
+        "upper": -0.15388018590000008
+      },
+      "equal_cost": {
+        "lower": -0.08660608377569994,
+        "mean": -0.07223999999999997,
+        "upper": -0.05797592141269758
+      },
+      "value": {
+        "lower": 0.16990556164938697,
+        "mean": 0.2046,
+        "upper": 0.24068558093618128
+      }
+    },
+    "ink-visible": {
+      "answered_credit": {
+        "lower": -0.0026612327527456704,
+        "mean": 0.010262776835129439,
+        "upper": 0.02268879622220475
+      },
+      "answered_full": {
+        "lower": -0.010207198382938057,
+        "mean": 0.007007889904298237,
+        "upper": 0.024165466463951846
+      },
+      "answered_zero": {
+        "lower": -0.02706090837126306,
+        "mean": -0.015484111684596735,
+        "upper": -0.0036705558869087294
+      },
+      "coverage": {
+        "lower": 0.47266542699589,
+        "mean": 0.48739999999999994,
+        "upper": 0.5017104189198072
+      },
+      "credit": {
+        "lower": 0.42819200015735426,
+        "mean": 0.44226,
+        "upper": 0.4563549882115968
+      },
+      "equal_cost": {
+        "lower": 0.3813279406221559,
+        "mean": 0.39712000000000014,
+        "upper": 0.4125103333820931
+      },
+      "value": {
+        "lower": 0.2345069239329205,
+        "mean": 0.2617,
+        "upper": 0.28762481732517375
+      }
+    },
+    "letters": {
+      "answered_credit": {
+        "lower": 0.8947954923449818,
+        "mean": 0.9035453315290933,
+        "upper": 0.9121975348134707
+      },
+      "answered_full": {
+        "lower": 0.8253881056644286,
+        "mean": 0.8376184032476319,
+        "upper": 0.8493567132382374
+      },
+      "answered_zero": {
+        "lower": 0.05287267524179569,
+        "mean": 0.06062246278755074,
+        "upper": 0.06849009371928023
+      },
+      "coverage": {
+        "lower": 0.7260353476311813,
+        "mean": 0.739,
+        "upper": 0.7514994602879713
+      },
+      "credit": {
+        "lower": 0.654371783139909,
+        "mean": 0.66772,
+        "upper": 0.6808875921942068
+      },
+      "equal_cost": {
+        "lower": 0.5796656371000504,
+        "mean": 0.59644,
+        "upper": 0.6129347601374868
+      },
+      "value": {
+        "lower": 0.34919162657663894,
+        "mean": 0.3826,
+        "upper": 0.41556629238521753
+      }
+    },
+    "mixed": {
+      "answered_credit": {
+        "lower": 0.8974979637340628,
+        "mean": 0.9060297572435395,
+        "upper": 0.9142412668309564
+      },
+      "answered_full": {
+        "lower": 0.8252373417938793,
+        "mean": 0.8371182458888019,
+        "upper": 0.8487313041709557
+      },
+      "answered_zero": {
+        "lower": 0.0504788407409079,
+        "mean": 0.05794831636648395,
+        "upper": 0.06562915372163404
+      },
+      "coverage": {
+        "lower": 0.7540516838260639,
+        "mean": 0.7662,
+        "upper": 0.7780008434732201
+      },
+      "credit": {
+        "lower": 0.6811388522281486,
+        "mean": 0.6942,
+        "upper": 0.707036980638975
+      },
+      "equal_cost": {
+        "lower": 0.6058184013380834,
+        "mean": 0.6222,
+        "upper": 0.6383393231432818
+      },
+      "value": {
+        "lower": 0.37319837783410004,
+        "mean": 0.4062,
+        "upper": 0.43839526848848775
+      }
+    },
+    "mixed-letters": {
+      "answered_credit": {
+        "lower": -0.0029997883175236465,
+        "mean": 0.002484425714446181,
+        "upper": 0.007888390578183281
+      },
+      "answered_full": {
+        "lower": -0.007554533567075342,
+        "mean": -0.0005001573588300223,
+        "upper": 0.006423438259146259
+      },
+      "answered_zero": {
+        "lower": -0.0076545430208121625,
+        "mean": -0.002674146421066795,
+        "upper": 0.002228473588917179
+      },
+      "coverage": {
+        "lower": 0.018728416524250106,
+        "mean": 0.027200000000000002,
+        "upper": 0.0357142857142857
+      },
+      "credit": {
+        "lower": 0.020000000000000018,
+        "mean": 0.02648000000000006,
+        "upper": 0.03296682425272699
+      },
+      "equal_cost": {
+        "lower": 0.018429508630687055,
+        "mean": 0.025760000000000005,
+        "upper": 0.03314648229197552
+      },
+      "value": {
+        "lower": 0.005213190367741552,
+        "mean": 0.02360000000000001,
+        "upper": 0.04162566356299025
+      }
+    },
+    "mixed-typed": {
+      "answered_credit": {
+        "lower": 0.06413357527495231,
+        "mean": 0.07119492240870473,
+        "upper": 0.07848339937291815
+      },
+      "answered_full": {
+        "lower": 0.07855308344689034,
+        "mean": 0.08696809573865172,
+        "upper": 0.09541489722223262
+      },
+      "answered_zero": {
+        "lower": -0.06452385916632081,
+        "mean": -0.05756719914903157,
+        "upper": -0.05078509952105269
+      },
+      "coverage": {
+        "lower": -0.24492234770268412,
+        "mean": -0.2328,
+        "upper": -0.2209744207953357
+      },
+      "credit": {
+        "lower": -0.14924153209337213,
+        "mean": -0.13979999999999992,
+        "upper": -0.13050852634436788
+      },
+      "equal_cost": {
+        "lower": -0.05929933991846421,
+        "mean": -0.046800000000000064,
+        "upper": -0.034266290061386415
+      },
+      "value": {
+        "lower": 0.20040113367992424,
+        "mean": 0.23220000000000002,
+        "upper": 0.26482389888714464
+      }
+    },
+    "mixed-visible": {
+      "answered_credit": {
+        "lower": 0.0004008616985954561,
+        "mean": 0.014271515485297814,
+        "upper": 0.0281175735215983
+      },
+      "answered_full": {
+        "lower": -0.010523261233022089,
+        "mean": 0.008232845574830172,
+        "upper": 0.02685396390467895
+      },
+      "answered_zero": {
+        "lower": -0.03183047822629661,
+        "mean": -0.01897476055659298,
+        "upper": -0.006142205158974338
+      },
+      "coverage": {
+        "lower": 0.49660122334726503,
+        "mean": 0.5114,
+        "upper": 0.5262322564855605
+      },
+      "credit": {
+        "lower": 0.45273216805681166,
+        "mean": 0.46698000000000006,
+        "upper": 0.4813935716234979
+      },
+      "equal_cost": {
+        "lower": 0.40662774987753,
+        "mean": 0.42256000000000005,
+        "upper": 0.4385307368821887
+      },
+      "value": {
+        "lower": 0.2602106354415758,
+        "mean": 0.2893,
+        "upper": 0.31770773251054973
+      }
+    },
+    "nfc": {
+      "answered_credit": {
+        "lower": 0.8754024297586319,
+        "mean": 0.8917582417582417,
+        "upper": 0.9080463142841725
+      },
+      "answered_full": {
+        "lower": 0.8071813492434016,
+        "mean": 0.8288854003139717,
+        "upper": 0.8496422807911778
+      },
+      "answered_zero": {
+        "lower": 0.06193300201725559,
+        "mean": 0.07692307692307693,
+        "upper": 0.09232149184975194
+      },
+      "coverage": {
+        "lower": 0.24252221497470502,
+        "mean": 0.2548,
+        "upper": 0.26702740909322725
+      },
+      "credit": {
+        "lower": 0.21567830491664944,
+        "mean": 0.22721999999999998,
+        "upper": 0.23864184911427144
+      },
+      "equal_cost": {
+        "lower": 0.18690429577695702,
+        "mean": 0.19963999999999996,
+        "upper": 0.21214185533961133
+      },
+      "value": {
+        "lower": 0.09545171173160645,
+        "mean": 0.1169,
+        "upper": 0.13840457663576286
+      }
+    },
+    "original": {
+      "answered_credit": {
+        "lower": 0.8962330249585947,
+        "mean": 0.9049251700680272,
+        "upper": 0.9132745887155519
+      },
+      "answered_full": {
+        "lower": 0.8197907575710197,
+        "mean": 0.832108843537415,
+        "upper": 0.8441274293081844
+      },
+      "answered_zero": {
+        "lower": 0.050663776754267136,
+        "mean": 0.058503401360544216,
+        "upper": 0.06655972301858772
+      },
+      "coverage": {
+        "lower": 0.7220549565307978,
+        "mean": 0.735,
+        "upper": 0.7473622390472323
+      },
+      "credit": {
+        "lower": 0.651874815556303,
+        "mean": 0.6651199999999999,
+        "upper": 0.6783779567402822
+      },
+      "equal_cost": {
+        "lower": 0.5789997474747475,
+        "mean": 0.59524,
+        "upper": 0.6111408078793861
+      },
+      "value": {
+        "lower": 0.352793646194135,
+        "mean": 0.3856,
+        "upper": 0.4174650620820112
+      }
+    },
+    "original-letters": {
+      "answered_credit": {
+        "lower": -0.005615358266135406,
+        "mean": 0.001379838538933864,
+        "upper": 0.00830727526792008
+      },
+      "answered_full": {
+        "lower": -0.01486319559047095,
+        "mean": -0.005509559710216938,
+        "upper": 0.003734653673835965
+      },
+      "answered_zero": {
+        "lower": -0.008233979700570899,
+        "mean": -0.002119061427006526,
+        "upper": 0.004136562354572435
+      },
+      "coverage": {
+        "lower": -0.015892020777825498,
+        "mean": -0.0040000000000000036,
+        "upper": 0.007796959216313469
+      },
+      "credit": {
+        "lower": -0.012303036955673924,
+        "mean": -0.0026000000000000467,
+        "upper": 0.007288234767025071
+      },
+      "equal_cost": {
+        "lower": -0.011908123097781291,
+        "mean": -0.0011999999999999789,
+        "upper": 0.009771846327324602
+      },
+      "value": {
+        "lower": -0.02092885341451322,
+        "mean": 0.0030000000000000027,
+        "upper": 0.026622967453169215
+      }
+    },
+    "original-typed": {
+      "answered_credit": {
+        "lower": 0.0627372296179286,
+        "mean": 0.07009033523319241,
+        "upper": 0.07769566496939645
+      },
+      "answered_full": {
+        "lower": 0.07321315765183233,
+        "mean": 0.0819586933872648,
+        "upper": 0.09086975549774898
+      },
+      "answered_zero": {
+        "lower": -0.06425192446165781,
+        "mean": -0.0570121141549713,
+        "upper": -0.04988056934841808
+      },
+      "coverage": {
+        "lower": -0.2770216851582582,
+        "mean": -0.264,
+        "upper": -0.2516302457889019
+      },
+      "credit": {
+        "lower": -0.17920736359318562,
+        "mean": -0.16888000000000003,
+        "upper": -0.15854971449767227
+      },
+      "equal_cost": {
+        "lower": -0.08697927429831728,
+        "mean": -0.07376000000000005,
+        "upper": -0.060342766042247864
+      },
+      "value": {
+        "lower": 0.17865682945212816,
+        "mean": 0.2116,
+        "upper": 0.24578850180505415
+      }
+    },
+    "original-visible": {
+      "answered_credit": {
+        "lower": -0.0015267445854102472,
+        "mean": 0.013166928309785497,
+        "upper": 0.02780339945780224
+      },
+      "answered_full": {
+        "lower": -0.016447853758711214,
+        "mean": 0.0032234432234432564,
+        "upper": 0.02288116821298392
+      },
+      "answered_zero": {
+        "lower": -0.03157106786210601,
+        "mean": -0.01841967556253271,
+        "upper": -0.005357836516505703
+      },
+      "coverage": {
+        "lower": 0.4640509858593906,
+        "mean": 0.48019999999999996,
+        "upper": 0.49590069023905786
+      },
+      "credit": {
+        "lower": 0.4225604580565146,
+        "mean": 0.43789999999999996,
+        "upper": 0.4530546954817435
+      },
+      "equal_cost": {
+        "lower": 0.3788670090661341,
+        "mean": 0.39560000000000006,
+        "upper": 0.4122899277108433
+      },
+      "value": {
+        "lower": 0.23915553544702592,
+        "mean": 0.2687,
+        "upper": 0.298019009229813
+      }
+    },
+    "shuffle": {
+      "answered_credit": {
+        "lower": 0.894656892278834,
+        "mean": 0.9034305780659103,
+        "upper": 0.9119819755884317
+      },
+      "answered_full": {
+        "lower": 0.8259445358668566,
+        "mean": 0.8381955699621826,
+        "upper": 0.85
+      },
+      "answered_zero": {
+        "lower": 0.053307559088029186,
+        "mean": 0.061048082117774176,
+        "upper": 0.06883385024298365
+      },
+      "coverage": {
+        "lower": 0.727491949325481,
+        "mean": 0.7404,
+        "upper": 0.7528559372527118
+      },
+      "credit": {
+        "lower": 0.6553671495039645,
+        "mean": 0.6689,
+        "upper": 0.6819736988238818
+      },
+      "equal_cost": {
+        "lower": 0.5803460966024205,
+        "mean": 0.5974,
+        "upper": 0.614042065850695
+      },
+      "value": {
+        "lower": 0.34950283210195565,
+        "mean": 0.3829,
+        "upper": 0.4161204407177491
+      }
+    },
+    "shuffle-letters": {
+      "answered_credit": {
+        "lower": -0.002172203369338724,
+        "mean": -0.00011475346318301494,
+        "upper": 0.0019137255427871863
+      },
+      "answered_full": {
+        "lower": -0.0021123192549734383,
+        "mean": 0.0005771667145506587,
+        "upper": 0.0032561838547894074
+      },
+      "answered_zero": {
+        "lower": -0.0014262937560677279,
+        "mean": 0.000425619330223434,
+        "upper": 0.002315700639874393
+      },
+      "coverage": {
+        "lower": -0.0020048316521224076,
+        "mean": 0.0013999999999999568,
+        "upper": 0.004817439205406194
+      },
+      "credit": {
+        "lower": -0.0015857438674420077,
+        "mean": 0.0011800000000000699,
+        "upper": 0.0038569870484416093
+      },
+      "equal_cost": {
+        "lower": -0.0020172246633102238,
+        "mean": 0.0009600000000000719,
+        "upper": 0.0039044763733142238
+      },
+      "value": {
+        "lower": -0.006702983358105742,
+        "mean": 0.00030000000000002247,
+        "upper": 0.007141511551344561
+      }
+    },
+    "shuffle-typed": {
+      "answered_credit": {
+        "lower": 0.060640444198733844,
+        "mean": 0.06859574323107553,
+        "upper": 0.07668160758688966
+      },
+      "answered_full": {
+        "lower": 0.07847532809129228,
+        "mean": 0.0880454198120324,
+        "upper": 0.09772443820525725
+      },
+      "answered_zero": {
+        "lower": -0.06226491507563146,
+        "mean": -0.05446743339774134,
+        "upper": -0.046819940653552695
+      },
+      "coverage": {
+        "lower": -0.2715676286984559,
+        "mean": -0.25860000000000005,
+        "upper": -0.24615061566096555
+      },
+      "credit": {
+        "lower": -0.17587950766226032,
+        "mean": -0.1650999999999999,
+        "upper": -0.15457243318932548
+      },
+      "equal_cost": {
+        "lower": -0.08581787706071652,
+        "mean": -0.0716,
+        "upper": -0.05732554316350303
+      },
+      "value": {
+        "lower": 0.17365125281466218,
+        "mean": 0.20890000000000003,
+        "upper": 0.24494439706592824
+      }
+    },
+    "shuffle-visible": {
+      "answered_credit": {
+        "lower": -0.0014844616885855337,
+        "mean": 0.011672336307668618,
+        "upper": 0.024299623337024876
+      },
+      "answered_full": {
+        "lower": -0.007969349241111817,
+        "mean": 0.009310169648210853,
+        "upper": 0.026614012231855035
+      },
+      "answered_zero": {
+        "lower": -0.02757667794229509,
+        "mean": -0.01587499480530275,
+        "upper": -0.003868609656348642
+      },
+      "coverage": {
+        "lower": 0.47093943141721634,
+        "mean": 0.4855999999999999,
+        "upper": 0.4999005952960494
+      },
+      "credit": {
+        "lower": 0.42737439040394964,
+        "mean": 0.4416800000000001,
+        "upper": 0.45585587407722766
+      },
+      "equal_cost": {
+        "lower": 0.3818802629795005,
+        "mean": 0.3977600000000001,
+        "upper": 0.41330432946912626
+      },
+      "value": {
+        "lower": 0.23868177761773543,
+        "mean": 0.266,
+        "upper": 0.2920328138694902
+      }
+    },
+    "spaces": {
+      "answered_credit": {
+        "lower": 0.8754024297586319,
+        "mean": 0.8917582417582417,
+        "upper": 0.9080463142841725
+      },
+      "answered_full": {
+        "lower": 0.8071813492434016,
+        "mean": 0.8288854003139717,
+        "upper": 0.8496422807911778
+      },
+      "answered_zero": {
+        "lower": 0.06193300201725559,
+        "mean": 0.07692307692307693,
+        "upper": 0.09232149184975194
+      },
+      "coverage": {
+        "lower": 0.24252221497470502,
+        "mean": 0.2548,
+        "upper": 0.26702740909322725
+      },
+      "credit": {
+        "lower": 0.21567830491664944,
+        "mean": 0.22721999999999998,
+        "upper": 0.23864184911427144
+      },
+      "equal_cost": {
+        "lower": 0.18690429577695702,
+        "mean": 0.19963999999999996,
+        "upper": 0.21214185533961133
+      },
+      "value": {
+        "lower": 0.09545171173160645,
+        "mean": 0.1169,
+        "upper": 0.13840457663576286
+      }
+    },
+    "text": {
+      "answered_credit": {
+        "lower": 0.8754024297586319,
+        "mean": 0.8917582417582417,
+        "upper": 0.9080463142841725
+      },
+      "answered_full": {
+        "lower": 0.8071813492434016,
+        "mean": 0.8288854003139717,
+        "upper": 0.8496422807911778
+      },
+      "answered_zero": {
+        "lower": 0.06193300201725559,
+        "mean": 0.07692307692307693,
+        "upper": 0.09232149184975194
+      },
+      "coverage": {
+        "lower": 0.24252221497470502,
+        "mean": 0.2548,
+        "upper": 0.26702740909322725
+      },
+      "credit": {
+        "lower": 0.21567830491664944,
+        "mean": 0.22721999999999998,
+        "upper": 0.23864184911427144
+      },
+      "equal_cost": {
+        "lower": 0.18690429577695702,
+        "mean": 0.19963999999999996,
+        "upper": 0.21214185533961133
+      },
+      "value": {
+        "lower": 0.09545171173160645,
+        "mean": 0.1169,
+        "upper": 0.13840457663576286
+      }
+    },
+    "typed": {
+      "answered_credit": {
+        "lower": 0.8248654840467441,
+        "mean": 0.8348348348348348,
+        "upper": 0.8442897707532487
+      },
+      "answered_full": {
+        "lower": 0.7376659282408418,
+        "mean": 0.7501501501501502,
+        "upper": 0.7621069345053643
+      },
+      "answered_zero": {
+        "lower": 0.1065406035396569,
+        "mean": 0.11551551551551552,
+        "upper": 0.12479874396135265
+      },
+      "coverage": {
+        "lower": 0.9980047885075818,
+        "mean": 0.999,
+        "upper": 0.9997999209685875
+      },
+      "credit": {
+        "lower": 0.8240487518142791,
+        "mean": 0.834,
+        "upper": 0.8434688252762456
+      },
+      "equal_cost": {
+        "lower": 0.6491185734638255,
+        "mean": 0.669,
+        "upper": 0.687920827747639
+      },
+      "value": {
+        "lower": 0.12424900826666044,
+        "mean": 0.174,
+        "upper": 0.22118758426369092
+      }
+    },
+    "visible": {
+      "answered_credit": {
+        "lower": 0.8754024297586319,
+        "mean": 0.8917582417582417,
+        "upper": 0.9080463142841725
+      },
+      "answered_full": {
+        "lower": 0.8071813492434016,
+        "mean": 0.8288854003139717,
+        "upper": 0.8496422807911778
+      },
+      "answered_zero": {
+        "lower": 0.06193300201725559,
+        "mean": 0.07692307692307693,
+        "upper": 0.09232149184975194
+      },
+      "coverage": {
+        "lower": 0.24252221497470502,
+        "mean": 0.2548,
+        "upper": 0.26702740909322725
+      },
+      "credit": {
+        "lower": 0.21567830491664944,
+        "mean": 0.22721999999999998,
+        "upper": 0.23864184911427144
+      },
+      "equal_cost": {
+        "lower": 0.18690429577695702,
+        "mean": 0.19963999999999996,
+        "upper": 0.21214185533961133
+      },
+      "value": {
+        "lower": 0.09545171173160645,
+        "mean": 0.1169,
+        "upper": 0.13840457663576286
+      }
+    }
+  },
+  "n": 5000,
+  "passed": false,
+  "photos": 3166,
+  "seed": 1200433,
+  "totals": {
+    "answer": {
+      "full": 3076,
+      "issued": 3684,
+      "n": 5000,
+      "tenths": 33193,
+      "zero": 231
+    },
+    "edges": {
+      "full": 1056,
+      "issued": 1274,
+      "n": 5000,
+      "tenths": 11361,
+      "zero": 98
+    },
+    "ink": {
+      "full": 3102,
+      "issued": 3711,
+      "n": 5000,
+      "tenths": 33474,
+      "zero": 228
+    },
+    "letters": {
+      "full": 3095,
+      "issued": 3695,
+      "n": 5000,
+      "tenths": 33386,
+      "zero": 224
+    },
+    "mixed": {
+      "full": 3207,
+      "issued": 3831,
+      "n": 5000,
+      "tenths": 34710,
+      "zero": 222
+    },
+    "nfc": {
+      "full": 1056,
+      "issued": 1274,
+      "n": 5000,
+      "tenths": 11361,
+      "zero": 98
+    },
+    "original": {
+      "full": 3058,
+      "issued": 3675,
+      "n": 5000,
+      "tenths": 33256,
+      "zero": 215
+    },
+    "shuffle": {
+      "full": 3103,
+      "issued": 3702,
+      "n": 5000,
+      "tenths": 33445,
+      "zero": 226
+    },
+    "spaces": {
+      "full": 1056,
+      "issued": 1274,
+      "n": 5000,
+      "tenths": 11361,
+      "zero": 98
+    },
+    "text": {
+      "full": 1056,
+      "issued": 1274,
+      "n": 5000,
+      "tenths": 11361,
+      "zero": 98
+    },
+    "typed": {
+      "full": 3747,
+      "issued": 4995,
+      "n": 5000,
+      "tenths": 41700,
+      "zero": 577
+    },
+    "visible": {
+      "full": 1056,
+      "issued": 1274,
+      "n": 5000,
+      "tenths": 11361,
+      "zero": 98
+    }
+  }
+}
