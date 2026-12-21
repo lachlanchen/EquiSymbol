@@ -1,0 +1,140 @@
+.inspections {
+  margin: 14px 4px 0;
+  padding-top: 12px;
+  border-top: var(--line);
+}
+.inspect-controls,
+.where-head,
+.paper-answer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.inspect-controls > span,
+.where-head > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.inspect-controls > span {
+  margin-right: auto;
+}
+.inspections button,
+.inquiry .actions button {
+  padding: 7px 11px;
+  font-size: 13px;
+  color: var(--forest);
+}
+.inspections p,
+.inquiry .caution {
+  margin: 7px 0 0;
+  color: #44635a;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.inquiry .paper-answer img {
+  max-width: 100%;
+  max-height: 110px;
+  object-fit: contain;
+}
+.ink-readback {
+  font-family: var(--serif);
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.partial {
+  color: var(--coral);
+  font-size: 12px;
+}
+.where-head {
+  justify-content: space-between;
+  margin: 17px 0 8px;
+  line-height: 1.2;
+}
+.inquiry .evidence-preview {
+  display: block;
+  width: 100%;
+  max-height: 336px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #e6ebe5;
+}
+.inquiry .actions .area-as-source {
+  color: white;
+  background: var(--forest);
+}
+.inquiry .actions .area-as-source:hover {
+  background: #1d665d;
+}
+.inquiry .slices .actions {
+  font-size: 12px;
+}
+.comparison {
+  display: block;
+  margin-bottom: 9px;
+  font: normal 22px/1.2 var(--serif);
+}
+.votes {
+  padding: 12px 0 6px;
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.votes.two {
+  grid-template-columns: 75px repeat(2, minmax(0, 1fr));
+}
+.votes strong,
+.votes .method {
+  font-size: 13px;
+}
+.votes .method {
+  color: var(--muted);
+}
+.votes button {
+  padding: 9px 6px;
+  min-height: 46px;
+  white-space: normal;
+  align-self: stretch;
+  overflow-wrap: anywhere;
+  border-radius: 9px;
+}
+.votes button.match {
+  background: #e0efde;
+  border-color: #b2d3bb;
+}
+.votes img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 80px;
+  margin: 0 auto;
+}
+@media (max-width: 490px) {
+  .inspect-controls {
+    gap: 5px;
+  }
+  .inspect-controls > span {
+    position: absolute;
+    clip-path: inset(100%);
+  }
+  .inspect-controls button {
+    flex: 1;
+    padding: 10px 6px;
+  }
+  .votes.two {
+    grid-template-columns: 60px repeat(2, minmax(0, 1fr));
+  }
+  .votes strong,
+  .votes .method {
+    font-size: 12px;
+  }
+  .ink-readback {
+    font-size: 16px;
+  }
+  .inquiry .actions button {
+    max-width: 100%;
+    padding: 9px 10px;
+    white-space: normal;
+  }
+}
