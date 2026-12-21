@@ -98,3 +98,15 @@ def test_options(tmp_path):
     ):
         with pytest.raises(SystemExit):
             public.options(opts)
+
+
+def test_single_picture_retains_size_and_pixels():
+    im = Image.new("RGB", (1151, 96), "white")
+    im.putpixel((998, 78), (0, 0, 120))
+    shot = h.source_of(None, [h.png(im)])
+    assert shot.picture().tobytes() == im.tobytes() and shot.picture().size == im.size
+    assert len(shot.glyphs) == 1
+    again = h.source_of(
+        NS(compose=lambda *_: h.reading.channel(shot.glyphs)), [shot.glyphs]
+    )
+    assert again.picture().tobytes() == im.tobytes()

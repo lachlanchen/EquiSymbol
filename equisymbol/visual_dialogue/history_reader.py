@@ -8,7 +8,9 @@ from time import perf_counter
 import cv2
 import numpy as np
 import torch
-from radial.stream_folio import Folio
+from radial.stream_folio import Folio, Glyph, png
+from PIL import Image
+from . import ink, reading
 from equisymbol.illustrated_release import POINTER_FIT
 from equisymbol.gap_release import ASSIGNED, ATLAS
 from equisymbol.read_gap import verified, ROOT
@@ -100,6 +102,29 @@ def compare(reader, image):
     return direction, clocks
 
 
+class Capture(reading.Input):
+    """Keep a single photograph at its input size, including a restored one-cell packet."""
+
+    def picture(self):
+        return self.glyphs.cells[0].original().convert("RGB")
+
+
+def source_of(frontend, parts):
+    if len(parts) == 1 and isinstance(parts[0], (bytes, Image.Image)):
+        im = ink.photo(parts[0] if isinstance(parts[0], bytes) else png(parts[0]))
+        return Capture(reading.channel(Folio((Glyph.from_image(im),))).glyphs)
+    value = frontend.compose(*parts)
+    if (
+        isinstance(value, reading.Input)
+        and value.page is None
+        and len(value.glyphs) == 1
+    ):
+        cell = value.glyphs.cells[0]
+        if cell.width >= 64 and cell.height >= 64 and value.spelling() is None:
+            return Capture(value.glyphs)
+    return value
+
+
 class Reader:
     """The illustrated branch never passes the name to the ordering model."""
 
@@ -137,7 +162,7 @@ class Reader:
     def ask(self, *parts):
         with self.reader.lock:
             started = perf_counter()
-            source = self.reader.compose(*parts)
+            source = source_of(self.reader, parts)
             photo = source.picture()
             proposal, point = self.heading.read(photo)
             fixed = perf_counter()
