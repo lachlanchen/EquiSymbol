@@ -16,6 +16,10 @@ Type a question or show it as ink. The reader below uses two images, a notice an
 
 Among 5,000 questions about signs, packages and other photographed scenes, agreement with human answers rose from 75.12% to **77.52%** when the question was printed. Training only on the answers achieved 77.38%, and shuffling the glyph groups achieved 77.42%. The extra value of the glyph groups is uncertain. For a typed question the original weights led at **83.40%**. They remain the default.
 
+**[Check where the answer is in the photograph](evidence/stream-v1/answer-region/)** · [Ask in Chinese](evidence/stream-v1/answer-region/browser/3-region.png) · [A right number beside the wrong pixels](evidence/stream-v1/answer-region/browser/4-region.png)
+
+On 1,131 VizWiz questions the reader earned 77.67% answer agreement from print and 82.26% from typed questions. The new spatial output can be saved as a glyph and read again. In [this example](evidence/stream-v1/answer-region/browser/1-region.png) the answer is “spoon”. The selection includes much of the cup. Asking [what is visible in that selection](evidence/stream-v1/answer-region/browser/next.png) elicits “coffee”.
+
 **[Show the historical forms of a character on a CPU](evidence/stream-v1/local-illustrations/usage.md)** · [Open a question image](evidence/stream-v1/local-illustrations/examples/sun/reverse/question.png) · [Save the answer as glyphs](evidence/stream-v1/local-illustrations/examples/sun/reverse/answer.eqg) · [中文说明](evidence/stream-v1/local-illustrations/#在自己的电脑上试)
 
 [![A request about 水 answered with three original drawings and links to the sources](evidence/stream-v1/local-illustrations/examples/water/type.png)](evidence/stream-v1/local-illustrations/)

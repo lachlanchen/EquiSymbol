@@ -20,7 +20,7 @@ The full set of criteria for a spatial advantage was not met. After, which uses 
 
 A photograph and a pictured question enter the [Ink reader](../ink-prediction/). A new model reads signals at two instants, when the photograph ends and after the question. For each patch we retain the 1,152 initial query–key scores and their changes. A single fitted linear function also sees five coordinates including the intercept. The score at each patch affects its neighbours. The [calculation](method.md) derives the interaction from the equilibrium of sites with two states. All sites update together 96 times. No generated word enters that decision. The resulting map is a prediction of the annotation. Agreement alone cannot show why the backbone answered as it did.
 
-Overlap is the fraction of the union shared by prediction and annotation, computed in original image pixels. Area is the fraction selected. Joint credit is the per-question product of overlap and answer credit. Both requires at least half overlap and full answer credit. Area, overlap and joint credit are in per cent. The final column gives Paired minus each row in percentage points with a 95% interval.
+Overlap is the fraction of the union shared by prediction and annotation, computed in original image pixels. Area is the fraction selected. Joint credit is the per-question product of overlap and answer credit. The column Both counts cases with at least half overlap and full answer credit. Area, overlap and joint credit are in per cent. The final column gives Paired minus each row in percentage points with a 95% interval.
 
 Field | Overlap | Area | Joint | Both | Empty | Overlap difference
 ---|---:|---:|---:|---:|---:|---:
@@ -55,7 +55,7 @@ Typed | 1131 | 82.26 | 874 | 154 | 2 | 82.26
 Difference in percentage points | Estimate and 95% interval | Gains | Losses
 ---|---:|---:|---:
 Printed − substituted, overlap | +8.72 [+7.48, +9.96] | 720 | 363
-Before − Before on substitution, overlap | -0.00 [-0.04, +0.03] | 58 | 48
+Before − Before on substitution, overlap | 0.00 [-0.04, +0.03] | 58 | 48
 Printed − substituted, answer | +56.04 [+53.07, +58.97] | 698 | 19
 Printed − substituted, joint | +29.86 [+27.74, +31.86] | 775 | 102
 Printed − typed, overlap | +10.94 [+9.90, +11.98] | 773 | 270
@@ -81,7 +81,7 @@ Printed | 256 | 74.84 | 176 | 53 | 2 | 74.84
 Erase displaced region | 256 | 68.55 | 159 | 70 | 2 | 68.55
 Typed | 256 | 81.37 | 193 | 35 | 2 | 81.37
 
-The difference between displaced and targeted erasure was **+38.48 [+31.87, +45.08]** points in answer agreement. The selected pixels mattered more under this intervention. The fill itself can change the distribution of images seen by the reader. We cannot identify a uniquely necessary set of pixels.
+The difference between displaced and targeted erasure was **+38.48 [+31.88, +45.08]** points in answer agreement. The selected pixels mattered more under this intervention. The fill itself can change the distribution of images seen by the reader. We cannot identify a uniquely necessary set of pixels.
 
 ## Data, uncertainty and cost
 
