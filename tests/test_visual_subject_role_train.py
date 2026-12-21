@@ -37,5 +37,31 @@ def test_closed_training_schedule(tmp_path):
         tmp_path, dict(names=["文"], rgb=[], questions=[], templates=[]), 12
     )
     assert d["images"] == 48 and list(d["kinds"].values()) == [3, 3, 3, 3]
+    assert "centre_rejections" in d
     assert not any(d["overlap"].values())
     assert len(list(c.consume(tmp_path / train.ROWS, d["files"][train.ROWS]))) == 12
+
+
+def test_whole_moved_quartet_is_excluded(monkeypatch):
+    from collections import Counter
+
+    render = train.paper.render
+    calls = []
+
+    def displaced(*args):
+        image, xy = render(*args)
+        calls.append(train.ink.visual_hash(image))
+        if len(calls) == 1:
+            xy[0][0] += 1e-5
+        return image, xy
+
+    monkeypatch.setattr(train.paper, "render", displaced)
+    rejected = Counter()
+    occupied = set()
+    rng = random.Random(s.SEED)
+    symbols = [chr(i) for i in range(0x4E90, 0x4FB0)]
+    train.make_set(rng, "zh", True, symbols, set(), occupied, rejected)
+    assert (
+        len(calls) >= 8 and len(occupied) == 4 and set(calls[:4]).isdisjoint(occupied)
+    )
+    assert 0 < rejected["max_coordinate_drift_px"] < 0.001

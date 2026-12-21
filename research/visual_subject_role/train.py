@@ -16,7 +16,7 @@ FIELDS = "input.npz"
 ROWS = "groups.jsonl.gz"
 
 
-def make_set(rng, lang, two, alphabet, excluded, occupied):
+def make_set(rng, lang, two, alphabet, excluded, occupied, rejected=None):
     for _ in range(128):
         patterns = lessons.lesson(lang, two, rng)
         if any(c.identity(t) in excluded for t in patterns):
@@ -67,9 +67,24 @@ def make_set(rng, lang, two, alphabet, excluded, occupied):
         hashes = {q["rgb"] for q in labels}
         if len(hashes) != 4 or occupied.intersection(hashes):
             continue
-        for first, k in ((0, 1), (2, 3)) if two else ((0, 1), (0, 2), (0, 3)):
-            assert labels[first]["size"] == labels[k]["size"]
-            assert labels[first]["centre"] == labels[k]["centre"]
+        pairs = ((0, 1), (2, 3)) if two else ((0, 1), (0, 2), (0, 3))
+        assert all(labels[first]["size"] == labels[k]["size"] for first, k in pairs)
+        # Changing adjacent ink can change the measured contrast moment
+        # after interpolation and JPEG. Reject all four if any pair moves.
+        if any(labels[first]["centre"] != labels[k]["centre"] for first, k in pairs):
+            if rejected is not None:
+                rejected["damaged" if damage else "plain"] += 1
+                delta = max(
+                    abs(a - b)
+                    for first, k in pairs
+                    for a, b in zip(
+                        labels[first]["centre"], labels[k]["centre"], strict=True
+                    )
+                )
+                rejected["max_coordinate_drift_px"] = max(
+                    delta, rejected["max_coordinate_drift_px"]
+                )
+            continue
         occupied.update(hashes)
         return dict(
             two=two,
@@ -95,6 +110,7 @@ def freeze(folder, block, sets=s.SETS):
     targets = []
     sizes = []
     kinds = Counter()
+    rejected = Counter()
     casefolded = set()
     ordinary = set()
     names = set()
@@ -103,7 +119,9 @@ def freeze(folder, block, sets=s.SETS):
         for i in range(sets):
             lang = "zh" if i % 2 else "en"
             two = bool(i % 4 >= 2)
-            packet, images = make_set(rng, lang, two, alphabet, excluded, occupied)
+            packet, images = make_set(
+                rng, lang, two, alphabet, excluded, occupied, rejected
+            )
             labels.append(packet)
             ordinary.update(set("".join(packet["frames"])) & bag)
             names.update(packet["subjects"])
@@ -135,6 +153,7 @@ def freeze(folder, block, sets=s.SETS):
         sets=sets,
         images=4 * sets,
         kinds=dict(kinds),
+        centre_rejections=dict(rejected),
         subjects=len(names),
         blocked=len(bag),
         blocked_seen_in_context=len(ordinary),
