@@ -38,6 +38,8 @@ Check **Ask for drawings from my books**. Type `我想看看水字从早到晚�
 python -m equisymbol.character_history --device 0 --text '我想看看水字从早到晚的字形演变。' --out water
 ```
 
+A [fresh run](single.json) of this command returned the same six original drawings of 水, byte for byte, as the browser.
+
 Use `--image`, `--tokens` or `--glyphs` in place of `--text`. The reply in `answer.eqg` contains the selected images. The entry, individual source positions, learned decision and source credits are separate. A missing entry yields a status record without an invented answer.
 
 ## Training and cost
