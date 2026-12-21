@@ -142,7 +142,11 @@ class Browser:
         )
         assert p.locator(".answer > img").get_attribute("src").endswith(v["png"])
         self.download(
-            p.locator(".actions button").first, key + ".eqg", decoded(v["stream"])
+            p.locator(".turn").last.get_by_role(
+                "button", name="Save glyphs", exact=True
+            ),
+            key + ".eqg",
+            decoded(v["stream"]),
         )
         self.screen(key)
         p.close()
