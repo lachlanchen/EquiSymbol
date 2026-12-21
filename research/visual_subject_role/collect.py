@@ -74,7 +74,13 @@ def stack(paths):
                         "tags",
                     )
                     record = dict(
-                        items=[{k: v[k] for k in cols} for v in packet["items"]],
+                        items=[
+                            {
+                                k: (v.get(k) if k == "content_license" else v[k])
+                                for k in cols
+                            }
+                            for v in packet["items"]
+                        ],
                         more=packet["has_more"],
                         url=r.url,
                         received_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
