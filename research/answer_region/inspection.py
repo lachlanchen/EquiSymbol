@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from research.follow_ink import machine
 from research.visual_dialogue import common as c
-from research.sightline.checkout import list_files
+from research.sightline.checkout import list_files, run as install_module
 from . import study as s
 
 PLAN = s.A / "inspection.md"
@@ -177,6 +177,12 @@ def main(pin, recount, plan, list_sha):
         for k in ("PYTHONPATH", "EQUISYMBOL_ILM_ROOT"):
             env.pop(k, None)
         first = machine.sample(0)
+        # Follow the published setup. The text alphabet lives in the verified
+        # snapshot and must be linked inside this new checkout before first use.
+        setup = install_module(root, "equisymbol.setup_sightline")
+        if setup["result"]["alphabet"] != "linked":
+            raise ValueError("The isolated package did not install its tokenizer")
+        install["setup"] = setup
         subprocess.run(
             [sys.executable, "-u", "visit.py", str(trace)],
             env=env,
