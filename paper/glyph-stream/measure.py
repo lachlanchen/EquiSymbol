@@ -4351,6 +4351,156 @@ def xfield(x):
     return rows,dict(decision=r["decision"],intervals=conf,groups=groups,verified=z["masks"],fitted=f["models"]["relative_cost"]["parameters"],timing={k:m["seconds"] for k,m in f["models"].items()})
 
 
+def xplacement(x):
+    root="printed-address/"
+    def get(n):
+        return x.load(root+n+".json")
+    p,t,f,d,m,r,z,q=map(get,"source record fit emit seal result recount product".split())
+    for obj,k in ((p,"edition"),(t,"source"),(f,"record"),(d,"fit"),(m,"emit"),(r,"seal"),(z,"result"),(q,"recount"),(q,"examples")):
+        assert obj[k]==x.pins[root+k+".json"]
+    assert m["passed"] and z["passed"] and z["decision"]==r["decision"]
+    assert r["seed"]==1200436 and r["draws"]==10000
+    a=r["groups"]["all"]
+    assert d["requests"]==3168 and a["n"]==z["matched"]==1584
+    assert a["photos"]==1349 and a["views"]["intact"]["spelled"]==1296
+    assert f["rows"]==6468 and f["models"]["distribution"]["parameters"]==107845
+    assert q["station_letters"]==dict(en=11,zh=10)
+    rows=[]
+    for name,k in (("Earlier detector","vizwiz"),("Patches","patch"),("Top site","peak"),("Median edges","distribution"),("Absolute loss, top site","absolute_peak"),("Absolute loss, median","absolute")):
+        v=a["views"]["intact"]["scores"][k]
+        n=r["pairs"]["n"]
+        freq=r["pairs"]["statistics"][k+"_own"]["delta"]
+        assert v["matched"]+v["spelling_only"]==1296 and n==159
+        rows.append(textrow(name,v["found"],r["groups"]["below_one_row"]["views"]["intact"]["scores"][k]["found"],v["matched"],v["region_only"],v["spelling_only"],round(n*freq)))
+    assert round(100*a["comparisons"]["joint_vs_patch"]["delta"],2)==20.01
+    return rows,dict(contrasts=a["comparisons"],edges=a["views"]["intact"]["diagnostics"],examples=q["station_letters"],eligible=r["decision"],parameters=f["models"]["distribution"]["parameters"])
+
+
+def xsubjectrole(x):
+    d="visual-subject-role/"
+    def get(k):
+        return x.load(d+k+".json")
+    def pin(k): return x.pins[d+k+".json"]
+    q,t,o,a,r,z,u=map(get,["source","train","emit","seal","result","recount","product"])
+    assert q["pictures"]==a["pictures"]==3214 and z["verified"] and z["intervals"]==26
+    assert z["result"]==pin("result") and u["recount"]==pin("recount") and a["emit"]==pin("emit") and r["seal"]==pin("seal")
+    assert t["source"]==pin("source") and t["images"]==49152
+    assert o["observations"]==z["observations"]==16070 and z["max_score_error"]<1e-12
+    assert o["fit"]=={k:pin(k) for k in ("local","global","group")}
+    assert all(get(k)["steps"]==18432 for k in o["fit"])
+    assert r["decision"]["claims"]=={"global_minus_local":True,"group_minus_global":False}
+    assert not r["decision"]["promote"] and not z["promote"]
+    assert r["seed"]==1200437 and r["draws"]==10000
+    panels=r["panels"]
+    data=[panels["natural"],r["descriptive"]["natural_nonfirst_True"],panels["cross_en"],panels["cross_zh"],panels["retain"]]
+    assert [v["n"] for v in data]==[583,36,128,128,1024] and data[0]["success"]["first"]==547
+    rows=[textrow(k.capitalize(),*[v["success"][k] for v in data]) for k in ("previous","point","local","global","group")]
+    score=r["relationships"]["zh"]["group"]
+    assert score["positive_b_but_wrong_order"]==77 and score["conditional"]["positive_role"]["n"]==120
+    assert u["report"]["group"]["summary"]["text"]["complete"]==5
+    return rows,dict(contrasts={k:v["comparisons"] for k,v in panels.items()},interaction=r["relationships"],decision=r["decision"],draws=r["draws"])
+
+
+def xreceipt(x):
+    one="amount-reader/"
+    new="detector-transfer/"
+    a=x.load(one+"grade.json")
+    assert x.load(one+"recount.json")["verified"]
+    assert x.load(one+"proof.json")["count"]==13
+    assert a["seed"]==1200429 and a["bootstrap"]==10000
+    r=x.load(new+"result.json")
+    z=x.load(new+"recount.json")
+    assert r["seed"]==1200438 and r["draws"]==10000
+    assert z["verified"] and z["decision"]==r["decision"]
+    assert r["seal"]==x.pins[new+"seal.json"]
+    assert z["result"]==x.pins[new+"result.json"]
+    assert all(y["fields"]==4500 and y["intervals"]==86 for y in z["checks"].values())
+    assert x.load(new+"proof.json")["count"]==16
+    h=x.load(new+"observations.json")["diagnostic"]["all"]
+    assert [h[k] for k in ("n","seen_correct","fresh_correct","certified","certified_wrong")]==[8890,8890,8551,8550,0]
+    assert not r["decision"]["eligible"] and not r["decision"]["transfer"]
+    assert not any(a["decision"].values())
+    rows=[]
+    for name,k in (("Independent","independent"),("Joint","joint"),("Inside","inside"),
+          ("Outside writer","new_pen"),("Outside selector","new_assign"),("Outside","outside"),
+          ("8B form","form"),("8B five","questions")):
+        raw=[]
+        for split,den in (("validation",340),("test",326)):
+            d=r["splits"][split]
+            assert (d["fields"],d["printed"])==(500,den)
+            old=a["splits"][split]
+            y=d["stats"][k]
+            if k in old["methods"]:
+                assert all(y[key]==old["methods"][k][key] for key in ("exact","present_exact","all_five","absence_hit"))
+            assert y["exact"]==y["present_exact"]+y["absence_hit"]
+            raw.extend([y["present_exact"],y["all_five"]])
+        rows.append(textrow(name,*raw,y.get("grounded","--"),y["exact"],format(y["seconds"]["wall"]["total"],".2f")))
+    rr=r["splits"]["test"]
+    assert rr["stats"]["outside"]["absence_hit"]-rr["stats"]["form"]["absence_hit"]==52
+    assert rr["comparisons"]["outside_vs_inside"]["grounded"]["lo"]==0
+    return rows,dict(test=rr["comparisons"],train=h,decision=r["decision"])
+
+
+def xshared(x):
+    root="coupled-reading/"
+    a,b,c=[x.load(root+k+".json") for k in ("same","verify","browser")]
+    assert b["same"]==x.pins[root+"same.json"]==c["model"]
+    assert a["passed"] and b["verified"] and c["checked"]
+    assert (a["model"]["parameters"],c["results"]["parameters"])==(8796608297,8802673934)
+    assert b["passes"]==a["measurements"]["passes"] and b["times"]==a["measurements"]["total"]
+    assert all(n==24 for n in b["counts"].values())
+    trials=a["measurements"]["samples"]
+    assert len(trials)==72 and a["warm"]["restoration"]["restored"]
+    assert len(a["measurements"]["items"])==24
+    assert all(r["first"]==("two" if (i//24+i%24)%2 else "shared") for i,r in enumerate(trials))
+    assert c["parity"]==dict(marks=7,receipts=5,public=4,crop_as_page=True)
+    d=c["results"]
+    assert d["port_closed"] and d["disagreement"]["answer"]["text"]=="C"
+    assert d["station"]["answer"]["text"]==d["again"]["text"]==d["mobile"]["answer"]["text"]=="K"
+    assert d["stream"]["word"]==d["station"]["word"]
+    z=b["passes"]+[b["times"]]
+    rows=[textrow(str(i+1) if i<3 else "Total",v["n"],format(v["separate_s"],".3f"),
+               format(v["shared_s"],".3f"),format(v["speed"],".2f")) for i,v in enumerate(z)]
+    return rows,dict(total=z[-1],parity=c["parity"],checks=b["counts"],model=c["results"]["components"])
+
+
+def xrefusal(x):
+    f="quote-or-silence/"
+    r=x.load(f+"grade.json")
+    z=x.load(f+"recount.json")
+    assert z["grade"]==x.pins[f+"grade.json"]
+    assert r["seal"]==x.pins[f+"seal.json"] and x.load(f+"seal.json")["checks"]["reader"]["passed"]
+    assert x.load(f+"proof.json")["count"]==10
+    assert r["decision"]==dict(promote=False,repeatable=True,exposure=True,hundredfold=False)
+    assert [z[k] for k in ("requests","timed","verified_decisions","intervals","largest_drift")]==[14769,256,175546,471,0]
+    assert x.load(f+"calibration.json")["parameters"]==45807071
+    a=x.load(f+"decisions.json")
+    assert a["recount"]==x.pins[f+"recount.json"] and len(a["rows"])==72
+    assert len(a["counts"])==6 and all((v["retained"],v["refused"])==(8,1) for v in a["counts"].values())
+    rows=[]
+    for k,v,p,n,label in (("en","clean",4058,4180,"SQuAD"),("en","jpeg",4058,4180,"SQuAD JPEG"),
+                 ("zh","clean",460,587,"DuReader"),("zh","jpeg",460,587,"DuReader JPEG"),
+                 ("transfer","clean",2676,1784,"M2QA")):
+        t=r["tasks"][k]
+        b=t["summary"]["views"][v]
+        m=t["intervals"][v]
+        c=m["methods"]["separated"]
+        assert [b["separated"][i]["rows"] for i in ("positive","negative")]==[p,n]
+        assert c["utility"]["value"]==(c["locations"]/p+c["refusals"]/n)*.5
+        assert c["retention"]["value"]>=.9 and c["pairs"]<=t["pairs"]
+        diff=m["minus"]["confidence"]["utility"]
+        val=lambda y:f"{100*y:.2f}"
+        rows.append(textrow(label,p,n,c["locations"],c["refusals"],val(c["utility"]["value"]),val(diff["value"]),f'[{val(diff["ci"][0])}, {val(diff["ci"][1])}]'))
+    for lang,v in r["speed"].items():
+        assert v["pages"]==64 and v["passes"]==(lang=="zh")
+        s=v["full"]
+        assert s["positive"]==s["negative"]==64
+        assert s["ratio"]["value"]==s["general"]["seconds"]/s["reader"]["seconds"]
+        assert (s["reader_minus_general"]["ci"][0]>=-.05)==(lang=="zh")
+    return rows,dict(decisions=r["decision"],clock=r["speed"],threshold=x.load(f+"calibration.json")["rules"]["separated"])
+
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -4467,6 +4617,11 @@ def generate(inputs,directory):
     tables["xcycle"],check["xcycle"]=xcycle(inputs)
     tables["xdesk"],check["xdesk"]=xdesk(inputs)
     tables["xfield"],check["xfield"]=xfield(inputs)
+    tables["xplacement"],check["xplacement"]=xplacement(inputs)
+    tables["xsubjectrole"],check["xsubjectrole"]=xsubjectrole(inputs)
+    tables["xreceipt"],check["xreceipt"]=xreceipt(inputs)
+    tables["xshared"],check["xshared"]=xshared(inputs)
+    tables["xrefusal"],check["xrefusal"]=xrefusal(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,

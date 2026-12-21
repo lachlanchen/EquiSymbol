@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Should this reply be released?}
+
+In a notice the topic of a lecture is binary stars. No speaker is named. The reader copied the topic in answer to \emph{Who will give the lecture?} It kept all eight correct locations in four example notices but refused only one of four unsupported questions in each of six input formats. The \sourcefile{evidence/stream-v1/quote-or-silence/desk.md}{original pixels} distinguish a correct selection of Room 207 from the spelling Room 2O7.
+
+\microheading{Checking the actual choice}
+Given a proposal, let $h$, $m$ and $a$ be the probabilities of a correct location, a miss when a reference exists and the absence of an answer. Random release with probability $p$ earns $a+p(h-a)$ in expectation. The \sourcefile{research/formal/QuoteOrSilence.lean}{optimal decision} therefore compares $h$ to $a$. We estimated all three after marking the reader's choice in a copy of its fourth contextual state. The reader and branch together use 45.81 million parameters.
+
+Previous practice covered 36,727 of 53,213 English positives and 17 of 27,465 negatives. Removing familiar questions from further training gained 1.14 and 1.40 points over retaining them on the two English prints. Each branch saw 131,072 examples. To protect correct locations, use the lower of two calibration thresholds on $\log h-\log a$. The thresholds were $-1.68$ for 89 English hits and $-5.52$ for 33 Chinese hits. Sharing the lower one left most unsupported English answers intact.
+
+\begin{center}
+\scriptsize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Set & Given & Absent & Found & Refused & Mean & Gain & 95\% interval\\
+\midrule
+\rowsfrom ./xrefusal.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Mean averages location and refusal percentages. Gain compares with interval confidence in points. Intervals use 10,000 article resamples or passages within domains on \href{https://github.com/UKPLab/m2qa}{M2QA}. We omitted 40 unprintable Chinese questions there. On the 748 questions without known earlier question or passage matches, the mean was 36.15\%. Public benchmark exposure remains possible.
+
+\microheading{The same pixels at two scales of model}
+For one positive and one negative on each of 64 M2QA passages the reader spelled 27 answers and correctly refused 27, against 23 and 21 for Qwen3-VL-8B. The difference was 7.81 points $[-2.34,17.97]$. Warm single requests on one 4090 D took 1.08 against 125.07 seconds in total, a factor of 116.17 [106.08,128.38] or 111.82 [101.40,124.09] excluding two caps. On 64 SQuAD passages the ratio was 105.18 [96.02,116.14] and correct answers including refusals fell from 66 to 48 of 128. Only Chinese met both \sourcefile{evidence/stream-v1/quote-or-silence/README.md}{planned margins}.

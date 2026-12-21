@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Does the question control the point of fixation?}
+The same letter can be an object of enquiry in one question and a point of comparison in the next. We evaluated two independent changes to a picture. Let $s=+1,-1$ ask about the first or second place, and $t=+1,-1$ exchange their occupants. The four log odds $d_{st}$ of the first place against the second have a unique expansion $a+bs+ct+est$ with coefficients equal to the four signed averages. For fixed $t$, $2(b+et)$ is a log cross ratio. As in an equilibrium binding cycle, factors common to each site or each condition cancel. The \sourcefile{research/formal/SubjectRole.lean}{worst margin} obeys
+\[
+ \min_{s,t} s\,d_{st}=b-\max\{|a+c|-e,\ |a-c|+e\}.
+\]
+Thus a positive average effect $b$ can coexist with systematic errors. For Group in Chinese $b>0$ in 120 of 128 sets, but 77 of the 120 failed to order the two places correctly in every picture. A third place can win even when the margin is positive.
+
+\microheading{A controlled change to the visual field}
+We trained Local, Global and Group for 18,432 updates each on the same 49,152 pictured questions. Local used convolution. Global added attention across the page. Group started at the Global initialisation but increased the weight of difficult examples within a set of four. All five networks selected a location before the same optical comparison. We required the named character in both fonts on the original questions, and all four identifications per pair on the two controlled tests. Earlier singles measure retention.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Reader & Both fonts & Later mark & English & Chinese & Singles\\
+Cases & 583 & 36 & 128 & 128 & 1,024\\
+\midrule
+\rowsfrom ./xsubjectrole.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Across 10,000 paired resamples by character or pair, Global gained 36.7 points [27.3, 46.1] in English and 24.2 [15.6, 33.6] in Chinese over Local. Group lost 18.0 and 21.1 against Global. Group gained 27.6 points [23.2, 32.0] over Point on the \sourcefile{evidence/stream-v1/visual-subject-role/README.md}{original questions}, but missed its retention criterion. A model reviewer selected those questions from DuReader and Chinese Language Stack Exchange. Taking the first Han character in the transcript gives 547 successes. The 36 exceptions form the second column. On ten separate illustration requests, Group returned the right drawings in order five times.

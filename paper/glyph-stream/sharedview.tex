@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Reading a reply as the next page}
+The question \emph{Which exit letter is shown for Statue Square?} elicited K. The rectangular selection included K. We used that region as a new page and asked \emph{Which letter can you see? Give the letter alone.} The answer was again K. The page in this second reading contains exactly the pixels of the first selection. Every pixel and the new answer packet can be inspected in the \sourcefile{evidence/stream-v1/coupled-reading/README.md}{browser record}. The Li Yuen Street example in the preceding section shows why this procedure matters. A correct answer may draw attention to the wrong line.
+
+\microheading{Reading at two scales}
+Let $h$ be the state at the first output step and $X$ the visual sites for one page. The regional model takes $(X,h)$ to a set of sites. The word model takes the same observation to a rectangle. We retained one copy of the page and question during inference, read $h$ once and ran both heads before closing access to these states. Because neither location enters the writer, combining these computations should leave the reply unchanged. The heads are trained separately for different notions of evidence. Agreement alone cannot establish validity.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Pass & Requests & Separate (s) & Shared (s) & Ratio \\
+\midrule
+\rowsfrom ./xshared.tex
+\bottomrule
+\end{tabular}
+\end{center}
+We timed both calculations on each of 24 selected questions about three photographs. We alternated which came first and reversed the order between passes. The separate reader decoded the JPEG and ran the adapted 8B model twice. The shared reader did each once. Each clock ran from compressed bytes in memory through the last model output with synchronisation, excluding file writes, display and setup. One GPU held the model throughout. Setup took 30.90\,s. Peak allocated memory was 18.47\,GB. These timings measure the cost of obtaining both locations.
+
+\microheading{Checks on reuse}
+All 72 comparisons agreed on the actions, glyphs, stopping, spatial scores, mask and crop. A separate check against the historical answers initially compared tuples with lists. All 24 failed that type comparison. All 24 agreed after JSON serialization and all 48 glyph packets reproduced their original previews. A follow-up reused 2,550 positions even after an interrupted inspection and a further successful inspection. The reader returned to its original language parameters.
+
+In a separate installation we asked the first question by typing it and by uploading its saved marks. Both yielded identical replies, masks and crops. We also asked in Chinese at a narrow screen width. A historical forms request for water returned three catalogue drawings without a picture supplied by the user. The same interface can display five amounts from a specialist reader on the CPU. Together the installed models have 8,802,673,934 parameters. These selected demonstrations test interoperability.

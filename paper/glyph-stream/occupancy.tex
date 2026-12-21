@@ -1,0 +1,28 @@
+\mainpage
+\suppheading{How many fields were actually on the receipt?}
+A payment and a total can have the same digits. To identify both, keep the occurrences separate. A reader with 6,065,637 parameters found 24 possible sites, transcribed each and proposed a site or absence for each of five fields. Training used 800 receipts from \href{https://github.com/clovaai/cord}{CORD} (Park et al.), including two repeats, with 8,890 labelled amounts. We preserved signs and punctuation. The 8B reader answered in one form or five separate requests, with no field training here. Earlier exposure is unknown.
+
+\microheading{A competition for ink}
+Write $a_{ij}$ for the advantage of giving site $j$ to role $i$ over leaving $i$ vacant. At site $j$, states $S$ record roles already filled. In the joint model the sum of assignment weights satisfies
+\[
+Z_j(S)=Z_{j-1}(S)+\sum_{i\in S}\exp(a_{ij})Z_{j-1}(S\setminus\{i\}).
+\]
+Initially only the empty state has unit weight. Summing final states includes every vacancy pattern. This \sourcefile{research/formal/AmountReader.lean}{calculation} requires just 32 states per site. Independent training allowed reuse. Its test decisions never reused a site. Excluding reuse alone gave no advantage.
+
+\microheading{When training inputs are too easy}
+Four detectors each trained on three quarters of the images. At each labelled point compare the vector $p$ from a detector that saw the page to $q$ from the detector that missed it. A margin $\gamma$ protects the winning class if $\gamma^2>2\|p-q\|^2$. Projection onto a difference of unit vectors gives this \sourcefile{evidence/stream-v1/detector-transfer/transfer.md}{sharp bound}. It certified 8,550 of 8,890 sites. All 8,890 were correct on familiar pages and 8,551 on omitted pages. Inside and Outside trained downstream modules on those respective predictions. Deployment used the same original detector.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Reader & V value & V full & T value & T full & At site & All & Time \\
+\midrule
+\rowsfrom ./xreceipt.tex
+\bottomrule
+\end{tabular}
+\end{center}
+On reused validation (V) and test (T) receipts, value counts exact printed amounts out of 340 and 326. Full counts complete forms out of 100. Last three columns give test amounts with at least half overlap, exact fields including absences out of 500 and seconds on one RTX 4090 D. Four unresolved test values earned no credit. Outside versus Inside gained 13 values at the correct site and lost five, with a 95\% interval of 0 to 5.40 points. The training advantage remains uncertain.
+
+Outside gained 52 correct absences over the 8B form and lost six printed values, $-1.84$ points [$-6.54,3.02$]. Its 28 additional full forms [16,40] therefore coexist with failure to meet the $-2$ point margin. On 10,000 paired receipt resamples the ratio of total warm times was 38.40 [32.14,46.73], rising to 121.39 [110.24,133.54] after image decoding. These are separate runs. The \sourcefile{evidence/stream-v1/detector-transfer/README.md}{public example} shows a selected discount returned as tax.

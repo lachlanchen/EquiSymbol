@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{The word and its address}
+On a sign in Hong Kong, the reader wrote C for the exit to Li Yuen Street. Its crop contained B. The same question in Chinese returned the correct C in both streams. These \sourcefile{evidence/stream-v1/printed-address/examples.md}{examples} illustrate why we measured the location of the reply separately from its spelling.
+
+\microheading{Predicting edges instead of patches}
+We linked \href{https://arxiv.org/abs/1904.08920}{TextVQA} questions to \href{https://arxiv.org/abs/2105.05486}{TextOCR} word polygons. We required at least six of ten responses to agree on one spelling and exactly one matching annotation on the image. All 1,584 eligible validation questions from 1,349 photographs were kept. Prior evaluations included the same questions. The Ink writer saw the question as an image. A small head examined the first decision and predicted a distribution over rectangles. Each patch proposed a centre offset and two spans and contributed one probability to all four edges. Each forecast edge was the lower median of its marginal distribution.
+
+For edge $y$, the \href{https://doi.org/10.1198/016214506000001437}{continuous ranked probability score} is $S=\mathbb E|X-y|-\tfrac12\mathbb E|X-X'|$ with $X,X'$ independent draws. The integral of the squared distribution error is at least a quarter of the distance from the median to $y$. If $w,h$ denote the true dimensions then $1-\mathrm{IoU}\le 4(S_l+S_r)/w+4(S_t+S_b)/h$ before rounding. This \sourcefile{research/formal/PrintedAddress.lean}{bound} improved on one in only 188 observations. We compared minimising the score against retaining its first term alone. Both fits used $-0.25\log p_k$ at the true centre site $k$ and weights four and eight for horizontal and vertical edge errors. Each used 107,845 parameters, 6,468 observations and 14 passes. The writer stayed fixed.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Reader & Hit & Short & Both & Crop only & Reply only & Pair \\
+\midrule
+\rowsfrom ./xplacement.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Hit requires overlap of at least one half. Short counts hits on 608 targets shorter than one patch row. Both also requires a completed exact spelling. Pair counts two hits on 159 photographs with disjoint targets.
+
+Median edges gained 410 joint successes and lost 93 compared with patches, an increase of 20.01 percentage points [17.27, 22.72]. Exchanging questions reduced its 935 hits to 273. Removing the dispersion term gained 35 hits [0.25, 4.18 points], despite increasing mean summed edge score from 0.1024 to 0.1067. We used 10,000 paired photograph resamples. The \sourcefile{evidence/stream-v1/printed-address/README.md}{original outputs and measurements} separate the 1,296 completed correct spellings from the selection of their pixels.
