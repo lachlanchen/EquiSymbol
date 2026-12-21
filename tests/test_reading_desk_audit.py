@@ -4,10 +4,12 @@ import pytest
 from research.reading_desk import run, verify
 from research.visual_dialogue.common import orjson
 
-pytest_plugins = ["test_shared_reader", "test_reading_desk"]
+from test_reading_desk import owner as owner
+
+pytest_plugins = ["test_shared_reader"]
 
 
-def test_roundtrip(owner, page, tmp_path):
+def test_roundtrip(owner, page, tmp_path):  # noqa: F811
     pages = [[dict(index=24, rgb="ok"), dict(index=77, rgb="ok")]]
     path = tmp_path / "s.zip"
     with ZipFile(path, "x") as z:

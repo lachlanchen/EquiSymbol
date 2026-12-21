@@ -1,0 +1,217 @@
+/* Main desk. Use the same typography and controls for generated and copied ink. */
+#intro {
+  padding: clamp(10px, 3vh, 32px) 3px 22px;
+}
+#intro h1 {
+  font-size: clamp(41px, 4.6vw, 68px);
+  margin: 21px 0;
+}
+.samples,
+.picked,
+.subject,
+.book-pictures {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.samples {
+  gap: 7px;
+  margin: 18px 0 8px;
+}
+.samples button,
+#drawings {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--forest);
+}
+.samples button {
+  border-radius: 99px;
+}
+.samples button:hover:enabled {
+  background: #eff8dd;
+}
+.samples-note,
+.sample-credit,
+.kind,
+.note,
+.picked p,
+.cache-record {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #496259;
+  font-weight: 400;
+}
+.sample-credit {
+  display: block;
+  margin-top: 9px;
+}
+#desk > .sample-credit[hidden] {
+  display: none;
+}
+#drawings {
+  margin-left: auto;
+  margin-right: 8px;
+  background: #edf3e3;
+  border-color: #d0dfbd;
+}
+#askbox .pair {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#intro p {
+  font-size: clamp(16px, 1.2vw, 19px);
+}
+.subject {
+  gap: 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.subject strong {
+  font: normal 40px/1.4 var(--serif);
+  color: var(--forest);
+}
+.book-pictures {
+  list-style: none;
+  gap: 10px;
+  margin: 12px 0 10px;
+  padding: 0;
+}
+.book-pictures li {
+  border-radius: 13px;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 12px;
+  min-width: 113px;
+  border: var(--line);
+  background: white;
+  flex: 1 0 116px;
+}
+.book-pictures img {
+  width: 100%;
+  max-width: 128px;
+  height: auto;
+}
+.book-pictures strong {
+  font-weight: 600;
+  font-size: 14px;
+}
+.credit {
+  color: var(--forest);
+  font-size: 11px;
+  text-decoration-color: #a1aea7;
+  text-underline-offset: 3px;
+}
+.picked {
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+.stamp {
+  width: 93px;
+  height: 93px;
+  display: grid;
+  place-items: center;
+  background: white;
+  border: var(--line);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+.stamp img {
+  width: 61px;
+  height: 61px;
+  object-fit: contain;
+}
+.quote .actions {
+  margin: 12px 0;
+}
+.picked strong {
+  font-weight: 500;
+  color: var(--forest);
+  font-size: 19px;
+}
+.picked p {
+  margin: 5px 0;
+}
+.kind {
+  display: block;
+  margin-top: 6px;
+  color: #456156;
+}
+.actions button.independent {
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: #a3bdb0;
+  text-underline-offset: 4px;
+}
+.quote details img,
+.drawings details img {
+  display: block;
+}
+#feed .turn details img {
+  max-height: 370px;
+}
+#desk .inspect-controls {
+  column-gap: 8px;
+}
+#desk .inspect-controls button {
+  padding: 7px 10px;
+}
+@media (max-width: 550px) {
+  #intro h1 {
+    font-size: 40px;
+  }
+  #intro p {
+    font-size: 15px;
+  }
+  #intro {
+    padding-top: 2px;
+    padding-bottom: 14px;
+  }
+  .samples {
+    margin: 12px 0;
+  }
+  .samples button,
+  #drawings,
+  #askbox .pair button {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+  #drawings {
+    margin-right: 0;
+  }
+  #desk .inspect-controls > span {
+    position: static;
+    clip-path: none;
+    flex-basis: 100%;
+  }
+  #desk .inspect-controls button {
+    white-space: normal;
+    min-width: 0;
+  }
+  #desk .inspect-controls button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .book-pictures li {
+    min-width: 92px;
+    flex-basis: 94px;
+    padding: 9px;
+  }
+  .picked {
+    gap: 10px;
+  }
+}
+@media (max-width: 390px) {
+  #askbox .pair {
+    gap: 4px;
+  }
+  #upload {
+    padding-left: 0;
+  }
+  #askbox .pair #send {
+    padding: 8px;
+  }
+  #desk .inspect-controls {
+    column-gap: 4px;
+  }
+}
