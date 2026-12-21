@@ -12,6 +12,18 @@ Type a question or show it as ink. The reader below uses two images, a notice an
 
 [![Two pictures in, a glyph answer out. The reader identifies Tuesday from the workshop notice.](evidence/stream-v1/sightline/examples/calendar.png)](evidence/stream-v1/sightline/)
 
+**[Read lettering in a real photograph](evidence/stream-v1/shared-reader/#read-words-in-a-photograph)** · [Trained weights and all comparisons](evidence/stream-v1/ink-prediction/) · [When six readings agree and fail](evidence/stream-v1/checked-answers/)
+
+Among 5,000 questions about signs, packages and other photographed scenes, agreement with human answers rose from 75.12% to **77.52%** when the question was printed. Training only on the answers achieved 77.38%, and shuffling the glyph groups achieved 77.42%. The extra value of the glyph groups is uncertain. For a typed question the original weights led at **83.40%**. They remain the default.
+
+A smaller [CPU reader](evidence/stream-v1/repeated-quotation/) can quote a page even when its spelling is wrong. In the example below, look at the zero in the room number. Both images are outputs. The first keeps the source ink. The second shows the reader's interpretation.
+
+Original marks | Proposed spelling
+---|---
+[![Room 207 from the page](evidence/stream-v1/quote-or-silence/desk/notice/0-answer.png)](evidence/stream-v1/quote-or-silence/desk/notice/0-answer.eqg) | [![Room 2O7 with a capital O](evidence/stream-v1/quote-or-silence/desk/notice/0-spelling.png)](evidence/stream-v1/quote-or-silence/desk/notice/0-spelling.eqg)
+
+This research checkpoint stays local. On 32 English and Chinese prints the same 64 replies took 15.04 seconds through serialization, against 92.88 with the previous cache on one CPU thread. [What a reader must remember](evidence/stream-v1/repeated-quotation/geometry.md) · [Why changing arithmetic units helps](evidence/stream-v1/optical-scale/)
+
 **[Try the smaller page reader](evidence/stream-v1/reader-access/)** · [Small checkout](evidence/stream-v1/reader-access/#try-the-small-checkout) · [Original replies](evidence/stream-v1/reader-access/#four-notices-and-two-ways-to-read-each-question)
 
 Select any mark from a reply and put it into the next question. On the page below the reader returned “gate 37”. With the assignments exchanged it returned “gate 12”. The highlighted area shows the strongest attention cell at one step and can miss the evidence.
