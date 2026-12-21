@@ -25,7 +25,7 @@ def sample():
         rows.append(
             dict(
                 collection=r.prior.STRATA[j // 8],
-                article=j // 2,
+                article=(j % 8) // 2,
                 view=r.prior.VIEWS[j % 2],
                 baseline=[dict(reference=s, lift=s) for s in ("one", "two")],
                 order=[r.ROUTES[(i + j) % 3] for i in range(3)],
@@ -49,6 +49,15 @@ def test_count_cost_once_and_count_every_request():
     rows[2]["runs"]["reduced"]["open_ns"] += 1
     with pytest.raises(AssertionError):
         q.audit(rows, a)
+
+
+def test_article_rank_is_local_to_each_collection():
+    rows = sample()
+    assert len({(r["article"], r["view"]) for r in rows}) == 8
+    assert r.statistics(rows)["images"] == 32
+    rows[8]["collection"] = rows[0]["collection"]
+    with pytest.raises(AssertionError):
+        r.statistics(rows)
 
 
 def test_faster_repeat_is_not_sufficient():

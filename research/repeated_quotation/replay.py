@@ -196,7 +196,10 @@ def outcomes(rows):
 
 
 def statistics(rows):
-    assert len(rows) == 32 and len({(r["article"], r["view"]) for r in rows}) == 32
+    assert (
+        len(rows) == 32
+        and len({(r["collection"], r["article"], r["view"]) for r in rows}) == 32
+    )
     drawing = np.random.Generator(np.random.PCG64(SEED))
     support = []
     for tag in prior.STRATA:
