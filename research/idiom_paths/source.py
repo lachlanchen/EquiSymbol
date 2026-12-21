@@ -21,13 +21,17 @@ MASK = re.compile(r"#idiom[0-9]+#")
 
 def compare_blob(raw, spec):
     n, digest = spec
-    # The small non-LFS objects have the repository's ordinary Git object ids.
-    if (
-        len(raw) != n
-        or hashlib.sha1(f"blob {n}\0".encode() + raw).hexdigest() != digest
-    ):
+
+    def git_object(content):
+        return hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+
+    stamp = hashlib.sha256(raw).hexdigest()
+    # Out exceeds the repository's LFS threshold. Reconstruct the exact
+    # committed pointer from the payload while keeping the original Git pin.
+    pointer = f"version https://git-lfs.github.com/spec/v1\noid sha256:{stamp}\nsize {n}\n".encode()
+    if len(raw) != n or digest not in (git_object(raw), git_object(pointer)):
         raise ValueError("Different publisher object")
-    return hashlib.sha256(raw).hexdigest()
+    return stamp
 
 
 def packet(split):
