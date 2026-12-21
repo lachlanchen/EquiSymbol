@@ -103,6 +103,9 @@ def test_pooled():
                 )
             )
     p = g.speed_summary(rows, "en", 109)
+    from research.visual_calibration import recount as v
+
+    assert max(v.speed(rows, "en", p, 109)) < 1.0e-10
     assert (
         p["pages"] == 20
         and p["full"]["questions"] == 40
@@ -110,3 +113,12 @@ def test_pooled():
     )
     assert p["passes"] and p["uncapped"]["ratio"]["value"] == 112.0
     assert p["full"]["reader_minus_general"]["value"] > 0
+
+
+def test_independent():
+    from research.visual_calibration import recount as v
+
+    rec = list(cases())
+    z = g.assess(rec, "en", 201)
+    err = v.answers_for(rec, "en", z, 201)
+    assert err and max(err) < 1.0e-10
