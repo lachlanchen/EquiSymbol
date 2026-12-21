@@ -134,9 +134,9 @@ def check(records, bound, meta, old_release):
                 successes["failures"] += 1
             successes[str(sample["panel"]) + "/" + sample["language"]] += 1
         for arm, z in zip(e.NAMES, (rzip, g), strict=True):
-            assert seen[arm] == set(z.namelist()) and len(seen[arm]) == records[arm][
-                "members"
-            ] == len(z.namelist())
+            expected = {h + ".eqg" if arm == "general" else h for h in seen[arm]}
+            assert expected == set(z.namelist())
+            assert len(expected) == records[arm]["members"] == len(z.namelist())
             assert measured[arm] == records[arm]["elapsed"]
     assert successes["total"] == 512
     return dict(
