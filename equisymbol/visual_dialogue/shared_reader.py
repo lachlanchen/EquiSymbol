@@ -7,6 +7,7 @@ editable, unlabelled packets. No source transcriptions are required.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 from hashlib import sha256
 from typing import Mapping
@@ -135,6 +136,20 @@ class Selection:
 
 class Reader(sightline.Reader):
     """One camera, vision stack, language model, feedback alphabet and model lock."""
+
+    @contextmanager
+    def books(self):
+        """Open the separately supplied illustrated edition. Reuse this model."""
+        if self.about.get("arm", "original") != "original":
+            raise ValueError("Illustrated sequences use the original model")
+        from . import pictured_catalogue, volume
+
+        if not volume.CATALOGUE.is_file() or not volume.TILES.is_file():
+            raise FileNotFoundError(
+                "Illustrated sequences require the private fit edition. General reading works without the book."
+            )
+        with volume.library() as book:
+            yield pictured_catalogue.Catalogue(self, book)
 
     def inspect(self, value):
         # PIL images are ingress only. Packets retain the visible pixels.

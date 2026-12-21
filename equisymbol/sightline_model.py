@@ -127,6 +127,11 @@ def arguments(argv=None):
     page.add_argument("--page", help="Image, .eqg packet or exported page directory")
     page.add_argument("--page-text")
     kind = p.add_mutually_exclusive_group()
+    kind.add_argument(
+        "--drawings",
+        action="store_true",
+        help="Read the question visually and return the sequence of original forms. Requires the separately supplied historical edition.",
+    )
     kind.add_argument("--document", action="store_true")
     kind.add_argument(
         "--photo", action="store_true", help="Read with the scene projection"
@@ -176,6 +181,7 @@ def arguments(argv=None):
                 a.phrase,
                 a.photo,
                 a.document,
+                a.drawings,
                 a.limit is not None,
             )
         ):
@@ -185,6 +191,17 @@ def arguments(argv=None):
         return a
     if a.port is not None or not a.parts or not a.out or Path(a.out).exists():
         p.error("Supply a request and a new --out directory, or use --serve")
+    if a.drawings and (
+        a.arm != "original"
+        or a.view
+        or a.sight
+        or a.limit is not None
+        or a.page is not None
+        or a.page_text is not None
+    ):
+        p.error(
+            "Use --drawings with the question alone. It always reads visually using the original model."
+        )
     if (a.photo or a.document or a.choose) and not (a.page or a.page_text):
         p.error("Supply a source with --page or --page-text")
     if a.document and (a.limit not in (None, 64) or a.sight):
@@ -210,6 +227,9 @@ def arguments(argv=None):
 def invoke(reader, a):
     parts = [file_input(flag, value) for flag, value in a.parts]
     page = file_input("--page", a.page) if a.page else a.page_text
+    if a.drawings:
+        with reader.books() as shelf:
+            return shelf.ask(*parts)
     if a.choose:
         options = [
             value if flag == "--option" else file_input("--page", value)
@@ -253,9 +273,13 @@ def main(argv=None):
         done = perf_counter()
         meta = answer.save(a.out)
         keys = (
-            ("task", "method", "index", "option_text")
-            if a.choose
-            else ("text", "complete", "stop", "path", "mode")
+            ("status", "stop", "title", "direction", "source")
+            if a.drawings
+            else (
+                ("task", "method", "index", "option_text")
+                if a.choose
+                else ("text", "complete", "stop", "path", "mode")
+            )
         )
         print(
             json.dumps(
@@ -264,7 +288,9 @@ def main(argv=None):
                     model=reader.about,
                     prepare_s=ready - start,
                     read_s=done - ready,
-                    glyphs=str(Path(a.out) / "answer.eqg"),
+                    glyphs=None
+                    if a.drawings and answer.glyphs is None
+                    else str(Path(a.out) / "answer.eqg"),
                 ),
                 ensure_ascii=False,
                 allow_nan=False,
