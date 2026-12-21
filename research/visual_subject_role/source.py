@@ -22,6 +22,13 @@ def original():
     refs = list(
         c.consume(old.FRAMES / "references.jsonl.gz", fields["references.jsonl.gz"])
     )
+    addresses = {
+        r["id"]: r["png"]
+        for r in c.consume(old.FRAMES / "source.jsonl.gz", fields["source.jsonl.gz"])
+    }
+    assert len(addresses) == len(refs) == len({r["id"] for r in refs})
+    for r in refs:
+        r["png"] = addresses[r["id"]]
     absent = set(c.read(old.FRAMES / "excluded.json", fields["excluded.json"]))
     comp = c.read(old.path("companions"), fitted["companion"])
     oldtrain = list(
