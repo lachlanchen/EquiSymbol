@@ -32,7 +32,7 @@ def locate(record):
     boxes = []
     for key in paper.QUESTIONS:
         amount = key == "total"
-        actual = entity(record["entities"][key], amount)
+        actual = entity((record.get("entities") or {}).get(key), amount)
         matches = {
             tuple(b)
             for b, t in zip(record["bboxes"], record["words"], strict=True)
@@ -144,6 +144,20 @@ def paragraph_rows(info):
     return result
 
 
+def scan_key(source):
+    return c.digest(str(source["key"]))
+
+
+def receipt_text(pair, source):
+    values = source.get("entities") or {}
+    literal = [exact(r, values.get(r["id"]), paper.pair.clean) for r in pair]
+    field = [
+        exact(r, values.get(r["id"]), lambda t: entity(t, r["id"] == "total"))
+        for r in pair
+    ]
+    return literal, field
+
+
 def scan_rows(info, view, pairs):
     from research.paired_fields import sources
     import pyarrow.parquet as pq
@@ -172,7 +186,7 @@ def scan_rows(info, view, pairs):
         size = [source["image_size"][k] for k in ("width", "height")]
         if (
             [r["id"] for r in pair] != list(paper.QUESTIONS)
-            or source["key"] != scan["key"]
+            or scan_key(source) != scan["key"]
             or any(
                 r["key"] != scan["key"]
                 or any(x and x["size"] != size for x in r["regions"].values())
@@ -182,9 +196,7 @@ def scan_rows(info, view, pairs):
             raise ValueError("Unmatched scan or geometry")
         target, why = locate(source)
         overlap = scan["rgb"] in training
-        correct = [
-            exact(r, source["entities"][r["id"]], paper.pair.clean) for r in pair
-        ]
+        correct, equivalent = receipt_text(pair, source)
         result = evidence(pair, size, target, correct) if target else None
         rows.append(
             dict(
@@ -193,6 +205,7 @@ def scan_rows(info, view, pairs):
                 clean=bool(result and not overlap),
                 why=why,
                 exact=correct,
+                equivalent=equivalent,
                 result=result,
             )
         )
@@ -303,6 +316,23 @@ def run(pin, pair_pin):
         without_overlap=report(clean),
         exact_both=sum(all(r["exact"]) for r in forms),
         each=[sum(r["exact"][i] for r in forms) for i in (0, 1)],
+        entity_equivalent={
+            name: dict(
+                n=len(bucket),
+                both=sum(all(r["equivalent"]) for r in bucket),
+                each=[sum(r["equivalent"][i] for r in bucket) for i in (0, 1)],
+                joint={
+                    arm: sum(
+                        all(row["equivalent"]) and row["result"][arm]["located"]
+                        for row in bucket
+                    )
+                    for arm in ARMS
+                }
+                if name != "all"
+                else None,
+            )
+            for name, bucket in (("all", forms), ("distinct", valid), ("clean", clean))
+        },
     )
     essential = ["earlier/en", "further/en"]
     verified = all_done["passed"]
@@ -323,6 +353,7 @@ def run(pin, pair_pin):
             E / "freeze.json",
             paper.pair.E / "freeze.json",
             R / "score.py",
+            E / "addressing.md",
             R / "close.py",
             old.R / "score.py",
             paper.R / "grade.py",
