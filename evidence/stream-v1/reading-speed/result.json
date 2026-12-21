@@ -1,0 +1,219 @@
+{
+  "about": {
+    "adapter": "ee2c053505d10cb04c78d5857ada64be55ab8499fdc4b79e294b7f01e7e20462",
+    "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "components": {
+      "adapter": 2605056,
+      "backbone": 2127532032,
+      "line_reader": 4044182
+    },
+    "continuation": "live page CUDA",
+    "decision_bytes": 16,
+    "detector": "line reader on CUDA (float32)",
+    "device": "cuda:0",
+    "edition": "page",
+    "model": "page",
+    "page_update": "write",
+    "parameters": 2134181270,
+    "pointer": null,
+    "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "source": "Qwen/Qwen3-VL-2B-Instruct"
+  },
+  "bindings": {
+    "equisymbol/camera_device.py": "d807cc72249ed667391e0c140ad1913df1a59bc26c02ca2902f6e4ea106fa156",
+    "equisymbol/print_choice.py": "730623e67dcdf60848994d26dcbd0e515098a2a956d4fe4c0c7c5a66a7d32f9c",
+    "equisymbol/reading.py": "624a3ce58a9faa54f6d46107310c30aa07afd2068ce014667060a827798f9109",
+    "equisymbol/visual_dialogue/perception.py": "24b76d362aa51a402559455f6cd40984656b4f6c1c39e63fbf2351ed8a8c74f4",
+    "equisymbol/visual_dialogue/print_page.py": "2d4500aeb0d71b9aa11e965a5169cf49494c586dbc06ed9aae4646cb6a647c26",
+    "evidence/stream-v1/reader-access/resolution.json": "f31381bbfe2646d6de708d280712b7e5f262f63d0d1de50f15c3cf003543a987",
+    "evidence/stream-v1/reading-speed/protocol.md": "f6aea4941e3303649f7d707bdd29744a98cb23eea2a2d8ce2644eb19f6131a29",
+    "models/glyph-stream/follow-ink/fit.json": "3b462997341d42873e85c3c37745b0593ca2d3b268c2766853797b35878549a9",
+    "models/glyph-stream/print-choice/selector.npz": "9dcde07f5e01458fc13472df085506ea6267fb775d8f1b08ea3b0a4696c5b610",
+    "research/print_transfer/read.py": "0d4d867d37869890bfe26956d577fa0d713d646644ff96e34b1de4e95cd93189",
+    "research/reader_access/resolution.py": "b43996b31e9fa19c19dd7623dcd9f27cf196339b4a474ed91d6910933e4da08a",
+    "research/reading_speed/compare.py": "5ff99bd63b9dd40a0c3949c39924d503785b323577f88a05399ab590e5d858da"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 748.6127809999999,
+    "invocation": "d2b90746d90741ab8de2788ea43b426b",
+    "memory.max": "21474836480",
+    "memory.peak": "4104724480",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 5569524,
+    "wall_s": 749.3867793288082
+  },
+  "decision": {
+    "can_reuse_choice": true,
+    "cuts_and_readings": true,
+    "faster": true,
+    "identical_answers": true,
+    "photo": true
+  },
+  "files": {
+    "replies": "e919e1b9ee04292b4aba80a8be4396b0cd6ff2be6ae13b9233ba60e109f49180",
+    "timing": "2a7b316aa9180c2ac1897a06230ae30f064d44f4255fd956c0a71314d98033d6",
+    "views": "3fe604ccd4d5547bd06471188a827b599fff4252fcecb62336ee738ee887b2a4"
+  },
+  "peak": 4447508992,
+  "restored_s": 4.750721467658877,
+  "source": "cad8b7776cb9663f97b1cc8227a21e96d58b909cfdbea5846dbb6a8016af773a",
+  "summary": {
+    "all": {
+      "max_confidence": 0.0019822999999999924,
+      "n": 852,
+      "positions": {
+        "cpu": 210768,
+        "cuda": 210768
+      },
+      "ratio": 2.799091706296832,
+      "same": {
+        "arm": 768,
+        "choice_input": 768,
+        "crops": 852,
+        "cuts": 852,
+        "geometry": 852,
+        "positions": 852,
+        "proposed": 852,
+        "words": 852
+      },
+      "seconds": {
+        "cpu": 342.48189714737236,
+        "cuda": 122.35465396754444
+      },
+      "without_matching_positions": 0
+    },
+    "en": {
+      "max_confidence": 0.0009812999999999628,
+      "n": 256,
+      "positions": {
+        "cpu": 79662,
+        "cuda": 79662
+      },
+      "ratio": 3.503353367455784,
+      "same": {
+        "arm": 256,
+        "choice_input": 256,
+        "crops": 256,
+        "cuts": 256,
+        "geometry": 256,
+        "positions": 256,
+        "proposed": 256,
+        "words": 256
+      },
+      "seconds": {
+        "cpu": 73.33179337903857,
+        "cuda": 20.93188602104783
+      },
+      "without_matching_positions": 0
+    },
+    "scans": {
+      "max_confidence": 0.0019822999999999924,
+      "n": 84,
+      "positions": {
+        "cpu": 51714,
+        "cuda": 51714
+      },
+      "ratio": 2.144390009319029,
+      "same": {
+        "crops": 84,
+        "cuts": 84,
+        "geometry": 84,
+        "positions": 84,
+        "proposed": 84,
+        "words": 84
+      },
+      "seconds": {
+        "cpu": 153.2038048747927,
+        "cuda": 71.44400235451758
+      },
+      "without_matching_positions": 0
+    },
+    "science": {
+      "max_confidence": 2.780000000002225e-05,
+      "n": 256,
+      "positions": {
+        "cpu": 61923,
+        "cuda": 61923
+      },
+      "ratio": 4.123743965668042,
+      "same": {
+        "arm": 256,
+        "choice_input": 256,
+        "crops": 256,
+        "cuts": 256,
+        "geometry": 256,
+        "positions": 256,
+        "proposed": 256,
+        "words": 256
+      },
+      "seconds": {
+        "cpu": 88.00073527731001,
+        "cuda": 21.340009469538927
+      },
+      "without_matching_positions": 0
+    },
+    "zh": {
+      "max_confidence": 6.849999999991585e-05,
+      "n": 256,
+      "positions": {
+        "cpu": 17469,
+        "cuda": 17469
+      },
+      "ratio": 3.2349059540689513,
+      "same": {
+        "arm": 256,
+        "choice_input": 256,
+        "crops": 256,
+        "cuts": 256,
+        "geometry": 256,
+        "positions": 256,
+        "proposed": 256,
+        "words": 256
+      },
+      "seconds": {
+        "cpu": 27.945563616231084,
+        "cuda": 8.6387561224401
+      },
+      "without_matching_positions": 0
+    }
+  },
+  "timing": {
+    "cpu": {
+      "calls": 72,
+      "decisions": 9642,
+      "median_s": 31.66758538968861,
+      "per_image_pct_s": [
+        0.45388912996277214,
+        1.4908231236040592,
+        2.3802657059393826
+      ],
+      "reproduced": 72,
+      "seconds": [
+        32.248449083417654,
+        31.66758538968861,
+        31.055480625480413
+      ]
+    },
+    "cuda": {
+      "calls": 72,
+      "decisions": 9642,
+      "median_s": 26.745913065969944,
+      "per_image_pct_s": [
+        0.22329034125432373,
+        1.2748876959085464,
+        2.067729692161083
+      ],
+      "reproduced": 72,
+      "seconds": [
+        27.00570449605584,
+        26.703665578737855,
+        26.745913065969944
+      ]
+    }
+  },
+  "trial": "d86e8909a5f38f886c0ed493abec2840ee2654da3a0caa947e3894476f5ea22d"
+}
