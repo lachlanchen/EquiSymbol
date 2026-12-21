@@ -1,0 +1,1511 @@
+{
+  "agreement": {
+    "glyphs": {
+      "all_masks": true,
+      "answer": true,
+      "observation": true
+    },
+    "image": {
+      "all_masks": true,
+      "answer": true,
+      "observation": true
+    },
+    "tokens": {
+      "all_masks": true,
+      "answer": true,
+      "observation": true
+    },
+    "typed": {
+      "all_masks": false,
+      "answer": true,
+      "observation": false
+    }
+  },
+  "bindings": {
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc": "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "/usr/share/fonts/truetype/hanazono/HanaMinA.ttf": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+    "/usr/share/fonts/truetype/hanazono/HanaMinB.ttf": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+    "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf": "8c67eaa2f0086872628fc3f7f760386f83c8be5c5e9a1ba3a38891237b2ac7cb",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+    "equisymbol/answer_with_region.py": "fa3cedb26a05f338028f484bc9ea6a4cd7d1da0f47f7dd5d2a21963429aa5552",
+    "equisymbol/read_region.py": "b4a4f16f30d43015172f2b11c4cadf3c992777dff4dd45642a633a053908a05b",
+    "equisymbol/sightline.py": "d4ec1bf94333bc584f3b416bde8b2fe32e0a217fd469aa756ecc990a49e9f382",
+    "equisymbol/sightline_model.py": "b99310127a43b9ab1b63ede4b8bcb75f633b26d560b5e2099650210a3c2a3ccb",
+    "equisymbol/visual_dialogue/answer_region.py": "3d813fdfaa87249234351a3fcf699020f358b11f42d369b1d6e6747003e3d1e8",
+    "equisymbol/visual_dialogue/ink.py": "4b3739d4f8c96a4ae3268ef2efbbe0d9c5882e6ac9d6c14b783bba3d9999a52f",
+    "equisymbol/visual_dialogue/network.py": "f436acc1c8bcfa30392c97bcae9a2aab67eba5428494c232af254e16bd72f80f",
+    "equisymbol/visual_dialogue/regional_evidence.py": "eb92c7f6da52489521b978ba6ca6cd703799488362c48c2978e30d46f2cfda5c",
+    "equisymbol/visual_trace.py": "0711ddbc44e8bc45dc7bd318d8ec38cc4b323d652513201cbdfed65800095fa1",
+    "evidence/stream-v1/answer-region/coffee.png": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+    "evidence/stream-v1/answer-region/examples.md": "2e9f3e36e91cbbbbad04e85fa6467298d01ca0b93eeaa1ae29d41f6afe3182fd",
+    "evidence/stream-v1/answer-region/fit.json": "b3efe3bfc102325512d35ddc249a1cfae9b818a3309e5bff7b1d4e9d4f982265",
+    "evidence/stream-v1/answer-region/method.md": "ef0f2968756fe3cb2bbe4021bee3fc43060244726fd8f57fbbea180cf82e1932",
+    "evidence/stream-v1/answer-region/product.json": "cfbee81c275ea46bf3abeb2773a2558549126aed534c0fd0a6cbdb5a1b7279a4",
+    "evidence/stream-v1/answer-region/proof.json": "26afbc38df26200fe1504f680745bf9b4c0b9cdb87516506b5bab1ba8a665567",
+    "evidence/stream-v1/answer-region/protocol.md": "6216251da160f43e6ac4f2794cd819eab0d4fc4c159c9c5e25131aa0c7b8dd51",
+    "evidence/stream-v1/regional-evidence/fit.json": "1e64dd48625e6c0ec4389098d68719ee4366f8345d0f1a536c6a81d8164b5881",
+    "evidence/stream-v1/regional-evidence/method.md": "8b607862252092f4e23a7a71b28b4d9672e3552454f917e83fa6204b3432a968",
+    "evidence/stream-v1/regional-evidence/proof.json": "cdaab9188005fc09de07b04890bd052ab92dd3f48c119e4d851389e53cce8c91",
+    "evidence/stream-v1/regional-evidence/protocol.md": "bd4f192492294a3b1b08ba4b99b983f74cac157b108ca1241a71ee2efdaecfe1",
+    "evidence/stream-v1/regional-evidence/recount.json": "81373f4fd268275bd3d6c3fc1c4a6a77bfc21e59d4f4cd85cfd862de020dc01c",
+    "evidence/stream-v1/sightline/article.png": "406bacb14d965eaee2258a1466c5bc2cb05c51ebbf35016682e75d8b9a6a30be",
+    "evidence/stream-v1/visual-dialogue/protocol.md": "247c901ecfb45398ffae5cdc48f5016422f33bf7550d2c9b71d85cfb21b4003b",
+    "models/glyph-stream/answer-region/response.safetensors": "0a24b72c8de7d5d36365e73b50ad5897da853bbd0362ab389abf3ba0cfe2e97a",
+    "models/glyph-stream/ink-prediction/ink.safetensors": "8e5a4e23113bf21106c5bf0b19116783b464d969502a946f2800d53644bb5acf",
+    "models/glyph-stream/regional-evidence/pooled_area.safetensors": "f9fbe343de856572a3880904a7c0174883dcb76a83fcaf914d31a2bf2f906cd4",
+    "models/glyph-stream/regional-evidence/pooled_cost.safetensors": "9c1d01d32cb1fc73278909f828ea272a3e7e8bb06c3a37a3ac4ef77feeb74b60",
+    "models/glyph-stream/regional-evidence/relative_area.safetensors": "ac381317c32f819dd645ed9a9a1434ccc62e10b0c581a8e7ff418ad144910b4e",
+    "models/glyph-stream/regional-evidence/relative_cost.safetensors": "3df0256d374d34f32777b7995edff31632049ce0701456590f1c51d1ba2d743c",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "research/answer_region/fetch.py": "025693ea0345d489a7294e4ab5b1f2344e3ec4d6260a05c280a770986a7e5a16",
+    "research/answer_region/product.py": "5a7a88c6cb33a3868b7f14d9ffe0aeb4e8d8800e7a41eba33c818d189a931e1d",
+    "research/answer_region/source.py": "b813bb28b9b006bbc8f431d6b8a3367fa2a75acb0a2a0c35e731ef003997fb03",
+    "research/answer_region/study.py": "69cc209a8fef6d077465fa7d2c6aa0d47b3620a72cefbcbb801a49c333b7eda2",
+    "research/answer_region/writer.py": "b13b054ac27f0ae1e6f4587b51f4d6a084466541b782e79fcdbdea86dba38983",
+    "research/follow_ink/machine.py": "cc5519f9fa8325e228dc46c8c5f15beed605288da12e3565aa24780c05399e02",
+    "research/regional_evidence/__init__.py": "3845d010efc2865d346a62000475cbe010e12ec5a7d3ea646862681bdcd9aaec",
+    "research/regional_evidence/emit.py": "6af4944e156670082192269aea60b9c232bc506c0cabf6a2ef7a8703fa2a9a41",
+    "research/regional_evidence/product.py": "9abbd19cfd369a44c074f823e7a5e268f4443f992ddc2259d8b92d7dc4aea717",
+    "research/regional_evidence/study.py": "525c90b635b69d9d926745b9df0cec296ce6736be7f62a5409515af800ff6f21",
+    "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 53.019523,
+    "invocation": "f429467eaaf54c0bb44c6629b1fc56c7",
+    "memory.max": "21474836480",
+    "memory.peak": "13856694272",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 7416676,
+    "wall_s": 71.9514671638608
+  },
+  "cuts": 81,
+  "examples": {
+    "1": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            2,
+            1
+          ],
+          [
+            "word",
+            3,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          2154,
+          9009,
+          151645
+        ],
+        "raw": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd",
+        "shapes": 5,
+        "size": 5,
+        "stop": "close",
+        "text": "spoon",
+        "valid": true,
+        "visible": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd"
+      },
+      "grid": [
+        18,
+        27
+      ],
+      "models": {
+        "after": {
+          "area": 17317,
+          "box": [
+            244,
+            133,
+            400,
+            333
+          ],
+          "pixel": "28b94c39e48a7dfaeebe28cca4bdc430fc307c841c3b02e79b706276b4eb7331",
+          "tiles": 1
+        },
+        "after_ratio": {
+          "area": 24753,
+          "box": [
+            222,
+            111,
+            400,
+            333
+          ],
+          "pixel": "f5482629e33a4a92ea9b9fec50ba1a56e43c6cd9d49612b89ce5735630e5ccea",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 23191,
+          "box": [
+            200,
+            111,
+            400,
+            333
+          ],
+          "pixel": "0776f6e865b4eb7983e3621800c0b8668e067885f1068742c453954daaa2a696",
+          "tiles": 1
+        },
+        "pooled_area": {
+          "area": 5941,
+          "box": [
+            200,
+            222,
+            400,
+            333
+          ],
+          "pixel": "56a7b70e70f455c09e729a1091489e3d11eaa9ad4eade43545c8b45d0b6022e4",
+          "tiles": 1
+        },
+        "pooled_cost": {
+          "area": 6447,
+          "box": [
+            200,
+            222,
+            400,
+            333
+          ],
+          "pixel": "e36493c49e950d135c35bc0ffbe562eb1d47e990d0486ed96247b92249f32d5a",
+          "tiles": 1
+        },
+        "pooled_ratio": {
+          "area": 12783,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "5857d14987aaebf6833ea8a48bce525a5ea8a2e7c3c9f25609d94c19486d06f8",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 25171,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "ce05fea8e42e864a594cc84185bc69a1c65f138f3b20ab423741812e16ce5ac4",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 28141,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "f9fd6a2dc609cf5300d347292162b13bf38a171494f257149c8134783be11cfa",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 29593,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "a4ca7c0b5c3d77a9d49c016e665f9818fec1013de838c9c84ba25bbe9ea480cd",
+          "tiles": 1
+        }
+      },
+      "observation": "6d88d2ac7fe08e0de54ef6414e12a1375307778c361b83fa1981406fcdcefc9f",
+      "seconds": 3.9496677331626415
+    },
+    "2": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            5,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          5782,
+          151645
+        ],
+        "raw": "4d29dadbf96da3f56f0971ad7dd87cfb600fe7d29cb1a9cf355bb4feb2411629",
+        "shapes": 5,
+        "size": 5,
+        "stop": "close",
+        "text": "white",
+        "valid": true,
+        "visible": "4d29dadbf96da3f56f0971ad7dd87cfb600fe7d29cb1a9cf355bb4feb2411629"
+      },
+      "grid": [
+        18,
+        27
+      ],
+      "models": {
+        "after": {
+          "area": 59252,
+          "box": [
+            156,
+            0,
+            422,
+            311
+          ],
+          "pixel": "f5aa3daf2775de4eb94a16a761322d9468820f1b6c74e25894288ecb9f5eb684",
+          "tiles": 1
+        },
+        "after_ratio": {
+          "area": 63213,
+          "box": [
+            133,
+            0,
+            422,
+            311
+          ],
+          "pixel": "2f5cf7514ae4d3f8c513d3571ddbf790fbcf5b97aced22512dd8458162411338",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 56260,
+          "box": [
+            156,
+            22,
+            422,
+            333
+          ],
+          "pixel": "73672f7a91a07b1488bade48ea4a154553934f9cdfb5ccdf553a099d5576fc8d",
+          "tiles": 1
+        },
+        "pooled_area": {
+          "area": 42927,
+          "box": [
+            178,
+            0,
+            422,
+            289
+          ],
+          "pixel": "305d2f7c578e0a07c526aaffeee41a52ce2ccf3fb8f4588e2c6a9b2d99e56f70",
+          "tiles": 1
+        },
+        "pooled_cost": {
+          "area": 44379,
+          "box": [
+            178,
+            0,
+            422,
+            289
+          ],
+          "pixel": "9cae7deb769279ddf55be5bed52858f2b01811c2e476716da0c70920b8c02bff",
+          "tiles": 1
+        },
+        "pooled_ratio": {
+          "area": 46403,
+          "box": [
+            178,
+            0,
+            422,
+            289
+          ],
+          "pixel": "517368da8a5e0cfec41a418aca55d13893131f94d0d7e201d81d92309beda090",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 47370,
+          "box": [
+            156,
+            0,
+            422,
+            267
+          ],
+          "pixel": "7658d17bc505e321a3b67cf8f6368ad9a1cdb0caa5febf4e2f60d5b589e33870",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 48383,
+          "box": [
+            156,
+            0,
+            422,
+            267
+          ],
+          "pixel": "0db7537d008ebf0e252db9b7c2dc5c90f6dd884268ccdc4eadfdd4362f170aaf",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 48867,
+          "box": [
+            156,
+            0,
+            422,
+            267
+          ],
+          "pixel": "48af6e261ec8dd4128c807601a94528fc2bdcce1537111e967e460e891316ff6",
+          "tiles": 1
+        }
+      },
+      "observation": "83bd8d065df46916ffd23029ac10de2580e7248adc04a71764f888f74e56c061",
+      "seconds": 0.7881520539522171
+    },
+    "3": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            3,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          1151,
+          151645
+        ],
+        "raw": "e7e72d5c767b427b4225b76ccc46c79c5ed9d2c7b12a93127c1e9519782eaca1",
+        "shapes": 3,
+        "size": 3,
+        "stop": "close",
+        "text": "red",
+        "valid": true,
+        "visible": "e7e72d5c767b427b4225b76ccc46c79c5ed9d2c7b12a93127c1e9519782eaca1"
+      },
+      "grid": [
+        18,
+        27
+      ],
+      "models": {
+        "after": {
+          "area": 56677,
+          "box": [
+            111,
+            67,
+            422,
+            333
+          ],
+          "pixel": "7ccd8eb08c8289d4eae494e4b36437ba275c3d169d78be57828ab38f4fc3cee6",
+          "tiles": 1
+        },
+        "after_ratio": {
+          "area": 63652,
+          "box": [
+            111,
+            44,
+            467,
+            400
+          ],
+          "pixel": "81fb255b2ccfb0dffcafcc20e3efedac82f949f1f03737c7f0cedacb690c0a1e",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 48271,
+          "box": [
+            111,
+            89,
+            400,
+            400
+          ],
+          "pixel": "c043b08505f797db69e9452f6c17a33b733fb706b93df1ff20a96213be439575",
+          "tiles": 1
+        },
+        "pooled_area": {
+          "area": 48337,
+          "box": [
+            89,
+            111,
+            467,
+            378
+          ],
+          "pixel": "64526918ac233aa68fa41a71a25c65e72a2ed158af6542141b26158871989fc6",
+          "tiles": 1
+        },
+        "pooled_cost": {
+          "area": 49349,
+          "box": [
+            89,
+            111,
+            467,
+            378
+          ],
+          "pixel": "63be05680c844cd7497d9dd4bf64b7cee6d1a7e197ef94741834e191c89bb950",
+          "tiles": 1
+        },
+        "pooled_ratio": {
+          "area": 64224,
+          "box": [
+            67,
+            89,
+            467,
+            400
+          ],
+          "pixel": "4113eebbaea52fa5e75e109f49f1ccd4a928ed40262985c8d31357e753b6161f",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 82992,
+          "box": [
+            67,
+            89,
+            489,
+            400
+          ],
+          "pixel": "8f9fb8729321a86a6c0b33e8251bd3885e21870bbeacb08fcc52f3e76ad138e5",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 83476,
+          "box": [
+            67,
+            89,
+            489,
+            400
+          ],
+          "pixel": "270e461d8637bc4d8f6a16d43b7757c2c0d9820999f45dbf76a98d1917f1e063",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 89900,
+          "box": [
+            67,
+            89,
+            489,
+            400
+          ],
+          "pixel": "0ef107358c285fa25e08ceb6e9b5ea08bfd0a3feeb0610cba3707ec059d90f07",
+          "tiles": 1
+        }
+      },
+      "observation": "fbb68329f21845b3729e29e3cb10d10442b86b303703032627133976dd50110f",
+      "seconds": 0.6652731765061617
+    },
+    "4": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            1,
+            1
+          ],
+          [
+            "word",
+            1,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          20,
+          18,
+          151645
+        ],
+        "raw": "7673caf93957e8483adf9664b5be82d123f0a1a0ecbfe9705cf2eac0dac1d3c9",
+        "shapes": 2,
+        "size": 2,
+        "stop": "close",
+        "text": "53",
+        "valid": true,
+        "visible": "7673caf93957e8483adf9664b5be82d123f0a1a0ecbfe9705cf2eac0dac1d3c9"
+      },
+      "grid": [
+        25,
+        20
+      ],
+      "models": {
+        "after": {
+          "area": 0,
+          "box": null,
+          "pixel": "005488fd7f4fcf25ea30efcdae507dc3e923c0a14890e15cd1d390d8b2a0e70f",
+          "tiles": 0
+        },
+        "after_ratio": {
+          "area": 145084,
+          "box": [
+            367,
+            532,
+            1028,
+            1901
+          ],
+          "pixel": "f925a0996ac2d4fba390dfa036cd4df255e0da052da5c15a8314fbbc8a9c3f13",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 5624,
+          "box": [
+            734,
+            608,
+            808,
+            684
+          ],
+          "pixel": "eaa06d2efcc5cf8aca43054cebd4bc3b420c44bcc38608cd290ff07ca0cd487b",
+          "tiles": 1
+        },
+        "pooled_area": {
+          "area": 0,
+          "box": null,
+          "pixel": "005488fd7f4fcf25ea30efcdae507dc3e923c0a14890e15cd1d390d8b2a0e70f",
+          "tiles": 0
+        },
+        "pooled_cost": {
+          "area": 0,
+          "box": null,
+          "pixel": "005488fd7f4fcf25ea30efcdae507dc3e923c0a14890e15cd1d390d8b2a0e70f",
+          "tiles": 0
+        },
+        "pooled_ratio": {
+          "area": 22344,
+          "box": [
+            588,
+            532,
+            808,
+            684
+          ],
+          "pixel": "d2193d2456d44631812382d7920e6b132d11c4d0b7080f230ff561386a657507",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 38988,
+          "box": [
+            588,
+            456,
+            808,
+            684
+          ],
+          "pixel": "5b775b1b234386c3ee1a05bb0a2087b1a3347a6032cf7b32d9e90af419268f56",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 66880,
+          "box": [
+            514,
+            456,
+            1028,
+            760
+          ],
+          "pixel": "9bd8219d4d30244c23c6f3967d813b26e1f534a76cd961e9c63e8548021944be",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 162032,
+          "box": [
+            441,
+            0,
+            1396,
+            1749
+          ],
+          "pixel": "a475353bebba49f30cb3889c7db2c1c2548a1cd06fe98655a4e5b3ec2c12115d",
+          "tiles": 1
+        }
+      },
+      "observation": "0b64156a3baeb7e0a8d79865dcb80551a17e3ed86afe2166a1c6b828af6ee4b4",
+      "seconds": 2.9122053403407335
+    },
+    "5": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            1,
+            1
+          ],
+          [
+            "word",
+            1,
+            1
+          ],
+          [
+            "word",
+            1,
+            1
+          ],
+          [
+            "word",
+            1,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          21,
+          18,
+          13,
+          16,
+          151645
+        ],
+        "raw": "26733f14847893742dfc1b0e6f2c5513cc411814012633c76794fe961a911f02",
+        "shapes": 4,
+        "size": 4,
+        "stop": "close",
+        "text": "63.1",
+        "valid": true,
+        "visible": "26733f14847893742dfc1b0e6f2c5513cc411814012633c76794fe961a911f02"
+      },
+      "grid": [
+        25,
+        20
+      ],
+      "models": {
+        "after": {
+          "area": 0,
+          "box": null,
+          "pixel": "005488fd7f4fcf25ea30efcdae507dc3e923c0a14890e15cd1d390d8b2a0e70f",
+          "tiles": 0
+        },
+        "after_ratio": {
+          "area": 55936,
+          "box": [
+            661,
+            1521,
+            955,
+            1901
+          ],
+          "pixel": "c07bbf638a3202d11779e4bba3647a3ebbd236cd76fe41079a85d7372fb941d9",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 0,
+          "box": null,
+          "pixel": "005488fd7f4fcf25ea30efcdae507dc3e923c0a14890e15cd1d390d8b2a0e70f",
+          "tiles": 0
+        },
+        "pooled_area": {
+          "area": 0,
+          "box": null,
+          "pixel": "005488fd7f4fcf25ea30efcdae507dc3e923c0a14890e15cd1d390d8b2a0e70f",
+          "tiles": 0
+        },
+        "pooled_cost": {
+          "area": 0,
+          "box": null,
+          "pixel": "005488fd7f4fcf25ea30efcdae507dc3e923c0a14890e15cd1d390d8b2a0e70f",
+          "tiles": 0
+        },
+        "pooled_ratio": {
+          "area": 22268,
+          "box": [
+            808,
+            1597,
+            1028,
+            1749
+          ],
+          "pixel": "1d97b67c2cbc6d83b975d4712f7c622dd90f7dd852679058583e25de4c1c20ee",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 11172,
+          "box": [
+            881,
+            1597,
+            1028,
+            1749
+          ],
+          "pixel": "59a836bddda86138ac6c793a3a4322145f0e58f77f1a34dc4547dc0aa83bc5cb",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 11172,
+          "box": [
+            881,
+            1597,
+            1028,
+            1749
+          ],
+          "pixel": "59a836bddda86138ac6c793a3a4322145f0e58f77f1a34dc4547dc0aa83bc5cb",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 78280,
+          "box": [
+            734,
+            1445,
+            1102,
+            1825
+          ],
+          "pixel": "10d9f437425236100467686f84b60292d46fabfc3fd301bcf727aea9188f0d9a",
+          "tiles": 1
+        }
+      },
+      "observation": "e6cd22437a70325d3cb66a1d18b466482dd8963f5e590cf8571a8743a16ecab1",
+      "seconds": 2.537343557924032
+    },
+    "glyphs": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            2,
+            1
+          ],
+          [
+            "word",
+            3,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          2154,
+          9009,
+          151645
+        ],
+        "raw": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd",
+        "shapes": 5,
+        "size": 5,
+        "stop": "close",
+        "text": "spoon",
+        "valid": true,
+        "visible": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd"
+      },
+      "grid": [
+        18,
+        27
+      ],
+      "models": {
+        "after": {
+          "area": 17317,
+          "box": [
+            244,
+            133,
+            400,
+            333
+          ],
+          "pixel": "28b94c39e48a7dfaeebe28cca4bdc430fc307c841c3b02e79b706276b4eb7331",
+          "tiles": 1
+        },
+        "after_ratio": {
+          "area": 24753,
+          "box": [
+            222,
+            111,
+            400,
+            333
+          ],
+          "pixel": "f5482629e33a4a92ea9b9fec50ba1a56e43c6cd9d49612b89ce5735630e5ccea",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 23191,
+          "box": [
+            200,
+            111,
+            400,
+            333
+          ],
+          "pixel": "0776f6e865b4eb7983e3621800c0b8668e067885f1068742c453954daaa2a696",
+          "tiles": 1
+        },
+        "pooled_area": {
+          "area": 5941,
+          "box": [
+            200,
+            222,
+            400,
+            333
+          ],
+          "pixel": "56a7b70e70f455c09e729a1091489e3d11eaa9ad4eade43545c8b45d0b6022e4",
+          "tiles": 1
+        },
+        "pooled_cost": {
+          "area": 6447,
+          "box": [
+            200,
+            222,
+            400,
+            333
+          ],
+          "pixel": "e36493c49e950d135c35bc0ffbe562eb1d47e990d0486ed96247b92249f32d5a",
+          "tiles": 1
+        },
+        "pooled_ratio": {
+          "area": 12783,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "5857d14987aaebf6833ea8a48bce525a5ea8a2e7c3c9f25609d94c19486d06f8",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 25171,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "ce05fea8e42e864a594cc84185bc69a1c65f138f3b20ab423741812e16ce5ac4",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 28141,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "f9fd6a2dc609cf5300d347292162b13bf38a171494f257149c8134783be11cfa",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 29593,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "a4ca7c0b5c3d77a9d49c016e665f9818fec1013de838c9c84ba25bbe9ea480cd",
+          "tiles": 1
+        }
+      },
+      "observation": "6d88d2ac7fe08e0de54ef6414e12a1375307778c361b83fa1981406fcdcefc9f",
+      "seconds": 0.677533570677042
+    },
+    "image": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            2,
+            1
+          ],
+          [
+            "word",
+            3,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          2154,
+          9009,
+          151645
+        ],
+        "raw": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd",
+        "shapes": 5,
+        "size": 5,
+        "stop": "close",
+        "text": "spoon",
+        "valid": true,
+        "visible": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd"
+      },
+      "grid": [
+        18,
+        27
+      ],
+      "models": {
+        "after": {
+          "area": 17317,
+          "box": [
+            244,
+            133,
+            400,
+            333
+          ],
+          "pixel": "28b94c39e48a7dfaeebe28cca4bdc430fc307c841c3b02e79b706276b4eb7331",
+          "tiles": 1
+        },
+        "after_ratio": {
+          "area": 24753,
+          "box": [
+            222,
+            111,
+            400,
+            333
+          ],
+          "pixel": "f5482629e33a4a92ea9b9fec50ba1a56e43c6cd9d49612b89ce5735630e5ccea",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 23191,
+          "box": [
+            200,
+            111,
+            400,
+            333
+          ],
+          "pixel": "0776f6e865b4eb7983e3621800c0b8668e067885f1068742c453954daaa2a696",
+          "tiles": 1
+        },
+        "pooled_area": {
+          "area": 5941,
+          "box": [
+            200,
+            222,
+            400,
+            333
+          ],
+          "pixel": "56a7b70e70f455c09e729a1091489e3d11eaa9ad4eade43545c8b45d0b6022e4",
+          "tiles": 1
+        },
+        "pooled_cost": {
+          "area": 6447,
+          "box": [
+            200,
+            222,
+            400,
+            333
+          ],
+          "pixel": "e36493c49e950d135c35bc0ffbe562eb1d47e990d0486ed96247b92249f32d5a",
+          "tiles": 1
+        },
+        "pooled_ratio": {
+          "area": 12783,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "5857d14987aaebf6833ea8a48bce525a5ea8a2e7c3c9f25609d94c19486d06f8",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 25171,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "ce05fea8e42e864a594cc84185bc69a1c65f138f3b20ab423741812e16ce5ac4",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 28141,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "f9fd6a2dc609cf5300d347292162b13bf38a171494f257149c8134783be11cfa",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 29593,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "a4ca7c0b5c3d77a9d49c016e665f9818fec1013de838c9c84ba25bbe9ea480cd",
+          "tiles": 1
+        }
+      },
+      "observation": "6d88d2ac7fe08e0de54ef6414e12a1375307778c361b83fa1981406fcdcefc9f",
+      "seconds": 0.7570073939859867
+    },
+    "tokens": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            2,
+            1
+          ],
+          [
+            "word",
+            3,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          2154,
+          9009,
+          151645
+        ],
+        "raw": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd",
+        "shapes": 5,
+        "size": 5,
+        "stop": "close",
+        "text": "spoon",
+        "valid": true,
+        "visible": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd"
+      },
+      "grid": [
+        18,
+        27
+      ],
+      "models": {
+        "after": {
+          "area": 17317,
+          "box": [
+            244,
+            133,
+            400,
+            333
+          ],
+          "pixel": "28b94c39e48a7dfaeebe28cca4bdc430fc307c841c3b02e79b706276b4eb7331",
+          "tiles": 1
+        },
+        "after_ratio": {
+          "area": 24753,
+          "box": [
+            222,
+            111,
+            400,
+            333
+          ],
+          "pixel": "f5482629e33a4a92ea9b9fec50ba1a56e43c6cd9d49612b89ce5735630e5ccea",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 23191,
+          "box": [
+            200,
+            111,
+            400,
+            333
+          ],
+          "pixel": "0776f6e865b4eb7983e3621800c0b8668e067885f1068742c453954daaa2a696",
+          "tiles": 1
+        },
+        "pooled_area": {
+          "area": 5941,
+          "box": [
+            200,
+            222,
+            400,
+            333
+          ],
+          "pixel": "56a7b70e70f455c09e729a1091489e3d11eaa9ad4eade43545c8b45d0b6022e4",
+          "tiles": 1
+        },
+        "pooled_cost": {
+          "area": 6447,
+          "box": [
+            200,
+            222,
+            400,
+            333
+          ],
+          "pixel": "e36493c49e950d135c35bc0ffbe562eb1d47e990d0486ed96247b92249f32d5a",
+          "tiles": 1
+        },
+        "pooled_ratio": {
+          "area": 12783,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "5857d14987aaebf6833ea8a48bce525a5ea8a2e7c3c9f25609d94c19486d06f8",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 25171,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "ce05fea8e42e864a594cc84185bc69a1c65f138f3b20ab423741812e16ce5ac4",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 28141,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "f9fd6a2dc609cf5300d347292162b13bf38a171494f257149c8134783be11cfa",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 29593,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "a4ca7c0b5c3d77a9d49c016e665f9818fec1013de838c9c84ba25bbe9ea480cd",
+          "tiles": 1
+        }
+      },
+      "observation": "6d88d2ac7fe08e0de54ef6414e12a1375307778c361b83fa1981406fcdcefc9f",
+      "seconds": 0.6859609317034483
+    },
+    "typed": {
+      "answer": {
+        "anonymous": 0,
+        "boundaries": [
+          [
+            "word",
+            2,
+            1
+          ],
+          [
+            "word",
+            3,
+            1
+          ],
+          [
+            "close",
+            0,
+            1
+          ]
+        ],
+        "feedback": [
+          2154,
+          9009,
+          151645
+        ],
+        "raw": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd",
+        "shapes": 5,
+        "size": 5,
+        "stop": "close",
+        "text": "spoon",
+        "valid": true,
+        "visible": "c323fa1709264f0c93019e9e4a9afb711b49e1e19e968693b1c3878af6d899fd"
+      },
+      "grid": [
+        18,
+        27
+      ],
+      "models": {
+        "after": {
+          "area": 23213,
+          "box": [
+            222,
+            67,
+            422,
+            333
+          ],
+          "pixel": "1f04d68899af4ec3b623ebea33b65fcfb6ec202717fdc335b2e55b425ad493e4",
+          "tiles": 1
+        },
+        "after_ratio": {
+          "area": 31089,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "e5aaad08dfd812e886ccc677e4747e5f5a060afb9f2ea47189b80bcd1dc33de7",
+          "tiles": 1
+        },
+        "paired": {
+          "area": 5986,
+          "box": [
+            289,
+            133,
+            378,
+            333
+          ],
+          "pixel": "97047d2f338a06ac39fd192796210171df812736782572b78b3d3d30b315ffcc",
+          "tiles": 1
+        },
+        "pooled_area": {
+          "area": 3477,
+          "box": [
+            333,
+            244,
+            400,
+            333
+          ],
+          "pixel": "2e1c9df69dab945458e42654bae01855f55b3778c5d886cf70f8775bbe3dc993",
+          "tiles": 1
+        },
+        "pooled_cost": {
+          "area": 3983,
+          "box": [
+            333,
+            244,
+            400,
+            333
+          ],
+          "pixel": "dd02b2a0dec9826d95bae698b5f211a5c7b2e6f3ab92d9e116f41b58b758fa1a",
+          "tiles": 1
+        },
+        "pooled_ratio": {
+          "area": 7415,
+          "box": [
+            311,
+            89,
+            422,
+            333
+          ],
+          "pixel": "eac5d5918433ccc11e1fbab4514c859ba1664e8beaa80ea3797a2e45ae32e92c",
+          "tiles": 1
+        },
+        "relative_area": {
+          "area": 23123,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "4c05e4656d0e73f99b38ac182a5359bfe2de6a2de3765bb125a9e74fccc01cab",
+          "tiles": 1
+        },
+        "relative_cost": {
+          "area": 25588,
+          "box": [
+            200,
+            67,
+            422,
+            333
+          ],
+          "pixel": "e6681f5dda7e6cac3a97742eda25e5735a3e17fd80ad0f73f7ff87bf2ad503b8",
+          "tiles": 1
+        },
+        "relative_ratio": {
+          "area": 28558,
+          "box": [
+            200,
+            67,
+            422,
+            356
+          ],
+          "pixel": "4706cc6de60f8468cdbec10acd6fe9bc643037f5d89b4f7f8c210b69ef84fd86",
+          "tiles": 1
+        }
+      },
+      "observation": "b0b38329800980a57665d188dc546225392f64aa60a8ef5b26c9866f80941e9b",
+      "seconds": 0.6334631368517876
+    }
+  },
+  "files": {
+    "evidence/stream-v1/regional-evidence/examples/1/after/mask.png": "a1a5ed01880970c7bab9be0b9a99bbee62c7d563181182c031b78795e8f89bcd",
+    "evidence/stream-v1/regional-evidence/examples/1/after/region.eqg": "5916c6325912b5785935e5e605ec2a79db47b7dfb18cf8919f639a31b129c5f3",
+    "evidence/stream-v1/regional-evidence/examples/1/after/region.png": "671f39d2406176051ad22d100b76f358be87f246fcf36188c356a65656a31658",
+    "evidence/stream-v1/regional-evidence/examples/1/after_ratio/mask.png": "551e577f5eb25c1becadca8155b4f9aac6cc3290d4256dd6801978129f17c106",
+    "evidence/stream-v1/regional-evidence/examples/1/after_ratio/region.eqg": "bb82ab659d8855b92fd7d02066c80e165a8410753611ce55b505e901af40254c",
+    "evidence/stream-v1/regional-evidence/examples/1/after_ratio/region.png": "be9d1967de2246bc5f7daa007a5ad9a97545d129f891f8bd52b5efb1afda97a6",
+    "evidence/stream-v1/regional-evidence/examples/1/paired/mask.png": "5dfe7bd368c85ace4d5da71f5aeb49f53f598dbe36d0696444854d7b668a7021",
+    "evidence/stream-v1/regional-evidence/examples/1/paired/region.eqg": "c85c32623bd8c38c6dc7732c605957c98f91ceac7c662ac225c0296395af41ac",
+    "evidence/stream-v1/regional-evidence/examples/1/paired/region.png": "974300911a3f0a38a0b330e9719008ba5b1b0ce0bfc50c8b2ff797550bd47d02",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_area/mask.png": "c9d3ec07301c58b5af2516b2b990bac7bb43909b8c8e4f082c7d7d92f3837a0f",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_area/region.eqg": "1e3553e44dfda51542adb31003de815114bb2b3f812ef779f597f0d2d786ad2d",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_area/region.png": "09b810623dc9e2bea69514764322a68a2acecfc7e690966f5539878ee0181468",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_cost/mask.png": "7eac9cef9beba2dd686824e3d491bf0e2c016f33c1e23b0b9ae3d00c2dd220ae",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_cost/region.eqg": "2b53bf24ddcc821e643b590f41c5f708682f5ad424ba724a988731d7f09bdd2d",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_cost/region.png": "f0fa25b69331cf5f6644cb0c5392f6b890b8028dc87c94a0a1a5cc634cedf3a6",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_ratio/mask.png": "a80df9f8867cd2d5260f4631a39d814d0332f71d123a408a488aa326a9a6e73a",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_ratio/region.eqg": "ed22d0d5eefa1042424215000d7fe014c4d272b91a6e9291abb033a6a31280b6",
+    "evidence/stream-v1/regional-evidence/examples/1/pooled_ratio/region.png": "a98f7cacc2c17ca408f571e1eb8e2139be0176ce11a6e121cc6f9a76cf5ddcd1",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_area/mask.png": "fced3fe7f1527b8d9c6d6b833b32268ce672cdb5fa1d48285e00564aa4ca1861",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_area/region.eqg": "1d7b7c8addb90dcbdbf9702aa0b293b41263b0b5afdd6675efdc7653edd7b6fc",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_area/region.png": "554bc6661764008a390efd388df820acf6fb5167cfc3229c38b8c5077b3d5220",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_cost/mask.png": "d532bf2bb5f1cfa14cb5a7a7eee37fd11b929fe54d1bd72e7c767ba855d0cb06",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_cost/region.eqg": "4151761d463fa46df0cab3b6597d0e41d0cd1444d14630423285a771e70a0ac7",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_cost/region.png": "f24a21fccffc017597c77bd966c9d4ea1c56d84453cea079236728c5b2f21558",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_ratio/mask.png": "86507d0ea67edf40079e78e2c215a369d4a48c88f3385609300b93d87ee4e529",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_ratio/region.eqg": "359e068767be9989529b2c158595c47cbc754b69ffe039566a56b44889470e09",
+    "evidence/stream-v1/regional-evidence/examples/1/relative_ratio/region.png": "3fdee84719e5645219e139682df2531fb0e26e38f0adfe9b04290a13aba44173",
+    "evidence/stream-v1/regional-evidence/examples/2/after/mask.png": "dc6998433f073f75bf4f785c5a4543970e5ac90b6e74fcb50edc68013b639858",
+    "evidence/stream-v1/regional-evidence/examples/2/after/region.eqg": "f2113812743e4a5d6a76a3ab16c56eb35940ef24dc5a29f47bf3643fcc5fbfa7",
+    "evidence/stream-v1/regional-evidence/examples/2/after/region.png": "2489ed0c08e1062eba44d8b94b3a2f3a062450dd8887ffebd322216f7d3e65db",
+    "evidence/stream-v1/regional-evidence/examples/2/after_ratio/mask.png": "e65d3873b52b12208c6bdf7f514a6ae7c1bed1c165f6375a009acbea6ee29bcc",
+    "evidence/stream-v1/regional-evidence/examples/2/after_ratio/region.eqg": "25b37900476f356d6b25c2a4bade1b0598144d792bf9089ecc9f0b9e2a0d0c54",
+    "evidence/stream-v1/regional-evidence/examples/2/after_ratio/region.png": "a468bef273b30656df9ac11fcab419c4652a96b6a7eae30c6a13a2ba34a88c8d",
+    "evidence/stream-v1/regional-evidence/examples/2/paired/mask.png": "029e20338e4b8cf8eebac159ddd5f2823486781beda9bc5ce6457457b8a5c078",
+    "evidence/stream-v1/regional-evidence/examples/2/paired/region.eqg": "aa92731503a8d1823c678d15aa1ce0ce315cb21bbadcee2885e7049a14b9e0fd",
+    "evidence/stream-v1/regional-evidence/examples/2/paired/region.png": "0bceb0400ec770e454ff0c960e05e5d43d6ac15c96beb6eb6475ab9d2265f753",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_area/mask.png": "36e3dfb55282be18eadedd5c2b195160be3fba0d25cea729ce9d3863021f7ef9",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_area/region.eqg": "ef1b81ec16fd94293933922e623a1e1aecb535e53007c0458162192a5266842c",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_area/region.png": "47b46b12ed285e7ae18fc19ff2d97e0caf36947bfb3b5b45a797e0818b0435ae",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_cost/mask.png": "adf78ac6df3b3105a9c22565ef10536b1cb18e5d398b69b09a4de844124a9300",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_cost/region.eqg": "d78e0a90ce4a42fc4c2f2597ba0dc9ed1f8bd774a7a71c1b172e8ba935e6130b",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_cost/region.png": "676139224ce8d5195f50653860a667cae370473700d987695186e6f2ac7d26d4",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_ratio/mask.png": "3eae6b3dcbdeb9eee7eed04bb815e98c58ba576f4cfc6e3ba64523971079043c",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_ratio/region.eqg": "735615269d4f02f1017bec026b65b4ab7978ae056739e77ce28d74e25cb66d69",
+    "evidence/stream-v1/regional-evidence/examples/2/pooled_ratio/region.png": "35b143404e249c433f83c74bed7aae16ac3fcb667716ed61413bf443b8b5898e",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_area/mask.png": "50fb87dd92ac629b489ec0780045d8399b364800c2eb99fa7d70a8e5ba7332a6",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_area/region.eqg": "fea34a2b2f2f0547eba1651f48dbcb58bd0bac2265fa84db31d446e9c6236d35",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_area/region.png": "032d428483fd31304e74cc0189867ccbf46a0bc0d596249e0b6b64704b428878",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_cost/mask.png": "1addc0dbdacf9d62316e35da52e97a9b930a6d9c009df25924581e5c251349ab",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_cost/region.eqg": "32d0b8b3cf2bae7020d6fe4d63ea7544e9337c10323e74d4cca976129688a140",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_cost/region.png": "f56818af3c7dd69d565b291ced92edf38784efeba83cfe8eae485fa7394517a5",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_ratio/mask.png": "7e6022d49f44c8818ddbfe54727835c4aa1a03f526851fcad6ac6e678f5245d8",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_ratio/region.eqg": "8be5e72ef8825578e15327aaf33fbaa4d20b8d19ad51bb7234ea44443f5a248c",
+    "evidence/stream-v1/regional-evidence/examples/2/relative_ratio/region.png": "b23a02b84bab71af3a94fd982a2bf6aec03b26bc5840bbf1611d5c26b964bdd1",
+    "evidence/stream-v1/regional-evidence/examples/3/after/mask.png": "0ab5ab7211d2a57913a7c62acce61c988609aeba3a07ecbf42347cee2663c44b",
+    "evidence/stream-v1/regional-evidence/examples/3/after/region.eqg": "1c0ab00718346012e014c00d7af17355c5c402f412a9d51841ff3edfedbddb29",
+    "evidence/stream-v1/regional-evidence/examples/3/after/region.png": "c39e24b14c73e552f3b1fa7d1308bf8ab9dba3d42dec196bf24546112ad154c6",
+    "evidence/stream-v1/regional-evidence/examples/3/after_ratio/mask.png": "784d75fcbdc5ddb72af82706df02331eeaf7f63ed08b774f6970944dee1e4842",
+    "evidence/stream-v1/regional-evidence/examples/3/after_ratio/region.eqg": "d20357664b47db47dc44ad9a3ceab3939561e04797349dd65efb0d72d8fabe39",
+    "evidence/stream-v1/regional-evidence/examples/3/after_ratio/region.png": "429264532b3934d280a2c703450144f510848e9c80b8641159835afba116e1fc",
+    "evidence/stream-v1/regional-evidence/examples/3/paired/mask.png": "ad372413add3d0aa2e35f5f371acd72555f178b67c31d2b84e44c890ea12371b",
+    "evidence/stream-v1/regional-evidence/examples/3/paired/region.eqg": "d40dabb2ce7b20cee95579808590ae0e8ac5b4b7835fcbf41f9fa5c695339e0d",
+    "evidence/stream-v1/regional-evidence/examples/3/paired/region.png": "bbd3d569fd34287d1641f6597094e4aeabb5a398cfb50b9cb58abfd6c4203673",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_area/mask.png": "a718c51c29d349f164ea0b53a64f4833a5327c75ee1afa8d8720b5346eaeb7aa",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_area/region.eqg": "1a756ffc279a4ebd4b2ed85fffa1ed0aecc3026c950bd5425f90612cffc519ed",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_area/region.png": "a0c9d9b3df373aeb7bae5ecdbac01e703f5ce04b0f2a05d59c0954078ff67805",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_cost/mask.png": "f3bf5ecc84f90733f4ab6d24fbb1ac0f95a3755e5720d3b213b86ce010cf5af5",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_cost/region.eqg": "88da56c6afcfb920fb216bf401fc3d1d647cc508c7d606122ffb516a93750fd5",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_cost/region.png": "cd0457fe436bafbdd0968d8aaeb821cb59c4652b772f391c3d2798ded02cdb01",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_ratio/mask.png": "64de126525b3a39f0fdebf1b7d78623f6a0c4264cf013194e243cd0d74ddcd50",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_ratio/region.eqg": "0ac21e340b0c6d61e698234cc2a1a9ed9fe3c791979f380187758601888314c0",
+    "evidence/stream-v1/regional-evidence/examples/3/pooled_ratio/region.png": "26845c51599b0dca440a441f8fc2331cc51697520cea379cc8526c5d63bd3cd9",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_area/mask.png": "3b0b07f12323a0775cf5f1b629c6ef45eb53affc5cb893a29090e4ee141df44b",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_area/region.eqg": "a61e793a105108e4a5ce7cc3bf54956e9fbba8cb091dcd2361d838be96be806d",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_area/region.png": "5e1ddd3dfd96c8be76e8878b8ab4dbea03951fc1050038805fb9f346eb0c7ede",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_cost/mask.png": "64533bf5791be73c7be367b91d7215b301f6c36d610d7c6377db8b29af1d742b",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_cost/region.eqg": "86f82c9e262147efa693c95c54c8df0521ea03c38b1e966f5bb1652ee0eff647",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_cost/region.png": "be2983a829a57b1b71b3df9621517ef8f827fb22de25633a0975746dba8b7517",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_ratio/mask.png": "8babe9644239a7d0b695e894886945a4206a87edd1084cdcc6b8c380502eaabc",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_ratio/region.eqg": "0ac0f223c32d3ef8be36634e068381f34b1b6e2470a96fc2b03653e08f202b43",
+    "evidence/stream-v1/regional-evidence/examples/3/relative_ratio/region.png": "e0323d4f082131670d766be399f2ad71482a191989e79f9fe5e13e9486df6eba",
+    "evidence/stream-v1/regional-evidence/examples/4/after/mask.png": "9631dbcb043f24fc062026b018c610238b10b6fe572bde6329cd934b31a148f9",
+    "evidence/stream-v1/regional-evidence/examples/4/after_ratio/mask.png": "86bba6e4fdfdafde8e6dbe30da77248029597d9e8f146de0bb590db8f45f1066",
+    "evidence/stream-v1/regional-evidence/examples/4/after_ratio/region.eqg": "9398011a66539be019be645c5e6cd25fd2dacbcde01a8077035764d6fa87d5ae",
+    "evidence/stream-v1/regional-evidence/examples/4/after_ratio/region.png": "a58a734af56fa8b1595038d39d04a76287afee266533e27b8479ea5465d51254",
+    "evidence/stream-v1/regional-evidence/examples/4/paired/mask.png": "36669ad889dae362c2d63885c71a19c5b25202b5aec12886873feedb41b156ff",
+    "evidence/stream-v1/regional-evidence/examples/4/paired/region.eqg": "d6596bab3d450a5404f26a9bd37f7dc3ff7665f45ae7d6eb265b6c55a9431a32",
+    "evidence/stream-v1/regional-evidence/examples/4/paired/region.png": "b35225b13d277c3d07a4d926d555b3ae71d8c4bf04427b220e5af584991cd11d",
+    "evidence/stream-v1/regional-evidence/examples/4/pooled_area/mask.png": "9631dbcb043f24fc062026b018c610238b10b6fe572bde6329cd934b31a148f9",
+    "evidence/stream-v1/regional-evidence/examples/4/pooled_cost/mask.png": "9631dbcb043f24fc062026b018c610238b10b6fe572bde6329cd934b31a148f9",
+    "evidence/stream-v1/regional-evidence/examples/4/pooled_ratio/mask.png": "3fd39a3a25c7aa05e34aa3b2b9d24eb8a4705d2839632d72a550e54f3f658f25",
+    "evidence/stream-v1/regional-evidence/examples/4/pooled_ratio/region.eqg": "edd6012740cfeb0705deef5e2ee7d191d1a7ab7ec174371b6d24db9577480def",
+    "evidence/stream-v1/regional-evidence/examples/4/pooled_ratio/region.png": "659a72fa42d2c80881f8aadac4a39b4a780f0d93d2e03b65ec6c65c58204a0f6",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_area/mask.png": "3908694e2df3363f4a8bfc80274f3d4ce3610dd3a1be6eacefa11149cec66d71",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_area/region.eqg": "379c1084d93d6f4a66a9a33292a49b553a19f53d71c05bf8ea9547f0b3908db7",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_area/region.png": "27135e53e2195be13684b6b45d42ab6d73bc3877a96d99b8be60949d4a843a77",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_cost/mask.png": "e538d6eb7912738af9b499aac1219df212b84e64d11861d8579f01d5d8a6c500",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_cost/region.eqg": "92709757afcc44b7e2044992b8747d9125b891090b6a8c0539dc297d44bca43d",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_cost/region.png": "1de6e0ef0d625e5866fbac0416d541155595c1b93ff22d87cbfa152b85b1a29f",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_ratio/mask.png": "64f503378bb137330a558f3867866e1769a510c202c8ee41063f9e61f7af18a0",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_ratio/region.eqg": "17e5d49f8f59b3c935929e7e5455bada1e0f55f02b6c0fdc6f3cdff1f3212400",
+    "evidence/stream-v1/regional-evidence/examples/4/relative_ratio/region.png": "d216ef31f25e477c03512d8bd856109eaa7051c75268ffd05d21ad20d1e308f4",
+    "evidence/stream-v1/regional-evidence/examples/5/after/mask.png": "9631dbcb043f24fc062026b018c610238b10b6fe572bde6329cd934b31a148f9",
+    "evidence/stream-v1/regional-evidence/examples/5/after_ratio/mask.png": "1467cd12a0c94447ccd972fb04ae9806d3986edace0122322e6e93aba7f9d174",
+    "evidence/stream-v1/regional-evidence/examples/5/after_ratio/region.eqg": "e8788708d30472b372d7392ebb5b0e86a18443beac729c7f1141bd8744ddba4e",
+    "evidence/stream-v1/regional-evidence/examples/5/after_ratio/region.png": "0df070765db8fb4680887f37e9b46f8bae712d05bd638727906afbc492606c0b",
+    "evidence/stream-v1/regional-evidence/examples/5/paired/mask.png": "9631dbcb043f24fc062026b018c610238b10b6fe572bde6329cd934b31a148f9",
+    "evidence/stream-v1/regional-evidence/examples/5/pooled_area/mask.png": "9631dbcb043f24fc062026b018c610238b10b6fe572bde6329cd934b31a148f9",
+    "evidence/stream-v1/regional-evidence/examples/5/pooled_cost/mask.png": "9631dbcb043f24fc062026b018c610238b10b6fe572bde6329cd934b31a148f9",
+    "evidence/stream-v1/regional-evidence/examples/5/pooled_ratio/mask.png": "85eefe5b014a987deaafd7564de22cdb9a02b5f27515462e5a2dfcc6cd832b28",
+    "evidence/stream-v1/regional-evidence/examples/5/pooled_ratio/region.eqg": "f9434347dd716601c36b77f8e55224083ddb41ca14fbf5624b9dc56eff1269fb",
+    "evidence/stream-v1/regional-evidence/examples/5/pooled_ratio/region.png": "8bcff994098d0a8983cddbf61934e3af606f5e62d4d3dfdd902a37ac4f6a4c6b",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_area/mask.png": "a8fcac9e88cd0ff8ec2a0bb9127aa24c083bef7eba62fc7cd0c552b46fb9b9d3",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_area/region.eqg": "a209c9bf985077d7fd2a2664afd7d329add9c178ac3712a40b13480207781287",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_area/region.png": "0e76c4d87c29fde93c6f013a46106bb141be707d4e5c46148ddb21d3341cf781",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_cost/mask.png": "a8fcac9e88cd0ff8ec2a0bb9127aa24c083bef7eba62fc7cd0c552b46fb9b9d3",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_cost/region.eqg": "a209c9bf985077d7fd2a2664afd7d329add9c178ac3712a40b13480207781287",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_cost/region.png": "0e76c4d87c29fde93c6f013a46106bb141be707d4e5c46148ddb21d3341cf781",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_ratio/mask.png": "a5902ac3e500902864d213ecee1fd05c958a03c4bdfb110f3fb1852520573ea6",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_ratio/region.eqg": "c96efc0717b5b46721ea068122b24c0ec3b7af3f2dbdbd0ad5934e17e6a35522",
+    "evidence/stream-v1/regional-evidence/examples/5/relative_ratio/region.png": "d343bfed35ade8029d32787051857e1c9c987895234284e705f35a0578e4ec5b"
+  },
+  "fit": "1e64dd48625e6c0ec4389098d68719ee4366f8345d0f1a536c6a81d8164b5881",
+  "gpu": {
+    "load_s": 40.00772322900593,
+    "model": {
+      "adapter_sha256": "8e5a4e23113bf21106c5bf0b19116783b464d969502a946f2800d53644bb5acf",
+      "arm": "ink",
+      "backbone": "Qwen/Qwen3-VL-8B-Instruct",
+      "components": {
+        "adaptation": 12124160,
+        "backbone": 8767123696,
+        "camera": 4044182,
+        "location": 0
+      },
+      "device": "cuda:0",
+      "model": "sightline",
+      "parameters": 8783292038,
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "source": "Qwen/Qwen3-VL-8B-Instruct + ink (research)",
+      "spatial": null,
+      "views": [
+        "full1280",
+        "full2560",
+        "whole"
+      ]
+    },
+    "peak_allocated": 17821588480,
+    "peak_reserved": 18064867328,
+    "samples": [
+      {
+        "index": 0,
+        "millijoules": 762682256896,
+        "time_s": 1797878135.5703967,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+      },
+      {
+        "index": 0,
+        "millijoules": 762685419930,
+        "time_s": 1797878175.6145537,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+      },
+      {
+        "index": 0,
+        "millijoules": 762688408703,
+        "time_s": 1797878206.7981079,
+        "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+      }
+    ],
+    "session_j": 2988.773,
+    "session_s": 31.18624524399638,
+    "whole_board_j": 6151.807
+  },
+  "original": "cfbee81c275ea46bf3abeb2773a2558549126aed534c0fd0a6cbdb5a1b7279a4",
+  "questions": [
+    "What utensil is next to the cup?",
+    "What color is the inside of the cup?",
+    "咖啡杯放在什么颜色的碟子上？",
+    "How many Chinese drawing requests did Convolution get right?",
+    "In the row Pictures first, what was the adapted cost in ms?"
+  ],
+  "recount": "81373f4fd268275bd3d6c3fc1c4a6a77bfc21e59d4f4cd85cfd862de020dc01c",
+  "stage": "product"
+}
