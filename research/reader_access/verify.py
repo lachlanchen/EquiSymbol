@@ -156,9 +156,19 @@ class Screen(screen.Screen):
     def turn(self, name, q=None):
         return self.ask(name, q)
 
+    def click(self, button):
+        self.tab.locator(".turn").last.get_by_role(
+            "button", name=button, exact=True
+        ).click()
+
+    def independent(self):
+        follow = self.tab.locator("#follow")
+        if follow.is_checked():
+            follow.uncheck()
+
     def choose(self, layer, index, name):
         tab = self.tab
-        tab.click(".choose-ink")
+        tab.locator(".turn").last.locator(".choose-ink").click()
         pane = tab.locator("#pickInk")
         pane.locator("select:enabled").select_option(layer)
         pane.locator(".pick-grid button").nth(index).click()
@@ -178,14 +188,16 @@ class Screen(screen.Screen):
 
     def inspect(self, first):
         tab = self.tab
-        tab.select_option("#limit", value="96")
-        tab.locator("#limit").evaluate("s=>s.add(new Option('64','64',true,true))")
+        tab.set_default_timeout(30000)
+        tab.locator("#limit").evaluate(
+            "(s,k)=>s.add(new Option(String(k),String(k),true,true))", LIMIT
+        )
         self.enter(CASES[0][0])
         a = self.turn("page", CASES[0][1])
         same(c.read(self.out / "page/reply.json"), first)
         if not len(a.glyphs.ink):
             raise ValueError("No output mark to reuse")
-        tab.uncheck("#follow")
+        self.independent()
         tab.fill("#question", "Read this mark ")
         self.choose("answer", 0, "answer")
         b = self.turn("letter")
@@ -204,7 +216,7 @@ class Screen(screen.Screen):
         raw = NOTE.read_bytes()
         if q.question != self.reader.compose(BEGIN, raw, END):
             raise ValueError("Original image not preserved")
-        tab.uncheck("#follow")
+        self.independent()
         tab.fill("#question", NEXT)
         self.choose("question", len(self.reader.ingest(BEGIN).glyphs), "question")
         tab.locator("#question").press("End")
