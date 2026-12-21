@@ -22,7 +22,20 @@ from .visual_dialogue.shared_reader import MEASUREMENTS, Reader, illustrated_edi
 # Terminal production receipts are pinned here only after independent checks.
 # No policy applied to the original is implicitly transferred to another model.
 ROOT = Path("models/glyph-stream")
-ADAPTATIONS = {}
+ADAPTATIONS = {
+    "answer": (
+        "44c80d70fb70ce65ad2e5b4c099b70c49833d3c56d8414c2b0c181a340fc54aa",
+        12124160,
+    ),
+    "shuffle": (
+        "61f39d6682e6ee3a58c58cd74e399c09dc23f13e9250dc033cd5da7200969144",
+        12124160,
+    ),
+    "ink": (
+        "8e5a4e23113bf21106c5bf0b19116783b464d969502a946f2800d53644bb5acf",
+        12124160,
+    ),
+}
 FIELD = None
 APPROVED = ()
 
