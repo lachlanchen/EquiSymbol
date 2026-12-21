@@ -12,6 +12,7 @@ import torch
 from torch import nn
 from . import phrase_system as base, interval_fibres as cuts, run_prior as rp
 from .phrase_runs import Lexicon
+from . import interval_numerics as strict
 
 # State and law are deliberately independent. Crosses change a single normalizer.
 LAWS = {
@@ -51,6 +52,9 @@ class Readout(nn.Module):
             if self.law is None:
                 # Tie-breaking support is confined to the leading run pair(s).
                 return cuts.frozen(observation.raw, geometry)
+        if field.words.is_cuda:
+            with strict.scores():
+                return self.refine(field, geometry, observation)[self.law]
         return self.refine(field, geometry, observation)[self.law]
 
 
@@ -78,6 +82,8 @@ def assemble(
     if len(trie.scores) != rp.V:
         raise ValueError("Wrong number of visual runs")
     dtype = torch.device(device)
+    if dtype.type == "cuda":
+        strict.prepare()
     prior = rp.Prior.load(assignment, device=dtype)
     refiner = None
     if weights is not None:

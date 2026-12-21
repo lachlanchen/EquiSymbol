@@ -62,6 +62,7 @@ def binding(book):
     return s.bind(
         s.R / "emit.py",
         s.P / "interval_reader.py",
+        s.P / "interval_numerics.py",
         "research/stream_exam_kit.py",
         "research/reading_confirmation/emit.py",
         "research/visual_uncertainty/emit.py",
@@ -166,11 +167,12 @@ def sweep(name, owner, book, fit, docs, photos, z):
 
 @torch.inference_mode()
 def main(fitted):
+    access.strict.prepare()
     t = s.start("emit")
     if FOLDER.exists():
         raise FileExistsError(FOLDER)
     fit, b = s.read("fit", fitted)
-    assert fit["complete"] and not fit["reset"]
+    assert fit["complete"] and not fit["reset"] and fit["repeatable"]
     assert set(fit["files"]) == {"conserve", "flat"}
     old.base.numerical()
     book, docs, photos, pages = sources()

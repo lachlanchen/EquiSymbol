@@ -16,6 +16,8 @@ CACHE = Path.home() / ".cache/equisymbol/interval-fibres"
 
 
 def load(pin, *, mode="conserve", folder=CACHE, device="cpu", capture=False):
+    if torch.device(device).type == "cuda":
+        reader.strict.prepare()
     if mode not in reader.LAWS:
         raise ValueError("Choose one of the registered reading laws")
     manifest = json.loads(reader.base.verified(FIT, pin).read_bytes())

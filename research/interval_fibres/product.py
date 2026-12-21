@@ -45,6 +45,7 @@ def collect(folder, model):
 
 
 def main(pin):
+    cli.reader.strict.prepare()
     t = s.start("product")
     v, b = s.read("recount", pin)
     assert v["checked"]
