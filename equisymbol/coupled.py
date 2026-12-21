@@ -65,7 +65,7 @@ class Inspection:
                 source=region["source"],
                 mark=mark.digest,
                 size=list(photo.size),
-                note="A proposed crop can point to the wrong word. Compare it with the original.",
+                note="Always returns a crop. Verify that the full image contains the requested word.",
             ),
         )
         return record, data | files
