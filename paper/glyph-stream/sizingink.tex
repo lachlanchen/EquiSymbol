@@ -1,0 +1,28 @@
+\mainpage
+\suppheading{How much of a picture should the reader enlarge?}
+In 714 of 4,096 training images, no rectangle of the prescribed size enclosed all the words of the answer. In 703 of those 714 cases the answer spanned several words. We kept the learned coefficients, backbone, image resizer, question and answer procedure fixed. Only the size and place of the second view could change.
+
+Let the first view have $N$ sites, let $p$ denote the learned distribution on them and let $R$ contain $k$ sites. Consider sampling a site from $p$. An overview spends a nominal budget $B$ evenly across sites. A second image distributes $C$ samples evenly across $R$. The expected gain in log sampling density at the sampled site is
+\[
+ U(R)=p(R)\log(1+CN/(Bk)).
+\]
+The allocation divided by $B+C$ is a positive distribution $q_R$. Expanding the definition of relative entropy gives $D(p\Vert q_R)=D(p\Vert q_{\rm uniform})+\log(1+C/B)-U(R)$. The best rectangle minimises this divergence. The \sourcefile{evidence/stream-v1/optimal-view/allocation.md}{proof} bounds the loss from the discrete search given its rounding errors. The model of legibility ignores blur and dependence between samples.
+
+Variable uses $B=384$ and $C=512$. We searched all grid rectangles, requiring at least two sites along each axis that could accommodate them. At the median, the chosen view covered 2.20\% of the page grid. The original and new rectangles differed for 2,789 questions. Their returned glyph packets differed for 666.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Reader & ANLS & Exact & End & s & Gain & 95\% limits & Won & Lost\\
+\midrule
+\rowsfrom ./xsize.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The full 8B reader answered all 2,801 questions. Gain gives the change in ANLS points with Variable. Won and Lost count exact changes in the same direction. Means in seconds cover separate timed calls under three rotating orders. The 384 positions of the overview occur twice for Variable. Full 1280 uses the same nominal total in one image, Full 2560 twice as much. Actual mean site counts were 1230, 1249, and 2506 respectively. Times for controls that shared calls are omitted.
+
+Against Full 1280, the estimated gain was $-3.84$ points (interval $-5.30$ to $-2.34$). Variable did not pass all three comparisons for deployment. The \sourcefile{evidence/stream-v1/optimal-view/protocol.md}{timing criterion} required the upper paired time limit below zero and the lower quality limit above $-1$ point. Neither comparison met both requirements. Source pages and responses remain private.
+
+Reading the whole image at up to 2,560 sites increased ANLS by 6.11 points (95\% interval 4.86 to 7.42) over 896 sites. It gained 305 exact answers and lost 86. Against Full 1280 it gained 204 and lost 75, at an extra 0.422 seconds per question.

@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Where a question directs a second look}
+The same page can prompt a question about a date or a price. To separate the two, take one attention logit per image site at the end of the image and another just before the answer. For one head let these be $a_i,b_i$ and write $d_i=b_i-a_i$. The collection $d_i-d_j$ at a fixed pivot $j$ is a maximal invariant to an arbitrary shared preference $s_i$ for each site and separate row offsets. Indeed if all contrasts agree, use $s_i=a'_i-a_i$, zero offset for the first row and $d'_j-d_j$ for the second. This produces the primed logits. One row alone admits no nonconstant invariant. For a distribution proportional to exponential weights the same contrast is the log ratio of the two odds. The normalisers cancel as in models of \href{https://doi.org/10.1073/pnas.1015616108}{binding site occupancy}.
+
+Let $\overline{d}_{hi}$ be the mean over a $3\times3$ square restricted to the grid. Motivated by \href{https://pubmed.ncbi.nlm.nih.gov/13035466/}{retinal receptive fields}, we fit
+\[
+ F_i=\textstyle\sum_h [w_h d_{hi}+v_h(d_{hi}-\overline{d}_{hi})],\qquad p_i=\exp(F_i)/\textstyle\sum_j\exp(F_j).
+\]
+Field enlarges the rectangle with most mass under $p$, rounding both quarter dimensions up. We fitted 896 or 2,304 coefficients using all heads of frozen Qwen3-VL-2B or 8B. After uses $b$ in place of $d$. Difference omits the neighbourhood term. We gave equal mass to each word of a \href{https://arxiv.org/abs/2007.00398}{DocVQA} training answer, shared across sites by intersected area. All three fits minimised cross-entropy on the same 4,096 pages for 1,152 Adam updates. \sourcefile{evidence/stream-v1/reading-field/equation.md}{Training details and controls}.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrr rrrr}
+\toprule
+Size & Reader & ANLS & Exact & End & Field gain & 95\% limits & Won & Lost\\
+\midrule
+\rowsfrom ./xglance.tex
+\bottomrule
+\end{tabular}
+\end{center}
+All 2,801 questions on 500 \href{https://site.docvqa.org/datasets/infographicvqa}{InfographicVQA} validation images are included. Overview uses up to 384 visual positions, Whole 896. Each two-image answer uses the overview and up to 512 positions on a detail. Centre takes a central region of the same size. ANLS is the best normalised edit similarity above one half, in percent. We lowercased and normalised spaces. Invalid, empty and unfinished replies at 64 steps scored zero. Field gain gives paired points with 10,000 image bootstrap draws. Won and Lost compare exact answers.
+
+At 8B, Field improved on Overview and Centre. It lost to Whole and to the single observation After. The interval against Difference included zero. A \sourcefile{evidence/stream-v1/reading-field/stability.md}{separate rounding bound} certifies that storing logits at lower precision preserves the rectangle on 1,256 questions at 2B and 949 at 8B. A stable location can still be wrong.

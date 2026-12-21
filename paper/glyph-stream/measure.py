@@ -3757,6 +3757,175 @@ def xstyles(x):
     return rows,out
 
 
+def xreask(x):
+    t=x.load("sightline/desk.json")
+    assert not t["errors"] and t["calls"]==t["fresh_equal"]==11 and t["calendar_matches"] and t["uploads_roundtrip"]
+    assert t["model"]["parameters"]==sum(t["model"]["components"].values())==8771167878
+    r=t["rows"]
+    groups={"ice":"Ice","translate":"Follow-up in Chinese","reuse":"Open first reply","wood":"Character in print","alphabet":"Character by address","calendar":"Rescheduled event","eight":"Resistance","three":"Edited resistance","table":"Subtract two counts","signs":"Follow-up count","restored":"Reopened document"}
+    assert r.keys()==groups.keys()
+    rows=[]
+    for j,label in groups.items():
+        q=r[j]
+        a=q["answer"]
+        u=q["timing"]
+        assert a==q["fresh"]["replay"] and a["valid"] and a["stop"]=="close" and q["fresh"]["exact"]
+        assert len(a["boundaries"])==len(a["feedback"])==q["marks"]
+        assert u["positions"]>=u["reused"]>=0
+        rows.append(textrow(label,u["path"].capitalize(),u["positions"],u["reused"],a["size"],q["marks"],f'{u["seconds"]:.2f}',f'{q["fresh"]["seconds"]:.2f}'))
+    assert r["eight"]["answer"]["text"]=="B" and r["three"]["answer"]["text"]=="A"
+    assert r["wood"]["query"]==r["alphabet"]["query"] and r["eight"]["query"]==r["three"]["query"]
+    assert r["signs"]["answer"]["text"]==r["restored"]["answer"]["text"]=="56"
+    assert sum(t["marks"] for t in r.values())==320
+    return rows,dict(reproduced=len(rows),decisions=320,peak_bytes=t["peak"],board_joules=t["joules"])
+
+
+def xglance(x):
+    def key(root,tag):
+        return root+"/"+tag+".json"
+    def sha(root,tag):
+        return x.pins[key(root,tag)]
+    def get(root,tag):
+        return x.load(key(root,tag))
+    b="reading-field"
+    v="optimal-view"
+    g="matched-gaze"
+    f=get(b,"result")
+    h=get(v,"result")
+    j=get(g,"result")
+    z=get(g,"recount")
+    t=get(b,"stability")
+    for o in (f,h,j):
+        assert (o["questions"],o["images"],o["draws"])==(2801,500,10000)
+    assert [o["seed"] for o in (f,h,j)]==[1200410,1200411,1200415]
+    assert get(b,"recount")["result"]==sha(b,"result") and h["recount"]==sha(b,"recount")
+    assert j["density"]==sha(v,"result")==z["density"]
+    assert z["result"]==sha(g,"result") and z["intervals"]==30 and z["raw_scores"]==19607
+    assert z["largest_interval_error"]<1e-11
+    assert f["offer"]==all(f["passed"][m] for m in ["overview","whole","centre"])
+    assert f["mechanism"]==(f["passed"]["after"] and f["passed"]["difference"])
+    assert h["offer"]==all(h["variable_minus"][m]["improves"] for m in ["whole","field","full1280"])
+    for size in ("2b","8b"):
+        q=t["results"][size]
+        assert q["verified"]==sha(b,"verified-"+size)==f["verified"][size]
+        assert q["coarse"]<=q["overlap"]<=q["count"]==2801
+        assert get(b,"verified-"+size)["emit"]==sha(b,"emit-"+size)
+        assert get(b,"emit-"+size)["fit"]==sha(b,"fit-"+size)
+        fit=get(b,"fit-"+size)
+        assert fit["epochs"]==18 and fit["batch"]==64
+    rows=[]
+    for size in ("2b","8b"):
+        for mode in ("overview","whole","centre","after","difference","field"):
+            identifier=size+"-"+mode
+            if size=="2b" and mode not in ("overview","whole","field"):
+                continue
+            m=f["arms"][identifier]
+            rest=["--"]*4
+            if mode!="field":
+                s=f["field_minus"][size][mode]
+                score=s["anls"]
+                assert abs(score["change"]-(f["arms"][size+"-field"]["anls"]-m["anls"]))<1.e-11
+                assert score["gain"]+score["loss"]+score["ties"]==2801
+                assert s["exact"]["gain"]-s["exact"]["loss"]==f["arms"][size+"-field"]["exact"]-m["exact"]
+                rest=[f'{100*score["change"]:+.2f}', "["+", ".join(f"{v*100:+.2f}" for v in score["bounds"])+"]", s["exact"]["gain"],s["exact"]["loss"]]
+            rows.append(textrow(size.upper(),mode.capitalize(),f'{100*m["anls"]:.2f}',m["exact"],m["stop"],*rest))
+    checks={}
+    for name in ("field","variable"):
+        info=j["modes"][name]
+        assert info["supports_match"]==(info["anls"]["bounds"][0]>0)
+        for field,score in info["own"].items():
+            assert abs(score-h["arms"][name][field])<1.e-11
+        assert abs(info["own"]["anls"]-info["swap"]["anls"]-info["anls"]["delta"])<1.e-11
+        checks[name]=info
+    for name in ("whole","field"):
+        assert abs(h["arms"][name]["anls"]-f["arms"]["8b-"+name]["anls"])<1.e-11
+    return rows,dict(assigned=checks,geometry=t["results"],intervals=f["field_minus"],
+                     full=h["arms"],comparisons=h["variable_minus"],requests=z["raw_scores"])
+
+
+def xsize(x):
+    h=x.load("optimal-view/result.json")
+    m=x.load("matched-gaze/result.json")
+    e=x.load("optimal-view/emit.json")
+    assert h["verified"]==x.pins["optimal-view/verified.json"]
+    assert m["verified"]==x.pins["matched-gaze/verified.json"]
+    def score(value):return f'{value*100:.2f}'
+    def timing(v):return f'{v:.3f}'
+    def ci(v):return "["+", ".join(f"{q*100:+.2f}" for q in v)+"]"
+    lines=[]
+    for name,label in [("whole","Whole"),("field","Field"),("variable","Variable"),("full1280","Full 1280"),("full2560","Full 2560")]:
+        stats=h["arms"][name]
+        d=h["variable_minus"].get(name)
+        others=["--","--","--","--"]
+        if d:
+            assert d["exact"]["greater"]-d["exact"]["less"]==h["arms"]["variable"]["exact"]-stats["exact"]
+            assert abs(d["anls"]["delta"]-h["arms"]["variable"]["anls"]+stats["anls"])<1.e-12
+            others=[f'{100*d["anls"]["delta"]:+.2f}',ci(d["anls"]["bounds"]),d["exact"]["greater"],d["exact"]["less"]]
+        if name in ("variable","full1280","full2560"):
+            assert abs(stats["busy_s"]-stats["mean_s"]*h["questions"])<.000001
+        lines.append(textrow(label,score(stats["anls"]),stats["exact"],stats["stop"],timing(stats["mean_s"]) if "mean_s" in stats else "--",*others))
+    return lines,dict(coverage=h["coverage"],timed=h["timing"],uniform=h["uniform_minus_whole"],hardware=e["cost"],passes=h["offer"])
+
+
+def xmatch(x):
+    d=x.load("matched-gaze/result.json")
+    assert d["questions"]==2801 and d["images"]==500
+    assert sum(int(k)*v for k,v in d["per_image"].items())==2801
+    lines=[]
+    for name in ("field","variable"):
+        r=d["modes"][name]
+        for k,label in (("anls","ANLS"),("exact","Exact")):
+            s=r[k]
+            den=d["questions"] if k=="exact" else 1
+            assert abs(s["delta"]-(r["own"][k]-r["swap"][k])/den)<1.e-10
+            assert s["wins"]+s["losses"]+s["tied"]==d["questions"]
+            assert abs(s["delta"])<=1 and 0<=s["rms_lower"]<=1
+            ci="["+", ".join(f"{z*100:+.2f}" for z in s["bounds"])+"]"
+            lines.append(textrow(name.capitalize(),label,*[f'{r[m][k]*100/den:.2f}' for m in ("own","swap")],s["wins"],s["losses"],f'{100*s["delta"]:+.2f}',ci,f'{s["rms_lower"]:.4f}'))
+    return lines,dict(pages=d["per_image"],assigned=d["modes"])
+
+
+def xillustrated(x):
+    prefix="pictured-catalogue/"
+    def get(k):return x.load(prefix+k+".json")
+    def pin(k):return x.pins[prefix+k+".json"]
+    def check(a,b):
+        assert get(a)["bindings"]["evidence/stream-v1/"+prefix+b+".json"]==pin(b)
+    for a,b in (("recount","result"),("result","verified"),("verified","answers"),("answers","sources"),("desk","recount")):
+        check(a,b)
+    source,run,checked,score,validation,desk=map(get,("sources","answers","verified","result","recount","desk"))
+    panels=score["panels"]
+    assert checked["signals"]==run["files"] and checked["exact_equal"]
+    assert source["total"]==validation["matched"]==checked["total"]==run["total"]==4*validation["families"]
+    assert validation["intervals"]==72
+    assert validation["decision"]==score["decision"]
+    rows=[]
+    for cohort in ("previous","transfer"):
+        a=panels[cohort]
+        assert a["families"]==source["panels"][cohort]["families"]
+        assert a["questions"]==4*a["families"]
+        assert validation[cohort]==a["methods"]["both_clear"]["exact"]["all"]
+        compare=a["comparisons"]
+        others=[("greedy_clear","Free"),("pooled_clear","Pool"),("crossed_clear","Cross"),("both_clear","Both"),("both_blind","Hidden")]
+        if cohort=="previous":
+            others.insert(0,("earlier","Earlier"))
+            assert a["methods"]["earlier"]["exact"]["all"]==56
+        for i,(name,label) in enumerate(others):
+            stats=a["methods"][name]
+            exact=stats["exact"]
+            d=["--"]*3
+            if name!="both_clear":
+                z=compare[name]["all"]
+                q=z["families"]
+                assert z["gains"]-z["losses"]==a["methods"]["both_clear"]["exact"]["all"]-exact["all"]
+                assert abs(q["mean"]*a["families"]-z["gains"]+z["losses"])<1e-10
+                assert a["passes"][name]==(q["interval"][0]>0)
+                d=[z["gains"],z["losses"],interval(q["interval"])]
+            field=("Reused" if cohort=="previous" else "New") if i==0 else ""
+            rows.append(textrow(field,label,stats["name"]["response"],stats["direction"]["response"],exact["response"],exact["en"],exact["zh"],exact["all"],*d))
+    return rows,dict(panels=panels,release=score["decision"],signals=checked["signals"],inventory=source["inventory"],desktop={k:v["api"] for k,v in desk["examples"].items()})
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -3858,6 +4027,11 @@ def generate(inputs,directory):
     tables["xquote"],check["xquote"]=xquote(inputs)
     tables["xsigns"],check["xsigns"]=xsigns(inputs)
     tables["xstyles"],check["xstyles"]=xstyles(inputs)
+    tables["xreask"],check["xreask"]=xreask(inputs)
+    tables["xglance"],check["xglance"]=xglance(inputs)
+    tables["xsize"],check["xsize"]=xsize(inputs)
+    tables["xmatch"],check["xmatch"]=xmatch(inputs)
+    tables["xillustrated"],check["xillustrated"]=xillustrated(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,

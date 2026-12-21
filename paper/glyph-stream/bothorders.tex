@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{Can the same reader show an illustrated history both ways?}
+A request for historical forms requires the heading, the right illustrations and their order. We gave the unmodified 8B reader a picture of a single request. No transcript or candidate list accompanied it. One visual prefix served two separate questions. Which character is requested? Which end comes first? A caption network then selected and ordered actual printed rows from the book entry opened by the model.
+
+\microheading{Stopping at the name}
+The same heading can have several \href{https://aclanthology.org/2024.emnlp-main.230/}{segmentations}. We kept distinct histories even when they had written the same bytes. For every observed path spelling $y$ followed immediately by a stop, add its probability to $L_y$. Let $U_y$ add to $L_y$ the mass of each unfinished history that can still complete $y$. Suppose these disjoint histories may assign their masses freely to compatible names or leave the catalogue. A name $w$ wins uniquely for every such completion exactly when $L_w>\max_{y\ne w}U_y$. To see necessity, assign all eligible masses to one rival and discard the rest. This attains the worst margin. The \sourcefile{evidence/stream-v1/pictured-catalogue/bounds.md}{proof and numerical law} specify the relaxation. The criterion is sufficient for a fixed neural continuation.
+
+We expanded by mass for at most 16 extensions, keeping all 151,643 content events and two stops in each normaliser. The book contained 12,328 eligible headings. The comparison used eight unrestricted greedy steps including a stop. Cross averaged the signed difference between two order choices over both line orders and both assignments of their letters. Pool used the stopped name. Both used both changes. Hidden also removed the page captions.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Set & Rule & Name & Order & Reply & EN & ZH & All & Won & Lost & 95\% limits \\
+\midrule
+\rowsfrom ./xillustrated.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Name, Order and Reply count individual questions. EN and ZH require exact sequences in both directions. All requires all four answers. We reused 128 families, then tested 128 others with 16 new pairs of wordings per language in the second face. Earlier used a different, smaller system. Won and Lost compare Both with each row on All. Intervals in points resample whole families. The new questions were written for this experiment. The pictures come from the edition, whose headings and rows are accessible during use.
+
+On new headings the spelling calculation certified 510 of 512 decisions. Of these 360 were correct. The comparison with Cross did not establish a benefit from pooling. The comparison with Pool did not establish a benefit from crossing. All 1,024 requests and 72 paired intervals were independently recounted. \sourcefile{evidence/stream-v1/pictured-catalogue/result.json}{The ledger} includes separate intervals for resampling whole wording groups.
+
+The \sourcefile{evidence/stream-v1/pictured-catalogue/desk-check.md}{browser test} exposed a gap. The illustrated entry for sun yielded six correct rows in each direction. Water had no entry. In both directions the reader returned three rows from another entry.

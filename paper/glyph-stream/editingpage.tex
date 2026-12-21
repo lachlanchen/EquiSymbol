@@ -1,0 +1,20 @@
+\mainpage
+\suppheading{Reopening a page and changing a single mark}
+A question may arrive as typing, as a file of glyphs or as an image. In Vision mode we print typed questions and send the picture to the public Qwen3-VL-8B-Instruct. A second picture can carry a page. Readback recovers the question through the language alphabet when its marks admit exact decoding. Document applies the latter operation to the question and supplies the page as an image. The \sourcefile{evidence/stream-v1/sightline/README.md}{reader} exposes the glyphs between predictions. It commits a path of marks and a boundary, decodes the address for feedback and retains the marks on disk. This permits a user to insert ink with no name. Generation still scores the original vocabulary.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Turn & Mode & Prefix & Reused & Glyphs & Steps & Live & Fresh \\
+\midrule
+\rowsfrom ./xreask.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Prefix counts model positions in the prompt. Glyphs counts returned cells and steps include the close decision. Live and Fresh are seconds per call, in the browser session and with all prompt positions computed again. The first call includes start-up overhead. Fresh reproduction matched all 320 decisions in eleven turns, including the saved ink. These are individual timings on deliberately chosen \sourcefile{evidence/stream-v1/sightline/plan.md}{examples}. The different lengths and the fixed order preclude a speed comparison.
+
+The printed character question elicited a correct account of two trees side by side. The same question through the alphabet elicited three trees. Editing one mark on a page changed one resistance from 8 to 3 ohms. The other resistance was 5 ohms. Editing cleared the history and the reply changed from B to A. On a \sourcefile{evidence/stream-v1/sightline/article.png}{full page of results} the model subtracted 53 from 77 correctly and answered a further question about the same table. A new session with the saved page gave the same count. Its account of floating ice identified the density difference but wrongly assigned expansion to individual molecules. An open lattice increases the \href{https://www.usgs.gov/water-science-school/science/water-density}{spacing between molecules}.
+
+The backbone has 8,767,123,696 parameters and the optical reader adds 4,044,182. Preparation took 44.67 seconds. The exercise in Chromium, including the fresh replays, took 46.78 seconds. Peak allocated memory on one RTX 4090 D was 18.72 GiB, with 11.98 kJ recorded over both intervals for the whole board.
