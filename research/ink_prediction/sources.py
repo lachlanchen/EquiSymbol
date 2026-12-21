@@ -121,9 +121,33 @@ def fit_check():
     return keys, summary
 
 
+def decode(data):
+    """Read the primary photograph in this authenticated file edition."""
+    from io import BytesIO
+    from PIL import Image
+
+    try:
+        return ink.photo(data)
+    except ValueError:
+        if not isinstance(data, bytes) or not 0 < len(data) <= 32 << 20:
+            raise
+        with Image.open(BytesIO(data), formats=("JPEG",)) as f:
+            if not (
+                f.format == "MPO"
+                and f.n_frames == 2
+                and f.mode == "RGB"
+                and f.tell() == 0
+                and f.getexif().get(274, 1) == 1
+                and f.width * f.height <= ink.MAX_PIXELS
+                and max(f.size) <= 16384
+            ):
+                raise
+            return f.convert("RGB")
+
+
 def present(row, i, bank, keys):
     question = row["question"]
-    images = ink.photo(row["image"]["bytes"])
+    images = decode(row["image"]["bytes"])
     text = question + SUFFIX
     page = bank.plane(images, prompt.PAGE)
     asked = bank.plane(ink.snapshot(prompt.drawable(text)), prompt.ASK)

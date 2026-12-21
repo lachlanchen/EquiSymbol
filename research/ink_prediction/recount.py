@@ -6,6 +6,8 @@ the earlier independent scorer, without selecting the best model.
 """
 
 from collections import Counter, defaultdict
+from io import BytesIO
+from PIL import Image
 import math
 import sys
 
@@ -48,7 +50,13 @@ def images(rows, db):
     normalize = assess.evaluator().answer_processor
     result = []
     for i, (r, case) in enumerate(zip(rows, original(), strict=True)):
-        image = ink.visual_hash(ink.photo(case["image"]["bytes"]))
+        raw = case["image"]["bytes"]
+        with Image.open(BytesIO(raw)) as file:
+            if getattr(file, "n_frames", 1) > 1:
+                assert file.format == "MPO" and file.tell() == 0
+                image = ink.visual_hash(file.copy().convert("RGB"))
+            else:
+                image = ink.visual_hash(ink.photo(raw))
         assert i == r["row"] and case["question_id"] == r["id"] and image == r["photo"]
         scores = []
         for arm in NAMES:
