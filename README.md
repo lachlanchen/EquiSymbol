@@ -6,6 +6,12 @@
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md)
 
+**[Try the page reader](evidence/stream-v1/reader-access/)** · [Small checkout](evidence/stream-v1/reader-access/#try-the-small-checkout) · [Original replies](evidence/stream-v1/reader-access/#four-notices-and-two-ways-to-read-each-question)
+
+Select any mark from a reply and put it into the next question. On the page below the reader returned “gate 37”. With the assignments exchanged it returned “gate 12”. The highlighted area shows the strongest attention cell at one step and can miss the evidence.
+
+[![Typed notice and the page reader’s actual glyph answer](evidence/stream-v1/reader-access/examples/page/page.png)](evidence/stream-v1/reader-access/)
+
 **[Run the public reader](evidence/stream-v1/public-reader/)** · Type a question without uploading a file, or mix text, glyphs and pictures. Save the answer as a glyph stream and read it back. The public edition uses the original Qwen3-VL-2B-Instruct and the EquiSymbol line camera. The experiments below also use separately trained local models.
 
 [![Translation shown as the original answer marks](evidence/stream-v1/public-reader/examples/typed-answer.png)](evidence/stream-v1/public-reader/examples/)
