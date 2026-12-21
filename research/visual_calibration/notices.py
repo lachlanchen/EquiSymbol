@@ -10,7 +10,7 @@ from research.quote_or_silence import desk, train
 from .fit import c
 from . import fit as f
 from equisymbol import read_selectively as cli
-from .desk import app
+from research.quote_or_silence.desk import app
 
 
 def main(fit, recount):
