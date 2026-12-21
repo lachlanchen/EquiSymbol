@@ -8,12 +8,12 @@ Ask the reader a question. Give it a photograph if you have one. **Read visually
 
 ## Start with a short checkout
 
-The following pinned checkout contains 268 files, about 26.4 MB before Git metadata, Python libraries and the language model. It includes a complete research page for practice. It runs without any of the private dictionaries or experiment inputs. Use Linux, one 24 GB CUDA GPU, Python 3.10, Pillow with RAQM and fonts from `fonts-noto-cjk`, `fonts-noto-core`, `fonts-hanazono` and `fonts-dejavu-core`. The [installation notes](../sightline/#run-locally) describe the verified 8B snapshot and storage.
+The following pinned checkout contains 288 files, about 172.0 MB before Git metadata, Python libraries and the language model. It includes a complete research page for practice. It runs without any of the private dictionaries or experiment inputs. Use Linux, one 24 GB CUDA GPU, Python 3.10, Pillow with RAQM and fonts from `fonts-noto-cjk`, `fonts-noto-core`, `fonts-hanazono` and `fonts-dejavu-core`. The [installation notes](../sightline/#run-locally) describe the verified 8B snapshot and storage.
 
 ```sh
 git clone --filter=blob:none --no-checkout https://github.com/lachlanchen/EquiSymbol.git sightline
 cd sightline
-rev=5fc19eddf7962d2d4150fd431d179232699863de
+rev=a0528eb0974776ca9f5dac4e519262be13e0fb0a
 git show "$rev:sightline-model-files.txt" | git sparse-checkout set --no-cone --stdin
 git checkout --detach "$rev"
 python3.10 -m venv .venv
@@ -53,6 +53,22 @@ python -m equisymbol.sightline_model --page woods/answer.eqg \
 ```
 
 The result folder includes `answer.png`, `answer.eqg`, a trace of the earlier marks in `decisions.eqg` and the model and stop record in `reply.json`. An answer can be legible and false. A natural stop records completion of writing. It says nothing about factual accuracy.
+
+## Read words in a photograph
+
+Use `--photo` for a short question about a menu, label or street sign. Keep the original pixels. Enter the question as text or give its printed image. The reader stops after at most 32 decisions in these examples. Change `menu.jpg` to your own file.
+
+```sh
+python -m equisymbol.sightline_model --arm ink --photo --sight --phrase \
+  --page menu.jpg --text 'What time does breakfast end?' --limit 32 --out breakfast
+
+python -m equisymbol.sightline_model --arm original --photo --phrase \
+  --page menu.jpg --text 'What time does breakfast end?' --limit 32 --out typed
+```
+
+In the first request the reader sees two pictures. In the second it sees the same scene with a typed question. Both produce `answer.png`, `answer.eqg` and the intermediate writing trace. Never take an answer as evidence without checking it against the page.
+
+The checkout includes three trained updates. `answer` learns the reference replies, `ink` adds prediction of their visible beginnings and `shuffle` uses a permuted assignment. Across [5,000 questions](../ink-prediction/), Ink earned 77.52% credit on printed questions against 75.12% for Original, 77.38% for Answer and 77.42% for Shuffle. With the questions typed, Original led at 83.40%. Original remains the default. [Compare six readings](../checked-answers/) when disagreement matters. Versions of the same model can agree on a wrong answer.
 
 ## Read a table or a document
 
