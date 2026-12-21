@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{Does a choice of view transfer to a different reader?}
+Across visual and typed prompts, the same words can elicit different replies~\cite{restbench}. Differences depend on how the question appears~\cite{visualtask}, including the font and resolution. Sun et al.~\cite{sunpixels} found that models can produce much shorter reasoning traces for images. A rule for presenting the input could learn to compensate for one writer's habits. We asked how well such a rule transfers.
+
+We kept the camera and all 1,747 selector coefficients fixed. We changed from batched evaluation with a trained update to one question at a time with the original language weights. We ran the installed reader independently on the photograph and the chosen view. We alternated which came first on successive questions and reversed that order on the second print. Every response had to stop. The unit was one question with both prints correct.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+& &\multicolumn{2}{c}{Batched} &\multicolumn{2}{c}{Single}&\multicolumn{3}{c}{Single, Choice vs Photo}\\
+Set & Rule & Photo & Choice & Photo & Choice & Won & Lost & 95\% CI (pp)\\
+\midrule
+\rowsfrom ./xprint.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row uses ranks 17 to 144 of one of the three sets in the preceding experiment. The first sixteen had already been used in a separate comparison of single requests. The two experiments reuse questions. Their difference includes batching, execution and model weights. Intervals resample questions within a set (10,000 paired draws). Relaxed scoring accepts the last number anywhere or the leading label with a word boundary.
+
+\microheading{Reversal on the same arithmetic problems}
+Of 36 English questions gained in the earlier batch, 16 became losses and none remained gains. Seven of the 52 Chinese gains recurred. The changes in the effect of Choice were $-50.8$ points (95\% interval $-64.1$ to $-37.5$) and $-48.4$ ($-60.2$ to $-37.5$). The corresponding intervals with relaxed scoring were $-13.3$ to $7.0$ and $-10.2$ to $12.5$. A last number can be part of a calculation. A leading label can be followed by an explanation. We did not grade the reasoning between them.
+
+Strict accuracy on both prints fell from 66 to 38 of 384 questions. Relaxed accuracy rose from 233 to 300. The camera chose the photograph alone 51 times, reproducing the entire output and decision stream in every such case. Single requests took 972.0 s with Photo and 768.8 s with Choice, including processing the image and packaging the answer. Choice reduced input positions from 199,069 to 142,434 and output steps from 100,346 to 72,433. The \sourcefile{evidence/stream-v1/print-transfer/protocol.md}{arithmetic test} failed. The installed reader retains the photograph by default.

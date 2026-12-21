@@ -3516,6 +3516,147 @@ def writing_positions(x):
     return graph,result["summary"]["all"]
 
 
+def deskcounts(x):
+    b="reader-access/"
+    a=x.load(b+"page.json")
+    p=x.load(b+"public.json")
+    sparse=x.load(b+"checkout.json")
+    package=x.load(b+"standalone.json")
+    assert package["commit"]==sparse["commit"]
+    assert sparse["files"]==len(package["files"])==362
+    assert sparse["bytes"]==37008729 and package["installed"]["bytes"]==4266647442
+    assert a["about"]["parameters"]==2134181270
+    resolution=x.load(b+"resolution.json")
+    assert resolution["passed"] and resolution["counts"]["source_marks"]==76906
+    assert sum(r["n"] for r in resolution["by_role"].values())==168
+    refs=["37","12","东门","南门"]
+    rows=[]
+    for edition,t in (("Public",p),("Page update",a)):
+        alltests=[]
+        for mode in ("typed","pictured"):
+            trials=[t["library"][f"{i}-{mode}"] for i in range(4)]
+            for r,target in zip(trials,refs,strict=True):
+                assert r["exact"]==(r["complete"] and r["text"]==target)
+                if r["complete"]:
+                    assert target in r["text"]
+            alltests.append(trials)
+        n=[sum(r["exact"] for r in v) for v in alltests]
+        done=sum(r["complete"] for v in alltests for r in v)
+        assert (n,done)==(([0,0],7) if t is p else ([1,4],8))
+        rows.append(textrow(edition,*n,done,sum(n)))
+        assert len(t["browser"]["rows"])==5 and t["browser"]["actual_regions"]
+        first=t["library"]["0-typed"]
+        for kind in ("partner","native","marks"):
+            r=t["library"][kind]
+            assert (r["stop"],r["text"])==(first["stop"],first["text"])
+    for i in range(4):
+        for v,k in (("pictured","answer"),("typed","answer"),("typed","page")):
+            f=f"{i}-{v}/{k}.png"
+            if k=="page":
+                assert a["samples"][f]==a["samples"][f"{i}-pictured/page.png"]
+            x.image(b+"examples/page/"+f,a["samples"][f])
+        q=f"{i}-pictured/question.png"
+        assert a["samples"][q]==a["samples"][f"{(i//2)*2}-pictured/question.png"]
+        if i%2==0:x.image(b+"examples/page/"+q,a["samples"][q])
+    return rows,dict(about=a["about"],examples=8,source_crops=resolution["counts"]["source_marks"])
+
+
+def branchcounts(x):
+    b="independent-reading/"
+    r=x.load(b+"result.json")
+    data=x.verify(b+"comparisons.jsonl.gz",r["files"])
+    assert r["application"]==x.pins["reader-access/page.json"]
+    assert r["decision"]["recommend"]==dict(plane=True,split=False)
+    assert len(data)==2520 and r["check"]["articles"]==dict(en=128,zh=82)
+    checks={}
+    table=[]
+    for k,label in (("fresh","Fresh"),("plane","Prepared"),("split","Prefix")):
+        n=v=w=1260
+        if k!="fresh":
+            group=[a for a in data if a["method"]==k]
+            assert sorted(a["index"] for a in group)==list(range(1260))
+            n=sum(not a["fields"] for a in group)
+            v=sum("visible" not in a["fields"] for a in group)
+            w=sum(a["same_map"] for a in group)
+            z=r["check"][k]
+            assert (n,v,w)==(z["identical"],1260-z["fields"].get("visible",0),z["same_map"])
+            assert sum(a["different_best"] for a in group)==z["different_best"]
+            assert max(a["max_drift"] for a in group)==z["max_drift"]
+        runs=r["timing"]["runs"][k]
+        assert len(runs)==4 and {a["n"] for a in runs}=={128}
+        assert len({a["sha256"] for a in runs})==1
+        values={f:median(a[f] for a in runs) for f in ("seconds","joules","through_first_s","remaining_s")}
+        assert all(r["timing"]["summary"][k][t]==j for t,j in values.items())
+        table.append(textrow(label,*(f"{values[t]:.2f}" for t in ("through_first_s","remaining_s","seconds")),
+                   round(values["joules"]),n,v,w))
+        checks[k]=dict(complete=n,visible=v,maps=w,**values)
+    return table,checks
+
+
+def xprint(x):
+    b="print-transfer/"
+    a=x.load(b+"answers.json")
+    r=x.load(b+"result.json")
+    v=x.load(b+"recount.json")
+    assert r["source"]==x.pins[b+"answers.json"] and a["calls"]==1536
+    for k in ("answers","result"):
+        assert v["bindings"]["evidence/stream-v1/"+b+k+".json"]==x.pins[b+k+".json"]
+    assert a["source"]==x.pins["print-reading/decision.json"]
+    rows=[]
+    counts={}
+    for g,l in (("en","GSM8K"),("zh","Ape210K"),("science","ARC Easy")):
+        t=v["groups"][g]
+        for name in ("strict","relaxed"):
+            w=t[name]
+            early=w["batched"]
+            d=w["single"]
+            matrix=w["joint"]
+            assert sum(map(sum,matrix))==w["n"]==128
+            for state,m in ((early,matrix),(d,list(zip(*matrix)))):
+                assert sum(m[2])==state["gained"] and sum(m[0])==state["lost"]
+                assert (state["choice"]-state["photo"])==state["gained"]-state["lost"]==state["delta"]*128
+            assert d["delta"]-early["delta"]==w["change"]
+            z=r["groups"][g]
+            if name=="strict":
+                assert z["stable"]==z["repeat"]==t["repeated"]
+                assert d["ci"]==z["interval"] and z["difference"]==d["delta"]
+                assert all(z["modes"][k]["both"]==d[k] and z["modes"][k]["images"]==256 for k in ("choice","photo"))
+            def pp(p):
+                return ("$%.1f$"%(p*100))
+            rows.append(textrow(l if name=="strict" else "",name.title(),early["photo"],early["choice"],d["photo"],d["choice"],d["gained"],d["lost"]," to ".join(map(pp,d["ci"]))))
+        counts[g]=t
+    return rows,counts
+
+
+def cameradevice(x):
+    b="reading-speed/"
+    r=x.load(b+"result.json")
+    assert r["trial"]==x.pins[b+"trial.json"] and r["source"]==x.pins["print-transfer/answers.json"]
+    check=x.load(b+"audit.json")
+    assert check["matching_independent_calls"]==dict(cpu=72,cuda=72)
+    assert check["reference"]==r["source"] and check["source"]==x.pins[b+"result.json"]
+    z=r["summary"]
+    assert z["all"]["positions"]==dict(cpu=210768,cuda=210768)
+    rows=[]
+    for k,n,l in (("en",256,"GSM8K"),("zh",256,"Ape210K"),("science",256,"ARC Easy"),("scans",84,"Receipts"),("all",852,"All")):
+        t=z[k]
+        assert n==t["n"] and all(0<=m<=n for m in t["same"].values())
+        s=t["seconds"]
+        assert t["ratio"]==s["cpu"]/s["cuda"]
+        a=t["same"]
+        rows.append(textrow(l,n,a["cuts"],a["proposed"],a.get("choice_input","--"),
+              f'{s["cpu"]:.2f}',f'{s["cuda"]:.2f}'))
+    u=r["timing"]
+    assert all(m["calls"]==72 and len(m["seconds"])==3 and median(m["seconds"])==m["median_s"] for m in u.values())
+    ok=r["decision"]
+    assert ok["faster"]==(z["all"]["ratio"]>1 and u["cpu"]["median_s"]>u["cuda"]["median_s"])
+    assert ok["identical_answers"]==all(m["calls"]==m["reproduced"] for m in u.values())
+    assert ok["cuts_and_readings"]==all(g["same"][k]>=.99*g["n"] for a,g in z.items() if a!="all" for k in ("cuts","proposed"))
+    assert ok["photo"]==(ok["faster"] and ok["identical_answers"] and ok["cuts_and_readings"])
+    assert ok["can_reuse_choice"]==(ok["photo"] and z["all"]["same"]["choice_input"]==768)
+    return rows,dict(summary=z,timing=u,decision=ok)
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -3610,6 +3751,10 @@ def generate(inputs,directory):
     tables["print_views"],check["print_views"]=print_views(inputs)
     tables["direction_choices"],check["direction_choices"]=direction_choices(inputs)
     tables["writing_positions"],check["writing_positions"]=writing_positions(inputs)
+    tables["deskcounts"],check["deskcounts"]=deskcounts(inputs)
+    tables["branchcounts"],check["branchcounts"]=branchcounts(inputs)
+    tables["xprint"],check["xprint"]=xprint(inputs)
+    tables["cameradevice"],check["cameradevice"]=cameradevice(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,

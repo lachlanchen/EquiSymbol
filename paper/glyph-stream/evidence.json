@@ -1623,6 +1623,198 @@
         "recommend": false
       }
     },
+    "branchcounts": {
+      "fresh": {
+        "complete": 1260,
+        "joules": 3886.4224999999997,
+        "maps": 1260,
+        "remaining_s": 12.006334269419312,
+        "seconds": 16.221824346110225,
+        "through_first_s": 4.270281348377466,
+        "visible": 1260
+      },
+      "plane": {
+        "complete": 1260,
+        "joules": 3646.364,
+        "maps": 1260,
+        "remaining_s": 9.723898659460247,
+        "seconds": 13.863189350813627,
+        "through_first_s": 4.1599515695124865,
+        "visible": 1260
+      },
+      "split": {
+        "complete": 1153,
+        "joules": 2491.897,
+        "maps": 0,
+        "remaining_s": 6.342565402388573,
+        "seconds": 11.491768549196422,
+        "through_first_s": 5.09576440602541,
+        "visible": 1196
+      }
+    },
+    "cameradevice": {
+      "decision": {
+        "can_reuse_choice": true,
+        "cuts_and_readings": true,
+        "faster": true,
+        "identical_answers": true,
+        "photo": true
+      },
+      "summary": {
+        "all": {
+          "max_confidence": 0.0019822999999999924,
+          "n": 852,
+          "positions": {
+            "cpu": 210768,
+            "cuda": 210768
+          },
+          "ratio": 2.799091706296832,
+          "same": {
+            "arm": 768,
+            "choice_input": 768,
+            "crops": 852,
+            "cuts": 852,
+            "geometry": 852,
+            "positions": 852,
+            "proposed": 852,
+            "words": 852
+          },
+          "seconds": {
+            "cpu": 342.48189714737236,
+            "cuda": 122.35465396754444
+          },
+          "without_matching_positions": 0
+        },
+        "en": {
+          "max_confidence": 0.0009812999999999628,
+          "n": 256,
+          "positions": {
+            "cpu": 79662,
+            "cuda": 79662
+          },
+          "ratio": 3.503353367455784,
+          "same": {
+            "arm": 256,
+            "choice_input": 256,
+            "crops": 256,
+            "cuts": 256,
+            "geometry": 256,
+            "positions": 256,
+            "proposed": 256,
+            "words": 256
+          },
+          "seconds": {
+            "cpu": 73.33179337903857,
+            "cuda": 20.93188602104783
+          },
+          "without_matching_positions": 0
+        },
+        "scans": {
+          "max_confidence": 0.0019822999999999924,
+          "n": 84,
+          "positions": {
+            "cpu": 51714,
+            "cuda": 51714
+          },
+          "ratio": 2.144390009319029,
+          "same": {
+            "crops": 84,
+            "cuts": 84,
+            "geometry": 84,
+            "positions": 84,
+            "proposed": 84,
+            "words": 84
+          },
+          "seconds": {
+            "cpu": 153.2038048747927,
+            "cuda": 71.44400235451758
+          },
+          "without_matching_positions": 0
+        },
+        "science": {
+          "max_confidence": 2.780000000002225e-05,
+          "n": 256,
+          "positions": {
+            "cpu": 61923,
+            "cuda": 61923
+          },
+          "ratio": 4.123743965668042,
+          "same": {
+            "arm": 256,
+            "choice_input": 256,
+            "crops": 256,
+            "cuts": 256,
+            "geometry": 256,
+            "positions": 256,
+            "proposed": 256,
+            "words": 256
+          },
+          "seconds": {
+            "cpu": 88.00073527731001,
+            "cuda": 21.340009469538927
+          },
+          "without_matching_positions": 0
+        },
+        "zh": {
+          "max_confidence": 6.849999999991585e-05,
+          "n": 256,
+          "positions": {
+            "cpu": 17469,
+            "cuda": 17469
+          },
+          "ratio": 3.2349059540689513,
+          "same": {
+            "arm": 256,
+            "choice_input": 256,
+            "crops": 256,
+            "cuts": 256,
+            "geometry": 256,
+            "positions": 256,
+            "proposed": 256,
+            "words": 256
+          },
+          "seconds": {
+            "cpu": 27.945563616231084,
+            "cuda": 8.6387561224401
+          },
+          "without_matching_positions": 0
+        }
+      },
+      "timing": {
+        "cpu": {
+          "calls": 72,
+          "decisions": 9642,
+          "median_s": 31.66758538968861,
+          "per_image_pct_s": [
+            0.45388912996277214,
+            1.4908231236040592,
+            2.3802657059393826
+          ],
+          "reproduced": 72,
+          "seconds": [
+            32.248449083417654,
+            31.66758538968861,
+            31.055480625480413
+          ]
+        },
+        "cuda": {
+          "calls": 72,
+          "decisions": 9642,
+          "median_s": 26.745913065969944,
+          "per_image_pct_s": [
+            0.22329034125432373,
+            1.2748876959085464,
+            2.067729692161083
+          ],
+          "reproduced": 72,
+          "seconds": [
+            27.00570449605584,
+            26.703665578737855,
+            26.745913065969944
+          ]
+        }
+      }
+    },
     "caption_orders": {
       "decision": {
         "checks": {
@@ -3921,6 +4113,30 @@
         220,
         9
       ]
+    },
+    "deskcounts": {
+      "about": {
+        "adapter": "ee2c053505d10cb04c78d5857ada64be55ab8499fdc4b79e294b7f01e7e20462",
+        "base": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+        "components": {
+          "adapter": 2605056,
+          "backbone": 2127532032,
+          "line_reader": 4044182
+        },
+        "continuation": "live page CUDA",
+        "decision_bytes": 16,
+        "detector": "line reader on CPU",
+        "device": "cuda:0",
+        "edition": "page",
+        "model": "page",
+        "page_update": "write",
+        "parameters": 2134181270,
+        "pointer": null,
+        "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "source": "Qwen/Qwen3-VL-2B-Instruct"
+      },
+      "examples": 8,
+      "source_crops": 76906
     },
     "destinations": {
       "eligibility": {
@@ -19661,6 +19877,299 @@
           124720.43120642133
         ]
       }
+    },
+    "xprint": {
+      "en": {
+        "relaxed": {
+          "batched": {
+            "choice": 90,
+            "ci": [
+              0.09375,
+              0.2734375
+            ],
+            "delta": 0.1875,
+            "gained": 32,
+            "lost": 8,
+            "photo": 66
+          },
+          "change": -0.03125,
+          "interval": [
+            -0.1328125,
+            0.0703125
+          ],
+          "joint": [
+            [
+              2,
+              6,
+              0
+            ],
+            [
+              2,
+              72,
+              14
+            ],
+            [
+              0,
+              22,
+              10
+            ]
+          ],
+          "n": 128,
+          "single": {
+            "choice": 96,
+            "ci": [
+              0.078125,
+              0.234375
+            ],
+            "delta": 0.15625,
+            "gained": 24,
+            "lost": 4,
+            "photo": 76
+          }
+        },
+        "repeated": 6,
+        "strict": {
+          "batched": {
+            "choice": 44,
+            "ci": [
+              0.1328125,
+              0.3203125
+            ],
+            "delta": 0.2265625,
+            "gained": 36,
+            "lost": 7,
+            "photo": 15
+          },
+          "change": -0.5078125,
+          "interval": [
+            -0.640625,
+            -0.375
+          ],
+          "joint": [
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              18,
+              65,
+              2
+            ],
+            [
+              16,
+              20,
+              0
+            ]
+          ],
+          "n": 128,
+          "single": {
+            "choice": 4,
+            "ci": [
+              -0.3671875,
+              -0.1953125
+            ],
+            "delta": -0.28125,
+            "gained": 2,
+            "lost": 38,
+            "photo": 40
+          }
+        }
+      },
+      "science": {
+        "relaxed": {
+          "batched": {
+            "choice": 114,
+            "ci": [
+              -0.0390625,
+              0.0546875
+            ],
+            "delta": 0.0078125,
+            "gained": 5,
+            "lost": 4,
+            "photo": 113
+          },
+          "change": 0.0625,
+          "interval": [
+            0.0078125,
+            0.125
+          ],
+          "joint": [
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              111,
+              7
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "n": 128,
+          "single": {
+            "choice": 118,
+            "ci": [
+              0.0234375,
+              0.125
+            ],
+            "delta": 0.0703125,
+            "gained": 10,
+            "lost": 1,
+            "photo": 109
+          }
+        },
+        "repeated": 30,
+        "strict": {
+          "batched": {
+            "choice": 112,
+            "ci": [
+              0.0,
+              0.125
+            ],
+            "delta": 0.0625,
+            "gained": 13,
+            "lost": 5,
+            "photo": 104
+          },
+          "change": 0.078125,
+          "interval": [
+            -0.0078125,
+            0.1640625
+          ],
+          "joint": [
+            [
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              93,
+              17
+            ],
+            [
+              0,
+              12,
+              1
+            ]
+          ],
+          "n": 128,
+          "single": {
+            "choice": 18,
+            "ci": [
+              0.0859375,
+              0.203125
+            ],
+            "delta": 0.140625,
+            "gained": 18,
+            "lost": 0,
+            "photo": 0
+          }
+        }
+      },
+      "zh": {
+        "relaxed": {
+          "batched": {
+            "choice": 94,
+            "ci": [
+              0.1953125,
+              0.3671875
+            ],
+            "delta": 0.28125,
+            "gained": 38,
+            "lost": 2,
+            "photo": 58
+          },
+          "change": 0.015625,
+          "interval": [
+            -0.1015625,
+            0.125
+          ],
+          "joint": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              63,
+              23
+            ],
+            [
+              4,
+              13,
+              21
+            ]
+          ],
+          "n": 128,
+          "single": {
+            "choice": 86,
+            "ci": [
+              0.203125,
+              0.390625
+            ],
+            "delta": 0.296875,
+            "gained": 44,
+            "lost": 6,
+            "photo": 48
+          }
+        },
+        "repeated": 15,
+        "strict": {
+          "batched": {
+            "choice": 61,
+            "ci": [
+              0.3203125,
+              0.4921875
+            ],
+            "delta": 0.40625,
+            "gained": 52,
+            "lost": 0,
+            "photo": 9
+          },
+          "change": -0.484375,
+          "interval": [
+            -0.6015625,
+            -0.375
+          ],
+          "joint": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              67,
+              1
+            ],
+            [
+              10,
+              35,
+              7
+            ]
+          ],
+          "n": 128,
+          "single": {
+            "choice": 16,
+            "ci": [
+              -0.15625,
+              0.0
+            ],
+            "delta": -0.078125,
+            "gained": 8,
+            "lost": 18,
+            "photo": 26
+          }
+        }
+      }
     }
   },
   "checks": {
@@ -19737,9 +20246,9 @@
     "anticipating.tex": "c7518690933c4f9cf0137bffb68680afe20f72206916473bd99ab63276697423",
     "anticipation.tex": "5896eb952e1cff2c2cdffd8c9e0090c574d1068e4e147a8d85f6b3245ff5cac0",
     "blurred.tex": "e96244c70ca743f5ba4bcb10789823a52f17351074c691b602f5a45115b2b7ec",
-    "body.tex": "c3281f60e3499328467c78961fe9d1493f096f845628907c31984c83bed19cdd",
+    "body.tex": "f3e653a79222b53bc89f62f5570292834d4246fba364bca3da8166ea331e895b",
     "bookfields.tex": "46030d77b051944575184f79fc058044214cb5feb80c5ccb03a0c71132ca47ca",
-    "build.py": "0c5b8cb1945427f4566083ccbce903f46235d330c1e816c950217ae3907affac",
+    "build.py": "44f46b9437a6b648db3070c1c17704d7c5dfeaa9fe737dbf344c48e8f40971f6",
     "camera.tex": "ecc339b1511d954a00bc8ae81b2d00274e8d32c723602b42d4b0178b6370c6ed",
     "carryover.tex": "9555f5fcf7604c9d973195d61a00ac25203e58c702c6f70c21929ab735b1564b",
     "checks.tex": "ffcdfdd0f90e2c404878c3de8baddecef97881553383145b6b6ed3fb53f690a5",
@@ -19752,7 +20261,7 @@
     "declining.tex": "93531cea8c1f849c89214f643ad416d6a0d1b8031a02eccd7820565e63cea981",
     "digits.tex": "03f11ed00403d20d53d6218b60ea21a6bf31536474701fc1dab72bd6ded7036a",
     "directions.tex": "56e2de4f47125f760268fe4e204c7ef4751e317b40ea9a6cfdcc4ea9e71f9fe1",
-    "discussion.tex": "06539b21eebf554cb5c77d752ecaa8eb1ed565bc77b66f21011687611ce7878c",
+    "discussion.tex": "4c01f131929896fb5393d4947b19fa1c0b9f73bd4a44b00dee67c8a17e21736a",
     "drawingorder.tex": "61ffa50af9738d3b23d81dbabb56bf0feb6a5ada0774e06afb0730ab773fccd4",
     "editableletters.tex": "6c2377a455df4e7bc71745f4adc497c5f8041b90a303702c6427dc2ee8e3723b",
     "editing.tex": "d6bc702287cbef23ee05ff4a23b3a17f4e386bdc1386d6e0c51ef37f08bb86c0",
@@ -19771,7 +20280,9 @@
     "inscriptions.tex": "fe56ab3ff5f553d8d7ff57b8a3401895264191eb9a6c929529d7bcd94f3db282",
     "insidepictures.tex": "7069f6f81b557d2bde6fe27ea25d3bc8eb00b79b8365c70d3b8f45864b25d196",
     "insidereply.tex": "6e5fcf7c73da113f7d9099644dc65da39b6d6e238c3777865c00b96bc54e6f16",
+    "installeddesk.tex": "85752ea6afa87d998ca832268862a0b45da6bd1aa7e5235e577a93071cd5ec85",
     "jointend.tex": "4cce8a20cbe0c14b3c68ba5029e44b5ce50c3b1defc8e5433f2c58199d6e69a0",
+    "keptpage.tex": "889cdb2c4f4279311c5799515f65b52007742a9784f85acae86729a6a5c5efe9",
     "lateanswers.tex": "f07985db86d9dbdc5bcfb581cb7dfcccee66f4bd51e501193a725bb53b2e5784",
     "latent.tex": "59ce81d893c9d3df6ecd5002c7d7fc29d3b7d2239ce5752b862ec054815df3fa",
     "learning.tex": "f824cb3800ef066eeae7b64f0c0dad5e3fe164d32de99219116a390f9c84ba30",
@@ -19779,7 +20290,7 @@
     "lexicalcontext.tex": "9fcefeb8778a8cd4e1c400bf3f58c766aa9a8e4fb5532ed88ffa095c41150c6d",
     "linecost.tex": "63c2c12ec43f2932b93f210966a6b62b91277878d98400489ba19775174f9fb2",
     "locating.tex": "c61412466b1df2d36d77eefdc2954c6246a6eb1e4d938c2eb2728764cf09b7d0",
-    "measure.py": "c664f1375be2f2734e1f78f999d90e6fd4813f7e3ec5daaa7490b7c6e4438ab3",
+    "measure.py": "9ead60c267d04c88b3d305ac767818484ac1bc0f3675b698e4be0f08a88364bb",
     "measurecarry.tex": "770b10881f9f7b7b919231e135f026faaa0e804e3cff9c9410ad10cda4e01b91",
     "measurefootprint.tex": "a87bccfe957488a2c02e2ad0bdc5135b398625195b89698c62e46d78219b4f09",
     "measurelanguage.tex": "3800d02417e6422b49fd581b7ac0eff4aeb920677d5e6c4ba3c0158636f0259a",
@@ -19787,6 +20298,7 @@
     "mentor.tex": "9056848a996a7d108481067c63e057e7c789e517aaab78af8e726a179154733f",
     "methods.tex": "9c460572add95d8477c1f03a5a2dd9faff94c8850707ed8e36221cabd687d33d",
     "missingwords.tex": "7af1dc53c65acc2ddedaa0c8eb8108c9119eae888eaf05e021058eeb16d48521",
+    "movingreader.tex": "3b6c5a62494f22e13c830d9b1ae9402fcc5d6bb24513769d1ab3101d57fe1bfb",
     "naming.tex": "b96641c5d390f3f27088de89ce15704d8b8e2e4af34ac393c1491470d1bc21e9",
     "nature.tex": "48330f40331cbb58d17d00dda0bcfc1e3f7a2527366b0586ef8ef05f0e9178f0",
     "neurips.tex": "6cd6ce38b5c61c8c65258956dd6b50704f492e3dc463fb14641535b64e250489",
@@ -19810,8 +20322,8 @@
     "reader.tex": "833d000a406cc42e63c641a36d30cc7e798580e3e1229579ffe247104de00b5e",
     "reading_passages.tex": "3cb4991854a9666eddd8c79950781d953bbedddb9173b2693ceaa8251f2ad67b",
     "readinghistory.tex": "42269f7e63adf4ce5840ad3bccf74a58a5bafba5033a7f215522155ffd807366",
-    "readingprint.tex": "e50ae67c2d55077689ea61aa22cea5c35e3cdcf5559d17817f4fc25336cef272",
-    "references.tex": "53ea0f1a66427b4ef4fa3a9e7aac0eba05cef283168d3c5e09ad79dee9d2508d",
+    "readingprint.tex": "42aef6f6ab5b7a5b2c01abb53f2ce1d63589c27fac01d2636fd9ce1be949db49",
+    "references.tex": "abe5576c877f1f03fc23fa3ca461bca36cf5e74dc6eab05cd16a6b8ff9c3ab92",
     "reopening.tex": "1e542a684b263805eaf49ba61f709fed376256fb195c8f87241527da7c66176d",
     "reporting.tex": "ef4a8df7a42a7d8b215c1042914dbe063b4d7a35e5fd3e548228e3253891c754",
     "restoration.tex": "969d9dd159fdd3f81452a702d7dd74280a51f03a62422284963db321c319429b",
@@ -19829,10 +20341,11 @@
     "shorterrun.tex": "ca678ae18b14fa0d7a119141d244b035b63ae9d3111b407e0832994ce23074ca",
     "singleton.tex": "a241a439363e568927e8c8b3ac8b0a1e0e588fe83a943ba5e116081e1fec8463",
     "site.tex": "962db97b3a08566fc127e0489fed71cc9d92e2b8be6ff39d7ec4ced73eae1590",
-    "sources.json": "94611b0558cf69c8832024e930206ff8db5d925c1a10c2f68139b8f7ed1891ed",
+    "sources.json": "43986b4ac2a3bb5b93abf4052089ffff03f56d134934f94ecf3c8b7f4e643522",
     "students.tex": "41a2c8727397c572e1722fcb6800158b214820f394f520f77385f2727b75ac3b",
     "subjects.tex": "914b48c069fc74dca2c2373305a3187e12d31df58d32312fc7abcfdb0c1553bc",
     "tiedstudy.tex": "bcea93ea803063b4957b168b3fc4af6d97c321d97303733337a7edab49315d4e",
+    "transferringview.tex": "754b6d7ee59a90292bd4be0f6555db1ca3ee263954112dafeefba3d2745a7914",
     "twodestinations.tex": "148fcd8000347eb61143d9f542ed01bf9c6a1501aca07230a703a9c1fc2d4b32",
     "twofonts.tex": "d74554c5cc84564d0e8af41f586defb10e5eaffc9cf92d7c451b7adffe670aec",
     "tworeadings.tex": "e840e737d9ab31ef6cbc12db45fd645f144c7e3e2fc8ae22632fe7c0367ceb6d",
@@ -19909,8 +20422,10 @@
         "https://arxiv.org/abs/1910.07475",
         "https://arxiv.org/abs/1910.11856",
         "https://arxiv.org/abs/1911.06258",
+        "https://arxiv.org/abs/2009.11506",
         "https://arxiv.org/abs/2103.14030",
         "https://arxiv.org/abs/2106.09685",
+        "https://arxiv.org/abs/2110.14168",
         "https://arxiv.org/abs/2203.10244",
         "https://arxiv.org/abs/2203.12119",
         "https://arxiv.org/abs/2205.05638",
@@ -19926,11 +20441,14 @@
         "https://arxiv.org/abs/2404.19737",
         "https://arxiv.org/abs/2503.16870",
         "https://arxiv.org/abs/2511.21631",
+        "https://arxiv.org/abs/2512.08923",
         "https://arxiv.org/abs/2512.10942",
         "https://arxiv.org/abs/2602.19870",
         "https://arxiv.org/abs/2602.22617",
+        "https://arxiv.org/abs/2603.09095",
         "https://arxiv.org/abs/2604.18464",
         "https://arxiv.org/abs/2605.03245",
+        "https://arxiv.org/abs/2608.04726",
         "https://arxiv.org/abs/2608.27370",
         "https://arxiv.org/abs/2610.39302",
         "https://arxiv.org/abs/2611.22820",
@@ -19964,6 +20482,7 @@
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/follow-ink/examples/printed-0.png",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/follow-ink/method.md",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/illustrated-order/README.md",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/independent-reading",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/inline-glyphs",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/jepa",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/jepa/semantics",
@@ -19980,9 +20499,12 @@
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/parallel-reading/README.md",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/predictable-marks/README.md",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/print-reading/wording.json",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/print-transfer/protocol.md",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/public-reader/README.md",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reader-access",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-ahead",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-intention/README.md",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-speed/audit.json",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/theory",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-anchor",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-boundaries/",
@@ -20019,7 +20541,7 @@
         "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c35986bc1ee29b31c1011481b77fe540-Abstract-Conference.html",
         "https://www.jmlr.org/papers/v13/gretton12a.html"
       ],
-      "original_images": 74,
+      "original_images": 88,
       "pages": {
         "1": {
           "links": 3,
@@ -20096,7 +20618,7 @@
         "11": {
           "links": 15,
           "pictures": [],
-          "words": 522
+          "words": 523
         },
         "12": {
           "links": 0,
@@ -20396,16 +20918,21 @@
           "words": 423
         },
         "64": {
-          "links": 1,
+          "links": 4,
           "pictures": [],
-          "words": 534
+          "words": 537
         },
         "65": {
-          "links": 1,
+          "links": 5,
           "pictures": [],
-          "words": 472
+          "words": 541
         },
         "66": {
+          "links": 0,
+          "pictures": [],
+          "words": 456
+        },
+        "67": {
           "links": 2,
           "pictures": [
             "dba3f5d794d3939b816308dc92f931826f076dd3126cd3b6064e2a51a4c3abb0",
@@ -20414,24 +20941,24 @@
             "84b8d60f8df351c0021f1ff008ac4aa59cfa33e18494677315cf11383cbb282d",
             "a7baac0c0d6df53116d3057a2a20cf0540d7cbf9a404b33f3fed60aec1f9679b"
           ],
-          "words": 333
-        },
-        "67": {
-          "links": 4,
-          "pictures": [],
-          "words": 601
+          "words": 433
         },
         "68": {
           "links": 6,
           "pictures": [],
-          "words": 505
+          "words": 566
         },
         "69": {
-          "links": 1,
+          "links": 4,
           "pictures": [],
-          "words": 522
+          "words": 465
         },
         "70": {
+          "links": 1,
+          "pictures": [],
+          "words": 588
+        },
+        "71": {
           "links": 4,
           "pictures": [
             "83d1c216cf7fb478ae4dd414525e7ac1680503a80a4e8632da68fce1c1441e7c",
@@ -20441,10 +20968,10 @@
             "7f29b2ee11366d9be222446e5b6d31188262847f158c587e9bc16c3b823c4662",
             "f13347834a0d57daef69aa1a317284b26e648abb4799bce1312f2fdbab7c1389"
           ],
-          "words": 379
+          "words": 376
         },
-        "71": {
-          "links": 2,
+        "72": {
+          "links": 4,
           "pictures": [
             "83d1c216cf7fb478ae4dd414525e7ac1680503a80a4e8632da68fce1c1441e7c",
             "f8c33da7ade812c11cc41d7c3fca6b408d9d147111246db7dfdd4993c37cbdbc",
@@ -20452,10 +20979,10 @@
             "eba357e49fbcd212cb7219fa71bf5cb91ce95b465f4a1149687621be8d99b43b",
             "e334aaa19b2d1a7d5261338aacf5d273e94aee947cae81646d7196002812b11f"
           ],
-          "words": 384
+          "words": 374
         },
-        "72": {
-          "links": 2,
+        "73": {
+          "links": 0,
           "pictures": [
             "24b649a07bcd2277ad0d57d9f4cc07a8b7c3f8befbfd3a9c71de8c434ad2f14a",
             "4187de7a235bdca5b8760102bd48cc999770b4d4c8fda90c2ef338a13d004978",
@@ -20464,225 +20991,255 @@
             "fc422405898146edd96f2ff25b57d74c974bf4b488c234fe228f1f689a9a8964",
             "726ee0e131decf2c76279d5238f64204bb4349cea54e6e610c34b4c63c4bf33f"
           ],
-          "words": 340
-        },
-        "73": {
-          "links": 1,
-          "pictures": [],
-          "words": 526
+          "words": 384
         },
         "74": {
-          "links": 0,
+          "links": 1,
           "pictures": [],
-          "words": 510
+          "words": 466
         },
         "75": {
           "links": 0,
           "pictures": [],
-          "words": 522
+          "words": 562
         },
         "76": {
+          "links": 0,
+          "pictures": [],
+          "words": 354
+        },
+        "77": {
           "links": 1,
           "pictures": [],
           "words": 344
         },
-        "77": {
+        "78": {
           "links": 2,
           "pictures": [],
           "words": 390
         },
-        "78": {
+        "79": {
           "links": 3,
           "pictures": [],
           "words": 431
         },
-        "79": {
+        "80": {
           "links": 0,
           "pictures": [],
           "words": 375
         },
-        "80": {
+        "81": {
+          "links": 1,
+          "pictures": [
+            "afd5e00c118ceb8ca2fdb46a3b16cb9b3a9b48d636acd8b0d40c73a44bd31b64",
+            "6b55c30b3dba3f4bd71ab34f97590622344427126e8f7025859270e02286616a",
+            "b91757c2043efc45d54428ce8a5a9a4a2852c7ad4d8529b688f99c607510428a",
+            "97c5111d66156ee49528137c9ad91d1e2d49a5e64be3b8d2a8f82975839ac005",
+            "7b1b044b06e5d31239305071a59585e24010f65f74862912bf214a786a0f9e97",
+            "2a3c9592a19b65b03a790a6f897dc4b81b0a14ffb433a6d74b74c31ca87647f1",
+            "2a13fea3c09ae3d3167291fb53d81f0e75686144cf021bf3a734f4aa7f762106",
+            "0c7487c74e84b8970281933f4a671d926ee5099f85218500a403194b04cc2045",
+            "57d89318e64a2ed6327f56e10b8bc10aa89924d80b773a9b0a8ab35b9285b13d",
+            "e41e276e0268a2565fe5736b31c994c20a601180fe443e06b924159b181b7c35",
+            "e41e276e0268a2565fe5736b31c994c20a601180fe443e06b924159b181b7c35",
+            "cb8c6e8c84ccfee5cf0222b8e7a8c6248d3791ce94b53a2a472af1a9c03f0296",
+            "6eb792b1719b8dae6777a5976e323623afc76c613eccd627933867d24a421073",
+            "28c214fc453d49fd98a8c482698d137f69c11d7e49a7734db3055c231872dd10"
+          ],
+          "words": 284
+        },
+        "82": {
+          "links": 1,
+          "pictures": [],
+          "words": 354
+        },
+        "83": {
+          "links": 1,
+          "pictures": [],
+          "words": 360
+        },
+        "84": {
           "links": 1,
           "pictures": [],
           "words": 583
         },
-        "81": {
+        "85": {
           "links": 0,
           "pictures": [],
           "words": 348
         },
-        "82": {
+        "86": {
           "links": 0,
           "pictures": [],
           "words": 344
         },
-        "83": {
+        "87": {
           "links": 3,
           "pictures": [],
           "words": 449
         },
-        "84": {
+        "88": {
           "links": 0,
           "pictures": [],
           "words": 465
         },
-        "85": {
+        "89": {
           "links": 0,
           "pictures": [],
           "words": 477
         },
-        "86": {
+        "90": {
           "links": 0,
           "pictures": [],
           "words": 469
         },
-        "87": {
+        "91": {
           "links": 1,
           "pictures": [],
           "words": 420
         },
-        "88": {
+        "92": {
           "links": 3,
           "pictures": [],
           "words": 466
         },
-        "89": {
+        "93": {
           "links": 0,
           "pictures": [],
           "words": 336
         },
-        "90": {
+        "94": {
           "links": 0,
           "pictures": [],
           "words": 440
         },
-        "91": {
+        "95": {
           "links": 0,
           "pictures": [],
           "words": 409
         },
-        "92": {
+        "96": {
           "links": 2,
           "pictures": [],
           "words": 414
         },
-        "93": {
+        "97": {
           "links": 0,
           "pictures": [],
           "words": 495
         },
-        "94": {
+        "98": {
           "links": 0,
           "pictures": [],
           "words": 375
         },
-        "95": {
+        "99": {
           "links": 0,
           "pictures": [],
           "words": 322
         },
-        "96": {
+        "100": {
           "links": 6,
           "pictures": [],
           "words": 415
         },
-        "97": {
+        "101": {
           "links": 0,
           "pictures": [],
           "words": 391
         },
-        "98": {
+        "102": {
           "links": 0,
           "pictures": [],
           "words": 400
         },
-        "99": {
-          "links": 0,
-          "pictures": [],
-          "words": 386
-        },
-        "100": {
-          "links": 0,
-          "pictures": [],
-          "words": 433
-        },
-        "101": {
-          "links": 0,
-          "pictures": [],
-          "words": 410
-        },
-        "102": {
-          "links": 3,
-          "pictures": [],
-          "words": 386
-        },
         "103": {
-          "links": 1,
+          "links": 0,
           "pictures": [],
-          "words": 351
+          "words": 386
         },
         "104": {
           "links": 0,
           "pictures": [],
-          "words": 364
+          "words": 433
         },
         "105": {
           "links": 0,
           "pictures": [],
-          "words": 340
+          "words": 410
         },
         "106": {
-          "links": 0,
+          "links": 3,
           "pictures": [],
-          "words": 379
+          "words": 386
         },
         "107": {
-          "links": 3,
-          "pictures": [],
-          "words": 401
-        },
-        "108": {
-          "links": 3,
-          "pictures": [],
-          "words": 464
-        },
-        "109": {
           "links": 1,
           "pictures": [],
-          "words": 434
+          "words": 351
+        },
+        "108": {
+          "links": 0,
+          "pictures": [],
+          "words": 364
+        },
+        "109": {
+          "links": 0,
+          "pictures": [],
+          "words": 340
         },
         "110": {
           "links": 0,
           "pictures": [],
-          "words": 337
+          "words": 379
         },
         "111": {
+          "links": 3,
+          "pictures": [],
+          "words": 401
+        },
+        "112": {
+          "links": 3,
+          "pictures": [],
+          "words": 464
+        },
+        "113": {
+          "links": 1,
+          "pictures": [],
+          "words": 434
+        },
+        "114": {
+          "links": 0,
+          "pictures": [],
+          "words": 337
+        },
+        "115": {
           "links": 0,
           "pictures": [],
           "words": 376
         },
-        "112": {
+        "116": {
           "links": 0,
           "pictures": [],
           "words": 414
         },
-        "113": {
+        "117": {
           "links": 28,
           "pictures": [],
           "words": 385
         },
-        "114": {
+        "118": {
           "links": 27,
           "pictures": [],
           "words": 426
         },
-        "115": {
-          "links": 8,
+        "119": {
+          "links": 17,
           "pictures": [],
-          "words": 112
+          "words": 223
         }
       },
-      "sha256": "fb4824a1bb51352bcc9c69b9cb88840a1a024c8cfbea6c468c32c2a1aa753cae"
+      "sha256": "e83510db1a3450b4d981db386dbf7a2235cc77814fc192d846fd612721cf8952"
     },
     "neurips": {
       "links": [
@@ -20714,8 +21271,10 @@
         "https://arxiv.org/abs/1910.07475",
         "https://arxiv.org/abs/1910.11856",
         "https://arxiv.org/abs/1911.06258",
+        "https://arxiv.org/abs/2009.11506",
         "https://arxiv.org/abs/2103.14030",
         "https://arxiv.org/abs/2106.09685",
+        "https://arxiv.org/abs/2110.14168",
         "https://arxiv.org/abs/2203.10244",
         "https://arxiv.org/abs/2203.12119",
         "https://arxiv.org/abs/2205.05638",
@@ -20731,11 +21290,14 @@
         "https://arxiv.org/abs/2404.19737",
         "https://arxiv.org/abs/2503.16870",
         "https://arxiv.org/abs/2511.21631",
+        "https://arxiv.org/abs/2512.08923",
         "https://arxiv.org/abs/2512.10942",
         "https://arxiv.org/abs/2602.19870",
         "https://arxiv.org/abs/2602.22617",
+        "https://arxiv.org/abs/2603.09095",
         "https://arxiv.org/abs/2604.18464",
         "https://arxiv.org/abs/2605.03245",
+        "https://arxiv.org/abs/2608.04726",
         "https://arxiv.org/abs/2608.27370",
         "https://arxiv.org/abs/2610.39302",
         "https://arxiv.org/abs/2611.22820",
@@ -20771,6 +21333,7 @@
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/follow-ink/examples/printed-0.png",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/follow-ink/method.md",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/illustrated-order/README.md",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/independent-reading",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/inline-glyphs",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/jepa",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/jepa/semantics",
@@ -20787,9 +21350,12 @@
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/parallel-reading/README.md",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/predictable-marks/README.md",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/print-reading/wording.json",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/print-transfer/protocol.md",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/public-reader/README.md",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reader-access",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-ahead",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-intention/README.md",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/reading-speed/audit.json",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/theory",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-anchor",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/visual-boundaries/",
@@ -20827,7 +21393,7 @@
         "https://proceedings.neurips.cc/paper_files/paper/2024/hash/c35986bc1ee29b31c1011481b77fe540-Abstract-Conference.html",
         "https://www.jmlr.org/papers/v13/gretton12a.html"
       ],
-      "original_images": 74,
+      "original_images": 88,
       "pages": {
         "1": {
           "links": 1,
@@ -20894,7 +21460,7 @@
         "9": {
           "links": 15,
           "pictures": [],
-          "words": 525
+          "words": 526
         },
         "10": {
           "links": 34,
@@ -20902,9 +21468,9 @@
           "words": 491
         },
         "11": {
-          "links": 29,
+          "links": 38,
           "pictures": [],
-          "words": 432
+          "words": 543
         },
         "12": {
           "links": 0,
@@ -21134,17 +21700,22 @@
           "words": 630
         },
         "50": {
-          "links": 1,
+          "links": 4,
           "pictures": [],
-          "words": 594
+          "words": 597
         },
         "51": {
-          "links": 2,
+          "links": 5,
           "pictures": [],
-          "words": 637
+          "words": 658
         },
         "52": {
           "links": 2,
+          "pictures": [],
+          "words": 591
+        },
+        "53": {
+          "links": 3,
           "pictures": [
             "dba3f5d794d3939b816308dc92f931826f076dd3126cd3b6064e2a51a4c3abb0",
             "ee082cdb28e25d05bd80666e8ce2278204dfea6d84986d0d93412040c0007b76",
@@ -21152,19 +21723,19 @@
             "84b8d60f8df351c0021f1ff008ac4aa59cfa33e18494677315cf11383cbb282d",
             "a7baac0c0d6df53116d3057a2a20cf0540d7cbf9a404b33f3fed60aec1f9679b"
           ],
-          "words": 469
-        },
-        "53": {
-          "links": 6,
-          "pictures": [],
-          "words": 718
+          "words": 530
         },
         "54": {
-          "links": 5,
+          "links": 7,
           "pictures": [],
-          "words": 566
+          "words": 674
         },
         "55": {
+          "links": 2,
+          "pictures": [],
+          "words": 636
+        },
+        "56": {
           "links": 4,
           "pictures": [
             "83d1c216cf7fb478ae4dd414525e7ac1680503a80a4e8632da68fce1c1441e7c",
@@ -21174,9 +21745,9 @@
             "7f29b2ee11366d9be222446e5b6d31188262847f158c587e9bc16c3b823c4662",
             "f13347834a0d57daef69aa1a317284b26e648abb4799bce1312f2fdbab7c1389"
           ],
-          "words": 604
+          "words": 519
         },
-        "56": {
+        "57": {
           "links": 4,
           "pictures": [
             "83d1c216cf7fb478ae4dd414525e7ac1680503a80a4e8632da68fce1c1441e7c",
@@ -21185,10 +21756,10 @@
             "eba357e49fbcd212cb7219fa71bf5cb91ce95b465f4a1149687621be8d99b43b",
             "e334aaa19b2d1a7d5261338aacf5d273e94aee947cae81646d7196002812b11f"
           ],
-          "words": 486
+          "words": 505
         },
-        "57": {
-          "links": 2,
+        "58": {
+          "links": 1,
           "pictures": [
             "24b649a07bcd2277ad0d57d9f4cc07a8b7c3f8befbfd3a9c71de8c434ad2f14a",
             "4187de7a235bdca5b8760102bd48cc999770b4d4c8fda90c2ef338a13d004978",
@@ -21197,155 +21768,175 @@
             "fc422405898146edd96f2ff25b57d74c974bf4b488c234fe228f1f689a9a8964",
             "726ee0e131decf2c76279d5238f64204bb4349cea54e6e610c34b4c63c4bf33f"
           ],
-          "words": 439
-        },
-        "58": {
-          "links": 1,
-          "pictures": [],
-          "words": 630
+          "words": 481
         },
         "59": {
           "links": 0,
           "pictures": [],
-          "words": 601
+          "words": 631
         },
         "60": {
-          "links": 3,
-          "pictures": [],
-          "words": 609
-        },
-        "61": {
-          "links": 3,
-          "pictures": [],
-          "words": 549
-        },
-        "62": {
-          "links": 0,
-          "pictures": [],
-          "words": 623
-        },
-        "63": {
           "links": 1,
           "pictures": [],
-          "words": 596
+          "words": 662
         },
-        "64": {
-          "links": 0,
+        "61": {
+          "links": 2,
           "pictures": [],
-          "words": 567
+          "words": 575
         },
-        "65": {
+        "62": {
           "links": 3,
           "pictures": [],
-          "words": 647
+          "words": 588
+        },
+        "63": {
+          "links": 0,
+          "pictures": [
+            "afd5e00c118ceb8ca2fdb46a3b16cb9b3a9b48d636acd8b0d40c73a44bd31b64",
+            "6b55c30b3dba3f4bd71ab34f97590622344427126e8f7025859270e02286616a",
+            "b91757c2043efc45d54428ce8a5a9a4a2852c7ad4d8529b688f99c607510428a",
+            "97c5111d66156ee49528137c9ad91d1e2d49a5e64be3b8d2a8f82975839ac005",
+            "7b1b044b06e5d31239305071a59585e24010f65f74862912bf214a786a0f9e97",
+            "2a3c9592a19b65b03a790a6f897dc4b81b0a14ffb433a6d74b74c31ca87647f1",
+            "2a13fea3c09ae3d3167291fb53d81f0e75686144cf021bf3a734f4aa7f762106",
+            "0c7487c74e84b8970281933f4a671d926ee5099f85218500a403194b04cc2045",
+            "57d89318e64a2ed6327f56e10b8bc10aa89924d80b773a9b0a8ab35b9285b13d",
+            "e41e276e0268a2565fe5736b31c994c20a601180fe443e06b924159b181b7c35",
+            "e41e276e0268a2565fe5736b31c994c20a601180fe443e06b924159b181b7c35",
+            "cb8c6e8c84ccfee5cf0222b8e7a8c6248d3791ce94b53a2a472af1a9c03f0296",
+            "6eb792b1719b8dae6777a5976e323623afc76c613eccd627933867d24a421073",
+            "28c214fc453d49fd98a8c482698d137f69c11d7e49a7734db3055c231872dd10"
+          ],
+          "words": 448
+        },
+        "64": {
+          "links": 2,
+          "pictures": [],
+          "words": 545
+        },
+        "65": {
+          "links": 2,
+          "pictures": [],
+          "words": 642
         },
         "66": {
           "links": 0,
           "pictures": [],
-          "words": 714
+          "words": 536
         },
         "67": {
-          "links": 0,
-          "pictures": [],
-          "words": 573
-        },
-        "68": {
-          "links": 1,
-          "pictures": [],
-          "words": 553
-        },
-        "69": {
           "links": 3,
           "pictures": [],
-          "words": 599
+          "words": 572
+        },
+        "68": {
+          "links": 0,
+          "pictures": [],
+          "words": 687
+        },
+        "69": {
+          "links": 0,
+          "pictures": [],
+          "words": 694
         },
         "70": {
-          "links": 0,
+          "links": 1,
           "pictures": [],
-          "words": 601
+          "words": 505
         },
         "71": {
-          "links": 0,
+          "links": 3,
           "pictures": [],
-          "words": 498
+          "words": 675
         },
         "72": {
-          "links": 2,
+          "links": 0,
           "pictures": [],
-          "words": 604
+          "words": 631
         },
         "73": {
           "links": 0,
           "pictures": [],
-          "words": 659
+          "words": 517
         },
         "74": {
-          "links": 6,
+          "links": 2,
           "pictures": [],
-          "words": 617
+          "words": 586
         },
         "75": {
           "links": 0,
           "pictures": [],
-          "words": 620
+          "words": 629
         },
         "76": {
-          "links": 0,
+          "links": 6,
           "pictures": [],
-          "words": 589
+          "words": 639
         },
         "77": {
           "links": 0,
           "pictures": [],
-          "words": 658
+          "words": 563
         },
         "78": {
-          "links": 4,
+          "links": 0,
           "pictures": [],
-          "words": 575
+          "words": 572
         },
         "79": {
           "links": 0,
           "pictures": [],
-          "words": 582
+          "words": 622
         },
         "80": {
           "links": 0,
           "pictures": [],
-          "words": 548
+          "words": 569
         },
         "81": {
-          "links": 3,
+          "links": 4,
           "pictures": [],
-          "words": 642
+          "words": 608
         },
         "82": {
-          "links": 3,
-          "pictures": [],
-          "words": 721
-        },
-        "83": {
-          "links": 1,
-          "pictures": [],
-          "words": 711
-        },
-        "84": {
           "links": 0,
           "pictures": [],
-          "words": 115
+          "words": 517
+        },
+        "83": {
+          "links": 0,
+          "pictures": [],
+          "words": 569
+        },
+        "84": {
+          "links": 5,
+          "pictures": [],
+          "words": 664
         },
         "85": {
+          "links": 2,
+          "pictures": [],
+          "words": 710
+        },
+        "86": {
+          "links": 0,
+          "pictures": [],
+          "words": 641
+        },
+        "87": {
           "links": 0,
           "pictures": [],
           "words": 415
         },
-        "86": {
+        "88": {
           "links": 6,
           "pictures": [],
           "words": 526
         }
       },
-      "sha256": "afc7363a24341021778500349c4fb0123397a9e3d12588fccc54a75fec0d64c7"
+      "sha256": "7b534653dcd884f242a15098efd3f3213411a7847ed004f3713b2d55fe502a18"
     }
   },
   "images": {
@@ -21401,6 +21992,20 @@
     "page-encoder/glance/cost/cpu/solar/pages.png": "452eadf0c1582baa760a36c88e83b64e62938fc911c29c09f150b296572f382b",
     "page-encoder/glance/cost/cpu/solar/question.png": "e78679c5463d4066fb8d97b434d9638170a0aaff8950a25d4def19079495f993",
     "page-encoder/glance/cost/cpu/solar/source.png": "7e7bfb536d83a91c020c744fd521ff05e4e2ecb2881065add2076b0b87358e71",
+    "reader-access/examples/page/0-pictured/answer.png": "6ff38d82f5aa5124ee0e6c71974690700ff2d6a9d824f35f1ebd0ba478c6908b",
+    "reader-access/examples/page/0-pictured/question.png": "2e8d33dc4cc841d87e2683937fecd89cd0f7c125a283b635e98d6983712b26cc",
+    "reader-access/examples/page/0-typed/answer.png": "5123d5b60b4c9f648c372e663ae890e88b35f5065bb50473bc0b22459b34b9f3",
+    "reader-access/examples/page/0-typed/page.png": "f24facf2a42a86c40488f98a91a302d3f3ff0b1feeeeb29a721aacceea48bac3",
+    "reader-access/examples/page/1-pictured/answer.png": "1bc71eec9345df1e9cf0abab4261f19843b9f9cac64189a7f61546770f7034f5",
+    "reader-access/examples/page/1-typed/answer.png": "62ad4f46ad027ee7b886585fbe3f8d2316affa693ed26facae56abc859d9196f",
+    "reader-access/examples/page/1-typed/page.png": "ac9db9452c2189a836c93035c64e4e3f2a6778d2d12310d5d308f5adb2367582",
+    "reader-access/examples/page/2-pictured/answer.png": "8145fb1c455b344f7dd78f33d62c4576ea48b0a1b5cf4c789d08b3c14ee22332",
+    "reader-access/examples/page/2-pictured/question.png": "62f28779981048b8766c039a82d59afecd9ac2fd5f4a6afb5f9b36a6bede56fe",
+    "reader-access/examples/page/2-typed/answer.png": "8145fb1c455b344f7dd78f33d62c4576ea48b0a1b5cf4c789d08b3c14ee22332",
+    "reader-access/examples/page/2-typed/page.png": "245c72c2ec8da523276b3dcc2f3cb544b05d7c511361fb0cb1247ffd02aadd96",
+    "reader-access/examples/page/3-pictured/answer.png": "497352f442055dc12c2e5838d6a6254a60a7bc64274ff7ee72425bfec0e94cb0",
+    "reader-access/examples/page/3-typed/answer.png": "99a58267b926403511fe33de3950a98744d52a0f34726c78893a6ea88dcfaed9",
+    "reader-access/examples/page/3-typed/page.png": "9ee68244414210888f26c0b8d06598756e2ca120245a8dcc21348396c7997935",
     "visual-anchor/examples/first/answer.png": "202f863e89f59740e0a67173ec50fc3f8c50104898d7deea966659340d726f43",
     "visual-anchor/examples/first/source.png": "a24aa463b0b94f93c156784c1a81db932ac12f0793d9638fa472ea0f64362706",
     "visual-anchor/examples/reverse/answer.png": "7f89625f9cf6a46f51c915e4382f2cb9c632850d24c14cc6406d3456a3b6d8b3",
@@ -21475,6 +22080,18 @@
       "Boundaries & 512 & 352 & 281 & 136 & 417 & 37 \\\\",
       "Given page & 512 & 512 & 281 & 196 & 477 & 62 \\\\",
       "Larger writer & 512 & 422 & 334 & 214 & 548 & 95 \\\\"
+    ],
+    "branchcounts": [
+      "Fresh & 4.27 & 12.01 & 16.22 & 3886 & 1260 & 1260 & 1260 \\\\",
+      "Prepared & 4.16 & 9.72 & 13.86 & 3646 & 1260 & 1260 & 1260 \\\\",
+      "Prefix & 5.10 & 6.34 & 11.49 & 2492 & 1153 & 1196 & 0 \\\\"
+    ],
+    "cameradevice": [
+      "GSM8K & 256 & 256 & 256 & 256 & 73.33 & 20.93 \\\\",
+      "Ape210K & 256 & 256 & 256 & 256 & 27.95 & 8.64 \\\\",
+      "ARC Easy & 256 & 256 & 256 & 256 & 88.00 & 21.34 \\\\",
+      "Receipts & 84 & 84 & 84 & -- & 153.20 & 71.44 \\\\",
+      "All & 852 & 852 & 852 & 768 & 342.48 & 122.35 \\\\"
     ],
     "caption_orders": [
       "Photograph & Earlier & 315 & 50 & 3 & 0 & 3 \\\\",
@@ -21560,6 +22177,10 @@
       "Context minus print & 1.37 [-0.39, 3.32] & 1.17 [0.39, 2.15] \\\\",
       "Context minus rotate & 0.00 [0.00, 0.00] & 0.59 [0.00, 1.37] \\\\",
       "Context minus flat & 20.90 [15.82, 25.59] & -6.45 [-10.16, -2.73] \\\\"
+    ],
+    "deskcounts": [
+      "Public & 0 & 0 & 7 & 0 \\\\",
+      "Page update & 1 & 4 & 8 & 5 \\\\"
     ],
     "destinations": [
       "Starting & 0 & 0 & 0 & 162 & 48 & 24 & 0 \\\\",
@@ -22084,6 +22705,14 @@
       "Autonomous lookup & 1,024 & 2 & 2 & 7 & 3 \\\\",
       "New image En & 464 & 294 & 308 & 297 & 304 \\\\",
       "New image Zh & 256 & 19 & 24 & 21 & 24 \\\\"
+    ],
+    "xprint": [
+      "GSM8K & Strict & 15 & 44 & 40 & 4 & 2 & 38 & $-36.7$ to $-19.5$ \\\\",
+      " & Relaxed & 66 & 90 & 76 & 96 & 24 & 4 & $7.8$ to $23.4$ \\\\",
+      "Ape210K & Strict & 9 & 61 & 26 & 16 & 8 & 18 & $-15.6$ to $0.0$ \\\\",
+      " & Relaxed & 58 & 94 & 48 & 86 & 44 & 6 & $20.3$ to $39.1$ \\\\",
+      "ARC Easy & Strict & 104 & 112 & 0 & 18 & 18 & 0 & $8.6$ to $20.3$ \\\\",
+      " & Relaxed & 113 & 114 & 109 & 118 & 10 & 1 & $2.3$ to $12.5$ \\\\"
     ]
   },
   "transfer": {

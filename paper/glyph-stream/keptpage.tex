@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Independent questions on one photograph}
+The cost of a second question depends on what survives the first. We tested three choices with the same trained page reader. All began with the same segmented pages. Fresh prepared the model input on every call. Prepared retained the visual samples. Prefix also kept the causal state through the end of the image and the visual memory from layer 18. Each question used a private continuation. None had access to an earlier answer.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Time (s)}&&\multicolumn{3}{c}{Agreements /1,260}\\
+Method & First & Later & Total & J & Full & Visible & Maps \\
+\midrule
+\rowsfrom ./branchcounts.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\microheading{Timing}
+The first 16 English and 16 Chinese articles each supplied two questions, typed and pictured. We took the median of four passes with reversed method order on alternate passes. First includes opening each page and answering one question. Later covers the three further questions. Component medians need not sum to the total. J gives whole-board joules for the 128 replies. Resident GPU allocation was 4.00 GiB on an RTX 4090 D. Peaks for the three methods were 4.176, 4.176 and 4.207 GiB. The initial optical cost is outside these times. Across the larger comparison it took 133.02 s to scan pages and 45.13 s to scan questions.
+
+\microheading{Preservation}
+We compared 128 English and 82 Chinese articles, including substituted pages. Keeping the prepared samples cut time by 14.5\% and retained all decisions and all attention arrays. The causal prefix changed the visible response 64 times and the stop twice. Counts of tied alternatives can change without changing the visible marks. Among 8,815 aligned decisions, the location with the largest weight changed 411 times. The maximum absolute difference between aligned weights was 0.2283.
+
+Reversing the questions reproduced each method's own answers in 24 checks. The prefix method remained ineligible for an identical-output comparison. Evaluating the same causal computation with different matrix dimensions does not guarantee bitwise equality. The \sourcefile{evidence/stream-v1/independent-reading}{measurements} concern repeated questions. They establish neither a speed gain for a single new scan nor a change in answer quality.

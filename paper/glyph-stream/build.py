@@ -55,6 +55,8 @@ def stage(directory,inputs):
             filename=parent.split("/")[-1]+"-"+filename
         if path.startswith("visual-typesetting/examples/"):
             filename="letters-"+path.split("/")[2]+"-"+("question.png" if "/question/" in path else filename)
+        if path.startswith("reader-access/examples/page/"):
+            filename="desk-"+parent.split("/")[-1]+"-"+filename
         if path.startswith("visual-input/examples/"):
             filename=parent.split("/")[-1]+"-"+filename
         if path.startswith("visual-anchor/examples/"):
