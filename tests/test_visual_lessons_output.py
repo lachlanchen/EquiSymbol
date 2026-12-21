@@ -14,7 +14,8 @@ def test_counts():
     work = list(emit.plan(cohort))
     assert len(work) == s.ALL // emit.N and len(set(work)) == len(work)
     assert work[0] == ("original", "chart", "photograph", 0)
-    assert work[-1] == ("continued", "scene", "typed", 192)
+    assert work[-1] == ("power", "scene", "typed", 192)
+    assert work[9664 // emit.N - 1] == ("continued", "scene", "typed", 192)
     assert all(x[3] % 64 == 0 for x in work)
     r = [
         dict(

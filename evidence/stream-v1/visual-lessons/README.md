@@ -1,6 +1,6 @@
 # Continue training from pictures and questions
 
-[Training command](../../../equisymbol/train_sightline.py) · [Loss and derivatives](../../../equisymbol/visual_dialogue/lesson.py) · [Reader](../shared-reader/) · [Chart and photograph study](protocol.md) · [中文](#用自己的图文继续训练)
+[Training command](../../../equisymbol/train_sightline.py) · [Loss and derivatives](../../../equisymbol/visual_dialogue/lesson.py) · [Reader](../shared-reader/) · [Chart and photograph study](protocol.md) · [Matched score comparison](power.md) · [中文](#用自己的图文继续训练)
 
 A local collection can contain a diagram with a printed question, a passage with a typed question, or a question on its own. The learner changes the same set of matrices in the last ten language blocks throughout the collection. It freezes the 8B visual and language backbone. The reader writes to its usual glyph stream.
 

@@ -155,6 +155,36 @@ def main(result):
         all(all_ok[:3]),
         all(all_ok),
     )
+    power = rec["power"]
+    expected = [
+        ("chart", "photograph", "original", "photograph"),
+        ("chart", "photograph", "ink", "photograph"),
+        ("chart", "photograph", "power", "exchanged"),
+        ("chart", "typed", "ink", "typed"),
+        ("scene", "photograph", "ink", "photograph"),
+        ("scene", "typed", "ink", "typed"),
+        ("chart", "photograph", "continued", "photograph"),
+        ("chart", "typed", "continued", "typed"),
+        ("scene", "photograph", "continued", "photograph"),
+        ("scene", "typed", "continued", "typed"),
+    ]
+    status = []
+    for j, (declared, (task, view, arm, control)) in enumerate(
+        zip(power["tests"], expected, strict=True)
+    ):
+        label = f"power.{view} minus {arm}.{control}"
+        exact = rec["results"]["all" if task == "chart" else task]["contrasts"][label][
+            "lower"
+        ]
+        assert (declared["task"], declared["comparison"], declared["lower"]) == (
+            task,
+            label,
+            exact,
+        )
+        status.append(exact > 0 if j in (0, 1, 2, 6) else exact >= -0.02)
+        assert status[-1] == declared["passed"]
+    assert (power["chart"], power["general"]) == (all(status[:3]), all(status))
+    assert sum(len(x["values"]) for x in readings) == 13056
     s.publish(
         "recount",
         t,

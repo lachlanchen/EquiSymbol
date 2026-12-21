@@ -222,17 +222,29 @@ def summarize(rows):
     )
 
 
-def decision(chart, photo):
+def decision(chart, photo, arm="continued"):
     tests = []
-    for label, table, view, b, v, margin in [
+    comparisons = [
         ("chart", chart, "photograph", "original", "photograph", 0),
         ("chart", chart, "photograph", "ink", "photograph", 0),
-        ("chart", chart, "photograph", "continued", "exchanged", 0),
+        ("chart", chart, "photograph", arm, "exchanged", 0),
         ("chart", chart, "typed", "ink", "typed", -0.02),
         ("scene", photo, "photograph", "ink", "photograph", -0.02),
         ("scene", photo, "typed", "ink", "typed", -0.02),
-    ]:
-        key = name("continued", view) + " minus " + name(b, v)
+    ]
+    if arm == "power":
+        comparisons.extend(
+            [
+                ("chart", chart, "photograph", "continued", "photograph", 0),
+                ("chart", chart, "typed", "continued", "typed", -0.02),
+                ("scene", photo, "photograph", "continued", "photograph", -0.02),
+                ("scene", photo, "typed", "continued", "typed", -0.02),
+            ]
+        )
+    elif arm != "continued":
+        raise ValueError("Not a continued model")
+    for label, table, view, b, v, margin in comparisons:
+        key = name(arm, view) + " minus " + name(b, v)
         pair = table["contrasts"][key]
         tests.append(
             dict(
@@ -282,6 +294,7 @@ def main(sealed):
         seed=s.SEED,
         results=output,
         decisions=decision(output["all"], output["scene"]),
+        power=decision(output["all"], output["scene"], arm="power"),
     )
 
 

@@ -62,7 +62,7 @@ def replay(table, key, rec, stamp, pixels):
 def joined(digest, *, pixels):
     release = s.read("emit", digest)
     stamp = release["state"]
-    assert stamp["weights"] == emit.setup(stamp["source"], stamp["fit"])
+    assert stamp["weights"] == emit.setup(stamp["source"], stamp["fit"], stamp["power"])
     _, roster = prepare.read(stamp["source"])
     if pixels:
         verify_inputs(roster)

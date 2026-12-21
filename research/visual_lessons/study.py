@@ -11,6 +11,7 @@ R = Path("research/visual_lessons")
 W = c.HOME / "visual-lessons"
 TRIAL = W / "reader"
 PUBLISH = Path("models/glyph-stream/visual-lessons")
+POWER = "0e6d5da8d98775f6a58ad2455d1db958768872ab7d8c25d47704dacafca23f4c"
 PROTOCOL = "9f57681b9257a51cc61b35fc71c1b0fcb691ebdc0745668390adfbb2e86b814e"
 ASSETS = Path("evidence/multimodal/assets.json")
 EDITION = "3126c8479e515f6164aa36c6cb05c298a4f35b0a17f27671dc3cdcaf2d36c936"
@@ -21,8 +22,19 @@ VAL = 960
 RECHECK = 256
 STEPS_FIRST = 4
 CASES = ("chart", "scene")
-ARMS = ("original", "ink", "continued")
-SCENE = ("ink", "continued")
+UPDATES = ("continued", "power")
+ARMS = ("original", "ink", *UPDATES)
+SCENE = ("ink", *UPDATES)
+WEIGHTS = {"continued": PUBLISH, "power": PUBLISH.with_name("visual-lessons-power")}
+PRIVATE = {"continued": TRIAL, "power": W / "reader-power"}
+
+
+def phase(arm, step):
+    if arm not in UPDATES:
+        raise ValueError("Unknown scoring rule")
+    return step if arm == "continued" else step + "-power"
+
+
 VIEWS = ("photograph", "typed", "exchanged")
 ALL = VAL * len(ARMS) * len(VIEWS) + RECHECK * len(SCENE) * 2
 LEARN = [
@@ -33,6 +45,7 @@ LEARN = [
         "lesson_state",
         "lesson_training",
         "ink_prediction",
+        "proper_prediction",
     )
 ]
 APP = Path("equisymbol/train_sightline.py")
@@ -46,6 +59,7 @@ def path(stage):
 def enter(stage, *, gpu=False):
     t = c.start()
     c.check(A / "protocol.md", PROTOCOL)
+    c.check(A / "power.md", POWER)
     if path(stage).exists():
         raise FileExistsError(path(stage))
     if int(c.cost(t)["memory.max"]) > (20 if gpu else 8) << 30:
@@ -59,8 +73,9 @@ def enter(stage, *, gpu=False):
 
 def bind(*extra):
     c.check(A / "protocol.md", PROTOCOL)
+    c.check(A / "power.md", POWER)
     return c.common() | c.pins(
-        [A / "protocol.md", R / "study.py", R / "__init__.py", *extra]
+        [A / "protocol.md", A / "power.md", R / "study.py", R / "__init__.py", *extra]
     )
 
 
@@ -78,6 +93,8 @@ def read(stage, pin):
     item = c.read(path(stage), pin)
     if item["stage"] != stage or item["bindings"][str(A / "protocol.md")] != PROTOCOL:
         raise ValueError("Wrong protocol or stage")
+    if item["bindings"].get(str(A / "power.md")) != POWER:
+        raise ValueError("Missing score comparison")
     c.verify(item["bindings"])
     return item
 

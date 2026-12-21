@@ -63,3 +63,28 @@ def test_strict_positive_inclusive_retention():
     )
     chart["contrasts"]["continued.photograph minus ink.photograph"]["lower"] = 0.0
     assert not ac.decision(chart, photo)["chart"]
+
+
+def test_proper_decision_requires_matched_gain_and_retention():
+    chart, scene = [
+        dict(
+            contrasts={
+                ac.name("power", first) + " minus " + ac.name(arm, second): dict(
+                    lower=0.01
+                )
+                for first in ("photograph", "typed")
+                for arm in ("power", "continued", "original", "ink")
+                for second in ("photograph", "typed", "exchanged")
+            }
+        )
+        for _ in range(2)
+    ]
+    check = ac.decision(chart, scene, arm="power")
+    assert check["general"] and len(check["tests"]) == 10
+    chart["contrasts"]["power.photograph minus continued.photograph"]["lower"] = 0
+    assert not ac.decision(chart, scene, arm="power")["general"]
+    chart["contrasts"]["power.photograph minus continued.photograph"]["lower"] = 0.02
+    scene["contrasts"]["power.typed minus continued.typed"]["lower"] = -0.02
+    assert ac.decision(chart, scene, arm="power")["general"]
+    scene["contrasts"]["power.typed minus continued.typed"]["lower"] = -0.021
+    assert not ac.decision(chart, scene, arm="power")["general"]

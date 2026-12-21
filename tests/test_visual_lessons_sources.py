@@ -4,7 +4,7 @@ from research.visual_dialogue import common as c
 
 
 def test_indices_and_columns(monkeypatch):
-    assert len(list(s.jobs())) == 13 and s.ALL == 9664
+    assert len(list(s.jobs())) == 18 and s.ALL == 13056
     assert not any(arm == "original" for task, arm, _ in s.jobs() if task == "scene")
     assert "label" not in p.fields("val") and "label" in p.fields("train")
     with pytest.raises(ValueError):

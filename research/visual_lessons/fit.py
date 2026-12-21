@@ -1,4 +1,4 @@
-"""Two fresh processes exercise a real checkpoint boundary at update four."""
+"""A new process verifies the checkpoint at update four for each scoring rule."""
 
 import json
 from math import fsum
@@ -83,8 +83,9 @@ def audit(steps, size, stop):
     )
 
 
-def check_pause(receipt, source, weight):
-    before = s.read("pause", receipt)
+def check_pause(receipt, source, weight, arm):
+    before = s.read(s.phase(arm, "pause"), receipt)
+    assert before["arm"] == arm
     assert before["source"] == source and before["ink"] == weight
     rec = before["run"]
     assert rec["completed"] == s.STEPS_FIRST and rec["status"] == "paused"
@@ -103,9 +104,12 @@ def announce(x):
     )
 
 
-def main(source, weight, stopped=None):
+def main(arm, source, weight, stopped=None):
     resume = stopped is not None
-    stage = "fit" if resume else "pause"
+    stage = s.phase(arm, "fit" if resume else "pause")
+    score = "affinity" if arm == "continued" else "power"
+    place = s.PRIVATE[arm]
+    export = s.WEIGHTS[arm]
     start = s.enter(stage, gpu=True)
     bound = s.bind(
         s.R / "fit.py",
@@ -119,23 +123,24 @@ def main(source, weight, stopped=None):
     seed = verify_prior(weight)
     lessons = enroll(source)
     if resume:
-        earlier = check_pause(stopped, source, weight)
-        c.check(s.TRIAL / state.LATEST, earlier["checkpoint"])
+        earlier = check_pause(stopped, source, weight, arm)
+        c.check(place / state.LATEST, earlier["checkpoint"])
         assert c.cost(start)["invocation"] != earlier["cost"]["invocation"]
-        bound.update({str(s.path("pause")): stopped})
-        assert not s.PUBLISH.exists()
+        bound.update({str(s.path(s.phase(arm, "pause"))): stopped})
+        assert not export.exists()
     stats = {}
     with s.loaded(stats) as base:
         report = fit.fit(
             base,
             lessons,
-            s.TRIAL,
+            place,
             start="ink",
+            settings=fit.Settings(score=score),
             resume=resume,
             progress=announce,
             pause=None if resume else s.STEPS_FIRST,
         )
-    checkpoint = s.TRIAL / state.LATEST
+    checkpoint = place / state.LATEST
     stored = state.read_json(checkpoint)
     assert stored.pop("check") == lesson_data.identifier(stored)
     assert report["checkpoint"] == stored["state"]
@@ -160,36 +165,38 @@ def main(source, weight, stopped=None):
             lesson_data.identifier(stored["history"][: s.STEPS_FIRST])
             == earlier["history"]
         )
-        card = state.read_json(s.TRIAL / state.FINAL)
+        card = state.read_json(place / state.FINAL)
         assert (
             card["weights"] == report["weights"] and card["config"] == stored["config"]
         )
         assert card["history"] == lesson_data.identifier(stored["history"])
-        assert c.sha(s.TRIAL / "reader.safetensors") == report["weights"]
-        s.PUBLISH.mkdir(parents=True)
+        assert c.sha(place / "reader.safetensors") == report["weights"]
+        export.mkdir(parents=True)
         files = {}
         for name in (state.FINAL, "reader.safetensors"):
-            src = s.TRIAL / name
+            src = place / name
             files[name] = c.install(
-                s.PUBLISH / name, lambda fd: fd.write(src.read_bytes())
+                export / name, lambda fd: fd.write(src.read_bytes())
             )
             assert files[name] == c.sha(src)
         facts = dict(
             files=files,
             weights=report["weights"],
             pause=stopped,
-            adapter_bytes=(s.PUBLISH / "reader.safetensors").stat().st_size,
+            adapter_bytes=(export / "reader.safetensors").stat().st_size,
         )
     else:
         assert report["completed"] == s.STEPS_FIRST and report["status"] == "paused"
         assert report["restored"] is None and report["weights"] is None
-        assert not (s.TRIAL / state.FINAL).exists()
-    saved = c.check(s.TRIAL / f'state-{stored["state"]}.safetensors', stored["state"])
+        assert not (place / state.FINAL).exists()
+    saved = c.check(place / f'state-{stored["state"]}.safetensors', stored["state"])
     s.publish(
         stage,
         start,
         bound,
         source=source,
+        arm=arm,
+        score=score,
         ink=weight,
         history=lesson_data.identifier(stored["history"]),
         device=stats,

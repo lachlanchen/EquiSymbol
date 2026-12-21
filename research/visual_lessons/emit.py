@@ -1,4 +1,4 @@
-"""Ask all 9,664 questions in independent calls. No answers are available to this code."""
+"""Ask all 13,056 questions in independent calls. No answers are available to this code."""
 
 from contextlib import contextmanager
 from collections import Counter
@@ -20,25 +20,57 @@ PACKETS = "packets.zip"
 STAGE = "emit"
 
 
-def setup(source, training):
+def setup(source, training, power):
     model = s.read("fit", training)
+    right = s.read("fit-power", power)
     if model["source"] != source or model["run"]["status"] != "complete":
         raise ValueError("Weights and evaluation sources differ")
+    if right["source"] != source or right["run"]["status"] != "complete":
+        raise ValueError("Different power fit")
+    for field in [
+        "initial",
+        "parameters",
+        "collection",
+        "steps",
+        "completed",
+        "first",
+        "processed",
+        "actions",
+    ]:
+        assert model["run"][field] == right["run"][field]
+    for field in ["updates", "examples", "actions"]:
+        assert model["summary"][field] == right["summary"][field]
+    assert model["score"] == "affinity" and right["score"] == "power"
+    assert model["ink"] == right["ink"] and model["history"] != right["history"]
     expected = {
         "original": None,
         "ink": model["run"]["initial"],
         "continued": model["weights"],
+        "power": right["weights"],
     }
     assert expected["ink"] == app.ADAPTATIONS["ink"][0]
     assert (
         expected["ink"] != expected["continued"] == model["files"]["reader.safetensors"]
     )
-    c.verify({s.PUBLISH / k: v for k, v in model["files"].items()})
+    assert len(set(expected.values())) == 4
+    settings = []
+    for arm, score in zip(s.UPDATES, ["affinity", "power"], strict=True):
+        doc = c.read(
+            s.WEIGHTS[arm] / "fit.json",
+            (model if arm == "continued" else right)["files"]["fit.json"],
+        )
+        cfg = doc["config"]
+        assert cfg["settings"].pop("score") == score
+        settings.append(cfg)
+    assert settings[0] == settings[1]
+    for arm, run in zip(s.UPDATES, [model, right], strict=True):
+        assert run["arm"] == arm and expected[arm] == run["files"]["reader.safetensors"]
+        c.verify({s.WEIGHTS[arm] / k: v for k, v in run["files"].items()})
     return expected
 
 
 def plan(items):
-    # Switch updates twice in all. Never reuse an answer on another call.
+    # Switch updates only at a condition boundary. Never reuse an answer on another call.
     for arm in s.ARMS:
         for task, kind, view in s.jobs():
             if kind == arm:
@@ -140,7 +172,7 @@ def verify(receipt, key, table, stamp):
     if receipt["state"] != stamp or receipt["job"] != list(key):
         raise ValueError("Unexpected evaluation source or condition")
     info = receipt["controls"]
-    assert info["arm"] == ("personal" if arm == "continued" else arm)
+    assert info["arm"] == ("personal" if arm in s.UPDATES else arm)
     assert info["adapter_sha256"] == stamp["weights"][arm]
     assert receipt["count"] == len(table[task][j : j + N])
     assert set(receipt["files"]) == {ITEMS, PACKETS}
@@ -150,8 +182,8 @@ def verify(receipt, key, table, stamp):
 @contextmanager
 def mounted(base, arm):
     with (
-        train.personalized(base, s.PUBLISH)
-        if arm == "continued"
+        train.personalized(base, s.WEIGHTS[arm])
+        if arm in s.UPDATES
         else app.armed(base, arm)
     ) as reader:
         yield reader
@@ -185,22 +217,24 @@ def execute(base, table, stamp):
     )
 
 
-def main(source, training):
+def main(source, training, power):
     tic = s.enter(STAGE, gpu=True)
-    keys = setup(source, training)
+    keys = setup(source, training, power)
     _, table = prepare.read(source)
     bound = s.bind(
         s.R / "prepare.py",
         s.R / "emit.py",
         s.path("sources"),
         s.path("fit"),
+        s.path("fit-power"),
         c.R / "responses.py",
         *s.checkout(),
-        *sorted(s.PUBLISH.glob("*")),
+        *sorted(x for root in s.WEIGHTS.values() for x in root.glob("*")),
     )
     stamp = dict(
         source=source,
         fit=training,
+        power=power,
         weights=keys,
         software=c.digest(c.orjson.dumps(bound, option=c.orjson.OPT_SORT_KEYS)),
         torch=str(torch.__version__),
