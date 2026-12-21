@@ -149,6 +149,7 @@ def store(row, reply, spans, sheet, fd, images, seen):
             )
     return dict(
         **row,
+        limit=f.LIMIT,
         visual=tr.rgb,
         grid=tr.grid,
         size=tr.size,
