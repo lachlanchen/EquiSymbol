@@ -170,6 +170,13 @@ def test_lease_and_exact_update(loaded, page, tmp_path, monkeypatch):
         site.restore(loaded, "unknown")
 
 
+def test_missing_local_book(monkeypatch):
+    monkeypatch.setattr(sr, "find_spec", lambda name: None)
+    monkeypatch.setattr(site, "opened", lambda *a, **kw: pytest.fail("Model started"))
+    with pytest.raises(SystemExit, match="Omit --drawings"):
+        site.main(["--serve", "--drawings"])
+
+
 def test_cli_flags(tmp_path):
     base = ["--text", "read", "--out", str(tmp_path / "reply"), "--page-text", "test"]
     args = site.arguments(

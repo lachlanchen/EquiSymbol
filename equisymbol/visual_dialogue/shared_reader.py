@@ -10,6 +10,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from hashlib import sha256
+from importlib.util import find_spec
 from typing import Mapping
 
 import torch
@@ -149,6 +150,21 @@ class Selection:
         return metadata
 
 
+def illustrated_edition():
+    """Fail before a large restore when the local collection is missing."""
+    missing = FileNotFoundError(
+        "Illustrated sequences need the full checkout and the separate local book. "
+        "Omit --drawings for ordinary reading."
+    )
+    if find_spec(__package__ + ".volume") is None:
+        raise missing
+    from . import volume
+
+    if not volume.CATALOGUE.is_file() or not volume.TILES.is_file():
+        raise missing
+    return volume
+
+
 class Reader(sightline.Reader):
     """One camera, vision stack, language model, feedback alphabet and model lock."""
 
@@ -157,12 +173,9 @@ class Reader(sightline.Reader):
         """Open the separately supplied illustrated edition. Reuse this model."""
         if self.about.get("arm", "original") != "original":
             raise ValueError("Illustrated sequences use the original model")
-        from . import pictured_catalogue, volume
+        volume = illustrated_edition()
+        from . import pictured_catalogue
 
-        if not volume.CATALOGUE.is_file() or not volume.TILES.is_file():
-            raise FileNotFoundError(
-                "Illustrated sequences require the private fit edition. General reading works without the book."
-            )
         with volume.library() as book:
             yield pictured_catalogue.Catalogue(self, book)
 

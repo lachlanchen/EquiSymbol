@@ -17,7 +17,7 @@ from time import perf_counter
 from . import sightline
 from .reading import Segment, file_input
 from .visual_dialogue import foveal, network, reading_field
-from .visual_dialogue.shared_reader import MEASUREMENTS, Reader
+from .visual_dialogue.shared_reader import MEASUREMENTS, Reader, illustrated_edition
 
 # Terminal production receipts are pinned here only after independent checks.
 # No policy applied to the original is implicitly transferred to another model.
@@ -272,6 +272,11 @@ def browser(reader, a):
 
 def main(argv=None):
     a = arguments(argv)
+    if a.drawings:
+        try:
+            illustrated_edition()
+        except FileNotFoundError as error:
+            raise SystemExit(str(error)) from None
     start = perf_counter()
     with opened(a.device, a.folder, arm=a.arm) as reader:
         if a.serve:
