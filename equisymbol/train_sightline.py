@@ -54,6 +54,12 @@ def arguments(argv):
         help="Examples per update, one resident at a time",
     )
     fit.add_argument("--peak", type=float, default=2.5e-5, help="Maximum learning rate")
+    fit.add_argument(
+        "--score",
+        choices=("affinity", "power"),
+        default="affinity",
+        help="Optional power score for learning from several valid answers",
+    )
     fit.add_argument("--seed", type=int, default=train.Settings.seed)
     fit.add_argument("--every", type=int, default=16, help="Save every N steps")
     fit.add_argument(
@@ -113,7 +119,7 @@ def main(argv=None):
                 )
             )
             return
-        hp = train.Settings(batch=a.batch, peak=a.peak, seed=a.seed)
+        hp = train.Settings(batch=a.batch, peak=a.peak, seed=a.seed, score=a.score)
         hp.plan(len(collection))
         with sightline.opened(a.device, a.folder) as base:
             ready = perf_counter()

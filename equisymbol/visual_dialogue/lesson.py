@@ -11,7 +11,14 @@ from dataclasses import dataclass
 import math
 import torch
 
-from . import ink_prediction as objective, network, prompt, shared_reader, sightline
+from . import (
+    ink_prediction as objective,
+    network,
+    prompt,
+    shared_reader,
+    sightline,
+    proper_prediction,
+)
 
 TILE = 32
 MAX_REPLY = 64
@@ -125,7 +132,12 @@ def derivative(
             else None
         )
         q = logits(head(student[rows]), pad=pad, end=end)
-        m, v = objective.values_and_gradient(q, t, y[rows], levels)
+        if isinstance(levels, proper_prediction.Power):
+            m, v = proper_prediction.values_and_gradient(
+                q, t, y[rows], levels.hierarchy
+            )
+        else:
+            m, v = objective.values_and_gradient(q, t, y[rows], levels)
         total[0] += m["ce"].sum()
         total[2] += m["correct"].sum()
         total[3] += len(q)

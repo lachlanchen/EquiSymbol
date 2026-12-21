@@ -18,6 +18,7 @@ import transformers
 from equisymbol import sightline_model
 from . import (
     ink_prediction,
+    proper_prediction,
     lesson,
     lesson_data,
     lesson_state as state,
@@ -36,10 +37,12 @@ class Settings:
     batch: int = 16
     peak: float = 2.5e-5
     seed: int = lesson.SEED
+    score: str = "affinity"
 
     def plan(self, count):
         if not (
-            integer(self.batch)
+            self.score in ("affinity", "power")
+            and integer(self.batch)
             and 1 <= self.batch <= 4096
             and integer(self.seed)
             and 0 <= self.seed < 2**63
@@ -47,7 +50,7 @@ class Settings:
             and count > 0
         ):
             raise ValueError(
-                "Check the batch size, seed and number of training examples"
+                "Check the scoring rule, batch size, seed and number of training examples"
             )
         steps = math.ceil(count / self.batch)
         lesson.rate(1, steps, self.peak)
@@ -79,6 +82,7 @@ def checks(settings, source, base, order, pin, fused):
         lesson,
         lesson_data,
         ink_prediction,
+        proper_prediction,
         network,
         prompt,
         shared_reader,
@@ -159,6 +163,8 @@ def fit(
         if pause is not None and pause <= previous:
             raise ValueError("The pause must follow the restored step")
         pi = ink_prediction.Hierarchy.load(device=device)
+        if settings.score == "power":
+            pi = proper_prediction.Power(pi)
         begin = perf_counter()
         saved = old
         for j in range(previous + 1, len(order) + 1):
