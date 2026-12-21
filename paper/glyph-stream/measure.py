@@ -3657,6 +3657,34 @@ def cameradevice(x):
     return rows,dict(summary=z,timing=u,decision=ok)
 
 
+def xquote(x):
+    k="visible-answer/"
+    f=x.load(k+"training.json")
+    y=x.load(k+"answers.json")
+    a=x.load(k+"result.json")
+    r=x.load(k+"recount.json")
+    e=x.load(k+"examples/replay.json")
+    assert y["calls"]==1344 and y["training"]==x.pins[k+"training.json"]
+    assert a["source"]==x.pins[k+"answers.json"] and r["score"]==x.pins[k+"result.json"]
+    assert r["delivery"]==a["delivery"] and r["within_five_points"]==a["within_five_points"]
+    assert len(e["cases"])==6 and e["cases"][4]["choice"]["text"]=="53" and e["cases"][5]["choice"]["text"]=="47"
+    valid={}
+    rows=[]
+    for mode,tag in (("choice","Choice"),("photo","Photo")):
+        for field,name in (("en","GSM8K"),("zh","Ape210K"),("science","ARC Easy")):
+            g=r["evaluation"][mode][field]
+            h=a["scores"][mode][field]
+            b=g["both"]
+            assert h["n"]==112 and b["visual"]<=b["occurs"]
+            assert all(b[m]==v for m,v in h["both"].items())
+            for m,d in g["paired"].items():
+                assert d["wins"]-d["losses"]==b["visual"]-b[m]
+            valid[mode+field]=dict(available=b["occurs"],selected=b["visual"],comparisons=g["paired"])
+            p=" to ".join("$%.1f$"%(i*100) for i in g["paired"]["rule"]["ci"])
+            rows.append(textrow(name,tag,*[b[m] for m in ("strict","position","rule","visual","serif","occurs")],p))
+    return rows,dict(cases=valid,training=f["fit"],checks=r["audit"])
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -3755,6 +3783,7 @@ def generate(inputs,directory):
     tables["branchcounts"],check["branchcounts"]=branchcounts(inputs)
     tables["xprint"],check["xprint"]=xprint(inputs)
     tables["cameradevice"],check["cameradevice"]=cameradevice(inputs)
+    tables["xquote"],check["xquote"]=xquote(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,

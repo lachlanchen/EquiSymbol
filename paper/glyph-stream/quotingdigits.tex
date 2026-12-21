@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Selecting the answer after writing stops}
+A request for a number can elicit a calculation, a sentence or a reply containing several numbers. We asked whether a second reader could select an interval of the reply without knowing the task, the question or the spelling of the characters. This changes what a person receives. It cannot correct the calculation.
+
+We labelled all complete occurrences of a reference value or option in 3,456 earlier teaching replies, excluding 176 incomplete responses and 707 without a valid occurrence. We kept 2,573 replies to 525 questions, including repeated answers. Each anonymous mark was sampled at $12\times12$ pixels. A 32-channel reader with four residual convolutions of width five and dilations 1, 2, 4 and 8 assigns a start score $a_i$ and an end score $b_i$. With inclusive endpoints the mass of an interval is proportional to $\exp(a_i+b_j)$ for $i\le j$. We maximised the summed probability of all acceptable occurrences. The partition function $\sum_j\exp(b_j)\sum_{i\le j}\exp(a_i)$ and the most likely interval each require one pass. The matched positional reader retained the same seven location and length features and saw zero intensity values. Both models used 25,858 parameters and 1,620 updates. We froze them before generating the 1,344 comparison replies.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{llrrrrrrl}
+\toprule
+Set & Input & Orig. & Pos. & Rule & Ink & Serif & Avail. & Ink $-$ rule, 95\% CI (pp)\\
+\midrule
+\rowsfrom ./xquote.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row requires success on both prints of the same 112 questions, ranks 145 to 256. These questions had previously been tested in batches. Original implements the earlier strict check. The rule takes an initial standalone capital or the last number in the digital reply without knowing the task. Ink uses the visible reply. Serif sets that same reply again in Noto Serif CJK SC. Availability requires a complete occurrence with a valid boundary in both original replies. Truncation fails all conditions. Intervals resample questions within sets (10,000 draws).
+
+Under Choice the visual reader delivered 256 of the 257 available results. The 95\% lower bounds for gains over position were 58.0, 36.6 and 1.8 percentage points respectively. All three gains over the original strict check also had positive lower bounds. The digital rule and the task-aware relaxed rule agreed with all 336 two-print outcomes. This makes the simpler rule attractive when the spelling is available. Changing type, scale and spacing together cost 69 successes. A single font entry was unavailable across both policies. Its cell remained blank.
+
+The writer and its camera used 2.13 billion parameters. Quoting added 2.44 seconds to the writer's 679.10 seconds over 672 Choice photographs. An independent double-precision computation reproduced all 2,688 most likely intervals. This precision can coexist with mistakes. On an authored problem about three shelves of 18 books and seven books borrowed, the layer placed 99.98\% of its interval probability on the writer's erroneous 53. The correct answer was 47. The model was never trained to recompute it.
