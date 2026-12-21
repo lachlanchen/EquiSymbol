@@ -111,3 +111,21 @@ def test_corrupt_or_empty_assembly_rejected():
             dict(input=dict(kind="text", value="which"), follow=True), lambda x: None
         )
     assert not t.state()["follow"] and t.reply is None
+
+
+def test_transcript_keeps_a_full_sheet_and_a_second_question():
+    first = prompt.Prompt((7,) * 2919, ())
+    prior = live.saved(
+        first,
+        Obj(complete=True, feedback=(13, prompt.END)),
+        Obj(get_seq_length=lambda: 2920),
+    )
+    tokenizer = Obj(encode=lambda *a, **k: [55])
+    after = live.extend(tokenizer, prior, prompt.Prompt((8,) * 409, ()))
+    assert len(after.ids) == 3331
+    assert after.ids[2918:2924] == (7, 13, prompt.END, 55, 8, 8)
+    with pytest.raises(ValueError, match="full"):
+        live.extend(tokenizer, Obj(content=after), prompt.Prompt((9,) * 3072, ()))
+    with pytest.raises(ValueError, match="Picture"):
+        live.Transcript((prompt.IMAGE_ID,), ())
+    assert live.saved(first, Obj(complete=True, feedback=(3,) * 4100), None) is None

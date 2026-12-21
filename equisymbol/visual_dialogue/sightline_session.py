@@ -35,26 +35,44 @@ def compile_request(reader, question, page, view, *, sight=False):
     return mixed.Plan(req, "readback" if direct else "vision")
 
 
+# One turn uses the measured 3,072-position input. Keep a distinct transcript
+# so even a full-resolution sheet can be followed by a pictured question.
+# At bfloat16, 36 layers, 8 key/value heads and 128 coordinates each,
+# 6,144 cached positions take at most 864 MiB of persistent K and V per tab.
+CAPACITY = 2 * prompt.MAX_PREFIX
+
+
+@dataclass(frozen=True)
+class Transcript:
+    ids: tuple[int, ...]
+    planes: tuple[prompt.Plane, ...]
+
+    def __post_init__(self):
+        if not 0 < len(self.ids) <= CAPACITY:
+            raise ValueError(
+                "The conversation is full. Save the glyphs or start another reading."
+            )
+        if sum(p.length for p in self.planes) != self.ids.count(prompt.IMAGE_ID):
+            raise ValueError("Picture positions disagree with transcript")
+
+
 def extend(tokenizer, previous, current):
     if previous is None:
         raise ValueError("No complete turn is available to continue")
-    try:
-        return session.continued(tokenizer, previous, current)
-    except ValueError as exc:
-        raise ValueError(
-            "The conversation is full. Save the glyphs or start another reading."
-        ) from exc
+    line = tuple(tokenizer.encode("\n", add_special_tokens=False))
+    prefix = previous.content
+    return Transcript(
+        prefix.ids + (prompt.END,) + line + current.ids,
+        prefix.planes + current.planes,
+    )
 
 
 def saved(target, answer, cache):
-    if (
-        not answer.complete
-        or len(target.ids) + len(answer.feedback) > prompt.MAX_PREFIX
-    ):
+    if not answer.complete or len(target.ids) + len(answer.feedback) > CAPACITY:
         return None
     # The last decision is the unconsumed stop. The next user boundary
     # will supply END and the newline, even after the alternate stop.
-    visible = prompt.Prompt(target.ids + answer.feedback[:-1], target.planes)
+    visible = Transcript(target.ids + answer.feedback[:-1], target.planes)
     if cache is None or cache.get_seq_length() != len(visible.ids):
         raise ArithmeticError("Inconsistent visual history")
     return session.Past(visible, cache)
