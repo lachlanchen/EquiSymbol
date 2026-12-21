@@ -1,0 +1,9 @@
+# Is the gain tied to formatting?
+
+The [primary comparison](protocol.md) fixes the camera and changes the reader. An arithmetic answer can contain the correct number and still fail a request to put that number alone on the last line. A science answer can begin with the right option and continue. Here we measure whether the same change of view helps when the final reply is scored both ways.
+
+Recompute the registered decision from the original archived responses with separate code. Read the latest runs only after both primary receipts are fixed. Compare them on the **same questions and same photos** with the earlier [batched comparison](../print-reading/README.md), which is already known. Keep each pair of printings together. One question counts once when both pass. Use the earlier alternative rule, the last numerical expression anywhere in a completed answer or the correct label at the start followed by a non-alphanumeric boundary or the end. Count incomplete replies as errors under both rules.
+
+On the 128 questions per collection, count gains, losses and unchanged outcomes relative to Photo for both readers. Cross the direction of each change in the earlier experiment with the direction in the later one. For each scoring rule report a 95% percentile interval for the change in the effect of the camera between experiments, resampling paired questions 10,000 times with the original transfer seed. These exploratory comparisons combine changes of language weights, execution and batching. They cannot isolate a training effect. Report all three collections even if the signs disagree. The earlier and later results reuse questions and do not constitute independent evidence on two populations.
+
+Use one CPU core with at most 2 GiB, zero swap and no GPU. Publish aggregate counts with input digests. The separate scoring code has no network or generation step. No change to the primary rule or deployment decision.
