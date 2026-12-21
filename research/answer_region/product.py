@@ -11,7 +11,7 @@ from equisymbol import answer_with_region as client
 from equisymbol.visual_dialogue import reading, ink
 from radial.ilm.tokens import Pieces, lexicon
 from research.visual_dialogue import common as c
-from . import source, seal, study as s, fetch
+from . import writer, source, seal, study as s, fetch
 
 CUP = s.A / "coffee.png"
 DOC = c.BASE / "sightline/article.png"
@@ -190,11 +190,12 @@ def main(pin, plan):
         DOC,
         s.R / "source.py",
         s.R / "seal.py",
+        s.R / "writer.py",
         *s.NET,
         "equisymbol/answer_with_region.py",
     )
     meta = {}
-    with s.opened(meta, outputs["ink"]) as reader:
+    with writer.opened(meta, outputs["ink"]) as reader:
         api = client.Point(reader)
         verified = private(api, outputs)
         shown, files = public(api)

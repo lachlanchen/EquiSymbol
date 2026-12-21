@@ -9,7 +9,7 @@ from PIL import Image
 from equisymbol.visual_dialogue import answer_region as r, ink, ink_writer
 from research.ink_prediction import study as prior
 from research.visual_dialogue import common as c, responses
-from . import source, study as s, fetch
+from . import writer, source, study as s, fetch
 
 PART = 32
 ARMS = r.ARMS + ("cut",)
@@ -186,12 +186,13 @@ def main(pin):
         s.WEIGHT,
         s.R / "source.py",
         prior.path("fit-ink"),
+        s.R / "writer.py",
         *s.NET,
         c.R / "responses.py",
     )
     allparts = []
     meta = {}
-    with s.opened(meta, trained["ink"]) as reader, ZipFile(
+    with writer.opened(meta, trained["ink"]) as reader, ZipFile(
         fetch.archive("val")
     ) as images:
         for first in range(0, len(rows), PART):

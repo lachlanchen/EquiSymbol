@@ -7,7 +7,7 @@ import numpy as np
 from equisymbol.visual_dialogue import answer_region as r, ink
 from research.visual_dialogue import common as c
 from research.ink_prediction import study as prior
-from . import source, study as s, fetch
+from . import writer, source, study as s, fetch
 
 BLOCK = 128
 
@@ -142,14 +142,19 @@ def main(source_pin, ink_pin):
     original, rows, _ = source.sources(source_pin)
     source.edition(original["edition"], ["train", "masks"])
     bindings = s.bind(
-        "record", s.path("source"), s.R / "source.py", prior.path("fit-ink"), *s.NET
+        "record",
+        s.path("source"),
+        s.R / "source.py",
+        prior.path("fit-ink"),
+        s.R / "writer.py",
+        *s.NET,
     )
     used = []
     allfiles = {}
     meta = {}
-    with s.opened(meta, ink_pin) as net, ZipFile(fetch.archive("train")) as z, ZipFile(
-        fetch.archive("masks")
-    ) as masks:
+    with writer.opened(meta, ink_pin) as net, ZipFile(
+        fetch.archive("train")
+    ) as z, ZipFile(fetch.archive("masks")) as masks:
         for i in range(0, len(rows), BLOCK):
             f = s.W / name(i)
             side = f.with_suffix(".json")
