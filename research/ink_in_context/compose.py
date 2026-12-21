@@ -146,7 +146,8 @@ def components():
     with ZipFile(old.files()[2]) as z:
         for lang in LANGS:
             for article in old.mlqa(z, lang):
-                k = rank(lang, article["title"])
+                # Legacy source rows retain the normalized title digest only.
+                k = rank(lang, c.digest(base.norm(article["title"])))
                 parent.setdefault(k, k)
                 for paragraph in article["paragraphs"]:
                     for v in paragraph["qas"]:
