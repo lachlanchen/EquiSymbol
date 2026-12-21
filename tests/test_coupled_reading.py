@@ -86,3 +86,24 @@ def test_observation_checks():
         m._both(reader, area, word, None, (4, 2))
     with pytest.raises(ValueError):
         m._both(SimpleNamespace(), area, word, None, (2, 4))
+
+
+def test_backbone_and_two_existing_views_share_one_delta():
+    g = gate()
+    eye = SimpleNamespace(eye=object())
+    g.base.about = {"arm": "original"}
+    g.base.allowed = ()
+    g.base.camera = eye
+    ink = SimpleNamespace(
+        lock=g.base.lock, net=g.base.net, camera=eye, about={"adapter_sha256": "hash"}
+    )
+    panel = SimpleNamespace(deltas={"ink": g.delta}, model={"updates": {"ink": "hash"}})
+    desk = SimpleNamespace(
+        reader=g.base,
+        photo=SimpleNamespace(panel=panel, _point=SimpleNamespace(reader=ink)),
+    )
+    active, view = m.instrument(desk)
+    assert active.delta is g.delta and view is ink
+    ink.lock = RLock()
+    with pytest.raises(RuntimeError):
+        m.instrument(desk)

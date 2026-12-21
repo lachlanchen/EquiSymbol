@@ -7,14 +7,13 @@ edition. A turn never borrows a key/value cache from another set of weights.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from copy import copy
 from dataclasses import dataclass, replace
 from hashlib import sha256
 import torch
 
 from radial.ilm.tokens import lexicon
 from radial.stream_folio import Folio, Glyph, png
-from . import read_region, quote_print, reading_desk, sightline_model
+from . import read_region, quote_print, reading_desk
 from .visible_reply import Carrier
 from .visual_dialogue import (
     exchange,
@@ -123,29 +122,25 @@ class Gate:
                 self.active = False
 
 
-def instrument(reader):
+def instrument(desk):
+    """Borrow the desk's authenticated adaptation, including its existing camera."""
+    reader = desk.reader
     if (
         reader.about.get("arm") != "original"
         or reader.about.get("adapter_sha256") is not None
         or reader.allowed
     ):
         raise ValueError("Use a plain reader without a previous adaptation")
-    delta, pin = sightline_model.restore(reader, "ink")
-    adapted = copy(reader)
-    parts = dict(
-        reader.about["components"],
-        adaptation=sum(p.numel() for p in delta.parameters()),
-    )
-    adapted.about = dict(
-        reader.about,
-        arm="ink",
-        source=reader.about["source"] + " + ink (research)",
-        components=parts,
-        parameters=sum(parts.values()),
-        adapter_sha256=pin,
-    )
-    if adapted.net is not reader.net or adapted.lock is not reader.lock:
-        raise RuntimeError("A single backbone and lock are required")
+    adapted = desk.photo._point.reader
+    panel = desk.photo.panel
+    delta = panel.deltas["ink"]
+    if (
+        adapted.net is not reader.net
+        or adapted.lock is not reader.lock
+        or adapted.camera.eye is not reader.camera.eye
+        or adapted.about["adapter_sha256"] != panel.model["updates"]["ink"]
+    ):
+        raise RuntimeError("A single backbone, eye, update and lock are required")
     return Gate(reader, delta), adapted
 
 
@@ -168,7 +163,7 @@ class Dialogue:
 class Reader:
     def __init__(self, desk):
         self._desk = desk
-        self._gate, self._ink = instrument(desk.reader)
+        self._gate, self._ink = instrument(desk)
         self._area = read_region.Reader(self._ink)
         self._word = quote_print.Reader(self._ink)
         self._forms = None
@@ -178,7 +173,6 @@ class Reader:
         info = self._desk.about()
         parts = dict(info["components"])
         extra = dict(
-            ink_update=self._ink.about["components"]["adaptation"],
             area_head=sum(
                 p.numel() for m in self._area.models.values() for p in m.parameters()
             ),
