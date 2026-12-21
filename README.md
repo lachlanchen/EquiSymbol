@@ -6,6 +6,14 @@
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
+**[Open the reading desk](evidence/stream-v1/reading-desk/usage.md)** · [中文指南](evidence/stream-v1/reading-desk/usage.md#直接用中文提问) · [What it got wrong](evidence/stream-v1/reading-desk/#ask-for-the-forms-of-a-character)
+
+Start with a question alone or bring a picture. A follow-up can refer to an earlier answer. Switch to a fresh question to keep only the page. On 32 infographics, all 96 independent answers retained the same glyphs and stops as a separate reader. [Download a question as glyphs](evidence/stream-v1/reading-desk/examples/question.eqg) · [Open its page](evidence/stream-v1/reading-desk/examples/table-first-page.png) · [Save the answer](evidence/stream-v1/reading-desk/examples/table-first.eqg)
+
+[![One page with a question, a follow-up and a fresh reading](evidence/stream-v1/reading-desk/examples/tables.png)](evidence/stream-v1/reading-desk/)
+
+To quote a drawing that has no name, the reader gives the marks [temporary letters](evidence/stream-v1/temporary-letters/) on a working copy and sends back the original pixels. Compare [two dispatch records](evidence/stream-v1/reading-desk/pages.md).
+
 **[Try Sightline on one 24 GB GPU](evidence/stream-v1/shared-reader/#start-with-a-short-checkout)** · [Read the full research page](evidence/stream-v1/sightline/examples/table.png) · [Change one glyph](evidence/stream-v1/sightline/#one-change-to-a-page) · [中文操作](evidence/stream-v1/sightline/#直接输入或读一张图片)
 
 Type a question or show it as ink. The reader below uses two images, a notice and a question. It writes the answer in glyphs that can become the next input. EquiSymbol supplies the optical reader, editable stream and feedback path. This edition uses Qwen3-VL-8B-Instruct for vision and language. [See what it gets wrong.](evidence/stream-v1/sightline/#what-the-model-gets-wrong)

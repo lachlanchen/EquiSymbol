@@ -1,5 +1,7 @@
 # Read a page and write in glyphs
 
+[Install the reading desk](evidence/stream-v1/reading-desk/usage.md) for typed, pictured or glyph questions. Save a reply as glyphs, quote a mark, retrieve forms of a character or switch between a follow-up and an independent question about the same page. [See the browser examples and mistakes.](evidence/stream-v1/reading-desk/)
+
 **[One 24 GB GPU and an 8B visual language model](evidence/stream-v1/shared-reader/)** · [Continue training on a local collection](evidence/stream-v1/visual-lessons/) · [Browser examples](evidence/stream-v1/sightline/) · [Smaller 2B reader](#installation)
 
 The 8B guide covers the conversation window, a whole research page, a scene photograph and selection among four printed or illustrated alternatives. Both sizes accept the same stored marks. Each uses its own verified checkpoint and local server.
