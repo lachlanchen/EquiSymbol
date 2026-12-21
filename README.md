@@ -4,7 +4,7 @@
 
 # EquiSymbol
 
-[Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md)
+[Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
 **[Try the page reader](evidence/stream-v1/reader-access/)** · [Small checkout](evidence/stream-v1/reader-access/#try-the-small-checkout) · [Original replies](evidence/stream-v1/reader-access/#four-notices-and-two-ways-to-read-each-question)
 
