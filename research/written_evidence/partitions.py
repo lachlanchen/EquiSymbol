@@ -17,7 +17,11 @@ import torch
 from equisymbol.visual_dialogue import lookback, visual_quote
 from research.follow_ink import project
 from research.visual_dialogue import blocks
-from .study import start, seal, c, f, PREFIX, PROJECT, R, M, E
+from .study import start, seal, c, f, PREFIX, R, M, E
+
+# The page bank is identified by the projection embedded in the signed prefix.
+# The fitted quote predictor has a different receipt.
+PAGE_BANK = "be561a695f0986b86ba98fe55025c8e4994fb718b52d07a115e0a8bd99595b87"
 
 
 def loss(t, p, h, w):
@@ -195,9 +199,9 @@ def run(rule):
     tick = start("partitions")
     torch.set_num_threads(1)
     prefix = f.receipt("prefix", PREFIX)
-    if prefix["projection"] != PROJECT:
+    if prefix["projection"] != PAGE_BANK:
         raise ArithmeticError("Different frozen prefix")
-    bank = project.Bank(PROJECT)
+    bank = project.Bank(PAGE_BANK)
     rows = sorted(pages(prefix, bank), key=lambda r: r["index"])
     if sum(v["content"] for v in rows) != 108204 - 13888:
         raise ValueError("Missing positions")
