@@ -16,6 +16,12 @@ Type a question or show it as ink. The reader below uses two images, a notice an
 
 Among 5,000 questions about signs, packages and other photographed scenes, agreement with human answers rose from 75.12% to **77.52%** when the question was printed. Training only on the answers achieved 77.38%, and shuffling the glyph groups achieved 77.42%. The extra value of the glyph groups is uncertain. For a typed question the original weights led at **83.40%**. They remain the default.
 
+**[Show the historical forms of a character on a CPU](evidence/stream-v1/local-illustrations/usage.md)** · [Open a question image](evidence/stream-v1/local-illustrations/examples/sun/reverse/question.png) · [Save the answer as glyphs](evidence/stream-v1/local-illustrations/examples/sun/reverse/answer.eqg) · [中文说明](evidence/stream-v1/local-illustrations/#在自己的电脑上试)
+
+[![A request about 水 answered with three original drawings and links to the sources](evidence/stream-v1/local-illustrations/examples/water/type.png)](evidence/stream-v1/local-illustrations/)
+
+The small model reads the question and returns the drawings from a local edition of [Wikimedia Commons plates](evidence/stream-v1/local-illustrations/examples/readings.json). This is a familiar example. Across a [wider comparison](evidence/stream-v1/visible-subject/) it answered 213 of 512 available requests completely. It can also open the wrong page for a character the edition lacks.
+
 A smaller [CPU reader](evidence/stream-v1/repeated-quotation/) can quote a page even when its spelling is wrong. In the example below, look at the zero in the room number. Both images are outputs. The first keeps the source ink. The second shows the reader's interpretation.
 
 Original marks | Proposed spelling
