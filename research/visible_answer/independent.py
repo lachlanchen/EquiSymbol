@@ -78,7 +78,7 @@ def acceptable(s, option, truth):
         a, b = found.span()
         if a not in ends or b not in ends:
             continue
-        if re.search(r"(?:\.|\d,)$", t[:a]) or re.match(r"[.,]\d", t[b:]):
+        if re.search(r"(?:\.|\d,)\Z", t[:a]) or re.match(r"[.,]\d", t[b:]):
             continue
         if t[max(0, a - 1) : a].isdigit() and t[a] not in "+-":
             continue

@@ -41,6 +41,17 @@ def test_standalone_numbers_and_letters():
     assert ind.grades("x = −５", False, -5, {"rule": (4, 6)})["rule"]
 
 
+def test_newline_is_a_real_boundary():
+    for before in ("11.\n", "2,\n"):
+        t = before + "3. end"
+        assert (
+            ind.acceptable(t, False, 3)
+            == {(len(before), len(before) + 1)}
+            == set(targets(t, "en", 3))
+        )
+    assert not ind.acceptable("11.3", False, 3)
+
+
 def test_measured_examples_and_numpy():
     mask = ind.Typeface()
     assert mask.cell("舊")[1] == "ink" and mask.cell("\n")[1] == "blank"
