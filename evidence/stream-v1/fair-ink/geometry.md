@@ -1,6 +1,6 @@
 # Which visible beginnings should a reader predict?
 
-[Lean source](../../../research/formal/CalibratedInk.lean) · [Kernel report](proof.json) · [Numerical example](example.json) · [Population experiment](protocol.md) · [Training command](../visual-lessons/)
+[Lean source](../../../research/formal/CalibratedInk.lean) · [Kernel report](proof.json) · [Numerical example](example.json) · [What ten votes can rule out](ten.md) · [Population experiment](protocol.md) · [Training command](../visual-lessons/)
 
 A visual writer has to decide when to stop. Consider three possible next actions in the actual writing alphabet, the close symbol and the two words **book** and **books**. The words share their first four glyphs. Suppose that the next step closes 334 times in 1,000, and each word follows 333 times. This is a constructed law. The close action wins by one vote.
 
