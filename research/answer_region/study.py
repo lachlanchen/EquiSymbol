@@ -16,7 +16,7 @@ INK = Path("models/glyph-stream/ink-prediction/ink.safetensors")
 METHOD = "ef0f2968756fe3cb2bbe4021bee3fc43060244726fd8f57fbbea180cf82e1932"
 PROOF = "26afbc38df26200fe1504f680745bf9b4c0b9cdb87516506b5bab1ba8a665567"
 TRAIN, VALID, SUBSET = 6494, 1131, 256
-PHASES = ("source", "record", "fit", "emit", "seal", "result", "recount")
+PHASES = ("source", "record", "fit", "emit", "seal", "result", "recount", "product")
 FRAMES = ("intact", "exchanged", "typed")
 INTERVENTIONS = ("direct", "erased", "translated")
 
