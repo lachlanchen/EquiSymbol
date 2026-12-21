@@ -50,8 +50,12 @@ def arguments(argv=None):
         action="store_true",
         help="Use the usual answer instruction for each question",
     )
-    p.add_argument(
-        "--view", choices=tuple(open_sheet.foveal.UNIFORM), default="full2560"
+    display = p.add_mutually_exclusive_group()
+    display.add_argument("--view", choices=tuple(open_sheet.foveal.UNIFORM))
+    display.add_argument(
+        "--retain",
+        choices=("response", "mass", "contrast", "grid", "small"),
+        help="Experimental page compression with a 768-site budget",
     )
     p.add_argument(
         "--limit", type=int, choices=None, help="1–512 decisions in visual or long mode"
@@ -62,6 +66,10 @@ def arguments(argv=None):
         "--model", choices=("original", *app.ADAPTATIONS), default="original"
     )
     a = p.parse_args(argv)
+    if a.view is None and a.retain is None:
+        a.view = "full2560"
+    if a.retain is not None and a.model != "original":
+        p.error("Use the original language weights with the measured page estimator")
     if not a.questions or a.out.exists():
         p.error("Ask at least one question and choose a new output folder")
     if a.limit is not None and (not (a.visual or a.long) or not 1 <= a.limit <= 512):
@@ -143,6 +151,57 @@ def answer(folder, product, mode, identity):
     )
 
 
+def open_material(reader, page, args):
+    """Use a smaller state only when explicitly requested."""
+    if args.retain is None:
+        return open_sheet.open_page(reader, page, mode=args.view), None
+    from .visual_dialogue import retained_sheet, site_estimator
+
+    network = None
+    pin = None
+    if args.retain in ("mass", "response"):
+        root = Path(__file__).resolve().parents[1]
+        manifest = root / "evidence/stream-v1/retained-sheet/fit.json"
+        weights = root / "models/glyph-stream/retained-sheet/estimator.safetensors"
+        if not manifest.is_file() or not weights.is_file():
+            raise FileNotFoundError(
+                "This option needs the page estimator and its fit.json"
+            )
+        record = json.loads(exchange.raw(manifest, 1 << 20))
+        if record["stage"] != "fit" or record["steps"] != 1152:
+            raise ValueError("Incomplete page estimator")
+        pin = record["weights"]
+        network = site_estimator.load(weights, pin, reader.net.device)
+    return retained_sheet.open_page(
+        reader, page, mode=args.retain, estimator=network
+    ), pin
+
+
+def kept_grid(root, sheet, pin):
+    """Save actual addresses and the binary mask, with one pixel per site."""
+    from radial.stream_folio import png
+    from PIL import Image
+
+    plan = sheet.plan
+    h, w = plan.shape
+    plane = bytearray(h * w)
+    for i in plan.keep:
+        plane[i] = 255
+    packet = png(Image.frombytes("L", (w, h), bytes(plane)))
+    blob = (json.dumps(plan.record(), sort_keys=True, allow_nan=False) + "\n").encode()
+    (root / "sites.png").write_bytes(packet)
+    (root / "sites.json").write_bytes(blob)
+    return dict(
+        kept=len(plan.keep),
+        sites=h * w,
+        weights=pin,
+        files={
+            "sites.json": sha256(blob).hexdigest(),
+            "sites.png": sha256(packet).hexdigest(),
+        },
+    )
+
+
 def run(owner, args):
     if args.out.exists():
         raise FileExistsError(args.out)
@@ -153,7 +212,8 @@ def run(owner, args):
         root = Path(stage) / "work"
         meta = remember(page, root / "source")
         repeated = []
-        with open_sheet.open_page(reader, page, mode=args.view) as sheet:
+        opening, pin = open_material(reader, page, args)
+        with opening as sheet:
             for i, (kind, obj) in enumerate(args.questions, 1):
                 material = source(obj) if kind == "--image" else file_input(kind, obj)
                 request = reader.inspect(material)
@@ -173,10 +233,12 @@ def run(owner, args):
                 version="open-sheet/1",
                 model=reader.about,
                 storage=asdict(sheet.storage),
-                view=args.view,
+                view=args.retain or args.view,
                 source=meta,
                 questions=repeated,
             )
+            if args.retain:
+                report["retention"] = kept_grid(root, sheet, pin)
         (root / "answers.json").write_text(
             json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
             encoding="utf-8",
