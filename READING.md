@@ -1,5 +1,11 @@
 # Read a page and write in glyphs
 
+**[One 24 GB GPU and an 8B visual language model](evidence/stream-v1/shared-reader/)** · [Browser examples](evidence/stream-v1/sightline/) · [Smaller 2B reader](#installation)
+
+The 8B guide covers the conversation window, a whole research page, a scene photograph and selection among four printed or illustrated alternatives. Both sizes accept the same stored marks. Each uses its own verified checkpoint and local server.
+
+## The smaller reader
+
 [中文指南](#直接输入问题) · [Examples with saved answers](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/follow-ink/examples) · [Model and evaluation](https://github.com/lachlanchen/EquiSymbol/tree/main/models/glyph-stream/follow-ink)
 
 Open the reader, type a question and press **Send**. No image is required. To try a reading task, choose **Type a page**, enter the first line below and ask the question on the second line. Swap the two numbers on the page and ask again.

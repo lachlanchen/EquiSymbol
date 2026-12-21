@@ -6,7 +6,7 @@
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
-**[Try Sightline on one 24 GB GPU](evidence/stream-v1/sightline/#run-locally)** · [Read the full research page](evidence/stream-v1/sightline/examples/table.png) · [Change one glyph](evidence/stream-v1/sightline/#one-change-to-a-page) · [中文操作](evidence/stream-v1/sightline/#直接输入或读一张图片)
+**[Try Sightline on one 24 GB GPU](evidence/stream-v1/shared-reader/#start-with-a-short-checkout)** · [Read the full research page](evidence/stream-v1/sightline/examples/table.png) · [Change one glyph](evidence/stream-v1/sightline/#one-change-to-a-page) · [中文操作](evidence/stream-v1/sightline/#直接输入或读一张图片)
 
 Type a question or show it as ink. The reader below uses two images, a notice and a question. It writes the answer in glyphs that can become the next input. EquiSymbol supplies the optical reader, editable stream and feedback path. This edition uses Qwen3-VL-8B-Instruct for vision and language. [See what it gets wrong.](evidence/stream-v1/sightline/#what-the-model-gets-wrong)
 

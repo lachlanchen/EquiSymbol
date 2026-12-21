@@ -1,0 +1,95 @@
+# A question can be a picture
+
+[Live application code](../../../equisymbol/sightline_model.py) · [What the reader actually said](../sightline/) · [Individual and batched readings](protocol.md) · [中文](#读图和取回字形)
+
+Ask the reader a question. Give it a photograph if you have one. **Read visually** makes a typed question go through the visual encoder. If you already have marks from a previous reply, they can go straight back in. The 8B model, optical reader and writing alphabet stay loaded as the task changes.
+
+[![The model reads an illustrated workshop notice and a pictured question](../sightline/examples/calendar.png)](../sightline/examples/calendar/)
+
+## Start with a short checkout
+
+The following pinned checkout contains 268 files, about 26.4 MB before Git metadata, Python libraries and the language model. It includes a complete research page for practice. It runs without any of the private dictionaries or experiment inputs. Use Linux, one 24 GB CUDA GPU, Python 3.10, Pillow with RAQM and fonts from `fonts-noto-cjk`, `fonts-noto-core`, `fonts-hanazono` and `fonts-dejavu-core`. The [installation notes](../sightline/#run-locally) describe the verified 8B snapshot and storage.
+
+```sh
+git clone --filter=blob:none --no-checkout https://github.com/lachlanchen/EquiSymbol.git sightline
+cd sightline
+rev=5fc19eddf7962d2d4150fd431d179232699863de
+git show "$rev:sightline-model-files.txt" | git sparse-checkout set --no-cone --stdin
+git checkout --detach "$rev"
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-reader.txt
+python -m equisymbol.setup_sightline --download
+python -m equisymbol.sightline_model --serve
+```
+
+Open [the local reader](http://127.0.0.1:8198/) on the same machine when it prints the address. For a remote workstation forward TCP port 8198 over SSH. Enter a question directly or open a page. After a reply, save its marks or edit a mark in the original and ask again. Close the model with Ctrl+C before starting the Python or shell examples. The GPU lock permits one reader at a time.
+
+## Ask three ways
+
+Use new output folders. These examples use the same general weights. For several questions in succession, keep the reader open in Python to pay the start-up cost once.
+
+**Type a question and let the model read the print.** To compare with the ordinary vocabulary path, omit `--sight` and change the output directory.
+
+```sh
+python -m equisymbol.sightline_model --sight \
+  --text '请用一句话解释林和木的字形关系。' --out woods
+```
+
+**Use a complete page.** The full page and a printed question reach the model as separate images. Compare the answer with [the existing conversation](../sightline/examples/table.png) and [the page](../sightline/article.png).
+
+```sh
+python -m equisymbol.sightline_model --sight --view full2560 \
+  --page evidence/stream-v1/sightline/article.png \
+  --text 'How many more Chinese drawing requests did Action get right than Convolution? Show the subtraction.' \
+  --out subtraction
+```
+
+**Ask about the first reply.** This command sends a saved strip as the source and asks for a new answer. It has no access to the earlier conversation.
+
+```sh
+python -m equisymbol.sightline_model --page woods/answer.eqg \
+  --text 'Translate the passage into English.' --out translation
+```
+
+The result folder includes `answer.png`, `answer.eqg`, a trace of the earlier marks in `decisions.eqg` and the model and stop record in `reply.json`. An answer can be legible and false. A natural stop records completion of writing. It says nothing about factual accuracy.
+
+## Keep the model open
+
+```python
+from pathlib import Path
+from equisymbol.sightline_model import opened
+from equisymbol.visual_dialogue import reading
+
+with opened() as reader:
+    raw = Path("evidence/stream-v1/sightline/article.png").read_bytes()
+    sheet = reader.inspect(raw)
+    print(sheet.inspect())
+    restored = reading.restore(sheet.assets())
+    assert restored.picture().tobytes() == sheet.picture().tobytes()
+    result = reader.read("How many signs did Action wrongly divert? Give only the number.",
+                         page=restored, mode="full2560", document=True)
+    print(result.answer.text, result.answer.stop)
+    again = reader.read("Spell out the number in English.", page=result.answer.displayed)
+    again.save("spelling")
+```
+
+| Operation | What the reader sees | What comes back |
+|---|---|---|
+| `read` | A question alone or with a page. Use `sight=True` to force the question through the eyes. | Free glyph writing, normally up to 192 decisions |
+| `read(..., document=True)` | A page and a question the alphabet can recover exactly | Short writing with a 64-decision limit |
+| `photograph` | A scene and a typed or pictured question. Use `phrase=True` to append the short-answer instruction to a readable question. | Free writing with a default limit of 32 decisions |
+| `choose` | One page, a question and four alternatives. The printed methods move letters and positions. | A one-letter command, the selected input and a strip holding the visible answer |
+| `inspect` | An image, string, glyphs or encoded pieces | Editable input with positions for detected regions of a page |
+
+For a four-way request, supply a page and `--choose printed` with four occurrences of `--option` or `--option-file` in source order. Selection uses supplied alternatives. The exact input goes to `answer.eqg`, the rendered option to `plate.eqg` and the decision to `command.eqg`. With `--choose typed` the plate is a preview. Other experimental arrangements are described in the [diagram study](../diagram-coupling/protocol.md).
+
+## What passes between the eyes and the writer?
+
+The line reader proposes rectangles. A stream holds their pixels and a background with positions. Keeping the background means an unrecognised mark can survive a missed cut. A rectangle may cover several letters or part of one. The visual encoder reads the reconstructed image. For the question, a successful round trip through the known glyph alphabet allows a shortcut through the ordinary input vocabulary. Use `--image` for a photographed question, `--glyphs` for a saved strip or `--tokens` for the [encoded input format](../../../READING.md#save-an-answer-and-read-it-again). Put any of these next to `--text` to interleave them.
+
+During free writing the model scores its vocabulary. Each accepted action commits a sequence of marks and a boundary. [The feedback code](../../../equisymbol/visual_dialogue/surface.py) recovers the next input identity from those marks. This path can carry byte fragments, so the final display can differ from the intermediate strip. A caller may supply a new mark without a character code. Choosing or copying that mark and inventing a new mark from scratch are different capabilities. The free writer still has a finite vocabulary.
+
+## 读图和取回字形
+
+网页上可以直接提问。勾选“按图像阅读问题”，模型会先看到排印后的问题。也可以打开一张图作为原稿，把另一个问题打出来或拍下来。答案可以存为图片或字形流。要改一个字再问，保留原稿的背景和位置，改动后重新提问。上面的三个命令依次演示了看字、读整页和把字形答案当作新原稿。
