@@ -155,10 +155,11 @@ def observe(model, target):
 
 def project(tape):
     # The same compact observation format is used for fitting and inference.
-    result = torch.cat(tape, dim=-1).to(dtype=torch.float16)
+    observed = torch.cat(tape, dim=-1)
+    result = observed.to(dtype=torch.float16)
     if not torch.isfinite(result).all():
         raise ArithmeticError("Non-finite observation")
-    return result
+    return result, observed
 
 
 def variables(mode):
@@ -238,16 +239,17 @@ class Prefix:
     mask: torch.Tensor
     pos: torch.Tensor
     rows: torch.Tensor | None
+    observed: torch.Tensor | None
 
 
 @torch.inference_mode()
 def prefill(model, target, *, watch=False, cache=True):
     step = session.input_step(model.model, target)
-    rows = None
+    rows = observed = None
     if watch:
         with observe(model, target) as tape:
             out = model.model(**step, use_cache=cache)
-        rows = project(tape)
+        rows, observed = project(tape)
     else:
         out = model.model(**step, use_cache=cache)
     return Prefix(
@@ -256,6 +258,7 @@ def prefill(model, target, *, watch=False, cache=True):
         step["attention_mask"],
         step["position_ids"],
         rows,
+        observed,
     )
 
 
