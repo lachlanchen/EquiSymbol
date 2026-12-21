@@ -18,7 +18,8 @@ from research.follow_ink import generate, machine as m, project
 from research.visual_dialogue import responses
 from research.visual_quote import read as earlier
 from research.paper_view import study as paper
-from .study import ARMS, PROJECT, E, R, W, M, c, f, old, receipt, seal, start
+from .study import ARMS, PROJECT, E, R, W, M, c, f, old, receipt, start
+from .publish import seal
 
 FILES = ("calls.jsonl.gz", "maps.f32", "answers.zip", "patches.zip")
 SIZES = dict(paragraphs=878, scans=716)
