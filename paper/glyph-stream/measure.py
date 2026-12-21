@@ -3685,6 +3685,78 @@ def xquote(x):
     return rows,dict(cases=valid,training=f["fit"],checks=r["audit"])
 
 
+def xsigns(x):
+    k="ink-in-context/"
+    def digest(name):
+        return x.pins[k+name+".json"]
+    def get(name):
+        return x.load(k+name+".json")
+    a=get("result")
+    b=get("distances")
+    r=get("recount")
+    ex=get("display")
+    assert b["primary"]==r["main"]==digest("result")
+    assert r["distance"]==digest("distances") and ex["recount"]==digest("recount")
+    assert r["intervals"]==150 and r["calls"]==71280 and r["drift"]<1e-15
+    assert a["gates"]==dict(reverse=True,transfer=False,place=False,appearance=False)
+    assert not a["command"] and not any(b["gates"].values())
+    assert get("detector")["parameters"]==122715 and get("fit")["parameters_each"]==262144
+    assert get("geometry-proof")["count"]==12
+    rows=[]
+    out={}
+    for s,l in (("two-en","2, English"),("two-zh","2, Chinese"),("four-en","4, English"),("four-zh","4, Chinese"),("four-es","4, Spanish"),("four-de","4, German")):
+        v=a["groups"][s]
+        z=b["groups"][s]
+        assert v["cases"]==z["cases"] and v["units"]==z["articles"]
+        h=v["arms"]
+        assert h["predict"]["all"]==z["arms"]["predict"]["correct"][0]
+        assert v["available"]>=max(j["all"] for j in h.values())
+        assert v["plain_count"]==0 and h["predict"]["opaque"]==4*v["cases"]
+        ctr=v["comparisons"]["predict-vs-transfer"]
+        assert ctr["gain"]-ctr["loss"]==h["predict"]["all"]-h["transfer"]["all"]
+        interval=" to ".join("$%.1f$"%(100*t) for t in ctr["bounds"])
+        rows.append(textrow(l,v["cases"],v["available"],*[h[j]["all"] for j in ("transfer","place","appearance","predict")],h["predict"]["reverse"],interval))
+        out[s]=dict(equal=z["comparisons"]["equi-vs-place"],matched=ctr,available=v["available"])
+    return rows,dict(groups=out,figures=ex["index"],arms=b["gates"])
+
+
+def xstyles(x):
+    b="quotation-transfer/"
+    def get(n):
+        return x.load(b+n+".json")
+    def pin(n):
+        return x.pins[b+n+".json"]
+    s=get("result")
+    f=get("freeze")
+    r=get("recount")
+    a=get("deployment")
+    assert s["fit"]==f["fit"]==pin("fit") and s["freeze"]==pin("freeze")
+    assert r["result"]==pin("result") and r["paired"]==144 and r["verified"]==1344
+    assert a["recount"]==pin("recount") and len(a["first"])==6
+    assert all(v["missing"]==1 and v["preserved_unknown"]==7 for k,v in f["cells"].items() if k!="original")
+    assert s["draws"]==10000 and s["decision"]["selected"]=="prints"
+    assert s["decision"]["transfer"]=={"predict":True,"prints":True} and not s["decision"]["latent"]
+    rows=[]
+    out={}
+    for arm,label in (("choice","Choice"),("photo","Photo")):
+        ns=[0,0,0]
+        for group,g in (("en","Maths EN"),("zh","Maths ZH"),("science","Science")):
+            d=s["counts"][arm][group]["both"]
+            v=d["views"]
+            t=[v["all_new"][name] for name in ("original","prints","predict")]
+            assert max(t)<=d["available"]<=112
+            rows.append(textrow(label,g,*[v[view]["prints"] for view in ("original","serif","mono","slanted","mixed")],*t,d["rule"]))
+            ns=[n+e for n,e in zip(ns,t)]
+        ctr=s["paired"][arm]["all_new"]
+        for i,j,name in ((1,0,"prints-original"),(2,1,"predict-prints")):
+            c=ctr[name]["balanced"]
+            assert ns[i]-ns[j]==c["wins"]-c["losses"] and abs(c["delta"]*336-(ns[i]-ns[j]))<1e-9
+        out[arm]=dict(whole=ns,intervals=ctr)
+    assert out["choice"]["whole"]==[120,184,170] and out["photo"]["whole"]==[111,138,129]
+    get("fit")
+    return rows,out
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -3784,6 +3856,8 @@ def generate(inputs,directory):
     tables["xprint"],check["xprint"]=xprint(inputs)
     tables["cameradevice"],check["cameradevice"]=cameradevice(inputs)
     tables["xquote"],check["xquote"]=xquote(inputs)
+    tables["xsigns"],check["xsigns"]=xsigns(inputs)
+    tables["xstyles"],check["xstyles"]=xstyles(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,

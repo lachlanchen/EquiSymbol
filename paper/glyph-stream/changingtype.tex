@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{How much of a quoted answer survives a change of type?}
+The earlier reader quoted 256 of 336 answers on its usual type but only 187 in serif. We changed the teaching print and asked whether an answer would survive three further changes of type. All 1,344 replies were fixed before this comparison. A mistake in the reply still counted against every selector.
+
+Prints saw each of the 2,573 teaching replies in five presentations over each five-epoch cycle. We kept the original 20 epochs, initial weights, 1,620 updates and objective. Predict followed the same schedule but also estimated a hidden representation of each original cell using the frozen first reader. Neither reader sees the original at inference. Each has 25,858 parameters.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+& & \multicolumn{5}{c}{Prints by type} & \multicolumn{3}{c}{All three new} & Digital\\
+\cmidrule(lr){3-7}\cmidrule(lr){8-10}
+Input & Task & Usual & Serif & Mono & Slant & Mix & Prior & Prints & Predict & rule\\
+\midrule
+\rowsfrom ./xstyles.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry counts questions out of 112. Prior is the first visual reader. All three requires success on both photographs in Mono, Slant and Mix. The rule receives digital text once per photograph. Mono uses Ubuntu Mono Bold and Slant uses Lato Italic with separate Chinese fallbacks. Mix alternates typefaces, shifts each cell by up to a pixel and applies JPEG compression at quality 55. These are typeset variations with given cell boundaries. The compositor needed the spelling to change type. It kept seven unidentified cells unchanged and left one unavailable character blank in each new setting among 326,599 cells.
+
+For Choice, Prints gained 72 and lost eight questions against Prior, a difference of 19.0 percentage points (95\% interval 14.6 to 23.8). On the original print, 255 of 336 remained correct. The largest improvement on the three new prints together occurred on English mathematics, from four to 45. The additional hidden-state objective reduced the total from 184 to 170 (difference $-4.2$ points, $-7.7$ to $-0.6$). For Photo the three readers obtained 111, 138 and 129. The intervals resample questions within each collection, giving the three collections equal weight.
+
+The two new fits took 26.1 and 26.5 seconds on one CPU core after preparing the examples. Prints selected intervals from 1,344 original replies in 4.51 seconds and from their mixed counterparts in 8.31 seconds. These times exclude setting type, generating answers and packaging the result. An independent calculation reproduced all 20,160 selections and 144 paired intervals. The \sourcefile{models/glyph-stream/quotation-transfer/README.md}{released reader} still falls short of the rule given digital spelling. In the \sourcefile{evidence/stream-v1/quotation-transfer/illustrations/README.md}{first authored Choice example} outside the test, the correct result 125 became 25 for Prior in Mono and 12 for Prints in Mix.

@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Can a reader choose a drawing without seeing it?}
+A word can establish the role of a neighbouring drawing without telling us its name. We trained a detector on 10,403 cursive marks placed in 3,472 English and Chinese passages. It assigns scores to the inside, beginning and end of a drawing on a line. A linear scan selects disjoint candidates. No positions, count or class labels are supplied at evaluation. We kept each original cut but showed the reader a common empty frame at each proposed location. The reader saw one question at a time. A correct return requires the right position and pixels for both questions before and after the two answers exchange drawings.
+
+The two-mark pages reuse the 128 historical passages in two typefaces. The four-mark intervention puts two additional stationary drawings on 338 pages from MLQA~\cite{mlqa}. All 1,352 drawings are different images from \href{https://codh.rois.ac.jp/kmnist/index.html.en}{Kuzushiji-49}. The edits are new, the ordinary questions have been used, and the imposed roles say nothing about the historical meanings of the signs.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrl}
+\toprule
+Signs, language & Pages & Cuts & Prior & Place & Seen & Predict & Rev. & Gain on prior (pp)\\
+\midrule
+\rowsfrom ./xsigns.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Cuts counts pages with all required marks found. Prior transfers the projection from ordinary print. Place learns a location by cross entropy. Predict estimates the intact hidden state of the replaced answer. Seen uses the same projection as Predict with the marks visible. Rev. scores Predict with the question assignments exchanged. Gains are paired 95\% intervals over paragraphs, including both earlier typefaces together (10,000 draws). Only the comparison with reversed assignments passed all four required English and Chinese tests. Spanish and German measure transfer separately.
+
+\microheading{What remains of a hidden vector}
+Motivated by representation prediction~\cite{ijepa}, we used the original printed passage during training. Let $e_i=p_i-1_{i=y}$ and let $x_i$ be the removed word's 2,048-dimensional representation divided by $\sqrt{2048}$. Since $\sum_i e_i=0$, the squared prediction error is $-\sum_{ij}e_i e_j D_{ij}$ with $D_{ij}=\|x_i-x_j\|^2/2$. For two positions it equals $D_{12}\sum_i e_i^2$. With up to four positions and all off-diagonal distances within $r$ of $a$, its discrepancy from $a\sum_i e_i^2$ is at most $2r\sum_i e_i^2$. The constant is sharp (\sourcefile{evidence/stream-v1/ink-in-context/bound.md}{proof and Lean checks}).
+
+Across five matched training orders, equidistant targets kept the lower bounds above $-5$ percentage points against Predict throughout the four primary groups. The bounds against Place reached $-7.3$ and $-8.0$ points. The joint tolerance test failed. Neither retaining mean scale nor the specific distances gave a consistent advantage. The 122,715-parameter detector and 262,144-parameter projection still use a frozen 2.13-billion-parameter backbone. On 153 of the 157 four-mark failures of Predict the detector had found every necessary cut. The \sourcefile{evidence/stream-v1/ink-in-context/specimens/README.md}{original returns} include a page on which the same position was chosen for both questions.
