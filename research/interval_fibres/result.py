@@ -48,8 +48,14 @@ def confirm(pin):
     history = list(load_rows(selection.ledger("fresh"), report["ledger"]))
     selection_pin = c.read(e.q.OUT, e.release.PLAN)["bindings"]["selection"]
     census = c.read(R.OUT, selection_pin)
-    labels = {r["id"]: r for r in c.read(R.Y, census["targets"])}
-    assert len(labels) == len(history) == len(docs) == 357
+    # The original reservation covers 448 articles. Only the 357 accepted
+    # before printing have photographs and a previous answer ledger.
+    bank = c.read(R.Y, census["targets"])
+    labels = {r["id"]: r for r in bank}
+    assert len(labels) == len(bank) == census["passages"] == 448
+    assert len(history) == len(docs) == len({d["id"] for d in docs}) == 357
+    assert [d["id"] for d in docs] == [r["id"] for r in history]
+    assert all(d["id"] in labels for d in docs)
     fonts = {
         (k, v): earlier.printer("en" if k == "de" else k, v)
         for k in ("en", "zh", "de")
