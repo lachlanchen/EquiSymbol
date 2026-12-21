@@ -1,0 +1,39 @@
+html[data-route="local"] main {
+  display: block;
+  max-width: 980px;
+}
+html[data-route="local"] .sheet,
+html[data-route="local"] #send,
+html[data-route="local"] .settings {
+  display: none;
+}
+html[data-route="local"] #drawings {
+  color: white;
+  background: var(--forest);
+}
+html[data-route="local"] #intro { padding-top: min(12vh, 100px); }
+html[data-route="local"] #intro h1 { max-width: 15ch; }
+html[data-route="local"][lang="zh"] #intro h1 { max-width: 12em; }
+#intro h1 { overflow-wrap: anywhere; }
+.book-grid .credit {
+  margin-top: 4px;
+  color: #366459;
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+.route-caption {
+  font: 500 14px/1.4 system-ui,sans-serif;
+  color: var(--forest);
+}
+.patch {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+}
+.patch img { min-width: 46px; border: var(--line); }
+.book-heading span { min-width: 0; }
+@media (max-width:560px) {
+  html[data-route="local"] #intro { padding-top: 18px; }
+  .book-grid img { height: 95px; }
+}
