@@ -30,6 +30,8 @@ span = reader.select(line)
 assert span.glyphs.cells == line.cells[span.start:span.stop]
 ```
 
+The [fresh-process replay](../../../evidence/stream-v1/quotation-transfer/deployment.json) checks the first Choice reply in each collection, first in its original print and then in Mixed. All six commands reproduced the archived selection and image. A fresh CPU invocation took 1.18 to 1.61 seconds including startup.
+
 ## Scope
 
 The 25,858-parameter state takes 105,184 bytes in safetensors. The interpreter, PyTorch, glyph inventory, transport and original answer producer are additional costs. The layer has no language backbone at inference. The [reference command without a model argument](../visible-answer/) retains the original reader. The alternative `predict` directory preserves the separate hidden-state objective for research.
