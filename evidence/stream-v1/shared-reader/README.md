@@ -54,6 +54,19 @@ python -m equisymbol.sightline_model --page woods/answer.eqg \
 
 The result folder includes `answer.png`, `answer.eqg`, a trace of the earlier marks in `decisions.eqg` and the model and stop record in `reply.json`. An answer can be legible and false. A natural stop records completion of writing. It says nothing about factual accuracy.
 
+## Read a table or a document
+
+Use `--document` for a short answer to a typed question about a page. For dense pages `--view full2560` had the best measured accuracy. `--view full1280` spent about half as long. Both keep the whole image. In the [paired comparison](../optimal-view/) the two settings gave 2,227 and 2,098 exact replies on 2,801 infographic questions, with mean times of 845 and 423 milliseconds on one RTX 4090 D. The application also turns raw images into editable pages. The benchmark times exclude that editor and application startup.
+
+```sh
+python -m equisymbol.sightline_model --document --view full2560 \
+  --page evidence/stream-v1/sightline/article.png \
+  --text 'In the row Pictures in place, what was the Frozen Right count?' \
+  --out frozen-column
+```
+
+The [returned marks](../sightline/tables/4/full2560/answer.png) read 159. Both experimental zoom methods gave [247](../sightline/tables/4/variable/answer.png). See [all four questions and their replies](../sightline/table-answers.md) before choosing an input resolution.
+
 ## Keep the model open
 
 ```python

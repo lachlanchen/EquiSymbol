@@ -26,4 +26,10 @@ Each row covers the same 2,801 questions on 500 images, evaluated as in the [fir
 
 For a matched-quality speed claim the upper time limit must be negative and the lower ANLS difference must exceed −1 point, both from paired image resampling. Against Full 1280, Variable did not meet both conditions. Against Full 2560, Variable did not meet both conditions. [Timing and recorded views](emit.json) cover this device and procedure only.
 
+## Reading without a crop
+
+The strongest result was a single high-resolution page. Raising the ceiling from 896 to 2,560 positions with the same weights gained 305 exact answers and lost 86. The mean change in ANLS was **+6.11 points** (95% image interval +4.86 to +7.42). From 1,280 to 2,560 the gain was +3.73 points (+2.66 to +4.84). That change delivered 204 new exact answers, lost 75 and added 422 ms per request (418 to 426). These are paired comparisons using every question. The high-resolution reader still missed 574 answers.
+
+Of the 2,367 s of recorded work at the highest resolution, the prompt pass took 1,785 s, preparation took 340 s and writing took 242 s. This leaves a practical reason to reuse the page when answering several questions. The [four example questions](../sightline/table-answers.md) show how a crop can make it easy to read a number but hard to choose its row.
+
 [Which gains require the right question?](../matched-gaze/)
