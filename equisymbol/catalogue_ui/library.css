@@ -1,0 +1,71 @@
+#askbox .pair {
+  flex-wrap: wrap;
+}
+#drawings {
+  margin-left: auto;
+  color: var(--forest);
+  background: #e6f1e6;
+}
+.book-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 37px/1.2 var(--serif);
+  margin: 10px 0 16px;
+}
+.book-heading span {
+  font: 14px/1.5 system-ui, sans-serif;
+  color: var(--muted);
+}
+.book-grid {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(152px,100%), 1fr));
+}
+.book-grid li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 9px;
+  border: var(--line);
+  background: white;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.book-grid img {
+  display: block;
+  margin: auto;
+  height: 102px;
+  width: 100%;
+  object-fit: contain;
+}
+.book-grid li div {
+  border-top: var(--line);
+  margin-top: 6px;
+  padding-top: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.book-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.turn .book-sources img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 14px 0;
+}
+@media (max-width: 560px) {
+  #askbox .pair button {
+    flex: auto;
+    padding: 8px;
+    font-size: 13px;
+  }
+  .book-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

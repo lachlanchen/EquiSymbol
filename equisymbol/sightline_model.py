@@ -181,11 +181,12 @@ def arguments(argv=None):
                 a.phrase,
                 a.photo,
                 a.document,
-                a.drawings,
                 a.limit is not None,
             )
         ):
             p.error("Enter your question in the browser when using --serve")
+        if a.drawings and a.arm != "original":
+            p.error("The illustrated edition requires the original reader")
         if a.port is not None and not 0 <= a.port <= 65535:
             p.error("Choose a port from 0 to 65535")
         return a
@@ -254,14 +255,27 @@ def invoke(reader, a):
     )
 
 
+@contextmanager
+def browser(reader, a):
+    port = 8198 if a.port is None else a.port
+    if a.drawings:
+        from .catalogue_room import Room
+
+        with reader.books() as edition, Room(reader, edition, port) as desk:
+            yield desk
+    else:
+        from .sightline_room import Room
+
+        with Room(reader, port) as desk:
+            yield desk
+
+
 def main(argv=None):
     a = arguments(argv)
     start = perf_counter()
     with opened(a.device, a.folder, arm=a.arm) as reader:
         if a.serve:
-            from .sightline_room import Room
-
-            with Room(reader, 8198 if a.port is None else a.port) as room:
+            with browser(reader, a) as room:
                 print(f"http://127.0.0.1:{room.server_port}/", flush=True)
                 try:
                     room.serve_forever()
