@@ -1,0 +1,7 @@
+# Missing entries and the browser check
+
+[Original two questions](desk.md) · [Fixed assessment](recount.json)
+
+The initial verification process exited with code 1 after the browser calls, before saving its temporary directory. The reference code passed a missing record to the page constructor. It assumed coverage from earlier work on 水. The installed fit edition lacks that heading. The run produced no usable answer record. The worker used 32.349 CPU seconds and peaked at 6.2 GiB host memory. The SHA-256 hashes are `8a6bf51317d99c84c22c9f2a8da2a9dfaf0576840be8903841eeca0001241066` for the original checker and `3f4cf7ad413b257eddf0e723585685cbe69e8dc314ee15ea7dbf3ffd60994af6` for its failure log. The original outcome and the 1,024-request study stand separately.
+
+Repeat the two requests under identical conditions. Record that the heading is missing and count no complete illustrated reply as correct. In a separate folder apply the same procedures to 日, the first heading with pictures in a direct coverage check of 水, 木, 日, 月, 火 and 山. Replace only that character in the original questions. The source ledger lists six eligible stages. No model output for these two new requests was examined in choosing the heading. Record both sets of results. This test concerns the local interface and an important limitation of closed search. Do not include these examples in the aggregate comparison.

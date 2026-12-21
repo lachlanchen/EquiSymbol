@@ -55,15 +55,16 @@ def payload(metadata, folder):
 
 
 def score(table, value, k):
-    route = positions(table, reverse=bool(k))
+    route = positions(table, reverse=bool(k)) if table else ()
     wants = [table.rows[i - 1].ink.digest for i in route]
-    right = value["title"]["name"] == table.title
+    right = table is not None and value["title"]["name"] == table.title
     sequence = value.get("trace", {}).get("marks")
     return dict(
         heading=right,
+        covered=table is not None,
         direction=value["direction"]["reverse"] == bool(k),
         exact=right and sequence == wants and value["stop"] == "stop",
-        expected=len(wants),
+        expected=len(wants) if table else None,
         received=len(sequence) if sequence is not None else None,
         certificate=value["title"]["certified"],
         source=value["files"]["question.png"],
@@ -73,15 +74,15 @@ def score(table, value, k):
     )
 
 
-def direct(reader, edition, root):
+def direct(reader, edition, root, questions):
     a = root / "type"
-    (root / "reverse.png").write_bytes(drawing(QUESTIONS[1]))
-    tokens = reader.proc.tokenizer.encode(QUESTIONS[0], add_special_tokens=False)
+    (root / "reverse.png").write_bytes(drawing(questions[1]))
+    tokens = reader.proc.tokenizer.encode(questions[0], add_special_tokens=False)
     c.save(root / "token.json", dict(vocabulary="qwen", ids=tokens))
     events = {}
     costs = {}
     for key, flag, content in (
-        ("type", "--text", QUESTIONS[0]),
+        ("type", "--text", questions[0]),
         ("tokens", "--tokens", root / "token.json"),
         ("marks", "--glyphs", a / "question/glyphs.eqg"),
         ("image", "--image", a / "question.png"),
@@ -120,7 +121,7 @@ class Web(desk.Room):
         return result
 
 
-def check_page(web, folder, events, p):
+def check_page(web, folder, events, p, questions):
     v = Visit(web, p, folder)
     checks = {}
     for k, key in enumerate(("type", "reverse")):
@@ -130,7 +131,7 @@ def check_page(web, folder, events, p):
             p.set_viewport_size({"width": 412, "height": 900})
             v.take(folder / "reverse.png", question=True)
         else:
-            p.locator("#query").fill(QUESTIONS[0])
+            p.locator("#query").fill(questions[0])
         p.locator("#drawings").click()
         clean(p)
         p.wait_for_selector(".book-sources")
@@ -182,7 +183,7 @@ def check_page(web, folder, events, p):
     return checks
 
 
-def both(reader, book, folder, events):
+def both(reader, book, folder, events, questions):
     with Web(reader, book, 0) as web, ThreadPoolExecutor(max_workers=1) as worker:
         thread = worker.submit(web.serve_forever)
         try:
@@ -194,7 +195,7 @@ def both(reader, book, folder, events):
                         accept_downloads=True,
                         locale="en-US",
                     )
-                    results = check_page(web, folder, events, p)
+                    results = check_page(web, folder, events, p, questions)
                     return dict(chromium=browser.version, turns=results)
                 finally:
                     browser.close()
@@ -203,11 +204,12 @@ def both(reader, book, folder, events):
             thread.result()
 
 
-def main(checked, protocol):
+def main(checked, protocol, amendment):
     t = s.begin("desk", gpu=True)
     if FOLDER.exists():
         raise FileExistsError(FOLDER)
     c.check(s.A / "desk.md", protocol)
+    c.check(s.A / "desk-check.md", amendment)
     report = s.read("recount", checked)
     previous = s.read("result", report["bindings"][str(s.path("result"))])
     still = s.read("answers", previous["bindings"][str(s.path("answers"))])
@@ -216,6 +218,7 @@ def main(checked, protocol):
         [
             s.A / "protocol.md",
             s.A / "desk.md",
+            s.A / "desk-check.md",
             s.R / "desk.py",
             s.path("recount"),
             s.path("answers"),
@@ -238,16 +241,28 @@ def main(checked, protocol):
             load = perf_counter() - start
             board.append(energy([0]))
             assert reader.about == still["read"]["model"]
-            events, clocks = direct(reader, edition, dest)
-            board.append(energy([0]))
-            browser = both(reader, edition, dest, events)
-            board.append(energy([0]))
+            tests = {}
+            for key, char in (("missing", "水"), ("covered", "日")):
+                entry = edition.book.lookup(char)
+                assert (entry is not None) == (key == "covered")
+                if entry:
+                    assert char in edition.allowed and len(volume.pictures(entry)) == 6
+                table = volume.table(edition.book, entry)[0] if entry else None
+                folder = dest / key
+                folder.mkdir()
+                questions = tuple(q.replace("水", char) for q in QUESTIONS)
+                events, clocks = direct(reader, edition, folder, questions)
+                board.append(energy([0]))
+                browser = both(reader, edition, folder, events, questions)
+                board.append(energy([0]))
+                scores = {
+                    name: score(table, event, name == "reverse")
+                    for name, event in events.items()
+                }
+                tests[key] = dict(
+                    questions=questions, api=scores, browser=browser, clocks=clocks
+                )
             peak = torch.cuda.max_memory_allocated()
-            table, _ = volume.table(edition.book, edition.book.lookup("水"))
-            scores = {
-                name: score(table, event, name == "reverse")
-                for name, event in events.items()
-            }
         hashes = {
             str(x.relative_to(dest)): c.sha(x) for x in dest.rglob("*") if x.is_file()
         }
@@ -258,10 +273,7 @@ def main(checked, protocol):
         files,
         positions=4,
         second_print=True,
-        questions=QUESTIONS,
-        api=scores,
-        browser=browser,
-        clocks=clocks,
+        examples=tests,
         restore_s=load,
         peak=peak,
         board=board,
