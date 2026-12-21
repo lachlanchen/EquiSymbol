@@ -1,6 +1,7 @@
 """Verify the same glyph stream through the three user interfaces."""
 
 import argparse
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -79,10 +80,15 @@ def terminal(folder, model, opt):
     return data, wall
 
 
+def serialized(value):
+    """Use the same representation for Python tuples and JSON arrays."""
+    return json.dumps(value, allow_nan=False, sort_keys=True, ensure_ascii=False)
+
+
 def same(a, b):
     # Deliberately exclude clocks, the tool reporting them and per-run metadata.
     for k in ("text", "answer", "stop", "prompt_positions", "path", "inputs"):
-        if a[k] != b[k]:
+        if serialized(a[k]) != serialized(b[k]):
             raise ValueError(f"Changed {k}")
     for k in (
         "answer.eqg",
@@ -138,7 +144,9 @@ def library(reader, command, out):
                     other = reader.read(value, page=p, limit=LIMIT)
                     record = other.save(out / name)
                     same(record, data)
-                    if record.get("attention") != data.get("attention"):
+                    if serialized(record.get("attention")) != serialized(
+                        data.get("attention")
+                    ):
                         raise ValueError("Changed visual path")
                     rows[name] = compact(record)
     return rows
