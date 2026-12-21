@@ -48,7 +48,7 @@ python -m equisymbol.read_region \
   --text 'What utensil is next to the cup?' --out /tmp/coffee-area
 ```
 
-The default uses Relative Cost, rendering the question first. Try `--rule pooled_cost` or send text directly with `--typed`. A question can also arrive via `--glyphs`, `--image` or `--tokens`. Keep a new output directory on each run. Open `answer.png` and inspect the selected pixels in `region.png` when present. A nonempty cut travels in its own `region.eqg` packet. It remains usable even if the reader cannot name a single mark in it.
+The default uses Relative Cost, rendering the question first. Try `--rule pooled_cost` or send text directly with `--typed`. A question can also arrive via `--glyphs`, `--image` or `--tokens`. Keep a new output directory on each run. Open `answer.png` and inspect the selected pixels in `region.png` when present. A nonempty cut travels in `region.eqg` or in separate strips under `region/` for a large crop. It remains usable even if the reader cannot name a single mark in it.
 
 Question | Answer | Returned cut | Glyph packet
 ---|---|---|---
@@ -62,6 +62,6 @@ On the last question the correct cell reads 63.4. The answer and cut both warran
 
 ### Cost and attribution
 
-Each readout has 107,585 trainable parameters and occupies 431,788 bytes. [Training](fit.json) took 14 passes over 6,468 questions per readout, 63.1 seconds across four fits on a single RTX 4090 D, with 8.25 GB peak allocation and 10.58 kJ measured for the board. These increments exclude the cost of [recording the observations](../answer-region/record.json) and the [Qwen3-VL-8B reader with Ink weights](../ink-prediction/). The median [additional time](emit.json) to prepare inputs and predict Relative Cost on one CPU core was 4.61 ms over 3,393 readings. [All masks were fixed](seal.json) before scoring.
+Each readout has 107,585 trainable parameters. The saved state occupies 431,788 bytes for Relative and 441,140 bytes for Pooled, which retains training statistics. [Training](fit.json) took 14 passes over 6,468 questions per readout, 63.1 seconds across four fits on a single RTX 4090 D, with 8.25 GB peak allocation and 10.58 kJ measured for the board. These increments exclude the cost of [recording the observations](../answer-region/record.json) and the [Qwen3-VL-8B reader with Ink weights](../ink-prediction/). The median [additional time](emit.json) to prepare inputs and predict Relative Cost on one CPU core was 4.61 ms over 3,393 readings. [All masks were fixed](seal.json) before scoring.
 
 Questions and annotations come from the [VizWiz answer grounding dataset](https://vizwiz.org/tasks-and-datasets/answer-grounding-for-vqa/) by [Chen and colleagues](https://arxiv.org/abs/2202.01993), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We measured area on the original photographic grid. The public examples use different pictures. Private photographs and question records stay local.
