@@ -16,7 +16,7 @@ MODES = ("field", "variable")
 
 
 def path(stage):
-    if stage not in ("emit", "verified", "result"):
+    if stage not in ("emit", "verified", "result", "recount"):
         raise ValueError(stage)
     return OUT / (stage + ".json")
 
