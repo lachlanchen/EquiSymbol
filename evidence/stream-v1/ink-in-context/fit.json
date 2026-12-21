@@ -1,0 +1,414 @@
+{
+  "after": {
+    "index": 0,
+    "millijoules": 750993189557,
+    "time_s": 1797822216.0076995,
+    "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+  },
+  "batch": 32,
+  "before": {
+    "index": 0,
+    "millijoules": 750992490426,
+    "time_s": 1797822208.6574552,
+    "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+  },
+  "bindings": {
+    "equisymbol/visual_dialogue/ink_context.py": "36232fed97f3eb3e64a8100b5dc30eb6f8395da56c57c73d64c8b0a3b73cc164",
+    "equisymbol/visual_dialogue/lookback.py": "414d9a349bade97bc5d3a4ee7a02ef55c47aaa4e3a682771921aa8306ffd012d",
+    "equisymbol/visual_dialogue/visual_quote.py": "23b3e11fa27f3d0b055ba55bb881d0695e2e9921d85a748b2a962b936799b992",
+    "evidence/stream-v1/ink-in-context/detector.json": "8c3e54d288c4ddcd69769f81d0edfbd02f6d0f7293ddda893ce40ee32d274481",
+    "evidence/stream-v1/ink-in-context/features.json": "271979cbf0708ed6e87fa229d7d29298d28fb3ae4448a4f84eae5b2bd739bf80",
+    "evidence/stream-v1/ink-in-context/protocol.md": "e52215eb1a2642cce8d677c808430db0a615b11004863370c0edb286d500e7f4",
+    "evidence/stream-v1/ink-in-context/sources.lock.json": "8521261cae4d761d882d521f7ea9df5ee5c4d572257a3ce923c49ed3496f12e3",
+    "evidence/stream-v1/ink-in-context/teacher.json": "84e84d9c0af411fecb062aaa007a94dcb362a458f2e90bbcb63ca26ac2d618ad",
+    "evidence/stream-v1/visual-quote/fit.json": "d1652faf4f215d6e3575955e04e871763fc68ea53d51593b8770758e0c17c8e6",
+    "models/glyph-stream/ink-in-context/heads/fit.json": "cf7c1edfebe4d5ae3b8bf184b558ddc3ac4e27176d23fae25b3d088c748a53e9",
+    "models/glyph-stream/ink-in-context/heads/place.safetensors": "970ca77b6a99f40d706f9fb9e38fa8c18f281b16363525e866d7c3474a832613",
+    "models/glyph-stream/ink-in-context/heads/predict.safetensors": "3ee22e027ec98def2e8142e609404e2d6c076e0ca6e470d8b2b2ab1546860028",
+    "research/follow_ink/machine.py": "cc5519f9fa8325e228dc46c8c5f15beed605288da12e3565aa24780c05399e02",
+    "research/ink_in_context/features.py": "6fc39a4815cb4c60be7f90b0432c90312816c512b88cd550b187f36eff3cbd9a",
+    "research/ink_in_context/fit.py": "1b0df95a3cd03a6cc5deaf5f9bc6979aea4d5a94bd9f3ece5e6dba7dc3b17b5c",
+    "research/ink_in_context/study.py": "0c7f6315e7d316163c2658257da552d0cdf872726db15a4c350d96cb4102c0db",
+    "research/ink_in_context/teacher.py": "93567c49bc14834eb8b8d9c529e910b2f7c26a8fa4dae252e668299e67b818b5",
+    "research/stream_runtime.py": "30b2059b229aba0b09c4dd89850e3e439e48c17e9eff02663f352d5e8f4e1f67"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 7.375481,
+    "invocation": "2340cffcd37a47838569e4b1481eef89",
+    "memory.max": "21474836480",
+    "memory.peak": "1429323776",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1612240,
+    "wall_s": 7.547414356842637
+  },
+  "detector": "8c3e54d288c4ddcd69769f81d0edfbd02f6d0f7293ddda893ce40ee32d274481",
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "epochs": 24,
+  "features": "271979cbf0708ed6e87fa229d7d29298d28fb3ae4448a4f84eae5b2bd739bf80",
+  "files": {
+    "place": "970ca77b6a99f40d706f9fb9e38fa8c18f281b16363525e866d7c3474a832613",
+    "predict": "3ee22e027ec98def2e8142e609404e2d6c076e0ca6e470d8b2b2ab1546860028"
+  },
+  "initial": "054eaa4da546a0e1160e82f9a2a5b2fbeeaa51cd3466efce77dee9d8326bcc8d",
+  "order": "b8bf2d3808cb217ad7f2ffd074a34c26711f5e6562bc1fee22ea45ac703f5097",
+  "parameters_each": 262144,
+  "peak": 432918016,
+  "report": {
+    "place": {
+      "elapsed_s": 3.1401973757892847,
+      "epochs": [
+        {
+          "correct": 5933,
+          "epoch": 1,
+          "loss": 0.36654761529737906,
+          "max_gradient": 3.4319207668304443,
+          "requests": 6944
+        },
+        {
+          "correct": 6255,
+          "epoch": 2,
+          "loss": 0.24846153435069845,
+          "max_gradient": 2.3354310989379883,
+          "requests": 6944
+        },
+        {
+          "correct": 6462,
+          "epoch": 3,
+          "loss": 0.18078001523347495,
+          "max_gradient": 2.048741102218628,
+          "requests": 6944
+        },
+        {
+          "correct": 6642,
+          "epoch": 4,
+          "loss": 0.12114258515670003,
+          "max_gradient": 1.765910267829895,
+          "requests": 6944
+        },
+        {
+          "correct": 6747,
+          "epoch": 5,
+          "loss": 0.09098314909341698,
+          "max_gradient": 1.6152206659317017,
+          "requests": 6944
+        },
+        {
+          "correct": 6832,
+          "epoch": 6,
+          "loss": 0.06671064789943432,
+          "max_gradient": 1.443305492401123,
+          "requests": 6944
+        },
+        {
+          "correct": 6860,
+          "epoch": 7,
+          "loss": 0.054837297184676066,
+          "max_gradient": 1.338451862335205,
+          "requests": 6944
+        },
+        {
+          "correct": 6897,
+          "epoch": 8,
+          "loss": 0.03866436514436924,
+          "max_gradient": 1.130293607711792,
+          "requests": 6944
+        },
+        {
+          "correct": 6916,
+          "epoch": 9,
+          "loss": 0.031001732646045596,
+          "max_gradient": 1.011728286743164,
+          "requests": 6944
+        },
+        {
+          "correct": 6928,
+          "epoch": 10,
+          "loss": 0.020922300453010242,
+          "max_gradient": 0.776547908782959,
+          "requests": 6944
+        },
+        {
+          "correct": 6931,
+          "epoch": 11,
+          "loss": 0.01790696574795631,
+          "max_gradient": 0.7706943154335022,
+          "requests": 6944
+        },
+        {
+          "correct": 6935,
+          "epoch": 12,
+          "loss": 0.015339835997550719,
+          "max_gradient": 0.6934835314750671,
+          "requests": 6944
+        },
+        {
+          "correct": 6937,
+          "epoch": 13,
+          "loss": 0.012395729117679156,
+          "max_gradient": 0.6538060903549194,
+          "requests": 6944
+        },
+        {
+          "correct": 6940,
+          "epoch": 14,
+          "loss": 0.011346413792553037,
+          "max_gradient": 0.6245334148406982,
+          "requests": 6944
+        },
+        {
+          "correct": 6940,
+          "epoch": 15,
+          "loss": 0.009824095783145746,
+          "max_gradient": 0.5650236010551453,
+          "requests": 6944
+        },
+        {
+          "correct": 6941,
+          "epoch": 16,
+          "loss": 0.008910833965248777,
+          "max_gradient": 0.914793848991394,
+          "requests": 6944
+        },
+        {
+          "correct": 6942,
+          "epoch": 17,
+          "loss": 0.008830411093575614,
+          "max_gradient": 0.6743478178977966,
+          "requests": 6944
+        },
+        {
+          "correct": 6944,
+          "epoch": 18,
+          "loss": 0.0074299079481907155,
+          "max_gradient": 0.25535809993743896,
+          "requests": 6944
+        },
+        {
+          "correct": 6944,
+          "epoch": 19,
+          "loss": 0.007057341013086556,
+          "max_gradient": 0.1857958436012268,
+          "requests": 6944
+        },
+        {
+          "correct": 6944,
+          "epoch": 20,
+          "loss": 0.006831512473145938,
+          "max_gradient": 0.16569603979587555,
+          "requests": 6944
+        },
+        {
+          "correct": 6944,
+          "epoch": 21,
+          "loss": 0.006601776944876816,
+          "max_gradient": 0.1310107558965683,
+          "requests": 6944
+        },
+        {
+          "correct": 6944,
+          "epoch": 22,
+          "loss": 0.006446862001023534,
+          "max_gradient": 0.13234634697437286,
+          "requests": 6944
+        },
+        {
+          "correct": 6944,
+          "epoch": 23,
+          "loss": 0.0063178874380577545,
+          "max_gradient": 0.09312848001718521,
+          "requests": 6944
+        },
+        {
+          "correct": 6944,
+          "epoch": 24,
+          "loss": 0.006197031741867417,
+          "max_gradient": 0.07364517450332642,
+          "requests": 6944
+        }
+      ],
+      "updates": 2616
+    },
+    "predict": {
+      "elapsed_s": 3.7928716149181128,
+      "epochs": [
+        {
+          "correct": 5782,
+          "epoch": 1,
+          "loss": 0.0860718757875504,
+          "max_gradient": 0.714557409286499,
+          "requests": 6944
+        },
+        {
+          "correct": 6163,
+          "epoch": 2,
+          "loss": 0.05626682861609393,
+          "max_gradient": 0.6186965107917786,
+          "requests": 6944
+        },
+        {
+          "correct": 6397,
+          "epoch": 3,
+          "loss": 0.039968736710086945,
+          "max_gradient": 0.4611528515815735,
+          "requests": 6944
+        },
+        {
+          "correct": 6488,
+          "epoch": 4,
+          "loss": 0.03200623296922253,
+          "max_gradient": 0.6021811366081238,
+          "requests": 6944
+        },
+        {
+          "correct": 6576,
+          "epoch": 5,
+          "loss": 0.02670905776836905,
+          "max_gradient": 0.4379677176475525,
+          "requests": 6944
+        },
+        {
+          "correct": 6640,
+          "epoch": 6,
+          "loss": 0.02137752172584358,
+          "max_gradient": 0.4771397113800049,
+          "requests": 6944
+        },
+        {
+          "correct": 6690,
+          "epoch": 7,
+          "loss": 0.018780961014708067,
+          "max_gradient": 0.3588595986366272,
+          "requests": 6944
+        },
+        {
+          "correct": 6773,
+          "epoch": 8,
+          "loss": 0.013501914415491341,
+          "max_gradient": 0.3912220001220703,
+          "requests": 6944
+        },
+        {
+          "correct": 6789,
+          "epoch": 9,
+          "loss": 0.01191808111656646,
+          "max_gradient": 0.4336913824081421,
+          "requests": 6944
+        },
+        {
+          "correct": 6832,
+          "epoch": 10,
+          "loss": 0.009609097159952612,
+          "max_gradient": 0.420502632856369,
+          "requests": 6944
+        },
+        {
+          "correct": 6854,
+          "epoch": 11,
+          "loss": 0.008169526878040506,
+          "max_gradient": 0.31125298142433167,
+          "requests": 6944
+        },
+        {
+          "correct": 6868,
+          "epoch": 12,
+          "loss": 0.006375162282847039,
+          "max_gradient": 0.18952412903308868,
+          "requests": 6944
+        },
+        {
+          "correct": 6884,
+          "epoch": 13,
+          "loss": 0.005595895002514536,
+          "max_gradient": 0.3461551368236542,
+          "requests": 6944
+        },
+        {
+          "correct": 6886,
+          "epoch": 14,
+          "loss": 0.00529918637693203,
+          "max_gradient": 0.2970319092273712,
+          "requests": 6944
+        },
+        {
+          "correct": 6908,
+          "epoch": 15,
+          "loss": 0.003855993945477745,
+          "max_gradient": 0.1521534025669098,
+          "requests": 6944
+        },
+        {
+          "correct": 6912,
+          "epoch": 16,
+          "loss": 0.003326796716259372,
+          "max_gradient": 0.292015016078949,
+          "requests": 6944
+        },
+        {
+          "correct": 6917,
+          "epoch": 17,
+          "loss": 0.0029813023756176645,
+          "max_gradient": 0.19632408022880554,
+          "requests": 6944
+        },
+        {
+          "correct": 6921,
+          "epoch": 18,
+          "loss": 0.002606344937179495,
+          "max_gradient": 0.2109992802143097,
+          "requests": 6944
+        },
+        {
+          "correct": 6923,
+          "epoch": 19,
+          "loss": 0.0023682801404856318,
+          "max_gradient": 0.10400253534317017,
+          "requests": 6944
+        },
+        {
+          "correct": 6924,
+          "epoch": 20,
+          "loss": 0.00223888669695173,
+          "max_gradient": 0.19069968163967133,
+          "requests": 6944
+        },
+        {
+          "correct": 6924,
+          "epoch": 21,
+          "loss": 0.0021713584798821657,
+          "max_gradient": 0.04997797682881355,
+          "requests": 6944
+        },
+        {
+          "correct": 6924,
+          "epoch": 22,
+          "loss": 0.0021177951916022237,
+          "max_gradient": 0.04179501533508301,
+          "requests": 6944
+        },
+        {
+          "correct": 6924,
+          "epoch": 23,
+          "loss": 0.002090627696656961,
+          "max_gradient": 0.04042024537920952,
+          "requests": 6944
+        },
+        {
+          "correct": 6924,
+          "epoch": 24,
+          "loss": 0.0020704730864494077,
+          "max_gradient": 0.0516161173582077,
+          "requests": 6944
+        }
+      ],
+      "updates": 2616
+    }
+  },
+  "seed": 1200408,
+  "signature": "cf7c1edfebe4d5ae3b8bf184b558ddc3ac4e27176d23fae25b3d088c748a53e9",
+  "source": "37457def0c0ad0f86ab186d765945343bf89b46a0585dcbe3d1cd30033485c7d",
+  "teacher": "84e84d9c0af411fecb062aaa007a94dcb362a458f2e90bbcb63ca26ac2d618ad"
+}
