@@ -1,6 +1,6 @@
 # A question can be a picture
 
-[Live application code](../../../equisymbol/sightline_model.py) · [What the reader actually said](../sightline/) · [Individual and batched readings](protocol.md) · [中文](#读图和取回字形)
+[Live application code](../../../equisymbol/sightline_model.py) · [What the reader actually said](../sightline/) · [Individual and batched readings](protocol.md) · [Train from your own pages](../visual-lessons/) · [中文](#读图和取回字形)
 
 Ask the reader a question. Give it a photograph if you have one. **Read visually** makes a typed question go through the visual encoder. If you already have marks from a previous reply, they can go straight back in. The 8B model, optical reader and writing alphabet stay loaded as the task changes.
 

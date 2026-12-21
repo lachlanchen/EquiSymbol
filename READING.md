@@ -1,6 +1,6 @@
 # Read a page and write in glyphs
 
-**[One 24 GB GPU and an 8B visual language model](evidence/stream-v1/shared-reader/)** · [Browser examples](evidence/stream-v1/sightline/) · [Smaller 2B reader](#installation)
+**[One 24 GB GPU and an 8B visual language model](evidence/stream-v1/shared-reader/)** · [Continue training on a local collection](evidence/stream-v1/visual-lessons/) · [Browser examples](evidence/stream-v1/sightline/) · [Smaller 2B reader](#installation)
 
 The 8B guide covers the conversation window, a whole research page, a scene photograph and selection among four printed or illustrated alternatives. Both sizes accept the same stored marks. Each uses its own verified checkpoint and local server.
 
