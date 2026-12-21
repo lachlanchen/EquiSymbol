@@ -100,7 +100,7 @@ class Browser:
             + "/?lang="
             + ("zh" if zh else "en")
         )
-        p.wait_for_selector("#status[data-state=on]")
+        p.wait_for_selector("#status[data-state=on]", state="attached")
         self.ready()
         assert p.locator(".inspections").is_hidden()
 

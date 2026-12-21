@@ -30,7 +30,7 @@ class Desk(ui.Room):
 
 def direct(actor, folder, questions):
     src = folder / "type"
-    (folder / "reverse.png").write_bytes(old.drawing(questions[1]))
+    (folder / "request.png").write_bytes(old.drawing(questions[1]))
     c.save(
         folder / "tokens.json",
         dict(vocabulary="native", ids=vocabulary().encode(questions[0])),
@@ -42,7 +42,7 @@ def direct(actor, folder, questions):
         ("tokens", "--tokens", folder / "tokens.json"),
         ("marks", "--glyphs", src / "question/glyphs.eqg"),
         ("image", "--image", src / "question.png"),
-        ("reverse", "--image", folder / "reverse.png"),
+        ("reverse", "--image", folder / "request.png"),
     ]:
         dest = folder / tag
         args = cli.arguments(
@@ -95,6 +95,21 @@ def direct(actor, folder, questions):
     return events, times
 
 
+class CheckSession(Visit):
+    """The online lamp is hidden on a phone. Require the service and visible controls."""
+
+    def __init__(self, web, p):
+        self.reader = web.reader
+        self.web, self.p = web, p
+        self.errors = []
+        p.set_default_timeout(20000)
+        p.on("pageerror", lambda x: self.errors.append(str(x)))
+        p.goto(f"http://127.0.0.1:{web.server_port}/")
+        p.wait_for_selector("#status[data-state=on]", state="attached")
+        clean(p)
+        p.wait_for_selector("#upload:enabled")
+
+
 def turn(web, browser, folder, tag, ref, question):
     photo = tag == "reverse"
     width = 412 if photo else 1320
@@ -104,13 +119,15 @@ def turn(web, browser, folder, tag, ref, question):
         accept_downloads=True,
     )
     try:
-        visit = Visit(web, p, folder)
+        visit = CheckSession(web, p)
+        print(tag, "opened", flush=True)
         if photo:
-            visit.take(folder / "reverse.png", question=True)
+            visit.take(folder / "request.png", question=True)
         else:
             p.locator("#query").fill(question)
         p.locator("#drawings").click()
         clean(p)
+        print(tag, "answered", flush=True)
         p.wait_for_selector(".book-sources")
         p.evaluate("Promise.all(Array.from(document.images,x=>x.src?x.decode():null))")
         p.locator(".book-heading").scroll_into_view_if_needed()
@@ -168,6 +185,7 @@ def turn(web, browser, folder, tag, ref, question):
             if rec["rows"]:
                 actions.nth(2).click()
                 clean(p)
+                print(tag, "reuse", flush=True)
                 p.wait_for_selector("#askPic[src]")
                 expected = Carrier.receive(lexicon(), data)
                 tab_id = p.evaluate("state.tab")
