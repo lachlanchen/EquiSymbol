@@ -8,7 +8,7 @@ from time import perf_counter
 from threading import Thread
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 import torch
 from equisymbol import reading_lab as ui, coupled
 from equisymbol.visual_dialogue import reading, ink
@@ -39,6 +39,24 @@ class Observed(ui.Room):
 
 
 class Visit(previous.Session):
+    def screen(self, key):
+        # The first software frame can still be pending after fonts load.
+        # Retry capture only, never the question, inference or click.
+        for frame in range(4):
+            self.p.evaluate(
+                "() => new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))"
+            )
+            try:
+                super().screen(key)
+                return
+            except PlaywrightError as e:
+                if "Unable to capture screenshot" not in str(e) or frame == 3:
+                    raise
+                size = self.p.evaluate(
+                    "[document.documentElement.scrollWidth,document.documentElement.scrollHeight]"
+                )
+                print("retrying chromium frame", key, frame + 1, size, flush=True)
+
     def see(self, key):
         self.click("#evidence", "evidence")
         out = self.server.current
@@ -195,7 +213,10 @@ def serve(app, folder, prompts):
         t.start()
         try:
             with sync_playwright() as driver:
-                browser = driver.chromium.launch(headless=True, args=["--disable-gpu"])
+                browser = driver.chromium.launch(
+                    headless=True,
+                    args=["--disable-gpu", "--run-all-compositor-stages-before-draw"],
+                )
                 try:
                     results = Visit(server, browser, folder).run(prompts)
                 finally:
