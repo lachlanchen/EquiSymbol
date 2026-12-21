@@ -34,8 +34,14 @@ MEASURES = (
 )
 
 
-def closed(pin):
+def closed(pin, replicas):
+    from .replicate import FILE as EXTRA
+
     """Read the reference file only after checking the whole, joint return."""
+    other = receive("replicas", replicas)
+    if other["freeze"] != pin or other["totals"]["replies"] != 59400:
+        raise ValueError("Require the complete matched comparison")
+    c.check(EXTRA, other["rows"])
     seal = receive("freeze", pin)
     returns = receive("returns", seal["returns"])
     src = receive("sources", seal["source"])
@@ -296,9 +302,9 @@ def decide(groups):
     )
 
 
-def main(pin):
+def main(pin, replicas):
     clock = admission("result")
-    src, public, outputs, targets = closed(pin)
+    src, public, outputs, targets = closed(pin, replicas)
     rows = [grade(r, o, t) for r, o, t in zip(public, outputs, targets, strict=True)]
     parts = {
         k + "-" + lang: summarize(
@@ -323,6 +329,7 @@ def main(pin):
         "result",
         dict(
             freeze=pin,
+            replicas=replicas,
             groups=parts,
             draws=DRAWS,
             seed=SEED,
@@ -332,6 +339,8 @@ def main(pin):
         ),
         clock,
         E / "freeze.json",
+        E / "replicas.json",
+        R / "replicate.py",
         E / "grades.jsonl.gz",
         E / "returns.json",
         R / "grade.py",

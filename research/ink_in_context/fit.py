@@ -66,7 +66,14 @@ def objective(head, batch, mode):
     acc = (logp.argmax(-1) == y).float().sum()
     if mode == "place":
         cost = -logp.gather(2, y[:, :, None]).mean()
-    elif mode == "predict":
+    elif mode in ("equi", "scale"):
+        # Only probabilities, position labels and, in the second arm, one number per page.
+        residual = logp.exp() - (
+            torch.arange(logp.shape[-1], device=y.device) == y[:, :, None]
+        ).to(logp.dtype)
+        brier = residual.square().sum(-1)
+        cost = brier.mean() if mode == "equi" else (brier * targets[:, None]).mean()
+    elif mode in ("predict", "rotate"):
         true = targets.gather(1, y[:, :, None].expand(-1, -1, d))
         cost = (logp.exp() @ targets - true).square().mean()
     else:

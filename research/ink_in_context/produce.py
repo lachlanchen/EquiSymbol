@@ -26,7 +26,7 @@ HEADS = {
 }
 ARMS = tuple(arm for names in HEADS.values() for arm in names)
 OUT = CACHE / "returns"
-FILES = ("choices.jsonl.gz", "pixels.zip")
+FILES = ("choices.jsonl.gz", "pixels.zip", "vectors.f32")
 BIND = (
     *features.USES,
     R / "features.py",
@@ -39,6 +39,7 @@ BIND = (
     "radial/stream_tape.py",
     "radial/stream_raster.py",
     "models/glyph-stream/bytes.json",
+    E / "geometry.md",
     E / "detector.json",
     E / "fit.json",
     E / "sources.json",
@@ -132,7 +133,7 @@ def packet(cells, out):
     )
 
 
-def choose_all(proc, trunk, heads, centers, view, kind, asks, packets):
+def choose_all(proc, trunk, heads, centers, view, kind, asks, packets, cache):
     queried = []
     if centers:
         page = ctx.Sheet.prepare(proc, view, centers)
@@ -148,8 +149,22 @@ def choose_all(proc, trunk, heads, centers, view, kind, asks, packets):
             j, lp = ctx.choose(heads[source], q, k) if centers else (None, [])
             calls[arm] = dict(pick=j, logs=lp, **packets[j])
         end = machine.now()
+        fixed = None
+        if centers and kind == "frame" and cache is not None:
+            raw = (
+                torch.cat([q, k], 1)
+                .contiguous()
+                .float()
+                .cpu()
+                .numpy()
+                .astype("<f4", copy=False)
+                .tobytes()
+            )
+            fixed = dict(offset=cache.tell(), digest=c.digest(raw))
+            cache.write(raw)
         queried.append(
             dict(
+                cache=fixed,
                 question=i,
                 ask=c.digest(ask),
                 tokens=n,
@@ -162,7 +177,7 @@ def choose_all(proc, trunk, heads, centers, view, kind, asks, packets):
 
 
 @torch.inference_mode()
-def decide(image, mode, row, proc, trunk, eye, heads, out):
+def decide(image, mode, row, proc, trunk, eye, heads, out, cache=None):
     start = machine.now()
     picks = layer.locate(eye, image)
     cut = machine.now()
@@ -198,6 +213,7 @@ def decide(image, mode, row, proc, trunk, eye, heads, out):
             kind,
             row["asks"],
             packets,
+            cache,
         )
         for kind in CONTEXT
     }
@@ -211,7 +227,9 @@ def produce(fitter, detector, source, out):
     stats = Counter()
     with compose.archive(source, "two") as old, compose.archive(
         source, "four.zip"
-    ) as more, ZipFile(out / FILES[1], "x") as raw, machine.restore(meta) as trunk:
+    ) as more, ZipFile(out / FILES[1], "x") as raw, (out / FILES[2]).open(
+        "xb"
+    ) as cache, machine.restore(meta) as trunk:
         db = dict(two=old, four=more)
         eye, heads = writers(fitter, detector, trunk.device)
         proc = project.processor()
@@ -222,7 +240,7 @@ def produce(fitter, detector, source, out):
                 methods = {}
                 for k in MODES:
                     im = fetch(row, k, db)
-                    methods[k] = decide(im, k, row, proc, trunk, eye, heads, raw)
+                    methods[k] = decide(im, k, row, proc, trunk, eye, heads, raw, cache)
                     stats["images"] += 1
                     if k != "plain":
                         stats["arms"] += 2 * len(ARMS)
@@ -255,7 +273,7 @@ def produce(fitter, detector, source, out):
     return dict(hardware=meta, entries=entries, tally=dict(stats), elapsed_s=sec)
 
 
-def main(external):
+def main(external, controls):
     clock = admission("returns", 20)
     cv2.setNumThreads(1)
     torch.set_num_threads(1)
@@ -264,6 +282,9 @@ def main(external):
     if OUT.exists():
         raise FileExistsError(OUT)
     frozen = c.pins(BIND)
+    other = receive("controls", controls)
+    if other["fit"] != external:
+        raise ValueError("Complete the matched fits before inference")
     fitted = receive("fit", external)
     sensor = receive("detector", fitted["detector"])
     if fitted["source"] != sensor["source"]:
@@ -279,6 +300,7 @@ def main(external):
         "returns",
         dict(
             fit=external,
+            controls=controls,
             detector=fitted["detector"],
             source=fitted["source"],
             files=files,
@@ -286,6 +308,7 @@ def main(external):
         ),
         clock,
         *BIND,
+        E / "controls.json",
     )
 
 
