@@ -94,6 +94,9 @@ def test_single_command_and_unnamed_alternatives(loaded, page, tmp_path):
             folder = tmp_path / name
             meta = s.save(folder)
             assert meta["task"] == "selection" and meta["option_text"] is None
+            assert (folder / "plate.eqg").read_bytes() == (
+                folder / "answer.eqg"
+            ).read_bytes()
             assert meta["command"] == s.result.command.glyphs.fingerprint
             assert len(meta["raw"]) == len(list(folder.glob("sheet-*.png")))
             packet = reading.opaque((folder / "answer.eqg").read_bytes())
@@ -110,6 +113,18 @@ def test_single_command_and_unnamed_alternatives(loaded, page, tmp_path):
         sel = r.choose(ask, page=page, options=text, method="typed")
         rec = sel.save(tmp_path / "typed")
         assert rec["option_text"] == text[sel.index]
+        assert sel.answer == sel.options[sel.index] == reading.take(text[sel.index])
+        assert sel.answer.spelling() == text[sel.index]
+        for method in ("typed", "printed", "three", "conventional", "crossed"):
+            choice = r.choose(ask, page=page, options=text, method=method)
+            i = choice.index
+            assert choice.answer == choice.options[i] == reading.take(text[i])
+            meta, files = choice.export()
+            assert meta["preview_only"] == (method == "typed")
+            assert files["answer.eqg"] == files[f"option-{i}/glyphs.eqg"]
+            assert reading.opaque(files["plate.eqg"]) == sr.diagram.held(text[i]).glyphs
+            assert files["answer.png"] == png(sr.diagram.raster(text[i]))
+            assert files["plate.eqg"] != files["answer.eqg"]
         assert (tmp_path / "typed" / "typed.txt").read_text() == sr.diagram.lexical(
             ask, text
         )

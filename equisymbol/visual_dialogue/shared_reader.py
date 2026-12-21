@@ -8,7 +8,7 @@ editable, unlabelled packets. No source transcriptions are required.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from typing import Mapping
 
@@ -77,13 +77,26 @@ class Selection:
     def index(self):
         return self.result.index
 
+    @property
+    def plate(self):
+        """Actual type used on the sheet, or an unaltered positioned image.
+
+        In the typed control it is a preview with the same rendering. Preserve
+        the editable input separately, including exact code tiles and spaces.
+        """
+        return (
+            whole(self.answer) if self.answer.page is not None else self.answer.visual()
+        )
+
     def export(self):
         out = self.result
         selected = Carrier.make(lexicon(), whole(out.answer))
+        plate = Carrier.make(lexicon(), self.plate)
         cmd = Carrier.make(lexicon(), whole(out.command))
         files = {
             "answer.eqg": selected.payload,
             "answer.png": png(self.answer.picture()),
+            "plate.eqg": plate.payload,
             "command.eqg": cmd.payload,
             "command.png": png(out.command.picture()),
         }
@@ -111,7 +124,7 @@ class Selection:
                 self.question.spelling(), tuple(a.spelling() for a in self.options)
             ).encode("utf-8")
         metadata = dict(
-            version="visible-choice/1",
+            version="visible-choice/2",
             model=self.about,
             task="selection",
             method=self.method,
@@ -119,6 +132,8 @@ class Selection:
             selection="Selected original option. The model emits a command among four glyphs.",
             option_text=self.options[self.index].spelling(),
             selected=selected.ink.fingerprint,
+            plate=plate.ink.fingerprint,
+            preview_only=self.method == "typed",
             command=cmd.ink.fingerprint,
             raw=out.observations,
             scores=out.scores,
@@ -237,4 +252,9 @@ class Reader(sightline.Reader):
                 raise ValueError("Invalid index from selector")
             if out.answer != diagram.held(opts[out.index]):
                 raise ValueError("The decision refers to another glyph stream")
+            # The typed control receives exact strings. Its typeset holding
+            # image can have a different glyph count, e.g. a combined accent.
+            # The command addresses the original packet in all five readings.
+            if method == "typed":
+                out = replace(out, answer=items[out.index])
             return Selection(self.about, sheet, q, items, method, out)
