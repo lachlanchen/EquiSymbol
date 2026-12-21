@@ -100,15 +100,50 @@ def teacher_history(net, cache, group, state):
     return total
 
 
-@torch.no_grad()
+@torch.inference_mode()
 def writing(net, delta, cache, group):
     ids = list(group[:2])
     requests = [cache.prompt(cache.turns[i]["student"]) for i in ids]
     args, _, _ = prompt.batch(net.model, requests, device=net.device, pad_left=True)
+    # Check rank and dtype at the input to the real untied head as well
+    # as every output logit. Compare the two projections on the SAME input.
+    import hashlib
+
+    def digest(x):
+        return hashlib.sha256(
+            x.contiguous().cpu().view(torch.uint8).numpy().tobytes()
+        ).hexdigest()
+
+    states = []
+
+    def snapshot(layer, args):
+        z = args[0]
+        if len(states) < 2:
+            states.append((list(z.size()), list(z.stride()), digest(z)))
+        if len(states) == 1:
+            states.append(torch.nn.functional.linear(z[:, 0], layer.weight).float())
+
+    handle = net.lm_head.register_forward_pre_hook(snapshot)
     expected = net(**args, use_cache=True, logits_to_keep=1).logits[:, -1].detach()
+    collapsed = states.pop()
+
+    def compare(x):
+        return dict(
+            sha=digest(x),
+            n=int((expected.float() != x).sum()),
+            max_error=(x - expected.float()).abs().max().item(),
+            same_winner=torch.equal(expected.argmax(1), x.argmax(1)),
+        )
+
+    measures = dict(native=compare(expected.float()), rank_two=compare(collapsed))
+    del collapsed
 
     def check(turn, x):
         if not turn:
+            handle.remove()
+            measures.update(inputs=states, rank_three=compare(x))
+            print("classifier", measures, flush=True)
+            assert len(states) == 2 and states[0] == states[1]
             assert torch.equal(expected.float(), x)
 
     marks = []
@@ -123,7 +158,7 @@ def writing(net, delta, cache, group):
     assert len(marks) == sum(len(a.feedback) for a in out)
     for i, a in enumerate(out):
         assert [stroke for j, t, stroke in marks if i == j] == list(a.decisions)
-    return [
+    return measures, [
         dict(
             row=i,
             steps=len(a.feedback),
@@ -174,7 +209,7 @@ def trial(net, cache, seq, stats):
                     assert state[3:] == got[3:]
                     del state, got
             print("checked", t, "prefix", records[t]["bytes"], flush=True)
-        free = writing(net, initial, cache, seq[0][0])
+        head_check, free = writing(net, initial, cache, seq[0][0])
         del initial
         resident = l.suffix_only(net)
         discarded = {}
@@ -234,6 +269,7 @@ def trial(net, cache, seq, stats):
             discarded=discarded,
             archive=list(records.values()),
             gradient=grads,
+            projection=head_check,
             free=free,
         )
 

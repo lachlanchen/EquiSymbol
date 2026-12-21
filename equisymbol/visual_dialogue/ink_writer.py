@@ -39,7 +39,9 @@ def write(
         for turn in range(limit):
             out = trunk(**args, use_cache=True, past_key_values=cache)
             cache = out.past_key_values
-            logits = net.lm_head(out.last_hidden_state[:, -1]).float()
+            # Preserve the native logits_to_keep=1 rank and strides. The
+            # bfloat16 matmul may change if the time axis is dropped first.
+            logits = net.lm_head(out.last_hidden_state[:, -1:, :])[:, 0].float()
             if inspect is not None:
                 inspect(turn, logits)
             values = [
