@@ -1,0 +1,21 @@
+# How much of a page must survive between questions?
+
+[Reader](../evidence-geometry/development.md) · [Full optical average](../optical-scale/protocol.md) · [Existing page interface](../../../equisymbol/phrases.py)
+
+The visual dialogue here is extractive. The twelve-block reader runs on a single processor core and can return original marks that its proposed spelling misidentifies. Its camera computes an average visual feature over a large set of type specimens at every printed position. The geometry reader immediately replaces that average with an embedding selected at the highest scoring address. It does need the probabilities of occurrences matching marks in the question. Discarding all optical uncertainty would therefore change the model.
+
+## Intervention
+
+Read a complete printed page once. Keep its coordinates and original pixels, hard assignments, displayed alternatives, confidence, a per-site feature key, gap flag, score maximum and partition sum. Omit the value product and preserve the same ordered reductions over all optical scores. After the question arrives, recover the requested probabilities by dot products against the retained keys and the same normalization. Use the same learned reader, grouping, selector and output files. An answer comes with physical coordinates and an editable glyph stream. This is a sufficient statistic for the specified point reader. It is insufficient for a reader that actually consumes the soft feature mean.
+
+Check in Lean that the state recovers the requested probabilities from a log-sum representation and that equality is preserved along an adaptive sequence of questions. The physical and mathematical claims require the same state, branch and statistics. Check numerical and file equality separately. Training and calibration are out of scope for this replay.
+
+## Before measuring
+
+Use all the prior [optical comparison](../optical-scale/protocol.md) requests with their signed inputs and all 64 baseline fingerprints. Two original questions per article, four articles in each of four collections, two fonts. This is a comparison on reused pages. No selection by responses, benchmark labels or reader failure. Keep the documents and question text private.
+
+In one process warm each path on the same published notice. Use three routes, always on one thread. Compare the rescaled full calculation (one page read per question), the existing page cache with its original average and the reduced state with the same two queries. Include opening the page at the first request. Start with the first slot in stored order. Rotate the three routes across article and font. Compare complete replies including original crops, bounding boxes, mass, proposed spellings, glyph packets and PNG files with the archived unscaled reader. Compare both cached routes with the live full outputs. Keep page opening, first and later selection times, and elapsed time through serialization excluding disk writes. Include all articles in timing even on disagreement.
+
+For each comparator take the ratio of total time for that route to total time for the reduced route. Give paired 95% percentile intervals across 10,000 stratified resamples of articles, drawing four with replacement in each collection and keeping both fonts and questions, PCG64 seed 20270130. Separately report the complete two-question cost and the later request. A general CPU recommendation for this workload requires complete fingerprint equality of the reduced state to the unscaled control on every request, equality with the original cache, and strictly positive lower bounds for the two-question time saving against both live controls, including serialization. If the previous rescaling study finds differences, report them and keep that method separate. Do not generalise the latency comparison to different input lengths, processors, a new decision rule or GPU inference.
+
+Run only after the full calculation and its recount. Allow one CPU, 5 GiB, no swap or GPU, at most one hour. Protect learned states and all previous receipts. Test the actual command separately with the public notices in both languages and with a stream from a previous response. Publish original input and output checks and all favourable and unfavourable comparisons. The underlying twelve-block weights remain local.
