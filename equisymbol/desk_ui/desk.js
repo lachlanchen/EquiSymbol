@@ -208,7 +208,7 @@
     status.after(witness);
     if (result.follow) {
       const opt = button(
-        turn.querySelector(".actions"),
+        turn.querySelector(":scope > .actions"),
         say("Ask independently", "独立提问"),
         async () => {
           by("follow").checked = false;

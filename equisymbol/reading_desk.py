@@ -23,6 +23,7 @@ from . import (
 )
 from .visual_dialogue import (
     exchange,
+    foveal,
     illustrated_reading,
     layout,
     letter_reader,
@@ -55,6 +56,7 @@ class Engine:
             self.reader.about,
             components=components,
             parameters=sum(components.values()),
+            views=sorted(set(foveal.UNIFORM).intersection(self.reader.about["views"])),
             edition=self.book.edition,
             policy=self.book.policy,
         )
@@ -219,7 +221,7 @@ class Tab(base.Tab):
         visual = workspace.flag(msg, "sight")
         document = workspace.flag(msg, "document")
         mode = msg.get("view", "whole")
-        if mode not in self.reader.about["views"]:
+        if mode not in foveal.UNIFORM or mode not in self.reader.about["views"]:
             raise ValueError("Select a supported view")
         q = question(self, msg)
         send(dict(event="reading", question=base.describe(q)))
