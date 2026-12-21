@@ -1,0 +1,9 @@
+# A numerical limit in the comparison of two sufficient conditions
+
+[Analytical bounds](geometry.md) · [Recorded trace](roundoff.json) · [Original audit](../../../research/ink_prediction/rivals.py) · [Direct sum](../../../research/ink_prediction/stable.py)
+
+The original supervised audit at `a8ae8ded` stopped during its second block. No tallies were published. The process exited with status 1 after 57 seconds (44.01 CPU seconds, peak host memory 18,262,282,240 bytes, zero swap). The log has SHA-256 `25f2ac37a77fe98f6b9c8b76da0d9249f5e0c9c452cedda94fe1aa53eb009da1`.
+
+Replaying this block recovered the first failed comparison on the unmodified reader, step 146, group 0, decision 16. Its largest probability was on the right answer by a wide margin. The binary threshold exceeded the sum of four rival thresholds by about $2.77\times10^{-9}$, contradicting an ordering required by the proof. The reference law assigned $t=0.9999999999999998$ to the designated action. Subtracting that number from one gives $2.22\times10^{-16}$, whereas direct summation over the other actions gives $3.31\times10^{-16}$. The square root in the binary test magnifies the difference.
+
+We repeat the same diagnostic from the start with just one numerical change. Evaluate the factor $1-t$ by summing the off-target probabilities directly in binary64. On this site that gives a binary threshold of 1.1715728238, below the rival sum of 1.1715728303. Require all binary thresholds to be finite and retain the original slack, sample, labels, fitted parameters and comparison rules. A new violation stops the audit. The training logs retain the subtractive diagnostic used at the time. No gradient or choice of weight depends on it. This issue concerns the check on supplied training histories and leaves the photographic evaluation independent.
