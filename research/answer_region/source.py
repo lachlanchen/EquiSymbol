@@ -7,7 +7,7 @@ import sys
 from zipfile import ZipFile
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from equisymbol.visual_dialogue import ink, reading, shared_reader
 from equisymbol.visual_dialogue import answer_region as r
 from research.visual_dialogue import common as c, prepare
@@ -72,9 +72,16 @@ def question(text):
 
 def decode(data, row):
     with Image.open(BytesIO(data), formats=("JPEG",)) as raw:
-        if list(raw.size) != row["size"] or raw.tell() != 0:
+        orientation = int(raw.getexif().get(274, 1))
+        if raw.tell() or orientation not in (1, 6):
+            raise ValueError("Unexpected primary photograph or orientation")
+        if list(raw.size) == row["size"]:
+            return raw.convert("RGB"), orientation
+        # The publisher labels the upright axes of portrait phone photographs.
+        # Keep its pixel grid unchanged and orient the JPEG once as on the desk.
+        if orientation != 6 or list(raw.size[::-1]) != row["size"]:
             raise ValueError("Wrong axes or primary photograph")
-        return raw.convert("RGB"), int(raw.getexif().get(274, 1))
+        return ImageOps.exif_transpose(raw).convert("RGB"), orientation
 
 
 def photo(z, row):
@@ -211,7 +218,11 @@ def sources(pin):
 def main(edition_pin):
     start = s.start("source")
     bound = s.bind(
-        "source", c.E / "planes-fit.json", prior.R / "study.py", c.R / "prepare.py"
+        "source",
+        s.A / "axes.md",
+        c.E / "planes-fit.json",
+        prior.R / "study.py",
+        c.R / "prepare.py",
     )
     edition(edition_pin, fetch.FILES)
     old = previous()

@@ -70,3 +70,28 @@ def test_unrotated_binary_geometry_and_zeros():
     Image.new("RGB", (3, 2), "black").save(fd, "JPEG", exif=exif)
     img, orient = data.decode(fd.getvalue(), dict(size=[3, 2]))
     assert img.size == (3, 2) and orient == 6
+
+
+def test_phone_rotates_once_into_published_mask_axes():
+    fixture = Image.fromarray(
+        np.arange(28 * 45, dtype=np.uint8).reshape(28, 45)
+    ).convert("RGB")
+    for code in [1, 6, 8]:
+        fd = BytesIO()
+        exif = Image.Exif()
+        exif[274] = code
+        fixture.save(fd, "JPEG", exif=exif)
+        data0 = fd.getvalue()
+        if code != 6:
+            with pytest.raises(ValueError):
+                data.decode(data0, dict(size=[28, 45]))
+            continue
+        upright, tag = data.decode(data0, dict(size=[28, 45]))
+        assert upright.size == (28, 45) and tag == 6
+        assert upright.getexif().get(274, 1) == 1
+        assert data.ink.photo(data0).tobytes() == upright.tobytes()
+        with Image.open(BytesIO(data0)) as coded:
+            reference = np.rot90(np.asarray(coded), -1)
+        assert np.array_equal(np.asarray(upright), reference)
+        with pytest.raises(ValueError):
+            data.decode(data0, dict(size=[28, 46]))
