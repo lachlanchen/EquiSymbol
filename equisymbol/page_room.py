@@ -57,11 +57,32 @@ class Handler(stream_room.Handler):
         self.wfile.write(content)
 
 
+class JointFirstTurn:
+    """Process the first page and question together. Cache the completed turn.
+
+    The library prefills one request. Splitting off a page prefix in the
+    browser can change rounding and ties even for the same visible input.
+    A conversation opens the page once and reuses the complete history.
+    """
+
+    def __init__(self, model):
+        self._model = model
+
+    def __getattr__(self, name):
+        return getattr(self._model, name)
+
+    def stream(self, page=None, *, reuse=True):
+        session = self._model.stream(page, reuse=False)
+        session.reuse = reuse
+        return session
+
+
 class Room(stream_room.Room):
     """The browser can ask for a step. Only the session owns its coordinates."""
 
     def __init__(self, port, reader):
         super().__init__(port, reader)
+        self.model = JointFirstTurn(reader.model)
         self.running = RLock()
         self.RequestHandlerClass = Handler
 
