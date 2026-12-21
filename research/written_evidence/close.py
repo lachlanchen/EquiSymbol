@@ -6,6 +6,7 @@ No reference requests. All four previous reports were fixed independently.
 from collections import Counter
 from zipfile import ZipFile
 import sys
+import subprocess
 
 import numpy as np
 
@@ -24,8 +25,26 @@ FURTHER = "52ba1a62083a5d21ad3a9dc23c35c61eb2fbecc5325f868de789e3d6494789d9"
 PLACE = "b1bb7be090a994133a3749ded96d260bd72f12cf548e55b2b5a7bced2bf8cebd"
 
 
+OLD_CLI = "09e7bdaf18b33a31a1245b885a11473c97b025da"
+CURRENT_CLI = "624a3ce58a9faa54f6d46107310c30aa07afd2068ce014667060a827798f9109"
+
+
+def previous_run():
+    """Bind the historical command to its original blob and the new run to its own."""
+    prior = c.read(f.E / "individual.json", INDIVIDUAL)
+    bindings = dict(prior["bindings"])
+    path = "equisymbol/reading.py"
+    old = bindings.pop(path)
+    data = subprocess.check_output(["git", "show", OLD_CLI + ":" + path])
+    if c.digest(data) != old:
+        raise ValueError("Different historical command")
+    c.verify(bindings)
+    c.check(path, CURRENT_CLI)
+    return prior
+
+
 def old_answers():
-    prior = f.receipt("individual", INDIVIDUAL)
+    prior = previous_run()
     further = asked.read("emit", FURTHER)
     book = old.receipt("read", PLACE)
     table = {}
@@ -239,6 +258,7 @@ def run(a, b, sheet):
         [
             R / "close.py",
             R / "emit.py",
+            "equisymbol/reading.py",
             E / "paragraphs.json",
             E / "scans.json",
             old.E / "read.json",
@@ -249,6 +269,7 @@ def run(a, b, sheet):
             f.R / "closure.py",
             old.R / "closure.py",
         ],
+        previous_cli_commit=OLD_CLI,
         paragraphs=a,
         scans=b,
         full_view=sheet,
