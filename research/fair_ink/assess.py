@@ -8,7 +8,7 @@ import torch
 from equisymbol.visual_dialogue import prompt
 from research.visual_dialogue import common as c
 from research.ink_prediction import study as prior, assess as photo, sources, learner
-from . import oracle
+from . import oracle, ten
 
 A = c.BASE / "fair-ink"
 D = Path("research/fair_ink")
@@ -31,7 +31,7 @@ def actions(tokenizer, answer):
     return (*ids, prompt.PAD + 1)
 
 
-def population(transfer, rows, tokenizer, tables):
+def population(transfer, rows, tokenizer, tables, certificate=None):
     bad = 0
     out = []
     for req, ref in zip(transfer, rows, strict=True):
@@ -48,11 +48,13 @@ def population(transfer, rows, tokenizer, tables):
         if missing:
             continue
         stats = oracle.measure(paths, tables, prompt.PAD + 1)
+        if certificate is not None:
+            certificate.add(paths, tables)
         out.append(dict(photo=req["rgb"], **stats))
     return out, bad
 
 
-def main(recount, plan, proof, sources_pin, fitink, fitshuffle):
+def main(recount, plan, proof, sources_pin, fitink, fitshuffle, ten_proof, stationary):
     begin = c.start()
     if (
         os.getenv("CUDA_VISIBLE_DEVICES", "") not in ("", "-1")
@@ -68,6 +70,14 @@ def main(recount, plan, proof, sources_pin, fitink, fitshuffle):
     theorem = c.read(A / "proof.json", proof)["modules"][str(lean)]
     c.check(lean, theorem["source"])
     assert theorem["count"] == 25
+    votes = Path("research/formal/TenVotes.lean")
+    checked = c.read(A / "ten-proof.json", ten_proof)["modules"][str(votes)]
+    assert checked["count"] == 12
+    c.check(votes, checked["source"])
+    bounds = Path("research/formal/StationaryInk.lean")
+    bar = c.read(A / "stationary.json", stationary)["modules"][str(bounds)]
+    assert bar["count"] == 6
+    c.check(bounds, bar["source"])
     receipt = prior.read("recount", recount)
     report = prior.read("result", receipt["result"])
     sealed = prior.read("sealed", report["sealed"])
@@ -77,6 +87,12 @@ def main(recount, plan, proof, sources_pin, fitink, fitshuffle):
     files = [
         D / "__init__.py",
         D / "oracle.py",
+        D / "ten.py",
+        A / "ten-proof.json",
+        A / "stationary.json",
+        bounds,
+        votes,
+        A / "ten.md",
         D / "assess.py",
         A / "protocol.md",
         A / "proof.json",
@@ -112,14 +128,16 @@ def main(recount, plan, proof, sources_pin, fitink, fitshuffle):
     for p, v in bound.items():
         if p in expected and expected[p] != v:
             raise ValueError("Changed input")
+    certificate = ten.Check()
     proc, _ = sources.processor()
     with sources.Transfer(sources_pin) as data:
         if len(data.turns) != prior.N:
             raise ValueError("Incomplete assessment")
         records, skipped = population(
-            data.turns, photo.references(), proc.tokenizer, tables
+            data.turns, photo.references(), proc.tokenizer, tables, certificate
         )
     result = oracle.summarize(records)
+    assert certificate.histories == 3 * result["branching"]
     c.verify(bound)
     print(
         c.save(
@@ -135,6 +153,7 @@ def main(recount, plan, proof, sources_pin, fitink, fitshuffle):
                 calculation="Constant conditional law of ten replies on their observed next-action support. No fitted output.",
                 power_optimum="The empirical distribution at all three groupings, by the proof. Numerical check at branching histories.",
                 weighted_visits="Number of annotations visiting the history. Excess bits per answer sum all histories before averaging over questions.",
+                vote_check=certificate.summary(),
                 **result,
                 cost=c.cost(begin),
             ),

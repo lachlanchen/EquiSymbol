@@ -22,4 +22,14 @@ Since $t+u-0.5\ge0.5+u$ and $u\le1$, the difference is at most $1/15+2\epsilon$.
 
 The theorem **no_reversal** quantifies over every pair on a finite positive support. Its assumptions are four levels, a subset at each level containing the action, positive integer counts totalling at most ten, a positive forecast summing to one and the stated stationarity tolerance. The sets need not be nested. In a partition the theorem’s marginal expression follows by differentiating the expected score. The theorem checks the implication from those inequalities. It does not formalise differentiation of the training program.
 
-The calculation uses real arithmetic. A measured binary64 residual remains a numerical check. A violation in the finite-population computation calls for checking the masses, partitions, likelihood scaling and derivative computation.
+The calculation uses real arithmetic. The [kernel record](ten-proof.json) covers the ten-vote comparison.
+
+### How close is a numerical solution?
+
+Let $p$ be a law on $k$ observed actions, $p_i\ge r>0$. For a positive probability vector $q$, write $b_i(q)$ for the marginal above. Each group adds a fixed nonnegative weight divided by the square root of its predicted mass. If $z$ is a stationary probability vector on that support, the marginals at $z$ have a common value. Suppose all the marginals at $q$ lie in $[l,u]$. Then
+
+$\max_i |z_i-q_i|\ \le\ \frac{k(u-l)}{2r}.$
+
+To see this, take the scalar product of $z-q$ with $b(q)-b(z)$. The likelihood term alone contributes $\sum_i p_i(z_i-q_i)^2/(z_iq_i)$, at least $r\sum_i(z_i-q_i)^2$. Every group contributes a nonnegative term since $1/\sqrt{x}$ decreases. For the upper bound subtract the midpoint of the marginal interval from all the approximate marginals. Any constant disappears because the two vectors each sum to one. Writing $D=\max_i|z_i-q_i|$ gives $rD^2\le kD(u-l)/2$. This also proves uniqueness. Existence on the specified support follows from continuity in the interior and divergence of the log loss at its boundary. The [Lean file](../../../research/formal/StationaryInk.lean) proves the inequality conditional on stationarity. Its [audit](stationary.json) covers six results.
+
+[The numerical check](../../../research/fair_ink/ten.py) converts each binary64 solution to exact fractions and renormalises. It brackets every square root using integer arithmetic at spacing $2^{-80}$ and computes the residual and error bound as fractions. A pair within two error bounds of the $10^{-8}$ tie threshold is counted as potentially ambiguous. This checks the fitted constant distributions at observed histories. Lean does not certify the software, the neural network or real-world generalisation.
