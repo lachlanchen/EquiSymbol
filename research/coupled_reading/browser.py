@@ -72,7 +72,15 @@ def verify(result, reference, demo, folder):
     ]:
         q = result[name]
         truth = reference[key]
-        assert (q["word"], q["source"], q["mask"], q["box"], q["area"]) == (
+        public = {"mobile": "station-zh", "disagreement": "street"}.get(name, name)
+        # The camera hashes the original Boolean array. The browser hashes
+        # its PNG. Require both identities, including shape and occupied area.
+        with Image.open(folder / (public + "-mask.png")) as mask:
+            assert mask.mode == "L" and [mask.height, mask.width] == truth["shape"]
+            counts = mask.histogram()
+            assert sum(counts[1:255]) == 0 and counts[255] == q["area"]
+            visual = c.digest(mask.point([0] * 255 + [1]).tobytes())
+        assert (q["word"], q["source"], visual, q["box"], q["area"]) == (
             truth["crop"],
             truth["source"],
             truth["mask"],
@@ -83,7 +91,6 @@ def verify(result, reference, demo, folder):
             q["answer"]["text"] == truth["answer"]["text"]
             and q["answer"]["stop"] == truth["stopped"]
         )
-        public = {"mobile": "station-zh", "disagreement": "street"}.get(name, name)
         for part, pin in [
             ("mask.png", q["mask"]),
             ("word.eqg", q["word"]),
