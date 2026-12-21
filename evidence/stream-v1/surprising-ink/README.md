@@ -70,3 +70,40 @@ The assigned reader found the right position on 3,458 of 9,374 single substituti
 | nov | 6,000 | 155 | 620 | 6.96% | 6.93% | 3.08% |
 
 These are first-face counts. See the [source inventory](enrol.json), [joint readings](emit.json), [pixel verification](verified.json), [full table](result.json) and [independent recount](recount.json). The shared run took 33.62 and 33.39 seconds per face including all four rules and record writing, after 8.00 seconds of loading. Network and count scoring together accounted for 11.62 and 11.53 seconds. Those figures describe the shared experiment. A single request also incurs input handling and, for an unframed image, optical segmentation.
+
+## When an unexpected character is the question
+
+A name in a question about writing can appear where ordinary usage suggests a different mark. A reader should keep that character. The [same eye](meaning.json) assigns a probability to every eligible printed character at its position, given the neighbouring glyphs. With a uniform prior on the subject, a low probability is evidence that a writer deliberately inserted this character. We use that evidence to open an illustrated entry. No page title is available to the selector. Real gaps in the catalogue test whether the reader will reach for a different picture.
+
+The [camera](subject-method.md) takes the paths between marks with low total ink and spacing cost. It accepted all 488 new Chinese questions, reading 474 entire lines exactly. It deferred **all** 488 English questions to the existing Change reader. Direction and caption networks were unchanged throughout. In either language, the reader has to recover the right heading. For an available entry, every drawing, its position and the stop must also match. For an unavailable entry, the exact heading must be followed by an unsuccessful lookup and no illustration.
+
+| Subject policy | Chinese heading /488 | English heading /488 | Complete drawings /488 | Named missing /488 | Wrongly illustrated missing /488 |
+|---|---:|---:|---:|---:|---:|
+| Coordinate | 181 | 471 | 201 | 336 | 128 |
+| Change | 134 | 470 | 191 | 305 | 149 |
+| First eligible | 58 | 470 | 170 | 266 | 184 |
+| Marginal | 400 | 470 | 242 | 474 | 4 |
+| Adjacent | 438 | 470 | 264 | 478 | 1 |
+| Permuted eye | 440 | 470 | 267 | 477 | 2 |
+| Assigned eye | **451** | 470 | **270** | **479** | **0** |
+
+These 976 requests cover 122 new pairs of headings and 16 sets of new phrasings. On the 488 Chinese questions the assigned eye gained 279 readings over Coordinate and lost nine. The 55.33 point advantage had paired 95% intervals of 47.33 to 63.32 points over heading pairs and 35.54 to 74.20 over phrasing groups. It gained 51 against Marginal and lost none. The respective intervals were 7.17 to 13.93 and 6.82 to 14.29 points. Against the adjacent rule the difference was only 13 headings. Against the permuted reader it was 11, with both intervals including zero. The evidence supports using context for the heading. It leaves the contribution of the natural character assignment unsettled.
+
+The [registration](subject-method.md) allows a recommendation for heading selection on this material. The rest of the reader has substantial limitations. The new reader found 442 of 488 **available** headings. Only 270 complete ordered answers followed. The direction network chose correctly on 281/488 Chinese and 314/488 English instructions across available and missing headings. Chinese forward and reverse completions were 58 and 59 of 122 respectively. English gave 70 and 83. Only 12 of 122 pairs passed all four available requests and 11 passed all eight requests including missing entries. Even with zero false illustrations of missing headings, 31 existing requests returned drawings of another character.
+
+On the repeated 1,024 questions, Chinese heading counts were 470/512 for the assigned eye, 480 for the permuted eye and 329 for Coordinate. Full ordered replies were 288/512 for the assigned eye and 260 for Coordinate. These are diagnostics on material previously used for evaluation.
+
+The new-panel run took 299.74 seconds shared across seven readings. Within it, candidate segmentation took 101.63 seconds, the original point readers 147.81, contextual scoring 4.15 and catalogue operations 31.93 seconds. These are components of a shared pass with cached pictures. The two local catalogue files occupied 323,449,728 bytes. The optical index contained 119,515 views with 120,471,120 bytes of shapes and 57,367,200 bytes of thumbnails. The two pointer networks have 749,355 parameters each. The caption and direction readers add 102,290 and 850,219. See [inventory and timing](transfer.json), [independent pixel checks](readings.json) and [both cohorts with the paired intervals](transfer-result.json).
+
+## What changes when the sentence changes?
+
+In these [sixteen authored lines](lines.json) the requested position is known. Each pair shares a left side. A different right side can call for a different missing mark.
+
+| Request | Actual writing |
+|---|---|
+| ![Before leaving the vehicle](examples/7a/clean.png) | ![First reading](examples/7a/photo/answer.png) |
+| ![After leaving the vehicle](examples/7b/clean.png) | ![Second reading](examples/7b/photo/answer.png) |
+| ![A bottle](examples/1a/clean.png) | ![First incorrect reading](examples/1a/photo/answer.png) |
+| ![A box](examples/1b/clean.png) | ![Second incorrect reading](examples/1b/photo/answer.png) |
+
+These show an ordinary success and the first pair of misses. The eye chose 前 and 后 in the travel instructions. It used 天 for both a bottle and a box. All five input modes gave 9/16 first choices. Typed, native token and glyph inputs produced the same source pictures and predictions. The clean raster and the second, distorted face retained every mark outside the requested gap (269 positions each). The correct glyph appeared among five suggestions in 12 lines for the first face and 13 for the second. Only three pairs on the first face and four on the second had both right. These small [application checks](lines-result.json) were selected before running the public program. They measure neither open-ended conversation nor unassisted error detection.
