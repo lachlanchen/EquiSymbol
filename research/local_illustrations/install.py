@@ -58,8 +58,17 @@ def main(pin):
             for k, mode in enumerate(("type", "reverse")):
                 ref = Path("local/commons") / tag
                 out = root / (tag + mode)
+                # The original single-line image and the mobile screenshot are distinct.
+                request = ref / "request.png"
+                raw = s.HOME / "desk" / request
+                assert c.sha(raw) == desk["private_digests"][str(request)]
+                assert (
+                    raw.read_bytes()
+                    == (raw.parent / "reverse/question.png").read_bytes()
+                )
+                assert c.sha(raw) != desk["private_digests"][str(ref / "reverse.png")]
                 args = (
-                    ["--image", str((s.HOME / "desk" / ref / "reverse.png").resolve())]
+                    ["--image", str(raw.resolve())]
                     if k
                     else ["--text", QUESTIONS[0].replace("水", char)]
                 )
