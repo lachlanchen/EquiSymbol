@@ -39,6 +39,13 @@ class Observed(ui.Room):
 
 
 class Visit(previous.Session):
+    def download(self, control, key, expected):
+        # Keep browser download requests from the test below five per second.
+        # Inputs, serving path and file contents stay unchanged.
+        self.p.wait_for_timeout(220)
+        control.scroll_into_view_if_needed()
+        super().download(control, key, expected)
+
     def screen(self, key):
         # The first software frame can still be pending after fonts load.
         # Retry capture only, never the question, inference or click.
