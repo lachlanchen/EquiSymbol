@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 import argparse
+import fcntl
+import stat
 import json
 from pathlib import Path
 import subprocess
@@ -150,6 +152,25 @@ def default_reply(folder):
     )
 
 
+def remove_private_lock(box):
+    """A first GPU call creates a lock in an isolated checkout without ILM."""
+    path = box / ".local/multimodal/ilm_gpu0.lock"
+    info = path.lstat()
+    if (
+        not stat.S_ISREG(info.st_mode)
+        or info.st_size
+        or info.st_nlink != 1
+        or not path.resolve().is_relative_to(box.resolve())
+    ):
+        raise ValueError("Unexpected GPU lock")
+    with path.open("rb") as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if stream.read(1) or path.stat().st_ino != info.st_ino:
+            raise ValueError("Changed GPU lock")
+        path.unlink()
+    return {"path": str(path.relative_to(box)), "empty": True, "released": True}
+
+
 def validate(pin, policy):
     from research.follow_ink.study import start
     from .verify import CASES, LIMIT, same
@@ -169,7 +190,10 @@ def validate(pin, policy):
         + [SELECT, RULE, source, "research/public_reader/assemble.py"]
     )
     W.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=W) as tmp:
+    from research.vision_paths import gpu_lock
+
+    with TemporaryDirectory(dir=W) as tmp, gpu_lock().open("a+") as owner:
+        fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
         dest = Path(tmp).resolve()
         names, counts = clean(commit, dest / "checkout")
         results = {}
@@ -229,6 +253,7 @@ def validate(pin, policy):
             results[tag] = dict(
                 files={f: reply["files"][f] for f in fields}, elapsed=seconds
             )
+        lock = remove_private_lock(dist.BOX)
         default = default_reply(dest / "cpu")
         dist.verify(names)
         import shutil
@@ -248,6 +273,7 @@ def validate(pin, policy):
             server=assets,
             installed=installed,
             checks=results,
+            temporary_lock=lock,
             default=default,
             cost=c.cost(tick),
         ),
