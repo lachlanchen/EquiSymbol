@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from time import perf_counter
 from zipfile import ZipFile
 
 import cv2
@@ -170,7 +171,8 @@ def main(release):
     with TemporaryDirectory(dir=W) as step:
         folder = Path(step) / "runs"
         folder.mkdir()
-        begin = machine.now()
+        # The first synchronization must happen after exclusive device admission.
+        begin = perf_counter()
         with reading.open_reader(device="0", model="page", replay=True) as reader:
             loaded = machine.now() - begin
             state = reader.model.about
