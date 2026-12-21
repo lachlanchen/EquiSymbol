@@ -6,7 +6,7 @@ A local collection can contain a diagram with a printed question, a passage with
 
 ## Installation
 
-Use the [single-card environment](../shared-reader/#start-with-a-short-checkout) with revision `8ab7b9be7433a205df2c5bf23a51ae6a1107ff96` or a later release that includes `train_sightline`. The earlier checkout in the reader guide predates this command. For the small checkout, use the revision above when you set `rev` in those instructions. After installing, verify the files with `python -m equisymbol.setup_sightline --check`. Supply `--folder` with the existing backbone directory to use a local installation outside the usual cache. Close the browser model before a fit. It holds the same GPU lease.
+Use the [single-card environment](../shared-reader/#start-with-a-short-checkout) with revision `d044a94dca3aacddc1e0466c810eeb699c69d1c4` or a later release that includes `train_sightline`. The earlier checkout in the reader guide predates this command. For the small checkout, use the revision above when you set `rev` in those instructions. After installing, verify the files with `python -m equisymbol.setup_sightline --check`. Supply `--folder` with the existing backbone directory to use a local installation outside the usual cache. Close the browser model before a fit. It holds the same GPU lease.
 
 ## Prepare one collection
 
@@ -39,6 +39,10 @@ The check indexes the records, hashes every referenced file and decodes saved pa
 
 The model writes `answer.eqg`, `decisions.eqg`, PNG previews and a record of the stop. Inspect both the actual result and the command that produced it. Compare new questions with the [unchanged reader](../shared-reader/). For pictured input, leave `--sight` enabled. For a page-free question, omit the page, photo and phrase options. The browser binds to loopback and prints its local address. Stop it with Ctrl+C.
 
+## Choose a training score
+
+The default `--score affinity` matches the [paired reader study](../ink-prediction/). The optional `--score power` uses a [proper score for visible prefixes](../fair-ink/geometry.md). These objectives can differ over whether a reply should stop, even with an ideal teacher. Both train the same matrices and use the same inference procedure. Keep the score fixed on resume. Their raw losses have different scales. Evaluate the actual answers on separate documents.
+
 ## Resume or add material
 
 ```sh
@@ -54,6 +58,6 @@ For inference, take `fit.json` and `reader.safetensors` together and supply the 
 
 ## 用自己的图文继续训练
 
-一行写一个问题。网页截图、书页照片、排印文字和保存的字形流都能作为输入。提供问题照片时，训练阶段还要有对应的文字，让同一模型在更容易读的条件下给出参考分布。回答时可以只给图片。答案会先写成字形流，再尝试还原文字。模型可以接收字表外的图形，自由书写仍受输出字表限制。
+一行写一个问题。默认训练使用 `--score affinity`，也可以用 `--score power` 让同一字形前缀下的多种合理答案按出现频率参与评分。两者的损失数值不能直接比较。网页截图、书页照片、排印文字和保存的字形流都能作为输入。提供问题照片时，训练阶段还要有对应的文字，让同一模型在更容易读的条件下给出参考分布。回答时可以只给图片。答案会先写成字形流，再尝试还原文字。模型可以接收字表外的图形，自由书写仍受输出字表限制。
 
 用 `fit` 训练一遍，用 `read` 测试没看过的新资料，用 `serve` 打开本机网页。中断后用 `--resume` 接续原任务。加入新书时，用 `--start` 指向上次完成的模型并另存结果。留出整页和整本书检查迁移，同时比较原来的能力有没有退步。
