@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{How to quote a mark that has no name}
+Replacing a name with a drawing makes it possible to ask for a picture in response to a question. There are two problems. A camera has to find the boundaries of the unknown drawings. A language model has to decide which position the question refers to. On the 338 four-mark paragraphs, 153 of 157 earlier failures still had every cut needed for the answer.
+
+\microheading{Two readings of the same text}
+We retain the camera and put temporary letters in place of the detected drawings on a copy. The reader scores each of these letters as the first answer. On the second reading every letter moves one place around a cycle. Let $v_j$ denote the value of site $j$, $\beta_j$ a letter bias and $c_t$ a view offset. If the first two measurements are $a_j=v_j+\beta_j+c_0$ and $b_j=v_{j-1}+\beta_j+c_1$, then for $d_i=b_{i+1}-a_{i+1}$,
+\[
+ v_k-v_0=k\bar d-\sum_{i=0}^{k-1}d_i .
+\]
+Comparing the same letter removes its bias. Subtracting the mean removes the offset. A single observation is insufficient under this model. Separate cycles leave an undetermined constant in each. A bias attached to a location survives. The fit is least squares even for inconsistent data. The residual is a constant around the cycle, perpendicular to every potential difference. Edge errors of magnitude at most $\epsilon$ change a contrast along $k$ of the $n$ edges by at most $2k(n-k)\epsilon/n$. This follows by bounding the sum on each arc separately, with equality when the errors are constant and opposite on the arcs. The \sourcefile{research/formal/TemporaryLetters.lean}{proof} treats additive effects and perturbations. It does not assume that measured logits obey the model. See also \href{https://arxiv.org/abs/2310.11441}{Set-of-Mark} on visible labels and \href{https://arxiv.org/abs/2309.03882}{PriDe} on answer preferences.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Marks & Question & Pages & Cuts & Predict & Transfer & Single & Cycle & All & Reversed \\
+\midrule
+\rowsfrom ./xcycle.tex
+\bottomrule
+\end{tabular}
+\end{center}
+For each page we asked two questions separately, exchanged the two answer drawings and asked again. A page required four exact locations and physical answers. Cuts counts pages with all the necessary rectangles. Predict and Transfer used earlier, smaller readers. Single, Cycle and All used one, two or all cyclic assignments with the same 8B backbone, using fewer if there were too few detections. Reversed gives each question the other one's Cycle result. The first two controls have a single question presentation.
+
+With typed questions the second reading gained 25 four-mark pages and lost 12 against Single, a change of 3.85 percentage points (95\% interval 0.30 to 7.37). With printed questions it gained 21 and lost 13 (2.37 points, $-0.89$ to 5.59). Printed Cycle reached 61.8\%, below 70\%. Its difference from All was $-2.37$ points ($-6.31$ to 1.48). Each of the three decisions required both presentations to pass. The uncached medians for one printed request were 524, 958 and 1,775\,ms for Single, Cycle and All.
+
+These are edited paragraphs studied before, with historical forms set in two typefaces of surrounding text and four drawings per multilingual paragraph taken from Kuzushiji-49. A replacement can make a question unanswerable. We sampled paragraph or article clusters 10,000 times, keeping translations together. Cycle passed 94 of 128 printed English pages and 53 of 82 Chinese pages on the four-mark set, against 93 and 66 typed. Its mean error predicting the later letter scores, measured as root mean squared centred residual within each request, was 2.14 logits on printed questions. The additive model is approximate.

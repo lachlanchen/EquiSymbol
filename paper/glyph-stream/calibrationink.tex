@@ -1,0 +1,31 @@
+\mainpage
+\suppheading{When a shared stroke changes the decision}
+A small change in the probability of a word can change the length of an answer. Consider a history with three continuations. In a constructed population the answer ends 334 times in a thousand, continues with \emph{book} 333 times and continues with \emph{books} 333 times. The words share their first four marks. Even given an exact teacher, adding the affinity loss to the log loss moves the optimal stopping probability from $0.334$ to $0.330326$. Each word now receives $0.334837$. The reader writes on, although the change in expected log loss is only $4.39\times10^{-5}$ bits.
+
+\microheading{Why the change can occur}
+Let $p$ denote the probability of a group at a specified history. Suppose each draw $Y$ contributes $60\%$ of the target and an exact, constant teacher contributes the rest. The expected target mass is $p$. The expected \emph{square root} of this mass is
+\[
+ c(p)=p\sqrt{0.6+0.4p}+(1-p)\sqrt{0.4p}.
+\]
+The affinity uses $c(p)$ where a comparison with the population would use $\sqrt{p}$. To keep the same grouping and recover the mass, one can use the \href{https://doi.org/10.1007/s40300-014-0039-y}{power score} of order $3/2$. \href{https://doi.org/10.5194/ascmo-11-23-2025}{Pic et al.} study aggregation after a transformation. For a forecast $q$ and target $r$, use $q^{3/2}/3-r\sqrt{q}$ per group. When $\mathbb E r=p$, its expected excess is
+\[
+ \tfrac13(\sqrt{q}-\sqrt{p})^2(\sqrt{q}+2\sqrt{p})\ge (q-p)^2/4.
+\]
+Averaging over resolutions preserves the unique best law because one resolution separates every action. The \sourcefile{evidence/stream-v1/fair-ink/geometry.md}{formal bounds} also cover teacher bias. Neither score requires an additional parameter at inference.
+
+\microheading{A prediction for ten readers}
+For positive observed probabilities $p_i$ and forecasts $q_i$, let $u^2$ and $t^2$ be the smallest and largest $p_i/q_i$. With ten or fewer votes each positive group mass $p$ is at least $0.1$, so $4/5\le c(p)/\sqrt{p}\le1$. Every group ratio is a weighted mean of its members' ratios. The negative derivative of the auxiliary affinity loss at any coordinate therefore lies in $[0.4u,0.5t]$. At stationarity this gives $(t-u)(t+u-0.5)\le0.1u$. Even allowing a marginal spread of $10^{-10}$, the \sourcefile{research/formal/TenVotes.lean}{Lean inequality} gives $(t/u)^2<1.1664$. Unequal counts must differ by a factor of at least $5/4$. The optimum can break a tie but cannot reverse an observed strict order.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Grouping & Moved & Ties & Split & Lost & Mean TV & Max TV & Millibits \\
+\midrule
+\rowsfrom ./xfairink.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 50,000 human answers yielded 7,381 branching histories and 42,921 with one observed successor. Moved counts histories with a total variation distance (TV) over $10^{-8}$. Split counts ties among leaders that lose a member. Lost means no original leader remains. TV is in percentage points and its mean weights branching histories by visits. Excess log loss in millibits follows complete answers including their ending. Complete repeats the full partition at all four resolutions. The real assignment cost 0.024 fewer millibits per answer than a permutation (95\% paired limits 0.022 to 0.026). We checked 36,450 strict orders with rational bounds on the stationary residual. This calculation optimises one law on the observed support per history. A shared network decoding its own answers has no such order guarantee.

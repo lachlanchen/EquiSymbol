@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{What must the page retain for a later question?}
+
+Suppose a site on a page has visual key $x$ and score $s_i=\lambda x^\top k_i$ for mark $i$. The reader uses the winning mark's embedding, the original crop and match probabilities $p_i$ for marks in the question. Two score vectors agree on every possible one-mark probe if and only if they differ by a common additive constant. To see necessity, take ratios $p_i/p_j=\exp(s_i-s_j)$ at a fixed reference $j$. For sufficiency the change cancels at normalisation. By induction, identical matching rules also preserve any sequence of questions chosen from previous replies, for a fixed decoder. The \sourcefile{research/formal/RepeatedQuotation.lean}{formal statement} covers adaptive queries. It gives no minimum storage in bytes.
+
+The reader stores the visual key, the first winning identity, the gap decision, a running maximum $h$ and the shifted normaliser $Z$. It can then answer a new probe by computing $\exp(s_i-h)/Z$ with the shared alphabet. It preserves the site pixels separately. The tested phrase reader never uses the average embedding over its 28,534 candidates. We can therefore omit that product for this reader. We tested this against an existing page cache and against recomputing the page for each question.
+
+\microheading{A faster comparison that keeps the average}
+Change units only inside the matrix product that accumulates the numerator. Multiply the shifted probabilities by $2^{64}$ before the product and restore the original scale after it. A binary32 probability is an integer multiple of $2^{-149}$. We checked that the value coordinates lie on the binary16 grid, hence are multiples of $2^{-24}$ with magnitude at most one. Scaled products and exact partial sums are multiples of $2^{-109}$. Every nonzero such magnitude exceeds the lower limit $2^{-126}$ of the normal binary32 range. A block of 1,024 terms sums to at most $2^{74}$ in absolute value. The \sourcefile{research/formal/OpticalScale.lean}{range argument} does not guarantee identical floating-point rounding.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+One question per read & Original (s) & Scaled (s) & Ratio & 95\% limits\\
+\midrule
+\rowsfrom ./xreadreuse.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+On one Intel Core i9-14900K thread, the first comparison alternated the order of two readings. Selection includes the optical step. Export adds PNG and EQG serialization of both page and answer, original and proposed, excluding disk writes. All 23,924 confidences, 407,101 question probabilities and 3,062,272 average coordinates agreed. The second comparison rotates three methods and charges the opening to the first question. Second omits that question and the opening. Times sum over the same four articles in each of English and Chinese news and reviews, with two questions and two fonts. Ratios compare the summed times. Limits use 10,000 paired draws of articles within collection.
+
+All 192 answers in the second comparison matched their original records. At two questions per page the reduced representation was 1.76 times as fast as reopening the rescaled reader and 6.17 times as fast as the earlier cache. The latter still computed an unscaled average when opening a page. A \sourcefile{evidence/stream-v1/repeated-quotation/collection.md}{failed count} required a full repetition. These comparisons establish a speed gain on repeated reading. Errors also survive.

@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{Agreement about letters and their appearance}
+
+The strict comparison left 3,726 questions for review. A reader might spell the name on a sign in capitals when shown a printed question but use ordinary sentence case when asked in type. An agreement test can therefore reject two replies that carry the same information for the questioner.
+
+\microheading{Which distinction matters?}
+We specified an \sourcefile{evidence/stream-v1/printed-variants/protocol.md}{exploratory comparison} after seeing the earlier strict scores. The first decision continues to stand at all later relaxations. Removing the test of pixel identity, composing Unicode, trimming surrounding spaces and collapsing whitespace runs recovered no additional answers. Then ignoring ASCII letter case added 2,421. Of the additions, 2,039 had full credit, 256 had partial credit and 126 had zero credit. No accepted class contained two different credit values on these data. The scorer already ignores case. A product identifier, measurement unit or scientific symbol could require an exact distinction.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Rule & Calls & Actions & Issued & Zero & Credit & Value & Equal \\
+\midrule
+\rowsfrom ./xvariants.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Calls count generations. Actions include stops. Credit is mean agreement in per cent when the rule issued an answer. Zero is a count among issued answers. Value and Equal retain the preceding definitions across all 5,000 requests. Typed uses the original weights and a typed question. Strict includes its early exit. Six compares all six views with the relaxed key, preserving earlier answers and selecting an existing typed reply when a new agreement appears. Twice uses one reader on both views. Mixed compares Ink in print and Original in type. In every two-read case the rule shows the original typed reply when both agree. It never emits the comparison key.
+
+\microheading{Can one reader replace three?}
+Reading twice with Original improved value over one typed read by 0.212 (95\% limits 0.179 to 0.246). The advantage over Six was 0.003 ($-0.021$ to $0.027$). Both comparisons used 10,000 paired draws of whole photographs. Of 3,675 replies from Original twice, 215 earned no credit (5.85\%, limits 5.07 to 6.66\%). This failed the registered 5\% upper limit. With equal costs, a single typed read had greater value than any two-read rule.
+
+These measurements concern agreement on the archived outputs. They do not give a time per request. The \sourcefile{evidence/stream-v1/printed-variants/recount.json}{independent count} reconstructed every selected reply from the sets of positions at which its key occurred.

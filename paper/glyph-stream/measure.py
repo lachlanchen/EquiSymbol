@@ -3926,6 +3926,431 @@ def xillustrated(x):
     return rows,dict(panels=panels,release=score["decision"],signals=checked["signals"],inventory=source["inventory"],desktop={k:v["api"] for k,v in desk["examples"].items()})
 
 
+def xpredictink(x):
+    root="ink-prediction/"
+    def get(name):
+        return x.load(root+name+".json")
+    def pin(name):
+        return x.pins[root+name+".json"]
+    def check(a,b):
+        assert get(a)["bindings"]["evidence/stream-v1/"+root+b+".json"]==pin(b)
+    check("rivals","roundoff")
+    rp=get("roundoff")["operands"]
+    assert rp["stable"]<sum(rp["charge"])<rp["weak"]
+    assert 1-rp["t"]<rp["off_target"]
+    roster=get("sources")["transfer"]
+    assert roster["clean"]==roster["rows"]==5000 and roster["images"]==3166
+    assert not any(roster["overlap"].values())
+    cache=get("prefix")
+    assert cache["rows"]==32768 and cache["parameters"]==12124160 and cache["preflight"]==pin("preflight")
+    assert cache["gpu"]["parameters"]==8767123696 and not cache["gpu"]["tied"]
+    release=get("sealed")
+    assert get("result")["sealed"]==pin("sealed") and get("recount")["result"]==pin("result")
+    assert cache["bytes"]==121071476552
+    assert len(get("proof")["modules"])==1 and next(iter(get("proof")["modules"].values()))["count"]==17
+    names=("original","answer","shuffle","ink")
+    labels=("Original","Answer","Shuffle","Ink")
+    assert release["emissions"]==[pin("emit-"+k) for k in names]
+    assert release["inputs"]==pin("sources")
+    assert get("recount")["matched"]==release["cases"]==53084
+    assert get("result")["clean"]==get("result")["transfer"]
+    assert get("result")["draws"]==10000 and get("result")["seed"]==1200413
+    for k,label in zip(names,labels):
+        output=get("emit-"+k)
+        assert output["arm"]==k and output["sources"]==pin("sources")
+        check("sealed","emit-"+k)
+        if k=="original":
+            assert output["weight_sha256"] is None
+            continue
+        model=get("fit-"+k)
+        assert output["weight_sha256"]==model["weights"]
+        assert cache["initial"]==model["initial"] and cache["order"]==model["order"]
+        assert model["trainable"]==12124160 and model["prefix"]==pin("prefix")
+        assert model["totals"]["steps"]==2048 and model["totals"]["sites"]==589192
+        assert sum(model["tasks"].values())==32768
+        check("rivals","fit-"+k)
+    run=get("result")
+    check("result","mmf-order")
+    before=get("mmf-order")
+    assert before["decision"]==run["decision"] and before["files"]==run["files"]
+    changes=run["correction"]["comparison_order"]
+    assert sum(sum(x.values()) for x in changes.values())==46
+    for k,d in changes.items():
+        raw,now=[v["transfer"]["paired"][k] for v in (before,run)]
+        assert now["ties"]==raw["ties"]+sum(d.values())
+        assert all(abs(raw[a]-now[a])<1e-13 for a in ("mean","lower","upper"))
+    scores=run["transfer"]
+    assert scores["questions"]==5000 and scores["photos"]==3166
+    rows=[]
+    for v,label in (("photograph","Image"),("typed","Type")):
+        for j,k in enumerate(names):
+            item=scores["metrics"][k][v]
+            assert sum(item["stops"].values())==5000
+            delta=["--"]*4
+            if k!="ink":
+                q="ink-"+k+"/"+v
+                pair=scores["paired"][q]
+                assert abs(pair["mean"]-scores["metrics"]["ink"][v]["mean"]+item["mean"])<1.e-11
+                assert pair["wins"]+pair["losses"]+pair["ties"]==5000
+                if v=="photograph":
+                    assert run["decision"]["main"][q]==(pair["lower"]>0)
+                elif k!="shuffle":
+                    assert run["decision"]["typed"][q]==(pair["lower"]>=-.01)
+                delta=[f'{100*pair["mean"]:+.2f}',pair["wins"],pair["losses"],f'[{100*pair["lower"]:+.2f}, {100*pair["upper"]:+.2f}]']
+            rows.append(textrow(label if j==0 else "",labels[j],f'{100*item["mean"]:.2f}',item["perfect"],item["usable"],*delta))
+    extras={}
+    old=x.load("visual-dialogue/result.json")["metrics"]
+    check("result","sealed")
+    assert get("result")["bindings"]["evidence/stream-v1/visual-dialogue/result.json"]==x.pins["visual-dialogue/result.json"]
+    for title in ("reading","book","wmt22/en-zh","wmt22/zh-en","chart/test","science/test"):
+        g=run["retention"][title]
+        assert run["earlier"][title]==old[title]["metrics"]
+        assert old[title]["families"]==g["families"] and old[title]["n"]==g["n"]
+        extras[title]=[g["metrics"][k]["photograph"] for k in names]
+        if title in ("reading","book","wmt22/en-zh","wmt22/zh-en"):
+            delta=g["paired"]["ink-answer/photograph"]["mean"]
+            assert run["decision"]["retained"][title]==(delta>=(-.02 if title in ("reading","book") else -.01))
+    assert [v["whole"]["mode"] for v in [get("rivals")["arm"][k] for k in names]]==[296,592,602,598]
+    assert get("rivals")["arm"]["ink"]["sites"]==36033
+    audit=get("rivals")["arm"]
+    for k in names:
+        assert audit[k]["n"]==2048 and audit[k]["sites"]==audit["ink"]["sites"]
+        for item in ("counts","whole"):
+            a=audit[k][item]
+            assert a["binary"]<=a["aggregate"]<=a["any"]<=a["mode"]
+            assert a["last"]<=a["any"] and a["majority"]<=a["mode"]
+            assert a["additional"]==a["aggregate"]-a["binary"]
+            assert a["above_last"]==a["any"]-a["last"]
+    return rows,dict(held=scores,retained=extras,decision=run["decision"],protocol=get("result")["seed"],correction=rp,proof=get("proof")["modules"],audit=audit,seconds={k:get("fit-"+k)["training_s"] for k in names[1:]})
+
+
+def xfairink(x):
+    from fractions import Fraction
+    name="fair-ink/"
+    def get(k):
+        return x.load(name+k+".json")
+    a=get("result")
+    for tag in ("proof","ten-proof","stationary"):
+        f=name+tag+".json"
+        assert x.pins[f]==a["bindings"]["evidence/stream-v1/"+f]
+    for k,g in (("prior_recount","recount"),("photographic_result","result")):
+        assert a[k]==x.pins["ink-prediction/"+g+".json"]
+    q=get("example")["affinity_optimum"]
+    assert q["shift"] and round(q["q"][0],6)==.330326 and round(q["q"][1],6)==.334837
+    check=a["vote_check"]
+    assert a["n"]+a["omitted"]==a["input_cases"]==5000
+    assert check["histories_over_three_groupings"]==3*a["branching"]
+    assert Fraction(check["maximum_marginal_gap_upper"])<Fraction(1,10**10)
+    assert check["sqrt_bits"]==80 and a["tolerance"]==1e-8
+    rows=[]
+    for k,t in [("physical","Physical"),("shuffle","Shuffled"),("flat","Complete")]:
+        v=a["methods"][k]
+        assert v["changed"]<=a["branching"] and v["split"]<=v["tie"]
+        assert v["gap"]<1e-10 and v["power_gap"]<1e-12
+        rows.append(textrow(t,v["changed"],v["tie"],v["split"],v["shift"],f'{100*v["weighted_branch_tv"]:.3f}',f'{100*v["max_tv"]:.3f}',f'{1000*v["mean_excess"]:.4f}'))
+    return rows,dict(questions=a["n"],branching=a["branching"],votes=check,intervals=a["paired"],methods=a["methods"])
+
+
+def xchecked(x):
+    a=x.load("checked-answers/result.json")
+    b=x.load("checked-answers/recount.json")
+    assert b["result"]==x.pins["checked-answers/result.json"]
+    assert b["questions"]==a["questions"]==5000 and a["photos"]==3166
+    for tag,g in [("recount","recount"),("seal","sealed"),("grade","result")]:
+        assert a["evidence"][tag]==x.pins["ink-prediction/"+g+".json"]
+    assert a["draws"]==10000
+    d=a["diagnostics"]
+    m=a["metrics"]
+    f=a["totals"]
+    assert d["full_calls"]==6*5000 and d["calls"]<=d["full_calls"]
+    assert d["six_wrong"]==f["unanimous"]["zero"]
+    cut=d["removed"]
+    assert f["pooled"]["issued"]-f["crossed"]["issued"]==cut["n"]
+    assert abs((8*cut["n"]-cut["tenths"])/10000-m["crossed-pooled"]["value"]["mean"])<1e-9
+    assert a["recommend"]==b["recommend"]==all(v for k,v in a["gates"].items() if k!="shuffle_crossed")
+    assert a["grouping"]==all(a["gates"].values())
+    rows=[]
+    for k,t in [("photograph_ink","Ink, print"),("typed_original","Original, type"),("photograph","Print vote"),("typed","Type vote"),("pooled","Four anywhere"),("mean_flips","Mixed views"),("shuffle_crossed","Shuffle"),("unanimous","All six"),("crossed","Both views")]:
+        met=m[k]
+        if k in f:
+            tot=f[k]
+            assert tot["n"]==5000 and abs((tot["tenths"]/2-4*tot["issued"])/5000-met["value"]["mean"])<1e-10
+        v=m.get("crossed-"+k,{}).get("value")
+        ci="--" if not v else f'[{v["lower"]:+.3f}, {v["upper"]:+.3f}]'
+        rows.append(textrow(t,*[f'{100*met[i]["mean"]:.2f}' for i in ("coverage","answered_credit","answered_zero","credit")],*[f'{met[i]["mean"]:+.3f}' for i in ("value","equal_cost")],ci))
+    return rows,dict(recommend=a["recommend"],grouping=a["grouping"],d=d,intervals=m,gates=a["gates"])
+
+
+def xreadreuse(x):
+    a,b="optical-scale/","repeated-quotation/"
+    def authenticated(root,n):
+        receipt=x.load(root+"result.json")
+        check=x.load(root+"recount.json")
+        proof=x.load(root+"proof.json")
+        assert receipt["bindings"]["proof"]==x.pins[root+"proof.json"] and proof["count"]==n
+        assert check["ledger"]==receipt["ledger"] and check["result"]==x.pins[root+"result.json"]
+        assert receipt["threads"]==1 and receipt["resource"]["swap_bytes"]==0
+        return receipt,check
+    f,s=authenticated(a,16)
+    g,t=authenticated(b,9)
+    demo=x.load(b+"examples.json")
+    assert demo["recount"]==x.pins[b+"recount.json"]
+    assert demo["questions"]==24 and demo["calls"]==8
+    outputs=[ans for e in demo["examples"] for m in ("photo","stream") for ans in e[m]["answers"]]
+    assert len(outputs)==24 and sum(aa["identical"] for aa in outputs)==demo["same"]
+    assert g["bindings"]["control"]==x.pins[a+"result.json"] and g["bindings"]["recount"]==x.pins[a+"recount.json"]
+    assert g["bindings"]["prior_ledger"]==s["ledger"]
+    assert g["machine"]==f["machine"] and g["articles"]==s["articles"]==16 and g["images"]==s["images"]==32
+    assert f["reader"]["entries"]==31165916 and f["reader"]["columns"]==[28534,128]
+    assert s["decision"]==f["decision"] and f["decision"]["passed"]
+    assert f["positions"]==23924 and all(v["differences"]==0 for v in f["drift"].values())
+    assert set(f["matches"].values())=={64} and s["calls"]==128
+    assert g["requests"]==f["timings"]["n"]==64
+    assert t["calls"]==192 and t["passed"]==g["passed"] and t["agreement"]==g["agreement"]
+    z=[]
+    for k,label in (("contract","Average"),("selection","Through selection"),("export","Through export")):
+        m=f["timings"][k]
+        speed=m["reference"]["seconds"]/m["lift"]["seconds"]
+        assert abs(m["ratio"]-speed)<1e-9
+        lo,hi=f["intervals"][k]["ratio"]
+        z.append(textrow(label,f'{m["reference"]["seconds"]:.2f}',f'{m["lift"]["seconds"]:.2f}',f'{speed:.2f}',f'[{lo:.2f}, {hi:.2f}]'))
+    z.append(r"\midrule")
+    z.append(textrow(r"Two questions per print","Control (s)","Reduced (s)","Ratio","95\\% limits"))
+    for key,label in (("rescaled","Reopen"),("cached","Original cache")):
+        for clock,part in (("pair","pair"),("later","second")):
+            old=g["seconds"][key][clock]
+            new=g["seconds"]["reduced"][clock]
+            obs=g["comparisons"][key][clock]
+            assert abs(old/new-obs["ratio"])<1e-10
+            lo,hi=obs["interval"]
+            z.append(textrow(label+", "+part,f"{old:.2f}",f"{new:.2f}",f'{old/new:.2f}',f'[{lo:.2f}, {hi:.2f}]'))
+    return z,dict(totals=f["timings"],reader=f["reader"],reused=g["seconds"],ratios=g["comparisons"],scores=t["agreement"],decisions=[f["decision"],g["passed"]],cli=[demo["same"],demo["questions"]])
+
+
+
+def xvariants(x):
+    prefix="printed-variants/"
+    a=x.load(prefix+"result.json")
+    y=x.load(prefix+"recount.json")
+    before=x.load("checked-answers/result.json")
+    assert x.pins[prefix+"result.json"]==y["result"] and y["checked"]==a["n"]==5000
+    assert y["groups"]==a["photos"]==3166 and y["intervals"]==15
+    assert a["passed"]==y["passed"]==all(a["conditions"].values())
+    assert y["max_drift"]<1e-12
+    for c in ("result","recount"):
+        f="checked-answers/"+c+".json"
+        assert a["bindings"]["evidence/stream-v1/"+f]==x.pins[f]
+    t=a["totals"]
+    assert t["visible"]==before["totals"]["crossed"]
+    assert t["typed"]==before["totals"]["typed_original"]
+    assert not any(a["increment"][k]["n"] for k in ("text","nfc","edges","spaces"))
+    assert a["increment"]["letters"]=={"full":2039,"n":2421,"tenths":22025,"zero":126}
+    assert not any(a["conflict"].values())
+    rows=[]
+    for j,k in enumerate(("typed","visible","letters","original","answer","ink","shuffle","mixed")):
+        u=t[k]
+        m=a["metrics"][k]
+        assert abs(u["tenths"]/(u["issued"]*10)-m["answered_credit"]["mean"])<1e-10
+        assert abs(u["zero"]/u["issued"]-m["answered_zero"]["mean"])<1e-10
+        assert abs((u["tenths"]/2-4*u["issued"])/5000-m["value"]["mean"])<1e-10
+        label=["Typed","Strict","Six","Original twice","Answer twice","Ink twice","Shuffle twice","Mixed"][j]
+        labelcost={"visible":"early","letters":"full"}.get(k,k)
+        rows.append(textrow(label,a["calls"][labelcost],a["actions"][labelcost],u["issued"],u["zero"],
+                            f'{100*m["answered_credit"]["mean"]:.2f}',f'{m["value"]["mean"]:.3f}',f'{m["equal_cost"]["mean"]:.3f}'))
+    return rows,dict(increments=a["increment"],comparisons=a["metrics"],actions=a["actions"],decision=a["conditions"])
+
+
+
+def xnamed(x):
+    a="visible-subject/"
+    b="local-illustrations/"
+    def get(f):
+        return x.load(f+".json")
+    def bind(data,tag,f):
+        assert data[tag]==x.pins[f+".json"]
+    r=get(a+"result")
+    s=get(b+"result")
+    src=get(a+"sources")
+    fit=get(a+"fit")
+    assert src["qualified"] and src["pairs"]==r["pairs"]==s["pairs"]>=64
+    n=r["pairs"]
+    assert r["questions"]==s["total"]==n*8
+    assert fit["epochs"]==12 and fit["images"]==12*16384*2 and fit["trainable"]==749355
+    bind(get(a+"teaching"),"fit",a+"fit")
+    assert [p["input"]["index"] for p in get(a+"teaching")["examples"]]==[0,1]
+    for k in ("alphabet","source","companion"):
+        bind(fit,k,a+k+("s" if k!="alphabet" else ""))
+    bind(get(a+"answers"),"source",a+"sources")
+    bind(get(a+"verified"),"answers",a+"answers")
+    bind(r,"verification",a+"verified")
+    bind(get(a+"recount"),"result",a+"result")
+    bind(s,"verdict",a+"recount")
+    bind(s,"verified",b+"verified")
+    bind(get(b+"recount"),"result",b+"result")
+    assert get(b+"recount")["total"]==8*n
+    m=s["models"]
+    assert m["params"]["joint"]/m["params"]["local"]==m["reduction"]
+    assert r["recommendation"]==all(r["criteria"].values())
+    assert s["decision"]["local_replacement"]==all(s["decision"]["checks"].values())
+    assert r["draws"]==s["draws"]==10000
+    rows=[]
+    keys=["present_name","present_answers","missing_name","missing_named_decline","missing_illustrations","perfect"]
+    k2=["present_names","available","missing_names","declines","false_illustrations","perfect"]
+    counts={}
+    for arm,title in [("closed","Closed"),("open","Open"),("point","Point"),("previous","Previous"),("joint","Joint"),("deferred","Deferred"),("local","Local")]:
+        if arm in r["paired"]["arms"]:
+            p=r["paired"]["arms"][arm]
+            values=[round(p[k]["rate"]*n*(1 if k=="perfect" else 4)) for k in keys]
+        if arm in s["performance"]:
+            other=[s["performance"][arm]["all"][k]["count"] for k in k2]
+            if arm=="joint":
+                assert other==values
+            values=other
+        counts[arm]=values
+        rows.append(textrow(title,*values))
+    return rows,dict(scores=counts,alphabet=get(a+"alphabet")["letters"],pairs=n,training=fit["learning_s"],strata=r["strata"],pair_stats=r["paired"],wording=r["wording"],deletion=r["criteria"],recommendation=r["recommendation"],attribution=r["beats_previous"],models=m,performance=s["performance"],controls=s["checks"],criteria=s["decision"],overlap=s["overlap"],times=s["timing"])
+
+
+def xregions(x):
+    def get(n):
+        return x.load("answer-region/"+n+".json")
+    def bind(o,k,name=None):
+        assert o[k]==x.pins["answer-region/"+(name or k)+".json"]
+    p,t,f,d,m,r,z=map(get,["source","record","fit","emit","seal","result","recount"])
+    for obj,k in ((p,"edition"),(t,"source"),(f,"record"),(d,"fit"),(m,"emit"),(r,"seal"),(z,"result")):
+        bind(obj,k)
+    assert r["questions"]==p["validation"]["rows"]==d["photos"]==z["photos"]==1131
+    assert p["retained"]["rows"]==f["rows"]==t["train"]
+    assert p["train"]["rows"]==6494
+    assert f["parameters"]["paired"]==2309 and r["seed"]==1200425
+    assert m["verified"]["answers"]==3*(1131+256)
+    assert m["verified"]["regions"]==18*1131
+    assert z["passed"] and z["decision"]==r["decision"]
+    assert r["draws"]==10000 and z["interventions"]==256
+    assert r["decision"]["passes"]==(all(r["decision"]["joint_test"].values()) and m["overhead_test"])
+    minor,numerical=map(get,["questions","first"])
+    bind(minor,"recount")
+    bind(numerical,"recount")
+    assert sum(v["questions"] for v in minor["scores"].values())==1131
+    assert numerical["overall"]["totals"]["changed_input"]==m["verified"]["early_change"]==136
+    assert numerical["strata"]["same_length"]["totals"]["changed_input"]==0
+    late=numerical["overall"]["differences"]["iou_late"]["delta"]
+    early=numerical["overall"]["differences"]["iou_early"]["delta"]
+    assert abs(late+early-r["paired"]["iou_exchanged"]["delta"])<1e-12
+    def pct(y):
+        return f"{y*100:.2f}"
+    rows=[]
+    for name,tag,key in [
+        ("Whole photograph","intact","whole"),("Coordinates","intact","position"),
+        ("Before","intact","before"),("After","intact","after"),("Independent","intact","independent"),
+        ("Interaction removed","intact","cut"),("Paired","intact","paired"),
+        ("Paired, changed question","exchanged","paired"),("Paired, typed question","typed","paired")]:
+        q=r["areas"][tag][key]
+        score=r["answers"][tag]
+        gap="---"
+        if tag!="intact" or key!="paired":
+            change=r["paired"]["iou_"+(tag if tag!="intact" else key)]
+            diff=r["areas"]["intact"]["paired"]["iou"]-q["iou"]
+            assert abs(diff-change["delta"])<1e-10
+            gap=pct(diff)+" ["+pct(change["low"])+", "+pct(change["high"])+"]"
+        rows.append(textrow(name,pct(score["mean"]),pct(q["iou"]),pct(q["product"]),q["both"],gap))
+    return rows,dict(prompt=minor["scores"],drift=numerical["overall"],trained=f["rows"],weights=f["parameters"],fit=f["training_s"],examples=r["questions"],photos=r["images"],validation=p["validation"],dropped=p["dropped"],measurements=m["verified"],replies=r["answers"],regions=r["areas"],controls=r["paired"],removal=r["removal"],changes=r["changes"],decision=r["decision"],timing=m["timing"])
+
+
+def xcycle(x):
+    def data(n):
+        return x.load("temporary-letters/"+n+".json")
+    early,e,s,r,z=map(data,("sources.lock","emit","seal","result","recount"))
+    for record,key in ((s,"emit"),(r,"seal"),(z,"result")):
+        assert record[key]==x.pins["temporary-letters/"+key+".json"]
+    assert z["grades"]==r["grades"] and z["totals"]==dict(returns=594*32,intervals=80)
+    assert s["counts"]["requests"]+s["counts"].get("unrendered",0)==4752
+    assert s["prints"]==e["prints"]==594
+    keys="predict transfer single cycle all opposite".split()
+    rows=[]
+    for source in ("two","four"):
+        for channel in ("typed","picture"):
+            v=r["groups"][source+"_all"][channel]
+            n=v["prints"]
+            assert n==(338 if source=="four" else 256)
+            correct=v["complete"]
+            assert all(0<=correct[k]<=v["ceiling"]<=n for k in keys)
+            assert all(abs(q["mean"]-(correct["cycle"]-correct[k])/n)<1e-12 for k,q in v["cycle_minus"].items())
+            for record in v["arms"].values():
+                assert sum(record[k] for k in ("cells","swapped","other","distractor","missing"))==4*n
+            if source=="four":
+                gap=v["cycle_minus"]
+                test=dict(quote=10*correct["cycle"]>=7*n and min(gap[k]["low"] for k in ("predict","transfer","opposite"))>0,second_read=gap["single"]["low"]>0,comparable=gap["all"]["low"]>-.05)
+                assert r["decisions"][channel]==test
+            rows.append(textrow(source.capitalize(), "Typed" if channel=="typed" else "Printed", n,v["ceiling"],*[correct[k] for k in keys]))
+    assert all(r["joint"][k]==all(v[k] for v in r["decisions"].values()) for k in r["joint"])
+    return rows,dict(groups=r["groups"],tests=r["decisions"],joint=r["joint"],times=e["timings"],cost=e["costs"],counts=s["counts"],recount=z["totals"],verification=s["timing_replay"])
+
+
+def xdesk(x):
+    def data(name):
+        return x.load("reading-desk/"+name+".json")
+    d,v,b=map(data,("run","verification","browser"))
+    assert d["pages"]==v["pages"]==32 and v["unique_packets"]==d["unique_packets"]
+    counts,t,mem=v["counts"],v["timing"],v["memory"]
+    assert counts["emissions"]==5*32+counts["follow_ups"]
+    assert counts["checks"]==counts["emissions"]-2*32==mem["resident"]["n"]
+    assert counts["checked_bytes"]>=mem["pages"]["min"]*counts["checks"]
+    assert counts["shared_live_branches"]==mem["saved_when_active"]["n"]
+    assert (counts["identical"]==counts["independent"]==96)==v["independent_parity"]
+    assert b["measurements"]["port_closed"]
+    ps=b["parcels"]
+    totals={}
+    for lang in ("en","zh"):
+        sections=[ps["rows"][f"parcel-{lang}-{i}"] for i in (0,1)]
+        for visual in (True,False):
+            a=[[r for r in sec if r["visual"]==visual] for sec in sections]
+            assert all(len(row)==2 for row in a)
+            assert all(not r["exact"] or (r["complete"] and r["box"]==r["target"] and r["detected"]) for sec in a for r in sec)
+            tag=lang+("-print" if visual else "-typed")
+            old=ps["summary"][tag]
+            totals[tag]=dict(
+                exact=sum(r["exact"] for sec in a for r in sec),
+                detected=sum(r["detected"] for sec in a for r in sec),
+                correct_both_layouts=sum(l["exact"] and r["exact"] for l,r in zip(*a)))
+            for k,val in totals[tag].items(): assert old[k]==val
+    rows=[]
+    for name,title in (("first","First question"),("why","Follow-up"),("last","Fresh last question"),("again","Fresh first question"),("first_control","Fixed page, first"),("last_control","Fixed page, last")):
+        if name=="why" and name not in t:continue
+        z=t[name]
+        assert z["n"]==(counts["follow_ups"] if name=="why" else 32)
+        rows.append(textrow(title,z["n"],*(f"{1000*z[col]:.1f}" for col in ("min","median","max"))))
+    return rows,dict(counts=counts,cost=mem,times=t,parcels=totals,model=d["model"],peak=b["measurements"]["peak_allocated"],extra=b["independent_packet_parity"])
+
+
+def xfield(x):
+    def data(n):
+        return x.load("regional-evidence/"+n+".json")
+    f,d,s,r,z=map(data,("fit","emit","seal","result","recount"))
+    for record,k in ((s,"emit"),(r,"seal"),(z,"result")): assert record[k]==x.pins["regional-evidence/"+k+".json"]
+    assert r["previous"]==x.pins["answer-region/recount.json"] and f["record"]==x.pins["answer-region/record.json"]
+    assert z["passed"] and z["masks"]==1131*3*9 and z["decision"]==r["decision"]
+    assert f["rows"]==6468 and f["sites"]==3195194 and f["epochs"]==14
+    assert len(f["models"])==4
+    for key in ("initial","order","parameters","updates"):assert len({o[key] for o in f["models"].values()})==1
+    m=r["groups"]["all"]
+    assert m["n"]==1131 and m["unique"]==1128
+    rows=[]
+    groups=r["groups"]
+    conf=r["intervals"]
+    for name,title in {"paired":"Paired","after":"After","after_ratio":"After, ratio","pooled_area":"Pooled Area","pooled_ratio":"Pooled Area, ratio","pooled_cost":"Pooled Cost","relative_area":"Relative Area","relative_ratio":"Relative Area, ratio","relative_cost":"Relative Cost"}.items():
+        first,new,repeat,wrong,typed=(groups[g]["views"][v]["models"][name] for g,v in (("all","intact"),("new","intact"),("repeated","intact"),("all","exchanged"),("all","typed")))
+        assert abs(first["iou"]+first["gap"]-m["limit"])<1e-11
+        assert abs(first["iou"]*1131-new["iou"]*514-repeat["iou"]*617)<1e-8
+        assert first["empty"]<=first["miss"] and first["both"]<=1131-first["miss"]
+        fields=(first["iou"],new["iou"],repeat["iou"],wrong["iou"],typed["iou"],first["product"])
+        rows.append(textrow(title,*(f"{100*z:.2f}" for z in fields),first["both"],first["miss"]))
+    a=conf["all"]
+    c=["intact_iou_minus_"+n for n in ("after","relative_area","relative_ratio")]+["intact_product_minus_after","intact_relative_cost_minus_exchange"]
+    assert r["decision"]["passed"]==(min([a[k]["low"] for k in c]+[conf["new"]["intact_iou_minus_after"]["low"]])>0)
+    return rows,dict(decision=r["decision"],intervals=conf,groups=groups,verified=z["masks"],fitted=f["models"]["relative_cost"]["parameters"],timing={k:m["seconds"] for k,m in f["models"].items()})
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -4032,6 +4457,16 @@ def generate(inputs,directory):
     tables["xsize"],check["xsize"]=xsize(inputs)
     tables["xmatch"],check["xmatch"]=xmatch(inputs)
     tables["xillustrated"],check["xillustrated"]=xillustrated(inputs)
+    tables["xpredictink"],check["xpredictink"]=xpredictink(inputs)
+    tables["xfairink"],check["xfairink"]=xfairink(inputs)
+    tables["xchecked"],check["xchecked"]=xchecked(inputs)
+    tables["xreadreuse"],check["xreadreuse"]=xreadreuse(inputs)
+    tables["xvariants"],check["xvariants"]=xvariants(inputs)
+    tables["xnamed"],check["xnamed"]=xnamed(inputs)
+    tables["xregions"],check["xregions"]=xregions(inputs)
+    tables["xcycle"],check["xcycle"]=xcycle(inputs)
+    tables["xdesk"],check["xdesk"]=xdesk(inputs)
+    tables["xfield"],check["xfield"]=xfield(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,

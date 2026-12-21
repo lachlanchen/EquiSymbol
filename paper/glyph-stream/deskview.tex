@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Independent questions and a conversation on the same page}
+A user reading a document may want to ask why the model gave an answer. On the next question, the same user may want a fresh reading, with no influence from that answer. Keeping two sets of attention keys and values for the same picture is expensive. Cutting the dialogue off in place would lose the earlier state if the next operation failed.
+
+\microheading{Where to divide the memory}
+Let $p$ end at the closing image marker, before any question. Let $C(x)$ be a list of the cached columns after reading $x$. Include position and embedding in the input at each step. If a causal transition deterministically appends one column, then for any sequence $s$,
+\[
+ \operatorname{take}_{|p|} C(ps)=C(p).
+\]
+Induction proves this identity under any sequence of extensions, including feedback through a glyph packet. Keep a view of this prefix in the latest committed branch. Extend the prefix for a new question and the full branch for a follow-up. Make new writes separately and keep the previous state until the new one has been checked. At rest, the two views occupy $(|p|+|s|)b$ bytes in place of $(2|p|+|s|)b$ for independent arrays. Here $b=36\cdot2\cdot8\cdot128\cdot2$ bytes per column. Transient copies contribute to the peak. A different image or a change of scale requires a new prefix, even at equal length. See the \sourcefile{research/formal/ReadingDesk.lean}{formal argument} and the \sourcefile{evidence/stream-v1/reading-desk/state.md}{implementation conditions}.
+
+\microheading{Does an earlier answer leak into a fresh request?}
+Take the first 32 eligible validation pages in the fixed InfographicVQA order, using up to 2,560 visual sites per page. Ask the first question. If a continuation is available, ask which part of the page supports that reply. Then ask the last and first questions independently. An immutable page reader receives just the last and first questions, in that order. We use the same 8B weights in both. Times below are for single requests in milliseconds, after optical inspection. The first turn includes opening the visual prefix. Both controls use an already open prefix.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Turn & Requests & Minimum & Median & Maximum \\
+\midrule
+\rowsfrom ./xdesk.tex
+\bottomrule
+\end{tabular}
+\end{center}
+All 96 independent replies matched their controls in decisions, visual packets and stopping event. All 32 follow-ups terminated. We checked every prefix column over 128 transitions (47.6 billion bytes). Each time, two views shared the same allocation. At the median this avoided a second 357.8\,MiB prefix. Peak allocation during the comparison reached 17.48\,GiB on one RTX 4090 D. Inspecting the source photograph took 1.98\,s at the median. An explanation can still be false. No factual score was assigned to the follow-ups.
+
+\microheading{A user can give the drawings back}
+In a \sourcefile{evidence/stream-v1/reading-desk/}{browser demonstration} on authored shipping records the reader returned 16 of 16 requested marks in English and Chinese, counting both typed and printed questions. A query about water retrieved three drawings which became the next page. The pictured question about the sun yielded the wrong entry. The shape of the incorrectly selected character matched its template exactly. The failure was in locating the subject. These are illustrations on known materials.

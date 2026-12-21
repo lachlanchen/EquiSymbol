@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Where in the photograph is the answer?}
+An exact quotation can contain a wrong answer. Where should one look? For \href{https://arxiv.org/abs/2202.01993}{VizWiz} questions from people who are blind, we \sourcefile{evidence/stream-v1/answer-region/protocol.md}{recorded} 1,152 query--key scores per patch in the reader with the Ink update, after the photograph and again after the pictured question, before the reply.
+
+\microheading{Predicting a region}
+A linear field $b_i$ reads the first observation and the change at site $i$, with five positional features including an intercept. For an occupation probability $p_i$ set $m_i=2p_i-1$. At equilibrium the rates $(1-p_i)\exp(b_i+g(Wm)_i)$ and $p_i$ balance. For each of four orthogonal neighbours in the grid set $W_{ij}=1/4$, zero elsewhere. Use $g=1.5$. The simultaneous logistic update contracts the maximum norm by at most $g/2$ since the sigmoid has slope at most $1/4$. The \sourcefile{research/formal/AnswerRegion.lean}{formal results} bound propagation of an error. This model of spatial interaction makes no claim about a person's eye.
+
+We fitted local conditional probabilities against measured pixel fractions for ten passes over 6,468 training questions. At inference we used 96 simultaneous updates from $\sigma(b_i)$, displaying sites reaching half occupancy. Independent was fitted without interaction. Removing interaction after fitting Paired is a separate intervention. Before and After used one observation with its local contrast. All four image models had 2,309 fitted parameters.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Field & Answer & IoU & Product & Both & Paired difference \\
+\midrule
+\rowsfrom ./xregions.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Percent means across 1,131 validation photographs. Product multiplies answer credit by intersection over union. Both requires full credit and at least half overlap. The final column gives Paired minus each alternative in overlap points (95\%, 10,000 paired image resamples). The first seven rows share replies. Substitution retains the original references.
+
+Paired gained 3.01 overlap points over Independent and lost 1.60 to After, failing one of seven planned comparisons. Substituting a question cost 8.72 points. Early observations changed in 136 cases, all with changed prompt length. Crossing both early observations with both late ones and averaging the late contrasts with a common early observation gave 8.71 [7.47, 9.95] points.
+
+On 514 questions with renderings absent from region fitting, agreement reached 76.58\% and overlap 41.33\%, against 78.59\% and 57.55\% on 617 repeats. Topics may differ. No photograph repeated from fitting by pixel identity. Pretraining exposure is unknown.
+
+On a fixed 256-photo subset, observing activations preserved all 916 decisions. Covering the selected region with grey reduced mean answer credit from 74.84\% to 30.08\%. Shifting the same mask by half the width and height with wraparound gave 68.55\%, a difference of 38.48 [31.88, 45.08] points. Erasure changes the input distribution. These results cannot establish a unique causal path to the reply.

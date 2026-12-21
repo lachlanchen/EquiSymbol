@@ -1,0 +1,47 @@
+\mainpage
+\suppheading{Predicting the visible beginning of a word}
+Does an additional prediction of the next marks help a writer answer from an unfamiliar photograph? To teach two presentations of the same question to agree, we used \href{https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct}{Qwen3-VL-8B-Instruct}. The teacher saw the question as type, the learner as a second picture. Both saw any source photograph and the preceding answer up to the event under study. We kept visual and textual inputs separate when measuring transfer. A test question could be answered without showing any preceding answer or teacher output.
+
+\microheading{What to predict}
+Let $p$ be the teacher's law and $q$ the learner's on 151,643 content actions and two endings. Each action has a distinct path of visible marks and boundaries. A partial byte has a mark of its own. At resolutions $k=1,2,4,\infty$, sum action probabilities over groups $g$ that share the first $k$ events, keeping any earlier boundary. Write $r=0.6e_y+0.4p$ for the supervised target at action $y$. The unit vector formed by concatenating $\sqrt{q_{kg}}/2$ across the four resolutions gives the following prediction loss, half the squared distance between the two unit vectors,
+\[
+ D=1-\tfrac14\sum_{k,g}\sqrt{q_{kg}r_{kg}}.
+\]
+For two point masses $D$ is the fraction of resolutions that distinguish their paths. Cauchy--Schwarz within a group gives a decreasing \href{https://encyclopediaofmath.org/wiki/Bhattacharyya_distance}{affinity} under refinement. This construction draws on \href{https://arxiv.org/abs/2512.10942}{prediction in a representation space} and \href{https://arxiv.org/abs/2603.09095}{learning across rendered views}. It retains autoregressive generation. In particular it requires a language projection at each output step.
+
+\microheading{Holding supervision fixed}
+Answer minimises $-\log q_y$. Ink adds $D$. Shuffle adds the same quantity after one fixed permutation of the content paths for both distributions, preserving the group sizes, nesting and complete action term. This comparison isolates the assignment of actions to visible groups. Original uses the public weights. Every method issues the same kind of glyph sequence at inference. On each step, the chosen ink and its boundary are read back before the next choice.
+
+We froze 8,767,123,696 parameters, including separate input and output tables. Each fit varied 12,124,160 parameters in rank-32 updates to query, value, attention output and feedforward down projections in the last ten language blocks. All fits used the same initialisation and order on 32,768 requests. These comprise 16,384 translations, 8,192 passage questions, 3,072 book queries, 1,536 charts, 1,536 conversations, 1,024 word formation examples and 1,024 science questions. The 589,192 target positions included endings. Each request received equal weight. We made one pass of 2,048 updates with AdamW, a 96-step warmup and cosine decay. The \sourcefile{evidence/stream-v1/ink-prediction/protocol.md}{registered procedure} includes gradient checks and the frozen-prefix calculation. On one 4090 D the shared prefix took 65.3 minutes and 121.1 GB on disk. The subsequent training loops took 25.3, 26.8 and 26.6 minutes for Answer, Shuffle and Ink, respectively. The four whole-board energy increments totalled 2.44 MJ including the shared calculation. The largest allocation in those stages was 17.2 GiB.
+
+\mainpage
+\suppheading{Answering a question about a photographed scene}
+We used all 5,000 validation questions on 3,166 distinct \href{https://arxiv.org/abs/1904.08920}{TextVQA} photographs. Exact pixels and normalised questions did not overlap the adaptation sample. The original model's training exposure is unknown. After each question we added the same instruction to answer with a single word or phrase. Image displays the question in a second picture. Type supplies its lettering directly. Both keep the photograph. We gave no recognition transcript, answer choices or reference length. Greedy writing stopped at an ending or 32 actions.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Input & Fit & Credit & Full & Usable & Change & Won & Lost & 95\% limits \\
+\midrule
+\rowsfrom ./xpredictink.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Credit is the mean \href{https://github.com/facebookresearch/mmf/blob/8dbafaeadd60d66867d682752e005eb3daf3bf61/mmf/utils/m4c_evaluators.py}{consensus score} in percent, counting failed stops and empty or unreadable answers as zero. Full counts questions with full credit. Usable counts nonempty, decodable answers with a stop. Changes in points, gains and losses compare Ink with the indicated row. Confidence limits use 10,000 paired bootstrap draws of photographs with all their questions, retaining question weights. We froze outputs across all methods before comparing them to the reference replies.
+
+Ink gained 2.40 points over Original with a printed question. Answer and Shuffle each gained over two points as well. Most strikingly, Ink and Shuffle differed in credit on just 32 of 5,000 questions. The 0.10-point difference between them left the effect of matching the true shapes unresolved. When asked in type, Ink lost 1.02 points against Original. The lower confidence limit of $-1.61$ fell below our $-1$ tolerance. The \sourcefile{evidence/stream-v1/ink-prediction/README.md}{three updates} remain experimental.
+
+\microheading{Other uses of the same reader}
+With the question shown in print, Original, Answer, Shuffle and Ink solved both questions on 23, 102, 101 and 100 of 256 earlier passages and on 25, 45, 45 and 45 of 64 earlier book entries. Ink gained 82 passage pairs while losing five to Original, and 21 book pairs while losing one. On exchanged pages it solved no pairs. It solved eight of eight affix pairs but only one of eight Hanziyuan pairs. For Chinese to English translation it lost 0.040 in mean character F score against Original (95\% limits $-0.057$ to $-0.024$). These tasks have guided development. The counts on them measure retained skill.
+The \sourcefile{evidence/stream-v1/ink-prediction/recount.json}{independent count} checked all 53,084 responses including the earlier tasks. Its shared inputs were the edition, the text normaliser and the archived representations. An initial count mistook roundoff in sums of the same votes for unequal scores. Counting in tenths restored 46 ties across 16 comparisons without changing a conclusion. Intervals exclude variation between training runs.
+
+\microheading{When the predicted distribution settles a decision}
+Suppose $y$ is isolated at resolution $k$, its reference mass is $t$, and the largest competing group has reference mass $c_k$. A rival tying or beating $y$ implies
+\[
+ \sum_g\sqrt{q_{kg}r_{kg}}\ \leq\
+ \sqrt{1-(\sqrt{t}-\sqrt{c_k})^2/2}.
+\]
+Indeed, averaging the two corresponding square-root target coordinates cannot decrease the inner product with the learner. Their squared norm falls by half the squared difference. Cauchy--Schwarz gives the bound. Normalising the modified vector for a largest rival attains equality at this resolution. On 36,033 decisions in 2,048 training sequences, the Ink bound using any of the resolutions established 21,938 unique modes. Using the full path alone established 21,915. All modes agreed with the reference throughout 598 sequences, compared with 602 for Shuffle, 592 for Answer and 296 for Original. A \sourcefile{evidence/stream-v1/ink-prediction/precision.md}{failed numerical check} led us to sum the off-target probabilities directly in binary64 before taking a square root. The \sourcefile{evidence/stream-v1/ink-prediction/geometry.md}{decision test and proof} concern supplied target histories. They cannot certify the truth of a new answer.

@@ -1,0 +1,31 @@
+\mainpage
+\suppheading{Name a character before opening the book}
+The previous reader returned an illustrated history of another character for \emph{water}. The edition had no entry under that heading. Even a perfect search confined to the book must then miss the right name. We taught a network to locate the subject in the question before allowing the reader to consult an edition.
+
+\microheading{Learning from the change between two pictures}
+We printed \sourcefile{evidence/stream-v1/visible-subject/teaching.json}{16,384 pairs of questions}, changing one character and keeping geometry fixed. For each pixel $u$, give it weight $w_u=[I_1(u)-I_2(u)]^2$, with total $M>0$. Its centre $c$ along either axis satisfies
+\[
+ \sum_u w_u[(x_u-z)^2-(x_u-c)^2]=M(z-c)^2 .
+\]
+Thus $c$ is the unique least-squares point. A common additive field cancels. A common gain before quantisation leaves $c$ fixed. A disturbance carrying fraction $\varepsilon$ of this mass as far as $D$ from the subject, with the remaining mass within $r\le D$, can move the estimate at most $r+\varepsilon(D-r)$ from the subject. The \sourcefile{research/formal/VisibleSubject.lean}{proof} explains why keeping layout fixed matters. The generator specifies which character to change. This gives weak supervision. A 749,355-parameter model saw each image separately and learned to predict a cell and offset for this point. We used twelve passes with the two members as separate examples, withholding the evaluation subjects in this role and the question frames. A missing space joined the verb phrase to the next word in \sourcefile{evidence/stream-v1/visible-subject/spacing.json}{3,524 English pairs} and to the varied character in 525. All 32 English evaluation questions use separate frames.
+
+\microheading{An entry can be present or absent}
+We paired 128 further illustrated headings with just as many unrepresented characters. For each we printed English and Chinese questions requesting both directions, using 16 sets of wording. Closed uses the earlier heading inventory. Open searches 88,447 printable characters without consulting the book. Point compares a patch at the learned location to type specimens. Joint falls back to Open with a visible match if Point declines. Previous uses the earlier supervised pointer with the same fallback. Deferred skips a language pass on a missing entry when the point suffices. Local uses the new point and a previously trained direction network with the same caption reader. It requires the illustrated task to be specified.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Reader & Name & All marks & Name absent & Declined & False page & Perfect \\
+\midrule
+\rowsfrom ./xnamed.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two counts are over 512 available requests. All marks requires the exact heading and every drawing in order, followed by a stop. The next three counts are over 512 requests for absent entries, giving correct names, correctly named declines and returns of any illustration. Perfect requires all eight outcomes on a pair. We checked \sourcefile{evidence/stream-v1/local-illustrations/protocol.md}{all seven readers} before opening the references.
+
+On available names Joint matched Previous in English (252 of 256), but fell from 166 to 88 in Chinese. It lost 30 perfect pairs against Previous and gained three, a difference of $-21.1$ points (95\% interval $-28.9$ to $-13.3$ over subject pairs). On complete answers the difference from Closed was $-5.5$ points ($-11.5$ to $0.8$ over pairs, $-14.8$ to $4.3$ over wording). Joint failed the adoption rule.
+
+Local used 5,746,046 learned parameters, a 1,527-fold reduction before counting the optical prior, type specimens and book. It lost 62 complete answers against Joint. Deferred saved 415 of 1,024 general model calls and preserved all replies. On 128 matched warm questions Joint, Deferred and Local took 31.91, 26.25 and 19.57 seconds, respectively.

@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{Does agreement survive a change of view?}
+When a misread answer costs more than a second look, a reader may be useful even when it cannot answer every question. \href{https://arxiv.org/abs/2204.13631}{Whitehead et al.} study selective answering and \href{https://arxiv.org/abs/2404.10193}{Khan and Fu} examine consistency under changes to a question. Here we asked whether the \emph{arrangement} of agreeing answers carries information beyond their count.
+
+\microheading{How we decided which answers to show}
+Use the 5,000 questions about 3,166 photographs from the preceding comparison, counting questions on the same photograph together when drawing uncertainty intervals. Ink, Original and Answer each read two presentations of the same question, first print and then type. Keep a reply only if it earns two or more votes in \emph{each} presentation. Matching requires the same complete, nonempty stream of glyphs, the same spelling including case and spaces, and a stop. Failure sends a request for review without an answer.
+
+Let $U_v(a)$ be the settings issuing reply $a$ on presentation $v$. A witness to $a$ survives retention of any one presentation and deletion of up to $t$ settings if and only if $\min_v|U_v(a)|>t$. Otherwise remove all witnesses on a weakest presentation. For $t=1$ the condition singles out at most one answer among three settings. It can reject a reply with four votes only when the votes split three to one. If everyone shares an error, even six votes are insufficient. \sourcefile{research/formal/CheckedAnswers.lean}{Lean} checks the support argument and the rule for stopping early with fixed replies.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Rule & Issued & Credit & Zero & All & Value & Equal & 95\% difference \\
+\midrule
+\rowsfrom ./xchecked.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Issued is the percentage answered. Credit and Zero are the mean score and zero rate among issued replies. All gives credit per original question, with review receiving zero. All four columns are percentages. For credit $s$ the value is $s-4(1-s)$ if issued and zero if reviewed. Equal gives the same calculation with unit error cost. Limits compare Both views minus the indicated rule on value over 10,000 paired resamples of photographs. Mixed views averages three controls that swap the two readings of just one setting. Shuffle replaces Ink in the same decision rule.
+
+The test issued 1,274 answers. Of those, 1,056 received full credit and 98 received none. In 48 cases, every setting in both views agreed on a zero-credit answer. The 110 additional calls for review relative to four votes anywhere included 66 fully correct answers and 18 with no credit. The comparison missed both the 50\% minimum coverage and the 5\% limit on zero credit. Original with a typed question had higher mean value.
+\microheading{What one extra check buys}
+Stop as soon as each majority holds or a majority in both views becomes impossible. This used 21,410 of 30,000 calls and 87,837 of 121,468 output actions, preserving every decision. The \sourcefile{equisymbol/check_answer.py}{interface} can also display all six replies. Replaying stored replies measures the savings in decisions. Interactive time also depends on the image encoder and the cost of switching weights.

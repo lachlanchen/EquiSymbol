@@ -1,0 +1,31 @@
+\mainpage
+\suppheading{How much background is a foreground pixel worth?}
+An edge patch with more background than text may belong in the best quotation on a grid. We learn this tradeoff per photograph, fixing the writer and all spellings.
+
+\microheading{A local objective for a ratio}
+Let $a_i,b_i$ count annotated and other pixels at site $i$, with $A=\sum_i a_i>0$. For a proposed set $S$ let $I=\sum_{i\in S}a_i$, $U=A+\sum_{i\in S}b_i$ and $J=I/U$. The best attainable overlap $q$ is the unique zero of $\sum_i[a_i-qb_i]_+-qA$, since one keeps each positive contribution to $I-qU$. With $d_i=a_i-qb_i$ the loss from any other selection satisfies
+\[
+ U(q-J)=\sum_i\left([d_i]_+-\mathbf1_{i\in S} d_i\right).
+\]
+Use weights $w_i=a_i+qb_i$, targets $p_i=a_i/w_i$ and $Z=\sum_i w_i$. A sigmoid prediction $t_i$ incurs the weighted Bernoulli cross entropy $L(t)=-\sum_i[a_i\log t_i+qb_i\log(1-t_i)]/Z$. Selecting $t_i\geq1/2$ pays at most $2w_i|t_i-p_i|$ for any mistake in the sum. The Bernoulli divergence bounds the squared probability error. Cauchy--Schwarz then gives
+\[
+ [U(q-J)/Z]^2\leq4[L(t)-L(p)] .
+\]
+This \sourcefile{research/formal/RegionalEvidence.lean}{inequality} holds for an individual annotation. Small regions can have a large $Z/U$. At inference no annotation or price is supplied. Related work studies \href{https://arxiv.org/abs/2206.13086}{ranking for segmentation}.
+
+\microheading{A comparison on previously studied photographs}
+Four networks saw the same final 1,152 scores per site, local contrasts and spatial means, with identical starts and 14 passes over 6,468 examples. Relative standardises within each image, Pooled by training moments. Cost uses the price above, Area a unit price with a half threshold or optimal ratio of estimated masses.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Reading & All & New & Repeat & Other & Typed & Product & Both & Miss \\
+\midrule
+\rowsfrom ./xfield.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Mean overlap in percent on 1,131 pictured questions (514 new renderings, 617 repeats), substitutions (Other) and typed prompts. For intact prints, Product and Both use the previous definitions. Miss counts zero intersection.
+
+Relative Cost gained 9.95 overlap points over After (95\% interval 8.84 to 11.07), 10.83 on new prints (8.98 to 12.74), 0.51 over Relative Area (0.26 to 0.78) and 0.66 over ratio decoding (0.16 to 1.16). Substitution cost 16.04 (14.56 to 17.55). All six \sourcefile{evidence/stream-v1/regional-evidence/protocol.md}{criteria} held. Pooled Cost gained a further 1.58 (0.82 to 2.33). We used 10,000 paired image resamples. The grid ceiling was 85.96\%. Fitting four networks of 107,585 parameters took 63.1 s after recording. We did no new erasure test.
