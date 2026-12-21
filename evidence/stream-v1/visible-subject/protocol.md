@@ -1,0 +1,41 @@
+# Reading a subject before opening an illustrated book
+
+[Observed failure](../pictured-catalogue/desk-check.md) · [Pictured requests](../pictured-catalogue/) · [Earlier pointer with coordinate supervision](../visual-focus/) · [Alphabet](../../../equisymbol/visual_dialogue/ink.py)
+
+A closed book search issued three drawings from the wrong heading when asked about 水. The requested heading was missing from that edition. On 512 additional questions it read the right heading 360 times, despite 510 search certificates. These examples motivate a different task. Locate and name the mark from the pixels of the question before consulting the set of entries. The proposed language reader must handle the same type of question when the illustration is missing.
+
+## Intervention and visual learning
+
+The intervention is to predict a subject independently of coverage. A new optical network learns which patch of the page would change if the subject changed. Render paired questions differing in the subject alone. The network receives one picture per example. Its target is the centre of the squared intensity difference between the two. It sees neither the companion nor a crop coordinate at inference. The two pictures share a font, words other than the subject, optical degradation and frame size. The synthetic generator has to know which word to vary. This is weak supervision, not unlabelled discovery of word roles. [Transporter](https://proceedings.neurips.cc/paper_files/paper/2019/hash/dae3312c4c6c7000a37ecfb7b0aeb0e4-Abstract.html) learns keypoints from changes between video frames. Here the intervention varies a linguistic argument, the residual supplies a spatial target and the resulting point can be read in an alphabet unrelated to the training headings.
+
+Make 16,384 matched pairs from our own bilingual frames, half English, half Chinese. Sample distinct typeable subjects in the basic unified Han block, excluding the evaluation subjects in both sets and either illustrated panel from the preceding experiment. Hold out complete wording frames as well. Match the rendered glyph dimensions. Ignore pairs with zero visible contrast. Both questions of each pair become examples. Keep a record of rejections. The heading train/test distinction refers to the varied role, not every occurrence of a common character in running prose. Log those incidental overlaps.
+
+Fit the [749,355-parameter PointNet](../../../equisymbol/visual_dialogue/fovea.py) from a fresh start. Reuse the earlier half-scale luminance, shifts, contrast, point-cell cross-entropy and offset loss, AdamW with betas 0.9 and 0.99, decay 0.02, gradient norm cap 2. Use batches of 32 for 12 shuffled passes, the first 512 steps warming to 0.002 and cosine decay to 0.00005. Seed 1200422. No coordinate-labelled initial state, prompt transcription, answer, direction or book access in fitting. Use only the last state. Keep the pretrained general reader frozen.
+
+## Reading
+
+All experiments use the same [8B general reader](../reading-field/source.json), crossed order decision, caption network and original stage pictures as [before](../pictured-catalogue/method.md). Reuse each question image computation. Compare the following five heading decisions.
+
+* **Closed** repeats the two improvements in the earlier study, including the original restricted inventory.
+* **Open** searches for a stopped name in a fixed alphabet made from the available fonts. Include all Han characters in the script ranges of the earlier study that have a usable patch. Apply the same 16-history search budget beyond the root and require a certified winner. Do not use the book to admit a candidate, change a winner or choose a runner-up.
+* **Point** proposes only the new network's location and visually matched character. Require the existing [point acceptance rule](../../../equisymbol/visual_dialogue/shape_names.py) including template correlation at least 0.82 and margin at least 0.017. Reject exact physical aliases. Build the patch inventory once, from the same fonts independently of the books.
+* **Previous** uses the earlier coordinate-trained network with this alphabet. Use its accepted point first. On a miss, accept Open only with a visible whole-character match at least 0.82 on the question. Otherwise decline.
+* **Joint**, the primary reader, uses the same policy as Previous with the new response-prediction network. Both have exactly the same fall-back and alphabet. Require the proposed glyph stream to read back to the proposal before opening any book.
+
+For each reader open only a single exact title. Return an explicit miss without a guessed page on absence. Keep unreadable, uncertified and unprintable statuses apart. If a page opens, return the original drawings with their order and natural stop. Test literal deletion of the requested entry, keeping every other entry and all visual input fixed. For decisions independent of the edition this mutation can only suppress the returned entry or leave it unchanged. Also count wrong entries that remain unchanged. A proof of stability cannot replace this measurement.
+
+## Fixed comparison
+
+Before any new inference freeze 128 further eligible illustrated headings from the same edition with at least three stage rows. Use the same exclusions as the last fresh cohort plus all 256 used subjects, their groups and target rows. Scan in ascending SHA-256 order of `visible-subject/1200422/present/` and the original catalogue key. Pair each with one unique character drawn without replacement from U+4E00 to U+9FFF with no illustrated page in the edition, excluding the earlier subjects. Rank by the same hash with `missing/` and the UTF-8 character. Use the first supported cases in order. Preserve any shortage and require at least 64 pairs. For each pair ask the same English and Chinese questions in both directions, in the same appearance within a pair. Assign 16 new wording groups in round-robin order. Vary the face and use the original disturbance model. Preserve exact source hashes. Evaluation uses rendered questions about real edition entries and real coverage gaps. Historical reports, unobserved pretraining and the deliberate choice of balanced availability limit generalisation.
+
+Freeze readings and all proposed visual replies before scores. Report separately heading identity, explicit declines, incorrect illustrated returns, both directions, complete entry-level replies and paired success on both present and missing. An exact answer requires the correct heading, every stage in the requested direction and the correct stop. Empty outputs never earn an exact illustrated answer. For missing entries measure the proportion receiving an illustration, plus correct identification of the missing heading to rule out trivial rejection. A perfect pair requires four correct sequences, four correctly identified missing headings and no false illustration. Record English and Chinese separately.
+
+Use question-weighted means and 10,000 paired PCG64 bootstrap draws (seed 1200422), sampling whole pairs, then separately sampling whole wording groups. Use linearly interpolated 95% percentiles. For a recommendation require all the following on pairs.
+
+* Joint gives at least 75% complete individual answers on the available subjects and a strictly positive lower difference from Closed.
+* On missing subjects Joint gives at most 5% spurious illustrated answers and names the correct subject at least 75% of the time.
+* No new substitution under deletion. Report every error even on success.
+
+Attribute any gain to intervention training specifically only if Joint also beats Previous with a strictly positive lower difference in perfect pairs. Changing supervision, data and earlier training together limits that contrast. Report the Open and Point controls regardless of qualification. Never overwrite the historical tests. A separate private browser check on 水 and 日 may use the wider interactive edition, always explicitly labelled.
+
+One 24 GB RTX 4090 D, one CPU, 20 GiB host memory, 94% CUDA allocation limit, no swap, up to two hours per GPU phase. Up to one hour and 8 GiB for any CPU phase. One heavy worker at a time. Only aggregate scores and hashes of private material are public. Release our own code, prompts, learned weights and proofs.
