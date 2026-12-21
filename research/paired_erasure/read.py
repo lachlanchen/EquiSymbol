@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from time import perf_counter
 from zipfile import ZipFile
 import cv2
 import torch
@@ -156,7 +157,7 @@ def run(obs, original, release, protocol):
     with TemporaryDirectory(dir=s.W) as tmp:
         folder = Path(tmp) / "native"
         folder.mkdir()
-        start = m.now()
+        start = perf_counter()  # The reader acquires CUDA before the first synchronization.
         first = m.sample(0)
         with api.open_reader(model="page", device="0", replay=True) as reader:
             about = reader.model.about

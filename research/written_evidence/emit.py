@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import perf_counter
 from zipfile import ZipFile, ZipInfo
 import sys
 import cv2
@@ -221,7 +222,7 @@ def run(phase, fit_pin, desk_pin):
     with TemporaryDirectory(dir=W) as tmp:
         folder = Path(tmp) / phase
         folder.mkdir()
-        b = m.now()
+        b = perf_counter()  # The reader acquires CUDA before the first synchronization.
         first = m.sample(0)
         with api.open_reader(model="page", device="0", replay=True) as reader:
             info = reader.model.about
