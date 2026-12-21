@@ -167,6 +167,11 @@ class Eye:
             for name, eye in self.points.items()
             if compare or name == "joint"
         }
+        return self._finish(image, points, begin, archive, compare)
+
+    def _finish(self, image, points, begin, archive, compare):
+        """Continue the same full read after an edition-independent optical pass."""
+        net = self.reader.net
         located = m.now(net)
         base, *rest = m.prepare(self.reader.proc, image)
         codes = m.marks(self.reader.proc)
