@@ -1,0 +1,730 @@
+{
+  "bindings": {
+    "equisymbol/visual_dialogue/answer_region.py": "3d813fdfaa87249234351a3fcf699020f358b11f42d369b1d6e6747003e3d1e8",
+    "evidence/stream-v1/answer-region/emit.json": "1cdf4514625bdcf608c5ec84b515b0fde755a611c94b478086d0d80f5c69e2e0",
+    "evidence/stream-v1/answer-region/first.md": "7de8533f9734c27fea756d5cc782af5ff06104f246873d027932c8734892f919",
+    "evidence/stream-v1/answer-region/fit.json": "b3efe3bfc102325512d35ddc249a1cfae9b818a3309e5bff7b1d4e9d4f982265",
+    "evidence/stream-v1/answer-region/recount.json": "c945ec051e576e95b548919f9e5f586873743f0620baa51ada9034805ffb6fca",
+    "evidence/stream-v1/answer-region/result.json": "c73e1d455eb433dd7b12a92c873c06b1606fe402004dc31c9f96d9b54f5ea4be",
+    "evidence/stream-v1/answer-region/seal.json": "6e07baf7ee951ed3f0843cd1516b2a105ff84870e5b3646678868c4869a14e56",
+    "evidence/stream-v1/answer-region/source.json": "e5f97b39568fe81e50dfa99addefe36fc54b98c71f78c16ef5efe0de80bfb1a1",
+    "models/glyph-stream/answer-region/response.safetensors": "0a24b72c8de7d5d36365e73b50ad5897da853bbd0362ab389abf3ba0cfe2e97a",
+    "research/answer_region/emit.py": "a51855fe94a4dd521fd2cded9275497048b10e94c1bd6405717225fac65f4b6c",
+    "research/answer_region/first.py": "d2ae3eba79583e4f9c4b5f8d2c576b9c41c5eb5a52cc7724d6f4355c8729b344",
+    "research/answer_region/recount.py": "96e7e706a6f2f2830fa9358417dbbfa3e5135c222cd189445d1543777d93efe2",
+    "research/answer_region/result.py": "e7a6bfd508b08f8f305c91e03c117f787457531e20666e1eb7c355eb4e29debd",
+    "research/answer_region/seal.py": "ba2fd0110ae92b9b2a8c74e9dfbbb70b880cc2ab4060c1f9f753c04dc0a989cc",
+    "research/answer_region/source.py": "b813bb28b9b006bbc8f431d6b8a3367fa2a75acb0a2a0c35e731ef003997fb03",
+    "research/answer_region/study.py": "69cc209a8fef6d077465fa7d2c6aa0d47b3620a72cefbcbb801a49c333b7eda2"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 17.980536999999998,
+    "invocation": "6b444c8247c642ffb702038276cd7f25",
+    "memory.max": "4294967296",
+    "memory.peak": "1747423232",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1042772,
+    "wall_s": 19.791058419272304
+  },
+  "overall": {
+    "differences": {
+      "iou_early": {
+        "delta": 0.00010600695271355753,
+        "gains": 63,
+        "high": 0.00033744884884098005,
+        "losses": 64,
+        "low": -0.00011852747936060199
+      },
+      "iou_late": {
+        "delta": 0.08709040338373404,
+        "gains": 719,
+        "high": 0.09947121649486783,
+        "losses": 364,
+        "low": 0.07465429442381886
+      },
+      "iou_late_given_exchanged": {
+        "delta": 0.08714411492792544,
+        "gains": 720,
+        "high": 0.09948751628659601,
+        "losses": 363,
+        "low": 0.07473639134557027
+      },
+      "iou_late_given_original": {
+        "delta": 0.0870366918395426,
+        "gains": 720,
+        "high": 0.09945980180421239,
+        "losses": 363,
+        "low": 0.07457228936811379
+      },
+      "iou_total": {
+        "delta": 0.0871964103364476,
+        "gains": 720,
+        "high": 0.09955705545101505,
+        "losses": 363,
+        "low": 0.0747888058258821
+      },
+      "joint_early": {
+        "delta": -3.2444049112444156e-05,
+        "gains": 44,
+        "high": 0.00014777134856149758,
+        "losses": 49,
+        "low": -0.0002152621122993124
+      },
+      "joint_late": {
+        "delta": 0.2985922556869416,
+        "gains": 776,
+        "high": 0.3186140948312321,
+        "losses": 102,
+        "low": 0.27750490259339405
+      },
+      "joint_late_given_exchanged": {
+        "delta": 0.29856656757520983,
+        "gains": 776,
+        "high": 0.31853927932499293,
+        "losses": 102,
+        "low": 0.2775158370574062
+      },
+      "joint_late_given_original": {
+        "delta": 0.2986179437986733,
+        "gains": 776,
+        "high": 0.3186359720877194,
+        "losses": 101,
+        "low": 0.27748366717226486
+      },
+      "joint_total": {
+        "delta": 0.2985598116378291,
+        "gains": 775,
+        "high": 0.3185862570091846,
+        "losses": 102,
+        "low": 0.2774423604968675
+      }
+    },
+    "max_error": 3.885780586188048e-16,
+    "means": {
+      "iou": {
+        "00": 0.5018047358778938,
+        "01": 0.4147680440383511,
+        "10": 0.5017524404693715,
+        "11": 0.4146083255414461
+      },
+      "joint": {
+        "00": 0.4009038978168387,
+        "01": 0.10228595401816538,
+        "10": 0.40091065375421936,
+        "11": 0.10234408617900957
+      }
+    },
+    "n": 1131,
+    "photos": 1128,
+    "totals": {
+      "byte_identical": 995,
+      "changed_input": 136,
+      "mask_exchanged": 116,
+      "mask_intact": 105,
+      "same_grid": 953,
+      "same_length": 953
+    }
+  },
+  "recount": "c945ec051e576e95b548919f9e5f586873743f0620baa51ada9034805ffb6fca",
+  "stage": "first",
+  "strata": {
+    "byte_identical": {
+      "differences": {
+        "iou_early": {
+          "delta": 0.0,
+          "gains": 0,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0
+        },
+        "iou_late": {
+          "delta": 0.08296047682010799,
+          "gains": 635,
+          "high": 0.09581800300768324,
+          "losses": 317,
+          "low": 0.06996750184936665
+        },
+        "iou_late_given_exchanged": {
+          "delta": 0.08296047682010799,
+          "gains": 635,
+          "high": 0.09581800300768324,
+          "losses": 317,
+          "low": 0.06996750184936665
+        },
+        "iou_late_given_original": {
+          "delta": 0.08296047682010799,
+          "gains": 635,
+          "high": 0.09581800300768324,
+          "losses": 317,
+          "low": 0.06996750184936665
+        },
+        "iou_total": {
+          "delta": 0.08296047682010799,
+          "gains": 635,
+          "high": 0.09581800300768324,
+          "losses": 317,
+          "low": 0.06996750184936665
+        },
+        "joint_early": {
+          "delta": 0.0,
+          "gains": 0,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0
+        },
+        "joint_late": {
+          "delta": 0.297909200803384,
+          "gains": 676,
+          "high": 0.3204129102218837,
+          "losses": 97,
+          "low": 0.27605879899967983
+        },
+        "joint_late_given_exchanged": {
+          "delta": 0.297909200803384,
+          "gains": 676,
+          "high": 0.3204129102218837,
+          "losses": 97,
+          "low": 0.27605879899967983
+        },
+        "joint_late_given_original": {
+          "delta": 0.297909200803384,
+          "gains": 676,
+          "high": 0.3204129102218837,
+          "losses": 97,
+          "low": 0.27605879899967983
+        },
+        "joint_total": {
+          "delta": 0.297909200803384,
+          "gains": 676,
+          "high": 0.3204129102218837,
+          "losses": 97,
+          "low": 0.27605879899967983
+        }
+      },
+      "max_error": 1.3877787807814457e-16,
+      "means": {
+        "iou": {
+          "00": 0.5132563158470057,
+          "01": 0.4302958390268978,
+          "10": 0.5132563158470057,
+          "11": 0.4302958390268978
+        },
+        "joint": {
+          "00": 0.40692487312440834,
+          "01": 0.10901567232102427,
+          "10": 0.40692487312440834,
+          "11": 0.10901567232102427
+        }
+      },
+      "n": 995,
+      "photos": 993,
+      "totals": {
+        "byte_identical": 995,
+        "changed_input": 0,
+        "mask_exchanged": 0,
+        "mask_intact": 0,
+        "same_grid": 953,
+        "same_length": 953
+      }
+    },
+    "not_byte_identical": {
+      "differences": {
+        "iou_early": {
+          "delta": 0.0008815725258752465,
+          "gains": 63,
+          "high": 0.0027762382543658542,
+          "losses": 64,
+          "low": -0.0009199142273528219
+        },
+        "iou_late": {
+          "delta": 0.1173056749337922,
+          "gains": 84,
+          "high": 0.1575598703693632,
+          "losses": 47,
+          "low": 0.07779127223868329
+        },
+        "iou_late_given_exchanged": {
+          "delta": 0.11775234961379584,
+          "gains": 85,
+          "high": 0.1578732845125338,
+          "losses": 46,
+          "low": 0.07835351296086872
+        },
+        "iou_late_given_original": {
+          "delta": 0.1168590002537885,
+          "gains": 85,
+          "high": 0.15769857041328708,
+          "losses": 46,
+          "low": 0.07726466282777995
+        },
+        "iou_total": {
+          "delta": 0.11818724745966742,
+          "gains": 85,
+          "high": 0.15903179988377375,
+          "losses": 46,
+          "low": 0.07853331597324562
+        },
+        "joint_early": {
+          "delta": -0.00026981043783951735,
+          "gains": 44,
+          "high": 0.0012215282033032026,
+          "losses": 49,
+          "low": -0.0017967785276622394
+        },
+        "joint_late": {
+          "delta": 0.30358960575414534,
+          "gains": 100,
+          "high": 0.3560320106531697,
+          "losses": 5,
+          "low": 0.2531860842417086
+        },
+        "joint_late_given_exchanged": {
+          "delta": 0.3033759788837879,
+          "gains": 100,
+          "high": 0.35565415102907955,
+          "losses": 5,
+          "low": 0.2530044329865321
+        },
+        "joint_late_given_original": {
+          "delta": 0.3038032326245027,
+          "gains": 100,
+          "high": 0.35647297722149446,
+          "losses": 4,
+          "low": 0.25334858076737904
+        },
+        "joint_total": {
+          "delta": 0.3033197953163058,
+          "gains": 99,
+          "high": 0.35609503908259654,
+          "losses": 5,
+          "low": 0.2527059924654135
+        }
+      },
+      "max_error": 1.1102230246251565e-16,
+      "means": {
+        "iou": {
+          "00": 0.41802295595681677,
+          "01": 0.30116395570302823,
+          "10": 0.4175880581109452,
+          "11": 0.2998357084971493
+        },
+        "joint": {
+          "00": 0.35685337994160493,
+          "01": 0.05305014731710218,
+          "10": 0.35690956350908704,
+          "11": 0.053533584625299065
+        }
+      },
+      "n": 136,
+      "photos": 136,
+      "totals": {
+        "byte_identical": 0,
+        "changed_input": 136,
+        "mask_exchanged": 116,
+        "mask_intact": 105,
+        "same_grid": 0,
+        "same_length": 0
+      }
+    },
+    "not_same_grid": {
+      "differences": {
+        "iou_early": {
+          "delta": 0.0006735610310058065,
+          "gains": 63,
+          "high": 0.002126383715790723,
+          "losses": 64,
+          "low": -0.0007186577287655439
+        },
+        "iou_late": {
+          "delta": 0.1044723132623272,
+          "gains": 106,
+          "high": 0.141042301679924,
+          "losses": 66,
+          "low": 0.06797162680550772
+        },
+        "iou_late_given_exchanged": {
+          "delta": 0.10481359279311653,
+          "gains": 107,
+          "high": 0.14098430588526473,
+          "losses": 65,
+          "low": 0.06852625735474599
+        },
+        "iou_late_given_original": {
+          "delta": 0.10413103373153787,
+          "gains": 107,
+          "high": 0.14079879955867738,
+          "losses": 65,
+          "low": 0.06753609774334253
+        },
+        "iou_total": {
+          "delta": 0.10514587429333301,
+          "gains": 107,
+          "high": 0.1418835779047326,
+          "losses": 65,
+          "low": 0.06850363048874915
+        },
+        "joint_early": {
+          "delta": -0.00020614730082120408,
+          "gains": 44,
+          "high": 0.000981704415127685,
+          "losses": 49,
+          "low": -0.001364719622289716
+        },
+        "joint_late": {
+          "delta": 0.30461459736061447,
+          "gains": 131,
+          "high": 0.3514382290139046,
+          "losses": 7,
+          "low": 0.2588283566279816
+        },
+        "joint_late_given_exchanged": {
+          "delta": 0.30445137683045376,
+          "gains": 131,
+          "high": 0.3512552260258361,
+          "losses": 7,
+          "low": 0.25866167284768604
+        },
+        "joint_late_given_original": {
+          "delta": 0.3047778178907752,
+          "gains": 131,
+          "high": 0.3517805533393403,
+          "losses": 6,
+          "low": 0.2586122657794027
+        },
+        "joint_total": {
+          "delta": 0.3044084500597932,
+          "gains": 130,
+          "high": 0.35161581562254535,
+          "losses": 7,
+          "low": 0.2582568056624667
+        }
+      },
+      "max_error": 3.885780586188048e-16,
+      "means": {
+        "iou": {
+          "00": 0.41937265763256354,
+          "01": 0.31524162390102567,
+          "10": 0.41904037613234707,
+          "11": 0.31422678333923054
+        },
+        "joint": {
+          "00": 0.3607635756916961,
+          "01": 0.05598575780092097,
+          "10": 0.3608065024623566,
+          "11": 0.056355125631902855
+        }
+      },
+      "n": 178,
+      "photos": 178,
+      "totals": {
+        "byte_identical": 42,
+        "changed_input": 136,
+        "mask_exchanged": 116,
+        "mask_intact": 105,
+        "same_grid": 0,
+        "same_length": 0
+      }
+    },
+    "not_same_length": {
+      "differences": {
+        "iou_early": {
+          "delta": 0.0006735610310058065,
+          "gains": 63,
+          "high": 0.002126383715790723,
+          "losses": 64,
+          "low": -0.0007186577287655439
+        },
+        "iou_late": {
+          "delta": 0.1044723132623272,
+          "gains": 106,
+          "high": 0.141042301679924,
+          "losses": 66,
+          "low": 0.06797162680550772
+        },
+        "iou_late_given_exchanged": {
+          "delta": 0.10481359279311653,
+          "gains": 107,
+          "high": 0.14098430588526473,
+          "losses": 65,
+          "low": 0.06852625735474599
+        },
+        "iou_late_given_original": {
+          "delta": 0.10413103373153787,
+          "gains": 107,
+          "high": 0.14079879955867738,
+          "losses": 65,
+          "low": 0.06753609774334253
+        },
+        "iou_total": {
+          "delta": 0.10514587429333301,
+          "gains": 107,
+          "high": 0.1418835779047326,
+          "losses": 65,
+          "low": 0.06850363048874915
+        },
+        "joint_early": {
+          "delta": -0.00020614730082120408,
+          "gains": 44,
+          "high": 0.000981704415127685,
+          "losses": 49,
+          "low": -0.001364719622289716
+        },
+        "joint_late": {
+          "delta": 0.30461459736061447,
+          "gains": 131,
+          "high": 0.3514382290139046,
+          "losses": 7,
+          "low": 0.2588283566279816
+        },
+        "joint_late_given_exchanged": {
+          "delta": 0.30445137683045376,
+          "gains": 131,
+          "high": 0.3512552260258361,
+          "losses": 7,
+          "low": 0.25866167284768604
+        },
+        "joint_late_given_original": {
+          "delta": 0.3047778178907752,
+          "gains": 131,
+          "high": 0.3517805533393403,
+          "losses": 6,
+          "low": 0.2586122657794027
+        },
+        "joint_total": {
+          "delta": 0.3044084500597932,
+          "gains": 130,
+          "high": 0.35161581562254535,
+          "losses": 7,
+          "low": 0.2582568056624667
+        }
+      },
+      "max_error": 3.885780586188048e-16,
+      "means": {
+        "iou": {
+          "00": 0.41937265763256354,
+          "01": 0.31524162390102567,
+          "10": 0.41904037613234707,
+          "11": 0.31422678333923054
+        },
+        "joint": {
+          "00": 0.3607635756916961,
+          "01": 0.05598575780092097,
+          "10": 0.3608065024623566,
+          "11": 0.056355125631902855
+        }
+      },
+      "n": 178,
+      "photos": 178,
+      "totals": {
+        "byte_identical": 42,
+        "changed_input": 136,
+        "mask_exchanged": 116,
+        "mask_intact": 105,
+        "same_grid": 0,
+        "same_length": 0
+      }
+    },
+    "same_grid": {
+      "differences": {
+        "iou_early": {
+          "delta": 0.0,
+          "gains": 0,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0
+        },
+        "iou_late": {
+          "delta": 0.0838438346970713,
+          "gains": 613,
+          "high": 0.09704932465655941,
+          "losses": 298,
+          "low": 0.07093025400369701
+        },
+        "iou_late_given_exchanged": {
+          "delta": 0.0838438346970713,
+          "gains": 613,
+          "high": 0.09704932465655941,
+          "losses": 298,
+          "low": 0.07093025400369701
+        },
+        "iou_late_given_original": {
+          "delta": 0.0838438346970713,
+          "gains": 613,
+          "high": 0.09704932465655941,
+          "losses": 298,
+          "low": 0.07093025400369701
+        },
+        "iou_total": {
+          "delta": 0.0838438346970713,
+          "gains": 613,
+          "high": 0.09704932465655941,
+          "losses": 298,
+          "low": 0.07093025400369701
+        },
+        "joint_early": {
+          "delta": 0.0,
+          "gains": 0,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0
+        },
+        "joint_late": {
+          "delta": 0.29746741117706355,
+          "gains": 645,
+          "high": 0.3205171550591225,
+          "losses": 95,
+          "low": 0.27475096369231994
+        },
+        "joint_late_given_exchanged": {
+          "delta": 0.29746741117706355,
+          "gains": 645,
+          "high": 0.3205171550591225,
+          "losses": 95,
+          "low": 0.27475096369231994
+        },
+        "joint_late_given_original": {
+          "delta": 0.29746741117706355,
+          "gains": 645,
+          "high": 0.3205171550591225,
+          "losses": 95,
+          "low": 0.27475096369231994
+        },
+        "joint_total": {
+          "delta": 0.29746741117706355,
+          "gains": 645,
+          "high": 0.3205171550591225,
+          "losses": 95,
+          "low": 0.27475096369231994
+        }
+      },
+      "max_error": 2.7755575615628914e-16,
+      "means": {
+        "iou": {
+          "00": 0.5172012835459616,
+          "01": 0.4333574488488904,
+          "10": 0.5172012835459616,
+          "11": 0.4333574488488904
+        },
+        "joint": {
+          "00": 0.40840125074262607,
+          "01": 0.11093383956556256,
+          "10": 0.40840125074262607,
+          "11": 0.11093383956556256
+        }
+      },
+      "n": 953,
+      "photos": 951,
+      "totals": {
+        "byte_identical": 953,
+        "changed_input": 0,
+        "mask_exchanged": 0,
+        "mask_intact": 0,
+        "same_grid": 953,
+        "same_length": 953
+      }
+    },
+    "same_length": {
+      "differences": {
+        "iou_early": {
+          "delta": 0.0,
+          "gains": 0,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0
+        },
+        "iou_late": {
+          "delta": 0.0838438346970713,
+          "gains": 613,
+          "high": 0.09704932465655941,
+          "losses": 298,
+          "low": 0.07093025400369701
+        },
+        "iou_late_given_exchanged": {
+          "delta": 0.0838438346970713,
+          "gains": 613,
+          "high": 0.09704932465655941,
+          "losses": 298,
+          "low": 0.07093025400369701
+        },
+        "iou_late_given_original": {
+          "delta": 0.0838438346970713,
+          "gains": 613,
+          "high": 0.09704932465655941,
+          "losses": 298,
+          "low": 0.07093025400369701
+        },
+        "iou_total": {
+          "delta": 0.0838438346970713,
+          "gains": 613,
+          "high": 0.09704932465655941,
+          "losses": 298,
+          "low": 0.07093025400369701
+        },
+        "joint_early": {
+          "delta": 0.0,
+          "gains": 0,
+          "high": 0.0,
+          "losses": 0,
+          "low": 0.0
+        },
+        "joint_late": {
+          "delta": 0.29746741117706355,
+          "gains": 645,
+          "high": 0.3205171550591225,
+          "losses": 95,
+          "low": 0.27475096369231994
+        },
+        "joint_late_given_exchanged": {
+          "delta": 0.29746741117706355,
+          "gains": 645,
+          "high": 0.3205171550591225,
+          "losses": 95,
+          "low": 0.27475096369231994
+        },
+        "joint_late_given_original": {
+          "delta": 0.29746741117706355,
+          "gains": 645,
+          "high": 0.3205171550591225,
+          "losses": 95,
+          "low": 0.27475096369231994
+        },
+        "joint_total": {
+          "delta": 0.29746741117706355,
+          "gains": 645,
+          "high": 0.3205171550591225,
+          "losses": 95,
+          "low": 0.27475096369231994
+        }
+      },
+      "max_error": 2.7755575615628914e-16,
+      "means": {
+        "iou": {
+          "00": 0.5172012835459616,
+          "01": 0.4333574488488904,
+          "10": 0.5172012835459616,
+          "11": 0.4333574488488904
+        },
+        "joint": {
+          "00": 0.40840125074262607,
+          "01": 0.11093383956556256,
+          "10": 0.40840125074262607,
+          "11": 0.11093383956556256
+        }
+      },
+      "n": 953,
+      "photos": 951,
+      "totals": {
+        "byte_identical": 953,
+        "changed_input": 0,
+        "mask_exchanged": 0,
+        "mask_intact": 0,
+        "same_grid": 953,
+        "same_length": 953
+      }
+    }
+  }
+}
