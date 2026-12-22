@@ -95,7 +95,9 @@ def issue(batch, path, reader):
                     chk = page.ask(*questions, answers=yy if x is b else (None, None))
                     assert chk.report == x.report
             measurements.append(
-                dict(question=a.report, corrected=b.report, ns=[scene, alone, given])
+                dict(
+                    question=a.report, corrected=b.report, times_s=[scene, alone, given]
+                )
             )
     return dict(items=measurements, restore=restore)
 
