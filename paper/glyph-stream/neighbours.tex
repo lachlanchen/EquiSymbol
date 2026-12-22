@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{A character that does not fit}
+
+A missing character and a deliberate exception have opposite uses for the same conditional distribution. We trained two visual readers on MiniMind and Chinese Wikipedia. Each uses a shared eight-block network in both directions, with $20\times20$ grey images and no character embedding on input. The sweeps meet before reaching the position under test. A reader can fill the gap by selecting a likely character. When a question instead names a subject among otherwise ordinary characters, an unlikely mark can carry the most information.
+
+\microheading{The natural shapes and a permutation}
+The control substitutes one fixed permutation of character images throughout learning and testing. It preserves the output targets, order of examples and typefaces. Each fit used 17,914,496 parameters and 83,886,080 predictions in 20,480 updates. Training took 1,191 and 1,192 seconds respectively on a single 4090 D. Both models retain a full output matrix. Expressing the 8,192 choices as a centred simplex alone saves no parameters.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Face & Reader & Changed & Repaired & Clean errors & F1 (\%)\\
+\midrule
+\rowsfrom ./xgap.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+We scored all 22,252 lines of \href{https://github.com/gingasan/lemon}{LEMON v2}, with at most one substitution. Repair requires the complete correct line. F1 divides twice the repairs by the number of changes plus the 11,135 lines requiring correction. The gains over adjacent counts were 6.53 [5.84,7.20] and 6.60 [5.92,7.29] points. The 95\% intervals against the permuted condition crossed zero. The paired procedure resampled printed sources within each of seven domains 10,000 times.
+
+\microheading{Preserving a name}
+On the \sourcefile{evidence/stream-v1/surprising-ink/README.md}{illustrated lookup task}, a model of exceptional marks found 451 of 488 Chinese subjects, against 181 by position, 438 by adjacent counts and 440 with permuted input. The gain over position was 55.33 points [47.33,63.32] across pairs of headings and [35.54,74.20] across question forms. One permutation and two trained fonts leave the contribution of natural shape unresolved. The reader proposes changes only on request.

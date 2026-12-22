@@ -4501,6 +4501,153 @@ def xrefusal(x):
 
 
 
+def xissue(x):
+    a="visual-calibration/"
+    b="unbound-ink/"
+    checks={}
+    rows=[]
+    for key,label,count,n in ((a,"Compact",11,793),(b,"Larger",16,1071)):
+        g=x.load(key+"grade.json")
+        v=x.load(key+"recount.json")
+        assert v["grade"]==x.pins[key+"grade.json"] and g["seal"]==x.pins[key+"seal.json"]
+        assert [v[k] for k in ("requests","timed","intervals","largest_drift")]==[14769,512,n,0]
+        assert x.load(key+"proof.json")["count"]==count
+        d=x.load(key+"decisions.json")
+        assert len(d["rows"])==72 and d["recount"]==x.pins[key+"recount.json"]
+        if key==a:
+            assert g["decision"]["hundredfold"] and not g["decision"]["promote"]
+            fit=x.load(key+"fit.json")
+            assert fit["primary_trainable_and_fixed"]==45809541
+            assert fit["cross"]==[[382,0],[2,274]] and sum(map(sum,fit["cross"]))==fit["questions"]==658
+            assert fit["changed_on_actual_labels"]==0 and [q["count"] for q in fit["groups"]["product"]]==[89,33]
+            assert x.load(key+"probability.json")["qualified"]
+            assert x.load(key+"seal.json")["replay"]["transfers"]
+            assert not g["speed"]["en"]["additional"]["passes"]
+        else:
+            assert g["compact_recount"]==x.pins[a+"recount.json"]
+            assert not any(g["decision"][k] for k in ("hundredfold","benefit","quality"))
+            assert x.load(key+"scale.json")["inventory"]["total"]==349502784
+            assert all(t["refused"]==3 for t in d["counts"].values())
+        checks[label]=dict(decision=g["decision"],speed=g["speed"])
+        for kind in ("en","zh"):
+            r=g["speed"][kind]["pooled"]
+            clock=r["full"]
+            assert r["pages"]==128 and clock["positive"]==clock["negative"]==128
+            assert clock["ratio"]["value"]==clock["general"]["seconds"]/clock["reader"]["seconds"]
+            assert clock["reader"]["balanced"]["value"]==(clock["reader"]["hits"]+clock["reader"]["refusals"])/256
+            assert (clock["ratio"]["ci"][0]>100)==(key==a)
+    for lang,collection in (("en","SQuAD"),("zh","M2QA")):
+        s=checks["Compact"]["speed"][lang]["pooled"]["full"]
+        l=checks["Larger"]["speed"][lang]["pooled"]["full"]
+        assert s["general"]==l["general"]
+        for name,entry,ratio in (("Compact",s["reader"],s["ratio"]),("Larger",l["reader"],l["ratio"]),("8B",l["general"],None)):
+            scale="1" if not ratio else f'{ratio["value"]:.1f} [{ratio["ci"][0]:.1f}, {ratio["ci"][1]:.1f}]'
+            rows.append(textrow(collection,name,entry["hits"],entry["refusals"],f'{100*entry["balanced"]["value"]:.2f}',f'{entry["seconds"]:.3f}',scale))
+    for key,arm,values in ((a,"primary",[(2787,2586,1499),(2784,2739,1613),(100,427,0),(100,426,0),(760,742,185)]),
+                    (b,"transport",[(2399,3917,2007),(2441,3926,2046),(104,269,0),(104,268,0),(1072,230,91)])):
+        g=x.load(key+"grade.json")
+        checked=[]
+        for l in ("en","zh","transfer"):
+            for view in (("clean",) if l=="transfer" else ("clean","jpeg")):
+                met=g["tasks"][l]["intervals"][view]["methods"][arm]
+                checked.append((met["locations"],met["refusals"],met["pairs"]))
+        assert checked==values
+    return rows,checks
+
+
+def xfibre(x):
+    p="interval-fibres/"
+    r=x.load(p+"result.json")
+    g=x.load(p+"recount.json")
+    fit=x.load(p+"fit.json")
+    assert r["ledger"]==g["ledger"] and g["checked"] and g["intervals"]==870 and not any(r["decision"].values())
+    assert fit["complete"] and fit["repeatable"] and fit["questions"]==335002 and fit["steps"]==10796
+    assert fit["trainable_per_law"]==6827078 and fit["fixed"]==336395266
+    assert x.load(p+"emit.json")["calls"]==17136 and x.load(p+"proof.json")["count"]==19
+    assert x.load(p+"product.json")["fit"]==x.pins[p+"fit.json"]
+    s=r["stats"]
+    assert s["pool"]==["en-reddit","zh-writing"] and all(s["strata"][a]["articles"]==128 for a in s["pool"])
+    rows=[]
+    controls={}
+    for k,label in (("conserve","Conserve"),("flat","Flat"),("prior","Frozen prior"),("deep","Deep"),("bound","Bound"),("qwen","Qwen 2B"),("remove",None),("add",None)):
+        totals=[]
+        for v in ["sans","serif"]:
+            def hits(key):
+                return sum(s["strata"][corpus]["hits"][k+"-"+v+key] for corpus in s["pool"])
+            if k!="qwen":
+                totals.append([hits(t) for t in (":exact",":exact_pair",":spelling","-erased:exact")])
+            else:
+                totals.append(["--","--",hits(":spelling"),"--"])
+        controls[k]=totals
+        if label:
+            rows.append(textrow(label,*[f"{a} / {b}" for a,b in zip(*totals)]))
+    assert controls["conserve"]==[[308,100,285,46],[300,94,298,47]]
+    assert [r[0] for r in controls["remove"]+controls["add"]]==[274,279,279,275]
+    for i,v in enumerate(("sans","serif")):
+        for arm in ("deep","prior","flat"):
+            diff=s["primary"][v]["conserve-"+arm+":exact"]
+            assert abs(512*diff[0]-(controls["conserve"][i][0]-controls[arm][i][0]))<1e-9
+            assert (diff[1]>0)==(arm!="flat")
+        assert r["times"]["measurements"]["conserve-"+v]["calls"]==192
+    return rows,dict(controls=controls,differences=s["primary"],relative_time=r["times"]["ratio"])
+
+
+def xgap(x):
+    a="surprising-ink/"
+    r=x.load(a+"result.json")
+    v=x.load(a+"recount.json")
+    u=x.load(a+"transfer-result.json")
+    assert v["result"]==x.pins[a+"result.json"] and v["passed"] and r["verified"]==x.pins[a+"verified.json"]
+    assert u["readings"]==x.pins[a+"readings.json"]
+    assert x.load(a+"proof.json")["count"]==12
+    assert r["decision"]["relative_to_markov"] and not r["decision"]["shape_claim"] and not r["decision"]["precision_and_safety"]
+    assert u["decision"]["recommend"] and u["reports"]["fresh"]["pairs"]==122
+    for fit in ["meaning","permutation"]:
+        j=x.load(a+fit+".json")
+        assert (j["parameters"],j["updates"],j["training_positions"])==(17914496,20480,83886080)
+    lines=x.load(a+"lines-result.json")
+    assert len(lines["conditions"])==5 and all(v["top"]==9 for v in lines["conditions"].values())
+    rows=[]
+    effects={}
+    for face in ["sans","serif"]:
+        rec=r["comparisons"][face]["all"]
+        effects[face]=rec["paired"]["free"]
+        assert effects[face]["markov"]["low"]>0 and effects[face]["permutation"]["low"]<0<effects[face]["permutation"]["high"]
+        for arm,name in (("meaning","Assigned"),("permutation","Permuted"),("markov","Adjacent"),("unigram","Marginal")):
+            m=rec["scores"]["free"][arm]
+            assert m["total"]==22252 and m["dirty"]==11135 and abs(m["f1"]-2*m["true"]/(m["dirty"]+m["changed"]))<1e-10
+            rows.append(textrow(face.title(),name,m["changed"],m["true"],m["false"],f'{100*m["f1"]:.2f}'))
+    t=u["reports"]["fresh"]["language"]["zh"]["arms"]
+    assert [t[k]["subject"] for k in ("meaning","permutation","markov","coordinate")]==[451,440,438,181]
+    return rows,dict(decision=r["decision"],heading=t,intervals=effects)
+
+
+def xhistorical(x):
+    a="read-history/"
+    g=x.load(a+"grade.json")
+    r=x.load(a+"recount.json")
+    p=x.load(a+"service.json")
+    assert g["seal"]==x.pins[a+"seal.json"] and r["grade"]==x.pins[a+"grade.json"]
+    assert r["passed"] and p["recount"]==x.pins[a+"recount.json"] and not g["recommend"]
+    assert [p["stats"][k]["parameters"] for k in ["local","deferred"]]==[23660542,8789934019]
+    assert p["picked"]["all_right"]==0 and p["picked"]["incomplete"]==1
+    rows=[]
+    checks={}
+    for k,name,t in (("previous","Book",[270,351,373]),("commons","Commons",[90,113,112])):
+        y=g["results"][k]
+        arms=("local","single","cross")
+        assert [y["all"][a]["complete"] for a in arms]==t
+        assert all(y["all"][a]["false_picture"]==0 for a in arms)
+        for code,what in [("en-start","English, earliest"),("en-end","English, latest"),("zh-start","Chinese, earliest"),("zh-end","Chinese, latest")]:
+            z=y["split"][code]
+            rows.append(textrow(name,what,z["local"]["available"],*[z[arm]["complete"] for arm in arms]))
+        for arm in arms:
+            assert sum(o[arm]["complete"] for o in y["split"].values())==y["all"][arm]["complete"]
+        checks[k]={s:c["comparisons"]["cross-local"] for s,c in y["paired"].items()}
+        assert all(v["gain"]-v["loss"]==t[2]-t[0] and v["low"]>0 for v in checks[k].values())
+    return rows,checks
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -4622,6 +4769,10 @@ def generate(inputs,directory):
     tables["xreceipt"],check["xreceipt"]=xreceipt(inputs)
     tables["xshared"],check["xshared"]=xshared(inputs)
     tables["xrefusal"],check["xrefusal"]=xrefusal(inputs)
+    tables["xissue"],check["xissue"]=xissue(inputs)
+    tables["xfibre"],check["xfibre"]=xfibre(inputs)
+    tables["xgap"],check["xgap"]=xgap(inputs)
+    tables["xhistorical"],check["xhistorical"]=xhistorical(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,

@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{Changing the ends of a history}
+
+In the illustrated reader, the request determines both the heading to find and the order in which the reader should present the drawings. Among 488 book questions with an available entry, the contextual reader located the right heading 442 times. Only 270 complete answers followed. We held its headings, source selection and caption reader fixed. The larger model saw a picture of the question and decided only which order to show.
+
+\microheading{Two descriptions in either order}
+We used the earlier Qwen3-VL-8B comparison. A single view asks for a choice between the two descriptions. Four views reuse the same visual state and vary the option labels and the positions of the two lines. The sum of the four score differences, oriented towards earlier first, sets the direction. Neither choice supplies an answer image. Each drawing is taken from the located page.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Edition & Asked first & Requests & Local & One view & Four views\\
+\midrule
+\rowsfrom ./xhistorical.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+We counted a correct heading followed by every drawing in the required order and the stop. The four-view reader gained 123 answers and lost 20 on the repeated book panel, with 95\% intervals for the difference of 16.8 to 25.4 points by heading and 11.0 to 30.8 by phrasing. On the new Commons requests the corresponding counts were 32 and ten, with intervals of 9.4 to 25.0 and 3.9 to 32.0. Four correct answers per heading rose from 12 to 56 out of 122 and from eight to 22 out of 32. A second set of 488 unavailable book requests returned no drawings and 479 correct headings in each condition.
+
+The \sourcefile{evidence/stream-v1/read-history/README.md}{two operating modes} use 23.66 million and 8.79 billion parameters. The second missed three more latest-first answers in English on Commons. It remains optional. The questions were constructed and the illustrations can have appeared in pretraining. The reference order comes from the selected edition.

@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Two scales for an answer in print}
+
+The optical dictionary places the edges of a run. A quotation may end inside it. For a pair $i$ of boundary runs with probability $p_i$ and positive weights $q_{ij}$ on their admissible cuts $j$, Conserve assigns $p_iq_{ij}/\sum_kq_{ik}$. Summing over cuts recovers the evidence for the run pair. Flat normalises all cuts together. The \sourcefile{evidence/stream-v1/interval-fibres/theory.md}{identity and its limits} concern the allocation of probability. They leave open which law a trained model can exploit.
+
+\microheading{One frozen language pathway}
+We selected 32,768 vocabulary rows by their visual addresses from the \href{https://huggingface.co/deepset/xlm-roberta-large-squad2}{deepset multilingual reader} and kept all 24 XLM-R layers fixed. The two branches each learned 6,827,078 parameters in 10,796 updates on 335,002 questions. The two fits together required 832 seconds and 250 kJ of board energy on one 4090 D, after an earlier traversal failed its reload check. We repeated training from the original weights with deterministic scoring.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Reader & Location & Both & Spelling & Erased\\
+\midrule
+\rowsfrom ./xfibre.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two printings contain the same 256 pages, half English comments and half Chinese stories. Both counts pages with exact locations for both questions. Other columns count correct answers out of 512. Erased removes the question before selection. Answers from Qwen3-VL-2B have no location score. The panel is reused. Earlier exposure of the transferred weights is unknown.
+
+\microheading{When the loss and the reading rule agree}
+Conserve gained 5.66 points over Deep on both printings, with 95\% intervals of [1.37,9.96] and [1.76,9.77] from 10,000 paired article resamples. Against Flat the differences were +1.95 [$-0.59$,4.49] and $-0.20$ [$-2.54$,2.15]. Switching rules at inference brought Conserve down to 274 and 279 locations and Flat to 279 and 275. Conserve took about twice as long as Deep. The \sourcefile{evidence/stream-v1/interval-fibres/README.md}{notice example} retains separate pixels for the correctly selected room number and its incorrect spelling.

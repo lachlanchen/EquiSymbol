@@ -1,0 +1,21 @@
+\mainpage
+\suppheading{What the absence of an answer costs}
+
+A refusal depends on two uncertainties. Does the paragraph support any answer? If so, which marks give that answer? For a fixed location chosen by the reader, let $b$ be the probability of support and $r$ the probability of an exact location conditional on support. The odds of an exact answer against absence are $br/(1-b)$, with no independence requirement. We estimated $b$ and $r$ separately and used \sourcefile{research/formal/VisualCalibration.lean}{two cutoffs} assigned from the visible marks of the question. The groups supplied 89 and 33 correct proposals. Two of 276 Chinese questions joined the 382 English ones. Using recorded labels with the fitted cutoffs changed no release decision.
+
+\microheading{One question at a time}
+We ran the compact reader on the preceding set of 64 passages in each language and a further 64 each, with the same clean images as Qwen3-VL-8B. Each passage supplied one supported and one unsupported question. Correct requires the reference spelling after removing whitespace. Mean averages the two success rates, in percent. Time includes page decoding, question processing and reply formation on a single 4090 D after loading and warm-up. Factor divides 8B time by each time. Brackets give 95\% intervals from 10,000 passage resamples.
+\begin{center}
+\scriptsize\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Set & Model & Correct & Refused & Mean & Seconds & Factor\\
+\midrule
+\rowsfrom ./xissue.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The compact reader used 45.81 million values. Both pooled ratios cleared 100. Score differences were +11.72 [3.91,19.53] and +10.55 [4.29,16.80] points. The additional English half alone gave a ratio of 108.07 [97.02,120.71]. The comparison measures a short quotation task on previously studied development material. A \sourcefile{evidence/stream-v1/visual-calibration/README.md}{wider check} took English pairs with both decisions correct from 55 to 1,499 of 3,644. A visually assigned cutoff on the earlier score accounts for most of this improvement.
+
+\microheading{Coarse and fine locations}
+The larger reader preserves the odds against the empty state when redistributing mass from coarse locations to individual cuts. Its 349.5 million parameters include a transferred language encoder. It ran later on the same pixels. On Chinese M2QA it issued 1,072 correct locations against 760 but made only 230 correct refusals against 742. On 512 further answerable English questions it withheld 145 of 389 correct locations, compared with 42 of 342 for the compact reader. Neither passed the retention criterion. The \sourcefile{evidence/stream-v1/unbound-ink/README.md}{original shuttle answers} illustrate how both a wrong selection and a transcription error can survive the final check.
