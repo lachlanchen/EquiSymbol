@@ -16,6 +16,10 @@ Which exit is shown for Li Yuen Street? The writer answers **C**. Its first look
 
 On [1,584 questions](evidence/stream-v1/glyph-reentry/) about a printed word in a photograph, the 8B writer and the original locator spelled and located 840 words correctly. Looking back with the written glyphs and a new detector raised that to 1,190. With the same detector and just the location map, 1,106 succeeded. The [14.1M reader](evidence/stream-v1/word-binding/) works independently of Qwen and returned 617 correct locations and spellings together. The desk uses the stronger reader.
 
+**[Ask about a diagram](evidence/stream-v1/survey-reader/)** · [中文读图](evidence/stream-v1/survey-reader/#读图和写字) · [See the browser](evidence/stream-v1/survey-reader/browser/01-first.png)
+
+On the [plant cell drawing](evidence/stream-v1/survey-reader/sources/plant.png), which of the two green labels on the left sits lower? With the question printed in Chinese the reader first wrote [Chloroplast](evidence/stream-v1/survey-reader/examples/14/first.png). At higher resolution it wrote [Vacuole](evidence/stream-v1/survey-reader/examples/14/detail.png). Extra detail still left it [counting four minima](evidence/stream-v1/survey-reader/examples/04/detail.png) where the blue curve has two. These examples come from 16 author-written interface checks.
+
 Start with a question alone or bring a picture. A follow-up can refer to an earlier answer. Switch to a fresh question to keep only the page. On 32 infographics, all 96 independent answers retained the same glyphs and stops as a separate reader. [Download a question as glyphs](evidence/stream-v1/reading-desk/examples/question.eqg) · [Open its page](evidence/stream-v1/reading-desk/examples/table-first-page.png) · [Save the answer](evidence/stream-v1/reading-desk/examples/table-first.eqg)
 
 [![One page with a question, a follow-up and a fresh reading](evidence/stream-v1/reading-desk/examples/tables.png)](evidence/stream-v1/reading-desk/)
