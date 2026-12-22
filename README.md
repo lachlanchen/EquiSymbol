@@ -6,13 +6,15 @@
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
-**[Read a picture and ask about the answer](evidence/stream-v1/coupled-reading/#install-on-one-gpu)** · [中文操作](evidence/stream-v1/coupled-reading/#中文操作) · [Conversation guide](evidence/stream-v1/reading-desk/usage.md) · [A wrong character](evidence/stream-v1/reading-desk/#ask-for-the-forms-of-a-character)
+**[Open the visual reading desk](evidence/stream-v1/return-gaze/#install-on-one-gpu)** · [中文操作](evidence/stream-v1/return-gaze/#中文操作) · [Try the small reader on CPU](evidence/stream-v1/word-binding/#try-it) · [Conversation guide](evidence/stream-v1/reading-desk/usage.md)
 
-Which exit is shown for Statue Square? The desk writes **K** and returns the [original marks](evidence/stream-v1/coupled-reading/examples/station-word.eqg). Ask again using [only those pixels](evidence/stream-v1/coupled-reading/examples/word-again.png). A different question exposed a mistake. It [wrote C and pointed to B](evidence/stream-v1/coupled-reading/examples/street.png). One Qwen3-VL-8B observation serves both location models, cutting the measured time from 116 to 65 seconds for 72 requests on three pictures.
+Which exit is shown for Li Yuen Street? The writer answers **C**. Its first look at the station directory points to **B**. Feeding the written glyphs back to a second visual network finds the [printed C](evidence/stream-v1/return-gaze/examples/en-C-returned.eqg). For Pedder Street the same change [loses a correct D](evidence/stream-v1/return-gaze/examples/en-D.png).
 
-[![Station directory with the model's spelling and two predicted locations](evidence/stream-v1/coupled-reading/examples/station.png)](evidence/stream-v1/coupled-reading/)
+[![A live reading of a bilingual directory with both original cutouts](evidence/stream-v1/return-gaze/examples/en-C-cards.png)](evidence/stream-v1/return-gaze/examples/en-C.png)
 
 [Central station, August 2022 and adaptations](evidence/stream-v1/printed-address/examples.md) © FAIWOODAS Shaumi, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+On [1,584 questions](evidence/stream-v1/glyph-reentry/) about a printed word in a photograph, the 8B writer and the original locator spelled and located 840 words correctly. Looking back with the written glyphs and a new detector raised that to 1,190. With the same detector and just the location map, 1,106 succeeded. The [14.1M reader](evidence/stream-v1/word-binding/) works independently of Qwen and returned 617 correct locations and spellings together. The desk uses the stronger reader.
 
 Start with a question alone or bring a picture. A follow-up can refer to an earlier answer. Switch to a fresh question to keep only the page. On 32 infographics, all 96 independent answers retained the same glyphs and stops as a separate reader. [Download a question as glyphs](evidence/stream-v1/reading-desk/examples/question.eqg) · [Open its page](evidence/stream-v1/reading-desk/examples/table-first-page.png) · [Save the answer](evidence/stream-v1/reading-desk/examples/table-first.eqg)
 
