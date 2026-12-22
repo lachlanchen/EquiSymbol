@@ -1,0 +1,1 @@
+"""Paired visual target study."""
