@@ -114,3 +114,51 @@ def test_fit_exports_and_missing_transcripts():
 def test_pins():
     assert s.c.read(s.A / "proof.json", s.PROOF)["count"] == 20
     s.c.verify(s.PINS)
+
+
+def test_score_boundaries():
+    from research.visual_reconsideration import independent
+
+    for n in range(11):
+        for ok in (False, True):
+            a = dict(valid=ok, text=" RIBBON ")
+            answers = ["ribbon"] * n + ["text"] * (10 - n)
+            assert independent.grade(answers, a, True) == round(
+                10 * train.credit(a, answers)
+            )
+            assert independent.grade(answers, a, False) == 10 * int(ok and n > 0)
+
+
+def test_photo_cluster():
+    from research.visual_reconsideration import independent, assess
+
+    generator = np.random.default_rng(13)
+    table = generator.integers(0, 11, size=(12, 7))
+    names = list("abcbadbtttap")
+    rows = [
+        dict(photo=k, answered={m: dict(units=int(z)) for m, z in zip(s.COMPARE, v)})
+        for k, v in zip(names, table)
+    ]
+    a = assess.compare(rows, "text")
+    b = independent.bootstrap(table, names, 1200450)
+    np.testing.assert_allclose(b, [a[k]["interval"] for k in s.COMPARE[1:]], atol=1e-12)
+    assert np.any(b[:, 0] < 0)
+
+
+def test_time_arithmetic_and_commitment():
+    from research.visual_reconsideration import independent, assess
+
+    t = dict(choose_s=0.01, check_s=0.01, action="detail", final="first")
+    r = dict(
+        first=dict(reading_s=1.0),
+        local=dict(reading_s=1.8),
+        detail=dict(reading_s=2.0, match_s=0.3),
+        observe_s=0.5,
+        question_s=0.1,
+        choices=dict(full=t, blank=t, blind=t),
+    )
+    assert assess.route(r, "unchecked") == "detail"
+    assert assess.route(r, "full") == "first"
+    for name, z in zip(s.COMPARE, [3.92, 3.61, 3.92, 3.92, 1.1, 2.1, 3.4]):
+        assert assess.seconds(r, name) == pytest.approx(z)
+        assert independent.reading_time(name, r, "detail") == pytest.approx(z)
