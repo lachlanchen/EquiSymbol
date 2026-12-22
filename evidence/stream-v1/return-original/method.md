@@ -1,0 +1,23 @@
+# A second comparison on original photographic strokes
+
+[Design](protocol.md) · [Decision bound](theory.md) · [Source answers](../bilingual-evidence/) · [Original fields](../conditional-ink/)
+
+## Training pairs
+
+Take the existing 19,362-row training projection in order. Skip only its four unavailable answer images. Reproduce its group equality from the exact 32 × 128 printed strip bytes. Use the actual annotated bounding box clipped to the image. Make four 32 × 128 greyscale views of the photographic crop. Use the tight rectangle rounded outwards and three additional rectangles made by moving the left and right edges by up to 8% of its width and the upper and lower edges by up to 16% of its height, uniformly and independently. Clip to the original page. Retain the original glyph query. Use NumPy PCG64 seed 1200467 for the geometry. Training does not use the 8B writer.
+
+Start from the trained TextOCR visual matcher of the earlier English study. Remove the auxiliary alphabet classifier and its fixed frame. The same weights map each printed strip and photograph to a unit vector, concatenating normalised global and ordered local features with equal squared weights. There is no transcription target. The negative examples for one row are all other rows with different answer strips in that batch.
+
+For each similarity matrix of inner products $s$, take logits $16(s-0.5)$. Use cross entropy against the uniform distribution over **all** matching entries in each row and in each column, averaged over both directions. Add one half times the balanced binary logistic loss. The latter averages the mean over positive entries and the mean over negative entries with equal mass. Compute these reductions in float32. Report the positive and negative similarities and whether the maximum in each row belongs to the right set. This does not measure downstream utility.
+
+Make 24 passes with batches of 256. Pad the final batch of each pass with a random subset of distinct training indices. Draw one of the four physical views for each example of each batch. Use PCG64 seed 1200468 for permutations, padding and view indices. Use the same seed for Torch. Train with bfloat16 autocast, float32 master parameters and AdamW with betas 0.9 and 0.98, epsilon 1e-8, decay 0.02. Clip the gradient norm to 5. Use the earlier piecewise schedule warming to 0.00018 at 5.5% of updates and decaying by cosine to 2.5% of the peak. Average with decay 0.995 starting at the parent, including the floating point batch normalisation buffers. Discard a 16-update preflight, then use a fresh optimiser and identical ordered start for the full fit. No validation selection.
+
+## Re-reading the original
+
+Use the stored first-stage logit $b$ for the combined field (scene once, answer, 1.35 times the spatial affinity on the log scale). For the new score add
+
+$$\log\left(\frac{9\exp(16(s-0.5))+1}{\exp(16(s-0.5))+9}\right).$$
+
+Clip the computed correction between $-\log 9$ and $\log 9$ inclusive. The constants express a symmetric 10% exchange probability in the ideal observation model. They are assumptions. The new neural score need not be a calibrated likelihood ratio. Use the same scoring rule for the frozen initial matcher and the exchanged and reduced controls. The reduced control shrinks the full grey photograph to at most 640 on its longer side with area interpolation. Map the rectangle to that resized image by flooring the left and top coordinates and taking ceilings for right and bottom. Score every condition on the same candidates. Only the **photographic input to the second reading** changes in that control. If a query strip has no ink, keep the initial decision.
+
+Use the actual issued glyphs, removing all labels before the query encoder. The proposal area handed back is never rescaled. Compare the stored float32 feature vectors using a deterministic float64 inner product, with finite checks. Use stable descending order of initial log score and source-index ties. Scores of the evaluated sites retain their issued floating point values. Evaluate batches of 32 candidates, with the last item repeated only to pad the batch. Stop once the next base plus the ceiling is strictly below the best score so far. For an empty cue no crop need be read. Count active, visited and padded candidates separately. On the predeclared first 16 distinct photos per language, complete the remaining batches in the same order and compare the winner with an independent dense argmax in original site order. Report all mismatches and the times of both actions. This comparison measures the cost of the new visual check alone.
