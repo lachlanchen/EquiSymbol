@@ -1,0 +1,25 @@
+# Two questions about one photograph
+
+[Shared field](../conditional-ink/protocol.md) · [Bilingual observations](../bilingual-evidence/protocol.md) · [Source](https://github.com/xinke-wang/EST-VQA/tree/533eb7aad1dbb4610a0179ff8d4135fc19d998ac)
+
+The earlier exchange changes photographs. A question about a bus and one about a shop can differ even in the sorts of writing one would expect to see. A reader could exploit such differences without distinguishing two words on the same sign. Here we hold **every pixel of the scene fixed**.
+
+This is a prospective secondary use of the optical fields registered after photographing the first questions and before any test answer, evidence annotation, same-photo census or grade has been examined in the current experiments. In the English development study even a correct answer with a good candidate could point to the wrong word. We ask whether insisting that two quotations are physically separate can resolve a real ambiguity. Two people can ask about the same word. Treating separation as a general law would be an error.
+
+## Population
+
+Use the test question projection of all 4,525 requests. Group by exact decoded photograph identity and language, preserving original order. Keep the first two requests in each group of at least two, including repeats, label errors and questions with the same answer. No search for favourable pairs. Count other requests and groups without a pair. In pooled analyses preserve any grouping of the two languages by common photograph. Require at least 30 different photographs per language to make comparative claims for both. Also report all cases split according to whether the two annotated convex regions share positive area. This last split requires annotations. Never use it to choose decisions.
+
+## One bounded change
+
+Use the frozen bilingual optical field without any new learning, OCR, development selection or new test-time writer. For each paired request we have a common set of available rectangles and a score per rectangle. Compare two independent maxima to the pair of maxima under the requirement that the rectangles share no positive area. Optimise the **sum** of both scores subject to this requirement. Near-ties use the true dyadic sum of the stored binary scores and then first-site raster order, prioritising the first request on exact ties. If no disjoint pair exists, record the failure and count both answers as wrong for the separated action. The ordinary rule remains available.
+
+The primary score is the blank logit plus its **question cue**, independently of the writer. Secondary fields add the question and the reader's own reply cues to the blank once (the corrected field). Include the blank alone, the reply alone and the corrected field with only the two replies exchanged, all with both decisions. Exchanging both requests is a paired diagnostic, computed by crossing the two actual returns from each original method at scoring time. Give an exact algorithm below quadratic cost and compare the complete paired decision to an independent calculation. Authenticate the actual returned source pixels of every action, including both question and cue hashes, and verify the independent decisions on the original fields. Freeze all new answers before opening test annotations in any related study.
+
+## Outcomes
+
+The primary statistic is the **fraction of photographs in each language on which both questions receive a physical hit** at the original half-hull threshold. Count both hits, only one, neither, their crossed versions, and strict binding (two hits, neither cross-hit). Count gains and losses against the matching independent rule. Report hit fractions over individual answers too. Separate the mean change due to the constraint from accuracy when the extra information that two words are disjoint really holds. For the corrected arm compare exchange of the answer cues alone, and for both question-only and corrected test the crossed pair.
+
+Bootstrap photograph clusters with replacement using first occurrence, 10,000 draws, PCG64 seeds 1200471 overall, 1200472 English and 1200473 Chinese, giving equal weight to each enrolled pair and percentile limits at 2.5 and 97.5. Require a strictly positive lower limit in each language for primary two-hit improvement over independent decisions and for the difference against crossing, with no decrease in individual hits, to recommend the writer-independent constraint in general. Use the same test separately for the corrected model. Report ties and all shortfalls. No claim about the text's correctness follows from physical hits alone.
+
+One CPU core, up to 12 GiB of RAM and zero swap, two hours per operation, no GPU calls during collection or assessment. Report raw decision time and pixel handling separately. Include the original reader or reader and writer cost and all weights when discussing deployment. Preserve private photographs, items and replies locally. Publish the training-free operation, proof, protocols and aggregate results.
