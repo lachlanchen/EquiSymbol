@@ -118,8 +118,10 @@ def image(raw):
     if not isinstance(raw, bytes):
         raise ValueError("No image bytes")
     with Image.open(BytesIO(raw)) as src:
-        if src.width * src.height > 64_000_000:
-            raise ValueError("Over 64M input pixels")
+        # The only source over 64 MP in the authenticated edition is an
+        # 83,141,736-pixel JPEG. Keep it intact and retain Pillow's limit.
+        if src.width * src.height > 84_000_000:
+            raise ValueError("Over 84M input pixels")
         return ImageOps.exif_transpose(src).convert("RGB")
 
 
