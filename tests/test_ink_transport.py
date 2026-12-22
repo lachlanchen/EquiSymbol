@@ -150,3 +150,82 @@ def test_hooks_refuse_nested_updates():
     with Transport(params).enable(net), pytest.raises(RuntimeError):
         with Transport(params).enable(net):
             pass
+
+
+def test_six_methods_are_distinct_after_scoring():
+    from research.ink_transport import grade, recount
+    from research.ink_prediction import study
+
+    def mock(names):
+        # Unique numbers in every input cell make any permutation observable.
+        indices = {s: i * 103 for i, s in enumerate((*study.ARMS, "state", "odds"))}
+        metrics = {s: indices[s] for s in names}
+        paired = {}
+        for s in names:
+            for t in names[: names.index(s)]:
+                for j, v in enumerate(("photograph", "typed")):
+                    paired[f"{s}-{t}/{v}"] = indices[s] - 2 * indices[t] + j
+            paired[s + "/photograph-typed"] = -indices[s]
+        return dict(questions=5000, photos=3166, metrics=metrics, paired=paired)
+
+    def fixture(names):
+        return dict(transfer=mock(names), retention={"demo": mock(names)})
+
+    frames = []
+    for order in grade.ORDERS:
+        x = fixture(order)
+        raw = grade.scored(x, order, True)
+        assert raw["transfer"] == recount.slab(
+            fixture((*study.ARMS, "state", "odds"))["transfer"], order
+        )
+        frames.append(grade.scored(raw, order))
+    total = grade.join(frames, fixture(study.ARMS))
+    assert total == fixture((*study.ARMS, "state", "odds"))
+    frames[0]["retention"]["demo"]["metrics"]["odds"] = -2
+    with pytest.raises(ValueError, match="overlap"):
+        grade.join(frames, fixture(study.ARMS))
+
+
+def test_reject_rounded_or_open_interval():
+    from research.ink_transport import grade, recount
+
+    transfer = {"state": {}, "odds": {}}
+    for m in ("state", "odds"):
+        for j in ("original", "ink"):
+            for k in ("photograph", "typed"):
+                transfer[m + "-" + j + "/" + k] = {"lower": 0.01}
+    transfer["odds-state/photograph"] = {"lower": 0.0}
+    transfer["state-original/typed"] = {"lower": -0.01}
+    transfer["odds-ink/photograph"] = {"lower": -0.01}
+    for i in range(36 - len(transfer)):
+        transfer[str(i)] = {}
+    record = {"transfer": {"paired": transfer}, "retention": {}}
+    for task in ("book", "reading", "wmt22/zh-en", "wmt22/en-zh"):
+        record["retention"][task] = {
+            "paired": {
+                q + "-original/photograph": {"lower": 0.0} for q in ("odds", "state")
+            }
+        }
+    d = grade.decisions(record, 12124160 / 118784)
+    assert (
+        not d["metric"] and not d["odds"]["substitute"] and not d["state"]["substitute"]
+    )
+    record["decision"] = d
+    recount.check_rule(
+        record,
+        dict(
+            models={q: {"parameters": 118784} for q in ("odds", "state")},
+            original_parameters=8767123696,
+            earlier_parameters=12124160,
+        ),
+    )
+    record["decision"]["metric"] = True
+    with pytest.raises(ArithmeticError):
+        recount.check_rule(
+            record,
+            dict(
+                models={q: {"parameters": 118784} for q in ("odds", "state")},
+                original_parameters=8767123696,
+                earlier_parameters=12124160,
+            ),
+        )
