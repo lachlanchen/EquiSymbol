@@ -84,3 +84,80 @@ def test_cli():
             )
     assert b'data-policy="no"' in room.shell(False)
     assert b'data-policy="yes"' in room.shell(True)
+
+
+def test_menu_payload_recovers_position(tmp_path):
+    from equisymbol.visual_dialogue import shared_reader, diagram_reader as d
+    from research.survey_reader import judge
+
+    a = reading.take("Which set?")
+    options = tuple(reading.take(k) for k in ("bus", "water", "penguin", "leaf"))
+    raw = [
+        dict(utilities=[float(i == (2 ^ shift)) for i in range(4)])
+        for shift in (0, 2, 3, 1)
+    ]
+    s = d.Selection(
+        2,
+        reading.take("C"),
+        options[2],
+        d.reduce_scores([o["utilities"] for o in raw], "crossed").tolist(),
+        raw,
+        {},
+    )
+    selection = shared_reader.Selection({}, a, a, options, "crossed", s)
+    where = tmp_path / "output/case"
+    data = selection.save(where)
+    issued = room.present(selection)
+    assert issued["index"] == 2
+    assert reading.opaque(decoded(issued["command"]["stream"])) == s.command.glyphs
+    path = dict(
+        path="case",
+        manifest=judge.c.sha(where / "reply.json"),
+        answer=data["files"]["answer.eqg"],
+        seconds=0,
+        save_check_s=0,
+    )
+    row, _ = judge.reopen(tmp_path, path)
+    assert row["command"] == "C" and row["text"] == "penguin"
+    (where / "sheet-3.png").write_bytes(b"wrong")
+    with pytest.raises(ValueError):
+        judge.reopen(tmp_path, path)
+
+
+def test_plate_and_vote_log(tmp_path):
+    from research.survey_reader import judge
+
+    p = reading.take("There are two places.")
+    a = reading.take("How many?")
+    ans = answer("2")
+    r = survey.Response(
+        {},
+        p,
+        a,
+        *survey.request(a),
+        "first",
+        {
+            "choice": dict(action="first", final="first", accept=False),
+            "first": dict(sites=100, answer=ans.record()),
+        },
+        {"first": ans},
+    )
+    dest = tmp_path / "output/case"
+    data = r.save(dest)
+    path = dict(
+        path="case",
+        manifest=judge.c.sha(dest / "reply.json"),
+        answer=data["files"]["answer.eqg"],
+        seconds=0,
+        save_check_s=0,
+    )
+    row, _ = judge.reopen(tmp_path, path)
+    assert row["text"] == "2"
+    released = [dict(id=1, answers={"first": row, "detail": dict(row, complete=False)})]
+    judge.outcomes(
+        choices={"01": ["２"]},
+        rebuilt=released,
+        key=[dict(id=1, expected="２", option=0)],
+    )
+    assert judge.performance(released, "first")["hits"] == 1
+    assert judge.performance(released, "detail")["hits"] == 0
