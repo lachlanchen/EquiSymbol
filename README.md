@@ -6,6 +6,10 @@
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
+**[Ask for a historical drawing on CPU](evidence/stream-v1/unavailable-forms/#run-locally)** · [中文使用](evidence/stream-v1/unavailable-forms/#中文使用) · [Original glyph](evidence/stream-v1/unavailable-forms/browser/returned-1180.png) · [Title error](evidence/stream-v1/unavailable-forms/browser/misread-1180.png)
+
+请给我看“濼”的甲骨文。 The 3.10M reader sees this as a picture, opens the entry and returns the oracle bone drawing as both pixels and a glyph stream. A second question can request a picture missing from the book. The reader checks the missing captions too. On a separate structured [dictionary comparison](evidence/stream-v1/visual-quotation/), it answered **433 of 512** requests against 356 for a general writer with the same book. It quotes one field and cannot explain an origin in prose.
+
 **[Read a photo and save the answer and original glyphs](evidence/stream-v1/answer-scene/#install)** · [中文使用方法](evidence/stream-v1/answer-scene/#中文使用方法) · [Browser screenshot](evidence/stream-v1/answer-scene/browser/screen-en-A.png)
 
 The bilingual reader returns two images. On 4,525 English and Chinese questions, it located **2,562 exact answers** on the right part of the photograph. The earlier search located 1,773 with the same writer. Check both images. The reader can [spell MERCER](evidence/stream-v1/answer-scene/examples/mercer/answer.png) while [pointing at STREET](evidence/stream-v1/answer-scene/examples/mercer/evidence.png).

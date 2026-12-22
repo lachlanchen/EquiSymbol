@@ -6,6 +6,12 @@
 
 The 8B guide covers the conversation window, a whole research page, a scene photograph and selection among four printed or illustrated alternatives. Both sizes accept the same stored marks. Each uses its own verified checkpoint and local server.
 
+## A character atlas on CPU
+
+**[Ask for a historical drawing on CPU](evidence/stream-v1/unavailable-forms/#run-locally)** · [中文使用](evidence/stream-v1/unavailable-forms/#中文使用) · [Original glyph](evidence/stream-v1/unavailable-forms/browser/returned-1180.png) · [Title error](evidence/stream-v1/unavailable-forms/browser/misread-1180.png)
+
+请给我看“濼”的甲骨文。 The 3.10M reader sees this as a picture, opens the entry and returns the oracle bone drawing as both pixels and a glyph stream. A second question can request a picture missing from the book. The reader checks the missing captions too. On a separate structured [dictionary comparison](evidence/stream-v1/visual-quotation/), it answered **433 of 512** requests against 356 for a general writer with the same book. It quotes one field and cannot explain an origin in prose.
+
 ## The smaller reader
 
 [中文指南](#直接输入问题) · [Examples with saved answers](https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/follow-ink/examples) · [Model and evaluation](https://github.com/lachlanchen/EquiSymbol/tree/main/models/glyph-stream/follow-ink)
