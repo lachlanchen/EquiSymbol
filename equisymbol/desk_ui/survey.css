@@ -1,0 +1,135 @@
+.diagram-panel[hidden],
+.diagram-choices[hidden],
+.diagram-note[hidden] {
+  display: none;
+}
+.diagram-panel {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #ccd8d2;
+  border-radius: 12px;
+  background: #f4f8f5;
+}
+.diagram-row,
+.diagram-choices label {
+  align-items: center;
+  display: flex;
+  gap: 9px;
+}
+.diagram-row label,
+.diagram-choices span {
+  font-size: 13px;
+  color: #2a5045;
+  font-weight: 600;
+}
+.diagram-row select,
+.diagram-choices input {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 1 1 0;
+  padding: 8px;
+  border: 1px solid #bdcec6;
+  border-radius: 7px;
+  background: #fff;
+  color: #193b32;
+  font: inherit;
+  font-size: 14px;
+}
+.diagram-row button {
+  padding: 9px 14px;
+  background: #205954;
+  color: white;
+  white-space: nowrap;
+}
+.diagram-row button:disabled {
+  color: #566963;
+  background: #dce7e1;
+}
+.diagram-choices,
+.survey-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 9px;
+}
+.diagram-choices span {
+  width: 12px;
+}
+.diagram-note,
+.survey-explain {
+  margin: 7px 0 0;
+  color: #506b61;
+  font-size: 13px;
+}
+.survey-explain {
+  padding: 8px 0;
+  cursor: pointer;
+}
+.survey-explain .request {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  margin: 12px 0;
+  object-fit: contain;
+}
+.survey-menu {
+  margin: 0.45em 0 0;
+  padding-left: 1.6em;
+  text-align: left;
+  list-style-type: upper-alpha;
+  overflow-wrap: anywhere;
+}
+.survey-strip {
+  border-radius: 13px;
+  border: 1px solid #cedcd6;
+  background: white;
+  padding: 11px;
+  min-width: 0;
+}
+.survey-strip:only-child {
+  grid-column: 1/-1;
+}
+.survey-strip.issued {
+  background: #f2fbf5;
+  border-color: #94b9ad;
+}
+.survey-strip .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.survey-strip .actions button {
+  margin: 0;
+  font-size: 13px;
+  padding: 6px 9px;
+}
+.survey-ink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  margin-top: 7px;
+  background: white;
+  border-radius: 6px;
+}
+.survey-ink img {
+  max-width: 100%;
+  max-height: 140px;
+  object-fit: contain;
+}
+@media (max-width: 630px) {
+  .diagram-row {
+    flex-wrap: wrap;
+  }
+  .diagram-row label {
+    flex-basis: 100%;
+  }
+  .diagram-choices,
+  .survey-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .diagram-row button {
+    padding: 9px;
+  }
+}
