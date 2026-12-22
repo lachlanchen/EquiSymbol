@@ -1,0 +1,33 @@
+# Which part of a photograph answers a question?
+
+[Training](../conditional-ink/protocol.md) · [Geometry and source images](../bilingual-evidence/method.md) · [EST-VQA scoring code](https://github.com/xinke-wang/EST-VQA/blob/533eb7aad1dbb4610a0179ff8d4135fc19d998ac/eval.py)
+
+## A failure of the unit of prediction
+
+On [earlier English photographs](../glyph-reentry/), a correctly spelled answer and an available qualifying crop still left 24 questions where a reader selected the wrong mark. The new [conditional reader](../conditional-ink/) has already been trained. It predicts a distribution on the grid of a photograph. Every eligible site can issue an original region, with no spelling needed. The present question concerns its final decision. If several sites agree about the same physical ink, a single higher peak on a different word can still win. Which output should a language model use when the correctness of a glyph depends on its physical extent?
+
+We register after the training of the conditional reader and before any test predictions or grades on the new English and Chinese photographs. We change only the action chosen from its retained field. The population, neural weights, questions, photos, proposals, writing and transfer tests remain fixed. No fitted constants, reconstruction from spelling, further writer calls or test-specific tuning.
+
+## One action, many locations that would count as correct
+
+A site predicts a rectangle in original integer edge coordinates. Treat the displayed rectangles themselves as possible targets, with probability proportional to the site weights. For each possible action sum the mass on targets that would pass the released physical criterion. For two rectangles this is intersection area at least half the area of the convex hull of their union. Choose the rectangle with largest total mass. Prefer higher original site logit in ties, then earlier position in raster order. Use all the original sites as potential actions. Never merge their pixels or invent edges.
+
+The score law is explicit. Subtract the maximum of the stored logits after promotion to binary64, exponentiate in NumPy, multiply by two to the power 48 and round down to integers. A zero weight can still be a useful action. Give a bound for replacing the unrounded finite weights by this law. A latent site is a proxy for a true polygon. Neither calibration nor correct orientation follows from the loss. We will measure actual errors on annotated polygons.
+
+This is an instance of [minimum Bayes risk decoding](https://aclanthology.org/2025.acl-long.793/). Related work optimises [expected intersection over union for segmentation](https://openaccess.thecvf.com/content_iccv_2015/papers/Ahmed_Optimizing_Expected_Intersection-Over-Union_ICCV_2015_paper.pdf) and [averages detected boxes](https://arxiv.org/abs/1910.13302). Here a successful action can cover several different readings. The target metric dictates which sites share credit. We will also derive an exact computational shortcut for this overlap test on glyphs.
+
+## Comparison on the same photographed questions
+
+Use all 4,525 test questions in source order with all 4,000 original photographs. Keep every failed reading. Compare the action to the original highest site in each of three fields.
+
+1. **Question** sees the photograph and the question in print. It works independently of the language backbone. Primary endpoint is the fraction of physical hits.
+2. **Full** uses the question map from the large reader and the new photograph field with its written reply. This is the previously specified combined field. Primary endpoints are physical hits and the released combined score.
+3. **Two strips** uses the new network's question and answer observations, subtracting the common image field once. It needs a generated reply. Report both endpoints separately.
+
+For each field give a control which sums probability on identical rectangles alone. As a question control exchange the printed question without changing the picture. For Full exchange only the issued image of the spelling. Use the existing donors. Report whether the method recovers a location when the writer spells incorrectly. Spellings used for credit stay fixed. This experiment cannot improve transcription. In the independent Question path give no spelling credit. Score using the established rule, reporting strict stopped answers with hits, geometric scores and original-polygon proposal ceilings separately.
+
+Seal all choices with references still closed, after the earlier predictions have been verified but before the original grading in either language. Validate actual cropped pixels and publish aggregate evidence. Use the original paired percentile procedure, sampling photographs with replacement 10,000 times, retaining all their questions, with PCG64 seeds 1200465 overall, 1200466 English and 1200467 Chinese. Report all gains and losses. Also give the portion of changes uniquely attributable to overlap beyond identical rectangles. For the independent rule to replace the original require positive lower limits on physical hits against the highest site, identical-only and exchanged inputs in **each language**. Make the separate Full decision against the corresponding three controls on **both endpoints in each language**. Keep the previous method for any failed conjunction. Report Two strips descriptively. All intervals are conditional on the fitted networks and the released test sample design.
+
+Independently verify the winning decisions. On the first question of the first 32 distinct photographs in each language do a full native pair search and a matched fast search with the Question field. Time the two orders alternately across the 64 cases, including conversion to masses and geometry preprocessing, excluding neural feature extraction, image decoding and export common to both. After one untimed pass, report five passes, exact counts of evaluated pairs, disagreement, time and host memory. Require identical winners and masses and a paired positive lower limit on time saved before recommending the acceleration. Verify every evaluation query against an independently implemented solver and all selected output hashes, with a separate public interface for original pictures. Disclose packaging, throughput and limitations separately.
+
+One CPU, 12 GiB RAM maximum, zero swap, two hours per stage. Reuse the authenticated CPU observations from the trained model, never evaluate this reading on an additional hidden variant or select a coefficient from the outcomes. Preserve all results, including negative differences.
