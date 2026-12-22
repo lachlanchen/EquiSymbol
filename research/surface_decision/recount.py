@@ -142,6 +142,7 @@ def timing_check(ref, batch):
 
 def main(pin):
     t = s.begin("recount")
+    metrics.converter()  # Register the same verified local wheel as the reference scorer.
     doc, b = s.read("result", pin)
     rows, truth, probes, dense, h, params, times = score.open_all(
         doc["seal"], *doc["predecessors"], doc["timing"]
