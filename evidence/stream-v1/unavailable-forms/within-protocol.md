@@ -1,0 +1,11 @@
+# Does the reader need to know which entry it opened?
+
+[Full census](protocol.md) · [Source counts](source.json)
+
+The census of images found drawings under just three of the six headings. A reader could reject all requests for the other three independently of the page. We specify this supplemental check after seeing the inventory, while the primary responses are being collected and before inspecting outcomes. It will neither change the reader nor decide which one to release.
+
+Restrict to the three captions represented somewhere in the edition (oracle bone, bronze inscription, seal script). All three can be missing from an individual page. Preserve both question languages separately. Use the full 1,628 typed requests per caption, and separately report the damaged subset. Give equal weight to a correct return given presence and a correct explicit rejection given absence. Both still require opening the correct entry. Show each caption and their union. For each sample report the actual changes from issuing the original response whenever possible, with no model replay.
+
+A stronger comparison gives a decision rule the **true requested caption**, but no information about which page has been opened. It may always pass the original reply or always decline for each caption. Select these three actions in hindsight, separately for each language and presentation. Sum the larger of the two weighted correct counts for each caption before dividing by two. This bounds the performance of every such rule, including random mixtures. It even permits separate choices of actions in every bootstrap draw. It does not bound a reader that uses the subject, the confidence of the opening or the contents of the page.
+
+Report the original missing-caption rule and pooled alternative minus this envelope. In a secondary analysis resample the titles 10,000 times with replacement (PCG64 seed 1200460, same indices for both languages). Preserve all three captions, refit the envelope on each draw, and report percentile intervals on the union with its own class denominators. Skip and count draws without both conditions. Include any failures and negative results. No new training, outputs, thresholds or release conditions. Use the frozen decisions only, on one CPU core with at most 2 GiB, zero swap and five minutes.
