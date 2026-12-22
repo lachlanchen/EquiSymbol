@@ -86,3 +86,23 @@
     height: 62px;
   }
 }
+@media (max-width: 690px) {
+  #desk .inspect-controls {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #desk .inspect-controls > span {
+    grid-column: 1/-1;
+  }
+  #desk .inspect-controls button {
+    grid-column: span 2;
+    padding-inline: 4px;
+    margin: 0;
+    min-width: 0;
+    height: 100%;
+  }
+  #desk .inspect-controls button:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+}

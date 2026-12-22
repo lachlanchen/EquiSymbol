@@ -83,6 +83,11 @@
     prices.disabled = !page || !online || busy;
     sample.disabled = !online || busy;
   }
+  const count = by("pageCount");
+  new MutationObserver(() => {
+    if (count.textContent === "1 regions") count.textContent = "1 region";
+    if (count.textContent === "1 glyphs") count.textContent = "1 glyph";
+  }).observe(count, { childList: true });
   const obs = new MutationObserver(sync);
   for (const node of ["send", "seen", "fileBox"])
     obs.observe(by(node), {

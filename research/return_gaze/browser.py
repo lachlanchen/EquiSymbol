@@ -137,7 +137,10 @@ def verify(result, prior, repeat, folder):
             and im.convert("RGBA").tobytes() == page.convert("RGBA").tobytes()
         )
     assert (folder / "question.eqg").read_bytes() == (
-        s.T / "examples/en-K/question/glyphs.eqg"
+        c.check(
+            c.BASE / "coupled-reading/examples/question.eqg",
+            "0bb0bc4cbd15fc1119b466f4ee602c9fca097d324a0f87fc9d4eeb298c302d24",
+        )
     ).read_bytes()
     assert result["plain"]["route"]["sight"] and result["plain"]["receipt"][
         "packet"
@@ -158,6 +161,9 @@ def main(protocol, product, previous):
     b = {
         str(s.A / "protocol.md"): protocol,
         str(s.T / "product.json"): previous,
+        str(
+            c.BASE / "coupled-reading/examples/question.eqg"
+        ): "0bb0bc4cbd15fc1119b466f4ee602c9fca097d324a0f87fc9d4eeb298c302d24",
         str(s.REREAD / "product.json"): product,
     }
     c.verify(b)
@@ -246,6 +252,10 @@ def main(protocol, product, previous):
     c.verify(b)
     log = dict(
         stage="browser",
+        earlier=dict(
+            report="03af5b2ca004899173e6278308cfead471b0765f2b606dc47d3d157160a90e2d",
+            failure="Historical station question packet was saved by the desk comparison, not by the first locator.",
+        ),
         bindings=b,
         installation=inventory,
         product=product,
