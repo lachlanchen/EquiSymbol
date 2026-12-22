@@ -126,3 +126,27 @@ def test_projector_only_and_cleanup():
     assert SIZE == 118784 and SIZE * 100 < 12124160
     with pytest.raises(ValueError):
         Transport({**params, "bias": torch.zeros(9)})
+
+
+def test_full_classifier_addresses():
+    from research.ink_transport import replay
+
+    x, t, m, y, w, k, stats, _ = setup()
+    params, _ = solve.solve(stats, "state", 2)
+    layer = torch.nn.Linear(8, 151936, bias=False, dtype=torch.bfloat16)
+    net = SimpleNamespace(lm_head=layer.eval().requires_grad_(False), training=False)
+    with torch.inference_mode():
+        rec = replay.compare(net, Transport(params), x.bfloat16(), y)
+        assert rec["scores"] == len(y) * 151936
+        assert 0 <= rec["actual_hits"] <= len(y)
+        assert rec["max_state_error"] < 1e-5
+
+
+def test_hooks_refuse_nested_updates():
+    x, t, m, y, w, k, stats, _ = setup()
+    params, _ = solve.solve(stats, "state", 2)
+    layer = torch.nn.Linear(8, 17, bias=False, dtype=torch.bfloat16)
+    net = SimpleNamespace(lm_head=layer.eval().requires_grad_(False), training=False)
+    with Transport(params).enable(net), pytest.raises(RuntimeError):
+        with Transport(params).enable(net):
+            pass
