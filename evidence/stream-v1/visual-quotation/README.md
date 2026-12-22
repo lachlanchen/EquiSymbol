@@ -39,7 +39,13 @@ A [title model](method.md) estimates where one run of marks begins and ends. Dec
 
 [Training](fit.json) the 1,712,478-parameter locator took 15,360 updates over 49,152 training pictures, 983,040 presentations in all. The run took 480.4 seconds on one RTX 4090 D, peaked at 4.48 GiB allocated and measured 142.9 kJ across the board. This excludes the earlier selector and page detector fits and the cost of building the printed templates. The [local book](../shelf/) uses a 212,910,080-byte index, 110,539,648-byte image file and 70,834,708 bytes of working shape arrays. [CPU replay](service.json) matched all 1,024 replies and 20 separate command invocations. With the book open, reading from prepared question pixels through encoding took 82.3 ms at the median and 117.6 ms at the 95th percentile on one core. Fresh processes took 1.84–6.92 seconds. No language model runs in the compact path. These timings concern a specialised lookup.
 
-### Try a different book
+## How much smaller is the network?
+
+An [independent count of the parameter arrays](capacity.json) gives 3,099,907 parameters including the page detector, versus 2,133,774,157 for the earlier [adapted Qwen3-VL-2B writer](../consultation/free.json) alone. That is **688 times as many parameters in the earlier writer**. This lower bound leaves out its additional title machinery and counts its tied token table once. The detectors use identical weights. The parameter files occupy 12,452,948 and 4,280,127,092 bytes respectively, with different numerical precisions. The [counter](../../../research/visual_quotation/capacity.py) checks file digests, tensor extents and offsets, and separates running statistics and counters from parameters.
+
+The smaller system moves the content of each answer into the book. Both readers can consult that book. The compact reader has direct access to the fields as structured images, whereas the earlier writer had to read and write the value. The difference in size does not estimate a speedup, a reduction in total storage or the cost of training a general language model.
+
+## Try a different book
 
 After [installation](../unavailable-forms/) a local JSON file can supply a small book. Each title maps to an ordered list of one to nine rows. A row has a `label` and either `text` or `image`. Image paths resolve inside the folder containing the JSON file. A drawing may be unfamiliar. A new caption, language or layout may also be misread. The supplied data make this a lookup task.
 
