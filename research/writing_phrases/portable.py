@@ -86,6 +86,14 @@ def export(dest, pin):
     with TemporaryDirectory(dir=s.W) as path:
         full = Path(path)
         observed = audit.sample(restored, calls, full)
+        # The installation report adds the expected word's membership after sampling.
+        with np.load(terms, allow_pickle=False) as inventory:
+            vocabulary = set(inventory["names"].tolist())
+        for entry in observed:
+            label = entry["expected"]
+            entry["expected_in_training"] = (
+                label in vocabulary if len(label) == 4 else None
+            )
         if same(observed) != same(study["cases"]):
             raise ValueError("Different emitted word")
         replayed = {
