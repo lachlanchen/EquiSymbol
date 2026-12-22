@@ -1,0 +1,33 @@
+\suppheading{Subtracting a shared scene preference}
+Each site in an $80\times80$ field predicts a box and a scene logit $u_i$. Five samples along the box's longer axis enter the visual features. Two unit keys $f_i,g_i$ interact with the printed question $a$ and written reply $b$. We train the scene and its two conditional readings, $q_i=u_i+16 f_i^\top a$ and $y_i=u_i+20 g_i^\top b$. Replacing $q_i$ by $u_i+1.35\log L_i$ uses the writer's affinity $L_i$ with this box. All 16,080,202 parameters of the optical field were trainable, starting from the scene detector and a visual word matcher. The 24 passes included 464,832 examples in 19,368 updates. A single RTX 4090 D took 40.2 minutes including restoration and verification. This excludes earlier training and the 8B writer.
+
+\microheading{Dependence between the two readings}
+Fix a photograph and suppose a strictly positive law $P$ on sites $i$ and two observations $a,b$. The product $Q(i,a,b)=P(i,a)P(i,b)/P(i)$ retains each site--observation marginal. Its log posterior over sites is the sum of the single-observation log posteriors less the scene log prior, up to a constant. Equivalently, in an additive model for free energies, two perturbations of the same reference add to $E_a+E_b-E_0$. Subtracting the reference removes its second copy. With calibrated scores the combination is exact under conditional independence. More generally the chain rule gives
+\[
+  \mathbb E_{a,b}D(P(i\mid a,b)\,\Vert\, Q(i\mid a,b)) =
+  I_P(a;b\mid i)-D(P_{ab}\Vert Q_{ab}).
+\]
+The \sourcefile{research/formal/ConditionalInk.lean}{proof} assumes neither that these independence conditions hold in a reader nor that the network is calibrated. Between $q_i+y_i$ and $q_i+y_i-u_i$ every pairwise difference is affine. An identical strict winner at both ends remains a strict winner throughout, even under absolute score errors smaller than half the lesser margin. With the writer map this applied in 2,987 cases, including 887 misses.
+
+\microheading{Measured effect}
+Counting the scene once improved joint accuracy by 1.50 points [0.93,2.11] with the map and by 0.29 points [$-0.28$,0.86] with the two strips alone. With the earlier proposals, letting a separate recogniser revise the writing reduced correct spellings to 3,428.
+\suppheading{Predicting the effect of an unseen reply}
+The training answer can supply information without becoming a test input. Following the principle of \href{https://arxiv.org/abs/2301.08243}{predicting a hidden representation}, we learned a correction on a coarser lattice, keeping the question probabilities within each $5\times5$ block. The target gives equal weight to the annotation density and the distribution obtained by revealing the printed training answer alone. The loss compares block masses. Under forward divergence the optimal masses average the targets conditional on the available observations. Under reverse divergence they normalise the geometric means. These objectives can favour different crops.
+
+We trained 191,105 parameters from the same initialisation for 18 passes per condition. Including frozen visual features gives 38,327,883 parameters. The table reports location hits across all questions. None of these methods needs the writer at inference.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Location rule & English & Chinese & All\\
+\midrule
+\rowsfrom ./xonce.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Predicting the hidden reply effect lost 0.40 points against direct location supervision [$-0.95$,0.15]. The last three rules separately \sourcefile{evidence/stream-v1/accepted-ink/}{learn which regions can count} with a smaller update. With a fixed reference worth half a hit, returning a crop above half estimated correctness earned $-450$ points at $+1$ per hit, $-1$ per miss and zero for declining.
+
+\microheading{Choosing a region}
+Maximising predicted credit under the field instead of returning the peak reduced hits from 2,946 to 2,790 with the map and reply, 2,561 to 2,417 with both strips and 2,169 to 2,084 with just the question. On 64 photographs a \sourcefile{evidence/stream-v1/surface-decision/timing.json}{bound on overlap} cut pair tests from 723,817,440 to 5,509,724, speeding up this extra decision 28.68 times with no change in answers. We retained the peak.
+
+On 464 pairs with two questions on the same photograph, \sourcefile{evidence/stream-v1/separate-words/}{separating the two returns} raised pairs with two hits from 90 to 110 but reduced individual hits from 381 to 374. Rereading on CPU moved one crop edge by one pixel without changing any credits.

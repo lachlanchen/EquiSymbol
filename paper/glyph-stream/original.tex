@@ -1,0 +1,24 @@
+\suppheading{Which questions admit visual quotation?}
+Some questions ask for one field of an entry, even when it contains a sign with no character code. Such a question defines a test for a visual reader. If the book replaces a picture without changing the caption or layout, the reader must be able to return the replacement.
+
+\microheading{A condition on the writer}
+Fix the question and captions, and index the fields by a finite nonempty set $I$. A total writer $R_X$ returns one element of $X$ from a page $v:I\to X$. Suppose $b(R_X(v))=R_2(b\circ v)$ for every binary test $b$ and every such page, including a page carrying its own addresses. Set $j=R_I(\mathrm{id})$. Testing the latter page with $b\circ v$ gives $b(v(j))=b(R_X(v))$. The indicator of $v(j)$ now forces $R_X(v)=v(j)$. Every fixed projection has this property. Even every injective renaming would miss an equality test that changes the selected address when two marks merge.
+
+With stochastic writers and absolute error at most $\epsilon$ in each such comparison, the two binary pages are still identical. The triangle inequality bounds the difference in probability of any event from the pushforward of the address law by $2\epsilon$. This \sourcefile{research/formal/VisualQuotation.lean}{checked argument} follows the evaluation at the identity in the \href{https://stacks.math.columbia.edu/tag/001P}{Yoneda lemma}. It places no lower bound on the probability of choosing the right address. In our implementation the choice is independent of the values. Across 1,024 requests, 3,112 substitutions of two unfamiliar marks recovered the selected addresses.
+
+\microheading{Learning the title}
+A network reads the printed request through contrast and local contrast normalisation. It assigns the run from mark $i$ to $j$ a log weight $a_i+b_j+\sum_{k=i}^j h_k$. As in a \href{https://faculty.washington.edu/gdrobny/Lecture453_7-14_Zipper-Bragg-Zimm.pdf}{single helical stretch}, there is a cost for the boundary and a contribution from each site. These scores have learned units. With $H_j=\sum_{k\leq j}h_k$, a prefix maximum of $a_i-H_{i-1}$ plus $b_j+H_j$ finds the best interval ending at $j$. A prefix sum of the exponentials likewise gives its normaliser. The 1.71M locator saw 983,040 pictures in 15,360 updates on 49,152 training images. A frozen reader compares the question with the pictured captions. We transmit the chosen field in its original pixels.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Response&Single /512&Both /256&All four /128\\
+\midrule
+\rowsfrom ./xoriginal.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Each earlier entry had two questions under two print conditions. With the same title reader, quoting added 114 successes and lost 23 relative to the full page writer. The interval reader gained 120 and lost 43, a net 15.0 points [9.0,21.3], resampling entries within collection. Including layout it has 3,099,907 parameters, against 2,133,774,157 for the earlier adapted writer alone. Both consult the book. Quotation requires access to its fields. The \sourcefile{evidence/stream-v1/visual-quotation/capacity.json}{688-fold parameter ratio} excludes non-neural assets and says nothing about conversational ability. With the book open, median latency over 1,024 requests from prepared pixels to encoded reply was 82.3 ms on one CPU core.
+
+Across further entries the interval reader answered both questions on 113 of 128 presentations for English words and 42 for Chinese forms. In the latter, 70 wrong openings all selected Latin letters in English requests. Supplying the right page left 53 of 256 form requests wrong. Exchanging questions left no pairs correct. The \sourcefile{evidence/stream-v1/visual-quotation/README.md}{second sample} changes entries and retains the question conventions.

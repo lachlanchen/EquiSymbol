@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{Changing the coordinates used to write}
+A smaller update could change the last state of the reader, once per decision, without changing what it attended to during the first reading. We restored the \sourcefile{evidence/stream-v1/ink-transport/protocol.md}{same training course} of 32,768 histories. Each of the 589,192 steps, including stops, gave a printed state $x$ and a typed target $t$. Steps shared the weight of the request equally. We fitted
+\[
+                          x \ \mapsto\ x+b+(xU)V ,
+ \quad U\in\mathbb{R}^{4096\times14},\quad V\in\mathbb{R}^{14\times4096}.
+\]
+State predicted $t-x$ by ridge regression. Odds measured squared error in differences between the mean logits of writing actions that share a visible beginning. We averaged the corresponding covariance matrices across four resolutions. Each criterion has a closed reduced-rank solution. The \sourcefile{research/formal/InkTransport.lean}{proof} compares orthonormal row bases in whitened coordinates, conditional on the factorisation. A separate \sourcefile{evidence/stream-v1/ink-transport/replay.md}{numerical check} covers deployment.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Reader & Print & Type & Passage & Book & En--Zh & Zh--En & Chart & Science \\
+\midrule
+\rowsfrom ./xtransport.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The first scores give mean credit in per cent across 5,000 questions shown in print and type on the same 3,166 photographs. The rest use print. Both responses must match on 256 passage and 64 book pairs. Translation uses mean character F score. The final columns count answers on 24 charts and 24 science questions. Every reader used the same evaluation sets. The update falls from 12,124,160 to 118,784 parameters. The frozen network still has 8,767,123,696 parameters.
+
+\microheading{What travels from type to print?}
+On printed questions State gained 1.27 points over Original [0.86,1.71]. On typed questions it gained 0.61 [0.28,0.95]. Odds trailed State on print by 0.41 [0.17,0.66]. Neither small update met the one-point allowance against Ink on print. State recovered only three additional complete passage pairs against the original 23. Ink recovered a net 77. We reused all four earlier conditions and repeated scoring from the issued packets for all \sourcefile{evidence/stream-v1/ink-transport/recount.json}{79,626 responses}. Earlier results were known.
+
+\microheading{Computation}
+After the common 3,915 s prefix pass, forming the moments took 863 s with model setup and fitting both maps took 49 s on one CPU. The two inference runs took 3,053 and 3,029 s. Holding the batch shape fixed resolved an initial numerical discrepancy. Repartitioning changed some internal values and no decisions on the 384 checked positions for either map.

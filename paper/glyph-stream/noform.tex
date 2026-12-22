@@ -1,0 +1,25 @@
+\suppheading{When an entry lacks the requested picture}
+A missing picture is a property of the book. We used all 1,628 titles of a \sourcefile{docs/forms.html}{Commons edition}, with 814 oracle bone drawings, 1,076 bronze and 1,586 seal. We asked for each of six periods in two fixed sentence frames, one per language, also simulating damaged print on the first 64 titles by hash. Exposure to these signs, captions and illustrations during training is possible. This is an audit of the reader on the edition itself.
+
+\microheading{Withholding an attribution}
+A visual network predicts the title. A second compares the question with the pictured captions. We kept scores for all visible fields and also scored the absent captions printed in the same style. We returned the original drawing only if it beat all absent captions. A correct refusal requires opening the right page. An answer also requires the right caption, original image address and lossless glyph. Failure to open always counts as wrong.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Six periods}&\multicolumn{2}{c}{Three periods}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+&Right&Refused&Removed&Errors&Period&Page\\
+\midrule
+\rowsfrom ./xnoform.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Right and Refused give successes among present and absent requests. Removed counts false returns on absent requests eliminated by the check. It eliminated no correct answer. Errors counts remaining wrong pictures sent to the reader. All five followed wrong openings. On prepared questions, the median cost of selection and encoding on one CPU core was 68.5 ms. Testing the missing captions took 11.7 ms at the median.
+
+\microheading{A comparison exploiting the inventory}
+Three periods were entirely missing. After counting the inventory and before inspecting outcomes, we \sourcefile{evidence/stream-v1/unavailable-forms/within-protocol.md}{specified a comparison} on the other three alone. The last columns average the two conditional success percentages. Let $c_j,d_j$ count correct original quotations and possible correct refusals for requests of period $j$, with $P,A$ the total present and absent. A gate told the requested period but nothing about the entry cannot exceed $\frac12\sum_j\max(c_j/P,d_j/A)$. Each term is linear in the probability of passing the reply. The optimal rule here always declines for oracle and bronze and passes for seal. Conditioning on the actual page gained 28.59 percentage points in each language in ordinary print [27.85,29.38], refitting the rule in each of 10,000 resamples of headings.
+
+\microheading{One answer for several missing captions}
+At the correct page, suppose the true conditional probabilities have maximum $x$ among visible forms, maximum $u$ and sum $y$ among $k\ge1$ missing forms. A decision with unit credit should compare $x$ with $y$. Comparing $x$ with $u$ costs at most $(k-1)/(k+1)$, since a loss requires $u<x<y$, hence $y\le kx$ and $x+y\le1$. Equal missing masses just below one visible mass approach equality. This \sourcefile{research/formal/UnavailableForms.lean}{sharp bound} concerns ordinary accuracy under known probabilities. Neither calibration nor an improvement in balanced accuracy follows. Pooling the estimated probabilities gave the same outcomes on these \sourcefile{evidence/stream-v1/unavailable-forms/README.md}{20,304 requests}.

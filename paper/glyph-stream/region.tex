@@ -1,0 +1,22 @@
+\suppheading{A photograph, a written question and a reply}
+\href{https://openaccess.thecvf.com/content_CVPR_2020/papers/Wang_On_the_General_Value_of_Evidence_and_Bilingual_Scene-Text_Visual_CVPR_2020_paper.pdf}{Wang and colleagues} ask for both a short answer and the scene text that supports it. Their table gives 5,014 test questions. The \sourcefile{evidence/stream-v1/bilingual-evidence/edition.md}{released files} contain 4,525 on 4,000 photographs, including 1,995 classified as English and 2,530 as Chinese by the published procedure. We include them all. None duplicates a decoded training photograph. Training wording recurs in 1,717 test questions. Exposure in pretraining is unknown.
+
+\microheading{Two outputs}
+The adapted 8B reader writes a short glyph stream. The localiser returns another, a rectangle of unaltered source pixels. A hit requires an intersection covering at least half the convex hull of the reference and returned regions. A joint success also requires the exact normalised answer at a natural stop. Credit averages thresholded character similarity multiplied by the hit, on a scale of 100, using the released evaluator. The 36.4M small reader writes its own answer. All other joint scores use the same writing, correct on 3,536 questions. They include its full cost even when the localiser never sees it.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Hits}&\multicolumn{3}{c}{Joint}&\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Evidence&English&Chinese&English&Chinese&All&Credit\\
+\midrule
+\rowsfrom ./xregion.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The earlier system compares up to 96 proposals. The new one scores up to 6,400. A map comes from the writer's internal visual states. Marks come from its displayed answer stripped of character identities. Other marks belong to a different photograph in the same language.
+
+\microheading{Sources of the gain}
+The new map and marks together improved joint credit by 17.44 percentage points [16.00,18.92] over the earlier map and marks. This comparison changes the rectangles and features as well. Holding the new rectangles and map fixed, supplying the reply added 9.50 points [8.42,10.61]. Intervals use 10,000 paired resamples of photographs. Each carries all its questions. The original \sourcefile{evidence/stream-v1/bilingual-evidence/recount.json}{candidate} and \sourcefile{evidence/stream-v1/conditional-ink/recount.json}{dense} counts were checked with integer coordinates and rational intersections.

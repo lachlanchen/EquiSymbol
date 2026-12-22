@@ -1,0 +1,20 @@
+\mainpage
+\suppheading{When does a word need its surroundings?}
+A local feature can identify what the word is written on. A second pass through a frozen \href{https://arxiv.org/abs/2304.07193}{DINOv2-S/14} supplies a $32\times32$ field for the entire photograph. We combine its features around each proposal with the visual question and the geometry used in the small reader. The answer remains a piece of the photograph. The selector never receives a transcription.
+
+\microheading{Contrast under mixing}
+Suppose that a patch with fractional coverage $h_i$ has response $x_i=b+h_i d+e_i$ for an unknown background $b$ and contrast $d$. For $d^2+\sum_i e_i^2\leq 1$, put $v_i=h_i-\bar h$ and $D=1+\sum_i v_i^2$. The estimate $\sum_i v_i x_i/D$ has worst squared error $1/D$ by Cauchy--Schwarz. At $d=\pm1/\sqrt D$, both signals yield a zero field by taking $b=-\bar h d$ and $e_i=-v_i d$. They meet the energy constraint, so \sourcefile{research/formal/SurroundReading.lean}{no estimate can improve the bound}. The assumption may fail for contextual features.
+
+\microheading{Six inputs and three interventions}
+We held initialisation, order and masking fixed within each of three seeds. Each fit used 16 passes over 11,129 training questions. Counts below give the first fit on 1,584 development questions. The last column gives the change in location accuracy in points from each row to Separation, averaged over three fits. Intervals resample 1,349 photographs. The last three conditions rotate the field, erase the question or substitute another one.
+\begin{center}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Features & Located & Spelled & Both & Location gain [95\% interval] \\
+\midrule
+\rowsfrom ./xlocality.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The local information improved joint accuracy by 2.86 points over print alone [1.69,4.03]. For location, ordinary area-weighted means inside and outside the word (Difference) outperformed the estimate with the worst-case guarantee (Separation). The latter gained 113 joint successes and lost 75 against the previous best small reader. Adding the scene encoder brought the \sourcefile{evidence/stream-v1/surround-reading/README.md}{total} to 36,388,207 parameters. Median latency increased from 36.5 to 46.9 ms for a new photograph. A further question took 6.3 ms. All 636 calls reproduced the recorded responses. The directory still yielded only one of 22 exit letters.
