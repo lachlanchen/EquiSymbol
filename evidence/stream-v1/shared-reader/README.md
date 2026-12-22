@@ -113,6 +113,19 @@ with opened() as reader:
 
 For a four-way request, supply a page and `--choose printed` with four occurrences of `--option` or `--option-file` in source order. Selection uses supplied alternatives. The exact input goes to `answer.eqg`, the rendered option to `plate.eqg` and the decision to `command.eqg`. With `--choose typed` the plate is a preview. Other experimental arrangements are described in the [diagram study](../diagram-coupling/protocol.md).
 
+## Does the installed reader agree with the experiment?
+
+In the [fresh installation test](result.json) the foreground reader processed **608 requests** individually using the [published weights](../ink-prediction/). Each experiment contributed one question on each of its first 32 distinct images. We compared the same inputs under the same conditions with the stored batched or prefix-sharing measurements. Labels played no part in the comparison.
+
+| Photograph, complete packet matches out of 32 | Original | Answer | Shuffled | Ink |
+| --- | ---: | ---: | ---: | ---: |
+| Pictured question | 31 | 32 | 32 | 32 |
+| Typed question | 32 | 31 | 32 | 32 |
+
+Stops agreed on all 256 free responses. The visible packets agreed on 254. Of 352 selections on [science diagrams](../diagram-coupling/), 345 agreed in option and pixels. All 128 single printed selections matched. On the typed sheets two Original, one Shuffled and one Ink choice differed. With Ink there was one difference in each of the three multiple-reading conditions. All four requests repeated after restoring the original weights matched the first run. The same visual input and model can yield a different reply when the numerical execution changes. The batch figures describe that execution.
+
+On one RTX 4090 D the Ink reader took a median 1.304 s for a free answer to a pictured question on a photograph, 0.620 s for a printed choice and 0.999 s for four crossed readings. Standalone restoration took 31.7 s. The process with all four settings took 710.5 s including restoration and verification, reached 18.88 GB allocated on the GPU and used 102 kJ measured at the whole board. The installed reader used a linked 17.55 GB pretrained snapshot, 162 MB of additional weight files across the checkout and 10.2 MB of repository software. These figures exclude the framework and system libraries.
+
 ## What passes between the eyes and the writer?
 
 The line reader proposes rectangles. A stream holds their pixels and a background with positions. Keeping the background means an unrecognised mark can survive a missed cut. A rectangle may cover several letters or part of one. The visual encoder reads the reconstructed image. For the question, a successful round trip through the known glyph alphabet allows a shortcut through the ordinary input vocabulary. Use `--image` for a photographed question, `--glyphs` for a saved strip or `--tokens` for the [encoded input format](../../../READING.md#save-an-answer-and-read-it-again). Put any of these next to `--text` to interleave them.
