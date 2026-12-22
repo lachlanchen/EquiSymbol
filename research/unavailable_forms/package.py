@@ -64,8 +64,14 @@ for name,m in list(sys.modules.items()):
     k=name.split('.')[0]
     if k in ('equisymbol','radial','research') and getattr(m,'__file__',None):
         modules.append(str(Path(m.__file__).resolve().relative_to(root)))
-assert not {'transformers','torchvision','tokenizers'}.intersection(sys.modules)
-print(json.dumps(dict(tests=out,modules=sorted(set(modules)))))
+assert not {'transformers','tokenizers'}.intersection(sys.modules)
+# Image routes use torchvision.ops.nms in scan_vision.decode.
+assert 'torchvision.ops' in sys.modules
+from importlib.metadata import version
+versions={k:version(k).split('+')[0] for k in ('torch','torchvision')}
+for k,v in versions.items():
+    assert k+'=='+v in Path('requirements-forms.txt').read_text().splitlines()
+print(json.dumps(dict(tests=out,modules=sorted(set(modules)),runtime=versions)))
 """
 
 
@@ -147,6 +153,7 @@ def run(service):
         bytes=sum(sizes.values()),
         sizes=sizes,
         source_modules=probe["modules"],
+        runtime=probe["runtime"],
         tests=probe["tests"],
     )
     print(
