@@ -1,0 +1,82 @@
+.evidence-tools[hidden] {
+  display: none;
+}
+.evidence-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #2a5045;
+  padding: 10px 0 0;
+  margin-top: 9px;
+  border-top: 1px solid #d7e1dc;
+}
+.evidence-tools .evidence-now {
+  background: #154b49;
+  color: white;
+  font-size: 14px;
+  padding: 9px 14px;
+  line-height: 1.3;
+}
+.evidence-tools .evidence-now:disabled {
+  background: #dce7e1;
+  color: #566963;
+}
+.evidence-reading .survey-strip.source {
+  border-color: #caada5;
+}
+.evidence-status {
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #6b4239;
+}
+.evidence-locator {
+  background: #f7faf8;
+  border: 1px solid #d3dfd9;
+  border-radius: 13px;
+  margin: 0;
+  overflow: hidden;
+}
+.evidence-overview {
+  display: block;
+  max-width: 100%;
+  max-height: min(392px, 45vh);
+  object-fit: contain;
+  margin: 0 auto;
+}
+.evidence-locator figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  color: #48635a;
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.evidence-locator figcaption code {
+  font-size: 12px;
+  color: #63384a;
+}
+.evidence-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.evidence-reading .save-marked {
+  margin-left: 8px;
+  font-size: 13px;
+}
+.evidence-reading .survey-strip.writing {
+  background: #f2fbf5;
+  border-color: #94b9ad;
+}
+@media (max-width: 430px) {
+  .evidence-tools button {
+    width: 100%;
+  }
+}
