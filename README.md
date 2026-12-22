@@ -6,7 +6,11 @@
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
-**[Open the visual reading desk](evidence/stream-v1/return-gaze/#install-on-one-gpu)** · [中文操作](evidence/stream-v1/return-gaze/#中文操作) · [Try the 36.4M reader on CPU](evidence/stream-v1/surround-reading/#try-it) · [Conversation guide](evidence/stream-v1/reading-desk/usage.md)
+**[Read a photo and save the answer and original glyphs](evidence/stream-v1/answer-scene/#install)** · [中文使用方法](evidence/stream-v1/answer-scene/#中文使用方法) · [Browser screenshot](evidence/stream-v1/answer-scene/browser/screen-en-A.png)
+
+The bilingual reader returns two images. On 4,525 English and Chinese questions, it located **2,562 exact answers** on the right part of the photograph. The earlier search located 1,773 with the same writer. Check both images. The reader can [spell MERCER](evidence/stream-v1/answer-scene/examples/mercer/answer.png) while [pointing at STREET](evidence/stream-v1/answer-scene/examples/mercer/evidence.png).
+
+**[Compare the earlier reading desk](evidence/stream-v1/return-gaze/#install-on-one-gpu)** · [中文操作](evidence/stream-v1/return-gaze/#中文操作) · [Try the 36.4M reader on CPU](evidence/stream-v1/surround-reading/#try-it) · [Conversation guide](evidence/stream-v1/reading-desk/usage.md)
 
 Which exit is shown for Li Yuen Street? The writer answers **C**. Its first look at the station directory points to **B**. Feeding the written glyphs back to a second visual network finds the [printed C](evidence/stream-v1/return-gaze/examples/en-C-returned.eqg). For Pedder Street the same change [loses a correct D](evidence/stream-v1/return-gaze/examples/en-D.png).
 
