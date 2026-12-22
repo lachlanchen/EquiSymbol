@@ -1,0 +1,36 @@
+# Can a small update intervene while the model is reading?
+
+[State and Odds](../ink-transport/result.json) · [Ink](../ink-prediction/result.json) · [Printed questions and earlier histories](../ink-prediction/protocol.md)
+
+On 5,000 questions about natural photographs State improved agreement from 75.12% to 76.39% with print, and from 83.40% to 84.01% with type. Its 118,784 parameters changed only the last representation before the model wrote. This did not recover the earlier reader's gain on passages. For 256 passages the original reader completed both questions on 23, State on 26 and the 12,124,160-parameter Ink update on 100. These are known scores. All comparisons on these questions are follow-up work.
+
+## Why change gains?
+
+The earlier [Ink learner](../ink-prediction/) used rank-32 corrections in ten blocks. A new representation can direct attention differently even if a change at the mouth of the writer cannot. We test what happens if the learner can change **only the gains of existing normalisations**. There is a gain before each attention and feedforward computation. The same small update affects every position and every image. No language switch, preselected answer, postprocessor, added retrieval, prompt change or transcription.
+
+[Zhao and colleagues](https://proceedings.iclr.cc/paper_files/paper/2024/hash/7cc16e8635e6f27c295355bd214ef8d8-Abstract-Conference.html) trained normalisation layers in adapting a language model to visual data. [Low-rank adaptation](https://arxiv.org/abs/2106.09685) economises on each weight perturbation. [RandLoRA](https://arxiv.org/abs/2502.00987) shows that a small trainable budget need not imply low matrix rank. We examine a more specific problem. How much of the benefit of predicting a visible reply on the previous data remains possible when changes must **redistribute sensitivity between channels** while preserving the component along the old gain vector?
+
+The analogy to [divisive normalisation](https://www.nature.com/articles/nrn3136) concerns the coupling among channels. The constraint we impose is a mathematical choice. It does not assert a biological model or imply preserved accuracy.
+
+## Single update
+
+Start from [exactly the same base](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct/tree/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b). Use the same 32,768 requests, the same 589,192 writing positions, the same latent predictions, credit for the correct action, and hierarchy of writing decisions as Ink. Keep the original order, effective batches of 16, one visit per example, and all 2,048 steps. Keep all other parameters frozen, including head-specific query and key normalisations and the final normalisation.
+
+For one gain vector $g$ of length 4,096 let
+$$
+u_i=\tanh(10z_i),\qquad \mu=\frac{\sum_i g_i^2 u_i}{\sum_i g_i^2},
+\qquad g_i' =g_i[1+0.1(u_i-\mu)] .
+$$
+
+Start $z$ at zero. Allocate 20 such vectors, totalling 81,920 fitted coefficients. The leading linear response to a local change has scale one before centring. In exact arithmetic the correction is orthogonal to $g$, and increases squared gain norm by at most one per cent. Every nonzero gain keeps its sign. Preserve the bfloat16 forward path in training, with binary32 optimisation and straight-through gradients through casting. Use the original AdamW schedule with the peak changed to 0.001 for direct changes to the gain factors. This is inside the 7B range in the [earlier normalisation study](https://arxiv.org/pdf/2312.11420#page=13). Keep the original warmup, decay shape, clipping, weight decay and moment parameters. Compare against the original recorded Ink condition. It cannot attribute the difference to centring or to the learning rate alone.
+
+Store just the terminal bfloat16 gains. Verify a clean reload and exact removal without touching the original snapshot. Check their maximum fractional displacement, rounding, the original directions and energy before and after storage. Compare against the explicit training expression on actual training inputs. For each normalisation report the local operator $B=W\,\mathrm{diag}(g'-g)$ on activations after root mean square normalisation before the projections. Stack the query, key and value matrices for attention, or gate and up matrices for the feedforward branch. Compute $E=\mathrm{tr}(B^\top B)$ and $H=\|B^\top B\|_F^2$ in binary64. If $E>0$, report $E^2/H$ and lower bounds on squared relative approximation error at ranks 14, 32 and 64. These describe local operators. The earlier update also changed other matrices. Neither the rank calculation nor matching a local operator predicts the effect on a whole answer.
+
+## Test and decisions
+
+Retain one full 8B reader. Before any target join, store the entire response paths, stops and output packets on both versions of every [TextVQA](https://arxiv.org/abs/1904.08920) validation question and on the same 3,271 other presentations. No corrected or filtered answers. Apply the intervention in both input modes. In the printed comparison the question enters only through a picture. Match the reference commands, source layout and history handling used in the earlier studies. Check that every decision passes through its image representation. For comparisons use the actual previous responses of Original, Ink and State. Repeat the original paired draws from the photographs, passages, entries and sentences (10,000 samples with the same seeds). Independently recompute both the outcomes and their comparisons from the archived outputs.
+
+* **Adapting to visible language.** Require the lower endpoints of the 95% intervals for improvement over Original and State to exceed zero both for printed questions about photographs and for the fraction of passages with both answers correct. Require a positive lower endpoint for the difference in both answers between the correct and exchanged passages. These tests ask whether the intervention helps where changing only the last coordinates fell short.
+* **Replacing the larger update.** Apply the earlier [substitution criteria](../ink-transport/protocol.md) verbatim. Test a further requirement for passages. Require the lower limit against Ink on both answers to exceed −6 percentage points, roughly a fifth of the earlier gain. Report both decisions. No claims about general chat from these criteria. Include chart and science answers, book pairs and translation in both directions. Report differences with actual loss counts and uncertainty even if a decision fails. No selection from intermediate checkpoints, further fitting or change of the public default from this trial. Unknown exposure in pretraining remains a limitation.
+
+Use one RTX 4090 D at up to 94% allocator allowance, one host core, 20 GiB host RAM, zero swap and one owner, for up to one hour of fit checks, two hours of training, one hour of rank and deployment checks and four hours of responses. Allow up to two hours, one CPU core and 12 GiB for each CPU stage. Reuse the exact frozen prefix, never count it as free. Include end-to-end elapsed time, restoration, peak allocation and board readings where available. Publish the fitted gains, implementation and aggregate receipts. Retain private answers, images and source text locally. Report all stopped attempts. A smaller change to a model is distinct from a smaller language model.
