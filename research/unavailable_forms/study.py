@@ -20,6 +20,14 @@ FILES = W / "packets.zip"
 RESULTS = A / "decisions.jsonl.gz"
 PHASES = ("source", "issue", "result", "recount", "service")
 TREE = {str(A / "protocol.md"): PROTOCOL, "docs/forms.html": atlas_book.PIN}
+TREE |= {
+    str(
+        A / "pooled.md"
+    ): "62e00bc849a409f787a8556abf7d3586f641202a1fbce136f2010152fceaae5f",
+    str(
+        A / "proof.json"
+    ): "c75f151704c3f44397bb102082e8aa5624601883040e4c39465c23b4c13dfe56",
+}
 LANG = ("en", "zh")
 
 
