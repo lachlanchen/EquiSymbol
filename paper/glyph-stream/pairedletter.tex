@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Does the word need a typeface?}
+An answer key encoded from a drawing may depend on its typeface. We encoded both prints of each possible answer at every update. We replaced the key in the phrase head by the mean of their two unit vectors, retaining its length. The reader still saw just one passage and wrote back in its original typeface. We held the initial state, 17,304 updates, order of the two prints and losses fixed. Training took 1,568 seconds on the same GPU.
+
+\microheading{A guarantee and its limit}
+Fix the context and weights. If the individual keys would give laws $p$ and $q$, the mean key averages their logits. Thus it implements a \href{https://arxiv.org/abs/2102.07081}{logarithmic pool} on words,
+\[
+ r_i=\frac{\sqrt{p_i q_i}}{A},\qquad A=\sum_j\sqrt{p_j q_j}\leq1.
+\]
+Against the mean of the two log losses the saving is $-\log A$ on \emph{every} word. Any competing law must reduce mass on some word and hence save less there. This \sourcefile{evidence/stream-v1/paired-letters/theory.md}{maximin guarantee} assumes the same inventory, excludes the character mixture and leaves top-one accuracy open. On the new fit the savings averaged 0.24 and 0.26 nats in the two collections, excluding two and five unsupported gaps respectively. Against pooling the earlier fit, mean loss on Out rose by 0.029 and 0.045 nats.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Correct & Dev sans & Dev serif & Out sans & Out serif\\
+\midrule
+\rowsfrom ./xpairedletter.tex
+\bottomrule
+\end{tabular}
+\end{center}
+All rows require the full expression without a list. Matching and opposite refer to the print of the scoring keys. The last two rows give independent word classifiers on each fit's context states. The pooled head used 255,296 parameters against 1,481,095 for either classifier and met a two-point margin against both in every panel. All eight paired intervals still favoured the classifiers.
+
+\microheading{What needed training?}
+In sans, the pooled head gained 1.75 [1.35, 2.14] and 0.88 [0.60, 1.15] points over the earlier matching head. Pooling just at inference recovered 357 of the net 402 extra correct expressions on Development and gave one more hit than the new fit on Out. The serif bank alone on the old weights exceeded the newly fitted pool on both sans panels. The data do not resolve a benefit of retraining for this outcome.
+
+The final mixture gained 3.30 and 2.47 points on the sans choices. Without options its character counts fell by 254 and 169 in serif. Both intervals included zero but these losses broke the predeclared release condition. The \sourcefile{evidence/stream-v1/paired-letters/README.md}{comparison} retains the old checkpoint.

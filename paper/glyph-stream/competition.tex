@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{When no unread crop can reverse the choice}
+We compared the same 96 sites per question with \href{https://arxiv.org/abs/2207.06966}{PARSeq}. Its authors list TextOCR as a training source. Exposure to these images is uncertain. We kept the writer's replies fixed, including 288 wrong spellings.
+
+\microheading{A common rule for different scales}
+Draw four sites independently from the map. The first draw with maximal recognition score wins. Choose the mode of that law exactly. If $w$ is a site's unnormalised weight, $T$ the total and $a,b$ the weights scoring strictly below and at most as high, its winning probability is
+\[
+  w(b^3+ab^2+a^2b+a^3)/T^4.
+\]
+The four terms correspond to the four possible winning positions. Higher visual similarity, class probability, edit similarity or spelling probability gives higher rank. The extra check ranks by spelling after combining the map and visual logits. The last row exchanges this spelling alone.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Found & Joint & Unseen & Both\\
+\midrule
+\rowsfrom ./xcompetition.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Found and Joint use all 1,584 questions. Unseen requires joint credit on 247 names absent from the local training labels. Both requires joint credit on both questions in 159 photographs with disjoint targets. Adding the check gained four joint successes and lost one (+0.19 points, 95\% interval $-0.06$ to $+0.50$). We keep the earlier match.
+
+\microheading{A sharp stopping test}
+Read in groups of eight by decreasing weight. For each rival put all unread scores in its least favourable configuration for the leader. If the rival already scores higher, put the unread scores between them. If lower, put all below both. A still unread rival can come first. The \sourcefile{evidence/stream-v1/visual-competition/method.md}{derivation and Lean proofs} cover ties and sharpness. Of 1,466 supported replies, 1,348 required no additional recognition. A further 118 replies had no supported spelling.
+
+The extra check used 1,280 region evaluations against 140,736 in full. Total time on one 4090 D fell from 48.67 to 1.27 seconds, excluding prior scores and export. Every winner matched. Changing batch shape perturbed scores on 118 requests. The equal-shape control reproduced every visited score. The \sourcefile{evidence/stream-v1/visual-competition/README.md}{comparison} records costs and paired intervals.

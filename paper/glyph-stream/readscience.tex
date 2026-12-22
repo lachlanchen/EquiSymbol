@@ -1,0 +1,21 @@
+\mainpage
+\suppheading{Does the science diagram change the answer?}
+On \href{https://arxiv.org/abs/1603.07396}{AI2D}, each question has four alternatives. We measured the index addressed by the response letter. With the adapted 8B reader we printed a question and its alternatives beside the original figure. In four readings we moved each alternative to every row. In one condition the printed letters stayed with their rows. In the other each alternative also took every letter once. We averaged the four scores for each alternative. A control changed only the diagram in this second condition.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Correct & All 3,088 & New sets 2,929 & No overlap 2,422\\
+\midrule
+\rowsfrom ./xscience.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns exclude any complete set of options and any single option shared with adaptation, respectively. Pretraining exposure is unknown. The intact diagram gained 846 choices and lost 106 against the exchanged image, a difference of 23.96 points [22.01,26.05] over 10,000 paired draws of 814 diagram clusters. Crossing gained 1.65 points over one sheet [0.68,2.64], but lost 0.13 against fixed letters [$-0.76$,0.49]. On one printed sheet adaptation gained two answers over the initial checkpoint.
+
+\microheading{What three readings can determine}
+Centre each set of four logits. Index alternatives by two bits. In reading $r$ let alternative $i$ take row $i\oplus r$ and letter $i\oplus\rho(r)$, where $\rho$ cycles the nonzero codes and fixes zero. The last unprinted coordinate is $t=i\oplus\rho^2(r)$. The four means at fixed alternative, row, letter and $t$ give an exact orthogonal decomposition of every centred table. Reconstructing a missing entry as the negative sum of its three companions at fixed $t$ incurs error $-4U_t$, where $U_t$ is the last coordinate mean. Thus a lead exceeding the range of $U$ preserves the winner under any one omission. The \sourcefile{research/formal/DiagramCoupling.lean}{Lean calculation} certified 2,468 decisions after all four reads. Omitting the last sheet changed 134 choices. Its lower limit of $-1.06$ points missed the $-1.00$ limit.
+
+\microheading{Independent execution}
+On 608 individual requests the \sourcefile{evidence/stream-v1/shared-reader/result.json}{installation} reproduced 254 of 256 free photo replies and 345 of 352 diagram choices from the original runs. On \sourcefile{evidence/stream-v1/survey-reader/README.md}{16 authored examples} free answers matched 14 targets on first reading, 15 with more detail and one with a different diagram. All 22 browser checks passed. Five filenames collided during capture. Verified duplicates from the same requests preserved the returned bytes.

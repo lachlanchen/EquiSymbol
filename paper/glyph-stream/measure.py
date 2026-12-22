@@ -4776,6 +4776,82 @@ def xfinishphrase(x):
     return rows,dict(intervals=[r["limits"] for r in records],cost=data["fit"]["train_s"],parameters=data["fit"]["parameters"],decisions=data["result"]["gates"])
 
 
+def xscience(x):
+    p="diagram-coupling/"
+    read=lambda k:x.load(p+k+".json")
+    a,b=read("result"),read("recount")
+    assert a["sealed"]==x.pins[p+"sealed.json"] and b["result"]==x.pins[p+"result.json"]
+    assert b["exact_integer_decomposition"] and b["matched"]==71024 and read("proof")["count"]==10
+    assert a["full"]["photos"]==814 and a["full"]["effects"]["stable"]==2468
+    assert a["full"]["contrasts"]["crossed-exchanged"]["gain"]==846
+    assert a["full"]["contrasts"]["crossed-exchanged"]["loss"]==106
+    assert a["decision"]["conditions"]["exchanged"]
+    assert all(not a["decision"][k] for k in ("shorter","transfer","crossed"))
+    terms=[("Printed once","printed"),("Fixed letters","conventional"),("Crossed letters","crossed"),("Other diagram","exchanged"),("Three sheets","omit3"),("Typed once","typed")]
+    counts=[[a[z]["metrics"]["ink/"+key]["correct"] for z in ("full","clean","strict")] for label,key in terms]
+    assert [v[0] for v in counts]==[2542,2597,2593,1853,2580,2600]
+    tables=[textrow(row[0],*items) for row,items in zip(terms,counts)]
+    app=x.load("shared-reader/result.json")
+    groups=[(name,g) for reader in app["readers"].values() for name,g in reader["groups"].items()]
+    assert sum(g["n"] for name,g in groups)==608
+    assert sum(g["same"]["index"] for name,g in groups if name.startswith("choice/"))==345
+    assert sum(g["same"]["packet"] for name,g in groups if name.startswith("photo/"))==254
+    d=x.load("survey-reader/result.json")
+    test=x.load("survey-reader/display.json")
+    assert [d["totals"][k]["hits"] for k in ("first","detail","different")]==[14,15,1]
+    assert test["matched"] and len(test["comparison"])==22 and len(test["downloads"])==66
+    assert len(test["same_digest_downloads"])==5
+    return tables,dict(differences=a["full"]["contrasts"],allocation=a["full"]["effects"],examples=d["totals"],deployment=app["tasks"])
+
+
+def xpairedletter(x):
+    path="paired-letters/"
+    d={k:x.load(path+k+".json") for k in "trial fit free frozen choices seal result recount service proof".split()}
+    for nxt,prev in zip(("fit","free","frozen","choices","seal","result","recount","service"),("trial","fit","free","frozen","choices","seal","result","recount")):
+        assert d[nxt][prev]==x.pins[path+prev+".json"]
+    assert d["fit"]["plan"]["steps"]==17304 and round(d["fit"]["train_s"])==1568
+    assert d["fit"]["parameters"]["binding"]==255296 and d["fit"]["parameters"]["table"]==1481095
+    assert d["proof"]["count"]==16 and d["seal"]["n"]==912870 and not d["service"]["eligible"]
+    assert d["result"]["gates"]==dict(deployment=False,learned=False,offer=False,parameters=True,primary=True)
+    panels=[d["result"]["tables"][u] for u in ("dev_sans","dev_serif","out_sans","out_serif")]
+    rows=[]
+    for k,label in [("base","Earlier, matching"),("opposite","Earlier, opposite"),("post","Earlier, pooled"),("same","New, matching"),("other","New, opposite"),("binding","New, pooled"),("old_table","Earlier table"),("table","New table")]:
+        row=[r["methods"][k]["hits"] for r in panels]
+        rows.append(textrow(label,*row))
+    assert [r["methods"]["binding"]["hits"] for r in panels]==[3460,3538,2018,2080]
+    assert [r["methods"]["post"]["hits"] for r in panels]==[3415,3484,2019,2081]
+    assert [r["methods"]["mixture"]["letters"]-r["methods"]["old_mixture"]["letters"] for r in panels]==[1587,-254,954,-169]
+    assert all(-.02<r["limits"][k][1]<r["limits"][k][2]<0 for k in ("binding-table","binding-old_table") for r in panels)
+    assert [round(r["geometry"]["updated"]["compiled_nats"]-r["geometry"]["old"]["compiled_nats"],3) for r in panels[2:]]==[.029,.045]
+    return rows,dict(gates=d["result"]["gates"],loss=[r["geometry"] for r in panels],intervals=[r["limits"] for r in panels],episodes=d["service"]["totals"])
+
+
+def xcompetition(x):
+    folder = "visual-competition/"
+    d = {k:x.load(folder+k+".json") for k in ("score","seal","result","recount","proof","length")}
+    for k,v in (("seal","score"),("result","seal"),("recount","result")):
+        assert d[k][v]==x.pins[folder+v+".json"]
+    r=d["result"]
+    assert r["decisions"]==dict(certified=True,exact_batched=True,faster=True,optical=False,recheck=False)
+    assert d["proof"]["count"]==38 and d["seal"]["verified"] and d["recount"]["verified"]
+    assert d["recount"]["regions"]==26928 and d["recount"]["comparisons"]==41
+    assert r["usage"]["actual_early"]==1280 and r["usage"]["actual_full"]==140736
+    assert r["usage"]["unsupported"]==118 and d["length"]["paid"]["0"]==1466
+    assert d["length"]["groups"]["with-images"]["n"]==118 and r["ns"]["full"]["total_s"]>48
+    assert [round(r["ns"][t]["total_s"],2) for t in ("full","grouped","early")]==[48.67,103.33,1.27]
+    assert all(r["groups"][g]["arms"]["early"]==r["groups"][g]["arms"]["recheck"] for g in r["groups"])
+    assert d["seal"]["counts"]["early_vs_grouped_scores"]==0
+    assert d["seal"]["counts"]["early_vs_full_scores"]==118
+    rows=[]
+    for k,n in (("map","Map"),("optical","Optical order"),("auxiliary","Character order"),("edit","Edit order"),("spelling","Spelling order"),("direct_edit","Edit alone"),("combined","Earlier match"),("log_spelling","Spelling logits"),("recheck","Extra check"),("recheck_exchanged","Other spelling")):
+        a=r["groups"]["all"]["arms"][k]
+        rows.append(textrow(n,a["hit"],a["joint"],r["groups"]["new"]["arms"][k]["joint"],r["paired"]["arms"][k]["joint"]))
+    delta=r["contrasts"]["recheck/combined/joint"]
+    assert (delta["wins"],delta["losses"])==(4,1)
+    return rows,dict(decision=r["decisions"],delta=delta,ns=r["ns"],support=r["usage"])
+
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -4906,6 +4982,9 @@ def generate(inputs,directory):
     tables["xmissingphrase"],check["xmissingphrase"]=xmissingphrase(inputs)
     tables["xtworeadings"],check["xtworeadings"]=xtworeadings(inputs)
     tables["xfinishphrase"],check["xfinishphrase"]=xfinishphrase(inputs)
+    tables["xscience"],check["xscience"]=xscience(inputs)
+    tables["xpairedletter"],check["xpairedletter"]=xpairedletter(inputs)
+    tables["xcompetition"],check["xcompetition"]=xcompetition(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,
