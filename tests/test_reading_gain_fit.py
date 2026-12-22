@@ -100,3 +100,13 @@ def test_rounding_and_zero_channels():
     assert abs(u["real_component"]) <= 1e-12
     with pytest.raises(ArithmeticError):
         replay.compare(q, z, q)
+
+
+def test_row_has_distinct_base_and_operator_energy():
+    q = torch.tensor([1.0, 1.5, 0.5], dtype=torch.bfloat16)
+    z = torch.tensor([-0.8, 0.3, 0.5])
+    b = g.rescale(q.float(), z).to(q)
+    delta = b.double() - q.double()
+    row = dict(**replay.compare(q, z, b), **replay.operator([torch.eye(3)], delta))
+    assert row["base_energy"] == 3.5
+    assert row["energy"] == row["direct"] == float(delta.square().sum())

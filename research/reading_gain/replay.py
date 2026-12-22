@@ -80,7 +80,7 @@ def compare(base, parameter, live):
     if upper > 1.0 / 256 + 2e-6:
         raise ArithmeticError("Unexpected storage error")
     return dict(
-        energy=e,
+        base_energy=e,
         zeros=int((~nonzero).sum()),
         real_ratio=ratio,
         real_component=cos,
