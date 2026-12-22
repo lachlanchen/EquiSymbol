@@ -31,6 +31,7 @@ STAGES = (
     "trial",
     "fit",
     "free",
+    "frozen",
     "choices",
     "seal",
     "result",
