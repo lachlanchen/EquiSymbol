@@ -16,6 +16,9 @@ PROOF = "2f42032362baf3b67a276dd9b0d17ba27175fea913027c2396ea036805150da6"
 THEORY = "42baa397164890f000ae868915361d1d69fba30e2f0b4ce639089ab97510c0bb"
 FORMAL = "research/formal/ReturnOriginal.lean"
 PINS = {
+    str(
+        A / "replay.md"
+    ): "a37f6e392a90b95907854609debe05e3e395f4b7047e6539cc7693202a6f08b0",
     str(A / "protocol.md"): PLAN,
     str(A / "method.md"): METHOD,
     str(A / "proof.json"): PROOF,
@@ -49,7 +52,7 @@ def begin(stage):
         raise ValueError("Choose a private staging area")
     if path(stage).exists():
         raise FileExistsError("Release exists")
-    gpu = stage in ("trial", "fit", "emit")
+    gpu = stage in ("trial", "fit", "emit", "service")
     if not gpu and os.environ.get("CUDA_VISIBLE_DEVICES", "") not in ("", "-1"):
         raise ValueError("CPU stage")
     if int(c.cost(t)["memory.max"]) > (20 if gpu else 12) << 30:
