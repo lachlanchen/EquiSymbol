@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from time import monotonic, sleep
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -26,6 +27,7 @@ def run(service_sha):
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True,args=['--disable-gpu','--disable-dev-shm-usage'])
         try:
+            last_download=0.
             for width in (1180,390):
                 page=browser.new_page(viewport={'width':width,'height':970},accept_downloads=True)
                 page.context.set_offline(True)
@@ -44,9 +46,13 @@ def run(service_sha):
                     assert links.count()== (2 if r['status']=='quoted' else 0)
                     files={}
                     for link in links.all():
-                        with page.expect_download(timeout=4500) as saved:
+                        # Rapid bulk clicks can exceed the browser's per-tab download rate.
+                        sleep(max(0., last_download+.24-monotonic()))
+                        print('Checking',width,index,link.get_attribute('download'),flush=True)
+                        with page.expect_download(timeout=6000) as saved:
                             link.click()
                         op=saved.value
+                        last_download=monotonic()
                         name=op.suggested_filename
                         files[name]=sha(Path(op.path()))
                         assert data[str(b/name)]==files[name]==r['files'][name]
