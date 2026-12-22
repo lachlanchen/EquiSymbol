@@ -1,0 +1,27 @@
+# Two questions on the same sheet
+
+[Registration](protocol.md) · [Projection](../../../research/parallel_vacancy/source.py) · [Existing camera](../interval-fibres/)
+
+Before fitting, a text-only count found 43,896 usable paired translations among 43,934 previously separated English training questions. The training file lacked 37 IDs, and one translated response exceeded the addressable width. No matched question or passage collided with the comparison fields under the declared checks. There are 7,410 disjoint positive–negative question pairs on 4,155 distinct English passages. Within exact agreements of both passages, sort each polarity by SHA-256 of the UTF-8 string “match/v1/” followed by the publisher ID. Zip the two lists. Exclude a pair if either edition has identical questions. Use any unpaired items for absolute decisions.
+
+## One visual observation
+
+Retain the original Conserve answer and its continuous evidence. At each of layers 12, 18 and 24 collect four 1,024-dimensional states. They are the initial state and three averages over question marks, chosen marks and remaining page marks. Each mark votes for its actual visual run, so a partial selection receives only its fraction of the total. Use zero for an empty region. Also average the 384-dimensional optical codes over the same three regions. Compute in single precision, store each vector in bfloat16 and use the same rounding in service. Attach the six earlier [log evidence scores](../unbound-ink/protocol.md). Clip each to ±32 and divide by eight. The model receives no correct answer interval. Preserve the outputs and the full cost of the proposal system.
+
+For each of three depths, share one normalisation and a linear map from 1,024 to 160 components between all four states at that depth. Apply another normalisation and a map from 384 to 64 to each optical average. Apply GELU to each projection. Add a coordinatewise product between the projections of question and chosen marks, and the absolute difference between them, at each depth. Concatenate the projections, interactions and six scalar measurements. Map to 384 units, then apply layer normalisation, GELU, dropout and a linear map to two logits. Apply 15% dropout to the concatenation and after GELU in the 384-unit layer. Use PyTorch's default linear initialisation with seed 1200447. There is no new vocabulary. During training use complete indexed pages. During evaluation the uncut pixels pass through the original camera.
+
+## Absolute and conditional evidence
+
+Let $a$ be the first logit and $h$ the second. A vacancy has probability $\sigma(-a)$. A correct quotation has probability $\sigma(a)\sigma(h)$, and a wrong quotation from an answerable page gets the remainder. The ordinary loss is the negative log probability of the actual one of those three events. A question about an absent fact supplies no second-logit loss. For issuing a quotation the primary log odds are $a-\mathrm{softplus}(-h)$. Require nonnegative odds on the log scale. This scores a false refusal of a correct location and an incorrect release on an unsupported page at equal cost. Both decisions receive zero credit if the location was already wrong.
+
+For two questions on one page, conditioned on one occupied site under the independent Bernoulli model, the first is occupied with probability $\sigma(a_1-a_2)$. The model permits a common offset at page level, which cancels exactly. This uses the same algebra as competition for a single binding site. With $d$ the logit of the positive question less the negative one, the paired negative log likelihood is $L(d)=\mathrm{softplus}(-d)$. For an aligned quartet of two original and two translated questions add
+$$
+L(d_{\rm en})+L(d_{\rm zh})+2\{\sigma(d_{\rm en})-\sigma(d_{\rm zh})\}^2.
+$$
+The first terms compare questions within a sheet. The last predicts the other edition's conditional preference, symmetrically. A model with constant evidence pays for the incorrect contrast even though the two predictions agree. The auxiliary loss has zero gradient along a common shift, so the absolute decisions must still be learned. The occupations describe a probability model. Question sampling in the corpus is structured, and translation may change the actual evidence.
+
+## Fixed fit
+
+Give every question weight one except for natural Chinese items, which receive weight six in every arm. Balance answerable and unsupported examples within each of the three origins by inverse frequency so that each origin keeps its total weight. Divide by the mean weight for that arm. Once per epoch shuffle all complete quartets and pack sixteen into each full batch. Separately shuffle all remaining instances, pack in batches of 64, and interleave these batches by a random permutation. Retain the short batches. Natural uses the same procedure with no quartets. Run Parallel and Matched from identical weights, with the same batches and dropout masks. Compute the mean weighted ordinary loss plus the sum of the quartet terms divided by batch size for Matched only.
+
+Run five epochs. Use single-precision AdamW, peak rate 0.0003, weight decay 0.01, unit gradient cap, linear warm-up for the first 5% of steps rounded up and cosine decay to 5% of peak thereafter. Use the final weights of each fit once. Separate hardware trials may exercise only training examples and must discard their updates. Report example counts and repetition. No adaptation during inference. Frozen data, hashes and the [scoring rules](protocol.md) apply even if all fits fail to improve.
