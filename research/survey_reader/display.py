@@ -59,6 +59,33 @@ def check_run(data, info):
     return result
 
 
+def verify_artifacts(root, raw):
+    # The historical browser wrote the screenshots after it checked and
+    # hashed the downloads. A repeated filename on a later screen can
+    # only be recovered from another authenticated browser download.
+    screens = {k + ".png": v for k, v in raw["screens"].items()}
+    downloads = raw["downloads"]
+    collisions = screens.keys() & downloads.keys()
+    available = {}
+    if {p.name for p in root.iterdir()} != screens.keys() | downloads.keys():
+        raise ValueError("Unexpected browser files")
+    for name, digest in screens.items():
+        c.check(root / name, digest)
+    for name in sorted(downloads.keys() - collisions):
+        digest = downloads[name]
+        c.check(root / name, digest)
+        available.setdefault(digest, name)
+    aliases = {}
+    for name in sorted(collisions):
+        digest = downloads[name]
+        if digest not in available:
+            raise ValueError("Lost browser download")
+        other = available[digest]
+        c.check(root / other, digest)
+        aliases[name] = other
+    return aliases
+
+
 def main(pin):
     t = s.start("display", False)
     info, b = s.load("browser", pin)
@@ -67,11 +94,8 @@ def main(pin):
     comparison = check_run(raw, info)
     assert len(raw["screens"]) == 6
     eligible = all(all(v.values()) for v in comparison.values())
-    files = raw["downloads"] | {k + ".png": v for k, v in raw["screens"].items()}
-    assert len(files) == len(raw["downloads"]) + len(raw["screens"])
     root = s.W / "browser" / "output"
-    for f, key in files.items():
-        c.check(root / f, key)
+    aliases = verify_artifacts(root, raw)
     with TemporaryDirectory(dir=s.A) as work:
         directory = Path(work) / "captures"
         for f in raw["screens"]:
@@ -83,6 +107,8 @@ def main(pin):
         b,
         browser=pin,
         comparison=comparison,
+        same_digest_downloads=aliases,
+        port_closed=raw["port_closed"],
         matched=eligible,
         downloads=raw["downloads"],
         cases=raw["cases"],
