@@ -66,16 +66,37 @@ def compare(net, transform, x, label):
         actual_hits=0,
         dense_hits=0,
         original_hits=0,
+        hook_exact=True,
+        restored_exact=True,
+        repartition_state_max=0.0,
+        repartition_bfloat16_changes=0,
+        repartition_score_changes=0,
+        repartition_winner_changes=0,
     )
     for k in range(0, len(x), 32):
         q = slice(k, k + 32)
         base = W(x[q])
-        approx = W(state[q].to(x.dtype))
+        # The hook sees this block, not the concatenation of all requests.
+        # Require exact equality at the same shape. Also measure the effect
+        # of changing GEMM dimensions as a distinct numerical intervention.
+        separate = transform.corrected(x[q])
+        approx = W(separate.to(x.dtype))
+        together = W(state[q].to(x.dtype))
+        delta = float((separate - state[q]).abs().max())
+        summary["repartition_state_max"] = max(summary["repartition_state_max"], delta)
+        if not torch.allclose(separate.double(), dense[q], rtol=3e-5, atol=3e-4):
+            raise ArithmeticError("Factorization changed when partitioned")
+        summary["repartition_bfloat16_changes"] += int(
+            (separate.to(x.dtype) != state[q].to(x.dtype)).sum()
+        )
         direct = W(dense[q].to(x.dtype))
         with transform.enable(net):
             active = W(x[q])
-        if not torch.equal(approx, active) or not torch.equal(base, W(x[q])):
-            raise ArithmeticError("Hook or removal changed the wrong values")
+        if not torch.equal(approx, active):
+            raise ArithmeticError("Input correction and active head disagree")
+        if not torch.equal(base, W(x[q])):
+            raise ArithmeticError("Base head was not restored")
+        summary["repartition_score_changes"] += int((active != together).sum())
         summary["scores"] += active.numel()
         summary["score_differences"] += int((active != direct).sum())
         summary["max_score_change"] = max(
@@ -83,6 +104,9 @@ def compare(net, transform, x, label):
             float((active.float() - direct.float()).abs().max()),
         )
         a, d, r = [learn.panel_logits(v).argmax(-1) for v in (active, direct, base)]
+        summary["repartition_winner_changes"] += int(
+            (a != learn.panel_logits(together).argmax(-1)).sum()
+        )
         summary["prediction_differences"] += int((a != d).sum())
         summary["actual_hits"] += int((a == label[q]).sum())
         summary["dense_hits"] += int((d == label[q]).sum())

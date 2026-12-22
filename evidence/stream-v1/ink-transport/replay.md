@@ -1,0 +1,5 @@
+# Numerical check before answering
+
+The first diagnostic stopped on the training slice with an exact input-hook or restore mismatch (service invocation `1b0416b9e079463f851688a7761b9160`, exit 1). It used one large matrix multiplication on the reference path and separate blocks of 32 rows on the hooked path. Its compound assertion could not identify whether the partition, installation or removal caused the discrepancy.
+
+The revised check compares the direct correction and hooked correction in equal blocks, requiring every classifier score to be bitwise equal, then independently verifies bitwise recovery of the original scores after removal. It also retains the first comparison across block sizes, counting changes in neural state, bfloat16 coordinates, scores and selected writing actions. Both shapes must still agree with the same dense matrix computed in host binary64 within the original state tolerance. This changes the measurement code only. The fitted matrices, runtime, training slice and evaluation protocol are fixed. No evaluation question was run in the failed check.
