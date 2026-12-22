@@ -6,7 +6,7 @@
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
-**[Open the visual reading desk](evidence/stream-v1/return-gaze/#install-on-one-gpu)** · [中文操作](evidence/stream-v1/return-gaze/#中文操作) · [Try the small reader on CPU](evidence/stream-v1/word-binding/#try-it) · [Conversation guide](evidence/stream-v1/reading-desk/usage.md)
+**[Open the visual reading desk](evidence/stream-v1/return-gaze/#install-on-one-gpu)** · [中文操作](evidence/stream-v1/return-gaze/#中文操作) · [Try the 36.4M reader on CPU](evidence/stream-v1/surround-reading/#try-it) · [Conversation guide](evidence/stream-v1/reading-desk/usage.md)
 
 Which exit is shown for Li Yuen Street? The writer answers **C**. Its first look at the station directory points to **B**. Feeding the written glyphs back to a second visual network finds the [printed C](evidence/stream-v1/return-gaze/examples/en-C-returned.eqg). For Pedder Street the same change [loses a correct D](evidence/stream-v1/return-gaze/examples/en-D.png).
 
@@ -14,7 +14,9 @@ Which exit is shown for Li Yuen Street? The writer answers **C**. Its first look
 
 [Central station, August 2022 and adaptations](evidence/stream-v1/printed-address/examples.md) © FAIWOODAS Shaumi, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-On [1,584 questions](evidence/stream-v1/glyph-reentry/) about a printed word in a photograph, the 8B writer and the original locator spelled and located 840 words correctly. Looking back with the written glyphs and a new detector raised that to 1,190. With the same detector and just the location map, 1,106 succeeded. The [14.1M reader](evidence/stream-v1/word-binding/) works independently of Qwen and returned 617 correct locations and spellings together. The desk uses the stronger reader.
+On [1,584 questions](evidence/stream-v1/glyph-reentry/) about a printed word in a photograph, the 8B writer and the original locator spelled and located 840 words correctly. Looking back with the written glyphs and a new detector raised that to 1,190. With the same detector and just the location map, 1,106 succeeded. The desk uses the stronger reader.
+
+**[Read a word on CPU](evidence/stream-v1/surround-reading/)**. A separate 36.4M model uses the features around each printed word to decide what to return. It gets 670 locations and spellings right together, compared with 617 for the [14.1M reader](evidence/stream-v1/word-binding/). Neither requires Qwen. The small model [reads Mercer Street](evidence/stream-v1/surround-reading/examples/mercer/answer.png), but on the same Li Yuen Street question shown above it [returns K](evidence/stream-v1/surround-reading/examples/en-C/answer.png).
 
 **[Ask about a diagram](evidence/stream-v1/survey-reader/)** · [中文读图](evidence/stream-v1/survey-reader/#读图和写字) · [See the browser](evidence/stream-v1/survey-reader/browser/01-first.png)
 
