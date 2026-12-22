@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Context and four missing characters}
+We tested the 17.9-million-parameter reader on all 50,715 gaps of the Development and Out collections from the \href{https://aclanthology.org/P19-1075/}{ChID competition}. We supplied ten idioms and pictures of up to 30 marks on each side. Positions were known. The reader received no training on this task. Whole groups with a detected match of 24 characters to pretraining accounted for 52 and 264 gaps. They stayed in the primary test. The remaining sans serif gaps gave 3,699/22,959 and 4,703/27,440 correct Bridge readings.
+
+\microheading{Odds along a path}
+Let $T_i$ replace the open mark at $i$ with a candidate. The work of that step is $\log q_i((T_i x)_i\mid x_{-i})-\log q_i(x_i\mid x_{-i})$. If $q$ consists of the conditionals of a single positive joint law, the work along either path telescopes to the same log ratio. The \sourcefile{evidence/stream-v1/idiom-paths/theory.md}{identity} gave a diagnostic. The mean absolute discrepancy between directions was 4.62 and 4.57 natural log units. We averaged the path sums and subtracted the corresponding isolated average. This comparison score, Bridge, need not come from a joint law.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Rule & Dev & Out & Dev unique & Out unique\\
+\midrule
+\rowsfrom ./xmissingphrase.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Counts are out of 23,011 and 27,704 in the first typeface. Open uses four open cells. Filled shows the other three candidate marks. Centring subtracts each expression's isolated score. Unique assigns each alternative at most once within a group. No reference violated this restriction.
+
+\microheading{When the subtraction helps}
+With independent choices Bridge improved on centred Filled by 0.53 points [0.06,1.00] and 0.52 [0.09,0.94]. The five registered comparisons of scoring methods had positive lower limits across both types. The advantage over permuted marks passed only on serif Out. Under unique assignment the uncentred path average did better. Intervals resample the 3,218 or 3,754 groups 10,000 times.
+
+With directional towers the filled and empty passes already contain the two halves needed at each step. Eleven paired observations replace eighty, including the shared open pass. On the \sourcefile{evidence/stream-v1/idiom-paths/README.md}{timed subset} this gave identical decisions and a 7.12--7.45-fold speedup, excluding the camera.

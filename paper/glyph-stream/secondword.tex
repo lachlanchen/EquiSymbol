@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{The answer becomes a search image}
+Can the reader point to its own reply? We kept every spelling from the preceding test fixed. On the station directory, we compared the answer C with a set of word proposals. This time the reader found the C. On the next English question the new method replaced the correct D with K. The \sourcefile{evidence/stream-v1/return-gaze/README.md}{interactive reader} shows both views and can read either crop again.
+
+\microheading{Two paths back to the same photograph}
+A detector proposed up to 96 rectangles at three resolutions. A second network embedded each crop and the reply. The networks trained for 32,640 and 38,304 updates respectively, using training photographs and printed word shapes. We used a regular simplex in the spelling loss. At inference the matcher compares the two pictures directly. Let $b_j$ denote the detection confidence and $u_j$ the unit vector of crop $j$. The earlier rectangle distribution gives $L_j=10^{-3}+\sum_i p_i\exp(-2D_{ij})$ with a penalty $D$ for displacement and log size difference. For visible reply $v$, the score is
+\[
+ 1.5\log\max(b_j,10^{-8})+1.35\log L_j+16v^\top u_j .
+\]
+The \sourcefile{evidence/stream-v1/glyph-reentry/method.md}{scales and weights} were fixed before fitting. The detector, map and reply rows below retain the first term, the first two and the first and last, respectively.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & Hit & Both & Reply only & Hit only & Pair \\
+\midrule
+\rowsfrom ./xsecond.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Both requires a hit and correct spelling. The numbers of correct spellings (1,296 of 1,584 questions) and opportunities for a pair (159) are unchanged. No held label entered the search. All methods remain vulnerable to ambiguous locations outside this selected panel.
+
+\microheading{Separating proposals from the ink}
+The combined system gained 22.10 percentage points on both tasks together over the first edges [19.73, 24.45]. With proposals held fixed the reply gained 88 and lost four against the map, a difference of 5.30 points [4.13, 6.49] over 10,000 photograph resamples. It provided no gain on pairs. Of 106 misses with correct spelling, 82 had no adequate proposal. Conversely, 126 hits carried a wrong spelling. The \sourcefile{evidence/stream-v1/glyph-reentry/README.md}{two outputs} reveal different errors even when one helps to choose the other.

@@ -4648,6 +4648,134 @@ def xhistorical(x):
     return rows,checks
 
 
+def xsecond(x):
+    p="glyph-reentry/"
+    r=x.load(p+"result.json")
+    assert x.load(p+"recount.json")["verified"] and all(r["decision"].values())
+    assert x.load(p+"proof.json")["count"]==17
+    for f,count,t in (("detector",7829093,32640),("matcher",5271429,38304)):
+        v=x.load(p+f+".json")
+        assert v["parameters"]==count and v["all_steps"]==t
+    product=x.load(p+"product.json")
+    app=x.load("return-gaze/browser.json")
+    assert app["checked"] and app["parity"]["files"]==44 and app["product"]==x.pins[p+"product.json"]
+    assert all(app["results"]["items"][k]["returned"]["box"]==product["items"][k]["box"] for k in ("en-C","en-D"))
+    a=r["groups"]["all"]["views"]["intact"]
+    assert r["groups"]["all"]["rows"]==1584 and a["exact"]==1296 and r["pairs"]["n"]==159
+    rows=[]
+    for k,v in (("distribution","First edges"),("image","Detector"),("map","Map"),("transferred","Map and exchanged reply"),("reply","Reply"),("combined","Map and reply")):
+        b=a["arms"][k]
+        rows.append(textrow(v,b["found"],b["joint"],b["correct_spelling_miss"],b["wrong_spelling"],r["pairs"]["choices"][k]["own"]))
+    assert [a["arms"][k]["joint"] for k in ("distribution","map","combined")]==[840,1106,1190]
+    assert a["arms"]["combined"]["wrong_spelling"]==126
+    return rows,dict(counts=a["arms"],pairs=r["pairs"],decision=r["decision"],files=app["parity"]["files"])
+
+
+def xsmallchoice(x):
+    p="word-binding/"
+    m=x.load(p+"result.json")
+    r=x.load(p+"recount.json")
+    out=x.load(p+"product.json")
+    assert r["passed"] and r["result"]==x.pins[p+"result.json"] and x.load(p+"proof.json")["count"]==14
+    a=m["groups"]["all"]
+    assert a["n"]==1584 and a["photos"]==1349 and a["offered"]==1472
+    d=m["decision"]
+    assert d["question"] and not any(d[k] for k in ("marginal","prediction","within_three_points"))
+    warm=out["warm"]
+    assert warm["requests"]==636 and all(i==318 for b in warm["checks"].values() for i in b.values())
+    assert out["model"]["parameters"]==14106191 and out["station_letters"]=={"en":1,"zh":0}
+    rows=[]
+    for k,v,n in (("blind","intact","Blind"),("binding","erased","Erased"),("binding","exchanged","Exchanged"),("metric","intact","No character features"),("binding","intact","Binding"),("mean","intact","Mean"),("selection","intact","Selection"),("shuffle","intact","Shuffle")):
+        b=a["views"][v][k]
+        rows.append(textrow(n,b["hit"],b["exact"],b["joint"],m["pairs"]["arms"][k]["own"] if v=="intact" else "--"))
+    return rows,dict(all=a,pairs=m["pairs"],model=out["model"],times=warm["summary"],decision=d)
+
+
+def xmissingphrase(x):
+    p="idiom-paths/"
+    m=x.load(p+"assess.json")
+    recount=x.load(p+"recount.json")
+    service=x.load(p+"service.json")
+    assert recount["assessment"]==x.pins[p+"assess.json"] and m["gates"]==recount["gates"]==dict(context=True,method=True,shape=False)
+    assert sum(v["intervals"] for v in recount["reports"].values())==480
+    assert x.load(p+"proof.json")["count"]==12
+    assert len(service["totals"])==5 and all(v["right"]==2 for v in service["totals"].values())
+    speeds=[t["speed"] for t in x.load(p+"measure.json")["measurements"].values() if not t["changed"]]
+    assert len(speeds)==8 and min(speeds)>7.12 and max(speeds)<7.46
+    reports=m["reports"]
+    assert [reports[s]["blanks"] for s in ("dev","out")]==[23011,27704]
+    rows=[]
+    for k,lab in (("isolated","No context"),("exchange","Exchanged context"),("filled","Filled"),("open","Open"),("centred_filled","Centred Filled"),("centred_open","Centred Open"),("paths","Both paths"),("bridge","Bridge"),("permute","Permuted Bridge")):
+        values=[]
+        for rule in ("independent","distinct"):
+            for split in ("dev","out"):
+                a=reports[split]["methods"]["sans.permutation" if k=="permute" else "sans.meaning"]
+                values.append(a["methods"]["bridge" if k=="permute" else k][rule]["full"]["exact"])
+        if k=="bridge":
+            assert values==[3711,4754,4222,5625]
+        rows.append(textrow(lab,*values))
+    return rows,dict(differences={s:r["paired"] for s,r in reports.items()},timings=speeds,decisions=m["gates"])
+
+
+def xtworeadings(x):
+    p="parallel-vacancy/"
+    m=x.load(p+"grade.json")
+    r=x.load(p+"recount.json")
+    app=x.load(p+"decisions.json")
+    fit=x.load(p+"fit.json")
+    assert fit["observations"]==90297 and fit["learnable"]==1707426
+    assert r["grade"]==x.pins[p+"grade.json"] and r["largest_drift"]==0 and r["verified_decisions"]==376170
+    assert not any(m["decision"][k] for k in ("quality","paired_loss","translated","hundredfold"))
+    assert x.load(p+"proof.json")["count"]==15
+    assert len(app["rows"])==72 and sum(z["refused"] for z in app["counts"].values())==24
+    rows=[]
+    totals={}
+    for k,f,label in (("en","clean","SQuAD"),("en","jpeg","SQuAD JPEG"),("zh","clean","DuReader"),("zh","jpeg","DuReader JPEG"),("transfer","clean","M2QA")):
+        a=m["tasks"][k]
+        v=a["summary"]["views"][f]
+        pairs=a["intervals"][f]["methods"]
+        assert v["matched"]["positive"]["exact"] < .9*v["every"]["positive"]["exact"]
+        cols=[]
+        for arm in ("natural","parallel","matched"):
+            z=v[arm]
+            b=.5*(z["positive"]["exact"]/z["positive"]["rows"]+z["negative"]["declined"]/z["negative"]["rows"])
+            assert abs(z["balanced_site"]-b)<1e-9
+            cols.append(f"{100*b:.2f}")
+        vals=[v["matched"]["positive"]["exact"],v["every"]["positive"]["exact"],v["matched"]["negative"]["declined"],pairs["matched"]["pairs"]]
+        rows.append(textrow(label,*cols,*vals))
+        totals[label]=vals
+    assert totals["M2QA"]==[606,1108,1452,344]
+    return rows,dict(decisions=m["decision"],results=totals,timing=m["speed"])
+
+
+def xfinishphrase(x):
+    p="writing-phrases/"
+    data={k:x.load(p+k+".json") for k in ("material","proof","trial","fit","free","frozen","choices","seal","result","recount","service","portable")}
+    for key,prev in zip(("fit","free","frozen","choices","seal","result","recount","service","portable"),("trial","fit","free","frozen","choices","seal","result","recount","service")):
+        assert data[key][prev]==x.pins[p+prev+".json"]
+    assert data["proof"]["count"]==15 and data["material"]["phrases"]==3847
+    assert data["fit"]["plan"]["n"]==553696 and data["fit"]["plan"]["rows"]==6644352
+    assert data["fit"]["retained"]==18170177 and data["trial"]["discarded"]
+    assert data["result"]["gates"]==data["recount"]["gates"]==dict(joint=False,multiple_choice=True,open_path=False,portable=False)
+    assert sum(a["calls"] for a in data["frozen"]["results"].values())==507150 and data["seal"]["decisions"]==405720
+    assert data["portable"]["matched"]==len(data["service"]["files"])==1198
+    records=[data["result"]["tables"][k] for k in ("dev_sans","dev_serif","out_sans","out_serif")]
+    assert sum(m["moves"]["mixture_binding"]["changed"] for m in records)==12
+    assert min(m["limits"]["choice"][1] for m in records)>.269
+    rows=[]
+    for method,label in [("original","Before transfer"),("letters","Four independent"),("table","Word table"),("binding","Image of phrase"),("mixture","Mixture"),("exchanged","Other gap")]:
+        row=[r["free"][method]["all"]["hits"] for r in records]
+        if method=="mixture":
+            assert row==[3059,3608,1773,2106]
+        rows.append(textrow(label,*row))
+    for method,label in [("bridge","Bridge of ten"),("table","Table of ten"),("mixture","Mixture of ten")]:
+        row=[r["offered"][method]["exact"] for r in records]
+        if method=="mixture":
+            assert row==[12802,13590,12404,13215]
+        rows.append(textrow(label,*row))
+    return rows,dict(intervals=[r["limits"] for r in records],cost=data["fit"]["train_s"],parameters=data["fit"]["parameters"],decisions=data["result"]["gates"])
+
+
 def generate(inputs,directory):
     tables={}
     glyphs(inputs)
@@ -4773,6 +4901,11 @@ def generate(inputs,directory):
     tables["xfibre"],check["xfibre"]=xfibre(inputs)
     tables["xgap"],check["xgap"]=xgap(inputs)
     tables["xhistorical"],check["xhistorical"]=xhistorical(inputs)
+    tables["xsecond"],check["xsecond"]=xsecond(inputs)
+    tables["xsmallchoice"],check["xsmallchoice"]=xsmallchoice(inputs)
+    tables["xmissingphrase"],check["xmissingphrase"]=xmissingphrase(inputs)
+    tables["xtworeadings"],check["xtworeadings"]=xtworeadings(inputs)
+    tables["xfinishphrase"],check["xfinishphrase"]=xfinishphrase(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,

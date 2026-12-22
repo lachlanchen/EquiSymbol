@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Two questions with just one answer}
+We held the location and wording of every proposal fixed. A 1,707,426-parameter decision network estimates the logits $a$ for answer presence and $b$ for an exact location given presence. It releases an answer when the implied probability of a hit exceeds or equals the probability of absence. Equivalently, $a-\log(1+\exp(-b))\geq 0$.
+
+\microheading{A shared page and two scripts}
+We found 7,410 positive and negative question pairs with a shared passage in both English and \href{https://huggingface.co/datasets/real-jiakai/chinese-squadv2/tree/5ba5df5f19fe63b5a779a17494b51d6a92c4f54b}{machine-assisted Chinese}, covering 4,155 English passages. Conditioning on exactly one supported question gives probability $\sigma(a_1-a_2)$ under independent Bernoulli observations. A \sourcefile{evidence/stream-v1/parallel-vacancy/theory.md}{shared shift} cancels. Thus a paired comparison alone cannot set the decision threshold.
+
+Natural used 46,401 separate training questions. Parallel added 43,896 translations. Matched added within-page preference and a penalty for a change in conditional preference across languages. The three fits used the frozen Conserve reader and five passes each. Extracting the representations and training the decision networks took 179 seconds in total.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Test & Natural & Parallel & Matched & Kept & All & Refused & Pair\\
+\midrule
+\rowsfrom ./xtworeadings.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Scores average location accuracy on supported questions and refusal on unsupported ones, in per cent. The last four columns refer to Matched. Kept counts correct quotations by location out of All before withholding. Refused counts correct refusals among 4,180, 587 and 1,784 questions. Pair requires both outcomes on one passage (3,644, three and 1,784 pairs).
+
+\microheading{The limits of the preference loss}
+The development and transfer panels were previously evaluated. Translation changed M2QA scores by 0.90 points [$-0.08$,1.90] and matching by $-0.49$ [$-1.09$,0.10]. Intervals use 10,000 article resamples. Matched beat the earlier zero-threshold rule by 5.64 points [4.35,6.89] but retained only 606 of 1,108 exact M2QA locations. The \sourcefile{evidence/stream-v1/parallel-vacancy/README.md}{four notices} received appropriate answers and refusals on all six routes, with three spelling errors. On the separate warm comparison the 73.4-fold and 83.0-fold speed ratios missed the hundredfold criterion.

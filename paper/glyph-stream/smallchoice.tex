@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{Choosing a crop from a photographed page and a question}
+We removed the large language model. A small reader sees the same rectangles and an image of the question. It uses the geometry of the ink to separate the question into regions. For 1,070 of the 1,584 questions, the number of regions equalled the number of space-delimited words. All requests remained eligible. The reply is one crop of the original photograph. A secondary spelling head can suggest letters.
+
+\microheading{Independent roles conditional on the answer}
+With fixed features, let $b_i>0$ be a proposal weight. Each of four roles can use any visible site $j$ with weight $w_{rij}$ or remain vacant with unit weight. Summing over assignments gives
+\[
+ U_i=b_i\sum_f\prod_r w_{ri f(r)}=b_i\prod_r\sum_j w_{rij}.
+\]
+At 96 sites, four sums of 97 terms replace 88,529,281 assignments. The \sourcefile{evidence/stream-v1/word-binding/relation.md}{Lean derivation} allows roles to share sites. It also gives the effect of removing a site while holding its neighbours fixed. The method borrows the partition function of independent binding sites. Conditional independence is a modelling assumption.
+
+We trained on 11,129 questions from 9,488 separate photographs. Binding also predicted the visual representation of the hidden answer from the remaining regions. Selection dropped this loss. Shuffle rotated prediction targets. Mean replaced the marginal interaction with an average.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Condition & Located & Spelled & Both & Pair \\
+\midrule
+\rowsfrom ./xsmallchoice.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Pair requires both locations on the 159 paired photographs. A trained blind control retained much of the visual prior. Binding still gained 12.4 points over Blind [10.1,14.8] and 20.8 over erasure [18.1,23.4] on location. Neither the marginalisation nor the auxiliary prediction improved location reliably.
+
+\microheading{Accuracy at a smaller size}
+The \sourcefile{evidence/stream-v1/word-binding/README.md}{14,106,191-parameter model} took a median 36.5 ms for a new photograph and 6.7 ms for a follow-up on one RTX 4090 D. At about 1/623 of the earlier median-edge model's size, joint accuracy fell by 14.08 points [10.96,17.28]. Against the subsequent map with reply matching, the deficit was 36.17 points. On the station directory it spelled just one of 22 letters correctly.

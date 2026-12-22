@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Writing an expression without the list}
+The earlier reader had no ChID training. We transferred it on 553,696 training gaps, after excluding 23,461 from groups with matching context or possible completion. Pretraining matches were analysed separately. All Development and Out questions were reused. The two prints alternate over twelve training passes. One RTX 4090 D took 1,555 seconds for 17,304 updates.
+
+\microheading{Predicting an image embedding}
+The two sweeps of context meet at the gap. The reader predicts a point in 256 dimensions for the missing expression. A shared encoder maps every string of four glyph images in the training bank to a point on the same unit sphere. Softmax on inner products at temperature 0.05 gives $B(y)$ on 3,847 phrases. A sigmoid gate gives
+\[
+ p(y)=gB(y)+(1-g)\prod_{i=1}^4q_i(y_i),
+\]
+where the $q_i$ predict single glyphs. The maximum outside the bank is bounded by the unrestricted product maximum. Testing that product winner plus every bank entry therefore suffices, adding both contributions on overlaps. The \sourcefile{evidence/stream-v1/writing-phrases/theory.md}{proof} also treats unresolved ink. A conventional table trained on the same representation has 1,481,095 head parameters versus 255,296 for the image head.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Correct & Dev sans & Dev serif & Out sans & Out serif\\
+\midrule
+\rowsfrom ./xfinishphrase.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The first six rows require four correct output drawings among 23,011 and 27,704 gaps. Other gap rotates the mixture replies within each group. The final three rows refer to an independent choice from ten presented expressions. All 507,150 original four-glyph replies were fixed before presenting alternatives.
+
+\microheading{Which test improved?}
+The mixture gained 39.51 [38.79,40.24] and 27.61 [26.93,28.28] points against Bridge in sans serif, with gains in serif too. Paired intervals resample groups. Without choices it gained 1,990 and 1,291 whole strips over individual decisions in sans serif, but lost 197 individual positions on Out. The image head trailed the table by 3.09 [2.72,3.46] points on Development sans. Both predeclared joint and size criteria failed.
+
+Mixture changed twelve free replies across both faces and sets relative to $B$, adding one exact answer. Only seven gaps required unseen expressions. The \sourcefile{models/glyph-stream/writing-phrases/README.md}{18.17-million-parameter release} recovered two of ten typed demonstration items without choices and six with them. Removal of the table preserved all 1,198 demonstration files.
