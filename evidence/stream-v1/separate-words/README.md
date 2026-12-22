@@ -4,7 +4,9 @@
 
 Which exit letter is shown for Connaught Road Central? Which exit letter is shown for World-Wide House? The small visual reader returns two pieces of the original. Click the pair to download it as a glyph stream.
 
-[![The two crops found in the English example](examples/en/separated/both.png)](examples/en/separated/both.eqg)
+[![The timestamp selected for the first question](examples/en/separated/1.png) ![A character fragment selected for the second question](examples/en/separated/2.png)](examples/en/separated/both.eqg)
+
+**Both English selections are wrong.** The reader found a time stamp and a fragment of Chinese writing. The requested letters are A and B. Separating two bad selections does not fix them.
 
 ```sh
 python -m equisymbol.read_separate \
