@@ -129,17 +129,12 @@ def fit(tag, source_pin, device, probe):
     stream.wait_stream(torch.cuda.current_stream())
     start = gpu.NOW()
     with torch.cuda.stream(stream):
-        graph = torch.cuda.CUDAGraph()
         for j in range(count):
             ids.copy_(choices[j])
             lr.copy_(lrs[j])
-            if j < 4:
-                iteration()
-            else:
-                if j == 4:
-                    with torch.cuda.graph(graph, stream=stream):
-                        iteration()
-                graph.replay()
+            # A disposable step failed during CUDA graph capture in backward.
+            # Keep exactly the same update and random draw order in eager mode.
+            iteration()
             if j in (0, 3, 4) or (j + 1) % 256 == 0 or j + 1 == count:
                 values = (measures / (j + 1 - low)).tolist()
                 if (
@@ -183,6 +178,7 @@ def fit(tag, source_pin, device, probe):
         final=final,
         history=history,
         seconds=seconds,
+        execution="eager",
         train_step=count,
         all_steps=n,
         parameters=params,
