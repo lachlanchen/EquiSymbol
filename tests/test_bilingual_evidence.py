@@ -7,6 +7,33 @@ import pytest
 from research.bilingual_evidence import source as src
 
 
+def test_primary_jpeg_even_if_mpo_index_names_missing_second_frame():
+    b = BytesIO()
+    Image.new("RGB", (19, 17), "red").save(
+        b,
+        format="MPO",
+        save_all=True,
+        append_images=[Image.new("RGB", (19, 17), "blue")],
+    )
+    raw = b.getvalue()
+    _, sep, _ = raw.partition(b"\xff\xd9\xff\xd8")
+    assert sep
+    first = raw.split(sep)[0] + b"\xff\xd9"
+    assert Image.open(BytesIO(first)).format == "MPO"
+    img, turn = src.picture(first)
+    assert img.tobytes() == src.picture(raw)[0].tobytes() and turn == 1
+    assert img.getpixel((0, 0))[0] > 248
+    c = BytesIO()
+    Image.new("RGB", (19, 17), "red").save(
+        c,
+        format="GIF",
+        save_all=True,
+        append_images=[Image.new("RGB", (19, 17), "blue")],
+    )
+    with pytest.raises(ValueError, match="Unsupported"):
+        src.picture(c.getvalue())
+
+
 def example(question="街上有什么？"):
     return [
         {

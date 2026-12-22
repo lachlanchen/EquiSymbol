@@ -78,7 +78,15 @@ def ask(question, small=False):
 def picture(raw):
     # Stored pixel coordinates, matching the EST evidence. Ignore presentation metadata.
     with Image.open(BytesIO(raw)) as img:
-        if img.format not in ("JPEG", "PNG", "BMP") or getattr(img, "n_frames", 1) != 1:
+        # An MPO can wrap one complete primary JPEG and a stale index to an
+        # auxiliary frame. The dataset's coordinates refer to the ordinary
+        # JPEG surface. Require the default frame and fully decode that one.
+        if img.format == "MPO":
+            if img.tell() != 0:
+                raise ValueError("Expected primary JPEG")
+        elif (
+            img.format not in ("JPEG", "PNG", "BMP") or getattr(img, "n_frames", 1) != 1
+        ):
             raise ValueError("Unsupported picture")
         if img.width * img.height > 85000000:
             raise ValueError("Unbounded image")
