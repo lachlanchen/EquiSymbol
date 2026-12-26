@@ -14,3 +14,9 @@ This is a research revision of the two glyph-stream papers and the standalone IL
 ## Checks and delivery
 
 Work from immutable baseline commits, retain source diffs with local build records and run the existing build and PDF layout checks. Inspect changed pages at reading size, compare the underlying numbers with the independent tables, verify every embedded image and regenerate the native figure audit. Check both paper editions and the two matching ILM aliases. Use the article sync tool for the single current local Nutstore PDF and verify its digest. No external submission. Record any changes to this plan before editing beyond scope.
+
+## Visual memory and usable language
+
+Extend the internal reading comparison in two steps. First, compare the uncentred and image-centred visual updates with the frozen reader and Ink. State the exact per-head concentration bound and why it excludes deeper state changes. Report the measured rounding residual, direct effect, training and deployment sizes, paired estimates and failed endpoints. A fresh verification using a new article set requires a separate protocol.
+
+Second, return to the 216 original Chinese development images. Report how often each reader answers both questions, keeps earlier successes, responds to erasure and completes longer book passages coherently. Count both decision and character caps. Keep automatic readability, masked coherence and strict reference matches separate. State what a changed instruction and inherited backbone allow the comparison to measure. Keep private book material out of the plate. Integrate both questions into the summary, prior work, figures, limitations and conclusion after verified results. Artwork may show original public demonstrations with the selection rule and linked response hashes. Retain all earlier fixed experiments and versions.
