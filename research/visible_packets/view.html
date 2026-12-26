@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>EquiSymbol · Glyphs on paper</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e2b;--pine:#17574a;--dull:#485e58;--rust:#b44421;--rule:#d3d7cd;--white:#fffefa;font:16px/1.55 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;background:#f4f3ed;color:var(--ink)}
+body,h1,h2,p,figure{margin:0}
+header{background:var(--white);border-bottom:1px solid var(--rule)}
+nav,main,footer{margin:auto;width:min(1240px,92vw)}
+nav,.row,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread,nav{justify-content:space-between}
+nav{min-height:78px;padding:12px 0}
+nav b{font-size:23px;letter-spacing:-.6px}
+nav small{font-weight:500;font-size:14px;letter-spacing:0}
+a,button,select,input,textarea{font:inherit;color:inherit}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,textarea,input[type=text],.button{background:var(--white);border:1px solid #b9c5bc;border-radius:6px;padding:9px 14px;font-size:14px;max-width:100%;min-width:0}
+button,select,.button,input[type=range],summary{cursor:pointer}
+button:hover,.button:hover,select:hover{background:#eaf1ed}
+button:disabled{opacity:.46;cursor:default}
+:focus-visible,.button:focus-within{outline:3px solid #287eab;outline-offset:3px}
+[hidden]{display:none!important}
+.go{background:var(--pine);border-color:var(--pine);color:white;font-weight:600}
+.go:hover{background:#0e3e35}
+h1,h2{font:500 32px/1.23 Georgia,"Noto Serif CJK SC",serif;letter-spacing:-.5px}
+h2{font-size:25px}
+main{margin-top:32px}
+small,.sub,footer{font-size:14px;color:var(--dull)}
+.top{margin-bottom:19px}
+.top .sub{margin:7px 0}
+.over{font-size:12px;letter-spacing:1.3px;font-weight:650;text-transform:uppercase;color:var(--rust)}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,365px);gap:24px;align-items:start}
+.paper{background:#fff;border-radius:9px;border:1px solid var(--rule);padding:clamp(18px,2.4vw,36px)}
+#source{margin:8px 0 22px;font:500 23px/1.46 Georgia,"Noto Serif CJK SC",serif;overflow-wrap:anywhere}
+#error{margin:14px 0;color:#8c220e;font-weight:600}
+#viewer{margin:18px -2px 22px;display:flex;align-items:center;flex-wrap:wrap;row-gap:6px;max-height:590px;overflow:auto;padding:6px 3px}
+.word{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center}
+.mark{background:transparent;border:0;border-radius:3px;display:inline-grid;place-items:center;height:auto;min-height:30px;position:relative;line-height:1;padding:0;margin:0}
+.mark canvas{max-width:100%;object-fit:contain;user-select:none;pointer-events:none}
+.mark.image{margin:3px 6px;background:#fff;border:1px solid var(--rule);padding:5px;border-radius:6px}
+.mark.selected{outline:2px solid var(--rust);outline-offset:1px;z-index:1;background:#ffefe8}
+.mark.image:hover{box-shadow:inset 0 0 0 2px #a7c5b4}
+.newline{flex-basis:100%;height:0}
+#viewer.square .word{display:contents}
+:where(#detail,#rack){border-top:1px solid var(--rule);padding-top:15px}
+aside{display:grid;gap:22px;min-width:0}
+.scale{background:linear-gradient(90deg,#aab7b020 1px,transparent 1px),linear-gradient(#aab7b020 1px,transparent 1px),white;background-size:16px 16px;border:1px solid var(--rule);border-radius:7px;display:grid;place-items:center;min-height:206px;margin-top:14px;padding:11px}
+#lens{max-height:190px;max-width:100%;object-fit:contain;image-rendering:pixelated}
+input[type=range]{accent-color:var(--pine);width:100%}
+#position{font-variant-numeric:tabular-nums;color:var(--rust);font-size:15px;font-weight:650}
+#prev,#next{width:42px;padding:5px 8px;font-size:20px}
+#stamp,.chip{background:#e1ebe3;color:#154d41;padding:4px 10px;font-size:13px;border-radius:6px}
+#stamp{margin-right:auto}
+#facts{margin-top:12px;font-size:15px;overflow-wrap:anywhere}
+#facts a{display:inline-block}
+#refs{padding:18px 0 0}
+#caption{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px}
+#note{margin:15px 0;max-width:82ch;overflow-wrap:anywhere}
+#clip{margin-top:10px}
+#tray{display:flex;flex-wrap:wrap;gap:5px;max-height:185px;overflow-y:auto;margin:8px 0}
+#tray canvas{max-width:55px;max-height:55px}
+#tray button{padding:2px}
+#rack p{margin:7px 0}
+code,pre{font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all}
+#code{font-size:12px;color:var(--dull);display:block}
+details{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+summary{color:var(--pine);font-weight:600;font-size:15px}
+details p{margin:9px 0}
+footer{margin-top:38px;padding:20px 0 60px;border-top:1px solid var(--rule)}
+#entry{width:100%;resize:vertical;background:white;font-size:16px}
+.compose{margin-bottom:22px}
+.compose div{margin-top:6px}
+label.button{position:relative;overflow:hidden}
+label.button input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+button:focus-visible{z-index:3}
+#demo{width:min(290px,83vw)}
+@media(max-width:850px){.columns{grid-template-columns:100%;gap:22px}aside{grid-template-columns:1fr 1fr}.brand{display:none}main{margin-top:20px}h1{font-size:28px}.top{align-items:flex-start}.paper{padding:19px}}
+@media(max-width:620px){aside{grid-template-columns:100%}nav{gap:5px}nav .row{gap:7px}nav b{font-size:18px}.button,button{padding:8px 11px}#source{font-size:20px}.paper{padding:15px}.row{gap:7px}#viewer{max-height:80vh}.scale{min-height:135px}#lens{max-height:135px}#detail{scroll-margin-top:12px}#demo{width:100%}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="row"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#b4432a" rx="3"/><path d="M14 8H8V32H14M26 8H32V32H26M14 14H26M14 20H26M14 26H26" fill="none" stroke="#fff9ed" stroke-width="2.65"/></svg><b>EquiSymbol</b><small class="brand" data-zh="离线字形工具">Offline glyph tools</small></div>
+<div class="row"><button id="lang">中文</button><label class="button go"><span data-zh="打开 EQG">Open EQG</span><input type="file" id="file" accept=".eqg" aria-label="Open EQG"></label></div>
+</nav></header>
+<main>
+<div class="spread top">
+<div><h1 data-zh="拆开一句话，取出它的字形">Inside a written answer</h1>
+<p class="sub" data-zh="按字形查看模型的原始输出，也可以打开本地文件或自己输入。">Inspect a recorded answer, open your own file or type a new line.</p></div>
+<label class="row"><span class="over" data-zh="记录">Recording</span> <select id="demo"></select></label>
+</div>
+<details class="compose"><summary data-zh="把文字转成字形">Turn a line of text into glyphs</summary>
+<p class="sub" data-zh="完全在本机运行。排印和拼接不会生成语言回答。">The local codec typesets your words. To get a model answer, open the exported file in the visual reader.</p>
+<textarea id="entry" maxlength="8192" rows="2" dir="auto" aria-label="Your text"></textarea>
+<div class="row"><button id="typeset" class="go" data-zh="生成字形流">Make a stream</button><button id="prepend" data-zh="在选中的图像前加上这句话">Place this line before collected images</button></div></details>
+<p id="error" role="alert" hidden></p>
+<section class="columns">
+<div>
+<div class="paper">
+<div class="spread"><span id="type" class="over" data-zh="载入字形中">Loading the alphabet</span><small id="meter"></small></div>
+<h2 id="source"></h2>
+<div class="row"><span id="stamp"></span><button id="spacing" data-zh="显示原格">Full cells</button></div>
+<div id="viewer"></div>
+<div class="row"><button class="go" id="save" data-zh="保存完整 EQG">Save full EQG</button><button id="jump" data-zh="查看下个图形">Next drawing</button><button id="again" data-zh="查看模型重读结果">See it read again</button></div>
+<details><summary data-zh="文字与来源">Text and provenance</summary><p id="caption" dir="auto"></p><small id="code"></small><p id="refs"></p></details>
+</div>
+<p class="sub" id="note"></p>
+</div>
+<aside>
+<div id="detail">
+<div class="spread"><h2 data-zh="单个字形">One cell</h2><div class="row"><button id="prev" aria-label="Previous cell">←</button><span id="position"></span><button id="next" aria-label="Next cell">→</button></div></div>
+<figure class="scale"><canvas id="lens"></canvas></figure>
+<input id="slider" type="range" min="1" max="1" value="1" aria-label="Cell position">
+<div id="facts" aria-live="polite"></div>
+<button id="clip" class="go" data-zh="收集这个字形">Collect this cell</button>
+</div>
+<div id="rack">
+<h2 data-zh="组合新字形流">Make a new stream</h2>
+<p class="sub" data-zh="按顺序收集任意字形。点击已收集的字形可以移除它。同一幅图可以重复使用。">Collect cells in order, even across answers. Remove one by clicking it. A drawing can appear twice.</p>
+<div id="tray"></div>
+<div class="row"><button id="export" class="go" data-zh="导出 EQG">Export EQG</button><button id="open" data-zh="打开">Inspect</button><button id="empty" data-zh="清空">Clear</button></div>
+</div>
+</aside>
+</section>
+</main>
+<footer>
+<div class="spread"><span data-zh="文件保留在设备上。本页不运行 80 亿参数的模型。">Files stay on your device. This page runs the visual codec. The 8B model runs separately.</span>
+<a href="https://github.com/lachlanchen/EquiSymbol/blob/main/evidence/stream-v1/reading-edition/usage.md" target="_blank" rel="noopener noreferrer" data-zh="运行视觉模型 ↗">Run the visual reader ↗</a></div>
+<details><summary data-zh="格式、限制与许可">Format, limits and licences</summary>
+<p data-zh="使用原生 EQG 第一版。检查编码行、图形表及整个输出的像素摘要。文件最多 24 MiB、8192 个字形及 3200 万像素。未收录的字符显示为十六进制。排印只调整阅读时的空白，文件保留原来的全部像素。">Native EQG version 1. The reader checks the factor rows, drawing bank and full visual fingerprint. The limits are 24 MiB, 8,192 cells and 32 million pixels. Hex tiles stand for characters outside the palette. Compact spacing trims empty margins only for display.</p>
+<p data-zh="文件摘要用于检查一致性，不能证明作者或语义。不要以记录的回答为字源依据。">A matching digest checks consistency. It does not establish authorship or correctness. Model replies are unsuitable as etymological authorities.</p>
+<pre id="licences"></pre></details>
+</footer>
+<script type="application/json" id="assets">%%DATA%%</script>
+<script>
+%%CARRIER%%
+%%DISPLAY%%
+</script>
+</body>
+</html>

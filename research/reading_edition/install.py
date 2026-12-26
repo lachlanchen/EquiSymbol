@@ -23,7 +23,7 @@ from .visit import ASK
 def release(root):
     paths = s.install()
     assert all(
-        not f.is_relative_to(s.A)
+        (not f.is_relative_to(s.A) or f in {s.A / "protocol.md", s.A / "usage.md"})
         and not f.is_relative_to(s.R)
         and not f.is_absolute()
         and ".." not in f.parts
