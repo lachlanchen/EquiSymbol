@@ -5101,6 +5101,55 @@ def xoriginal(x):
     return rows,dict(training=fit["cost"],model=new,ratio=old/new,paired=g,check=check["checks"],gates=check["decision"],timing=service["warm"]["all-all"])
 
 
+def xreturneddrawing(x):
+    p="reading-edition/"
+    read=lambda k:x.load(p+k+".json")
+    d=read("result")
+    write=read("write")
+    assert read("recount")["result"]==x.pins[p+"result.json"]
+    assert d["seal"]==x.pins[p+"sealed.json"] and read("sealed")["write"]==x.pins[p+"write.json"]
+    assert write["counts"]==read("sealed")["counts"]==dict(caps=49,decisions=22376,pictures=1164,requests=264,unavailable=8,written=256)
+    assert all(r["exact"] for r in d["shipping"]) and len(d["shipping"])==8
+    assert read("proof")["count"]==11
+    trial=d["estimates"]
+    a=trial["all"]
+    assert [a[k] for k in ("total","matched","reference","ready")]==[64,432,448,62]
+    assert a["geometry"]["boxes"]==9250 and a["geometry"]["strict"]==64
+    assert a["spelling_minus_horizontal"]==dict(delta=3/64, gains=4,losses=1,ci=[-1/64,7/64])
+    names={"horizontal":"Rearranged letters","spelling":"Predicted spelling","prior_compact":"Earlier selector"}
+    material=[]
+    for method,name in names.items():
+        result=a["arms"][method]
+        first,second=[trial["editions"][k]["arms"][method]["both"] for k in ("evolution-2","evolution-supplement")]
+        assert result["both"]==first+second
+        material.append(textrow(name,result["exact"],result["both"],first,second))
+    assert [a["arms"][k]["exact"] for k in names]==[41,48,122]
+    trace=read("samples/water")["trace"]
+    x.image(p+"samples/water-proof.png",trace["files"]["answer.png"])
+    assert digest(x.pool/(p+"samples/water.eqg"))==trace["files"]["answer.eqg"]
+    assert [t["cell"] for t in trace["answer"]["aligned"]]==[1,107]
+    assert len(trace["answer"]["boxes"])==279
+    checks=read("kit/inspection")["checks"]
+    assert checks["answers"]==19 and checks["cells"]==901 and checks["damaged_rejected"]==8
+    assert all(read("browser")["browser"]["checks"].values())
+    assert read("review")["source"]==x.pins[p+"collected.json"]
+    totals=Counter()
+    observed=Counter()
+    for i,(r,v) in enumerate(zip(read("collected")["cases"],read("review")["votes"],strict=True)):
+        assert v["i"]==i and r["reply"]["files"]["answer.eqg"]==v["answer"]
+        for f,h in r["reply"]["files"].items():
+            assert digest(x.pool/(p+"reuse/"+h+Path(f).suffix))==h
+        observed[r["arm"]]+=1
+        if v["kind"]=="positions":
+            assert r["reply"]["complete"] and v["credited"]==v["expected"]
+            totals[r["arm"]]+=1
+    assert observed==dict(original=24,ink=24) and totals==dict(original=1,ink=7)
+    system=write["gpu"]
+    assert system["reader"]["parameters"]==8825971572 and system["reader"]["components"]["column_camera"]==182551
+    assert round(system["wall_s"])==684 and round(system["whole_board_j"]/1000)==165
+    return material,dict(credited=totals,checks=checks,difference=a["spelling_minus_horizontal"])
+
+
 def xnoform(x):
     p="unavailable-forms/"
     a=x.load(p+"source.json")
@@ -5285,6 +5334,7 @@ def generate(inputs,directory):
     tables["xonce"],check["xonce"]=xonce(inputs)
     tables["xoriginal"],check["xoriginal"]=xoriginal(inputs)
     tables["xnoform"],check["xnoform"]=xnoform(inputs)
+    tables["xreturneddrawing"],check["xreturneddrawing"]=xreturneddrawing(inputs)
     for k,rows in tables.items():
         (directory/(k+".tex")).write_text("\n".join(rows)+"\n")
     return dict(additional=check,tables=tables,transfer=transfer,contrasts=contrasts,
