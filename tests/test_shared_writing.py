@@ -10,7 +10,9 @@ from equisymbol.visual_dialogue import (
 )
 from research.shared_writing import reference, attention
 
-pytest_plugins = ["test_ilm_memory"]
+import test_ilm_memory as fixtures
+
+desk, loaded, page = fixtures.desk, fixtures.loaded, fixtures.page
 
 
 def test_buckets():

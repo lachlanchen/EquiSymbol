@@ -12,7 +12,9 @@ import torch
 from equisymbol import ilm_memory as m
 from test_reading_desk import owner as deterministic_end, outcome  # noqa: F401
 
-pytest_plugins = ["test_shared_reader"]
+import test_shared_reader as fixtures
+
+loaded, page = fixtures.loaded, fixtures.page
 
 
 def test_manifest(tmp_path):
@@ -325,3 +327,44 @@ def test_in_browser_paragraph():
         m.paragraph(m.visible.Carrier.make(m.visible.lexicon(), Folio(())).payload)
         is None
     )
+
+
+def test_shelf_selection(tmp_path):
+    common = ["--ask", "How did the character change?", "--out", str(tmp_path / "new")]
+    assert m.parse(["--serve", "--shelf"]).shelf
+    assert m.parse(common + ["--mode", "illustrate", "--shelf"]).arm == "original"
+    for args in (
+        ["--shelf"],
+        ["--mode", "illustrate", "--shelf", "--page", "x"],
+        ["--mode", "evidence"],
+        ["--mode", "illustrate", "--arm", "level"],
+        ["--mode", "illustrate", "--readback"],
+        ["--caption", "spelling"],
+    ):
+        with pytest.raises(SystemExit):
+            m.parse(common + args)
+
+
+def test_source_kept(desk, monkeypatch, tmp_path):
+    from equisymbol import space_glyphs
+
+    book = m.reading.take("ABCD").glyphs
+
+    def selection(*args, **kwargs):
+        assert kwargs["mode"] == "illustrate"
+        files = {"sheet.png": b"original numbered page", "answer.eqg": m.pack(book)}
+        return dict(
+            answer=dict(
+                aligned=[dict(cell=x, digest=book.cells[x].digest) for x in (0, 2)]
+            ),
+            files={k: sha256(v).hexdigest() for k, v in files.items()},
+        ), files
+
+    monkeypatch.setattr(m.base, "issue", selection)
+    info, files = desk.issue("original", "Question", mode="illustrate")
+    dst = tmp_path / "illustrate"
+    m.exchange.save(dst, info, files)
+    assert (dst / "reference.png").read_bytes() == b"original numbered page"
+    assert space_glyphs.unpack(dst) == m.pack(book)
+    assert (dst / "drawings.eqg").read_bytes() == m.pack(m.reading.take("AC").glyphs)
+    assert all(sha256(files[k]).hexdigest() == pin for k, pin in info["files"].items())

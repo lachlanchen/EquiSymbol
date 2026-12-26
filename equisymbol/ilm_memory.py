@@ -170,6 +170,12 @@ def scripts():
     }
     saved(actions,entry.urls,"answer.png",lang("Grid ↓","原格 ↓"),data.png,"image/png");""",
     )
+    a = 'picture(d, data.sheet, "Address sheet");'
+    insert(
+        a,
+        a
+        + '\n        saved(d,entry.urls,"reference.png",lang("Reference page ↓","参考页 ↓"),data.sheet,"image/png");',
+    )
     a = "if (data.size) use(actions, data.stream);"
     insert(
         a,
@@ -415,9 +421,41 @@ class Writers:
             )
         return item, state
 
-    def issue(self, arm, request, *, page=None, limit=192, sight=True):
-        info, files = self._issue(arm, request, page=page, limit=limit, sight=sight)
-        if "answer.eqg" in files:
+    def issue(
+        self,
+        arm,
+        request,
+        *,
+        page=None,
+        limit=192,
+        sight=True,
+        mode="ask",
+        caption="horizontal",
+    ):
+        if mode == "ask":
+            info, files = self._issue(arm, request, page=page, limit=limit, sight=sight)
+        else:
+            if not sight or arm not in ("original", "ink"):
+                raise ValueError("Illustration and location use a printed question")
+            info, files = base.issue(
+                self.app,
+                request,
+                page=page,
+                limit=limit,
+                arm=arm,
+                mode=mode,
+                caption=caption,
+            )
+            if mode == "illustrate" and info.get("answer"):
+                # Preserve the source sheet separately from the image of the answer.
+                files["reference.png"] = files.pop("sheet.png")
+                info["files"]["reference.png"] = info["files"].pop("sheet.png")
+                aligned = info["answer"]["aligned"]
+                if 0 < len(aligned) <= visible.MAX_CELLS:
+                    raw = citations(files["answer.eqg"], aligned)
+                    files["drawings.eqg"] = raw
+                    info["files"]["drawings.eqg"] = sha256(raw).hexdigest()
+        if "answer.eqg" in files and "sheet.png" not in files:
             view = paragraph(files["answer.eqg"])
             if view is not None:
                 for name, data in zip(("sheet.png", "cuts.json"), view, strict=True):
@@ -665,6 +703,26 @@ def parse(args=None):
         help="Use one recurrent GPU program for Original, Level and Detail in Ask (server only, RTX 4090 D)",
     )
     parser.add_argument("--arm", choices=ARMS)
+    parser.add_argument(
+        "--mode", choices=("ask", "illustrate", "evidence"), default="ask"
+    )
+    parser.add_argument(
+        "--shelf",
+        action="store_true",
+        help="Open a licensed local book index for illustrations",
+    )
+    parser.add_argument(
+        "--columns",
+        choices=("auto", "off", "required"),
+        default="auto",
+        help="Load the historical column camera when available",
+    )
+    parser.add_argument(
+        "--caption",
+        choices=("horizontal", "spelling"),
+        default="horizontal",
+        help="For a photographed historical table in Illustrate",
+    )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--readback", action="store_true")
     a = parser.parse_args(args)
@@ -677,6 +735,8 @@ def parse(args=None):
             a.kind != "text"
             or a.page_kind != "image"
             or a.readback
+            or a.mode != "ask"
+            or a.caption != "horizontal"
             or any(v is not None for v in (a.page, a.arm, a.out, a.limit))
         ):
             parser.error("Start the service without a single question or writer")
@@ -689,7 +749,21 @@ def parse(args=None):
             parser.error("Missing page")
         if a.limit is not None and not 1 <= a.limit <= 512:
             parser.error("Use 1 to 512 steps")
-        a.arm = a.arm or "original"
+        if a.readback and a.mode != "ask":
+            parser.error("--readback applies only to Ask")
+        if a.shelf and (a.mode != "illustrate" or a.page is not None):
+            parser.error("Open the local shelf in Illustrate without a separate page")
+        if a.caption != "horizontal" and (a.mode != "illustrate" or a.page is None):
+            parser.error("Caption spelling requires a photographed table in Illustrate")
+        if a.mode == "illustrate" and a.arm not in (None, "original", "ink"):
+            parser.error("Use original or ink for illustration")
+        if a.mode == "evidence" and (
+            a.page is None or a.arm not in (None, "ink") or a.limit is not None
+        ):
+            parser.error(
+                "Evidence needs a page. It uses the Ink writer with a fixed limit"
+            )
+        a.arm = a.arm or ("ink" if a.mode == "evidence" else "original")
         if a.arm == "observe" and (a.page is None or a.readback):
             parser.error("Observe needs a source (--page) and a visible question")
         a.request = exchange.read(a.kind, a.ask)
@@ -705,7 +779,7 @@ def main(argv=None):
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = False
     read_card(CARD, RELEASE)
-    with base.opened(a.device, a.folder) as r:
+    with base.opened(a.device, a.folder, shelf=a.shelf, columns=a.columns) as r:
         app = Writers(r)
         if a.serve:
             if a.compiled:
@@ -725,11 +799,17 @@ def main(argv=None):
                 page=a.page,
                 limit=a.limit or 192,
                 sight=not a.readback,
+                mode=a.mode,
+                caption=a.caption,
             )
             exchange.save(a.out, info, files)
             print(
                 json.dumps(
-                    {k: info[k] for k in ("writer", "stop", "text", "complete")},
+                    {
+                        k: info[k]
+                        for k in ("writer", "status", "stop", "text", "complete")
+                        if k in info
+                    },
                     ensure_ascii=False,
                 )
             )
