@@ -14,7 +14,19 @@ import torch
 
 from radial.stream_folio import png
 from . import ilm_memory as desk, study_reader as study
-from .visual_dialogue import page_phase, reading, reading_edition, reference_action
+from .visual_dialogue import (
+    page_phase,
+    page_rhythm,
+    reading,
+    reading_edition,
+    reference_action,
+)
+
+
+RHYTHM = "1c4db229f1f559426147a06817e5fee7b4d2a7a87233cdbdaca613dac0cb7657"
+LAYOUT = (
+    Path(__file__).resolve().parents[1] / "models/glyph-stream/page-rhythm/layout.json"
+)
 
 
 def show(reader, source):
@@ -36,7 +48,10 @@ def show(reader, source):
 class Tab(desk.Tab):
     history_view = None
 
-    def __init__(self, writers, search, autobook=False):
+    def __init__(self, writers, search, autobook=False, detector=None):
+        self.detector = detector
+        self.old_question = None
+        self.layouts = {}
         self.autobook = autobook
         super().__init__(writers)
         self.search = search
@@ -45,11 +60,82 @@ class Tab(desk.Tab):
         result = super().replace(field, item)
         if field == "page":
             self.history_view = None
+        elif field == "question":
+            self.old_question = None
+        self.layouts.pop(field, None)
         return result
 
     def close(self):
+        self.old_question = None
+        self.layouts.clear()
         self.history_view = None
         super().close()
+
+    def _layout(self, msg):
+        """Read one uploaded source in the proposed view. Retain its exact input."""
+        from .sightline_room import material
+
+        field = msg.get("field")
+        if (
+            set(msg) != {"op", "field", "tab", "version", "input"}
+            or field not in ("question", "page")
+            or msg["tab"] != self.token
+            or not isinstance(msg["version"], int)
+            or isinstance(msg["version"], bool)
+            or msg["version"] != self.epoch
+        ):
+            raise ValueError("Attach an image to the current reading")
+        tick = monotonic()
+        item = material(self.reader, msg["input"])
+        if item.page is None:
+            return self.replace(field, item)
+        image = item.picture()
+        if image.width * image.height > page_rhythm.MAX:
+            return self.replace(field, item)
+        chosen, inverse, report = self.detector.read(image)
+        next_item = item
+        if inverse is not None:
+            # Never trade a readable original for a layout outside camera limits.
+            try:
+                moved = self.reader.inspect(png(chosen))
+                if moved.page is None:
+                    raise ValueError("Layout needs a positioned stream")
+                if inverse.recover(moved.picture()).tobytes() != image.tobytes():
+                    raise ArithmeticError("Image did not survive layout inversion")
+            except ValueError:
+                inverse = None
+                report.update(view="camera_limit", size=list(image.size))
+            else:
+                next_item = moved
+        result = self.replace(field, next_item)
+        if inverse is not None:
+            if field == "page":
+                self.history_view = item, inverse
+            else:
+                self.old_question = item, inverse
+            result["view"]["spacing"] = dict(
+                source=inverse.source, displayed=inverse.rendered, reversible=True
+            )
+        report["seconds"] = monotonic() - tick
+        self.layouts[field] = report
+        result["view"]["layout"] = report
+        return result
+
+    def restore_question(self, msg):
+        if (
+            set(msg) != {"tab", "version", "op"}
+            or msg["tab"] != self.token
+            or not isinstance(msg["version"], int)
+            or isinstance(msg["version"], bool)
+            or msg["version"] != self.epoch
+            or self.old_question is None
+        ):
+            raise ValueError("There is no original attachment to restore")
+        old, route = self.old_question
+        received = self.slot["question"].picture()
+        if route.recover(received).tobytes() != old.picture().tobytes():
+            raise ValueError("The attached question has changed")
+        return self.replace("question", old)
 
     def spacing(self, msg):
         if (
@@ -150,6 +236,15 @@ class Tab(desk.Tab):
 
     def act(self, msg, send):
         action = None
+        if msg["op"] == "original_question":
+            return self.restore_question(msg)
+        if (
+            self.detector is not None
+            and msg["op"] == "put"
+            and isinstance(msg.get("input"), dict)
+            and msg["input"].get("kind") == "image"
+        ):
+            return self._layout(msg)
         if "autobook" in msg:
             msg = dict(msg)
             auto = msg.pop("autobook")
@@ -170,10 +265,18 @@ class Tab(desk.Tab):
             answer["seconds"] += action["seconds"]
             if answer.get("first") is not None:
                 answer["first"] += action["seconds"]
+        if result.get("answer"):
+            attached = {
+                k: v
+                for k, v in self.layouts.items()
+                if k == "page" or "input" not in msg
+            }
+            if attached:
+                result["answer"]["trace"]["layout_decision"] = attached
         if self.history_view is not None and result.get("answer"):
             _, route = self.history_view
             result["answer"]["trace"]["page_spacing"] = dict(
-                view="flow",
+                view=self.layouts.get("page", {}).get("view", "flow"),
                 original=[route.width, route.height],
                 displayed=route.size,
                 original_rgb=route.source,
@@ -185,6 +288,10 @@ class Tab(desk.Tab):
 def script(book):
     src = study.scripts().decode()
     changes = [
+        (
+            "    ui.question = d.view || null;",
+            "    ui.question = d.view || null;\n    questionSpacing(ui.question);",
+        ),
         ("  ui.source = v;", "  ui.source = v;\n  showSpacing(v);"),
     ]
     changes.extend(
@@ -246,7 +353,10 @@ class Handler(study.Handler):
 
 
 class Room(desk.Room):
-    def __init__(self, writers, search=None, port=8198, *, autobook=False):
+    def __init__(
+        self, writers, search=None, port=8198, *, autobook=False, detector=None
+    ):
+        self.detector = detector
         self.autobook = autobook
         if search is not None and writers.app is not search.app:
             raise ValueError("Open the book with the same reader")
@@ -275,7 +385,7 @@ class Room(desk.Room):
                     self.tabs.pop(old)[1].close()
             while len(self.tabs) >= 2:
                 self.tabs.popitem(last=False)[1][1].close()
-            tab = Tab(self.extras, self.search, self.autobook)
+            tab = Tab(self.extras, self.search, self.autobook, self.detector)
             self.tabs[key] = (monotonic(), tab)
             model = dict(self.extras.about, autobook=self.autobook)
             if self.search is not None:
@@ -288,6 +398,13 @@ class Room(desk.Room):
                     ),
                     components=c,
                     parameters=sum(c.values()),
+                )
+            if self.detector is not None:
+                parts = dict(
+                    model["components"], layout_ridge=len(self.detector.weight) + 1
+                )
+                model = dict(
+                    model, components=parts, parameters=sum(parts.values()), layout=True
                 )
             return tab.state() | dict(model=model)
 
@@ -316,7 +433,13 @@ def main(argv=None):
     )
     parser.add_argument("--port", type=int, default=8198)
     parser.add_argument("--serve", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--layout",
+        action="store_true",
+        help="Try learned reversible spacing on attached pictures of horizontal print",
+    )
     a = parser.parse_args(argv)
+    detector = page_rhythm.Model.load(LAYOUT, RHYTHM) if a.layout else None
     if a.index and not a.book:
         parser.error("Choose --book when using --index")
     if not 0 <= a.port <= 65535:
@@ -342,7 +465,7 @@ def main(argv=None):
             from .compiled_ink import Compiled
 
             writers = Compiled(writers)
-        with Room(writers, search, a.port, autobook=a.auto) as room:
+        with Room(writers, search, a.port, autobook=a.auto, detector=detector) as room:
             print(f"http://127.0.0.1:{room.server_port}/", flush=True)
             try:
                 room.serve_forever()

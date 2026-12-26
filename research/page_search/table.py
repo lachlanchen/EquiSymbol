@@ -16,6 +16,7 @@ MORE = (
     "study_reader.py",
     "visual_dialogue/entry_vision.py",
     "visual_dialogue/page_phase.py",
+    "visual_dialogue/page_rhythm.py",
     "visual_dialogue/reference_action.py",
     "ilm_ui/entry.css",
     "ilm_ui/entry.js",
@@ -28,7 +29,11 @@ def listing():
     prefix = set(d.LIST.read_text().splitlines())
     return (
         "\n".join(
-            sorted(prefix | {"/equisymbol/" + n for n in MORE} | {"/" + str(LIST)})
+            sorted(
+                prefix
+                | {"/equisymbol/" + n for n in MORE}
+                | {"/" + str(LIST), "/models/glyph-stream/page-rhythm/layout.json"}
+            )
         )
         + "\n"
     ).encode()
@@ -52,6 +57,10 @@ def take(payload):
     return reading.take(layout.Page.take(v.ink.photo(payload),()))
 item,route=t.show(SimpleNamespace(inspect=take),take(v.png(im)))
 assert route.recover(item.picture()).tobytes()==im.tobytes()
+detector=t.page_rhythm.Model.load(t.LAYOUT,t.RHYTHM)
+projected,inv,info=detector.read(im)
+assert len(detector.weight)==40
+assert inv is None or inv.recover(projected).tobytes()==im.tobytes()
 assert not any(m=='research' or m.startswith('research.') for m in sys.modules)
 print(json.dumps(dict(before=im.size,shown=item.picture().size,weights=v.hashfile(v.PATH))))
 """

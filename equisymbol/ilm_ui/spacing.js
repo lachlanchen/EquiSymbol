@@ -64,6 +64,17 @@ function openAutomatically() {
 
 function showChoice(out,data,urls) {
   const d = data.trace?.reference_action;
+  const layout = data.trace?.layout_decision;
+  if (layout) {
+    for (const [k,plan] of Object.entries(layout)) {
+      const badge = node("p","meta");
+      const what = k === "page" ? lang("Page","材料") : lang("Question","问题");
+      const name = ({flow:lang("Respaced","调整字距和行距"),added:lang("Added line space","增加行距")})[plan.view] || lang("Original","原图");
+      badge.textContent = what+" · "+name+" · "+plan.original.join(" × ")+" → "+
+          plan.size.join(" × ")+" · "+plan.seconds.toFixed(2)+" s";
+      out.append(badge);
+    }
+  }
   if (!d) return;
   const badge = node("div", "tools action-score");
   const label = d.action === "book"
@@ -79,3 +90,23 @@ function showChoice(out,data,urls) {
   saved(badge,urls,"action.eqg",lang("Decision ↓","选择字形 ↓"),d.stream,"application/octet-stream");
   out.append(badge);
 }
+
+const qReset = node("button", "");
+qReset.type = "button";
+qReset.id = "restore-question";
+qReset.hidden = true;
+qReset.dataset.en = "Restore original question";
+qReset.dataset.zh = "还原原题排版";
+$("removeq").before(qReset);
+function questionSpacing(question) {
+  qReset.hidden = !question?.spacing;
+  qReset.textContent = lang(qReset.dataset.en, qReset.dataset.zh);
+}
+qReset.onclick = () => run(async () => {
+  const d = await call({op: "original_question"});
+  ui.question = d.view;
+  questionSpacing(d.view);
+  $("qimage").src = imageURL(d.view.preview);
+  $("follow").checked = false;
+  controls();
+});

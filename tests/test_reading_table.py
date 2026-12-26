@@ -153,3 +153,37 @@ def test_reader_controls(desk, observed, monkeypatch, book):
                 browser.close()
         finally:
             room.shutdown()
+
+
+@pytest.mark.parametrize("field", ["page", "question"])
+def test_chosen_layout(desk, observed, monkeypatch, field):
+    from base64 import b64encode
+
+    monkeypatch.setattr(observed, "inspect", camera)
+    model = app.page_rhythm.Model((0.0,) * 40, (1.0,) * 40, (0.0,) * 40, 1.0)
+    a = app.Tab(desk, None, detector=model)
+    put = dict(
+        op="put",
+        tab=a.token,
+        version=a.epoch,
+        field=field,
+        input=dict(kind="image", value=b64encode(app.png(page())).decode()),
+    )
+    result = a.act(put, None)
+    assert (
+        result["view"]["layout"]["positive"] and result["view"]["spacing"]["reversible"]
+    )
+    assert a.slot[field].picture().tobytes() != page().tobytes()
+    with pytest.raises(ValueError):
+        a.act(put, None)
+    undo = dict(tab=a.token, version=a.epoch)
+    if field == "page":
+        undo.update(op="spacing", flow=False)
+    else:
+        undo.update(op="original_question")
+    a.act(undo, None)
+    assert a.slot[field].picture().tobytes() == page().tobytes()
+    assert not a.layouts
+    with pytest.raises(ValueError):
+        a.act(undo, None)
+    a.close()
