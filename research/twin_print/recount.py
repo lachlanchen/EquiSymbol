@@ -14,7 +14,7 @@ def clean(text):
     return re.sub(r"\s+", "", text or "")
 
 
-def original(held, training):
+def original(held, training, authenticated):
     seen = set()
     original = {}
     docs = c.read(pairs.ORIGINAL / "cmrc2018_train.json", pairs.FILES["train"])["data"]
@@ -43,9 +43,11 @@ def original(held, training):
             scan(row, q, q)
     trainset = {r["article"] for r in training}
     titles = []
-    for row, y in held:
+    for (row, words), meta in zip(held, authenticated, strict=True):
         titles.append(row["article"])
-        for q, a in zip(row["examples"], y, strict=True):
+        assert meta["id"] == row["id"]
+        for q, word, a in zip(row["examples"], words, meta["answers"], strict=True):
+            assert word == a["answer"]
             scan(row, q, a)
     assert titles == sorted(set(titles)) and trainset.isdisjoint(titles)
     return len(seen)
@@ -237,7 +239,9 @@ def main(pin):
     report = s.read("result", pin)
     closure, native, held, pool, reports, labels = grade.inputs(report["sealed"], True)
     training, cost = audit_cost(closure)
-    source = original(held, training)
+    source_pin = s.read("data", closure["data"])["pairs"]
+    stored = s.read("pairs", source_pin)["files"][pairs.ANSWERS.name]
+    source = original(held, training, c.consume(pairs.ANSWERS, stored))
     rows = list(c.consume(grade.LEDGER, report["private"]))
     assert len(rows) == report["answers"] == closure["responses"]
     groups = count(report, native, rows, held, pool, labels)
