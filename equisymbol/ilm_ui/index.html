@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>EquiSymbol · Visual reader</title>
+    <link rel="stylesheet" href="/reader.css" />
+    <script defer src="/reader.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <div class="identity">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" fill="#b4432a" rx="3" />
+            <path
+              d="M14 8H8V32H14M26 8H32V32H26M14 14H26M14 20H26M14 26H26"
+              fill="none"
+              stroke="#fff9ed"
+              stroke-width="2.65"
+            />
+          </svg>
+          <strong>EquiSymbol</strong><span class="brand" data-zh="视觉阅读器">Visual reader</span>
+        </div>
+        <div class="nav">
+          <span id="device" class="chip" data-zh="连接中">Connecting</span>
+          <button type="button" class="small" id="language">中文</button>
+          <a class="small" href="/lab" target="_blank" rel="noopener" data-zh="实验台 ↗">Lab ↗</a>
+          <button type="button" class="small" id="reset" data-zh="新对话">New chat</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="source" aria-labelledby="source_title">
+        <div class="sectionhead">
+          <h2 id="source_title" data-zh="阅读材料">Source</h2>
+          <button type="button" id="detach" hidden class="minor" data-zh="移除">Remove</button>
+          <span id="opt" class="aside" data-zh="可选">Optional</span>
+        </div>
+        <div id="drop">
+          <div id="empty">
+            <div class="page-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><b>文</b></div>
+            <h3 data-zh="放入图片或字形">Bring a page</h3>
+            <p data-zh="拖入或粘贴图片，也可直接在右侧提问。">
+              Drop or paste a photo here, or start with a question.
+            </p>
+          </div>
+          <div id="sheet" hidden>
+            <button class="preview" id="enlarge" type="button"><img alt="Input page" id="paper" /></button>
+            <div class="aside" id="measurement"></div>
+            <label id="overlay" hidden
+              ><input type="checkbox" id="regions" /><span data-zh="显示自动定位的区域"
+                >Show detected regions</span
+              ></label
+            >
+          </div>
+        </div>
+        <div class="picker">
+          <button type="button" id="fileButton" data-zh="打开图片或字形文件">Open page or glyphs</button>
+          <input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,.eqg,.json,.txt" hidden />
+          <button type="button" id="save_source" hidden data-zh="保存输入流">Save input</button>
+        </div>
+        <p class="aside formats">JPG · PNG · WebP · EQG · TXT · JSON</p>
+        <div id="qproof" hidden>
+          <h4 data-zh="问题的字形">Question in ink</h4>
+          <img id="question_ink" alt="Question glyphs" />
+        </div>
+        <details id="model">
+          <summary data-zh="模型与许可">Model and credits</summary>
+          <p id="stats"></p>
+          <p
+            data-zh="Qwen3-VL-8B-Instruct 提供语言和视觉主干。EquiSymbol 负责字形流、区域选择和训练更新。字形图册来自维基共享资源的公有领域或 CC0 图像。"
+          >
+            Qwen3-VL-8B-Instruct supplies the language and vision backbone. EquiSymbol adds the glyph channel,
+            region selection and fitted updates. The atlas uses public domain and CC0 plates from Wikimedia
+            Commons.
+          </p>
+          <p data-zh="本地研究版本。书页引用可核查，回答与历史推断仍可能有误。">
+            Local research build. Check the source for wording, provenance and historical interpretation.
+            Answers can be wrong.
+          </p>
+        </details>
+      </section>
+      <section class="reader" aria-label="Conversation">
+        <div class="sectionhead">
+          <h2 data-zh="对话">Conversation</h2>
+          <span class="aside" id="state" role="status"></span>
+        </div>
+        <div id="messages" aria-live="polite" aria-relevant="additions">
+          <div id="intro">
+            <div class="eyebrow" data-zh="文字、图像和字形">Text, pictures &amp; glyphs</div>
+            <h1 data-zh="今天想读什么？">What would you like to read?</h1>
+            <p data-zh="可以直接提问、让模型从字形图册中选图解说，或者让它指出照片中答案的位置。">
+              Ask a question, have the reader write with drawings from the atlas, or locate an answer in a
+              photograph.
+            </p>
+            <div class="examples">
+              <button type="button" id="water">
+                <span class="glyph">水</span><span data-zh="比较古文字形">Compare early forms of 水</span
+                ><span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" id="parcel">
+                <span class="glyph">印</span><span data-zh="查看一份盖章的单据">Read a marked document</span
+                ><span aria-hidden="true">↗</span>
+              </button>
+              <button type="button" id="origin">
+                <span class="glyph">字</span><span data-zh="阅读英文单词的词源">Explore a word origin</span
+                ><span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="prompt">
+          <div class="modes" role="group" aria-label="Reading method">
+            <button type="button" data-mode="ask" aria-pressed="true" data-zh="对话">Ask</button>
+            <button type="button" data-mode="illustrate" aria-pressed="false" data-zh="图文回答">
+              Illustrate
+            </button>
+            <button type="button" data-mode="evidence" aria-pressed="false" data-zh="定位答案">Locate</button>
+            <button type="button" id="options" aria-expanded="false" aria-controls="settings" data-zh="选项">
+              Options
+            </button>
+          </div>
+          <div id="settings" hidden>
+            <label
+              ><span data-zh="写入模型">Writer</span>
+              <select id="arm">
+                <option value="original" data-zh="原始主干">Original</option>
+                <option value="gain" data-zh="Gain · 实验">Gain · experimental</option>
+                <option value="ink" data-zh="Ink · 图像微调">Ink · adapted</option>
+              </select>
+            </label>
+            <label
+              ><span data-zh="步数上限">Step limit</span>
+              <input type="number" id="limit" min="1" max="512" value="192" />
+            </label>
+            <label id="sightbox"
+              ><input id="sight" type="checkbox" checked /><span data-zh="以图像阅读问题"
+                >Read question visually</span
+              ></label
+            >
+            <label id="captionbox" hidden
+              ><input id="spelling" type="checkbox" /><span data-zh="识别字形旁的时代标注"
+                >Read printed captions</span
+              ></label
+            >
+            <label id="bookbox" hidden
+              ><input id="shelf" type="checkbox" /><span data-zh="从本地书库中选页"
+                >Use local book index</span
+              ></label
+            >
+          </div>
+          <div id="qattachment" hidden>
+            <img alt="Question" id="qimage" /><button type="button" id="removeq" data-zh="删除附件">
+              Remove attachment
+            </button>
+          </div>
+          <label for="query" class="sr" data-zh="输入问题">Your question</label>
+          <textarea
+            id="query"
+            rows="3"
+            maxlength="8192"
+            placeholder="Type a question in any language…"
+            dir="auto"
+          ></textarea>
+          <div class="actions">
+            <input id="qfile" type="file" accept=".png,.jpg,.jpeg,.webp,.eqg,.json,.txt" hidden />
+            <button
+              type="button"
+              id="attach"
+              data-zh="附上字形或图片"
+              title="Use a photo, glyph stream or token IDs in this question"
+            >
+              Attach to question
+            </button>
+            <label id="followbox" hidden
+              ><input type="checkbox" id="follow" /><span data-zh="延续对话">Continue chat</span></label
+            >
+            <button type="button" id="send"><span data-zh="发送">Send</span><b aria-hidden="true">↑</b></button>
+          </div>
+        </div>
+        <div id="notice" role="alert"></div>
+        <div class="foot">
+          <span id="hint"></span
+          ><span class="aside" data-zh="Shift + 回车换行">Shift + Enter for a new line</span>
+        </div>
+      </section>
+    </main>
+    <dialog id="zoom">
+      <form method="dialog"><button type="submit" data-zh="关闭">Close</button></form>
+      <img id="large" alt="Enlarged view" />
+    </dialog>
+  </body>
+</html>
