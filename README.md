@@ -10,7 +10,7 @@ Type a question or give the reader a picture, a glyph stream or token IDs. This 
 
 [![A real answer with oracle-bone and seal drawings from the atlas](evidence/stream-v1/reading-edition/samples/water.png)](https://lachlan.lazying.art/EquiSymbol/marks.html)
 
-**[Read an answer back as a picture](evidence/stream-v1/visual-values/desk.md)** · [24 original browser replies](evidence/stream-v1/visual-values/desk.md#original-files) · [Reading and translation results](evidence/stream-v1/writing-span/)
+**[Read an answer back as a picture](evidence/stream-v1/visual-values/desk.md)** · [24 original browser replies](evidence/stream-v1/visual-values/desk.md#original-files) · [Reading and translation results](evidence/stream-v1/writing-span/) · [Faster repeated writing](evidence/stream-v1/shared-writing/)
 
 The camera split a printed Chinese passage into 80 regions. We kept 这, 件 and 这 again. The model returned those crops and identified the first and third as repeated. It also confused a historical form of 水 with 火 after the captions were removed. [Inspect both outcomes](evidence/stream-v1/visual-values/desk.md).
 
