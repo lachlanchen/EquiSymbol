@@ -29,7 +29,7 @@ from base64 import b64decode
 # The release file is supplied with the independently checked weights.
 ROOT = Path(__file__).resolve().parents[1] / v.ROOT
 CARD = ROOT / "release.json"
-RELEASE = None
+RELEASE = "34a39022feec7dd3fa998cc8fc89f09931f0b9b6059ce02d7315d8256de6d050"
 EXTRA = ("line", *v.ARMS)
 EXTENSIONS = (*EXTRA, "observe")
 ARMS = (*recipes.WRITERS, *EXTENSIONS)
