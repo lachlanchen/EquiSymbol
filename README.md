@@ -4,6 +4,8 @@
 
 # EquiSymbol
 
+**[Run the reading table](docs/reading-table.md)** · [中文使用](docs/reading-table.md#中文) · [Question to page to answer](evidence/stream-v1/page-search/) · [What a change of spacing does](evidence/stream-v1/spacing-transfer/)
+
 **[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Run the visual writer](evidence/stream-v1/visual-values/usage.md) · [中文使用](evidence/stream-v1/visual-values/usage.md#中文操作) · [What it gets right and wrong](evidence/stream-v1/reading-edition/)
 
 Type a question or give the reader a picture, a glyph stream or token IDs. This [answer about 水](evidence/stream-v1/reading-edition/desk.md) contains two original historical forms. Collect the drawings in the browser, change their order and save the result as input to the model. The browser can edit 19 recorded answers offline. New inference runs locally on one GPU.

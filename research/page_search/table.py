@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from research.sightline import checkout
+from research.reading_field import fetch
 from research.visual_dialogue import common as c
 from . import study as s, delivery as d
 
@@ -88,6 +89,7 @@ def main(release, pdf):
             out.parent.mkdir(exist_ok=True, parents=True)
             os.link(p, out)
         (root / LIST).write_bytes(lines)
+        assert not (root / ".local").exists()
         setup = checkout.run(root, "equisymbol.setup_sightline")
         assert setup["result"]["alphabet"] == "linked"
         env = {
@@ -105,7 +107,19 @@ def main(release, pdf):
         )
         result = json.loads(run.strip().splitlines()[-1])
         assert result["weights"] == base["weights"]
-        assert not (root / ".local").exists()
+        # Setup shares the pinned alphabet; no paper, training input or
+        # separate checkpoint is supplied with the short installation.
+        local = root / ".local"
+        alphabet = local / "multimodal/base/tokenizer.json"
+        assert alphabet.is_symlink() and alphabet.samefile(
+            fetch.SOURCE / "tokenizer.json"
+        )
+        assert {x for x in local.rglob("*")} == {
+            local / "multimodal",
+            alphabet.parent,
+            alphabet,
+        }
+        result.update(alphabet=c.sha(alphabet))
     digest = c.install(LIST, lambda f: f.write(lines))
     s.publish(
         "table",
