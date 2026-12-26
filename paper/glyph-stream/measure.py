@@ -4888,6 +4888,38 @@ def xtransport(x):
 
 
 
+def xinternalgain(x):
+    p="reading-gain/"
+    read=lambda k:x.load(p+k+".json")
+    fit,study,sealed,recount=(read(k) for k in ("fit","result","sealed","recount"))
+    assert study["sealed"]==x.pins[p+"sealed.json"] and sealed["cases"]==13271
+    assert sealed["fit"]==x.pins[p+"fit.json"] and sealed["write"]==x.pins[p+"write.json"]
+    assert sum(v["cap"] for v in sealed["verified"].values())==18
+    assert recount["result"]==x.pins[p+"result.json"] and recount["passed"] and recount["distinct"]==53084
+    assert read("proof")["count"]==23 and read("replay")["passed"]
+    assert fit["trainable"]==81920 and fit["ratio"]==148 and fit["bytes"]==165592
+    assert fit["totals"]["sites"]==589192 and sum(fit["tasks"].values())==32768
+    assert not study["decision"]["substitute"] and study["decision"]["improves"]
+    assert round(fit["cost"]["wall_s"])==1597 and round(read("write")["cost"]["wall_s"])==1881
+    assert read("demo")["desk"]==x.pins[p+"desk.json"] and read("demo")["restored"]
+    assert len(read("demo")["examples"])==300
+    for a in read("demo")["arms"].values():
+        assert all(not a["copying"][key]["literal"] for key in ("eqg","png"))
+    tables=[]
+    for arm in ("original","state","ink","gain"):
+        m=study["transfer"]["metrics"][arm]
+        get=lambda k:study["retention"][k]["metrics"][arm]["photograph"]
+        printed,typed=(f"{m[k]['mean']*100:.2f}" for k in ("photograph","typed"))
+        en,zh,book=(get(k)["both"] for k in ("reading/en","reading/zh","book"))
+        assert get("reading")["both"]==en+zh
+        forward,back=(f"{get('wmt22/'+k)['score']:.4f}" for k in ("en-zh","zh-en"))
+        tables.append(textrow(arm.title(),printed,typed,en,zh,book,forward,back))
+    assert study["retention"]["reading"]["metrics"]["gain"]["replacement"]["both"]==0
+    diff=study["retention"]["reading"]["paired"]["gain-ink/photograph"]
+    assert (diff["wins"],diff["losses"])==(10,43)
+    return tables,dict(photo=study["transfer"]["paired"],reading=diff,decision=study["decision"])
+
+
 def xlocality(x):
     p="surround-reading/"
     read=lambda k:x.load(p+k+".json")
@@ -5205,6 +5237,7 @@ def generate(inputs,directory):
     tables["xpairedletter"],check["xpairedletter"]=xpairedletter(inputs)
     tables["xcompetition"],check["xcompetition"]=xcompetition(inputs)
     tables["xtransport"],check["xtransport"]=xtransport(inputs)
+    tables["xinternalgain"],check["xinternalgain"]=xinternalgain(inputs)
     tables["xlocality"],check["xlocality"]=xlocality(inputs)
     tables["xregion"],check["xregion"]=xregion(inputs)
     tables["xonce"],check["xonce"]=xonce(inputs)

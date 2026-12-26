@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Changing sensitivity inside the reader}
+What if the visual question could change the way a reader attended to the passage? We repeated the \sourcefile{evidence/stream-v1/reading-gain/protocol.md}{printed and typed comparison} with an update inside the last ten blocks. Gain replaced one normalisation vector before attention and one before the feedforward layer in each block. For each original vector $g$, we fitted a vector $z$ and used
+\[
+ u_i=\tanh(10z_i), \qquad
+ g'_i=g_i+0.1g_i\left(u_i-\frac{\sum_j g_j^2u_j}{\sum_j g_j^2}\right).
+\]
+The subtracted mean makes $\langle g,g'-g\rangle=0$ before rounding. This removes the freedom to strengthen every channel by the same factor. A diagonal change can still alter a large number of independent directions.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Question} &\multicolumn{3}{c}{Both answers} &\multicolumn{2}{c}{Translation}\\
+Reader & Print & Type & English & Chinese & Books & En--Zh & Zh--En\\
+\midrule
+\rowsfrom ./xinternalgain.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Print and type give per cent credit on the same 5,000 questions about 3,166 photographs. The paired sources comprise 128 English and 128 Chinese passages and 64 book and dictionary entries. Translation gives mean sentence character F scores on 178 and 251 WMT22 examples.
+
+\microheading{Transfer to printed questions}
+With printed questions Gain raised credit over Original by 2.98 percentage points [2.31,3.67]. Its advantage over Ink was uncertain at 0.57 [$-0.01$,1.18]. Gain answered both questions on 67 passages, up from 23, and on none after passage exchange. It gained ten and lost 43 relative to Ink, a change of $-12.89$ points [$-18.36$,$-7.42$]. English to Chinese also missed the retention requirement. The lower bound against Original was $-0.0250$ and the allowance $-0.0200$. Intervals use 10,000 paired draws of photographs or source families and one fit per reader. These are reused development sets. All 13,271 outputs were checked, including 18 truncated replies.
+
+\microheading{Cost of adaptation}
+Both internal updates used 32,768 requests, 589,192 writing positions and the same predictions of the typed state. Gain fitted 81,920 coefficients against 12,124,160 for Ink. It still used the 8.77 billion parameters of the original backbone. Shared preparation took 3,915 s and 1,108 kJ. Fitting took 1,597 s and 439 kJ on one RTX 4090 D. Generation used approximately 1,114 s before interruption and 1,881 s after restart. Only the latter interval has a board reading (503 kJ). Peak allocated memory was 16.35 and 17.53 GiB for fitting and generation. The \sourcefile{evidence/stream-v1/reading-gain/gallery.md}{complete demonstration} includes both failures to copy an earlier answer from its glyphs or a picture.
