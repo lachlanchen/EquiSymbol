@@ -13,7 +13,13 @@ from pathlib import Path
 import cv2
 import torch
 
-from . import read_with_evidence, reading_desk, scan_alphabet, gain_release, read_gain
+from . import (
+    read_with_evidence,
+    reading_desk,
+    scan_alphabet,
+    gain_release,
+    reading_recipes,
+)
 from .visual_dialogue import exchange, volume, reading_edition as edition
 
 
@@ -40,6 +46,7 @@ class Reader(read_with_evidence.Reader):
             shelf=self.library is not None,
             picture_limit=volume.MAX_COUNT,
             alternate_gain_sha256=gain_release.SHA256,
+            rotations=dict(reading_recipes.ROTATIONS),
         )
 
     def write(
@@ -52,23 +59,14 @@ class Reader(read_with_evidence.Reader):
         before_feedback=None,
     ):
         """A fresh visual turn, with optional weight selection scoped to this call."""
-        if arm not in ("original", "gain", "ink"):
-            raise ValueError("Unknown writer")
-        with self._gate.turn(ink=arm == "ink"):
-            parent = self._ink if arm == "ink" else self._gate.base
-            active = (
-                read_gain.adapted(parent, gain_release.SHA256, gain_release.ORIGIN)
-                if arm == "gain"
-                else nullcontext(parent)
+        with reading_recipes.writer(self, arm) as model:
+            return model.read(
+                *parts,
+                page=page,
+                sight=sight,
+                limit=limit,
+                before_feedback=before_feedback,
             )
-            with active as model:
-                return model.read(
-                    *parts,
-                    page=page,
-                    sight=sight,
-                    limit=limit,
-                    before_feedback=before_feedback,
-                )
 
     def illustrate(
         self,
@@ -204,7 +202,7 @@ def parse(argv):
         action="store_true",
         help="Allow exact known glyphs to enter through the language vocabulary",
     )
-    p.add_argument("--arm", choices=("original", "ink", "gain"))
+    p.add_argument("--arm", choices=reading_recipes.WRITERS)
     p.add_argument(
         "--caption", choices=("horizontal", "spelling"), default="horizontal"
     )
@@ -243,7 +241,7 @@ def parse(argv):
             p.error("Supply --out with a fresh directory and no port")
         if a.readback and a.mode != "ask":
             p.error("--readback applies to ordinary reading")
-        if a.mode == "illustrate" and a.arm == "gain":
+        if a.mode == "illustrate" and a.arm not in (None, "original", "ink"):
             p.error("Use original or ink for drawings")
         if a.mode == "evidence" and (
             a.page is None or a.arm not in (None, "ink") or a.limit is not None

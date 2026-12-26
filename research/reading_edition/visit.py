@@ -87,6 +87,7 @@ class Test:
             if self.host.last_page is not None
             else None,
             follow=self.host.follow,
+            reused=result["trace"].get("reused", 0),
         )
         for k in (
             "arm",
@@ -193,12 +194,24 @@ class Test:
         strip = self.write("glyphs")
         assert strip["image"] == base["image"]
         self.clear()
-        # Switch to the fitted gain and return to the original path.
-        self.option()
-        p.locator("#arm").select_option("gain")
-        gain = self.write("gain", ASK)
-        assert gain["arm"] == "gain"
-        self.clear()
+        # Each fitted writer gets two fresh, public questions with a real continuation.
+        # Changes to an ineligible arm must hide its follow-up control.
+        for variant in ("gain", "ink", "plane", "tile"):
+            self.option()
+            p.locator("#arm").select_option(variant)
+            start = self.write(variant, ASK)
+            assert start["arm"] == variant and not start["reused"]
+            if start["follow"]:
+                p.locator("#arm").select_option("original")
+                assert not p.locator("#followbox").is_visible()
+                p.locator("#arm").select_option(variant)
+                assert p.locator("#follow").is_checked()
+                then = self.write(
+                    variant + "-follow",
+                    "Now subtract three from the result. Give only the number.",
+                )
+                assert then["arm"] == variant and then["reused"] > 0
+            self.clear()
         final = self.write("restored", ASK)
         assert final["arm"] == "original"
         self.clear()

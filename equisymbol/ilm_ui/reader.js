@@ -116,6 +116,7 @@ async function call(body, onEvent = () => {}) {
         ui.tab = d.tab;
         ui.version = d.version;
         ui.follow = d.follow;
+        ui.historyArm = d.history_arm;
       } else onEvent(d);
     }
   }
@@ -135,12 +136,13 @@ function controls() {
   }
   $("arm").disabled = busy || !exists || locate;
   $("limit").disabled = busy || !exists || locate;
-  $("arm").querySelector('[value="gain"]').disabled = !ask;
+  for (const option of $("arm").options)
+    option.disabled = !ask && !["original", "ink"].includes(option.value);
   $("arm").value = locate ? "ink" : ui.arm;
   $("sightbox").hidden = !ask;
   $("captionbox").hidden = !(draw && page && ui.model?.camera);
   $("bookbox").hidden = !(draw && !page && ui.model?.shelf);
-  $("followbox").hidden = !(ui.follow && ask && ui.arm === "original");
+  $("followbox").hidden = !(ui.follow && ask && ui.arm === ui.historyArm);
   $("detach").hidden = $("sheet").hidden = $("save_source").hidden = !page;
   $("empty").hidden = $("opt").hidden = page;
   $("qattachment").hidden = !ui.question;
@@ -168,7 +170,7 @@ function controls() {
 }
 function mode(name) {
   ui.mode = name;
-  if (name === "illustrate" && ui.arm === "gain") ui.arm = "original";
+  if (name === "illustrate" && !["original","ink"].includes(ui.arm)) ui.arm = "original";
   controls();
 }
 function language() {

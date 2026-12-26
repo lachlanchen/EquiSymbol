@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from time import monotonic
-from . import evidence_room as previous, reading_desk, sightline_room
+from . import evidence_room as previous, reading_desk, sightline_room, reading_recipes
 from .visual_dialogue import workspace, exchange, reading_edition
 from .visual_dialogue.workspace import encoded
 
@@ -63,7 +63,32 @@ def evidence(reply):
 
 
 class Tab(previous.Tab):
-    """Ordinary follow-ups keep a visual history. Other heads use fresh state."""
+    """One model and one visual history per tab, independent of display language."""
+
+    _fitted = None
+
+    def state(self):
+        info = super().state()
+        assert not (info["follow"] and self._fitted is not None)
+        owner = (
+            self._fitted.arm
+            if self._fitted is not None
+            else ("original" if info["follow"] else None)
+        )
+        return dict(info, history_arm=owner, follow=owner is not None)
+
+    def reset(self):
+        super().reset()
+        self._fitted = None
+
+    def replace(self, field, item):
+        old = self._fitted
+        self._fitted = None
+        try:
+            return super().replace(field, item)
+        except BaseException:
+            self._fitted = old
+            raise
 
     def act(self, msg, send):
         if msg["op"] != "write":
@@ -96,8 +121,10 @@ class Tab(previous.Tab):
         page = self.slot["page"]
         if mode not in ("ask", "illustrate", "evidence"):
             raise ValueError("Choose a reading mode")
-        if follow and (mode != "ask" or arm != "original"):
-            raise ValueError("Use the original conversation for follow-ups")
+        if arm not in reading_recipes.WRITERS:
+            raise ValueError("Unknown writer")
+        if follow and (mode != "ask" or arm != self.state()["history_arm"]):
+            raise ValueError("Resume the same model or start a new question")
         if shelf and (mode != "illustrate" or page is not None):
             raise ValueError("Open only one reference")
         if mode == "evidence" and (arm != "ink" or page is None):
@@ -123,6 +150,7 @@ class Tab(previous.Tab):
                 )
             )
 
+        fitted = None
         if mode == "illustrate":
             response = self.app.illustrate(
                 q,
@@ -159,19 +187,31 @@ class Tab(previous.Tab):
                 )
             self.reply = result
         else:
-            result = self.app.write(
-                q, page=page, arm=arm, sight=visual, limit=limit, before_feedback=report
+            item, fitted = reading_recipes.reply(
+                self.app,
+                arm,
+                self._fitted,
+                q,
+                page=None if follow else page,
+                follow=follow,
+                sight=visual,
+                limit=limit,
+                before_feedback=report,
             )
+            result = item.reply
             data = written(result.answer)
-            data["route"] = "readback" if result.turn.lexical else "vision"
+            data["route"] = item.plan["route"]
             data["trace"].update(
+                method=item.plan,
                 source=result.mode,
                 grids=result.grids,
                 positions=result.turn.result.prompt_positions,
+                reused=result.turn.result.reused,
             )
         if mode != "ask" or arm != "original":
             self.chat.close()
             self.reply = None
+        self._fitted = fitted
         self.slot["question"] = q
         self.epoch += 1
         return self.state() | dict(
