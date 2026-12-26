@@ -24,7 +24,7 @@ from . import ilm_reader
 from .visual_dialogue import exchange, ink, page_search as p, prompt
 
 # The digest is set only from the terminal training record.
-WEIGHT = None
+WEIGHT = "2dd648658d59e78611243b04893e4225ba455b63fa8e0cdd6a9d1eee5e228ba8"
 PATH = p.MODEL / "alphabet.safetensors"
 TYPES = {".png", ".jpg", ".jpeg", ".webp", ".eqg"}
 MAX_PAGES = 8192
