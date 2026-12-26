@@ -10,3 +10,7 @@ A score above one half selects [Plane](../reading-rotation/plane.safetensors) fo
 * The two training targets differed on 3,983 requests. The fitted choices differed on 3,684. Those counts measure disagreement. They give no credit for actually answering a question.
 
 [Inference](../../../equisymbol/visual_dialogue/writing_span.py) · [What a shared threshold cannot recover](../../../evidence/stream-v1/writing-span/theory.md)
+
+[Development results](../../../evidence/stream-v1/writing-span/) · [Installation and usage](../../../evidence/stream-v1/visual-values/usage.md)
+
+Line answered both questions on 99 of 256 passages and 41 of 64 entries. Original reached 23 and 25. Seven of the nine requirements passed. The lower limits on the two translation differences missed the specified tolerance. This is an optional writer.
