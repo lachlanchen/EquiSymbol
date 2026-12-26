@@ -4,6 +4,12 @@
 
 # EquiSymbol
 
+**[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Run the visual writer](evidence/stream-v1/reading-edition/usage.md) · [中文使用](evidence/stream-v1/reading-edition/usage.md#直接用中文提问) · [What it gets right and wrong](evidence/stream-v1/reading-edition/)
+
+Type a question or give the reader a picture, a glyph stream or token IDs. This [answer about 水](evidence/stream-v1/reading-edition/desk.md) contains two original historical forms. Collect the drawings in the browser, change their order and save the result as input to the model. The browser can edit 19 recorded answers offline. New inference runs locally on one GPU.
+
+[![A real answer with oracle-bone and seal drawings from the atlas](evidence/stream-v1/reading-edition/samples/water.png)](https://lachlan.lazying.art/EquiSymbol/marks.html)
+
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
 **[Ask for a historical drawing on CPU](evidence/stream-v1/unavailable-forms/#run-locally)** · [中文使用](evidence/stream-v1/unavailable-forms/#中文使用) · [Original glyph](evidence/stream-v1/unavailable-forms/browser/returned-1180.png) · [Title error](evidence/stream-v1/unavailable-forms/browser/misread-1180.png)

@@ -1,5 +1,11 @@
 # Read a page and write in glyphs
 
+**[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Run the visual writer](evidence/stream-v1/reading-edition/usage.md) · [中文使用](evidence/stream-v1/reading-edition/usage.md#直接用中文提问) · [What it gets right and wrong](evidence/stream-v1/reading-edition/)
+
+Type a question or give the reader a picture, a glyph stream or token IDs. This [answer about 水](evidence/stream-v1/reading-edition/desk.md) contains two original historical forms. Collect the drawings in the browser, change their order and save the result as input to the model. The browser can edit 19 recorded answers offline. New inference runs locally on one GPU.
+
+[![A real answer with oracle-bone and seal drawings from the atlas](evidence/stream-v1/reading-edition/samples/water.png)](https://lachlan.lazying.art/EquiSymbol/marks.html)
+
 [Install the reading desk](evidence/stream-v1/reading-desk/usage.md) for typed, pictured or glyph questions. Save a reply as glyphs, quote a mark, retrieve forms of a character or switch between a follow-up and an independent question about the same page. [See the browser examples and mistakes.](evidence/stream-v1/reading-desk/)
 [Try the 81,920-coefficient update](models/glyph-stream/reading-gain/) · [Compare every illustrated and bilingual reply](evidence/stream-v1/reading-gain/gallery.md)
 

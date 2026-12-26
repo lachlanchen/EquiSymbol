@@ -3,6 +3,7 @@
 from itertools import product
 from io import BytesIO
 import sys
+from time import perf_counter
 
 import torch
 from PIL import Image
@@ -78,7 +79,7 @@ def main(pin, run):
     rows = []
     store = {}
     first = machine.sample(0)
-    now = s.tick()
+    now = perf_counter()
     with ilm_reader.opened("0", columns="off") as r:
         restored = s.tick()
         assert not r.about["camera"]
@@ -112,7 +113,7 @@ def main(pin, run):
             restore_s=restored - now,
         )
     gpu.update(
-        wall_s=s.tick() - now, board_j=machine.consumed(first, machine.sample(0))
+        wall_s=perf_counter() - now, board_j=machine.consumed(first, machine.sample(0))
     )
     folder.mkdir()
     for k, data in store.items():
