@@ -1,0 +1,30 @@
+\mainpage
+\suppheading{One answer across two layouts}
+What must two readings agree on? A printed answer can begin with the same visible mark even if the underlying actions encode different lengths of text. We compared two ways of learning from the same paired images. Each adjusted 81,920 gains above the fixed Plane reader. Mean learned from the two answer likelihoods. Affinity added a cost for disagreement about the next visible mark at each common answer prefix. Each reader sees a single layout at inference.
+
+\microheading{How much agreement protects a decision?}
+Pool the possible actions by their first physical edge, keeping termination separate. Let $P$ and $Q$ be the two laws on these groups. We added $-\log A$, where $A=\sum_i\sqrt{P_i Q_i}$. If $P_a>P_b$ but $Q_a\leq Q_b$, then
+\[
+ A^2\leq 1-\tfrac{1}{2}\big(\sqrt{P_a}-\sqrt{P_b}\big)^2.
+\]
+In square-root coordinates the laws are unit vectors. Project the first vector onto the plane tying $a$ and $b$ and normalise the projection. This attains equality, and moving beyond that plane cannot increase the inner product. The \sourcefile{research/formal/TwinPrint.lean}{bound} concerns a particular pair of visible edges at a common history. Two layouts can agree exactly on the wrong answer.
+
+\microheading{Two questions on each article}
+We retained 649 training pairs and reserved one pair on each of 96 other CMRC articles before fitting. The 326 updates per reader spanned two passes. All questions came from the publisher's training material. We screened the earlier adaptation and the development panel, excluding overlaps of 48 consecutive normalised characters between fitted and reserved passages. Earlier research use and exposure during pretraining remain possible.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Reader & Square & Prop. & Same & Four & Pilot S & Pilot P & News\\
+\midrule
+\rowsfrom ./xtwinprint.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Square and Prop. count exact answers out of 192 per layout. Same credits a question answered correctly in both layouts. Four requires both questions in both layouts on the same article. Pilot S and P give exact answers on the 32 earlier questions. News counts reports with four correct answers before and after exchanging the two printed values, out of 32.
+
+All three readers scored zero on the 192 square-cell questions. Every paired 97.5\% interval for the change in complete articles was $[0,0]$. Affinity and Mean wrote different packets on 164 of 384 reserved requests. Both fell below 16 complete news reports.
+
+Joint fitting took 1,396 s and 409 kJ at the board. The mean disagreement cost was 1.022 for Mean and 0.662 for Affinity. The corresponding answer costs were 1.832 and 1.929 nats. Better agreement during fitting did not rescue the square layout. The \sourcefile{evidence/stream-v1/twin-print/README.md}{audit} covers 2,880 replies and both preflight and verification corrections.
+\clearpage

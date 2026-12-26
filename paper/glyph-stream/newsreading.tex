@@ -1,0 +1,20 @@
+\mainpage
+\suppheading{Which words belong with which question?}
+Two answers can remain available while their roles change. We printed two versions of each of 32 recent Chinese Wikinews reports. A model author who knew the passage wrote two questions with different answers, each appearing once. We exchanged the two spans of physical glyphs and set the page again. The multiset of article marks therefore stayed fixed. The two versions can differ in line breaks and plausibility. The edited text is a test stimulus. We required an exact answer with a natural stop within 128 decisions and 128 displayed characters, after Unicode NFC and trimming exterior spaces.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{Question pairs}&\multicolumn{4}{c}{All four visual prompts}\\
+Reader&Orig.&Swap&Print&Type&Fit&Side&Path&Leaf\\
+\midrule
+\rowsfrom ./xnewsreading.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Orig. and Swap count reports with both questions correct in each version. Print and Type require both versions. All denominators are 32. On the unaltered page Plane answered 63 of 64 questions correctly. It answered 50 on the edited reports, one without the article and three without the question. Its two-report gain over Original on Print had an adjusted paired interval of $-15.6$ to $+28.1$ percentage points.
+
+\microheading{A bound at the first different mark}
+At the first split between the two specified paths let $a,b,c,d$ be the signed preferences for the first side in question-major order, breaking exact ties by address. Correct binding takes signs $+,-,-,+$. Question-only and version-only offsets cancel from $a-b-c+d$. The best worst-case signed margin achievable by such offsets is exactly $(a-b-c+d)/4$, by equalising the four signed margins. The \sourcefile{research/formal/FourReadings.lean}{proof} concerns a local decision at a supplied shared prefix. Fit counts positive optima. Side counts the four correct pairwise preferences without offsets. Path requires the correct branch to beat all other branches at this split. Leaf also requires the specified decision to win inside its branch. A free answer can use a different spelling path to the same visible string. All 32 reports admitted such offsets for every reader. Plane made all four correct choices without offsets against the specified alternative on 22. The bound uses the references and supplies no decoding rule for new questions.
+\clearpage

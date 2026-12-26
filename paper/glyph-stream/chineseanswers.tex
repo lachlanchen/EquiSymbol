@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{Answering two questions and carrying a book forward}
+The project had tested Chinese reading with a single page containing both the prose and the question. We returned to the same 216 images. Their typography, questions, erasures, prior successes and scoring rules were known. The four readers below share an 8B vision and language model. Each saw the page once at up to 2,560 image positions. An English instruction specified extraction or continuation. No transcript or list of possible answers accompanied the page. This task instruction, the backbone, the colour input and the event vocabulary all differ from the earlier continuation model.
+
+\microheading{Credit for the complete response}
+A Chinese answer had to match the key after whitespace removal. Each reply had to be readable and end naturally within 128 decisions and 128 characters. We also asked for a paragraph continuing a book and allowed 640 of each. A model reader familiar with this work graded the displayed continuations without writer identities or reference continuations, sharing a judgement across identical displays for one prefix. It saw 47 distinct combinations of prefix and reply. Stopping was assessed separately.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ &\multicolumn{4}{c}{Proportional}&\multicolumn{2}{c}{Fixed}&\multicolumn{2}{c}{Books}\\
+Reader&Right&Both&Read&Kept&Right&Kept&Short&Long\\
+\midrule
+\rowsfrom ./xchineseanswers.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Right and Read count exact and readable replies among 32 questions. Both requires two correct replies for a passage (16 pairs). Kept counts earlier correct answers, eight and two. Short and Long count coherent continuations among 12 prefixes within limits of 128 and 640. No erasure produced an exact answer on either layout.
+
+No reader met all the requirements. Each adaptation increased coherent continuations from one to five, yet none gained a single passage with two correct answers. Seven of the 16 passages and seven of the 32 answers occur in the adaptation material after normalisation. No full question occurs there. The books come from two works. These observations motivate separate tests on later news, unfamiliar books and alternative layouts of the same ink.
+\clearpage

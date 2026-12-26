@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{Learning to change the page before reading}
+A person need not tell the reader how the question was printed. We regressed horizontal grid membership on forty properties of ink. We used contrast and spacing in projections on each axis, including the pitch at which blank scan lines recur. We printed 1,298 training questions in the two layouts, added a scaled and shaded JPEG of each and transposed each image. Positive and negative classes received equal mass in a ridge fit to $+1$ and $-1$. No answer entered the fit. Above zero we applied Flow to clean pages or inserted gaps between lines on shaded paper. The inverse recovers the original RGB bytes.
+
+\microheading{The cost of missing a layout}
+Compare this decision with one which knows the true layout $t$ and always moves grids alone. Let $u,v$ be the fitted scores on two orders of the choices. The loss in credit for answering both is at most $(u-t)^2+(v-t)^2$. A wrong decision costs at least one unit of squared residual. Equality can occur on a single undecided printing. \sourcefile{research/formal/PageRhythm.lean}{The bound} also applies after weighting questions. It gives no guarantee that moving a grid will improve reading.
+
+\microheading{A new subject and a different typeface}
+We used 256 screened questions in eight subjects in \href{https://arxiv.org/abs/2306.09212}{CMMLU}. We excluded shared stems and long excerpts of earlier material. Exposure during pretraining is unknown. We printed both orders in square serif type, a shaded and rescaled version and proportional sans serif. All answers were free. Credit required a natural stop with a single correct letter after normalisation, twice per question. Typed input gave 173 correct pairs.
+
+\begin{center}\scriptsize
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& \multicolumn{4}{c}{Pictures} & \multicolumn{5}{c}{Both orders correct} \\
+& Total & Grid & Moved & T & Raw & Auto & Forced & Gain & Loss\\
+\midrule
+\rowsfrom ./xpagelayout.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Grid counts positive decisions, T positives after transposition. Gain and loss compare Auto with Raw. Forced asks for a change on every picture. Automatic spacing gained 3.13 points over untreated grids (95\% interval 0.78 to 5.66), and 0.39 on proportional print ($-$0.78 to 1.56). We resampled questions within subject and gave subjects equal weight. The classifier recognised only 67\% and 52\% of grids, below the required 90\% on each. We keep this operation optional.
+\clearpage

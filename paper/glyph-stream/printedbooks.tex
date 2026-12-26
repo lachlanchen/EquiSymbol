@@ -1,0 +1,21 @@
+\mainpage
+\suppheading{The next paragraph in two typefaces}
+A question can sometimes be answered by returning a few marks already on the page. Continuing a passage requires a sequence beyond the last visible mark. We selected 16 different books from Chinese Wikisource. We screened out the earlier sources and checked the selected passages against project training material. The inherited model may have seen these works. We set the same passage in a serif face and a Kai face. All four readers were asked to continue the original passage for a paragraph. Every output, including one shared blank input per reader, was saved before grading.
+
+\microheading{Judgement and calibration}
+Each card showed one prefix and one continuation. A single model reviewer familiar with the project saw a common typeface for the prefix and received no indication of the source of the continuation. We interleaved the genuine next paragraphs and paragraphs from other books with the replies. A judgement applied to every identical display following that prefix. Repeating or explaining the prefix failed the test. The genuine wording was one possible continuation. We report exact reproduction separately. Of the 148 distinct cards, the reviewer credited all 16 genuine successors and one of 16 unrelated paragraphs. The reviewer knew the titles. Memorisation by either party and errors of literary judgement remain possible.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ &\multicolumn{3}{c}{Serif}&\multicolumn{3}{c}{Kai}&Both\\
+Reader&End&Read&Carry&End&Read&Carry&Carry\\
+\midrule
+\rowsfrom ./xprintedbooks.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+End and Read count a natural stop and a fully readable response. Carry requires both and a coherent continuation within 640 decisions and 640 characters. The last column requires the same work to succeed in both faces. The unit for uncertainty is a book. Ink and Plane each succeeded on nine works in both faces. The differences from Original were \(+12.5\) percentage points for both, with paired 95\% intervals of \([-18.75,43.75]\) and \([-12.5,37.5]\) over 10,000 draws. Detail repeated material on ten of the sixteen Kai cards. None of the 128 continuations exactly reproduced the successor. No reader also met all requirements on the earlier pilot.
+\clearpage

@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Does white space still matter after training?}
+The two layouts let us ask whether learning a page convention changes the value of manipulating that convention at the input. We specified the comparison during generation, after the model updates and before scoring. All four readers saw the 96 reserved articles, two questions per article in each of two layouts. In one condition we changed the width of the white bands between columns and lines using the same Flow transformation as in the pilot. Each question had one answer attempt per condition.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Square} & \multicolumn{2}{c}{Proportional} & \multicolumn{2}{c}{Four}\\
+\cmidrule(lr){2-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Reader & Raw & Flow & Won & Lost & Raw & Flow & Raw & Flow\\
+\midrule
+\rowsfrom ./xspacingtransfer.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Raw and Flow are exact replies out of 192 per layout. Won and Lost count changes in exactness from Raw to Flow. Four counts articles where the reader got both questions right in both layouts, out of 96. The same 1,152 raw answers from the three adapted readers enter both this comparison and the training comparison. All 3,072 replies were fixed before scoring either comparison.
+
+\microheading{Repeat of the square-page result}
+With the unchanged Original reader, the square result rose from zero to 75/192 exact replies. The gain was 39.1 percentage points (95\% interval 32.3 to 45.8), following 40.6 points in development. This was the predeclared test of replication. Proportional type gained 2.1 points ($-2.1$ to 6.3). Original also gained 13 complete articles, reaching 13/96. The paired intervals use 10,000 draws of articles.
+
+\microheading{Interaction with learning}
+Every reader missed every untreated square question. With Flow, all four readers recovered between 57 and 75 answers. The square effect was 9.4 points smaller for Plane than for Original ($-15.6$ to $-3.6$), 4.7 points smaller for Mean ($-9.9$ to $0.0$), and 8.9 points smaller for Affinity ($-14.6$ to $-3.1$). These are exploratory contrasts.
+
+The 1,920 additional replies took 703 s and 190 kJ at the board.
+The transformed pages can be inverted exactly. The visual encoder may then see different scales as well as different neighbours. These comparisons cannot by themselves identify a mechanism inside the encoder. The held articles came from a published training collection and may be familiar from pretraining. We kept the underlying questions, answer strings, supplied pages and learned updates private. The \sourcefile{evidence/stream-v1/spacing-transfer/README.md}{records} include all totals and the independent replay of the paired calculations.
+\clearpage

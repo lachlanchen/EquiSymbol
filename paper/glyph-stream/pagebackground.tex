@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{When one page attracts unrelated questions}
+For 62 of the 256 Chinese questions the compact search had returned the same page. A strong local match can be common to many questions. Can the reader estimate how much of this match to discount before it sees a new question?
+
+\microheading{A background score computed once per page}
+We retained the eight-byte address at each visual position. For each of three training collections we took four patches per fitting question outside a calibration set. We grouped the patches into 128 clusters and retained the mean and size of each group. The score for a page is the mean over question patches of the best match anywhere on the page. We compute this score for each training background and store three numbers per page. From the mean features of the new question we select the nearest background, multiply its score by a fitted coefficient and subtract it. No other test question enters the calculation.
+
+Taking the maximum after averaging a cluster gives a lower bound on its mean maximum. Equality holds exactly when all patches of positive weight have a common maximizing position. The \sourcefile{research/formal/PageCentering.lean}{margin bound} certifies when the scoring error cannot alter the winning page.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Source & Pages & Raw & Unit & Full & Fitted & Prior & Joint & Given\\
+\midrule
+\rowsfrom ./xpagebackground.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both questions must find the correct page. Raw uses the compact code alone. Unit subtracts a full background score. Full uses all sampled patches at the fitted coefficients and Fitted compresses those samples. Prior and Joint also require correct answers from the same Ink writer, before and after adjustment. Given supplies the correct page.
+
+Coefficients of $0$, $1/2$ and $1/4$ for English, Chinese and entries gave 13 newly retrieved pairs with none lost. Both questions found the source on 122 of 320 pages, up 4.06 percentage points (95\% paired interval 2.19 to 6.25). Requiring both answers as well raised 65 to 70 (1.56 points, 0.31 to 3.13). Chinese retrieval gained 7.03 points (3.13 to 11.72). The most popular page now won 36 of the 256 Chinese queries.
+
+The margin certified 481 of 640 choices and 611 agreed with uncompressed estimates. Of 576 requests that retained the same page, ten returned different pixel packets under regrouping. Freezing earlier grades on all 576 preserved every paired outcome. In English passages and Chinese the system retained less than half the pairs achieved with the right page given. We retained the original reader. The comparison used the previously examined development collections.
+\clearpage

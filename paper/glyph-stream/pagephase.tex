@@ -1,0 +1,20 @@
+\mainpage
+\suppheading{Changing the direction suggested by the page}
+On the 32 questions set in equal cells, six unadapted replies began with the first eight non-space characters down the rightmost column. None began with four characters across the top row. This suggested testing the effect of white space directly. We fixed six reversible views before writing the new answers. All preserve every occupied pixel. An inverse restores the whole RGB page, including any deleted white columns.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ &\multicolumn{4}{c}{Square}&\multicolumn{3}{c}{Proportional}\\
+Page&Exact&Both&Column&Positions&Exact&Both&Positions\\
+\midrule
+\rowsfrom ./xpagephase.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The reader saw one picture per question. Both requires two exact answers out of two per passage. Column counts matching starts of eight characters. Positions counts all image positions on the 32 intact pages. Each erasure gave zero exact answers. Origin adds a white border. Patch and Merge offset the same picture by eight and sixteen pixels on that canvas. Tight closes blank column runs of 3 to 31 pixels to two. Lines adds eight rows at internal line breaks of the same widths. Flow applies both and was the specified test. It gained 40.6 percentage points on square pages (95\% paired interval 21.9 to 59.4) and 6.25 on proportional pages ($-6.25$ to 18.75). The sample reuses the pilot. Tight is exploratory.
+
+\microheading{A sufficient change of pitch}
+Suppose the next character lies $x$ units to the right, a rival $y$ below, with $y\ge 2r$. Move each centre by up to $r$ independently along each coordinate. The horizontal candidate is strictly nearer under every such error if and only if $(y-x-4r)(y+x)>4r^2$. The squared distances can simultaneously attain $(x+2r)^2+4r^2$ and $(y-2r)^2$, respectively. At $x=32$, increasing $y$ from 32 to 40 protects against a one-pixel error. The lemma concerns a geometric cue. It does not identify the rule used by the transformer.
+\clearpage

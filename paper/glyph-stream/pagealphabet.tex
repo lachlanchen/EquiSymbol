@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{An alphabet that changes with the page}
+A picture in a reference book can be an admissible next mark even if no character code represents it. We assigned a distinct address to each of $n$ visible alternatives. Index derives the address vectors $U_i$ from digit embeddings, centred and projected onto a regular simplex. Page also averages the model's hidden states over the horizontal band covering each pictured item and its label. Removing the span of $U$ and applying the same construction gives an orthogonal simplex $V$.
+
+\microheading{One frame for writing and reading}
+Index uses $Z=U$. Page uses $Z=(U+V)/\sqrt{2}$. In either case $ZZ^\top=I-\mathbf{1}\mathbf{1}^\top/n$. The minimum squared norm of a query producing any centred change $b$ of log scores is $\|b\|^2$, attained by $Z^\top b$. The \sourcefile{research/formal/PageFrame.lean}{identity} fixes the cost of a preference across the two representations. We partition the existing mass for eligible digits between text and images and alter preferences only among images. After a pictured choice returns through the visible stream, its vector enters the last ten layers with a scale of one quarter of the incoming norm. A printed digit adds no such vector.
+
+\microheading{A request for text and a quotation in ink}
+Each reader saw 12,288 training requests from 3,072 families in 768 updates. A separate collection contained 64 families per domain. For a character, the reader must reverse the two pictures flanking a typed field. For an English word, the fields stay in order but exchange which must be typed and which quoted as a picture. A pair requires the right page, marks in order, typed content and natural stops on both requests in a language.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Source & Frame & Pairs & Four & Type & Image & Given & Shift\\
+\midrule
+\rowsfrom ./xpagealphabet.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Pairs counts successes from the question alone out of 128. Four counts families that pass in both languages. Type and Image test one output form alone, out of 64. Given supplies the intended page. Shift also supplies the page and cyclically reassigns its visual vectors for scoring and feedback, preserving their distances.
+
+The gains from the question alone were 2.34 percentage points on characters (95\% interval $-1.56$ to $6.25$) and 3.91 on English entries ($-0.78$ to $9.38$). On supplied pages the character pairs fell from 101 to 23 under Shift, and the English pairs from 27 to 17. The reader therefore used the visual correspondence. Its advantage over a trained index remains uncertain.
+
+For characters, 91 of 256 mixed requests opened the wrong entry and another 19 found none. For English words the correct entry opened 253 times but Page typed the right content on just 134 requests. Neither writer qualified for general use. The \sourcefile{evidence/stream-v1/page-alphabet/browser/README.md}{interactive examples} include all six public orders. One request for small seal yielded the bronze form instead.
+\clearpage

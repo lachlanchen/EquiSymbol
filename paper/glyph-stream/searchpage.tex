@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{Finding the page from the print of a question}
+An entry title or a page supplied with the question tells the reader where to look. Here it had to choose from a volume. As in \href{https://arxiv.org/abs/2407.01449}{ColPali}, each patch of the question seeks its best match on a page. We learnt a common $4{,}096\times256$ projection on pairs of question and page pictures from 5,632 training pages. The vision encoder remained fixed. In each of sixteen groups the question gives a distribution over sixteen choices and the page keeps the winning choice in four bits. Patch similarity is the mean of the sixteen probabilities so addressed. We averaged the best match over question patches. Six passes used a dense softmax derivative for each discrete choice and contrasted two questions per source against the pages in the batch. No answer or transcript entered training.
+
+\microheading{When does the chosen page survive compression?}
+For each patch assignment, total similarity varies linearly between the full distributions and the stored codes. The optimum can change assignments as the code hardens. Suppose the same page wins at both ends by strict margins $A$ and $B$. Take the two assignments that won. Score each at the opposite end and retain its positive shortfall, if any, from the best other page there. If the product of the shortfalls is less than $AB$, the two assignments together beat the line joining the best competing scores throughout. Every competing assignment lies below that line or on it. The \sourcefile{research/formal/PageSearch.lean}{certificate} held on 155 of 640 questions. The two endpoints chose the same page on 333. These checks use computed scores.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+& &\multicolumn{5}{c}{Both questions locate the original page} & \multicolumn{3}{c}{Both answers}\\
+& Pages & Raw & Init. & Dense & Code & Swap & Given & Found & Joint \\
+\midrule
+\rowsfrom ./xsearchpage.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Raw compared standardised visual vectors. Init.\ used the initial projection and Swap used another page's questions. Ink wrote from the given or the selected page. Joint requires both correct answers and both correct pages. The code gained 20.6 percentage points over direct matching (95\% paired interval 16.3 to 25.0) and 0.9 over dense scoring ($-$3.8 to 5.6). It met the five-point pooled retention margin. Only the dictionary retained half of the correct pairs from the given pages. In an exploratory calculation, choosing the intended page whenever both queries placed it in the first five would recover 93 of 145 previously successful answer pairs, including 14 of 32 Chinese pairs.
+
+\microheading{Reading a volume}
+The index used 896,360 bytes for the patch choices, one part in 128 of the projected float32 distributions. The cost excludes page pixels, offsets, search weights and the reader. On six questions about a 174-page companion article, the index returned two of the intended pages at rank one. Ink answered those two questions correctly and missed the other four. Supplying the intended pages gave six correct replies. These author-selected cases illustrate use on a technical article.
+\clearpage
