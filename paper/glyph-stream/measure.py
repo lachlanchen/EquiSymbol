@@ -4888,6 +4888,47 @@ def xtransport(x):
 
 
 
+def xrotation(x):
+    p="reading-rotation/"
+    read=lambda k:x.load(p+k+".json")
+    result,sealed,repeat,proof=(read(k) for k in ("result","sealed","recount","proof"))
+    assert result["sealed"]==x.pins[p+"sealed.json"] and sealed["added"]==26542
+    assert repeat["result"]==x.pins[p+"result.json"] and repeat["passed"] and repeat["distinct"]==66355
+    assert proof["count"]==18
+    costs={}
+    checks={}
+    for k in ("plane","tile"):
+        fit,replay,write=(read(name+"-"+k) for name in ("fit","replay","write"))
+        assert sealed["emissions"][k]==x.pins[p+"write-"+k+".json"]
+        assert sealed["fit"][k]==result["fit"][k]==replay["fit"]==x.pins[p+"fit-"+k+".json"]
+        assert fit["totals"]["steps"]==2048 and fit["totals"]["sites"]==589192
+        assert fit["trainable"]==81920 and fit["bytes"]==327768 and sum(fit["tasks"].values())==32768
+        assert replay["passed"] and replay["first_positions"]==384 and len(replay["sites"])==20
+        assert replay["compiled_bytes"]==(655360 if k=="plane" else 2621440)
+        sites=list(replay["sites"].values())
+        changes={tag:sum(v["bounds"][tag]["including_roundoff"] for v in sites) for tag in sites[0]["bounds"]}
+        count=sum(v["observed_sign_retained"] for v in sites)
+        assert sum(v["nonzero"] for v in sites)==81920
+        checks[k]=dict(retained=count,bounds=changes,deviation=max(v["relative_gram_live"] for v in sites))
+        costs[k]={a:[round(z["cost"]["wall_s"]),round(z["gpu"]["whole_board_j"]/1000),round(z["gpu"]["allocated_peak"]/2**30,2)] for a,z in (("fit",fit),("write",write))}
+    assert checks["plane"]["bounds"]==dict(ambient=3679,projected=74256) and checks["tile"]["bounds"]==dict(ambient=11)
+    assert [q["retained"] for q in checks.values()]==[79494,78482]
+    tables=[]
+    for arm in ("original","ink","gain","plane","tile"):
+        m=result["transfer"]["metrics"][arm]
+        get=lambda k:result["retention"][k]["metrics"][arm]["photograph"]
+        printed,typed=(f"{m[k]['mean']*100:.2f}" for k in ("photograph","typed"))
+        en,zh,book=(get(k)["both"] for k in ("reading/en","reading/zh","book"))
+        assert get("reading")["both"]==en+zh
+        forward,back=(f"{get('wmt22/'+k)['score']:.4f}" for k in ("en-zh","zh-en"))
+        tables.append(textrow(arm.title(),printed,typed,en,zh,book,forward,back))
+    a=result["transfer"]["paired"]["plane-tile/photograph"]
+    b=result["retention"]["reading"]["paired"]["plane-tile/photograph"]
+    assert result["decision"]["plane_over_tile"]==all(r["lower"]>0 for r in (a,b))
+    assert result["decision"]["tile_over_plane"]==all(r["upper"]<0 for r in (a,b))
+    return tables,dict(photo=a,reading=b,decision=result["decision"],local=checks,cost=costs)
+
+
 def xinternalgain(x):
     p="reading-gain/"
     read=lambda k:x.load(p+k+".json")
@@ -5238,6 +5279,7 @@ def generate(inputs,directory):
     tables["xcompetition"],check["xcompetition"]=xcompetition(inputs)
     tables["xtransport"],check["xtransport"]=xtransport(inputs)
     tables["xinternalgain"],check["xinternalgain"]=xinternalgain(inputs)
+    tables["xrotation"],check["xrotation"]=xrotation(inputs)
     tables["xlocality"],check["xlocality"]=xlocality(inputs)
     tables["xregion"],check["xregion"]=xregion(inputs)
     tables["xonce"],check["xonce"]=xonce(inputs)

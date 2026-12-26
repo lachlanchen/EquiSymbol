@@ -48458,6 +48458,118 @@
         "position": 5
       }
     },
+    "xrotation": {
+      "cost": {
+        "plane": {
+          "fit": [
+            1875,
+            516,
+            16.34
+          ],
+          "write": [
+            2833,
+            782,
+            17.53
+          ]
+        },
+        "tile": {
+          "fit": [
+            1984,
+            540,
+            16.34
+          ],
+          "write": [
+            2884,
+            789,
+            17.54
+          ]
+        }
+      },
+      "decision": {
+        "plane_over_tile": false,
+        "readers": {
+          "plane": {
+            "improves": false,
+            "learning": {
+              "gain_passage": true,
+              "gain_photo": false,
+              "original_passage": true,
+              "original_photo": true,
+              "reject_exchange": true
+            },
+            "replacement": {
+              "above_original": true,
+              "book": true,
+              "maintains_ink": true,
+              "maintains_type": false,
+              "reading": true,
+              "retains_reading": true,
+              "update_size": true,
+              "wmt22/en-zh": false,
+              "wmt22/zh-en": false
+            },
+            "substitute": false
+          },
+          "tile": {
+            "improves": false,
+            "learning": {
+              "gain_passage": true,
+              "gain_photo": false,
+              "original_passage": true,
+              "original_photo": true,
+              "reject_exchange": true
+            },
+            "replacement": {
+              "above_original": true,
+              "book": true,
+              "maintains_ink": false,
+              "maintains_type": false,
+              "reading": true,
+              "retains_reading": false,
+              "update_size": true,
+              "wmt22/en-zh": false,
+              "wmt22/zh-en": false
+            },
+            "substitute": false
+          }
+        },
+        "tile_over_plane": false
+      },
+      "local": {
+        "plane": {
+          "bounds": {
+            "ambient": 3679,
+            "projected": 74256
+          },
+          "deviation": 0.0014292429115461036,
+          "retained": 79494
+        },
+        "tile": {
+          "bounds": {
+            "ambient": 11
+          },
+          "deviation": 0.0010712849222310574,
+          "retained": 78482
+        }
+      },
+      "photo": {
+        "losses": 167,
+        "lower": -0.0045545654034256184,
+        "mean": 0.0009200000000000002,
+        "ties": 4666,
+        "upper": 0.006481504268106014,
+        "wins": 167
+      },
+      "reading": {
+        "losses": 10,
+        "lower": -0.015625,
+        "mean": 0.0234375,
+        "n": 256,
+        "ties": 230,
+        "upper": 0.0625,
+        "wins": 16
+      }
+    },
     "xscience": {
       "allocation": {
         "averaged_fraction": {
@@ -53293,7 +53405,7 @@
     "askingwhere.tex": "585f527fac8b7cf739c370c2cfce6a4ec62c46ddff2e237a556e6332347af589",
     "assignedink.tex": "9146d507e48706480ab4003cfc6a6f4690399271106812ebe5512c19a0cbfdfa",
     "blurred.tex": "e96244c70ca743f5ba4bcb10789823a52f17351074c691b602f5a45115b2b7ec",
-    "body.tex": "67e285a1cad4f6264b7f72bb7ca3e315062205a4244257efb268c10365be9e8b",
+    "body.tex": "6d5dcb8ff37d85212376c309eeb524ce747719d51d9427e1c31d47066ff37dd6",
     "bookfields.tex": "46030d77b051944575184f79fc058044214cb5feb80c5ccb03a0c71132ca47ca",
     "bothorders.tex": "38720484ef3c95b2110b345d0bc6f7951ebb55f0433ab0399a7ce494dfef71c0",
     "build.py": "44f46b9437a6b648db3070c1c17704d7c5dfeaa9fe737dbf344c48e8f40971f6",
@@ -53315,7 +53427,7 @@
     "deskview.tex": "fbfdf401b151bf4e45f01cda6d1d2b9eae754786e22f5e2a68a79eac64d3099e",
     "digits.tex": "03f11ed00403d20d53d6218b60ea21a6bf31536474701fc1dab72bd6ded7036a",
     "directions.tex": "56e2de4f47125f760268fe4e204c7ef4751e317b40ea9a6cfdcc4ea9e71f9fe1",
-    "discussion.tex": "ab28a4d728df994f41cdeacd6891f6636158a73ae1aaabe9c92adcfcf9e57e70",
+    "discussion.tex": "90e00f697a6d6acc41f8200ce0cabc3eff7ae707bd83dbc1b6479fdfbc23ec83",
     "drawingorder.tex": "61ffa50af9738d3b23d81dbabb56bf0feb6a5ada0774e06afb0730ab773fccd4",
     "editableletters.tex": "6c2377a455df4e7bc71745f4adc497c5f8041b90a303702c6427dc2ee8e3723b",
     "editing.tex": "d6bc702287cbef23ee05ff4a23b3a17f4e386bdc1386d6e0c51ef37f08bb86c0",
@@ -53352,7 +53464,7 @@
     "linecost.tex": "63c2c12ec43f2932b93f210966a6b62b91277878d98400489ba19775174f9fb2",
     "locality.tex": "5d780d89b16a491dcbcca761143ce1736ff1944351e0a7413c868fe4fe6fb580",
     "locating.tex": "c61412466b1df2d36d77eefdc2954c6246a6eb1e4d938c2eb2728764cf09b7d0",
-    "measure.py": "f423f2ca67ec0aa1b9ef83437bb8c59190cd3446d613c5184be0f9bc3b7efca5",
+    "measure.py": "f56ffbc7eedfe0d750d2604f43b1fa833f34516076e9456992669384c42f4322",
     "measurecarry.tex": "770b10881f9f7b7b919231e135f026faaa0e804e3cff9c9410ad10cda4e01b91",
     "measurefootprint.tex": "a87bccfe957488a2c02e2ad0bdc5135b398625195b89698c62e46d78219b4f09",
     "measurelanguage.tex": "3800d02417e6422b49fd581b7ac0eff4aeb920677d5e6c4ba3c0158636f0259a",
@@ -53406,6 +53518,7 @@
     "reuseglyphs.tex": "e50d3fa8a0bf182e868ff10f6ffda9b6c3158b582e8bc3e045a8ccfb2111aa24",
     "rivals.tex": "a14d6dc6002525fb8a8752c9897722c6e54bf535b11d6ec40c74bc83f8ed69ac",
     "rolesdiff.tex": "1cbcecf386b27ba008306e4a498f0a8295cfe2e62a59a62f7da22701544bd7b0",
+    "rotation.tex": "3023aab6a8e0ca25f889f6e5fbfe553aa3459fc3a8417d8879daa82cd9f01ade",
     "samepassage.tex": "f92561630f547357f3c47fd76366a1bdc8a9fbcfca435e481d079adefd99df77",
     "savings.tex": "58dcdd9ed7554ba895fb92be190582ffe8d2544998a99d925c9a95d92b7381b5",
     "schedule.tex": "84011cf3d2b831c54aba9ab28f5e3fe2cf35add2e25eda5d71835a8e264a8f76",
@@ -53421,7 +53534,7 @@
     "site.tex": "962db97b3a08566fc127e0489fed71cc9d92e2b8be6ff39d7ec4ced73eae1590",
     "sizingink.tex": "4ac035724961303409ae7e9137ca5f62d8db1db37a70c2fe87037e968f27ab44",
     "smallchoice.tex": "3d8b47be284e7c124d10e0b1da498562fd04024facb113c7cb3dc954c8c390b7",
-    "sources.json": "9e167d4abbf1d36bb9eadea5acb47dea582f576093e8c5c02791c341fb1b8228",
+    "sources.json": "a6deb6e16e4eef76bd931147fc642093636f6df15a08efeb9f6b101c4b71e071",
     "students.tex": "41a2c8727397c572e1722fcb6800158b214820f394f520f77385f2727b75ac3b",
     "subjectfirst.tex": "059c792305c830696afba0a2a3257a688cc78d03941b31c3e609d574d937825f",
     "subjectrole.tex": "95f0506a60967697974c227a803b4cbd14d3e48d54e529af86564cc88f682d9c",
@@ -53535,6 +53648,7 @@
         "https://arxiv.org/abs/2304.07193",
         "https://arxiv.org/abs/2309.03882",
         "https://arxiv.org/abs/2310.11441",
+        "https://arxiv.org/abs/2311.06243",
         "https://arxiv.org/abs/2311.07911",
         "https://arxiv.org/abs/2311.16502",
         "https://arxiv.org/abs/2312.05821",
@@ -53721,6 +53835,7 @@
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/PrintedAddress.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/QuoteOrSilence.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/ReadingDesk.lean",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/ReadingRotation.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/RegionalEvidence.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/RepeatedQuotation.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/StreamCursive.lean",
@@ -53838,12 +53953,12 @@
         "11": {
           "links": 15,
           "pictures": [],
-          "words": 555
+          "words": 557
         },
         "12": {
           "links": 0,
           "pictures": [],
-          "words": 77
+          "words": 95
         },
         "13": {
           "links": 0,
@@ -54248,151 +54363,156 @@
           "words": 423
         },
         "86": {
-          "links": 4,
+          "links": 2,
           "pictures": [],
-          "words": 535
+          "words": 466
         },
         "87": {
           "links": 4,
           "pictures": [],
-          "words": 577
+          "words": 535
         },
         "88": {
+          "links": 4,
+          "pictures": [],
+          "words": 577
+        },
+        "89": {
           "links": 2,
           "pictures": [],
           "words": 446
         },
-        "89": {
+        "90": {
           "links": 4,
           "pictures": [],
           "words": 404
         },
-        "90": {
+        "91": {
           "links": 3,
           "pictures": [],
           "words": 509
         },
-        "91": {
+        "92": {
           "links": 3,
           "pictures": [],
           "words": 493
         },
-        "92": {
+        "93": {
           "links": 7,
           "pictures": [],
           "words": 436
         },
-        "93": {
+        "94": {
           "links": 4,
           "pictures": [],
           "words": 390
         },
-        "94": {
+        "95": {
           "links": 3,
           "pictures": [],
           "words": 399
         },
-        "95": {
+        "96": {
           "links": 2,
           "pictures": [],
           "words": 381
         },
-        "96": {
+        "97": {
           "links": 5,
           "pictures": [],
           "words": 513
         },
-        "97": {
+        "98": {
           "links": 2,
           "pictures": [],
           "words": 524
         },
-        "98": {
+        "99": {
           "links": 4,
           "pictures": [],
           "words": 446
         },
-        "99": {
+        "100": {
           "links": 6,
           "pictures": [],
           "words": 554
         },
-        "100": {
+        "101": {
           "links": 3,
           "pictures": [],
           "words": 538
         },
-        "101": {
+        "102": {
           "links": 2,
           "pictures": [],
           "words": 62
         },
-        "102": {
+        "103": {
           "links": 1,
           "pictures": [],
           "words": 464
         },
-        "103": {
+        "104": {
           "links": 3,
           "pictures": [],
           "words": 614
         },
-        "104": {
+        "105": {
           "links": 3,
           "pictures": [],
           "words": 558
         },
-        "105": {
+        "106": {
           "links": 5,
           "pictures": [],
           "words": 555
         },
-        "106": {
+        "107": {
           "links": 1,
           "pictures": [],
           "words": 461
         },
-        "107": {
+        "108": {
           "links": 4,
           "pictures": [],
           "words": 542
         },
-        "108": {
+        "109": {
           "links": 1,
           "pictures": [],
           "words": 458
         },
-        "109": {
+        "110": {
           "links": 4,
           "pictures": [],
           "words": 412
         },
-        "110": {
+        "111": {
           "links": 4,
           "pictures": [],
           "words": 471
         },
-        "111": {
+        "112": {
           "links": 0,
           "pictures": [],
           "words": 548
         },
-        "112": {
+        "113": {
           "links": 4,
           "pictures": [],
           "words": 507
         },
-        "113": {
+        "114": {
           "links": 3,
           "pictures": [],
           "words": 562
         },
-        "114": {
+        "115": {
           "links": 0,
           "pictures": [],
           "words": 456
         },
-        "115": {
+        "116": {
           "links": 2,
           "pictures": [
             "dba3f5d794d3939b816308dc92f931826f076dd3126cd3b6064e2a51a4c3abb0",
@@ -54403,22 +54523,22 @@
           ],
           "words": 433
         },
-        "116": {
+        "117": {
           "links": 6,
           "pictures": [],
           "words": 566
         },
-        "117": {
+        "118": {
           "links": 4,
           "pictures": [],
           "words": 465
         },
-        "118": {
+        "119": {
           "links": 1,
           "pictures": [],
           "words": 588
         },
-        "119": {
+        "120": {
           "links": 4,
           "pictures": [
             "83d1c216cf7fb478ae4dd414525e7ac1680503a80a4e8632da68fce1c1441e7c",
@@ -54430,7 +54550,7 @@
           ],
           "words": 376
         },
-        "120": {
+        "121": {
           "links": 4,
           "pictures": [
             "83d1c216cf7fb478ae4dd414525e7ac1680503a80a4e8632da68fce1c1441e7c",
@@ -54441,7 +54561,7 @@
           ],
           "words": 374
         },
-        "121": {
+        "122": {
           "links": 0,
           "pictures": [
             "24b649a07bcd2277ad0d57d9f4cc07a8b7c3f8befbfd3a9c71de8c434ad2f14a",
@@ -54453,42 +54573,42 @@
           ],
           "words": 384
         },
-        "122": {
+        "123": {
           "links": 1,
           "pictures": [],
           "words": 466
         },
-        "123": {
+        "124": {
           "links": 0,
           "pictures": [],
           "words": 562
         },
-        "124": {
+        "125": {
           "links": 0,
           "pictures": [],
           "words": 354
         },
-        "125": {
+        "126": {
           "links": 1,
           "pictures": [],
           "words": 344
         },
-        "126": {
+        "127": {
           "links": 2,
           "pictures": [],
           "words": 390
         },
-        "127": {
+        "128": {
           "links": 3,
           "pictures": [],
           "words": 431
         },
-        "128": {
+        "129": {
           "links": 0,
           "pictures": [],
           "words": 375
         },
-        "129": {
+        "130": {
           "links": 1,
           "pictures": [
             "afd5e00c118ceb8ca2fdb46a3b16cb9b3a9b48d636acd8b0d40c73a44bd31b64",
@@ -54508,198 +54628,198 @@
           ],
           "words": 284
         },
-        "130": {
+        "131": {
           "links": 1,
           "pictures": [],
           "words": 354
         },
-        "131": {
+        "132": {
           "links": 1,
           "pictures": [],
           "words": 360
         },
-        "132": {
+        "133": {
           "links": 1,
           "pictures": [],
           "words": 583
         },
-        "133": {
+        "134": {
           "links": 0,
           "pictures": [],
           "words": 348
         },
-        "134": {
+        "135": {
           "links": 0,
           "pictures": [],
           "words": 344
         },
-        "135": {
+        "136": {
           "links": 3,
           "pictures": [],
           "words": 449
         },
-        "136": {
+        "137": {
           "links": 0,
           "pictures": [],
           "words": 465
         },
-        "137": {
+        "138": {
           "links": 0,
           "pictures": [],
           "words": 477
         },
-        "138": {
+        "139": {
           "links": 0,
           "pictures": [],
           "words": 469
         },
-        "139": {
+        "140": {
           "links": 1,
           "pictures": [],
           "words": 420
         },
-        "140": {
+        "141": {
           "links": 3,
           "pictures": [],
           "words": 466
         },
-        "141": {
+        "142": {
           "links": 0,
           "pictures": [],
           "words": 336
         },
-        "142": {
+        "143": {
           "links": 0,
           "pictures": [],
           "words": 440
         },
-        "143": {
+        "144": {
           "links": 0,
           "pictures": [],
           "words": 409
         },
-        "144": {
+        "145": {
           "links": 2,
           "pictures": [],
           "words": 414
         },
-        "145": {
+        "146": {
           "links": 0,
           "pictures": [],
           "words": 495
         },
-        "146": {
+        "147": {
           "links": 0,
           "pictures": [],
           "words": 375
         },
-        "147": {
+        "148": {
           "links": 0,
           "pictures": [],
           "words": 322
         },
-        "148": {
+        "149": {
           "links": 6,
           "pictures": [],
           "words": 415
         },
-        "149": {
+        "150": {
           "links": 0,
           "pictures": [],
           "words": 391
         },
-        "150": {
+        "151": {
           "links": 0,
           "pictures": [],
           "words": 400
         },
-        "151": {
-          "links": 0,
-          "pictures": [],
-          "words": 386
-        },
         "152": {
           "links": 0,
           "pictures": [],
-          "words": 433
+          "words": 386
         },
         "153": {
           "links": 0,
           "pictures": [],
-          "words": 410
+          "words": 433
         },
         "154": {
+          "links": 0,
+          "pictures": [],
+          "words": 410
+        },
+        "155": {
           "links": 3,
           "pictures": [],
           "words": 386
         },
-        "155": {
+        "156": {
           "links": 1,
           "pictures": [],
           "words": 351
         },
-        "156": {
+        "157": {
           "links": 0,
           "pictures": [],
           "words": 364
         },
-        "157": {
+        "158": {
           "links": 0,
           "pictures": [],
           "words": 340
         },
-        "158": {
+        "159": {
           "links": 0,
           "pictures": [],
           "words": 379
         },
-        "159": {
+        "160": {
           "links": 3,
           "pictures": [],
           "words": 401
         },
-        "160": {
+        "161": {
           "links": 3,
           "pictures": [],
           "words": 464
         },
-        "161": {
+        "162": {
           "links": 1,
           "pictures": [],
           "words": 434
         },
-        "162": {
+        "163": {
           "links": 0,
           "pictures": [],
           "words": 337
         },
-        "163": {
+        "164": {
           "links": 0,
           "pictures": [],
           "words": 376
         },
-        "164": {
+        "165": {
           "links": 0,
           "pictures": [],
           "words": 414
         },
-        "165": {
+        "166": {
           "links": 28,
           "pictures": [],
           "words": 385
         },
-        "166": {
+        "167": {
           "links": 27,
           "pictures": [],
           "words": 426
         },
-        "167": {
+        "168": {
           "links": 17,
           "pictures": [],
           "words": 223
         }
       },
-      "sha256": "8f0b6cfe038b493e70d856c75dc69590e453b16594341af3ee9ab29c6f125251"
+      "sha256": "41894e1b3542e25534f62abe227f4166964a9ab13f4f9eac5dc059c075121028"
     },
     "neurips": {
       "links": [
@@ -54757,6 +54877,7 @@
         "https://arxiv.org/abs/2304.07193",
         "https://arxiv.org/abs/2309.03882",
         "https://arxiv.org/abs/2310.11441",
+        "https://arxiv.org/abs/2311.06243",
         "https://arxiv.org/abs/2311.07911",
         "https://arxiv.org/abs/2311.16502",
         "https://arxiv.org/abs/2312.05821",
@@ -54945,6 +55066,7 @@
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/PrintedAddress.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/QuoteOrSilence.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/ReadingDesk.lean",
+        "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/ReadingRotation.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/RegionalEvidence.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/RepeatedQuotation.lean",
         "https://github.com/lachlanchen/EquiSymbol/tree/main/research/formal/StreamCursive.lean",
@@ -55053,7 +55175,7 @@
         "9": {
           "links": 15,
           "pictures": [],
-          "words": 634
+          "words": 654
         },
         "10": {
           "links": 34,
@@ -55363,122 +55485,122 @@
           "words": 551
         },
         "64": {
-          "links": 5,
+          "links": 3,
           "pictures": [],
-          "words": 687
+          "words": 694
         },
         "65": {
-          "links": 4,
+          "links": 6,
           "pictures": [],
-          "words": 642
+          "words": 639
         },
         "66": {
           "links": 3,
           "pictures": [],
-          "words": 574
+          "words": 626
         },
         "67": {
-          "links": 6,
-          "pictures": [],
-          "words": 632
-        },
-        "68": {
           "links": 2,
           "pictures": [],
-          "words": 604
+          "words": 606
+        },
+        "68": {
+          "links": 6,
+          "pictures": [],
+          "words": 606
         },
         "69": {
-          "links": 10,
+          "links": 6,
           "pictures": [],
-          "words": 646
+          "words": 610
         },
         "70": {
-          "links": 3,
+          "links": 7,
           "pictures": [],
-          "words": 490
+          "words": 578
         },
         "71": {
           "links": 4,
           "pictures": [],
-          "words": 513
+          "words": 526
         },
         "72": {
-          "links": 5,
-          "pictures": [],
-          "words": 585
-        },
-        "73": {
           "links": 4,
           "pictures": [],
-          "words": 636
+          "words": 554
+        },
+        "73": {
+          "links": 3,
+          "pictures": [],
+          "words": 530
         },
         "74": {
-          "links": 5,
+          "links": 4,
           "pictures": [],
-          "words": 580
+          "words": 616
         },
         "75": {
-          "links": 5,
+          "links": 7,
           "pictures": [],
-          "words": 604
+          "words": 607
         },
         "76": {
           "links": 4,
           "pictures": [],
-          "words": 704
+          "words": 610
         },
         "77": {
           "links": 3,
           "pictures": [],
-          "words": 687
+          "words": 685
         },
         "78": {
-          "links": 4,
+          "links": 3,
           "pictures": [],
-          "words": 667
+          "words": 703
         },
         "79": {
           "links": 4,
           "pictures": [],
-          "words": 665
+          "words": 603
         },
         "80": {
           "links": 5,
           "pictures": [],
-          "words": 623
+          "words": 653
         },
         "81": {
-          "links": 1,
-          "pictures": [],
-          "words": 564
-        },
-        "82": {
-          "links": 7,
-          "pictures": [],
-          "words": 626
-        },
-        "83": {
-          "links": 1,
-          "pictures": [],
-          "words": 713
-        },
-        "84": {
           "links": 4,
           "pictures": [],
-          "words": 587
+          "words": 695
+        },
+        "82": {
+          "links": 4,
+          "pictures": [],
+          "words": 575
+        },
+        "83": {
+          "links": 4,
+          "pictures": [],
+          "words": 649
+        },
+        "84": {
+          "links": 1,
+          "pictures": [],
+          "words": 677
         },
         "85": {
           "links": 4,
           "pictures": [],
-          "words": 670
+          "words": 588
         },
         "86": {
-          "links": 1,
+          "links": 4,
           "pictures": [],
-          "words": 505
+          "words": 656
         },
         "87": {
-          "links": 3,
+          "links": 2,
           "pictures": [
             "dba3f5d794d3939b816308dc92f931826f076dd3126cd3b6064e2a51a4c3abb0",
             "ee082cdb28e25d05bd80666e8ce2278204dfea6d84986d0d93412040c0007b76",
@@ -55486,42 +55608,43 @@
             "84b8d60f8df351c0021f1ff008ac4aa59cfa33e18494677315cf11383cbb282d",
             "a7baac0c0d6df53116d3057a2a20cf0540d7cbf9a404b33f3fed60aec1f9679b"
           ],
-          "words": 539
+          "words": 474
         },
         "88": {
-          "links": 8,
+          "links": 6,
           "pictures": [],
-          "words": 655
+          "words": 720
         },
         "89": {
-          "links": 1,
+          "links": 5,
           "pictures": [],
-          "words": 663
+          "words": 603
         },
         "90": {
-          "links": 4,
+          "links": 3,
           "pictures": [
             "83d1c216cf7fb478ae4dd414525e7ac1680503a80a4e8632da68fce1c1441e7c",
             "674f9367298227a00f789c6bfdc00d390c2584c020487bda7de4062527177a27",
             "f4b14697dfe95c1bc3f5c8fb499a977036a4097bf31c0ea3e5ba7effb235a96c",
             "f13347834a0d57daef69aa1a317284b26e648abb4799bce1312f2fdbab7c1389",
             "7f29b2ee11366d9be222446e5b6d31188262847f158c587e9bc16c3b823c4662",
-            "f13347834a0d57daef69aa1a317284b26e648abb4799bce1312f2fdbab7c1389",
+            "f13347834a0d57daef69aa1a317284b26e648abb4799bce1312f2fdbab7c1389"
+          ],
+          "words": 606
+        },
+        "91": {
+          "links": 3,
+          "pictures": [
             "83d1c216cf7fb478ae4dd414525e7ac1680503a80a4e8632da68fce1c1441e7c",
             "f8c33da7ade812c11cc41d7c3fca6b408d9d147111246db7dfdd4993c37cbdbc",
             "46d3d811017136ac37690633c792e5f20d7f4f618ee532159a162d48f4461c66",
             "eba357e49fbcd212cb7219fa71bf5cb91ce95b465f4a1149687621be8d99b43b",
             "e334aaa19b2d1a7d5261338aacf5d273e94aee947cae81646d7196002812b11f"
           ],
-          "words": 418
-        },
-        "91": {
-          "links": 4,
-          "pictures": [],
-          "words": 498
+          "words": 503
         },
         "92": {
-          "links": 1,
+          "links": 2,
           "pictures": [
             "24b649a07bcd2277ad0d57d9f4cc07a8b7c3f8befbfd3a9c71de8c434ad2f14a",
             "4187de7a235bdca5b8760102bd48cc999770b4d4c8fda90c2ef338a13d004978",
@@ -55530,30 +55653,35 @@
             "fc422405898146edd96f2ff25b57d74c974bf4b488c234fe228f1f689a9a8964",
             "726ee0e131decf2c76279d5238f64204bb4349cea54e6e610c34b4c63c4bf33f"
           ],
-          "words": 481
+          "words": 468
         },
         "93": {
-          "links": 0,
-          "pictures": [],
-          "words": 631
-        },
-        "94": {
           "links": 1,
           "pictures": [],
-          "words": 662
+          "words": 607
+        },
+        "94": {
+          "links": 0,
+          "pictures": [],
+          "words": 604
         },
         "95": {
-          "links": 2,
+          "links": 1,
           "pictures": [],
-          "words": 575
+          "words": 607
         },
         "96": {
-          "links": 3,
+          "links": 5,
           "pictures": [],
-          "words": 588
+          "words": 602
         },
         "97": {
           "links": 0,
+          "pictures": [],
+          "words": 619
+        },
+        "98": {
+          "links": 1,
           "pictures": [
             "afd5e00c118ceb8ca2fdb46a3b16cb9b3a9b48d636acd8b0d40c73a44bd31b64",
             "6b55c30b3dba3f4bd71ab34f97590622344427126e8f7025859270e02286616a",
@@ -55570,135 +55698,135 @@
             "6eb792b1719b8dae6777a5976e323623afc76c613eccd627933867d24a421073",
             "28c214fc453d49fd98a8c482698d137f69c11d7e49a7734db3055c231872dd10"
           ],
-          "words": 448
-        },
-        "98": {
-          "links": 2,
-          "pictures": [],
-          "words": 545
+          "words": 412
         },
         "99": {
           "links": 2,
           "pictures": [],
-          "words": 642
+          "words": 600
         },
         "100": {
-          "links": 0,
+          "links": 1,
           "pictures": [],
-          "words": 536
+          "words": 630
         },
         "101": {
-          "links": 3,
-          "pictures": [],
-          "words": 572
-        },
-        "102": {
           "links": 0,
           "pictures": [],
-          "words": 687
+          "words": 567
+        },
+        "102": {
+          "links": 3,
+          "pictures": [],
+          "words": 647
         },
         "103": {
           "links": 0,
           "pictures": [],
-          "words": 694
+          "words": 714
         },
         "104": {
-          "links": 1,
-          "pictures": [],
-          "words": 505
-        },
-        "105": {
-          "links": 3,
-          "pictures": [],
-          "words": 675
-        },
-        "106": {
           "links": 0,
           "pictures": [],
-          "words": 631
+          "words": 573
+        },
+        "105": {
+          "links": 1,
+          "pictures": [],
+          "words": 553
+        },
+        "106": {
+          "links": 3,
+          "pictures": [],
+          "words": 599
         },
         "107": {
           "links": 0,
           "pictures": [],
-          "words": 517
+          "words": 601
         },
         "108": {
-          "links": 2,
+          "links": 0,
           "pictures": [],
-          "words": 586
+          "words": 498
         },
         "109": {
-          "links": 0,
+          "links": 2,
           "pictures": [],
-          "words": 629
+          "words": 604
         },
         "110": {
-          "links": 6,
-          "pictures": [],
-          "words": 639
-        },
-        "111": {
           "links": 0,
           "pictures": [],
-          "words": 563
+          "words": 659
+        },
+        "111": {
+          "links": 6,
+          "pictures": [],
+          "words": 617
         },
         "112": {
           "links": 0,
           "pictures": [],
-          "words": 572
+          "words": 620
         },
         "113": {
           "links": 0,
           "pictures": [],
-          "words": 622
+          "words": 589
         },
         "114": {
           "links": 0,
           "pictures": [],
-          "words": 569
+          "words": 658
         },
         "115": {
           "links": 4,
           "pictures": [],
-          "words": 608
+          "words": 575
         },
         "116": {
           "links": 0,
           "pictures": [],
-          "words": 517
+          "words": 582
         },
         "117": {
           "links": 0,
           "pictures": [],
-          "words": 569
+          "words": 548
         },
         "118": {
-          "links": 5,
+          "links": 3,
           "pictures": [],
-          "words": 664
+          "words": 642
         },
         "119": {
-          "links": 2,
+          "links": 3,
           "pictures": [],
-          "words": 710
+          "words": 721
         },
         "120": {
-          "links": 0,
+          "links": 1,
           "pictures": [],
-          "words": 641
+          "words": 711
         },
         "121": {
           "links": 0,
           "pictures": [],
-          "words": 415
+          "words": 115
         },
         "122": {
+          "links": 0,
+          "pictures": [],
+          "words": 415
+        },
+        "123": {
           "links": 6,
           "pictures": [],
           "words": 526
         }
       },
-      "sha256": "671bb71387bf96339aa3587f7795651de7bd2d1a18824569fa94af8ee3453ead"
+      "sha256": "3fced82c091795017b5a523f07f98f7b9d796a88b6c16cd757506ae14294794f"
     }
   },
   "images": {
@@ -56771,6 +56899,13 @@
       "Paired & 77.67 & 50.18 & 40.09 & 446 & --- \\\\",
       "Paired, changed question & 21.64 & 41.46 & 10.23 & 104 & 8.72 [7.48, 9.96] \\\\",
       "Paired, typed question & 82.26 & 39.24 & 33.48 & 341 & 10.94 [9.90, 11.98] \\\\"
+    ],
+    "xrotation": [
+      "Original & 75.12 & 83.40 & 21 & 2 & 25 & 0.3837 & 0.5191 \\\\",
+      "Ink & 77.52 & 82.38 & 68 & 32 & 45 & 0.3849 & 0.4790 \\\\",
+      "Gain & 78.10 & 83.54 & 52 & 15 & 29 & 0.3776 & 0.5245 \\\\",
+      "Plane & 77.11 & 82.60 & 69 & 31 & 45 & 0.3819 & 0.4831 \\\\",
+      "Tile & 77.02 & 82.93 & 69 & 25 & 37 & 0.3752 & 0.5085 \\\\"
     ],
     "xscience": [
       "Printed once & 2542 & 2444 & 2097 \\\\",

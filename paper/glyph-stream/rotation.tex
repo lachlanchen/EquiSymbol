@@ -1,0 +1,28 @@
+\mainpage
+\suppheading{How many directions should change?}
+The reader can turn all 4,096 channels without altering any pairwise distance at the point of rotation. We placed the same rotation immediately after each of the two normalisations within a block. We learned one map per block for the last ten blocks using the Gain course. Plane allows a single rotation plane anywhere in the state. Tile can move all directions but confines interactions to groups of sixteen, following the sparse construction of \href{https://arxiv.org/abs/2311.06243}{Liu and colleagues}. Both used 81,920 fitted coordinates and the same 8.77 billion frozen parameters.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Question}&\multicolumn{3}{c}{Both answers}&\multicolumn{2}{c}{Translation}\\
+Reader & Print & Type & English & Chinese & Books & En--Zh & Zh--En\\
+\midrule
+\rowsfrom ./xrotation.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\microheading{A bound on a projected change}
+Let $u$ have unit norm, $v\perp u$, $s=\|v\|^2$, $p=x^\top u$ and $q=x^\top v$. Plane adds $\Delta x=2[(-sp-q)u+(p-q)v]/(1+s)$. Then $\|x+\Delta x\|=\|x\|$ and $\|\Delta x\|^2=4(sp^2+q^2)/(1+s)$. For the next weight row $b$, Cauchy--Schwarz gives
+\[
+ |b^\top \Delta x| \le \|\Delta x\|\sqrt{(b^\top u)^2+(b^\top v)^2/s} \quad (s>0).
+\]
+At $s=0$ the change is zero. The \sourcefile{research/formal/ReadingRotation.lean}{real arithmetic identities} apply to one site. We added the measured rounding error to the bound. On the first 64 training positions and 64 equally spaced query or gate rows at each of 20 sites, the projected bound certified 74,256 signs out of 81,920, against 3,679 using the full norm of $b$. In fact 79,494 signs survived. The corresponding full bound for Tile certified eleven of the 78,482 unchanged signs. A rotation can change the final answer.
+
+\microheading{Reading performance}
+The columns give the same TextVQA and WMT22 scores as for Gain. Both answers must be right on each passage or book entry. Plane gained 16 passage pairs over Tile and lost ten. Its advantage was 2.34 percentage points [$-$1.56, 6.25] for both answers and 0.09 points [$-$0.46, 0.65] on printed TextVQA. Neither difference resolves the choice between rotations. Exchanged passages gave zero pairs. Relative to Ink, Plane gained ten pairs and lost ten. It passed the two printed margins but missed those on typing and both translations. Compared with Original, the change in Chinese to English was $-0.036$ [$-0.053$, $-0.020$]. Gain retained more of that ability.
+
+\microheading{Execution}
+After the shared preparation, Plane and Tile took 1,875 and 1,984 s to fit (516 and 540 kJ at the board). Each update occupies 327,768 bytes and has 148 times fewer fitted coordinates than Ink. After restoring the reader, the processes to answer 13,271 requests took 2,833 and 2,884 s, 782 and 789 kJ, with eight caps each and peak allocations below 17.54 GiB. These are repeated observations on the same panels.
