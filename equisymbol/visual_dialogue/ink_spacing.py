@@ -28,6 +28,7 @@ class Shape:
     rows: int
     narrow: bool
     hard: bool
+    blank: bool = False
 
 
 def units(n):
@@ -40,10 +41,10 @@ def _bounds(w, h, rgba):
     diff = ImageChops.difference(page, Image.new("RGBA", (w, h), PAPER))
     ranges = [b for band in diff.split() if (b := band.getbbox())]
     if not ranges:
-        return 0, min(6, w), False
+        return 0, min(6, w), False, True
     start = min(b[0] for b in ranges)
     occupied = max(b[2] for b in ranges) - start
-    return start, occupied, occupied <= 18
+    return start, occupied, occupied <= 18, False
 
 
 cached = lru_cache(maxsize=4096)(_bounds)
@@ -51,22 +52,25 @@ cached = lru_cache(maxsize=4096)(_bounds)
 
 def shape(cell, close):
     w, h, raw = cell.width, cell.height, cell.rgba
-    a, b, narrow = (cached if w * h <= 1024 else _bounds)(w, h, raw)
+    a, b, narrow, blank = (cached if w * h <= 1024 else _bounds)(w, h, raw)
     line = (w, h) == (32, 32) and raw == ink.LINE.rgba
-    return Shape(a if close else 0, b if close else w, units(h), narrow, line)
+    return Shape(a if close else 0, b if close else w, units(h), narrow, line, blank)
 
 
-def layout(forms, cols, gap):
+def layout(forms, cols, gap, *, paragraph=False):
     """For each cut store optimum cost and the last line that attains it."""
     n = len(forms)
     width = (cols - 1) * PITCH
     costs = [(0, 0, 0)]
     parents = []
     for stop in range(1, n + 1):
-        best = None
+        best = best_rank = None
         end = forms[stop - 1]
         split = int(stop < n and not end.hard and end.narrow and forms[stop].narrow)
         penalty = stop < n and not end.hard
+        if paragraph and penalty:
+            # A paper gap is preferable, then the boundary of a broad mark.
+            split = 0 if end.blank else (5 if forms[stop].blank else 4 if split else 1)
         span = -gap
         high = 0
         for k in range(stop - 1, -1, -1):
@@ -83,7 +87,12 @@ def layout(forms, cols, gap):
                 count + split,
                 slack + ((width - span) ** 2 if penalty else 0),
             )
-            if best is None or score < best:
+            if paragraph:
+                rank = (score[0] + score[1], score[1], score[2])
+            else:
+                rank = score
+            if best_rank is None or rank < best_rank:
+                best_rank = rank
                 best = score
                 cut = k
         if best is None:
@@ -107,7 +116,7 @@ def layout(forms, cols, gap):
         height=high,
         slack=roughness,
         ends=edges[::-1],
-        potential=[u[0] for u in costs],
+        potential=None if paragraph else [u[0] for u in costs],
     )
 
 
@@ -121,12 +130,14 @@ def key(row):
     )
 
 
-def display(folio, *, close=True):
+def display(folio, *, close=True, paragraph=False):
     """Return the full-resolution RGBA proof and its JSON-ready geometry."""
     if (
         not isinstance(folio, Folio)
         or len(folio) > MAX
         or not isinstance(close, bool)
+        or not isinstance(paragraph, bool)
+        or (paragraph and not close)
         or sum(c.width * c.height for c in folio.cells) > PIXELS
     ):
         raise ValueError("Supply a bounded glyph strip")
@@ -136,10 +147,15 @@ def display(folio, *, close=True):
     last = max(HIGH, room)
     if last * PITCH > SIDE:
         raise ValueError("Mark does not fit with page margins")
+    widths = range(max(LOW, room), last + 1)
+    if paragraph:
+        # The user-facing layout is separate from the minimum grid.
+        natural = sum(c.width + gap for c in forms) - gap
+        widths = [max(room, LOW, min(22, 1 + units(natural)))]
     options = [
         x
-        for cols in range(max(LOW, room), last + 1)
-        if (x := layout(forms, cols, gap)) is not None
+        for cols in widths
+        if (x := layout(forms, cols, gap, paragraph=paragraph)) is not None
         and x["rows"] * PITCH <= SIDE
         and x["positions"] * PITCH**2 <= PIXELS
     ]
@@ -168,6 +184,7 @@ def display(folio, *, close=True):
     assert y == MARGIN + winner["height"] * PITCH
     return out, dict(
         format=FORMAT,
+        **({"paragraph": True} if paragraph else {}),
         close=close,
         shape=list(size),
         cells=cells,
@@ -227,7 +244,9 @@ def checked(page, record):
         or record.get("source") != run.fingerprint
     ):
         raise ValueError("Changed page or marks")
-    original, geometry = display(run, close=record.get("close"))
+    original, geometry = display(
+        run, close=record.get("close"), paragraph=record.get("paragraph", False)
+    )
     if geometry != record or original.tobytes() != page.tobytes():
         raise ValueError("Changed spacing record")
     return run

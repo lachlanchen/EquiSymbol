@@ -151,3 +151,16 @@ def test_canonical_mixed_file(tmp_path):
     assert out.read_bytes() == data
     with pytest.raises(FileExistsError):
         app.main(["--sheet", str(folder), "--out", str(out)])
+
+
+def test_ordinary_words_in_paragraph_layout():
+    a = stroke()
+    space = stroke(x=None)
+    run = Folio(((a,) * 15 + (space,)) * 24)
+    p, cut = s.display(run, paragraph=True)
+    assert s.checked(p, cut) == run
+    assert p.width == 704
+    assert all(i % 16 == 0 for i in cut["alternatives"][0]["ends"])
+    assert cut["alternatives"][0]["potential"] is None
+    with pytest.raises(ValueError):
+        s.display(run, close=False, paragraph=True)

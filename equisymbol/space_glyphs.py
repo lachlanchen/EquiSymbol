@@ -11,13 +11,13 @@ from .visible_reply import Carrier
 from .visual_dialogue import ink_spacing
 
 
-def make(packet, *, grid=False):
+def make(packet, *, grid=False, paragraph=False):
     """Return an image and a geometric cut map. No transcripts persist."""
     bank = lexicon()
     source = Carrier.receive(bank, packet)
     if source.corrections or Carrier.make(bank, source.ink).payload != packet:
         raise ValueError("Use an uncorrected canonical EQG packet")
-    image, layout = ink_spacing.display(source.ink, close=not grid)
+    image, layout = ink_spacing.display(source.ink, close=not grid, paragraph=paragraph)
     if recover(image, layout) != packet:
         raise ArithmeticError("Glyph round trip changed a canonical packet")
     return image, layout
@@ -51,14 +51,18 @@ def main(argv=None):
     source.add_argument(
         "--sheet", type=Path, help="Folder with sheet.png and cuts.json"
     )
-    parser.add_argument("--grid", action="store_true", help="Keep full untrimmed cells")
+    option = parser.add_mutually_exclusive_group()
+    option.add_argument(
+        "--paragraph", action="store_true", help="Prefer breaks at physical word spaces"
+    )
+    option.add_argument("--grid", action="store_true", help="Keep full untrimmed cells")
     parser.add_argument(
         "--out", type=Path, required=True, help="New folder or new EQG file"
     )
     a = parser.parse_args(argv)
     if a.sheet is not None:
-        if a.grid:
-            parser.error("--grid applies only to --glyphs")
+        if a.grid or a.paragraph:
+            parser.error("Layout options apply only to --glyphs")
         packet = unpack(a.sheet)
         with a.out.open("xb") as fp:
             fp.write(packet)
@@ -67,7 +71,7 @@ def main(argv=None):
         if a.glyphs.stat().st_size > 24 << 20:
             raise ValueError("Supply a bounded stream")
         packet = a.glyphs.read_bytes()
-        image, layout = make(packet, grid=a.grid)
+        image, layout = make(packet, grid=a.grid, paragraph=a.paragraph)
         a.out.mkdir(mode=0o700, parents=True, exist_ok=False)
         (a.out / "sheet.png").write_bytes(png(image))
         (a.out / "cuts.json").write_text(
