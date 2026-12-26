@@ -42,6 +42,14 @@ def replay(p, folder):
         assert p.evaluate(
             "document.documentElement.scrollWidth <= window.innerWidth + 1"
         )
+        assert p.evaluate(
+            """() => Array.from(document.querySelectorAll('.picker button'))
+              .filter(b => b.offsetWidth).every(b => {
+                const line = document.createRange();
+                line.selectNodeContents(b);
+                return line.getClientRects().length === 1 && b.scrollWidth <= b.clientWidth+1;
+              })"""
+        )
         p.screenshot(
             path=str(folder / (name + ".png")), animations="disabled", full_page=True
         )
