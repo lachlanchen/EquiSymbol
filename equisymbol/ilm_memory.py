@@ -21,7 +21,7 @@ from .visual_dialogue import reading_notebook, visual_values as v
 from .visual_dialogue import sightline_session as speech, writing_span as span
 from .visual_dialogue import reading_gain as gain, reading_rotation as rotation
 from .visual_dialogue import exchange, reading_edition, workspace, reading
-from . import visible_prefix as visible
+from . import visible_prefix as visible, glyph_tray
 from .visual_dialogue import ink_spacing
 from radial.stream_folio import png
 from base64 import b64decode
@@ -229,7 +229,9 @@ def scripts():
     top.firstChild.textContent += data.trace.method.selection.plane ? " → Plane" : " → Original";
   }""",
     )
-    return body.encode()
+    a = '$("detach").hidden = $("sheet").hidden = $("save_source").hidden = !page;'
+    insert(a, a + '\n  $("open-tray").hidden = !ui.source?.n;')
+    return body.encode() + b"\n" + (ui.UI / "tray.js").read_bytes()
 
 
 class Writers:
@@ -499,6 +501,8 @@ class Tab(ui.Tab):
         self.extras = extras
 
     def act(self, msg, send):
+        if msg["op"] in ("browse_cells", "assemble"):
+            return glyph_tray.reply(self, msg)
         item = self._read(msg, send)
         answer = item.get("answer")
         if answer and answer.get("stream"):
@@ -645,13 +649,31 @@ def shell():
         return f'<option value="{k}" data-zh="{k.title()} · 实验">{k.title()} · experimental</option>'
 
     at = page.index("</select>", page.index(start))
-    return (page[:at] + "".join(map(option, EXTENSIONS)) + page[at:]).encode()
+    page = page[:at] + "".join(map(option, EXTENSIONS)) + page[at:]
+    control = '<button type="button" id="open-tray" hidden data-zh="查看字形">Open glyphs</button>'
+    where = '<button type="button" id="save_source"'
+    if page.count(where) != 1 or page.count("</body>") != 1:
+        raise RuntimeError("Reader controls do not match this installation")
+    return (
+        page.replace(where, control + where)
+        .replace("</body>", (ui.UI / "tray.html").read_text() + "</body>")
+        .encode()
+    )
 
 
 class Handler(ui.Handler):
     def do_GET(self):
         if self.headers.get("Host") not in self.server.allowed:
             return self.begin(403, "text/plain", 0)
+        if self.path.partition("?")[0] == "/reader.css":
+            data = (
+                (ui.UI / "reader.css").read_bytes()
+                + b"\n"
+                + (ui.UI / "tray.css").read_bytes()
+            )
+            self.begin(200, "text/css", len(data))
+            self.wfile.write(data)
+            return
         if self.path.partition("?")[0] == "/reader.js":
             data = scripts()
             self.begin(200, "text/javascript", len(data))

@@ -1,0 +1,30 @@
+<dialog id="tray" aria-labelledby="tray-title">
+  <div class="tray-header">
+    <div>
+      <p class="eyebrow" data-zh="从图像中读取">Read from images</p>
+      <h2 id="tray-title" data-zh="字形流">Glyph stream</h2>
+    </div>
+    <button type="button" id="tray-done" data-zh="关闭">Close</button>
+  </div>
+  <p id="tray-info" class="aside"></p>
+  <div class="tray-nav">
+    <button type="button" id="tray-prev" data-zh="上一组">Previous</button>
+    <output id="tray-count"></output>
+    <button type="button" id="tray-next" data-zh="下一组">Next</button>
+  </div>
+  <div id="tray-cells" role="group" aria-labelledby="tray-info"></div>
+  <div class="tray-nav">
+    <h3 data-zh="选取顺序">Reading order</h3>
+    <output id="tray-n" aria-live="polite"></output>
+    <button type="button" id="tray-add" data-zh="选取这组">Add this group</button>
+  </div>
+  <div id="tray-strip" aria-label="Selected glyphs"></div>
+  <div class="tray-tools">
+    <button type="button" id="tray-flip" data-zh="反转">Reverse</button>
+    <button type="button" id="tray-empty" data-zh="清空">Clear</button>
+    <button type="button" id="tray-eqg" data-zh="保存字形 ↓">Save EQG ↓</button>
+    <button type="button" id="tray-replace" data-zh="用作新材料">Use as new source</button>
+  </div>
+  <p class="aside" data-zh="再次点选可以重复字形。点击下方选出的字形即可移除。换成新材料将结束原对话的上下文。">Select a mark again to repeat it. Click a mark in the strip to remove it. Replacing the source clears the conversation context.</p>
+  <p id="tray-alert" role="alert"></p>
+</dialog>

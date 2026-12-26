@@ -171,6 +171,16 @@ class Desk(Test):
             self.wait()
             p.locator("#paper").wait_for()
             assert p.locator("#arm").input_value() == "observe"
+            if len(selected) >= 2:
+                p.locator("#open-tray").click()
+                p.locator("#tray[open]").wait_for()
+                for ix in (1, 0, 1):
+                    p.locator("#tray-cells button").nth(ix).click()
+                self.snap("drawing-order")
+                p.set_viewport_size(dict(width=390, height=934))
+                self.snap("drawing-phone")
+                p.set_viewport_size(dict(width=1392, height=974))
+                p.locator("#tray-done").click()
             explain = self.turn("explain", "observe", "简短地描述你看到的笔画。")
             assert explain["source"] == selected.fingerprint
             assert (
@@ -222,8 +232,46 @@ class Desk(Test):
             original[k] == again[k]
             for k in ("text", "complete", "stop", "packet_sha256", "proof_sha256")
         )
+        # Re-enter only the detected originals, never their numbered previews.
+        self.choose("original")
+        p.locator("#file").set_input_files(str(SOURCE))
+        p.locator("#paper").wait_for()
+        self.wait()
+        captured = next(iter(self.host.tabs.values()))[1].slot["page"]
+        assert captured.positions is not None and len(captured.glyphs) >= 2
+        p.locator("#open-tray").click()
+        p.locator("#tray[open]").wait_for()
+        for ix in (0, 1, 0):
+            p.locator("#tray-cells button").nth(ix).click()
+        self.snap("regions")
+        selected = self.download("#tray-eqg", "selection.eqg")
+        cells = captured.glyphs.cells
+        received = reading.opaque(selected)
+        assert received.cells == (cells[0], cells[1], cells[0])
+        p.locator("#tray-replace:enabled").click()
+        p.locator("#tray").wait_for(state="hidden")
+        self.wait()
+        self.option()
+        p.locator("#arm").select_option("observe")
+        current = self.turn(
+            "selected",
+            "observe",
+            "Describe the visible marks from left to right. Which positions repeat?",
+        )
+        assert current["source"] == received.fingerprint
+        assert (
+            reading.opaque((self.folder / "selected.eqg").read_bytes()).cells[:3]
+            == received.cells
+        )
+        assert self.host.last_page.page is None
         assert not self.errors
         return dict(
+            original_crops=dict(
+                available=len(captured.glyphs),
+                indices=[0, 1, 0],
+                received=received.fingerprint,
+                boxes=[q.box for q in captured.positions[:2]],
+            ),
             entries=len(self.cases),
             restored=True,
             same_glyphs=True,
