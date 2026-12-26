@@ -15,7 +15,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 from equisymbol import glyph_table
-from equisymbol.visual_dialogue import ink, print_run, reading, page_phase
+from equisymbol.visual_dialogue import ink, print_run, reading
 from radial.ilm.tokens import vocabulary
 from radial.stream_folio import png
 
@@ -92,7 +92,10 @@ def act(p, folder):
         visible = data.picture()
         spaced = page.tobytes() != visible.tobytes() or page.size != visible.size
         if spaced:
-            expected, transform = page_phase.project(page, "flow")
+            table = glyph_table.table
+            detector = table.page_rhythm.Model.load(table.LAYOUT, table.RHYTHM)
+            expected, transform, change = detector.read(page)
+            assert change["view"] in {"flow", "added"} and transform is not None
             assert (
                 expected.size == visible.size
                 and expected.tobytes() == visible.tobytes()
@@ -102,6 +105,7 @@ def act(p, folder):
             sha256=sha(item.read_bytes()),
             input=sha(path.read_bytes()),
             layout=spaced,
+            spacing=change["view"] if spaced else "unchanged",
             rgb=ink.visual_hash(visible),
             sizes={k: len(b64decode(v)) for k, v in payload["value"].items()},
         )
