@@ -11,7 +11,7 @@ from research.reading_gain import seal as gs, study as sg
 from . import write, study as s
 
 
-def walk(cache, task, record, pictures):
+def walk(cache, task, record, pictures, *, source=write.root):
     report = record["reports"][task]
     seq = emit.schedule(cache, task)
     if (report["schedule"], report["cases"], report["groups"]) != (
@@ -21,7 +21,7 @@ def walk(cache, task, record, pictures):
     ):
         raise ValueError("Batch schedule mismatch")
     for i, part in zip(range(0, len(seq), emit.PART), report["chunks"], strict=True):
-        folder = write.root(record["arm"], task, i)
+        folder = source(record["arm"], task, i)
         if c.read(folder / "part.json") != part:
             raise ValueError("Altered batch")
         batch = seq[i : i + emit.PART]

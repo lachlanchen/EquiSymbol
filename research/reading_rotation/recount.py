@@ -7,7 +7,7 @@ from research.reading_gain import recount as prior
 from . import grade, study as s
 
 
-def check(record, db, order):
+def check(record, db, order, *, source=grade.ledger):
     names = dict(zip(audit.NAMES, order, strict=True))
     remap = {
         k: {slot: readers[name] for slot, name in names.items()}
@@ -16,7 +16,7 @@ def check(record, db, order):
     tag = order[1]
 
     def rows(label):
-        return c.consume(grade.ledger(tag, label), record["files"][tag][label])
+        return c.consume(source(tag, label), record["files"][tag][label])
 
     entries = audit.images(rows("photo"), remap[emit.SCENES])
     images = audit.test_table(entries, prior.slab(record["transfer"], order))

@@ -25,14 +25,14 @@ def stamp(arm, bindings):
     return c.digest(c.orjson.dumps([arm, bindings], option=c.orjson.OPT_SORT_KEYS))
 
 
-def issue(net, arm, task, cache, tag):
+def issue(net, arm, task, cache, tag, *, destination=root, delta=None):
     seq = emit.schedule(cache, task)
     resumed = []
     rows = []
     total = 0
     base = perf_counter()
     for i in range(0, len(seq), emit.PART):
-        dest = root(arm, task, i)
+        dest = destination(arm, task, i)
         dest.parent.mkdir(exist_ok=True, parents=True)
         batch = seq[i : i + emit.PART]
         if dest.is_dir():
@@ -44,7 +44,7 @@ def issue(net, arm, task, cache, tag):
             with TemporaryDirectory(dir=dest.parent) as tmp:
                 folder = Path(tmp) / "response"
                 folder.mkdir()
-                row = emit.write(folder, net, None, cache, batch, i, tag)
+                row = emit.write(folder, net, delta, cache, batch, i, tag)
                 c.save(folder / "part.json", row)
                 folder.rename(dest)
         emit.validate(row, batch, i, tag)

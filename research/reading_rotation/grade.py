@@ -17,10 +17,10 @@ from . import study as s, seal
 ORDERS = (("original", "ink", "tile", "plane"), ("original", "gain", "tile", "plane"))
 
 
-def authenticate(pin):
-    report = s.read("sealed", pin)
+def authenticate(pin, *, study=s, packets=seal):
+    report = study.read("sealed", pin)
     assert report["added"] == 26542
-    emissions = seal.closed(report["emissions"])
+    emissions = packets.closed(report["emissions"])
     earlier, db = gs.authenticate(report["prior"])
     assert earlier["sources"] == report["sources"] and report["fit"] == {
         arm: t["fit"] for arm, t in emissions.items()
@@ -32,7 +32,7 @@ def authenticate(pin):
             base = db[task]["original"]
             for arm, rec in emissions.items():
                 found = {}
-                for row in seal.walk(inputs[task], task, rec, False):
+                for row in packets.walk(inputs[task], task, rec, False):
                     key = row["row"], row["view"]
                     if key in found or any(
                         base[key][f] != row[f]
@@ -49,7 +49,7 @@ def ledger(tag, key):
     return s.W / (tag + "-" + key + ".jsonl.gz")
 
 
-def table(inputs, db, order):
+def table(inputs, db, order, *, destination=ledger):
     mapped = remapping.assign(db, order)
     scene = list(scorer.photos(inputs.turns, mapped[emit.SCENES]))
     assert len(scene) == 5000 and all(q["clean"] for q in scene)
@@ -60,7 +60,7 @@ def table(inputs, db, order):
     panel = list(scorer.retained(mapped[emit.RETENTION]))
     assert len(panel) == 1165
     files = {
-        k: c.rows(ledger(order[1], k), rows)
+        k: c.rows(destination(order[1], k), rows)
         for k, rows in (("photo", scene), ("panel", panel))
     }
     return remapping.scored(
