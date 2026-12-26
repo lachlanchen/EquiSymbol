@@ -93,7 +93,7 @@ def test_order_overflow_and_total_rates():
         list(learning.parts([dict(width=4097)]))
     assert learning.rate(24) == 0.000075
     assert learning.rate(325) == pytest.approx(0.0000075)
-    assert trial.stamp.init is fit.stamp.init
+    assert trial.l.init is fit.l.init is learning.init
     assert study.STEPS == 325
     assert study.PLAN and study.METHOD
     assert Path(study.R).is_dir()
@@ -146,6 +146,7 @@ def test_primary_requires_four_answers():
             stop=True,
             packet=name,
             phase="right" if right else "other",
+            rewind=i // 8,
         )
         values[name, i, q, face] = right
         arows.append(r)
@@ -157,3 +158,13 @@ def test_primary_requires_four_answers():
     arows[-1]["page"] = "different"
     with pytest.raises(AssertionError):
         grade.analyze(arows)
+
+
+def test_minimum_rewind():
+    words = [
+        "".join(items) for n in range(5) for items in itertools.product("ab", repeat=n)
+    ]
+    for x, y in itertools.product(words, repeat=2):
+        for d in range(len(x) + 1):
+            possible = any(y.startswith(x[: len(x) - cost]) for cost in range(d + 1))
+            assert possible == (grade.distance(x, y) <= d)

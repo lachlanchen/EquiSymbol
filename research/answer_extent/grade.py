@@ -50,6 +50,16 @@ def original(meta):
     ]
 
 
+def distance(read, target):
+    """Minimum number of visible normalized characters that must be reopened."""
+    same = 0
+    for a, b in zip(read, target):
+        if a != b:
+            break
+        same += 1
+    return len(read) - same
+
+
 def rows(meta, records):
     pool = dict(answers(meta))
     assert len(pool) == 192
@@ -67,6 +77,7 @@ def rows(meta, records):
             q=r["question"],
             mode=r["mode"],
             phase=phase,
+            rewind=distance(reply, gold) if r["clear"] else 0,
             exact=ready and phase == "right",
             stop=stopped,
             clear=r["clear"],
@@ -153,7 +164,18 @@ def analyze(flags):
             short=sum(b["phase"] in SHORT for _, b in pairs0),
         )
     tests = {k: effects["own-" + k]["article"]["ci"][0] > 0 for k in AGAINST}
+    minimum = np.array([v["rewind"] for v in seq["initial"]]).reshape(96, 4)
+    revised = matrices["own"]["article"].reshape(-1)
+    ceilings = {
+        str(k): dict(
+            question_prints=int((minimum <= k).sum()),
+            articles=int((minimum.max(1) <= k).sum()),
+            successes_beyond=int((revised * (minimum.max(1) > k)).sum()),
+        )
+        for k in (0, 1, 2, 4, 8, 16, 32, 64)
+    }
     return dict(
+        rewind=ceilings,
         tally=tally,
         effects=effects,
         phase=pieces,
@@ -202,7 +224,11 @@ def main(pin):
     qualified = base["own"]["decision"]["passed"] and test["article_passed"]
     trace = c.rows(LEDGER, flags)
     b = meta["bindings"] | s.bind(
-        s.path("sealed"), s.R / "grade.py", "research/printed_language/grade.py"
+        s.path("sealed"),
+        s.R / "grade.py",
+        s.A / "proof.json",
+        "research/formal/AnswerExtent.lean",
+        "research/printed_language/grade.py",
     )
     print("complete", test["tally"], qualified, flush=True)
     s.publish(

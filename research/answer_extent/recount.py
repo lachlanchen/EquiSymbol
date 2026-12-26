@@ -100,6 +100,7 @@ def main(pin):
         for r in catalogue
         if r["arm"] == "original" and r["version"] == "flow"
     ]
+    distances = {}
     flags = iter(c.consume(grade.LEDGER, outcome["ledger"]))
     values = {}
     domain = defaultdict(set)
@@ -127,6 +128,13 @@ def main(pin):
             continue
         f = next(flags)
         assert f["packet"] == r["packet"] and f["exact"] == ok and f["mode"] == mode
+        if mode == "initial":
+            d = 0
+            if r["clear"]:
+                while not want.startswith(reply[: len(reply) - d]):
+                    d += 1
+            assert d == f["rewind"]
+            distances[r["article"], r["question"], face] = d
         typ = phase(reply, want)
         assert f["phase"] == typ
         effects[mode, face][typ] += 1
@@ -144,6 +152,17 @@ def main(pin):
         assert len(C) - len({k[:-2] for k in C}) == q["paired"]
     for k, v in effects.items():
         assert dict(v) == score["phase"][k[0]][k[1]]["phases"]
+    for d, bound in score["rewind"].items():
+        blocked = {i for (i, j, f), x in distances.items() if x > int(d)}
+        assert 96 - len(blocked) == bound["articles"]
+        assert sum(x <= int(d) for x in distances.values()) == bound["question_prints"]
+        assert (
+            sum(
+                all(values["own", i, j, f] for j in (0, 1) for f in draw.LAYOUTS)
+                for i in blocked
+            )
+            == bound["successes_beyond"]
+        )
     intervals, error = bootstrap(values, score)
     D = outcome["pilot"]["own"]["scores"]
     erasures = {
