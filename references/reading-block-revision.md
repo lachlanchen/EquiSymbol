@@ -26,3 +26,15 @@ Second, return to the 216 original Chinese development images. Report how often 
 Add a comparison after the mixed writing result. Report the page-dependent simplex and the fixed numbered frame on the same 8B model with the same budget. Show both requested orders and original marks in one reply, and give a failure. Explain exactly which distinction the equal-distance proof preserves. Keep the absent or incorrectly identified pages, the shifted appearance control and the older 2B histories.
 
 Examine explanation separately. Show how an emitted bracket can make the next digit correspond to an original drawing before feedback, and report whether the model learns to select the right rows while explaining their relationship. Retain the typed-number control and row movement. Require physical replay, complete scores and a masked review of the first eight headings in each collection before claiming a correct explanation. Use public drawings with credits and keep private dictionary wording out of the release.
+
+## Reading across changes in print
+
+Extend the account of reading Chinese to two questions per source, with both fixed cells and proportional type. Preserve the source and all returned glyphs when testing changes in white space. Ask which earlier failures remain after the page can be read. For the choice of a second view, distinguish coverage of changing rows from the accuracy of answers. For the second writing pass, distinguish a change in the instruction from learning and from the effect of the first reply. Keep all earlier answers, erasures, the whole-book control and the unsuccessful contrasts.
+
+The comparison on new multilingual pictures asks whether the first place at which two answers diverge contains useful supervision. Match data and compute as specified in the original design. Count free answers and require original, reversed and exchanged readings where specified. Retain a separate question about the same article across three scripts. Only the latter comparison supplies possible answers.
+
+## From a volume to two supported answers
+
+Report the number of pages found on both requests and the number yielding the required pair of answers. Compare full visual features, a finite alphabet, the corrected ranking and, separately, runs of ink in copies made by the reader. Attribute all transcription work and verify the compressed search against the full index. Show the sensitivity of a fixed ranking and distinguish it from accuracy. Place these findings next to the book search results. Do not infer a matching speedup for writing from the size of the page representation.
+
+For both branches retain proof scope, the costs of the shared backbone and local additions, and the possibility that the backbone has seen published material. Archive the article and verify the rendered results against independent counts before replacing the current local reading edition.
