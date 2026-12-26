@@ -1,0 +1,27 @@
+\mainpage
+\suppheading{Locating a page by reading back the ink}
+The reader copied the writing it saw in each page and in each photographed question. Each copy is a sequence of images. Search used only their dimensions and pixels, with no case correction, dictionary or word segmentation. We kept the writing in order up to the first stop or the limit of 512 decisions on a page, 96 on a question. We supplied the original page and question to the answering model.
+
+\microheading{Counting a piece of evidence once}
+In a volume of $N$ pages we give a run of $k\leq8$ consecutive marks in the question found on $d$ pages the weight $w=\min(k,4)\log_2(N/d)$, rounding the logarithm to the nearest $1/1024$. On each candidate page maximise the weight of disjoint intervals of the question. With $D(0)=0$, the best total to position $j$ is
+\[
+D(j)=\max\big(\{D(j-1)\}\cup\{D(i)+w(i,j):[i,j)\text{ matches}\}\big).
+\]
+An occurrence anywhere on that page suffices. We add $4\log_2(N/r)$ with the same rounding, where $r$ is the page's rank after background adjustment. A substitution of one copied glyph can destroy at most one chosen run and introduce at most one into the new optimum by reversing the substitution. Each page score changes by at most the largest run weight. A margin larger than twice that bound therefore \sourcefile{research/formal/GlyphConcordance.lean}{certifies} the selected page against any one such edit with image ranks fixed.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & $N$ & Image & One & Rev. & Copy & Both & Before & After & Given\\
+\midrule
+\rowsfrom ./xconcordance.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Counts require both requests for the page. The first five search columns use image ranks, single marks with ranks, reversed questions with ranks, runs alone, then runs with ranks. Before and After also require two correct answers. Given supplies the correct page directly. All three development collections are reused.
+
+One English page won 123 of 256 requests. Adding ordered copies to the image ranking lost 78 complete page selections and gained ten. It also lost 51 pairs of correct replies and gained three, a decrease of 15.0 percentage points (paired 95\% interval $-18.75$ to $-11.25$). Keeping the earlier reply on identical inputs gave the same pair count. Forty-four individual selections were certified stable. Stability does not imply a correct page.
+
+Copying 960 images cost 575~s and answering 640 questions cost 203~s on the same GPU. A sorted offset index occupied 792,724 bytes in addition to the queries and program. It reproduced every score with full runs and isolated marks. Median peak process memory fell from 268 to 122 MB in five paired one-core tests, while looking up 640 questions took 57.69~s instead of 2.12~s. We retained the previous search method.
+\clearpage

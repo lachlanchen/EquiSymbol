@@ -1,0 +1,30 @@
+\mainpage
+\suppheading{Predicting where two readings would differ}
+Two requests can share a long text but ask about different details. We trained a network to predict, from a single page, which horizontal rows would change if we replaced the question. During fitting the two questions served as each other's targets. We used neither their answers nor any manual coordinates. We placed the question at three locations on each training article in both layouts. The resulting 7,788 prints supplied the five passes through the data for a convolutional predictor with 6,861 parameters.
+
+\microheading{What the objective controls}
+Let $p$ denote the vector of conditional probabilities of change, and $z$ its prediction. Among bands of a fixed height, select $B$ to maximise the sum of $z$. Let $A$ maximise the sum of $p$. Expected coverage uses only these marginal probabilities, including for correlated rows. If $L$ is the true advantage of $A$ and $G$ the predicted advantage of $B$, then
+\[
+(L+G)^2\leq 2(|A|-|A\cap B|)\|p-z\|_2^2 .
+\]
+Apply Cauchy--Schwarz to the difference of the two bands' indicators and the prediction error. Rows common to both bands disappear. The \sourcefile{research/formal/ChangeField.lean}{proof} concerns the choice of view. Reading still requires the passage.
+
+\microheading{Adding a second picture to the page}
+Plane saw the full page with adjusted spacing. We also showed it a twofold enlargement of either the last 96 rows or a band chosen by the predictor. Counts refer to 192 questions on 96 reserved articles, each printed twice with the question at the end and twice with it first. Four requires both answers on both layouts in one location. Eight requires both locations.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Question last} & \multicolumn{3}{c}{Question first} & All\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+View & Grid & Prop. & Four & Grid & Prop. & Four & Eight\\
+\midrule
+\rowsfrom ./xsecondlook.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The predictor covered 13,911 of 13,915 changed rows when the question came last and 9,796 of 9,796 when it came first. In the latter case the final band captured none. Yet the predictor changed all-eight success by only $+1.0$ percentage point relative to the page alone (95\% interval $-3.1$ to $+5.2$) and $-1.0$ relative to the final band ($-4.2$ to $+2.1$).
+
+The extra view cost another 294,912 visual positions on top of 435,326. On the 32 earlier questions it produced 11 exact answers in either layout and three complete pairs out of 16 in each. We leave the view optional. Finding almost all rows that distinguish the questions still leaves the reader to locate and delimit the answer elsewhere on the page.
+\clearpage

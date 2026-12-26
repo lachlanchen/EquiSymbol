@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{Two questions about the same photograph}
+A shop window may show both a name and a price. Each can be read accurately yet given in reply to the wrong question. We tested whether learning to assign the first distinguishing mark helps the model write complete answers in nine languages. We used the \href{https://aclanthology.org/2025.findings-acl.404/}{MTVQA} distribution of Tang and colleagues. We retained every test question and excluded matching photographs from adaptation. Exposure during pretraining is unknown.
+
+\microheading{The first differing mark}
+Let $X,Y$ be disjoint events at the first difference between two teaching answers. At their shared history we use the model's predictions $p_1,p_2$ for the respective questions. Conditional on obtaining one answer of each kind under independent sampling, the probability of the assigned order is
+\[
+ r=\frac{p_1(X)p_2(Y)}{p_1(X)p_2(Y)+p_1(Y)p_2(X)}.
+\]
+A multiplicative preference for one answer common to both questions cancels. This gives no guarantee of adequate mass for either answer. The \sourcefile{research/formal/QuestionContrast.lean}{proof} separates calibration of the conditional assignment from prediction of the words.
+
+We held Ink fixed and trained 81,920 gains in each of three conditions. Answer minimises mean log loss on the answers. Index adds $(1-r)^2$ per question for distinct answers, using individual actions. Paint instead sums all paths taking each of the two edges where the drawings first differ, including a closing edge. Among 2,961 distinct teaching pairs, the two definitions favoured opposite assignments on 91. Each fit used the same 4,096 training photographs. Of 6,778 test questions, 1,297 repeated a training question on a different photograph.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{5}{c}{All questions} & \multicolumn{3}{c}{Pairs, both correct}\\
+Language & $n$ & Ink & Answer & Index & Paint & $n$ & Ink & Paint\\
+\midrule
+\rowsfrom ./xquestioncontrast.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+A hit needs a closed, complete reply matching after Unicode NFKC, case folding and white-space treatment. Test questions arrived as pictures. Weighting languages equally, Answer improved on Ink by 1.145 percentage points (95\% interval 0.702 to 1.618, 10,000 paired draws of photographs within language). Paint changed 385 visible replies relative to Answer, gaining 16 and losing 16. Its difference was $-0.031$ points ($-0.210$ to $0.136$) against Answer and $0.121$ ($-0.018$ to $0.266$) against Index.
+
+Both answers were correct for 186 photographs with Answer and 183 with each contrast. The paired difference for Paint against Ink was 0.416 points ($-0.236$ to $1.066$). On 1,015 requests Paint answered 261 printed and 279 typed questions correctly. Exchanging the photograph reduced the first count to 59.
+\clearpage

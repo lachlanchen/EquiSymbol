@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Should a reader start its answer again?}
+A short reply may omit words at the beginning, the end or both. For a displayed sequence $x$ and a desired sequence $y$, let $k$ be their longest common prefix length. A writer allowed to erase and replace a final window needs a width of at least $|x|-k$. Erasing precisely that many marks and appending the rest of $y$ suffices. For several views of an article the necessary uniform width is the largest such value. The \sourcefile{research/formal/AnswerExtent.lean}{bound} grants a perfect rewrite once the retained prefix allows it. We used characters after removing white space and granted unreadable strings a zero cost for this ceiling.
+
+\microheading{Showing the first attempt as a picture}
+Plane first wrote the shortest matching span on each print with adjusted spacing. We changed one word in the instruction to ask for the complete span. We tested it with and without a picture of the first answer, starting afresh on the same source. A rank-eight update learned from both conditions on the 649 fitting articles, giving 5,192 lessons. The first answer had already been written before that update. All candidate replies came from free writing. The exchange control showed the first reply to the other question on the same article.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Reader & Grid & Prop. & Both & Article & Short & Pilot\\
+\midrule
+\rowsfrom ./xanswerextent.tex
+\bottomrule
+\end{tabular}
+\end{center}
+The 192 questions had to be right in both layouts and both questions had to be right for each of 96 articles. Short counts nonempty proper fragments among all 384 readings. Pilot counts exact proportional replies on 32 earlier requests. Original is the unadapted model on the same reserved prints.
+
+The trained reader shown its own draft corrected thirteen replies and spoiled eight. Relative to the first reading it gained three articles and lost two, a difference of 1.04 percentage points (paired 95\% interval $-3.13$ to $5.21$). It gained two and lost six against the same update alone, and gained four and lost seven against each of Original and the other draft. No comparison met the criterion. Appending alone could at best solve fourteen articles. Three actual successes required moving back from the end of the first reply.
+
+Training alone increased coverage from eight articles with the new instruction to fourteen (gain seven, loss one). The same comparison on the older pilot fell from fourteen answers to eleven. Only the three Plane conditions before this update passed that pilot, with the earlier book readings held fixed. Learning 3,031,040 parameters took 1,249~s on one RTX 4090 D, in addition to the 1,071~s for first readings. The 2,880 subsequent replies took 1,226~s. The \sourcefile{evidence/stream-v1/answer-extent/recount.json}{independent recount} covered all 36 intervals.
+\clearpage

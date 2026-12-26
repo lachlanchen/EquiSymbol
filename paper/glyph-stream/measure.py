@@ -4951,6 +4951,146 @@ def xnewsreading(x):
     return lines,dict(criteria=r["decision"],sample=read("sources")["counts"],cost=cost,comparisons={k:r["counts"][k]["over_original"] for k in ("ink","plane","detail")})
 
 
+def xparallelpages(x):
+    p="parallel-pages/"
+    get=lambda k:x.load(p+k+".json")
+    pin=lambda k:x.pins[p+k+".json"]
+    data,record,review,check=(get(k) for k in ("data","sealed","result","recount"))
+    assert check["passed"] and check["result"]==pin("result") and review["sealed"]==pin("sealed")
+    assert data["selection"]==pin("selection") and record["write"]==pin("write")
+    assert data["articles"]==record["articles"]==review["articles"]
+    assert (review["seed"],review["draws"])==(1200473,10000)
+    n=review["articles"]
+    rows=[]
+    joint={}
+    for arm in ("original","ink","plane"):
+        model=review["arms"][arm]
+        joint[arm]=model["all_twelve"]
+        for tag,label in (("eng_Latn","English"),("zho_Hans","Simpl."),("zho_Hant","Trad.")):
+            view=model["languages"][tag]
+            assert view["pages"]==n
+            def tally(field):
+                r=view["views"][field]
+                assert r["questions"]==2*n
+                return r["correct"]
+            first,rev,donor,typed=map(tally,("print","reverse","exchange","typed"))
+            assert view["whole"]*2<=view["both"]<=min(first,rev)
+            rows.append(textrow(arm.title(),label,first,rev,view["both"],view["whole"],donor,typed))
+    return rows,dict(articles=n,all_twelve=joint,checks=review["passed"],compared=review["contrasts"],passed=review["joint"])
+
+
+def xquestioncontrast(x):
+    p="question-contrast/"
+    get=lambda k:x.load(p+k+".json")
+    pin=lambda k:x.pins[p+k+".json"]
+    fit,replay,seal,grade,review=(get(k) for k in ("fit","repeat","sealed","result","recount"))
+    assert fit["data"]==grade["data"]==seal["data"]==pin("data")
+    assert replay["write"]==seal["write"]==pin("write")
+    assert replay["passed"] and seal["passed"] and seal["repeat"]==pin("repeat")
+    assert grade["sealed"]==pin("sealed") and review["result"]==pin("result") and review["passed"]
+    assert get("proof")["count"]==18
+    assert grade["draws"]==10000 and grade["seed"]==1200469 and grade["control_seed"]==1200470
+    qs=grade["estimates"]["question"]
+    pairs=grade["estimates"]["pair"]
+    assert not qs["absent"] and review["questions"]==qs["denominator"]
+    labels=dict(AR="Arabic",DE="German",FR="French",IT="Italian",JA="Japanese",KR="Korean",RU="Russian",TH="Thai",VI="Vietnamese")
+    rows=[]
+    for k,name in labels.items():
+        q=qs["language"][k]
+        b=pairs["language"].get(k)
+        hits=[q["hits"][arm+"_picture"] for arm in ("ink","answer","index","paint")]
+        tail=[b["denominator"],b["hits"]["ink_picture"],b["hits"]["paint_picture"]] if b else ["--"]*3
+        rows.append(textrow(name,q["denominator"],*hits,*tail))
+    rows.append(textrow("Total",qs["denominator"],*[qs["hits"][a+"_picture"] for a in ("ink","answer","index","paint")],pairs["denominator"],pairs["hits"].get("ink_picture",0),pairs["hits"].get("paint_picture",0)))
+    return rows,dict(outcomes=grade["decision"],accuracy=qs["macro"],pairs=pairs["macro"],packets=review["packets"],maximum_error=review["maximum_error"])
+
+
+def xnovelpages(x):
+    root="novel-pages/"
+    read=lambda k:x.load(root+k+".json")
+    pin=lambda k:x.pins[root+k+".json"]
+    new,d,base,plane,c,r,z=map(read,("reserve","data","write-original","write-plane","sealed","result","recount"))
+    n=new["panels"]
+    assert new["admitted"] and 64<=n<=192 and d["cases"]==4*n and d["reserve"]==pin("reserve")
+    assert plane["data"]==base["data"]==pin("data") and c["writes"]=={m:pin("write-"+m) for m in ("original","plane")}
+    assert z["passed"] and z["result"]==pin("result") and r["sealed"]==pin("sealed") and c["closed"]
+    assert z["decisions"]==c["records"]==n*28 and z["intervals"]==54 and r["seed"]==1261227
+    assert r["assessment"]["recommend"]==z["recommend"] and z["max_error"]<1e-10
+    labels=("fixed_cells","proportional","both_prints","grid_pair","proportional_pair","passage")
+    rows=[]
+    for k,method in (("raw_original","Original"),("raw_plane","Plane"),("flow_original","Original + Flow"),("flow_plane","Plane + Flow"),("shortest","Shortest"),("no_question","Erase question"),("no_passage","Erase passage")):
+        t=r["counts"][k]
+        rows.append(textrow(method,*(t[j] for j in labels)))
+    issued=x.load("passage/release.json")
+    repeated=x.load("passage/verify.json")
+    assert issued["prior"]==pin("recount") and repeated["sealed"]==pin("sealed")
+    assert repeated["release"]==x.pins["passage/release.json"] and repeated["passed"]
+    assert repeated["sample"]==4*n==sum(repeated["matches"].values())
+    assert not any(repeated["examples"].values())
+    assert issued["examples"]["first"]["answer"]==issued["examples"]["second"]["answer"]=="西门"
+    assert round(repeated["median_s"],3)==0.657
+    return rows,dict(n=n,counts=r["counts"],contrasts=r["paired"],interaction=r["interaction"],decision=r["assessment"],works=r["works"],passage=repeated["median_s"])
+
+
+def xconcordance(x):
+    stem="glyph-concordance/"
+    read=lambda k:x.load(stem+k+".json")
+    pin=lambda k:x.pins[stem+k+".json"]
+    r,z,y=map(read,("result","recount","compact"))
+    assert z["result"]==pin("result") and z["passed"] and r["sealed"]==pin("sealed")
+    assert z["intervals"]==32 and z["cases"]==640 and y["queries"]==640 and y["passed"]
+    assert y["recount"]==pin("recount") and len(y["measurements"])==10
+    assert r["draws"]==10000 and r["seed"]==1261211
+    assert read("proof")["count"]==8
+    lines=[]
+    for k,title in (("en","English"),("zh","Chinese"),("book","Entries"),("pooled","Total")):
+        b=r["libraries"][k]
+        a=b["measured"]
+        lines.append(textrow(title,b["pages"],*(a[v]["pairs"] for v in ("adjusted","single","reverse","note","hybrid","previous","joint","given"))))
+    return lines,dict(outcomes=r["libraries"],timing=y["medians"],bytes=y["encoded_bytes"],passed=r["recommend"],order=r["order"])
+
+
+def xanswerextent(x):
+    stem="answer-extent/"
+    read=lambda k:x.load(stem+k+".json")
+    pin=lambda k:x.pins[stem+k+".json"]
+    f,r,q=map(read,("fit","result","recount"))
+    assert f["trial"]==pin("trial") and f["reentry"]==pin("reentry")
+    assert q["result"]==pin("result") and q["passed"] and r["sealed"]==pin("sealed")
+    assert read("proof")["count"]==8 and q["eligible"]==r["eligible"] and q["max_error"]<1e-10
+    m=r["measures"]
+    assert m["seed"]==1200485 and m["draws"]==10000 and q["reserved"]==7*384
+    lines=[]
+    for name,what in (("original","Original"),("initial","First reply"),("complete","New instruction"),("visible","Instruction and reply"),("alone","Trained alone"),("own","Trained with own reply"),("exchanged","Trained with other reply")):
+        b=m["tally"][name]
+        short=m["revisions"][name]["short"]
+        u=r["pilot"].get(name,{}).get("scores",{}).get("proportional/normal")
+        lines.append(textrow(what,b["fixed_cells"],b["proportional"],b["both"],b["article"],short,u["complete"] if u else "--"))
+    return lines,dict(measures=m,pilot=r["pilot"],eligible=r["eligible"],trainable=f["trainable"])
+
+
+def xsecondlook(x):
+    stem="second-look/"
+    read=lambda k:x.load(stem+k+".json")
+    pin=lambda k:x.pins[stem+k+".json"]
+    f,r,q=map(read,("fit","result","recount"))
+    assert f["replay"] and f["parameters"]==6861 and len(f["epochs"])==5
+    assert q["result"]==pin("result") and q["passed"] and r["sealed"]==pin("sealed")
+    assert q["intervals"]==6 and q["locations"]==960 and q["decisions"]==2496 and q["books"]==24
+    assert read("proof")["count"]==8 and r["earlier_identical"]==384
+    assert r["seed"]==1200484 and r["draws"]==10000
+    lines=[]
+    for k,label in (("full","Page"),("last","Final band"),("predicted","Predicted band")):
+        u=r["evaluated"]["scores"][k]
+        row=[]
+        for v in ("end","first"):
+            by=u["by"][v]
+            row.extend((by["fixed_cells"]["hits"],by["proportional"]["hits"],by["four"]))
+        assert u["correct"]==row[0]+row[1]+row[3]+row[4]
+        lines.append(textrow(label,*row,u["eight"]))
+    return lines,dict(r["evaluated"],eligible=r["eligible"],coverage=r["coverage"],pilot=r["pilot"])
+
+
 def xpagebackground(x):
     stem="page-centering/"
     read=lambda k:x.load(stem+k+".json")
@@ -5701,6 +5841,12 @@ def generate(inputs,directory):
     tables["xpagelayout"],check["xpagelayout"]=xpagelayout(inputs)
     tables["xpagealphabet"],check["xpagealphabet"]=xpagealphabet(inputs)
     tables["xpagebackground"],check["xpagebackground"]=xpagebackground(inputs)
+    tables["xsecondlook"],check["xsecondlook"]=xsecondlook(inputs)
+    tables["xanswerextent"],check["xanswerextent"]=xanswerextent(inputs)
+    tables["xconcordance"],check["xconcordance"]=xconcordance(inputs)
+    tables["xnovelpages"],check["xnovelpages"]=xnovelpages(inputs)
+    tables["xquestioncontrast"],check["xquestioncontrast"]=xquestioncontrast(inputs)
+    tables["xparallelpages"],check["xparallelpages"]=xparallelpages(inputs)
     tables["xnewsreading"],check["xnewsreading"]=xnewsreading(inputs)
     tables["xprintedbooks"],check["xprintedbooks"]=xprintedbooks(inputs)
     tables["xlocality"],check["xlocality"]=xlocality(inputs)

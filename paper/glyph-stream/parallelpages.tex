@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{One article in three editions}
+A reader may guess the right letter without consulting a passage. Would it still choose the same answer if the choices moved? We used aligned articles in \sourcefile{evidence/stream-v1/parallel-pages/protocol.md}{Belebele} in English and simplified and traditional Chinese. We removed earlier evaluation titles across the three editions and screened the passages against the available training material. Pretraining of the inherited network may include these texts.
+
+\microheading{The answer must move}
+Each of 96 articles contributes two questions in each edition. The passage occupies one image. The question and four lettered choices occupy another. We reverse the order of the choices and label them again. Both counts questions that were right in both orders. Whole requires both questions right in both orders. The vocabulary remains open throughout. A response needs a natural stop and a valid letter under the predeclared interpreter.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Reader & Print & First & Reverse & Both & Whole & Other & Typed\\
+\midrule
+\rowsfrom ./xparallelpages.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Other supplies the next article in place of the right one. Typed retains the photographed passage but types the question and options. Both controls use the first order. Counts other than Whole are out of 192. All twelve decisions were correct on 56, 57 and 55 articles for Original, Ink and Plane respectively.
+
+Across the 576 questions, Plane got 488 right in both orders. It gained five and lost five relative to Original (0.00 percentage points, 95\% interval $-1.04$ to $1.04$). Compared with Ink it gained one and lost two ($-0.17$ points, $-0.87$ to $0.35$). The smaller update met the three-point margin against Ink but failed the improvement criterion against Original. With the correct passage, Plane gained 40.28 points over an exchanged passage ($33.85$ to $46.88$). Typing the question added 2.78 points ($0.69$ to $5.03$).
+
+The sampling unit is an aligned article, including its two questions, both orders, all three editions and all models. We used 10,000 paired draws with replacement and report percentile intervals. A change between orders can reflect letter preference or position. The intervention does not separate them.
+\clearpage

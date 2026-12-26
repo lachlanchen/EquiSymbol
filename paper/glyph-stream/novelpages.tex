@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{New questions from novels}
+A single reading of the respaced passage, asking for a complete span, met all the criteria on the earlier pilot. We fixed a test on the Chinese monolingual portion of \href{https://aclanthology.org/D19-1249/}{BiPaR, Jing, Xiong and Yan (2019)} before retrieving it. The language project had previously used training and validation. We screened complete passages, 48-character runs and questions against these partitions, the Chinese reading collections and the course that taught Plane, and respected the earlier passage reservation. The \sourcefile{evidence/stream-v1/novel-pages/protocol.md}{prospective plan} fixed the first pair of questions with disjoint extractive answers on each eligible passage in a hash ordering. We used the whole passage, in square cells and proportional print. Earlier contact with a novel or knowledge in the pretrained weights remains possible.
+
+\microheading{Two questions in two prints}
+Original and Plane each received a photograph and the same instruction. Flow changed blank space only. We also asked Plane for the shortest matching span, then tested the complete-span request with each field erased in turn. An answer needed a clear reading, a natural stop, and an exact match to an annotated answer after removing white space.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Grid & Prop. & Both & Grid pair & Prop. pair & All four\\
+\midrule
+\rowsfrom ./xnovelpages.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Both counts questions answered in both printings. All four requires two answers in each of the two prints.
+
+Changing white space gained 30 passages and lost one for Plane on the all-four test. The gain was 15.10 percentage points [9.90, 20.31]. On square print the same change gained 175 individual answers and lost four. It also helped Original, whose capped answers on that print fell from 150 to one.
+
+The specified reader answered both proportional questions on 46 of 192 passages, two short of the required 48. Adding Plane to Flow improved the all-four count by four [difference in percentage points 2.08, interval $-3.12$ to 7.29]. The shorter instruction was a control. Intervals use 10,000 paired draws of passages. A single novel supplied 110 of them. The data are for noncommercial research.
+
+The \sourcefile{docs/passage.md}{standalone reader} reproduced all 768 Plane and Flow replies from a passage and question, including both mark streams, stops and errors. Median time with the model loaded was 0.657~s. In an additional desk-location question the reader wrote the same gate for both days although the desks had moved. The saved page image, the saved page stream and the typed second question gave identical replies.
+\clearpage
