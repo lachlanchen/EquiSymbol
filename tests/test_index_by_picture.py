@@ -129,3 +129,54 @@ def test_balanced_libraries():
     )
     assert flow == list(fit.batches(records))
     assert sorted(j for b in flow for j in b) == sorted(list(range(68)) * 6)
+
+
+def test_direction_and_both_answers():
+    from research.page_search import grade, rank, study
+
+    def profile(i, k):
+        z = [-1] * k
+        z[i] = 5
+        return dict(scores=z, winner=i, path=[0, 0, 0])
+
+    input_ = []
+    for n in (128, 128, 64):
+        total = len(input_)
+        for i in range(n):
+            views = []
+            for _ in range(2):
+                views.append(
+                    dict(
+                        packed=profile(i, n),
+                        initial=profile(0, n),
+                        dense=profile(i, n),
+                        direct=profile(0, n),
+                        certificate=dict(passed=True),
+                    )
+                )
+            input_.append((total + i, views))
+    subsets = [rank.submit(input_[a:b]) for a, b in [(0, 128), (128, 256), (256, 320)]]
+    data = []
+    for k, group in zip(study.FAMILIES, subsets):
+        for r in group:
+            row = dict(
+                pair=r["pair"],
+                slot=r["slot"],
+                library=k,
+                photos_equal=False,
+                rank={m: grade.rank(r[m], r["index"]) for m in study.READERS},
+                certificate=True,
+                same_page=True,
+                correct=True,
+                written=bool(r["slot"]),
+                joint=bool(r["slot"]),
+                after=dict(stop="eos"),
+            )
+            data.append(row)
+    out = grade.survey(data)
+    assert out["retrieval_pass"] and not out["joint_pass"]
+    measures = out["libraries"]["pooled"]["measures"]
+    assert measures["packed"]["pairs"] == 320
+    assert measures["written"]["hit"] == 320 and measures["joint"]["pairs"] == 0
+    assert measures["other"]["pairs"] == 0 and measures["initial"]["pairs"] == 3
+    assert out["paired"]["packed-dense"]["lower"] == 0
