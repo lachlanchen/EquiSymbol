@@ -44,7 +44,10 @@ def check(room, out, text):
             p.goto(f"http://127.0.0.1:{room.server_port}/")
             q = p.locator
             q("#device.ready").wait_for()
+            q("#options").click()
             q("#arm").select_option("ink")
+            assert q("#limit").input_value() == "192"
+            q("#options").click()
             q("#query").fill(text)
             q("#lookup:enabled").click()
             q("#lookup:enabled").wait_for()
