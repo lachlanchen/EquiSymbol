@@ -114,14 +114,31 @@ def reread(table, answer):
     return packet, got
 
 
+def triplet(tokenizer, planes):
+    """Bind one source, one returned prefix and one request in that order."""
+    if len(planes) != 3 or any(not 1 <= x.length <= prompt.MAX_PREFIX for x in planes):
+        raise ValueError("Expected three nonempty views")
+    content = [dict(type="image") for _ in planes] + [dict(type="text", text=EXPLAIN)]
+    rendered = tokenizer.apply_chat_template(
+        [dict(role="user", content=content)], tokenize=False, add_generation_prompt=True
+    )
+    ids = tokenizer.encode(rendered, add_special_tokens=False)
+    if ids.count(prompt.IMAGE_ID) != 3:
+        raise ValueError("Incorrect number of visual placeholders")
+    lengths = iter(item.length for item in planes)
+    expanded = tuple(
+        token
+        for token in ids
+        for _ in range(next(lengths) if token == prompt.IMAGE_ID else 1)
+    )
+    return prompt.Prompt(expanded, tuple(planes))
+
+
 def message(proc, page, query, folio):
     view, boxes = visible.sheet(folio)
     marks = prompt.Plane.prepare(proc, view, prompt.PAGE)
     planes = (page, marks, query)
-    ids = prompt.script(
-        proc.tokenizer, [None, None, None, EXPLAIN], [x.length for x in planes]
-    )
-    return prompt.Prompt(ids, planes), view, boxes
+    return triplet(proc.tokenizer, planes), view, boxes
 
 
 @dataclass(frozen=True)

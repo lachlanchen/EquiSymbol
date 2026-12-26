@@ -197,3 +197,36 @@ def test_raw_browser_and_packet_replay(monkeypatch, lst):
         t["selected"]["logits"][0] = [0, 1e6, 1e7]
         with pytest.raises((AssertionError, ValueError)):
             mask.restore(z, None, "sign", t, set(), set())
+
+
+def test_three_image_turn_and_order(monkeypatch):
+    placeholder = e.prompt.IMAGE_ID
+
+    class Tokenizer:
+        def apply_chat_template(self, chat, *, tokenize, add_generation_prompt):
+            self.content = chat[0]["content"]
+            assert chat[0]["role"] == "user" and len(chat) == 1
+            assert not tokenize and add_generation_prompt
+            return "template"
+
+        def encode(self, text, *, add_special_tokens):
+            assert text == "template" and not add_special_tokens
+            return [1, placeholder, 2, placeholder, 3, placeholder, 4]
+
+    tokenizer = Tokenizer()
+    p, m, q = [NS(length=n) for n in (4, 2, 3)]
+    monkeypatch.setattr(e.prompt.Plane, "prepare", lambda proc, image, cap: m)
+    turn, _, _ = e.message(NS(tokenizer=tokenizer), p, q, e.Folio(()))
+    assert turn.planes == (p, m, q)
+    assert tokenizer.content == [{"type": "image"}] * 3 + [
+        {"type": "text", "text": e.EXPLAIN}
+    ]
+    assert turn.ids == (1,) + (placeholder,) * 4 + (2,) + (placeholder,) * 2 + (3,) + (
+        placeholder,
+    ) * 3 + (4,)
+    for invalid in ((p, m), (p, NS(length=0), q), (p, NS(length=3072), q)):
+        with pytest.raises(ValueError):
+            e.triplet(tokenizer, invalid)
+    tokenizer.encode = lambda *a, **kw: [placeholder, placeholder]
+    with pytest.raises(ValueError, match="placeholder"):
+        e.triplet(tokenizer, (p, m, q))
