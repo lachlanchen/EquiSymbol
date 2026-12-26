@@ -16,6 +16,7 @@ MORE = (
     "study_reader.py",
     "visual_dialogue/entry_vision.py",
     "visual_dialogue/page_phase.py",
+    "visual_dialogue/reference_action.py",
     "ilm_ui/entry.css",
     "ilm_ui/entry.js",
     "ilm_ui/spacing.css",

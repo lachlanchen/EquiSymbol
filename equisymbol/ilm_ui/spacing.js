@@ -31,3 +31,51 @@ align.onclick = () => run(async () => {
   const d = await call({op: "spacing", flow: !view});
   showPage(d.view);
 });
+
+// Apply this preference to one new question, never to a continuation or a page.
+const bookBox = node("label", "");
+const autoCheck = node("input", "");
+autoCheck.type = "checkbox";
+autoCheck.id = "autobook";
+const autoName = node("span", "");
+autoName.dataset.en = "Try an illustrated lookup when relevant";
+autoName.dataset.zh = "按问题尝试查阅图文词典";
+bookBox.hidden = true;
+bookBox.append(autoCheck,autoName);
+$("sightbox").after(bookBox);
+$("follow").addEventListener("change", controls);
+
+function bookInit() {
+  autoCheck.checked = Boolean(ui.model?.autobook);
+}
+
+function bookPreference(ask,page) {
+  bookBox.hidden = !ui.model?.autobook || !ask || page ||
+    ui.arm !== "original" || !$("sight").checked;
+  autoName.textContent = lang(autoName.dataset.en,autoName.dataset.zh);
+  autoCheck.disabled = ui.busy || (ui.follow && ui.historyArm === ui.arm && $("follow").checked);
+}
+
+function openAutomatically() {
+  return !bookBox.hidden && autoCheck.checked && ui.mode === "ask" &&
+    ui.arm === "original" && !ui.source && $("sight").checked &&
+    ($("followbox").hidden || !$("follow").checked);
+}
+
+function showChoice(out,data,urls) {
+  const d = data.trace?.reference_action;
+  if (!d) return;
+  const badge = node("div", "tools action-score");
+  const label = d.action === "book"
+    ? lang("Illustrated reference","图文词典")
+    : lang("Direct answer","直接回答");
+  const display = (pair) => pair.map(x=>x.toFixed(2)).join(" / ");
+  badge.append(node("span","meta",label+" · "+
+    lang("Book first","查阅在前")+" "+display(d.book_first)+" · "+
+    lang("Book last","查阅在后")+" "+display(d.book_last)+" · "+
+    lang("Margin","差值")+" "+d.margin.toFixed(2)+" · "+d.seconds.toFixed(2)+" s"));
+  badge.title = lang("Scores for A and B in both orders. A positive margin opens the reference.",
+    "分别显示两种顺序下 A、B 的分数。差值大于零时选择查阅。");
+  saved(badge,urls,"action.eqg",lang("Decision ↓","选择字形 ↓"),d.stream,"application/octet-stream");
+  out.append(badge);
+}

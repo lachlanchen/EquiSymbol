@@ -14,7 +14,7 @@ import torch
 
 from radial.stream_folio import png
 from . import ilm_memory as desk, study_reader as study
-from .visual_dialogue import page_phase
+from .visual_dialogue import page_phase, reading, reading_edition, reference_action
 
 
 def show(reader, source):
@@ -36,7 +36,8 @@ def show(reader, source):
 class Tab(desk.Tab):
     history_view = None
 
-    def __init__(self, writers, search):
+    def __init__(self, writers, search, autobook=False):
+        self.autobook = autobook
         super().__init__(writers)
         self.search = search
 
@@ -81,7 +82,81 @@ class Tab(desk.Tab):
             result = self.replace("page", original)
         return result
 
+    def _decision(self, msg):
+        # Only a new, visual question to the original writer may use the tool.
+        if not self.autobook or msg["op"] != "write":
+            raise ValueError("Enable the optional automatic reference decision")
+        if (
+            msg.get("tab") != self.token
+            or not isinstance(msg.get("version"), int)
+            or isinstance(msg["version"], bool)
+            or msg["version"] != self.epoch
+        ):
+            raise ValueError("This question has changed. Use the current one.")
+        if (
+            msg.get("mode", "ask") != "ask"
+            or msg.get("arm", "original") != "original"
+            or msg.get("sight") is not True
+            or self.slot["page"] is not None
+            or msg.get("follow", False) is not False
+            or msg.get("shelf", False) is not False
+            or {"input", "caption"} <= msg.keys()
+        ):
+            raise ValueError("Open a new visual question without a separate page")
+        if (
+            set(msg)
+            - {
+                "tab",
+                "version",
+                "op",
+                "mode",
+                "arm",
+                "sight",
+                "follow",
+                "shelf",
+                "input",
+                "caption",
+                "limit",
+                "labels",
+            }
+            or not isinstance(msg.get("limit", 192), int)
+            or isinstance(msg.get("limit"), bool)
+            or not 1 <= msg.get("limit", 192) <= 512
+        ):
+            raise ValueError("Invalid visual question")
+        start = monotonic()
+        request = desk.ui.reading_desk.question(self, msg)
+        with self.app._gate.turn():
+            base = self.app._gate.base
+            plane = reading_edition.question(base.proc, request)
+            choice, packet = reference_action.decide(base.net, base.proc, plane)
+        mark = reading.restore({"glyphs.eqg": packet}).spelling()
+        if mark not in ("A", "B") or choice.book != (mark == "A"):
+            raise ArithmeticError("Unreadable reference action")
+        section = dict(
+            method="two_orders",
+            action="book" if mark == "A" else "ordinary",
+            letter=mark,
+            stream=desk.ui.encoded(packet),
+            margin=choice.margin,
+            book_first=choice.first,
+            book_last=choice.second,
+            positions=plane.length,
+            seconds=monotonic() - start,
+        )
+        if mark == "A":
+            msg = dict(msg, mode="illustrate", shelf=self.app.library is not None)
+        return msg, section
+
     def act(self, msg, send):
+        action = None
+        if "autobook" in msg:
+            msg = dict(msg)
+            auto = msg.pop("autobook")
+            if not isinstance(auto, bool):
+                raise ValueError("Choose a switch position")
+            if auto:
+                msg, action = self._decision(msg)
         if msg["op"] == "spacing":
             return self.spacing(msg)
         if msg["op"] == "find" and self.search is not None:
@@ -89,6 +164,12 @@ class Tab(desk.Tab):
 
             return find(self.search, self, msg)
         result = super().act(msg, send)
+        if action is not None:
+            answer = result["answer"]
+            answer["trace"]["reference_action"] = action
+            answer["seconds"] += action["seconds"]
+            if answer.get("first") is not None:
+                answer["first"] += action["seconds"]
         if self.history_view is not None and result.get("answer"):
             _, route = self.history_view
             result["answer"]["trace"]["page_spacing"] = dict(
@@ -106,6 +187,23 @@ def script(book):
     changes = [
         ("  ui.source = v;", "  ui.source = v;\n  showSpacing(v);"),
     ]
+    changes.extend(
+        [
+            (
+                '  $("sightbox").hidden = !ask || ui.arm === "observe";',
+                '  $("sightbox").hidden = !ask || ui.arm === "observe";\n  bookPreference(ask,page);',
+            ),
+            ("  ui.model = d.model;", "  ui.model = d.model;\n  bookInit();"),
+            (
+                "    mode: ui.mode,",
+                "    mode: ui.mode,\n    autobook: openAutomatically(),",
+            ),
+            (
+                "  out.replaceChildren(top);",
+                "  out.replaceChildren(top);\n  showChoice(out,data,entry.urls);",
+            ),
+        ]
+    )
     if book:
         changes.extend(
             [
@@ -127,7 +225,7 @@ def script(book):
     changes.append((anchor, code + "\n" + anchor))
     for old, new in changes:
         if src.count(old) != 1:
-            raise RuntimeError("Incompatible visual controls")
+            raise RuntimeError(f"Incompatible visual controls at {old!r}")
         src = src.replace(old, new)
     return src.encode()
 
@@ -148,7 +246,8 @@ class Handler(study.Handler):
 
 
 class Room(desk.Room):
-    def __init__(self, writers, search=None, port=8198):
+    def __init__(self, writers, search=None, port=8198, *, autobook=False):
+        self.autobook = autobook
         if search is not None and writers.app is not search.app:
             raise ValueError("Open the book with the same reader")
         self.script = script(search is not None)
@@ -176,9 +275,9 @@ class Room(desk.Room):
                     self.tabs.pop(old)[1].close()
             while len(self.tabs) >= 2:
                 self.tabs.popitem(last=False)[1][1].close()
-            tab = Tab(self.extras, self.search)
+            tab = Tab(self.extras, self.search, self.autobook)
             self.tabs[key] = (monotonic(), tab)
-            model = self.extras.about
+            model = dict(self.extras.about, autobook=self.autobook)
             if self.search is not None:
                 c = dict(model["components"], page_search=self.search.net.W.numel())
                 model = dict(
@@ -207,6 +306,11 @@ def main(argv=None):
     parser.add_argument("--device", choices=("0", "1", "cpu"), default="0")
     parser.add_argument("--folder", type=Path)
     parser.add_argument("--compiled", action="store_true")
+    parser.add_argument(
+        "--auto",
+        action="store_true",
+        help="Try a visual tool decision on new Original questions",
+    )
     parser.add_argument(
         "--columns", default="auto", choices=("off", "auto", "required")
     )
@@ -238,7 +342,7 @@ def main(argv=None):
             from .compiled_ink import Compiled
 
             writers = Compiled(writers)
-        with Room(writers, search, a.port) as room:
+        with Room(writers, search, a.port, autobook=a.auto) as room:
             print(f"http://127.0.0.1:{room.server_port}/", flush=True)
             try:
                 room.serve_forever()
