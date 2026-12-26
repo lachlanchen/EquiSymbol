@@ -471,7 +471,10 @@ class Tab(ui.Tab):
 
     def _read(self, msg, send):
         arm = msg.get("arm")
-        if msg["op"] != "write" or arm not in EXTENSIONS:
+        shared = arm in getattr(self.extras, "compiled_arms", ())
+        if msg["op"] != "write" or (
+            arm not in EXTENSIONS and not (shared and msg.get("mode", "ask") == "ask")
+        ):
             item = super().act(msg, send)
             if msg["op"] == "write" and msg.get("mode") == "illustrate":
                 answer = item["answer"]
@@ -573,7 +576,8 @@ class Tab(ui.Tab):
                 positions=result.turn.result.prompt_positions,
                 reused=result.turn.result.reused,
                 arm=arm,
-                sha256=self.extras.pins[arm],
+                sha256=self.extras.pins.get(arm),
+                execution="shared" if shared else "ordinary",
             )
         self.chat.close()
         self.reply = None
@@ -655,10 +659,19 @@ def parse(args=None):
     parser.add_argument("--port", type=int)
     parser.add_argument("--device", choices=("0", "1"), default="0")
     parser.add_argument("--folder", type=Path)
+    parser.add_argument(
+        "--compiled",
+        action="store_true",
+        help="Use one recurrent GPU program for Original, Level and Detail in Ask (server only, RTX 4090 D)",
+    )
     parser.add_argument("--arm", choices=ARMS)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--readback", action="store_true")
     a = parser.parse_args(args)
+    if a.compiled and not a.serve:
+        parser.error(
+            "Use --compiled with --serve to amortize recording over many turns"
+        )
     if a.serve:
         if (
             a.kind != "text"
@@ -695,6 +708,10 @@ def main(argv=None):
     with base.opened(a.device, a.folder) as r:
         app = Writers(r)
         if a.serve:
+            if a.compiled:
+                from .compiled_ink import Compiled
+
+                app = Compiled(app)
             with Room(app, 8198 if a.port is None else a.port) as room:
                 print(f"http://127.0.0.1:{room.server_port}/", flush=True)
                 try:

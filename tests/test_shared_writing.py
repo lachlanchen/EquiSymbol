@@ -210,3 +210,66 @@ def test_real_page_views_and_branches(desk, page, monkeypatch, arm):
             assert n.same_bits(h.state.history, old)
         with pytest.raises(ValueError):
             engine.ask(arm, "X", follow=True, history=h, page=page)
+
+
+def test_compiled_option():
+    from equisymbol import ilm_memory as m
+
+    assert m.parse(["--serve", "--compiled"]).compiled
+    assert not m.parse(["--serve"]).compiled
+    with pytest.raises(SystemExit):
+        m.parse(["--ask", "Why?", "--out", "fresh-folder", "--compiled"])
+
+
+@torch.inference_mode()
+def test_shared_browser_tabs(desk, monkeypatch):
+    from equisymbol import ilm_memory as m
+    from equisymbol.compiled_ink import Compiled
+
+    head = desk.app._gate.base.net.lm_head
+    ordinary = head.forward
+    total = 0
+
+    def stop(x):
+        nonlocal total
+        y = ordinary(x)
+        total += 1
+        y[0, surface.STOPS[0] if total % 3 == 0 else 48] = 50
+        return y
+
+    monkeypatch.setattr(head, "forward", stop)
+    engine = Compiled(desk)
+    marks = []
+    with m.Room(engine, 0) as room:
+
+        def ask(key, state, arm, follow):
+            args = dict(
+                op="write",
+                arm=arm,
+                input={"kind": "text", "value": "Again?" if follow else "Which?"},
+                sight=True,
+                limit=8,
+                mode="ask",
+                follow=follow,
+                version=state["version"],
+                tab=state["tab"],
+            )
+            item = room.dispatch(key, args, marks.append)
+            trace = item["answer"]["trace"]
+            assert item["follow"] and item["history_arm"] == arm
+            assert trace["execution"] == "shared" and trace["arm"] == arm
+            assert bool(trace["reused"]) == follow
+            assert "cuts" in item["answer"] and "paragraph" in item["answer"]
+            return item
+
+        a = room.dispatch("a", {"op": "hello"}, marks.append)
+        b = room.dispatch("b", {"op": "hello"}, marks.append)
+        a = ask("a", a, "original", False)
+        b = ask("b", b, "level", False)
+        with pytest.raises(ValueError):
+            ask("a", a, "detail", True)
+        ask("a", a, "original", True)
+        ask("b", b, "level", True)
+        ask("a", room.dispatch("a", {"op": "hello"}, marks.append), "detail", False)
+        assert len(room.tabs) == 2
+        assert sum(i["event"] == "mark" for i in marks) == 15

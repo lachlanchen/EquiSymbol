@@ -32,6 +32,8 @@ def access(desk, arm):
 class Compiled:
     """One compiled writing desk with private, immutable history handles."""
 
+    compiled_arms = writer.SUPPORTED
+
     def __init__(self, desk: memory.Writers):
         self.desk = desk
         self.app = desk.app
