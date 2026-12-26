@@ -4,6 +4,37 @@
 
 # EquiSymbol
 
+Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
+
+**[Run on one GPU](docs/glyph-page.md)** · **[Use from Python](docs/language.md)** · [中文](docs/language.md#中文) · [Edit recorded glyphs in your browser](https://lachlan.lazying.art/EquiSymbol/marks.html)
+
+[![The model reads a saved page of glyphs and answers a question about its table](evidence/stream-v1/glyph-page/examples/glyphs/screen.png)](evidence/stream-v1/glyph-page/examples/)
+
+### Try a reading
+
+```python
+from pathlib import Path
+from equisymbol.language import open_model
+
+with open_model() as reader:
+    reply = reader.ask("Which column has the largest value?", page=Path("table.png"), arm="ink")
+    print(reply.text, reply.stop)
+    reply.save("my-answer")
+```
+
+[Install the Python reader](docs/language.md#start-on-one-gpu) before running the example. Use your own file or omit `page` to ask a question directly. A typed question is printed first. Token IDs, a photograph or a saved EQG file can supply the same input. New answers run locally with [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) as the shared vision and language backbone. The public browser viewer edits recorded answers offline.
+
+### What the eye changes
+
+- **Layout.** On 192 Chinese reading questions in a tight square grid, changing blank bands alone raised exact answers from 0 to 75. The same reader already got 70 right in proportional print. [Inspect the comparison](evidence/stream-v1/spacing-transfer/).
+- **Learning.** A trained update with 81,920 coefficients raised the number of passages with two correct answers from 23 to 100 out of 256. It tied a much larger update on this measure and lost on other tasks. The 8.77 billion shared parameters are still needed. [See scores, weights and costs](evidence/stream-v1/reading-rotation/).
+- **Illustration.** [See the original marks in a reply about 山](evidence/stream-v1/open-library/browser/). Historical pictures come from sources. The model can select the wrong period or attribute the wrong meaning to a drawing. [Inspect the selection errors](evidence/stream-v1/page-alphabet/).
+
+[Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Change a notice](evidence/stream-v1/reading-table/) · [Read a PDF](evidence/stream-v1/page-search/)
+
+<details>
+<summary>Examples, screenshots and earlier readers</summary>
+
 **[Read a page as glyphs](docs/glyph-page.md)** · [中文](docs/glyph-page.md#中文) · [Reopen a saved page and ask about a table](evidence/stream-v1/glyph-page/examples/) · [Inspect the marks that fooled the reader](evidence/stream-v1/glyph-page/examples/strip/screen.png)
 
 [![The model reads a saved page of glyphs and answers a question about its table](evidence/stream-v1/glyph-page/examples/glyphs/screen.png)](evidence/stream-v1/glyph-page/examples/)
@@ -167,6 +198,8 @@ Read a photograph, text, token IDs or a drawing with no character code. Edit the
 [![A local visual reader shows the passage, selected answer, source pixels and measured rectangles](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/relations/desk/pipeline/studio/print.png)](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/relations/desk/pipeline/)
 
 [Version 0.5.0](evidence/stream-v1/ilm/distribution/readers/documents/alphabet/relations/README.md) lets the writer take a prefix back as a picture. A separate choice record can distinguish two symbols printed with the same ink. The larger optional [print writer](evidence/stream-v1/page-encoder/writing/feedback/external/) finished 468 of 512 new translation requests when it saw its own printed output, up from 4 with raw ink feedback. It reproduced four reference translations exactly. The text assistant still had higher character overlap in every translation group.
+
+</details>
 
 ## Explore a visual prediction
 
