@@ -1,0 +1,35 @@
+# Can a page keep its ink and use fewer visual positions?
+
+A page of results can contain a few thousand characters. Margins can consume a large share of a fixed vision budget. An easy mistake is to confuse the column or number even when the row is right. The [earlier reversible change](../spacing-transfer/) opened line spacing on dense uniform Chinese. Blank distances in a scientific table carry other information. They can separate columns. Here we test the opposite operation, subject to a minimum apparent gap. There is no language guess or new fit.
+
+## Physical constraint
+
+Use the published visual model and the same bicubic sampler as the live reader. Keep **every line and column containing a single nonwhite pixel** in the same order without changes. Cross a glyph-only boundary first. The image can be reconstructed exactly from the ordered proposal marks and fragments. Change the layout on the receiving end. For each view keep an explicit inverse that restores every RGB value before sampling. Only exact white counts. Handle each of the two axes separately with a common lower bound on the sampling scale.
+
+For a minimum scale s = k/128 camera pixels per source pixel, k an integer from 1 through 512, require a blank band of source length d to retain at least min(d, ceil(t/s)) pixels. Use t = 8 inside and t = 16 at either margin. These are a quarter and a half of a 32-pixel merged patch. The outer-only control keeps all internal gaps. For each k these minima specify a unique shortest span on each axis. Calculate the least integer grid that could meet the target at these spans in each dimension. Their product is a lower bound on visual positions for **any** allowed layout at that k. Search largest k first. Test the actual aspect-aware grid selector on the canonical shortest layout. Report both the highest feasible k on this path and an upper limit over all grids, so lack of a tight certificate is visible. Never use binary search on the rounded gap cost. Break ties in favour of no change when no k strictly improves on the unmodified scale. This is a certificate of geometry. It cannot certify legibility. Use the ordinary fallback on an empty page. Check the bounds by independent small exhaustive enumeration and Lean.
+
+## A paper supplied by a reader
+
+Use [Puro-2B, Luo and colleagues, version 2](https://arxiv.org/abs/2608.27370v2). The original PDF SHA-256 is `78fa3d67468a544ef39e56a4d5f1721c6976c9c786996b4f1954fecd4730b3f4`. The laboratory has studied this paper. Neither document nor subjects are fresh. The numerical **edits** are new. Use the following 16 physical PDF pages, numbered from one, with a table caption or continuation.
+
+6, 9, 21, 22, 38, 39, 40, 44, 47, 48, 49, 53, 55, 57, 62, 63.
+
+Choose one pair of different numerical cells in a single table on each page. Give their human-readable row and column names and prepare two independent requests for a number, in English and in Chinese. Use equal integer rectangles enclosing the two respective values at 144 dpi. Exchange just the **pixels** of these rectangles, keeping the same two requests. Prefer vertically aligned pairs and comparable widths. Preserve alignment, no visible caption or rule change and no competing answer within a cell. Check the geometry and both renderings. Record omissions and reasons. Bind the questions, expected literal values, pixel locations, source image and edit hashes before any model call. These manipulated pages exist only to ask whether a model follows a visual change. Never report a manipulated value as a result of the cited work. No source page or altered page enters the public release. No string from the PDF is supplied to the eye. No private document collection participates in answering.
+
+Use the complete physical page and a pictured question on every call. Reload the saved glyph page first. One deterministic free generation in a fresh context, up to 32 decisions including stop, same ordinary model instruction at every size. Compare these conditions on every input.
+
+1. Unchanged Original at 896 page positions.
+2. The trained Ink writer at 896 without layout changes.
+3. Ink at 896 with just the outer margins shortened.
+4. Ink at 896 with the full rule.
+5. Ink at 2560 on the unchanged raster.
+
+The two numbers are budgets. Report actual positions, time, peak memory, total job energy if metered and view preparation costs. Alternate order using a cyclic rotation of the five conditions by zero-based request index to expose all five to early and late calls. Freeze the visible output packets, lengths and termination for every case before scoring. Count a correct answer only on natural completion with all visible glyphs recoverable, after NFKC, surrounding whitespace and thousands separator removal. Permit a trailing percent sign as a unit, require identical digits including displayed precision. Do not look for a number inside a sentence. Preserve unresolved outputs or caps as misses.
+
+The primary observation is a pair of correct readings of one question across the original and altered page. Average all four such observations within page. Also count exact originals, exact altered answers, changes and both questions answered on both pages within each language. Compare every condition with the full rule, averaging equally over pages. Report paired 95% percentile intervals for page differences, PCG64(1261231) with 10,000 draws, keeping all answers together. Check every count, natural close and exchange in a second path. At least twelve admitted pages, more than half the question pairs correct, positive lower endpoint against unchanged Ink and lower endpoint above minus five points against large Ink are required for a favourable result. Claim an effect of internal gaps only on positive lower endpoint against margins alone. Report the full bound and observed position savings even on failure. This is one paper, with dependent pages and human-selected cells. The intervals describe within-paper variation. None can establish superiority over new documents, unrestricted reading or an end-to-end speedup. Keep the option explicit.
+
+## End-to-end interface check
+
+Also test the standalone Python model with one 8B owner after unpacking only the public file list and linking the authenticated base. Confirm the previous [public table question](../glyph-page/examples/) on text, native IDs, saved anonymous question and picture. Ask a second unrelated question, translate a sentence containing a time, open one illustrated entry through the reference channel, inspect the marks and pass that answer back without its words or provenance. Verify the source and output files from another process. Release every case with its stops. These are software examples, separate from the numerical study.
+
+Single 4090 D, 94% device allocator, one CPU core, 20 GiB host for deployment and generation, 12 GiB for preparation and verification, no project swap. Up to 150 minutes per step. Keep read-only input hashes, actual costs, the tested revision and any failed attempts. No adaptation or selection from the results.
