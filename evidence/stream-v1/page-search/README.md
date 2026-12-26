@@ -51,3 +51,37 @@ In an [exploratory calculation](diagnosis.md) after the original comparisons, an
 Stage wall clocks include setup and file checks. Energy is the board-counter difference during the measured device interval. The encoder cache for training and evaluation took 31,103,328,256 bytes. It is private and unnecessary for deployment.
 
 For 112,045 stored page patches the packed payload used **896,360 bytes**, a factor of 128 below the fitted dense float32 table and 2,048 below the standardised direct vectors. This excludes the original pages, the index header, question features, 4,227,296-byte projection state, transient matrices and the shared reader. The synchronised search totals over 640 queries were 1.915 s packed, 1.389 s dense and 2.440 s direct. These single-run measurements describe this implementation and scale. They do not demonstrate a 128-fold speedup or reduction of the language model.
+
+## Ask the same model about a PDF
+
+We used the [fixed questions and reference pages](pdf_protocol.md) in a **174-page illustrated article**. The search index had access to the raster of every page and the printed question. The full-volume reader got two answers right. Both came from the intended page. Given the six intended pages, the same writer answered all six questions correctly. All twelve answers stopped naturally. Limiting the ranking to those six pages would have placed the intended page first five times. We did not run the writer again on that subset.
+
+| Question topic | Intended page | Page found | Intended rank | Rank of six | Reply after search | Reply with intended page |
+|---|---:|---:|---:|---:|---|---|
+| Spelling | 11 | 11 | 1 | 1 | [1,193](pdf/found/spelling/answer.png) | [1,193](pdf/given/spelling/answer.png) |
+| Order of drawings | 50 | 26 | 2 | 1 | [64](pdf/found/drawings/answer.png) | [12](pdf/given/drawings/answer.png) |
+| Seal radicals | 112 | 38 | 99 | 4 | [36](pdf/found/radical/answer.png) | [5](pdf/given/radical/answer.png) |
+| Egyptian lemmas | 118 | 118 | 1 | 1 | [64,522](pdf/found/egypt/answer.png) | [64,522](pdf/given/egypt/answer.png) |
+| Word origins | 129 | 130 | 2 | 1 | [Manitoba, Celsius](pdf/found/names/answer.png) | [Honduras, Huevos](pdf/given/names/answer.png) |
+| Chinese usages | 169 | 9 | 18 | 1 | [6,468](pdf/found/usage/answer.png) | [1,901](pdf/given/usage/answer.png) |
+
+Rank of six restricts the original ordering to the six named pages. All links in the last two columns open the reply glyphs as they were written. The [complete results](pdf.json) preserve the order and scores of all pages, the winning patch connections and the checksums of the original packets and pictures. Downloadable EQG files are next to each PNG. [Read them in the browser](https://lachlan.lazying.art/EquiSymbol/marks.html).
+
+One model reviewer who knew both the questions and the answers inspected the full pages used by both routes. Page 11 has 1,193 in the Joint column of the last row. Page 118 says 64,522 training words in its opening paragraph. The other four selections do not substantiate the requested counts or headwords.
+
+- Page 26 compares the order of drawings on a different set of 128 characters. The 64 pages in the question are the denominator. Page 50 gives 12 successful pairs.
+- Page 38 shows a change of a resistor value and a question about 林. The 36 in its caption counts marks. Page 112 reports five complete meanings, three plus two.
+- Manitoba and Celsius are examples from the following page. The heading and two broken sentence edits on page 129 are about Honduras and Huevos.
+- The figure on page 9 concerns locating words in photographs. Its 6,468 counts training examples. Page 169 reports 1,901 headwords with multiple senses.
+
+The questions were written with access to this article before fitting the index. These six demonstrations are too few to measure transfer to technical books. A page can contain convincing evidence for a different question.
+
+[![Search and answer in the local reader](pdf/reply.png)](pdf/reply.png)
+
+[Inspect the selected patch on the question and the original table](pdf/search.png). Shading shows the nearest patch for one part of the question. It cannot establish the cause of the generated answer.
+
+### Deployment check
+
+A separate checkout contained 487 files (383,730,179 bytes), plus the shared 8B checkpoint and runtime. Building the page index took 14.08 seconds. It used 687,648 bytes for patch codes and 34,270 for the header, excluding the PDF and running model. Launching the first command through its complete answer took 85.02 seconds. With the index already present, the five fresh processes took 30.50–35.01 seconds apiece. The browser reused the index. For the first question, all 174 scores, the page raster, patch matches, complete downloaded glyph stream and stop matched the command line. We checked inversion of all twelve reply sheets and closure of the server.
+
+An initial browser replay timed out trying to change the writer while the Options panel was closed. We kept its six command-line runs. After [opening the panel](https://github.com/lachlanchen/EquiSymbol/commit/ed486f74) the full check ran again under the same conditions. All six reply packets, source images and score arrays matched the first attempt. The first log’s SHA-256 was `cedc568161186f7beef0a719e09614215d251f57a0f0b1cda22f4da1ab9d598f`.
