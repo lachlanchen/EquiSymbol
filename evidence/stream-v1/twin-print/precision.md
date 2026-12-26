@@ -1,0 +1,7 @@
+# What moves during warm-up?
+
+The first training-only trial at c27b9752 stopped at the requirement that the first step change the exported bfloat16 gains. The private log has SHA-256 `124e827fe17a0f751f80b52f6220945c954c67b5e0ff15d614dbf0bab3c974c5`. The process exited with status 1 before any fitted model or output. Its inputs remain the [same 649 training articles](pairs.json).
+
+For AdamW starting at zero the first bias-corrected drive is at most 0.001/32 in absolute value in exact arithmetic. The gain law uses 0.1 times the difference of tanh(10 times drive) and its weighted average. Thus the relative change is at most 0.0000625. Every normal bfloat16 gain in this network has a rounding half-width of at least 1/512 of its modulus. Zero stays zero. A first step can therefore move every underlying drive while leaving the entire export unchanged.
+
+The corrected training-only check requires movement of both float32 parameter groups on step one, zero movement of the corresponding bfloat16 copies, exact reproduction of the drives, losses and export counts in training, observable bfloat16 movement on step 32 and changed bfloat16 weights upon final restoration. The same first-step check is corrected prospectively for the related [question contrast](../question-contrast/) with the deterministic cuBLAS mode of the common suffix. The original learning rates, full warm-up, data, objective, controls and assessment rules stay fixed. No trial weight enters the fit.

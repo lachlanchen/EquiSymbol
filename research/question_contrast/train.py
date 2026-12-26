@@ -109,7 +109,14 @@ def trial(net, cache, meta):
     first = l.step(net, cache, arms, tasks[0], 1, len(tasks))
     numerical = l.identities(arms)
     summary = exports(net, arms)
-    assert all(r["changed"] for r in summary.values())
+    # The first warm-up drive is O(3e-5), inside one bfloat16 rounding
+    # interval. Test actual optimizer motion separately from deployment.
+    assert all(numerical[k] != initial[k] for k in arms)
+    assert all(
+        any(torch.count_nonzero(z).item() for z in m.parameters())
+        for m, _ in arms.values()
+    )
+    assert all(row["changed"] == 0 and row["maximum"] == 0 for row in summary.values())
     assert (
         first["arms"]["answer"]["ce"]
         == first["arms"]["index"]["ce"]
@@ -178,6 +185,16 @@ def run(net, cache, meta, check, token, start):
             )
             if not row["first_exact"]:
                 raise ArithmeticError("Recovered weights or first losses changed")
+        if i + 1 == 32:
+            warm = exports(net, arms)
+            if any(not a["changed"] or not a["maximum"] for a in warm.values()):
+                raise ArithmeticError("No visible movement after full warm-up")
+            row["after_warmup"] = warm
+            print(
+                "bfloat16 changes at 32",
+                {k: a["changed"] for k, a in warm.items()},
+                flush=True,
+            )
         rows.append(row)
         if (i + 1) % 16 == 0 or i == 0 or i + 1 == len(plan):
             print(
@@ -218,6 +235,9 @@ def run(net, cache, meta, check, token, start):
             got = gain.read(dest, digest=pin)
             identity = gain.identity(got)
             assert identity == details[name]["sha"] and identity != meta["origin"]
+            assert (
+                details[name]["changed"] and rows[31]["after_warmup"][name]["changed"]
+            )
             out[name] = dict(
                 sha=pin,
                 terminal=identity,
@@ -248,8 +268,16 @@ def run(net, cache, meta, check, token, start):
 def main(stage, data, preflight=None):
     if stage not in ("trial", "fit") or (stage == "fit") != (preflight is not None):
         raise ValueError(stage)
+    from research.reading_rotation import precision
+
+    precision.fixed()
     t = s.begin(stage, gpu=True)
-    bindings = e.bindings(data, s.R / "train.py", s.R / "learning.py")
+    bindings = e.bindings(
+        data,
+        s.R / "train.py",
+        s.R / "learning.py",
+        "research/reading_rotation/precision.py",
+    )
     if preflight:
         check = s.read("trial", preflight)
         assert (
