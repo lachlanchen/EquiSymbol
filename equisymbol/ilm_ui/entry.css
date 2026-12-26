@@ -1,0 +1,32 @@
+.quoted-entry {
+  margin: 14px 0;
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.quoted-entry .entry-title, .quoted-entry .entry-order {
+  display:flex;
+  gap: 8px;
+  flex-wrap:wrap;
+  align-items:baseline;
+}
+.entry-title strong {
+  font-size: 1.3rem;
+  font-family: ui-serif, Georgia, serif;
+  font-weight: 600;
+}
+.quoted-entry p {margin: 8px 0 7px;}
+.entry-order button {
+  text-align:left;
+  overflow-wrap:anywhere;
+  font-size:.85rem;
+}
+.entry-order button span {
+  display:inline-block;
+  border-right:1px solid var(--border);
+  padding-right:9px;
+  margin-right:9px;
+  font-variant-numeric:tabular-nums;
+  font-weight:650;
+}
