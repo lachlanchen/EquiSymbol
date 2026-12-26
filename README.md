@@ -6,7 +6,7 @@
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
 
-**[Run on one GPU](docs/glyph-page.md)** · **[Use from Python](docs/language.md)** · [中文](docs/language.md#中文) · [Edit recorded glyphs in your browser](https://lachlan.lazying.art/EquiSymbol/marks.html)
+**[Run on one GPU](docs/glyph-page.md)** · **[Use from Python](docs/language.md)** · **[Train on your pages](docs/teach-pages.md)** · [中文](docs/language.md#中文) · [Edit recorded glyphs in your browser](https://lachlan.lazying.art/EquiSymbol/marks.html)
 
 [![The model reads a saved page of glyphs and answers a question about its table](evidence/stream-v1/glyph-page/examples/glyphs/screen.png)](evidence/stream-v1/glyph-page/examples/)
 
