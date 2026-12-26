@@ -1,0 +1,17 @@
+# Does changing just the white space still help after learning from both layouts?
+
+On the [development pilot](../page-phase/), Original gave no exact answers on the grid of square Chinese cells. It answered 13 of 32 after a [reversible change of spacing](../../../equisymbol/visual_dialogue/page_phase.py). Test this particular change, Flow, on new articles. Keep the other five development variants out. Separate a change in the model from a change in the spacing that the visual encoder sees.
+
+This test is specified after both [training updates](../twin-print/fit.json) and during the first Plane output run. None of its answers has been inspected and the 96-article evaluation has not been scored. Use exactly those [96 articles](../twin-print/pairs.json), all 192 questions and both renderings. Keep the original split, licences, limitations and undisclosed pretraining exposure. These are previously published training questions from CMRC. They are held apart for this experiment. They cannot establish exposure-free evaluation. Only the local project retains images, questions, targets and generated streams.
+
+## Crossed comparison
+
+Use Original, Plane, Mean and Affinity, each with the same 8B body and the same first prompt. Apply no question-specific instruction. Run both the original plate and Flow per layout. Close white columns, add white rows and pad exactly as in the pilot. Verify every RGB pixel by reconstruction. Keep each original mark and its reading order. Each reader answers from one picture in one attempt with no transcript. Use the original answer budget of 128 decisions, 128 characters, greedy continuation, feedback from physical output and the complete visible exactness rule. Count errors, caps and mixtures of wrong answers in the denominator.
+
+Reuse the 1,152 original renderings' replies from the three existing readers. Write all 384 original requests for Original and all 1,536 Flow requests on this study. Before accessing any scores on this cohort, authenticate the two release ledgers, the source-to-view maps and all 3,072 replies. Retain every original action history and final packet. If a picture would exceed the encoder's existing 2,560 patch limit after spacing, fail this test and report the shortage. No rescaling or replacement.
+
+## Decision
+
+The primary contrast is Flow minus unchanged for Original on the square layout. Require a positive lower endpoint of the 95% article-paired percentile interval on exact question rate. This is the only comparison used to claim replication. Record the same contrasts for proportional type and the other readers, plus the paired difference of each effect from Original, as exploratory. Calculate the same sign and intervals on the more demanding complete-article outcomes for each reader. These require both correct questions in both layouts. Report all raw outcomes. Resample 96 article indices with replacement, PCG64 seed 1200795, 10,000 draws in the stored order with the same draws throughout. Check the entire reconstruction with an independent recount including decisions and intervals. No model is promoted by this diagnostic.
+
+Use one RTX 4090 D and one CPU thread, no project swap, at most 20 GiB host RAM for writing and 12 GiB for preparation or scoring. Limit the additional writing to three hours, other stages to two hours each. Preserve trial timings separately. No training, model selection, answer routing or follow-on decoding from this test.
