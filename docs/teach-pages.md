@@ -53,6 +53,17 @@ python -m equisymbol.learn_pages train .local/lessons/lessons.jsonl .local/lesso
 
 Both options restore the optimizer state. Recovery also checks the previous file's ordered content and skips exactly the completed batches. Keep `fit.json`, `weights.safetensors` and `adam.safetensors` together for continued training. Inference needs the first two files and the shared model. To verify the local checkpoint at load time, pass the SHA-256 of `fit.json` to `ask --pin`.
 
+## Compare the checkpoint in your browser
+
+Use a complete checkout, or select the slightly larger browser list in your sparse checkout. Run one server after training finishes.
+
+```bash
+git show HEAD:ilm-classroom-files.txt | git sparse-checkout set --no-cone --stdin
+python -m equisymbol.lesson_room .local/lessons/course
+```
+
+Open the printed loopback address on the same computer. The **Local lessons** writer shows the first eight digits of the weights digest. Type a question with or without a page. To compare on the same image, open **Options**, change **Writer** to **Original**, and ask again. Switching readers starts a fresh history. A local follow-up can reuse the conversation while the same checkpoint remains loaded. Start a new server to load a different checkpoint. The browser cannot open a checkpoint path or start a training job. Stop the server with Ctrl+C.
+
 ## Use from Python
 
 ```python
@@ -79,5 +90,7 @@ The [isolated installation check](../evidence/stream-v1/local-lessons/checkout.j
 ## 中文
 
 [安装单卡阅读器](language.md#start-on-one-gpu)时，把文件清单换成 `ilm-lessons-files.txt`。在 `.local/lessons/lessons.jsonl` 中每行写一个问题和一份核对过的答案。输入可以直接打字，也可以用 `question_file` 或 `page_file` 指向图片或保存的字形流。模型会自动找出笔画区域。只输入文字时也可以直接提问。
+
+安装浏览器版时选择 `ilm-classroom-files.txt`，用 `python -m equisymbol.lesson_room .local/lessons/course` 打开已完成的课程。在同一张图片上切换“本地课程”和“原始主干”，就能直接对照两次回答。切换模型后，对话历史也会重新开始。
 
 用 `train` 训练后，`ask` 会保存实际输出的字形流和显示图。需要增加新材料时，用 `--resume` 接上已完成的训练。中途中断时，用同一份原始课程和 `--recover` 从已保存的中间步骤继续。请把整份文档留作测试，核对新页面上的回答，也要复查以前能答对的问题。
