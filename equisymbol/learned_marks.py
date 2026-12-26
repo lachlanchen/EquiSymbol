@@ -30,7 +30,7 @@ from .visual_dialogue import (
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "evidence/stream-v1/page-alphabet"
 LOCAL = ROOT / ".local/stream-v1/page-alphabet"
-RECOUNT = None
+RECOUNT = "f2c0d6f3664bdb243039bd07d7a29a4c84d14cfd3cd9acbb037f673d9e15f8ab"
 KINDS = ("text", "tokens", "image", "glyphs", "layout")
 
 
