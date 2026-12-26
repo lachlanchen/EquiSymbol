@@ -1,6 +1,7 @@
 # A small update reads more printed questions
 
 [Design](protocol.md) · [Mathematics](theory.md) · [Fitted weights](../../../models/glyph-stream/reading-gain/) · [Sealed responses](sealed.json) · [Results](result.json) · [Independent recount](recount.json)
+[Local installation and commands](../../../models/glyph-stream/reading-gain/) · [All 100 example replies, including failures](gallery.md)
 
 A learned change to **81,920 normalisation coefficients** improved the reader on 5,000 questions about photographs and on paired questions about passages. Its clearest limitation was also on passages. It answered both questions on 67 of 256 passages. That is 44 more than the unadapted reader, but 33 fewer than the larger Ink update.
 

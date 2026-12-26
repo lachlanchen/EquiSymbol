@@ -1,6 +1,7 @@
 # Read a page and write in glyphs
 
 [Install the reading desk](evidence/stream-v1/reading-desk/usage.md) for typed, pictured or glyph questions. Save a reply as glyphs, quote a mark, retrieve forms of a character or switch between a follow-up and an independent question about the same page. [See the browser examples and mistakes.](evidence/stream-v1/reading-desk/)
+[Try the 81,920-coefficient update](models/glyph-stream/reading-gain/) · [Compare every illustrated and bilingual reply](evidence/stream-v1/reading-gain/gallery.md)
 
 **[One 24 GB GPU and an 8B visual language model](evidence/stream-v1/shared-reader/)** · [Continue training on a local collection](evidence/stream-v1/visual-lessons/) · [Browser examples](evidence/stream-v1/sightline/) · [Smaller 2B reader](#installation)
 
