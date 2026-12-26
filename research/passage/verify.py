@@ -49,10 +49,12 @@ def saved(name, rec):
         assert ink.visual_hash(original) == rec["source"] == data["sheet"]
         assert ink.visual_hash(shown) == rec["shown"] == data["shown"]
         assert raw.size == original.size and raw.tobytes() == original.tobytes()
-        assert (
-            page_phase.Projection(**data["spacing"]).recover(shown).tobytes()
-            == raw.tobytes()
-        )
+        mapping = dict(data["spacing"])
+        for key in ("columns", "rows"):
+            mapping[key] = tuple(map(tuple, mapping[key]))
+        mapping["size"] = tuple(mapping["size"])
+        restored = page_phase.Projection(**mapping).recover(shown)
+        assert restored.size == raw.size and restored.tobytes() == raw.tobytes()
     return dict(files=len(data["files"]), reply=c.sha(p / "reply.json"), verified=True)
 
 
