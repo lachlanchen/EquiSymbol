@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{What has to change between two writers?}
+Two readers can form different memories of the same photograph while using identical operations after reading it. We captured those operations once for Original, Level and Detail. The image pass, the resulting memory and the first decision remain specific to each request. Each additional step reads back the chosen mark. An interrupted answer cannot be continued by borrowing a previous cache.
+
+\microheading{A condition for sharing}
+Let $T(s,c)$ be the next state of the full system after reading address $c$ from the ink. Let $k(s)$ retain the entries of the key and value arrays that are in use, positions and scores. There is a common procedure $U$ with $k(T(s,c))=U(k(s),c)$ exactly when equal retained states give equal retained successors for every $c$. For sufficiency evaluate $T$ on any full state with the specified retained value. The condition makes the choice immaterial. If the pen uses only retained information and the marks already written, induction gives the same visible decisions, including termination and ties. This \sourcefile{research/formal/SharedWriting.lean}{argument} specifies which equality must be checked. It does not give the procedure's speed.
+
+\microheading{Interleaved conversations}
+We checked unpadded attention on 160 lengths and assigned one recorded program to each of 52 storage lengths. We compared all 192,350,976 language scores on 36 requests and three changed first marks. The requests included photographs, English and Chinese explanations, the earlier water answer as both an image and a stream, and a follow-up after another reader had written. All scores, reply packets and 28 saved conversational states agreed bit for bit, including the three continuations after a forced first mark. The unforced answers took 1,259 decisions. Eleven reached the limit.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Group & Calls & Ordinary (s) & Shared (s) & Ratio & Faster\\
+\midrule
+\rowsfrom ./xsharedwriting.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Time includes input preparation through final output serialization. Each row gives medians over four paired passes. Readers and answer lengths in decisions group the same 36 requests two ways. Group times need not sum to the full interval. The preparatory work took 3.92\,s beyond loading. The shared program held an extra 974\,MiB. Median energy at the GPU board fell from 10.70 to 10.22\,kJ.
+
+Across the full panel the shared writer took 10.0\% less time. Preparing the programs once cost about as much time as the saving on 32 average requests. The shortest answers showed no reliable timing benefit. A fresh installation matched the nine reference packets and proof images in two interleaved browser tabs.
+\clearpage

@@ -1,0 +1,31 @@
+\mainpage
+\suppheading{What does a reader extract from a picture?}
+At a given layer an attention head assigns weights to the patches on a page. We let the model learn what those patches convey while holding fixed the rule that initially chooses them. For picture positions only, Level adds $BAx_i$ to the value at position $i$. Detail adds $B(Ax_i-\overline{Ax})$ using a separate average for each picture. The rank is 128 at each of the last ten layers. Both have 6,553,600 fitted coefficients. A text-only input with no picture receives no update. The same does not follow for typed questions about a photograph.
+
+\microheading{A cost for separating two questions}
+Suppose a shared patch history reaches this layer. Let $P$ subtract the spatial mean, $a,b$ be the attention weights on this page for the two questions, and $d$ a change in one value coordinate satisfying $\sum_i d_i=0$. To change the difference of the two answers at this head by $y$ requires
+\[
+ y=\langle P(a-b),d\rangle,\quad
+ \|d\|^2 \ge y^2/\|P(a-b)\|^2 .
+\]
+When the denominator is positive, equality is attained by $d=yP(a-b)/\|P(a-b)\|^2$. When it is zero, no such change separates the queries. The \sourcefile{research/formal/VisualValues.lean}{bound} concerns this direct response. Shared parameters constrain the changes available on different pages. Later blocks can move attention itself. In finite precision we add the norm of the measured rounding residual times the norm of the attention weights.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Question}&\multicolumn{3}{c}{Both answers}&\multicolumn{2}{c}{Translation}\\
+Reader & Print & Type & English & Chinese & Books & En--Zh & Zh--En\\
+\midrule
+\rowsfrom ./xvisualvalues.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+On printed questions Detail gained 2.19 percentage points over Original (95\% interval 1.45 to 2.93). It completed both answers on 88 of 256 passages against 81 for Level. Neither answered both questions after an exchange of passages. The advantage of Detail over Level was uncertain on both measures, 0.17 points ($-0.39$ to 0.72) on photographs and 2.73 ($-0.78$ to 6.25) on complete pairs. Both readers missed the two translation criteria and the required retention of Ink's passage score.
+
+\microheading{Perturbing values}
+\href{https://arxiv.org/abs/2605.14217}{PreFT} and \href{https://arxiv.org/abs/2512.19219}{Image-LoRA} motivate restricting adaptation to visual positions. We compare two constraints on the same value update through the complete writing task. In 8,320 combinations of head, image and layer per reader, the maximum norm of the spatial mean change for Detail was $5.42\times10^{-15}$ before numerical rounding and 0.0201 in storage. For Level the latter value was 87.79. All local responses were within the bounds including measured rounding.
+
+Fitting took 1,809 and 1,813 seconds after common preparation on one RTX 4090 D. Each update file takes 26.2 MB. Writing all 13,271 responses took 2,820 and 2,843 seconds, peaking at 17.56 GiB allocated. Both runs include six replies reaching a limit.
+\clearpage

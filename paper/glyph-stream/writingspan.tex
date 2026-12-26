@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{Forecasting the length of a reply before writing it}
+The rotation helped when both replies had to reproduce short spans. Its translations lost ground. Could one set of weights preserve the longer answers? We kept Plane intact and fitted a single linear readout of the last prompt state entering the adapted blocks. The target was one if the request was pictured and its training reply fitted on one line of the existing 1,120-pixel display. The target neither named a domain nor required a preferred model. We centred the unit input vectors, fitted an intercept and added the squared weight norm to squared training error. A forecast strictly above $1/2$ turned the last ten blocks. Every following stroke of that answer retained the same decision.
+
+\microheading{Limits of a threshold}
+Let $s_i$ predict the binary line event $y_i$ for question $i$. Losing a pair that the true line rule got right implies that some $|s_i-y_i|\ge1/2$. The loss of that credit is bounded by $4\sum_i(s_i-y_i)^2$. This does not require the true rule to be accurate. A sharper \sourcefile{research/formal/WritingSpan.lean}{obstruction} applies when one question requires the rotation and the other requires the original. Some shared threshold recovers the pair exactly when the first forecast exceeds the second. Five passages required opposite settings. Three had the wrong order. The fixed cutoff solved none of those five.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Question}&\multicolumn{3}{c}{Both answers}&\multicolumn{2}{c}{Translation}\\
+Rule & Print & Type & English & Chinese & Books & En--Zh & Zh--En\\
+\midrule
+\rowsfrom ./xwritingspan.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Print used Plane for all pictured questions. Token predicted a pictured request with at most 16 reply tokens. This training label differed from the printed one on 3,983 requests. The two controls select among archived answers. On all 13,271 actual Line requests the selected writer reproduced every feedback decision, stop and packet. Sixteen reached the cap. The run took 2,969\,s on one 4090 D, with peak allocation 17.53\,GiB.
+
+Line applied Plane to all printed TextVQA questions and to 179 of 429 pictured translations. Against Plane it improved Chinese to English by 0.0266 (95\% interval 0.0139 to 0.0393) and lost four complete book pairs. Against Original the translation lower limits were $-0.02234$ and $-0.02099$. Both missed $-0.02$. Neither length measure beat the other on the joint reading criterion.
+\clearpage

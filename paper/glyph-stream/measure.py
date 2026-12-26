@@ -4888,6 +4888,99 @@ def xtransport(x):
 
 
 
+def xsharedwriting(x):
+    p="shared-writing/"
+    get=lambda name:x.load(p+name+".json")
+    r,w,a,u,v=(get(k) for k in ("result","measured","attention","server","proof"))
+    assert r["measured"]==x.pins[p+"measured.json"] and u["result"]==x.pins[p+"result.json"] and r["verified"]
+    assert v["count"]==10 and a["passed"] and len(a["rows"])==160 and w["attention"]==x.pins[p+"attention.json"]
+    assert w["browser"]==x.pins["visual-values/browser.json"]
+    b=x.load("visual-values/browser.json")
+    assert b["package"]==x.pins["visual-values/package.json"] and b["browser"]["port_closed"] and u["closed"]
+    assert u["install"]["count"]==b["installation"]["count"]
+    assert w["program"]["launches"]==52 and w["program"]["scratch"]==936*2**20
+    assert r["cases"]==36 and r["calls"]==w["checked"]==288 and len(w["paired"])==8
+    assert r["scores"]%151936==0 and sum(r["stops"].values())==36
+    assert r["scores"]>151936*r["natural_steps"] and sum(q["cases"] for q in r["by_arm"].values())==36
+    assert sum(q["cases"] for q in r["by_decisions"].values())==36
+    rows=[]
+    def add(name,count,row):
+        if count:
+            a,b=row["ordinary"],row["compiled"]
+            assert abs(row["ratio"]-a/b)<1e-9 and row["passes"]==(row["wins"]>=3 and a>b)
+            rows.append(textrow(name,count,f"{a:.3f}",f"{b:.3f}",f"{a/b:.2f}",f'{row["wins"]}/4'))
+    for part in ("by_arm","by_decisions"):
+        for k,value in sorted(r[part].items(),key=lambda x:x[0] if part=="by_arm" else int(x[0].split("-")[0])):
+            add(k.title().replace("-","--"),value["cases"],value)
+    add("Full panel",36,r["paired_s"])
+    assert r["faster"]==r["paired_s"]["passes"]
+    return rows,dict(scores=r["scores"],ordinary=r["natural_steps"],states=r["states"],stops=r["stops"],preparation=r["preparation_s"],joules=r["board_j"],extra=w["gpu"]["retained_extra_bytes"],slides=len(u["rows"]))
+
+
+def xwritingspan(x):
+    p="writing-span/"
+    read=lambda k:x.load(p+k+".json")
+    result,sealed,repeat,proof=(read(k) for k in ("result","sealed","recount","proof"))
+    fit,rep,write=(read(k) for k in ("fit","replay","write"))
+    assert result["sealed"]==x.pins[p+"sealed.json"] and sealed["cases"]==13271
+    assert repeat["result"]==x.pins[p+"result.json"] and repeat["passed"] and repeat["actual"]==13271
+    assert proof["count"]==11 and repeat["counterfactual"]==26542
+    assert rep["passed"] and fit["parameters"]==4097 and fit["adaptive"]==86017
+    assert fit["labels"]["count"]==32768 and fit["frozen"]==8767123696
+    assert result["fit"]==sealed["fit"]==rep["fit"]==x.pins[p+"fit.json"]
+    assert sealed["write"]==x.pins[p+"write.json"] and write["replay"]==x.pins[p+"replay.json"]
+    assert sum(z["pairs"] for z in result["opposite"].values())==320
+    costs=dict(wall_s=fit["cost"]["wall_s"],solve_s=fit["solve_s"],emit_s=write["cost"]["wall_s"],joules=write["gpu"]["whole_board_j"])
+    assert result["decision"]["exact_reuse"]
+    tables=[]
+    for arm in ("original","plane","print","token","line"):
+        resultset=result if arm not in ("print","token") else result["controls"]
+        m=resultset["transfer"]["metrics"][arm]
+        get=lambda k:resultset["retention"][k]["metrics"][arm]["photograph"]
+        printed,typed=(f"{m[k]['mean']*100:.2f}" for k in ("photograph","typed"))
+        en,zh,book=(get(k)["both"] for k in ("reading/en","reading/zh","book"))
+        assert get("reading")["both"]==en+zh
+        forward,back=(f"{get('wmt22/'+k)['score']:.4f}" for k in ("en-zh","zh-en"))
+        tables.append(textrow(arm.title(),printed,typed,en,zh,book,forward,back))
+    return tables,dict(decision=result["decision"],opposite=result["opposite"],transitions=result["agreement"],cost=costs)
+
+
+def xvisualvalues(x):
+    p="visual-values/"
+    read=lambda k:x.load(p+k+".json")
+    result,sealed,repeat,proof=(read(k) for k in ("result","sealed","recount","proof"))
+    assert result["sealed"]==x.pins[p+"sealed.json"] and sealed["added"]==26542
+    assert repeat["result"]==x.pins[p+"result.json"] and repeat["passed"] and repeat["distinct"]==53084
+    assert proof["count"]==17
+    costs={}
+    checks={}
+    for k in ("level","detail"):
+        fit,replay,write=(read(name+"-"+k) for name in ("fit","replay","write"))
+        assert sealed["emissions"][k]==x.pins[p+"write-"+k+".json"]
+        assert sealed["fit"][k]==result["fit"][k]==replay["fit"]==x.pins[p+"fit-"+k+".json"]
+        assert fit["totals"]["steps"]==2048 and fit["totals"]["sites"]==589192
+        assert fit["trainable"]==6553600 and fit["bytes"]==26216128 and sum(fit["tasks"].values())==32768
+        assert fit["images"]==56996 and fit["patches"]==11492900 and fit["frozen"]==8767123696
+        assert replay["passed"] and replay["exact"] and replay["removed"] and replay["physical"]["unchanged_text"]
+        assert replay["images"]*10*32==replay["checks"] and len(replay["sites"])==10
+        checks[k]=replay["all_heads"]
+        costs[k]={a:[round(z["cost"]["wall_s"]),round(z["gpu"]["whole_board_j"]/1000),round(z["gpu"]["allocated_peak"]/2**30,2)] for a,z in (("fit",fit),("write",write))}
+    tables=[]
+    for arm in ("original","ink","level","detail"):
+        m=result["transfer"]["metrics"][arm]
+        get=lambda k:result["retention"][k]["metrics"][arm]["photograph"]
+        printed,typed=(f"{m[k]['mean']*100:.2f}" for k in ("photograph","typed"))
+        en,zh,book=(get(k)["both"] for k in ("reading/en","reading/zh","book"))
+        assert get("reading")["both"]==en+zh
+        forward,back=(f"{get('wmt22/'+k)['score']:.4f}" for k in ("en-zh","zh-en"))
+        tables.append(textrow(arm.title(),printed,typed,en,zh,book,forward,back))
+    a=result["transfer"]["paired"]["detail-level/photograph"]
+    b=result["retention"]["reading"]["paired"]["detail-level/photograph"]
+    assert result["decision"]["detail_over_level"]==all(r["lower"]>0 for r in (a,b))
+    assert result["decision"]["level_over_detail"]==all(r["upper"]<0 for r in (a,b))
+    return tables,dict(photo=a,reading=b,decision=result["decision"],local=checks,cost=costs)
+
+
 def xrotation(x):
     p="reading-rotation/"
     read=lambda k:x.load(p+k+".json")
@@ -5329,6 +5422,9 @@ def generate(inputs,directory):
     tables["xtransport"],check["xtransport"]=xtransport(inputs)
     tables["xinternalgain"],check["xinternalgain"]=xinternalgain(inputs)
     tables["xrotation"],check["xrotation"]=xrotation(inputs)
+    tables["xvisualvalues"],check["xvisualvalues"]=xvisualvalues(inputs)
+    tables["xwritingspan"],check["xwritingspan"]=xwritingspan(inputs)
+    tables["xsharedwriting"],check["xsharedwriting"]=xsharedwriting(inputs)
     tables["xlocality"],check["xlocality"]=xlocality(inputs)
     tables["xregion"],check["xregion"]=xregion(inputs)
     tables["xonce"],check["xonce"]=xonce(inputs)
