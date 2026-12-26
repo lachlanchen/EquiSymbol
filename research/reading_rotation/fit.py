@@ -10,7 +10,7 @@ from research.ink_prediction import study as old, learner as l, fit as full, ban
 from research.reading_field import study as d
 from research.reading_gain import optimise as o
 from research.visual_dialogue import blocks, common as c, fit as control, learn, prepare
-from . import study as s, trial
+from . import study as s, trial, precision
 
 
 def run(net, arm, cache, levels, spec, test, stamp, t):
@@ -55,7 +55,10 @@ def run(net, arm, cache, levels, spec, test, stamp, t):
                 )
                 row = o.update(op, delta, j + 1, values)
                 if j == 0:
-                    if learn.digest(delta.state_dict()) != check["optimiser_step"]:
+                    if (
+                        learn.digest(delta.state_dict()) != check["optimiser_step"]
+                        or row != check["first"]
+                    ):
                         raise ArithmeticError("First update did not reproduce")
                     row["reproduced_first"] = 1
                 rows.append(row)
@@ -86,7 +89,8 @@ def run(net, arm, cache, levels, spec, test, stamp, t):
     return state, rows, attempts, elapsed
 
 
-def main(arm, pin):
+def main(arm, pin, replay_pin):
+    precision.fixed()
     path = s.trained(arm)
     name = "fit-" + arm
     ledger = s.A / (name + ".jsonl.gz")
@@ -94,12 +98,23 @@ def main(arm, pin):
     if path.exists() or ledger.exists():
         raise FileExistsError("Terminal file already exists")
     test = s.read("trial", pin)
-    assert test["passed"]
+    matched = s.read("precision", replay_pin)
+    assert test["passed"] and matched["passed"] and matched["trial"] == pin
+    checked = matched["checks"][arm]
+    assert checked["initial"] == test["checks"][arm]["initial"]
+    assert checked["fixed"]["state"]["changed"] == 0
+    assert checked["fixed"]["gradient"]["changed"] == 0
+    test = dict(test, checks=matched["checks"])
     prefix = old.read("prefix", test["prefix"])
     prior = old.read("fit-ink", test["full"])
     assert prior["prefix"] == test["prefix"] and prior["order"] == prefix["order"]
-    bound = test["bindings"] | s.bind(
-        s.path("trial"), s.R / "fit.py", old.R / "fit.py", c.R / "fit.py"
+    bound = matched["bindings"] | s.bind(
+        s.path("precision"),
+        s.A / "first-update.md",
+        s.path("trial"),
+        s.R / "fit.py",
+        old.R / "fit.py",
+        c.R / "fit.py",
     )
     stamp = c.digest(c.orjson.dumps([arm, bound], option=c.orjson.OPT_SORT_KEYS))
     gpu = {}
@@ -125,6 +140,8 @@ def main(arm, pin):
         bound,
         arm=arm,
         trial=pin,
+        precision=replay_pin,
+        deterministic=torch.are_deterministic_algorithms_enabled(),
         full=test["full"],
         prefix=test["prefix"],
         preflight=test["preflight"],
