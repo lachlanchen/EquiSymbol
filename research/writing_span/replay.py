@@ -1,6 +1,7 @@
 """Test causality, output replay and the threshold during an actual mixed batch."""
 
 from collections import Counter
+from contextlib import contextmanager
 import sys
 import torch
 from equisymbol.visual_dialogue import (
@@ -18,6 +19,30 @@ from research.ink_prediction import bank, learner as l, study as old
 from . import study as s
 
 
+class Measurements(span.Line):
+    """Use the shipped one-score writer, then run the control on the saved prompt.
+
+    A different output width can change the GPU sum reduction tree. The control
+    is never in the primary score operation, even during held generation.
+    """
+
+    def __init__(self, plane, weights, control, *, keep_features=False):
+        super().__init__(plane, weights, keep_features=True)
+        self.control = span.inspect(control)[None]
+        self.retain = keep_features
+
+    @contextmanager
+    def apply_to(self, trunk):
+        with super().apply_to(trunk) as observed:
+            yield observed
+        if observed.features is None or observed.values.shape[1] != 1:
+            raise RuntimeError("Missing final prompt features")
+        token = span.scores(observed.features, self.control)
+        observed.values = torch.cat((observed.values, token), dim=1)
+        if not self.retain:
+            observed.features = None
+
+
 def runtime(net, record, keep=False):
     earlier = rot.read("fit-plane", record["plane"])
     assert record["plane_sha256"] == earlier["weights"]
@@ -26,7 +51,7 @@ def runtime(net, record, keep=False):
     plane = r.read("plane", digest=earlier["weights"])
     assert learn.digest(plane.state_dict()) == earlier["terminal"]
     a, b = [span.read(k, record["files"][k], device) for k in span.FORECASTS]
-    return span.Line(plane.to(device), a, control=b, keep_features=keep)
+    return Measurements(plane.to(device), a, control=b, keep_features=keep)
 
 
 def digest(t):
@@ -96,6 +121,16 @@ def audit(net, engine, cache, fit):
     x = observed.features
     states = span.normalize(x)
     assert torch.equal(span.scores(x, engine.weights[:1])[:, 0], observed.values[:, 0])
+    assert torch.equal(span.scores(x, engine.control)[:, 0], observed.values[:, 1])
+    legacy = span.scores(x, torch.cat((engine.weights, engine.control), dim=0))
+    widths = dict(
+        joint=legacy.tolist(),
+        separate=observed.values.tolist(),
+        maximum_absolute_difference=float((legacy - observed.values).abs().max()),
+        changes=int(((legacy > 0.5) != (observed.values > 0.5)).sum()),
+        original_replay_identical=torch.equal(legacy[:, 0], observed.values[:, 0]),
+    )
+    print("reduction", widths, flush=True)
     saved = engine.weights[:1]
     forced = []
     for sign in (1, -1):
@@ -115,6 +150,7 @@ def audit(net, engine, cache, fit):
     assert hooks(net) == stamps and g.identity(g.snapshot(net.model)) == layers
     without = span.Line(engine.plane, saved[0])
     again = ink_writer.write(net, req, without, limit=6)
+    assert torch.equal(without.latest.values[:, 0], observed.values[:, 0])
     assert all(same(m, z) for m, z in zip(mixed, again, strict=True))
     assert all(
         same(o, z)
@@ -131,6 +167,8 @@ def audit(net, engine, cache, fit):
         actual=Counter("plane" if z["plane"] else "original" for z in gate),
         marker_sha256=digest(x),
         independent_control=True,
+        score_reduction=widths,
+        original_failure_trace="d391789f0ed5a0547dc1a70ccf5db64018ec804be9c80ca8b4886ac8d4912acd",
         restored=True,
         matching=True,
     )
