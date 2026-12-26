@@ -565,6 +565,8 @@ def train(
         for i in range(offset * BATCH, len(marks), BATCH):
             keys = marks[i : i + BATCH]
             line = run_update(model, reader, u, (next(rows) for _ in keys), keys)
+            if len(done) == offset:
+                line["first_state_sha256"] = u.snapshot().identity
             done.append(line)
             full = i + len(keys) == len(marks)
             halt = limit is not None and len(done) - offset >= limit
