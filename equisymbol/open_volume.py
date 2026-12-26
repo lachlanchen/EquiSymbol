@@ -329,17 +329,23 @@ class VolumeReader:
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("book", type=Path)
+    task = parser.add_mutually_exclusive_group(required=True)
+    task.add_argument("--ask", help="Question, or a file if --kind is supplied")
+    task.add_argument(
+        "--serve", action="store_true", help="Open the local reader with this book"
+    )
+    parser.add_argument("--port", type=int, help="Loopback port for the local reader")
     parser.add_argument(
-        "--ask", required=True, help="Question, or a file if --kind is supplied"
+        "--compiled",
+        action="store_true",
+        help="Reuse the shared writing workspace in the browser",
     )
     parser.add_argument(
         "--kind",
         choices=("text", "image", "tokens", "glyphs", "layout"),
         default="text",
     )
-    parser.add_argument(
-        "--out", required=True, type=Path, help="Fresh output directory"
-    )
+    parser.add_argument("--out", type=Path, help="Fresh output directory")
     parser.add_argument("--index", type=Path, help="Create or reuse private page codes")
     parser.add_argument(
         "--arm", default="ink", choices=("original", "ink", "plane", "gain")
@@ -348,7 +354,19 @@ def main(argv=None):
     parser.add_argument("--device", choices=("0", "1", "cpu"), default="0")
     parser.add_argument("--folder", type=Path)
     a = parser.parse_args(argv)
-    if a.out.exists() or a.out == a.index or not 1 <= a.limit <= 512:
+    if a.serve:
+        if a.out is not None or a.kind != "text" or a.arm != "ink" or a.limit != 192:
+            parser.error("Choose inputs and writers in the browser")
+        if a.port is not None and not 0 <= a.port < 65536:
+            parser.error("Use a valid port")
+    elif (
+        a.compiled
+        or a.port is not None
+        or a.out is None
+        or a.out.exists()
+        or a.out == a.index
+        or not 1 <= a.limit <= 512
+    ):
         parser.error(
             "Choose 1 to 512 decisions and a fresh destination distinct from the index"
         )
@@ -356,13 +374,17 @@ def main(argv=None):
     torch.set_num_threads(1)
     torch.set_float32_matmul_precision("highest")
     torch.backends.cudnn.allow_tf32 = False
-    q = exchange.read(a.kind, a.ask)
+    q = None if a.serve else exchange.read(a.kind, a.ask)
     with volume(a.book) as leaves, ilm_reader.opened(
         a.device, a.folder, columns="off"
     ) as app:
         tick = perf_counter()
         search = VolumeReader(app, leaves, index=a.index)
         elapsed = perf_counter() - tick
+        if a.serve:
+            from .volume_room import serve
+
+            return serve(app, search, 8198 if a.port is None else a.port, a.compiled)
         info, files = search.ask(q, arm=a.arm, limit=a.limit)
         info["retrieval"]["index_s"] = elapsed
         exchange.save(a.out, info, files)

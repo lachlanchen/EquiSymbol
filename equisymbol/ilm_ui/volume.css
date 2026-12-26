@@ -1,0 +1,61 @@
+
+#lookup, .matches {
+  color: var(--pine);
+  background: var(--pale);
+  border-color: #b1c8b9;
+  font-size: 14px;
+  font-weight: 600;
+}
+#lookup {margin-left: auto}
+#lookup + #send {margin-left: 0}
+.matches {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 5px 0 11px;
+  text-align: left;
+}
+dialog.registration {
+  width: min(820px,96vw);
+  max-height: 94dvh;
+  padding: clamp(10px,2.25vw,21px);
+  overflow-y: auto;
+  background: var(--sheet);
+  color: var(--ink);
+}
+.registration > header {
+  display:flex;
+  padding:0 0 9px;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  height:auto;
+  position:static;
+  overflow-wrap:anywhere;
+}
+.registration p {font-size:14px; color:var(--dim); margin:10px 0;line-height:1.5}
+.registration canvas {display:block; max-width:100%; margin:auto;}
+.registration .question {max-height:14dvh; cursor:crosshair;touch-action:none}
+.registration .matchPaper {
+  border: 1px solid var(--border);
+  background:var(--ground);
+  padding:4px;
+}
+.registration .page {max-height:49dvh}
+.matchControls {
+  display:flex;
+  align-items:center;
+  margin:9px 0;
+  gap:14px;
+  color:var(--dim);
+  font-size:14px;
+}
+.matchControls input {flex:1 1 auto; accent-color:var(--ochre)}
+.matchControls output, .registration .scores {font-variant-numeric:tabular-nums}
+@media(max-width:560px){
+  #lookup {margin:0; font-size:13px; padding:8px}
+  #lookup + #send {margin-left:auto}
+}
