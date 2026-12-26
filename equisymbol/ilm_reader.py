@@ -13,11 +13,11 @@ from pathlib import Path
 import cv2
 import torch
 
-from . import read_original, reading_desk, scan_alphabet, gain_release, read_gain
+from . import read_with_evidence, reading_desk, scan_alphabet, gain_release, read_gain
 from .visual_dialogue import exchange, volume, reading_edition as edition
 
 
-class Reader(read_original.Reader):
+class Reader(read_with_evidence.Reader):
     """The 8B writer, its trained visual heads and one optional local reference."""
 
     def __init__(self, engine, device, *, columns=None, library=None):
