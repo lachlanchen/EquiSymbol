@@ -93,6 +93,14 @@ class Source:
     def image(self):
         return self.read().picture()
 
+    def fit(self, budget=896, *, margins_only=False):
+        """Return a reversible sampling view for a printed page, with its scale bounds."""
+        from .visual_dialogue.page_budget import project
+
+        if "page.bin" not in self.files:
+            raise ValueError("Use a positioned page")
+        return project(self.image, budget, margins_only=margins_only)
+
     def save(self, path):
         """Write a new directory which can be reopened on another machine."""
         if set(self.files) != reading.FLAT:
@@ -264,7 +272,16 @@ class Model:
                 raise RuntimeError("Closed model")
             return see(value, camera=self._camera)
 
-    def ask(self, question, *, page=None, reference=False, arm="original", limit=192):
+    def ask(
+        self,
+        question,
+        *,
+        page=None,
+        reference=False,
+        arm="original",
+        limit=192,
+        budget=896,
+    ):
         """Answer using visual input and output, with no retained answer cache.
 
         Set reference=True to open the visual dictionary. Set it to 'auto'
@@ -288,6 +305,16 @@ class Model:
             )
         if arm not in ilm_memory.ARMS or arm == "observe":
             raise ValueError("Choose a language writer")
+        if not isinstance(budget, int) or budget not in (896, 1280, 2560):
+            raise ValueError("Use a budget of 896, 1280 or 2560 page positions")
+        if budget != 896 and (
+            reference
+            or page is None
+            or arm not in ("original", "ink", "plane", "gain", "tile")
+        ):
+            raise ValueError(
+                "The larger field needs an attached page and a compatible reader"
+            )
         with self._lock:
             inputs = {"question": self.see(question)}
             q = inputs["question"].read()
@@ -300,9 +327,26 @@ class Model:
                 mode = route[0]["action"]
             else:
                 mode = "illustrate" if reference else "ask"
-            info, files = self._writers.issue(
-                arm, q, page=item, limit=limit, mode=mode, sight=True
-            )
+            if budget == 896:
+                info, files = self._writers.issue(
+                    arm, q, page=item, limit=limit, mode=mode, sight=True
+                )
+            else:
+                from . import reading_recipes
+                from .visual_dialogue import reading_edition
+
+                with reading_recipes.writer(self._writers.app, arm) as engine:
+                    res = engine.read(
+                        q, page=item, sight=True, mode=f"full{budget}", limit=limit
+                    )
+                    info, files = res.export()
+                    files["answer.png"], info["boxes"] = reading_edition.printed(
+                        res.answer.displayed
+                    )
+                    info.update(
+                        operation=mode, writer=arm, system=self._writers.app.about
+                    )
+            info["page_budget"] = budget if page is not None else None
             # Preserve any per-arm parameter counts in the original receipt.
             return _reply(
                 dict(info, boundary=self.about["components"]["fragment_detector"]),
