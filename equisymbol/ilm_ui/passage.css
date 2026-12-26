@@ -1,0 +1,29 @@
+.picker, .actions {flex-wrap: wrap}
+.picker #paste_page {flex: 1 0 auto}
+.picker #fileButton {flex: 1 0 auto}
+#read_span {
+  border: 1px solid var(--border);
+  color: var(--pine);
+  background: var(--pale);
+  white-space: nowrap;
+}
+#read_span:hover:not(:disabled) {border-color: var(--pine)}
+dialog.paste-paper {width: min(580px, 92vw); padding: 22px}
+.paste-paper label {display: block; font-size: 18px; font-weight: 600}
+.paste-paper textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: min(255px, 45vh);
+  padding: 14px;
+  border: 1px solid var(--border);
+  margin: 18px 0 0;
+  line-height: 1.55;
+  resize: vertical;
+}
+.paste-paper .tools {display: flex; justify-content: flex-end; gap: 10px}
+.paste-paper button {font-size: 14px; padding: 9px 16px}
+.paste-paper #set_page {background: var(--pine); color: white}
+.paste-paper .problem:empty {display: none}
+.reading-page {margin: 8px 0 12px}
+.reading-page .preview {margin-top: 8px; border: 1px solid var(--border)}
+.reading-page img {max-width: 100%}

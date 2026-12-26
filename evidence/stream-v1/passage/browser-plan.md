@@ -1,0 +1,7 @@
+# One model for a passage and an open question
+
+The [single-sheet comparison](verify.json) used the public Python interface. Use the [same two questions](protocol.md) in a browser on GPU 0. Open one resident model. Paste the source, ask the first question and change only the question. Supply the second question again from the released glyph packet. Compare the two actual sheets, both packets, both PNGs, both lists of feedback decisions, answer text and close actions with the originals. Retain wrong answers. Do not add these repeated examples to a reading score.
+
+Use the second reply as a source and ask in ordinary mode for its English translation. Clear the source, ask a separate question about the time of the last bus with no attachment. Then verify the ordinary image route on the earlier page of the article with its two tables, using its earlier question and Ink. Inspect each output's actual marks. Check narrow and wide layouts, including the language switch and blank-input handling. Keep unedited screenshots, the replies and a hash ledger. These software checks do not constitute an independent quality evaluation. A technical failure allows fixing the implementation and repeating the same calls with the failed attempt retained.
+
+Bind the reading code and the file list. Use the existing Qwen3-VL-8B-Instruct snapshot and project models. Never put local chat records, source books or browser state in the public files. Stop the local server after inspection.
