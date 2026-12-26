@@ -82,7 +82,12 @@ def bind(stage):
             prev.bind(*prev.install(True), *paths, R / "write.py")
             | capture.implementation()
         )
-    return c.pins([R / ("seal.py" if stage == "sealed" else stage + ".py")])
+    linked = (
+        ["research/glyph_citations/mask.py", prev.path("result"), prev.path("recount")]
+        if stage == "mask"
+        else []
+    )
+    return c.pins([R / ("seal.py" if stage == "sealed" else stage + ".py"), *linked])
 
 
 def load(stage, pin):
