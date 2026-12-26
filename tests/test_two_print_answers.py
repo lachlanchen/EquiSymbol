@@ -104,3 +104,73 @@ def test_legal_independent_gradient(monkeypatch):
     assert (
         report["positions"] == 6 and report["checks"]["tilt"]["maximum_weight"] > 1 / 6
     )
+
+
+def test_independent_stop_and_interval_replay(monkeypatch, tmp_path):
+    """Check all 18 intervals, splits by work, short answers and unfinished replies."""
+    from research.whole_passage import recount, study as s
+    from research.visual_dialogue import common as c
+
+    keys = []
+    titles = []
+    gold = {}
+    n = 96
+    for i in range(n):
+        title = "a" if i < 35 else "b"
+        titles.append(title)
+        row = {"article": i + 192, "edition": title, "id": str(i), "addresses": []}
+        for j, target in enumerate(("east gate", "west gate")):
+            gold[i, j] = {target.replace(" ", "")}
+            row["addresses"].append(dict(gold=[dict(text=target)]))
+        keys.append(row)
+    monkeypatch.setattr(s, "KEYS", tmp_path / "keys.gz")
+    monkeypatch.setattr(s, "LEDGER", tmp_path / "ledger.gz")
+    monkeypatch.setattr(recount, "references", lambda _: (keys, titles, gold))
+    data = dict(passages=n, files={s.KEYS.name: c.rows(s.KEYS, keys)})
+    rows = []
+    for a, count in zip(("plane", "mean", "tilt"), (6, 30, 43)):
+        for m in ("normal", "no_passage", "no_question"):
+            for i, q, f in product(
+                range(n if m == "normal" else 64), range(2), grade.LAYOUTS
+            ):
+                text = keys[i]["addresses"][q]["gold"][0]["text"]
+                answer = (
+                    text
+                    if m == "normal" and i < count + q + (f == "proportional")
+                    else ("gate", text + " today", "")[i % 3]
+                )
+                rows.append(
+                    dict(
+                        arm=a,
+                        mode=m,
+                        index=i,
+                        article=i + 192,
+                        id=str(i),
+                        edition=titles[i],
+                        question=q,
+                        layout=f,
+                        answer=answer,
+                        seconds=0.01,
+                        stop="close" if i % 9 else "cap",
+                        clear=bool(answer),
+                        size=len(answer),
+                        steps=2 if i % 9 else 128,
+                    )
+                )
+    seal = dict(
+        ledger=c.rows(s.LEDGER, rows),
+        records=len(rows),
+        passages=n,
+        closed=True,
+        labels_read=False,
+    )
+    result = grade.analysis(*grade.evaluate(data, seal))
+    assert result["decision"]["local"] == "tilt"
+    audit = recount.analysis(data, seal, result)
+    assert audit["comparisons"] == 18 and audit["local"] == "tilt"
+    result["comparisons"]["tilt-plane"]["passage"]["positive"] += 1
+    with pytest.raises(AssertionError):
+        recount.analysis(data, seal, result)
+    seal["closed"] = False
+    with pytest.raises(ValueError):
+        grade.evaluate(data, seal)
