@@ -31,3 +31,7 @@ One point requires the actual glyph reply, natural stop and equality to the sing
 For each comparison use 10,000 paired PCG64(1200491) bootstrap samples of whole tables and report the 2.5th and 97.5th percentiles. Count this as evidence of improved table answering only if the lower bounds on individual answers against **both** Plane and Original, and against the shifted control, exceed zero. Report changes in complete pairs separately. On failure retain the continuation as a local training check only. The unaffected default reader is always available. A result on a new set of questions about tables cannot demonstrate stronger general conversation.
 
 Measure actual fit and serving time, training peak allocation, available whole-board energy, the trainable weights, optimizer state, stored packet sizes and complete model. Allow a single RTX 4090 D (94% allocator limit), one CPU core, no project swap, 20 GiB host and 180 minutes per GPU step. CPU stages use at most 12 GiB and 90 minutes each. Check an actual printed table and exchanged page before fit. All lookups, ranks and answers must come from the stated data or the model.
+
+### Published filenames
+
+The authors' README calls the development partitions random-split-seed-1-train and random-split-seed-1-test. The tree listing at the pinned revision names these two files `data/random-split-1-train.tsv` and `data/random-split-1-dev.tsv`. Use the actual train and dev files. This filename correction follows the tree listing and precedes checking out the data.
