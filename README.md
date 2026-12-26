@@ -4,7 +4,7 @@
 
 # EquiSymbol
 
-**[Run the reading table](docs/reading-table.md)** · [中文使用](docs/reading-table.md#中文) · [Question to page to answer](evidence/stream-v1/page-search/) · [What a change of spacing does](evidence/stream-v1/spacing-transfer/)
+**[Run the reading table](docs/reading-table.md)** · [中文使用](docs/reading-table.md#中文) · [Change a notice and read the new answer](evidence/stream-v1/reading-table/) · [Question to page to answer](evidence/stream-v1/page-search/) · [What a change of spacing does](evidence/stream-v1/spacing-transfer/)
 
 **[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Run the visual writer](evidence/stream-v1/visual-values/usage.md) · [中文使用](evidence/stream-v1/visual-values/usage.md#中文操作) · [What it gets right and wrong](evidence/stream-v1/reading-edition/)
 

@@ -64,7 +64,10 @@ def trial(tab, folder, row, im, restore, errors):
     ) as reply:
         ui("#file").set_input_files(str((folder / "notice.png").resolve()))
     wait(tab, errors)
-    msg = json.loads(reply.value.body().decode().strip().splitlines()[-1])
+    assert reply.value.ok
+    msg = json.loads(
+        tab.evaluate("async()=>await window.putReceipt").strip().splitlines()[-1]
+    )
     attached = msg["view"]
     plan = attached["layout"]
     assert plan["original"] == list(im.size)
@@ -85,7 +88,10 @@ def trial(tab, folder, row, im, restore, errors):
         ui("#send:enabled").click()
     wait(tab, errors)
     wall = perf_counter() - start
-    data = json.loads(reply.value.body().decode().strip().splitlines()[-1])
+    assert reply.value.ok
+    data = json.loads(
+        tab.evaluate("async()=>await window.answerReceipt").strip().splitlines()[-1]
+    )
     assert data["event"] == "done"
     result = data["answer"]
     assert result["arm"] == "original" and result["mode"] == "ask"
@@ -130,6 +136,20 @@ def main(directory, port="8198"):
             )
             tab.on("pageerror", lambda e: errors.append(str(e)))
             tab.set_default_timeout(60000)
+            # Read the same NDJSON response as the page even when Chromium
+            # drops the completed stream from its network resource cache.
+            tab.add_init_script("""(() => {
+             const real = window.fetch.bind(window);
+             window.fetch=async (path, opts) => {
+               const result=await real(path,opts);
+               if(path==='/turn') {
+                 const {op}=JSON.parse(opts.body);
+                 if (op==='put') window.putReceipt=result.clone().text();
+                 if (op==='write') window.answerReceipt=result.clone().text();
+               }
+               return result;
+             }
+            })();""")
             tab.goto("http://127.0.0.1:" + str(int(port)) + "/")
             tab.locator("#device.ready").wait_for()
             for r, paper in inputs():

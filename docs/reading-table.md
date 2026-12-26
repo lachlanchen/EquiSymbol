@@ -26,6 +26,8 @@ Omit `--download` if the checkpoint is already in the local cache. For an existi
 
 ## Try a page
 
+Compare [two readings of a library notice](../evidence/stream-v1/reading-table/) with one pair of doors exchanged. The page also includes a request supplied as text, a saved stream and a degraded picture.
+
 - **Ask** a question in Chinese or English. For a printed question use the question attachment. For a page you want to ask about, attach it as the source. The camera proposes regions automatically. Select a few marks, change their order and ask about the new stream. The page itself remains available to the reader on a normal question.
 - **Illustrate** a request such as “Show oracle bone and bronze forms of 山. What feature do they share?” The drawings come from the illustrated reference. The model chooses positions on its page and can write an explanation. Inspect the displayed page and the original cells. A correct shape does not guarantee an accurate label or explanation.
 - Download the answer as an EQG file. Start a new conversation and attach that file as input. You can also open it in the glyph workbench. Cells can carry drawings without Unicode names. The text transcription alone cannot preserve those cells.
