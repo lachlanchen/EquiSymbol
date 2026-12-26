@@ -78,3 +78,39 @@ def test_law_is_permutation(table):
         )
         np.testing.assert_array_equal(np.sort(z), np.sort(orig))
         assert np.isneginf(z[list(ids.digits[:i])]).all()
+
+
+def test_recover_entire_chain(table):
+    from io import BytesIO
+    from zipfile import ZipFile
+    from research.inline_glyphs import traces
+    from research.visual_dialogue import common as c
+    from research.visual_library import ledger
+    from research.glyph_citations import seal
+
+    for n in (0, 120):
+        pen = gc.Pen(table)
+        words = surface.partner().joint.alphabet
+        (punct,) = words.encode("!")
+        for code in [*words.encode("中文 [2] 3!"), *[punct] * n, surface.STOPS[-1]]:
+            pen.step(drive(code))
+        out = pen.finish()
+        data = BytesIO()
+        with ZipFile(data, "w") as z:
+            cell = dict(
+                answer=traces.archive(z, set(), out.mixed),
+                input=ledger.summary(table),
+                sites=out.citations,
+                inputs=out.inputs,
+                mode=out.mode,
+            )
+        stored = c.orjson.loads(c.orjson.dumps(cell))
+        with ZipFile(data) as z:
+            again = seal.decode(z, set(), stored, table)
+            assert (
+                again.inputs == out.inputs
+                and again.mixed.packet.payload == out.mixed.packet.payload
+            )
+            stored["sites"][0][1] += 1
+            with pytest.raises(ValueError):
+                seal.decode(z, set(), stored, table)
