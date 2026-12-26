@@ -1,0 +1,11 @@
+# Indexing a volume of the model's own writing
+
+[Primary study](protocol.md) · [Exact score and sensitivity](theory.md)
+
+A dictionary of all one- to eight-mark runs repeats overlapping signs and makes each page costly to add. For use with local documents we can store a symbol once at each position and sort positions by the following eight marks. A reserved zero between pages prevents a match from spanning a boundary. A lookup counts each matching page once, using its first matching offset. Keep the ranking, tie rules and certificate unchanged.
+
+Use the frozen page and question copies in the primary study after its outputs close. Verify both representation and scoring, with no access to answer keys. Recreate all three libraries from the actual emitted positions. Run the same 640 queries with the established background correction. Require identity of every page score, selected page, witness interval, margin and one-edit flag against a new full inverted index and the frozen primary figures. For the width-one control also verify exact scores and winners. Independently check the matching intervals and first offsets. Include empty pages or questions and capped replies.
+
+Compare construction and lookup on one CPU thread. Use five alternating-order passes of the actual ordered queries with both methods. Include a separate fresh-process peak measurement over the same page and question input file for both indexes, and the encoded index size before any Python object overhead. Count the identifier dictionary, separators, page offsets and sorted positions. Distinguish RAM, storage and wall time. Do not claim a decoding gain from lighter indexing. Report the time for the earlier visual transcriptions separately. At most one CPU, 11 GiB, no swap, two hours, no model inference.
+
+Keep the earlier search as the default. Offer a second index in the application only after the primary decision and these equivalence checks. Cache the original encoded note per page locally. When reading from a cache, check the page identity, model, producer and packet checksums and reconstruct the index from the same anonymous pixels. A lookup must still send the original selected page and question to the writer. Render the matching notes as model output, since a wrong transcription can lead the reader to a wrong page.
