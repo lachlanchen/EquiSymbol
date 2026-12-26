@@ -4,11 +4,17 @@
 
 # EquiSymbol
 
-**[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Run the visual writer](evidence/stream-v1/reading-edition/usage.md) · [中文使用](evidence/stream-v1/reading-edition/usage.md#直接用中文提问) · [What it gets right and wrong](evidence/stream-v1/reading-edition/)
+**[Open the glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html)** · [Run the visual writer](evidence/stream-v1/visual-values/usage.md) · [中文使用](evidence/stream-v1/visual-values/usage.md#中文操作) · [What it gets right and wrong](evidence/stream-v1/reading-edition/)
 
 Type a question or give the reader a picture, a glyph stream or token IDs. This [answer about 水](evidence/stream-v1/reading-edition/desk.md) contains two original historical forms. Collect the drawings in the browser, change their order and save the result as input to the model. The browser can edit 19 recorded answers offline. New inference runs locally on one GPU.
 
 [![A real answer with oracle-bone and seal drawings from the atlas](evidence/stream-v1/reading-edition/samples/water.png)](https://lachlan.lazying.art/EquiSymbol/marks.html)
+
+**[Read an answer back as a picture](evidence/stream-v1/visual-values/desk.md)** · [24 original browser replies](evidence/stream-v1/visual-values/desk.md#original-files) · [Reading and translation results](evidence/stream-v1/writing-span/)
+
+The camera split a printed Chinese passage into 80 regions. We kept 这, 件 and 这 again. The model returned those crops and identified the first and third as repeated. It also confused a historical form of 水 with 火 after the captions were removed. [Inspect both outcomes](evidence/stream-v1/visual-values/desk.md).
+
+[![A glyph stream made from three original crops followed by the model's words](evidence/stream-v1/visual-values/desk/selected-paragraph/sheet.png)](evidence/stream-v1/visual-values/desk/regions.png)
 
 [Research article](paper/glyph-stream/nature.pdf) · [Technical preprint](paper/glyph-stream/neurips.pdf) · [Reproduce the tables and figures](paper/glyph-stream/) · [Read from text, glyphs or images](READING.md) · [Quote a short answer in its original glyphs](models/glyph-stream/visible-answer/)
 
