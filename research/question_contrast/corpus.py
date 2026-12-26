@@ -90,7 +90,7 @@ def photos(split, *, rows=None):
     for name in sorted(fetch.FILES):
         if not name.startswith(split + "-"):
             continue
-        stream = pq.ParquetFile(s.W / name)
+        stream = pq.ParquetFile(s.ORIGINALS / name)
         if stream.schema_arrow.names != ["image", "id", "qa_pairs", "lang"]:
             raise ValueError("Unexpected release")
         offset = 0

@@ -3,7 +3,11 @@
 from pathlib import Path
 import os
 from research.visual_dialogue import common as c
-from .fetch import A, W, PLAN
+from .fetch import A, W as ORIGINALS, PLAN
+
+# Keep the original archives in their authenticated cache. Write tensors,
+# model states and replies to private space on the project volume.
+W = c.HOME / "question-contrast"
 
 R = Path("research/question_contrast")
 M = c.M
@@ -43,8 +47,15 @@ def begin(name, *, gpu=False):
         raise RuntimeError("Use a single bounded CPU for preparation and scoring")
     if path(name).exists():
         raise FileExistsError(path(name))
-    if W.is_symlink() or W.stat().st_uid != os.getuid() or W.stat().st_mode & 0o077:
-        raise PermissionError("Expected private data storage")
+    W.mkdir(mode=0o700, parents=True, exist_ok=True)
+    for folder in (ORIGINALS, W):
+        if (
+            folder.is_symlink()
+            or not folder.is_dir()
+            or folder.stat().st_uid != os.getuid()
+            or folder.stat().st_mode & 0o077
+        ):
+            raise PermissionError("Expected private data storage")
     c.check(A / "protocol.md", PLAN)
     c.check(A / "method.md", METHOD)
     for root, module, pin, count in [
