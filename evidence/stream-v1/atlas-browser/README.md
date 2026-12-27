@@ -28,3 +28,5 @@ The first local load took 895 ms. A warm photograph took a median of 41.6 ms fro
 [Plan](protocol.md) · [Build sizes](build.json) · [Requests](issued.json) · [Decisions](outcomes.jsonl.gz) · [Paired comparison](result.json) · [Differences](differences.json) · [Interface and returned pixels](gestures.json)
 
 The first build environment lacked the installed Rust linker on its command path. Adding the local tools resolved that before inference. The first summary writer then rejected a NumPy Boolean. The corrected Boolean export read the same sealed replies and reproduced both output files byte for byte. Their SHA-256 digests begin `51871d1a` and `ca3d163b`. No browser question was regenerated for the numerical comparison.
+
+[Public HTTPS check](online.json) verified the deployed files and repeated all fourteen interactions offline after loading, with identical source images, selections, links and returned drawings.
