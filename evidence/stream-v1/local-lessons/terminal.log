@@ -1,0 +1,31 @@
+device 0 NVIDIA GeForce RTX 4090 D 24862720000 25252724736
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 63.75it/s]
+update 129 of 256 distance 0.348929 loss 0.46474 s 48.25 mem 19363
+update 136 of 256 distance 0.349961 loss 0.48209 s 115.16 mem 19400
+update 144 of 256 distance 0.349951 loss 0.85614 s 195.91 mem 19417
+update 152 of 256 distance 0.349227 loss 0.50122 s 278.66 mem 19424
+update 160 of 256 distance 0.34981 loss 0.09433 s 364.61 mem 19424
+update 168 of 256 distance 0.349659 loss 0.38092 s 455.38 mem 19424
+update 176 of 256 distance 0.349176 loss 0.72066 s 535.53 mem 19424
+update 184 of 256 distance 0.346944 loss 0.228 s 615.78 mem 19424
+update 192 of 256 distance 0.349824 loss 1.38495 s 692.54 mem 19424
+update 200 of 256 distance 0.348654 loss 0.37567 s 771.56 mem 19424
+update 208 of 256 distance 0.349328 loss 0.10329 s 849.49 mem 19424
+update 216 of 256 distance 0.349622 loss 0.65434 s 948.56 mem 19424
+update 224 of 256 distance 0.349011 loss 0.33413 s 1044.09 mem 19424
+update 232 of 256 distance 0.349903 loss 0.48055 s 1128.58 mem 19424
+update 240 of 256 distance 0.349967 loss 0.46338 s 1203.65 mem 19424
+update 248 of 256 distance 0.349905 loss 0.88198 s 1283.89 mem 19424
+update 256 of 256 distance 0.34953 loss 0.92651 s 1376.35 mem 19424
+Traceback (most recent call last):
+  File "$PREFIX/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "$PREFIX/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "./research/local_lessons/train.py", line 145, in <module>
+    main(*sys.argv[1:])
+  File "./research/local_lessons/train.py", line 97, in main
+    assert check["progress"]["updates"] == rows[: mid + 1]
+AssertionError
