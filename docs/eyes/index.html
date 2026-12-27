@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <title>字形图录 · EquiSymbol</title>
+    <link rel="stylesheet" href="paper.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../"
+        ><svg viewBox="0 0 50 50" width="44" height="44" aria-hidden="true">
+          <rect width="50" height="50" rx="4" />
+          <path
+            d="M10 10h30v19H10zM11 19h28M19 30Q18 39 8 41M30 29v9q0 3 4 3h7v-6"
+          /></svg
+        >EquiSymbol</a
+      >
+      <nav>
+        <a id="viewer" href="../marks.html">字形编辑器</a
+        ><a
+          id="study"
+          href="https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/atlas-browser"
+          >实验记录</a
+        ><button type="button" id="language">English</button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="kicker">
+          01 &nbsp; / &nbsp; <span id="eyebrow">汉字图录</span>
+        </p>
+        <h1 id="heading">一个字，几种写法。</h1>
+        <p id="lead">
+          用一句话指定汉字和字形。视觉模型在浏览器里阅读你的问题，按顺序取出原图。
+        </p>
+      </div>
+      <div class="workspace">
+        <section class="query">
+          <div class="row">
+            <h2 id="question">你的问题</h2>
+            <span id="dot" class="state"
+              ><i></i><span id="status" role="status">正在载入</span></span
+            >
+          </div>
+          <form id="form">
+            <div class="entry">
+              <textarea
+                id="text"
+                aria-labelledby="question"
+                rows="4"
+                maxlength="256"
+                spellcheck="false"
+              ></textarea>
+              <div class="fileinfo" hidden>
+                <span id="filename"></span
+                ><button id="remove" type="button">移除</button>
+              </div>
+              <div class="actions">
+                <input
+                  id="file"
+                  type="file"
+                  accept=".eqg,image/jpeg,image/png,image/webp"
+                  hidden
+                />
+                <button id="pick" type="button">
+                  <svg
+                    viewBox="0 0 20 20"
+                    width="17"
+                    height="17"
+                    aria-hidden="true"
+                  >
+                    <path d="M10 14V2m-5 5 5-5 5 5M2 12v5h16v-5" /></svg
+                  ><span id="attach">图片或 EQG</span>
+                </button>
+                <button id="read" type="submit" disabled>
+                  <span id="submit">读图</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+            <p id="tip">
+              一次只问一个汉字。可选甲骨文、金文和篆文，单字收录范围不同。照片应是排印的问题。
+            </p>
+          </form>
+          <div id="examples">
+            <span id="try">试一试</span>
+            <button type="button" data-example="0">馬</button>
+            <button type="button" data-example="1">山</button>
+            <button type="button" data-example="2">水</button>
+            <button type="button" data-example="3">日</button>
+          </div>
+          <div class="scope">
+            <h3 id="how">模型的视野</h3>
+            <div id="plane">
+              <canvas id="image" width="1" height="1" hidden></canvas
+              ><span id="preview"></span>
+            </div>
+            <p id="focus"></p>
+            <button type="button" id="downloadQuestion" class="link" hidden>
+              保存问题图
+            </button>
+          </div>
+        </section>
+        <section class="answer" aria-labelledby="receipt">
+          <div class="row">
+            <h2 id="receipt">读出的字形</h2>
+            <span id="folio"></span>
+          </div>
+          <div class="presentation">
+            <div class="reading" aria-live="polite">
+              <span id="subject"></span>
+              <p id="caption"></p>
+            </div>
+            <div id="marks"></div>
+            <div id="message" role="status"></div>
+          </div>
+          <div class="row send">
+            <span id="time"></span>
+            <div id="exports" hidden>
+              <button id="savePng" type="button">保存图片 ↓</button>
+              <button id="saveStream" type="button">保存 EQG ↓</button>
+            </div>
+          </div>
+          <p id="caution">
+            图下注明馆藏来源。模型可能读错字或次序，图形标签也不能确定字形年代。
+          </p>
+        </section>
+      </div>
+      <details id="mechanism">
+        <summary id="inside">查看识别过程</summary>
+        <div class="trace">
+          <div>
+            <h3 id="ribbon">卷起的行</h3>
+            <canvas id="strip" width="2048" height="32"></canvas>
+            <p id="sequence"></p>
+          </div>
+          <div>
+            <h3 id="look">视线落点</h3>
+            <p id="positions"></p>
+          </div>
+        </div>
+        <p id="method"></p>
+        <p id="confidence"></p>
+      </details>
+      <footer>
+        <p id="privacy"></p>
+        <div>
+          <a id="about" href="https://github.com/lachlanchen/EquiSymbol"
+            >源代码 ↗</a
+          ><a id="licenses" href="notices.txt">字体许可 ↗</a>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="desk.mjs"></script>
+  </body>
+</html>
