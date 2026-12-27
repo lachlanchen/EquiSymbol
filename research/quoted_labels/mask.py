@@ -25,7 +25,9 @@ def packets(z, seen, record, old):
         assert a["words"] == b["words"]
     for k in s.MODES:
         r = record["replies"][k]
-        out = responses.replay(z, r["words"], seen)
+        # write.issue fixes the cap at 192 for both views, outside the word archive.
+        assert "limit" not in r["words"]
+        out = responses.replay(z, dict(r["words"], limit=192), seen)
         packet = write.ev.visible.concatenate(prefix, out.displayed)
         assert (
             packet.payload == z.read(r["packet"] + ".eqg")
