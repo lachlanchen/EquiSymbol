@@ -1,0 +1,32 @@
+\mainpage
+\suppheading{Does moving the alternatives improve reasoning?}
+
+A visual teacher might prefer the third line regardless of its wording. We showed Qwen3-VL-8B the same training page twice, moving each alternative down one place with wraparound. Write its four letter scores as $x_j=u_j+b_j+r$ and $y_j=u_{j-1}+b_j+s$. Here $u$ measures content, $b$ position and $r,s$ depend only on the page. With $d=x-y$, the centered content estimate is
+\[
+ \widehat u_j=(3d_j-3d_{j+1}-d_{j+2}+d_{j+3})/8 .
+\]
+Indices wrap around. Position cancels and errors bounded by $\epsilon$ in $d$ change a contrast by at most $2\epsilon$ (\sourcefile{research/formal/ReadingCycle.lean}{proof}). Every pair of score vectors fits these equations, so the fit alone cannot test the assumption. On a third, reversed view of 256 training pages, its root mean square prediction error was 2.22 logits, against 1.73 for an average aligned by content. Both methods fitted position on the first two views.
+
+\microheading{Testing the compact reader on other passages}
+Three students started from Transfer. Labels learned from the correct choice. Mean and Cycle also learned from the teacher, using the aligned average and the centered estimate respectively. All three replayed previous tasks. The teacher saw only training pages. It read 11,671 items. Optical failures excluded 103 from the student course. Each fit made 14,918 updates.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Reader & Test & No Q & No P & Fresh & Novels & Exams & Choices\\
+\midrule
+\rowsfrom ./xorderlogic.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The test retained 1,389 of 1,594 \href{https://github.com/csitfun/LogiQA2.0_Chinese}{Chinese LogiQA 2.0} passages after screening. No Q and No P hide question and passage keys respectively at every attention layer. Fresh restricts Test to 1,000 question wordings absent from the comparison inventory. Earlier panels cover 182 BiPaR passages, 93 C$^3$ passages and 1,819 C$^3$ questions. Each count requires the right ink in both prints and, for quotations, both questions.
+
+Cycle gained 15.12 percentage points over Transfer (95\% interval 11.95 to 18.21). Labels alone gained 14.76. Cycle gained 0.36 over Labels ($-1.30$ to 2.09) and 0.07 over Mean ($-0.72$ to 0.86). On novels its lower limit against Transfer was $-6.04$ points, below the required $-3$. It failed qualification.
+
+Reversing alternatives preserved all 2,767 completed choices per reader. Eleven printings lost a line and remained in the score. Hiding the question cost Cycle 5.26 points and hiding the passage cost 8.86. On 75 items it succeeded on both prints and missed both under each erasure.
+
+Two new notices described teams crossing a bridge. We asked which crossed first and which crossed last. The answer pixels agreed across typing, page images and saved glyph streams in all eight trials. Cycle chose the same printed option for both questions on each notice. Only two readings were correct.
+
+\sourcefile{evidence/stream-v1/reading-cycle/README.md}{Training and audit records} cover all 78,000 responses, 10,000 paired passage draws and a repeated Mean run after its record failed to serialize. The students use no teacher at inference. Earlier exposure during pretraining is unknown. The noncommercial study tests selection from printed options. It gives no evidence for generating a rationale.
+\clearpage

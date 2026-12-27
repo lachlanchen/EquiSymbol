@@ -5038,6 +5038,82 @@ def xabsentpoint(x):
     return rows,dict(safety=r["performance"]["fresh"]["zh"]["comparisons"],matched=stats,qualified=r["registered"])
 
 
+def xorderlogic(x):
+    root="reading-cycle/"
+    get=lambda k:x.load(root+k+".json")
+    pin=lambda k:x.pins[root+k+".json"]
+    sample,course,p,t=map(get,["roster","course","pilot","teacher"])
+    assert get("proof")["count"]==9 and sample["testing"]==sample["passages"]["test"]==1389
+    assert p["roster"]==t["roster"]==course["roster"]==pin("roster")
+    assert p["course"]==t["course"]==pin("course") and t["prefix"]==pin("pilot")
+    assert t["covered"]==t["planned"]==course["inputs"]==11671
+    assert course["images"]==23136 and course["excluded"]=={"lost_line":103}
+    assert p["stats"]["calls"]+t["stats"]["calls"]==23598
+    assert p["measurements"]["cycle"]["third"]["rmse"]>p["measurements"]["mean"]["third"]["rmse"]
+    assert [t["measurements"][i]["hits"] for i in ["original","rotated","mean","cycle"]]==[8299,8021,8325,8301]
+    labels,mean,cycle=students=list(map(get,["labels","mean","cycle"]))
+    assert get("mean-unsealed")["board_energy_available"] is False
+    assert mean["terminal"]["comparison"]["original"]==pin("mean-unsealed")
+    assert mean["terminal"]["comparison"]["changed"]==138
+    assert labels["distilled"]==0 and mean["distilled"]==cycle["distilled"]==69408
+    for v in students:
+        for k in ("initial","schedule","grouping","mask_stream","random_final","seed","sizes","order","observed"):
+            assert v[k]==labels[k]
+        assert v["steps"]==v["logs"][-1]["step"]==14918
+        assert v["trainable"]==78364418 and v["total"]==85836590
+        assert v["teacher"]==pin("teacher")
+        assert v["logic"]==v["covered"]==course["images"]
+        assert sum(m["logic"] for m in v["sizes"])==69408
+        assert sum(sum(m.values()) for m in v["sizes"])==149544
+    w,s,r,c,access,desk=map(get,["write","seal","result","recount","access","desk"])
+    assert w["pins"]==[pin(k) for k in ("labels","mean","cycle")]
+    assert s["write"]==pin("write") and r["seal"]==pin("seal") and c["result"]==pin("result")
+    assert access["recount"]==desk["recount"]==pin("recount")
+    assert c["verified"] and w["responses"]==s["checked"]==c["matched"]==78000
+    assert sum(c["observations"].values())==78000 and c["intervals"]==48 and c["teacher"]["calls"]==23598
+    assert r["draws"]==access["draws"]==10000 and r["seed"]==access["seed"]==20270113
+    assert access["checks"]==11 and access["split"]["fresh"]["n"]==1000
+    results=r["sections"]
+    items=results["test"]
+    assert items["n"]==items["groups"]==1389 and sum(items["labels"])==1389
+    assert [results[k]["n"] for k in ("train","dev","novels","exams","option")]==[256,1569,182,93,1819]
+    table=[]
+    for k in ("transfer","labels","mean","cycle"):
+        z=items["models"][k]
+        n=z["solved"]
+        assert sum(access["split"][g]["readers"][k]["solved"]["normal"] for g in ("reused","fresh"))==n
+        assert sum(access["report"]["readers"][k]["patterns"].values())==1389
+        assert z["order"]["comparable"]+z["order"]["failed_pair"]==2778
+        assert k=="transfer" or desk["readers"][k]["identity"]["reader"]==get(k)["state"]
+        assert len(desk["readers"][k]["examples"])==8
+        earlier=[results[j]["models"][k]["solved"] for j in ("novels","exams","option")]
+        table.append(textrow(k.title(),n,items["models"][k+"_no_question"]["solved"],
+               items["models"][k+"_no_passage"]["solved"],access["split"]["fresh"]["readers"][k]["solved"]["normal"],*earlier))
+    assert [results[j]["models"]["transfer"]["solved"] for j in ("novels","exams","option")]==[59,23,1199]
+    assert r["decision"]["qualified"]==all(r["decision"]["criteria"].values())
+    assert r["decision"]["position"]==(r["decision"]["qualified"] and r["decision"]["mean"])
+    assert [items["models"][k]["solved"] for k in ("transfer","labels","mean","cycle")]==[374,579,583,584]
+    for k in ("transfer","labels","mean","cycle"):
+        o=items["models"][k]["order"]
+        assert (o["changed"],o["comparable"],o["failed_pair"])==(0,2767,11)
+    for tag,expect in (("cycle-transfer",(15.12,11.95,18.21)),("labels-transfer",(14.76,11.59,17.85)),
+                       ("cycle-labels",(.36,-1.30,2.09)),("cycle-mean",(.07,-.72,.86)),
+                       ("cycle-cycle_no_question",(5.26,2.74,7.70)),("cycle-cycle_no_passage",(8.86,6.12,11.59))):
+        diff=items["paired"][tag]
+        assert tuple(round(v*100,2) for v in (diff["delta"],*diff["ci"]))==expect
+    assert round(results["novels"]["paired"]["cycle-transfer"]["ci"][0]*100,2)==-6.04
+    assert not r["decision"]["qualified"] and not r["decision"]["position"]
+    assert access["report"]["readers"]["cycle"]["strict"]==75
+    assert desk["fields"]==pin("bridge")
+    assert all(z["complete_ink"] and z["http"] and z["picture"]["same_marks"] and z["tape"]["same_marks"]
+               for z in desk["readers"]["cycle"]["examples"])
+    assert desk["readers"]["cycle"]["correct"]==2
+    checks=dict(teacher=p["measurements"],test=items["paired"],passage=access["report"]["contrasts"],
+             gates=r["decision"],costs=[v["cost"]["wall_s"] for v in [p,t,*students]],
+             earlier_mean=get("mean-unsealed")["wall_seconds"])
+    return table,checks
+
+
 def xrapid(x):
     root="rapid-reading/"
     get=lambda k:x.load(root+k+".json")
@@ -6481,6 +6557,7 @@ def generate(inputs,directory):
     tables["xfeedback"],check["xfeedback"]=xfeedback(inputs)
     tables["xunited"],check["xunited"]=xunited(inputs)
     tables["xrapid"],check["xrapid"]=xrapid(inputs)
+    tables["xorderlogic"],check["xorderlogic"]=xorderlogic(inputs)
     tables["xabsentpoint"],check["xabsentpoint"]=xabsentpoint(inputs)
     tables["xquestioncontrast"],check["xquestioncontrast"]=xquestioncontrast(inputs)
     tables["xparallelpages"],check["xparallelpages"]=xparallelpages(inputs)
