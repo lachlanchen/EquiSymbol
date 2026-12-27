@@ -2,7 +2,7 @@ import numpy as np
 from PIL import Image
 
 from radial.stream_folio import Glyph
-from research.visible_prefix import grade as g, recount as r
+from research.visible_prefix import result as g, recount as r
 
 
 def test_pixel_threshold():
