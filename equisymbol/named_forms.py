@@ -75,7 +75,9 @@ class Quotes:
         )
         if table is not None:
             files["reference.png"] = png(table.render()[0])
-            info["sheet"] = dict(title=table.title, entries=table.records())
+            info["sheet"] = dict(
+                title=table.title, entries=table.records(), edition="commons"
+            )
             seq, _ = self.reader.recognize(source.image)
             answer, extra = copy(table, seq)
             info.update(answer=answer, status=answer["status"])
