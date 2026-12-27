@@ -4,11 +4,17 @@ from time import perf_counter
 from zipfile import ZipFile, ZipInfo
 import sys
 import torch
+from pathlib import Path
 from equisymbol.late_cuts import Reader
+from equisymbol.parallel_ink import Parallel
+
 from radial.ilm.tokens import lexicon
 from research.ink_span import clock, panels, read
 from . import study as a
 from .study import s, c, w
+
+
+PARALLEL = Path("equisymbol/parallel_ink.py")
 
 
 def activate(net, arms):
@@ -16,7 +22,10 @@ def activate(net, arms):
     seconds = {}
     for arm in arms:
         tic = perf_counter()
-        models[arm] = net if arm == "base" else Reader(net, graph=arm == "plan")
+        if arm in ("concurrent", "joined"):
+            models[arm] = Parallel(net, graph=arm == "joined")
+        else:
+            models[arm] = net if arm == "base" else Reader(net, graph=arm == "plan")
         torch.cuda.synchronize()
         seconds[arm] = perf_counter() - tic
     return models, seconds
@@ -125,23 +134,29 @@ def store(records):
 
 
 def main(trial, proof, design):
-    chosen = a.check("trial", trial)
+    chosen = a.check("queued", trial)
+    assert a.check("trial", chosen["trial"])["profile"] == chosen["profile"]
     fit = a.check("profile", chosen["profile"])["whole"]
     plan = c.read(a.A / "plan.json", design)
     assert (
         plan["trial"] == trial
         and plan["proof"] == proof
         and plan["code"] == c.sha(a.SPEED)
+        and plan["parallel"] == c.sha(PARALLEL)
+        and plan["check"] == c.sha(a.R / "check.py")
+        and plan["collect"] == c.sha(a.R / "collect.py")
     )
     arms = plan["arms"]
     assert (
         arms[0] == "base"
-        and set(arms[1:]) <= {"overlap", "plan"}
+        and set(arms[1:]) <= {"overlap", "plan", "concurrent", "joined"}
         and plan["primary"] in arms[1:]
     )
     t, b = a.begin(
         "calls",
         a.path("trial"),
+        a.path("queued"),
+        PARALLEL,
         a.A / "plan.json",
         a.R / "collect.py",
         a.SPEED,
