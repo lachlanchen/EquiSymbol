@@ -72,6 +72,23 @@ def memory(net, models):
     )
 
 
+def compare_records(actual, expected):
+    """Compare the same wire format used by the independent held verifier."""
+
+    def wire(x):
+        return c.orjson.loads(c.orjson.dumps(x))
+
+    left, right = wire(actual), wire(expected)
+    info = gap(left, right)
+    info["python_difference"] = sorted(
+        k for k in left if actual[k] != expected[k] and left[k] == right[k]
+    )
+    if not info["same"]:
+        fields = sorted(k for k in left if k != "score" and left[k] != right[k])
+        raise AssertionError(f"Changed record fields {fields}")
+    return info
+
+
 def verify_probe(net, models, probe):
     energy = s.energy()
     rows = []
@@ -82,7 +99,7 @@ def verify_probe(net, models, probe):
         results = {}
         for k, model in models.items():
             times[k], actual = clock(model.read, page)
-            info = gap(actual.record(), true.record())
+            info = compare_records(actual.record(), true.record())
             assert info["same"] and actual.png == true.png and actual.eqg == true.eqg
             results[k] = info
         for k, v in times.items():
@@ -174,6 +191,7 @@ def main(pin):
     t, b = a.begin(
         "calibration",
         a.R / "calibrate.py",
+        a.A / "probe.json",
         a.previous.R / "check.py",
         w.R / "reserve.py",
         w.R / "course.py",
