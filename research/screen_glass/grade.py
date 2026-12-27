@@ -81,7 +81,13 @@ def answer(p, q, nom, view, source, renderer):
         return glass.target(p, q["text"], span)
     assert source == renderer.open(view, p, q["text"])
     assert c.digest(renderer.erase()) == nom["erased"]
-    return glass.hide(source, renderer.erase(span))
+    # The browser can leave neighbouring ink at a shared edge. The target
+    # preserves the original colour, including that pixel (see shading.md).
+    x = np.asarray(glass.read(source))
+    h = np.asarray(glass.read(renderer.erase(span)))
+    mask = np.any(h != x, axis=-1)
+    assert mask.any()
+    return np.where(mask[..., None], x, np.uint8(255))
 
 
 def judge(arm, r, gold, photo, expected):
@@ -251,7 +257,7 @@ def aggregate(items, n):
     )
 
 
-def main(pin):
+def main(pin, audit):
     t, b = g.begin(
         "result",
         g.R / "grade.py",
@@ -260,8 +266,15 @@ def main(pin):
         g.R / "panels.py",
         g.R / "glass.py",
         g.receipt("seal"),
+        g.receipt("shading"),
+        g.A / "shading.md",
     )
     spec = g.read("seal", pin)
+    evidence = g.read("shading", audit)
+    assert evidence["seal"] == pin
+    exceptions = [q for q in evidence["failures"] if q["changed"]]
+    assert len(exceptions) == 4 and sum(q["changed"] for q in exceptions) == 6
+    assert all(q["delta"] == 0.0 and q["extra"] == q["missed"] == 0 for q in exceptions)
     source = g.read("panels", spec["panel"])
     rows = list(evaluate(source, outputs(spec)))
     ledger = c.rows(OUT, rows)
@@ -277,6 +290,7 @@ def main(pin):
         t,
         b,
         seal=pin,
+        shading=audit,
         rows=ledger,
         documents=spec["documents"],
         seed=g.BOOT,

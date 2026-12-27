@@ -18,9 +18,17 @@ def paints(view, renderer, text, entry, expected):
         assert renderer.open(view, text, q) == expected
         other = renderer.erase((left, right))
         regular, hidden = map(glass.read, (expected, other))
-        from PIL.ImageChops import difference
+        from PIL.ImageChops import difference, lighter
 
-        return c.digest(difference(regular, hidden).tobytes())
+        from PIL.ImageOps import invert
+
+        difference_image = difference(regular, hidden)
+        # The Chromium run can antialias in colour. Preserve any changed channel.
+        red, green, blue = difference_image.split()
+        visible = lighter(red, lighter(green, blue)).point(lambda x: 255 if x else 0)
+        painted = Image.new("RGB", regular.size)
+        painted.paste(invert(regular), (0, 0), visible)
+        return c.digest(painted.tobytes()), c.digest(difference_image.tobytes())
     # Recreate the proportional printer without its address helper.
     from research.twin_print.draw import tile
 
@@ -35,7 +43,7 @@ def paints(view, renderer, text, entry, expected):
         if left + 3 <= i < right + 3:
             acc.paste(Image.fromarray(255 - np.array(shape)), (x, y))
         x += shape.width
-    return c.digest(acc.tobytes())
+    return (c.digest(acc.tobytes()),) * 2
 
 
 def recover(path, page, r):
@@ -82,6 +90,7 @@ def retest(source, report, panels_data, meta):
                     row[key] = recover(outs, seal.image(photos, r["source"]), r)
     allhits = defaultdict(dict)
     scanned = 0
+    comparisons, affected, changed = 0, 0, 0
     with ZipFile(
         c.check(panels.ROOT / "photos.zip", panels_data["files"]["photos.zip"])
     ) as photos, glass.browser() as (renderer, info):
@@ -92,7 +101,7 @@ def retest(source, report, panels_data, meta):
             text = reference["p"]
             entry = reference["questions"][j]
             label = "".join(text[entry["left"] : entry["right"]].split())
-            target = paints(
+            target, alternate = paints(
                 v, renderer, text, entry, photos.read(r["source"]["source"] + ".png")
             )
             decisions = groups.pop((i, j, v))
@@ -100,10 +109,18 @@ def retest(source, report, panels_data, meta):
             for k, pred in decisions.items():
                 value = pred == (label if k == "plane" else target)
                 assert value == r["verdict"][k]["correct"]
+                if k != "plane":
+                    comparisons += 1
+                    affected += int(target != alternate)
+                    changed += int(value != (pred == alternate))
                 allhits[k, v][(i, j)] = int(value)
                 scanned += 1
     assert not groups and scanned == source["documents"] * 26
-    return scanned, allhits
+    return (
+        scanned,
+        allhits,
+        dict(comparisons=comparisons, affected=affected, changed=changed),
+    )
 
 
 def compare(allhits, r):
@@ -172,7 +189,7 @@ def main(pin):
     source = g.read("seal", report["seal"])
     data = g.read("panels", source["panel"])
     meta = g.read("reservation", data["reservation"])
-    n, hits = retest(source, report, data, meta)
+    n, hits, sensitivity = retest(source, report, data, meta)
     verified = compare(hits, report)
     g.publish(
         "recount",
@@ -180,6 +197,7 @@ def main(pin):
         b,
         result=pin,
         responses=n,
+        shading=sensitivity,
         intervals=verified,
         supported=report["supported"],
         parity=report["parity"],
