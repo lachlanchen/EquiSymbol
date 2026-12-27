@@ -14,7 +14,8 @@ from research.ink_prediction import learner
 from research.visual_dialogue import common as c, blocks, prepare, learn as base
 from research.reading_field import study as d
 from research.reading_rotation import precision
-from research.page_alphabet import project, replay as prior, learn
+from research.page_alphabet import project, replay as prior, learn, prefix as stored
+from equisymbol.visual_dialogue import library, prompt
 from . import packets, study as s, project as supervision
 
 
@@ -63,9 +64,94 @@ def prefix(net, proc, book, writers, corpus, cache, labels):
     assert torch.equal(times[:, 0, :a], t[:, 0, :a])
     state = prior.drift(x[0, :a], states[0, :a])
     code = prior.drift(v[0], page[0])
-    assert state["relative"] < 0.15 and code["max_abs"] < 0.01
+    req = cache.prompt(row)
+    actual = library.photograph(proc, sheet)
+    direct = inline.query(proc, question, actual)
+    diag = dict(
+        state=state,
+        code=code,
+        page=prior.drift(req.planes[0].values, actual.values),
+        same_script=direct.ids == req.ids,
+        same_grid=actual.grid == req.planes[0].grid,
+        n=row["count"],
+        i=row["index"],
+        before=a,
+    )
+    print("single", diag, flush=True)
+    geo = list(
+        c.consume(
+            s.earlier.W / "geometry.jsonl.gz",
+            s.earlier.read("data", spec["data"])["geometry"],
+        )
+    )
+    pairs, geos, _ = stored.layout(cache, group, geo)
+    alphabet = writers["ink"].model.frame
+    old, fb = alphabet.build(x, geos, "page")
+    print("cached", prior.drift(v, old), "rank", fb, flush=True)
+    ref = stored.capture(net, cache, group, geo, alphabet)
+    print("same batch", prior.drift(x, ref[0]), prior.drift(v, ref[2]), flush=True)
+    bare, lens2, _ = prompt.batch(net.model, pairs, device=x.device, pad_to=8)
+    free = m.network.encode(net.model, bare)
+    fp, _ = alphabet.build(free, geos, "page")
+    print(
+        "same cohort, no labels",
+        prior.drift(x[0, :a], free[0, :a]),
+        prior.drift(v[0], fp[0]),
+        flush=True,
+    )
+    assert diag["page"]["exact"] and diag["same_grid"] and diag["same_script"]
+    assert lens == lens2 and lens == ref[3]
+
+    def active(data):
+        return torch.cat([item[:n] for item, n in zip(data, lens, strict=True)])
+
+    clean_batch, bare_lens, _ = prompt.batch(
+        net.model, pairs, device=x.device, pad_to=x.shape[1]
+    )
+    exact_free = m.network.encode(net.model, clean_batch)
+    clean_codes, mask_rank = alphabet.build(exact_free, geos, "page")
+    _, again = writers["ink"].prepare(net, proc, question, sheet)
+    retained = prior.drift(active(x), active(ref[0]))
+    different_batch = dict(
+        **diag, within_tolerance=state["relative"] < 0.15 and code["max_abs"] < 0.01
+    )
+    same_shape = dict(
+        retained=retained,
+        all_slots=prior.drift(x, ref[0]),
+        current_hidden=prior.drift(active(ref[0]), active(exact_free)),
+        current_codes=prior.drift(ref[2], clean_codes),
+        archived_codes=prior.drift(v, ref[2]),
+        rebuild=prior.drift(v, old),
+        no_answers=prior.drift(active(x), active(free)),
+        no_answer_codes=prior.drift(v, fp),
+        singleton=prior.drift(states, again[0]),
+        single_codes=prior.drift(page, again[3]),
+    )
+    print("comparison", same_shape, flush=True)
+    assert bare_lens == lens and exact_free.shape == x.shape
+    assert all(
+        same_shape[k]["exact"]
+        for k in (
+            "current_hidden",
+            "current_codes",
+            "archived_codes",
+            "rebuild",
+            "singleton",
+            "single_codes",
+        )
+    )
+    assert (
+        retained["relative"] < 0.15 and same_shape["archived_codes"]["max_abs"] < 0.01
+    )
+    assert all(
+        torch.equal(t[:, i, :n], clean_batch["position_ids"][:, i, :n])
+        for i, n in enumerate(lens)
+    )
+    assert fb == mask_rank == ref[5]
     return dict(
         identical_after_erasure=True,
+        same_shape=same_shape,
+        training_to_singleton=different_batch,
         states=state,
         code=code,
         rank_loss=failed,
@@ -88,6 +174,7 @@ def main(fixed, ink):
             s.path("fit-ink"),
             s.path("fit-fixed"),
             s.R / "replay.py",
+            s.A / "restoration.md",
             s.R / "packets.py",
             c.M / "field_reader.py",
             s.FULL / "replay.py",
