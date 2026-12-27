@@ -26,7 +26,10 @@ def test_regions_all():
             )
             assert np.isclose(value, best)
             assert np.isclose(
-                sum(x[i:j, l].sum() for l, (i, j) in enumerate(zip(cuts, cuts[1:]))),
+                sum(
+                    x[i:j, role].sum()
+                    for role, (i, j) in enumerate(zip(cuts, cuts[1:]))
+                ),
                 best,
             )
 
@@ -170,3 +173,61 @@ def test_detected_source_cut_roundtrip():
     assert cells == print_run.recover(Image.open(BytesIO(result.png)), result.places)
     for m, box in zip(cells.cells, result.passage[:3], strict=True):
         assert m.rgba == page.crop(box).convert("RGBA").tobytes()
+
+
+def test_ink_column_condition_matches_enumeration():
+    from research.ink_span.grade import exact
+
+    rng = np.random.default_rng(671)
+    for n in range(1, 14):
+        for k in range(15):
+            e = np.sort(rng.integers(0, 20, size=(2 * n))).reshape(n, 2)
+            kept = [set(range(i, j)) for i, j in e]
+            i, j = sorted(rng.choice(21, replace=False, size=2))
+            allowed = set(range(i, j))
+            a, b = sorted(rng.choice(n + 1, replace=False, size=2))
+            yes = allowed == set.union(*kept[a:b])
+            can = any(
+                set.union(*kept[t:u]) == allowed
+                for t in range(n)
+                for u in range(t + 1, n + 1)
+            )
+            assert exact([(i, j)], e, (a, b)) == (yes, can)
+
+
+def test_independent_physical_attribution():
+    from research.ink_span import grade, recount
+    import zipfile
+    from radial.stream_folio import Glyph, Folio
+    from radial.ilm.tokens import lexicon
+    from equisymbol.visible_reply import Carrier
+
+    for face in draw.LAYOUTS:
+        p = "人名是林 明。林明星期五去雲南。"
+        page, all_marks = sheets.form(p, "問他叫什麼呢？", face)
+        gold = {"林明"}
+        marks = [k for k in all_marks if k.role == 1]
+        cols = grade.column_ids(page)
+        cuts = grade.locate(cols, [k.box for k in marks])
+        target = grade.targets(marks, gold)
+        assert len(target) == 2
+        candidates = [(cuts[a, 0], cuts[b - 1, 1]) for a, b in target]
+        shots = recount.authentic(p, gold, face, page.size)
+        assert len(shots) == 2
+        for span in (target[0], target[1], (1, 3), (3, 6)):
+            a, b = span
+            sample = Folio(
+                tuple(Glyph.from_image(page.crop(k.box)) for k in marks[a:b])
+            )
+            packet = Carrier.make(lexicon(), sample)
+            obj = dict(
+                status="complete", eqg="word", span=span, passage=[k.box for k in marks]
+            )
+            with zipfile.ZipFile(BytesIO(), "w") as archive:
+                archive.writestr("word.eqg", packet.payload)
+                actual = recount.stamp(obj, archive, page.size)
+            assert (
+                (actual in shots)
+                == (span in target)
+                == grade.exact(candidates, cuts, span)[0]
+            )
