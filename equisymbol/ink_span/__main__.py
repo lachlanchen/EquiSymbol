@@ -36,7 +36,12 @@ def parse():
         "--fixed", action="store_true", help="Typeset text and tokens on a square grid"
     )
     cli.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
-    cli.add_argument("--out", type=Path, required=True, help="New directory")
+    action = cli.add_mutually_exclusive_group(required=True)
+    action.add_argument("--out", type=Path, help="New directory")
+    action.add_argument(
+        "--serve", action="store_true", help="Local photo and question desk"
+    )
+    cli.add_argument("--port", type=int, default=8199)
     cli.add_argument(
         "--study",
         choices=["direct", "predict"],
@@ -132,7 +137,7 @@ def restore(directory, device, mode=None):
 def main():
     options = parse()
     start = perf_counter()
-    if options.out.exists():
+    if options.out is not None and options.out.exists():
         raise ValueError("Choose a new output directory")
     os.umask(0o077)
     import torch
@@ -143,6 +148,10 @@ def main():
         torch.cuda.set_per_process_memory_fraction(0.94)
         torch.set_float32_matmul_precision("high")
     net, receipt = restore(options.state_dir, options.device, options.study)
+    if options.serve:
+        from .desk import serve
+
+        return serve(net, receipt, options.port)
     loaded = perf_counter()
     src, q = inputs(options)
     result = ask(net, src, q)

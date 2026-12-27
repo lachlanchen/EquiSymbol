@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+:root{--ink:#162f32;--water:#006955;--tint:#dbede6;--gray:#536761;--rule:#cbd6ce;--paper:#f7f7f0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 Inter,"Noto Sans CJK SC",sans-serif}
+[hidden]{display:none!important}
+header,footer,.row,.identity,.edit,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:21px max(5vw,calc((100vw - 1220px)/2));border-bottom:1px solid var(--rule)}
+.identity{gap:12px;font-size:20px;font-weight:650;letter-spacing:.1em;line-height:1.2}
+small{font-size:12px;display:block;letter-spacing:.02em;font-weight:500}
+.symbol{font:30px/1.25 "Noto Serif CJK SC",serif;padding:2px 6px 3px;border:2px solid #ae472a;border-radius:6px;color:#ae472a}
+#model{margin-left:auto;color:var(--gray);font-size:14px}
+#lang{padding:7px 12px;border:1px solid var(--rule);border-radius:18px}
+main{max-width:1220px;margin:0 auto;width:90%}
+.intro{margin:38px 0 32px}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;color:#9d391f;font-size:12px;font-weight:bold}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(34px,4.2vw,57px)/1.26 Georgia,"Noto Serif CJK SC",serif;letter-spacing:-.045em;margin:5px 0 12px}
+.intro p{color:var(--gray);max-width:85ch}
+h2{font-size:18px;letter-spacing:.02em}
+.columns{display:grid;grid-template-columns:43% 1fr;gap:5%}
+#out{min-width:0}
+button,.file,a{appearance:none;color:var(--water);font:inherit;font-size:14px;font-weight:550;background:none;border:none;padding:0;cursor:pointer}
+a{text-decoration:none}
+button:hover,.file:hover,a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,label:focus-within{outline:2px solid #167f65;outline-offset:4px}
+.zone,.canvas,.reading{border:1px solid var(--rule);background:#fff;border-radius:12px}
+.zone{margin:12px 0 21px;overflow:hidden}
+.zone:focus-within,.zone.drag{border-color:var(--water);box-shadow:0 0 0 2px var(--tint)}
+textarea{font:18px/1.78 "Noto Serif CJK SC",serif;display:block;width:100%;border:none;color:var(--ink);resize:vertical;padding:16px 17px;outline:none}
+.edit{border-top:1px solid #e1e6e2;background:#fafbf8;padding:11px 15px}
+.file input{width:1px;height:1px;position:absolute;opacity:0}
+.file:before{content:"＋";margin-right:6px}
+#sourcePreview,#askPreview{padding:12px;word-break:break-word}
+.zone img{display:block;width:auto;height:auto;max-width:100%;max-height:240px}
+#formMode{display:block;margin-bottom:16px}
+label{font-size:14px;color:var(--gray);cursor:pointer}
+input[type=checkbox]{accent-color:var(--water);vertical-align:-1px;margin-right:8px}
+.go{color:white;background:var(--water);padding:13px 23px;font-size:16px;border-radius:28px;min-width:150px}
+.go:hover{text-decoration:none;background:#084535}
+button:disabled{opacity:.5}
+#status{font-size:14px;color:#9d391f;margin:10px 0}
+#clock,.numbers{color:var(--gray);font:13px/1.5 ui-monospace,"Noto Sans CJK SC",monospace}
+.reading{margin:12px 0 22px;min-height:145px;padding:25px;display:grid;place-items:center;overflow:auto}
+.empty{text-align:center;color:var(--gray);font-size:14px}
+.empty b{display:block;color:var(--water);font:44px "Noto Serif CJK SC",serif}
+#answer{max-width:100%;image-rendering:pixelated}
+.canvas{margin:12px 0 8px;max-height:380px;overflow:auto}
+#paper{width:100%;display:block}
+#downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#downloads a{padding:8px 14px;background:var(--tint);border-radius:20px}
+.help,footer{border-top:1px solid var(--rule);margin-top:28px;padding-top:20px;color:var(--gray);font-size:14px}
+.help h3{color:var(--ink);font-size:15px;margin-bottom:6px}
+footer{font-size:13px;margin-bottom:36px;flex-wrap:wrap}
+@media(max-width:800px){.columns{display:block}.intro{margin:26px 0}#out{margin-top:26px}.help{margin-top:22px}.reading{min-height:110px}header{gap:6px}#model{font-size:11px;max-width:38%}.tools{flex-wrap:wrap}.go{padding:10px 17px;min-width:128px}#lang{padding:6px 10px}}

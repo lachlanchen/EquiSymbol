@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>见字 · Reading desk</title>
+<link href="/desk.css" rel="stylesheet">
+<header>
+ <div class="identity"><span class="symbol" aria-hidden="true">見</span><span>见字<small>EquiSymbol</small></span></div>
+ <span id="model">正在连接本机模型</span>
+ <button id="lang">English</button>
+</header>
+<main>
+ <section class="intro">
+   <div class="eyebrow" data-key="tag">本机阅读室</div>
+   <h1 data-key="title">问一句，读原文。</h1>
+   <p data-key="subtitle">模型从中文页面中选一段回答，逐字保留原图。请核对出处，尤其是原文没有答案时。</p>
+ </section>
+ <div class="columns">
+ <section class="input">
+   <div class="row"><h2 data-key="source">原文</h2><button id="example" data-key="example">换一篇示例</button></div>
+   <div class="zone" id="sourceZone">
+     <textarea lang="zh" id="passage" aria-label="Passage" rows="5" maxlength="4096"></textarea>
+     <div id="sourcePreview" hidden></div>
+     <div class="row edit">
+       <label class="file"><input type="file" id="sourceFile" accept="image/png,image/jpeg,image/webp,.eqg,.json,.txt"><span data-key="file">图片、字形或文字文件</span></label>
+       <button class="remove" data-key="type" id="sourceReset" hidden>改用文字</button>
+     </div>
+   </div>
+   <label id="formMode" hidden><input type="checkbox" id="whole"><span data-key="whole">这张图上已有「資料 / 問題 / 回答」栏</span></label>
+   <div id="askArea">
+   <div class="row"><h2 data-key="question">问题</h2><button id="another" data-key="other">换个问题</button></div>
+   <div class="zone" id="askZone">
+      <textarea lang="zh" id="ask" aria-label="Question" rows="2" maxlength="4096"></textarea>
+      <div id="askPreview" hidden></div>
+      <div class="row edit">
+       <label class="file"><input type="file" id="askFile" accept="image/png,image/jpeg,image/webp,.eqg,.json,.txt"><span data-key="askFile">读问题图片或文件</span></label>
+       <button class="remove" data-key="type" id="askReset" hidden>改用文字</button>
+      </div>
+   </div>
+   </div>
+   <div class="row tools">
+     <label><input type="checkbox" id="fixed"><span data-key="style">文字按方格排印</span></label>
+     <button class="go" id="run"><span data-key="read">开始阅读</span> <span aria-hidden="true">↗</span></button>
+   </div>
+   <p id="status" aria-live="polite"></p>
+ </section>
+ <section id="out">
+  <div class="row"><h2 data-key="answer">原图回答</h2><span id="clock"></span></div>
+  <div class="reading">
+   <div class="empty" id="placeholder"><b>「　」</b><p data-key="empty">阅读后，所选字形会出现在这里。</p></div>
+   <img id="answer" alt="Selected original glyphs" hidden>
+  </div>
+  <div id="paperBlock" hidden>
+    <div class="row"><h2 data-key="selection">回到页面</h2><button id="switch" data-key="cuts">查看分格</button></div>
+    <div class="canvas"><canvas id="paper"></canvas></div>
+    <div class="numbers" id="line"></div>
+    <div id="downloads"></div>
+  </div>
+  <div class="help"><h3 data-key="how">从纸面到字形</h3><p data-key="explain">输入的文字先排印成页面。扫描层寻找字形中心，阅读层决定答案的起点和终点。下载 EQG 字形流，就可以把这次的回答当作新输入。</p></div>
+ </section>
+ </div>
+ <footer><span data-key="privacy">只在本机运行。本页不保存阅读记录。</span><span data-key="limits">适合横排印刷体。小字、手写、多栏与竖排可能读错。</span></footer>
+</main>
+<script src="/desk.js"></script>
+</html>
