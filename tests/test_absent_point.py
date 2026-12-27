@@ -174,3 +174,27 @@ def test_round_trip_from_raw_camera(tmp_path, monkeypatch):
         checked = seal.check("previous", row, raw, reader.book)
         assert checked["focus"]["order"]["captions"]
         assert checked["stop"] == "complete"
+
+
+def test_paired_serif_advances_exact():
+    # First word pair which varied by a pixel in the old corpus builder.
+    frame = "书上的“○”有哪些原图？"
+    subjects = ["贮", "茲"]
+    widths = [ink.letter(x, True).width for x in subjects]
+    assert widths == [28, 29]
+    imgs, box = prepare.paired_print(frame, subjects, True, 642)
+    inverse, box2 = prepare.paired_print(frame, subjects[::-1], True, 642)
+    assert box == box2
+    x, y, r, b = box
+    for a, z, char, width in zip(imgs, inverse[::-1], subjects, widths):
+        assert a.tobytes() == z.tobytes()
+        mark = ink.letter(char, True)
+        im = ink.shape(width, mark.height, mark.rgba)[0]
+        assert a.crop((x, y, x + width, b)).tobytes() == im.tobytes()
+        a.paste("white", box)
+    assert imgs[0].tobytes() == imgs[1].tobytes()
+    for serif in [True, False]:
+        lines, loc = prepare.paired_print(frame, ["海", "天"], serif, 256)
+        for line, h in zip(lines, "海天"):
+            _, saved, addr = render.printed(frame, h, serif, 256)
+            assert addr == loc and saved.tobytes() == line.tobytes()

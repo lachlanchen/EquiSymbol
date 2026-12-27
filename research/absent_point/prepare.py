@@ -458,12 +458,36 @@ def teachings(rng, plan):
         )
 
 
+def paired_print(frame, subjects, serif, width):
+    """Align the pair to its wider original advance, preserving both rasters."""
+    from equisymbol.visual_dialogue import ink
+
+    assert len(subjects) == 2
+    tiles = [ink.letter(h, serif) for h in subjects]
+    anchor = int(tiles[1].width > tiles[0].width)
+    _, original, box = render.printed(frame, subjects[anchor], serif, width)
+    left, top, right, bottom = box
+    blank = original.copy()
+    blank.paste("white", box)
+    views = []
+    for t in tiles:
+        im, gap = ink.shape(t.width, t.height, t.rgba)
+        assert not gap and im.height == bottom - top and im.width <= right - left
+        x = left + (right - left - im.width) // 2
+        picture = blank.copy()
+        picture.paste(im, (x, top))
+        assert picture.crop((x, top, x + im.width, bottom)).tobytes() == im.tobytes()
+        views.append(picture)
+    assert views[anchor].tobytes() == original.tobytes()
+    return views, box
+
+
 def photos(frame, subjects, serif, width, damage):
     blanks = []
     xs = []
     coords = []
-    for h in subjects:
-        _, image, box = render.printed(frame, h, serif, width)
+    images, box = paired_print(frame, subjects, serif, width)
+    for image in images:
         photo, target = render.photograph(image, box, damage)
         strip = p.m.unroll(photo)
         xy = strip.target(*target)
@@ -485,6 +509,7 @@ def main(pin):
     t, b = s.begin(
         "data",
         s.R / "prepare.py",
+        s.A / "registration-width.md",
         p.R / "prepare.py",
         p.prior.R / "prepare.py",
         s.path("reproduction"),
@@ -537,6 +562,10 @@ def main(pin):
         roster=roster,
         heads=len({h for r in rows for h in r["heads"]}),
         different=sum(len(set(r["strip"])) == 3 for r in rows),
+        padded=sum(
+            len({render.ink.letter(h, r["serif"]).width for h in r["heads"]}) > 1
+            for r in rows
+        ),
         lengths=Counter(len(r["fields"]) for r in rows),
     )
 

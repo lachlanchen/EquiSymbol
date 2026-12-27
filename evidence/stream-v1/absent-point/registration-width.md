@@ -1,0 +1,5 @@
+# Matching the print advance in training
+
+The [protocol](protocol.md) holds everything except the named subject fixed within a training frame. On frame 9 the original serif print of 贮 occupied 28 columns and 茲 occupied 29. The intact inputs therefore had different widths. Whitening the subject left a one-column shift in the rest of the question. The original equality check rejected these inputs before writing the training bank or starting either fit.
+
+The corrected renderer uses the wider of the two advances, placing each unmodified raster in that rectangle and centring it to the nearest lower column. It verifies both original ink rectangles, the unchanged wider print and the two complete erased frames byte for byte. In the full training inventory 103 of 1,382 serif characters have widths from 29 to 31 and all others occupy 28. All sans-serif forms use 28. No subjects, prompts, roles, optical degradation settings or held photographs change. The training receipt counts how many pairs needed padding. This change precedes the first training update.
