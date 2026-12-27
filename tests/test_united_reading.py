@@ -169,3 +169,62 @@ def test_two_full_backward_paths_preserve_primary_dropout():
     assert not torch.equal(*grads)
     for hook in hooks:
         hook.remove()
+
+
+def test_complete_article_resampling_with_unequal_group_sizes():
+    from research.united_reading.grade import paired
+    from research.united_reading.recount import verify
+
+    vec = {"a": [0, 1, 1, 1, 0, 1], "b": [0, 1, 0, 1, 1, 0], "c": [1, 1, 1, 1, 1, 1]}
+    groups = ["p", "q", "p", "r", "q", "q"]
+    cases = [(g, {k: v[i] for k, v in vec.items()}) for i, g in enumerate(groups)]
+    pairs = paired(groups, vec, [("a", "b"), ("c", "a")])
+    section = dict(paired=pairs, arms={k: dict(solved=sum(y)) for k, y in vec.items()})
+    assert verify(section, cases, 20270111) == 2 and pairs["a-b"]["groups"] == 3
+    assert pairs["a-b"]["delta"] == 1 / 6
+    pairs["a-b"]["gains"] -= 1
+    with pytest.raises(AssertionError):
+        verify(section, cases, 20270111)
+
+
+def test_one_eye_autodetect_without_text():
+    from equisymbol.united import layout, Reader
+    from equisymbol.branches import forms
+    from equisymbol.ink_span import answer
+    from research.united_reading.seal import independent_route
+    from research.ink_span import sheets
+    from research.ink_span.study import STYLES
+
+    class NoWeights:
+        def read(self, page, question, **kwargs):
+            return answer.Answer("no_passage", [], [], None)
+
+    net = Reader(NoWeights())
+    assert net.choices.model is net.model
+    raw = ["小明在看书。", "谁在看书？", "小明", "小安"]
+    for i in (0, 1):
+        p, _ = forms.print_page(raw, i)
+        q, _ = sheets.form(*raw[:2], STYLES[i])
+        assert layout(p) == independent_route(p) == "panel"
+        assert layout(q) == independent_route(q) == "interval"
+        assert net.read(q).status == "no_passage"
+        from equisymbol.branches.runtime import failed
+
+        net.choices.read = lambda *args, **kwargs: failed("lost_line")
+        assert net.read(p).status == "lost_line"
+
+
+def test_exact_position_rejects_different_copy_and_missing_columns():
+    from research.united_reading.recount import columns, exact_targets
+    from research.ink_span import sheets
+    from research.ink_span.study import STYLES
+
+    words = "阿宁先到北站，再到南站。"
+    pixels, marks = sheets.form(words, "她先到哪里？", STYLES[1])
+    ink, allowed = exact_targets(pixels, marks, {"北站"})
+    boxes = [m.box for m in marks if m.role == 1]
+    a = words.index("北站")
+    b = words.index("南站")
+    right = columns(ink, boxes[a : a + 2])
+    assert right in allowed and right[1:] not in allowed
+    assert columns(ink, boxes[b : b + 2]) not in allowed
