@@ -128,6 +128,19 @@ def exercise(room, dest):
                 "**/*",
                 lambda r: r.continue_() if r.request.url.startswith(url) else r.abort(),
             )
+            # CDP's response cache can evict streamed responses. Copy bytes
+            # in the client as they arrive and leave its original stream intact.
+            context.add_init_script("""
+                const nativeFetch = window.fetch.bind(window);
+                window.observedTurns = [];
+                window.fetch = async function(...args) {
+                  const r = await nativeFetch(...args);
+                  if (new URL(r.url).pathname === "/turn") {
+                    window.observedTurns.push(r.clone().text());
+                  }
+                  return r;
+                };
+            """)
             page = context.new_page()
             page.set_default_timeout(120000)
             page.on("pageerror", lambda error: errors.append(str(error)))
@@ -140,9 +153,15 @@ def exercise(room, dest):
                     '[data-mode="' + ("illustrate" if op == "fields" else "ask") + '"]'
                 ).first.click()
                 page.locator("#query").fill(text)
+                count = page.evaluate("window.observedTurns.length")
                 with page.expect_response(url + "turn") as response:
                     page.locator("#quote_fields" if op == "fields" else "#send").click()
-                payload = response.value.body()
+                assert response.value.ok
+                wait_for_ready(page)
+                assert page.evaluate("window.observedTurns.length") == count + 1
+                payload = page.evaluate(
+                    "(i) => window.observedTurns[i]", count
+                ).encode()
                 c.install(dest / f"response-{j}.jsonl", lambda f: f.write(payload))
                 last = c.orjson.loads(payload.splitlines()[-1])
                 if last["event"] != "done":
@@ -224,7 +243,8 @@ def main(pin):
     )
     import torch
 
-    torch.cuda.set_per_process_memory_fraction(0.94)
+    # The shared Sightline lease sets the 94% limit on entry.
+    assert not torch.cuda.is_initialized()
     dest = s.W / "desk"
     dest.mkdir(mode=0o700, exist_ok=False)
     t = monotonic()

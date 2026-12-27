@@ -22,6 +22,8 @@ python -m equisymbol.workbench
 
 For a full checkout with the dependencies already installed, run just the last command. If you keep the backbone elsewhere, pass `--folder PATH`. When the address appears, open [the reading desk](http://127.0.0.1:8198/) in a browser on the same computer. This address belongs to the local server. Keep the process open while reading, then press Ctrl+C to release the card.
 
+On the workstation with the local book collection, run `ilm-visual` in a terminal and open the address it prints. With no attachment, choose **Illustrate → Quote entry**. Try **请摘出「馬」的甲骨文原图和英文释义。** The reader uses the printed question to find an entry, then quotes the drawing and the English line as a single stream. You can save **EQG ↓** and reopen it. Check the heading and the highlighted rows. A missing heading gives an empty response here. You can still use **Send** for an ordinary question. This option needs the local [book collection and fitted writer](../evidence/stream-v1/field-alphabet/).
+
 ## Choose what to read
 
 | Your question | What to do |
@@ -69,3 +71,5 @@ Use a PDF or a folder of page images. The book and course are independent. Omit 
 启动后，在本机浏览器打开终端显示的地址。直接打字就能提问，也可以粘贴一段文字、打开照片或载入 EQG 字形流。问表格中的数字时可选“读小字”。要从段落里找答案，将段落设为来源，再单独输入问题。保留原图，核对人名、数字和引文。
 
 想查看一个字的古文字形时，清空附件，进入图解模式，按顺序写出想看的字形，点“按名取图”。这个按钮只返回图册中的字形，最多三张。把回答设为来源，就能对着原图追问。模型有时会读错字头或顺序，图册也有缺项。没有字符编码的图形依然可以随 EQG 保存和重读。
+
+本机安装了词典和相应权重时，运行 `ilm-visual`，在图解模式中点“图文摘录”。试试“请摘出「馬」的甲骨文原图和英文释义。”模型会把原图和英文释义放在同一条字形流里。找不到词条时它会留空。要问普通问题，可以直接点“发送”。
