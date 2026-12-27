@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原句 · EquiSymbol</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/desk.css">
+</head>
+<body>
+<header><a href="/" class="brand"><span class="seal" aria-hidden="true">引</span><strong>EquiSymbol</strong><span class="rule"></span><span data-en="Quotation reader">原句</span></a>
+<div class="controls"><span id="connection" data-en="Opening…">正在连接…</span><a id="lang" href="/?lang=en" hreflang="en">English</a></div></header>
+<main>
+<section class="hero"><div><h1 data-en="Ask the page">向原文提问</h1>
+<p data-en="Write a question in Chinese. Inspect the exact marks the reader chose.">用中文提问，查看模型从原文中选出的字形。</p></div>
+<div id="tag"></div></section>
+<div class="panes">
+<form id="reader" autocomplete="off">
+<div class="step"><label for="passage" data-en="Passage">原文</label><button type="button" id="example" class="link" data-en="Try an example">试用示例</button></div>
+<div class="editor">
+<textarea id="passage" rows="7" maxlength="4096" aria-describedby="support" placeholder="在此输入或粘贴中文段落…" data-hint="Type or paste a passage in Chinese…"></textarea>
+<div id="passageFile" class="file" hidden></div>
+<div class="tools"><label class="attach" tabindex="0" role="button"><input type="file" hidden id="pFile" accept="image/jpeg,image/webp,image/png,.eqg,.json"><span data-en="＋ Open">＋ 打开</span></label>
+<button id="clearP" type="button" class="subtle" data-en="Clear">清空</button></div></div>
+<div id="support" data-en="Type, paste an image, or open a photo, EQG stream or token ID array (JSON).">输入文字、粘贴图片，或打开照片、EQG 字形流、JSON 编码数组。</div>
+<label id="formOnly" hidden class="opt"><input type="checkbox" id="combined"><span data-en="The photo includes both passage and labelled question">照片已包含标注的原文和问题</span></label>
+<fieldset id="questionBox">
+<div class="step"><label for="ask" data-en="Question">问题</label><button type="button" class="link" id="other" hidden data-en="Ask another">换个问题</button></div>
+<div class="editor"><textarea id="ask" rows="2" maxlength="512" placeholder="你想从这段话中找到什么？" data-hint="What would you like to find?"></textarea>
+<div id="askFile" class="file" hidden></div>
+<div class="tools"><label class="attach" tabindex="0" role="button"><input id="qFile" type="file" accept="image/jpeg,image/webp,image/png,.eqg,.json" hidden><span data-en="＋ Open">＋ 打开</span></label>
+<button id="clearQ" type="button" class="subtle" data-en="Clear">清空</button></div></div></fieldset>
+<div class="send"><button type="submit" class="main" id="send" disabled><span data-en="Find the quotation">摘录原句</span> <b>↗</b></button>
+<span>Ctrl + Enter</span></div></form>
+<section class="result" aria-labelledby="heading">
+<div class="step"><h2 id="heading" data-en="Selected ink">原文字形</h2><span id="timing"></span></div>
+<div id="notice" role="status" aria-live="polite">
+<div class="quote" aria-hidden="true">“</div><h3 id="message" data-en="The reader is ready">等待提问</h3>
+<p id="tip" data-en="The answer will show the original shapes, including marks with no character code.">答案保留原来的笔画，包括没有字符编码的形状。</p></div>
+<div id="reply" hidden>
+<div id="strip"><img alt="原文字形" id="marks"></div>
+<div id="links"><a id="savePNG" download="quote.png">PNG ↓</a><a id="saveEQG" download="quote.eqg">EQG ↓</a><button type="button" id="repeat" class="link" data-en="Use as passage">用作原文</button></div></div>
+<div id="paper" hidden>
+<div class="step"><h3 data-en="On the page">原文位置</h3><label id="boxing" class="opt"><input type="checkbox" id="overlay"><span data-en="Show cuts">显示切分</span></label></div>
+<div id="frame"><canvas id="drawing" role="img" aria-label="原文位置"></canvas></div>
+<div class="foot"><span id="count"></span><a id="saveJSON" download="positions.json" data-en="Coordinates ↓">坐标 ↓</a></div>
+</div>
+</section></div>
+<footer><p id="rule"></p><p data-en="Processes each request on this computer. Check important answers against the source.">仅在本机处理。重要信息请核对原文。</p></footer>
+</main>
+<script src="/desk.js"></script>
+</body></html>

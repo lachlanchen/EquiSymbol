@@ -1,0 +1,9 @@
+# Quoting from the local desk
+
+Exercise the full offline browser interface with the [whole-interval reader](../whole-intervals/protocol.md) and its [empty alternative](../empty-interval/protocol.md). Require a verified decision before an unaided application launch. An explicit study switch may restore a failed arm and the client must identify it. Both models use the same printed entrance. Inspect every output using its original source address. The workstation holds the weights privately.
+
+## Four visible pages
+
+Use the [eight fixed questions and accepted readings](../../../research/ink_span/desk_check.py) already used in the first interface check, including its errors. Do not adapt any question after getting an answer. In the first question on each page also change the decisive part of the passage while retaining the question. Replace 下午四点 with 下午三点, 自然博物馆 with 历史博物馆, 昆明 with 西安, and 郵局對面 with 公園旁邊. Accept 三点 or 下午三点, 历史博物馆, 西安, and 公園旁邊 respectively. A missing-evidence request on each original page asks 市图书馆哪一年建成？, 陈老师带了几个学生？, 研究小组有多少成员？ or 李先生幾歲？. Only an explicit empty decision earns credit on those. Keep counts separate. A changed picture is not necessarily a correct answer.
+
+The first typed case on the original library page anchors a replay from both inputs as two photos, two glyph streams and two ID arrays. Re-open the first complete quoted stream as a new input without a text conversion. Check that every downloaded packet retains its addresses and every returned picture matches its stream. Keep the exact screenshot of the first positive request and the first negative request even if a model fails. Confirm a small screen fits horizontally. Verify closure of the loopback socket. Use one CPU core with no CUDA visibility, 5 GiB of host memory with zero swap, 20 minutes per reader. These authored examples test interaction and save fidelity. Infer model quality from the larger external panels separately.
