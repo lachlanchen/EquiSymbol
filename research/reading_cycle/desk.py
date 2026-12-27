@@ -13,6 +13,7 @@ import torch
 from equisymbol import leaf, logic
 from equisymbol.leaf.server import Application
 from equisymbol.branches import forms
+from research.branch_reading.seal import verify
 from . import study as a
 from .study import c
 
@@ -68,7 +69,7 @@ def trial(desk, cards, ask=None):
             options = cards["options"]
             expected = options.index(cards["correct_first_to_last"][i][j])
             for k in (0, 1):
-                picture, _ = forms.print_page([p, q, *options], k)
+                picture, bands = forms.print_page([p, q, *options], k)
                 result = desk.read(p, q, options, fixed=k == 0)
                 report = result.report
                 hashes = report["hashes"]
@@ -79,7 +80,9 @@ def trial(desk, cards, ask=None):
                     print=k,
                     expected=expected,
                     choice=index,
-                    correct=index == expected,
+                    right_index=index == expected,
+                    complete_ink=False,
+                    correct=False,
                     status=report["status"],
                     ms=report["ms"],
                     hashes={},
@@ -97,6 +100,18 @@ def trial(desk, cards, ask=None):
                         assert c.digest(data) == hashes[name]
                         rec["hashes"][name] = hashes[name]
                         images[hashes[name] + Path(name).suffix] = data
+                    rec["complete_ink"] = verify(
+                        dict(
+                            report["decision"],
+                            packet=hashes["answer.eqg"],
+                            answer=hashes["answer.png"],
+                        ),
+                        picture,
+                        bands,
+                        lambda sha, ext: images[sha + ext],
+                        "full",
+                    )
+                    rec["correct"] = rec["right_index"] and rec["complete_ink"]
                 if ask is not None:
 
                     def compare(value):
@@ -155,6 +170,7 @@ def main(pin):
         a.path("seal"),
         a.path("write"),
         *(a.path(k) for k in a.STUDENTS),
+        a.b.R / "seal.py",
         root / "logic.py",
         root / "united.py",
         *(
