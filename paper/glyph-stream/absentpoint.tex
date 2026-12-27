@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{When the subject disappears}
+A request for two historical drawings can become impossible when one mark disappears. We replaced the subject with a second character, then erased it. Attention to the last site in a white margin had probability \(q\) on the erased request and \(r,t\) on the two intact requests. A fixed response has \(q(1-r)(1-t)\leq 4/27\). The \sourcefile{research/formal/AbsentPoint.lean}{excess above this bound} gives a lower bound on \((q-r)_+ +(q-t)_+\), so it certifies a change in attention. It leaves open what the reader actually returns.
+
+\microheading{Controlled training}
+Two readers with 247,430 parameters saw 32,768 triplets in eight passes. Both learned the two locations and caption order. Only one learned a location on the empty request. For each of 96 new subjects we required both drawings in both orders. The last column counts incorrect issues after erasure.
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+Question & Reader & Plain & Serif & Both & Erased\\
+\midrule
+\rowsfrom ./xabsentpoint.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\ink{.64\linewidth}{blank-15-standard-input}\quad\ink{.17\linewidth}{blank-15-standard-answer}\\[1.3ex]
+\ink{.64\linewidth}{blank-63-erased-input}\quad\ink{.17\linewidth}{blank-63-erased-answer}
+\end{center}
+
+Above is the first Chinese success. Below, the first new false issue follows erasure of the subject just before the final full stop. The control withheld the drawings. The trained margin changed attention in the intended direction on 30 of 96 Chinese triples. Both intact answers and correct withholding occurred on 42 triples, down from 56. The paired reduction in false issues was negative, $-8.3$ percentage points (95\% interval $-22.9$ to $+6.3$). The test failed. The \sourcefile{evidence/stream-v1/absent-point/examples.json}{source records} give the original public-domain drawings.
+\clearpage

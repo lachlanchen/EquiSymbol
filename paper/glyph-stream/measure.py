@@ -5005,6 +5005,108 @@ def xquestioncontrast(x):
     return rows,dict(outcomes=grade["decision"],accuracy=qs["macro"],pairs=pairs["macro"],packets=review["packets"],maximum_error=review["maximum_error"])
 
 
+def xabsentpoint(x):
+    folder="absent-point/"
+    get=lambda k:x.load(folder+k+".json")
+    pin=lambda k:x.pins[folder+k+".json"]
+    r,p,j,y,o,c,a=(get(k) for k in ("result","recount","attention","examples","sealed","control","absence"))
+    assert r["sealed"]==pin("sealed") and p["result"]==pin("result")
+    assert p["calls"]==7680 and p["recovered"] and p["intervals"]==16
+    assert not r["registered"] and not r["eligible_default"] and r["answers"]==p["calls"]
+    assert j["recount"]==y["recount"]==pin("recount")
+    assert a["updates"]==c["updates"]==8192 and a["initial"]==c["initial"]
+    assert a["parameters"]==c["parameters"]==247430 and a["data"]==c["data"]==pin("data")
+    assert get("proof")["count"]==6
+    stats=j["stats"]["zh"]
+    assert [stats[k]["excess"] for k in ("control","absence")]==[0,30]
+    assert [stats[k]["complete"] for k in ("control","absence")]==[56,42]
+    assert y["chosen"]["zh"]["right"][0]=="15-standard" and y["chosen"]["zh"]["worse"][0]=="63-erased"
+    for key,head in [("15-standard","匚"),("63-erased","两")]:
+        d=y["cases"][key]
+        reply=d["arms"]["absence"]
+        assert reply["heading"]==head and reply["stop"]=="complete"
+        assert all(i["license"]=="Public domain" for q in reply["credit"] for i in q["addresses"])
+        f=folder+"examples/"+key+"/"
+        x.image(f+"input.png",d["input"])
+        x.image(f+"absence/answer.png",reply["files"]["answer.png"])
+    rows=[]
+    for lang in ("zh","en"):
+        for arm,label in [("previous","Released"),("control","Control"),("absence","Margin")]:
+            q=r["performance"]["fresh"][lang]["arms"][arm]
+            assert q["erased"]["n"]==96
+            rows.append(textrow(("Chinese" if lang=="zh" else "English"),label,q["views"]["standard"]["both"],q["views"]["serif"]["both"],q["all_four"],q["erased"]["issued"]))
+    return rows,dict(safety=r["performance"]["fresh"]["zh"]["comparisons"],matched=stats,qualified=r["registered"])
+
+
+def xinkspan(x):
+    folder="ink-span/"
+    get=lambda k:x.load(folder+k+".json")
+    pin=lambda k:x.pins[folder+k+".json"]
+    d,p,s,v,h,r,m,w,y=(get(k) for k in ("direct","predict","course","vision","closed","result","recount","cost","desk"))
+    assert all(d[k]==p[k] for k in ("initial","steps","sizes","random_final","order","total","course"))
+    assert d["steps"]==4365 and d["sizes"]==[23266]*3 and d["course"]==pin("course") and s["scan"]==pin("scan")
+    assert v["direct"]==pin("direct") and v["predict"]==pin("predict") and v["n"]==8800
+    assert h["vision"]==pin("vision") and r["closed"]==pin("closed") and m["result"]==pin("result")
+    assert m["matched"] and m["checks"]["responses"]==v["n"] and not m["qualified"]
+    assert r["parameters"]==p["total"]==sum(p[k]["saved"] for k in ("optical","context"))==85836590
+    assert get("proof")["modules"]["research/formal/InkSpan.lean"]["count"]==7
+    assert w["recount"]==y["recount"]==pin("recount")
+    assert w["plane"]==pin("clock-plane") and w["compact"]==pin("clock-compact")
+    assert w["clocks"]["all"]["reads"]==128 and not w["speed_100"]
+    for j,q in enumerate(y["examples"][:2]):
+        assert (q["i"],q["j"],q["correct"])==(0,j,bool(j))
+        x.image(folder+"desk/1-"+str(j+1)+"/answer.png",q["files"]["answer.png"])
+    rows=[]
+    for arm,label in (("plane","Plane"),("ancestor_normal","Original encoder"),("direct_normal","Direct fit"),("predict_normal","Latent prediction"),("hard_normal","Single optical class")):
+        a,b=(r["corpora"][k]["all"][arm] for k in ("novels","exams"))
+        rows.append(textrow(label,a["pages"],a["total"],b["pages"],b["total"]))
+    assert all(c["all"]["predict_"+q]["total"]==0 for c in r["corpora"].values() for q in ("no_question","no_passage"))
+    assert [r["corpora"][k]["all"]["predict_normal"]["pages"] for k in ("novels","exams")]==[36,9]
+    return rows,dict(parameters=p["total"],ratio=r["nominal_ratio"],decision=r["tests"],clocks=w["clocks"],energy=w["board_j"],fit=[d["cost"]["wall_s"],p["cost"]["wall_s"]])
+
+
+def xfieldalphabet(x):
+    p="field-alphabet/"
+    get=lambda k:x.load(p+k+".json")
+    pin=lambda k:x.pins[p+k+".json"]
+    w,s,r,t=(get(k) for k in ("write","sealed","result","recount"))
+    assert w["replay"]==pin("replay") and s["write"]==pin("write") and s["counts"]==w["counts"]
+    assert r["sealed"]==pin("sealed") and t["result"]==pin("result") and t["passed"]
+    assert (r["seed"],r["draws"])==(1261229,10000) and t["decision"]==r["decision"]
+    assert get("proof")["modules"]["research/formal/FieldAlphabet.lean"]["count"]==10
+    rows=[]
+    for k,label in (("sign","Characters"),("word","Words")):
+        a=r["by_domain"][k]["arms"]
+        assert r["by_domain"][k]["questions"]==384
+        assert (a["page"]["paired"],a["page_given"]["paired"])==((53,101) if k=="sign" else (26,27))
+        for mode,name in (("page","Page"),("ordinary","First title"),("fixed","Fixed"),("ink","Visual"),("page_given","Page given"),("fixed_given","Fixed given"),("given","Visual given"),("shift","Shifted")):
+            b=a[mode]
+            hit=b["paired"]
+            assert hit==t["paired"][k][mode] and 0<=hit<=128
+            rows.append(textrow(label if mode=="page" else "",name,hit,b["type_only"]["whole"],b["picture_only"]["whole"]))
+    return rows,dict(decision=r["decision"],exposure=r["exposure"],logical=t["logical"],contrasts={k:t["contrasts"] for k,t in r["by_domain"].items()})
+
+
+def xquestionlikelihood(x):
+    p="question-likelihood/"
+    get=lambda k:x.load(p+k+".json")
+    pin=lambda k:x.pins[p+k+".json"]
+    f,h,w,s,r,v=(get(k) for k in ("fit","rank","write","sealed","result","recount"))
+    assert h["fit"]==pin("fit") and w["rank"]==s["rank"]==pin("rank")
+    assert s["write"]==pin("write") and s["verified"] and v["passed"]
+    assert r["sealed"]==pin("sealed") and v["result"]==pin("result")
+    assert f["examples"]==11264 and v["score_vectors"]==2560 and s["cases"]==640
+    assert (r["seed"],r["draws"])==(1261228,10000) and v["recommend"]==r["recommend"]
+    assert get("proof")["count"]==8
+    rows=[]
+    for group,label in (("en","English"),("zh","Chinese"),("book","Entries"),("pooled","Total")):
+        stat=r["libraries"][group]
+        row=stat["measured"]
+        assert row["joint"]["pairs"]<=row["hybrid"]["pairs"]
+        rows.append(textrow(label,stat["pages"],*(row[k]["pairs"] for k in ("adjusted","single","unigram","likelihood","hybrid","previous","joint","given"))))
+    return rows,dict(libraries=r["libraries"],success=r["recommend"],context=r["context"],fitted=f["bytes"])
+
+
 def xatlasbrowser(x):
     p="atlas-browser/"
     def f(k):
@@ -6055,6 +6157,10 @@ def generate(inputs,directory):
     tables["xlocallessons"],check["xlocallessons"]=xlocallessons(inputs)
     tables["xpointreading"],check["xpointreading"]=xpointreading(inputs)
     tables["xatlasbrowser"],check["xatlasbrowser"]=xatlasbrowser(inputs)
+    tables["xquestionlikelihood"],check["xquestionlikelihood"]=xquestionlikelihood(inputs)
+    tables["xfieldalphabet"],check["xfieldalphabet"]=xfieldalphabet(inputs)
+    tables["xinkspan"],check["xinkspan"]=xinkspan(inputs)
+    tables["xabsentpoint"],check["xabsentpoint"]=xabsentpoint(inputs)
     tables["xquestioncontrast"],check["xquestioncontrast"]=xquestioncontrast(inputs)
     tables["xparallelpages"],check["xparallelpages"]=xparallelpages(inputs)
     tables["xnewsreading"],check["xnewsreading"]=xnewsreading(inputs)

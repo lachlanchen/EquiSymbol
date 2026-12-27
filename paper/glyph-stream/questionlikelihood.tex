@@ -1,0 +1,25 @@
+\clearpage
+\suppheading{How much of a question comes from the page?}
+The reader can find a common instruction on the wrong page. We learned how predictable each printed shape is from its predecessors. We used the 11,264 training questions and suffixes up to length four. Shapes are identified by their actual pixels and dimensions.
+
+\microheading{A sum over all starts, lengths and histories}
+The reader may write the next mark from its background distribution or copy up to eight consecutive marks from the candidate page. A copy starts with probability $1/32$. We choose length uniformly, then start uniformly where it fits. If the selected length is impossible, we draw a single background mark. At a given history let $p_{ik}$ be the one-step probability of matching the next $k$ marks with a jump of length $k$. Let $b_i$ be the background probability of the whole suffix. For a question of length $n$ the ratio $Z$ of the two suffix probabilities satisfies
+\[
+Z_n=1,\qquad Z_i=\sum_k p_{ik} \frac{b_{i+k}}{b_i} Z_{i+k}.
+\]
+Each landing at $i$ has the same visible history. The \sourcefile{research/formal/QuestionLikelihood.lean}{proof} verifies the change of measure. We divide $Z_0$ by the square of the earlier image rank. Because the rank also uses the question, this is a score without a claim of independent prior evidence.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Pages & $n$ & Image & One & Zero & Runs & Full & Before & After & Given\\
+\midrule
+\rowsfrom ./xquestionlikelihood.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+One copies a single mark. Zero omits the history from the background. Runs omits image rank. The first five measures require finding the page twice. Before and After require the right page and both answers, without and with the new score. Given supplies the right page. For 320 pages the reader found 168 twice, up from 122 (gain 14.4 percentage points, paired 95\% interval 9.4 to 19.4). Requiring the page and both answers gave 88 pairs, up from 70 (5.6 points, 2.2 to 9.1).
+
+Chinese stayed at nine pairs against 32 given the page, below the required half. Of 401 repeated inputs, seven answers changed. Retaining earlier replies on identical inputs gave 89 pairs. Scoring the saved copies took 6.95 CPU seconds. Producing them had taken 575 seconds including setup on one RTX 4090 D. Writing the 640 new answers took 219 seconds. We repeated the earlier 640 questions and sampled whole pairs within each collection 10,000 times. The intervals describe these collections.
+\clearpage
