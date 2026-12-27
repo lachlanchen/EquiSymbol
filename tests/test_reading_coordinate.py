@@ -94,3 +94,53 @@ def test_query_belongs_to_physical_crossing():
     assert len(boxes) == 66
     assert query.flatten().tolist() == [0, 2] * 33
     assert all(image.crop(box).getextrema()[0] == 0 for box in boxes)
+
+
+def test_interval_recount():
+    from research.reading_coordinate import grade, recount, study
+    from collections import defaultdict
+    from itertools import product
+
+    items = defaultdict(list)
+    checks = {}
+    for i, j, v in product(range(64), range(2), ("sans", "ming", "reference")):
+        for mode in ["source"] if v == "reference" else ["source", "erased"]:
+            answers = {arm: ((i + j + k) % 3 == 0) for k, arm in enumerate(study.ARMS)}
+            row = dict(
+                corpus="screen",
+                i=i,
+                j=j,
+                view=v,
+                mode=mode,
+                face=v,
+                source="fixture",
+                arms={
+                    k: dict(correct=value, status="complete", possible=True)
+                    for k, value in answers.items()
+                },
+            )
+            checks[recount.address(row)] = answers
+            part = grade.part(row)
+            items[part].append(row)
+            if part == "browser":
+                items[v].append(row)
+    err, n = recount.check_arrays(
+        recount.recalc(checks), grade.group(items), study.SEED
+    )
+    assert n == 30 and err < 1e-13
+
+
+def test_enlargement_is_lossless_at_pixel_level():
+    from research.reading_coordinate import grade, release
+    from research.ink_span.sheets import Mark
+    from research.screen_glass.grade import exact
+
+    im = Image.new("L", (64, 32), 255)
+    im.paste(11, (3, 1, 11, 11))
+    im.paste(110, (35, 1, 43, 11))
+    marks = [Mark("x", (0, 0, 32, 32), 1, 0), Mark("y", (32, 0, 64, 32), 1, 1)]
+    _, only = list(grade.masks(im, marks, [(0, 1)], True))[0]
+    photo = np.asarray(release.zoom(im).convert("RGB"))
+    d = dict(status="complete", passage=[[0, 0, 48, 48], [48, 0, 96, 48]], span=[0, 1])
+    assert exact(only, photo, d) == (True, True)
+    assert exact(only, photo, d | dict(span=[1, 2])) == (False, True)
