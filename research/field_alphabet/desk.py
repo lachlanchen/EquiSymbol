@@ -94,6 +94,15 @@ def replay(dest, reader, r):
     return trials
 
 
+def wait_for_ready(page):
+    until = monotonic() + 60
+    while monotonic() < until:
+        if page.evaluate("typeof ui !== 'undefined' && ui.ready && !ui.busy"):
+            return
+        page.wait_for_timeout(40)
+    raise TimeoutError("Local reading room did not become ready")
+
+
 def exercise(room, dest):
     url = f"http://127.0.0.1:{room.server_port}/"
     records = []
@@ -123,7 +132,7 @@ def exercise(room, dest):
             page.set_default_timeout(120000)
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)
-            page.wait_for_function("ui.ready && !ui.busy")
+            wait_for_ready(page)
             parts = page.evaluate("ui.model.components")
             assert parts["field_writer"] == 6590465 and parts["field_locator"] > 0
             for j, (op, text) in enumerate(CASES):
@@ -139,7 +148,7 @@ def exercise(room, dest):
                 if last["event"] != "done":
                     raise RuntimeError(last.get("message", "request failed"))
                 result = last["answer"]
-                page.wait_for_function("!ui.busy")
+                wait_for_ready(page)
                 assert (result["mode"] == "fields") == (op == "fields")
                 file = dest / f"example-{j}.png"
                 page.screenshot(path=file, full_page=True)

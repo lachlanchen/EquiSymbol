@@ -57,6 +57,7 @@ def setup(arm, train):
         # Match the standard publisher process on the larger network.
         torch.set_float32_matmul_precision("highest")
         with language.open_model() as owner:
+            assert torch.cuda.device_count() == 1 and "4090" in torch.cuda.get_device_name(0)
 
             def call(image):
                 a = passage.read(owner, image, arm="plane")
@@ -105,7 +106,9 @@ def main(arm, digest):
             s.EYE,
         ]
     )
-    t, b = s.begin(
+    from research.ink_span import lease
+    admission = lease.begin if arm == "plane" else s.begin
+    t, b = admission(
         stage,
         s.R / "clock.py",
         s.A / "clock.md",

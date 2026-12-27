@@ -7,7 +7,7 @@ from threading import Thread
 from time import monotonic
 
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import torch
 from equisymbol.ink_span import desk, __main__ as cli
 from equisymbol.ink_span.surface import Surface
@@ -181,7 +181,8 @@ def browser(url):
             errors = []
             p.on("pageerror", lambda x: errors.append(str(x)))
             p.goto(url)
-            p.wait_for_function("Boolean(application)")
+            expect(p.locator("#example")).to_be_enabled()
+            assert p.evaluate("Boolean(application)")
             p.set_default_timeout(60000)
             examples = []
             first = None
@@ -198,7 +199,7 @@ def browser(url):
                     response = out.value
                     assert response.ok
                     payload = response.json()
-                    p.wait_for_function('!document.getElementById("run").disabled')
+                    expect(p.locator("#run")).to_be_enabled(timeout=60000)
                     images = output(payload, OUT / f"{i+1}-{j+1}")
                     mask, record = validate(images)
                     prediction, ok = grade(mask, passage, want)

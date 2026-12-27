@@ -41,6 +41,7 @@ def engine(arm, pins):
 
         torch.set_float32_matmul_precision("highest")
         with language.open_model() as owner:
+            assert torch.cuda.device_count() == 1 and "4090" in torch.cuda.get_device_name(0)
 
             def run(im, view):
                 r = passage.read(owner, im, spacing=view == "reference", arm="plane")
@@ -98,7 +99,9 @@ def main(arm, panel, trained, predicted):
             menu,
             *(Path(k[1:]) for k in menu.read_text().splitlines() if k.startswith("/")),
         ]
-    t, b = g.begin(
+    from research.ink_span import lease
+    admission = lease.glass if arm == "plane" else g.begin
+    t, b = admission(
         arm,
         g.R / "collect.py",
         g.R / "glass.py",
