@@ -71,16 +71,17 @@ class Model(nn.Module):
     def read(self, image, question=None, *, auto=False, hard=False):
         """Pass one labelled page or a passage and a separate picture of the question."""
 
-        def encode(picture):
+        def encode(picture, mode):
             return camera.scan(
-                self.optical, self.language.directions, picture, auto=auto, hard=hard
+                self.optical, self.language.directions, picture, auto=mode, hard=hard
             )
 
-        doc = encode(image)
+        passage_mode, ask_mode = (auto, auto) if isinstance(auto, bool) else auto
+        doc = encode(image, passage_mode)
         if question is None:
             p, q, cuts = camera.separate(self.optical, doc)
         else:
-            p, q, cuts = doc, encode(question), None
+            p, q, cuts = doc, encode(question, ask_mode), None
         if not len(p) or not len(q):
             return Answer(
                 "no_passage" if not len(p) else "no_question", p.boxes, q.boxes, cuts

@@ -231,3 +231,38 @@ def test_independent_physical_attribution():
                 == (span in target)
                 == grade.exact(candidates, cuts, span)[0]
             )
+
+
+def test_common_surface_and_original_glyphs():
+    from equisymbol.ink_span.surface import Surface
+    from radial.ilm.tokens import vocabulary, lexicon
+    from radial.stream_folio import Glyph, Folio, png
+    from equisymbol.visible_reply import Carrier
+
+    message = "小河里有三条鱼。"
+    typed = Surface.typed(message)
+    numbers = Surface.tokens(vocabulary().encode(message))
+    source = Folio(
+        tuple(Glyph.from_image(draw.tile(c, "proportional")) for c in message)
+    )
+    glyphs = Surface.glyphs(Carrier.make(lexicon(), source).payload)
+    photo = Surface.photo(png(typed.picture))
+    assert all(
+        t.picture.tobytes() == typed.picture.tobytes() and not t.adaptive
+        for t in (numbers, glyphs, photo)
+    )
+    novel = Image.new("RGB", (13, 32), "white")
+    novel.putpixel((7, 12), (1, 48, 3))
+    mark = Folio((Glyph.from_image(novel),))
+    q = Surface.glyphs(Carrier.make(lexicon(), mark).payload)
+    assert q.picture.crop((0, 0, 13, 32)).tobytes() == novel.tobytes()
+
+
+def test_photo_without_manual_baselines():
+    a = np.zeros((121, 300), dtype=np.uint8)
+    a[7:31, 48:200] = 200
+    a[59:86, 7:29] = 177
+    regions = camera.auto_lines(Image.fromarray(255 - a))
+    assert len(regions) == 2
+    assert all(z.shape[0] == 32 and z.shape[1] % 4 == 0 for z, _, _, _ in regions)
+    assert regions[0][2] <= regions[1][1]
