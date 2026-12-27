@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{The reader can start before the letters are cut}
+To return the original ink we need the boundaries of every selected mark. To choose its place we need only the ordered vectors at the detected centres. Once the optical model has located those vectors and the regions of the page, the GPU can start answering. Meanwhile the CPU finds the cuts. No previously seen text, attention state or page answer is retained for the next request.
+
+\microheading{An execution test}
+All three methods use the complete-interval reader. A training-only profile of 32 pictures suggested overlapping the two computations. A second implementation also pads the sequence to a stored execution plan. On 1,100 photographs and 2,200 erasures both alternatives returned identical positions, visible glyphs and status. Concurrent execution preserved all scores. Padded replay changed 321 scores, by at most 0.039. The latter missed the timing criterion against the ordinary path.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Execution & Seconds & Board J & Ratio & 95\% interval\\
+\midrule
+\rowsfrom ./xlatecuts.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+We measured 128 individual requests in three rotating passes, from decoded photograph to full answer, and took each method's middle total. Ratios divide Plane's earlier 99.837 seconds for those same photographs by the new wall times on the same board. Energy includes concurrent activity. Concurrent cuts saved 32.3\% of ordinary time. The paired speed ratio against Plane was 89.05 (81.44 to 96.42) for novels and 105.89 (94.86 to 116.89) for exams. The reader scored 71/128 against 75/128 for Plane. Both speed and quality criteria for a hundredfold gain remain unmet.
+
+\microheading{An interactive check}
+In \href{https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/quote-desk}{two browser runs} the interval and empty-answer readers each passed seven of eight earlier questions. Both read the closing time correctly but gave the storage city as the collection site. The empty-answer reader followed three of four edits and withheld on four unsupported questions. The first quotation was identical from typed input, token arrays, photos and reopened glyphs. These are interface checks on short authored notices.
+\clearpage

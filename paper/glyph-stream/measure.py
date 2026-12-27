@@ -5038,6 +5038,97 @@ def xabsentpoint(x):
     return rows,dict(safety=r["performance"]["fresh"]["zh"]["comparisons"],matched=stats,qualified=r["registered"])
 
 
+def xlatecuts(x):
+    g=lambda a:x.load(a+".json")
+    pin=lambda a:x.pins[a+".json"]
+    y=lambda k:"late-cuts/"+k
+    p,t,r=[g(y(k)) for k in ("plan","calls","result")]
+    b,o=[g("quote-desk/"+k) for k in ("whole","empty")]
+    assert r["prior"]==pin("ink-span/cost")
+    assert t["plan"]==pin(y("plan")) and r["calls"]==pin(y("calls"))
+    assert p["trial"]==t["trial"]==pin(y("queued"))
+    assert t["proof"]==r["proof"]==pin("whole-intervals/recount")
+    assert r["tests"]["concurrent"]["same"]==r["tests"]["joined"]["same"]==3300
+    assert r["tests"]["concurrent"]["nonidentical"]==0 and r["tests"]["joined"]["nonidentical"]==321
+    assert r["primary"]==p["primary"]=="concurrent"
+    assert r["metrics"]["concurrent"]["option"] and not r["metrics"]["joined"]["option"]
+    assert all(d["calls"]==20 and d["replayed"] for d in (b,o))
+    assert b["counts"]==dict(first=3,second=4,edit=2,missing=0)
+    assert o["counts"]==dict(first=3,second=4,edit=3,missing=4)
+    rows=[]
+    for k,name in [("base","Ordinary"),("concurrent","Concurrent"),("joined","Padded replay")]:
+        m=r["metrics"][k]
+        test=m["metrics"]["all"]
+        assert r["clocks"][k]["same"]==384 and m["same_device"] and not m["speed_100"]
+        assert abs(test["vs_plane"]["total"]-t["elapsed"][k][m["middle"]])<1e-10
+        a=test["vs_plane"]
+        rows.append(textrow(name,format(a["total"],".3f"),format(m["joules"],".1f"),format(a["estimate"],".2f")," to ".join(format(v,".2f") for v in a["interval"])))
+    return rows,dict(arm=r["metrics"]["concurrent"],user_cases=[b["counts"],o["counts"]])
+
+
+def xscreenglass(x):
+    sg="screen-glass/"
+    rc="source-cuts/"
+    get=lambda f,k:x.load(f+k+".json")
+    pin=lambda f,k:x.pins[f+k+".json"]
+    old,check,fit=[get(sg,u) for u in ("result","recount","fit")]
+    out,seal,r,q=[get(rc,u) for u in ("outputs","seal","result","recount")]
+    assert check["matched"] and check["result"]==pin(sg,"result") and check["responses"]==1664
+    assert check["shading"]["changed"]==0 and fit["steps"]==4096 and fit["marks"]==6291456
+    assert not old["supported"] and not old["parity"]
+    assert q["matched"] and q["responses"]==640 and q["result"]==pin(rc,"result")
+    assert r["seal"]==pin(rc,"seal") and seal["outputs"]==pin(rc,"outputs")
+    assert seal["unchanged_decisions"]==out["n"]==640 and r["previous"]==pin(sg,"recount")
+    assert q["paired"]==r["paired"]
+    assert old["totals"]["adapted"]==r["totals"]["previous"]
+    rows=[]
+    for arm,title in [("basic","Initial eye"),("previous","Adapted"),("source","Source cuts"),("plane","Plane")]:
+        rec=(old if arm=="basic" else r)["totals"][arm]
+        s,m,p=(rec["views"][u] for u in ("sans","ming","reference"))
+        assert s["questions"]==m["questions"]==p["questions"]==128
+        rows.append(textrow(title,s["possible"] if arm!="plane" else "--",s["correct"],m["possible"] if arm!="plane" else "--",m["correct"],p["correct"],rec["success"]))
+    return rows,dict(repeated=r["paired"],glass=old["difference"],decision=r["option"])
+
+
+def xemptyinterval(x):
+    f="empty-interval/"
+    get=lambda k:x.load(f+k+".json")
+    pin=lambda k:x.pins[f+k+".json"]
+    z,t,p,u,m,v,r,c=(get(k) for k in ("proof","course","fit","thresholds","pictures","vision","result","recount"))
+    assert c["matched"] and c["result"]==pin("result") and c["qualified"]==r["qualified"]
+    assert r["fit"]==v["fit"]==u["fit"]==m["fit"]==pin("fit")
+    assert r["policy"]==v["policy"]==pin("thresholds") and not u["development_joined"]
+    assert u["state"]==p["state"] and u["thresholds"]==c["thresholds"]
+    assert t["views"]==9200 and t["replay_photos"]==4600 and t["negative_photos"]==2586
+    assert p["steps"]==1725 and p["total"]==85836590 and z["count"]==9
+    rows=[]
+    for k,label in (("original","Prior"),("always","Always"),("confidence","Confidence"),("zero","Zero"),("empty","Empty")):
+        q=r["primary"]["metrics"][k]
+        assert q["positive"]+q["negative"]==v["requests"]
+        rows.append(textrow(label,q["exact"],q["refused"],q["issued"],q["right"],format(q["balanced"]*100,".1f")))
+    return rows,dict(decision=r["checks"],contrasts=r["primary"]["contrasts"],thresholds=c["thresholds"])
+
+
+def xwholeintervals(x):
+    d="whole-intervals/"
+    get=lambda k:x.load(d+k+".json")
+    pin=lambda k:x.pins[d+k+".json"]
+    r,c,a,b,s,v,t,q=(get(k) for k in ("result","recount","point","whole","closed","vision","course","proof"))
+    assert c["matched"] and c["result"]==pin("result") and c["checks"]["responses"]==6600
+    assert r["closed"]==pin("closed") and s["vision"]==pin("vision")
+    assert v["point"]==pin("point") and v["whole"]==pin("whole")
+    assert a["course"]==b["course"]==pin("course") and t["views"]==60422 and t["positions"]==21891287
+    assert q["count"]==9 and all(a[k]==b[k] for k in ("initial","order","random_final","dropout_final","seed","learning_rate"))
+    assert a["steps"]==b["steps"]==11331 and a["total"]==b["total"]==r["parameters"]==85836590
+    assert sum(d["admitted"] for d in t["counts"].values())==46420
+    assert sum(d["competition"] for d in t["counts"].values())==56840
+    rows=[]
+    for key,title in [("plane","Plane"),("previous","Prior"),("point_normal","Endpoints"),("whole_normal","Intervals")]:
+        p,h=(r["corpora"][d]["all"][key] for d in ("novels","exams"))
+        rows.append(textrow(title,p["pages"],p["total"],p["question_both"],h["pages"],h["total"],h["question_both"]))
+    return rows,dict(qualified=r["qualified"],tests=r["tests"],paired={k:v["paired"] for k,v in r["corpora"].items()})
+
+
 def xinkspan(x):
     folder="ink-span/"
     get=lambda k:x.load(folder+k+".json")
@@ -6160,6 +6251,10 @@ def generate(inputs,directory):
     tables["xquestionlikelihood"],check["xquestionlikelihood"]=xquestionlikelihood(inputs)
     tables["xfieldalphabet"],check["xfieldalphabet"]=xfieldalphabet(inputs)
     tables["xinkspan"],check["xinkspan"]=xinkspan(inputs)
+    tables["xwholeintervals"],check["xwholeintervals"]=xwholeintervals(inputs)
+    tables["xemptyinterval"],check["xemptyinterval"]=xemptyinterval(inputs)
+    tables["xscreenglass"],check["xscreenglass"]=xscreenglass(inputs)
+    tables["xlatecuts"],check["xlatecuts"]=xlatecuts(inputs)
     tables["xabsentpoint"],check["xabsentpoint"]=xabsentpoint(inputs)
     tables["xquestioncontrast"],check["xquestioncontrast"]=xquestioncontrast(inputs)
     tables["xparallelpages"],check["xparallelpages"]=xparallelpages(inputs)

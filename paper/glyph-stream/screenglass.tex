@@ -1,0 +1,22 @@
+\mainpage
+\suppheading{What survives a change in line pitch?}
+A reader can locate a word correctly and still return a neighbouring stroke. We used 64 \href{https://github.com/china-ai-law-challenge/CAIL2019}{CJRC} case documents with two extractive questions each, after excluding earlier uses and overlaps with training collections. This is a transcription task. The backbone's earlier exposure to these cases is unknown. Every page was typeset at the reference pitch and by Chromium in Noto Sans CJK SC at 18 pixels and AR PL UMing CN at 26 pixels. The second face was absent from optical fitting.
+
+\microheading{Reaching the answer}
+An interval is available (A) if some legal span of at most 128 detected marks includes exactly the nonwhite answer pixels at the original coordinates. Correct (C) also requires the reader to issue that interval. Print gives C at the reference pitch. Each column through Print has 128 questions. All four counts documents with both answers in both screenshots, out of 64. Plane returns words with exact nonblank spelling and a natural stop. Its output need not follow the estimated cuts.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Reader & Sans A & Sans C & Ming A & Ming C & Print & All four\\
+\midrule
+\rowsfrom ./xscreenglass.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The eye saw 6,291,456 synthetic marks over 4,096 updates (34.09 seconds). We kept the language states fixed. Neither eye passed the four-answer test and neither answered a screenshot correctly with the question erased. We froze all responses before correcting a scoring assumption. Four erasures left six dark pixels belonging to neighbouring glyphs. Separate rendering confirmed the overlap. Counting the change in each colour channel in place of the original ink over those pixels changed no decisions.
+
+\microheading{Cutting at the source}
+Cutting once more on the original colours increased the available answers from 114 to 216 out of 256 and exact returns from 52 to 90 (+14.84 percentage points, paired 95\% interval 9.77 to 20.31). No trained tensors changed. All 640 address decisions were identical. Of 216 attainable answers, the selected spans still missed 126. Five documents passed all four questions, compared with 16 for Plane. The retrospective change therefore improves ink extraction on this layout without reaching the required document count.
+\clearpage

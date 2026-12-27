@@ -1,0 +1,21 @@
+\mainpage
+\suppheading{When the question has no answer}
+A span reader that ranks only nonempty intervals must select one even when the passage supplies no answer. Removing a region of ink does little to test this failure. In DuReader Checklist, both the question and the passage are present.
+
+\microheading{A competing outcome}
+Use the scores at the first, contextual position for a competing outcome with mass $b=\exp(s_0+e_0)$. If $A$ sums all occurrences of the accepted answer and $Z$ sums all legal intervals, train with $-\tfrac12\log(A/(Z+b))$ for a positive and $-\tfrac12\log(b/(Z+b))$ for a negative. This uses the same 85,836,590 coefficients. If $m$ is the largest legal interval mass, Empty returns its ink when $\log(m/b)$ exceeds a threshold. Confidence instead tests $\log(m/Z)$ from the same fit. Zero uses $m>b$. See the \sourcefile{research/formal/EmptyInterval.lean}{formal argument}.
+
+\microheading{Holding the page fixed}
+We started from the preceding whole-interval reader (Prior). Three passes over 4,600 new views and 4,600 earlier views took 1,725 updates. For each of the two calibration rules we maximized the mean of exact-answer and correct-refusal rates over 518 prints of 259 separate questions. We fixed both thresholds before inference on 997 development questions in 988 document groups, excluding 50 by length. This development set has been used before.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & Exact & Refused & Issued & Correct & Mean (\%)\\
+\midrule
+\rowsfrom ./xemptyinterval.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Exact and Refused require success in both prints on the two classes, respectively. Issued and Correct count individual prints. Always quotes the new reader's best interval whenever it can read the page. The learned empty choice gained 2.03 percentage points of balanced accuracy over Confidence (95\% paired interval 0.25 to 3.83). It still answered only 81 of 447 supported questions in both prints. Eleven requests overlapped older training records. Excluding them gave 79 of 438 exact answers and 502 of 548 correct refusals.
+\clearpage

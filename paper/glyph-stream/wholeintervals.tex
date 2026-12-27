@@ -1,0 +1,26 @@
+\mainpage
+\suppheading{When several locations contain the same answer}
+A name or date can occur twice. A reader trained to recover only one address can pay a high loss even when the other occurrence is equally good. In 13,606 of 60,422 training views the answer had several visible addresses.
+
+\microheading{A joint objective}
+Give interval $[i,j]$ mass $\exp(s_i+e_j)$ from the two endpoint scores. Write $F$ for mass over all pairs and $Z$ for mass over legal intervals containing 1 to 128 marks. Let $A$ be the total mass at every visible occurrence of the accepted string and $a$ the mass at the single supplied address. Then
+\[
+-\log(a/F)=-\log(A/Z)+\log(F/Z)+\log(A/a).
+\]
+Both corrections are nonnegative. A lower training loss may follow from changing the denominator or including duplicates alone. We compare delivered answers. In the new fit we use $-\frac12\log(A/Z)$. On 56,840 images a different question on the same passage supplied a disjoint alternative of mass $B$. We add $\frac14\log(1+B/A)$, requiring no alternative at inference. See the \sourcefile{research/formal/WholeIntervals.lean}{formal argument}.
+
+\microheading{Same pages, same model size}
+The two new models start from \href{https://huggingface.co/hfl/chinese-pert-base-mrc}{HFL PERT}. The five training splits are BiPaR, CMRC 2018, DRCD and both C$^3$ collections. Of 46,794 screened questions, 374 could not be printed in their assigned views. We kept 46,420. Both models saw 21,891,287 detected marks in each of three passes, in the same order and with the same dropout draws. Each stores 85,836,590 numbers. Their 11,331 updates took 547 and 558 seconds, respectively. The prior compact reader used a different initialization and course. Prior public-model exposure is unknown.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Novels}&\multicolumn{3}{c}{Exams}\\
+Reader & Pages & Images & Both$^*$ & Pages & Images & Both$^*$\\
+\midrule
+\rowsfrom ./xwholeintervals.tex
+\bottomrule
+\end{tabular}
+\end{center}
+$^*$ Individual questions answered correctly in both prints. The primary page count requires both questions in both prints. The two columns of pages are out of 182 and 93, with 728 and 372 photographs. The matched loss change gained eight novel pages and lost three, but gained five examination pages and lost eight. The respective paired 95\% intervals for the difference were $[-0.55,6.59]$ and $[-10.75,4.30]$ percentage points. Relative to the earlier small fit the intervals were $[4.40,17.58]$ and $[2.15,19.35]$. Against Plane, the exam lower limit of $-9.68$ points missed the $-5$ point margin, and 19 complete pages fell below the required 24. Both erasures suppressed all replies.
+\clearpage
