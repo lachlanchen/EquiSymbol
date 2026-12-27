@@ -149,7 +149,7 @@ def inside(rows, summ):
             )
 
 
-def resample(rows, item):
+def resample(rows, item, seed=512058, expected_count=60):
     count = len(rows)
     assert count == item["n"]
     inside(rows, item["summary"])
@@ -160,9 +160,7 @@ def resample(rows, item):
             ref = item["groups"][axis + "/" + str(val)]
             assert ref["n"] == len(group)
             inside(group, ref["summary"])
-    idx = np.random.Generator(np.random.PCG64(512058)).integers(
-        0, count, (10000, count)
-    )
+    idx = np.random.Generator(np.random.PCG64(seed)).integers(0, count, (10000, count))
     n = 0
     drift = 0.0
     for pair, metrics in item["paired"].items():
@@ -188,7 +186,7 @@ def resample(rows, item):
                 and rec["ties"] == (delta == 0).sum()
             )
             n += 1
-    assert n == 60
+    assert n == expected_count
     return n, drift
 
 

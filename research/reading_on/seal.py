@@ -11,7 +11,11 @@ def main(pin):
     t, bound = o.begin(
         "seal", o.R / "seal.py", o.path("write"), o.path("roster"), *r.INTERNAL
     )
-    written = o.read("write", pin)
+    deliver(pin, t, bound)
+
+
+def deliver(pin, t, bound, study=o, restore=r.restore):
+    written = study.read("write", pin)
     roster = o.read("roster", written["roster"])
     table = np.load(o.file(roster, "tiles.npy"), allow_pickle=False)
     known = set(map(bytes, table))
@@ -23,10 +27,10 @@ def main(pin):
     def pack(fd):
         with ZipFile(fd, "w") as archive:
             for doc, (key, p, q) in zip(
-                o.content(written, "decisions.gz"), r.views(roster), strict=True
+                study.content(written, "decisions.gz"), r.views(roster), strict=True
             ):
                 counts[0] += 1
-                for arm, rec, raw in r.restore(doc, key, p, q, table, known):
+                for arm, rec, raw in restore(doc, key, p, q, table, known):
                     counts[1] += 1
                     digest = rec["display"]
                     if digest not in surfaces:
@@ -43,20 +47,20 @@ def main(pin):
                 if counts[0] % 200 == 0:
                     print(counts, len(surfaces), "distinct", flush=True)
 
-    files = {"ink.zip": c.install(o.W / "ink.zip", pack)}
+    files = {"ink.zip": c.install(study.W / "ink.zip", pack)}
     files["packets.gz"] = c.rows(
-        o.W / "packets.gz",
+        study.W / "packets.gz",
         (dict(display=h, **payload) for h, payload in surfaces.items()),
     )
     assert counts == [written["presentations"], written["outputs"]]
-    with ZipFile(o.file(dict(files=files), "ink.zip")) as archive:
+    with ZipFile(study.file(dict(files=files), "ink.zip")) as archive:
         assert len(archive.namelist()) == len(sent) and set(archive.namelist()) == sent
-        for i, rec in enumerate(o.content(dict(files=files), "packets.gz"), 1):
+        for i, rec in enumerate(study.content(dict(files=files), "packets.gz"), 1):
             assert rec["display"] == c.digest(r.archive(archive, rec))
             if i % 1000 == 0:
                 print(i, "physical reads", flush=True)
     assert i == len(surfaces)
-    o.publish(
+    study.publish(
         "seal",
         t,
         bound,
@@ -68,7 +72,7 @@ def main(pin):
         archive_members=len(sent),
         presentations=counts[0],
         outputs=counts[1],
-        bytes=(o.W / "ink.zip").stat().st_size,
+        bytes=(study.W / "ink.zip").stat().st_size,
     )
 
 

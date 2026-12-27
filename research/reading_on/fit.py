@@ -50,7 +50,7 @@ def recall(net, room, probe):
     ll = net(room.basis, x, y, encoded)
     assert torch.isfinite(ll).all()
     greedy = net.generate(room.basis, x, encoded, limit=8)
-    return ll[mask].cpu(), greedy[:, :, :3].cpu()
+    return (ll[mask] if ll.ndim == 2 else ll).cpu(), greedy[:, :, :3].cpu()
 
 
 def main(arm, pin):
@@ -62,10 +62,40 @@ def main(arm, pin):
     roster = o.read("roster", pre["roster"])
     room = k.classroom(roster, pre)
     lessons = k.Lessons.get(roster)
+    fit(
+        arm,
+        pin,
+        t,
+        bound,
+        start,
+        pre,
+        roster,
+        room,
+        lessons,
+        lessons.create(arm, room.device),
+        room.writer,
+    )
+
+
+def fit(
+    arm,
+    pin,
+    t,
+    bound,
+    start,
+    pre,
+    roster,
+    room,
+    lessons,
+    net,
+    restore,
+    reports=o,
+    provenance=None,
+):
+    """The same ordered two passes for per-step or whole-response likelihoods."""
     plan = lessons.plan()
     steps = sum(map(len, plan))
     expected = pre["arms"][arm]
-    net = lessons.create(arm, room.device)
     dims = k.dimensions(net, room.reader)
     assert expected["parameters"] == dims and expected["initial"] == k.weight_hash(net)
     assert lessons.sizes == pre["epoch"] and lessons.decisions == pre["decisions"]
@@ -104,7 +134,7 @@ def main(arm, pin):
                 enc = m.features(room.reader.language, room.basis, x, n, q)
                 ll = net(room.basis, x, y, enc)
                 weight = mask.sum()
-                nll = -(ll * mask).sum()
+                nll = -(ll * mask).sum() if ll.ndim == 2 else -ll.sum()
                 loss = nll / weight
             loss.backward()
             norm = torch.nn.utils.clip_grad_norm_(params, 1.0)
@@ -156,7 +186,7 @@ def main(arm, pin):
     torch.set_float32_matmul_precision("highest")
     probe = lessons.batch(np.arange(4), room.device)
     answer = recall(net.eval(), room, probe)
-    path = o.W / (arm + ".safetensors")
+    path = reports.W / (arm + ".safetensors")
     files = {
         path.name: c.install(
             path,
@@ -170,14 +200,14 @@ def main(arm, pin):
             ),
         )
     }
-    repeat = room.writer(arm, path, files[path.name])
+    repeat = restore(arm, path, files[path.name])
     replay = recall(repeat, room, probe)
     assert final == k.weight_hash(repeat) and all(
         torch.equal(x, y) for x, y in zip(answer, replay, strict=True)
     )
     checks = [c.digest(x.numpy().tobytes()) for x in answer]
     print(arm, "restored", final, "total", dims, flush=True)
-    o.publish(
+    reports.publish(
         arm,
         t,
         bound,
@@ -211,6 +241,7 @@ def main(arm, pin):
         seed=k.SEED,
         board=s.measure(start),
         logs=logs,
+        **(provenance or {}),
     )
 
 

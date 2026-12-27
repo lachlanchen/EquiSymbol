@@ -54,7 +54,7 @@ def restore(pins):
     return room, writers, receipts, roster
 
 
-def predict(room, writers, batch, elapsed):
+def predict(room, writers, batch, elapsed, *, compare=True, kwargs=None):
     pics = [(p, q) for _, p, q in batch]
     doc = [dict(input=key, arms={}) for key, _, _ in batch]
     origins = [r.origin_map(r.address(p, q)) for p, q in pics]
@@ -65,14 +65,16 @@ def predict(room, writers, batch, elapsed):
     enc = m.features(room.reader.language, basis, x, lens, questions)
     torch.cuda.synchronize()
     elapsed["read"] += perf_counter() - stamp
-    for name in o.FITS:
+    for name in writers:
         stamp = perf_counter()
-        paths = writers[name].generate(basis, x, enc)
+        paths = writers[name].generate(basis, x, enc, **(kwargs or {}).get(name, {}))
         data = cv.unpack(paths.cpu())
         elapsed[name] += perf_counter() - stamp
         for dst, record, current in zip(doc, data, origins, strict=True):
             raw = b"".join(room.tile(j, extra) for j in record["marks"])
             dst["arms"][name] = r.remap(record, raw, extra, len(room.basis), current)
+    if not compare:
+        return doc
     stamp = perf_counter()
     for dst, (p, q), (pids, qids) in zip(doc, pics, ids, strict=True):
         if dst["input"]["mode"] == "normal":

@@ -70,7 +70,7 @@ def check_train(lessons, net, room):
     with torch.autocast("cuda", dtype=torch.bfloat16):
         enc = m.features(room.reader.language, room.basis, x, n, q)
         ll = net(room.basis, x, y, enc)
-        loss = -(ll * mask).sum() / mask.sum()
+        loss = (-(ll * mask).sum() if ll.ndim == 2 else -ll.sum()) / mask.sum()
     loss.backward()
     params = list(net.parameters())
     assert all(p.grad is not None for p in params)

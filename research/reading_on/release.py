@@ -117,10 +117,14 @@ def origin_map(tiles):
     return found
 
 
-def verify_trace(arm, rec, tiles, table, known):
+def verify_trace(arm, rec, tiles, table, known, *, duration=False):
     checks = rec["trace"]
     n = rec["length"]
-    assert n + 1 == len(checks) and 0 <= n <= 96 and arm in o.FITS
+    assert (
+        n + 1 == len(checks)
+        and 0 <= n <= 96
+        and arm in (("length", "single") if duration else o.FITS)
+    )
     assert rec["stop"] in ("eos", "cap") and (rec["stop"] == "eos") == (
         checks[-1][0] == 0
     )
@@ -137,8 +141,12 @@ def verify_trace(arm, rec, tiles, table, known):
             and 0 <= draw <= part + 2e-6
             and total <= 1.00001
         )
-        assert 0 <= cont < 1 and route in (0, 1, 2) and i <= len(table)
-        if arm == "jump":
+        assert 0 <= cont and route in (0, 1, 2) and i <= len(table)
+        if duration:
+            assert cont <= total + 2e-6 and (i != 0 or cont == 0)
+        else:
+            assert cont < 1
+        if arm in ("jump", "single"):
             assert cont == 0 and route != 2
         if i == 0:
             assert route == 0 and j == n

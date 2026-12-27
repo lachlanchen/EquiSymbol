@@ -95,9 +95,9 @@ def summary(rows):
     }
 
 
-def compare(rows):
+def compare(rows, pairs=PAIRS, seed=o.SEED):
     series = {}
-    for a, b in PAIRS:
+    for a, b in pairs:
         key = a + "_" + b
         series[key] = {
             f: np.array(
@@ -105,7 +105,7 @@ def compare(rows):
             )
             for f in METRICS
         }
-    rng = np.random.Generator(np.random.PCG64(o.SEED))
+    rng = np.random.Generator(np.random.PCG64(seed))
     index = rng.integers(len(rows), size=(RESAMPLES, len(rows)))
     counts = np.stack([np.bincount(ix, minlength=len(rows)) for ix in index]).astype(
         float
@@ -127,7 +127,7 @@ def compare(rows):
     return results
 
 
-def aggregate(rows):
+def aggregate(rows, pairs=PAIRS, seed=o.SEED, fits=o.FITS):
     result = {}
     for panel in o.PANELS:
         sample = [r for r in rows if r["panel"] == panel]
@@ -143,11 +143,11 @@ def aggregate(rows):
             n=len(sample),
             summary=summary(sample),
             groups=groups,
-            paired=compare(sample),
+            paired=compare(sample, pairs, seed),
             unchanged=Counter(
                 (arm + "/" + mode)
                 for x in sample
-                for arm in o.FITS
+                for arm in fits
                 for mode in ("other_q", "other_p")
                 if x["arms"][arm]["ink"] == x["arms"][name(arm, mode)]["ink"]
             ),
@@ -198,25 +198,25 @@ def decision(results, sizes):
     )
 
 
-def closed(pin):
-    seal = o.read("seal", pin)
-    data = o.read("write", seal["write"])
+def closed(pin, study=o, restore=r.restore, count=11):
+    seal = study.read("seal", pin)
+    data = study.read("write", seal["write"])
     assert data["fits"] == seal["fits"] and data["roster"] == seal["roster"]
     roster = o.read("roster", data["roster"])
     sizes = {}
     for arm, h in data["fits"].items():
-        meta = o.read(arm, h)
+        meta = study.read(arm, h)
         assert (
             meta["preflight"] == data["preflight"] and meta["roster"] == data["roster"]
         )
-        o.file(meta, arm + ".safetensors")
+        study.file(meta, arm + ".safetensors")
         sizes[arm] = meta["parameters"]
     table = np.load(o.file(roster, "tiles.npy"), allow_pickle=False)
     bank = set(map(bytes, table))
     packets = {}
-    with ZipFile(o.file(seal, "ink.zip")) as z:
+    with ZipFile(study.file(seal, "ink.zip")) as z:
         assert len(z.namelist()) == seal["archive_members"]
-        for item in o.content(seal, "packets.gz"):
+        for item in study.content(seal, "packets.gz"):
             ink = r.archive(z, item)
             assert c.digest(ink) == item["display"] and item["display"] not in packets
             packets[item["display"]] = ink
@@ -224,20 +224,20 @@ def closed(pin):
     inputs = {}
     counts = Counter()
     for (key, p, q), rec in zip(
-        r.views(roster), o.content(data, "decisions.gz"), strict=True
+        r.views(roster), study.content(data, "decisions.gz"), strict=True
     ):
         panel, i, mode = key["panel"], key["i"], key["mode"]
         arms = inputs.setdefault((panel, i), {})
-        for a, out, raw in r.restore(rec, key, p, q, table, bank):
+        for a, out, raw in restore(rec, key, p, q, table, bank):
             assert packets[out["display"]] == raw
             arms[name(a, mode)] = (out, raw, p, q)
             counts[out["display"]] += 1
     n = sum(roster["panels"].values())
     assert (
         set(counts) == set(packets)
-        and sum(counts.values()) == seal["outputs"] == n * 11
+        and sum(counts.values()) == seal["outputs"] == n * count
     )
-    assert len(inputs) == n and all(len(v) == 11 for v in inputs.values())
+    assert len(inputs) == n and all(len(v) == count for v in inputs.values())
     assert data["presentations"] == seal["presentations"] == n * 3
     return inputs, bank, roster, sizes
 
@@ -246,6 +246,13 @@ def main(pin):
     t, bound = o.begin("result", o.path("seal"), o.R / "grade.py", *r.INTERNAL)
     inputs, bank, roster, sizes = closed(pin)
     print("complete original closure", len(inputs), flush=True)
+    scores = assess(inputs, bank, roster)
+    results = aggregate(scores)
+    decision_record = decision(results, sizes)
+    save(t, bound, pin, scores, results, sizes, decision_record)
+
+
+def assess(inputs, bank, roster):
     overlaps = set().union(*map(set, roster["exposure"].values()))
     scores = []
     for source in o.content(roster, "targets.gz"):
@@ -292,9 +299,11 @@ def main(pin):
         sum(r["clean"] for r in scores if r["panel"] == p) == roster["clean"][p]
         for p in o.PANELS
     )
-    results = aggregate(scores)
-    decision_record = decision(results, sizes)
-    files = {"scores.gz": c.rows(o.W / "scores.gz", scores)}
+    return scores
+
+
+def save(t, bound, pin, scores, results, sizes, decision_record, study=o, **extra):
+    files = {"scores.gz": c.rows(study.W / "scores.gz", scores)}
     for panel, values in results.items():
         print(
             panel,
@@ -305,7 +314,7 @@ def main(pin):
             flush=True,
         )
     print(decision_record, flush=True)
-    o.publish(
+    study.publish(
         "result",
         t,
         bound,
@@ -315,7 +324,8 @@ def main(pin):
         panels=results,
         parameters=sizes,
         decision=decision_record,
-        seed=o.SEED,
+        seed=study.SEED,
+        **extra,
         draws=RESAMPLES,
     )
 
