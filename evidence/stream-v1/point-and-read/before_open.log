@@ -1,0 +1,40 @@
+equisymbol-point-read-original-27.service, invocation 5757aea5c02f45a79eb0e15be8e42751
+Exit 1 before loading, no output files. CPU 6.190 seconds. Original log SHA-256 e8e9c08ed827605c0235795dddbe494b42c2d5f15682df683d09e59d2b90147e
+Traceback (most recent call last):
+  File "$PREFIX/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "$PREFIX/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "./research/point_and_read/write.py", line 172, in <module>
+    main(*sys.argv[1:])
+  File "./research/point_and_read/write.py", line 104, in main
+    with language.open_model() if gpu else nullcontext(None) as model:
+  File "$PREFIX/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "./equisymbol/language.py", line 379, in open_model
+    with study_reader.opened(
+  File "$PREFIX/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "./equisymbol/study_reader.py", line 83, in opened
+    with desk.base.opened(device, folder, shelf=False, columns=columns) as source:
+  File "$PREFIX/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "./equisymbol/ilm_reader.py", line 130, in opened
+    with reading_desk.opened(device, folder) as base:
+  File "$PREFIX/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "./equisymbol/reading_desk.py", line 67, in opened
+    with illustrated_reading.opened(
+  File "$PREFIX/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "./equisymbol/visual_dialogue/illustrated_reading.py", line 220, in opened
+    with app.opened(device, folder, arm="original") as reader:
+  File "$PREFIX/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "./equisymbol/sightline_model.py", line 119, in opened
+    with sightline.opened(device, folder) as base, armed(base, arm) as reader:
+  File "$PREFIX/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "./equisymbol/sightline.py", line 106, in opened
+    raise RuntimeError("Acquire the device before executing GPU operations")
+RuntimeError: Acquire the device before executing GPU operations
