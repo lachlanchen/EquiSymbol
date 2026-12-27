@@ -175,6 +175,9 @@ class Writer(nn.Module):
         pointer = self.pointer(h) @ mem.positions.transpose(1, 2) / math.sqrt(D)
         pointer = pointer + self.question_focus(h) @ mem.evidence
         pointer = pointer.masked_fill((x == 0)[:, None, :], -torch.inf)
+        return self.readout(h, pointer)
+
+    def readout(self, h, pointer):
         return self.draw(h).float(), pointer.float(), self.gates(h).float()
 
     def forward(self, basis, x, y, encoded, accelerated=True):
