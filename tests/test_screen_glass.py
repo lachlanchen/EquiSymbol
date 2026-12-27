@@ -29,3 +29,26 @@ def test_boundaries():
     x = "甲" * 46
     assert not pieces(x) and pieces(x + "乙") == {x + "乙"}
     assert pieces("丙" + x + "乙丁") & pieces(x + "乙") == {x + "乙"}
+
+
+def test_transform_keeps_width_and_columns():
+    import torch
+    from research.screen_glass.fit import transform
+
+    torch.manual_seed(17)
+    x = torch.zeros(64, 32, 128, dtype=torch.uint8)
+    x[:, 6:27, 31:37] = 211
+    y = transform(x)
+    assert y.shape == x.shape and y.dtype == x.dtype
+    assert (y.amax(1) == x.amax(1)).all() and (y != x).any()
+
+
+def test_physical_reference_and_erasures():
+    from research.screen_glass import glass
+
+    p, q = "设备在深圳湾附近。", "设备在哪里？"
+    x = glass.read(glass.physical(p, q))
+    assert x.width == 1024
+    gold = glass.target(p, q, (3, 6))
+    assert gold.shape == (x.height, x.width, 3)
+    assert (gold < 255).any()
