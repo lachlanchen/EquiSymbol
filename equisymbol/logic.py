@@ -16,7 +16,7 @@ from .leaf.__main__ import arguments, take
 from .quotes import ROOT, WEIGHTS, verified
 from .united import Reader
 
-AUDIT = None
+AUDIT = "e5f8dcf444c81320f4f1bd7d6e7a3821a3bfdb816a776f2a6612d41a87e08fd7"
 STUDENTS = ("labels", "mean", "cycle")
 
 

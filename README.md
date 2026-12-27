@@ -16,6 +16,8 @@ The [browser reader](evidence/stream-v1/atlas-browser/) takes a typed question, 
 
 The same 85.8M reader found both answers in both prints on [82 of 275 Chinese passages](evidence/stream-v1/united-reading/) and chose the right alternative in both prints on 1,199 of 1,819 questions. On [128 timed images](evidence/stream-v1/rapid-reading/) it matched the 8B writer’s 75 correct answers in 0.93 versus 99.84 seconds, gaining four answers on novels and losing four on exams. This measures warm quotation latency. The model remains a local research option.
 
+On [1,389 Chinese logic questions](evidence/stream-v1/reading-cycle/), further training on answer labels raised the score from 374 to 579 correct in both prints. Two readers also learned from an 8B teacher. Averaging its scores gave 583 and correcting for position gave 584. Neither improvement over labels alone was conclusive. [Try the local research checkpoints](docs/leaf.md#inspect-a-chinese-logic-checkpoint) or inspect [two questions where first and last matter](evidence/stream-v1/reading-cycle/#two-notices-for-local-inspection).
+
 ### Try a reading
 
 ```python

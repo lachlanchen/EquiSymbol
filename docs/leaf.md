@@ -38,7 +38,25 @@ On a completed read, open `selection.png` beside `answer.png`. Each returned gly
 
 The [41 original browser calls](../evidence/stream-v1/united-reading/desk.json) used four familiar notices and eight option questions. Both questions for each notice passed, three of four edits worked, and four of eight options were right in each order. On the first question, typed text, native token IDs, a print image and the original glyph stream agreed. On a separate short transit notice, reflowing the recovered source into a new line changed the returned packet. A broken tape was rejected before reading.
 
+## Inspect a Chinese logic checkpoint
+
+Run `ilm-logic` on the research workstation and open [the local comparison](http://127.0.0.1:8202/). It loads Cycle on the CPU. The reader shows the model name and weight fingerprint below the answer. Close it with Ctrl+C. To switch readers, run `ilm-logic --student mean --serve` or `ilm-logic --student labels --serve`. The ordinary `ilm-leaf` command retains Transfer.
+
+Here is the first of [two authored examples](../evidence/stream-v1/reading-cycle/bridge.json). Change the last clause to 黄队比蓝队晚 and ask again. The correct first team changes from Yellow to Red. Compare the reader’s highlight with the words on each page.
+
+```bash
+python -m equisymbol.logic --study --student cycle --fixed \
+  --passage '三支队伍依次过桥。红队比蓝队早，黄队比红队早。' \
+  --ask '最先过桥的是哪支队伍？' \
+  --option 红队 --option 蓝队 --option 黄队 --option 不能确定 \
+  --out bridge-reading
+```
+
+Supply `--passage-image bridge-reading/source.png` or `--passage-glyphs bridge-reading/sheet.eqs` on its own to read the complete form again. Use a new output directory each time. The EQS sheet retains positions. The EQG answer carries just the chosen marks. [Results and limitations](../evidence/stream-v1/reading-cycle/) include the reader’s wrong answers. The research checkpoints stay private because the training data include noncommercial material. A public clone includes the code, sample outputs and aggregate evidence. Running the three students requires the private checkpoints.
+
 ## 在工作站上试用
+
+在这台工作站运行 `ilm-logic`，打开[本机推理页面](http://127.0.0.1:8202/)，可以试用新训练的 Cycle。输入短文、问题和备选答案，或直接打开整页图片。它会圈出自己选择的原文。请核对选项和字形。这个研究模型可能会选错，即使找不到依据也可能照样作答。按 Ctrl+C 关闭。
 
 在终端运行 `ilm-leaf`，等它显示地址，再打开[本机页面](http://127.0.0.1:8199/)。原文和问题都可以直接打字，也可以分别打开图片。点“添加选项”，每行写一个候选答案。程序会标出它实际选中的位置。想接着问，可以把这段字形作为下一次的原文。用完在终端按 Ctrl+C 关闭。
 
