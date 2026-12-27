@@ -68,9 +68,11 @@ def test_optical_strip_gradient_and_blank():
 
     torch.manual_seed(132)
     imgs = []
-    for l in ("zh", "en"):
+    for lang in ("zh", "en"):
         for n in (0, 2):
-            q = prepare.training(random.Random(n), l, "水", list(prepare.TERMS[l])[:n])
+            q = prepare.training(
+                random.Random(n), lang, "水", list(prepare.TERMS[lang])[:n]
+            )
             im = ink.compose(ink.typeset(q), width=340)
             imgs.append(m.strip(ink.snapshot(prepare.photo_to_bytes(im), damage=5)))
     assert min(x.max() for x in imgs) > 100
@@ -85,3 +87,36 @@ def test_optical_strip_gradient_and_blank():
     loss.backward()
     assert all(p.grad.isfinite().all() for p in net.parameters())
     assert m.strip(Image.new("L", (120, 100), 255)).sum() == 0
+
+
+def test_compare_lattices_and_true_copy(tmp_path):
+    from research.named_drawings import audit
+    from equisymbol import language
+    from equisymbol.named_forms import Quotes
+
+    rng = np.random.default_rng(4829)
+    for n in (1, 5, 15, 208):
+        p = rng.dirichlet(np.ones(7), size=n)
+        states = m.paths(p)
+        a, b, c = audit.lattice(p)
+        assert a == max(states, key=states.get)
+        assert b == pytest.approx(states[a], rel=1e-10)
+        assert 1 - c == pytest.approx(sum(states.values()), abs=1e-12)
+    caption = s.alphabet()
+    names = (caption["oracle"], caption["bronze"])
+
+    class Source:
+        def recognize(self, photo):
+            return (m.Sequence(names, 0.76, 0.06, True), None)
+
+    shelf = Quotes(reader=Source())
+    reply = shelf.ask("甲骨文、金文", heading="馬")
+    assert reply.stop == "complete" and reply.ids is None
+    reply.save(tmp_path / "seen")
+    assert language.see(tmp_path / "seen" / "answer.eqg").glyphs == reply.glyphs
+    assert [g.digest for g in reply.glyphs.cells] == audit.expected(
+        shelf.book.entries["馬"], ["oracle", "bronze"], shelf.book
+    )
+    assert shelf.ask("甲骨文、金文", heading="unknown").eqg is None
+    with pytest.raises(ValueError):
+        shelf.ask("甲骨文、金文")
