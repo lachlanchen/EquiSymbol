@@ -1,5 +1,7 @@
 # One reader for questions, pictures and printed language
 
+For a highlighted extract from a Chinese passage, the separate [quotation reader](quotation-reader.md) works on CPU and returns the original ink. Its experimental weights are local to the research workstation.
+
 You can start with an empty desk. Type a question, paste text from a book or drop in a photograph. The reader can keep the positions of the marks, write an answer as pictures and read those pictures back. A saved EQG carries the actual glyphs, including drawings for which there is no Unicode character.
 
 [Install](#run-locally) · [Use from Python](language.md) · [Make a course](teach-pages.md) · [中文](#使用方法)

@@ -73,7 +73,7 @@ def exercise(url, app, stamp, work):
         with p.expect_response(url + "read") as res:
             p.click("#send")
         assert res.value.ok
-        p.wait_for_function("!busy")
+        p.locator("#send:enabled").wait_for(state="visible")
         record = res.value.json()
         files, info, ink = inspect_reply(record, stamp)
         assert not errors
