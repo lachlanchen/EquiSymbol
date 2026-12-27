@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/leaf.css">
+<title>一页 · EquiSymbol</title>
+<script src="/leaf.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/" aria-label="EquiSymbol">
+    <svg width="35" height="35" viewBox="0 0 38 38" aria-hidden="true">
+      <rect width="38" height="38" rx="8" fill="#1c5248"/>
+      <path d="M8 10H30V28H8ZM8 16H30M8 22H30M15 10V28" stroke="#fcfaf4" fill="none" stroke-width="1.9"/>
+      <path d="M18 19H26" stroke="#ffc060" stroke-width="2.4"/>
+    </svg> EquiSymbol <span data-en="Leaf">一页</span>
+  </a>
+  <nav><span id="mode"></span><a href="?lang=en" id="lang" lang="en">English</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <div><div class="eyebrow" data-en="Local visual reader  /  Chinese">本地视觉阅读　/　中文</div>
+    <h1 data-en="Read the original ink">从原文里读出答案</h1></div>
+    <p data-en="Ask about horizontal Chinese print. The reader cuts an answer from the page or selects a printed option. Always check the highlighted evidence.">输入横排中文并提问。模型会从原文中裁出答案。有选项时，它会选出其中一项。请对照高亮处核实。</p>
+  </section>
+  <div class="page">
+    <section class="panel question">
+      <div class="top"><h2 data-en="Your page">阅读材料</h2>
+        <div class="tools">
+          <button type="button" class="link" id="sample" data-en="Try a notice">载入示例</button>
+          <button type="button" class="link subdued" id="clear" data-en="Clear">清空</button>
+        </div>
+      </div>
+      <div id="fields"></div>
+      <details id="alternatives">
+        <summary data-en="Add choices">添加选项</summary>
+        <label for="options" data-en="One answer per line, two to six in all">每行一个选项，共二至六项</label>
+        <textarea rows="4" id="options" maxlength="1536"></textarea>
+      </details>
+      <div class="submit">
+        <label class="switch"><input type="checkbox" id="fixed"><span data-en="Square print">方格排印</span></label>
+        <button id="go" disabled><span data-en="Read">开始阅读</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel response" aria-label="Answer">
+      <div class="top"><h2 data-en="Selected ink">原图回答</h2><span id="timing"></span></div>
+      <div id="waiting">
+        <svg class="openbook" viewBox="0 0 250 142" width="250" height="142" aria-hidden="true">
+          <path d="M26 29L114 9L130 117L42 136Z" fill="#f5f0e5" stroke="#aebfb9" />
+          <g transform="translate(61 19)">
+            <rect width="157" height="103" rx="5" fill="white" stroke="#99afa9"/>
+            <rect x="63" y="44" width="62" height="20" rx="1" fill="#ffe4b3"/>
+            <path d="M19 22h57m8 0h54M19 38h19m7 0h78M19 54h31m15 0h56m5 0h12M19 70h66m6 0h47M19 86h40" fill="none" stroke="#87a19a" stroke-width="3.5"/>
+            <path d="M64 62h60" stroke="#b6421c" stroke-width="2"/>
+          </g>
+        </svg>
+        <h3 data-en="Your answer will appear here">在这里查看答案</h3>
+        <p data-en="Start by typing. You can also paste a screenshot, drop in a glyph file, or open a complete question sheet.">直接打字即可。也可以粘贴截图、拖入字形文件，或打开含问题的完整试卷。</p>
+      </div>
+      <div id="result" hidden>
+        <div id="tag"></div>
+        <div id="strip"><img id="answer" alt="模型选中的原始字形" data-alt="Original selected glyphs"></div>
+        <div id="save" class="actions"></div>
+        <button id="reuse" class="link" data-en="Use this answer as the next passage →">把回答字形作为下一段原文 →</button>
+        <div class="split"><h3 data-en="Where it came from">答案位置</h3><a target="_blank" class="link" id="zoom" rel="noopener" data-en="Enlarge ↗">放大查看 ↗</a></div>
+        <div class="sourceview"><img id="selection" alt="答案在原文中的位置" data-alt="Answer highlighted on the source"></div>
+        <details><summary data-en="Source glyphs and decision record">原文字形与决策记录</summary>
+          <p data-en="A tape keeps the visible cuts in reading order. The original spacing can change when the tape is printed again.">字形流按阅读顺序保存裁片。重新排印字形时，原始间距可能改变。</p>
+          <div id="sourcefiles" class="actions"></div>
+          <div id="identity"></div>
+        </details>
+      </div>
+    </section>
+  </div>
+  <footer><details>
+    <summary data-en="Input formats and limits">输入格式与限制</summary>
+    <p data-en="A passage and a separate question can each be text, a picture, an EQG glyph stream or native token IDs in JSON. Drop a file onto either field. For a complete form, attach it to Passage and leave Question blank. Separate a passage, question and all options with full blank lines. A continuous form uses the printed labels 資料、問題、回答.">原文和问题均可直接输入，或使用图片、EQG 字形流、JSON 格式的原生编码数组。把文件拖到对应区域即可。整页试卷放入原文栏，问题栏留空。选择题的原文、问题和每个选项之间须留一整行空白。连续排版的问答页须印有「資料、問題、回答」三项标记。</p>
+    <p data-en="Single-column horizontal print works best. Allow up to 128 detected marks per question and 512 sites for a choice sheet. Reading order can fail with columns, handwriting or a skewed image. A quoted answer can be wrong even when the pixels match. Files stay on this computer.">推荐单栏横排。问题最多 128 个检测字形，选择题整页含控制标记最多 512 个位置。多栏、手写和倾斜的图片容易读错。裁片真实不代表回答正确。文件只在本机处理。</p>
+  </details><small data-en="One model · local session">单一模型　·　本地会话</small></footer>
+</main>
+</body></html>
