@@ -63,6 +63,8 @@ def stage(directory,inputs):
             filename="anchor-"+parent.split("/")[-1]+"-"+filename
         if path.startswith("absent-point/examples/"):
             filename="blank-"+path.split("/")[2]+"-"+filename
+        if path.startswith("open-library/browser/"):
+            filename="mountain-"+filename
         if path.startswith("ink-span/desk/"):
             filename="span-"+parent.split("/")[-1]+"-"+filename
         if path.startswith("point-and-read/examples/"):

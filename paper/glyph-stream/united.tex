@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{One pair of endpoints for two questions}
+A reader points to a continuous quotation when it can see the answer on the page. To choose among printed alternatives, it points to the beginning of one field and returns that field's entire strip. Both decisions use a sum of two scores. The former permits intervals up to 128 marks. The latter permits only singletons at markers, with each option attending to the question and passage separately.
+
+For a teacher law $P$ on the allowed pairs $S$ and a pupil assigning score $s_i+e_j$, the cross-entropy at unit temperature is
+\[
+ \log \sum_{(i,j)\in S}\exp(s_i+e_j)-\sum_i P_L(i)s_i-\sum_j P_R(j)e_j .
+\]
+The marginals suffice even if the endpoints are dependent. Conversely, equality of this loss for every score vector forces agreement at each marginal. A new pairwise feature can distinguish laws with identical marginals (\sourcefile{research/formal/UnitedReading.lean}{proof}). At 512 positions, 57,408 legal pairs need only 1,024 target values. This reduces target storage alone.
+
+\microheading{Recovering earlier skills}
+Sequential learns the two tasks in succession. Mix interleaves them. Transfer adds a prediction of the two specialists' address laws, using images missing a fifth of the passage. We used temperature two. Each joint run took 18,726 updates on 240,408 presentations, 14.8 and 30.8 minutes respectively on one RTX 4090 D, excluding the earlier teachers. Each restored model contains 85,836,590 numbers including the eye and buffers.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Panel & $n$ & Plane & Whole & Sequential & Mix & Transfer\\
+\midrule
+\rowsfrom ./xunited.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two rows require both questions in both prints. The last two require each correct alternative in both prints. Absent restricts Choices to answers missing verbatim from the passage. On Choices, Sequential is the earlier Full specialist. The two readings agreed on all 3,638 images.
+
+Transfer recovered 38 complete passages over Sequential. Its gain was 12.64 percentage points in novels (paired 95\% interval 7.14 to 18.13) and 16.13 in exams (7.53 to 24.73). The latter still fell short of a quarter of passages. Against Plane the gains were 8.24 points (1.10 to 15.38) and 5.38 ($-6.45$ to 16.13). At the level of individual pictures Transfer had 624 correctly placed answers against 588 for Whole. Here Plane also had 588 correct answers, with no requirement to reproduce the strokes.
+
+On Choices the change from Full was $-0.33$ points ($-2.36$ to 1.65). Removing the question reduced the count to 893, removing the passage to 644. The corresponding quotation controls stop at page parsing. The intervals against Mix cross zero on all three panels. Interleaving accounts for most of the recovery. The effect of predictive supervision remains unresolved. All panels are repeated development comparisons (\sourcefile{evidence/stream-v1/united-reading/README.md}{records and safeguards}).
+\clearpage

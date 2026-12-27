@@ -5038,6 +5038,226 @@ def xabsentpoint(x):
     return rows,dict(safety=r["performance"]["fresh"]["zh"]["comparisons"],matched=stats,qualified=r["registered"])
 
 
+def xrapid(x):
+    root="rapid-reading/"
+    get=lambda k:x.load(root+k+".json")
+    pin=lambda k:x.pins[root+k+".json"]
+    t,c,r=map(get,("calibration","calls","result"))
+    assert r["calibration"]==c["calibration"]==pin("calibration")
+    assert get("proof")["count"]==6 and r["calls"]==pin("calls")
+    assert r["recount"]==x.pins["united-reading/recount.json"]
+    assert r["samples"]==10_000 and r["primary"]=="recheck"
+    rows=[]
+    for k in ("whole","transfer"):
+        raw=c["observations"][k]
+        a=r["states"][k]
+        assert a["threshold"]==raw["threshold"]==.125
+        assert raw["allocated"]["additional"]["bytes"]==156728836
+        assert raw["allocated"]["original"]["numbers"]==85836590
+        assert raw["checks"]==9900 and raw["clock"]==1152
+        for arm in ("concurrent","direct","recheck"):
+            table=a["table"][arm]
+            assert table["board"] and not table["qualified_100"]
+            for f,count in [("checks.gz",3300),("times.gz",384)]:
+                tally=a["records"][f][arm]
+                assert count==tally["same"]==tally["pixels"]==tally["positions"]
+            p=table["metrics"]["all"]
+            q=p["speed"]
+            assert abs(p["per_second"]*q["total"]-128)<1e-6
+            assert abs(q["baseline"]/q["total"]-q["estimate"])<1e-6
+            lo,hi=q["interval"]
+            rows.append(textrow(k.title(),arm.title(),p["hits"],f'{q["total"]:.3f}',f'{p["p95_ms"]:.2f}',f'{q["estimate"]:.1f}',f'{lo:.1f} to {hi:.1f}'))
+    return rows,dict(primary=r["primary"],states=r["states"])
+
+
+def xunited(x):
+    root="united-reading/"
+    get=lambda k:x.load(root+k+".json")
+    pin=lambda k:x.pins[root+k+".json"]
+    a,m,t,w,h,r,z,d=map(get,("screen","mix","transfer","write","seal","result","recount","desk"))
+    assert get("proof")["count"]==6 and a["clean"]=={"novels":182,"exams":93}
+    assert w["mix"]==pin("mix") and w["transfer"]==pin("transfer")
+    assert h["write"]==pin("write") and r["seal"]==pin("seal") and z["result"]==pin("result")
+    assert z["verified"] and z["answers"]==w["responses"]==h["checked"]==42642
+    assert d["verified"]==pin("recount") and d["rejected"] and d["downloads"]==2
+    for k in ("screen","initial","order","grouping","steps","sizes","schedule","random_final","learning_rate","trainable","total"):
+        assert t[k]==m[k]
+    assert t["screen"]==pin("screen") and t["total"]==85836590 and t["trainable"]==78364418
+    assert t["steps"]==18726 and t["sizes"]==3*[dict(span=60422,option=19714)]
+    assert not m["teachers"] and t["teachers"][1]==x.pins["branch-reading/full.json"]
+    assert r["total"]==t["total"] and r["gates"]["transfer"]==r["passed"]
+    assert w["routing"]=={"interval/interval":3300,"panel/panel":3638}
+    parts=r["passages"]
+    policies=["sequential_normal","mix_normal","transfer_normal"]
+    rows=[]
+    for k,name in (("novels","Novels"),("exams","Exams")):
+        data=parts[k]
+        values=data["arms"]
+        for m0 in ("transfer_no_question","transfer_no_passage"):
+            assert values[m0]["photos"]==0
+        assert values["transfer_normal"]["photos"]>=4*values["transfer_normal"]["documents"]
+        rows.append(textrow(name,data["n"],values["plane"]["documents"],values["whole"]["documents"],*[values[v]["documents"] for v in policies]))
+    for k,name in (("all","Choices"),("absent","Absent")):
+        z0=r["options"][k]
+        y=z0["arms"]
+        assert y["sequential_normal"]["solved"]==y["full"]["solved"]
+        assert all(y[v]["solved"]<=z0["n"] for v in policies)
+        rows.append(textrow(name,z0["n"],"$-$","$-$",*[y[v]["solved"] for v in policies]))
+    assert r["options"]["all"]["sequential"]["same"]==3638
+    return rows,dict(steps=t["steps"],passages=parts,options=r["options"],desk=d["scores"],decision=r["gates"],gain=r["improved"])
+
+
+def xfeedback(x):
+    root="candidate-feedback/"
+    get=lambda k:x.load(root+k+".json")
+    pin=lambda k:x.pins[root+k+".json"]
+    assert get("proof")["count"]==9
+    k,a,b,p,w,h,s,r,z,d=map(get,("roster","open","relay","predict","write","timing","seal","result","recount","notices"))
+    assert k["enough"] and all(m["roster"]==w["roster"]==pin("roster") for m in (a,b,p))
+    for key in ("initial","order","grouping","steps","observed","total","trainable","seed","batch","learning_rate","padded_work"):
+        assert a[key]==b[key]==p[key]
+    for key,m in zip(("open","relay","predict"),(a,b,p)):
+        assert w["fits"][key]==pin(key) and m["replayed"]
+    assert p["teacher"]==w["full"]==x.pins["branch-reading/full.json"]
+    assert p["masked_work"]==p["padded_work"] and p["teacher_work"]>p["padded_work"]
+    assert w["course"]==p["course"]==x.pins["branch-reading/course.json"]
+    assert s["write"]==h["write"]==d["write"]==pin("write")
+    assert r["seal"]==pin("seal") and r["timing"]==pin("timing") and z["result"]==pin("result")
+    assert not r["passed"] and z["confirmed"] and z["intervals"]==60 and not r["tests"]["c3"]["predictive_gain"]
+    assert z["readings"]==sum(s["checked"].values())==w["replies"]==18*k["questions"]
+    assert z["inference_calls"]==h["matched"]==128*3*5
+    assert h["mode_order"]==["full","shared","open","relay","predict"]
+    assert k["questions"]==r["sections"]["c3"]["n"]+r["sections"]["logic"]["n"]
+    rows=[]
+    for key,label in (("d","Dialogue"),("m","Mixed"),("c3","All C$^3$"),("logic","LogiQA")):
+        section=r["sections"][key]
+        marks=[]
+        for mode in h["mode_order"]+["no_question","no_passage"]:
+            y=section["arms"][mode]
+            assert y["solved"]<=min(y["each"])<=section["n"] and not y["ties"] and not y["ink_failures"]
+            marks.append(y["solved"])
+        rows.append(textrow(label,section["n"],*marks))
+    for i in [4,5]:
+        a0=next(v for v in d["rows"] if v["number"]==i and v["face"]==0)
+        for key in ("question","predict","relay"):
+            x.image(root+"examples/"+str(i)+"-"+key+".png",a0["source"] if key=="question" else a0["arms"][key]["answer"])
+    return rows,dict(tests=r["tests"],clock=h["stats"],contrasts={k:r["sections"][k]["contrasts"] for k in ("c3","logic")},notices=d["totals"],steps=p["steps"])
+
+
+def xquoting(x):
+    roots=["glyph-citations/","open-library/","quoted-labels/","visible-prefix/"]
+    def group(i):
+        prefix=roots[i]
+        get=lambda k:x.load(prefix+k+".json")
+        pin=lambda k:x.pins[prefix+k+".json"]
+        run,masked,res,verification=map(get,("write","mask","result","recount"))
+        assert verification["result"]==pin("result") and run["cost"]["memory.swap.peak"] in (0,"0")
+        if i in (0,3):
+            assert get("sealed")["write"]==pin("write")
+            assert masked["sealed"]==pin("sealed") and get("review")["mask"]==pin("mask")
+            assert res["review"]==pin("review")
+        else:
+            assert masked["write"]==pin("write") and res["mask"]==pin("mask")
+        return run,res,masked["distinct"]
+    (w,g,c1),(v,o,c2),(y,q,c3),(u,p,c4)=map(group,range(4))
+    assert v["control"]==x.pins[roots[0]+"recount.json"] and y["previous"]==x.pins[roots[1]+"recount.json"]
+    assert v["data"]==w["data"]==x.pins[roots[0]+"data.json"]
+    assert w["counts"]["requests"]==v["counts"]["requests"]==128
+    assert w["counts"]["opened"]*2==y["issued"]==236
+    assert not g["decision"]["improvement"] and not o["advantage"] and not q["accepted"]
+    rows=[]
+    for tag,head in (("sign","Scripts"),("word","Word origins")):
+        a,b,d=(j["pools"][tag] for j in (g,o,q))
+        assert a["entries"]==32
+        for mode,label in (("original","Mixed"),("ink","Mixed with Ink")):
+            h=a["methods"][mode]
+            t=h["actual"]
+            assert t["n"]==64 and h["review"]["n"]==16
+            rows.append(textrow(head,label,t["whole"],t["both"],h["review"]["joint"]))
+        t=a["methods"]["original"]["actual"]
+        assert b["mixed"]["doubles"]["whole"]==t["both"] and b["mixed"]["singles"]["whole"]==t["whole"]
+        j=b["first"]
+        assert b["wins"]-b["losses"]==j["doubles"]["whole"]-t["both"]
+        assert all(j["singles"]["ordered"]==row["exact_pictures"] for row in q["counts"][tag].values())
+        rows.append(textrow(head,"Pictures first",j["singles"]["whole"],j["doubles"]["whole"],j["joined"]))
+    z=p["estimates"]
+    assert z["address_pass"] and not z["dependence_pass"]
+    d=z["direction"]
+    for series in d.values():
+        assert series["resolved"]==series["explicit"] and series["ties"]==0
+        assert series["both"]+series["forward_only"]+series["reverse_only"]+series["neither"]==series["resolved"]
+    sample=x.load(roots[1]+"browser/check.json")["example"]
+    assert sample["answer"]["trace"]["prefix"]["actions"]==[1,2,0]
+    assert sample["answer"]["stop"]=="close" and sample["sheet"]["title"]=="山"
+    x.image(roots[1]+"browser/answer.png",sample["packet"]["answer.png"])
+    return rows,dict(glyphs=g["decision"],caption=q["pools"],subset=z["all"],directions=d,displays=[c1,c2,c3,c4],wall=[j["cost"]["wall_s"] for j in (w,v,y,u)])
+
+
+def xbranchreading(x):
+    root="branch-reading/"
+    get=lambda k:x.load(root+k+".json")
+    pin=lambda k:x.pins[root+k+".json"]
+    assert get("proof")["count"]==13
+    k,t,a,b,w,h,s,r,z=map(get,("roster","course","shared","full","write","timing","seal","result","recount"))
+    assert k["enough"] and t["roster"]==w["roster"]==pin("roster")
+    assert t["inputs"]==k["training"] and a["course"]==b["course"]==w["course"]==pin("course")
+    for key in ("initial","order","grouping","steps","observed","total","trainable","seed","batch","learning_rate"):
+        assert a[key]==b[key]
+    assert a["replayed"] and b["replayed"] and a["observed"]==3*t["positions"]
+    assert w["shared"]==pin("shared") and w["full"]==pin("full")
+    assert h["write"]==s["write"]==pin("write") and r["timing"]==pin("timing")
+    assert r["seal"]==pin("seal") and r["passed"]==all(r["tests"].values())
+    assert r["faster"]==(h["stats"]["intervals"]["repeat"]["ci"][0]>1)
+    assert r["seed"]==h["seed"]==20270109 and r["draws"]==h["draws"]==10000
+    assert z["result"]==pin("result") and z["confirmed"]
+    assert z["readings"]==w["replies"]==sum(s["checked"].values())==14*k["requests"]
+    assert z["inference_calls"]==h["matched"]==1152
+    sect=r["sections"]
+    assert k["requests"]==sect["all"]["n"]==z["questions"]==sect["d"]["n"]+sect["m"]["n"]==sect["absent"]["n"]+sect["present"]["n"]
+    assert k["groups"]==sect["all"]["articles"]
+    rows=[]
+    for key,label in (("d","Dialogue"),("m","Mixed"),("all","All"),("present","Present"),("absent","Absent")):
+        group=sect[key]
+        counts=[]
+        for mode in ("full","shared","repeat","both","no_question","no_passage"):
+            v=group["arms"][mode]
+            assert v["solved"]<=min([*v["each"],v["index_both"]])<=group["n"]
+            counts.append(v["solved"])
+        rows.append(textrow(label,group["n"],*counts))
+    demos=get("exchange")
+    assert demos["proof"]==pin("recount") and len(get("notices"))==8
+    assert len(demos["forms"])==32 and all(x["verified"] for x in demos["forms"])
+    for q in demos["forms"]:
+        assert digest(x.pool/root/"notices"/q["key"]/"answer.png")==q["files"]["answer.png"]
+    return rows,dict(correct=sect["all"]["arms"],tests=r["tests"],clock=h["stats"],questions=k["requests"],checks=sect["all"]["checks"],training=t["images"],steps=b["steps"],faster=r["faster"],passed=r["passed"])
+
+
+def xorderedaxes(x):
+    p="ordered-axes/"
+    get=lambda k:x.load(p+k+".json")
+    pin=lambda k:x.pins[p+k+".json"]
+    f,a,w,u,s,r,v=(get(k) for k in ("fit","restore","write","replay","sealed","result","recount"))
+    assert get("proof")["count"]==11 and a["passed"] and a["fit"]==pin("fit")
+    assert w["inputs"]==s["inputs"]==pin("data") and s["write"]==u["write"]==pin("write")
+    assert s["replay"]==pin("replay") and r["sealed"]==pin("sealed") and r["photos"]==pin("photos")
+    assert v["result"]==pin("result") and v["passed"] and r["recommend"]==all(r["tests"].values())
+    assert (r["seed"],r["draws"])==(1261230,10000) and v["natural"]==r["natural"]["inputs"]
+    a=r["totals"]
+    n=a["text/raw"]["questions"]
+    assert 8*40<=n<=8*64 and v["moved"]==r["natural"]["moved"]
+    rows=[]
+    for key,name in (("square","Grid"),("jpeg","Degraded"),("proportional","Ordinary")):
+        z=r["views"][key]
+        assert z["n"]==2*n
+        row=[name]
+        for k in ("raw","forced","ridge","automatic"):
+            e=a[key+"/"+k]
+            assert n==e["questions"] and e["pairs"]<=min(e["forward"],e["reverse"])
+            row.append(e["pairs"])
+        rows.append(textrow(*row,z["positive"],z["shifted"],z["rotated"]))
+    return rows,dict(inputs=n,parameters=f["parameters"],text=a["text/raw"]["pairs"],recommend=r["recommend"],comparisons=r["intervals"],natural=r["natural"],counts=[v["physical"],v["reply_checks"]])
+
+
 def xlatecuts(x):
     g=lambda a:x.load(a+".json")
     pin=lambda a:x.pins[a+".json"]
@@ -6255,6 +6475,12 @@ def generate(inputs,directory):
     tables["xemptyinterval"],check["xemptyinterval"]=xemptyinterval(inputs)
     tables["xscreenglass"],check["xscreenglass"]=xscreenglass(inputs)
     tables["xlatecuts"],check["xlatecuts"]=xlatecuts(inputs)
+    tables["xorderedaxes"],check["xorderedaxes"]=xorderedaxes(inputs)
+    tables["xbranchreading"],check["xbranchreading"]=xbranchreading(inputs)
+    tables["xquoting"],check["xquoting"]=xquoting(inputs)
+    tables["xfeedback"],check["xfeedback"]=xfeedback(inputs)
+    tables["xunited"],check["xunited"]=xunited(inputs)
+    tables["xrapid"],check["xrapid"]=xrapid(inputs)
     tables["xabsentpoint"],check["xabsentpoint"]=xabsentpoint(inputs)
     tables["xquestioncontrast"],check["xquestioncontrast"]=xquestioncontrast(inputs)
     tables["xparallelpages"],check["xparallelpages"]=xparallelpages(inputs)

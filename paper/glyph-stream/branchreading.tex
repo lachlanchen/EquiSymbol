@@ -1,0 +1,23 @@
+\mainpage
+\suppheading{One reading for several answers}
+A character string absent from the passage can still be the right answer. To study this case we gave the eye a single picture of a passage, a question and a set of possible replies. The reader has to hand back the original strokes of one reply. It gets no transcription. A blank gutter separates fields. Each detected mark contributes a distribution over possible shapes.
+
+\microheading{When can we share the passage?}
+Let $P$ denote the passage and question, $A_j$ the $j$th answer and $R_j$ projection onto $(P,A_j)$. A layer $T$ lets $P$ attend within itself and $A_j$ attend to $(P,A_j)$. We restart the position counter of each answer at $|P|$. The visible keys of each retained query, including their order, are identical to those in a private run $U$ of that answer. Thus $R_j T=U R_j$. \sourcefile{research/formal/BranchReading.lean}{Induction over layers} gives identical scores at inference in exact arithmetic. Sharing the passage in an unrestricted bidirectional network would violate the premise as soon as one answer changed the representation of the passage.
+
+\microheading{How much does each field contribute?}
+We trained two 85.84-million-parameter readers for 7,395 updates each on 9,857 questions printed twice. The \href{https://arxiv.org/abs/1904.09679}{C$^3$ test} contributed 1,819 of 3,892 questions after exclusions for layout and overlap. Prior exposure in the inherited PERT weights is unknown. Full allows such changes. Repeat recomputes the directed reader for each option with the very same weights as Shared. The last three columns remove the common content, the question alone or the passage alone, leaving layout and choices intact. Entries count correct selections with complete ink in both typefaces. The last two rows subdivide All by occurrence of the answer in the passage.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Subset & $n$ & Full & Shared & Repeat & Options & No Q & No P\\
+\midrule
+\rowsfrom ./xbranchreading.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Shared lost 7.64 percentage points to Full (95\% interval 5.21 to 10.09, resampling 1,353 documents). For absent answers, reading the passage still added 19.82 points (16.55 to 23.11). Repeat agreed with Shared on all 3,636 completed views. Reversing the panels changed three decisions. Counting two overflows as failures gave 3,633/3,638 agreements, short of 99.9\%.
+
+For 128 warm images the median total on one RTX 4090 D was 1.141 s with Shared, 1.249 s with Repeat and 1.221 s with Full. The 1.095-fold saving against Repeat (1.052 to 1.139) accompanied a larger difference in training time (190 versus 309 s for Shared and Full). The reader can point to an inference expressed in the alternatives. These trials do not establish spontaneous composition.
+\clearpage

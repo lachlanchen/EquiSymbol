@@ -1,0 +1,42 @@
+\mainpage
+\suppheading{What should an answer send back?}
+The alternatives on a page can suggest which part of a question matters. With \emph{Open}, every passage and question location can attend to all alternatives. With \emph{Relay}, each alternative sends just one updated marker back into that common stream. For $m$ common keys and $k$ alternatives, adding $\log(m/(8k))$ to each incoming marker score assigns all markers together a ninth of the mass at equal dot products. Replicating the whole set of alternatives leaves this update unchanged in exact arithmetic.
+
+\emph{Predict} trains Relay to predict the unrestricted teacher's centred marker states and score differences from the other font while missing a fifth of the passage. This uses supervised targets. For centred score differences between the two models, $d$, the teacher's top choice with margin $g$ is preserved whenever $g^2>2\|d\|^2$. The \sourcefile{research/formal/CandidateFeedback.lean}{bound} certified 1,436 of 2,712 agreements on 3,828 completed C$^3$ images. Each of three new fits used 7,395 updates and the same printed training course as before. Open, Relay and Predict took 169, 161 and 376 seconds, excluding the existing teacher fit.
+
+\microheading{An advantage for restricted feedback}
+Correct responses require the right ink on both prints. The last two columns remove access to the question or passage from Predict. These are development data, comprising 1,917/3,816 C$^3$ questions after exclusions and a separate transfer to 1,569/1,593 Chinese \href{https://github.com/csitfun/LogiQA2.0_Chinese}{LogiQA 2.0} questions.
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Set & $n$ & Full & Shared & Open & Relay & Predict & No Q & No P\\
+\midrule
+\rowsfrom ./xfeedback.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+On C$^3$, Relay gained 4.17 percentage points over Open (paired 95\% interval 1.90 to 6.38). Predict gained 4.38 over Shared (2.19 to 6.59) but only 1.25 over Relay ($-0.78$ to 3.30). Its deficit to Full was 1.04 points ($-1.13$ to 3.21). The upper endpoint exceeded the three-point tolerance. Four reversals among 3,828 images also missed the 99.9\% agreement requirement. Median time for 128 warm calls fell from 1.645 to 1.330 seconds with Predict, a ratio of 1.24 (1.14 to 1.30). On LogiQA it gained 3.82 points over Relay (1.60 to 6.06), but the comparison with Shared remained uncertain. Even Predict solved only 28.7\% against a uniform expectation of 25\%. On the two \sourcefile{evidence/stream-v1/candidate-feedback/README.md}{authored examples} about a key, Predict correctly read why it moved but returned its former location.
+\clearpage
+
+\mainpage
+\suppheading{Two questions about a key}
+A Ning leaves her schoolbag by the door and puts a key in its outer pocket. Fearing rain, she moves the key to the inside pocket of her coat. The left sheet asks where the key ended up. The right asks why she moved it. The reader sees just one of these forms at a time.
+
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\textbf{Last location} & \textbf{Reason for moving it}\\[5pt]
+\ink{.48\linewidth}{4-question} & \ink{.48\linewidth}{5-question}\\[12pt]
+\multicolumn{2}{c}{\textbf{Relay}}\\
+\ink{.19\linewidth}{4-relay}&\ink{.19\linewidth}{5-relay}\\
+Inside the coat & Fear of rain\\[12pt]
+\multicolumn{2}{c}{\textbf{Predict}}\\
+\ink{.19\linewidth}{4-predict}&\ink{.19\linewidth}{5-predict}\\
+Outside pocket of the bag & Fear of rain\\
+\end{tabular}
+\end{center}
+
+Each reply is a strip lifted from its own page. The two readers agree on the reason, but Predict returns the earlier location. The reference to the bag is genuine evidence from the story. The question makes the later event decisive.
+
+These are the two questions about the key in a set of eight authored requests, shown in the first typeface. The alternatives are supplied. The short English captions explain the selections. None of the English reaches the model. See the \sourcefile{evidence/stream-v1/candidate-feedback/notices.json}{complete record} for the other examples and both typefaces.
+\clearpage

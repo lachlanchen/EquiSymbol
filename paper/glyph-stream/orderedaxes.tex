@@ -1,0 +1,28 @@
+\mainpage
+\suppheading{Recognising writing from two axes}
+Turning a square page on its side can leave the intervals of ink almost unchanged. A decision based on the existence of repeated gaps may still choose the wrong direction. We tested whether a learned comparison of the axes improves reading in the ordinary script direction.
+
+For two vectors of scan statistics $x,y$ let a shared network yield two scores $f(x,y),g(x,y)$. We used
+\[
+u=(f(x,y)+f(y,x))/2,\qquad
+v=(g(x,y)-g(y,x))/2.
+\]
+Changing the order fixes $u$ and reverses $v$. A strictly positive pair is possible in only one orientation. With identical vectors the decision leaves the page alone. The \sourcefile{research/formal/OrderedAxes.lean}{algebra} cannot tell us which direction is correct. We learned this from scans and their transposes. We also penalised the squared distance between hidden vectors for the same clean and degraded layouts. There was no supervision from answers.
+
+\microheading{Do the answers survive reversing the choices?}
+We kept the language model fixed. Each question in eight further CMMLU subjects appeared twice with choices in reverse order, and in three prints. The first four columns count questions correct in both orders. Always uses the spacing rule on every layout. Ridge uses the earlier classifier. Axes uses $u,v$. Positive counts decisions, Moved counts changes to the printed image, and Transposed counts positive decisions in the opposite orientation.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Print & Raw & Always & Ridge & Axes & Positive & Moved & Transposed\\
+\midrule
+\rowsfrom ./xorderedaxes.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each column of answer counts covers 512 questions. A text prompt gave 375 correct in both orders. The two-axis classifier has 5,498 coefficients. It changed 10 of 2,096 distinct natural scenes. Across the two grid conditions the gain over unchanged spacing was 1.37 percentage points (95\% interval $-1.07$ to $3.71$). The larger change on degraded pages was uncertain.
+
+The reader used 452,695 positions for the two grids, up from 360,208 without reflow. The result fails the accuracy criterion. Intervals resample complete questions within subjects. The weights are fixed throughout each comparison. Two decisions may request the same pixels. We use one model reply for identical inputs in the registered schedule.
+\clearpage
