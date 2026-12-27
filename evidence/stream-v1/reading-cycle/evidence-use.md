@@ -1,0 +1,11 @@
+# Reading the same question twice
+
+The [registered experiment](protocol.md) compares the four readers on a common test set. Of 1,389 distinct passages, 389 come with a question whose normalized wording also occurred in the earlier collections or on a LogiQA training page. This includes instructions that can apply to unrelated stories. We add two descriptive checks before the first test inference. Neither changes the training, answer selection, tests for qualification or decision to retain a checkpoint.
+
+**Question wording.** Rebuild the earlier stem inventory from the same source addresses as the original [roster](roster.json). Account for all 1,000 other stems by question occurrence and all 389 repeated occurrences. Compare Cycle with Transfer, Labels and Mean within each set. Repetition only under this definition is observable. No claim is made about the pretraining of either model.
+
+**Dependence on evidence.** Score the same returned answers before and after the passage or question cells were hidden as attention keys. Their positions and lengths remain visible. For each test item use 1 for a correct returned alternative with its actual strokes in both printings, 0 otherwise. For each reader tabulate all eight triples in the order intact, question hidden, passage hidden. Separately count questions answered in both printings for which neither masked condition answers even one printing. Retain the numbers of incomplete reads.
+
+Compare the gain of Cycle over each of Transfer, Labels and Mean on the intact pictures with the same gain when a field is hidden. A positive difference means that the gain shrinks with that field hidden. A zero difference can coexist with both readers using the question. This check measures dependence on access to evidence. It cannot establish why a reader chose an option.
+
+Use the sealed responses and interval convention of the main test. Keep one resampling unit per distinct passage, 10,000 paired draws with PCG64(20270113) separately for each set. Report unadjusted 95% percentile intervals. The three views of a question stay together. Reproduce the primary intact differences and every erased-field contrast in the full set before publishing these summaries. No new prediction or test wording enters the public record.
