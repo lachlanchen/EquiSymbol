@@ -52,3 +52,73 @@ def test_physical_reference_and_erasures():
     gold = glass.target(p, q, (3, 6))
     assert gold.shape == (x.height, x.width, 3)
     assert (gold < 255).any()
+
+
+def test_visibility_with_antialias_and_gaps():
+    import numpy as np
+    from research.screen_glass import grade
+
+    page = np.full((9, 30, 3), 255, np.uint8)
+    page[1:8, 3:6] = 0
+    page[3, 7] = 254
+    page[1:8, 11:15] = 30
+    page[1:8, 23:27] = 10
+    answer = np.full_like(page, 255)
+    answer[:, :15] = page[:, :15]
+
+    def check(boxes, span):
+        return grade.exact(
+            answer, page, dict(passage=boxes, status="complete", span=span)
+        )
+
+    good = [(1, 0, 9, 9), (9, 0, 16, 9), (18, 0, 29, 9)]
+    assert check(good, (0, 2)) == (True, True)
+    assert check(good, (1, 2)) == (False, True)
+    assert check(good, (0, 3)) == (False, True)
+    assert check([(1, 0, 7, 9), *good[1:]], (0, 2)) == (False, False)
+    assert check([good[0], (7, 0, 16, 9), good[2]], (0, 2)) == (True, True)
+
+
+def test_endpoints_document_and_erasure():
+    from research.screen_glass import grade, recount
+
+    items = []
+    n = 64
+    for i in range(n):
+        for j in (0, 1):
+            for view in grade.g.VIEWS:
+                claim = {}
+                for name, win in [
+                    ("basic", i < 8),
+                    ("adapted", i < 24),
+                    ("plane", i < 17),
+                    ("basic_erased", i < 4),
+                    ("adapted_erased", i < 3),
+                ]:
+                    if view == "reference" and name.endswith("_erased"):
+                        continue
+                    claim[name] = dict(
+                        correct=win or not j and not name.endswith("_erased"),
+                        possible=True,
+                        status="complete",
+                    )
+                items.append(dict(i=i, j=j, doc=str(i), view=view, verdict=claim))
+    report = grade.aggregate(items, n)
+    assert report["supported"] and report["parity"]
+    assert report["totals"]["adapted"]["success"] == 24
+    assert report["first"]["gain"] == "8"
+    hits = {}
+    for r in items:
+        for name, v in r["verdict"].items():
+            hits.setdefault((name, r["view"]), {})[r["i"], r["j"]] = int(v["correct"])
+    assert recount.compare(hits, dict(report, documents=n)) == 8
+
+
+def test_direct_independent_paint():
+    from research.screen_glass import glass, recount
+
+    text, question = "清晨，候车室开门了。", "什么地方开了门？"
+    expected = glass.target(text, question, [3, 6])
+    assert recount.paints(
+        "reference", None, text, dict(text=question, left=3, right=6), glass.physical(text, question)
+    ) == glass.c.digest((255 - expected).tobytes())
