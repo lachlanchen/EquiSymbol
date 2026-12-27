@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选择题 · EquiSymbol</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/choice.css">
+</head>
+<body>
+<header><a class="brand" href="/choose"><span aria-hidden="true" class="seal">读</span><strong>EquiSymbol</strong><span class="rule"></span><span class="mode" data-en="Multiple choice">选择题</span></a>
+<div class="controls"><a id="quote" href="/" data-en="Find a quotation">摘录原句</a><a id="lang" href="/choose?lang=en" hreflang="en">English</a></div></header>
+<main>
+<section class="hero"><div><h1 data-en="Read and choose">读题，选出答案</h1>
+<p data-en="Type in Chinese or open a whole sheet. The reader returns the marks of the option it chooses.">输入中文，或打开整张题图。模型将从纸面上摘出它所选的答案。</p></div>
+<div id="tag" data-en="Opening reader…">正在加载…</div></section>
+<div class="panes">
+<form id="reader" autocomplete="off">
+<div class="step top"><h2 id="title" data-en="Question sheet">题面</h2><div class="actions">
+<button type="button" class="link" id="example" data-en="Try an example">试用示例</button><span aria-hidden="true">·</span>
+<label class="attach" tabindex="0" id="load" role="button"><input id="picker" type="file" hidden accept="image/jpeg,image/png,image/webp,.eqs,.json"><span data-en="Open a sheet">打开题目</span></label></div></div>
+<fieldset id="typed">
+<label for="text" data-en="Passage">原文</label>
+<div class="editor"><textarea id="text" rows="4" maxlength="4096" data-hint="Type or paste a short passage…" placeholder="粘贴短文，也可直接粘贴一张包含整道题的图片…"></textarea></div>
+<label for="query" data-en="Question">问题</label>
+<div class="editor"><textarea id="query" rows="1" maxlength="512" data-hint="Ask a question about the passage…" placeholder="根据这段话…"></textarea></div>
+<div class="step part"><label for="answers" data-en="Answer choices">选项</label><span data-en="2 to 6, one per line">每行一个，共 2 至 6 个</span></div>
+<div class="editor"><textarea id="answers" rows="4" maxlength="1500" data-hint="First choice&#10;Second choice" placeholder="第一个选项&#10;第二个选项"></textarea></div>
+</fieldset>
+<section id="attached" hidden><h3 id="filename"></h3><img id="photo" hidden alt=""/><div id="saved" data-en="The reader will open the marks and rebuild the page.">模型将核验字形流，并按原位还原题面。</div></section>
+<div class="tools">
+<label id="print" class="opt"><input type="checkbox" id="style"><span data-en="Use proportional type">使用变宽字体</span></label>
+<label id="layout" hidden><span data-en="Line spacing">排版</span> <select id="detect"><option value="auto" data-en="Automatic">自动检测</option><option value="standard" data-en="32 px rows">32 像素行高</option><option value="screen" data-en="Screen capture">屏幕截图</option></select></label>
+<button id="clear" type="button" class="subtle" data-en="Clear">清空</button></div>
+<div class="send"><button type="submit" class="main" id="send" disabled><span data-en="Read the sheet">读题</span><b>↗</b></button>
+<span>Ctrl + Enter</span></div>
+<details><summary data-en="How to lay out a photo">如何排版题图</summary>
+<p data-en="Put the passage, question and choices in a single column on white paper. Leave two blank lines between fields. Use horizontal Chinese print and omit choice numbers. Keep the whole sheet under 500 marks. You can reopen a saved EQS file or load JSON containing fields in the same order.">白底单栏，从上到下依次放原文、问题和每个选项。横排中文，每个区域之间留两行空白，选项无需编号，整页少于 500 个字形。也可以打开已保存的 EQS 文件或按同一顺序排列的 JSON 输入。</p></details>
+</form>
+<section class="result" aria-labelledby="heading">
+<div class="step top"><h2 id="heading" data-en="Selected ink">选中字形</h2><span id="ms"></span></div>
+<div id="notice" role="status" aria-live="polite">
+<div class="icon" aria-hidden="true"><i></i><i></i><i></i></div>
+<h3 id="message" data-en="Ready for a question">等待题目</h3>
+<p id="tip" data-en="Check the chosen line and inspect each cut on the original page.">在原图上查看模型的选择，也可检查每个字形的切分位置。</p></div>
+<div id="reply" hidden>
+<div id="strip"><img id="marks" alt="答案"></div>
+<div id="links"><strong id="ordinal"></strong><a id="png" download="answer.png">PNG ↓</a><a id="eqg" download="answer.eqg">EQG ↓</a></div>
+<div id="paper">
+<div class="step"><h3 data-en="What the reader saw">模型看到的题面</h3><label class="opt"><input type="checkbox" id="cuts"><span data-en="Show cuts">显示切分</span></label></div>
+<div id="frame"><canvas id="drawing" role="img" aria-label="原图"></canvas></div>
+<div class="foot"><span id="count"></span><a id="page" download="page.png" data-en="Page ↓">原图 ↓</a><a id="record" download="reading.json" data-en="Reading ↓">记录 ↓</a></div>
+<div class="foot other"><a id="stream" download="sheet.eqs" data-en="Save glyph sheet ↓">保存题面字形流 ↓</a><button type="button" id="again" data-en="Read saved marks">从字形流再读</button></div>
+</div></div></section></div>
+<footer><p data-en="The reader must choose an option, even when all are wrong. Check each answer.">即使所有选项都不正确，模型仍须选择。请核对结果。</p><p data-en="For research. Processing stays on this computer.">仅供研究。所有计算均在本机完成。</p></footer>
+</main><script src="/choice.js"></script></body></html>

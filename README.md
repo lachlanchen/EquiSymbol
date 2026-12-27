@@ -6,7 +6,7 @@
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
 
-**[Try the character atlas](https://lachlan.lazying.art/EquiSymbol/eyes/?lang=en)** · **[中文试用](https://lachlan.lazying.art/EquiSymbol/eyes/)** · **[Run on one GPU](docs/one-reader.md)** · **[Quote the page](docs/quotation-reader.md)** · **[Use from Python](docs/language.md)** · **[Train on your pages](docs/teach-pages.md)** · [中文](docs/language.md#中文) · [Edit recorded glyphs in your browser](https://lachlan.lazying.art/EquiSymbol/marks.html)
+**[Try the character atlas](https://lachlan.lazying.art/EquiSymbol/eyes/?lang=en)** · **[中文试用](https://lachlan.lazying.art/EquiSymbol/eyes/)** · **[Run on one GPU](docs/one-reader.md)** · **[Quote the page](docs/quotation-reader.md)** · **[Read a question sheet](docs/reading-options.md)** · **[Use from Python](docs/language.md)** · **[Train on your pages](docs/teach-pages.md)** · [中文](docs/language.md#中文) · [Edit recorded glyphs in your browser](https://lachlan.lazying.art/EquiSymbol/marks.html)
 
 [![The reader points to 馬 in the printed question and returns two original forms](evidence/stream-v1/atlas-browser/screens/zh-first.png)](https://lachlan.lazying.art/EquiSymbol/eyes/)
 
@@ -27,6 +27,14 @@ with open_model() as reader:
 [Install the Python reader](docs/language.md#start-on-one-gpu) before running the example. Use your own file or omit `page` to ask a question directly. A typed question is printed first. Token IDs, a photograph or a saved EQG file can supply the same input. New answers run locally with [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) as the shared vision and language backbone. The public browser viewer edits recorded answers offline.
 
 [Check the nine-turn session](evidence/stream-v1/one-reader/) with a local course in one tab and a book in the other. On 384 questions about other tables, [continued training](evidence/stream-v1/local-lessons/) gave 252 exact answers, against 250 before the course and 257 for the original reader. With the wrong page it gave 18.
+
+### A question the reader cannot answer by quotation
+
+An [85.84-million-parameter reader](evidence/stream-v1/branch-reading/) can read a Chinese passage, question and possible answers in one picture. It returned the right original strokes in both prints for 1,205 of 1,819 questions. In 891 of those successes, the answer was absent from the passage. This study uses a filtered C³ test set and a pretrained Chinese reader. The new weights stay local.
+
+[![The local reader chooses Friday on a library notice](evidence/stream-v1/branch-reading/browser/first.png)](docs/reading-options.md)
+
+[Try a different notice](docs/reading-options.md) or [inspect the next question it missed](evidence/stream-v1/branch-reading/browser/second.png). The same research release solved only three of eight separately written examples in both fonts.
 
 ### What the eye changes
 
