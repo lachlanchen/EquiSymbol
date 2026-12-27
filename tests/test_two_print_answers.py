@@ -174,3 +174,27 @@ def test_independent_stop_and_interval_replay(monkeypatch, tmp_path):
     seal["closed"] = False
     with pytest.raises(ValueError):
         grade.evaluate(data, seal)
+
+
+def test_shared_archive_ordinal_is_not_the_passage_index():
+    from research.whole_passage import write
+
+    shape = dict(ids=[8, 9], planes=[dict(rgb="ink")])
+    rows = [
+        dict(
+            index=0,
+            id="same",
+            task="qa",
+            question=q,
+            shown="ink",
+            variants={"intact": shape},
+        )
+        for q in (0, 1)
+    ]
+    seq = [(SimpleNamespace(i=i, key="intact", n=2, limit=128),) for i in range(2)]
+    base = SimpleNamespace(seq=seq, turns=rows, prompt=object())
+    out = write.Addressed(base)
+    assert [(r["row"], r["index"]) for r in out.turns] == [(0, 0), (1, 0)]
+    assert out.prompt is base.prompt and all("row" not in r for r in base.turns)
+    with pytest.raises(AssertionError):
+        write.Addressed(SimpleNamespace(seq=seq[::-1], turns=rows, prompt=object()))

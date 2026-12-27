@@ -25,11 +25,30 @@ def directory(name, i):
     return s.W / "outputs" / name / f"{i:04d}"
 
 
+class Addressed:
+    """Add the call ordinal expected by the shared archive.
+
+    The source's index identifies a passage and repeats across its questions,
+    layouts and erasures. Preserve it and the input file unchanged.
+    """
+
+    def __init__(self, cache):
+        self.turns = []
+        self.prompt = cache.prompt
+        for i, (item, (call,)) in enumerate(zip(cache.turns, cache.seq, strict=True)):
+            assert call.i == i and item.get("row", i) == i
+            stored = dict(item, row=i)
+            info = emit.address(stored, call, i)
+            assert info["images"] == [item["shown"]]
+            self.turns.append(stored)
+
+
 def run(net, cache, name, tag, delta=None):
     parts = []
     reused = []
     tick = perf_counter()
     with cache as source:
+        addressed = Addressed(source)
         for i in range(0, len(source.seq), PART):
             batch = source.seq[i : i + PART]
             dst = directory(name, i)
@@ -43,7 +62,7 @@ def run(net, cache, name, tag, delta=None):
                 with TemporaryDirectory(dir=dst.parent) as tmp:
                     folder = Path(tmp) / "stream"
                     folder.mkdir()
-                    meta = emit.write(folder, net, delta, source, batch, i, tag)
+                    meta = emit.write(folder, net, delta, addressed, batch, i, tag)
                     emit.validate(meta, batch, i, tag)
                     c.save(folder / "part.json", meta)
                     folder.rename(dst)
@@ -55,6 +74,7 @@ def run(net, cache, name, tag, delta=None):
 
 
 def walk(cache, arm, report):
+    addressed = Addressed(cache)
     for start, part in zip(
         range(0, len(cache.seq), PART), report["parts"], strict=True
     ):
@@ -70,7 +90,7 @@ def walk(cache, arm, report):
         ) as archive:
             for i, ((call,), row) in enumerate(zip(batch, rows, strict=True), start):
                 assert i == call.i
-                addr = emit.address(cache.turns[i], call, i)
+                addr = emit.address(addressed.turns[i], call, i)
                 assert all(row[k] == v for k, v in addr.items())
                 output = responses.replay(archive, row, seen)
                 assert row["record"]["valid"] == output.complete
