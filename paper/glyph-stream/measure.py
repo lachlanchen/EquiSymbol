@@ -5005,6 +5005,209 @@ def xquestioncontrast(x):
     return rows,dict(outcomes=grade["decision"],accuracy=qs["macro"],pairs=pairs["macro"],packets=review["packets"],maximum_error=review["maximum_error"])
 
 
+def xatlasbrowser(x):
+    p="atlas-browser/"
+    def f(k):
+        return x.load(p+k+".json")
+    def pin(k):
+        return x.pins[p+k+".json"]
+    d,w,r,u=(f(k) for k in ("build","issued","result","gestures"))
+    assert d["fit"]==u["fit"]==x.pins["point-and-read/fit.json"] and d["verified"]
+    assert w["build"]==pin("build") and r["issued"]==pin("issued") and u["result"]==pin("result")
+    assert w["reservation"]==x.pins["point-and-read/reservation.json"]
+    assert r["audit"]==x.pins["point-and-read/audit.json"]
+    assert w["questions"]==2112 and r["photos"]==1536 and not w["network_after_start"] and not u["after_start"]
+    assert digest(x.pool/(p+"outcomes.jsonl.gz"))==r["ledger"] and digest(x.pool/(p+"differences.json"))==r["differences"]
+    rows=[]
+    for key,name in [("standard","Standard"),("serif","Serif"),("erased","Title removed"),("typed","Typed")]:
+        v=r["measures"][key]
+        assert v["n"]==(384 if key=="erased" else 576)
+        rows.append(textrow(name,v["n"],v["same_strip"],v["same_caption"],v["same_frames"],v["match"],v["issued"]))
+    assert len(u["outputs"])==14 and u["versions"]==2
+    for sample in u["outputs"]:
+        if sample["digests"]:
+            prefix=x.pool/(p+"screens/"+sample["key"])
+            assert digest(prefix.with_suffix(".eqg"))==sample["packet"]
+            assert digest(prefix.parent/(prefix.name+"-reply.png"))==sample["png"]
+    return rows,dict(result=r["checks"],bytes=d["sizes"],observed=r["timings"],startup=w["startup"],native=r["verified_packets"],streams=u["independent_streams"])
+
+
+def xpointreading(x):
+    p="point-and-read/"
+    def obtain(k):
+        return x.load(p+k+".json")
+    def pin(k):
+        return x.pins[p+k+".json"]
+    d,v,c,t,w,b,z,r,a,e=(obtain(k) for k in ("reservation","reproduction","data","fit","compact","original","sealed","result","audit","examples"))
+    assert obtain("proof")["count"]==8 and v["reservation"]==pin("reservation")==c["reservation"]
+    assert v["verified"] and c["reproduction"]==pin("reproduction") and t["data"]==pin("data")
+    assert c["examples"]==c["distinct"]==49152 and t["parameters"]==247430 and t["exposures"]==8*c["examples"]==t["updates"]*96
+    assert w["fit"]==b["fit"]==z["fit"]==pin("fit") and z["verified"]
+    assert z["pins"]==dict(compact=pin("compact"),original=pin("original"))
+    assert r["sealed"]==pin("sealed") and a["result"]==pin("result") and e["audit"]==pin("audit")
+    assert r["observations"]==w["observations"]==b["observations"]==a["views"]==1536
+    assert len(d["people"])==r["families"]==96 and r["passed"]==a["passed"]==all(r["checks"].values())
+    assert a["verified"] and a["max_error"]<1e-10
+    assert digest(x.pool/(p+"outcomes.jsonl.gz"))==r["ledger"]
+    rows=[]
+    for k,label in [("original","Earlier"),("compact","Pointer"),("single","One point"),("old_list","List"),("old_title","Title"),("supplied","Given")]:
+        cells=[label]
+        for language in ("en","zh"):
+            q=r["performance"][language]
+            first,second=[q["views"][mode]["scores"][k]["both"] for mode in ("standard","serif")]
+            assert q["all_four"][k]==a["all_four"][language][k]<=min(first,second)<=96
+            cells.extend([first,second,q["all_four"][k]])
+        rows.append(textrow(*cells))
+    examples=[]
+    for j in e["chosen"]["en-gain"]:
+        entry=e["cases"][str(j)]
+        arm=entry["arms"]["compact"]
+        assert arm["hit"] and arm["cells"]==entry["expected"]
+        prefix=p+"examples/"+entry["directory"]+"/compact/"
+        x.image(prefix+"answer.png",arm["files"]["answer.png"])
+        assert digest(x.pool/(prefix+"answer.eqg"))==arm["files"]["answer.eqg"]
+        examples.append(entry["fields"])
+    assert len(examples)==2 and examples[0]==examples[1][::-1]
+    return rows,dict(performance=r["performance"],costs=r["timings"],checks=r["checks"],fit=t["parameters"],sample=examples)
+
+
+def xlocallessons(x):
+    p="local-lessons/"
+    get=lambda k:x.load(p+k+".json")
+    pin=lambda k:x.pins[p+k+".json"]
+    d,f,a,t,w,s,r,v=(get(k) for k in ("data","first","audit","terminal","writing","sealed","result","recount"))
+    assert d["ready"] and d["input_files"]==get("checkout")["installed"]==511
+    assert t["recovery"]["original_exit"]==1 and t["recovery"]["peak_mib_floor"]==19424 and t["joules"] is None
+    assert t["learned"]==81920 and t["repeated"] and t["completed"]
+    assert t["predecessor"]==pin("audit") and a["predecessor"]==pin("first")
+    assert f["data"]==a["data"]==t["data"]==w["data"]==s["data"]==pin("data")
+    assert w["terminal"]==s["terminal"]==pin("terminal")
+    assert s["writing"]==pin("writing") and s["passed"]
+    assert r["sealed"]==pin("sealed") and v["result"]==pin("result") and v["passed"]
+    assert r["results"]["improved"]==v["improved"] and v["packets"]==8*r["tables"]==w["count"]
+    assert (r["seed"],r["draws"])==(1200491,10000) and v["intervals"]==6
+    rows=[]
+    q=r["results"]["answer"]
+    b=r["results"]["pair"]
+    groups=r["groups"]
+    stops=r["stops"]
+    assert q["n"]==2*b["n"]==2*r["tables"]==groups["cell"]["n"]+groups["other"]["n"]
+    for k,label in (("original","Original"),("plane","Plane"),("local","Continued"),("exchanged","Other table")):
+        yes,no=(groups[a]["correct"][k] for a in ("cell","other"))
+        n=q["correct"][k]
+        assert n==yes+no and n>=2*b["correct"][k]
+        rows.append(textrow(label,n,b["correct"][k],yes,no,stops[k]["complete"],stops[k]["cap"]))
+    rows.append(textrow("Total",q["n"],b["n"],groups["cell"]["n"],groups["other"]["n"],q["n"],q["n"]))
+    return rows,dict(steps=t["summary"]["step"],checks=t["repeated"],comparisons=r["results"],score=v["improved"])
+
+
+def xnamedforms(x):
+    p="named-drawings/"
+    f=lambda k:x.load(p+k+".json")
+    sig=lambda k:x.pins[p+k+".json"]
+    s,d,t,r,g,a,e=(f(k) for k in ("reservation","data","fit","answers","result","audit","specimens"))
+    assert f("proof")["count"]==13 and len(s["panel"])==g["families"]==48 and len(s["keys"])==6
+    assert d["reservation"]==sig("reservation") and d["examples"]==24576 and t["data"]==sig("data")
+    assert t["updates"]*96==t["exposures"]==8*d["examples"]
+    assert r["fit"]==sig("fit") and g["answers"]==sig("answers") and a["result"]==sig("result")
+    assert e["audit"]==sig("audit") and a["lattices"]==384 and a["max_discrepancy"]<1e-11
+    assert g["observations"]==a["observations"]==r["observations"]==4*len(s["panel"])
+    assert sum(q["opening"] for q in g["languages"].values())==g["input"]
+    rows=[]
+    for k,name in [("general","General"),("greedy","Greedy"),("named","Summed"),("supplied","Page given"),("serif","Serif, page given")]:
+        fields=[name]
+        for lang in ["en","zh"]:
+            row=g["languages"][lang]["scores"][k]
+            assert row["both"]==a["measures"][lang]["both"][k]
+            assert 2*row["both"]<=row["hits"]<=row["issued"]<=96
+            fields.extend([row["hits"],row["both"],row["reversed"]])
+        rows.append(textrow(*fields))
+    for sample in e["horse"].values():
+        x.image(p+"examples/"+sample["stem"]+".png",sample["png"])
+        assert digest(x.pool/(p+"examples/"+sample["stem"]+".eqg"))==sample["packet"]
+    assert g["improvement"]==all(q["contrast"]["interval"][0]>0 for q in g["languages"].values())
+    return rows,dict(opened=g["input"],languages=g["languages"],declared=g["improvement"],eligible=g["eligible"],fit=t["parameters"],cost=t["cost"],world=r["backbone"],horse=g["example"])
+
+
+def xpagebudget(x):
+    p="page-budget/"
+    get=lambda k:x.load(p+k+".json")
+    pin=lambda k:x.pins[p+k+".json"]
+    d,e,c,w,s,g,r=(get(k) for k in ("data","edition","checked","writing","closed","result","recount"))
+    assert d["observations"]==w["answers"]==s["answers"]==r["cells"]==640
+    assert s["writing"]==pin("writing") and s["rows"]==w["rows"]
+    assert e["model"]==s["data"]==w["data"]==pin("data") and c["edition"]==pin("edition")
+    assert w["checkout"]==pin("checked")
+    assert g["sealed"]==pin("closed") and r["result"]==pin("result")
+    assert d["installed"]==509 and get("proof")["count"]==11 and r["intervals"]==4
+    assert d["paper"]=="78fa3d67468a544ef39e56a4d5f1721c6976c9c786996b4f1954fecd4730b3f4"
+    n=g["questions"]
+    assert d["questions"]==n==4*g["pages"]==64
+    rows=[]
+    for k,name in (("original","Original"),("ink","Ink"),("edges","Margins"),("packed","All gaps"),("large","Larger view")):
+        row=g["statistics"][k]
+        assert row["en"]+row["zh"]==row["both"]<=min(row["original"],row["edited"])<=n
+        assert row["both"]==sum(v["both"] for v in row["by_page"])
+        rows.append(textrow(name,row["original"],row["edited"],row["both"],row["en"],row["zh"],row["changed"],row["capped"],f'{row["positions"]/(2*n):.1f}'))
+    assert r["favourable"]==g["favourable"]
+    return rows,dict(pages=g["pages"],comparisons=g["contrast"],internal=g["internal_gain"],passed=g["favourable"],seconds=w["questions_s"],whole=c["requests"])
+
+
+def xunseenexams(x):
+    p="unseen-exams/"
+    get=lambda k:x.load(p+k+".json")
+    sha=lambda k:x.pins[p+k+".json"]
+    a,b,w,h,r,v=(get(k) for k in ("reservation","reproduction","reading","sealed","result","recount"))
+    n=a["documents"]; chosen=w["chosen"]; t=r["total"]
+    assert b["reservation"]==h["reservation"]==sha("reservation") and b["verified"]
+    assert w["source"]==sha("reproduction") and h["reading"]==sha("reading")
+    assert h["verified"] and not h["labels_read"] and r["ledger"]==h["ledger"]
+    assert r["sealed"]==sha("sealed") and v["result"]==sha("result") and v["verified"]
+    assert w["selection"]==x.pins["whole-passage/recount.json"] and chosen==x.load("whole-passage/recount.json")["local"]
+    assert r["seed"]==1261229 and r["draws"]==10000
+    assert n>=16 and n==t["documents"]==v["documents"]==w["documents"]==b["documents"]==h["documents"]
+    assert n==sum(g["documents"] for g in r["genres"].values())
+    assert r["passed"]==v["passed"]==all(t["checks"].values()) and v["reader"]==chosen
+    assert n*(18 if chosen=="plane" else 22)==v["outputs"]==w["calls"]==h["calls"]
+    rows=[]
+    for k in dict.fromkeys(("original","plane",chosen)):
+        item=t["visual"][k]; g=item["fixed_cells"]; z=item["proportional"]
+        assert g["questions"]==z["questions"]==n*2
+        assert sum(m["visual"][k]["all_four"] for m in r["genres"].values() if m["documents"])==item["all_four"]
+        rows.append(textrow(k.title(),g["hit"],z["hit"],item["same_question_both_prints"],g["both"],z["both"],item["all_four"],z["repeated"]))
+    q=t["typed"]
+    rows.append(textrow("Text", "--", q["hit"], "--", "--", q["both"], "--", q["repeated"]))
+    return rows,dict(passages=n,choice=chosen,report=t,by_genre=r["genres"],intervals=v["intervals"],passage_check=r["passed"])
+
+
+def xwholepassage(x):
+    p="whole-passage/"
+    get=lambda k:x.load(p+k+".json")
+    sha=lambda k:x.pins[p+k+".json"]
+    d,t,f,s,g,r=(get(k) for k in ("data","trial","fit","sealed","result","recount"))
+    assert get("proof")["count"]==9
+    assert d["training"]==r["training"]["questions"]==f["totals"]["questions"]
+    assert d["actions"]==f["totals"]["labels"]==r["training"]["actions"]
+    assert f["first_verified"] and t["passed"] and f["distinct"]==2
+    assert f["trial"]==sha("trial") and t["data"]==f["data"]==s["data"]==sha("data")
+    assert r["passed"] and s["closed"] and not s["labels_read"]
+    assert r["result"]==sha("result") and g["sealed"]==sha("sealed")
+    assert s["fit"]==sha("fit") and g["seed"]==1261229 and g["draws"]==10000
+    assert r["maximum_drift"]<1e-10 and r["comparisons"]==18
+    assert r["passages"]==g["passages"]==d["passages"]==182
+    assert s["records"]==12*d["passages"]+1536==r["rows"]
+    assert g["decision"]["local"]==r["local"] and g["decision"]["passed"]==r["primary"]
+    rows=[]
+    for k,label in (("plane","Plane"),("mean","Mean"),("tilt","Tilt")):
+        w=get("write-"+k)
+        assert sha("write-"+k)==s["writes"][k] and w["fit"]==sha("fit") and w["cases"]==d["requests"]
+        a=g["results"][k]; h=a["normal"]["counts"]
+        er=[max(a[era]["counts"][t] for t in ("fixed_cells","proportional")) for era in ("no_question","no_passage")]
+        assert sum(v["passage"] for v in a["normal"]["by_book"].values())==h["passage"]
+        rows.append(textrow(label,*(h[key] for key in ("fixed_cells","proportional","both_prints","grid_pair","proportional_pair","passage")),*er))
+    return rows,dict(assignment=g["comparisons"],decisions=g["decision"],steps=f["steps"],reading=g["results"],replayed=r["rows"])
+
+
 def xnovelpages(x):
     root="novel-pages/"
     read=lambda k:x.load(root+k+".json")
@@ -5845,6 +6048,13 @@ def generate(inputs,directory):
     tables["xanswerextent"],check["xanswerextent"]=xanswerextent(inputs)
     tables["xconcordance"],check["xconcordance"]=xconcordance(inputs)
     tables["xnovelpages"],check["xnovelpages"]=xnovelpages(inputs)
+    tables["xwholepassage"],check["xwholepassage"]=xwholepassage(inputs)
+    tables["xunseenexams"],check["xunseenexams"]=xunseenexams(inputs)
+    tables["xpagebudget"],check["xpagebudget"]=xpagebudget(inputs)
+    tables["xnamedforms"],check["xnamedforms"]=xnamedforms(inputs)
+    tables["xlocallessons"],check["xlocallessons"]=xlocallessons(inputs)
+    tables["xpointreading"],check["xpointreading"]=xpointreading(inputs)
+    tables["xatlasbrowser"],check["xatlasbrowser"]=xatlasbrowser(inputs)
     tables["xquestioncontrast"],check["xquestioncontrast"]=xquestioncontrast(inputs)
     tables["xparallelpages"],check["xparallelpages"]=xparallelpages(inputs)
     tables["xnewsreading"],check["xnewsreading"]=xnewsreading(inputs)

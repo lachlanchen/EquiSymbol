@@ -1,0 +1,25 @@
+\mainpage
+\suppheading{Fitting small print into a fixed field}
+An image of a paper contains large margins and narrow gaps between numbers. Deleting all white rows and columns can join the numbers. We fitted only the gaps. At scale $k/128$ let $a$ be the count of indispensable rows and $d_i$ the lengths of blank bands. Each retained gap must remain intact or measure at least $t_i$ camera pixels. Use eight pixels inside a page and sixteen at the edge. The least possible height is
+\[
+ H_k=a+\sum_i\min(d_i,\lceil128t_i/k\rceil).
+\]
+An analogous width $W_k$ gives a lower bound $\lceil kH_k/4096\rceil\lceil kW_k/4096\rceil$ on the number of merged patches. A binary search can fail. For $a=32$ and three internal gaps of 96, increasing $k$ from 31 to 32 cuts the minimum vertical count from two to one. We discard infeasible ticks and check the actual camera grid in descending order. The \sourcefile{research/formal/PageBudget.lean}{certificate} bounds the possible gain in scale. We verify recovery of the original pixels separately.
+
+\microheading{The same question after two entries change places}
+We selected two cells on each of 16 full pages of Puro-2B (version 2)~\cite{puro}. The original and modified print differ only within two boxes. Each question was written in English and Chinese. Both requires the two correct readings of a question, one on each page. Changed counts unequal replies. Caps counts individual unfinished replies. Grid gives mean page positions.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Reader & First & Edited & Both & En & Zh & Changed & Caps & Grid\\
+\midrule
+\rowsfrom ./xpagebudget.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+First, Edited and Both are out of 64. Each language contributes 32. All except Original share Ink weights. The larger view allows 2,560 positions instead of 896. The two gap rules use no answer or cell position. Using more positions gave 59 correct pairs, compared with 38 at the usual setting. With 896 positions either way, trimming the margins and compressing the gaps each yielded 48. The shortest permitted layout reached its resolution bound on 28 of 32 views and missed by one tick on the others.
+
+Compressed gaps saved 65.3\% of page positions relative to the large view and lost 17.2 percentage points of paired accuracy (95\% interval $-28.1$ to $-6.3$). Relative to unchanged Ink the difference was $+15.6$ points ($0$ to $32.8$). Against margin trimming it was zero ($-18.8$ to $17.2$). Neither criterion for recommending internal compression passed. Intervals resample pages 10,000 times. Cells were chosen by hand in one paper. The experiment measures numerical reading after exchange, including possible recall of the original values.
+\clearpage

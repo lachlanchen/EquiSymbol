@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{Teaching the reader with local pages}
+To add a correction, the reader needs the question, an optional page and a verified short answer. We start from Plane. Training changes 81,920 scalars and preserves a copy of the optimiser state. Only the small fitted weights and a manifest are needed alongside the existing reader at deployment. An interrupted course records the ordered hashes of its lessons.
+
+\microheading{How far may a rotation move?}
+We bound the change to each of ten maps relative to the same anchor, even after a restart. Write the difference of two rank-two updates as $A B$, with $A$ of size $4096\times4$ and $B$ of size $4\times4096$. Then
+\[
+\|x A B\|_2^2 \leq \|x\|_2^2 \|A B\|_F^2
+ =\|x\|_2^2\langle A^\top A,B B^\top\rangle_F .
+\]
+The \sourcefile{research/formal/LocalLessons.lean}{identity} needs just two four-by-four Gram matrices. If a proposed map moves by more than 0.35 in Frobenius norm we retract its factors towards the anchor and measure again. The bound holds for one common input. Earlier layers can change that input.
+
+\microheading{Two questions about a new table}
+We rendered a subset of the first development split of \href{https://aclanthology.org/P15-1142/}{WikiTableQuestions} (Pasupat and Liang) after excluding duplicate documents and screening questions. A single pass over 2,048 questions from 544 tables took 256 updates. The new weights occupy 327,768 bytes alongside an 8.77 billion parameter backbone. A check after saving compared tuples with JSON lists and failed. Restoring both records verified all 129 overlapping updates, including the first after restart.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Reader & Right & Both & In a cell & Other & Closed & Caps\\
+\midrule
+\rowsfrom ./xlocallessons.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+A correct answer ends naturally and matches the single reference after normalisation. This differs from denotation accuracy. Both requires success twice. In a cell counts right answers whose reference occurs in one cell. Other table gives the same continued reader the next page. Over 192 different tables, continuation gained seven answers and lost five against Plane. Both questions were right on 87 tables with each reader.
+
+The change per question was $+0.5$ percentage points against Plane ($95\%$ interval $-1.3$ to $2.3$) and $-1.3$ against Original ($-4.2$ to $1.6$). Changing the table cost $60.9$ points ($55.5$ to $66.1$). We found dependence on the table without a clear benefit from this course. The intervals use 10,000 paired samples of whole tables. Exposure of the pretrained model to these pages is unknown.
+\clearpage

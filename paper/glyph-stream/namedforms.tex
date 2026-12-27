@@ -1,0 +1,34 @@
+\mainpage
+\suppheading{Quoting the forms named on a question}
+A reader reversed two script forms of the horse character. We taught a second reader to find the captions in order of mention. It matches visible labels against six printed keys, three used in this book. For each unique match it copies the adjacent drawing. It sees neither row numbers nor file names.
+
+\microheading{Which paths lead to the same pictures?}
+We generated 24,576 English and Chinese questions and trained a convolutional reader for eight epochs with equidistant output codes and \href{https://www.cs.toronto.edu/~graves/icml_2006.pdf}{connectionist temporal classification}. Let $B(u),N(u)$ be the sums of path probabilities for the list $u$ ending in a blank or in ink. For a distinct new name $x$ and frame law $p$,
+\[
+ B'(u)=p(\varnothing)[B(u)+N(u)],\qquad
+ N'(ux)=p(x)[N(ux)+B(u)+N(u)].
+\]
+The \sourcefile{research/formal/NamedDrawings.lean}{recursion} keeps the last name or extends a shorter list. Among 157 lists of up to three distinct keys we issue a nonempty list only above half the total probability, counting discarded paths against it.
+
+\microheading{Two orders for each of 48 characters}
+We withheld headings and drawings, sharing caption typography. General and Summed use the same 8B heading. General gets 64 decisions, ignoring prose for scoring. Greedy collapses the modal path. Page given supplies the entry. Serif changes face, angle and image quality. Columns count correct quotations (96), both orders (48) and reversals (96).
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{English}&\multicolumn{3}{c}{Chinese}\\
+Reader & Right & Both & Rev. & Right & Both & Rev.\\
+\midrule
+\rowsfrom ./xnamedforms.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Both orders rose from 4 to 33 of 48 Chinese cases ($+60.4$ points, paired 95\% interval $+45.8$ to $+75.0$) and fell from 14 to 12 in English ($-4.2$, $-20.8$ to $+12.5$). The two decoders agreed on all paired credits. The bilingual improvement criterion failed.
+
+All 192 supplied decisions survived row rotation and none gave a picture without labels. With the correct sheet, English still fell short of 36 pairs. Changing the question image alone raised its count to 38.
+\begin{center}
+\begin{tabular}{cc}General & Summed\\
+\ink{.27\linewidth}{horse-general} & \ink{.27\linewidth}{horse-named}
+\end{tabular}
+\end{center}
+The motivating request asks for oracle-bone followed by bronze. Summed restored this order and a second reading gave the word horse. See the \sourcefile{evidence/stream-v1/named-drawings/specimens.json}{drawing credits and first paired outcomes}.

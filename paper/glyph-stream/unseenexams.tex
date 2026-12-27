@@ -1,0 +1,24 @@
+\mainpage
+\suppheading{Unseen exam passages with the choices removed}
+
+We transferred the selection from the two-print novel study to \href{https://arxiv.org/abs/1904.09679v3}{C$^3$}. The original examination supplies multiple-choice answers. We withheld every option and asked for the answer in full. The question therefore changed. We required two questions with distinct answers at disjoint locations in the same passage. This favours extraction and excludes many questions that require inference.
+
+\microheading{Which documents qualify?}
+We applied the \sourcefile{evidence/stream-v1/unseen-exams/protocol.md}{published selection rule} to both test collections. We excluded repeated passages and questions, shared 48-character runs with earlier working material, explicit references to choices and pages outside the printing limits. Of 2,672 test documents, 93 qualified, including 26 dialogues and 67 mixed texts. They supplied 186 questions. The underlying model's exposure during pretraining is unknown.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & Grid & Prop. & Both & Grid pair & Prop. pair & Four & Repeated\\
+\midrule
+\rowsfrom ./xunseenexams.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Grid and Prop.\ count exact answers. Both requires the same question right twice. A pair requires both questions right in one print. Four requires both pairs. Repeated counts identical nonempty outputs to different questions in proportional type. The last row instead supplies the same words and question directly as text to the original language model. Its two numbers count answers and pairs, with no print comparison. We removed white space only and required a readable answer and a natural stop.
+
+Plane gained 13 documents and lost one against the original visual reader on the four-answer measure. The difference was $+12.9$ percentage points (paired 95\% interval $+5.4$ to $+20.4$). It rose from 0 to 6 of 26 dialogues and from 6 to 12 of 67 mixed passages. For the proportional pair alone, Plane also exceeded the text result by 12.9 points ($+4.3$ to $+22.6$).
+
+Erasing either field left at most four exact answers per print. All four erasure tests passed. The joint claim failed by one passage. We required both proportional answers on at least one quarter of the passages, or 24 of 93, and observed 23. Plane took 138 s on the proportional questions against 57 s for text. The \sourcefile{evidence/stream-v1/unseen-exams/}{intervals} resample whole documents. No answers from these examinations entered model selection.
+\clearpage

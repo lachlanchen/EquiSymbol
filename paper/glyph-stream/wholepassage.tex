@@ -1,0 +1,28 @@
+\mainpage
+\suppheading{Can one difficult mark spoil both readings?}
+
+We excluded the 192 earlier passages and retained 182 more from the same collection. We asked two different questions about each passage in two prints. We held the images fixed between readers, including the spacing transform. The new training used 11,633 separate questions from the training partition, each printed twice. We taught two sets of 81,920 gains above the same Plane reader in the same order for 1,455 updates. Each saw the prescribed preceding marks and an end action. The writer at test time saw its own marks.
+
+\microheading{An error at a single position}
+Write $p_i$ for the probability of the required action at its prescribed prefix. Index all $n$ positions across both prints. Mean minimises mean log loss. Tilt applies \href{https://arxiv.org/abs/2007.01162}{tilted empirical risk} inside each question, with
+\[
+ L=\log\left(\frac{1}{n}\sum_i p_i^{-1}\right),\qquad Z=n(\exp L-1).
+\]
+If a greedy writer first departs from the prescribed path at $i$, then $p_i\le 1/2$ and that position contributes at least one to $Z$. Thus $Z<1$ suffices for both complete paths (\sourcefile{research/formal/CompletePath.lean}{proof}). Tilt assigns fractions proportional to $1/p_i$ of the gradient weight on the position losses. A low-probability but valid wording can also attract excess weight.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & Grid & Prop. & Both & Grid pair & Prop. pair & Four & No Q & No P\\
+\midrule
+\rowsfrom ./xwholepassage.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Grid and Prop.\ count exact replies out of 364. Both requires the same question answered twice. Pairs and Four count passages. No Q and No P give the larger count over prints out of 128 when the question or passage was erased.
+
+Mean gained 12 grid pairs and lost three relative to Plane. The difference was 4.95 percentage points (95\% interval 1.10 to 9.34). Yet on all four replies together it gained only six passages and lost five ($-2.75$ to 3.85 points). Tilt gained three and lost six against Mean ($-4.95$ to 1.65 points). Neither fit passed the selection rule.
+
+Tilt reduced incomplete fragments from 95 under Mean to 77, while extensions rose from 47 to 56. Both fits together took 4,694 seconds on one RTX 4090 D. The \sourcefile{evidence/stream-v1/whole-passage/}{paired estimates} condition on these books and one order of teaching.
+\clearpage

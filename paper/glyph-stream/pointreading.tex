@@ -1,0 +1,29 @@
+\mainpage
+\suppheading{Where is the character whose forms are requested?}
+We trained a convolutional reader on 49,152 English and Chinese requests, varying face, line width and damage. Shared features predict a point distribution with two local offsets and a sequence of captions. The target point is the centre of the subject glyph. Its code is never a label.
+
+\microheading{A bound without independence}
+Map up to four points back to the question. Compare their patches with title shapes and sum the mass $u$ reaching one title. If $v$ is the path mass of a list, its joint mass with that title is at least $\max(0,u+v-1)$ since their union has mass at most one. We require this bound to exceed one half, then match the captions. Four disjoint outcomes attain the \sourcefile{research/formal/PointAndRead.lean}{bound}. This says nothing about calibration.
+
+\microheading{Reversing an instruction on a new character}
+We withheld 96 headings and their drawings. Each print requires both orders of two drawings for the right subject. Both requires all four. List uses the old sequence reader with the new pointer. Title uses the old 8B heading choice with the new list reader. Given supplies the page.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{English}&\multicolumn{3}{c}{Chinese}\\
+Reader & Standard & Serif & Both & Standard & Serif & Both\\
+\midrule
+\rowsfrom ./xpointreading.tex
+\bottomrule
+\end{tabular}
+\end{center}
+In English the gain across both prints was 62 headings (95\% paired interval 55.2 to 74.0 percentage points). In Chinese 23 headings gained and 15 lost ($-4.2$ to 20.8 points). Two of six question frames accounted for every missed Chinese pair in both prints. The pointer missed the initial character in one and followed an instruction word in the other.
+
+The bilingual criterion failed. The reader returned a picture for two missing requests in Chinese standard print. Erasing the heading still elicited 54 replies to 192 Chinese requests, all wrong. The systems differ in training exposure. Our catalogue, caption typesetting and title shapes were available to the new reader.
+\begin{center}
+\begin{tabular}{cc}
+\ink{.245\linewidth}{pt-0-standard-answer}&\ink{.245\linewidth}{pt-1-standard-answer}
+\end{tabular}
+\end{center}
+First English gain. The questions request bronze then seal script (left) or seal script then bronze (right) for the same character. \sourcefile{evidence/stream-v1/point-and-read/examples.json}{Original plates and source credits}.
