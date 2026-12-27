@@ -102,3 +102,14 @@ def test_unknown_and_verified_step():
     for item, raw in records:
         assert raw == b"".join(room.tile(v, out) for v in item["marks"])
         assert item["length"] + 1 == len(item["trace"])
+
+
+def test_source_ties_ignore_batched_intern_order():
+    from equisymbol.reading_on import filter as f
+
+    source = torch.tensor([[0, 3, 4, 0], [0, 4, 3, 0], [0, 4, 3, 0]])
+    prev = torch.zeros_like(source, dtype=torch.float32)
+    draw = torch.tensor([[0.1, 0.1, 0.2], [0.1, 0.1, 0.2], [0.1, 0.3, 0.0]])
+    jump = torch.tensor([0.0, 0.3, 0.3, 0.0])[None, :].expand(3, -1)
+    word, *_ = f.write(prev, source, draw, jump, torch.zeros(3), 5)
+    assert word.tolist() == [3, 4, 1]

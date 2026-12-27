@@ -77,6 +77,12 @@ def write(prev, x, g, j, a, capacity):
     law = torch.nn.functional.pad(fresh, (0, capacity - fresh.size(1)))
     law = law.scatter_add(-1, x, points)
     total, winner = law.max(-1)
+    if capacity > g.size(1):
+        # A neighbour in a batch may have introduced this novel picture first.
+        # Resolve ties in the current Q, gap, P order, independent of the batch.
+        tied = (law.gather(1, x) == total[:, None]) & (x > 0)
+        first = tied.to(torch.int32).argmax(-1, keepdim=True)
+        winner = torch.where(winner < g.size(1), winner, x.gather(1, first)[:, 0])
     mask = (x == winner[:, None]) & (x > 0)
     updated = points * mask / total[:, None]
     top_j, source_j = (jumps * mask).max(-1)
