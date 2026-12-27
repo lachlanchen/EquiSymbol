@@ -93,3 +93,24 @@ def likelihood(scores, n, fast=True):
 
         return execute(scores, n)
     return reference(scores, n)
+
+
+def committed(x, answer, pending):
+    """Lower bounds on the next 1..D marks from the pre-decision posterior.
+
+    The realized continuation names the event. Its probability bound uses only
+    mass carried into the current position. No subsequent jump, draw or
+    duration score contributes. Sum the stored positive masses in binary64.
+    """
+    b, t = answer.shape
+    d = pending[0].size(-1)
+    assert len(pending) == t
+    run = common(x, answer, d)
+    sizes = torch.arange(1, d + 1, device=x.device)
+    stats = []
+    for start in range(0, t, 8):
+        active = torch.stack(pending[start : start + 8], 1).double()
+        match = run[:, start : start + 8, :, None] >= sizes
+        law = active.flip(-1).cumsum(-1).flip(-1)
+        stats.append((law * match).sum(-2))
+    return torch.cat(stats, 1).view(b, t, d)

@@ -171,3 +171,19 @@ def test_full_model_cache_and_identical_start_to_jump():
         p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters()
     )
     assert model.duration.weight.grad.abs().sum() > 0
+
+
+def test_joint_certificate_never_uses_later_choices():
+    x = torch.tensor([[0, 1, 2, 3, 0, 1, 2, 4, 0]])
+    pre = torch.zeros(1, 9, 4, dtype=torch.float64)
+    pre[0, 1, 2] = 0.3
+    pre[0, 5, 2] = 0.25
+    pre[0, 5, 0] = 0.1
+    reply = torch.tensor([[1, 2, 3, 0]])
+    pending = [pre] + [torch.zeros_like(pre)] * 3
+    upper = law.committed(x, reply, pending)
+    assert upper[0, 0].tolist() == pytest.approx([0.65, 0.55, 0.30, 0.0])
+    assert upper[0, 1:].sum() == 0
+    reply[0, 2] = 4
+    other = law.committed(x, reply, pending)
+    assert other[0, 0].tolist() == pytest.approx([0.65, 0.55, 0.25, 0.0])

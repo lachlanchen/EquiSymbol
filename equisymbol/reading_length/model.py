@@ -96,7 +96,9 @@ class Length(m.Writer):
         return law.likelihood(law.log_edges(edge), length, accelerated)
 
     @torch.inference_mode()
-    def generate(self, basis, x, encoded, limit=m.LIMIT, cache=True, short=False):
+    def generate(
+        self, basis, x, encoded, limit=m.LIMIT, cache=True, short=False, pending=None
+    ):
         if (
             self.training
             or x.shape[1] > 512
@@ -114,6 +116,8 @@ class Length(m.Writer):
         for i in range(limit + 1):
             scores = self.scores(basis, prior, x, mem, i if cache else 0, kv)
             g, spans = base(*(t[:, -1] for t in scores), available, short)
+            if pending is not None:
+                pending.append(belief.pending)
             action, belief, _ = decide(x, belief, g, spans, len(basis))
             path.append(action)
             word = action[:, 0].long()
