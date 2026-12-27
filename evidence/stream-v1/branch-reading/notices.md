@@ -1,0 +1,7 @@
+# Can I send the question sheet to another reader?
+
+The [eight authored questions](notices.json) cover the postponement of a library closure, a family outing, a key, a station and driving directions. They are interface fixtures in Chinese. They have no role in estimating C³ performance. The eight intended answers are fixed before evaluating these examples. Indices in the file start at zero.
+
+Use the final Shared weights once the separate test audit closes. For each notice, print both installed faces. Feed the opened page to the ordinary reader. Enlarge it to three halves in both directions with Lanczos resampling and have the experimental screen reader locate the lines. No manual crop. Report all 32 outcomes, including failures to locate complete lines. Keep all the source images and returned marks, and the complete stream with page geometry whenever the eye can reproduce the sheet. Require the PNG reconstructed from the stream to equal the normalized input, and replay from the saved packet to give the same answer bytes, choice and scores. Independently run the first fixed print through fresh command line processes as typed fields, image, and saved marks. Use a single CPU thread. No GPU timing claims.
+
+These are small demonstrations under controlled typography. A sheet has a passage, one question and two to six alternatives. A blank gutter between fields is required. A reader may confidently give the wrong answer. Missing ink invalidates a packet even if the text appears legible to a person.
