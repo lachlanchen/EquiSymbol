@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "evidence/stream-v1"
 WEIGHTS = ROOT / ".local/stream-v1"
-PINS = {"whole": "", "empty": ""}
+PINS = {"whole": "fac0c6b6b59161e4b3b20ab7e10f84b65b98f65a1e02c8148e828125a8d1df3f", "empty": "3d20c7b65c061c9859442d41338b86aa442883b2a5b6cae4ebeae2a387fb2af7"}
 
 
 def verified(folder, key, pin):
