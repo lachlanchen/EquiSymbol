@@ -1,0 +1,28 @@
+{
+  "purpose": "Authored Chinese examples for checking local checkpoint loading and picture replay. They have no role in training or the test decision.",
+  "pages": [
+    "三支队伍依次过桥。红队比蓝队早，黄队比红队早。",
+    "三支队伍依次过桥。红队比蓝队早，黄队比蓝队晚。"
+  ],
+  "questions": [
+    "最先过桥的是哪支队伍？",
+    "最后过桥的是哪支队伍？"
+  ],
+  "options": [
+    "红队",
+    "蓝队",
+    "黄队",
+    "不能确定"
+  ],
+  "correct_first_to_last": [
+    [
+      "黄队",
+      "蓝队"
+    ],
+    [
+      "红队",
+      "黄队"
+    ]
+  ],
+  "check": "Inspect all four readers on both notices, both questions and both layouts. For the primary Cycle reader, reopen its page picture and positioned glyph stream as independent inputs and send the same fields to the local HTTP application. Keep all outcomes and identify mismatches."
+}
