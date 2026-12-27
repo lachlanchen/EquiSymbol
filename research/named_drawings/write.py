@@ -17,6 +17,7 @@ from .study import c
 
 OUTPUT = s.W / "emitted"
 TRACE = s.W / "replies.jsonl.gz"
+FIRST = "efa8afa5468c98451a0b6e93260efe75655699425b8616e4d4ee76a77a23c72a"
 HORSE = "请依次展示“馬”的甲骨文和金文原图，再用中文简短说明区别。"
 
 
@@ -47,17 +48,23 @@ def answer(model, quotes, row, source_title):
         name: c.check(s.BANK / f"{n}-{name}.png", h).read_bytes()
         for name, h in row["files"].items()
     }
-    a = perf_counter()
-    original = model.ask(data["normal"], reference=True, limit=64)
-    torch.cuda.synchronize()
-    general_s = perf_counter() - a
-    info = original.report
-    original.save(folder / "general")
+    general = folder / "general"
+    if n == 0 and general.exists():
+        # Preserve the sole complete reply saved before the preview check failed.
+        c.check(general / "reply.json", FIRST)
+        general_s = None
+    else:
+        a = perf_counter()
+        original = model.ask(data["normal"], reference=True, limit=64)
+        torch.cuda.synchronize()
+        general_s = perf_counter() - a
+        original.save(general)
+    info = c.read(general / "reply.json")
+    verify_files(general, info)
     assert info["operation"] == "illustrate"
     assert ink.visual_hash(
-        ink.photo(original.files["question.png"])
+        ink.photo((general / "question.png").read_bytes())
     ) == ink.visual_hash(ink.photo(data["normal"]))
-    verify_files(folder / "general", info)
     d = info.get("sheet")
     table = None
     if d is not None:
@@ -69,7 +76,7 @@ def answer(model, quotes, row, source_title):
         table = s.table(quotes.book, d["title"])
         assert d["title"] == info["title"]["text"]
         assert json.loads(json.dumps(table.records())) == d["entries"]
-        assert original.files["sheet.png"] == png(table.render()[0])
+        assert (general / "reference.png").read_bytes() == png(table.render()[0])
     start = perf_counter()
     p, g = quotes.reader.recognize(ink.photo(data["normal"]))
     if table is not None:
@@ -133,7 +140,10 @@ def main(pin):
     fit = s.read("fit", pin)
     d = s.read("data", fit["data"])
     plan = s.read("reservation", d["reservation"])
-    assert not OUTPUT.exists()
+    if OUTPUT.exists():
+        assert set(OUTPUT.iterdir()) == {OUTPUT / "0"}
+        assert set((OUTPUT / "0").iterdir()) == {OUTPUT / "0/general"}
+        c.check(OUTPUT / "0/general/reply.json", FIRST)
     prompts = [
         (dict(index=x["index"], files=x["files"]), plan["panel"][x["family"]]["head"])
         for x in plan["queries"]
@@ -182,6 +192,7 @@ def main(pin):
         backbone=about["backbone"],
         load_s=loaded - start,
         observations=len(rows),
+        saved_general=[i for i, r in enumerate(rows) if r["general_s"] is None],
         rows=sealed,
         horse=c.sha(OUTPUT / "horse/reply.json"),
         echo=c.sha(OUTPUT / "echo/reply.json") if shape else None,

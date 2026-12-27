@@ -170,7 +170,7 @@ def evaluate(graded):
         eligible=capable,
         improvement=better,
         median_copy_s=median(x["seconds"] for x in graded),
-        median_general_s=median(x["general_s"] for x in graded),
+        median_general_s=median(x["general_s"] for x in graded if x["general_s"] is not None),
     )
 
 
