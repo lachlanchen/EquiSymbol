@@ -6,11 +6,15 @@
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
 
-**[Try the character atlas](https://lachlan.lazying.art/EquiSymbol/eyes/?lang=en)** · **[中文试用](https://lachlan.lazying.art/EquiSymbol/eyes/)** · **[Run on one GPU](docs/one-reader.md)** · **[Quote the page](docs/quotation-reader.md)** · **[Read a question sheet](docs/reading-options.md)** · **[Use from Python](docs/language.md)** · **[Train on your pages](docs/teach-pages.md)** · [中文](docs/language.md#中文) · [Edit recorded glyphs in your browser](https://lachlan.lazying.art/EquiSymbol/marks.html)
+**[Try the character atlas](https://lachlan.lazying.art/EquiSymbol/eyes/?lang=en)** · **[中文试用](https://lachlan.lazying.art/EquiSymbol/eyes/)** · **[Run on one GPU](docs/one-reader.md)** · **[Read a Chinese passage on CPU](docs/leaf.md)** · [Quote the page](docs/quotation-reader.md) · **[Read a question sheet](docs/reading-options.md)** · **[Use from Python](docs/language.md)** · **[Train on your pages](docs/teach-pages.md)** · [中文](docs/language.md#中文) · [Edit recorded glyphs in your browser](https://lachlan.lazying.art/EquiSymbol/marks.html)
 
 [![The reader points to 馬 in the printed question and returns two original forms](evidence/stream-v1/atlas-browser/screens/zh-first.png)](https://lachlan.lazying.art/EquiSymbol/eyes/)
 
 The [browser reader](evidence/stream-v1/atlas-browser/) takes a typed question, printed image or saved marks. Its 247,430 learned parameters locate the subject and read the requested script names. It returns drawings from a 1,628-character atlas and can confuse part of the instruction with the character you meant. On the same 96 subjects it got two forms in both orders and both fonts for all 96 in English and 64 in Chinese. [Inspect the missed questions](evidence/stream-v1/point-and-read/). Use the local reader below for general questions.
+
+**[One visual reader for two kinds of question](docs/leaf.md)** · [See the actual browser](evidence/stream-v1/united-reading/leaf/first.png) · [See an enlargement error](evidence/stream-v1/united-reading/leaf/camera.png)
+
+The same 85.8M reader found both answers in both prints on [82 of 275 Chinese passages](evidence/stream-v1/united-reading/) and chose the right alternative in both prints on 1,199 of 1,819 questions. On [128 timed images](evidence/stream-v1/rapid-reading/) it matched the 8B writer’s 75 correct answers in 0.93 versus 99.84 seconds, gaining four answers on novels and losing four on exams. This measures warm quotation latency. The model remains a local research option.
 
 ### Try a reading
 

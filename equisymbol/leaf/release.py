@@ -3,8 +3,8 @@
 from pathlib import Path
 from equisymbol.quotes import ROOT, WEIGHTS, verified
 
-AUDIT = ""
-FAST = ""
+AUDIT = "8a7491b0907ed9118fcc777c8bf5f71fbadc3d1e51b8f35b371a019b5273cb5e"
+FAST = "2562a97bb2dc2ce67955d121f32480f87a4bf62c9d764e8997d6d249984b7ab6"
 
 
 def endpoints(state_dir, study):
