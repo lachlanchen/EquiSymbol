@@ -1,0 +1,24 @@
+{
+  "board_energy_available": false,
+  "error": "TypeError: Object of type Tensor is not JSON serializable",
+  "fit": "ceb38792ba685c416722a60bbc611b2b7b6cb752fbefd1a4390d060764ddaa6e",
+  "labels": "64c1d54d4c6bb6c19101aafc5b39a659020a313e9c4e9bd05d9f97d1ccd3d654",
+  "last": "mean 14918 of 14918 losses [('logic', 0.4582, 0.5421), ('option', 0.0052, 0.1516), ('span', 0.1441, 1.8639)] s 1031.54 MiB 11843",
+  "log": "1349c8f6c2bb424e0600068fc27809987743befc206574356de7b01ed5313da5",
+  "owner": "22b43ac4d011695d6f3f015a95c28f1157f7df7f7633c62a1d59b78405231e61",
+  "reason": "After verifying the number of training annotations the program reused the same variable for the two reload probes. The report tried to serialize those tensors as the cumulative number. Full optimization and both equality comparisons had completed.",
+  "recovery": "Retain this original checkpoint and report its resource use separately. Repeat Mean with a counter-only report adapter and unchanged training. Use the instrumented repetition for the comparison, irrespective of numerical agreement. Keep the new Cycle run on that same adapter. No held questions have been evaluated in this comparison yet.",
+  "restore": "mean restored bbf09b86533eaf5c2dd8a4439032eca91c139300e52630d5b1b6cc711643ebb0 85836590",
+  "service": {
+    "CPUUsageNSec": "1075385237000",
+    "ExecMainExitTimestampMonotonic": "9707458915132",
+    "ExecMainStartTimestampMonotonic": "9706365942179",
+    "ExecMainStatus": "1",
+    "InvocationID": "d23c9f793d2b48719846d4ffef7c6f34",
+    "MemoryPeak": "9340043264",
+    "MemorySwapPeak": "0",
+    "Result": "exit-code"
+  },
+  "state": "bbf09b86533eaf5c2dd8a4439032eca91c139300e52630d5b1b6cc711643ebb0",
+  "wall_seconds": 1092.972953
+}
