@@ -1,0 +1,7 @@
+# Accounting for the student comparison
+
+For training diagnostics use the two ordinary photographs of each of the first 256 eligible training sheets, the same sources designated for the third view of the teacher. For development use both ordinary printings of all 1,569 previously admitted LogiQA development questions. Neither comparison contributes to the test decision. Use all new test sheets and both prior tasks as specified in the [study](protocol.md).
+
+The paired print checks count a correct choice only with a complete reconstruction of the corresponding ink. On reversal map the chosen field back to its position on the first sheet. A changed choice is counted on a physical form with two completed readings, even if one of the two later fails a pixel check. Report incomplete pairs separately. Use the common Transfer eye once per actual multiple-choice image. Confirm that all fitted visual weights and fixed directions are identical, and check all four independent inference paths on the first four ordinary forms in each group, including all controls on test. The 1,100 earlier quotations are read directly by every model. Include total cost of all retained actions.
+
+For old tasks preserve the original sources and denominator. Verify that Transfer makes the same choices and returns the same images as the earlier sealed release. Report the difference in numerical scores separately. For adverse results keep all three terminal states and leave the previously available readers in place.
