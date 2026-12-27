@@ -1,0 +1,30 @@
+# When is there no answer to point at?
+
+The [small question reader](../ink-span/) can locate names and dates. Once it finds both a question and a passage it always points somewhere. A valid quotation can be an unsupported answer. This is a different error from an unreadable region or a low-confidence transcription.
+
+## A missing outcome in the space of intervals
+
+Extend the [whole-interval model](../whole-intervals/protocol.md) by one possible answer, the empty interval. Reuse the two boundary scores at the sequence's first position for its log mass. This position already summarizes the printed question and image. A quotation competes against this event in *training*, even on a question with a labelled answer. Both real marks and a decision to return nothing are learned by the same contextual reader. This adds no output neurons or stored weight tensors. The displayed refusal is a reader status. It must not fabricate an explanation, text or invisible token.
+
+Use the official [DuReader Checklist](https://github.com/baidu/DuReader/tree/master/DuReader-Checklist) data from the [earlier visual assessment](../visual-evidence/population.json). Keep its 2,470 Chinese training, 277 calibration and 1,047 development requests as separate populations. The development split was used for earlier studies. For this comparison, exclude evaluation or calibration questions, complete passages and 64-character passage windows shared with the new reader's task training. Protect the reserved DRCD pool by the existing guard. Exclude new training examples overlapping the earlier novel or examination panels. Retain the reasons, use only training data for gradients and retain both prints, without replacing excluded cases. Report overlap with prior readers separately where marked. No claim of independence from pretraining. No English or development text supplies gradients. Require at least 64 members per class in calibration and 200 per class in development. Report the calibration counts and actual model before opening development labels.
+
+Use standard and proportional Noto Sans CJK pages as in the interval study. Require training and evaluation questions of 1 to 128 nonblank marks and a total of at most 509 nonblank content marks per request to avoid breaking the passage. A training positive must have an admissible occurrence up to 128 marks. Follow the original bank of annotated locations only for evaluation. An affirmative development item that cannot be quoted counts as a miss. Never treat a rendering or segmentation failure as a correct refusal.
+
+## Training and controls
+
+Start only from the terminal **whole** run of the interval study regardless of its outcome. Use three passes of both prints per request and retain one answerable task-training photo per new training photo. Choose the latter by hash rank of original request and view, using the salt `empty-interval-replay/`, without replacement. Use the same regularization, context, 16-example batches, learning-rate shape and gradient cap as the interval training with peak 0.00001 and seed 512049. Update only the contextual parameters. Use half the negative log probability of the complete event with the empty site included, using all repeated occurrences of the designated string on a training positive. No extra competitor penalty. Save and verify the terminal state, same count as before.
+
+The eye estimates its locations and represents the question by the optical posterior. Compare four policies over identical sources, each required to emit an actual sequence of crops or an explicit empty outcome.
+
+* **Original** uses the whole reader before the change, including its forced best quotation.
+* **Always** uses the new reader's best nonempty interval.
+* **Confidence** uses the new reader and thresholds log probability of its best interval conditional on a nonempty answer.
+* **Empty** compares the best nonempty log mass to the learned empty log mass. A separate uncalibrated report uses a tie in favor of abstention.
+
+For both thresholded policies choose one global threshold per policy on both calibration prints together. Require a margin strictly greater than the threshold to quote. Try all distinct observed scores on valid readings and the all-quote endpoint, choose the largest average of exact quotation rate given presence and correct refusal rate given absence, each with weight one half. For ties choose higher positive accuracy, then the lower threshold. Count each printed request. Freeze those two thresholds before any new development read.
+
+## Assessment
+
+Close all returns for both prints before the development join. Require complete ink and source position checks including EOS-equivalent completion for a quotation. In the primary comparison each request must pass in **both** prints. Report both methods' positive accuracy, negative accuracy, coverage, error among issued quotations and balanced mean. Pair by the original document family, resampling families 10,000 times with replacement using PCG64(20270106), then recompute both ratios and percentile 95% intervals. A learned null comparison requires a positive lower endpoint for Empty minus Confidence and Empty minus Always on balanced accuracy. Report original against each as well. A useful optional setting also requires at least half the positive requests correct, half the negatives refused, at least two thirds of all issued quotations correct across the individual prints, and a lower endpoint of at least −5 percentage points for positive accuracy versus Original. No automatic deployment on other languages, other sources or general chat. Always show the provenance and display a refusal as such.
+
+This is a classification and extraction task. It supplies no reliable advice. Reserve per-stage limits of one pinned CPU, 12 GiB RAM or 20 GiB host on GPU stages, zero swap and two hours. One RTX 4090 D with the same 94% allocator ceiling. No parallel model jobs. The training corpus, episode outputs, sources and weights are private. Publish code, aggregate evidence and failure counts.
