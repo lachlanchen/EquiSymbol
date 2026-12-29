@@ -79,3 +79,70 @@ class TinyBlock(torch.nn.Module):
 
     def forward(self, x, mask):
         return x * self.scale
+
+
+def test_all_three_reductions_agree():
+    from equisymbol.reading_on.routes import Scores, select
+    from research.reading_navigation.seal import recompute
+
+    rng = np.random.default_rng(312029)
+    for count in (1, 2, 33, 97):
+        z = rng.standard_normal((count, 449)).astype(np.float32)
+        lengths = rng.standard_normal(48).astype(np.float32)
+        widths = rng.integers(1, 225, size=count)
+        p, a, b, r, w = map(
+            torch.from_numpy, (z[:, 0], z[:, 1:225], z[:, 225:], lengths, widths)
+        )
+        page, address, start, stop, mass = n.best_route(
+            torch.log_softmax(p.double(), -1),
+            n.energy(a.double(), b.double(), r.double(), w),
+        )
+        answer = select(Scores(z[:, 0], z[:, 1:225], z[:, 225:], lengths, widths))
+        assert [answer[k] for k in ("evidence", "window", "start", "end")] == [
+            page,
+            address,
+            start,
+            stop,
+        ]
+        assert abs(answer["log_joint"] - float(mass)) < 1e-12
+        assert recompute(z, lengths, widths, answer) < 1e-12
+
+
+def test_sealed_grades_use_closed_answers_and_same_subjects(monkeypatch):
+    from research.reading_navigation import grade as g, recount as recount
+
+    monkeypatch.setattr(g, "DRAWS", 10000)
+    assert g.match("行", ["行", "走"], "行", "cap")["exact"] == 0
+    assert g.match("行", ["行", "走"], "走", "interval")["any"] == 1
+    cases = []
+    for j in range(10):
+        f = j % 3
+        grades = {
+            k: g.match("aa", ["aa", "bbb"], "aa" if f == i % 3 else "a", "interval")
+            for i, k in enumerate(g.ALL)
+        }
+        cases.append(dict(values=grades, coverage=dict(in_window=1, any_window=1)))
+    summary = dict(**g.overview(cases), paired=g.contrast(cases))
+    errors = recount.verify(summary, cases)
+    assert max(errors) < 1e-12
+    assert not g.decide(summary)["eligible"]
+
+
+def test_variable_shapes_serve_through_physical_encoder():
+    from equisymbol.reading_on import routes, canvas
+    from equisymbol.ink_span import context
+    from types import SimpleNamespace
+
+    language = context.Reader(3, depth=0)
+    model = n.Navigator(language)
+    room = canvas.Room(
+        SimpleNamespace(language=language),
+        None,
+        torch.randn(4, 768),
+        {bytes([v]) * 128: v for v in range(1, 4)},
+    )
+    glyph = bytes([1]) * 128
+    set1 = [glyph * 220, glyph * 13, glyph * 22]
+    answer, matrix = routes.read(room, model, set1, glyph * 3, batch=2)
+    assert matrix.sizes.tolist() == [220, 13, 22]
+    assert 0 <= answer["start"] < answer["end"] <= matrix.sizes[answer["window"]]
