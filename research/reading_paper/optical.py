@@ -46,6 +46,26 @@ def measure(grid, blob, expected=None, boxes=None):
     return report
 
 
+def ordinary(grid, blob):
+    """On unrelated inputs count real size refusals separately from no match."""
+    t = perf_counter()
+    try:
+        return measure(grid, blob)
+    except ValueError as exc:
+        if str(exc) != "Use one field of up to eight megapixels":
+            raise
+        picture = s.image(blob)
+        if max(picture.size) <= 8192 and picture.width * picture.height <= 8000000:
+            raise
+        return dict(
+            image=c.digest(blob),
+            size=picture.size,
+            location=dict(status="size_refusal"),
+            boxes=[],
+            ms=1000 * (perf_counter() - t),
+        )
+
+
 def inspect(grid, roster, written, seal, screen):
     packets = {u["display"]: u for u in o.content(seal, "packets.gz")}
     count = Counter()
@@ -79,7 +99,7 @@ def inspect(grid, roster, written, seal, screen):
     with ZipFile(h.file(data, h.PHOTOS)) as z:
         for u in units:
             blob = h.previous.pixel(z, u)
-            yield dict(task="screen", index=u["index"], view=measure(grid, blob))
+            yield dict(task="screen", index=u["index"], view=ordinary(grid, blob))
 
 
 def counts(views):
