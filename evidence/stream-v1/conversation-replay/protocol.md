@@ -15,3 +15,7 @@ Use the [same 100 stories](../picture-conversation/requests.json) and the ordina
 Require full parity and a positive lower 95% paired percentile limit for time saved, using 10,000 whole-story resamples within domain (PCG64 seed 512296). Report the ratio of summed mean times, the one-time compilation cost and its break-even at this mix of story lengths. Only then offer opt-in replay for this configuration. Preserve the ordinary option. No accuracy, cost or speed extrapolation to other devices or to page selection.
 
 Use the shared local model on one RTX 4090 D, one host core, at most 20 GiB of host memory, no process swap, two hours for replay and one for checking. Keep source images, tokens and answer texts private. Publish hashes, counts, environmental measurements and numeric comparisons.
+
+## Implementation before the timing run
+
+The project also has a [shared writer for the older 8B desk](../shared-writing/). Reuse its captured operations, which already include the untied projection and reduction over legal symbols. The new comparison tests that implementation with this application's full-resolution notebook, private prefixes, reordering, rollback and live closure of each answer packet. Credit the earlier kernel separately.
