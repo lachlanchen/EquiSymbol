@@ -99,10 +99,12 @@ class Workspace:
         composed=None,
         navigator=None,
         highlighter=None,
+        notices=None,
     ):
         self.composed = composed
         self.navigator = navigator
         self.highlighter = highlighter
+        self.notices = notices
         self.net = net
         self.library = library
         self.plates = plates
@@ -157,6 +159,8 @@ class Workspace:
             compose=self.composed is not None,
             navigate=self.navigator is not None,
             highlight=self.highlighter is not None,
+            quote=self.notices is not None,
+            screen=self.notices is not None and self.notices.checker is not None,
             inquiry=list(self.illustrated.view.names) if self.illustrated else [],
             plates=self.plates is not None,
             editions=list(self.plates.details.values()) if self.plates else [],
@@ -323,6 +327,10 @@ class Workspace:
                 raise ValueError("Choose one dictionary")
             out = self.fields(placed.image(question), task=mode, **selection)
             return self._issue(out, False, started)
+        if mode in ("quote", "screen"):
+            if self.notices is None or page is None or selection not in (None, {}):
+                raise ValueError("Provide a short passage and a question")
+            return self._issue(self.notices(page, question, mode=mode), False, started)
         if mode == "highlight":
             if self.highlighter is None or page is None or selection not in (None, {}):
                 raise ValueError("Choose a short passage and ask a question about it")
@@ -511,6 +519,7 @@ def opened(
     composed=None,
     navigator=None,
     highlighter=None,
+    notices=None,
 ):
     pin = manifest()
     if screenshot and cpu:
@@ -546,7 +555,15 @@ def opened(
                 encoder if encoder is not None else loan.Transient(), TTL
             )
         user = Workspace(
-            model, room, plates, active, uploaded, composed, navigator, highlighter
+            model,
+            room,
+            plates,
+            active,
+            uploaded,
+            composed,
+            navigator,
+            highlighter,
+            notices,
         )
         try:
             yield user
@@ -590,6 +607,16 @@ def options(argv=None):
             "illustrated histories, printed dictionaries, screenshot reader and PDF search. "
             "Use --pdf to substitute a custom library."
         ),
+    )
+    p.add_argument(
+        "--support",
+        action="store_true",
+        help="Also let the experimental bilingual reader withhold uncertain extracts",
+    )
+    p.add_argument(
+        "--quote",
+        action="store_true",
+        help="Read an English or Chinese passage visually and quote the source",
     )
     p.add_argument(
         "--highlight",
@@ -649,8 +676,10 @@ def options(argv=None):
     a = p.parse_args(argv)
     if not 1024 <= a.port <= 65535:
         p.error("Choose an unprivileged port")
+    if a.support:
+        a.quote = True
     if a.workspace:
-        a.compose = a.navigate = a.highlight = True
+        a.compose = a.navigate = a.highlight = a.quote = True
         if not a.cpu:
             a.search_pdf = a.screenshot = a.semantic = True
             if not a.pdf:
@@ -683,6 +712,12 @@ def main():
 
         highlighter = highlight.restore(composed, navigator)
         print("Opened native visual passage reader.", flush=True)
+    notices = None
+    if a.quote:
+        from . import notice
+
+        notices = notice.Reader.load(pin=notice.RELEASE if a.support else None)
+        print("Verified English and Chinese passage reader.", flush=True)
     if a.screenshot:
         if a.check:
             from . import screen_release
@@ -773,6 +808,7 @@ def main():
         composed=composed,
         navigator=navigator,
         highlighter=highlighter,
+        notices=notices,
     ) as user:
         serve(user, a.port)
 

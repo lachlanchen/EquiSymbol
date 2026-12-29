@@ -76,6 +76,101 @@ def _unique(pairs):
     return obj
 
 
+def _integer(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _notice(record, decoded):
+    mode = record["mode"]
+    answer, stop, complete = record["copy"], record["stop"], record["complete"]
+    choice = record["decision"]
+    forms = record["forms"]
+    if not (
+        record["format"] == "EquiSymbol/Notice/1"
+        and record["task"] == mode
+        and set(forms) == {"source", "question"}
+        and all(k in ("text", "tokens", "image", "glyphs") for k in forms.values())
+    ):
+        raise ReadingError("Invalid quotation source")
+    if mode == "quote":
+        if choice is not None or complete is not True:
+            raise ReadingError("Expected an unconditional quotation")
+    elif not (
+        isinstance(choice, dict)
+        and set(choice) == {"group", "accepted", "score", "cutoff"}
+        and _integer(choice["group"])
+        and choice["group"] in (0, 1)
+        and all(
+            type(choice[k]) in (int, float) and isfinite(choice[k])
+            for k in ("score", "cutoff")
+        )
+        and choice["accepted"] is complete is (choice["score"] >= choice["cutoff"])
+    ):
+        raise ReadingError("Invalid support decision")
+    n = record["length"]
+    if not complete:
+        if (
+            decoded
+            or answer is not None
+            or stop != "withheld"
+            or n != 0
+            or not _integer(n)
+            or set(record)
+            - {
+                "format",
+                "mode",
+                "task",
+                "model",
+                "forms",
+                "decision",
+                "length",
+                "complete",
+                "stop",
+                "copy",
+                "sha256",
+                "seconds",
+            }
+        ):
+            raise ReadingError("A withheld answer cannot contain quotation data")
+    else:
+        span = record["location"]
+        lo, hi = span["answer"]
+        marks = record["marks"]
+        src, q = record["fields"]["source"], record["fields"]["question"]
+        if not (
+            all(_integer(i) for i in (n, marks, lo, hi))
+            and 0 <= lo < hi <= marks == len(src)
+            and len(q) > 0
+            and marks + len(q) <= 960
+            and 1 <= hi - lo == n == len(record["positions"]) <= 96
+            and stop == "interval"
+            and span["quotation"] == [max(lo - 32, 0), min(marks, hi + 32)]
+            and record["boxes"] == src[lo:hi]
+            and all(
+                len(b) == 4
+                and all(_integer(i) for i in b)
+                and 0 <= b[0] < b[2]
+                and 0 <= b[1] < b[3]
+                for b in src + q + record["positions"]
+            )
+            and all(
+                decoded.get(k)
+                for k in (
+                    "answer.eqg",
+                    "answer.png",
+                    "question.eqg",
+                    "question.png",
+                    "source.eqg",
+                    "source.png",
+                    "excerpt.png",
+                    "source-marked.png",
+                )
+            )
+        ):
+            raise ReadingError("Missing or invalid source marks")
+    return answer, stop, complete
+
+
 def _checked(response):
     record = response["record"]
     files = response["files"]
@@ -106,6 +201,8 @@ def _checked(response):
         a = record["answer"]
         stem = "written"
         answer, stop, complete = a["text"], a["stop"], a["valid"]
+    elif mode in ("quote", "screen"):
+        answer, stop, complete = _notice(record, decoded)
     elif mode == "highlight":
         answer, stop, complete = record["copy"], record["stop"], record["complete"]
         n = record["length"]
@@ -121,7 +218,7 @@ def _checked(response):
             and complete is True
             and stop == "interval"
             and all(
-                type(i) is int
+                _integer(i)
                 for i in [
                     lo,
                     hi,
@@ -327,6 +424,14 @@ class Reply:
                     "windows": self.record["location"]["windows"],
                 }
                 if self.record["mode"] in ("navigate", "highlight")
+                else {}
+            ),
+            **(
+                {
+                    "range": self.record.get("location", {}).get("answer"),
+                    "support": self.record["decision"],
+                }
+                if self.record["mode"] in ("quote", "screen")
                 else {}
             ),
             text=self.text,
@@ -580,6 +685,8 @@ def main(argv=None):
             "guided",
             "screenshot",
             "compose",
+            "quote",
+            "screen",
             "highlight",
             "navigate",
             "extract",
@@ -652,6 +759,8 @@ def main(argv=None):
                             "plates",
                             "inquiry",
                             "compose",
+                            "quote",
+                            "screen",
                             "highlight",
                             "navigate",
                             "search_pdf",

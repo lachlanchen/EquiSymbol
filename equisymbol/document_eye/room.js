@@ -97,6 +97,16 @@ const modes = () => ({
       "自研阅读模型选择重点区域。可查看模型所见的内容，检查有无遗漏。",
     ),
   ],
+  screen: [
+    t("Check a short passage", "中英文短文核答"),
+    t("Quote an English or Chinese passage only if the learned score clears its threshold. This experimental check can miss answers and accept mistakes. Keep the question and passage within 960 marks in total.",
+      "在中英文短文中查找答案。模型只在评分达到阈值时摘录，可能漏答或误答。问题和短文合计限 960 个字形。"),
+  ],
+  quote: [
+    t("Quote a short passage", "中英文短文摘录"),
+    t("Paste English or Chinese text, choose an image or use a glyph stream. Keep the question and passage within 960 marks. This reader always picks an extract, even if the answer is missing.",
+      "粘贴中英文、打开图片或复用字形流。问题和短文合计限 960 个字形。即使文中没有答案也会摘录，请核对原文。"),
+  ],
   highlight: [
     t("Quote a Chinese passage", "中文短文摘录"),
     t(
@@ -180,7 +190,7 @@ function describe() {
     cover = $("volume").value;
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
-    if (["compose", "highlight", "navigate"].includes(k)) {
+    if (["compose", "highlight", "navigate", "quote", "screen"].includes(k)) {
       if (c[k]) opt("action", k, name);
       continue;
     }
@@ -267,8 +277,8 @@ function followText() {
 }
 function update() {
   const m = $("action").value;
-  const v = ["compose", "highlight", "navigate"].includes(m) ? "" : $("volume").value,
-    isPDF = !["compose", "highlight", "navigate"].includes(m) && !!state.page?.name.toLowerCase().endsWith(".pdf");
+  const v = ["compose", "highlight", "navigate", "quote", "screen"].includes(m) ? "" : $("volume").value,
+    isPDF = !["compose", "highlight", "navigate", "quote", "screen"].includes(m) && !!state.page?.name.toLowerCase().endsWith(".pdf");
   if (!state.cap || !m) return;
   const book = v !== "" && v !== "*" ? state.cap.books[Number(v)] : null;
   const automatic = isPDF && state.cap.search_pdf;
@@ -367,13 +377,15 @@ function update() {
     if (book) $(id).max = book.count;
     else $(id).removeAttribute("max");
   }
-  const lookup = printed || ["illustrate", "plates", "inquiry", "compose", "highlight", "navigate"].includes(m);
+  const lookup = printed || ["illustrate", "plates", "inquiry", "compose", "highlight", "navigate", "quote", "screen"].includes(m);
   const short = {
     entry: t("Look up an English word.", "查找英文词条。"),
     date: t("When was the word recorded?", "这个词见于哪个年代？"),
     illustrate: t("Open the illustrated dictionary.", "查阅图解字典。"),
     plates: t("Trace a Chinese character.", "查看汉字的历史字形。"),
     inquiry: t("Read an illustrated entry.", "查阅图文词条。"),
+    screen: t("Does this passage answer the question?", "这段文字能回答问题吗？"),
+    quote: t("Which passage answers the question?", "答案在短文中的哪一处？"),
     highlight: t("Find the answer in this passage.", "从短文中摘录答案。"),
     navigate: t("Find a quote in the original.", "在原文中寻找答案。"),
     compose: t("Write one mark at a time.", "逐个字形书写答案。"),
@@ -673,7 +685,7 @@ function shapeTrace(section, r, assets) {
   paint();
 }
 function identity(r) {
-  if (r.mode === "navigate" || r.mode === "highlight") return ["answer", r.copy, r.stop, r.complete];
+  if (["navigate", "highlight", "quote", "screen"].includes(r.mode)) return ["answer", r.copy, r.stop, r.complete];
   if (r.mode === "compose") return ["answer", null, r.stop, r.complete];
   if (r.format === "EquiSymbol/PrintedField/1")
     return ["answer", null, r.stop, r.status === "ready"];
@@ -693,7 +705,7 @@ function identity(r) {
 function origin(r, assets) {
   const p = r.citation,
     doc =
-      (["compose", "highlight", "navigate"].includes(r.mode) && assets["source.png"]) ||
+      (["compose", "highlight", "navigate", "quote", "screen"].includes(r.mode) && assets["source.png"]) ||
       (r.mode === "inquiry" && assets["original.png"]) ||
       assets["page.png"] ||
       assets["selection.png"] ||
@@ -902,6 +914,23 @@ function addResult(parsed, label) {
   const isField = r.format === "EquiSymbol/PrintedField/1";
   if (isField) printedReply(section, r, assets);
   else if (base === "history") historyReply(section, r, assets);
+  else if (mode === "quote" || mode === "screen") {
+    if (ok) {
+      const [a,b] = r.location.answer;
+      proof(section, written, t("Original marks", "原文字形"));
+      section.append(el("p", t(`Marks ${a+1}–${b} of ${r.marks}. Check the picture before using the reading. The pale lines preserve the cuts when you reopen the PNG.`,
+        `原文共 ${r.marks} 个字形，摘录第 ${a+1} 至 ${b} 个。请对照图片核实。保存图片后，浅色标尺保留每个字形的边界。`), "caption"));
+      proof(section, assets["excerpt.png"], t("Quotation in context", "摘录所在段落"));
+    } else {
+      section.append(el("p",t("I couldn’t find enough support to quote an answer. Check the passage or rephrase the question.",
+        "依据不足，模型没有摘录答案。请检查原文，或换个问法。"),"warning"));
+    }
+    if (r.decision) {
+      const score=r.decision.score.toFixed(3), threshold=r.decision.cutoff.toFixed(3);
+      section.append(el("p",t(`Model score ${score} · cutoff ${threshold}. The score measures support on the model’s own scale.`,
+        `模型评分 ${score} · 阈值 ${threshold}。评分不代表正确概率。`), "caption"));
+    }
+  }
   else if (mode === "navigate" || mode === "highlight") {
     proof(section, written, t("Quoted marks", "原文字形"));
     const [a,b] = r.location.answer;
@@ -909,7 +938,7 @@ function addResult(parsed, label) {
     proof(section, assets["excerpt.png"], t("Quotation in context", "摘录所在段落"));
   }
   else proof(section, written, t("Written glyphs", "输出字形"));
-  if ((!ok || !written) && base !== "history" && !isField) {
+  if ((!ok || !written) && base !== "history" && mode !== "screen" && !isField) {
     section.append(
       el(
         "p",
@@ -1022,7 +1051,7 @@ function addResult(parsed, label) {
   }
   if (r.answer?.feedback) detail.append(el("p", t("Stopped by ", "结束方式 ") + stop, "caption"));
   proof(detail, assets["question.png"], t("Pictured question", "图像化问题"));
-  if (mode === "navigate" || mode === "highlight") {
+  if (mode === "navigate" || mode === "highlight" || ((mode === "quote" || mode === "screen") && ok)) {
     proof(detail, assets["source.png"], t("Original passage", "原文"));
     proof(detail, assets["source-marked.png"], t("Quotation on original", "摘录位置"));
     const [start,end] = r.location.evidence || r.location.quotation;
@@ -1186,7 +1215,7 @@ async function submit(event) {
     }
     const scope = {},
       obj = { question: q },
-      v = ["compose", "highlight", "navigate"].includes(mode) ? "" : $("volume").value;
+      v = ["compose", "highlight", "navigate", "quote", "screen"].includes(mode) ? "" : $("volume").value;
     let pdf = null;
     if (state.ticket) {
       obj.room = "follow";
@@ -1200,7 +1229,7 @@ async function submit(event) {
         if (!$("matching").hidden && $("suggest").checked) obj.scope.suggest = true;
       }
       if (!["illustrate", "plates", "inquiry", "entry", "date"].includes(mode)) {
-        if (!v && !state.page && ["wide", "guided", "screenshot", "compose", "highlight", "navigate", "extract"].includes(mode))
+        if (!v && !state.page && ["wide", "guided", "screenshot", "compose", "highlight", "navigate", "quote", "screen", "extract"].includes(mode))
           throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
         if (!$("spreadRow").hidden && $("spread").value === "manual") {
@@ -1216,8 +1245,8 @@ async function submit(event) {
         }
         obj.scope = scope;
         if (state.page) {
-          if (["compose","highlight","navigate"].includes(mode) && state.page.name.toLowerCase().endsWith(".pdf")) throw Error("input");
-          if (state.reference && !["compose","highlight","navigate"].includes(mode)) scope.reference = state.reference;
+          if (["compose","highlight","navigate","quote","screen"].includes(mode) && state.page.name.toLowerCase().endsWith(".pdf")) throw Error("input");
+          if (state.reference && !["compose","highlight","navigate","quote","screen"].includes(mode)) scope.reference = state.reference;
           else if (state.page.name.toLowerCase().endsWith(".pdf")) pdf = state.page;
           else obj.page = await fileBody(state.page);
         }
