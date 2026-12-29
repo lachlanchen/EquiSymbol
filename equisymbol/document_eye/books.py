@@ -235,7 +235,10 @@ class Collection:
         )
 
     def read(self, question, book, page, mode):
-        if mode not in READ or mode not in self.net.modes:
+        if (
+            mode not in (*READ, *getattr(self.net, "document_modes", ()))
+            or mode not in self.net.modes
+        ):
             raise ValueError("Unknown reading mode")
         volume = self.volumes[book]
         if not 1 <= valid_page(page) <= len(volume.identities):
@@ -326,7 +329,7 @@ def serve(room, port):
             room.cover.cache_clear()
 
 
-def main():
+def main(*, opener=session.open_reader, extra_modes=()):
     p = ArgumentParser(
         description="Search trusted local PDFs as glyphs, see the original and answer."
     )
@@ -339,6 +342,11 @@ def main():
     p.add_argument(
         "--cpu", action="store_true", help="Run native search and extraction only"
     )
+    p.add_argument(
+        "--fast",
+        action="store_true",
+        help="Use the validated single-core compiled search on Linux (requires /usr/bin/c++)",
+    )
     p.add_argument("--port", type=int, default=8269)
     p.add_argument("--check", action="store_true")
     queries = p.add_mutually_exclusive_group()
@@ -347,7 +355,7 @@ def main():
     queries.add_argument("--image", type=Path)
     p.add_argument("--book", help="Restrict to a book by name")
     p.add_argument("--page", type=int, help="Read a specific page of that book")
-    p.add_argument("--mode", choices=(*READ, "search"))
+    p.add_argument("--mode", choices=(*READ, *extra_modes, "search"))
     p.add_argument("--out", type=Path, help="New output directory for a single read")
     p.add_argument(
         "--reference",
@@ -368,6 +376,11 @@ def main():
     )["files"][runtime.NAME]
     if checksum(runtime.HOME / runtime.NAME) != pin:
         raise ValueError("Unexpected document reader")
+    if a.fast:
+        from . import postings
+
+        details = postings.verify_release()
+        print(f"Compiled page merge in {details['seconds']:.2f} s", flush=True)
     if a.check:
         runtime.load_spec(runtime.HOME, pin)
         return
@@ -384,8 +397,11 @@ def main():
         p.error("Give the book name with the page")
     import json
 
-    with session.open_reader(pin=pin, writer=not a.cpu, shelf=a.reference) as net:
-        room = Collection(net, restore(net, items))
+    with opener(pin=pin, writer=not a.cpu, shelf=a.reference) as net:
+        volumes = restore(net, items)
+        if a.fast:
+            volumes = postings.Books(zip(volumes.names, volumes.volumes, strict=True))
+        room = Collection(net, volumes)
         if q is None:
             serve(room, a.port)
             return
