@@ -527,6 +527,7 @@ def opened(
     navigator=None,
     highlighter=None,
     notices=None,
+    passages=False,
 ):
     pin = manifest()
     if screenshot and cpu:
@@ -561,6 +562,13 @@ def opened(
             uploaded = spread_index.Directory(
                 encoder if encoder is not None else loan.Transient(), TTL
             )
+        long_reader = None
+        if passages:
+            from . import passage
+
+            long_reader = passage.Reader.load(
+                pin=passage.RELEASE, device="cpu" if cpu else "cuda"
+            )
         user = Workspace(
             model,
             room,
@@ -571,6 +579,7 @@ def opened(
             navigator,
             highlighter,
             notices,
+            long_reader,
         )
         try:
             yield user
@@ -614,6 +623,11 @@ def options(argv=None):
             "illustrated histories, printed dictionaries, screenshot reader and PDF search. "
             "Use --pdf to substitute a custom library."
         ),
+    )
+    p.add_argument(
+        "--passages",
+        action="store_true",
+        help="Read up to 4,096 marks and show the source of a proposed answer (experimental)",
     )
     p.add_argument(
         "--support",
@@ -795,6 +809,10 @@ def main():
     if a.check:
         if field_loader:
             field_loader(None)
+        if a.passages:
+            from . import passage
+
+            passage.Reader.load(pin=passage.RELEASE)
         runtime.load_spec(runtime.HOME, manifest())
         for name, _ in PUBLIC.values():
             if not Path(__file__).with_name(name).is_file():
@@ -816,6 +834,7 @@ def main():
         navigator=navigator,
         highlighter=highlighter,
         notices=notices,
+        passages=a.passages,
     ) as user:
         serve(user, a.port)
 

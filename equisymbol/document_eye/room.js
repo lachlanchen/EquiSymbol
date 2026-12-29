@@ -934,7 +934,7 @@ function addResult(parsed, label) {
     if (r.attention) {
       const a = r.attention, range = a.context;
       const status = a.above
-        ? t("The model found support. Check the original before using the answer.", "模型找到了依据。使用前请核对原文。")
+        ? t("The score clears the cutoff. Check that the quotation actually answers your question.", "评分达到阈值。请核对摘录是否真的回答了你的问题。")
         : t("Weak support. The highlighted passage may not answer this question.", "依据较弱。高亮内容可能没有回答问题。");
       section.append(el("p",status,a.above ? "caption" : "warning"));
       if (a.windows > 1) section.append(el("p",t(
@@ -1023,9 +1023,10 @@ function addResult(parsed, label) {
   }
   const key = base + ".eqg";
   const buttons = links(section, assets, {
-    [key]: t("Save glyphs", "保存字形"),
+    [key]: mode === "passage" ? t("Save original glyphs", "保存原文字形") : t("Save glyphs", "保存字形"),
     [base + ".png"]: t("Save PNG", "保存图片"),
     ...(mode === "inquiry" ? { "history.eqg": t("Save historical glyphs", "保存历史字形流"), "history.png": t("Save drawings", "保存字形图片") } : {}),
+    ...(mode === "passage" ? { "reading.eqg": t("Save proposed glyphs", "保存辨认字形") } : {}),
     "drawings.eqg": t("Historical forms", "历史字形"),
     "page.eqp": t("Save page marks", "保存整页字形"),
   });

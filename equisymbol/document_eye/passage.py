@@ -10,6 +10,8 @@ from equisymbol.alphabet_attention import Pictured
 
 from . import notice
 
+RELEASE = "4044446e1f9158e5a0a263e7513466dfc2c039b4a672596680b24ec6ba601bf8"
+
 
 def evidence(answer, prompt):
     """Locate the chosen interval on both the complete input and one local view."""

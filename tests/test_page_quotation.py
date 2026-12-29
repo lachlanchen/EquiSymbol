@@ -6,7 +6,7 @@ import pytest
 from PIL import Image
 
 import ilm_client
-from equisymbol.document_eye import desk, notice, passage
+from equisymbol.document_eye import notice, passage
 from equisymbol.reading_session import _Fixed
 from equisymbol.uncertain_page import Reply
 from equisymbol.visible_reply import Carrier
@@ -56,9 +56,13 @@ def wire():
 
     model.read = read
     engine = passage.Reader(model)
-    output = engine("page", "q")
-    assert output.record["attention"]["above"] is False
-    return dict(**desk.encode(output), seconds=0.1)
+    from equisymbol.document_eye.room import Workspace
+
+    ws = Workspace(SimpleNamespace(writer=None, about={}), passage=engine)
+    assert ws.features()["passage"]
+    result = ws.fresh("q", page="page", mode="passage")
+    assert result["record"]["attention"]["above"] is False
+    return result
 
 
 def test_crossing_an_old_limit_in_two_representations():

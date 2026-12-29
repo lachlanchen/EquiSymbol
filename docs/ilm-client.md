@@ -53,6 +53,25 @@ tools/ilm-read --mode highlight '校车什么时候出发？' \
 
 The [comparison on 96 articles](../evidence/stream-v1/visible-cut/) concerns short, answerable Chinese questions. Use at most 128 marks for the question and 8,192 for the passage. The reader **always selects a span** if it can read the page. If the answer may be missing, check the source before acting. For a document with a long introduction, try `--mode navigate` to inspect where the search placed the evidence. For a response written in different words use the writer in the GPU workspace.
 
+## Check a quotation across a long passage
+
+On the workstation, start `tools/ilm --cpu --passages` or include `--passages` in the GPU workspace command. Choose **Read a whole passage** in the browser. Paste a passage or drop in a clear picture of one block of English or Chinese print. Ask a question that can be answered by a short quotation. The reader compares overlapping sections automatically. It accepts up to 4,096 marks for the passage and 256 for the question. A quotation can include up to 96 marks.
+
+```bash
+tools/ilm-read --mode passage 'Where will the astronomy club meet?' \
+  --passage 'On Friday, the astronomy club will meet in Room 207.' --out meeting
+tools/ilm-read --mode passage 'Where will the astronomy club meet?' \
+  --document meeting/source.eqg --out second-reading
+```
+
+Try a different room number and check whether the selection follows it. Use `meeting/excerpt.png` to see the quotation in context and `meeting/source-marked.png` to see its location on the whole page. The [meeting announcement](../evidence/stream-v1/quote-or-silence/desk-questions.json) is an interface example.
+
+**Always check the source.** The experimental reader proposes a quotation even on a page that doesn't answer the question. A warning appears below a threshold fitted to training material. Crossing that threshold tells you how the model scored the passage. A confident proposal can still be wrong.
+
+* `answer.eqg` preserves the selected marks as the reader saw them. Its companion `answer.png` uses pale lines to keep the marks apart when reopened.
+* `reading.eqg` and `reading.png` show how the model read those marks. Recognition can substitute a more familiar shape for a rare one. Keep the original when this distinction matters.
+* `record.json` gives the selected interval and the supporting view. In Python, use `reply.record["attention"]` and `reply.record["location"]["answer"]`. Coordinates are zero-based with exclusive ends. Page positions count detected marks, which can omit or combine characters.
+
 ## Read a PDF
 
 For a PDF you can specify the exact page. Page numbers start at the first sheet of the file, including any cover.
