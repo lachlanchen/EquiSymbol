@@ -196,10 +196,16 @@ function describe() {
     : t("Local · CPU", "本地 CPU");
   $("state").dataset.ready = "yes";
   $("number").placeholder = t("Auto", "自动");
+  const only = c.about.only;
+  if (only === "receipt") {
+    document.querySelector('[data-word="desk"]').hidden = true;
+    document.querySelector('[data-word="talk"]').textContent = t("Receipts", "小票");
+  }
   const old = $("action").value,
     cover = $("volume").value;
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
+    if (only && only !== k) continue;
     if (["compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(k)) {
       if (c[k]) opt("action", k, name);
       continue;
@@ -222,7 +228,7 @@ function describe() {
     )
       opt("action", k, name);
   }
-  if (old) $("action").value = old;
+  if (only || old) $("action").value = only || old;
   show("volume", c.books.length);
   show("shelf", c.books.length);
   show("bookpick", c.books.length);
@@ -246,7 +252,9 @@ function describe() {
         "Open a document and ask a short question. The native reader will select marks from the original page.",
         "请添加资料，提出一个简短的问题。自研模型会从页面中选取原始字形。",
       );
-  $("notice").textContent = c.about.writer
+  $("notice").textContent = only === "receipt"
+    ? t("Local reading · Check every amount and currency against the original.", "本地读取 · 请对照原件逐项核实金额和币种。")
+    : c.about.writer
     ? t(
         "Local processing · EquiSymbol with Qwen3-VL · Check important details against the source.",
         "本地处理 · EquiSymbol 与 Qwen3-VL · 重要信息请核对原文。",

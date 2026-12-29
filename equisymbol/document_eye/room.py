@@ -56,6 +56,10 @@ class Route(books.Route):
         url = self.path.partition("?")[0]
         if url == "/room":
             return self.send(self.server.capabilities)
+        if self.server.capabilities["about"].get("only") == "receipt" and url not in (
+            "/", "/room.css", "/room.js", "/model"
+        ):
+            return self.send({}, 404)
         if url in PUBLIC:
             if url == "/library" and self.server.library is None:
                 return self.send({}, 404)
@@ -153,7 +157,7 @@ class Workspace:
             about=self.net.about,
             ttl=TTL,
             search_pdf=self.uploaded is not None,
-            spread=True,
+            spread=self.net.about.get("only") != "receipt",
             books=books,
             semantic=bool(
                 self.library
@@ -488,6 +492,10 @@ class Application(desk.Application):
     def respond(self, obj, *, book=None):
         if not isinstance(obj, dict):
             raise ValueError("Expected request")
+        if self.capabilities["about"].get("only") == "receipt" and (
+            obj.get("room") != "receipt" or book is not None
+        ):
+            raise ValueError("This reader takes receipts only")
         if "library" in obj:
             if self.library is None or book is not None:
                 raise ValueError("Library unavailable")
