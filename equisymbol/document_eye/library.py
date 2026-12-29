@@ -6,7 +6,7 @@ the original pixel hash and return the same Page that a one-image caller sees.
 
 from __future__ import annotations
 
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 from math import isfinite
@@ -15,11 +15,13 @@ from time import perf_counter
 import json
 import numpy as np
 
-from . import index as ix, pages
+from . import index as ix, pages, volume_store
 
 
 COUNT = 512
-PDF_MAX = 32 << 20
+PDF_MAX = 256 << 20
+# Keep the original observations in memory on short documents only.
+KEEP = 64
 PDF_LOCK = RLock()
 ROOT = Path(__file__).resolve().parents[2]
 SHELF = ROOT / ".local/stream-v1/reading-library/shelf.json"
@@ -63,8 +65,8 @@ def pdf(data):
         except pdfium.PdfiumError as exc:
             raise ValueError("Supply an unlocked and readable PDF") from exc
         try:
-            if not 1 <= len(source) <= COUNT:
-                raise ValueError("Use one to 512 PDF pages")
+            if not 1 <= len(source) <= ix.MAX_PAGES:
+                raise ValueError("Use one to 2048 PDF pages")
             yield source
         finally:
             source.close()
@@ -100,7 +102,7 @@ def source(value):
                 raise ValueError("Use a folder of one to 512 images")
             return children
         if not value.is_file() or value.stat().st_size > PDF_MAX:
-            raise ValueError("Use a PDF of up to 32 MiB")
+            raise ValueError("Use a PDF of up to 256 MiB")
         value = value.read_bytes()
     if (
         not isinstance(value, bytes)
@@ -168,16 +170,68 @@ class Volume:
     pin: str | None
     method: str
     elapsed: float
+    reader: object = None
+    directory: dict | None = None
 
     @classmethod
-    def open(cls, reader, document, *, method=None, location=SHELF, pin=None):
+    def open(
+        cls, reader, document, *, method=None, location=SHELF, pin=None, cache=None
+    ):
         tic = perf_counter()
         data = source(document)
         models, pin = weights(reader.stamp, location=location, pin=pin)
         method = method or ("full" if models else "bigram")
         if method not in ("unigram", "bigram") and method not in models:
             raise ValueError("Search method not available")
-        keys, views = prepare(reader, photos(data))
+        if cache is not None and not isinstance(data, bytes):
+            raise ValueError("A persistent index requires a PDF")
+        if isinstance(data, bytes):
+            with pdf(data) as doc:
+                count = len(doc)
+            if cache is not None or count > KEEP:
+                book = pages.sha(data)
+                token = None
+                hit = False
+                path = Path(cache) if cache is not None else None
+                if path is not None and (path.exists() or path.is_symlink()):
+                    table, token = volume_store.read(
+                        path, book=book, reader=reader.stamp
+                    )
+                    hit = True
+                else:
+                    # An optical failure can leave a suspended generator in
+                    # an exception traceback. Always release the native handle
+                    # and the process-wide PDF lock on this thread.
+                    with closing(photos(data)) as frames:
+                        table = volume_store.observe(reader, frames)
+                    if path is not None:
+                        token = volume_store.store(
+                            path, table, book=book, reader=reader.stamp
+                        )
+                if count != len(table.identities):
+                    raise ValueError("Book index and PDF differ in page count")
+                info = dict(
+                    source_sha256=book,
+                    directory_sha256=token,
+                    restored=hit,
+                    clipped=table.clipped,
+                    original_bytes=table.original_bytes,
+                )
+                return cls(
+                    data,
+                    reader.stamp,
+                    table.identities,
+                    (),
+                    table.index,
+                    models,
+                    pin,
+                    method,
+                    perf_counter() - tic,
+                    reader,
+                    info,
+                )
+        with closing(photos(data)) as frames:
+            keys, views = prepare(reader, frames)
         index = ix.Index.build(view.marks for view in views)
         return cls(
             data,
@@ -192,11 +246,15 @@ class Volume:
         )
 
     def page(self, i):
-        if not 0 <= i < len(self.views):
+        if not 0 <= i < len(self.identities):
             raise ValueError("Page outside volume")
         pic = reopen(self.data, i)
         if pages.identity(pic) != self.identities[i]:
             raise ValueError("The selected page has changed since indexing")
+        if self.directory is not None:
+            if self.reader.stamp != self.stamp:
+                raise ValueError("Page reader changed after indexing")
+            return self.reader.page(pic)
         return pages.Page(
             pic, self.views[i], "photograph", self.stamp, self.identities[i]
         )
@@ -219,7 +277,9 @@ class Volume:
             order=(order + 1).tolist(),
             scores=raw.tolist(),
             ties=int(np.sum(raw == raw[best])),
-            clipped_pages=sum(int(v.before_limit > len(v.marks)) for v in self.views),
+            clipped_pages=self.directory["clipped"]
+            if self.directory is not None
+            else sum(int(v.before_limit > len(v.marks)) for v in self.views),
             indexed_seconds=self.elapsed,
             search_seconds=searched - tic,
             reopen_seconds=end - searched,
@@ -228,4 +288,6 @@ class Volume:
             query=query.key,
             **cost,
         )
+        if self.directory is not None:
+            info["directory"] = dict(self.directory)
         return info, chosen

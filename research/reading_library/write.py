@@ -130,6 +130,7 @@ def main(pin):
         b.S / "companion.py",
         b.S / "glance.py",
         b.S / "library.py",
+        b.S / "volume_store.py",
         *package.contract(),
         "equisymbol/language.py",
         "equisymbol/reading_recipes.py",

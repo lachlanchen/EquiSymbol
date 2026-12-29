@@ -154,8 +154,8 @@ function layout() {
   $("questionName").textContent = custom.question?.name || prompts().file;
   const pdf = format() === "file" && custom.page?.name.toLowerCase().endsWith(".pdf");
   $("explain").textContent = options()[reading()][1] + (pdf ? tr(
-    " The reader searches up to 512 pages by sight. Use a trusted, unlocked PDF. The first reading can take several minutes.",
-    " 最多支持 512 页。请使用可信、无密码的 PDF。首次扫描全书可能需要几分钟。",
+    " Use a trusted, unlocked PDF up to 256 MiB and 2,048 pages. The first visual pass can take several minutes.",
+    " 请选择可信、无密码的 PDF，大小不超过 256 MiB，页数不超过 2,048 页。首次扫描全书可能需要几分钟。",
   ) : "");
   $("action").textContent = running
     ? tr("Reading…", "阅读中…")
@@ -183,8 +183,8 @@ function language() {
 function error(kind) {
   const msg = {
     size: tr(
-      "Choose a file of at most 32 MiB.",
-      "请选择不超过 32 MiB 的文件。",
+      "Choose up to 256 MiB for a PDF or 32 MiB for an image or glyph stream.",
+      "PDF 上限为 256 MiB，图像或字形流上限为 32 MiB。",
     ),
     offline: tr(
       "Could not reach the local reader. Check the running program.",
@@ -221,7 +221,7 @@ function receive(side, file) {
   error(null);
   const eqg = file.name.toLowerCase().endsWith(".eqg");
   const pdf = side === "page" && file.name.toLowerCase().endsWith(".pdf");
-  if (!file.size || file.size > 32 * 1024 * 1024) {
+  if (!file.size || file.size > (pdf ? 256 : 32) * 1024 * 1024) {
     error("size");
     return;
   }
@@ -249,6 +249,7 @@ async function payload(side) {
   if (kind === "file") {
     const file = custom[side];
     if (!file) throw Error("missing");
+    if (side === "page" && file.name.toLowerCase().endsWith(".pdf")) return file;
     const s = await new Promise((resolve, reject) => {
       const r = new FileReader();
       r.onload = () => resolve(r.result);
@@ -580,13 +581,20 @@ function render(payload) {
   root.append(row);
 }
 
-async function request(url, value) {
+async function request(url, value, file = null) {
   let answer;
+  let body = JSON.stringify(value);
+  if (file) {
+    const meta = new TextEncoder().encode(body);
+    const header = new DataView(new ArrayBuffer(4));
+    header.setUint32(0, meta.length);
+    body = new Blob([header.buffer, meta, file]);
+  }
   try {
     answer = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(value),
+      headers: { "Content-Type": file ? "application/octet-stream" : "application/json" },
+      body,
       cache: "no-store",
     });
   } catch {
@@ -617,9 +625,13 @@ async function submit(event) {
   waiting(pdf ? tr("Searching the rendered pages…", "正在逐页检索…") : tr("Reading…", "阅读中…"));
   try {
     const [question, page] = await Promise.all([payload("question"), payload("page")]);
-    const reuse = page?.kind === "photo" && $("reuse").checked;
+    const reuse = (pdf || page?.kind === "photo") && $("reuse").checked;
     fresh = reuse;
-    render(await request("/read", { question, page, mode: reading(), reuse }));
+    render(
+      pdf
+        ? await request("/book", { question, mode: reading(), reuse }, page)
+        : await request("/read", { question, page, mode: reading(), reuse }),
+    );
     if (matchMedia("(max-width:790px)").matches) $("output").scrollIntoView({ block: "start" });
   } catch (e) {
     error(e.message);

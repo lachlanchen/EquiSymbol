@@ -115,6 +115,7 @@ def main(pin):
         b.path("roster"),
         b.R / "fit.py",
         b.S / "library.py",
+        b.S / "volume_store.py",
         z.path("package"),
         z.R / "evidence.py",
         *package.contract(),

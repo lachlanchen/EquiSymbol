@@ -13,7 +13,8 @@ import numpy as np
 K = 5
 WIDTH = 7900
 MAX_MARKS = 8192
-MAX_PAGES = 1023
+MAX_PAGES = 2048
+MAX_CURSOR = 1 << 23
 CHANNELS = ("single", "pair", "uncertain", "short", "long")
 METHODS = ("unigram", "bigram", "hard", "unordered", "full")
 DIM = 21
@@ -135,7 +136,7 @@ class Index:
         if (
             np.any(self.sizes < 0)
             or np.any(self.sizes > MAX_MARKS)
-            or self.end[-1] > 2**23
+            or self.end[-1] > MAX_CURSOR
         ):
             raise ValueError("Invalid page length")
         if len(self.codes) and int(self.codes.max()) >> 9 >= int(self.end[-1]):
@@ -151,6 +152,8 @@ class Index:
             if len(ends) >= MAX_PAGES:
                 raise ValueError(f"Use at most {MAX_PAGES} pages")
             # There can be no match across these two empty sites.
+            if cursor + 2 + len(marks) > MAX_CURSOR:
+                raise ValueError("Document exceeds the 23-bit glyph address space")
             cursor += 2
             d, v = ink_events(marks, cursor)
             ids.append(d)

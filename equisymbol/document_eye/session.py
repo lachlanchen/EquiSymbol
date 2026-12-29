@@ -68,9 +68,11 @@ class Session:
             return ("extract",)
         return ("extract", "wide", "guided", "whole", "compare", "ask", "illustrate")
 
-    def page(self, source):
+    def page(self, source, *, cache=None):
         """Open a page, local PDF or folder of page images for reuse."""
         with self.lock:
+            if cache is not None:
+                return library.Volume.open(self.eye, source, cache=cache)
             if isinstance(source, library.Volume):
                 if source.stamp != self.eye.stamp:
                     raise ValueError("Volume and reader differ")

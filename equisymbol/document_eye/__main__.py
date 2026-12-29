@@ -30,6 +30,11 @@ def arguments(argv=None):
         "--folder", type=Path, help="Folder containing the page-reader-v1.json manifest"
     )
     p.add_argument("--pin", help="Check the SHA-256 of the page reader manifest")
+    p.add_argument(
+        "--book-index",
+        type=Path,
+        help="Create or verify a private PDF index and reuse it for new questions",
+    )
     p.add_argument("--out", type=Path, help="New output directory for one request")
     p.add_argument(
         "--mode",
@@ -65,6 +70,10 @@ def arguments(argv=None):
             value = getattr(a, key + suffix)
             if value is not None:
                 setattr(a, key, value)
+    if a.book_index is not None and (
+        a.serve or a.page_file is None or a.page_file.suffix.lower() != ".pdf"
+    ):
+        p.error("Use --book-index with a trusted --page-file PDF outside server mode.")
     if a.serve:
         if any(x is not None for x in (a.question, a.page, a.out, a.mode)):
             p.error("Enter page and question in the browser when using --serve.")
@@ -102,7 +111,12 @@ def main(argv=None):
 
             serve(model, args.port)
             return
-        reply = model.ask(args.question, page=args.page, mode=args.mode)
+        page = (
+            model.page(args.page_file, cache=args.book_index)
+            if args.book_index is not None
+            else args.page
+        )
+        reply = model.ask(args.question, page=page, mode=args.mode)
         reply.save(args.out)
         r = reply.record
         summary = dict(mode=r["mode"], seconds=r["seconds"], folder=str(args.out))

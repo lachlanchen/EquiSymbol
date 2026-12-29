@@ -9,8 +9,27 @@ from PIL import Image
 from radial.stream_exchange import MAGIC
 from equisymbol.ink_span.desk import Desk, Handler, PAGES
 from .pages import MAX_FILE, sha
+from .library import PDF_MAX
 
 LIMIT = 2 * ((MAX_FILE + 2) // 3 * 4) + 65536
+
+
+def decode_book(stream, size):
+    """Length-delimited metadata followed by the exact PDF, without base64."""
+    if size < 4 + 1 + 5:
+        raise ValueError("Incomplete book header")
+    length = stream.read(4)
+    end = int.from_bytes(length, "big")
+    pages = size - 4 - end
+    if len(length) != 4 or not 1 <= end <= LIMIT or not 5 <= pages <= PDF_MAX:
+        raise ValueError("Unexpected book request length")
+    meta = json.loads(stream.read(end))
+    if not isinstance(meta, dict) or "page" in meta:
+        raise ValueError("Unexpected book metadata")
+    raw = stream.read(pages)
+    if len(raw) != pages or not raw.startswith(b"%PDF-"):
+        raise ValueError("Incomplete book")
+    return meta, raw
 
 
 def part(item):
@@ -61,11 +80,13 @@ class Route(Handler):
         self.send(Path(__file__).with_name(name).read_bytes(), kind=kind)
 
     def do_POST(self):
+        book = self.path == "/book"
+        kind = "application/octet-stream" if book else "application/json"
         if (
-            self.path not in {"/read", "/forget"}
+            self.path not in {"/read", "/forget", "/book"}
             or self.headers.get_all("Host") != [self.server.host]
             or self.headers.get_all("Origin") != ["http://" + self.server.host]
-            or self.headers.get_all("Content-Type") != ["application/json"]
+            or self.headers.get_all("Content-Type") != [kind]
             or self.headers.get_all("Transfer-Encoding")
             or len(self.headers.get_all("Content-Length", [])) != 1
         ):
@@ -74,19 +95,21 @@ class Route(Handler):
             size = int(self.headers["Content-Length"])
         except ValueError:
             size = 0
-        if not 0 < size <= LIMIT:
+        if not 0 < size <= (LIMIT + 4 + PDF_MAX if book else LIMIT):
             return self.send(dict(error="size"), 413)
         if not self.server.lock.acquire(False):
             return self.send(dict(error="busy"), 409)
         # Complete the model transaction before advertising a finished response.
         # A browser can submit its next question while the previous send returns.
         try:
-            obj = json.loads(self.rfile.read(size))
-            if self.path == "/forget":
+            if book:
+                obj, raw = decode_book(self.rfile, size)
+                response = self.server.respond(obj, book=raw)
+            elif self.path == "/forget":
                 self.server.forget()
                 response = dict(cleared=True)
             else:
-                response = self.server.respond(obj)
+                response = self.server.respond(json.loads(self.rfile.read(size)))
             payload, status = json.dumps(response).encode(), 200
         except (
             KeyError,
@@ -131,7 +154,7 @@ class Application(Desk):
             finally:
                 self.lock.release()
 
-    def respond(self, obj):
+    def respond(self, obj, *, book=None):
         if not isinstance(obj, dict) or set(obj) - {
             "page",
             "question",
@@ -143,7 +166,13 @@ class Application(Desk):
         if mode not in self.net.modes:
             raise ValueError("Unknown mode")
         question = part(obj["question"])
-        page = part(obj["page"]) if obj.get("page") is not None else None
+        page = (
+            book
+            if book is not None
+            else part(obj["page"])
+            if obj.get("page") is not None
+            else None
+        )
         reuse = obj.get("reuse", False)
         if not isinstance(reuse, bool):
             raise ValueError("Use a boolean")
@@ -167,6 +196,8 @@ class Application(Desk):
         else:
             self.forget()
         answer = encode(self.net.ask(question, page=page, mode=mode))
+        if self.cached is not None:
+            self.until = monotonic() + 120
         answer["observation_reused"] = hit
         answer["seconds"] = monotonic() - started
         return answer

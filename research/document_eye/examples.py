@@ -104,6 +104,7 @@ def runtime_files():
             for n in (
                 "session.py",
                 "library.py",
+                "volume_store.py",
                 "index.py",
                 "alignment.py",
                 "runtime.py",
