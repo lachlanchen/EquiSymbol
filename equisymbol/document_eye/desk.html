@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/desk.css" />
+  <title>Reading desk · EquiSymbol</title>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#125c4d" />
+          <path
+            d="M8 14V8h6m8 0h6v6m0 8v6h-6m-8 0H8v-6m5-8h10m-10 4h10"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+          />
+          <path d="M13 22h6" stroke="#ffcb66" stroke-width="2.5" />
+        </svg>
+        <b>EquiSymbol</b><span class="slash">/</span><span data-t="title">Reading desk</span>
+      </div>
+      <div class="status">
+        <span class="signal"></span><span id="device" aria-live="polite">…</span>
+      </div>
+      <button id="language" class="quiet" lang="zh">中文</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1 data-t="headline">Ask about a page</h1>
+        <p id="legend"></p>
+      </div>
+      <button type="button" id="reset" class="quiet" data-t="reset">Clear desk</button>
+    </section>
+    <div class="workspace">
+      <form id="reading" autocomplete="off">
+        <fieldset id="controls" disabled>
+          <div class="head">
+            <label data-t="page" for="pageType">Document</label>
+            <select id="pageType" aria-label="Document format">
+              <option value="file" data-t="file">Image or glyphs</option>
+              <option value="text" data-t="text">Text</option>
+              <option value="ids" data-t="ids">Token IDs</option>
+              <option id="alone" value="none" data-t="none">No document</option>
+            </select>
+          </div>
+          <div id="pageBox" class="field">
+            <label id="drop" class="file drop">
+              <input type="file" id="pageFile" accept="image/png,image/jpeg,image/webp,.eqg" />
+              <img id="preview" alt="" hidden />
+              <span id="invite">
+                <svg width="29" height="32" viewBox="0 0 29 32" aria-hidden="true">
+                  <path
+                    d="M20 8V2H3v24h11M7 8h8M7 13h7m-7 5h5m9 0v12m-6-6h12"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    fill="none"
+                  />
+                </svg>
+                <b data-t="drop">Choose, drop or paste a page</b></span
+              >
+              <span id="pageName">PNG · JPEG · WebP · EQG</span>
+            </label>
+            <textarea
+              id="pageInput"
+              rows="7"
+              spellcheck="false"
+              aria-label="Document"
+              hidden
+            ></textarea>
+            <label id="reuseBox" class="check"
+              ><input type="checkbox" id="reuse" />
+              <span data-t="reuse"
+                >Keep this photo in memory for two minutes for follow-up questions</span
+              ></label
+            >
+          </div>
+          <div class="head">
+            <label data-t="q" for="questionType">Question</label>
+            <select id="questionType" aria-label="Question format">
+              <option value="text" data-t="text">Text</option>
+              <option value="file" data-t="file">Image or glyphs</option>
+              <option value="ids" data-t="ids">Token IDs</option>
+            </select>
+          </div>
+          <div class="field">
+            <textarea id="questionInput" rows="2" aria-label="Question" required></textarea>
+            <label id="qDrop" class="file" hidden
+              ><input
+                type="file"
+                id="questionFile"
+                accept="image/png,image/jpeg,image/webp,.eqg" /><span id="questionName"></span
+            ></label>
+          </div>
+          <div class="head">
+            <label for="mode" data-t="mode">Reading</label
+            ><select id="mode"></select>
+          </div>
+          <p id="explain" class="helper"></p>
+          <button id="submit">
+            <span id="action" data-t="action">Read</span><span aria-hidden="true">→</span>
+          </button>
+        </fieldset>
+        <div id="warn" role="alert" hidden></div>
+      </form>
+      <article id="output" aria-live="polite" aria-busy="false">
+        <div id="idle">
+          <svg viewBox="0 0 196 135" width="160" height="113" aria-hidden="true">
+            <g stroke="#87aa9f" stroke-width="2" fill="none">
+              <rect x="33" y="11" rx="5" width="89" height="111" fill="#fff" />
+              <path d="M48 32h55M48 47h30M48 59h58M48 71h56M48 83h22M48 95h54" />
+              <rect
+                x="77"
+                y="52"
+                rx="3"
+                width="34"
+                height="14"
+                stroke="#bc7d1b"
+                fill="#f8be503d"
+              />
+              <path d="M111 59h44v19" stroke-dasharray="3 4" />
+              <g stroke="#256956">
+                <rect x="108" y="79" width="70" height="38" rx="5" fill="#fcfaf3" />
+                <path
+                  d="M117 91h18m-9-5v10m-7 8q8-3 14 5m-13 0q11-4 13-14m16-8h15v20h-15zM149 97h15"
+                />
+              </g>
+            </g>
+          </svg>
+          <h2 id="waiting" data-t="waiting">Your reading will appear here</h2>
+          <p id="note" data-t="note">
+            Open the source highlights to check the answer. Save a glyph stream to read its
+            marks again.
+          </p>
+        </div>
+        <section id="results" hidden></section>
+      </article>
+    </div>
+    <footer>
+      <span data-t="local">On this computer · No cloud upload</span><span id="release"></span>
+    </footer>
+  </main>
+  <dialog id="zoom">
+    <form method="dialog">
+      <button type="button" id="close" class="quiet" data-t="close">Close</button>
+    </form>
+    <img id="large" alt="" />
+  </dialog>
+  <script src="/desk.js"></script>
+</html>

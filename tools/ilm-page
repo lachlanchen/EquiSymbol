@@ -1,0 +1,96 @@
+#!/bin/bash
+# Run in the foreground. Ctrl+C releases the reader and the local port.
+set -euo pipefail
+umask 077
+root="$(dirname "$(dirname "$(readlink -f "$0")")")"
+cd "$root"
+port=8269
+writer=0
+shelf=0
+check=0
+help() {
+    cat <<'END'
+ilm-page [--writer] [--shelf] [--port PORT] [--check]
+  With no options, read a photographed document on the CPU and show the selected marks.
+  --writer  Also answer open questions and write from pictures on GPU 0.
+  --shelf   Include the local illustrated book catalogue. Also enables the writer.
+  --check   Check the release and workstation without loading a model.
+  --port    Use a different loopback port (default 8269).
+
+Open the printed URL on this computer. Press Ctrl+C to stop.
+END
+}
+while (( $# )); do
+    case $1 in
+        --writer) writer=1 ;;
+        --shelf) writer=1; shelf=1 ;;
+        --check) check=1 ;;
+        --port) shift; port=${1-}
+            [[ $port =~ ^[1-9][0-9]{3,4}$ ]] && (( 1024<=port && port<=65535 )) || { echo 'Invalid port' >&2; exit 2; } ;;
+        -h|--help) help; exit 0 ;;
+        *) help >&2; exit 2 ;;
+    esac
+    shift
+done
+export PATH="$HOME/miniconda3/bin:/usr/local/cuda-13.0/bin:/usr/local/bin:/usr/bin:/bin"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 CUDA_VISIBLE_DEVICES=-1
+unset PYTHONPATH WORLD_SIZE LOCAL_RANK EQUISYMBOL_ILM_ROOT
+free -h
+echo 'Related sessions and workers'
+tmux list-sessions -F '#S' 2>/dev/null | grep -Ei '^(ilm|equisymbol|radial)' || :
+ps -e -o pid=,comm= | awk '$2 ~ /^(python|lean|Xvfb|x11vnc|websockify)/ {print $1}' | while read -r pid; do
+    case "$(readlink /proc/"$pid"/cwd || :)" in
+        "$root"*|"$HOME"/ProjectsLFS/ImagizedLanguageModel*) echo "$pid $(cat /proc/"$pid"/comm 2>/dev/null || :)" ;;
+    esac
+done
+echo "Desktop ports in use $(ss -lntH | awk '{print $4}' | grep -Ec ':(59|60|61)..$' || :)"
+if [[ $(awk '/MemAvailable:/ {print $2}' /proc/meminfo) -le 25165824 ]]; then
+    echo 'Less than 24 GiB free for a new session.' >&2; exit 1
+fi
+if [[ -n $(ss -lntH "sport = :$port") ]]; then
+    echo "Port $port is already in use. Check the existing session." >&2; exit 1
+fi
+python="$HOME/miniconda3/bin/python"
+pin="$("$python" - <<'PY'
+import hashlib,json,pathlib
+def digest(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for block in iter(lambda:f.read(1048576),b''):
+            h.update(block)
+    return h.hexdigest()
+
+receipt=pathlib.Path('evidence/stream-v1/document-eye/package.json')
+name='page-reader-v1.json'
+root=pathlib.Path('.local/stream-v1/document-eye')
+if not receipt.is_file() or not (root/name).is_file():
+    raise SystemExit('Local document reader is missing. See docs/document-reader.md.')
+expected=json.loads(receipt.read_bytes())['files'][name]
+if digest(root/name)!=expected:
+    raise SystemExit('Local document reader differs from its release record.')
+spec=json.loads((root/name).read_bytes())
+for fn,h in spec['files'].items():
+    if pathlib.Path(fn).name!=fn or digest(root/fn)!=h:
+        raise SystemExit('Damaged document model asset.')
+if digest(pathlib.Path('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'))!=spec['font']:
+    raise SystemExit('The installed font differs from the document reader release.')
+print(expected)
+PY
+)"
+options=(--serve --port "$port" --pin "$pin")
+run=()
+limit=11G
+if (( writer )); then
+    export CUDA_VISIBLE_DEVICES=0
+    options+=(--writer)
+    if (( shelf )); then options+=(--shelf); fi
+    run=("$HOME/.local/bin/with-current-nvidia")
+    "${run[@]}" nvidia-smi -i 0 --query-gpu=name,memory.used,memory.total --format=csv,noheader
+    if [[ $("${run[@]}" nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits) -gt 900 ]]; then
+        echo 'GPU 0 is occupied. Reuse its session or wait until it finishes.' >&2; exit 1
+    fi
+    limit=20G
+fi
+if (( check )); then echo "Verified local page reader $pin"; exit 0; fi
+exec systemd-run --quiet --user --scope -p MemoryMax="$limit" -p MemorySwapMax=0 "${run[@]}" taskset -c 10 "$python" -u -m equisymbol.document_eye "${options[@]}"
