@@ -40,3 +40,23 @@ def test_gradient_and_fit():
             assert d["objective"] < base and d["train_top1"] > 79
         else:
             assert np.count_nonzero(model.weights) <= 9
+
+
+def test_closed_search_contrasts():
+    from research.reading_library import retrieval
+
+    n = 35
+    labels = np.roll(np.arange(n), 3)
+    full = np.eye(n)[labels]
+    scores = {
+        k: np.roll(full, j, axis=0)
+        for j, k in enumerate(
+            ("full", "unigram", "bigram", "unordered", "hard", "patch")
+        )
+    }
+    orders = {k: np.argsort(-v, axis=1, kind="stable") for k, v in scores.items()}
+    orders["exchanged"] = np.roll(orders["full"], -1, axis=0)
+    result = retrieval.summary(labels, orders, scores)
+    assert result["totals"]["full"]["top1"] == n
+    assert all(result["decision"].values())
+    assert result["paired"]["bigram"]["top1"]["limits"] == [1.0, 1.0]
