@@ -44,7 +44,7 @@ def page(net, image, attrs, labels, device):
         same=int((refs == first).sum().item()),
         stable=int((first == lexical).sum().item()),
     )
-    return raw.cpu().numpy(), measured, float(delta)
+    return raw.cpu().numpy(), measured, float(delta.detach())
 
 
 @torch.inference_mode()
