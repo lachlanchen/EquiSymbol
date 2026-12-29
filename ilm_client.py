@@ -182,6 +182,37 @@ class Reply:
         return folder
 
 
+def _reference(value):
+    if isinstance(value, Reply):
+        record = value.record
+        data = value.files.get("original.png")
+    else:
+        # Fixed file names only. Never follow a path from the JSON.
+        if any(
+            p.is_symlink()
+            for p in [value, value / "record.json", value / "original.png"]
+        ):
+            raise ValueError("Use the original saved reading")
+        record = json.loads(
+            _load(value / "record.json", 16 << 20), object_pairs_hook=_unique
+        )
+        data = _load(value / "original.png", 32 << 20)
+    try:
+        if record["mode"] not in ("plates", "entry", "date") or not data:
+            raise ValueError("This reply has no dictionary sheet")
+        if sha256(data).hexdigest() != record["sha256"]["original.png"]:
+            raise ValueError("The saved page has changed")
+        p = record["citation"]
+        return dict(
+            id=p.get("id") or record["edition"],
+            number=p["number"],
+            pdf=p.get("pdf") or p["original"],
+            raster=p["rgb"],
+        )
+    except (KeyError, AttributeError, TypeError) as exc:
+        raise ValueError("This reply has no valid citation") from exc
+
+
 class Reader:
     """For one person and one active conversation on the same workstation.
 
@@ -282,7 +313,13 @@ class Reader:
         obj = dict(room="new", question=_item(question), mode=mode)
         pdf = None
         scope = {}
-        if document is not None:
+        if isinstance(document, Reply) or (
+            isinstance(document, Path) and document.is_dir()
+        ):
+            if page is not None or edition is not None:
+                raise ValueError("The reading already specifies the sheet")
+            scope["reference"] = _reference(document)
+        elif document is not None:
             value = _load(document, 256 << 20)
             if isinstance(value, bytes) and value.startswith(b"%PDF-"):
                 pdf = value
@@ -349,7 +386,11 @@ def main(argv=None):
         ),
     )
     doc = parser.add_mutually_exclusive_group()
-    doc.add_argument("--document", type=Path, help="PDF, picture, EQG or EQP")
+    doc.add_argument(
+        "--document",
+        type=Path,
+        help="PDF, picture, EQG, EQP or saved dictionary reply folder",
+    )
     doc.add_argument(
         "--book", help="A library name or '*' to search all installed books"
     )

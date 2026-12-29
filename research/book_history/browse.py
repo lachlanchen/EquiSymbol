@@ -115,6 +115,12 @@ def replay(browser, reading, archive, system, issues, folder):
             tab.locator("#words").fill(FOLLOW)
             raw, replied = ui.click(tab, fresh=True)
             assert raw["record"]["page"] and "page.png" in replied
+            citation = raw["record"]["citation"]
+            assert citation["raster"] == data["citation"]["rgb"]
+            assert citation["rgb"] == raw["record"]["page"]["rgb"]
+            assert citation["pdf"] == data["citation"]["original"]
+            assert citation["number"] == data["citation"]["number"]
+            assert citation["book"] in tab.locator("#where").inner_text()
             with Image.open(BytesIO(files["original.png"])) as a, Image.open(
                 BytesIO(replied["page.png"])
             ) as b:
@@ -149,6 +155,7 @@ def main(pin):
         "tools/ilm",
         h.S / "history_release.py",
         h.S / "book_plates.py",
+        h.S / "citation.py",
         *(h.S / ("room." + ext) for ext in ["html", "css", "js", "py"]),
     )
     service = h.read("deployment", pin)

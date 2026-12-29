@@ -109,6 +109,12 @@ def measure(window, delivery, folder, issues):
                     answer["record"]["page"]["rgb"] == r["citation"]["rgb"]
                     and "page.png" in marks
                 )
+                cite = answer["record"]["citation"]
+                assert all(
+                    cite[key] == r["citation"][key]
+                    for key in ("number", "book", "pdf", "rgb")
+                )
+                assert cite["book"] in tab.locator("#where").inner_text()
                 follow = dict(
                     address=i,
                     pixels=r["citation"]["rgb"],
@@ -143,6 +149,7 @@ def main(pin):
             for n in (
                 "field_station.py",
                 "field_release.py",
+                "citation.py",
                 "room.py",
                 "room.js",
                 "room.html",

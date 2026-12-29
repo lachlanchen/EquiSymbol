@@ -43,6 +43,23 @@ Pass a string for typed language, a list of integers for native token IDs, a `Pa
 
 The command accepts `--ask-file` for a picture of the question, `--ids` for a list of IDs and `-` for words read from standard input. Choose `--book NAME` to ask about a configured book or `--book '*'` to search the collection. Check the selected page and the marks before relying on any answer. New documents can be scanned in memory with a server started with `--search-pdf`.
 
+## Ask a second question about the original book
+
+Start the server with `tools/ilm --history` on the machine with the two installed histories. A successful lookup includes a drawing strip and the complete sheet. In the browser, **Ask about this page** opens the same sheet for discussion. In Python, pass the lookup as the second argument. Check the printed heading before interpreting a proposed answer.
+
+```python
+from ilm_client import Reader
+
+reader = Reader()
+entry = reader.ask("馬", mode="plates")
+if entry.complete:
+    print(entry.summary())
+    answer = reader.ask("这一页引了哪本书？", entry, mode="discuss")
+    print(answer.text, answer.summary()["page"])
+```
+
+You can also save the lookup with `entry.save("horse")` and use `tools/ilm-read --document horse --mode discuss '这一页引了哪本书？'` later. This works for a historical column or a printed dictionary entry with an original sheet. The client checks the original image in the folder. The server opens the cited edition locally, verifies the paper pixels and reads that sheet again without another search. The citation remains attached to the follow-up. A missing or changed edition stops the request.
+
 ## Limits
 
 * Each server has one active conversation. Starting another question in the browser or in a different client replaces that conversation. Ask follow-ups within two minutes. Saved results exclude the continuation key.
@@ -52,3 +69,5 @@ The command accepts `--ask-file` for a picture of the question, `--ids` for a li
 ## 中文
 
 在项目根目录运行 `tools/ilm`，另开一个终端运行 `tools/ilm-read --list`。可以直接输入问题，也可以用 `--document` 给出截图、PDF 或保存的字形流。用 `--mode discuss` 阅读后，在两分钟内用 Python 的 `reader.follow(...)` 继续追问。只用 CPU 时，服务端加 `--cpu`，提问时指定页面并加 `--mode extract`。请对照原图核实人名、时间与数字。模型正常停止不代表答案正确。
+
+查到历史字形或词典条目后，点击「就本页提问」，可以继续询问原书中的内容。也可以在 Python 中把结果作为 `reader.ask` 的第二个参数。程序会核验同一版书和同一页图像，并在回答中保留书名及页码。

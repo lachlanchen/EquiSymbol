@@ -316,6 +316,7 @@ function start(over = false) {
 }
 function noPage() {
   state.page = null;
+  state.reference = null;
   $("page").value = "";
   $("filename").textContent = "";
   $("number").value = "";
@@ -341,7 +342,7 @@ function removeAll() {
   update();
   $("words").focus();
 }
-function pick(file, asPage) {
+function pick(file, asPage, reference = null) {
   if (!file || state.busy || !state.cap) return;
   const pdf = file.name.toLowerCase().endsWith(".pdf");
   if (
@@ -360,6 +361,7 @@ function pick(file, asPage) {
   }
   if (asPage) {
     state.page = file;
+    state.reference = reference;
     $("filename").textContent = file.name;
     $("number").value = "";
     $("volume").value = "";
@@ -490,6 +492,7 @@ function origin(r, assets) {
           : "");
     $("where").textContent =
       selected +
+      (p.origin === "printed" ? t(" · same sheet", " · 同一原页") : "") +
       (p.rank ? t(" · auto", " · 自动") : "") +
       (p.rank?.ties > 1 ? t(" · tied", " · 并列") : "") +
       (p.rank?.reused ? t(" · index reused", " · 使用缓存索引") : "");
@@ -514,14 +517,19 @@ function origin(r, assets) {
   }
   return "";
 }
-function inspectPage(line, assets) {
+function inspectPage(line, assets, r) {
   if (!state.cap.about.writer || !assets["original.png"]) return;
   const next = el("button", t("Ask about this page", "就本页提问"), "link discuss-page");
   next.type = "button";
   next.onclick = () => {
     if (state.busy) return;
     $("action").value = "discuss";
-    pick(new File([assets["original.png"].file], "original.png", { type: "image/png" }), true);
+    const p = r.citation;
+    const name = p ? p.book + " · " + p.number : "original.png";
+    const ref = p
+      ? { id: p.id || r.edition, number: p.number, pdf: p.pdf || p.original, raster: p.rgb }
+      : null;
+    pick(new File([assets["original.png"].file], name, { type: "image/png" }), true, ref);
     $("words").focus();
   };
   line.append(next);
@@ -531,7 +539,7 @@ function printedReply(section, r, assets) {
   const tag = r.output?.tag?.text;
   if (r.reading) line.append(el("span", t("Read as ", "识别为 ") + r.reading, "history-tag"));
   if (tag) line.append(el("span", t("Printed code ", "标记读作 ") + tag, "history-tag"));
-  inspectPage(line, assets);
+  inspectPage(line, assets, r);
   section.append(line);
   if (r.reading && r.request?.reading !== r.reading) {
     section.append(
@@ -596,7 +604,7 @@ function historyReply(section, r, assets) {
     section.append(line);
     return;
   }
-  inspectPage(line, assets);
+  inspectPage(line, assets, r);
   section.append(line);
   section.append(
     el(
@@ -909,7 +917,8 @@ async function submit(event) {
         }
         obj.scope = scope;
         if (state.page) {
-          if (state.page.name.toLowerCase().endsWith(".pdf")) pdf = state.page;
+          if (state.reference) scope.reference = state.reference;
+          else if (state.page.name.toLowerCase().endsWith(".pdf")) pdf = state.page;
           else obj.page = await fileBody(state.page);
         }
         if (!state.page && !v && state.question?.name.toLowerCase().endsWith(".pdf"))

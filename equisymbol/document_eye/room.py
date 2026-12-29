@@ -140,6 +140,12 @@ class Workspace:
 
     def _choose(self, question, page, selection):
         """Read a complete PDF once, passing only a selected raster to the writer."""
+        if isinstance(selection, dict) and set(selection) == {"reference"}:
+            if page is not None:
+                raise ValueError("Choose the original sheet or a new document")
+            from .citation import reopen
+
+            return reopen(selection["reference"], self.plates, self.fields)
         if not isinstance(selection, dict) or selection.keys() - {"book", "page"}:
             raise ValueError("Unexpected scope")
         number = selection.get("page")
