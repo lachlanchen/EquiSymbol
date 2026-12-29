@@ -243,6 +243,15 @@ function update() {
   }
   if (v && !printed && state.cap.semantic && !["plates", "illustrate"].includes(m) && !$("number").value)
     $("help").textContent += t(" Book search uses the 2B page encoder.", " 书籍检索启用 2B 页面编码器。");
+  if (isPDF && !$("picker").hidden && !v) {
+    $("help").textContent += $("number").value
+      ? t(" Only your chosen page will be rendered.", " 仅读取指定页。")
+      : state.cap.search_pdf
+        ? t(" Experimental picture search reads the PDF once. Enter a page number to skip the search.",
+            " 实验性图像检索会读取整份文档。指定页码可跳过检索。")
+        : t(" The first search reads the whole PDF. Enter a page number to skip it.",
+            " 首次检索需读取整份文档。指定页码可跳过检索。");
+  }
   show("pageRow", !$("picker").hidden && (isPDF || !!book));
   $("total").textContent = book ? "/ " + book.count : "";
   if (book) $("number").max = book.count;
@@ -462,7 +471,8 @@ function origin(r, assets) {
     $("where").textContent =
       selected +
       (p.rank ? t(" · auto", " · 自动") : "") +
-      (p.rank?.ties > 1 ? t(" · tied", " · 并列") : "");
+      (p.rank?.ties > 1 ? t(" · tied", " · 并列") : "") +
+      (p.rank?.reused ? t(" · index reused", " · 使用缓存索引") : "");
     $("ranked").replaceChildren();
     const choices = p.rank?.results?.slice(1, 4) || [];
     for (const alt of choices) {

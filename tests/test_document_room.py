@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 from http.client import HTTPConnection
+from io import BytesIO
 import json
 from threading import Thread
 from types import SimpleNamespace as NS
@@ -70,7 +71,12 @@ def test_interruption(reader):
 
 
 def test_page_choice(reader):
-    pic = Image.new("RGB", (16, 34), "red")
+    first = Image.new("RGB", (64, 80), "blue")
+    second = Image.new("RGB", (64, 80), "red")
+    doc = BytesIO()
+    first.save(doc, "PDF", save_all=True, append_images=[second])
+    raw = doc.getvalue()
+    pic = room.library.reopen(raw, 1)
     key = room.pages.identity(pic)
     page = NS(key=key, picture=pic)
     vol = NS(
@@ -83,7 +89,6 @@ def test_page_choice(reader):
         ),
     )
     reader.net.page = lambda pdf: vol
-    raw = b"%PDF-bytes"
     a = reader.fresh("question", page=raw)
     cite = a["record"]["citation"]
     assert (
@@ -93,12 +98,12 @@ def test_page_choice(reader):
     )
     f = reader.follow("continue", a["continuation"])
     assert f["record"]["citation"] == cite and reader.talk.seen[-1][1] is None
-    assert (
-        reader.fresh("question", page=raw, selection=dict(page=2))["record"][
-            "citation"
-        ]["rank"]
-        is None
-    )
+    selected = reader.fresh("question", page=raw, selection=dict(page=2))["record"][
+        "citation"
+    ]
+    assert selected["rank"] is None
+    assert selected["number"] == 2 and selected["rgb"] == key
+    assert selected["pdf"] == cite["pdf"] and selected["count"] == 2
     with pytest.raises(ValueError):
         reader.fresh("x", page=raw, selection=dict(page=True))
     with pytest.raises(ValueError):

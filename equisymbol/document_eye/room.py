@@ -79,15 +79,18 @@ class Route(books.Route):
 class Workspace:
     """At most one active conversation. A replaced tab cannot enter the next one."""
 
-    def __init__(self, net, library=None, plates=None, fields=None):
+    def __init__(self, net, library=None, plates=None, fields=None, uploaded=None):
         self.net = net
         self.library = library
         self.plates = plates
         self.fields = fields
+        self.uploaded = uploaded
         self.talk = conversation.Conversation(net) if net.writer is not None else None
         self.clear()
 
-    def clear(self):
+    def clear(self, *, retain_pdf=False):
+        if not retain_pdf and self.uploaded is not None:
+            self.uploaded.clear()
         self.until = 0.0
         self.address = None
         self.source = None
@@ -96,6 +99,8 @@ class Workspace:
             self.talk.reset()
 
     def expunge(self):
+        if self.uploaded is not None:
+            self.uploaded.expire()
         if self.until and monotonic() >= self.until:
             self.clear()
 
@@ -109,6 +114,7 @@ class Workspace:
         return dict(
             about=self.net.about,
             ttl=TTL,
+            search_pdf=self.uploaded is not None,
             books=books,
             semantic=bool(
                 self.library
@@ -154,6 +160,13 @@ class Workspace:
                 )
             volume = self.library.volumes[scope]
         elif library.is_volume(page):
+            if isinstance(page, bytes):
+                if number is not None:
+                    from .open_pdf import numbered
+
+                    return numbered(page, number)
+                if self.uploaded is not None:
+                    return self.uploaded.choose(self.net.eye, page, question)
             volume = self.net.page(page)
             if number is None:
                 info, first = volume.select(self.net.eye, question)
@@ -236,7 +249,13 @@ class Workspace:
 
     def fresh(self, question, *, page=None, selection=None, mode="discuss"):
         started = monotonic()
-        self.clear()
+        self.clear(
+            retain_pdf=bool(
+                isinstance(page, bytes)
+                and library.is_volume(page)
+                and not (isinstance(selection, dict) and "page" in selection)
+            )
+        )
         if mode in ("entry", "date"):
             if self.fields is None or page is not None:
                 raise ValueError("This reading uses the original dictionary")
@@ -332,11 +351,8 @@ class Application(desk.Application):
 
     def service_actions(self):
         super().service_actions()
-        if (
-            self.workspace.until
-            and self.workspace.until <= monotonic()
-            and self.lock.acquire(False)
-        ):
+        due = self.workspace.until and self.workspace.until <= monotonic()
+        if (due or self.workspace.uploaded is not None) and self.lock.acquire(False):
             try:
                 self.workspace.expunge()
             finally:
@@ -382,7 +398,14 @@ class Application(desk.Application):
 
 @contextmanager
 def opened(
-    *, cpu=False, dictionary=True, items=(), index=None, plates=None, fields=None
+    *,
+    cpu=False,
+    dictionary=True,
+    items=(),
+    index=None,
+    plates=None,
+    fields=None,
+    search_pdf=False,
 ):
     pin = manifest()
     if items:
@@ -399,7 +422,19 @@ def opened(
                 )
             room = books.Collection(model, collection)
         active = fields(room) if fields is not None else None
-        user = Workspace(model, room, plates, active)
+        uploaded = None
+        if search_pdf:
+            if cpu:
+                raise ValueError(
+                    "Picture search in a PDF needs the visual encoder on GPU"
+                )
+            from . import loan, open_pdf
+
+            encoder = getattr(room.books, "encoder", None) if room else None
+            uploaded = open_pdf.OpenPDF(
+                encoder if encoder is not None else loan.Transient(), TTL
+            )
+        user = Workspace(model, room, plates, active, uploaded)
         try:
             yield user
         finally:
@@ -453,6 +488,11 @@ def main():
         action="store_true",
         help="Stage a 2B page encoder for library searches on the same GPU as the writer",
     )
+    p.add_argument(
+        "--search-pdf",
+        action="store_true",
+        help="Enable experimental 2B picture search in attached PDFs on the writer GPU",
+    )
     group = p.add_mutually_exclusive_group()
     group.add_argument(
         "--library", action="store_true", help="Also open the configured private books"
@@ -474,6 +514,13 @@ def main():
 
         postings.verify_release()
         index = postings.Books
+    if a.search_pdf:
+        if a.cpu:
+            p.error("--search-pdf requires a GPU")
+        if a.check and not a.semantic:
+            from . import loan
+
+            loan.checkpoint()
     if a.semantic:
         if not items or a.cpu:
             p.error("--semantic requires --pdf or --library and a GPU")
@@ -543,6 +590,7 @@ def main():
         index=index,
         plates=plates,
         fields=field_loader,
+        search_pdf=a.search_pdf,
     ) as user:
         serve(user, a.port)
 
