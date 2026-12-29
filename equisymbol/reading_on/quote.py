@@ -212,9 +212,18 @@ def room_for_training_state(root):
     origin = verified("reading-on", "recount", checkpoint.AUDIT)
     score = verified("reading-on", "result", origin["result"])
     seal = verified("reading-on", "seal", score["seal"])
-    pre = verified("reading-on", "preflight", seal["preflight"])
+    # The training receipt binds the optical table through its preflight.
+    # The output seal binds terminal fits, never a freestanding table.
+    state = verified("reading-on", "follow", seal["fits"]["follow"])
+    pre = verified("reading-on", "preflight", state["preflight"])
     data = verified("reading-on", "roster", seal["roster"])
-    if not (origin["matched"] and pre["roster"] == seal["roster"]):
+    if not (
+        origin["matched"]
+        and pre["roster"] == state["roster"] == seal["roster"]
+        and state["examples"] == 2 * data["schedule"]
+        and state["decisions"] == 2 * pre["decisions"]
+        and state["parameters"] == score["parameters"]["follow"]
+    ):
         raise ValueError("Unknown base or glyph bank")
 
     def array(receipt, part):
