@@ -116,10 +116,15 @@ def vote(app, page, question, *, share=True):
     from . import pages
 
     start = perf_counter()
-    with torch.inference_mode(), reading_recipes.writer(
-        app, "original"
-    ) as writer, writer.lock:
-        result = _pair(writer.net, writer.proc, page, question, share)
+    if app.writer is None:
+        raise ValueError("An evidence vote needs a writer")
+    with app.lock, app.writer._lock:
+        if app.writer._writers is None:
+            raise RuntimeError("Closed writer")
+        with reading_recipes.writer(
+            app.writer._writers.app, "original"
+        ) as writer, writer.lock, torch.inference_mode():
+            result = _pair(writer.net, writer.proc, page, question, share)
     return dict(
         **result,
         page=pages.identity(page),

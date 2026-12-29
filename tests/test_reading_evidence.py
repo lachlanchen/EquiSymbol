@@ -56,3 +56,32 @@ def test_branch_checks_both_visual_prefixes():
     ):
         with pytest.raises(ValueError):
             e.common(x, invalid, 99)
+
+
+def test_vote_opens_the_same_exclusive_original_as_the_document_session(monkeypatch):
+    from threading import RLock
+    from types import SimpleNamespace as NS
+    from contextlib import contextmanager
+    from PIL import Image
+    from equisymbol import reading_recipes
+
+    p = Image.new("RGB", (18, 6))
+    sentinel = object()
+    net = NS(lock=RLock(), writer=NS(_lock=RLock(), _writers=NS(app=sentinel)))
+
+    @contextmanager
+    def open_writer(app, arm):
+        assert app is sentinel and arm == "original"
+        yield NS(net=1, proc=2, lock=RLock())
+
+    monkeypatch.setattr(reading_recipes, "writer", open_writer)
+    monkeypatch.setattr(
+        e, "_pair", lambda *a: dict(margin=int(a == (1, 2, p, p, True)))
+    )
+    assert e.vote(net, p, p)["margin"] == 1
+    net.writer._writers = None
+    with pytest.raises(RuntimeError):
+        e.vote(net, p, p)
+    net.writer = None
+    with pytest.raises(ValueError):
+        e.vote(net, p, p)
