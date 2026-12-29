@@ -53,7 +53,7 @@ def recount(q, run):
         add(r, "ink")
     for r in c.consume(s.W / "replies.gz", run["files"]["replies.gz"]):
         add(r, r["arm"] + "/" + r["method"])
-    return list(lookup), groups
+    return groups, list(lookup)
 
 
 def cases(data, ids):
