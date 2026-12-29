@@ -78,33 +78,36 @@ class Route(Handler):
             return self.send(dict(error="size"), 413)
         if not self.server.lock.acquire(False):
             return self.send(dict(error="busy"), 409)
+        # Complete the model transaction before advertising a finished response.
+        # A browser can submit its next question while the previous send returns.
         try:
-            try:
-                obj = json.loads(self.rfile.read(size))
-                if self.path == "/forget":
-                    self.server.forget()
-                    return self.send(dict(cleared=True))
-                payload = self.server.respond(obj)
-            except (
-                KeyError,
-                TypeError,
-                IndexError,
-                AttributeError,
-                OverflowError,
-                RecursionError,
-                ValueError,
-                OSError,
-                Image.DecompressionBombError,
-            ):
-                return self.send(dict(error="input"), 400)
-            except ArithmeticError:
-                return self.send(dict(error="verify"), 422)
-            except Exception as exc:
-                print("Reading error", type(exc).__name__, flush=True)
-                return self.send(dict(error="reader"), 500)
-            self.send(payload)
+            obj = json.loads(self.rfile.read(size))
+            if self.path == "/forget":
+                self.server.forget()
+                response = dict(cleared=True)
+            else:
+                response = self.server.respond(obj)
+            payload, status = json.dumps(response).encode(), 200
+        except (
+            KeyError,
+            TypeError,
+            IndexError,
+            AttributeError,
+            OverflowError,
+            RecursionError,
+            ValueError,
+            OSError,
+            Image.DecompressionBombError,
+        ):
+            payload, status = dict(error="input"), 400
+        except ArithmeticError:
+            payload, status = dict(error="verify"), 422
+        except Exception as exc:
+            print("Reading error", type(exc).__name__, flush=True)
+            payload, status = dict(error="reader"), 500
         finally:
             self.server.lock.release()
+        self.send(payload, status)
 
 
 class Application(Desk):

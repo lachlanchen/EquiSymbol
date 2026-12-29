@@ -185,3 +185,48 @@ def test_parse_before_restore(tmp_path):
     ]:
         with pytest.raises(SystemExit):
             __main__.arguments(opts)
+
+
+def test_completed_read_releases_before_network_delivery(monkeypatch):
+    # Hold the tail of a real HTTP response open while a second client clears it.
+    from threading import Event
+
+    waiting, finish = Event(), Event()
+    send = desk.Route.send
+
+    def paused(route, *args, **kwargs):
+        send(route, *args, **kwargs)
+        if route.path == "/read":
+            waiting.set()
+            finish.wait(5)
+
+    monkeypatch.setattr(desk.Route, "send", paused)
+    with desk.Application(make(), 0) as service:
+
+        def post(path, body):
+            conn = HTTPConnection(service.host, timeout=3)
+            conn.request(
+                "POST",
+                path,
+                body=json.dumps(body),
+                headers={
+                    "Origin": "http://" + service.host,
+                    "Content-Type": "application/json",
+                },
+            )
+            response = conn.getresponse()
+            response.read()
+            conn.close()
+            return response.status
+
+        thread = Thread(target=service.serve_forever, args=(0.01,))
+        thread.start()
+        try:
+            obj = request()
+            obj["mode"] = "extract"
+            assert post("/read", obj) == 200 and waiting.wait(3)
+            assert post("/forget", {}) == 200 and service.cached is None
+        finally:
+            finish.set()
+            service.shutdown()
+            thread.join()
