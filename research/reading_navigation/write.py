@@ -7,6 +7,7 @@ from research.reading_on import write as prior
 from . import collection as d, course as k, study as s, release as a
 from .study import c, o
 from .release import r
+from . import discrete
 
 FOLLOW = "8a57e3e2b253fc1b51e86681cfc5ea6e711a43651f33a0b94ca3082b61d276ad"
 
@@ -29,6 +30,7 @@ def main(pin):
     t, b = s.begin(
         "write",
         s.R / "write.py",
+        s.R / "discrete.py",
         s.path("pickup"),
         o.path("follow"),
         o.R / "write.py",
@@ -39,7 +41,9 @@ def main(pin):
     roster, data, picks = d.load_cases(pin)
     original = s.W / "first-write.gz"
     if original.exists():
-        c.check(original, "88357e22448984dbc0e73264ad6a8f6d4daa2e1f16742e65ce32f4c4dab1b2da")
+        c.check(original, discrete.FIRST)
+        c.check(s.W / "calls.gz", discrete.FIRST)
+        c.check(s.W / "repeat.gz", discrete.REPLAY)
     assert roster["rows"] == len(data.rows)
     state = o.read("follow", FOLLOW)
     assert state["roster"] == s.ROSTER and state["preflight"] == k.PRE
@@ -94,9 +98,16 @@ def main(pin):
         assert set(arms) == set(a.METHODS)
         responses.append(dict(id=row["id"], chosen=selection, arms=arms))
     board = k.limit(o.s.measure(start))
-    files = {"calls.gz": c.rows(s.W / "calls.gz", responses)}
     if original.exists():
-        c.check(original, files["calls.gz"])
+        files = {
+            "calls.gz": discrete.FIRST,
+            "repeat.gz": discrete.REPLAY,
+            "meter.gz": c.rows(s.W / "meter.gz", responses),
+        }
+        checked = discrete.report(s.W, files)
+    else:
+        files = {"calls.gz": c.rows(s.W / "calls.gz", responses)}
+        checked = None
     s.publish(
         "write",
         t,
@@ -104,7 +115,7 @@ def main(pin):
         files=files,
         pickup=pin,
         source=roster["reserve"],
-        comparison_to_first=files["calls.gz"] if original.exists() else None,
+        comparison_to_first=checked,
         answer=FOLLOW,
         questions=len(responses),
         outputs=len(responses) * len(a.METHODS),
