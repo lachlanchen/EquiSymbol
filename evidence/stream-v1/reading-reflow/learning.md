@@ -1,0 +1,25 @@
+# One event per visible mark
+
+[Decision and evaluation](protocol.md) · [Initial reader](../reading-windows/)
+
+Train two copies of the initial 671,813-parameter strip camera. Leave the script-independent shape register, optical directions, all answer parameters, the two optical cutoffs, line detector and the public Joint checkpoint fixed. Keep each final state. Never select a checkpoint or policy by a downstream grade.
+
+## Camera lessons
+
+Start with the authenticated 162,549 ordered training questions. Check the SHA-256 of the sequence of their original identifiers against the previous training receipt. Use intact passages only. Give the camera neither questions nor answers. With PCG64(30270101) draw 65,536 accepted bands per language with replacement, uniformly by training question then by contiguous 24-mark passage segment. Keep a quarter of the lessons at the endpoints when possible. Exclude end whitespace, unprintable codes, target shapes without a visual address, failed band detection, ambiguous center order and bands longer than 896 normalized columns. Record exclusions. No spelling substitutions or normalization except the visual grouping of identical marks and spacing.
+
+Render from independent character advances, at 20, 23, 26, 28, 31 or 34 pixels. Mix Liberation Sans, Liberation Serif, DejaVu Sans for English and SC Noto Sans CJK regular or bold and Droid Sans Fallback for Chinese, uniformly by attempt. Use zero tracking in half the attempts, otherwise uniform extra spacing up to two pixels. Half the attempts are clean. Reduce the rest to 65–95 percent by bilinear sampling, encode as grayscale JPEG at integer quality 47–90 before detection and transform labels by the realized reduction. Use the deployed scanner and 32-row sampler. Preserve the physical mapping to character centers and advances. Store authenticated normalized ink and labeled measurements locally. Vocabulary labels are indices of the original visual directions, including zero for an interword gap.
+
+## Objective
+
+One location per two columns. At site j the camera predicts event log odds a, spacing log odds g, shape logits from scaled unit products, a sub-site offset and a log advance. A hit names a gap with probability sigmoid(g). Otherwise use the full optical softmax over non-gap directions. A named hit passes the geometry check with probability exp(−D), where D is smooth L1 with transition 0.15 for center error measured in lattice steps plus twice the same penalty for log advance error. The center prediction for this likelihood is unconstrained, the inference offset retains its original half-step clip.
+
+Give each mark its center bin. In **Region** also give it either immediate neighbour wherever that neighbour is strictly nearer to this bin than to the next occupied bin. Equidistant unassigned sites stay background. **Point** uses only the original bin. The disjointness of these sets means that the probability of exactly one successful event per mark and no additional events is a product of local sums times the probability of an empty band. Minimize its negative logarithm divided by the number of marks. Compute sums in log space. Every site contributes softplus(a) and each mark subtracts logsumexp of a plus log naming probability minus D over its allowed sites. No independent location labels or auxiliary losses. Include all padded locations among the empty sites. Report the timing of the two different sums.
+
+## Matched schedule
+
+Keep the same seed 30270101 in both fits. Four complete random permutations of 131,072 strips in batches of 32 make 16,384 AdamW steps and 12,582,912 target presentations per fit. Translate within fixed margins by 0 or 1 column and −1, 0 or 1 row and multiply normalized ink by a uniform factor from 0.80 to 1.14 with clipping. Adam coefficients (0.9, 0.98), epsilon 1e−8, weight decay 0.01. Clip the joint gradient at 1. Linear warm-up for 512 steps to 0.0003 then cosine to 0.00002. Train the entire camera including running normalization and the scale of the shape classifier. Use mixed bfloat16 convolutions and products on the RTX 4090 D, floating point normalization and log sums, and full precision optimizer state. Require finite training losses and gradient norms. Check a genuine training minibatch and both probability calculations before the two independent fits. Discard that process and load the original state afresh for each run. Use only the terminal state. Keep fit and inference costs separate.
+
+## Line breaks
+
+Predict an extra gap only on pages where the camera already calls at least one gap per twenty centers. Insert one between consecutive lines with two non-gap neighbours, only if a strip of light paper exists to the right of the last mark. Keep a real source rectangle of width about one third of the row height and mean no darker than 245 on a 255 scale, with no pixel darker than 224. Keep existing positions unaltered and do not overflow the 4,096-position response limit. A missed or false addition is an optical error even when the answer is unchanged. Report the number and placement of additions. The page alone determines these locations.
