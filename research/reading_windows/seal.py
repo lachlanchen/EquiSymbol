@@ -83,7 +83,7 @@ def accepted(n, q, rows, arm, cuts):
     """Recompute the schedule and MAP decision independently of the window module."""
     assert 1 <= n <= 4096 and 1 <= q <= 256
     w = min(n, 960 - q)
-    j = ceil((n - w) / (w - 191))
+    j = 0 if n == w else ceil((n - w) / (w - 191))
     assert len(rows) == j + 1
     starts = [int((n - w) * i / max(1, j)) for i in range(j + 1)]
     ends = [0] + [(a + w - 95 + b) // 2 for a, b in zip(starts, starts[1:])] + [n]

@@ -35,3 +35,12 @@ def test_same_outcomes_with_a_rounded_logsumexp():
     ):
         with pytest.raises((AssertionError, ValueError)):
             verify_repeat(y, dict(z, **{key: change}), Counter())
+
+
+@pytest.mark.parametrize("n", [1, 190, 191, 192, 704])
+def test_one_view_does_not_need_a_stride(n):
+    from research.reading_windows.seal import accepted
+
+    r = accepted(n, 256, [[256 * 96, -1, 0, 0, 0]], "local", [0, 0])
+    assert r["best"] == 0 and r["left"] == 0 and r["right"] == 1
+    assert r["probability_empty"] == 0.5
