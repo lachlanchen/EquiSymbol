@@ -101,7 +101,9 @@ class Workspace:
         highlighter=None,
         notices=None,
         passage=None,
+        till=None,
     ):
+        self.till = till
         self.composed = composed
         self.navigator = navigator
         self.highlighter = highlighter
@@ -164,6 +166,7 @@ class Workspace:
             camera=getattr(self.highlighter, "camera", None),
             quote=self.notices is not None,
             passage=self.passage is not None,
+            receipt=self.till is not None,
             screen=self.notices is not None and self.notices.checker is not None,
             inquiry=list(self.illustrated.view.names) if self.illustrated else [],
             plates=self.plates is not None,
@@ -303,6 +306,13 @@ class Workspace:
         finally:
             if self.ticket == previous:
                 self.clear()
+
+    def amounts(self, source):
+        started = monotonic()
+        self.clear()
+        if self.till is None:
+            raise ValueError("Open a receipt reader before requesting amounts")
+        return self._issue(self.till(source), False, started)
 
     def fresh(self, question, *, page=None, selection=None, mode="discuss"):
         started = monotonic()
@@ -488,6 +498,10 @@ class Application(desk.Application):
             return super().respond(obj, book=book)
         # Switching to conversation mode always releases the independent page cache.
         desk.Application.forget(self)
+        if obj["room"] == "receipt":
+            if set(obj) != {"room", "page"} or book is not None:
+                raise ValueError("Choose one receipt image")
+            return self.workspace.amounts(placed.item(obj["page"]))
         question = placed.item(obj["question"])
         if obj["room"] == "follow":
             if book is not None or set(obj) != {"question", "room", "continuation"}:
@@ -529,6 +543,7 @@ def opened(
     highlighter=None,
     notices=None,
     passages=False,
+    receipts=False,
 ):
     pin = manifest()
     if screenshot and cpu:
@@ -570,6 +585,11 @@ def opened(
             long_reader = passage.Reader.load(
                 pin=passage.RELEASE, device="cpu" if cpu else "cuda"
             )
+        amounts = None
+        if receipts:
+            from . import till
+
+            amounts = till.Reader.load("cpu" if cpu else "cuda")
         user = Workspace(
             model,
             room,
@@ -581,6 +601,7 @@ def opened(
             highlighter,
             notices,
             long_reader,
+            amounts,
         )
         try:
             yield user
@@ -624,6 +645,11 @@ def options(argv=None):
             "illustrated histories, printed dictionaries, screenshot reader and PDF search. "
             "Use --pdf to substitute a custom library."
         ),
+    )
+    p.add_argument(
+        "--receipts",
+        action="store_true",
+        help="Read five money fields on a photograph, preserving the source and glyphs",
     )
     p.add_argument(
         "--passages",
@@ -708,6 +734,9 @@ def options(argv=None):
     if a.camera:
         a.highlight = True
     if a.workspace:
+        from . import till
+
+        a.receipts = a.receipts or till.available()
         a.compose = a.navigate = a.highlight = a.quote = True
         if not a.cpu:
             a.search_pdf = a.screenshot = a.semantic = True
@@ -820,6 +849,11 @@ def main():
 
             field_loader = load_fields
     if a.check:
+        if a.receipts:
+            from . import till
+
+            till.Reader.load()
+            print("Verified native receipt weights.", flush=True)
         if field_loader:
             field_loader(None)
         if a.passages:
@@ -848,6 +882,7 @@ def main():
         highlighter=highlighter,
         notices=notices,
         passages=a.passages,
+        receipts=a.receipts,
     ) as user:
         serve(user, a.port)
 

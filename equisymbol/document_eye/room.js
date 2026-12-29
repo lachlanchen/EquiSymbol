@@ -97,6 +97,11 @@ const modes = () => ({
       "自研阅读模型选择重点区域。可查看模型所见的内容，检查有无遗漏。",
     ),
   ],
+  receipt: [
+    t("Read receipt amounts", "读取小票金额"),
+    t("Open a clear receipt photo or a positioned EQP page. Inspect the proposed subtotal, tax, total, cash and change against their source lines.",
+      "请打开清晰的小票照片或保留排版的 EQP 页面。对照原图核对小计、税额、总额、现金和找零。"),
+  ],
   passage: [
     t("Read a whole passage", "整段查读"),
     t("Paste English or Chinese text, choose a picture or reopen a glyph stream. The native reader marks its best quotation even if support is weak. Allow up to 4,096 marks in the passage and 256 in the question.",
@@ -195,7 +200,7 @@ function describe() {
     cover = $("volume").value;
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
-    if (["compose", "highlight", "navigate", "quote", "screen", "passage"].includes(k)) {
+    if (["compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(k)) {
       if (c[k]) opt("action", k, name);
       continue;
     }
@@ -282,8 +287,8 @@ function followText() {
 }
 function update() {
   const m = $("action").value;
-  const v = ["compose", "highlight", "navigate", "quote", "screen", "passage"].includes(m) ? "" : $("volume").value,
-    isPDF = !["compose", "highlight", "navigate", "quote", "screen", "passage"].includes(m) && !!state.page?.name.toLowerCase().endsWith(".pdf");
+  const v = ["compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(m) ? "" : $("volume").value,
+    isPDF = !["compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(m) && !!state.page?.name.toLowerCase().endsWith(".pdf");
   if (!state.cap || !m) return;
   const book = v !== "" && v !== "*" ? state.cap.books[Number(v)] : null;
   const automatic = isPDF && state.cap.search_pdf;
@@ -300,7 +305,17 @@ function update() {
   show("attached", !!state.page);
   show("attach", !state.page);
   const editing = !!state.page && !state.reference && isText(state.page);
-  show("paste", !state.page || editing);
+  const money = m === "receipt";
+  show("paste", !money && (!state.page || editing));
+  $("compose").classList.toggle("money",money);
+  show("format", !money);
+  show("choose", !money);
+  const photoAction=document.querySelector("#photo [data-word]");
+  photoAction.textContent=money ? t("Open a receipt","打开小票") : t(photoAction.dataset.en,text.askFile);
+  const hint=document.querySelector("#attach small");
+  hint.textContent = money ? t("PNG, JPEG, WebP or EQP", "PNG、JPEG、WebP 或 EQP") : t(hint.dataset.en,text.formats);
+  $("page").accept=money ? ".eqp,image/png,image/jpeg,image/webp" : ".pdf,.txt,.eqp,image/png,image/jpeg,image/webp,.eqg";
+  document.querySelector("#send span").textContent=money ? t("Read amounts","读取金额") : t("Ask",text.send);
   $("pasteLabel").textContent = editing ? t("Edit text", "编辑文字") : t("Paste text", "粘贴文字");
   const printed = ["entry", "date"].includes(m);
   show("picker", !printed && !["illustrate", "plates", "inquiry"].includes(m));
@@ -385,7 +400,7 @@ function update() {
     if (book) $(id).max = book.count;
     else $(id).removeAttribute("max");
   }
-  const lookup = printed || ["illustrate", "plates", "inquiry", "compose", "highlight", "navigate", "quote", "screen", "passage"].includes(m);
+  const lookup = printed || ["illustrate", "plates", "inquiry", "compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(m);
   const short = {
     entry: t("Look up an English word.", "查找英文词条。"),
     date: t("When was the word recorded?", "这个词见于哪个年代？"),
@@ -393,6 +408,7 @@ function update() {
     plates: t("Trace a Chinese character.", "查看汉字的历史字形。"),
     inquiry: t("Read an illustrated entry.", "查阅图文词条。"),
     screen: t("Does this passage answer the question?", "这段文字能回答问题吗？"),
+    receipt: t("Read a receipt from its printed lines.", "对照小票原文读取金额。"),
     passage: t("Ask about the passage.", "向这段材料提问。"),
     quote: t("Which passage answers the question?", "答案在短文中的哪一处？"),
     highlight: t("Find the answer in this passage.", "从短文中摘录答案。"),
@@ -404,9 +420,9 @@ function update() {
   $("intro").textContent = short[m] ? $("help").textContent : state.intro;
   show("bookpick", !lookup && state.cap.books.length > 0);
   const code = $("format").value;
-  show("picked", !!state.question);
-  show("words", code !== "file");
-  $("words").required = code !== "file";
+  show("picked", !money && !!state.question);
+  show("words", !money && code !== "file");
+  $("words").required = !money && code !== "file";
   $("words").placeholder =
     code === "ids"
       ? t("Native numeric IDs, separated by spaces", "输入以空格分隔的自研词元编号")
@@ -486,6 +502,7 @@ function removeAll() {
 }
 function pick(file, asPage, reference = null) {
   if (!file || state.busy || !state.cap) return;
+  if ($("action").value === "receipt") asPage = true;
   const pdf = file.name.toLowerCase().endsWith(".pdf");
   if (
     !file.size ||
@@ -693,7 +710,34 @@ function shapeTrace(section, r, assets) {
   }
   paint();
 }
+function amounts(section, r, assets) {
+  const names = {
+    subtotal:t("Subtotal","小计"), tax:t("Tax","税额"), total:t("Total","总额"),
+    cash:t("Cash","现金"), change:t("Change","找零"),
+  };
+  section.append(el("p", t("Compare each crop with the transcription. The model can choose the wrong line or miss a number. No currency or arithmetic check.",
+    "请对照左侧原图和辨认结果。模型可能读错行或漏读金额。币种和加总关系未经核验。"), "warning"));
+  const sheet=el("div",null,"money-table");
+  for (const f of r.fields) {
+    const line=el("div",null,"money-row");
+    const name=names[f.name];
+    const slot=el("div");
+    slot.append(el("strong",name));
+    const value=f.status==="complete" ? f.value : f.status==="absent" ? t("Not detected","未检出") : t("Incomplete","未读全");
+    slot.append(el("div",value,"amount"));
+    line.append(slot);
+    if (f.witness) proof(line,assets[f.name+"-source.png"],t("Source","原图")+" · "+name);
+    else line.append(el("span","–","caption"));
+    if (f.answer) proof(line,assets[f.name+".png"],t("Glyph reading","辨认字形")+" · "+name);
+    else line.append(el("span","–","caption"));
+    sheet.append(line);
+  }
+  section.append(sheet);
+  section.append(el("p", t("Each row shows the original crop and the glyphs read from it. A question mark means no location was selected. It never means zero. Open a picture to enlarge it.",
+    "每行依次显示原图和模型输出的字形。问号表示模型没有选中位置，不等于零。点击图片可放大。"),"caption"));
+}
 function identity(r) {
+  if (r.mode==="receipt") return ["answer", null, r.stop, r.complete];
   if (["navigate", "highlight", "quote", "screen", "passage"].includes(r.mode)) return ["answer", r.copy, r.stop, r.complete];
   if (r.mode === "compose") return ["answer", null, r.stop, r.complete];
   if (r.format === "EquiSymbol/PrintedField/1")
@@ -714,7 +758,7 @@ function identity(r) {
 function origin(r, assets) {
   const p = r.citation,
     doc =
-      (["compose", "highlight", "navigate", "quote", "screen", "passage"].includes(r.mode) && assets["source.png"]) ||
+      (["compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(r.mode) && assets["source.png"]) ||
       (r.mode === "inquiry" && assets["original.png"]) ||
       assets["page.png"] ||
       assets["selection.png"] ||
@@ -921,7 +965,8 @@ function addResult(parsed, label) {
   if (selected) section.append(el("p", selected, "caption"));
   const written = assets[base + ".png"];
   const isField = r.format === "EquiSymbol/PrintedField/1";
-  if (isField) printedReply(section, r, assets);
+  if (mode === "receipt") amounts(section,r,assets);
+  else if (isField) printedReply(section, r, assets);
   else if (base === "history") historyReply(section, r, assets);
   else if (mode === "quote" || mode === "screen" || mode === "passage") {
     if (ok) {
@@ -960,7 +1005,7 @@ function addResult(parsed, label) {
     proof(section, assets["excerpt.png"], t("Quotation in context", "摘录所在段落"));
   }
   else proof(section, written, t("Written glyphs", "输出字形"));
-  if ((!ok || !written) && base !== "history" && mode !== "screen" && !isField) {
+  if ((!ok || !written) && base !== "history" && mode !== "screen" && mode !== "receipt" && !isField) {
     section.append(
       el(
         "p",
@@ -1033,7 +1078,7 @@ function addResult(parsed, label) {
     "drawings.eqg": t("Historical forms", "历史字形"),
     "page.eqp": t("Save page marks", "保存整页字形"),
   });
-  if (assets[key]) {
+  if (assets[key] && mode !== "receipt") {
     const keep = el("button", t("Use as question", "用作问题"), "link");
     keep.type = "button";
     keep.onclick = () => {
@@ -1073,6 +1118,7 @@ function addResult(parsed, label) {
     detail.append(el("p", material.join(" · "), "caption"));
   }
   if (r.answer?.feedback) detail.append(el("p", t("Stopped by ", "结束方式 ") + stop, "caption"));
+  if (mode === "receipt") proof(detail, assets["source.png"], t("Locations on receipt", "小票选区"));
   proof(detail, assets["question.png"], t("Pictured question", "图像化问题"));
   if (mode === "navigate" || mode === "highlight" || ((mode === "quote" || mode === "screen" || mode === "passage") && ok)) {
     proof(detail, assets["source.png"], t("Original passage", "原文"));
@@ -1219,6 +1265,16 @@ async function submit(event) {
       state.pending = null;
     }
     const mode = $("action").value;
+    if(mode==="receipt") {
+      if(!state.page) throw Error("source");
+      const page = await fileBody(state.page);
+      if(!["photo","eqp"].includes(page.kind)||state.page.name.toLowerCase().endsWith(".pdf")) throw Error("input");
+      const reply = await send("/read",{room:"receipt",page});
+      if(reply.record?.format!=="EquiSymbol/Amounts/1") throw Error("verify");
+      addResult(reply,state.page.name);
+      note(t("Check each reading against its line.", "请逐项对照原图核实。"));
+      return;
+    }
     const kind = $("format").value;
     let value = box.value;
     let label = value.trim(),
@@ -1386,7 +1442,7 @@ $("format").onchange = () => {
     $("qfile").click();
   }
 };
-$("choose").onclick = $("photo").onclick = () => $("qfile").click();
+$("choose").onclick = $("photo").onclick = () => $($("action").value==="receipt"?"page":"qfile").click();
 $("qfile").onchange = (e) => {
   pick(e.target.files[0], false);
   e.target.value = "";

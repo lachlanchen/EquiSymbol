@@ -91,7 +91,9 @@ def _whole_page(r, decoded):
     step = 960 - q - 191
     hops = (n - w + step - 1) // step
     origins = [(j * (n - w)) // max(1, hops) for j in range(hops + 1)]
-    edges = [0] + [(l + w - 95 + t) // 2 for l, t in zip(origins, origins[1:])] + [n]
+    edges = (
+        [0] + [(left + w - 95 + t) // 2 for left, t in zip(origins, origins[1:])] + [n]
+    )
     k = a["index"]
     i, j = r["location"]["answer"]
     p = r["projection"]
@@ -218,6 +220,92 @@ def _notice(record, decoded):
     return answer, stop, complete
 
 
+def _money(record, files):
+    """Verify all 24 pen paths, mode choices and the exact stream partition."""
+    if record["format"] != "EquiSymbol/Amounts/1" or record["reader"] != "outside":
+        raise ReadingError("Different receipt reader")
+    width, height = record["source"]["size"]
+    names = ("subtotal", "tax", "total", "cash", "change")
+    alphabet = "0123456789.,+-"
+    if (
+        not all(_integer(i) and i >= 1 for i in (width, height))
+        or width * height > 36000000
+    ):
+        raise ReadingError("Wrong image size")
+    if len(record["site_boxes"]) != 24 or len(record["paths"]) != 24:
+        raise ReadingError("Lost a receipt location")
+    transcribed = [None]
+    for path, box in zip(record["paths"], record["site_boxes"]):
+        x, y, a, b = box
+        if (
+            not all(_integer(i) for i in box)
+            or not 0 <= x <= a <= width
+            or not 0 <= y <= b <= height
+        ):
+            raise ReadingError("Location outside the receipt")
+        if len(path) != 40 or not all(
+            _integer(i) and 0 <= i <= len(alphabet) for i in path
+        ):
+            raise ReadingError("Unexpected event in a reading")
+        marks = "".join(
+            alphabet[j - 1] for j, last in zip(path, [0] + path[:-1]) if j and j != last
+        )
+        transcribed.append(marks or None)
+    need = {"source.png"}
+    cursor = 0
+    available = False
+    partial = False
+    vals = {}
+    for label, f, scores in zip(names, record["fields"], record["scores"], strict=True):
+        if len(scores) != 25 or not all(
+            type(x) in (int, float) and isfinite(x) for x in scores
+        ):
+            raise ReadingError("Invalid location scores")
+        j = max(range(25), key=scores.__getitem__)
+        box = record["site_boxes"][j - 1] if j else None
+        v = transcribed[j] if j else "?"
+        observed = bool(j and box[0] < box[2] and box[1] < box[3])
+        status = "absent" if not j else ("complete" if v and observed else "incomplete")
+        end = cursor + len(v or "")
+        if not (
+            f["name"] == label
+            and _integer(f["site"])
+            and f["site"] == j
+            and f["status"] == status
+            and f["value"] == v
+            and f["box"] == box
+            and f["range"] == [cursor, end]
+            and f["witness"] == (label + "-source.eqg" if observed else None)
+            and f["answer"] == (label + ".eqg" if v else None)
+        ):
+            raise ReadingError("The selected field differs from its marks")
+        for name in (f["witness"], f["answer"]):
+            if name:
+                need.update((name, name[:-4] + ".png"))
+        vals[label] = v if status == "complete" else None
+        available |= status == "complete"
+        partial |= status == "incomplete"
+        cursor = end
+    if cursor:
+        need.update(("answer.eqg", "answer.png"))
+    stop = "partial" if partial else ("assigned" if available else "none")
+    if (
+        vals != record["values"]
+        or set(files) != need
+        or cursor != record["length"]
+        or record["stop"] != stop
+        or record["complete"] is not (stop == "assigned")
+        or any(
+            not v.startswith(
+                b"eqglyph\x01" if k.endswith(".eqg") else b"\x89PNG\r\n\x1a\n"
+            )
+            for k, v in files.items()
+        )
+    ):
+        raise ReadingError("Incomplete receipt evidence")
+    return None, stop, stop == "assigned"
+
+
 def _checked(response):
     record = response["record"]
     files = response["files"]
@@ -248,6 +336,8 @@ def _checked(response):
         a = record["answer"]
         stem = "written"
         answer, stop, complete = a["text"], a["stop"], a["valid"]
+    elif mode == "receipt":
+        answer, stop, complete = _money(record, decoded)
     elif mode in ("quote", "screen", "passage"):
         answer, stop, complete = _notice(record, decoded)
     elif mode == "highlight":
@@ -486,6 +576,11 @@ class Reply:
                 if self.record["mode"] in ("quote", "screen", "passage")
                 else {}
             ),
+            **(
+                {"amounts": self.record["values"]}
+                if self.record["mode"] == "receipt"
+                else {}
+            ),
             text=self.text,
             stop=self.stop,
             complete=self.complete,
@@ -626,6 +721,13 @@ class Reader:
         self._ticket = ticket
         return reply
 
+    def receipt(self, document):
+        """Read an image or EQP. Reply.record holds every exact site and field."""
+        item = _item(document)
+        if item["kind"] not in ("photo", "eqp"):
+            raise ValueError("Choose a picture or positioned marks")
+        return self._turn(dict(room="receipt", page=item))
+
     def ask(
         self,
         question,
@@ -739,6 +841,7 @@ def main(argv=None):
             "compose",
             "quote",
             "passage",
+            "receipt",
             "screen",
             "highlight",
             "navigate",
@@ -814,6 +917,7 @@ def main(argv=None):
                             "compose",
                             "quote",
                             "passage",
+                            "receipt",
                             "screen",
                             "highlight",
                             "navigate",
@@ -836,9 +940,24 @@ def main(argv=None):
         supplied = [
             k for k in (args.question, args.ask_file, args.ids) if k is not None
         ]
-        if len(supplied) != 1:
+        if args.mode == "receipt":
+            if (
+                supplied
+                or args.document is None
+                or args.follow
+                or args.suggest
+                or args.page is not None
+                or args.pages
+                or args.spread
+            ):
+                parser.error(
+                    "Use --mode receipt --document IMAGE with no question or page number"
+                )
+            q = None
+        elif len(supplied) != 1:
             parser.error("Give one question as text, --ask-file or --ids")
-        q = supplied[0]
+        else:
+            q = supplied[0]
         if q == "-":
             q = sys.stdin.read(8193)
         if args.out:
@@ -851,6 +970,8 @@ def main(argv=None):
             reply = (
                 reader.follow(question)
                 if i
+                else reader.receipt(args.document)
+                if args.mode == "receipt"
                 else reader.ask(
                     q,
                     args.passage if args.passage is not None else args.document,

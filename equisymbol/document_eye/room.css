@@ -960,3 +960,33 @@ dialog::backdrop {
   .shape-title canvas { width: 40px; height: 40px; }
   .shape-title .caption { font-size: .74rem; }
 }
+
+.money-table {
+  margin: 13px 0;
+  border-top: 1px solid #d6dfdb;
+}
+.money-row {
+  display: grid;
+  grid-template-columns: minmax(78px,.8fr) 1fr 1fr;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 0;
+  border-bottom: 1px solid #d6dfdb;
+  font-size: .87rem;
+}
+.money-row .amount {
+  font-family: ui-monospace,monospace;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.money-row .proof {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+.money-row img {
+  height: 52px;
+  object-fit: contain;
+  max-width: 100%;
+}
+#compose.money .row { justify-content: flex-end; }
