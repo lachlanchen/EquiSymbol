@@ -69,13 +69,12 @@ class Encoder:
             local_files_only=True,
             use_safetensors=True,
             dtype=torch.bfloat16,
-            device_map={"": str(self.device)},
             attn_implementation="sdpa",
             output_loading_info=True,
         )
         if any(info.values()):
             raise ValueError(f"Incomplete document encoder {str(info)[:480]}")
-        self.model = model.eval().requires_grad_(False)
+        self.model = model.eval().requires_grad_(False).to(self.device)
         if self.model.config.text_config.hidden_size != WIDTH or not all(
             p.device == self.device for p in model.parameters()
         ):
