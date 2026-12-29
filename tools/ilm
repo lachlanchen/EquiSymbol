@@ -44,6 +44,10 @@ cd "$root"
     fi
 } >&2
 mem=11G
+if (( cpu )) && [[ -n ${ILM_CPU_MEMORY_GIB:-} ]]; then
+    [[ $ILM_CPU_MEMORY_GIB =~ ^([1-9]|1[01])$ ]] || { echo "ILM_CPU_MEMORY_GIB must be an integer from 1 to 11." >&2; exit 2; }
+    mem=${ILM_CPU_MEMORY_GIB}G
+fi
 if (( cpu == 0 )); then
     export CUDA_VISIBLE_DEVICES=0
     run=("$HOME/.local/bin/with-current-nvidia")
