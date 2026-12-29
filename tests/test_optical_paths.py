@@ -155,3 +155,24 @@ def test_reciprocal():
     )
     with pytest.raises(ValueError):
         paths.order([np.nan, 1.0])
+
+
+def test_reverse_lattice():
+    from research.reading_paths import parity
+
+    docs = [
+        page([(11, 2, 0.2), (2, 3, 0.782)]),
+        page([]),
+        page([(1, 2, 0.4)] * 100),
+        page([(2, 3, 0.2)] * 313),
+    ]
+    index = ix.Index.build(docs)
+    prior = parity.counts([index])
+    app = paths.OpticalPaths(index)
+    for i in (1, 8, 29, 96):
+        q = page([(2, 3, 0.2)] * i)
+        forward, _ = app.score(q)
+        check = parity.reverse([index], prior, q)
+        np.testing.assert_allclose(
+            np.stack(list(forward.values())), check, atol=1e-12, rtol=0
+        )
