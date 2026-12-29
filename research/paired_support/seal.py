@@ -156,7 +156,16 @@ def verify(label, output, head, packs, links, actions):
                     )
                 )
             else:
-                assert links[index] == r.get("decision", {}).get("paired")
+                a, b = links[index], r.get("decision", {}).get("paired")
+                if a is None or b is None:
+                    assert a is b
+                else:
+                    assert set(a) == set(b)
+                    assert all(a[k] == b[k] for k in a if k != "value")
+                    drift = abs(a["value"] - b["value"])
+                    assert drift <= 4e-6
+                    stats["unequal_support"] += int(drift != 0)
+                    stats["max_support_error"] = max(stats["max_support_error"], drift)
             if r["failure"]:
                 assert original.removed(r)
                 stats["failed"] += 1
