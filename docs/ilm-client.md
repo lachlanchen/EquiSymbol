@@ -76,6 +76,8 @@ Try a different room number and check whether the selection follows it. Use `mee
 
 ## Check a receipt against its original lines
 
+For a public checkout, use the [standalone CPU reader](receipts.md). It also accepts batches of images and needs only weights supplied in Git.
+
 Start `tools/ilm --cpu --receipts` or use the existing `--workspace` service with receipt weights installed. Choose **Read receipt amounts** in the browser and open one upright PNG, JPEG, WebP or positioned EQP. The reader takes the whole photograph. No question, cropping or store name is required. Use the file from a second terminal with
 
 ```bash

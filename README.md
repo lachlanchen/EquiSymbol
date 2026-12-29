@@ -6,6 +6,8 @@
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
 
+**[Read a receipt on CPU](docs/receipts.md)** · [Desktop example](evidence/stream-v1/receipt-transfer/portable/en-US.png) · [中文示例](evidence/stream-v1/receipt-transfer/portable/zh-CN.png) · [Batch and Python](docs/receipts.md#process-several-photographs-directly)
+
 **[Ask about a PDF or screenshot](docs/document-reader.md)** · [Desktop](evidence/stream-v1/document-desk/gpu/desktop.png) · [手机界面](evidence/stream-v1/document-desk/gpu/mobile.png) · [What changed when the workshop moved?](evidence/stream-v1/document-desk/)
 
 **[Try the character atlas](https://lachlan.lazying.art/EquiSymbol/eyes/?lang=en)** · **[中文试用](https://lachlan.lazying.art/EquiSymbol/eyes/)** · **[Run on one GPU](docs/one-reader.md)** · **[Read a Chinese passage on CPU](docs/leaf.md)** · [Quote the page](docs/quotation-reader.md) · **[Read a question sheet](docs/reading-options.md)** · **[Use from Python](docs/language.md)** · **[Train on your pages](docs/teach-pages.md)** · [中文](docs/language.md#中文) · [Edit recorded glyphs in your browser](https://lachlan.lazying.art/EquiSymbol/marks.html)
