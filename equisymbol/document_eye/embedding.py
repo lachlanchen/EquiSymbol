@@ -68,6 +68,9 @@ class Encoder:
             root,
             local_files_only=True,
             use_safetensors=True,
+            # This embedding checkpoint is the bare model under the
+            # conditional-generation container's "model." prefix.
+            key_mapping={r"^model\.": ""},
             dtype=torch.bfloat16,
             attn_implementation="sdpa",
             output_loading_info=True,
