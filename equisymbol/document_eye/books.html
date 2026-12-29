@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/books.css" />
+    <title>Library · EquiSymbol</title>
+    <script src="/books.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="/" class="brand" aria-label="EquiSymbol">
+          <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#15574b" />
+            <path
+              d="M8 14V8h6m8 0h6v6m0 8v6h-6m-8 0H8v-6m5-8h10m-10 4h10"
+              fill="none"
+              stroke="#fff"
+              stroke-width="2"
+            />
+            <path d="M13 22h6" stroke="#fbc576" stroke-width="2.5" /></svg
+          >EquiSymbol
+        </a>
+        <nav>
+          <a class="here" href="/" data-i="library">Library</a
+          ><a href="/desk" data-i="desk">Reading desk</a>
+        </nav>
+        <span id="device" class="local"></span>
+        <button id="language" lang="zh">中文</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <p id="stat" class="eyebrow"></p>
+          <h1 data-i="title">Ask your books</h1>
+        </div>
+        <button id="clear" type="button" data-i="clear">Clear</button>
+      </div>
+      <form id="form" autocomplete="off">
+        <fieldset id="inputs" disabled>
+          <div class="query">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.3" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M15 15L22 22" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <input id="query" type="text" maxlength="192" aria-label="Question" required />
+            <label class="upload" id="fileBox" hidden>
+              <span id="fileName"></span
+              ><input id="file" type="file" accept="image/png,image/jpeg,image/webp,.eqg" />
+            </label>
+            <button id="go" class="primary">
+              <span data-i="submit">Find page</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="filters">
+            <label
+              ><span data-i="within">Search</span
+              ><select id="book"></select
+            ></label>
+            <label
+              ><span data-i="input">Question</span
+              ><select id="kind">
+                <option value="text" data-i="text">Text</option>
+                <option value="file" data-i="file">Image or glyphs</option>
+                <option value="ids" data-i="ids">Token IDs</option>
+              </select></label
+            >
+            <label
+              ><span data-i="action">Then</span
+              ><select id="mode"></select
+            ></label>
+          </div>
+        </fieldset>
+      </form>
+      <div id="messages">
+        <span id="status" aria-live="polite"></span
+        ><span class="warn" role="alert" id="error" hidden></span>
+      </div>
+      <section id="home" hidden>
+        <h2 data-i="browse">Browse the collection</h2>
+        <div id="library"></div>
+      </section>
+      <div id="workspace" hidden>
+        <aside id="choices">
+          <div class="titlebar">
+            <h2 data-i="results">Results</h2>
+            <button id="homeBtn" data-i="home">All books</button>
+          </div>
+          <div id="list"></div>
+        </aside>
+        <section id="source">
+          <div class="top">
+            <h2 id="name"></h2>
+            <div class="steps">
+              <button id="prev" aria-label="Previous page">‹</button>
+              <form id="turn">
+                <label
+                  ><span data-i="page">Page</span> <input id="number" type="number" min="1" required
+                /></label>
+                <span id="count"></span>
+              </form>
+              <button id="next" aria-label="Next page">›</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <label
+              ><input type="checkbox" id="marks" disabled />
+              <span data-i="overlay">Highlights</span></label
+            >
+            <button id="zoom" data-i="zoom">Enlarge</button><a id="save" download="source.png">PNG ↓</a>
+          </div>
+          <div id="preview"><canvas id="picture" tabindex="0" aria-label="Source page"></canvas></div>
+        </section>
+        <section id="right">
+          <div class="titlebar">
+            <h2 data-i="answer">Answer</h2>
+            <button type="button" id="read" data-i="read">Read this page</button>
+          </div>
+          <div id="answer"></div>
+          <div id="downloads" hidden>
+            <button id="details" data-i="save">Save reading record</button>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span data-i="private">Books and questions stay on this computer.</span>
+        <span data-i="caution">Verify the answer on the printed page.</span>
+      </footer>
+    </main>
+    <dialog id="viewer">
+      <div class="titlebar">
+        <h2 id="enlarged"></h2>
+        <button id="close" data-i="close">Close</button>
+      </div>
+      <div id="enlargement"><img id="large" alt="" /></div>
+    </dialog>
+  </body>
+</html>
