@@ -558,7 +558,8 @@ def serve(user, port):
             app.forget()
 
 
-def main():
+def options(argv=None):
+    """Expand workstation profiles into the same independently checked options."""
     p = ArgumentParser(
         description="Read visually. Host a private conversation on this machine."
     )
@@ -571,6 +572,15 @@ def main():
         help="Disable optional illustrated dictionary",
     )
     p.add_argument("--port", type=int, default=8269)
+    p.add_argument(
+        "--workspace",
+        action="store_true",
+        help=(
+            "Enable the native passage tools. On GPU also open the installed books, "
+            "illustrated histories, printed dictionaries, screenshot reader and PDF search. "
+            "Use --pdf to substitute a custom library."
+        ),
+    )
     p.add_argument(
         "--navigate",
         action="store_true",
@@ -621,10 +631,25 @@ def main():
         type=Path,
         help="Add a trusted local PDF to the library. Repeat for additional volumes.",
     )
-    a = p.parse_args()
-    os.umask(0o077)
+    a = p.parse_args(argv)
     if not 1024 <= a.port <= 65535:
         p.error("Choose an unprivileged port")
+    if a.workspace:
+        a.compose = a.navigate = True
+        if not a.cpu:
+            a.search_pdf = a.screenshot = a.semantic = True
+            if not a.pdf:
+                a.library = a.history = a.fields = True
+    if a.cpu and (a.screenshot or a.search_pdf or a.semantic):
+        p.error("Screenshot writing, semantic search and PDF search need a GPU writer")
+    if a.semantic and not (a.library or a.pdf):
+        p.error("--semantic requires --pdf or --library")
+    return a
+
+
+def main():
+    a = options()
+    os.umask(0o077)
     composed = None
     if a.compose:
         from . import shape_reply
@@ -638,8 +663,6 @@ def main():
         navigator = passage_quote.open_search(composed)
         print("Verified visual search and quotation reader.", flush=True)
     if a.screenshot:
-        if a.cpu:
-            p.error("--screenshot needs the GPU writer")
         if a.check:
             from . import screen_release
 
@@ -653,15 +676,11 @@ def main():
         postings.verify_release()
         index = postings.Books
     if a.search_pdf:
-        if a.cpu:
-            p.error("--search-pdf requires a GPU")
         if a.check and not a.semantic:
             from . import loan
 
             loan.checkpoint()
     if a.semantic:
-        if not items or a.cpu:
-            p.error("--semantic requires --pdf or --library and a GPU")
         from . import loan
 
         if a.check:
