@@ -95,6 +95,15 @@ class Workspace:
         self.plates = plates
         self.fields = fields
         self.uploaded = uploaded
+        self.illustrated = None
+        if (
+            plates is not None
+            and net.writer is not None
+            and getattr(getattr(library, "books", None), "encoder", None) is not None
+        ):
+            from .pictured_history import Illustrated
+
+            self.illustrated = Illustrated(net, plates, library.books)
         self.talk = conversation.Conversation(net) if net.writer is not None else None
         self.clear()
 
@@ -132,6 +141,7 @@ class Workspace:
                 and hasattr(getattr(self.library, "books", None), "encoder")
             ),
             fields=self.fields.details() if self.fields else [],
+            inquiry=list(self.illustrated.view.names) if self.illustrated else [],
             plates=self.plates is not None,
             editions=list(self.plates.details.values()) if self.plates else [],
             history=self.plates.decision if self.plates else None,
@@ -296,6 +306,16 @@ class Workspace:
             ):
                 raise ValueError("Choose one dictionary")
             out = self.fields(placed.image(question), task=mode, **selection)
+            return self._issue(out, False, started)
+        if mode == "inquiry":
+            if (
+                self.illustrated is None
+                or page is not None
+                or not isinstance(selection, dict)
+                or set(selection) != {"edition"}
+            ):
+                raise ValueError("Choose one local history volume for the question")
+            out = self.illustrated(placed.image(question), selection["edition"])
             return self._issue(out, False, started)
         if mode == "plates":
             if self.plates is None or page is not None:

@@ -95,6 +95,16 @@ tools/ilm-read --mode entry --edition ayto --suggest 'library' --out possible-en
 
 The first call can decline. A `unique` task requires a single match between the visual reading of the query and that of a heading. Both readings can be wrong. When only suggestions are available the reply has status `suggestions_only` and includes no entry. The second call explicitly allows a similar spelling. In Python pass `suggest=True` or select **Show approximate matches** in the browser. Inspect the returned heading and its original page before relying on it. A suggestion can point to an entirely different word.
 
+## Get a drawing series and a short answer together
+
+Start `tools/ilm --library --history --semantic` on the workstation with the installed editions. Select **Drawings and a fact**, choose one history volume and ask about a character. A typed question becomes a picture automatically. The same field accepts the picture itself, a glyph stream or native IDs.
+
+```bash
+tools/ilm-read --mode inquiry --edition evolution-2 --out history-reply '“馬”的字形描画了什么？'
+```
+
+This example shows the request syntax. Search may find the wrong character. Check the heading and labels on `original.png` before treating the answer as evidence. Click **Ask about this page** to keep that page for a different question. If the column reader recovers a series, `history.eqg` contains the original drawings in print order. `inquiry-written.eqg` contains the model's short answer. A completed answer alone says nothing about the completeness of the drawings. The [48-question comparison](../evidence/stream-v1/history-inquiry/) records each part separately. The combined command uses a pretrained image encoder and writer. **Historical forms** still runs the project's character lookup on its own.
+
 ## Ask a second question about the original book
 
 Start the server with `tools/ilm --history` on the machine with the two installed histories. A successful lookup includes a drawing strip and the complete sheet. In the browser, **Ask about this page** opens the same sheet for discussion. In Python, pass the lookup as the second argument. Check the printed heading before interpreting a proposed answer.

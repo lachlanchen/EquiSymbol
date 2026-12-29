@@ -126,6 +126,18 @@ def _checked(response):
         complete = a["present"] and stop != "cap"
     else:
         raise ReadingError("Unknown kind of answer")
+    if mode == "inquiry":
+        if not decoded.get("original.png") or not record.get("citation"):
+            raise ReadingError("Missing historical page")
+        art = record["illustrations"]
+        if art is not None:
+            if (
+                art["source"]["raster"] != record["citation"]["rgb"]
+                or not decoded.get("history.eqg")
+                or not decoded.get("history.png")
+                or any(record["sha256"].get(k) != h for k, h in art["sha256"].items())
+            ):
+                raise ReadingError("Wrong historical drawings")
     seconds = float(response["seconds"])
     if not isfinite(seconds) or seconds < 0:
         raise ReadingError("Wrong clock")
@@ -220,7 +232,7 @@ def _reference(value):
         )
         data = _load(value / "original.png", 32 << 20)
     try:
-        if record["mode"] not in ("plates", "entry", "date") or not data:
+        if record["mode"] not in ("plates", "inquiry", "entry", "date") or not data:
             raise ValueError("This reply has no dictionary sheet")
         if sha256(data).hexdigest() != record["sha256"]["original.png"]:
             raise ValueError("The saved page has changed")
@@ -433,9 +445,9 @@ def main(argv=None):
             "extract",
             "illustrate",
             "plates",
+            "inquiry",
             "date",
             "entry",
-            "screenshot",
             "form",
         ),
     )
@@ -498,6 +510,7 @@ def main(argv=None):
                             "editions",
                             "semantic",
                             "plates",
+                            "inquiry",
                             "search_pdf",
                             "spread",
                             "screenshot",

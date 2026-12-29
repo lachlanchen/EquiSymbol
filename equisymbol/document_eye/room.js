@@ -125,6 +125,13 @@ const modes = () => ({
       "使用英文简短询问某个词旁的年代标记。结果是本书标注的代码，请核对原图。",
     ),
   ],
+  inquiry: [
+    t("Drawings and a fact", "查字形与释文"),
+    t(
+      "Choose one volume. Ask about one character in Chinese or English. Check the drawing sequence and the short answer on the cited sheet.",
+      "请选择一卷。用中文或英文询问一个字的细节，再对照原页核实图列与简答。",
+    ),
+  ],
   plates: [
     t("Historical forms", "字形演变"),
     t(
@@ -152,6 +159,10 @@ function describe() {
     cover = $("volume").value;
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
+    if (k === "inquiry") {
+      if (c.inquiry?.length) opt("action", k, name);
+      continue;
+    }
     if (k === "screenshot") {
       if (c.about.modes?.includes(k)) opt("action", k, name);
       continue;
@@ -249,7 +260,7 @@ function update() {
   show("paste", !state.page || editing);
   $("pasteLabel").textContent = editing ? t("Edit text", "编辑文字") : t("Paste text", "粘贴文字");
   const printed = ["entry", "date"].includes(m);
-  show("picker", !printed && !["illustrate", "plates"].includes(m));
+  show("picker", !printed && !["illustrate", "plates", "inquiry"].includes(m));
   show("printed", printed);
   if (printed) {
     const old = $("dictionary").value;
@@ -268,7 +279,14 @@ function update() {
         ? t("Only a single matching optical spelling can return a page.", "只返回识别拼写唯一匹配的页面。")
         : t("This search offers approximate matches only. Enable them to continue.", "此项搜索只提供近似匹配。请勾选后再查询。");
   }
-  show("archive", m === "plates");
+  show("archive", m === "plates" || m === "inquiry");
+  const edition = $("edition");
+  edition.required = m === "inquiry";
+  for (const o of edition.options) {
+    if (!o.value) o.textContent = edition.required ? t("Choose a volume", "请选择一卷") : t("Search both volumes", "搜索两卷");
+    o.disabled = edition.required && !state.cap.inquiry?.includes(o.value);
+  }
+  if (edition.selectedOptions[0]?.disabled) edition.value = "";
   if (m === "plates") {
     $("help").textContent =
       (state.cap.history.preview ? t("Research preview. ", "研究预览。") : "") +
@@ -287,7 +305,7 @@ function update() {
     !printed &&
     state.cap.semantic &&
     spread === "single" &&
-    !["plates", "illustrate"].includes(m) &&
+    !["plates", "inquiry", "illustrate"].includes(m) &&
     !$("number").value
   )
     $("help").textContent += t(
@@ -324,12 +342,13 @@ function update() {
     if (book) $(id).max = book.count;
     else $(id).removeAttribute("max");
   }
-  const lookup = printed || m === "illustrate" || m === "plates";
+  const lookup = printed || ["illustrate", "plates", "inquiry"].includes(m);
   const short = {
     entry: t("Look up an English word.", "查找英文词条。"),
     date: t("When was the word recorded?", "这个词见于哪个年代？"),
     illustrate: t("Open the illustrated dictionary.", "查阅图解字典。"),
     plates: t("Trace a Chinese character.", "查看汉字的历史字形。"),
+    inquiry: t("Read an illustrated entry.", "查阅图文词条。"),
     extract: t("Find a passage on the page.", "从页面中摘录原文。"),
   };
   document.querySelector("#hello h1").textContent = short[m] || t("Ask in words or pictures.", text.welcome);
@@ -441,7 +460,7 @@ function pick(file, asPage, reference = null) {
     $("filename").textContent = file.name;
     $("number").value = "";
     $("volume").value = "";
-    if (["illustrate", "plates", "entry", "date"].includes($("action").value))
+    if (["illustrate", "plates", "inquiry", "entry", "date"].includes($("action").value))
       $("action").value = state.cap.about.writer ? "discuss" : "extract";
     start();
     $("words").focus();
@@ -553,6 +572,7 @@ function identity(r) {
 function origin(r, assets) {
   const p = r.citation,
     doc =
+      (r.mode === "inquiry" && assets["original.png"]) ||
       assets["page.png"] ||
       assets["selection.png"] ||
       assets["original.png"] ||
@@ -813,10 +833,22 @@ function addResult(parsed, label) {
     );
   }
   if (answer) section.append(el("div", answer, "excerpt"));
+  if (mode === "inquiry") {
+    if (r.illustrations) {
+      historyReply(section, { ...r.illustrations, citation: r.citation }, assets);
+    } else {
+      section.append(el("p", t(
+        "This page had no readable column of historical forms. Inspect the original sheet.",
+        "所选页未识别出完整的演变图列，请查看原页。",
+      ), "warning"));
+      inspectPage(section, assets, r);
+    }
+  }
   const key = base + ".eqg";
   const buttons = links(section, assets, {
     [key]: t("Save glyphs", "保存字形"),
     [base + ".png"]: t("Save PNG", "保存图片"),
+    ...(mode === "inquiry" ? { "history.eqg": t("Save historical glyphs", "保存历史字形流"), "history.png": t("Save drawings", "保存字形图片") } : {}),
     "drawings.eqg": t("Historical forms", "历史字形"),
     "page.eqp": t("Save page marks", "保存整页字形"),
   });
@@ -861,6 +893,10 @@ function addResult(parsed, label) {
   }
   if (r.answer?.feedback) detail.append(el("p", t("Stopped by ", "结束方式 ") + stop, "caption"));
   proof(detail, assets["question.png"], t("Pictured question", "图像化问题"));
+  if (mode === "inquiry") {
+    proof(detail, assets["history.png"], t("Drawing stream", "字形流"));
+    proof(detail, assets["original.png"], t("Full original page", "完整原页"));
+  }
   if (base === "history" || isField) {
     proof(detail, written, t("Output glyph stream", "输出字形流"));
     proof(detail, assets["original.png"], t("Full original page", "完整原页"));
@@ -1015,12 +1051,12 @@ async function submit(event) {
     } else {
       obj.room = "new";
       obj.mode = mode;
-      if (mode === "plates" && $("edition").value) obj.scope = { edition: $("edition").value };
+      if (["plates", "inquiry"].includes(mode) && $("edition").value) obj.scope = { edition: $("edition").value };
       if (["entry", "date"].includes(mode)) {
         obj.scope = { edition: $("dictionary").value };
         if (!$("matching").hidden && $("suggest").checked) obj.scope.suggest = true;
       }
-      if (!["illustrate", "plates", "entry", "date"].includes(mode)) {
+      if (!["illustrate", "plates", "inquiry", "entry", "date"].includes(mode)) {
         if (!v && !state.page && ["wide", "guided", "screenshot", "extract"].includes(mode))
           throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
