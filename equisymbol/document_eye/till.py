@@ -5,6 +5,7 @@ determine the location, repair a digit or balance a transaction.
 """
 
 from io import BytesIO
+from pathlib import Path
 from time import perf_counter
 from PIL import Image, ImageOps
 import torch
@@ -17,6 +18,24 @@ from . import placed, runtime, pages
 MAX_PIXELS = 36_000_000
 FIELDS = api.m.NAMES
 FORMAT = "EquiSymbol/Amounts/1"
+ADAPTED = (
+    Path(__file__).resolve().parents[2] / ".local/stream-v1/receipt-transfer/state"
+)
+TOTAL = {
+    "detector.safetensors": "94e3766ceb25a35b704f36dee32c92440d67ad4da3a819e9f35190f224b75b20",
+    "pen.safetensors": "68e3a08082b6cb4a1d3faa8d4a390f62a37c55b47c4230f75dca07edd69ed6bd",
+    "set.safetensors": "b06e68936ae21031f6481ede43ac028668749b1c4175dbfb777b77c01aa998d6",
+}
+
+
+def select_total(form):
+    """Keep the proposal record, the chosen total and only its own ink."""
+    j = FIELDS.index("total")
+    field = form.fields[j]
+    if len(form.fields) != len(FIELDS) or field["name"] != "total":
+        raise ValueError("Expected all receipt roles in order")
+    packets = {f: form.packets[f] for f in (field["answer"], field["witness"]) if f}
+    return api.receipts.Form([field], form.boxes, form.paths, [form.scores[j]], packets)
 
 
 def available():
@@ -48,6 +67,12 @@ def plane(value):
 
 def pack(model, page, kind, form, clock):
     """Preserve each answer exactly. Offsets partition the concatenated strips."""
+    names = FIELDS
+    if model.condition == "set":
+        form = select_total(form)
+        names = ("total",)
+    elif model.condition != "outside":
+        raise ValueError("Unreleased receipt reader")
     files = dict(form.packets)
     table = model.printer.table
     rows = []
@@ -55,7 +80,7 @@ def pack(model, page, kind, form, clock):
     tape = []
     values = []
     covered = []
-    for label, f in zip(FIELDS, form.fields, strict=True):
+    for label, f in zip(names, form.fields, strict=True):
         if label != f["name"]:
             raise ArithmeticError("Unexpected order")
         start = len(tape)
@@ -109,7 +134,7 @@ def pack(model, page, kind, form, clock):
         paths=trace["paths"],
         scores=trace["scores"],
         fields=rows,
-        values=dict(zip(FIELDS, values)),
+        values=dict(zip(names, values, strict=True)),
         stop=stop,
         complete=stop == "assigned",
         length=len(tape),
@@ -126,7 +151,11 @@ class Reader:
         self.model = model
 
     @classmethod
-    def load(cls, device="cpu"):
+    def load(cls, device="cpu", *, total_only=False):
+        if total_only:
+            return cls(
+                api.Reader.load(ADAPTED, device=device, mode="set", expected=TOTAL)
+            )
         model = api.prior.Reader.load(device=device, mode="outside", expected=api.PAST)
         return cls(model)
 

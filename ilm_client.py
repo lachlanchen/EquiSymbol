@@ -222,11 +222,14 @@ def _notice(record, decoded):
 
 def _money(record, files):
     """Verify all 24 pen paths, mode choices and the exact stream partition."""
-    if record["format"] != "EquiSymbol/Amounts/1" or record["reader"] != "outside":
+    if record["format"] != "EquiSymbol/Amounts/1" or record["reader"] not in ("outside", "set"):
         raise ReadingError("Different receipt reader")
     width, height = record["source"]["size"]
     names = ("subtotal", "tax", "total", "cash", "change")
     alphabet = "0123456789.,+-"
+    if record["reader"] == "set":
+        names = ("total",)
+        alphabet += "RM$ "
     if (
         not all(_integer(i) and i >= 1 for i in (width, height))
         or width * height > 36000000

@@ -97,7 +97,10 @@ const modes = () => ({
       "自研阅读模型选择重点区域。可查看模型所见的内容，检查有无遗漏。",
     ),
   ],
-  receipt: [
+  receipt: state.cap?.about?.total_only ? [
+    t("Read the total","读取总额"),
+    t("Open a receipt photo or positioned EQP page. Check the returned total against the selected line. This reader only returns a total.", "打开小票照片或保留排版的 EQP 页面。这个模型只读取总额，请对照选中的原文核验。"),
+  ] : [
     t("Read receipt amounts", "读取小票金额"),
     t("Open a clear receipt photo or a positioned EQP page. Inspect the proposed subtotal, tax, total, cash and change against their source lines.",
       "请打开清晰的小票照片或保留排版的 EQP 页面。对照原图核对小计、税额、总额、现金和找零。"),
@@ -323,7 +326,7 @@ function update() {
   const hint=document.querySelector("#attach small");
   hint.textContent = money ? t("PNG, JPEG, WebP or EQP", "PNG、JPEG、WebP 或 EQP") : t(hint.dataset.en,text.formats);
   $("page").accept=money ? ".eqp,image/png,image/jpeg,image/webp" : ".pdf,.txt,.eqp,image/png,image/jpeg,image/webp,.eqg";
-  document.querySelector("#send span").textContent=money ? t("Read amounts","读取金额") : t("Ask",text.send);
+  document.querySelector("#send span").textContent=money ? (state.cap.about.total_only ? t("Read total","读取总额") : t("Read amounts","读取金额")) : t("Ask",text.send);
   $("pasteLabel").textContent = editing ? t("Edit text", "编辑文字") : t("Paste text", "粘贴文字");
   const printed = ["entry", "date"].includes(m);
   show("picker", !printed && !["illustrate", "plates", "inquiry"].includes(m));

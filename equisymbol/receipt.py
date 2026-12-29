@@ -29,7 +29,10 @@ class LocalCounter:
 
 
 def workspace(reader):
-    return room.Workspace(LocalCounter(), till=reader)
+    net = LocalCounter()
+    if getattr(getattr(reader, "model", None), "condition", None) == "set":
+        net.about = dict(net.about, total_only=True)
+    return room.Workspace(net, till=reader)
 
 
 @dataclass
@@ -39,8 +42,8 @@ class Reader:
     engine: till.Reader
 
     @classmethod
-    def load(cls):
-        return cls(till.Reader.load("cpu"))
+    def load(cls, *, total_only=False):
+        return cls(till.Reader.load("cpu", total_only=total_only))
 
     def __call__(self, picture: bytes | Path) -> ilm_client.Reply:
         item = ilm_client._item(picture)
@@ -90,6 +93,11 @@ class Reader:
 def main(argv=None):
     p = ArgumentParser(description=__doc__)
     p.add_argument("images", type=Path, nargs="*", help="JPEG, PNG, WebP or EQP")
+    p.add_argument(
+        "--total",
+        action="store_true",
+        help="Only the printed total, using locally trained extra weights",
+    )
     mode = p.add_mutually_exclusive_group()
     mode.add_argument(
         "--check", action="store_true", help="Verify all trained weights and exit"
@@ -107,7 +115,14 @@ def main(argv=None):
         p.error("Choose a port between 1024 and 65535")
     os.umask(0o077)
     torch.set_num_threads(1)
-    reader = Reader.load()
+    try:
+        reader = Reader.load(total_only=a.total)
+    except FileNotFoundError:
+        if a.total:
+            p.error(
+                "The locally trained total reader is unavailable. Omit --total for the public five-field release."
+            )
+        raise
     if a.check:
         print(
             json.dumps(
