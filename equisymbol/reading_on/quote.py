@@ -25,7 +25,7 @@ from . import canvas as cv, checkpoint, lens, navigation, pigment, routes
 MAX = 8192
 WINDOW = 224
 ADVANCE = 160
-AUDIT = None
+AUDIT = "c1366a33159c2565e2a5b85d67027f13a84fe2cc3d9307fe9cb27318e499c2fd"
 
 
 @dataclass(frozen=True)
