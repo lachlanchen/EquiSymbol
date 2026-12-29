@@ -1,0 +1,5079 @@
+{
+  "anchored": {
+    "known": 111027,
+    "n": 111027,
+    "nll": [
+      3.0159533703741226,
+      2.170624504605396,
+      1.8794768721159298,
+      2.283585418447101,
+      3.3204468495598447
+    ],
+    "retained_known": 0.773730714150612,
+    "temperature": 1.0,
+    "top1": 0.773730714150612,
+    "top5": 0.845857313986688
+  },
+  "bindings": {
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc": "93069d8e9e45d515cc421c971a79e6a5777704b348e36a9ef86578bf58adef77",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "/usr/share/fonts/truetype/hanazono/HanaMinA.ttf": "7ca87559414474848fc513a8d8eb42d5b0f8194c30c2abdfbfedff5398ec88d7",
+    "/usr/share/fonts/truetype/hanazono/HanaMinB.ttf": "829543436cdf7b4c6730e2af5806fa406f8ddf0d4b656e0cd49c58d4db1c8d3c",
+    "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf": "8c67eaa2f0086872628fc3f7f760386f83c8be5c5e9a1ba3a38891237b2ac7cb",
+    "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+    "equisymbol/document_eye/__init__.py": "614406c1575d738b956c02dc00e036df43f27e841b03981ea1f7fb0bd130b7cf",
+    "equisymbol/document_eye/retina.py": "7ccc008414815291e5dd74a7171a06ff6b99909cfef0fccb455fff844ec74bb3",
+    "equisymbol/ink_span/__init__.py": "7605f0d3901775735ddfb3066d15ed63db2904c6ec89b87aa80afe5719b0df65",
+    "equisymbol/ink_span/eye.py": "c6b20b4d5911675fb86e2ee3276239944676ed3f6093552f490682481aeabd3f",
+    "equisymbol/visual_dialogue/ink.py": "4b3739d4f8c96a4ae3268ef2efbbe0d9c5882e6ac9d6c14b783bba3d9999a52f",
+    "evidence/stream-v1/document-eye/centres.json": "d796ef84e2043531ebd5e29a96706f9f7b5b6021eae43637f5d1a04ae2f3ff1e",
+    "evidence/stream-v1/document-eye/fovea.json": "b6004f9afd31fa76fd06279aadde38919715130fb7430069bf2b717d0cd2d174",
+    "evidence/stream-v1/document-eye/patches.json": "3d458f341f0a6cb89bf00bc35f86aeb6c04bafba1262c4f90342563aba91fa86",
+    "evidence/stream-v1/document-eye/protocol.md": "e14de8dc12dd6d4ddbf5b365f450e72f21a4dae96e5347b1fbe6692049b0f3e3",
+    "evidence/stream-v1/document-eye/retina.md": "f5f7edb2dfa5ff09bdff15fea309a21c1c86aa21b3ee668e8b01b5bfd2957cf4",
+    "evidence/stream-v1/ink-span/alphabet.json": "1db6eaec6f73337740c89b4105680a1f365dfa2dc6ac237bc65c6ca3cbafe6f5",
+    "evidence/stream-v1/ink-span/implementation.md": "09fcf068c3dbb303e57a849f2b51b8c2c642c452ac062c3b531831d446f6dc7c",
+    "evidence/stream-v1/ink-span/protocol.md": "21b602a90a2be59b42e357f3bce648dd251500fe08a9bd7c9a96ed3773c3aeee",
+    "evidence/stream-v1/visual-dialogue/protocol.md": "247c901ecfb45398ffae5cdc48f5016422f33bf7550d2c9b71d85cfb21b4003b",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "research/document_eye/__init__.py": "b3a6ad3fc125dbcb610c8f19c444391329fe619a27f6f4a47ce6daf8ec3938d6",
+    "research/document_eye/atlas.py": "631c462a9a36960ff86dc5b3b3c990e83c6878dcdc9a4dadbe3e8a3c04827710",
+    "research/document_eye/calibrate.py": "1e04d9044476b03e8a6aa795a6797fcb2524ababb42825008386e5d322971e0e",
+    "research/document_eye/correspond.py": "251690d9cc5815aa4fbfe0ad848ced143626b5b549eea84561f5a6ecf5a59c93",
+    "research/document_eye/fetch.py": "caeb83bd098dc13db0d2342e0e2c0dac1f46fc4d5873871f4030cc01445680c9",
+    "research/document_eye/fit.py": "2008798a8c0e65ad26d99df456092e5d835245d949476a46b76cffb24b814cbe",
+    "research/document_eye/raw.py": "68f0de1b3b0e21f41c2f1d395348c8237d5561a83468566c598ba9209e972b1e",
+    "research/document_eye/study.py": "bdf7d27c16ae5cd866bd88b856f09e48ad5d70e43c0a14996934f0329c6ba792",
+    "research/ink_span/__init__.py": "c8d9d4ea740995834a8d988e6f461f04b9fa059bed50181dab5f107df1fec618",
+    "research/ink_span/alphabet.py": "03c67dca9366c5597694f3609853c7f7b7d1037b56b3901e5860bea8e58e1156",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/named_drawings/study.py": "2b85413308df5f66f04364ed403fcfa4375f4abe3d395a58fc27d7a7ca8ee6c7",
+    "research/reading_coordinate/study.py": "70b11357a249d4ff762975fc5c6e6f875a94bc9b6673ab62f1baab16e706dee6",
+    "research/reading_on/study.py": "36bcd5310d67c1d1a3f167da79f4301933ee8ec0037c38808bdd260bb03a700f",
+    "research/screen_glass/study.py": "175f4284fd75d39aad79363c3bfe0c691ab33b232611c926f2c6dbaef8b99edb",
+    "research/train_stream_corpus.py": "69826de296465c56371b3708f2d81e71b537ee2896e3e570fb104bfed096368c",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "calibrated": {
+    "f1": 0.8982634142761474,
+    "matches": 97917,
+    "predicted": 106680,
+    "reference": 111334,
+    "threshold": 0.4
+  },
+  "centres": "d796ef84e2043531ebd5e29a96706f9f7b5b6021eae43637f5d1a04ae2f3ff1e",
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 29.675698,
+    "invocation": "f0ebf329a4094cffaa7cf3912f6fc6c7",
+    "memory.max": "21474836480",
+    "memory.peak": "2171691008",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1935912,
+    "wall_s": 30.011258950456977
+  },
+  "detected": {
+    "known": 111027,
+    "n": 97671,
+    "nll": [
+      3.6098229120227265,
+      2.45593151478592,
+      1.9546646900201927,
+      2.091788276655654,
+      3.0867475220224074
+    ],
+    "retained_known": 0.7205544597260126,
+    "temperature": 1.0,
+    "top1": 0.8190865251712381,
+    "top5": 0.8622723223884264
+  },
+  "fovea": "b6004f9afd31fa76fd06279aadde38919715130fb7430069bf2b717d0cd2d174",
+  "measure": {
+    "allocated": 1089428480,
+    "boundary": [
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 821017364218,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798517091.4473464
+      },
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 821020370058,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798517120.3127437
+      }
+    ],
+    "device": "NVIDIA GeForce RTX 4090 D",
+    "joules": 3005.84,
+    "reserved": 1501560832
+  },
+  "pages": [
+    {
+      "camera_scores": "4593f000f8725b3561beddf685faac8b60eaab0ca60d44a2225601e3d5429eea",
+      "geometry": "58d7193de00e4bb5269d823596035036cbfd3290b911c282589316ba3281bd21",
+      "key": "f3c6c981a3d24877b22b46b00fa9e4bf4fd6d9f78914d10ebdce189ae523af11",
+      "matching": "25e8de23442d8c5fb77bff3700c8aa905441b79b1aa3a8beac2d261bc2c6ba16",
+      "measurements": [
+        {
+          "f1": 0.620744259699129,
+          "matches": 392,
+          "predicted": 809,
+          "reference": 454
+        },
+        {
+          "f1": 0.7567567567567568,
+          "matches": 392,
+          "predicted": 582,
+          "reference": 454
+        },
+        {
+          "f1": 0.7871485943775101,
+          "matches": 392,
+          "predicted": 542,
+          "reference": 454
+        },
+        {
+          "f1": 0.7903225806451613,
+          "matches": 392,
+          "predicted": 538,
+          "reference": 454
+        },
+        {
+          "f1": 0.7927199191102123,
+          "matches": 392,
+          "predicted": 535,
+          "reference": 454
+        },
+        {
+          "f1": 0.7922998986828774,
+          "matches": 391,
+          "predicted": 533,
+          "reference": 454
+        },
+        {
+          "f1": 0.7934893184130214,
+          "matches": 390,
+          "predicted": 529,
+          "reference": 454
+        },
+        {
+          "f1": 0.7946058091286307,
+          "matches": 383,
+          "predicted": 510,
+          "reference": 454
+        },
+        {
+          "f1": 0.759075907590759,
+          "matches": 345,
+          "predicted": 455,
+          "reference": 454
+        },
+        {
+          "f1": 0.6605504587155964,
+          "matches": 252,
+          "predicted": 309,
+          "reference": 454
+        },
+        {
+          "f1": 0.30601092896174864,
+          "matches": 84,
+          "predicted": 95,
+          "reference": 454
+        }
+      ],
+      "reference": "f9eeb8a4c7c260ba4955a751117c8ebb44e1a530a3cc30b7f0d610d2cbf17d60",
+      "true_scores": "52d23bd61438e30ae55d5589bdc043e6bd463489aaed42f25d429fe33b0a7439"
+    },
+    {
+      "camera_scores": "598dc5fcaa9bf76c833e975cab981d92e5e369f021df39daf59d3d033ee3c3db",
+      "geometry": "21d618440ca7cb3090156b94a7af94b1296c77086071caa962a7ed622f3245ae",
+      "key": "d8b173522460b8d3f19419a4ddc1669fc472a9d42c776e66f9e8b69d02dae82e",
+      "matching": "516c2aa1cdf325144ae87b9881a08a55dae4298f2e2306e21fd9080daaad1570",
+      "measurements": [
+        {
+          "f1": 0.7351026539809714,
+          "matches": 1468,
+          "predicted": 2195,
+          "reference": 1799
+        },
+        {
+          "f1": 0.7981272376755715,
+          "matches": 1449,
+          "predicted": 1832,
+          "reference": 1799
+        },
+        {
+          "f1": 0.8019939075048463,
+          "matches": 1448,
+          "predicted": 1812,
+          "reference": 1799
+        },
+        {
+          "f1": 0.8036656484309914,
+          "matches": 1447,
+          "predicted": 1802,
+          "reference": 1799
+        },
+        {
+          "f1": 0.8056792873051225,
+          "matches": 1447,
+          "predicted": 1793,
+          "reference": 1799
+        },
+        {
+          "f1": 0.8079618727221755,
+          "matches": 1441,
+          "predicted": 1768,
+          "reference": 1799
+        },
+        {
+          "f1": 0.8032879818594104,
+          "matches": 1417,
+          "predicted": 1729,
+          "reference": 1799
+        },
+        {
+          "f1": 0.7951738006320023,
+          "matches": 1384,
+          "predicted": 1682,
+          "reference": 1799
+        },
+        {
+          "f1": 0.7802132701421801,
+          "matches": 1317,
+          "predicted": 1577,
+          "reference": 1799
+        },
+        {
+          "f1": 0.7377153797064454,
+          "matches": 1156,
+          "predicted": 1335,
+          "reference": 1799
+        },
+        {
+          "f1": 0.4931506849315068,
+          "matches": 612,
+          "predicted": 683,
+          "reference": 1799
+        }
+      ],
+      "reference": "4368dbb27d4359522ab2abea85a7beee7a09f2c3a1aad6b6aff2aad394e8c148",
+      "true_scores": "d95290d60b9153d054082505b64c71713a9046bbae18cd2f9f510b516ccb6ed1"
+    },
+    {
+      "camera_scores": "aa73a48e57ac400ef8457198628bbef13a333c7d732babcb84832bb6cc5de81a",
+      "geometry": "440d007d625c4905e8620e61961c8c5361c4ce9eed20272ae593057b9da15057",
+      "key": "0d036004b3e8f21e0e3e0bfc02911529c045dfd85e7bf374aa978be9bcb6618b",
+      "matching": "0a6aec4223210ea7dac9b78799beab7218bc13f12b52fb9b08bdfcd33c452743",
+      "measurements": [
+        {
+          "f1": 0.832421340629275,
+          "matches": 1217,
+          "predicted": 1599,
+          "reference": 1325
+        },
+        {
+          "f1": 0.9122938530734632,
+          "matches": 1217,
+          "predicted": 1343,
+          "reference": 1325
+        },
+        {
+          "f1": 0.9233687405159332,
+          "matches": 1217,
+          "predicted": 1311,
+          "reference": 1325
+        },
+        {
+          "f1": 0.9255441008018328,
+          "matches": 1212,
+          "predicted": 1294,
+          "reference": 1325
+        },
+        {
+          "f1": 0.9296965040338071,
+          "matches": 1210,
+          "predicted": 1278,
+          "reference": 1325
+        },
+        {
+          "f1": 0.9305555555555556,
+          "matches": 1206,
+          "predicted": 1267,
+          "reference": 1325
+        },
+        {
+          "f1": 0.9291277258566978,
+          "matches": 1193,
+          "predicted": 1243,
+          "reference": 1325
+        },
+        {
+          "f1": 0.9127837514934289,
+          "matches": 1146,
+          "predicted": 1186,
+          "reference": 1325
+        },
+        {
+          "f1": 0.8710217755443886,
+          "matches": 1040,
+          "predicted": 1063,
+          "reference": 1325
+        },
+        {
+          "f1": 0.7618164967562558,
+          "matches": 822,
+          "predicted": 833,
+          "reference": 1325
+        },
+        {
+          "f1": 0.45544554455445546,
+          "matches": 391,
+          "predicted": 392,
+          "reference": 1325
+        }
+      ],
+      "reference": "8d91ec0b85ab4a67dd3b50329aee92d091c51d732bdc4604a65082310273c934",
+      "true_scores": "53a09904ceaeb750d155ff10aff7ae158d51fcc6db0cbd1773198ba3930b7240"
+    },
+    {
+      "camera_scores": "a39b102786c6917561b175e3f6fb3b920c48f23742454b497f3345f0852c431e",
+      "geometry": "6b797f126087ef3e2b40693ba3022b2b86ee01176dd8842ab099ba0697db4def",
+      "key": "3d48c6016d306e87724031961371ef57be78906a68e8b727f99a4ae3f98ba5b0",
+      "matching": "dd93563f91de56b0c549e349614c20421f3097ceb381b2ae93c7cdc24a7e86fa",
+      "measurements": [
+        {
+          "f1": 0.8356489325652321,
+          "matches": 2466,
+          "predicted": 3215,
+          "reference": 2687
+        },
+        {
+          "f1": 0.9141047139929197,
+          "matches": 2453,
+          "predicted": 2680,
+          "reference": 2687
+        },
+        {
+          "f1": 0.9193457416807671,
+          "matches": 2445,
+          "predicted": 2632,
+          "reference": 2687
+        },
+        {
+          "f1": 0.9225245653817082,
+          "matches": 2441,
+          "predicted": 2605,
+          "reference": 2687
+        },
+        {
+          "f1": 0.9235148984627064,
+          "matches": 2433,
+          "predicted": 2582,
+          "reference": 2687
+        },
+        {
+          "f1": 0.9250429143620065,
+          "matches": 2425,
+          "predicted": 2556,
+          "reference": 2687
+        },
+        {
+          "f1": 0.9244052187260169,
+          "matches": 2409,
+          "predicted": 2525,
+          "reference": 2687
+        },
+        {
+          "f1": 0.9176059075009716,
+          "matches": 2361,
+          "predicted": 2459,
+          "reference": 2687
+        },
+        {
+          "f1": 0.892184368737475,
+          "matches": 2226,
+          "predicted": 2303,
+          "reference": 2687
+        },
+        {
+          "f1": 0.8087051142546245,
+          "matches": 1858,
+          "predicted": 1908,
+          "reference": 2687
+        },
+        {
+          "f1": 0.559254327563249,
+          "matches": 1050,
+          "predicted": 1068,
+          "reference": 2687
+        }
+      ],
+      "reference": "59c2e121d5bd2fe117e86dbd36a8b0eb0d2e2eab7ef888bfed0ca587d3da7cbe",
+      "true_scores": "b34aecc18836966616d311fc236ca9183857be2f00c79b1d7b155d7097b6fc56"
+    },
+    {
+      "camera_scores": "e7d8bd6d2a5241a3569e649d8472fdf8584b8fc80fdcc4f1d9eaec369ca0a3bc",
+      "geometry": "84182001b02f955a7a8ae54005fca4f233267ce44cf96d643fce13460c5ae943",
+      "key": "e8efb279440669bbc34ad20115a00c9d6790daaabc273ada2b1240eccbe75b92",
+      "matching": "95f4cf7f21b3cdf3ee71116b909c9487e474e8662e159e478e4f6fa60d39f126",
+      "measurements": [
+        {
+          "f1": 0.8177887584928969,
+          "matches": 662,
+          "predicted": 889,
+          "reference": 730
+        },
+        {
+          "f1": 0.9016393442622951,
+          "matches": 660,
+          "predicted": 734,
+          "reference": 730
+        },
+        {
+          "f1": 0.9019876627827279,
+          "matches": 658,
+          "predicted": 729,
+          "reference": 730
+        },
+        {
+          "f1": 0.9024725274725275,
+          "matches": 657,
+          "predicted": 726,
+          "reference": 730
+        },
+        {
+          "f1": 0.9024725274725275,
+          "matches": 657,
+          "predicted": 726,
+          "reference": 730
+        },
+        {
+          "f1": 0.9017182130584193,
+          "matches": 656,
+          "predicted": 725,
+          "reference": 730
+        },
+        {
+          "f1": 0.9099790648988136,
+          "matches": 652,
+          "predicted": 703,
+          "reference": 730
+        },
+        {
+          "f1": 0.8956083513318934,
+          "matches": 622,
+          "predicted": 659,
+          "reference": 730
+        },
+        {
+          "f1": 0.8633962264150944,
+          "matches": 572,
+          "predicted": 595,
+          "reference": 730
+        },
+        {
+          "f1": 0.7938311688311688,
+          "matches": 489,
+          "predicted": 502,
+          "reference": 730
+        },
+        {
+          "f1": 0.6028436018957346,
+          "matches": 318,
+          "predicted": 325,
+          "reference": 730
+        }
+      ],
+      "reference": "cb88bd5a521a8cde8488814d1f79e93c9bf9209999ace34ed503656e2b420ddb",
+      "true_scores": "13ae5dbb5d88d31505c4d1320b37e87262353316024465fa8afc15310cdcce02"
+    },
+    {
+      "camera_scores": "18800b95494dcea43af84b75d3b15225ffe05a44b8e3ce2658132720f43687a9",
+      "geometry": "80b8eb1a86596e3349e30f79b5ed86a7729e81df7879dbbce0fd497d214c61c1",
+      "key": "d6da9fd64d7eca0db6adfeb54e911c5201db2835f0e972b4f6bbf88181c841ad",
+      "matching": "c58d88a0bf8424a0073994faa2a81b89c99b12c0eb079a9d618c92d182fbb642",
+      "measurements": [
+        {
+          "f1": 0.8383751080380294,
+          "matches": 485,
+          "predicted": 579,
+          "reference": 578
+        },
+        {
+          "f1": 0.8874656907593779,
+          "matches": 485,
+          "predicted": 515,
+          "reference": 578
+        },
+        {
+          "f1": 0.8890925756186985,
+          "matches": 485,
+          "predicted": 513,
+          "reference": 578
+        },
+        {
+          "f1": 0.8899082568807339,
+          "matches": 485,
+          "predicted": 512,
+          "reference": 578
+        },
+        {
+          "f1": 0.8899082568807339,
+          "matches": 485,
+          "predicted": 512,
+          "reference": 578
+        },
+        {
+          "f1": 0.8899082568807339,
+          "matches": 485,
+          "predicted": 512,
+          "reference": 578
+        },
+        {
+          "f1": 0.8888888888888888,
+          "matches": 484,
+          "predicted": 511,
+          "reference": 578
+        },
+        {
+          "f1": 0.88,
+          "matches": 473,
+          "predicted": 497,
+          "reference": 578
+        },
+        {
+          "f1": 0.8598665395614872,
+          "matches": 451,
+          "predicted": 471,
+          "reference": 578
+        },
+        {
+          "f1": 0.7829698857736241,
+          "matches": 377,
+          "predicted": 385,
+          "reference": 578
+        },
+        {
+          "f1": 0.5470514429109159,
+          "matches": 218,
+          "predicted": 219,
+          "reference": 578
+        }
+      ],
+      "reference": "591783a3bea01d04074ff2623cec59bf7dd788bed7506aa30f83ecda48304631",
+      "true_scores": "d23e6f1fc98ee2159bb4daf60aff9fffeb5e9b74a4d4b6ebc7f64dcd74f40898"
+    },
+    {
+      "camera_scores": "9385522506aa9ec91191288f35e9b7e40fd08b0dc5c297633d1e1350163b6b15",
+      "geometry": "61944551e8e99fd17ceca1e3c6609d1f5a7032adbd2dceee2809ccb31e225337",
+      "key": "2323fdc43259d2c4c1aea522d6c623a3efa60fb869cfd61f6e7ff7c7489cb5ab",
+      "matching": "19c0bfbfae3f04b8dadef0e48151eeff838c06cf2300c6810b6878912745241a",
+      "measurements": [
+        {
+          "f1": 0.821747362726535,
+          "matches": 3038,
+          "predicted": 4042,
+          "reference": 3352
+        },
+        {
+          "f1": 0.9021771547867581,
+          "matches": 3025,
+          "predicted": 3354,
+          "reference": 3352
+        },
+        {
+          "f1": 0.9102699442014779,
+          "matches": 3018,
+          "predicted": 3279,
+          "reference": 3352
+        },
+        {
+          "f1": 0.9130303030303031,
+          "matches": 3013,
+          "predicted": 3248,
+          "reference": 3352
+        },
+        {
+          "f1": 0.916121175216928,
+          "matches": 3009,
+          "predicted": 3217,
+          "reference": 3352
+        },
+        {
+          "f1": 0.9171760391198044,
+          "matches": 3001,
+          "predicted": 3192,
+          "reference": 3352
+        },
+        {
+          "f1": 0.9171525007671065,
+          "matches": 2989,
+          "predicted": 3166,
+          "reference": 3352
+        },
+        {
+          "f1": 0.9120622568093385,
+          "matches": 2930,
+          "predicted": 3073,
+          "reference": 3352
+        },
+        {
+          "f1": 0.8900692097215516,
+          "matches": 2765,
+          "predicted": 2861,
+          "reference": 3352
+        },
+        {
+          "f1": 0.7889027209674551,
+          "matches": 2218,
+          "predicted": 2271,
+          "reference": 3352
+        },
+        {
+          "f1": 0.48201438848920863,
+          "matches": 1072,
+          "predicted": 1096,
+          "reference": 3352
+        }
+      ],
+      "reference": "2d9f63be9f9bf0f26cac4b90899392a89b6055ac8252b14771cc9d9b7e472f5f",
+      "true_scores": "0d75f0f3d1c95ef0efa948a8c4d3fd6dd5c60960ec17a6425454816869c1940e"
+    },
+    {
+      "camera_scores": "3d17293686e33d8e0ef2c79512f573349a88d33b6b45b2c2d382d0869339f522",
+      "geometry": "e7dad6aefcd8f2bb9ec9d69182db02a950e5c4f43a1587326a3ec9d82db11b36",
+      "key": "a0aba84a1ae54e1616eafa2a2302c3df0dc25440a8f58f067ca66ae87b28a99d",
+      "matching": "be9f88c43b43daf62339ff37505377f5001e18574a95c300fef7b8bce1161133",
+      "measurements": [
+        {
+          "f1": 0.8479850046860357,
+          "matches": 2262,
+          "predicted": 2917,
+          "reference": 2418
+        },
+        {
+          "f1": 0.9277504105090312,
+          "matches": 2260,
+          "predicted": 2454,
+          "reference": 2418
+        },
+        {
+          "f1": 0.9360730593607306,
+          "matches": 2255,
+          "predicted": 2400,
+          "reference": 2418
+        },
+        {
+          "f1": 0.9399249061326659,
+          "matches": 2253,
+          "predicted": 2376,
+          "reference": 2418
+        },
+        {
+          "f1": 0.9429290809903483,
+          "matches": 2247,
+          "predicted": 2348,
+          "reference": 2418
+        },
+        {
+          "f1": 0.9445619974608549,
+          "matches": 2232,
+          "predicted": 2308,
+          "reference": 2418
+        },
+        {
+          "f1": 0.9432759719566602,
+          "matches": 2220,
+          "predicted": 2289,
+          "reference": 2418
+        },
+        {
+          "f1": 0.937029873200086,
+          "matches": 2180,
+          "predicted": 2235,
+          "reference": 2418
+        },
+        {
+          "f1": 0.9190140845070423,
+          "matches": 2088,
+          "predicted": 2126,
+          "reference": 2418
+        },
+        {
+          "f1": 0.8148868888348334,
+          "matches": 1675,
+          "predicted": 1693,
+          "reference": 2418
+        },
+        {
+          "f1": 0.556516552341187,
+          "matches": 933,
+          "predicted": 935,
+          "reference": 2418
+        }
+      ],
+      "reference": "e5c2c00d0f25f78f092fecac76ec633bfde7e90fcffa2a0554972187f16fd518",
+      "true_scores": "004532ff6aea58757252fe6db0b70cba11698d4c74007677e5bddddb1f9b6d78"
+    },
+    {
+      "camera_scores": "dfee8490510f0a7bb787197b1aa16415e54139bf03a2a1af9d6727fcb32115fa",
+      "geometry": "e806adf0f46ad8bc9787f4a4a5b318666810c7f14d57dd3047407bce56b20b68",
+      "key": "cc1b317066055db9fb050f17d5b96666616ba4c858519cb4a2f91eacf7bc7e03",
+      "matching": "a84d321addd638128893c70d970a7cde04850e5bc56d512366a1c40ef6a0ba80",
+      "measurements": [
+        {
+          "f1": 0.8847795163584637,
+          "matches": 933,
+          "predicted": 1081,
+          "reference": 1028
+        },
+        {
+          "f1": 0.932067932067932,
+          "matches": 933,
+          "predicted": 974,
+          "reference": 1028
+        },
+        {
+          "f1": 0.9386317907444668,
+          "matches": 933,
+          "predicted": 960,
+          "reference": 1028
+        },
+        {
+          "f1": 0.9409389197375063,
+          "matches": 932,
+          "predicted": 953,
+          "reference": 1028
+        },
+        {
+          "f1": 0.9404040404040404,
+          "matches": 931,
+          "predicted": 952,
+          "reference": 1028
+        },
+        {
+          "f1": 0.9404040404040404,
+          "matches": 931,
+          "predicted": 952,
+          "reference": 1028
+        },
+        {
+          "f1": 0.9381965552178319,
+          "matches": 926,
+          "predicted": 946,
+          "reference": 1028
+        },
+        {
+          "f1": 0.9322465613856342,
+          "matches": 915,
+          "predicted": 935,
+          "reference": 1028
+        },
+        {
+          "f1": 0.9141965678627145,
+          "matches": 879,
+          "predicted": 895,
+          "reference": 1028
+        },
+        {
+          "f1": 0.8783126014061655,
+          "matches": 812,
+          "predicted": 821,
+          "reference": 1028
+        },
+        {
+          "f1": 0.7124142233312539,
+          "matches": 571,
+          "predicted": 575,
+          "reference": 1028
+        }
+      ],
+      "reference": "19cfc0cebd0dae7ec644c3de4f1a157b899ba5f7512c53b2a30faeaeb2f57e47",
+      "true_scores": "2e419219a541c23a9d469056f1d0c4129c66e844bb21bbabc6be6dde87d3f794"
+    },
+    {
+      "camera_scores": "86ed45fecc05dcea8b6ba4920a4882f6522909a62aa7302e2a541dd8b013abad",
+      "geometry": "fbb59a95a5005cc55baf2a5b36e6dc4a6d4efb1aae0e73e36243dd2484ddc2f1",
+      "key": "50efd5824d9c1bcf155eea0f559344f60d0b66d03638a42abb7a4d913cced907",
+      "matching": "9b51bbe12e0eb3bf4346332ef42d9c16d3af18b779ca7adcf8ded8d0843023b9",
+      "measurements": [
+        {
+          "f1": 0.6825688073394496,
+          "matches": 1116,
+          "predicted": 1982,
+          "reference": 1288
+        },
+        {
+          "f1": 0.8224023581429624,
+          "matches": 1116,
+          "predicted": 1426,
+          "reference": 1288
+        },
+        {
+          "f1": 0.8739232576350823,
+          "matches": 1116,
+          "predicted": 1266,
+          "reference": 1288
+        },
+        {
+          "f1": 0.8849206349206349,
+          "matches": 1115,
+          "predicted": 1232,
+          "reference": 1288
+        },
+        {
+          "f1": 0.8895093737534903,
+          "matches": 1115,
+          "predicted": 1219,
+          "reference": 1288
+        },
+        {
+          "f1": 0.8959677419354839,
+          "matches": 1111,
+          "predicted": 1192,
+          "reference": 1288
+        },
+        {
+          "f1": 0.8970889708897088,
+          "matches": 1094,
+          "predicted": 1151,
+          "reference": 1288
+        },
+        {
+          "f1": 0.8653026427962489,
+          "matches": 1015,
+          "predicted": 1058,
+          "reference": 1288
+        },
+        {
+          "f1": 0.7826488232579604,
+          "matches": 848,
+          "predicted": 879,
+          "reference": 1288
+        },
+        {
+          "f1": 0.5258964143426295,
+          "matches": 462,
+          "predicted": 469,
+          "reference": 1288
+        },
+        {
+          "f1": 0.2109646079111728,
+          "matches": 152,
+          "predicted": 153,
+          "reference": 1288
+        }
+      ],
+      "reference": "54345bf664ae44156fc33b9645f85aa786a87ec35f6ff588faba82dcb1c27992",
+      "true_scores": "3da0e0d40b10c905bb76d1f675d8383d84fab80b7dffd269cb7d78ae51f8947a"
+    },
+    {
+      "camera_scores": "ab222f46f9b8a5f62316dabb85eebe9b2153a4a5a1b48361bafa047a22f97d85",
+      "geometry": "62a4d43eb16645714e003363e4144dde0b4c2200944b612919cbd5f8682380cf",
+      "key": "92919046c83c5c0ab7759cb0c8c4fdd1be218ad8e476c2dd7373408fc508863d",
+      "matching": "3603d1b61465d68f14a3501aeee3d7a799d0982d29bdc9ad5d375369d8cbad6a",
+      "measurements": [
+        {
+          "f1": 0.8422360248447205,
+          "matches": 1017,
+          "predicted": 1316,
+          "reference": 1099
+        },
+        {
+          "f1": 0.9119496855345912,
+          "matches": 1015,
+          "predicted": 1127,
+          "reference": 1099
+        },
+        {
+          "f1": 0.9134355275022543,
+          "matches": 1013,
+          "predicted": 1119,
+          "reference": 1099
+        },
+        {
+          "f1": 0.9148550724637681,
+          "matches": 1010,
+          "predicted": 1109,
+          "reference": 1099
+        },
+        {
+          "f1": 0.9185993633469759,
+          "matches": 1010,
+          "predicted": 1100,
+          "reference": 1099
+        },
+        {
+          "f1": 0.9218821379625399,
+          "matches": 1009,
+          "predicted": 1090,
+          "reference": 1099
+        },
+        {
+          "f1": 0.921731123388582,
+          "matches": 1001,
+          "predicted": 1073,
+          "reference": 1099
+        },
+        {
+          "f1": 0.9165085388994307,
+          "matches": 966,
+          "predicted": 1009,
+          "reference": 1099
+        },
+        {
+          "f1": 0.8872476612506155,
+          "matches": 901,
+          "predicted": 932,
+          "reference": 1099
+        },
+        {
+          "f1": 0.8021447721179624,
+          "matches": 748,
+          "predicted": 766,
+          "reference": 1099
+        },
+        {
+          "f1": 0.5826366559485531,
+          "matches": 453,
+          "predicted": 456,
+          "reference": 1099
+        }
+      ],
+      "reference": "37004a22f595c921d454fc8a06cfe5fca21438719ae08bfe31c284c285be3d9a",
+      "true_scores": "066cf9435abfb3f3c93b6d2c4aee29246cfe4785e84993c463ff435c2bc89749"
+    },
+    {
+      "camera_scores": "de1c669c63dc0310b969430c617af6c8bd1a980d59b31823eae1016777b7f35c",
+      "geometry": "2dbced2168b271806dc86141ee8e1cc0f6359212c6e50a144ee038af58c765f6",
+      "key": "22d668544d7a1d809fa5274e50128939f5cd183c6dececcb5a639d0cc050ef27",
+      "matching": "311ca3230bfaa14a78af9d1e6a406c3c71ff4dc6ad098569cc6d13a70258c3d2",
+      "measurements": [
+        {
+          "f1": 0.8083462132921174,
+          "matches": 523,
+          "predicted": 685,
+          "reference": 609
+        },
+        {
+          "f1": 0.8812131423757371,
+          "matches": 523,
+          "predicted": 578,
+          "reference": 609
+        },
+        {
+          "f1": 0.8963153384747216,
+          "matches": 523,
+          "predicted": 558,
+          "reference": 609
+        },
+        {
+          "f1": 0.90625,
+          "matches": 522,
+          "predicted": 543,
+          "reference": 609
+        },
+        {
+          "f1": 0.9059233449477352,
+          "matches": 520,
+          "predicted": 539,
+          "reference": 609
+        },
+        {
+          "f1": 0.9001751313485113,
+          "matches": 514,
+          "predicted": 533,
+          "reference": 609
+        },
+        {
+          "f1": 0.8959435626102292,
+          "matches": 508,
+          "predicted": 525,
+          "reference": 609
+        },
+        {
+          "f1": 0.8833034111310593,
+          "matches": 492,
+          "predicted": 505,
+          "reference": 609
+        },
+        {
+          "f1": 0.859245630174793,
+          "matches": 467,
+          "predicted": 478,
+          "reference": 609
+        },
+        {
+          "f1": 0.744138634046891,
+          "matches": 365,
+          "predicted": 372,
+          "reference": 609
+        },
+        {
+          "f1": 0.4424552429667519,
+          "matches": 173,
+          "predicted": 173,
+          "reference": 609
+        }
+      ],
+      "reference": "dc689b2cc22d456b724bc89841163fa6649c4870be3bbd45bd6bd0c895e9c4e6",
+      "true_scores": "b86bcd868cbc78d91fe9de02f609f23b75b2dd43b0f441c699a06a0dd1be1bbd"
+    },
+    {
+      "camera_scores": "e65353e6c904e6e59a60acc52bbfd5f5e7c87f0318681241495d1d355754094e",
+      "geometry": "0a7d20fcbf1de9d52e13734a507cf80519b23eed96af980601fc04543d714036",
+      "key": "c1e9df871f25b0821cf8e207e6ee921d6f61f279697f600139741352139edc86",
+      "matching": "77ee75dec4105bd839a07c24fac4f357835a2845f9e8cf5120967581f1a3c4b0",
+      "measurements": [
+        {
+          "f1": 0.9034955678207058,
+          "matches": 2701,
+          "predicted": 3080,
+          "reference": 2899
+        },
+        {
+          "f1": 0.9391515994436718,
+          "matches": 2701,
+          "predicted": 2853,
+          "reference": 2899
+        },
+        {
+          "f1": 0.9427574171029668,
+          "matches": 2701,
+          "predicted": 2831,
+          "reference": 2899
+        },
+        {
+          "f1": 0.943086592178771,
+          "matches": 2701,
+          "predicted": 2829,
+          "reference": 2899
+        },
+        {
+          "f1": 0.943086592178771,
+          "matches": 2701,
+          "predicted": 2829,
+          "reference": 2899
+        },
+        {
+          "f1": 0.9432512659332984,
+          "matches": 2701,
+          "predicted": 2828,
+          "reference": 2899
+        },
+        {
+          "f1": 0.9434028386192396,
+          "matches": 2692,
+          "predicted": 2808,
+          "reference": 2899
+        },
+        {
+          "f1": 0.9286743515850144,
+          "matches": 2578,
+          "predicted": 2653,
+          "reference": 2899
+        },
+        {
+          "f1": 0.8967074317968015,
+          "matches": 2383,
+          "predicted": 2416,
+          "reference": 2899
+        },
+        {
+          "f1": 0.8521431380259537,
+          "matches": 2167,
+          "predicted": 2187,
+          "reference": 2899
+        },
+        {
+          "f1": 0.692860350246969,
+          "matches": 1543,
+          "predicted": 1555,
+          "reference": 2899
+        }
+      ],
+      "reference": "40ff1fbebced5f4f1c968a04f5262606b5702891c002630f56fae3aba0a553ca",
+      "true_scores": "61990ae60a7f3658138589ed697dc30a277aa137fe561335af4a3f3ba81144ad"
+    },
+    {
+      "camera_scores": "3cc0c40aaedafc86a6b1b695735fadafc7c1266f9196286572c36410ff6c0eb4",
+      "geometry": "fc5b79b95e4009fed80419507c5330d6e9cc2eeb5b325fa5eb822f377f40ac6b",
+      "key": "19e5ec47d41f99324a65e8bd56bd1cf3c4700e8a3fbecc4fe95c8c8578bd876f",
+      "matching": "0e01ac7b3d27e4400da93514cac827f6e9ed4b74ba41c1b5af5290361540c5eb",
+      "measurements": [
+        {
+          "f1": 0.8841293638894838,
+          "matches": 2064,
+          "predicted": 2422,
+          "reference": 2247
+        },
+        {
+          "f1": 0.9349943374858437,
+          "matches": 2064,
+          "predicted": 2168,
+          "reference": 2247
+        },
+        {
+          "f1": 0.9379686434901159,
+          "matches": 2064,
+          "predicted": 2154,
+          "reference": 2247
+        },
+        {
+          "f1": 0.9381818181818182,
+          "matches": 2064,
+          "predicted": 2153,
+          "reference": 2247
+        },
+        {
+          "f1": 0.9383950897931348,
+          "matches": 2064,
+          "predicted": 2152,
+          "reference": 2247
+        },
+        {
+          "f1": 0.9386084583901774,
+          "matches": 2064,
+          "predicted": 2151,
+          "reference": 2247
+        },
+        {
+          "f1": 0.9385805277525022,
+          "matches": 2063,
+          "predicted": 2149,
+          "reference": 2247
+        },
+        {
+          "f1": 0.9345537757437071,
+          "matches": 2042,
+          "predicted": 2123,
+          "reference": 2247
+        },
+        {
+          "f1": 0.8318042813455657,
+          "matches": 1632,
+          "predicted": 1677,
+          "reference": 2247
+        },
+        {
+          "f1": 0.5823418910457107,
+          "matches": 930,
+          "predicted": 947,
+          "reference": 2247
+        },
+        {
+          "f1": 0.318775662560657,
+          "matches": 427,
+          "predicted": 432,
+          "reference": 2247
+        }
+      ],
+      "reference": "9c39a962f296d020f8acb2fb116f0b3893007bbf8199b689fe21318a40bc0963",
+      "true_scores": "dc08ad1a35b91050bf5792f36e5f6c26131bd4fd8096402e13e6c9fb45735f76"
+    },
+    {
+      "camera_scores": "f3d8d07a12e03592d8cbac0f58803fb24e56d68bfad495bea0a6a3b9157ff1b5",
+      "geometry": "146c8f1aeb75f506ce1247da5cbc17518b71426c02a4702787aa0490f41ea30d",
+      "key": "23a963a5706f1c9ab8e8c96d71b6c4fcb06c7d0f912e247d43fb4eb400f158c3",
+      "matching": "0a5c0664bdbb77f45a27848342c45800d9ca103720200239a63c9ce29f464504",
+      "measurements": [
+        {
+          "f1": 0.8015828151498021,
+          "matches": 1418,
+          "predicted": 2039,
+          "reference": 1499
+        },
+        {
+          "f1": 0.9368177307310619,
+          "matches": 1416,
+          "predicted": 1524,
+          "reference": 1499
+        },
+        {
+          "f1": 0.9468405215646941,
+          "matches": 1416,
+          "predicted": 1492,
+          "reference": 1499
+        },
+        {
+          "f1": 0.9483568075117371,
+          "matches": 1414,
+          "predicted": 1483,
+          "reference": 1499
+        },
+        {
+          "f1": 0.9515477792732167,
+          "matches": 1414,
+          "predicted": 1473,
+          "reference": 1499
+        },
+        {
+          "f1": 0.9537318473488686,
+          "matches": 1412,
+          "predicted": 1462,
+          "reference": 1499
+        },
+        {
+          "f1": 0.9525101763907734,
+          "matches": 1404,
+          "predicted": 1449,
+          "reference": 1499
+        },
+        {
+          "f1": 0.9482344874871443,
+          "matches": 1383,
+          "predicted": 1418,
+          "reference": 1499
+        },
+        {
+          "f1": 0.9180560482440582,
+          "matches": 1294,
+          "predicted": 1320,
+          "reference": 1499
+        },
+        {
+          "f1": 0.825531914893617,
+          "matches": 1067,
+          "predicted": 1086,
+          "reference": 1499
+        },
+        {
+          "f1": 0.531966813079551,
+          "matches": 545,
+          "predicted": 550,
+          "reference": 1499
+        }
+      ],
+      "reference": "69109904c6cefc7af91813ba409d367379248f87d59f8c0a3ffece471c42fcd1",
+      "true_scores": "97213e1ca37833af8393b7944bfb3b2c52b2c7a279bd6ace128583e7878298d7"
+    },
+    {
+      "camera_scores": "da41b4440c753ce33eaae9f1241b4e03c6e23a4db7095e7c8303143bfd55f56b",
+      "geometry": "bf23ff8c15462ec8e55a8e472431bb08ed4c71ec606379edab526875bf3ec68a",
+      "key": "280b0215df598c9da738df11a27a45d434bb6c7a0c78388c3a9a9e46459032d1",
+      "matching": "58551028cdda96e895e68a6ded960f0704344c8221dfbf7850e7a24592d85133",
+      "measurements": [
+        {
+          "f1": 0.7341490545050056,
+          "matches": 990,
+          "predicted": 1512,
+          "reference": 1185
+        },
+        {
+          "f1": 0.8518518518518519,
+          "matches": 989,
+          "predicted": 1137,
+          "reference": 1185
+        },
+        {
+          "f1": 0.8642951251646904,
+          "matches": 984,
+          "predicted": 1092,
+          "reference": 1185
+        },
+        {
+          "f1": 0.8692579505300353,
+          "matches": 984,
+          "predicted": 1079,
+          "reference": 1185
+        },
+        {
+          "f1": 0.8687582854617764,
+          "matches": 983,
+          "predicted": 1078,
+          "reference": 1185
+        },
+        {
+          "f1": 0.8695267580716497,
+          "matches": 983,
+          "predicted": 1076,
+          "reference": 1185
+        },
+        {
+          "f1": 0.8700665188470067,
+          "matches": 981,
+          "predicted": 1070,
+          "reference": 1185
+        },
+        {
+          "f1": 0.8669642857142857,
+          "matches": 971,
+          "predicted": 1055,
+          "reference": 1185
+        },
+        {
+          "f1": 0.8377746610565685,
+          "matches": 896,
+          "predicted": 954,
+          "reference": 1185
+        },
+        {
+          "f1": 0.7125333333333334,
+          "matches": 668,
+          "predicted": 690,
+          "reference": 1185
+        },
+        {
+          "f1": 0.4146666666666667,
+          "matches": 311,
+          "predicted": 315,
+          "reference": 1185
+        }
+      ],
+      "reference": "0f09aeba70f9c5848271fc39dc2de8d8f05608e491ea788c6ca163a076330ef1",
+      "true_scores": "c217be0924c73fc3b3088c3fc5061f1f44d47ec9ed7b0e7b22995dc5ba255838"
+    },
+    {
+      "camera_scores": "326426ae3e37e9910d336aad791363cfde1a2c90c8e1f1b26d612187e7954417",
+      "geometry": "59fe2c1696d6475b93986daab17ec7587406a208b7a4c641beda3075e8991fa2",
+      "key": "f2af79cfdc620869cf8bfb142625364e90d4c686451c1ad1c7114998a7d40f21",
+      "matching": "093da083ee34e208e4ab617ed0b43bf4fa24a05c26de2914cbf6126c4c35e0f3",
+      "measurements": [
+        {
+          "f1": 0.7794452023647113,
+          "matches": 857,
+          "predicted": 1272,
+          "reference": 927
+        },
+        {
+          "f1": 0.9020021074815595,
+          "matches": 856,
+          "predicted": 971,
+          "reference": 927
+        },
+        {
+          "f1": 0.912,
+          "matches": 855,
+          "predicted": 948,
+          "reference": 927
+        },
+        {
+          "f1": 0.9154175588865097,
+          "matches": 855,
+          "predicted": 941,
+          "reference": 927
+        },
+        {
+          "f1": 0.9193548387096774,
+          "matches": 855,
+          "predicted": 933,
+          "reference": 927
+        },
+        {
+          "f1": 0.9217485159201295,
+          "matches": 854,
+          "predicted": 926,
+          "reference": 927
+        },
+        {
+          "f1": 0.9223194748358862,
+          "matches": 843,
+          "predicted": 901,
+          "reference": 927
+        },
+        {
+          "f1": 0.9032992036405005,
+          "matches": 794,
+          "predicted": 831,
+          "reference": 927
+        },
+        {
+          "f1": 0.8505747126436781,
+          "matches": 703,
+          "predicted": 726,
+          "reference": 927
+        },
+        {
+          "f1": 0.6952908587257618,
+          "matches": 502,
+          "predicted": 517,
+          "reference": 927
+        },
+        {
+          "f1": 0.36331569664902996,
+          "matches": 206,
+          "predicted": 207,
+          "reference": 927
+        }
+      ],
+      "reference": "f04e19552e56dfaf4501aee54f40eeeebd4a9549b1c9c4662662f9232f5d1759",
+      "true_scores": "eb2a27d904c700de8721113c3bcffb12868c652b1deb50fd4bc046da7283549d"
+    },
+    {
+      "camera_scores": "59f5e7d37072f83806f17309b7b10f65d7dbe855b7d479af0f9dc7b38715a3a8",
+      "geometry": "05e884e8614399520999c29caa4a8cae7e9ffc4c5ca988ad526f59d4c51d801a",
+      "key": "7293af1701aee5798a3c93fda337faf269e787b6ccf89bb61e2af617fd6f26da",
+      "matching": "d72b765bc85a90a8a7799197d37ec755978b1b027e37a5f26cefb2949f8f6652",
+      "measurements": [
+        {
+          "f1": 0.5736877523553163,
+          "matches": 1705,
+          "predicted": 3528,
+          "reference": 2416
+        },
+        {
+          "f1": 0.641273450824332,
+          "matches": 1692,
+          "predicted": 2861,
+          "reference": 2416
+        },
+        {
+          "f1": 0.6524002313475997,
+          "matches": 1692,
+          "predicted": 2771,
+          "reference": 2416
+        },
+        {
+          "f1": 0.6592592592592592,
+          "matches": 1691,
+          "predicted": 2714,
+          "reference": 2416
+        },
+        {
+          "f1": 0.6650887573964497,
+          "matches": 1686,
+          "predicted": 2654,
+          "reference": 2416
+        },
+        {
+          "f1": 0.6699920191540303,
+          "matches": 1679,
+          "predicted": 2596,
+          "reference": 2416
+        },
+        {
+          "f1": 0.6722177091795288,
+          "matches": 1655,
+          "predicted": 2508,
+          "reference": 2416
+        },
+        {
+          "f1": 0.6252983293556086,
+          "matches": 1441,
+          "predicted": 2193,
+          "reference": 2416
+        },
+        {
+          "f1": 0.40781971219114854,
+          "matches": 751,
+          "predicted": 1267,
+          "reference": 2416
+        },
+        {
+          "f1": 0.2109189555781621,
+          "matches": 311,
+          "predicted": 533,
+          "reference": 2416
+        },
+        {
+          "f1": 0.07978311386522076,
+          "matches": 103,
+          "predicted": 166,
+          "reference": 2416
+        }
+      ],
+      "reference": "7830224a02266808efdea77eeeb9243e730681ff8c35d75c82a34596264d96f1",
+      "true_scores": "933819ffa3f552367c570cc952c4478d783f7fe00f008e3c5985cb25a9ad0fc2"
+    },
+    {
+      "camera_scores": "63d1469fe3720373128c963b1deb57a8156b117ff4b582f3392d31d02e399ec2",
+      "geometry": "93a28202f3d05e5c79bfa8e75276b3798183e6efbeea15140d482bb9e905f916",
+      "key": "369156fab34fdab2090c5f25e79922c20b70916456d3dda3f239656dc1b0c4fe",
+      "matching": "e7934fc4e8a74297db6648da0b016805605d89709743b60d43ca6ec4b915ea2c",
+      "measurements": [
+        {
+          "f1": 0.7434371718585929,
+          "matches": 2124,
+          "predicted": 3407,
+          "reference": 2307
+        },
+        {
+          "f1": 0.8923917612442203,
+          "matches": 2123,
+          "predicted": 2451,
+          "reference": 2307
+        },
+        {
+          "f1": 0.9062098501070663,
+          "matches": 2116,
+          "predicted": 2363,
+          "reference": 2307
+        },
+        {
+          "f1": 0.9107758620689655,
+          "matches": 2113,
+          "predicted": 2333,
+          "reference": 2307
+        },
+        {
+          "f1": 0.914842903575298,
+          "matches": 2111,
+          "predicted": 2308,
+          "reference": 2307
+        },
+        {
+          "f1": 0.9153427638737759,
+          "matches": 2103,
+          "predicted": 2288,
+          "reference": 2307
+        },
+        {
+          "f1": 0.9177242888402626,
+          "matches": 2097,
+          "predicted": 2263,
+          "reference": 2307
+        },
+        {
+          "f1": 0.9113136252500555,
+          "matches": 2050,
+          "predicted": 2192,
+          "reference": 2307
+        },
+        {
+          "f1": 0.8595947556615018,
+          "matches": 1803,
+          "predicted": 1888,
+          "reference": 2307
+        },
+        {
+          "f1": 0.6766704416761042,
+          "matches": 1195,
+          "predicted": 1225,
+          "reference": 2307
+        },
+        {
+          "f1": 0.3969465648854962,
+          "matches": 572,
+          "predicted": 575,
+          "reference": 2307
+        }
+      ],
+      "reference": "2dcac5d0d8892569bfc35d8c03937b9c107d8fa3accbc1719576dfe5cca5b802",
+      "true_scores": "ad92b881d61681b7ff0ba6c0a7fda796883bdd140420af027d298ecb51bcb3d8"
+    },
+    {
+      "camera_scores": "2b86483b7479e9b98c368e7e952d24161ad27adf022fef80c5d5509e5cbd5be1",
+      "geometry": "703911600e73de96430549d748a7c198b3dcacc5669ad134492b9588be2231b3",
+      "key": "220900c0d76c3dd009390846a87910c8d31a856441bbec0c6787ef1b7dc4ce32",
+      "matching": "e9b76d59e5fbf51a3541beb575c2f87f4c93439cd47e6667438a927b51e0846a",
+      "measurements": [
+        {
+          "f1": 0.8413380676509064,
+          "matches": 4502,
+          "predicted": 5929,
+          "reference": 4773
+        },
+        {
+          "f1": 0.906801007556675,
+          "matches": 4500,
+          "predicted": 5152,
+          "reference": 4773
+        },
+        {
+          "f1": 0.9431984908824146,
+          "matches": 4500,
+          "predicted": 4769,
+          "reference": 4773
+        },
+        {
+          "f1": 0.9488234673419859,
+          "matches": 4496,
+          "predicted": 4704,
+          "reference": 4773
+        },
+        {
+          "f1": 0.9506081438392385,
+          "matches": 4494,
+          "predicted": 4682,
+          "reference": 4773
+        },
+        {
+          "f1": 0.9507467429297743,
+          "matches": 4488,
+          "predicted": 4668,
+          "reference": 4773
+        },
+        {
+          "f1": 0.9502973661852167,
+          "matches": 4474,
+          "predicted": 4643,
+          "reference": 4773
+        },
+        {
+          "f1": 0.9444145790775186,
+          "matches": 4392,
+          "predicted": 4528,
+          "reference": 4773
+        },
+        {
+          "f1": 0.8681881695388914,
+          "matches": 3728,
+          "predicted": 3815,
+          "reference": 4773
+        },
+        {
+          "f1": 0.644406875176106,
+          "matches": 2287,
+          "predicted": 2325,
+          "reference": 4773
+        },
+        {
+          "f1": 0.2651913658625068,
+          "matches": 731,
+          "predicted": 740,
+          "reference": 4773
+        }
+      ],
+      "reference": "8a1f7622736d4b935349ca2ef203957a46877b02b38aea45c266c8c632a3d846",
+      "true_scores": "91bec32abe606b2943882da0a78258f3dacff9ae6a79b666db29d368728be25c"
+    },
+    {
+      "camera_scores": "39c81155c050646fc91887228ee92c9df0b3d237e68c77d67bbb4df84c32f1ed",
+      "geometry": "fceef5d5645f0b4dab7a9c714e2199eca6bd9ef6f4daef87293a1e4cce493dce",
+      "key": "0d1078253854baec31667622a8ad57b9fbf2c46ef86b2375552460f3d58cfa80",
+      "matching": "c6614cab31b7a04dd9adbd4b030ae76d789719a779ea107d35009e24d5d34b25",
+      "measurements": [
+        {
+          "f1": 0.7406328059950041,
+          "matches": 1779,
+          "predicted": 2745,
+          "reference": 2059
+        },
+        {
+          "f1": 0.8650619985412108,
+          "matches": 1779,
+          "predicted": 2054,
+          "reference": 2059
+        },
+        {
+          "f1": 0.8760778516876078,
+          "matches": 1778,
+          "predicted": 2000,
+          "reference": 2059
+        },
+        {
+          "f1": 0.8784722222222222,
+          "matches": 1771,
+          "predicted": 1973,
+          "reference": 2059
+        },
+        {
+          "f1": 0.8823529411764706,
+          "matches": 1770,
+          "predicted": 1953,
+          "reference": 2059
+        },
+        {
+          "f1": 0.8834294309350714,
+          "matches": 1762,
+          "predicted": 1930,
+          "reference": 2059
+        },
+        {
+          "f1": 0.8845766129032258,
+          "matches": 1755,
+          "predicted": 1909,
+          "reference": 2059
+        },
+        {
+          "f1": 0.8752892774492157,
+          "matches": 1702,
+          "predicted": 1830,
+          "reference": 2059
+        },
+        {
+          "f1": 0.8217522658610272,
+          "matches": 1496,
+          "predicted": 1582,
+          "reference": 2059
+        },
+        {
+          "f1": 0.6364229765013055,
+          "matches": 975,
+          "predicted": 1005,
+          "reference": 2059
+        },
+        {
+          "f1": 0.3050430504305043,
+          "matches": 372,
+          "predicted": 380,
+          "reference": 2059
+        }
+      ],
+      "reference": "753e9b3584b1e3aa088e528a25a9ad698eb1e0084710e3a719caf660afe45608",
+      "true_scores": "eba3093579cc155e715b93c114e44b48a436963f943b7003edb744d820799918"
+    },
+    {
+      "camera_scores": "4e0cdad88a43ca3a121e99faa81731effcd429a6a5984720b1fd8c44332f3edf",
+      "geometry": "81ffb01928e2d57bcdf4cde10232f33fed3892c0bb442e5300c4fa3b54f0c167",
+      "key": "9902b40887c4ed449bebfe1101f08cbd4e6a7eabdd1611a3a9457fd12465c9dd",
+      "matching": "149909c2487369a5d006fbe94e41cf15f1396c2e3cd05854aeb9e8aae1c9a9b0",
+      "measurements": [
+        {
+          "f1": 0.7412082957619477,
+          "matches": 411,
+          "predicted": 630,
+          "reference": 479
+        },
+        {
+          "f1": 0.859538784067086,
+          "matches": 410,
+          "predicted": 475,
+          "reference": 479
+        },
+        {
+          "f1": 0.8798283261802575,
+          "matches": 410,
+          "predicted": 453,
+          "reference": 479
+        },
+        {
+          "f1": 0.8903365906623235,
+          "matches": 410,
+          "predicted": 442,
+          "reference": 479
+        },
+        {
+          "f1": 0.8945054945054945,
+          "matches": 407,
+          "predicted": 431,
+          "reference": 479
+        },
+        {
+          "f1": 0.8962472406181016,
+          "matches": 406,
+          "predicted": 427,
+          "reference": 479
+        },
+        {
+          "f1": 0.8901220865704772,
+          "matches": 401,
+          "predicted": 422,
+          "reference": 479
+        },
+        {
+          "f1": 0.8821548821548821,
+          "matches": 393,
+          "predicted": 412,
+          "reference": 479
+        },
+        {
+          "f1": 0.830952380952381,
+          "matches": 349,
+          "predicted": 361,
+          "reference": 479
+        },
+        {
+          "f1": 0.7091633466135459,
+          "matches": 267,
+          "predicted": 274,
+          "reference": 479
+        },
+        {
+          "f1": 0.4343598055105348,
+          "matches": 134,
+          "predicted": 138,
+          "reference": 479
+        }
+      ],
+      "reference": "efaf67d0ed3567caee919512f3615ccad24fd5ded56a702fce1aaac12f494b5a",
+      "true_scores": "bbb0f94243eabae8eeab036cc2eea27ad98a73f28cfc1d55b0067af3cf61cc79"
+    },
+    {
+      "camera_scores": "08a7fc78f2c918d8b891e22ac04451919d01d6702188a000f4a2ef9e04045562",
+      "geometry": "83a85283d79b18598593734620ed911860f3c4f4b7280f8cf4556376eb558b23",
+      "key": "55f68cb6e52ec9e9dfd6983c6f50805d99e3f84809e9604953bab064eea7fcab",
+      "matching": "4fb8f2964dea68a28157b22287f211e3e0e1daa90c4b1458b875bcdf6aec8dcc",
+      "measurements": [
+        {
+          "f1": 0.7641117052881758,
+          "matches": 643,
+          "predicted": 991,
+          "reference": 692
+        },
+        {
+          "f1": 0.8991596638655462,
+          "matches": 642,
+          "predicted": 736,
+          "reference": 692
+        },
+        {
+          "f1": 0.9125799573560768,
+          "matches": 642,
+          "predicted": 715,
+          "reference": 692
+        },
+        {
+          "f1": 0.9184549356223176,
+          "matches": 642,
+          "predicted": 706,
+          "reference": 692
+        },
+        {
+          "f1": 0.9221902017291066,
+          "matches": 640,
+          "predicted": 696,
+          "reference": 692
+        },
+        {
+          "f1": 0.9260869565217391,
+          "matches": 639,
+          "predicted": 688,
+          "reference": 692
+        },
+        {
+          "f1": 0.9261155815654718,
+          "matches": 633,
+          "predicted": 675,
+          "reference": 692
+        },
+        {
+          "f1": 0.9168539325842696,
+          "matches": 612,
+          "predicted": 643,
+          "reference": 692
+        },
+        {
+          "f1": 0.8557614826752619,
+          "matches": 531,
+          "predicted": 549,
+          "reference": 692
+        },
+        {
+          "f1": 0.7017543859649122,
+          "matches": 380,
+          "predicted": 391,
+          "reference": 692
+        },
+        {
+          "f1": 0.3986175115207373,
+          "matches": 173,
+          "predicted": 176,
+          "reference": 692
+        }
+      ],
+      "reference": "f0df38d5924f4fd659f943fe718b4f359fb666ae95690fdca92afec892846033",
+      "true_scores": "96329b07b2d229c86311debc21d7b46e5f2a603d7722ed584b059c79072b9318"
+    },
+    {
+      "camera_scores": "29b6cbce93d7ce0280bcb38fa66cdc929c3f10a648934ebfd7be8a7cdcac6e46",
+      "geometry": "8fea07a1deae9b5c36a1ef709d3783534ae8ee0ba1505f9bbbcb4fa3f9491701",
+      "key": "a519183a62f80703230f820fbc2f093f0188857d9235094f1d02ebd582da9596",
+      "matching": "e0f10511993cb07e18b2fb254a3e89d6e3d9e9643d950a4b032dee0192c3964c",
+      "measurements": [
+        {
+          "f1": 0.5767562879444926,
+          "matches": 1330,
+          "predicted": 2759,
+          "reference": 1853
+        },
+        {
+          "f1": 0.6032650945840892,
+          "matches": 1164,
+          "predicted": 2006,
+          "reference": 1853
+        },
+        {
+          "f1": 0.5867388362652233,
+          "matches": 1084,
+          "predicted": 1842,
+          "reference": 1853
+        },
+        {
+          "f1": 0.5862068965517241,
+          "matches": 1071,
+          "predicted": 1801,
+          "reference": 1853
+        },
+        {
+          "f1": 0.5850713501646543,
+          "matches": 1066,
+          "predicted": 1791,
+          "reference": 1853
+        },
+        {
+          "f1": 0.585513632608097,
+          "matches": 1063,
+          "predicted": 1778,
+          "reference": 1853
+        },
+        {
+          "f1": 0.5844952593418851,
+          "matches": 1048,
+          "predicted": 1733,
+          "reference": 1853
+        },
+        {
+          "f1": 0.5784509859959989,
+          "matches": 1012,
+          "predicted": 1646,
+          "reference": 1853
+        },
+        {
+          "f1": 0.5792682926829268,
+          "matches": 950,
+          "predicted": 1427,
+          "reference": 1853
+        },
+        {
+          "f1": 0.45724770642201834,
+          "matches": 623,
+          "predicted": 872,
+          "reference": 1853
+        },
+        {
+          "f1": 0.17983909133932796,
+          "matches": 190,
+          "predicted": 260,
+          "reference": 1853
+        }
+      ],
+      "reference": "6ab03d8a0822f23d90b7b3f1994d3ba93d16341f5d3644a2fea3e26692ec5d13",
+      "true_scores": "08814522c9bcdedbaa5c1e690584a9cf1a70919b201766804d311032c5ca0007"
+    },
+    {
+      "camera_scores": "a58c609f5928ea284082e382d84101875490a8ebbe56630feea1dc4d4a161111",
+      "geometry": "510d3a1d018efb7b8be7b86b68b6e63fbb5993e73cef0be1441a0bae359ebfcc",
+      "key": "49a6d975a793f92d034bc9fab95cc7aa55c088f6f4c1f33111a62cd5c5514913",
+      "matching": "50bd0e409175edb9a46371d1b095c5eb1cea12dae886c2666853ea55d954c1cc",
+      "measurements": [
+        {
+          "f1": 0.7259740259740259,
+          "matches": 559,
+          "predicted": 926,
+          "reference": 614
+        },
+        {
+          "f1": 0.8878281622911695,
+          "matches": 558,
+          "predicted": 643,
+          "reference": 614
+        },
+        {
+          "f1": 0.9253731343283582,
+          "matches": 558,
+          "predicted": 592,
+          "reference": 614
+        },
+        {
+          "f1": 0.9307756463719766,
+          "matches": 558,
+          "predicted": 585,
+          "reference": 614
+        },
+        {
+          "f1": 0.9322175732217574,
+          "matches": 557,
+          "predicted": 581,
+          "reference": 614
+        },
+        {
+          "f1": 0.9322175732217574,
+          "matches": 557,
+          "predicted": 581,
+          "reference": 614
+        },
+        {
+          "f1": 0.9337803855825649,
+          "matches": 557,
+          "predicted": 579,
+          "reference": 614
+        },
+        {
+          "f1": 0.9277824978759558,
+          "matches": 546,
+          "predicted": 563,
+          "reference": 614
+        },
+        {
+          "f1": 0.8297271872060207,
+          "matches": 441,
+          "predicted": 449,
+          "reference": 614
+        },
+        {
+          "f1": 0.6410537870472008,
+          "matches": 292,
+          "predicted": 297,
+          "reference": 614
+        },
+        {
+          "f1": 0.3246930422919509,
+          "matches": 119,
+          "predicted": 119,
+          "reference": 614
+        }
+      ],
+      "reference": "3064d459e7df0154c2af5aac8b19ca53ee0ba724bb912f61b89d821b48e08843",
+      "true_scores": "7710de0c0edb8bb000b7781e07182d77b385b33793820a17a76193f0c6c28379"
+    },
+    {
+      "camera_scores": "b89e61a1edb10823ce3558acce8e5693c9cf0e4919f21c7887c90b80a24c43ee",
+      "geometry": "21dc9e0e6805fde3269c1b439a445bdca96ce9abb3c5938270c28ba48957458f",
+      "key": "a404bdfd0219ad6d4258d2eed802d7823543d19f356bf15beabfcba0ef62e7b7",
+      "matching": "26964276cf033ce301b9dd08c1c59d6f75a68ce9f027c46b99df5d90f5292aa0",
+      "measurements": [
+        {
+          "f1": 0.7414390150057715,
+          "matches": 1927,
+          "predicted": 3129,
+          "reference": 2069
+        },
+        {
+          "f1": 0.863483523873571,
+          "matches": 1926,
+          "predicted": 2392,
+          "reference": 2069
+        },
+        {
+          "f1": 0.902696365767878,
+          "matches": 1925,
+          "predicted": 2196,
+          "reference": 2069
+        },
+        {
+          "f1": 0.9307506053268765,
+          "matches": 1922,
+          "predicted": 2061,
+          "reference": 2069
+        },
+        {
+          "f1": 0.943980343980344,
+          "matches": 1921,
+          "predicted": 2001,
+          "reference": 2069
+        },
+        {
+          "f1": 0.9484638255698712,
+          "matches": 1914,
+          "predicted": 1967,
+          "reference": 2069
+        },
+        {
+          "f1": 0.9493133583021224,
+          "matches": 1901,
+          "predicted": 1936,
+          "reference": 2069
+        },
+        {
+          "f1": 0.9364073980238156,
+          "matches": 1848,
+          "predicted": 1878,
+          "reference": 2069
+        },
+        {
+          "f1": 0.8668478260869565,
+          "matches": 1595,
+          "predicted": 1611,
+          "reference": 2069
+        },
+        {
+          "f1": 0.6571706053739074,
+          "matches": 1015,
+          "predicted": 1020,
+          "reference": 2069
+        },
+        {
+          "f1": 0.38076622361219703,
+          "matches": 487,
+          "predicted": 489,
+          "reference": 2069
+        }
+      ],
+      "reference": "3aec08832ca4b9b1f2addb43a9bca24b3b1cf33f3e959cd1fcdcf767a1b5b196",
+      "true_scores": "b9eda28b728360176702cd1771ccb879b1e3ff1cb99882f0909f4e563266d506"
+    },
+    {
+      "camera_scores": "74ee24c6790a90d8129faf7e508b24cc6bd5679feb838acad1526e1be8fdc922",
+      "geometry": "b9d1c74a9d41feaae272018ad5439962ed77eeb9b9bd89c8f58b567ddc7b6eed",
+      "key": "ef3194f3c74d0d96fc25b1609dab790a47866b7a8a6b5e07a7fb2766727ef39d",
+      "matching": "60912afff748ba9521f596aa4c4befb7dba92ffcc0262c8d2b25b15dbf8e2e31",
+      "measurements": [
+        {
+          "f1": 0.84221065278334,
+          "matches": 2103,
+          "predicted": 2755,
+          "reference": 2239
+        },
+        {
+          "f1": 0.9315614617940199,
+          "matches": 2103,
+          "predicted": 2276,
+          "reference": 2239
+        },
+        {
+          "f1": 0.941782355575459,
+          "matches": 2103,
+          "predicted": 2227,
+          "reference": 2239
+        },
+        {
+          "f1": 0.9434724091520862,
+          "matches": 2103,
+          "predicted": 2219,
+          "reference": 2239
+        },
+        {
+          "f1": 0.9436588103254769,
+          "matches": 2102,
+          "predicted": 2216,
+          "reference": 2239
+        },
+        {
+          "f1": 0.9438454627133872,
+          "matches": 2101,
+          "predicted": 2213,
+          "reference": 2239
+        },
+        {
+          "f1": 0.9445696259576386,
+          "matches": 2096,
+          "predicted": 2199,
+          "reference": 2239
+        },
+        {
+          "f1": 0.9374004097427726,
+          "matches": 2059,
+          "predicted": 2154,
+          "reference": 2239
+        },
+        {
+          "f1": 0.9184007481879822,
+          "matches": 1964,
+          "predicted": 2038,
+          "reference": 2239
+        },
+        {
+          "f1": 0.8074306645735218,
+          "matches": 1543,
+          "predicted": 1583,
+          "reference": 2239
+        },
+        {
+          "f1": 0.5274151436031331,
+          "matches": 808,
+          "predicted": 825,
+          "reference": 2239
+        }
+      ],
+      "reference": "bef61d7535f13c9725e21807995b1ea7e969821b942f6f8c73d5f5e442a7a4cd",
+      "true_scores": "38df87b5ef11cd6f5f641400900b8d33e0dbd3091ad067f2f04ec5c1b28bd651"
+    },
+    {
+      "camera_scores": "6324174c575b3b6e484217e2354737c4fceef61f4eca01d35c5f80bc9f183f18",
+      "geometry": "9919567c723331e569bc37ae3b96dba0b758277ef33100dd88f17431c737f629",
+      "key": "ce9335c291b0c1aa0035f23eb6c69a0c3fff1c0c01fc885ce5e41ded41867030",
+      "matching": "80e590795bb47437da48dcb5387cec8ac389e3e4eb9287c8c291207f4b237d81",
+      "measurements": [
+        {
+          "f1": 0.9286207690536495,
+          "matches": 4033,
+          "predicted": 4437,
+          "reference": 4249
+        },
+        {
+          "f1": 0.9606955693187232,
+          "matches": 4033,
+          "predicted": 4147,
+          "reference": 4249
+        },
+        {
+          "f1": 0.961364178392559,
+          "matches": 4031,
+          "predicted": 4137,
+          "reference": 4249
+        },
+        {
+          "f1": 0.9621673230695788,
+          "matches": 4031,
+          "predicted": 4130,
+          "reference": 4249
+        },
+        {
+          "f1": 0.9629629629629629,
+          "matches": 4030,
+          "predicted": 4121,
+          "reference": 4249
+        },
+        {
+          "f1": 0.9635211099150819,
+          "matches": 4028,
+          "predicted": 4112,
+          "reference": 4249
+        },
+        {
+          "f1": 0.964435396958448,
+          "matches": 4027,
+          "predicted": 4102,
+          "reference": 4249
+        },
+        {
+          "f1": 0.9635404173662749,
+          "matches": 4017,
+          "predicted": 4089,
+          "reference": 4249
+        },
+        {
+          "f1": 0.9551188743328481,
+          "matches": 3937,
+          "predicted": 3995,
+          "reference": 4249
+        },
+        {
+          "f1": 0.9171926281242111,
+          "matches": 3633,
+          "predicted": 3673,
+          "reference": 4249
+        },
+        {
+          "f1": 0.784503631961259,
+          "matches": 2754,
+          "predicted": 2772,
+          "reference": 4249
+        }
+      ],
+      "reference": "a8fb6323c1b913319225214283a7c62cf63f6e302050d973a525bd92bbdafbe0",
+      "true_scores": "dd9c3cd8c8ed0f0e6ce7459b43a67930ae166cc68d88d5459763f6ac9e405c96"
+    },
+    {
+      "camera_scores": "3d5ff686f13483145db854d9f30b8a870d8309bba25f4826cf1feba5a093e3c8",
+      "geometry": "bc1d2d7ea90c6c2361b5bed301df157884d69199d062ffea86e5e1f66084e6af",
+      "key": "c5c231296d80f3b07be97dbca483796302ba58131dc82c70df0f295d854b82a8",
+      "matching": "1167e9f21b9dead0e780e653bbbaf091b0222497322e79c1a2415b402c7f2ce0",
+      "measurements": [
+        {
+          "f1": 0.576797385620915,
+          "matches": 1412,
+          "predicted": 3334,
+          "reference": 1562
+        },
+        {
+          "f1": 0.7052605084319155,
+          "matches": 1401,
+          "predicted": 2411,
+          "reference": 1562
+        },
+        {
+          "f1": 0.7763267574326201,
+          "matches": 1397,
+          "predicted": 2037,
+          "reference": 1562
+        },
+        {
+          "f1": 0.8251789976133651,
+          "matches": 1383,
+          "predicted": 1790,
+          "reference": 1562
+        },
+        {
+          "f1": 0.8615578681803847,
+          "matches": 1366,
+          "predicted": 1609,
+          "reference": 1562
+        },
+        {
+          "f1": 0.8845014807502468,
+          "matches": 1344,
+          "predicted": 1477,
+          "reference": 1562
+        },
+        {
+          "f1": 0.8777322404371585,
+          "matches": 1285,
+          "predicted": 1366,
+          "reference": 1562
+        },
+        {
+          "f1": 0.8518518518518519,
+          "matches": 1196,
+          "predicted": 1246,
+          "reference": 1562
+        },
+        {
+          "f1": 0.7803936703975299,
+          "matches": 1011,
+          "predicted": 1029,
+          "reference": 1562
+        },
+        {
+          "f1": 0.46725317693059626,
+          "matches": 478,
+          "predicted": 484,
+          "reference": 1562
+        },
+        {
+          "f1": 0.21791215059897318,
+          "matches": 191,
+          "predicted": 191,
+          "reference": 1562
+        }
+      ],
+      "reference": "f9556fbd6d0bc8d8a84b3cd0d0caaae52e08af782383bbad0173b2d8b20e366e",
+      "true_scores": "b3474f1411c5789cfb8e234b1ac84e33032873942213ada64307c54d083a4704"
+    },
+    {
+      "camera_scores": "78df8edb28e24c9f60b31f3284f9380a2b30a3940127f54891309cd3988add80",
+      "geometry": "c42f1bc78930842d1000c3910fd3d17487717b223f1edbdac01d45336c6c8b71",
+      "key": "d6c3d8369067d5c601a46b7b99234de597c144093933f2e8484738b75a221cd6",
+      "matching": "d357c30fc44defe85b74aeb06d987569b2ee52c077c33bfa9ce4b82165617ae4",
+      "measurements": [
+        {
+          "f1": 0.7804241435562805,
+          "matches": 1196,
+          "predicted": 1653,
+          "reference": 1412
+        },
+        {
+          "f1": 0.8924570575056012,
+          "matches": 1195,
+          "predicted": 1266,
+          "reference": 1412
+        },
+        {
+          "f1": 0.8964741185296324,
+          "matches": 1195,
+          "predicted": 1254,
+          "reference": 1412
+        },
+        {
+          "f1": 0.8983433734939759,
+          "matches": 1193,
+          "predicted": 1244,
+          "reference": 1412
+        },
+        {
+          "f1": 0.8984522461306154,
+          "matches": 1190,
+          "predicted": 1237,
+          "reference": 1412
+        },
+        {
+          "f1": 0.9005315110098709,
+          "matches": 1186,
+          "predicted": 1222,
+          "reference": 1412
+        },
+        {
+          "f1": 0.899770466717674,
+          "matches": 1176,
+          "predicted": 1202,
+          "reference": 1412
+        },
+        {
+          "f1": 0.8904374758033294,
+          "matches": 1150,
+          "predicted": 1171,
+          "reference": 1412
+        },
+        {
+          "f1": 0.859537110933759,
+          "matches": 1077,
+          "predicted": 1094,
+          "reference": 1412
+        },
+        {
+          "f1": 0.7504393673110721,
+          "matches": 854,
+          "predicted": 864,
+          "reference": 1412
+        },
+        {
+          "f1": 0.4143337066069429,
+          "matches": 370,
+          "predicted": 374,
+          "reference": 1412
+        }
+      ],
+      "reference": "442924e19181ed7c4f64cab93b5206de713dcf57571bc72a85296b120d1ee48e",
+      "true_scores": "1ecbf43f82aef22027153809672b4f7ed5e092f73fef2575599c2b2326e76aa2"
+    },
+    {
+      "camera_scores": "4352db03d2fcd35c1d1a3d9e47c92b9923ec84b32b1a63636ca436905f1290f9",
+      "geometry": "338b7e81ac1bc9ace9eb7da12437032812b5d6e24e8a80ac7154ddc0ee3fe2c4",
+      "key": "d66d73fc7803e3fbca3ea39388bbbdb51bc03bb1f942f6566ec558c6df9c81a7",
+      "matching": "21d2d1f90664610c345d38b43d7d4090fd8386edcc267deeb97020e30a926ef1",
+      "measurements": [
+        {
+          "f1": 0.6860510805500982,
+          "matches": 1746,
+          "predicted": 2992,
+          "reference": 2098
+        },
+        {
+          "f1": 0.819718309859155,
+          "matches": 1746,
+          "predicted": 2162,
+          "reference": 2098
+        },
+        {
+          "f1": 0.863928748144483,
+          "matches": 1746,
+          "predicted": 1944,
+          "reference": 2098
+        },
+        {
+          "f1": 0.874248496993988,
+          "matches": 1745,
+          "predicted": 1894,
+          "reference": 2098
+        },
+        {
+          "f1": 0.8774842767295598,
+          "matches": 1744,
+          "predicted": 1877,
+          "reference": 2098
+        },
+        {
+          "f1": 0.8815189873417721,
+          "matches": 1741,
+          "predicted": 1852,
+          "reference": 2098
+        },
+        {
+          "f1": 0.8811296534017972,
+          "matches": 1716,
+          "predicted": 1797,
+          "reference": 2098
+        },
+        {
+          "f1": 0.8612062154332367,
+          "matches": 1635,
+          "predicted": 1699,
+          "reference": 2098
+        },
+        {
+          "f1": 0.7934629473091012,
+          "matches": 1408,
+          "predicted": 1451,
+          "reference": 2098
+        },
+        {
+          "f1": 0.587370531239559,
+          "matches": 879,
+          "predicted": 895,
+          "reference": 2098
+        },
+        {
+          "f1": 0.19665092314297983,
+          "matches": 229,
+          "predicted": 231,
+          "reference": 2098
+        }
+      ],
+      "reference": "9496887c9e2092feac58ab19ad62e8be35ef75f174dafd1e07238840f0bd701f",
+      "true_scores": "2ebd1dce8991a7c8fb07d8f00b29f0922e9d51b65da193c905719c9c40ac3ebe"
+    },
+    {
+      "camera_scores": "b1158e7067ebdb78d03a26225e33ec2fa5898991f9cf1773b1898578c53aeede",
+      "geometry": "080e4e76635ec842c9f4dc5947446b811b6d0175255740296ea50968891cc7af",
+      "key": "7387243a6a2545880428d257ea8c9bb224fa7096ae26aef39e7a26f60fc58c07",
+      "matching": "d75855e97b23cf334f7373512eeb1ea486639909b56efbefe47363f28374c733",
+      "measurements": [
+        {
+          "f1": 0.7558939096267191,
+          "matches": 1539,
+          "predicted": 2465,
+          "reference": 1607
+        },
+        {
+          "f1": 0.9242788461538461,
+          "matches": 1538,
+          "predicted": 1721,
+          "reference": 1607
+        },
+        {
+          "f1": 0.9421133231240428,
+          "matches": 1538,
+          "predicted": 1658,
+          "reference": 1607
+        },
+        {
+          "f1": 0.9514382926074854,
+          "matches": 1538,
+          "predicted": 1626,
+          "reference": 1607
+        },
+        {
+          "f1": 0.9576059850374065,
+          "matches": 1536,
+          "predicted": 1601,
+          "reference": 1607
+        },
+        {
+          "f1": 0.9644989004084197,
+          "matches": 1535,
+          "predicted": 1576,
+          "reference": 1607
+        },
+        {
+          "f1": 0.9652996845425867,
+          "matches": 1530,
+          "predicted": 1563,
+          "reference": 1607
+        },
+        {
+          "f1": 0.9591576260370134,
+          "matches": 1503,
+          "predicted": 1527,
+          "reference": 1607
+        },
+        {
+          "f1": 0.9343832020997376,
+          "matches": 1424,
+          "predicted": 1441,
+          "reference": 1607
+        },
+        {
+          "f1": 0.7734345351043643,
+          "matches": 1019,
+          "predicted": 1028,
+          "reference": 1607
+        },
+        {
+          "f1": 0.4386220281416788,
+          "matches": 452,
+          "predicted": 454,
+          "reference": 1607
+        }
+      ],
+      "reference": "cac4a87c2b6659b409fc1536d2915300264d973b84ef04bbc4e048eba1e11c5b",
+      "true_scores": "573321dc9635cd6a30a81746de1b2f2a5aa32cfbc77d7e11bb73ac5c218c696c"
+    },
+    {
+      "camera_scores": "d9107854e46fe5311886e95a6d5c904fee97aa15413c8fb6ea7938e0c223abf3",
+      "geometry": "abc3d5cab0f0495705e9ed3f0417e490a2a8a1b775fc55aef0df7ff1fad1ae50",
+      "key": "0d3b466f46b452659ed620f65aa9be2db3e91fc3d5d831fb8d6638af3b66dcc3",
+      "matching": "b5c10719af0413217c3b41f2c27f0a44fe9418fb2fbd15de311f93628262d2b9",
+      "measurements": [
+        {
+          "f1": 0.8534327590640267,
+          "matches": 3319,
+          "predicted": 4355,
+          "reference": 3423
+        },
+        {
+          "f1": 0.952080344332855,
+          "matches": 3318,
+          "predicted": 3547,
+          "reference": 3423
+        },
+        {
+          "f1": 0.9592131906277119,
+          "matches": 3316,
+          "predicted": 3491,
+          "reference": 3423
+        },
+        {
+          "f1": 0.9604290476880707,
+          "matches": 3313,
+          "predicted": 3476,
+          "reference": 3423
+        },
+        {
+          "f1": 0.9611523352247927,
+          "matches": 3303,
+          "predicted": 3450,
+          "reference": 3423
+        },
+        {
+          "f1": 0.9607356590278792,
+          "matches": 3291,
+          "predicted": 3428,
+          "reference": 3423
+        },
+        {
+          "f1": 0.9569307658386006,
+          "matches": 3255,
+          "predicted": 3380,
+          "reference": 3423
+        },
+        {
+          "f1": 0.9523950763755005,
+          "matches": 3211,
+          "predicted": 3320,
+          "reference": 3423
+        },
+        {
+          "f1": 0.9369779802581625,
+          "matches": 3085,
+          "predicted": 3162,
+          "reference": 3423
+        },
+        {
+          "f1": 0.825482887156896,
+          "matches": 2436,
+          "predicted": 2479,
+          "reference": 3423
+        },
+        {
+          "f1": 0.4796279893711249,
+          "matches": 1083,
+          "predicted": 1093,
+          "reference": 3423
+        }
+      ],
+      "reference": "332f34a267bd1bd26d17ea52d9b010558ca2c6cf6d39a59e76a93bc6408b6a5e",
+      "true_scores": "4aebea3a82ee56e74290181bac53a4c5a6f3c635c76e11367644029535390778"
+    },
+    {
+      "camera_scores": "8b4c16dd22f555dec1fd235e0717054dd6456c222dc8a97bfd9af3d8a17dd7b1",
+      "geometry": "fe818d86e510e8c7c0dc5c58ccee4a259d6354380bf27dbbe9ed2b9d6af38796",
+      "key": "8b481974bfaee014e3094c82c8c2c745d91d335bccce4429a0201105f5018b4b",
+      "matching": "b10fd4e118b4a1886d7c4c0f2e5b492f57522e43182b3bfe2a88dd594595dd4e",
+      "measurements": [
+        {
+          "f1": 0.8132992327365729,
+          "matches": 1272,
+          "predicted": 1739,
+          "reference": 1389
+        },
+        {
+          "f1": 0.8957011980267794,
+          "matches": 1271,
+          "predicted": 1449,
+          "reference": 1389
+        },
+        {
+          "f1": 0.9175704989154013,
+          "matches": 1269,
+          "predicted": 1377,
+          "reference": 1389
+        },
+        {
+          "f1": 0.9309838472834068,
+          "matches": 1268,
+          "predicted": 1335,
+          "reference": 1389
+        },
+        {
+          "f1": 0.9300441826215022,
+          "matches": 1263,
+          "predicted": 1327,
+          "reference": 1389
+        },
+        {
+          "f1": 0.93007769145394,
+          "matches": 1257,
+          "predicted": 1314,
+          "reference": 1389
+        },
+        {
+          "f1": 0.9263392857142857,
+          "matches": 1245,
+          "predicted": 1299,
+          "reference": 1389
+        },
+        {
+          "f1": 0.920863309352518,
+          "matches": 1216,
+          "predicted": 1252,
+          "reference": 1389
+        },
+        {
+          "f1": 0.8698083067092651,
+          "matches": 1089,
+          "predicted": 1115,
+          "reference": 1389
+        },
+        {
+          "f1": 0.7021769337656323,
+          "matches": 758,
+          "predicted": 770,
+          "reference": 1389
+        },
+        {
+          "f1": 0.4,
+          "matches": 348,
+          "predicted": 351,
+          "reference": 1389
+        }
+      ],
+      "reference": "1de01bec9d9588d4899672bbc779fae87963dbf1e1a7979e634695ef52ffc127",
+      "true_scores": "45ba5501c4c2816b52fcc8676b01af76472a59791e5b530e3ecd5e6d0acbfaae"
+    },
+    {
+      "camera_scores": "f5bea5e6dafba171fb92ccffe6619e8977e3b28bdedf6fda718800c9ae58d618",
+      "geometry": "90ee5bc27121201b7a9fbd8c21f33fb65ae4dee04c047734f4ee91a2ce4bfff6",
+      "key": "c592d495238111005af58e014d11d9649b70429bed88b0e183c29bd3f1033fe3",
+      "matching": "4c7999624acd4824a1c18006277dcc3556c26643dd02e4a667db02ffb6c7ae7e",
+      "measurements": [
+        {
+          "f1": 0.7498627127951675,
+          "matches": 2731,
+          "predicted": 3996,
+          "reference": 3288
+        },
+        {
+          "f1": 0.8497881023387224,
+          "matches": 2707,
+          "predicted": 3083,
+          "reference": 3288
+        },
+        {
+          "f1": 0.861376673040153,
+          "matches": 2703,
+          "predicted": 2988,
+          "reference": 3288
+        },
+        {
+          "f1": 0.8659397049390635,
+          "matches": 2700,
+          "predicted": 2948,
+          "reference": 3288
+        },
+        {
+          "f1": 0.8681070622379877,
+          "matches": 2692,
+          "predicted": 2914,
+          "reference": 3288
+        },
+        {
+          "f1": 0.8670445344129555,
+          "matches": 2677,
+          "predicted": 2887,
+          "reference": 3288
+        },
+        {
+          "f1": 0.8662979830839297,
+          "matches": 2663,
+          "predicted": 2860,
+          "reference": 3288
+        },
+        {
+          "f1": 0.8614023591087812,
+          "matches": 2629,
+          "predicted": 2816,
+          "reference": 3288
+        },
+        {
+          "f1": 0.8386230058774139,
+          "matches": 2497,
+          "predicted": 2667,
+          "reference": 3288
+        },
+        {
+          "f1": 0.7245184215447915,
+          "matches": 1937,
+          "predicted": 2059,
+          "reference": 3288
+        },
+        {
+          "f1": 0.4332552693208431,
+          "matches": 925,
+          "predicted": 982,
+          "reference": 3288
+        }
+      ],
+      "reference": "3e925a118952f8b9cb9be7af3cf3c02c4827099e73d7d1b20ad7e28833d88f66",
+      "true_scores": "c9fd8e086ee6e7713991cab9946585f275f3b50310bdad48bf01f323096f578f"
+    },
+    {
+      "camera_scores": "c8ab79fe648ff396d6d6a855d3f8e612dec0e31aaa7038a995657e8fcd297fd9",
+      "geometry": "7affb7034848246cf3d4319a1686d5c28600af934f5e9b55200a49c0f7369812",
+      "key": "7292ac84461e2373567b71b0758ee924fecedc56f108d75119f7bb27747d5a2b",
+      "matching": "c6d10890eb32fe5e168d5cc83397fd204d90a69d48bf2a320dca7a58cdd14d6e",
+      "measurements": [
+        {
+          "f1": 0.4930232558139535,
+          "matches": 1060,
+          "predicted": 2612,
+          "reference": 1688
+        },
+        {
+          "f1": 0.562260010970927,
+          "matches": 1025,
+          "predicted": 1958,
+          "reference": 1688
+        },
+        {
+          "f1": 0.5947058823529412,
+          "matches": 1011,
+          "predicted": 1712,
+          "reference": 1688
+        },
+        {
+          "f1": 0.6014319809069213,
+          "matches": 1008,
+          "predicted": 1664,
+          "reference": 1688
+        },
+        {
+          "f1": 0.6025255562236921,
+          "matches": 1002,
+          "predicted": 1638,
+          "reference": 1688
+        },
+        {
+          "f1": 0.6019945602901179,
+          "matches": 996,
+          "predicted": 1621,
+          "reference": 1688
+        },
+        {
+          "f1": 0.5987144168962351,
+          "matches": 978,
+          "predicted": 1579,
+          "reference": 1688
+        },
+        {
+          "f1": 0.5811320754716981,
+          "matches": 924,
+          "predicted": 1492,
+          "reference": 1688
+        },
+        {
+          "f1": 0.5584930601454065,
+          "matches": 845,
+          "predicted": 1338,
+          "reference": 1688
+        },
+        {
+          "f1": 0.4322373696872494,
+          "matches": 539,
+          "predicted": 806,
+          "reference": 1688
+        },
+        {
+          "f1": 0.24540486835568803,
+          "matches": 247,
+          "predicted": 325,
+          "reference": 1688
+        }
+      ],
+      "reference": "e8c09a44912af7086e3fbb9f7795dbe272b7bb1ca6cc4a7b660aea3ac875a67e",
+      "true_scores": "442616acbc995f567eebfb383f535dcb7455a828c6ac6dedb85b863b0af4a4ab"
+    },
+    {
+      "camera_scores": "823bc55d8b1b6df2fb2db45900e2036858344bddf73ddd6a2ad0e83d5aa098e0",
+      "geometry": "42844994cb250b945c6a43543f8c5fdc8766ce79f29b4c468cd6548e74418c50",
+      "key": "2e2878f5c1de8718bb4ac84aff0d162efe8648559ec08b67cca615923792546e",
+      "matching": "7e130f9f200aeb3519b3764e1d7de155f433c327db57ecae97c7334e09cb6d99",
+      "measurements": [
+        {
+          "f1": 0.7845206684256816,
+          "matches": 892,
+          "predicted": 1305,
+          "reference": 969
+        },
+        {
+          "f1": 0.9045685279187817,
+          "matches": 891,
+          "predicted": 1001,
+          "reference": 969
+        },
+        {
+          "f1": 0.9354330708661417,
+          "matches": 891,
+          "predicted": 936,
+          "reference": 969
+        },
+        {
+          "f1": 0.9378947368421052,
+          "matches": 891,
+          "predicted": 931,
+          "reference": 969
+        },
+        {
+          "f1": 0.9388830347734457,
+          "matches": 891,
+          "predicted": 929,
+          "reference": 969
+        },
+        {
+          "f1": 0.938753959873284,
+          "matches": 889,
+          "predicted": 925,
+          "reference": 969
+        },
+        {
+          "f1": 0.9384288747346072,
+          "matches": 884,
+          "predicted": 915,
+          "reference": 969
+        },
+        {
+          "f1": 0.9290322580645162,
+          "matches": 864,
+          "predicted": 891,
+          "reference": 969
+        },
+        {
+          "f1": 0.8586326767091541,
+          "matches": 741,
+          "predicted": 757,
+          "reference": 969
+        },
+        {
+          "f1": 0.6947227788911156,
+          "matches": 520,
+          "predicted": 528,
+          "reference": 969
+        },
+        {
+          "f1": 0.46080760095011875,
+          "matches": 291,
+          "predicted": 294,
+          "reference": 969
+        }
+      ],
+      "reference": "4ce5bf2778080e987f5f9cb80addc627510ba32dfd0a726f3a8356a8d4b81cbe",
+      "true_scores": "31fb8c50826cc9513971e740f9f3b2bd79678ab2aa52cbe7f4e127752af605e4"
+    },
+    {
+      "camera_scores": "219eed46aa97ffcdbe77af7dfffa9c9df0cdcbc34672ee925c72fb2c4421c64c",
+      "geometry": "34f0cce54b43f8c9f31b1cb5aef956af5dd04c5605baaa73304498dc5c3e078b",
+      "key": "229a3bed18ebec7376cabf135581aebeb18d4e674d4ffa03462ce3024c6fede3",
+      "matching": "f4eafcd911deb1cacd5937a922fd7023f56980d578940d057dc939bd5c250227",
+      "measurements": [
+        {
+          "f1": 0.7651651651651652,
+          "matches": 637,
+          "predicted": 919,
+          "reference": 746
+        },
+        {
+          "f1": 0.836627140974967,
+          "matches": 635,
+          "predicted": 772,
+          "reference": 746
+        },
+        {
+          "f1": 0.8406374501992032,
+          "matches": 633,
+          "predicted": 760,
+          "reference": 746
+        },
+        {
+          "f1": 0.844,
+          "matches": 633,
+          "predicted": 754,
+          "reference": 746
+        },
+        {
+          "f1": 0.8460508701472557,
+          "matches": 632,
+          "predicted": 748,
+          "reference": 746
+        },
+        {
+          "f1": 0.8498316498316498,
+          "matches": 631,
+          "predicted": 739,
+          "reference": 746
+        },
+        {
+          "f1": 0.8483606557377049,
+          "matches": 621,
+          "predicted": 718,
+          "reference": 746
+        },
+        {
+          "f1": 0.8413597733711048,
+          "matches": 594,
+          "predicted": 666,
+          "reference": 746
+        },
+        {
+          "f1": 0.8139362490733877,
+          "matches": 549,
+          "predicted": 603,
+          "reference": 746
+        },
+        {
+          "f1": 0.7599029911075182,
+          "matches": 470,
+          "predicted": 491,
+          "reference": 746
+        },
+        {
+          "f1": 0.6462093862815884,
+          "matches": 358,
+          "predicted": 362,
+          "reference": 746
+        }
+      ],
+      "reference": "b2b7feaae2bc460200296913ab668e7e5aef048408ed3c7e75f235e5cbc9dfa0",
+      "true_scores": "8f88955cf25bc89935f432c848b12803a6e1ffddc12b379dfffbbc2c642264d6"
+    },
+    {
+      "camera_scores": "76ae047395b1ba288f27c85efc62e77c5968d780d253dddf7de7a0d20f03d5d3",
+      "geometry": "ccb9cf76fcd48e1614e7c8f8bf42767870daefed0ac977bf7e7cd45839edcc60",
+      "key": "e811942e04326b9e5b09fd15d1a75c2b9ea1c92f323525db132305b03f7f82bc",
+      "matching": "38960d0fd8721d493ec1c9c27c75c2f48022929c025ca9d10bffc0931116cd07",
+      "measurements": [
+        {
+          "f1": 0.7936245572609208,
+          "matches": 3361,
+          "predicted": 4907,
+          "reference": 3563
+        },
+        {
+          "f1": 0.9197480142426733,
+          "matches": 3358,
+          "predicted": 3739,
+          "reference": 3563
+        },
+        {
+          "f1": 0.9350432115974352,
+          "matches": 3354,
+          "predicted": 3611,
+          "reference": 3563
+        },
+        {
+          "f1": 0.9384895614403811,
+          "matches": 3349,
+          "predicted": 3574,
+          "reference": 3563
+        },
+        {
+          "f1": 0.9420534458509142,
+          "matches": 3349,
+          "predicted": 3547,
+          "reference": 3563
+        },
+        {
+          "f1": 0.9444365898487205,
+          "matches": 3340,
+          "predicted": 3510,
+          "reference": 3563
+        },
+        {
+          "f1": 0.9441682057110385,
+          "matches": 3323,
+          "predicted": 3476,
+          "reference": 3563
+        },
+        {
+          "f1": 0.9382467252051245,
+          "matches": 3259,
+          "predicted": 3384,
+          "reference": 3563
+        },
+        {
+          "f1": 0.9075932304927362,
+          "matches": 3030,
+          "predicted": 3114,
+          "reference": 3563
+        },
+        {
+          "f1": 0.7516407599309154,
+          "matches": 2176,
+          "predicted": 2227,
+          "reference": 3563
+        },
+        {
+          "f1": 0.40285841893702545,
+          "matches": 902,
+          "predicted": 915,
+          "reference": 3563
+        }
+      ],
+      "reference": "ef9da65b95ed9ef0e019e4a48acd7ebb9d4d58f57a10cb324486e603c21c0207",
+      "true_scores": "ccd69c20f85e8410f88da9bc287d6eaffa396f1983b298213578208b7372aa1e"
+    },
+    {
+      "camera_scores": "c17ce0c5fdf2d11b47e7b162a05b26cb8a23f406ee0d8960c55c81c477ac85fa",
+      "geometry": "9b30480643162e740e270b7c927f3b675aa50a4e4c10226ee588c5297f86785c",
+      "key": "c3afd41a738263f6541e5fe5f2cb5b05a873cf51673bce2b7a84cdfe90bbdfd1",
+      "matching": "7eb6f7225292d20674f05777f5179a13c5510c19081f9b65cb6082ccc5b8a9f1",
+      "measurements": [
+        {
+          "f1": 0.8386287625418061,
+          "matches": 1003,
+          "predicted": 1316,
+          "reference": 1076
+        },
+        {
+          "f1": 0.9431123648330982,
+          "matches": 1003,
+          "predicted": 1051,
+          "reference": 1076
+        },
+        {
+          "f1": 0.9453345900094251,
+          "matches": 1003,
+          "predicted": 1046,
+          "reference": 1076
+        },
+        {
+          "f1": 0.9448373408769448,
+          "matches": 1002,
+          "predicted": 1045,
+          "reference": 1076
+        },
+        {
+          "f1": 0.9448373408769448,
+          "matches": 1002,
+          "predicted": 1045,
+          "reference": 1076
+        },
+        {
+          "f1": 0.9448373408769448,
+          "matches": 1002,
+          "predicted": 1045,
+          "reference": 1076
+        },
+        {
+          "f1": 0.9497630331753555,
+          "matches": 1002,
+          "predicted": 1034,
+          "reference": 1076
+        },
+        {
+          "f1": 0.9468136080498323,
+          "matches": 988,
+          "predicted": 1011,
+          "reference": 1076
+        },
+        {
+          "f1": 0.846684350132626,
+          "matches": 798,
+          "predicted": 809,
+          "reference": 1076
+        },
+        {
+          "f1": 0.5645805592543276,
+          "matches": 424,
+          "predicted": 426,
+          "reference": 1076
+        },
+        {
+          "f1": 0.24326530612244898,
+          "matches": 149,
+          "predicted": 149,
+          "reference": 1076
+        }
+      ],
+      "reference": "177854a17a7543560ed0114ae81fde84c95579c2096c7a4ac57e7791a86769e9",
+      "true_scores": "64a18e8a1904579a1df3ddca460c55b33d87f7b32d459769f905d47a4a3c48e2"
+    },
+    {
+      "camera_scores": "7cc6adebde9810dabfaac31bb94a6bb013a08ea6e4aac574ef6cba75085c4d8e",
+      "geometry": "98311d1d843d0a82b832a951cf48dad865c1c9773231e61f0485e320f1dc1722",
+      "key": "3695936bc022d8fa01f3f64e98c8935cc6462a6cd05a27485e3b4437623094f9",
+      "matching": "44707fd40e72e8066a42cd51e04a89535614211713ccbe1e09e2f80828cfa791",
+      "measurements": [
+        {
+          "f1": 0.8392492101839807,
+          "matches": 2258,
+          "predicted": 2914,
+          "reference": 2467
+        },
+        {
+          "f1": 0.9120679199514857,
+          "matches": 2256,
+          "predicted": 2480,
+          "reference": 2467
+        },
+        {
+          "f1": 0.9228249744114637,
+          "matches": 2254,
+          "predicted": 2418,
+          "reference": 2467
+        },
+        {
+          "f1": 0.9283065512978986,
+          "matches": 2253,
+          "predicted": 2387,
+          "reference": 2467
+        },
+        {
+          "f1": 0.93419140543907,
+          "matches": 2250,
+          "predicted": 2350,
+          "reference": 2467
+        },
+        {
+          "f1": 0.9352548036758563,
+          "matches": 2239,
+          "predicted": 2321,
+          "reference": 2467
+        },
+        {
+          "f1": 0.9341494301392993,
+          "matches": 2213,
+          "predicted": 2271,
+          "reference": 2467
+        },
+        {
+          "f1": 0.8987480781902043,
+          "matches": 2046,
+          "predicted": 2086,
+          "reference": 2467
+        },
+        {
+          "f1": 0.7731299212598425,
+          "matches": 1571,
+          "predicted": 1597,
+          "reference": 2467
+        },
+        {
+          "f1": 0.6300386526780785,
+          "matches": 1141,
+          "predicted": 1155,
+          "reference": 2467
+        },
+        {
+          "f1": 0.35290193462308206,
+          "matches": 529,
+          "predicted": 531,
+          "reference": 2467
+        }
+      ],
+      "reference": "3acb9eba1b83f43746dfc5a5de70238828ad4814e2d2208af91bc52e73b4b531",
+      "true_scores": "32c23800128ee352b6b0c72670faf5070ab59a58641c7de73a9b3fc7ffd29d62"
+    },
+    {
+      "camera_scores": "bf976ee4d68dece4565de26c9227b4f528f4cbc22a2daa31c6ae26747b35b5ac",
+      "geometry": "01a3c7e43b04d6a9d3cd7a6de7a7cba61248046a86a56ccc406a4c57b217b2c1",
+      "key": "96edbd78ed1d1f31427cb38e4623289d0486f0c671098dfadb27a8a42e0c2189",
+      "matching": "634fd35cac92833488a790a641312b29e5c2ec17ba98de568667185e24c6ee30",
+      "measurements": [
+        {
+          "f1": 0.831715976331361,
+          "matches": 1757,
+          "predicted": 2237,
+          "reference": 1988
+        },
+        {
+          "f1": 0.9049703837239248,
+          "matches": 1757,
+          "predicted": 1895,
+          "reference": 1988
+        },
+        {
+          "f1": 0.9132016632016632,
+          "matches": 1757,
+          "predicted": 1860,
+          "reference": 1988
+        },
+        {
+          "f1": 0.9174503657262278,
+          "matches": 1756,
+          "predicted": 1840,
+          "reference": 1988
+        },
+        {
+          "f1": 0.9168410041841004,
+          "matches": 1753,
+          "predicted": 1836,
+          "reference": 1988
+        },
+        {
+          "f1": 0.9171907756813418,
+          "matches": 1750,
+          "predicted": 1828,
+          "reference": 1988
+        },
+        {
+          "f1": 0.9185068349106204,
+          "matches": 1747,
+          "predicted": 1816,
+          "reference": 1988
+        },
+        {
+          "f1": 0.9147245762711864,
+          "matches": 1727,
+          "predicted": 1788,
+          "reference": 1988
+        },
+        {
+          "f1": 0.8920824295010846,
+          "matches": 1645,
+          "predicted": 1700,
+          "reference": 1988
+        },
+        {
+          "f1": 0.7839951865222623,
+          "matches": 1303,
+          "predicted": 1336,
+          "reference": 1988
+        },
+        {
+          "f1": 0.49226123065307664,
+          "matches": 652,
+          "predicted": 661,
+          "reference": 1988
+        }
+      ],
+      "reference": "8d68019fb34511c1b1ceaece9a169dc907b27727e685150e0d3d65aef15b5e9a",
+      "true_scores": "bb8eb2cb87a8f14783220b45fbaee9aad05c163627c4eb3c996b67fceeeda1be"
+    },
+    {
+      "camera_scores": "b5b9098bbf45dcea794500f21a210da7122b5d40796ddf477f582df9b5a2332a",
+      "geometry": "a7a2b3b8f2d69d244926d0c72538dcbacc5ad27f7c11bccbcc99fad8c83b0bb9",
+      "key": "b53425bc26997288742e1782447684599c112f0f6c38364e0822f02b0159bea9",
+      "matching": "19df85513a970eb7d2fe62e2e67dd45ef095ad2ff5f36f5aa488760634d0a753",
+      "measurements": [
+        {
+          "f1": 0.7479784366576819,
+          "matches": 1110,
+          "predicted": 1768,
+          "reference": 1200
+        },
+        {
+          "f1": 0.9150865622423743,
+          "matches": 1110,
+          "predicted": 1226,
+          "reference": 1200
+        },
+        {
+          "f1": 0.9315413691726165,
+          "matches": 1109,
+          "predicted": 1181,
+          "reference": 1200
+        },
+        {
+          "f1": 0.9342881213142376,
+          "matches": 1109,
+          "predicted": 1174,
+          "reference": 1200
+        },
+        {
+          "f1": 0.9360440491317239,
+          "matches": 1105,
+          "predicted": 1161,
+          "reference": 1200
+        },
+        {
+          "f1": 0.9347547974413646,
+          "matches": 1096,
+          "predicted": 1145,
+          "reference": 1200
+        },
+        {
+          "f1": 0.9334478316874195,
+          "matches": 1087,
+          "predicted": 1129,
+          "reference": 1200
+        },
+        {
+          "f1": 0.9225382932166302,
+          "matches": 1054,
+          "predicted": 1085,
+          "reference": 1200
+        },
+        {
+          "f1": 0.8976449275362319,
+          "matches": 991,
+          "predicted": 1008,
+          "reference": 1200
+        },
+        {
+          "f1": 0.7662404092071611,
+          "matches": 749,
+          "predicted": 755,
+          "reference": 1200
+        },
+        {
+          "f1": 0.4392462638076673,
+          "matches": 338,
+          "predicted": 339,
+          "reference": 1200
+        }
+      ],
+      "reference": "c3f6b59cd558a4d5de9168a260d3a7028dcde1b9e37a910c9a16920a734d55a1",
+      "true_scores": "a1314073463caac10330ee76660e16512036570e4202564e0707471f65e7c6e7"
+    },
+    {
+      "camera_scores": "6d3d2a334e1da0e56b0d4e056f91968da12322e63f09ea21e12bd74d312f2b5f",
+      "geometry": "a023beac3ff96729fa85bf8f0f0f1b875c7258d3144209fad84d2d547fe36ee3",
+      "key": "bb69e6586766a29bd941081f825c9416590634daf9d2a2d71ecfff472929abb3",
+      "matching": "0ae2ec6d379845e73b55e0c6cb4843089ee83711ced1e613317e6ef5869b7f93",
+      "measurements": [
+        {
+          "f1": 0.7465640461792193,
+          "matches": 679,
+          "predicted": 993,
+          "reference": 826
+        },
+        {
+          "f1": 0.8514106583072101,
+          "matches": 679,
+          "predicted": 769,
+          "reference": 826
+        },
+        {
+          "f1": 0.8664536741214057,
+          "matches": 678,
+          "predicted": 739,
+          "reference": 826
+        },
+        {
+          "f1": 0.8709055876685935,
+          "matches": 678,
+          "predicted": 731,
+          "reference": 826
+        },
+        {
+          "f1": 0.8735483870967742,
+          "matches": 677,
+          "predicted": 724,
+          "reference": 826
+        },
+        {
+          "f1": 0.8752424046541694,
+          "matches": 677,
+          "predicted": 721,
+          "reference": 826
+        },
+        {
+          "f1": 0.8730569948186528,
+          "matches": 674,
+          "predicted": 718,
+          "reference": 826
+        },
+        {
+          "f1": 0.8683181225554107,
+          "matches": 666,
+          "predicted": 708,
+          "reference": 826
+        },
+        {
+          "f1": 0.8389261744966443,
+          "matches": 625,
+          "predicted": 664,
+          "reference": 826
+        },
+        {
+          "f1": 0.7068702290076336,
+          "matches": 463,
+          "predicted": 484,
+          "reference": 826
+        },
+        {
+          "f1": 0.38953488372093026,
+          "matches": 201,
+          "predicted": 206,
+          "reference": 826
+        }
+      ],
+      "reference": "91cb5cc9088c3b8fe23460913e806683b7ac10408bef936bea0d3c0fe6d3408f",
+      "true_scores": "30da07640e0b7d2e73f850cd351d5277a3b26d1268d40fab6920921e47c71e79"
+    },
+    {
+      "camera_scores": "cf5aa15b372bf683d492451cc33ae5aed5ac0d4145989aa4af516d6392b2c5b9",
+      "geometry": "1648ec4d2e83d7395607754a490677af9f7dd09271cdcc7bf2311aa3952729f9",
+      "key": "ca82df24075d9c13066bb42f9b6511c69895e8665153ab96e73a735f2985407a",
+      "matching": "738273b4010184904737e2f41668aac587443b5cd103f1250b67de23ba1f45a8",
+      "measurements": [
+        {
+          "f1": 0.891576490558031,
+          "matches": 2101,
+          "predicted": 2362,
+          "reference": 2351
+        },
+        {
+          "f1": 0.913676886279626,
+          "matches": 2101,
+          "predicted": 2248,
+          "reference": 2351
+        },
+        {
+          "f1": 0.9167213114754098,
+          "matches": 2097,
+          "predicted": 2224,
+          "reference": 2351
+        },
+        {
+          "f1": 0.918255533640149,
+          "matches": 2095,
+          "predicted": 2212,
+          "reference": 2351
+        },
+        {
+          "f1": 0.9180759938502087,
+          "matches": 2090,
+          "predicted": 2202,
+          "reference": 2351
+        },
+        {
+          "f1": 0.9185739436619719,
+          "matches": 2087,
+          "predicted": 2193,
+          "reference": 2351
+        },
+        {
+          "f1": 0.917439293598234,
+          "matches": 2078,
+          "predicted": 2179,
+          "reference": 2351
+        },
+        {
+          "f1": 0.8413496051687006,
+          "matches": 1758,
+          "predicted": 1828,
+          "reference": 2351
+        },
+        {
+          "f1": 0.7216880341880342,
+          "matches": 1351,
+          "predicted": 1393,
+          "reference": 2351
+        },
+        {
+          "f1": 0.4852752880921895,
+          "matches": 758,
+          "predicted": 773,
+          "reference": 2351
+        },
+        {
+          "f1": 0.2939898624185373,
+          "matches": 406,
+          "predicted": 411,
+          "reference": 2351
+        }
+      ],
+      "reference": "b3c4f1aff05c96b2549d5ddc9ffb59358f55d15320f515b2ff340fa3191228f4",
+      "true_scores": "366d4bf0cd03c50c9bf0d61ab363d76f1872e02737146b3e8060682ce7996d43"
+    },
+    {
+      "camera_scores": "34f825ee48eea401f02a81e347fa0d6a44a6592710d220e7857d8ae6ca4e2fd4",
+      "geometry": "48349d02e373f046f5fcb6d0b1758c1a9b4d68baf6239740e74f491c890af139",
+      "key": "2cebcf529b1c646c7b25d3844bc34957b8afde356f6e1df177464f13fff55cf3",
+      "matching": "9f7defdb67cc15586a5a1c8504c0671ac2f7131b1d52d5c720aa809c373390d6",
+      "measurements": [
+        {
+          "f1": 0.8221247563352827,
+          "matches": 1687,
+          "predicted": 2318,
+          "reference": 1786
+        },
+        {
+          "f1": 0.8860294117647058,
+          "matches": 1687,
+          "predicted": 2022,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9233716475095786,
+          "matches": 1687,
+          "predicted": 1868,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9448024656766602,
+          "matches": 1686,
+          "predicted": 1783,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9471910112359551,
+          "matches": 1686,
+          "predicted": 1774,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9482564679415073,
+          "matches": 1686,
+          "predicted": 1770,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9457320520067835,
+          "matches": 1673,
+          "predicted": 1752,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9248185776487663,
+          "matches": 1593,
+          "predicted": 1659,
+          "reference": 1786
+        },
+        {
+          "f1": 0.8590184432635198,
+          "matches": 1374,
+          "predicted": 1413,
+          "reference": 1786
+        },
+        {
+          "f1": 0.6229885057471264,
+          "matches": 813,
+          "predicted": 824,
+          "reference": 1786
+        },
+        {
+          "f1": 0.4106666666666667,
+          "matches": 462,
+          "predicted": 464,
+          "reference": 1786
+        }
+      ],
+      "reference": "cc6b1b0444c916f6758ccd6c3c4d029db5ab451dfbf530dfb8c46b27e5f0f36c",
+      "true_scores": "8fa8116d165f46f321f09f72bb26905a41f18760c1b5d64047fb9d7652b74413"
+    },
+    {
+      "camera_scores": "371a6be9f84572041fc134e46c7a7275f86e85aefeb14fa81dd52288943dd0ee",
+      "geometry": "0c5599ff1f73f2cc6b1940b15bf51ec8dc1e731d3b78e8f74eb3ceaf171d60d0",
+      "key": "06201d1b23d962719b16515a61c77779f14ef544d182e5a26233eb2cc89a1664",
+      "matching": "d2c36eadea225860475b58c2ac0837c9bb96bece9eb94f99ea71ab99fa47b033",
+      "measurements": [
+        {
+          "f1": 0.7402263374485597,
+          "matches": 1439,
+          "predicted": 2249,
+          "reference": 1639
+        },
+        {
+          "f1": 0.865043582807334,
+          "matches": 1439,
+          "predicted": 1688,
+          "reference": 1639
+        },
+        {
+          "f1": 0.8976918278228322,
+          "matches": 1439,
+          "predicted": 1567,
+          "reference": 1639
+        },
+        {
+          "f1": 0.9090334807327859,
+          "matches": 1439,
+          "predicted": 1527,
+          "reference": 1639
+        },
+        {
+          "f1": 0.910126582278481,
+          "matches": 1438,
+          "predicted": 1521,
+          "reference": 1639
+        },
+        {
+          "f1": 0.9106463878326996,
+          "matches": 1437,
+          "predicted": 1517,
+          "reference": 1639
+        },
+        {
+          "f1": 0.9087989723827874,
+          "matches": 1415,
+          "predicted": 1475,
+          "reference": 1639
+        },
+        {
+          "f1": 0.883536786539096,
+          "matches": 1339,
+          "predicted": 1392,
+          "reference": 1639
+        },
+        {
+          "f1": 0.8213783403656821,
+          "matches": 1168,
+          "predicted": 1205,
+          "reference": 1639
+        },
+        {
+          "f1": 0.6142259414225941,
+          "matches": 734,
+          "predicted": 751,
+          "reference": 1639
+        },
+        {
+          "f1": 0.24666310731446878,
+          "matches": 231,
+          "predicted": 234,
+          "reference": 1639
+        }
+      ],
+      "reference": "8ac11505f47c8b977f724ec94eaea3ab15595ad4a4db76dffd7efcf9e5f151c3",
+      "true_scores": "5ba6f6ab652a4e7a150aea38e10c1a9b9103b71c85d5f57d03f82068aede3e07"
+    },
+    {
+      "camera_scores": "bdb8e222c0f274028d8c6a03cf58491c23ff8dfeadb6493ea2c78694632d9e4a",
+      "geometry": "3adf1f0700583f08684e28b1945c05b91368f194d68fdf13a0a15dd36b77bb71",
+      "key": "b10562289709cd5edf020535aa42e1312330e7ae64aef8c2964d79a9758d31c2",
+      "matching": "e74eabd11257f1c10c84aff86494d5226ab70bff8abafbf22aa71060ba88ccb1",
+      "measurements": [
+        {
+          "f1": 0.8389694041867954,
+          "matches": 1042,
+          "predicted": 1306,
+          "reference": 1178
+        },
+        {
+          "f1": 0.9052997393570807,
+          "matches": 1042,
+          "predicted": 1124,
+          "reference": 1178
+        },
+        {
+          "f1": 0.9131578947368421,
+          "matches": 1041,
+          "predicted": 1102,
+          "reference": 1178
+        },
+        {
+          "f1": 0.9154929577464789,
+          "matches": 1040,
+          "predicted": 1094,
+          "reference": 1178
+        },
+        {
+          "f1": 0.9180327868852459,
+          "matches": 1036,
+          "predicted": 1079,
+          "reference": 1178
+        },
+        {
+          "f1": 0.9172597864768683,
+          "matches": 1031,
+          "predicted": 1070,
+          "reference": 1178
+        },
+        {
+          "f1": 0.9112903225806451,
+          "matches": 1017,
+          "predicted": 1054,
+          "reference": 1178
+        },
+        {
+          "f1": 0.9057284618854308,
+          "matches": 1004,
+          "predicted": 1039,
+          "reference": 1178
+        },
+        {
+          "f1": 0.8761638733705773,
+          "matches": 941,
+          "predicted": 970,
+          "reference": 1178
+        },
+        {
+          "f1": 0.7437929212889594,
+          "matches": 704,
+          "predicted": 715,
+          "reference": 1178
+        },
+        {
+          "f1": 0.4056795131845842,
+          "matches": 300,
+          "predicted": 301,
+          "reference": 1178
+        }
+      ],
+      "reference": "8ef7db80ac455f95dd063d3c976963a3d2cd2db65c952492f3bab66448b1095e",
+      "true_scores": "8e7b3e72fbca48d6c83d4d0eb626f505b03e9aecbdbd3015765573ab777b5079"
+    },
+    {
+      "camera_scores": "58ec2ab0da07a2a57b89a7d92b0c628f06110e368b1e7486cd8650059521e8d1",
+      "geometry": "e881a3fb4b0d38c949c612f01e159abd05cec5d2444755ca28288f2bd7a143dd",
+      "key": "5ac6c9a98d195120583af0ff83f7c6c319a220b5d742f1d3d97375cdd2e6ae3f",
+      "matching": "9dc293962f2d2a3225836064e964c9833c13f119f8c7e30f183935e722e571c1",
+      "measurements": [
+        {
+          "f1": 0.8460187353629977,
+          "matches": 1445,
+          "predicted": 1869,
+          "reference": 1547
+        },
+        {
+          "f1": 0.9262347658755613,
+          "matches": 1444,
+          "predicted": 1571,
+          "reference": 1547
+        },
+        {
+          "f1": 0.9346278317152104,
+          "matches": 1444,
+          "predicted": 1543,
+          "reference": 1547
+        },
+        {
+          "f1": 0.9379668723611562,
+          "matches": 1444,
+          "predicted": 1532,
+          "reference": 1547
+        },
+        {
+          "f1": 0.9412915851272016,
+          "matches": 1443,
+          "predicted": 1519,
+          "reference": 1547
+        },
+        {
+          "f1": 0.9425664588119462,
+          "matches": 1436,
+          "predicted": 1500,
+          "reference": 1547
+        },
+        {
+          "f1": 0.9439683586025049,
+          "matches": 1432,
+          "predicted": 1487,
+          "reference": 1547
+        },
+        {
+          "f1": 0.942,
+          "matches": 1413,
+          "predicted": 1453,
+          "reference": 1547
+        },
+        {
+          "f1": 0.9220246238030095,
+          "matches": 1348,
+          "predicted": 1377,
+          "reference": 1547
+        },
+        {
+          "f1": 0.8027681660899654,
+          "matches": 1044,
+          "predicted": 1054,
+          "reference": 1547
+        },
+        {
+          "f1": 0.49001461276181196,
+          "matches": 503,
+          "predicted": 506,
+          "reference": 1547
+        }
+      ],
+      "reference": "ed86f9895d3e1ecfee13e5c80b324cb60d8bdc1ba81e20ee4b41bf5ae64e692e",
+      "true_scores": "51b9d00ddad68b16a4914f9487fe31c77d0a3cdc70142e787cf3179df0383b56"
+    },
+    {
+      "camera_scores": "7c816300eae4f963b38762b304a9ef160f516faa2f51d7451800ad640b07a04d",
+      "geometry": "181b197860a9d2730683907f90b23ef105cc48710be2924b76532cfb3e11b912",
+      "key": "2d180a92423f9ddca21c3fb8e206b3168c06c219e42e29fa700750560d30ee91",
+      "matching": "e3c4bd7a242bef0de6c2d50166712b4acf8f5547409545238cdb6c54d5a7b0f9",
+      "measurements": [
+        {
+          "f1": 0.7950423216444982,
+          "matches": 1315,
+          "predicted": 1895,
+          "reference": 1413
+        },
+        {
+          "f1": 0.9218366631615843,
+          "matches": 1315,
+          "predicted": 1440,
+          "reference": 1413
+        },
+        {
+          "f1": 0.9326241134751773,
+          "matches": 1315,
+          "predicted": 1407,
+          "reference": 1413
+        },
+        {
+          "f1": 0.9415561133022589,
+          "matches": 1313,
+          "predicted": 1376,
+          "reference": 1413
+        },
+        {
+          "f1": 0.9432598482110589,
+          "matches": 1305,
+          "predicted": 1354,
+          "reference": 1413
+        },
+        {
+          "f1": 0.943519188993483,
+          "matches": 1303,
+          "predicted": 1349,
+          "reference": 1413
+        },
+        {
+          "f1": 0.9403202328966521,
+          "matches": 1292,
+          "predicted": 1335,
+          "reference": 1413
+        },
+        {
+          "f1": 0.9298375184638109,
+          "matches": 1259,
+          "predicted": 1295,
+          "reference": 1413
+        },
+        {
+          "f1": 0.9050705299275639,
+          "matches": 1187,
+          "predicted": 1210,
+          "reference": 1413
+        },
+        {
+          "f1": 0.782051282051282,
+          "matches": 915,
+          "predicted": 927,
+          "reference": 1413
+        },
+        {
+          "f1": 0.5361570247933884,
+          "matches": 519,
+          "predicted": 523,
+          "reference": 1413
+        }
+      ],
+      "reference": "c8f0790717d82ce52613a2af264f2870f17944e05a46f674300bdc2ba5d37cb1",
+      "true_scores": "6f2e529245ce004471201bb29b0d7f0a0fe4ed8e5aedd6bdf95ab866d4710fa1"
+    },
+    {
+      "camera_scores": "96f23075ad3e54f79d5346429df4d5f111e4d79b9987f5a24e53de98032b2dbe",
+      "geometry": "339c5e3d514f87b5d303d73ee5e45a8b71b50b3602aa2def574e9b1a32e0bb81",
+      "key": "bf9e5ea117c34e7dbd8cc7bd181c120d12ebb3924ab3f4d0567fc62734a1d63c",
+      "matching": "a0af15f6f3e05fd3772c899f4fd621d7bc23fbfba12ece0573607cfc03cf49ca",
+      "measurements": [
+        {
+          "f1": 0.9306318681318682,
+          "matches": 1355,
+          "predicted": 1516,
+          "reference": 1396
+        },
+        {
+          "f1": 0.9730700179533214,
+          "matches": 1355,
+          "predicted": 1389,
+          "reference": 1396
+        },
+        {
+          "f1": 0.9758732445084624,
+          "matches": 1355,
+          "predicted": 1381,
+          "reference": 1396
+        },
+        {
+          "f1": 0.9762247838616714,
+          "matches": 1355,
+          "predicted": 1380,
+          "reference": 1396
+        },
+        {
+          "f1": 0.9776334776334776,
+          "matches": 1355,
+          "predicted": 1376,
+          "reference": 1396
+        },
+        {
+          "f1": 0.9801084990958409,
+          "matches": 1355,
+          "predicted": 1369,
+          "reference": 1396
+        },
+        {
+          "f1": 0.9771490750816104,
+          "matches": 1347,
+          "predicted": 1361,
+          "reference": 1396
+        },
+        {
+          "f1": 0.9734255551510739,
+          "matches": 1337,
+          "predicted": 1351,
+          "reference": 1396
+        },
+        {
+          "f1": 0.9604436229205175,
+          "matches": 1299,
+          "predicted": 1309,
+          "reference": 1396
+        },
+        {
+          "f1": 0.8849064117881322,
+          "matches": 1111,
+          "predicted": 1115,
+          "reference": 1396
+        },
+        {
+          "f1": 0.6400389673648319,
+          "matches": 657,
+          "predicted": 657,
+          "reference": 1396
+        }
+      ],
+      "reference": "5738a465a6f7a9420639fa7e55c22fd8352ccff73a6765587a7c52b98de35f2e",
+      "true_scores": "8409e5156d8cd6411b1784c4d8b1330bc9958e2b83957cec84c3cb282e8f75e9"
+    },
+    {
+      "camera_scores": "3a05e615f76c2b624d850159fca627150e4f0404f20a7fcd561b33c5122d8fe8",
+      "geometry": "8311b1a4549b28ac43ff90d745dae60b617de99356033502ad48b3d6708fee87",
+      "key": "0928eed13ddb0a3c1dfb69b8eb20c9a964d3bff5f7606b2c558547ef9b2f7cb4",
+      "matching": "f4f0fe4c289e11b08d5b9b448da3dcbb1b26b506a4275ce882cfc005e154618a",
+      "measurements": [
+        {
+          "f1": 0.7792207792207793,
+          "matches": 330,
+          "predicted": 512,
+          "reference": 335
+        },
+        {
+          "f1": 0.9455587392550143,
+          "matches": 330,
+          "predicted": 363,
+          "reference": 335
+        },
+        {
+          "f1": 0.9850746268656716,
+          "matches": 330,
+          "predicted": 335,
+          "reference": 335
+        },
+        {
+          "f1": 0.9880239520958084,
+          "matches": 330,
+          "predicted": 333,
+          "reference": 335
+        },
+        {
+          "f1": 0.9865067466266867,
+          "matches": 329,
+          "predicted": 332,
+          "reference": 335
+        },
+        {
+          "f1": 0.9865067466266867,
+          "matches": 329,
+          "predicted": 332,
+          "reference": 335
+        },
+        {
+          "f1": 0.9865067466266867,
+          "matches": 329,
+          "predicted": 332,
+          "reference": 335
+        },
+        {
+          "f1": 0.984984984984985,
+          "matches": 328,
+          "predicted": 331,
+          "reference": 335
+        },
+        {
+          "f1": 0.9726443768996961,
+          "matches": 320,
+          "predicted": 323,
+          "reference": 335
+        },
+        {
+          "f1": 0.8522920203735145,
+          "matches": 251,
+          "predicted": 254,
+          "reference": 335
+        },
+        {
+          "f1": 0.3592233009708738,
+          "matches": 74,
+          "predicted": 77,
+          "reference": 335
+        }
+      ],
+      "reference": "93b6ff3ec7eb4e3eb152b77f77a4f12a9cad7382edfdd99f0b957a802cd86bc7",
+      "true_scores": "f5a587ca4d67a2cfb84c7c10eba6e6c1bbf33ff3073cb46aa7742464969616b4"
+    },
+    {
+      "camera_scores": "506ffaaa78a39fe12de123864bdd6ed1c976251a31356e65d6e8554c2cc1f4da",
+      "geometry": "9297918963705c703e54fd38e6c63f2b15f6b113c12b813dc8e416b747ebda31",
+      "key": "9afb82aa796a9265a403bdd3a3d33ba20b3fa9fb2d258c80fc53a7ebea725899",
+      "matching": "e3f6ca7a5f42881ac6406cec234b7e08b2a20cf75b2bf0f9dc6fb757cb51dab7",
+      "measurements": [
+        {
+          "f1": 0.7077877325982082,
+          "matches": 1027,
+          "predicted": 1764,
+          "reference": 1138
+        },
+        {
+          "f1": 0.8319157553665452,
+          "matches": 1027,
+          "predicted": 1331,
+          "reference": 1138
+        },
+        {
+          "f1": 0.8743076267575628,
+          "matches": 1026,
+          "predicted": 1209,
+          "reference": 1138
+        },
+        {
+          "f1": 0.8881179531656548,
+          "matches": 1024,
+          "predicted": 1168,
+          "reference": 1138
+        },
+        {
+          "f1": 0.8904347826086957,
+          "matches": 1024,
+          "predicted": 1162,
+          "reference": 1138
+        },
+        {
+          "f1": 0.8970070422535211,
+          "matches": 1019,
+          "predicted": 1134,
+          "reference": 1138
+        },
+        {
+          "f1": 0.8956560680698612,
+          "matches": 1000,
+          "predicted": 1095,
+          "reference": 1138
+        },
+        {
+          "f1": 0.867906976744186,
+          "matches": 933,
+          "predicted": 1012,
+          "reference": 1138
+        },
+        {
+          "f1": 0.8114630467571644,
+          "matches": 807,
+          "predicted": 851,
+          "reference": 1138
+        },
+        {
+          "f1": 0.6291866028708134,
+          "matches": 526,
+          "predicted": 534,
+          "reference": 1138
+        },
+        {
+          "f1": 0.3347953216374269,
+          "matches": 229,
+          "predicted": 230,
+          "reference": 1138
+        }
+      ],
+      "reference": "8fbfb1291c37dc6dd2a8b9c6d8523ce2a93283124adc5baf6ec5000222e23f82",
+      "true_scores": "b64c3e351413f78138a481f1be00ebcae8324295c4d0275490fc6e96f52196f0"
+    },
+    {
+      "camera_scores": "9a4ed94e811a54f84011814ffc5c3ba9c1f43e65a6b65acd623ac640dd9b5599",
+      "geometry": "62678deadc0dff552e1cfe696d8fb928a9af56316ffaf07312d1bb6314c6c629",
+      "key": "63c210326446943b7f1c7ef0e3346e6f6948eaf8dc502eb0c79909ccddc54b0a",
+      "matching": "36cad8c0a8d8ac861e0dae3cc726a9e52e4d2fe4de9a4988b83c4367603fb55a",
+      "measurements": [
+        {
+          "f1": 0.8484122228879568,
+          "matches": 1416,
+          "predicted": 1769,
+          "reference": 1569
+        },
+        {
+          "f1": 0.9001907183725365,
+          "matches": 1416,
+          "predicted": 1577,
+          "reference": 1569
+        },
+        {
+          "f1": 0.9039259495691031,
+          "matches": 1416,
+          "predicted": 1564,
+          "reference": 1569
+        },
+        {
+          "f1": 0.9036183157220621,
+          "matches": 1411,
+          "predicted": 1554,
+          "reference": 1569
+        },
+        {
+          "f1": 0.9061696658097687,
+          "matches": 1410,
+          "predicted": 1543,
+          "reference": 1569
+        },
+        {
+          "f1": 0.9056847545219638,
+          "matches": 1402,
+          "predicted": 1527,
+          "reference": 1569
+        },
+        {
+          "f1": 0.9058938456528818,
+          "matches": 1391,
+          "predicted": 1502,
+          "reference": 1569
+        },
+        {
+          "f1": 0.9021416803953871,
+          "matches": 1369,
+          "predicted": 1466,
+          "reference": 1569
+        },
+        {
+          "f1": 0.8802171700033933,
+          "matches": 1297,
+          "predicted": 1378,
+          "reference": 1569
+        },
+        {
+          "f1": 0.79242480505013,
+          "matches": 1067,
+          "predicted": 1124,
+          "reference": 1569
+        },
+        {
+          "f1": 0.5415129151291513,
+          "matches": 587,
+          "predicted": 599,
+          "reference": 1569
+        }
+      ],
+      "reference": "dca67067f35703ae9882881455c1756fa1952227c2abd67df99bde0480d10fc6",
+      "true_scores": "e527272e8ffb334a631149d3e32096c8efbef9ff493758934c28ac5ccfa34fba"
+    },
+    {
+      "camera_scores": "c466ed43a4ba0c98600558fd1e5524e9316c5ba6f86ff8247f94c9fb608d135c",
+      "geometry": "ea624ca6d2e8348457849b9f63789824ba7620fe3bf5bd4887d1f9d5a5b0216c",
+      "key": "a71cb6b10ff39a94476d28a90f8d7ca6b218d3320c3ef27f07a9598adf671dba",
+      "matching": "067124f7c53e2a3dd0c6ad9b6142435f7422c5bbd1ee59e9487df302e35e7a84",
+      "measurements": [
+        {
+          "f1": 0.824661128115435,
+          "matches": 943,
+          "predicted": 1177,
+          "reference": 1110
+        },
+        {
+          "f1": 0.8895184135977338,
+          "matches": 942,
+          "predicted": 1008,
+          "reference": 1110
+        },
+        {
+          "f1": 0.8971428571428571,
+          "matches": 942,
+          "predicted": 990,
+          "reference": 1110
+        },
+        {
+          "f1": 0.8984263233190272,
+          "matches": 942,
+          "predicted": 987,
+          "reference": 1110
+        },
+        {
+          "f1": 0.8983293556085918,
+          "matches": 941,
+          "predicted": 985,
+          "reference": 1110
+        },
+        {
+          "f1": 0.8982322025800287,
+          "matches": 940,
+          "predicted": 983,
+          "reference": 1110
+        },
+        {
+          "f1": 0.8966507177033493,
+          "matches": 937,
+          "predicted": 980,
+          "reference": 1110
+        },
+        {
+          "f1": 0.8935965334617236,
+          "matches": 928,
+          "predicted": 967,
+          "reference": 1110
+        },
+        {
+          "f1": 0.8547008547008547,
+          "matches": 850,
+          "predicted": 879,
+          "reference": 1110
+        },
+        {
+          "f1": 0.6737463126843658,
+          "matches": 571,
+          "predicted": 585,
+          "reference": 1110
+        },
+        {
+          "f1": 0.3782608695652174,
+          "matches": 261,
+          "predicted": 270,
+          "reference": 1110
+        }
+      ],
+      "reference": "b20f4b0c49d89f3d48ab4c3a95c03c6c6867726422610e4ac773738f3d32da23",
+      "true_scores": "e59a476b05626e69bb6b0d19379d1d3d34c60f6c2962417383b91632c39d9963"
+    },
+    {
+      "camera_scores": "3b4b1bd2fb71a77818d6b8c6b76cbca6d2a16c4c5bdb4843f034125f4183152c",
+      "geometry": "0a97673494518daeae5080b4d8fe20589e00865d21252356e6c36aee94417d6a",
+      "key": "78d5becd1306848be88b8f3378f71e4c99e77d3a7bc7f65d822d6e0c715f890a",
+      "matching": "8d79b2be1e60c03235226ae40683816a93ecd030a210b9dfbbc40fd96f6e3d5c",
+      "measurements": [
+        {
+          "f1": 0.6619217081850534,
+          "matches": 279,
+          "predicted": 543,
+          "reference": 300
+        },
+        {
+          "f1": 0.7864214992927864,
+          "matches": 278,
+          "predicted": 407,
+          "reference": 300
+        },
+        {
+          "f1": 0.9011345218800648,
+          "matches": 278,
+          "predicted": 317,
+          "reference": 300
+        },
+        {
+          "f1": 0.9407783417935702,
+          "matches": 278,
+          "predicted": 291,
+          "reference": 300
+        },
+        {
+          "f1": 0.9407783417935702,
+          "matches": 278,
+          "predicted": 291,
+          "reference": 300
+        },
+        {
+          "f1": 0.9407783417935702,
+          "matches": 278,
+          "predicted": 291,
+          "reference": 300
+        },
+        {
+          "f1": 0.9403747870528109,
+          "matches": 276,
+          "predicted": 287,
+          "reference": 300
+        },
+        {
+          "f1": 0.9303135888501742,
+          "matches": 267,
+          "predicted": 274,
+          "reference": 300
+        },
+        {
+          "f1": 0.8614232209737828,
+          "matches": 230,
+          "predicted": 234,
+          "reference": 300
+        },
+        {
+          "f1": 0.5099009900990099,
+          "matches": 103,
+          "predicted": 104,
+          "reference": 300
+        },
+        {
+          "f1": 0.1762917933130699,
+          "matches": 29,
+          "predicted": 29,
+          "reference": 300
+        }
+      ],
+      "reference": "4ff4492e415be0c74f4feff5205852c4216400ea41c28af1bffe26f45b6be414",
+      "true_scores": "9dae568c65e479159dedc22446251865a05d896457ebd1c25a8e8c20e91afd7a"
+    },
+    {
+      "camera_scores": "1cdc32b11fe81d8fbe4089471514037e99aec2b7afe8e123fa3b094d591b0740",
+      "geometry": "e476c1df09515b7fbcab731211bd081880c616447b26c6c9c2bf9d09d5d29a18",
+      "key": "19abf12b0b45724e0a82723a7bb0e42d04d4c14d7ece88c2d4383f1211c4f48b",
+      "matching": "dd6a4a99fd80806b481f63f716f44e92064b711be539c0ebf8f206e7ddfc5230",
+      "measurements": [
+        {
+          "f1": 0.8843166071803485,
+          "matches": 2106,
+          "predicted": 2575,
+          "reference": 2188
+        },
+        {
+          "f1": 0.9539995467935645,
+          "matches": 2105,
+          "predicted": 2225,
+          "reference": 2188
+        },
+        {
+          "f1": 0.9625057155921354,
+          "matches": 2105,
+          "predicted": 2186,
+          "reference": 2188
+        },
+        {
+          "f1": 0.964711274060495,
+          "matches": 2105,
+          "predicted": 2176,
+          "reference": 2188
+        },
+        {
+          "f1": 0.9658178481303051,
+          "matches": 2105,
+          "predicted": 2171,
+          "reference": 2188
+        },
+        {
+          "f1": 0.9657864523536165,
+          "matches": 2103,
+          "predicted": 2167,
+          "reference": 2188
+        },
+        {
+          "f1": 0.9655013799448022,
+          "matches": 2099,
+          "predicted": 2160,
+          "reference": 2188
+        },
+        {
+          "f1": 0.9609302325581396,
+          "matches": 2066,
+          "predicted": 2112,
+          "reference": 2188
+        },
+        {
+          "f1": 0.9388928828181164,
+          "matches": 1959,
+          "predicted": 1985,
+          "reference": 2188
+        },
+        {
+          "f1": 0.813815434430653,
+          "matches": 1508,
+          "predicted": 1518,
+          "reference": 2188
+        },
+        {
+          "f1": 0.5140725669718549,
+          "matches": 758,
+          "predicted": 761,
+          "reference": 2188
+        }
+      ],
+      "reference": "a97014b66c6a81693bd41e2d9664e0e1ff419859efc10190c19adad49ef12308",
+      "true_scores": "1c0da923ca3bc66b68242e4cf3b73fffa6d96b8c2154dee843f1722b85c51542"
+    },
+    {
+      "camera_scores": "f7a12d2759a0cb55991b41ac9c18609b6deca606d81fbe5b916e6e5fc00a452a",
+      "geometry": "a5bbf3f226a2e32d04211b9a993c1f55be182ed0772c81c71b8b2cf1dbc11be3",
+      "key": "39627cdeb89b47a3957b1b93b41f159bfcce42faece707f95dccbccbd993a978",
+      "matching": "cbd35794e287ce6b9cb364ec4b35470f9a2413e31709cd2fed11a38555c1fd1b",
+      "measurements": [
+        {
+          "f1": 0.8396694214876033,
+          "matches": 762,
+          "predicted": 958,
+          "reference": 857
+        },
+        {
+          "f1": 0.8965109402720284,
+          "matches": 758,
+          "predicted": 834,
+          "reference": 857
+        },
+        {
+          "f1": 0.9033412887828163,
+          "matches": 757,
+          "predicted": 819,
+          "reference": 857
+        },
+        {
+          "f1": 0.9051620648259304,
+          "matches": 754,
+          "predicted": 809,
+          "reference": 857
+        },
+        {
+          "f1": 0.9004854368932039,
+          "matches": 742,
+          "predicted": 791,
+          "reference": 857
+        },
+        {
+          "f1": 0.897608828939301,
+          "matches": 732,
+          "predicted": 774,
+          "reference": 857
+        },
+        {
+          "f1": 0.8939580764488286,
+          "matches": 725,
+          "predicted": 765,
+          "reference": 857
+        },
+        {
+          "f1": 0.8883374689826302,
+          "matches": 716,
+          "predicted": 755,
+          "reference": 857
+        },
+        {
+          "f1": 0.8772813089993706,
+          "matches": 697,
+          "predicted": 732,
+          "reference": 857
+        },
+        {
+          "f1": 0.8180592991913747,
+          "matches": 607,
+          "predicted": 627,
+          "reference": 857
+        },
+        {
+          "f1": 0.5570469798657718,
+          "matches": 332,
+          "predicted": 335,
+          "reference": 857
+        }
+      ],
+      "reference": "236eac3766fa82a2008e3781a515784314bb5d0d578f216c811f492dae83d2f1",
+      "true_scores": "06caa8b2ee10c9f5b3f69a3db9ac273c1308ac841ef009f8605d2b01ed50698d"
+    },
+    {
+      "camera_scores": "7b55310bf3fb98c7f0fe76f9db91332d7f2854c5f3a0e410c3f3a9341ad44140",
+      "geometry": "f8ab2b91a255b009e15dc16d0e8fe97b2e4c587f727c81bb076f7b6fed2e743a",
+      "key": "f46707270eee41b56f88af1da648a43d0971dc3c35fe7f507c1530f350e58cda",
+      "matching": "69d613ebda78761f6a7c9b91ea54cd8f1bcd159f6c915fe2e07a1fbcf9ecfef3",
+      "measurements": [
+        {
+          "f1": 0.864592462751972,
+          "matches": 1973,
+          "predicted": 2468,
+          "reference": 2096
+        },
+        {
+          "f1": 0.9321673363271095,
+          "matches": 1972,
+          "predicted": 2135,
+          "reference": 2096
+        },
+        {
+          "f1": 0.9399428026692088,
+          "matches": 1972,
+          "predicted": 2100,
+          "reference": 2096
+        },
+        {
+          "f1": 0.9424133811230585,
+          "matches": 1972,
+          "predicted": 2089,
+          "reference": 2096
+        },
+        {
+          "f1": 0.943884892086331,
+          "matches": 1968,
+          "predicted": 2074,
+          "reference": 2096
+        },
+        {
+          "f1": 0.9449386871844193,
+          "matches": 1965,
+          "predicted": 2063,
+          "reference": 2096
+        },
+        {
+          "f1": 0.9445386292080407,
+          "matches": 1950,
+          "predicted": 2033,
+          "reference": 2096
+        },
+        {
+          "f1": 0.9375153148738055,
+          "matches": 1913,
+          "predicted": 1985,
+          "reference": 2096
+        },
+        {
+          "f1": 0.9204117499372333,
+          "matches": 1833,
+          "predicted": 1887,
+          "reference": 2096
+        },
+        {
+          "f1": 0.8339300468190581,
+          "matches": 1514,
+          "predicted": 1535,
+          "reference": 2096
+        },
+        {
+          "f1": 0.5900100569896077,
+          "matches": 880,
+          "predicted": 887,
+          "reference": 2096
+        }
+      ],
+      "reference": "f02744d5eacab4cc9b6b88669c2ee53b3c96d3ab5d4c736bab6e0f7ef213f83b",
+      "true_scores": "79c81410caa07b2453a874a07a0e55966cc8459853e3cdac9db65cec64310ca3"
+    },
+    {
+      "camera_scores": "55ed8e00d4ce21c59bd7c9c9c25e097851b615646422eb13712e77d4571fba68",
+      "geometry": "77715cebbf7e787539f55ac2c5a22445ec557c7a68048e4eacf28474958ebf53",
+      "key": "0f116785dee4ea12e6ec356936b8656659a81fe55b3fa964769217ffa873dc4c",
+      "matching": "a01faf42722843f07a741c5ea74c73df979eb2de1d47d3ea90b7baed42d84f4c",
+      "measurements": [
+        {
+          "f1": 0.9072285630670178,
+          "matches": 1550,
+          "predicted": 1717,
+          "reference": 1700
+        },
+        {
+          "f1": 0.925096985974336,
+          "matches": 1550,
+          "predicted": 1651,
+          "reference": 1700
+        },
+        {
+          "f1": 0.9267563527653214,
+          "matches": 1550,
+          "predicted": 1645,
+          "reference": 1700
+        },
+        {
+          "f1": 0.9306514560192134,
+          "matches": 1550,
+          "predicted": 1631,
+          "reference": 1700
+        },
+        {
+          "f1": 0.9365558912386707,
+          "matches": 1550,
+          "predicted": 1610,
+          "reference": 1700
+        },
+        {
+          "f1": 0.9407474931631723,
+          "matches": 1548,
+          "predicted": 1591,
+          "reference": 1700
+        },
+        {
+          "f1": 0.9406392694063926,
+          "matches": 1545,
+          "predicted": 1585,
+          "reference": 1700
+        },
+        {
+          "f1": 0.9357011635027557,
+          "matches": 1528,
+          "predicted": 1566,
+          "reference": 1700
+        },
+        {
+          "f1": 0.9102362204724409,
+          "matches": 1445,
+          "predicted": 1475,
+          "reference": 1700
+        },
+        {
+          "f1": 0.8380305602716469,
+          "matches": 1234,
+          "predicted": 1245,
+          "reference": 1700
+        },
+        {
+          "f1": 0.636,
+          "matches": 795,
+          "predicted": 800,
+          "reference": 1700
+        }
+      ],
+      "reference": "798454bda9029a1f4d1aa6a4f6ef445895e6b2fa8341271555f0c8a203564e59",
+      "true_scores": "91d74d8f7fb26a67aea6443e22184e5b41d530a78375803355e3f5eb1636c02c"
+    },
+    {
+      "camera_scores": "2bf5789e733908e1a6eaaab5c0edec00553c1c6a07acb728546be7fa05f93cdf",
+      "geometry": "51104246b86c5c4e10578cc5a6a6884a603df8847331216cd25131a7394257d7",
+      "key": "6c503091f7f1841300765045f208725dadf75f0ffb41a4d746b54f52bb64ab1e",
+      "matching": "069a2dda6052ea9545676eebac98ca601851899b65944df4a3fea87d8b2d029c",
+      "measurements": [
+        {
+          "f1": 0.860314256883379,
+          "matches": 2984,
+          "predicted": 3648,
+          "reference": 3289
+        },
+        {
+          "f1": 0.9261619773045235,
+          "matches": 2979,
+          "predicted": 3144,
+          "reference": 3289
+        },
+        {
+          "f1": 0.9344416562107905,
+          "matches": 2979,
+          "predicted": 3087,
+          "reference": 3289
+        },
+        {
+          "f1": 0.9363378506145603,
+          "matches": 2971,
+          "predicted": 3057,
+          "reference": 3289
+        },
+        {
+          "f1": 0.9371446620341124,
+          "matches": 2967,
+          "predicted": 3043,
+          "reference": 3289
+        },
+        {
+          "f1": 0.9368770764119602,
+          "matches": 2961,
+          "predicted": 3032,
+          "reference": 3289
+        },
+        {
+          "f1": 0.9352997145575642,
+          "matches": 2949,
+          "predicted": 3017,
+          "reference": 3289
+        },
+        {
+          "f1": 0.9309299728824374,
+          "matches": 2918,
+          "predicted": 2980,
+          "reference": 3289
+        },
+        {
+          "f1": 0.9138491547464239,
+          "matches": 2811,
+          "predicted": 2863,
+          "reference": 3289
+        },
+        {
+          "f1": 0.8083348302496857,
+          "matches": 2250,
+          "predicted": 2278,
+          "reference": 3289
+        },
+        {
+          "f1": 0.5907534246575342,
+          "matches": 1380,
+          "predicted": 1383,
+          "reference": 3289
+        }
+      ],
+      "reference": "91b435429954b7eaec6a24d0769188a77e480e978a17cafff873dd5c1489a334",
+      "true_scores": "25fba291bc780c459edbf321a530585d8083eac4170b228bcceaf3ec0fd1cac2"
+    },
+    {
+      "camera_scores": "8784b241a6f99ac9535121f721c2201e2624abdc7a0f7dc370f99d0b2d1d8246",
+      "geometry": "0bc35a64cfd052c714c9faa17a2cb5a91c30f2334d6ea2875d4baeb3627ec8db",
+      "key": "67e70692673960e8a6eae63102c378b2f0672789a826ff4cb442221ed5815ad3",
+      "matching": "4f5b5298f4bd2d0ad4240175e250aabbee655b850d87cc33a3f23fb5365353b6",
+      "measurements": [
+        {
+          "f1": 0.40860513532269255,
+          "matches": 1472,
+          "predicted": 4320,
+          "reference": 2885
+        },
+        {
+          "f1": 0.45864661654135336,
+          "matches": 1403,
+          "predicted": 3233,
+          "reference": 2885
+        },
+        {
+          "f1": 0.4673803947808632,
+          "matches": 1397,
+          "predicted": 3093,
+          "reference": 2885
+        },
+        {
+          "f1": 0.47155025553662694,
+          "matches": 1384,
+          "predicted": 2985,
+          "reference": 2885
+        },
+        {
+          "f1": 0.47579385736595525,
+          "matches": 1371,
+          "predicted": 2878,
+          "reference": 2885
+        },
+        {
+          "f1": 0.47381284916201116,
+          "matches": 1357,
+          "predicted": 2843,
+          "reference": 2885
+        },
+        {
+          "f1": 0.47558610964216463,
+          "matches": 1349,
+          "predicted": 2788,
+          "reference": 2885
+        },
+        {
+          "f1": 0.4717930291052821,
+          "matches": 1313,
+          "predicted": 2681,
+          "reference": 2885
+        },
+        {
+          "f1": 0.449134816505039,
+          "matches": 1181,
+          "predicted": 2374,
+          "reference": 2885
+        },
+        {
+          "f1": 0.37814748201438847,
+          "matches": 841,
+          "predicted": 1563,
+          "reference": 2885
+        },
+        {
+          "f1": 0.21589627959413754,
+          "matches": 383,
+          "predicted": 663,
+          "reference": 2885
+        }
+      ],
+      "reference": "6ee5ff4d83883c9217220d48fda91ee263c6bf09f6d5f5aa361bf57977a573db",
+      "true_scores": "4d5377ae930260a00409547a40b7f95b8656e47e3e68c8713c0acba046040c23"
+    },
+    {
+      "camera_scores": "3989f5b8cd8443de22424db026ffc096ea4c255bf86f34d277b631bdfbd4ffbe",
+      "geometry": "373be24f6a5c5c55f0dd065bee315eb47d5142f5bef5822660b6a9a779523160",
+      "key": "133cb8dfa69fb9d83555a077a4b407e62506e20cc1549a644d287109eb7af15d",
+      "matching": "4329f41f9bec965ddea744322cdd1eae50247f6ce2b8001715eaab8ec9c39381",
+      "measurements": [
+        {
+          "f1": 0.847536231884058,
+          "matches": 1462,
+          "predicted": 1855,
+          "reference": 1595
+        },
+        {
+          "f1": 0.9235145385587863,
+          "matches": 1461,
+          "predicted": 1569,
+          "reference": 1595
+        },
+        {
+          "f1": 0.9305289993626513,
+          "matches": 1460,
+          "predicted": 1543,
+          "reference": 1595
+        },
+        {
+          "f1": 0.933162775823473,
+          "matches": 1459,
+          "predicted": 1532,
+          "reference": 1595
+        },
+        {
+          "f1": 0.9351732991014121,
+          "matches": 1457,
+          "predicted": 1521,
+          "reference": 1595
+        },
+        {
+          "f1": 0.9343679275784028,
+          "matches": 1445,
+          "predicted": 1498,
+          "reference": 1595
+        },
+        {
+          "f1": 0.9302477183833116,
+          "matches": 1427,
+          "predicted": 1473,
+          "reference": 1595
+        },
+        {
+          "f1": 0.9244971974942301,
+          "matches": 1402,
+          "predicted": 1438,
+          "reference": 1595
+        },
+        {
+          "f1": 0.8974881194840462,
+          "matches": 1322,
+          "predicted": 1351,
+          "reference": 1595
+        },
+        {
+          "f1": 0.7668711656441718,
+          "matches": 1000,
+          "predicted": 1013,
+          "reference": 1595
+        },
+        {
+          "f1": 0.43673668783585734,
+          "matches": 447,
+          "predicted": 452,
+          "reference": 1595
+        }
+      ],
+      "reference": "75ec61c548ccb79116b9a70efc2b98266ebf0cda799ea27a8ad91f6a0fe464f9",
+      "true_scores": "0eb786b2410dc094912aa501fc63e84ca2507fcdc8f9f81fee9edf5ecf210e01"
+    },
+    {
+      "camera_scores": "b35fca7ae6f238640e7ffb44dce3b2675082a319f20f6fb5ad190c65a273559c",
+      "geometry": "e16c4edcf7802a5353b4d2bd83c8eefb0d86be3d88e5698baca4ac289a085e39",
+      "key": "25e9b6de2f37dad5751330607831077126f031da2611a6440312b029212c54ab",
+      "matching": "2c60f7c403ec3bcc0900b1847b9bb47be8babf64bfc2c46ee159a387ca37b0bc",
+      "measurements": [
+        {
+          "f1": 0.7848568790397045,
+          "matches": 1700,
+          "predicted": 2546,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9345794392523364,
+          "matches": 1700,
+          "predicted": 1852,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9563994374120957,
+          "matches": 1700,
+          "predicted": 1769,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9585565266422329,
+          "matches": 1700,
+          "predicted": 1761,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9590742308777872,
+          "matches": 1699,
+          "predicted": 1757,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9600905745825078,
+          "matches": 1696,
+          "predicted": 1747,
+          "reference": 1786
+        },
+        {
+          "f1": 0.959386537915365,
+          "matches": 1689,
+          "predicted": 1735,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9561981105067278,
+          "matches": 1670,
+          "predicted": 1707,
+          "reference": 1786
+        },
+        {
+          "f1": 0.9294777220419003,
+          "matches": 1575,
+          "predicted": 1603,
+          "reference": 1786
+        },
+        {
+          "f1": 0.8666035950804163,
+          "matches": 1374,
+          "predicted": 1385,
+          "reference": 1786
+        },
+        {
+          "f1": 0.7217453505007153,
+          "matches": 1009,
+          "predicted": 1010,
+          "reference": 1786
+        }
+      ],
+      "reference": "54c5bda80f18e9a0551c0f8693a3c8d7fe09a56bb10bae4c1c14733c5e0cf47c",
+      "true_scores": "8d4b13e17c30d3a08b7bb0a91b6a08b53c9f3b72ff49c9f1448c8f5afb1d72d4"
+    }
+  ],
+  "sample": "3d458f341f0a6cb89bf00bc35f86aeb6c04bafba1262c4f90342563aba91fa86",
+  "stage": "calibration",
+  "temperatures": [
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "thresholds": [
+    {
+      "f1": 0.7830454092841675,
+      "matches": 99085,
+      "predicted": 141742,
+      "reference": 111334,
+      "threshold": 0.1
+    },
+    {
+      "f1": 0.8727932071466478,
+      "matches": 98678,
+      "predicted": 114786,
+      "reference": 111334,
+      "threshold": 0.16
+    },
+    {
+      "f1": 0.8882496686173906,
+      "matches": 98506,
+      "predicted": 110464,
+      "reference": 111334,
+      "threshold": 0.22
+    },
+    {
+      "f1": 0.8938600277127865,
+      "matches": 98376,
+      "predicted": 108781,
+      "reference": 111334,
+      "threshold": 0.28
+    },
+    {
+      "f1": 0.896817496917949,
+      "matches": 98206,
+      "predicted": 107676,
+      "reference": 111334,
+      "threshold": 0.34
+    },
+    {
+      "f1": 0.8982634142761474,
+      "matches": 97917,
+      "predicted": 106680,
+      "reference": 111334,
+      "threshold": 0.4
+    },
+    {
+      "f1": 0.8978244408739173,
+      "matches": 97229,
+      "predicted": 105254,
+      "reference": 111334,
+      "threshold": 0.46
+    },
+    {
+      "f1": 0.8875051108406217,
+      "matches": 94423,
+      "predicted": 101449,
+      "reference": 111334,
+      "threshold": 0.52
+    },
+    {
+      "f1": 0.8471431041723277,
+      "matches": 85733,
+      "predicted": 91071,
+      "reference": 111334,
+      "threshold": 0.58
+    },
+    {
+      "f1": 0.7195487119674319,
+      "matches": 64160,
+      "predicted": 67000,
+      "reference": 111334,
+      "threshold": 0.64
+    },
+    {
+      "f1": 0.45450352144189793,
+      "matches": 33009,
+      "predicted": 33919,
+      "reference": 111334,
+      "threshold": 0.7
+    }
+  ]
+}
