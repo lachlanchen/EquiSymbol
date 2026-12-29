@@ -103,6 +103,8 @@ def runtime_files():
             z.S / n
             for n in (
                 "session.py",
+                "library.py",
+                "index.py",
                 "alignment.py",
                 "runtime.py",
                 "pages.py",

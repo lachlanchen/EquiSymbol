@@ -14,7 +14,7 @@ from time import perf_counter
 from radial.ilm.tokens import Pieces, lexicon
 from equisymbol.visible_reply import Carrier
 
-from . import companion, alignment
+from . import companion, alignment, library
 from .pages import sha
 from .runtime import Envelope, Reader, HOME
 
@@ -69,7 +69,14 @@ class Session:
         return ("extract", "wide", "guided", "whole", "compare", "ask", "illustrate")
 
     def page(self, source):
+        """Open a page, local PDF or folder of page images for reuse."""
         with self.lock:
+            if isinstance(source, library.Volume):
+                if source.stamp != self.eye.stamp:
+                    raise ValueError("Volume and reader differ")
+                return source
+            if library.is_volume(source):
+                return library.Volume.open(self.eye, source)
             return self.eye.page(source)
 
     def ask(self, question, *, page=None, mode=None):
@@ -134,7 +141,13 @@ class Session:
         ), assets
 
     def _page(self, page, question, mode):
+        search = {}
+        if library.is_volume(page):
+            document = self.page(page)
+            search["volume"], page = document.select(self.eye, question)
         reply = self.eye.ask(question, page=page)
+        if search and search["volume"]["query"] != reply.question.key:
+            raise ArithmeticError("The question changed after searching")
         evidence = reply.export(full=True)
         answers = {}
         assets = dict(evidence.files)
@@ -145,7 +158,7 @@ class Session:
                 trace_reply(self.eye, reply, record, files)
                 answers[key] = record
                 assets.update({f"{key}-{k}": v for k, v in files.items()})
-        return dict(evidence=evidence.record, written=answers), assets
+        return dict(evidence=evidence.record, written=answers, **search), assets
 
 
 @contextmanager

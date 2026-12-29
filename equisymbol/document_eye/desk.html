@@ -41,7 +41,7 @@
           <div class="head">
             <label data-t="page" for="pageType">Document</label>
             <select id="pageType" aria-label="Document format">
-              <option value="file" data-t="file">Image or glyphs</option>
+              <option value="file" data-t="document">PDF, image or glyphs</option>
               <option value="text" data-t="text">Text</option>
               <option value="ids" data-t="ids">Token IDs</option>
               <option id="alone" value="none" data-t="none">No document</option>
@@ -49,7 +49,7 @@
           </div>
           <div id="pageBox" class="field">
             <label id="drop" class="file drop">
-              <input type="file" id="pageFile" accept="image/png,image/jpeg,image/webp,.eqg" />
+              <input type="file" id="pageFile" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf,.eqg" />
               <img id="preview" alt="" hidden />
               <span id="invite">
                 <svg width="29" height="32" viewBox="0 0 29 32" aria-hidden="true">
@@ -60,9 +60,9 @@
                     fill="none"
                   />
                 </svg>
-                <b data-t="drop">Choose, drop or paste a page</b></span
+                <b data-t="drop">Choose a file or paste a page</b></span
               >
-              <span id="pageName">PNG · JPEG · WebP · EQG</span>
+              <span id="pageName">PDF · PNG · JPEG · WebP · EQG</span>
             </label>
             <textarea
               id="pageInput"
@@ -74,7 +74,7 @@
             <label id="reuseBox" class="check"
               ><input type="checkbox" id="reuse" />
               <span data-t="reuse"
-                >Keep this photo in memory for two minutes for follow-up questions</span
+                >Keep this document in memory for two minutes for follow-up questions</span
               ></label
             >
           </div>

@@ -41,7 +41,11 @@ def arguments(argv=None):
         opts.add_argument(
             "--" + part + "-file",
             type=Path,
-            help="Photograph, screenshot or glyph stream (.eqg)",
+            help=(
+                "Image, trusted PDF, image folder or glyph stream (.eqg)"
+                if part == "page"
+                else "Question image or glyph stream (.eqg)"
+            ),
         )
         opts.add_argument(
             "--" + part + "-ids",
@@ -110,6 +114,10 @@ def main(argv=None):
                 k: e[k] for k in ("stop", "readback_kind", "readback")
             }
             summary["page_clipped"] = e["source"]["clipped"]
+            if "volume" in r:
+                summary["volume"] = {
+                    k: r["volume"][k] for k in ("selected", "pages", "method", "ties")
+                }
             for name, w in r["written"].items():
                 summary[name] = {k: w["answer"][k] for k in ("valid", "stop", "text")}
         print(json.dumps(summary, ensure_ascii=False))

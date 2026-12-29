@@ -13,11 +13,12 @@ const zh = {
   page: "资料",
   q: "问题",
   file: "图像或字形流",
+  document: "PDF、图像或字形流",
   text: "文字",
   ids: "原生词元编号",
   none: "不附资料",
   drop: "选择、拖入或粘贴页面",
-  reuse: "在内存中保留这张图片两分钟，方便继续提问",
+  reuse: "在内存中保留这份资料两分钟，方便继续提问",
   mode: "阅读方式",
   action: "阅读",
   waiting: "在这里查看阅读结果",
@@ -151,7 +152,11 @@ function layout() {
     $(side + "Input").placeholder = prompts()[$(side + "Type").value === "ids" ? "ids" : side];
   }
   $("questionName").textContent = custom.question?.name || prompts().file;
-  $("explain").textContent = options()[reading()][1];
+  const pdf = format() === "file" && custom.page?.name.toLowerCase().endsWith(".pdf");
+  $("explain").textContent = options()[reading()][1] + (pdf ? tr(
+    " The reader searches up to 512 pages by sight. Use a trusted, unlocked PDF. The first reading can take several minutes.",
+    " 最多支持 512 页。请使用可信、无密码的 PDF。首次扫描全书可能需要几分钟。",
+  ) : "");
   $("action").textContent = running
     ? tr("Reading…", "阅读中…")
     : alone
@@ -178,8 +183,8 @@ function language() {
 function error(kind) {
   const msg = {
     size: tr(
-      "Choose an image or EQG of at most 32 MiB.",
-      "请选择不超过 32 MiB 的图像或字形流。",
+      "Choose a file of at most 32 MiB.",
+      "请选择不超过 32 MiB 的文件。",
     ),
     offline: tr(
       "Could not reach the local reader. Check the running program.",
@@ -215,17 +220,18 @@ function receive(side, file) {
   clearOutputs();
   error(null);
   const eqg = file.name.toLowerCase().endsWith(".eqg");
+  const pdf = side === "page" && file.name.toLowerCase().endsWith(".pdf");
   if (!file.size || file.size > 32 * 1024 * 1024) {
     error("size");
     return;
   }
-  if (!eqg && !["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+  if (!eqg && !pdf && !["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
     error("input");
     return;
   }
   if (side === "page") {
     if (picture) URL.revokeObjectURL(picture);
-    picture = eqg ? null : URL.createObjectURL(file);
+    picture = eqg || pdf ? null : URL.createObjectURL(file);
     if (picture) $("preview").src = picture;
     else $("preview").removeAttribute("src");
     $("preview").hidden = !picture;
@@ -356,6 +362,20 @@ function render(payload) {
     make("span", payload.seconds.toFixed(2) + " s", "tag"),
   );
   root.append(header);
+  if (r.volume) {
+    const v = r.volume;
+    const part = section(tr("Selected page", "定位到的页面"), v.selected + " / " + v.pages);
+    const nearby = v.order.slice(1, 4).join(", ");
+    if (nearby) part.append(make("p", tr("Also ranked highly · ", "其他候选页 · ") + nearby));
+    if (!v.matches || v.ties > 1) warning(part, tr(
+      "The page choice is uncertain. Check this page before using the answer.",
+      "选页依据不足，请先核对原文。"
+    ));
+    if (v.clipped_pages) warning(part, tr(
+      "Some pages exceeded the mark limit and were searched in part.",
+      "部分页面的字形数量超出上限，检索仅涵盖部分内容。"
+    ));
+  }
   if (payload.observation_reused)
     root.append(
       make(
@@ -593,7 +613,8 @@ async function submit(event) {
   running = true;
   $("controls").disabled = $("reset").disabled = $("language").disabled = true;
   layout();
-  waiting(tr("Reading…", "阅读中…"));
+  const pdf = format() === "file" && custom.page?.name.toLowerCase().endsWith(".pdf");
+  waiting(pdf ? tr("Searching the rendered pages…", "正在逐页检索…") : tr("Reading…", "阅读中…"));
   try {
     const [question, page] = await Promise.all([payload("question"), payload("page")]);
     const reuse = page?.kind === "photo" && $("reuse").checked;
@@ -633,7 +654,7 @@ $("reset").onclick = () => {
   $("preview").removeAttribute("src");
   $("preview").hidden = true;
   $("invite").hidden = false;
-  $("pageName").textContent = "PNG · JPEG · WebP · EQG";
+  $("pageName").textContent = "PDF · PNG · JPEG · WebP · EQG";
   layout();
   $("questionInput").focus();
 };
