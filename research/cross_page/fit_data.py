@@ -124,7 +124,17 @@ def run(teacher, rows, stamp):
     basis = original.state(teacher, room)
     initial = c.digest(basis.cpu().numpy().tobytes())
     pre = nav.read("preflight", stamp)
-    assert pre["basis"] == initial
+    # The earlier convolution ran with the default cuDNN TF32 flag.
+    # Verify its exact original basis separately. Score the new course and
+    # its control with FP32 for both convolution and matrix multiplication.
+    assert not torch.backends.cudnn.allow_tf32
+    with torch.backends.cudnn.flags(enabled=True, allow_tf32=True):
+        old = original.state(teacher, original.base())
+        confirmed = c.digest(old.cpu().numpy().tobytes())
+    assert confirmed == pre["basis"], (initial, confirmed, pre["basis"])
+    delta = float((old - basis).abs().max())
+    assert delta < 0.1 and not torch.backends.cudnn.allow_tf32
+    del old
     lang = room.reader.language.eval().requires_grad_(False)
     required = dict(
         total=sum(p.numel() for p in room.reader.parameters()),
@@ -194,6 +204,8 @@ def run(teacher, rows, stamp):
         storage="float16",
         precision="float32",
         basis=initial,
+        original_basis=confirmed,
+        max_basis_change=delta,
         files={path: digest},
     )
 
