@@ -11,11 +11,30 @@ from pathlib import Path
 from threading import RLock
 from time import perf_counter
 
-from radial.ilm.tokens import Pieces
+from radial.ilm.tokens import Pieces, lexicon
+from equisymbol.visible_reply import Carrier
 
-from . import companion
+from . import companion, alignment
 from .pages import sha
 from .runtime import Envelope, Reader, HOME
+
+
+def trace_reply(model, reply, record, files):
+    started = perf_counter()
+    tape = Carrier.receive(lexicon(), files["written.eqg"])
+    if tape.corrections:
+        raise ArithmeticError("Damaged writer response")
+    engine = alignment.Evidence(reply.source.view.marks, model.labels)
+    trace = engine.match(
+        tape.characters, reply.posterior[:, 0], complete=record["answer"]["valid"]
+    )
+    details, marks = alignment.verify_ink(reply.source, trace)
+    record["trace"] = dict(
+        details,
+        seconds=perf_counter() - started,
+        files={k: sha(blob) for k, blob in marks.items()},
+    )
+    files.update(marks)
 
 
 def one(value):
@@ -123,6 +142,7 @@ class Session:
             for key in ("wide", "guided") if mode == "compare" else (mode,):
                 written = companion.respond(self.writer, reply, mode=key)
                 record, files = written.export()
+                trace_reply(self.eye, reply, record, files)
                 answers[key] = record
                 assets.update({f"{key}-{k}": v for k, v in files.items()})
         return dict(evidence=evidence.record, written=answers), assets

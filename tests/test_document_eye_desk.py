@@ -68,6 +68,7 @@ def test_single_contract(monkeypatch, tmp_path):
         )
 
     monkeypatch.setattr(session.companion, "respond", written)
+    monkeypatch.setattr(session, "trace_reply", lambda *args: None)
     result = full.ask("q", page="source", mode="compare")
     assert set(result.record["written"]) == {"guided", "wide"}
     result.save(tmp_path / "out")

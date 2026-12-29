@@ -447,6 +447,56 @@ function render(payload) {
         [name + "-written.eqg"]: tr("Save reply glyphs", "保存回答字形"),
         [name + "-written.png"]: "PNG",
       });
+      if (w.trace) {
+        const t = w.trace,
+          count = t.sites.length,
+          n = t.offsets.length;
+        if (t.reason) {
+          warning(
+            part,
+            tr("This reply could not be traced to the source.", "本次回答无法与原文对齐。"),
+          );
+        } else {
+          const line =
+            tr("Possible source matches", "可能对应的原字形") + " · " + count + " / " + n;
+          part.append(make("p", line));
+          if (t.missing.length) {
+            const gap =
+              t.missing
+                .slice(0, 16)
+                .map((n) => n + 1)
+                .join(", ") + (t.missing.length > 16 ? " …" : "");
+            warning(
+              part,
+              tr("No clear match for reply positions ", "下列回答字形的位置未找到清晰匹配 ") +
+                gap,
+            );
+          }
+          if (count) {
+            const panel = details(tr("Check where the words appear", "核对回答对应的原文"));
+            panel.append(
+              make(
+                "p",
+                tr(
+                  "Only the matched marks are shown. A spelling match alone does not confirm the answer.",
+                  "仅展示匹配的字形。字形吻合不代表答案正确。",
+                ),
+              ),
+            );
+            figure(panel, name + "-marks.png", tr("Matched source marks", "匹配的原字形"));
+            figure(
+              panel,
+              name + "-matches.png",
+              tr("Locations proposed for this reply", "本次回答可能对应的位置"),
+              "view",
+            );
+            downloads(panel, {
+              [name + "-marks.eqg"]: tr("Save matched glyphs", "保存匹配的字形"),
+              [name + "-matches.png"]: tr("Save locations", "保存标注图"),
+            });
+          }
+        }
+      }
       const d = details(tr("Page shown to the writer", "查看模型看到的画面"));
       figure(d, name + "-view.png", options()[name][0], "view");
       downloads(d, {

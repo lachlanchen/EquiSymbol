@@ -97,7 +97,15 @@ def visible(reply, folder, name):
     for method in ("wide", "guided"):
         keep.update(
             method + "-" + k
-            for k in ("written.png", "written.eqg", "view.png", "decisions.eqg")
+            for k in (
+                "written.png",
+                "written.eqg",
+                "view.png",
+                "decisions.eqg",
+                "marks.eqg",
+                "marks.png",
+                "matches.png",
+            )
         )
     for key, raw in assets.items():
         if key in keep:
@@ -178,6 +186,20 @@ def checks(tab, root, writer):
                 arm["rectangles"],
                 packet(assets[key + "eqg"]),
             )
+            trace = arm["trace"]
+            if trace["sites"]:
+                cells = packet(assets["source.eqg"]).take(trace["sites"])
+                runtime.verify(
+                    assets[name + "-marks.eqg"],
+                    assets[name + "-marks.png"],
+                    trace["cuts"],
+                    cells,
+                )
+                assert trace["rectangles"] == [
+                    data["source"]["rectangles"][j] for j in trace["sites"]
+                ]
+            else:
+                assert name + "-marks.eqg" not in assets
             result[name] = score(
                 a["text"], case["expected"], a["valid"], case["numeric"]
             )
