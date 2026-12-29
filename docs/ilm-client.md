@@ -22,6 +22,20 @@ tools/ilm-read 'What is the title?' --mode discuss \
 
 Use `--mode extract` with a page for the small native reader. This also works with a CPU server started with `tools/ilm --cpu`. Its quotation consists of the selected marks. The text is an optical estimate. The writer can also inspect the whole page with `--mode wide` or a close view of selected lines with `--mode guided`. These replies contain newly written marks and may disagree with the page. The companion uses an 8B Qwen3-VL backbone. See the [comparison of the three approaches](../evidence/stream-v1/document-desk/).
 
+## Read two pages together
+
+For a table on one sheet and its notes on another, choose **Two pages by number** after opening a PDF or selecting a book. Use the physical page numbers in the file. The view keeps both sheets intact in document order. Open the preview to check the small print. The writer has the same visual budget as for a single page, so closely spaced marks can merge.
+
+```bash
+tools/ilm-read 'Which result on these pages measures reading accuracy?' \
+  --mode discuss --document paper/visual-language/nature.pdf --pages 3 4 \
+  --follow 'Which samples were used?' --out comparison
+```
+
+From Python, use `reader.ask(question, path, spread=[3, 4], mode="discuss")`. The same sheets remain in view for `reader.follow(...)`. The two page numbers are in `reply.summary()["pages"]`. In `reply.record["citation"]["sheets"]`, each original raster has a pixel hash and a rectangle in the combined view. The `page` field names the first sheet for older clients.
+
+With `tools/ilm --search-pdf`, you can also try `--spread two` for the highest two individual scores or `--spread pair` for the highest joint direction. Each method sees a picture of your question. Both can omit the pages you need. Check the two addresses before trusting a reply. The server can reuse one PDF's visual index for up to two minutes between requests. See [how the two choices are tested](../evidence/stream-v1/reading-spreads/protocol.md).
+
 ## Python
 
 ```python

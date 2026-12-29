@@ -85,6 +85,15 @@
             <span id="filename"></span
             ><button class="clear" id="remove" type="button" data-word="remove">Remove</button>
           </div>
+          <div id="spreadRow" hidden>
+            <label for="spread" data-word="view">View</label>
+            <select id="spread">
+              <option value="single" data-word="one">One page</option>
+              <option value="manual" data-word="manual">Two pages by number</option>
+              <option value="two" data-word="top">Top two · preview</option>
+              <option value="pair" data-word="pair">Joint search · preview</option>
+            </select>
+          </div>
           <div id="pageRow" hidden>
             <label for="number" data-word="page">Page</label
             ><input
@@ -95,6 +104,8 @@
               id="number"
               placeholder="Auto"
             />
+            <label for="second" data-word="and" id="join" hidden>and</label>
+            <input type="number" min="1" step="1" inputmode="numeric" id="second" hidden />
             <span id="total"></span>
           </div>
         </div>

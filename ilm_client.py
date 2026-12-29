@@ -164,6 +164,7 @@ class Reply:
             complete=self.complete,
             book=doc.get("book"),
             page=doc.get("number"),
+            **({"pages": doc["numbers"]} if "numbers" in doc else {}),
             seconds=self.seconds,
             glyphs=self.stem + ".eqg" if self.glyphs else None,
             picture=self.stem + ".png" if self.picture else None,
@@ -306,6 +307,7 @@ class Reader:
         mode="auto",
         book=None,
         page=None,
+        spread=None,
         edition=None,
     ):
         if document is not None and book is not None:
@@ -331,6 +333,25 @@ class Reader:
             if not isinstance(page, int) or isinstance(page, bool) or page < 1:
                 raise ValueError("Page numbers start at one")
             scope["page"] = page
+        if spread is not None:
+            if page is not None or (pdf is None and book in (None, "*")):
+                raise ValueError("Use a PDF or one volume and choose two pages")
+            if isinstance(spread, str):
+                if spread not in ("pair", "two") or pdf is None:
+                    raise ValueError(
+                        "Automatic spread search needs a PDF and a search method"
+                    )
+            elif not (
+                isinstance(spread, (tuple, list))
+                and len(spread) == 2
+                and all(
+                    isinstance(i, int) and not isinstance(i, bool) and i >= 1
+                    for i in spread
+                )
+                and spread[0] != spread[1]
+            ):
+                raise ValueError("Use two different page numbers starting at one")
+            scope["spread"] = spread
         if edition is not None:
             if document is not None or scope:
                 raise ValueError("Edition already specifies a book")
@@ -395,7 +416,20 @@ def main(argv=None):
         "--book", help="A library name or '*' to search all installed books"
     )
     doc.add_argument("--edition", help="Dictionary or historical edition")
-    parser.add_argument(
+    pages = parser.add_mutually_exclusive_group()
+    pages.add_argument(
+        "--pages",
+        type=int,
+        nargs=2,
+        metavar=("FIRST", "SECOND"),
+        help="Read two different numbered pages together in document order",
+    )
+    pages.add_argument(
+        "--spread",
+        choices=("two", "pair"),
+        help="Experimental PDF search for two sheets by separate ranks or joint direction",
+    )
+    pages.add_argument(
         "--page", type=int, help="Select a numbered PDF page, starting at one"
     )
     parser.add_argument(
@@ -426,6 +460,7 @@ def main(argv=None):
                             "semantic",
                             "plates",
                             "search_pdf",
+                            "spread",
                             "screenshot",
                             "forms",
                         )
@@ -464,6 +499,7 @@ def main(argv=None):
                     mode=args.mode,
                     book=args.book,
                     page=args.page,
+                    spread=args.pages or args.spread,
                     edition=args.edition,
                 )
             )

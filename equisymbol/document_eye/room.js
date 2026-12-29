@@ -13,6 +13,12 @@ const text = {
   formats: "PDF、图片、EQG 或 EQP，可选",
   remove: "移除",
   page: "页码",
+  view: "查看",
+  one: "单页",
+  manual: "指定两页",
+  and: "和",
+  top: "前两页 · 实验",
+  pair: "联合检索 · 实验",
   mode: "阅读方式",
   eyebrow: "视觉语言模型",
   welcome: "看图，读书，或直接提问。",
@@ -214,6 +220,12 @@ function update() {
   const m = $("action").value;
   if (!state.cap || !m) return;
   const book = v !== "" && v !== "*" ? state.cap.books[Number(v)] : null;
+  const automatic = isPDF && state.cap.search_pdf;
+  for (const option of $("spread").options) {
+    if (["pair", "two"].includes(option.value)) option.hidden = option.disabled = !automatic;
+  }
+  if (!automatic && ["pair", "two"].includes($("spread").value)) $("spread").value = "single";
+  const spread = $("spread").value, manual = spread === "manual";
   $("help").textContent = modes()[m][1];
   $("attach").classList.toggle("filled", !!v);
   show("attached", !!state.page);
@@ -248,6 +260,7 @@ function update() {
     v &&
     !printed &&
     state.cap.semantic &&
+    spread === "single" &&
     !["plates", "illustrate"].includes(m) &&
     !$("number").value
   )
@@ -255,7 +268,13 @@ function update() {
       " Book search uses the 2B page encoder.",
       " 书籍检索启用 2B 页面编码器。",
     );
-  if (isPDF && !$("picker").hidden && !v) {
+  if (spread !== "single" && (isPDF || book) && !$("picker").hidden) {
+    $("help").textContent += manual
+      ? t(" Both pages share one view. Check small print at full size.",
+          " 两页合成一个视图。请放大核对小字。")
+      : t(" Experimental search. The document is read in full to find a pair of pages.",
+          " 实验性检索。读取整份文档以寻找两页资料。");
+  } else if (isPDF && !$("picker").hidden && !v) {
     $("help").textContent += $("number").value
       ? t(" Only your chosen page will be rendered.", " 仅读取指定页。")
       : state.cap.search_pdf
@@ -268,10 +287,17 @@ function update() {
             " 首次检索需读取整份文档。指定页码可跳过检索。",
           );
   }
-  show("pageRow", !$("picker").hidden && (isPDF || !!book));
+  const paged = !$("picker").hidden && (isPDF || !!book);
+  show("spreadRow", paged && !!state.cap.spread);
+  show("pageRow", paged && (manual || spread === "single"));
+  for (const id of ["join", "second"]) show(id, manual);
+  $("number").placeholder = manual ? t("First", "首页") : t("Auto", "自动");
+  $("second").placeholder = t("Second", "次页");
   $("total").textContent = book ? "/ " + book.count : "";
-  if (book) $("number").max = book.count;
-  else $("number").removeAttribute("max");
+  for (const id of ["number", "second"]) {
+    if (book) $(id).max = book.count;
+    else $(id).removeAttribute("max");
+  }
   const code = $("format").value;
   show("picked", !!state.question);
   show("words", code !== "file");
@@ -286,7 +312,9 @@ function update() {
     code === "file" ? t("Choose file", "选择文件") : t("Picture or glyphs", "图片或字形");
   show("fresh", !!state.ticket);
   $("scope").textContent =
-    v && !$("picker").hidden
+    paged && spread !== "single"
+      ? t("The two sheets appear in document order with a white gap.", "两页按原书顺序排列，中间留白。")
+      : v && !$("picker").hidden
       ? t(
           "Page ranking can miss. Open the selected page or give its number.",
           "检索可能出错。请查看原页，或指定页码。",
@@ -317,6 +345,8 @@ function start(over = false) {
 function noPage() {
   state.page = null;
   state.reference = null;
+  $("spread").value = "single";
+  $("second").value = "";
   $("page").value = "";
   $("filename").textContent = "";
   $("number").value = "";
@@ -362,6 +392,8 @@ function pick(file, asPage, reference = null) {
   if (asPage) {
     state.page = file;
     state.reference = reference;
+    $("spread").value = "single";
+    $("second").value = "";
     $("filename").textContent = file.name;
     $("number").value = "";
     $("volume").value = "";
@@ -480,14 +512,18 @@ function origin(r, assets) {
     show("origin");
     const selected =
       (p.book ? p.book + " · " : "") +
-      t("Page ", "第 ") +
-      p.number +
+      (p.numbers ? t("Pages ", "第 ") : t("Page ", "第 ")) +
+      (p.numbers ? p.numbers.join(t(" and ", "、")) : p.number) +
       (cn ? " 页" : "") +
       " / " +
       p.count +
       (p.rank?.method === "joint_typed"
         ? t(" · print and text search", " · 视觉与文字联合检索")
-        : p.rank?.method === "picture"
+        : p.rank?.method === "picture_pair"
+          ? t(" · joint search", " · 联合检索")
+          : p.rank?.method === "picture_two"
+            ? t(" · top two", " · 排名前两页")
+            : p.rank?.method === "picture"
           ? t(" · picture search", " · 图像检索")
           : "");
     $("where").textContent =
@@ -911,7 +947,14 @@ async function submit(event) {
         if (!v && !state.page && ["wide", "guided", "extract"].includes(mode))
           throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
-        if (!$("pageRow").hidden && $("number").value) {
+        if (!$("spreadRow").hidden && $("spread").value === "manual") {
+          const ids = ["number", "second"];
+          if (!ids.every((k) => $(k).value && $(k).checkValidity())) throw Error("input");
+          scope.spread = ids.map((k) => Number($(k).value));
+          if (scope.spread[0] === scope.spread[1]) throw Error("input");
+        } else if (!$("spreadRow").hidden && $("spread").value !== "single") {
+          scope.spread = $("spread").value;
+        } else if (!$("pageRow").hidden && $("number").value) {
           if (!$("number").checkValidity()) throw Error("input");
           scope.page = Number($("number").value);
         }
@@ -974,6 +1017,8 @@ $("bookpick").onclick = () => {
   start();
   $("words").focus();
 };
+$("spread").onchange = () => start();
+$("second").oninput = () => start();
 $("number").oninput = () => start();
 $("remove").onclick = () => {
   noPage();

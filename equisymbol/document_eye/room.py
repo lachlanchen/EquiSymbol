@@ -125,6 +125,7 @@ class Workspace:
             about=self.net.about,
             ttl=TTL,
             search_pdf=self.uploaded is not None,
+            spread=True,
             books=books,
             semantic=bool(
                 self.library
@@ -146,6 +147,12 @@ class Workspace:
             from .citation import reopen
 
             return reopen(selection["reference"], self.plates, self.fields)
+        if isinstance(selection, dict) and "spread" in selection:
+            from . import spread_index
+
+            return spread_index.choose(
+                self.net, self.library, self.uploaded, question, page, selection
+            )
         if not isinstance(selection, dict) or selection.keys() - {"book", "page"}:
             raise ValueError("Unexpected scope")
         number = selection.get("page")
@@ -269,7 +276,13 @@ class Workspace:
             retain_pdf=bool(
                 isinstance(page, bytes)
                 and library.is_volume(page)
-                and not (isinstance(selection, dict) and "page" in selection)
+                and not (
+                    isinstance(selection, dict)
+                    and (
+                        "page" in selection
+                        or isinstance(selection.get("spread"), (list, tuple))
+                    )
+                )
             )
         )
         if mode in ("entry", "date"):
@@ -452,10 +465,10 @@ def opened(
                 raise ValueError(
                     "Picture search in a PDF needs the visual encoder on GPU"
                 )
-            from . import loan, open_pdf
+            from . import loan, spread_index
 
             encoder = getattr(room.books, "encoder", None) if room else None
-            uploaded = open_pdf.OpenPDF(
+            uploaded = spread_index.Directory(
                 encoder if encoder is not None else loan.Transient(), TTL
             )
         user = Workspace(model, room, plates, active, uploaded)

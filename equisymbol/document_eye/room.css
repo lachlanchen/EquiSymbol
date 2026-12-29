@@ -246,13 +246,23 @@ select {
 .file span {
   min-width: 0;
 }
+#spreadRow,
 #pageRow {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 0.86rem;
 }
-#number {
+#spreadRow select {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+#pageRow:has(#second:not([hidden])) input {
+  flex: 1;
+  width: 3.7rem;
+}
+#number, #second {
   min-width: 0;
   width: 6rem;
   padding: 7px;
@@ -661,11 +671,12 @@ dialog::backdrop {
     padding: 1px 6px;
     font-size: 0.79rem;
   }
+  #spreadRow,
   #pageRow {
     flex: 1 0 100%;
     font-size: 0.8rem;
   }
-  #number {
+  #number, #second {
     padding: 4px 6px;
   }
   #origin {
