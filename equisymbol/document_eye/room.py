@@ -10,7 +10,7 @@ from pathlib import Path
 from secrets import compare_digest, token_hex
 from time import monotonic
 
-from . import books, conversation, desk, library, pages, runtime, session
+from . import anchors, books, conversation, desk, library, pages, runtime, session
 
 
 PACKAGE = "f7080eb018cb2e3541b9bbaf6cf8484790f1bd71de447f397558a138afe01f07"
@@ -207,6 +207,7 @@ class Workspace:
         previous = self.ticket
         try:
             out = self.talk.ask(question, follow=True)
+            self.source = anchors.attach(self.net.eye, out, self.source)
             out.record["citation"] = self.address
             return self._issue(out, self.talk.ready, started)
         except ValueError as error:
@@ -262,6 +263,11 @@ class Workspace:
             if address is not None and out.record["page"]["rgb"] != address["rgb"]:
                 self.clear()
                 raise ArithmeticError("Reply did not use the selected raster")
+            try:
+                self.source = anchors.attach(self.net.eye, out)
+            except Exception:
+                self.clear()
+                raise
             self.address = address
             out.record["citation"] = address
             keep = self.talk.ready

@@ -148,11 +148,41 @@ def run(browser, work, issues):
     assert system["about"]["writer"] and system["about"]["shelf"] and system["books"]
     capture(tab, work / "home.png")
     cards = {}
+    pages_seen = {}
+
+    def links(record, files):
+        if "page.png" in files:
+            assert record["page"]
+            src = pages.photo(files["page.png"])
+            pages_seen[record["page"]["rgb"]] = src
+        if not record.get("links"):
+            return
+        if "trace" not in record:
+            assert record["links"]["status"] in ("unsupported", "page_limit")
+            return
+        trace = record["trace"]
+        img = pages_seen[record["page"]["rgb"]]
+        assert pages.identity(img) == record["links"]["page"]
+        if trace["sites"]:
+            cells = reader.packet(files["marks.eqg"])
+            assert len(cells) == len(trace["sites"]) == len(trace["rectangles"])
+            for cell, box in zip(cells.cells, trace["rectangles"], strict=True):
+                actual = cell.original().convert("RGB")
+                piece = img.crop(tuple(box))
+                assert piece.size == actual.size and piece.tobytes() == actual.tobytes()
+            room.runtime.verify(
+                files["marks.eqg"], files["marks.png"], trace["cuts"], cells
+            )
+            assert "matches.png" in files
+        else:
+            assert "marks.eqg" not in files
 
     def logged(tag, value):
         assert tag not in cards
         raw, assets = value
         record = raw["record"]
+        if record["mode"] == "discuss":
+            links(record, assets)
         cards[tag] = dict(seconds=raw["seconds"], record=record)
         print(
             tag,
@@ -311,6 +341,7 @@ def main():
         t.R / "browser.py",
         t.R / "layout.py",
         *x.runtime_files(),
+        t.S / "anchors.py",
         t.z.R / "examples.py",
         t.z.R / "check_local.py",
         t.z.R / "browser.py",

@@ -501,6 +501,25 @@ function addResult(parsed, label) {
     };
     buttons.append(keep);
   }
+  if (r.links) {
+    const n = r.trace?.sites.length || 0,
+      total = r.trace?.offsets.length || 0;
+    const msg =
+      r.links.status === "available" && total
+        ? t(
+            n + " of " + total + " marks linked to this page. A match cannot confirm meaning.",
+            "本页匹配 " + n + " / " + total + " 个字形。字形相符不代表语义正确。",
+          )
+        : t("No link to individual page marks was available.", "未能定位到原页字形。");
+    section.append(el("p", msg, "caption"));
+    if (assets["marks.png"]) {
+      const showMarks = el("button", t("Locate on page", "查看原页位置"), "link");
+      showMarks.onclick = () =>
+        view(assets["matches.png"].ref, t("Optical matches", "视觉匹配位置"));
+      section.append(showMarks);
+      proof(section, assets["marks.png"], t("Original matching marks", "匹配到的原始字形"));
+    }
+  }
   const detail = el("details");
   detail.append(el("summary", t("Inspect input and output", "查看输入与输出")));
   if (r.mode === "discuss") {

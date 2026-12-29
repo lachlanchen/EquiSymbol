@@ -40,6 +40,7 @@ class Spy:
 @pytest.fixture
 def reader(monkeypatch):
     monkeypatch.setattr(room.conversation, "Conversation", Spy)
+    monkeypatch.setattr(room.anchors, "attach", lambda *args: None)
     return room.Workspace(NS(writer=object(), shelf=False, about={}, eye=object()))
 
 
@@ -175,3 +176,41 @@ def test_boundary(reader):
         app.workspace.until = 1
         app.service_actions()
         assert reader.ticket is None and not reader.talk.ready
+
+
+def test_restrict_links_to_same_raster():
+    from radial.stream_folio import png
+
+    pic = Image.new("RGB", (60, 90), "blue")
+    key = room.pages.identity(pic)
+    assert room.anchors.rendered(png(pic), key).tobytes() == pic.tobytes()
+    page = NS(stamp=42, validate=lambda: None)
+    saved = room.anchors.Capture(key, page)
+    changed = room.runtime.Envelope(dict(follow=True, page={"rgb": "other"}), {})
+    with pytest.raises(ArithmeticError):
+        room.anchors.attach(NS(stamp=42), changed, saved)
+    with pytest.raises(ArithmeticError):
+        room.anchors.rendered(png(pic), "another")
+    a = room.runtime.Envelope(dict(follow=True, page=dict(rgb=key)), {})
+    assert room.anchors.attach(NS(stamp=42), a, None) is None
+    assert a.record["links"]["status"] == "page_limit"
+
+
+def test_preserve_unmatched_text_when_page_too_large():
+    from radial.stream_folio import png
+
+    pic = Image.new("RGB", (60, 90), "blue")
+    key = room.pages.identity(pic)
+
+    def reject(raw):
+        raise ValueError("page too large")
+
+    reply = room.runtime.Envelope(
+        dict(page=dict(rgb=key), follow=False, answer={"text": "X"}),
+        {"page.png": png(pic)},
+    )
+    assert room.anchors.attach(NS(page=reject), reply, None) is None
+    assert (
+        reply.record["links"]["status"] == "unsupported"
+        and reply.record["answer"]["text"] == "X"
+    )
