@@ -1,0 +1,7 @@
+# Can the screenshot update work in the ordinary application?
+
+Only [Image](delivery.json) qualified for use. Test the exact delivered reader in the running workstation server. Use the existing two public programme notices and the three existing Chinese questions in their original order. Each question names a scheduled class. The time, room and instructor change between notices. These are repeated examples outside the training comparison.
+
+Use the browser to submit all six photographs and questions. Repeat the first request through the command line, native token identifiers and a question packet with its symbol labels removed. Each channel must return the same glyph stream, pixels and actual stop for identical source and question pixels. Verify the identity of the view sent to the writer. Also repeat the first request through the regular full-page reader before and after the specialist. Keep the browser capture and the glyphs for the first request on each notice, even on error.
+
+Give the six original [notice scores](../../../research/document_eye/browser.py) and the number of questions with both versions correct. The other calls check the application, without adding independent observations. One CPU core for the foreground client and one user on the existing GPU reader. At most 8 GiB, zero process swap and 40 minutes for the client. Do not change the model or the application decision based on this diagnostic.
