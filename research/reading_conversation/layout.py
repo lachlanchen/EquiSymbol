@@ -17,10 +17,14 @@ def static_page():
         books=[{"name": "Bound volume", "count": 31}],
         ttl=120,
         plates=False,
+        fields=[],
+        spread=True,
+        search_pdf=True,
     )
     ui = SimpleNamespace(
         features=lambda: features,
         library=True,
+        uploaded=None,
         clear=lambda: None,
         until=0,
         net=SimpleNamespace(about={}),
@@ -72,10 +76,15 @@ def check(browser, url, out):
         page.locator("#bookpick").click()
         assert page.locator("#volume").input_value() == "*"
         page.locator("#volume").select_option("0")
+        page.locator("#spread").select_option("manual")
         page.locator("#number").fill("15")
+        page.locator("#second").fill("18")
         page.locator("#locale").click()
         assert page.locator("#number").input_value() == "15"
+        assert page.locator("#second").input_value() == "18"
+        audit(page)
         page.locator("#reset").click()
+        assert not page.locator("#second").is_visible()
         assert not page.locator("#volume").input_value()
         page.locator("#action").select_option("illustrate")
         assert not page.locator("#attach").is_visible()
