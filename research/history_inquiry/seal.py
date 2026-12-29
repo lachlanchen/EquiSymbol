@@ -7,6 +7,7 @@ import sys
 
 from equisymbol.document_eye import pages, plate_index, book_plates
 from equisymbol.visual_dialogue import ink
+from research import stream_plate_sources as reservation
 from research.book_history import seal as earlier, directory
 from research.book_history.study import ed
 from research.reading_glance import seal as wide
@@ -84,12 +85,21 @@ def verify_sheet(doc, index, i, k, j, physical, archive, used, query, must_write
     return count
 
 
+def authenticate(indexed, source, meta):
+    """Both conventions identify these precise pixels, with different headers."""
+    assert indexed.mode == "L" and list(indexed.size) == source["size"]
+    assert reservation.signature(indexed) == source["raster"]
+    assert c.digest(reservation.encode(indexed)) == source["png"]
+    assert pages.identity(indexed) == meta["raster"]
+
+
 def main(pin):
     tick, binding = t.begin(
         STAGE,
         t.R / "seal.py",
         t.path(write.STAGE),
         directory.h.path("directory"),
+        "research/stream_plate_sources.py",
         "research/book_history/seal.py",
         "research/book_history/directory.py",
         "research/reading_glance/seal.py",
@@ -128,7 +138,8 @@ def main(pin):
             )
             assert set(a) == set(t.PRETTY)
             assert set(row["actual"]) == {str(j) for j in a.values() if j is not None}
-            assert index.by_id[k, a["given"]]["record"]["raster"] == s["raster"]
+            page = plate_index.picture(books[k], a["given"])
+            authenticate(page, s, index.by_id[k, a["given"]]["record"])
             for j, x in row["actual"].items():
                 assert x["address"]["pdf"] == info["pdf"][k]
                 tally.update(
