@@ -97,6 +97,13 @@ const modes = () => ({
       "自研阅读模型选择重点区域。可查看模型所见的内容，检查有无遗漏。",
     ),
   ],
+  compose: [
+    t("Write from a Chinese passage", "中文原生字形作答"),
+    t(
+      "Research model. Paste a short passage or add a picture or glyph strip. Keep passage and question within 509 marks, question within 128. The output is a picture. Check every answer.",
+      "实验模型。粘贴短文或添加图片、字形流。原文与问题共限 509 字，问题限 128 字。输出是字形图像，请核对答案。",
+    ),
+  ],
   extract: [
     t("Select a quote", "摘录原文"),
     t(
@@ -159,6 +166,10 @@ function describe() {
     cover = $("volume").value;
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
+    if (k === "compose") {
+      if (c.compose) opt("action", k, name);
+      continue;
+    }
     if (k === "inquiry") {
       if (c.inquiry?.length) opt("action", k, name);
       continue;
@@ -241,9 +252,9 @@ function followText() {
   }
 }
 function update() {
-  const v = $("volume").value,
-    isPDF = !!state.page?.name.toLowerCase().endsWith(".pdf");
   const m = $("action").value;
+  const v = m === "compose" ? "" : $("volume").value,
+    isPDF = m !== "compose" && !!state.page?.name.toLowerCase().endsWith(".pdf");
   if (!state.cap || !m) return;
   const book = v !== "" && v !== "*" ? state.cap.books[Number(v)] : null;
   const automatic = isPDF && state.cap.search_pdf;
@@ -342,13 +353,14 @@ function update() {
     if (book) $(id).max = book.count;
     else $(id).removeAttribute("max");
   }
-  const lookup = printed || ["illustrate", "plates", "inquiry"].includes(m);
+  const lookup = printed || ["illustrate", "plates", "inquiry", "compose"].includes(m);
   const short = {
     entry: t("Look up an English word.", "查找英文词条。"),
     date: t("When was the word recorded?", "这个词见于哪个年代？"),
     illustrate: t("Open the illustrated dictionary.", "查阅图解字典。"),
     plates: t("Trace a Chinese character.", "查看汉字的历史字形。"),
     inquiry: t("Read an illustrated entry.", "查阅图文词条。"),
+    compose: t("Write one mark at a time.", "逐个字形书写答案。"),
     extract: t("Find a passage on the page.", "从页面中摘录原文。"),
   };
   document.querySelector("#hello h1").textContent = short[m] || t("Ask in words or pictures.", text.welcome);
@@ -553,7 +565,99 @@ function links(root, assets, keys) {
   if (box.childElementCount) root.append(box);
   return box;
 }
+function shapeTrace(section, r, assets) {
+  const trace = r.trace.slice(0, -1);
+  section.append(el("p", t(
+    "Native writer · inspect each mark below. The strongest route can share its vote with other routes. Its weight measures a writing choice, not factual accuracy.",
+    "自研模型 · 可逐字查看下方标记。同一字形可能来自多条路径，这里显示最强的一条。概率描述模型如何书写，不能判断答案是否属实。",
+  ), "caption"));
+  if (!trace.length) return;
+  const deck = el("div", null, "shape-deck");
+  const heading = el("div", null, "shape-title");
+  const thumb = el("canvas");
+  thumb.width = thumb.height = 60;
+  thumb.setAttribute("aria-hidden", "true");
+  const line = el("div");
+  const readout = el("strong");
+  const weights = el("div", null, "caption");
+  readout.setAttribute("aria-live", "polite");
+  line.append(readout, weights);
+  const sheet = el("canvas");
+  sheet.className = "shape-source";
+  const bar = el("input");
+  bar.type = "range";
+  bar.min = 1;
+  bar.max = trace.length;
+  bar.step = 1;
+  bar.value = 1;
+  bar.setAttribute("aria-label", t("Choose an output glyph", "选择输出字形"));
+  function move(dx) {
+    const index = Math.max(1, Math.min(trace.length, Number(bar.value) + dx));
+    bar.value = index;
+    paint();
+  }
+  function button(glyph, label, offset) {
+    const b = el("button", glyph);
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    b.onclick = () => move(offset);
+    return b;
+  }
+  const prev = button("‹", t("Previous glyph", "上一个字形"), -1);
+  const next = button("›", t("Next glyph", "下一个字形"), 1);
+  heading.append(thumb, line, prev, next);
+  bar.oninput = () => move(0);
+  deck.append(heading, bar, sheet);
+  section.append(deck);
+  const pics = {};
+  for (const name of ["source", "question", "answer"]) {
+    const im = new Image();
+    pics[name] = im;
+    im.onload = paint;
+    im.src = assets[name + ".png"].ref;
+  }
+  function paint() {
+    const i = Number(bar.value) - 1;
+    const a = trace[i], code = a.op;
+    const label = code === "draw" ? t("Drawn from the bank", "从字形库写出")
+      : code === "continue" ? t("Follow the next mark", "沿原文续写")
+      : t("Copy from a position", "从所选位置复制");
+    const name = a.field === "question" ? t("question", "问题") : t("passage", "原文");
+    readout.textContent = (i + 1) + " / " + trace.length + " · " + label +
+      (a.field ? " · " + name + " " + (a.index + 1) : "");
+    weights.textContent = t("Mark probability ", "字形概率 ") + (100*a.mass).toFixed(1) +
+      t("% · this route’s share ", "% · 该路径占比 ") + (100*a.component/a.mass).toFixed(1) + "%";
+    prev.disabled = !i;
+    next.disabled = i + 1 === trace.length;
+    const art = pics.answer;
+    if (art?.naturalWidth) {
+      const ctx = thumb.getContext("2d");
+      const [x,y,u,v] = a.rect, w = u-x, h = v-y;
+      const s = 52/Math.max(w,h);
+      ctx.clearRect(0,0,60,60);
+      ctx.drawImage(art,x,y,w,h,(60-s*w)/2,(60-s*h)/2,s*w,s*h);
+    }
+    const src = pics[a.field];
+    sheet.hidden = !src?.naturalWidth;
+    if (sheet.hidden) return;
+    const [x,y,u,v] = a.box;
+    const vw=Math.min(src.width,Math.max(480,8*(u-x)));
+    const vh=Math.min(src.height,Math.max(116,3*(v-y)));
+    const x0=Math.max(0,Math.min(src.width-vw, Math.round((x+u-vw)/2)));
+    const y0=Math.max(0,Math.min(src.height-vh, Math.round((y+v-vh)/2)));
+    sheet.width = vw;
+    sheet.height = vh;
+    sheet.setAttribute("aria-label", t("Original in ", "字形所在位置 · ") + name + " " + (a.index+1));
+    const ctx = sheet.getContext("2d");
+    ctx.drawImage(src,x0,y0,vw,vh,0,0,vw,vh);
+    ctx.strokeStyle="#b04b14";
+    ctx.lineWidth=2;
+    ctx.strokeRect(x-x0+1,y-y0+1,u-x-2,v-y-2);
+  }
+  paint();
+}
 function identity(r) {
+  if (r.mode === "compose") return ["answer", null, r.stop, r.complete];
   if (r.format === "EquiSymbol/PrintedField/1")
     return ["answer", null, r.stop, r.status === "ready"];
   if (r.mode === "discuss") return ["written", r.answer.text, r.answer.stop, r.answer.valid];
@@ -572,6 +676,7 @@ function identity(r) {
 function origin(r, assets) {
   const p = r.citation,
     doc =
+      (r.mode === "compose" && assets["source.png"]) ||
       (r.mode === "inquiry" && assets["original.png"]) ||
       assets["page.png"] ||
       assets["selection.png"] ||
@@ -832,6 +937,7 @@ function addResult(parsed, label) {
       ),
     );
   }
+  if (mode === "compose") shapeTrace(section, r, assets);
   if (answer) section.append(el("div", answer, "excerpt"));
   if (mode === "inquiry") {
     if (r.illustrations) {
@@ -893,6 +999,11 @@ function addResult(parsed, label) {
   }
   if (r.answer?.feedback) detail.append(el("p", t("Stopped by ", "结束方式 ") + stop, "caption"));
   proof(detail, assets["question.png"], t("Pictured question", "图像化问题"));
+  if (mode === "compose") {
+    proof(detail, assets["source.png"], t("Pictured passage", "原文字形"));
+    proof(detail, assets["source-marked.png"], t("Marks copied from the passage", "从原文复制的字形"));
+    proof(detail, assets["question-marked.png"], t("Marks copied from the question", "从问题复制的字形"));
+  }
   if (mode === "inquiry") {
     proof(detail, assets["history.png"], t("Drawing stream", "字形流"));
     proof(detail, assets["original.png"], t("Full original page", "完整原页"));
@@ -1043,7 +1154,7 @@ async function submit(event) {
     }
     const scope = {},
       obj = { question: q },
-      v = $("volume").value;
+      v = mode === "compose" ? "" : $("volume").value;
     let pdf = null;
     if (state.ticket) {
       obj.room = "follow";
@@ -1057,7 +1168,7 @@ async function submit(event) {
         if (!$("matching").hidden && $("suggest").checked) obj.scope.suggest = true;
       }
       if (!["illustrate", "plates", "inquiry", "entry", "date"].includes(mode)) {
-        if (!v && !state.page && ["wide", "guided", "screenshot", "extract"].includes(mode))
+        if (!v && !state.page && ["wide", "guided", "screenshot", "compose", "extract"].includes(mode))
           throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
         if (!$("spreadRow").hidden && $("spread").value === "manual") {
@@ -1073,7 +1184,8 @@ async function submit(event) {
         }
         obj.scope = scope;
         if (state.page) {
-          if (state.reference) scope.reference = state.reference;
+          if (mode === "compose" && state.page.name.toLowerCase().endsWith(".pdf")) throw Error("input");
+          if (state.reference && mode !== "compose") scope.reference = state.reference;
           else if (state.page.name.toLowerCase().endsWith(".pdf")) pdf = state.page;
           else obj.page = await fileBody(state.page);
         }

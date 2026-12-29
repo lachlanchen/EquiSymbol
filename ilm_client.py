@@ -106,6 +106,25 @@ def _checked(response):
         a = record["answer"]
         stem = "written"
         answer, stop, complete = a["text"], a["stop"], a["valid"]
+    elif mode == "compose":
+        stop = record["stop"]
+        complete = record["complete"]
+        n = record["length"]
+        if (
+            not isinstance(n, int)
+            or not 0 <= n <= 96
+            or stop not in ("eos", "cap")
+            or (stop == "cap" and n != 96)
+            or complete != bool(n and stop == "eos")
+            or len(record["trace"]) != n + 1
+            or record["trace"][-1]["kind"] != stop
+            or any(
+                not decoded.get(k + suffix)
+                for k in ("answer", "source", "question")
+                for suffix in (".png", ".eqg")
+            )
+        ):
+            raise ReadingError("Incomplete glyph record")
     elif mode == "extract":
         a = record["evidence"]
         answer, stop, complete = a["readback"], a["stop"], a["complete"]
@@ -442,6 +461,7 @@ def main(argv=None):
             "wide",
             "guided",
             "screenshot",
+            "compose",
             "extract",
             "illustrate",
             "plates",
@@ -511,6 +531,7 @@ def main(argv=None):
                             "semantic",
                             "plates",
                             "inquiry",
+                            "compose",
                             "search_pdf",
                             "spread",
                             "screenshot",

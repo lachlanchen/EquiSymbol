@@ -912,3 +912,51 @@ dialog::backdrop {
   #paste svg { display: none; }
   #picker .attach { white-space: nowrap; }
 }
+
+.shape-deck {
+  background: var(--muted);
+  border-radius: 10px;
+  margin: 14px 0;
+  padding: 12px;
+}
+.shape-title {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 36px 36px;
+  gap: 8px;
+  align-items: center;
+}
+.shape-title canvas {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: white;
+}
+.shape-title button {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  padding: 6px;
+}
+.shape-title strong {
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+.shape-deck .caption { margin: 4px 0 0; }
+.shape-deck input[type="range"] {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 9px 0 3px;
+  accent-color: var(--green);
+}
+.shape-source {
+  max-width: 100%;
+  max-height: 155px;
+  margin: 8px auto 0;
+  background: white;
+}
+.shape-source:not([hidden]) { display: block; }
+@media (max-width: 550px) {
+  .shape-title { grid-template-columns: 40px minmax(0, 1fr) 32px 32px; gap: 5px; }
+  .shape-title canvas { width: 40px; height: 40px; }
+  .shape-title .caption { font-size: .74rem; }
+}

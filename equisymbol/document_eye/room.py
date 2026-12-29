@@ -89,7 +89,10 @@ class Route(books.Route):
 class Workspace:
     """At most one active conversation. A replaced tab cannot enter the next one."""
 
-    def __init__(self, net, library=None, plates=None, fields=None, uploaded=None):
+    def __init__(
+        self, net, library=None, plates=None, fields=None, uploaded=None, composed=None
+    ):
+        self.composed = composed
         self.net = net
         self.library = library
         self.plates = plates
@@ -141,6 +144,7 @@ class Workspace:
                 and hasattr(getattr(self.library, "books", None), "encoder")
             ),
             fields=self.fields.details() if self.fields else [],
+            compose=self.composed is not None,
             inquiry=list(self.illustrated.view.names) if self.illustrated else [],
             plates=self.plates is not None,
             editions=list(self.plates.details.values()) if self.plates else [],
@@ -307,6 +311,12 @@ class Workspace:
                 raise ValueError("Choose one dictionary")
             out = self.fields(placed.image(question), task=mode, **selection)
             return self._issue(out, False, started)
+        if mode == "compose":
+            if self.composed is None or page is None or selection not in (None, {}):
+                raise ValueError(
+                    "Use the native writer with a short passage and a question"
+                )
+            return self._issue(self.composed(page, question), False, started)
         if mode == "inquiry":
             if (
                 self.illustrated is None
@@ -478,6 +488,7 @@ def opened(
     fields=None,
     search_pdf=False,
     screenshot=False,
+    composed=None,
 ):
     pin = manifest()
     if screenshot and cpu:
@@ -512,7 +523,7 @@ def opened(
             uploaded = spread_index.Directory(
                 encoder if encoder is not None else loan.Transient(), TTL
             )
-        user = Workspace(model, room, plates, active, uploaded)
+        user = Workspace(model, room, plates, active, uploaded, composed)
         try:
             yield user
         finally:
@@ -546,6 +557,11 @@ def main():
         help="Disable optional illustrated dictionary",
     )
     p.add_argument("--port", type=int, default=8269)
+    p.add_argument(
+        "--compose",
+        action="store_true",
+        help="Enable the native Chinese short-passage writer on CPU (research only)",
+    )
     p.add_argument(
         "--screenshot",
         action="store_true",
@@ -590,6 +606,12 @@ def main():
     os.umask(0o077)
     if not 1024 <= a.port <= 65535:
         p.error("Choose an unprivileged port")
+    composed = None
+    if a.compose:
+        from . import shape_reply
+
+        composed = shape_reply.open_writer()
+        print("Verified native glyph writer and visual source replay.", flush=True)
     if a.screenshot:
         if a.cpu:
             p.error("--screenshot needs the GPU writer")
@@ -683,6 +705,7 @@ def main():
         fields=field_loader,
         search_pdf=a.search_pdf,
         screenshot=a.screenshot,
+        composed=composed,
     ) as user:
         serve(user, a.port)
 
