@@ -123,6 +123,12 @@ function describe() {
   opt("volume", "*", t("Search all books", "搜索全部书籍"));
   c.books.forEach((b, n) => opt("volume", String(n), b.name));
   $("volume").value = cover;
+  const edition = $("edition").value;
+  $("edition").replaceChildren();
+  $("editionLabel").textContent = t("History volume", "演变字典");
+  opt("edition", "", t("Search both volumes", "搜索两卷"));
+  (c.editions || []).forEach((b) => opt("edition", b.id, b.name));
+  $("edition").value = edition;
   $("intro").textContent = c.about.writer
     ? t(
         "Start with a question, add a document, or paste a screenshot. Open the glyphs behind an answer to see what the model actually wrote.",
@@ -182,6 +188,20 @@ function update() {
   show("attached", !!state.page);
   show("attach", !state.page);
   show("picker", !["illustrate", "plates"].includes(m));
+  show("archive", m === "plates");
+  if (m === "plates") {
+    $("help").textContent =
+      (state.cap.history.preview ? t("Research preview. ", "研究预览。") : "") +
+      (state.cap.history.role
+        ? t(
+            "Ask about one character. Verify the original column.",
+            "可用自然语言询问一个字。请核对原书图列。",
+          )
+        : t(
+            "Enter just one character, or a short question about it. Avoid naming two characters.",
+            "请输入单个汉字或关于它的简短问题，避免同时提及两个字。",
+          ));
+  }
   show("pageRow", isPDF || !!book);
   $("total").textContent = book ? "/ " + book.count : "";
   if (book) $("number").max = book.count;
@@ -277,7 +297,8 @@ function pick(file, asPage) {
     $("filename").textContent = file.name;
     $("number").value = "";
     $("volume").value = "";
-    if (["illustrate", "plates"].includes($("action").value)) $("action").value = "discuss";
+    if (["illustrate", "plates"].includes($("action").value))
+      $("action").value = state.cap.about.writer ? "discuss" : "extract";
     start();
     $("words").focus();
   } else {
@@ -411,6 +432,60 @@ function origin(r, assets) {
   }
   return "";
 }
+function historyReply(section, r, assets) {
+  const tag = r.request.nominated;
+  const line = el("div", null, "history-line");
+  if (tag) line.append(el("span", t("Reader saw ", "模型读作 ") + tag, "history-tag"));
+  if (r.selection.status !== "ready") {
+    const hint = {
+      unclear_question: t(
+        "I couldn't isolate one character. Try the character alone, in clear print.",
+        "无法确定问题指的是哪个字。请单独输入一个字，或提供它的清晰图片。",
+      ),
+      no_column: t(
+        "No column had enough support in this volume. Check the character or try the other volume.",
+        "本卷中没有足够可信的图列。请检查所问字形或更换卷册。",
+      ),
+      ambiguous: t(
+        "Several pages are plausible. Try one volume at a time.",
+        "有多个可能的页码。请尝试指定一卷。",
+      ),
+    };
+    line.append(el("p", hint[r.selection.status] || t("No selection", "未选中"), "warning"));
+    section.append(line);
+    return;
+  }
+  if (state.cap.about.writer && assets["original.png"]) {
+    const next = el("button", t("Ask about this page", "就本页提问"), "link discuss-page");
+    next.type = "button";
+    next.onclick = () => {
+      if (state.busy) return;
+      $("action").value = "discuss";
+      pick(new File([assets["original.png"].file], "original.png", { type: "image/png" }), true);
+      $("words").focus();
+    };
+    line.append(next);
+  }
+  section.append(line);
+  section.append(
+    el(
+      "p",
+      t(
+        "From the selected column, in print order. Check the heading and labels on the original page. These drawings alone cannot establish a historical sequence.",
+        "按所选图列的印刷顺序显示。请核对原页的字头和标注。仅凭本图列无法确定历史先后。",
+      ),
+      "caption",
+    ),
+  );
+  const drawings = el("ol", null, "history-cells");
+  r.source.items.forEach((item, i) => {
+    const cell = el("li");
+    proof(cell, assets["drawing-" + i + ".png"], t("Drawing ", "字形 ") + (i + 1));
+    proof(cell, assets["label-" + i + ".png"], t("Printed label ", "印刷标注 ") + (i + 1));
+    drawings.append(cell);
+  });
+  section.append(drawings);
+}
 function addResult(parsed, label) {
   const { record: r, files } = parsed;
   const assets = Object.fromEntries(Object.entries(files).map(([key, x]) => [key, packet(key, x)]));
@@ -433,8 +508,9 @@ function addResult(parsed, label) {
   const selected = origin(r, assets);
   if (selected) section.append(el("p", selected, "caption"));
   const written = assets[base + ".png"];
-  proof(section, written, t("Written glyphs", "输出字形"));
-  if (!ok || !written) {
+  if (base === "history") historyReply(section, r, assets);
+  else proof(section, written, t("Written glyphs", "输出字形"));
+  if ((!ok || !written) && base !== "history") {
     section.append(
       el(
         "p",
@@ -533,6 +609,10 @@ function addResult(parsed, label) {
   }
   if (r.answer?.feedback) detail.append(el("p", t("Stopped by ", "结束方式 ") + stop, "caption"));
   proof(detail, assets["question.png"], t("Pictured question", "图像化问题"));
+  if (base === "history") {
+    proof(detail, written, t("Output glyph stream", "输出字形流"));
+    proof(detail, assets["original.png"], t("Full original page", "完整原页"));
+  }
   if (r.page) proof(detail, assets["page.png"], t("Selected source", "已选资料"));
   if (mode === "extract") proof(detail, assets["selection.png"], t("Selected area", "提取区域"));
   const more = Object.fromEntries(
@@ -657,6 +737,7 @@ async function submit(event) {
     } else {
       obj.room = "new";
       obj.mode = mode;
+      if (mode === "plates" && $("edition").value) obj.scope = { edition: $("edition").value };
       if (!["illustrate", "plates"].includes(mode)) {
         if (!v && !state.page && mode === "extract") throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
@@ -718,7 +799,7 @@ $("volume").onchange = () => {
 $("bookpick").onclick = () => {
   $("volume").value = "*";
   noPage();
-  if ($("picker").hidden) $("action").value = "discuss";
+  if ($("picker").hidden) $("action").value = state.cap.about.writer ? "discuss" : "extract";
   start();
   $("words").focus();
 };
@@ -728,6 +809,7 @@ $("remove").onclick = () => {
   start();
 };
 $("action").onchange = () => start();
+$("edition").onchange = () => start();
 $("format").onchange = () => {
   if ($("format").value !== "file") {
     state.question = null;

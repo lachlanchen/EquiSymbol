@@ -110,6 +110,8 @@ class Workspace:
             ttl=TTL,
             books=books,
             plates=self.plates is not None,
+            editions=list(self.plates.details.values()) if self.plates else [],
+            history=self.plates.decision if self.plates else None,
             bytes_page=pages.MAX_FILE,
             bytes_pdf=library.PDF_MAX,
         )
@@ -223,9 +225,15 @@ class Workspace:
         started = monotonic()
         self.clear()
         if mode == "plates":
-            if self.plates is None or page is not None or selection:
+            if self.plates is None or page is not None:
                 raise ValueError("Use a single question for historical forms")
-            return self._issue(self.plates(question), False, started)
+            if selection is None:
+                selection = {}
+            if not isinstance(selection, dict) or selection.keys() - {"edition"}:
+                raise ValueError("Select one edition or both")
+            return self._issue(
+                self.plates(question, selection.get("edition")), False, started
+            )
         if mode not in ("auto", "discuss", "extract", "illustrate"):
             raise ValueError("Unknown conversation mode")
         original, address = self._choose(
@@ -395,6 +403,11 @@ def main():
         action="store_true",
         help="Check model releases and any configured PDFs without opening the server",
     )
+    p.add_argument(
+        "--history",
+        action="store_true",
+        help="Read original glyph columns from the two installed history volumes",
+    )
     group = p.add_mutually_exclusive_group()
     group.add_argument(
         "--library", action="store_true", help="Also open the configured private books"
@@ -416,6 +429,20 @@ def main():
 
         postings.verify_release()
         index = postings.Books
+    plates = None
+    if a.history or a.library:
+        from . import book_plates, history_release
+
+        if a.history or (
+            not history_release.PREVIEW
+            and (book_plates.PRIVATE / "index.json.gz").is_file()
+        ):
+            plates = book_plates.Desk.load(
+                history_release.RECOUNT,
+                items=items if a.library else None,
+                preview=history_release.PREVIEW,
+            )
+            print("Opened two history books", plates.decision["model"], flush=True)
     if a.check:
         runtime.load_spec(runtime.HOME, manifest())
         for name, _ in PUBLIC.values():
@@ -426,7 +453,11 @@ def main():
         )
         return
     with opened(
-        cpu=a.cpu, dictionary=not a.no_dictionary, items=items, index=index
+        cpu=a.cpu,
+        dictionary=not a.no_dictionary,
+        items=items,
+        index=index,
+        plates=plates,
     ) as user:
         serve(user, a.port)
 
