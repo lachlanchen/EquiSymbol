@@ -62,7 +62,7 @@ def main(pin):
         assert np.array_equal(
             loan.read(path, pdf, frames.identities).vectors, frames.vectors
         )
-        name = str(path.relative_to(a.W))
+        name = str(path.resolve().relative_to(a.W.resolve()))
         files[name] = c.sha(path)
         volumes[title] = dict(
             file=name, pages=len(frames.identities), bytes=path.stat().st_size
