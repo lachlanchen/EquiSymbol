@@ -283,7 +283,7 @@ def main(key):
     bound = c.pins(
         [
             *x.runtime_files(),
-            Path(__file__),
+            Path(__file__).resolve().relative_to(Path.cwd()),
             ARTICLE,
             NOTICE,
             "docs/document-reader.md",
