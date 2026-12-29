@@ -137,7 +137,7 @@ def main(pin, previous):
     files = {CONTACT: ink, REQUESTS: c.rows(v.W / REQUESTS, out)}
     distinct = [call for row in out for call in row["sent"].values()]
     issued = [x["issued"] for x in distinct if "issued" in x]
-    assert len(out) == 72 and list(v.rows(dict(files=files), REQUESTS)) == out
+    assert len(out) == 72 and list(v.rows(dict(files=files), REQUESTS)) == c.orjson.loads(c.orjson.dumps(out))
     v.publish(
         STAGE,
         t,
