@@ -5,6 +5,7 @@ import random
 import sys
 import numpy as np
 from equisymbol.visual_dialogue import point_and_read as gaze, ink
+from equisymbol.document_eye.history import thin_line
 from research.point_and_read import render
 from . import study as h, turns
 from .study import c
@@ -333,12 +334,16 @@ def plan(excluded):
     return bank, dict(common=common, single=single, pair=pair)
 
 
-def expose(case):
+def expose(case, recoveries=None):
     text, clean, box = render.printed(
         case["frame"], case["head"], case["serif"], case["width"]
     )
     photo, point = render.photograph(clean, box, case["damage"])
     strip = gaze.unroll(photo)
+    if not strip.lines:
+        strip = thin_line(strip)
+        if recoveries is not None:
+            recoveries.append(c.digest(text))
     uv = strip.target(*point)
     assert np.isfinite(uv).all()
     return text, photo.size, strip.ink, uv
@@ -349,8 +354,9 @@ def compose(name, cases):
     xy = np.empty((len(cases), 2), np.float32)
     total = lit = wrap = 0
     texts = set()
+    thin = []
     for i, ex in enumerate(cases):
-        text, size, inputs[i], xy[i] = expose(ex)
+        text, size, inputs[i], xy[i] = expose(ex, thin)
         texts.add(text)
         total += size[0] * size[1]
         lit += int(np.count_nonzero(inputs[i]))
@@ -361,6 +367,7 @@ def compose(name, cases):
     c.install(h.W / fn, lambda fd: np.savez(fd, frames=inputs, xy=xy))
     return dict(
         count=len(cases),
+        thin=len(thin),
         orig_pixels=total,
         active_input_pixels=lit,
         density_grid_pixels=int(inputs.size),
@@ -378,6 +385,8 @@ def main(review):
         h.R / "lessons.py",
         h.R / "turns.py",
         h.A / "method.md",
+        h.A / "projection.md",
+        h.S / "history.py",
         "research/point_and_read/render.py",
         h.V / "point_and_read.py",
         h.V / "ink.py",
@@ -385,7 +394,16 @@ def main(review):
     locked = h.read("review", review)
     excluded = c.read(h.file(locked, "excluded.json"))
     bank, courses = plan(set(excluded))
-    c.save(h.W / "lessons.json", courses)
+    plan_file = h.W / "lessons.json"
+    if not plan_file.exists():
+        c.save(plan_file, courses)
+    assert (
+        c.read(
+            plan_file,
+            "a4d8d0a119aac94ffee6ab2e8e69eae51e94a8fa051418e9e188cd0a882ca856",
+        )
+        == courses
+    )
     parts = {name: compose(name, courses[name]) for name in COURSES}
     h.publish(
         "lessons",

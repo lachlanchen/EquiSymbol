@@ -145,6 +145,35 @@ def propose(strip, alphabet, points):
     )
 
 
+def thin_line(strip):
+    """Find a stroke too thin for line projection. Keep the physical frame.
+
+    A one- or two-pixel line disappears in the projection filter. When every
+    line disappeared, treat the visible box as one region with square
+    vertical context. Never invent a region in a blank field.
+    """
+    if strip.lines:
+        return strip
+    a = 255 - np.asarray(strip.frame)
+    y, x = np.nonzero(a > 116)
+    if len(x) < 3:
+        return strip
+    left, right = max(0, int(x.min()) - 1), min(a.shape[1], int(x.max()) + 2)
+    first, last = int(y.min()), int(y.max())
+    w = right - left
+    height = min(a.shape[0], max(last + 3 - first, min(w, 64), 16))
+    top = max(0, min(a.shape[0] - height, (first + last + 1 - height) // 2))
+    n = min(gaze.WIDTH - 16, max(1, round(28 * w / height)))
+    row = gaze.Region(left, top, w, height, 8, n)
+    dst = np.zeros_like(strip.ink)
+    dst[2:30, 8 : 8 + n] = np.asarray(
+        Image.fromarray(a[top : top + height, left:right]).resize(
+            (n, 28), Image.Resampling.BILINEAR
+        )
+    )
+    return gaze.Strip(strip.frame, dst, (row,), strip.shear)
+
+
 class Pointer:
     def __init__(self, net, alphabet):
         self.net = net.eval()
@@ -153,7 +182,7 @@ class Pointer:
     @torch.inference_mode()
     def read(self, query):
         pic = picture(query)
-        view = gaze.unroll(pic)
+        view = thin_line(gaze.unroll(pic))
         x = torch.from_numpy(view.ink)[None]
         y = self.net(x)
         points = (y if isinstance(y, torch.Tensor) else y[1])[0].cpu().numpy()

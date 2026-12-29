@@ -51,3 +51,21 @@ def test_minibatch():
     assert isclose(train.rate(1536), 0.00008)
     with pytest.raises(ValueError):
         train.rate(0)
+
+
+def test_recover_a_rule_but_not_a_blank_page():
+    from equisymbol.document_eye import history as h
+    from PIL import Image, ImageDraw
+
+    im = Image.new("L", (180, 90), 255)
+    blank = h.gaze.unroll(im)
+    assert h.thin_line(blank) is blank and not blank.lines
+    ImageDraw.Draw(im).line((31, 45, 57, 45), fill=0)
+    narrow = h.gaze.unroll(im)
+    assert not narrow.lines
+    recovered = h.thin_line(narrow)
+    assert len(recovered.lines) == 1 and np.count_nonzero(recovered.ink)
+    uv = recovered.target(44, 45)
+    xx, yy = recovered.focus(*uv)
+    assert abs(xx - 44) < 1e-6 and abs(yy - 77) < 1e-6
+    assert h.thin_line(recovered) is recovered
