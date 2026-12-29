@@ -90,9 +90,17 @@ class Workspace:
     """At most one active conversation. A replaced tab cannot enter the next one."""
 
     def __init__(
-        self, net, library=None, plates=None, fields=None, uploaded=None, composed=None
+        self,
+        net,
+        library=None,
+        plates=None,
+        fields=None,
+        uploaded=None,
+        composed=None,
+        navigator=None,
     ):
         self.composed = composed
+        self.navigator = navigator
         self.net = net
         self.library = library
         self.plates = plates
@@ -145,6 +153,7 @@ class Workspace:
             ),
             fields=self.fields.details() if self.fields else [],
             compose=self.composed is not None,
+            navigate=self.navigator is not None,
             inquiry=list(self.illustrated.view.names) if self.illustrated else [],
             plates=self.plates is not None,
             editions=list(self.plates.details.values()) if self.plates else [],
@@ -311,6 +320,10 @@ class Workspace:
                 raise ValueError("Choose one dictionary")
             out = self.fields(placed.image(question), task=mode, **selection)
             return self._issue(out, False, started)
+        if mode == "navigate":
+            if self.navigator is None or page is None or selection not in (None, {}):
+                raise ValueError("Provide a question and a passage for visual search")
+            return self._issue(self.navigator(page, question), False, started)
         if mode == "compose":
             if self.composed is None or page is None or selection not in (None, {}):
                 raise ValueError(
@@ -489,6 +502,7 @@ def opened(
     search_pdf=False,
     screenshot=False,
     composed=None,
+    navigator=None,
 ):
     pin = manifest()
     if screenshot and cpu:
@@ -523,7 +537,7 @@ def opened(
             uploaded = spread_index.Directory(
                 encoder if encoder is not None else loan.Transient(), TTL
             )
-        user = Workspace(model, room, plates, active, uploaded, composed)
+        user = Workspace(model, room, plates, active, uploaded, composed, navigator)
         try:
             yield user
         finally:
@@ -557,6 +571,11 @@ def main():
         help="Disable optional illustrated dictionary",
     )
     p.add_argument("--port", type=int, default=8269)
+    p.add_argument(
+        "--navigate",
+        action="store_true",
+        help="Enable visual search for an exact quotation in Chinese text (research only)",
+    )
     p.add_argument(
         "--compose",
         action="store_true",
@@ -612,6 +631,12 @@ def main():
 
         composed = shape_reply.open_writer()
         print("Verified native glyph writer and visual source replay.", flush=True)
+    navigator = None
+    if a.navigate:
+        from . import passage_quote
+
+        navigator = passage_quote.open_search(composed)
+        print("Verified visual search and quotation reader.", flush=True)
     if a.screenshot:
         if a.cpu:
             p.error("--screenshot needs the GPU writer")
@@ -706,6 +731,7 @@ def main():
         search_pdf=a.search_pdf,
         screenshot=a.screenshot,
         composed=composed,
+        navigator=navigator,
     ) as user:
         serve(user, a.port)
 

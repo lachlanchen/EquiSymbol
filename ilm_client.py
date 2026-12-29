@@ -106,6 +106,54 @@ def _checked(response):
         a = record["answer"]
         stem = "written"
         answer, stop, complete = a["text"], a["stop"], a["valid"]
+    elif mode == "navigate":
+        answer, stop, complete = record["copy"], record["stop"], record["complete"]
+        n = record["length"]
+        path = record["location"]
+        lo, hi = path["answer"]
+        a, b = path["quotation"]
+        front, last = path["evidence"]
+        fields = record["fields"]["source"]
+        if not (
+            record["format"] == "EquiSymbol/Quotation/1"
+            and record["task"] == "navigate"
+            and complete
+            and stop == "interval"
+            and all(
+                isinstance(i, int) and not isinstance(i, bool)
+                for i in [lo, hi, a, b, n, front, last, record["marks"]]
+            )
+            and 0 <= a <= lo < hi <= b <= record["marks"] <= 8192
+            and b - a <= 224
+            and 0 < n == hi - lo <= 48
+            and 0 <= front < last <= record["marks"]
+            and last - front <= 224
+            and record["marks"] == len(fields["boxes"])
+            and record["boxes"] == fields["boxes"][lo:hi]
+            and len(record["positions"]) == n
+            and isfinite(path["log_joint"])
+            and (
+                (answer is None and fields["form"] in ("registered", "image", "glyphs"))
+                or (
+                    isinstance(answer, str)
+                    and fields["form"] in ("text", "tokens")
+                    and len(answer) == n
+                )
+            )
+            and all(
+                decoded.get(k)
+                for k in (
+                    "source.png",
+                    "source.eqg",
+                    "question.png",
+                    "question.eqg",
+                    "source-marked.png",
+                    "excerpt.png",
+                    "evidence.png",
+                )
+            )
+        ):
+            raise ReadingError("Invalid quotation or evidence addresses")
     elif mode == "compose":
         stop = record["stop"]
         complete = record["complete"]
@@ -209,6 +257,14 @@ class Reply:
                     condition=self.record.get("condition"),
                 )
                 if self.record["mode"] in ("entry", "date")
+                else {}
+            ),
+            **(
+                {
+                    "range": self.record["location"]["answer"],
+                    "windows": self.record["location"]["windows"],
+                }
+                if self.record["mode"] == "navigate"
                 else {}
             ),
             text=self.text,
@@ -462,6 +518,7 @@ def main(argv=None):
             "guided",
             "screenshot",
             "compose",
+            "navigate",
             "extract",
             "illustrate",
             "plates",
@@ -532,6 +589,7 @@ def main(argv=None):
                             "plates",
                             "inquiry",
                             "compose",
+                            "navigate",
                             "search_pdf",
                             "spread",
                             "screenshot",
