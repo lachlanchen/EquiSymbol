@@ -197,3 +197,35 @@ def test_passage_and_text_file(server, tmp_path):
     assert w.seen[-1][:2] == ("source?", text)
     with pytest.raises(SystemExit):
         cli.main(["x", "--document", str(path), "--passage", text, "--port", str(port)])
+
+
+def test_approximate_requires_address(server):
+    port, w = server
+    reader = cli.Reader(port)
+    reader.ask("word", mode="entry", edition="dictionary", suggest=True)
+    assert w.seen[-1][2] == dict(edition="dictionary", suggest=True)
+    for kw in (dict(mode="date"), dict(mode="plates", edition="a"), dict()):
+        with pytest.raises(ValueError):
+            reader.ask("?", suggest=True, **kw)
+    result = reply()
+    result["record"].update(
+        mode="date",
+        reading="winner",
+        search="agreement",
+        suggestion=True,
+        output=dict(tag=dict(text="XIII")),
+        status="ready",
+        stop="complete",
+    )
+    for suffix in ("png", "eqg"):
+        new = "answer." + suffix
+        old = "written." + suffix
+        result["files"][new] = result["files"].pop(old)
+        hashes = result["record"]["sha256"]
+        hashes[new] = hashes.pop(old)
+    report = cli._checked(result).summary()
+    assert (
+        report["suggestion"]
+        and report["match"] == "winner"
+        and report["code"] == "XIII"
+    )

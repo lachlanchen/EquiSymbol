@@ -288,10 +288,14 @@ class Workspace:
         if mode in ("entry", "date"):
             if self.fields is None or page is not None:
                 raise ValueError("This reading uses the original dictionary")
-            if not isinstance(selection, dict) or set(selection) != {"edition"}:
+            if (
+                not isinstance(selection, dict)
+                or "edition" not in selection
+                or selection.keys() - {"edition", "suggest"}
+                or not isinstance(selection.get("suggest", False), bool)
+            ):
                 raise ValueError("Choose one dictionary")
-            edition = selection["edition"]
-            out = self.fields(placed.image(question), edition=edition, task=mode)
+            out = self.fields(placed.image(question), task=mode, **selection)
             return self._issue(out, False, started)
         if mode == "plates":
             if self.plates is None or page is not None:
@@ -582,7 +586,7 @@ def main():
             print("Opened two history books", plates.decision["model"], flush=True)
     field_loader = None
     if a.fields or a.library:
-        from . import field_station, field_release
+        from . import field_station, field_release, field_policy
 
         if a.fields or (
             field_release.RECOUNT
@@ -606,7 +610,7 @@ def main():
                     "books",
                     flush=True,
                 )
-                return station
+                return field_policy.Desk(station)
 
             field_loader = load_fields
     if a.check:

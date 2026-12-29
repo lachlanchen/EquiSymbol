@@ -89,3 +89,24 @@ def test_reject_unrelated_editor_or_output(tmp_path):
     stage("responses", questions=21)
     with pytest.raises(ValueError):
         rules.verify(pin, "parent", tmp_path)
+
+
+def test_explicit_opt_in_through_public_api():
+    from types import SimpleNamespace as S
+    from equisymbol.document_eye import room
+    from ilm_client import _checked
+
+    station = rules.Desk(Base(), None)
+    net = S(writer=None, about=dict(modes=["extract"]))
+    user = room.Workspace(net, fields=station)
+    assert all(not v["unique"] for v in user.features()["fields"])
+    query = dict(selection={"edition": "ayto"}, mode="date")
+    r = _checked(user.fresh("When?", **query))
+    assert (
+        not r.files and not r.complete and r.summary()["status"] == "suggestions_only"
+    )
+    for bad in (1, None, "false", []):
+        with pytest.raises(ValueError):
+            user.fresh(
+                "When?", selection=dict(edition="ayto", suggest=bad), mode="date"
+            )

@@ -17,7 +17,15 @@ def static_page():
         books=[{"name": "Bound volume", "count": 31}],
         ttl=120,
         plates=False,
-        fields=[],
+        fields=[
+            dict(
+                id="book-a",
+                name="Dictionary",
+                tasks=["entry", "date"],
+                unique=["entry"],
+            ),
+            dict(id="book-b", name="Root dictionary", tasks=["entry"], unique=[]),
+        ],
         spread=True,
         search_pdf=True,
     )
@@ -116,6 +124,27 @@ def check(browser, url, out):
         page.locator("#action").select_option("illustrate")
         assert not page.locator("#attach").is_visible()
         audit(page)
+        page.locator("#action").select_option("entry")
+        check = page.locator("#suggest")
+        assert check.is_visible() and not check.is_checked()
+        strict = page.locator("#matchRule").inner_text()
+        check.check()
+        assert page.locator("#matchRule").inner_text() != strict
+        page.locator("#dictionary").select_option("book-b")
+        assert (
+            not check.is_checked() and page.locator("#matchRule").inner_text() != strict
+        )
+        check.check()
+        page.locator("#action").select_option("date")
+        assert not check.is_checked()
+        audit(page)
+        if out:
+            page.screenshot(
+                full_page=True, animations="disabled", path=out / f"fields{dim[0]}.png"
+            )
+        check.check()
+        page.locator("#reset").click()
+        assert not check.is_checked()
         page.close()
     assert observed == [], observed
 

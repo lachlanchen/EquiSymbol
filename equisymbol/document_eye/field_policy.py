@@ -67,7 +67,11 @@ class Desk:
         self.base = base
         self.pin = pin
         self.editions = base.editions
-        self.choice = verify(pin, base.release)
+        self.choice = (
+            verify(pin, base.release)
+            if pin is not None
+            else {row["id"]: {} for row in base.details()}
+        )
 
     def details(self):
         return [

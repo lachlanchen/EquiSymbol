@@ -54,7 +54,7 @@ def try_wrong_action(tab):
 def visible(tab, card, files, r):
     info = r["citation"]
     if not info:
-        assert card.locator(".warning").is_visible()
+        assert card.locator(".warning").first.is_visible()
         return
     assert str(info["number"]) in tab.locator("#where").text_content()
     assert info["book"] in tab.locator("#where").text_content()
@@ -86,6 +86,8 @@ def measure(window, delivery, folder, issues):
             tab.locator("#reset").click()
             tab.locator("#action").select_option(q["task"])
             tab.locator("#dictionary").select_option(q["edition"])
+            assert not tab.locator("#suggest").is_checked()
+            tab.locator("#suggest").check()
             tab.locator("#words").fill(q["question"])
             result, files = ui.click(tab, fresh=True)
             key = serve.match(result, cases[i], packets, bank)
@@ -94,6 +96,8 @@ def measure(window, delivery, folder, issues):
             ui.capture(tab, frame)
             card = tab.locator("article").last
             r = result["record"]
+            assert r["suggestion"] is True and r["search"] == "agreement"
+            assert card.locator(".approximation").is_visible()
             visible(tab, card, files, r)
             rows.append(
                 dict(query=i, sha=key, elapsed=result["seconds"], frame=c.sha(frame))
@@ -148,6 +152,8 @@ def main(pin):
             f.S / n
             for n in (
                 "field_station.py",
+                "field_policy.py",
+                "field_accept.py",
                 "field_release.py",
                 "citation.py",
                 "room.py",

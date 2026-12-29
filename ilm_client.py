@@ -166,6 +166,20 @@ class Reply:
         doc = self.record.get("citation") or {}
         return dict(
             mode=self.record["mode"],
+            **(
+                dict(
+                    status=self.record.get("status"),
+                    match=self.record.get("reading"),
+                    code=((self.record.get("output") or {}).get("tag") or {}).get(
+                        "text"
+                    ),
+                    suggestion=self.record.get("suggestion"),
+                    search=self.record.get("search"),
+                    condition=self.record.get("condition"),
+                )
+                if self.record["mode"] in ("entry", "date")
+                else {}
+            ),
             text=self.text,
             stop=self.stop,
             complete=self.complete,
@@ -316,6 +330,7 @@ class Reader:
         page=None,
         spread=None,
         edition=None,
+        suggest=False,
     ):
         if document is not None and book is not None:
             raise ValueError("Choose one document or library scope")
@@ -363,6 +378,16 @@ class Reader:
             if document is not None or scope:
                 raise ValueError("Edition already specifies a book")
             scope["edition"] = edition
+        if (
+            not isinstance(suggest, bool)
+            or suggest
+            and (mode not in ("entry", "date") or not edition)
+        ):
+            raise ValueError(
+                "Use approximate matches with a printed dictionary and an edition"
+            )
+        if suggest:
+            scope["suggest"] = True
         if scope:
             obj["scope"] = scope
         return self._turn(obj, pdf)
@@ -424,6 +449,11 @@ def main(argv=None):
         "--book", help="A library name or '*' to search all installed books"
     )
     doc.add_argument("--edition", help="Dictionary or historical edition")
+    parser.add_argument(
+        "--suggest",
+        action="store_true",
+        help="Request an approximate English entry or date",
+    )
     pages = parser.add_mutually_exclusive_group()
     pages.add_argument(
         "--pages",
@@ -509,6 +539,7 @@ def main(argv=None):
                     page=args.page,
                     spread=args.pages or args.spread,
                     edition=args.edition,
+                    suggest=args.suggest,
                 )
             )
             out = {}

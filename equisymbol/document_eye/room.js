@@ -170,7 +170,7 @@ function describe() {
   opt("edition", "", t("Search both volumes", "搜索两卷"));
   (c.editions || []).forEach((b) => opt("edition", b.id, b.name));
   $("edition").value = edition;
-  $("intro").textContent = c.about.writer
+  state.intro = c.about.writer
     ? t(
         "Start with a question, add a document, or paste a screenshot. Open the glyphs behind an answer to see what the model actually wrote.",
         "直接提问，也可以添加文档或粘贴截图。点开答案字形，查看模型实际写出的内容。",
@@ -248,6 +248,14 @@ function update() {
       .filter((b) => b.tasks.includes(m))
       .forEach((b) => opt("dictionary", b.id, b.name));
     if ([...$("dictionary").options].some((o) => o.value === old)) $("dictionary").value = old;
+    const d = state.cap.fields.find((b) => b.id === $("dictionary").value);
+    show("matching", Array.isArray(d?.unique));
+    $("matchLabel").textContent = t("Show approximate matches", "允许近似匹配");
+    $("matchRule").textContent = $("suggest").checked
+      ? t("A similar spelling can lead to the wrong word. Check the scan.", "近似拼写可能指向别的词，请核对原书。")
+      : d?.unique?.includes(m)
+        ? t("Only a single matching optical spelling can return a page.", "只返回识别拼写唯一匹配的页面。")
+        : t("This search offers approximate matches only. Enable them to continue.", "此项搜索只提供近似匹配。请勾选后再查询。");
   }
   show("archive", m === "plates");
   if (m === "plates") {
@@ -305,6 +313,17 @@ function update() {
     if (book) $(id).max = book.count;
     else $(id).removeAttribute("max");
   }
+  const lookup = printed || m === "illustrate" || m === "plates";
+  const short = {
+    entry: t("Look up an English word.", "查找英文词条。"),
+    date: t("When was the word recorded?", "这个词见于哪个年代？"),
+    illustrate: t("Open the illustrated dictionary.", "查阅图解字典。"),
+    plates: t("Trace a Chinese character.", "查看汉字的历史字形。"),
+    extract: t("Find a passage on the page.", "从页面中摘录原文。"),
+  };
+  document.querySelector("#hello h1").textContent = short[m] || t("Ask in words or pictures.", text.welcome);
+  $("intro").textContent = short[m] ? $("help").textContent : state.intro;
+  show("bookpick", !lookup && state.cap.books.length > 0);
   const code = $("format").value;
   show("picked", !!state.question);
   show("words", code !== "file");
@@ -314,7 +333,13 @@ function update() {
       ? t("Native numeric IDs, separated by spaces", "输入以空格分隔的自研词元编号")
       : state.ticket
         ? t("Ask a follow-up", "继续追问")
-        : t("Ask a question", "请输入问题");
+        : m === "entry"
+          ? t("Enter one English word", "请输入一个英文单词")
+          : m === "date"
+            ? t("Ask about one word in English", "请用英语询问单个词的年代")
+            : m === "plates" || m === "illustrate"
+              ? t("Enter one Chinese character", "请输入一个汉字")
+              : t("Ask a question", "请输入问题");
   $("choose").textContent =
     code === "file" ? t("Choose file", "选择文件") : t("Picture or glyphs", "图片或字形");
   show("fresh", !!state.ticket);
@@ -365,6 +390,7 @@ function noQuestion() {
   $("format").value = "text";
 }
 function removeAll() {
+  $("suggest").checked = false;
   start();
   noPage();
   noQuestion();
@@ -591,6 +617,19 @@ function inspectPage(line, assets, r) {
   line.append(next);
 }
 function printedReply(section, r, assets) {
+  if (r.status === "suggestions_only") {
+    section.append(el("p", t(
+      "No entry was selected. To see a possible match, enable “Show approximate matches” and ask again.",
+      "未选取词条。如需查看候选词，请勾选“允许近似匹配”后重新提问。",
+    ), "warning"));
+    return;
+  }
+  if (r.suggestion) {
+    section.append(el("p", t(
+      "Approximate search. A match may be for a different word. Check the heading in the scan.",
+      "近似搜索。匹配的可能是别的词，请核对原书词头。",
+    ), "warning approximation"));
+  }
   const line = el("div", null, "history-line");
   const tag = r.output?.tag?.text;
   if (r.reading) line.append(el("span", t("Read as ", "识别为 ") + r.reading, "history-tag"));
@@ -615,7 +654,11 @@ function printedReply(section, r, assets) {
         "p",
         r.status === "no_label"
           ? t("A heading was selected but no date was located.", "已定位到词头，未找到年代标记。")
-          : t("No heading was selected.", "未定位到词头。"),
+          : r.condition === "ambiguous"
+            ? t("More than one heading has this spelling.", "这组拼写对应多个词头。")
+            : r.condition === "length"
+              ? t("An exact lookup needs 5–16 letters.", "精确查找需要 5 至 16 个字母。")
+              : t("No heading was selected.", "未定位到词头。"),
         "warning",
       ),
     );
@@ -962,7 +1005,10 @@ async function submit(event) {
       obj.room = "new";
       obj.mode = mode;
       if (mode === "plates" && $("edition").value) obj.scope = { edition: $("edition").value };
-      if (["entry", "date"].includes(mode)) obj.scope = { edition: $("dictionary").value };
+      if (["entry", "date"].includes(mode)) {
+        obj.scope = { edition: $("dictionary").value };
+        if (!$("matching").hidden && $("suggest").checked) obj.scope.suggest = true;
+      }
       if (!["illustrate", "plates", "entry", "date"].includes(mode)) {
         if (!v && !state.page && ["wide", "guided", "extract"].includes(mode))
           throw Error("source");
@@ -992,6 +1038,11 @@ async function submit(event) {
     state.ticket = parsed.continuation || null;
     state.deadline = Date.now() + 1000 * parsed.ttl;
     addResult(parsed, label);
+    if (parsed.record.status === "suggestions_only") {
+      note(t("Your question is still here.", "已保留问题。"));
+      update();
+      return;
+    }
     noQuestion();
     box.value = "";
     update();
@@ -1076,9 +1127,11 @@ $("remove").onclick = () => {
   noPage();
   start();
 };
-$("action").onchange = () => start();
-$("edition").onchange = () => start();
-$("dictionary").onchange = () => start();
+$("action").onchange = $("dictionary").onchange = () => {
+  $("suggest").checked = false;
+  start();
+};
+$("edition").onchange = $("suggest").onchange = () => start();
 $("format").onchange = () => {
   if ($("format").value !== "file") {
     state.question = null;

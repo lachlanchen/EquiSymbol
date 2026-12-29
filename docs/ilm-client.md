@@ -73,6 +73,17 @@ Pass a string for typed language, a list of integers for native token IDs, a `Pa
 
 The command accepts `--ask-file` for a picture of the question, `--ids` for a list of IDs and `-` for words read from standard input. Choose `--book NAME` to ask about a configured book or `--book '*'` to search the collection. Check the selected page and the marks before relying on any answer. New documents can be scanned in memory with a server started with `--search-pdf`.
 
+## Look up a dictionary entry
+
+Start the server with `--fields` on a machine with the three local English dictionaries. Run `tools/ilm-read --list` to see each edition’s tasks. Choose `entry` for a heading or `date` for the printed date code in Ayto. A date code belongs to this dictionary’s entry. It cannot establish the first use of a word.
+
+```bash
+tools/ilm-read --mode entry --edition ayto 'library'
+tools/ilm-read --mode entry --edition ayto --suggest 'library' --out possible-entry
+```
+
+The first call can decline. A `unique` task requires a single match between the visual reading of the query and that of a heading. Both readings can be wrong. When only suggestions are available the reply has status `suggestions_only` and includes no entry. The second call explicitly allows a similar spelling. In Python pass `suggest=True` or select **Show approximate matches** in the browser. Inspect the returned heading and its original page before relying on it. A suggestion can point to an entirely different word.
+
 ## Ask a second question about the original book
 
 Start the server with `tools/ilm --history` on the machine with the two installed histories. A successful lookup includes a drawing strip and the complete sheet. In the browser, **Ask about this page** opens the same sheet for discussion. In Python, pass the lookup as the second argument. Check the printed heading before interpreting a proposed answer.
@@ -99,5 +110,7 @@ You can also save the lookup with `entry.save("horse")` and use `tools/ilm-read 
 ## 中文
 
 在项目根目录运行 `tools/ilm`，另开一个终端运行 `tools/ilm-read --list`。可以直接输入问题，也可以用 `--document` 给出截图、PDF 或保存的字形流。用 `--mode discuss` 阅读后，在两分钟内用 Python 的 `reader.follow(...)` 继续追问。只用 CPU 时，服务端加 `--cpu`，提问时指定页面并加 `--mode extract`。请对照原图核实人名、时间与数字。模型正常停止不代表答案正确。
+
+查英文词源时，请先用 `tools/ilm-read --list` 查看已安装的词典。若结果为 `suggestions_only`，可以勾选「允许近似匹配」或使用 `--suggest` 查找候选词。形近词可能指向完全不同的词条，使用前请核对扫描页上的词头与年代标记。
 
 查到历史字形或词典条目后，点击「就本页提问」，可以继续询问原书中的内容。也可以在 Python 中把结果作为 `reader.ask` 的第二个参数。程序会核验同一版书和同一页图像，并在回答中保留书名及页码。
