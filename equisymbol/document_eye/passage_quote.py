@@ -68,4 +68,8 @@ class Search:
 def open_search(desk=None):
     from equisymbol.reading_on import quote
 
-    return Search(quote.load(desk.net if desk else None))
+    from equisymbol.reading_on.long_grid import Column
+    from dataclasses import replace
+
+    reader = quote.load(desk.net if desk else None)
+    return Search(replace(reader, base=Column(reader.base)))
