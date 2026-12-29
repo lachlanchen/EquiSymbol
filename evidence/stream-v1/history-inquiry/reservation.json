@@ -1,0 +1,731 @@
+{
+  "bindings": {
+    "evidence/stream-v1/book-history/pages.json": "5b1ffd0544804acf872a98b0626029607f0839b9dedd3723105f2801405b87f5",
+    "evidence/stream-v1/book-plates/routing/references.json": "5cbae45276076ee57569e59884334ce3d01dc5b2e0b8b5b0d55604cac14ca90b",
+    "evidence/stream-v1/book-plates/sources.json": "5232911b46dc0a1a391eeef2be99d3bbfe2329f12c6256a1247de83132296632",
+    "evidence/stream-v1/history-inquiry/protocol.md": "c09282f49358597fbeda5bb4636314d4c02305edc52d55413021e19d600b4d69",
+    "evidence/stream-v1/optical-panel.json": "8c88bdbd56ba47c452993a34305ac057af644ef92d9aa10b56d4280768d3cec8",
+    "evidence/stream-v1/pages.json": "1f6be7d21a645017d45bde42cb01f40645e0a11d1b41dad637da256f87ede6e0",
+    "evidence/stream-v1/paired-ink/sources.json": "9be7938ab96a5dee14fdae9ccde0865cb78f974cc818f0238d2b9585050859fe",
+    "evidence/stream-v1/reading-paths/roster.json": "d48a7dcf75a4d8788520d47f8bf4649ef55fc0bf5f67d2a31e2c56a3fdc77e84",
+    "evidence/stream-v1/scan-alphabet/sources.json": "d1b212faec54f6fcb1c191627e1d11c0b20b61d99600347c9d6ed208db8e3aa0",
+    "research/annotate_stream_plates.py": "f14e53a61dd70c051ef23dc830b3838e94039bdc33c20a7f0aad01cda4534add",
+    "research/book_history/sources.py": "0b3d7496533d9029825eb09ffb642d0cfd15128ccac19a9288ced0644c41514c",
+    "research/history_inquiry/__init__.py": "db88af13331a53a8f9b438812af91abc14de67371a805120a727f914ee8ac054",
+    "research/history_inquiry/reserve.py": "8cb29dc5cb9a3d536e2558989de748b9adac1038d5d1fe9567a76fe9b90d40cc",
+    "research/history_inquiry/study.py": "62fa2eb3ef49b2c31e52a6b3a8696f49c234341870321b88ff4510925aa00c63",
+    "research/reading_library/editions.py": "79903568a9998333b4b445a55c2bd12450b9d2b96e48c9e92d019710b202f15d",
+    "research/reading_paths/roster.py": "94c097e5960fb7ab3ee7c33b1222aec69fc66419381ecaf8c043cfa119a5dad7",
+    "research/scan_alphabet/choose.py": "1ee2b888dc0d821f2f13937eabb0f996658beac4ad6cb5648fb33a059d6a0c86",
+    "research/stream_agreement_sources.py": "30104e8b2605792d9411d268f971ee7230b7d5cc5a6cdcf6b4021f6701eb1755",
+    "research/stream_line_data.py": "93022cc20810e3c4b625b8705f9b5dee988dece96bbb571f41b8e55009e54944",
+    "research/stream_plate_sources.py": "6304831c8d490f23fda834749e9cb7c921be5fad5ad965b9d8571af49563c9d4",
+    "research/stream_pointer_sources.py": "dec69b83b221d22c8b0824fe15ba3869d8235e60fbb8ea3a36d16ff970fa7d35",
+    "research/stream_whole_sources.py": "65c09fd860eb60007a5ea1e447652e5cddd4679dc21f57073c6b3ba335b7a374"
+  },
+  "books": {
+    "evolution-2": {
+      "accepted": 24,
+      "available": 214,
+      "pdf": "d6def66e39029f2c8dcf22d704a0cdd1251b7dc85434cc2ea6f7aabfefb488ac",
+      "removed_duplicates": 0
+    },
+    "evolution-supplement": {
+      "accepted": 24,
+      "available": 178,
+      "pdf": "35a0625c75ac7e6074039f675a67942177b59b1ebd1f56de9acc614a63e977d1",
+      "removed_duplicates": 0
+    }
+  },
+  "cases": [
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/286",
+      "language": "zh",
+      "ordinal": 0,
+      "page": 286,
+      "png": "9646a7039cfbeb1ca184e17528c940d10c4831c860bd2d35a0280dfb5b89f586",
+      "rank": "0233b888db4da8d5b5f3a45a2bf174eb65f224791eec0d103d34e35d83e01e38",
+      "raster": "0f71d63feb800219e13f6fb3a15ced3621735f0f481d08bb8b3db13988affe8c",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/58",
+      "language": "zh",
+      "ordinal": 1,
+      "page": 58,
+      "png": "34e6e6c45c94486aa2c2eeded8f6b192f9955a37b7851814c98f7146be007aef",
+      "rank": "02d32b6284cfc0adca04c94200d92bc6a0e1a75d432b869419ad93fe46ffa48b",
+      "raster": "5e38313e296e0025d17167496477f455d29e7a2ac3e23f35daf4b343d39f9413",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/64",
+      "language": "en",
+      "ordinal": 2,
+      "page": 64,
+      "png": "d2a84ab32581ec9095f2b8eb1479a116d6346994d17486684e39d10d80017881",
+      "rank": "038128e8c3bcde2de1b1a078fb10f0131b005ce672b8b40704b983ddb4d2ad39",
+      "raster": "030b2c3353099d02f0dd7f37a3b771d27e6dc910777ec765f17c9395a75ce09d",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/420",
+      "language": "zh",
+      "ordinal": 3,
+      "page": 420,
+      "png": "0cfdf26b7ca9c659994614ef894ad77cc7c26c231f5a3e5a468d6d067e577eee",
+      "rank": "055092f0792a4c9e2c2ff900d6abf21399bcfc99678aa4f97ff63a5f6e30fc62",
+      "raster": "8e8fe7d9db324619cdf5f197e3eb8977c6675dea333644dad6e6be6762710260",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/97",
+      "language": "zh",
+      "ordinal": 4,
+      "page": 97,
+      "png": "998c52a7f3292331a677fc1c4784ed8c31dc34caf5226fd189ef9914d232d454",
+      "rank": "055a026794d9f5231e68dc90f6bc67b1a3ed586257215f8e61578df99c8b32ed",
+      "raster": "15a759934b51bfd3aecf330c996af4bc0069da6cc9e7bca7b63f832dd2ffc4d3",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/181",
+      "language": "en",
+      "ordinal": 5,
+      "page": 181,
+      "png": "d88d7d5ebccef9964ea4aaaf667825e35a48b0cc425f76d891bc4bdba8b86ec4",
+      "rank": "06c79351c5aeb731bf459b516b6853a3c12cced21760e7b2b898fcd797f207bb",
+      "raster": "eef7075bb705099e2a8927d11c50de0c3faf9e18e89aeee97188ede79e4e61b4",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/260",
+      "language": "zh",
+      "ordinal": 6,
+      "page": 260,
+      "png": "f22f80a4a9aa1f4fb122ae98007561fc10b09a9c183f180ea92eef570964c6b5",
+      "rank": "085a50bc44d89d9bd462eb77ab470d79e385dedae0870b299ae7bf47349b95b2",
+      "raster": "4e2e608e6f816f5a0f1e716bf210f9f4d4a66ce0cfdc2715ea5cfa767cdd52e0",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/302",
+      "language": "zh",
+      "ordinal": 7,
+      "page": 302,
+      "png": "449d6934ea16dc2c462c7f3d9ca1224b25aa4cf83f664dc8eb60ffe0f15b69fc",
+      "rank": "08cebc4387dce6cbe2ca06e7083492ac4fdafbb7a6ddffe418250e944b217ef3",
+      "raster": "2f4b0a19be44e36839830b156bfacf898534165306ea64dbdce24c36ea2dbf71",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/125",
+      "language": "en",
+      "ordinal": 8,
+      "page": 125,
+      "png": "010284ccaa3c3295794e96cfd3cd91e391938cf1a2adf5a2863d76fbc3699532",
+      "rank": "08dd632696b76ef28a8c43c40bd91122fe9ba84de192cb0ec594f97179359105",
+      "raster": "a2d562ccc7bcf0b0f404b2232cac108abd3192302e35262b0c1da1ddeed9d278",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/105",
+      "language": "zh",
+      "ordinal": 9,
+      "page": 105,
+      "png": "faa3377004e7ec65abcf40d0d91d15f97e536053bc01373a565f68c91989fd53",
+      "rank": "0b72a7848ba3914d5cfe314e3b1d124124f17ecb133ebdd35fd6f4f453c59119",
+      "raster": "0cc694b8dabb4028ef39fd50f59b96884dd9b5142d2f11f3aa38207d4bcd09c8",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/295",
+      "language": "zh",
+      "ordinal": 10,
+      "page": 295,
+      "png": "a851424fd31c798fa712b8b74747f265fcddeb1f6f3d98b010c4757c0d2892aa",
+      "rank": "0bcb2641cd41ceb723ea2ab164aaabd306e1b5c362370c573936b7eb62868768",
+      "raster": "bcbcf0d61b3dd102cb71f58d9aa994206e76b3fd31aa140dd8f23a9938556010",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/26",
+      "language": "en",
+      "ordinal": 11,
+      "page": 26,
+      "png": "4b8da83fae1205cdf0de719b03ffa893e558d2b061c340786984e06114fbe8b0",
+      "rank": "0cf554a4109f181c55fc708a91bfd4e9e6a842e022202c494aaaf45e961b98eb",
+      "raster": "5930eb92a11588cc6f24a673b889b3a01fb884a67e238b1be6b1d4e2941c1e1f",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/233",
+      "language": "zh",
+      "ordinal": 12,
+      "page": 233,
+      "png": "02aa4fb7985b3b65f1515ae8c2ea751626bea80ed2d86addfb202131fc4e4d28",
+      "rank": "0d29fcd8a395bbb43b9b152bb106697f61ead79bb6d76417789cbc031e6c2157",
+      "raster": "6c45ec965b8cf07fe83ee38fd1d8b2e415d4e0e550f714d2ed286cddf409f7e8",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/56",
+      "language": "zh",
+      "ordinal": 13,
+      "page": 56,
+      "png": "90cbd6fe094fc5339b55c5ee8bed7ef63a4acd8bdaa6ec76f296e0d567226853",
+      "rank": "0e60d4cc6d1e840f823c5c6ef4237a765379ba760f2058001b1f151dde1af675",
+      "raster": "7997a12bb7f6ae169b55232e7b156dfafdfe88c2a7472aa25f0cba043781d8f8",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/148",
+      "language": "en",
+      "ordinal": 14,
+      "page": 148,
+      "png": "298eab1ddcfa15e0a96a0138bd63c02cedc7fc39fd7924f2cee25d9b2de97d3f",
+      "rank": "0f8cad34c9c7bcf622040d6433429fd239b82e4d1828c74df67110be69ccd3a3",
+      "raster": "3f851ef787d296ab2960ff7f36b1a216967beb79996efd5245a5a8212a3ebc19",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/267",
+      "language": "zh",
+      "ordinal": 15,
+      "page": 267,
+      "png": "2740b11134cff10eb30c92583d58ff6e543ac888f3d8f4c8c5375307121bdc9f",
+      "rank": "109ce7f3de08f22e8350c775e3a513bca533cf43b466d212f3550c623cc674b5",
+      "raster": "33b73e20be27daca19a738a0589d3d01f895d436557f454c26efc3a3e169fa64",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/210",
+      "language": "zh",
+      "ordinal": 16,
+      "page": 210,
+      "png": "0a4c8a10c6ecf67d2b7e4b36d0bd658fba958ec3c65ed5c6d396bb3b634b87fa",
+      "rank": "11bc68f56a484e66316f2072c4b58ca24f5cfa059222fabfd7a34933b499b3f7",
+      "raster": "266e72a8862e6dd16125ab19f53d1ee6b87608caa2696af005eac332b0ce72a2",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/200",
+      "language": "en",
+      "ordinal": 17,
+      "page": 200,
+      "png": "4c6b87e047c4779b2afc5e78682fc7c973feb292ecd41f024ad067bf1c1af7c2",
+      "rank": "120c956605e9af86e59ec3b3e5c0dfe31a9bc356846d609dc6c0cfc488862d9c",
+      "raster": "214e9e34fa6cc2df1e6691c67055b5fecb4a2ced4b44c0beecb8723747f631e2",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/354",
+      "language": "zh",
+      "ordinal": 18,
+      "page": 354,
+      "png": "51c0e65a2a63bfec4e0a23f1c8124af7053521dbd0ed7aecf0e08001c2ef704d",
+      "rank": "13b69051871ba871703cc7fe40cd0f8106a441a982e8bb6b066c826507d69671",
+      "raster": "14cd09fc8cb32b8aa4b166f9921aba5da04418cb60eeb6af7610bd36df817616",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/113",
+      "language": "zh",
+      "ordinal": 19,
+      "page": 113,
+      "png": "4ac4620c55fd06f5d7e869ad6479264eb7c5e0d599386f7188e18566087823fa",
+      "rank": "13fa1dbf5bc7831769aaf53192ac7a0239897dd15a4fecdb5063e276af4067e3",
+      "raster": "cc87ab41ce91d9a320beb16a039ef47c902e259d1e0e33184d7a7b7364409a8a",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/203",
+      "language": "en",
+      "ordinal": 20,
+      "page": 203,
+      "png": "090c1dd2b43b7c6652e887008c80e6487af9110dc7344c81c3b7b56652e5bfb4",
+      "rank": "167a777d2b5ea591980ddf691b9a7df052cf9d1dfa7cacfe011c60d52cf06327",
+      "raster": "f073919d0fb4ac9e377d2e52496c52113d9acbbd2483a1d07cc7cc214ed66ff0",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/22",
+      "language": "zh",
+      "ordinal": 21,
+      "page": 22,
+      "png": "92e4475aa4f5d888b6bcd9286cdbfe63aaaf4efe54498e6cf086367021104459",
+      "rank": "1742d08d060053422646ac3764068a8a3aa6c6557f55ae00a2e331c04939e02f",
+      "raster": "8d8bf2cd4059ed8fb9e959fcb5f86aafb44b29ee0f6058903894b8a229cdf5bc",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/351",
+      "language": "zh",
+      "ordinal": 22,
+      "page": 351,
+      "png": "0cf53de5e4347fda9ad8df1fc26e777581cb43a85e6a577e4c55962c82e98274",
+      "rank": "174ff7d307acdd68b353c4d926cb45ee296dad2b6c4af3e380725fb66f6e4e7a",
+      "raster": "af90345ff5c2ca8f5650d1b7718423a3966a21d7353f881735fa8ae058497bfa",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-2",
+      "id": "evolution-2/453",
+      "language": "en",
+      "ordinal": 23,
+      "page": 453,
+      "png": "8eea817045933e366ec0655f3d277fcdf0a68e2c70a9f4da40de621b2387ce81",
+      "rank": "17b2e7d689fcc659ad465d8c9d6acac1a849cf78f6559b3a11d5412247ad8cb3",
+      "raster": "ca0e8566ab1b68c619c3cc6911c8635c9bde3b963b8e31116be39d07d32a244c",
+      "size": [
+        1100,
+        1539
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/882",
+      "language": "zh",
+      "ordinal": 24,
+      "page": 882,
+      "png": "922dc84c76614824d4d2eeb479a71e4e423d390c9e7e046b317123c85d2e59f1",
+      "rank": "04e4bf9d11a1815337d17b9cb9b16970501020cb210bcef606f89d055a4c359f",
+      "raster": "334e8f6f03f13ac39fc651715b7866347ccded447941a105c1a698406c21bb1d",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/643",
+      "language": "zh",
+      "ordinal": 25,
+      "page": 643,
+      "png": "86c84709c8aec9d517b68754c73185538b4bd9ef4f6c274ce9fbeb28f6e971a0",
+      "rank": "050bbb6bda8ac432ef2e0c9f80964f2ec10ebd00c7c2be5e98c91b8cd533c899",
+      "raster": "c6709d208e0bc82d6dfbcfdb47d787e07d1d4906d9b01a29dad058e3a309634a",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/1008",
+      "language": "en",
+      "ordinal": 26,
+      "page": 1008,
+      "png": "979b0ccab8695c139d33f0e6724c9de96e5589e696a9de3354654079276b8a59",
+      "rank": "0733fc9a54a3242f0544892a1bbf84213a78b54b94ba7b9b2877f65152c242c8",
+      "raster": "79e29fafafa2a141f7624924e4d50a087ccbd0d7c3a9e38c94ed0e27e1e8025d",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/995",
+      "language": "zh",
+      "ordinal": 27,
+      "page": 995,
+      "png": "121354650f68ef8838da63f70248d51797c6612bc6729f9d9fb50e9d42d3594d",
+      "rank": "0a396b8bbb7ff396740b8f61b9a79357ad9dddf4bf3cfa00b0419eb9959e2c06",
+      "raster": "39d8d4ac97815be3dc80b693261d6f243d0a06357bbbc2e4f5f412f187ca3bfb",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/841",
+      "language": "zh",
+      "ordinal": 28,
+      "page": 841,
+      "png": "b453171670abfe058007e583505b0435dfba0cca3e8a3dc2a38295ca16ff7480",
+      "rank": "0db4c18bce215c87a874e85c02ba5be055f105f6a7b17a94299125fe8068922c",
+      "raster": "d7985bc4ac5d9665bdc1900644fdc0bc603cad696acdff50dc2f2bf3961fa2ed",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/767",
+      "language": "en",
+      "ordinal": 29,
+      "page": 767,
+      "png": "10d93bda936eb69fb53e4309f608df57a67fd0d3390a26cd6c562581bec5b239",
+      "rank": "104114d8a6eba72331c5e055ea7c80523701dc2a3e9fe2d8a671bc5745a97007",
+      "raster": "4e8cc895039b34e50ba0973b50c205717c74a94ebe373109f66d5dea9ae6d2f6",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/692",
+      "language": "zh",
+      "ordinal": 30,
+      "page": 692,
+      "png": "27bda6a0b31c46a861ed50224daca01d0ab67fc486a5ad420dc9d69050f613d4",
+      "rank": "131c9d4428ed5b7b1c0c129aeeb807c304cb61586f7f85b6cf988f32a503098c",
+      "raster": "321d77f981a5ff4a7e627195c3944f754ca9bb0c9da82dd8613889a28561bd18",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/947",
+      "language": "zh",
+      "ordinal": 31,
+      "page": 947,
+      "png": "2f13aacf494762ee7a00afa1ba70ca39cb0c3bd51d81b83c28e556c8b3a4383f",
+      "rank": "1572c02672ca77c36f65c1a7b3ae0e8dc6fd70edad4d347189efcdf724d7bf96",
+      "raster": "c6f0b214bdf41a1a4af645ad9efb2952703f486c9191a171efd4a7093985d3ac",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/989",
+      "language": "en",
+      "ordinal": 32,
+      "page": 989,
+      "png": "a59166e19dd88c806833c3a445ba699f0e0e9b2dc73134e197d0cccc31a6db5e",
+      "rank": "18535b1db09f510f36eebb39a41f6e39166800d35e7222e424d81b6f2e7f74eb",
+      "raster": "216225d33dea5c405ac6f52170a1d2dedf54b5db063a034fd24e22b6d8681dea",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/712",
+      "language": "zh",
+      "ordinal": 33,
+      "page": 712,
+      "png": "a6d3bc204af5e236a0069b613a86a46a622696e48e29bcf4232c6b7636cbe1b1",
+      "rank": "18947e9b17615cba69c3c85dc2647724c3b0d7af64c4b0679d112cbc518e3768",
+      "raster": "a6437068736ced01ac3531496c567ab8a4e29650091eb5c85586124475e05860",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/744",
+      "language": "zh",
+      "ordinal": 34,
+      "page": 744,
+      "png": "55ce8338976ac4c5c11fcfbf9e86cbd9db9949e89738d062f12854aaacd629e9",
+      "rank": "18fb44b35485dfa35704ac42539684d9b19939a913811f7827003854424dfe0f",
+      "raster": "782096254b895f0b02812cb56fcb9c45100227cb42900951c51f6d36fd6b4ab1",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/1019",
+      "language": "en",
+      "ordinal": 35,
+      "page": 1019,
+      "png": "b4371b9e90623ad538cd4b554edbe0e59c38507d39bc83d8a481166989893f6c",
+      "rank": "1aa493fb2e3a1265ee8bce1de3ad0cd9a95c3acf60ad88850d824b57ab8138f2",
+      "raster": "9023070a79d9a58744dbd455f6160c5f03c3cce4188601722957f18f9d5151e2",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/759",
+      "language": "zh",
+      "ordinal": 36,
+      "page": 759,
+      "png": "07ac599fc632f42ed8f5b8fceb821e8c3ecbfc7e2ddbc7bbd3b4b482e15fe8da",
+      "rank": "1da1ac681c8adabda460e2af09a3b175e6d13143e6e769f837ecb081a00be502",
+      "raster": "abb72b0f69e9549c4ec66d0d540c7387a013e8f2ca8f5a642c254e2cad8b16ed",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/655",
+      "language": "zh",
+      "ordinal": 37,
+      "page": 655,
+      "png": "a3b4cbb2c92afec61f8732a393595bd61ac0f1ea870922d21d5ad632464e41b1",
+      "rank": "1dba5f315f5ac48bf3c39cdd5224e4abcf6509d5d6e1e1618a9a5168a858cdeb",
+      "raster": "8414e4440b04c2afb77578a27ffdaf79565d5453f457dccb700a7017a25ab680",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/662",
+      "language": "en",
+      "ordinal": 38,
+      "page": 662,
+      "png": "fea8825a59e580a2e1a39164836ac3a3cb36bc342ab277eb8b1cc6b11dd0e8d2",
+      "rank": "1f14d5e3447717cc1284e3dd0204890782f1afa136850d6c02dfa3fb352cc9bd",
+      "raster": "bbafed29ddaa84caa2b3b0ea7c65131452caf0e4e15cbcda3d1338a10b770d0d",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/733",
+      "language": "zh",
+      "ordinal": 39,
+      "page": 733,
+      "png": "b94b9cca2e775dc972020271452acf3482493ef9c525e89ee38680abd3fd39a9",
+      "rank": "1fd64b1f9aaef037895067c860d2e4ef2f13c23780eeb86951bfaf8d95380429",
+      "raster": "f25243e35cc9e70d2422fbd542f154e87e69d25acc160b7aa861d6d42ccdefe9",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/757",
+      "language": "zh",
+      "ordinal": 40,
+      "page": 757,
+      "png": "306e2ae50cfdc3d7669a34f7f381a1e90df09002c13d2c3550f3d85a9570c0ad",
+      "rank": "1fe9a89f1ee83d7791fa035d98e298ae9663c0888b0dd5c029c0adbd4dd7f485",
+      "raster": "be93f53616080c6ab9ac38e14e062f21f85c779b8f128a42d2d0a1f2df1e52bf",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/705",
+      "language": "en",
+      "ordinal": 41,
+      "page": 705,
+      "png": "16619a9d3a0898341b4ead8edd658e59d50accdd16bef80e176b5e773a327a1e",
+      "rank": "1fed0870f288f67c8d10316166dfff6442b5a0a6c5ac6e6139aa28c14692f60c",
+      "raster": "90390bc7611f8505e6e2226b0021da2f827fdaf430beb4468382835c97dcf2b0",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/999",
+      "language": "zh",
+      "ordinal": 42,
+      "page": 999,
+      "png": "ecf5bceac7472c30271791d18de5763aebe08453dcd5c58537e75431948b53d8",
+      "rank": "21f3f2aa39cf9a96e6d5f61cb0994659dae67b639a6f04139c2d6349963e087f",
+      "raster": "2be72cb1020ddd5f403dfc0f6d295cf9c053282b95a8ff1bc3e5f156d5161328",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/635",
+      "language": "zh",
+      "ordinal": 43,
+      "page": 635,
+      "png": "9226abbfe7a234dfd15d647025070082a6b23b804897e19359958db2f9d100d4",
+      "rank": "24408cc510bc7275443ae47488379a1a9666de3877b09e1ff80fb75e0fd194dd",
+      "raster": "04426ea22e9edbad52deb0b30dbedc5b94b6b13e40e33d1ef0ec19b582bd0171",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/786",
+      "language": "en",
+      "ordinal": 44,
+      "page": 786,
+      "png": "9ca00eba8c84c2bc59f71136f13323f34b99a2b6f32ffa006eb8710aeeeb5618",
+      "rank": "263b7ebec3983bba7e43c30555e8354a180ff1897a9e57361870bd0b6eff60bf",
+      "raster": "bdf7b3d7cf55b16bee8c2eb85f89b21b77a71cd8a197658511498d737e7a477e",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/675",
+      "language": "zh",
+      "ordinal": 45,
+      "page": 675,
+      "png": "00579949e07e7ed63f78618bb2a72b6f5ed1dc7fd590676719bdc1a56a4f618b",
+      "rank": "2c3027d984b046a21e2132d0f146dfe86881ec9d51d76860a6cfdd119ac24c26",
+      "raster": "1108399790c3effb29b8d1354082eec928c8dfb77b02a149f9d581f297245559",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/876",
+      "language": "zh",
+      "ordinal": 46,
+      "page": 876,
+      "png": "2b61a102a3e53479cba54a96ed6ceef3994911843e6d1f12d74274eb3b8c5130",
+      "rank": "2f4cc5ec34d666404978d45ec75cf01e9dfe1f6ce3238908aebdb041cadcf962",
+      "raster": "c594e8c370f7a73f816e6ffd64ceb2d20b6c0a4288cb1b9badc238c52aa9d836",
+      "size": [
+        1100,
+        1424
+      ]
+    },
+    {
+      "book": "evolution-supplement",
+      "id": "evolution-supplement/790",
+      "language": "en",
+      "ordinal": 47,
+      "page": 790,
+      "png": "9d1ea9c7368eee956b8412fe4816a133011ad775bda26f0bcae71b4b7d5992bd",
+      "rank": "2fe706117d2b315f5ad8c3f4994fef585a8339e2710f38342a7ec06c5795fe1e",
+      "raster": "7981371580da22dde5f8f77c0474a7f300e95b79fb4c0fed84af426a7da29d83",
+      "size": [
+        1100,
+        1424
+      ]
+    }
+  ],
+  "cost": {
+    "cores": [
+      8
+    ],
+    "cpu_s": 3.9206499999999997,
+    "invocation": "047adc435f53488f8f03e3459efa7118",
+    "memory.max": "3221225472",
+    "memory.peak": "1126326272",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 929960,
+    "wall_s": 6.022879481315613
+  },
+  "files": {
+    "proposals.json": "e5d75f7620b9aa883c25d0e42a10987a9ccc8759cfad1ae8e2ee8e07d185604e"
+  },
+  "stage": "reservation"
+}
