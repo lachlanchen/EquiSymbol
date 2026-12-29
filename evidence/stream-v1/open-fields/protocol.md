@@ -1,0 +1,30 @@
+# When is there an entry to return?
+
+The [printed date study](../printed-fields/result.json) contains questions with answers. Every term belongs to the chosen dictionary. The simple comparison of single frame paths with the learned detector and linked reader got both dates right on all 64 ordinary-print pages. The comparison of full distributions scored 61 pairs. A browser that always points at something could give a convincing but unrelated heading for a missing entry.
+
+Test two questions on fresh addresses. Does simple visual matching still work, and can the reader decline a near miss without a word list? Register before enumerating the cases. This is an evaluation of a fitted system in the same three books. No training, tuning, text recognition service, spell checker or language model calls.
+
+## Fixed comparison
+
+Reuse all [weights](../printed-fields/fit.json) and original [distributions](../printed-fields/directory.json). The unrestricted controls are agreement and normalized edit similarity. Use exactly their published ranking and tie rules. The new reader accepts a **unique identical visual path**. Compare the CTC collapse of the strongest frame decisions on the photographed request with every detected heading in the book. Require 5 to 16 letters, one equal heading and, for the date task, a linked tag. Otherwise decline the lookup. This is equivalent to a unique edit similarity of one for an eligible reading. The classifier can misread either input or both. The condition does not prove the strings match. Show the chosen heading, label where applicable, full page and actual readback in any delivered answer. A refusal returns no page or mark. Preserve the original search as an explicitly approximate option.
+
+## Familiar books, fresh test entries
+
+Rebuild the pool by the [original editorial and image checks](../printed-fields/protocol.md). Exclude the old heading studies' words, the 4,510 training headings, the prior 288 test terms, and every page used for field training or for that test. Exclude repeated selected words across books in Ayto, Jin root, Jin affix order. Work on a book as a whole, including training pages when searching. Page appearances in the optical index are expected. Train-time prose can mention test words. The supplementary spelling exercise covered four letters, shorter than any target here.
+
+Sort pages by SHA-256 of `OpenField1/{book}/{page}` and headings within a page by SHA-256 with `/{word}` appended. Keep the first 96 valid Ayto pages with two words and different codes, then the first 48 Jin root and 28 Jin affix pages with one heading each. Use the first eligible pair or word. Work with all available if fewer qualify and show the shortfall. Require 48 paired pages, 20 root and 12 affix pages for inferential use. Present the word alone for each lookup. Give each Ayto date question the same new sentence frame as its partner, alternating “Which code does Ayto print next to ‘{}’?” and “Please read the date beside the word ‘{}’.” by page. The English sentence is an experimental input, not an example of a human user. Deliver each question in standard type and a changed print via the same serif and damage process as before.
+
+For each term include two absent addresses with the same presentation, on the same tasks.
+
+* Take a unique same-length, lowercase ASCII heading from the other two dictionaries, outside this book's editorial inventory. Exclude selected and training words and earlier query terms. If necessary use the nearest available length. Break ties by the SHA-256 of `OpenField1/other/{book}/{test word}/{candidate}`.
+* Transpose one unequal adjacent pair in the requested head. If necessary substitute one letter. Take the earliest SHA-256 of `OpenField1/typo/{book}/{test word}/{candidate}` in the first nonempty set. Apply the same exclusions and keep length unchanged.
+
+Exclude strings in each destination's indexed inventory, including normalized editorial spelling variants, from both pools. Prevent reuse across negative terms. Negative means absent as an addressed heading. A word may appear in prose and the inventories may contain errors. Do not treat a misspelling as evidence that a word is meaningless. Record coverage. Lock questions, keys and image addresses separately before calling the reader. Do not use any target or class indicator for prediction.
+
+## Endpoints and action
+
+The primary outcome is exact *and* located success on real terms and no returned address for absent ones. Require the heading centre and page for an entry, plus the date label centre and complete correct code for a date. Count absent returns, accepted real terms, precision on accepted replies, and correct answers over all real terms separately by book, task, input and condition. Report pairs, including the unfiltered accuracy of edit matching on two dates. No special credit for an incorrect near match. Compare the simple rule with both controls, including a paired, equally weighted mean of the three query classes. Use 10,000 paired PCG64(512131) percentile draws over source pages in each book. Preserve all misses, failures and unknowns. Confirm independently by recalculating the decisions from stored paths, source addresses and original answer bytes.
+
+Only make a selective route the initial lookup for a book and task if on **each** print at least 70% of all true requests succeed, at least 95% of returned true requests are correct, both absent-address return rates are at most 10%, and the paired lower limit on the three-class mean advantage over unrestricted agreement is positive. For any other route keep a visible approximate-search label and an explicit choice to request suggestions. Publish limitations and controls even with a positive result. Do not infer any frequency of absent questions in use. No change to earlier outcomes or ballot rules.
+
+One CPU thread, no GPU, no swap, 11 GiB and up to two hours for each of preparation, application execution, verification and assessment. Keep all private book text, entry images, requests and individual returns private. Publish code, aggregate outcomes and hashes only.
