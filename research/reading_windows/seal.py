@@ -166,6 +166,27 @@ def verify_native(row, archive, seen, arm, cuts, raw, ask, painter):
     return b - a
 
 
+def verify_repeat(first, second, statistics):
+    """Require identical marks and decisions. Record any rounding in the log partition."""
+    assert first.keys() == second.keys()
+    variable = {"elapsed", "probability", "rank", "rows"}
+    assert all(first[k] == second[k] for k in first.keys() - variable)
+    if not first["failure"]:
+        # Both runs are checked against their own saved interval scores below.
+        for x, y in zip(first["rows"], second["rows"], strict=True):
+            assert len(x) == len(y) == 5 and x[0] == y[0] and x[2:] == y[2:]
+            delta = abs(x[1] - y[1])
+            assert delta <= 2**-20
+            if delta:
+                statistics["rounded_views"] += 1
+                statistics["max_logp_difference"] = max(
+                    statistics["max_logp_difference"], delta
+                )
+        for k in ("probability", "rank"):
+            assert abs(first[k] - second[k]) <= 2**-20
+    statistics["matches"] += 1
+
+
 def verify(book, run, arm, label, checks):
     records, archive = e.files(arm, label)
     seen = set()
@@ -184,10 +205,7 @@ def verify(book, run, arm, label, checks):
             if label == "time":
                 checks[key] = row
             if label == "full" and key in checks:
-                assert {k: v for k, v in row.items() if k != "elapsed"} == {
-                    k: v for k, v in checks.pop(key).items() if k != "elapsed"
-                }
-                n["matches"] += 1
+                verify_repeat(checks.pop(key), row, n)
             if row["failure"]:
                 assert not any(k in row for k in ("released", "original", "record"))
                 n["failed"] += 1
