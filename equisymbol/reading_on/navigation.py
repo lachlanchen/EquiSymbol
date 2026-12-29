@@ -8,7 +8,6 @@ enter the loss only. There are no reference addresses at inference time.
 import torch
 from torch import nn
 from torch.nn import functional as F
-from . import model
 
 WIDTH = 768
 DEPTH = 6
@@ -99,12 +98,20 @@ class Navigator(nn.Module):
                     raise ValueError("Damaged adaptation")
                 t.copy_(w)
 
+    def encode(self, basis, x, n, q):
+        """Use the contextual reader directly so its upper layers can learn."""
+        position = torch.arange(x.shape[1], device=x.device)[None]
+        segment = (position >= q[:, None] + 2).long()
+        visible = position < n[:, None]
+        cells = F.embedding(x, basis)
+        vectors = torch.where((x == 0)[..., None], self.language.marker[2], cells)
+        vectors[:, 0] = self.language.marker[1]
+        return self.language.reader(vectors, segment, visible)
+
     def forward(self, basis, x, n, q, columns):
         # Inputs are [start], question, [gap], page, [end], then padding.
         # The returned indices always start at the first pictured page cell.
-        _initial, _mid, z, boundaries, _mask = model.features(
-            self.language, basis, x, n, q
-        )
+        z, boundaries = self.encode(basis, x, n, q)
         widths = n - q - 3
         rel = torch.arange(columns, device=x.device)[None, :]
         support = rel < widths[:, None]

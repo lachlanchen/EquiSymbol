@@ -33,6 +33,15 @@ def main(pin):
     plan = k.sets(table, 1)
     examples = np.argsort(-lengths, kind="stable")[: k.BATCH]
     train = k.assemble(table, examples, room.device)
+    from equisymbol.reading_on import model
+
+    with torch.no_grad():
+        inputs = (basis, *train[1:4])
+        old_z, old_scores = model.features(source, *inputs)[2:4]
+        new_z, new_scores = net.encode(*inputs)
+        equal = torch.equal(old_z, new_z) and torch.equal(old_scores, new_scores)
+        assert equal
+        del old_z, old_scores, new_z, new_scores
     opt = k.adam(net)
     cost, terms, windows, inside = k.score(
         net, basis, basis[1:].mean(0), train, "predict"
@@ -45,7 +54,12 @@ def main(pin):
     assert error < 5e-5 and torch.isfinite(cost) and torch.isfinite(terms).all()
     cost.backward()
     parameters = list(net.adapted().values())
-    assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in parameters)
+    for name, p in net.adapted().items():
+        assert p.grad is not None and torch.isfinite(p.grad).all(), name
+    assert all(
+        any(torch.count_nonzero(p.grad) for p in layer.parameters())
+        for layer in source.reader.body[k.nav.DEPTH :]
+    )
     norm = torch.nn.utils.clip_grad_norm_(parameters, 1.0)
     opt.step()
     assert torch.isfinite(norm) and k.old.weight_hash(net) != checkpoint
@@ -66,6 +80,7 @@ def main(pin):
         lessons=pin,
         checks=comps,
         parameters=count,
+        identical_before_adaptation=equal,
         pretrain=k.PRE,
         board=board,
         probe=probe,

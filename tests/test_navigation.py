@@ -51,3 +51,31 @@ def test_long_and_short_questions_in_the_same_bucket():
     _, x, n, q, *_ = k.assemble(np.array([r, t], dtype=lsn.TABLE), [0, 1], "cpu")
     assert n[4] == 230 and q[4] == 3 and x.shape == (8, 312)
     assert torch.all(x[4, 5:229] == ord("字")) and torch.all(x[4, 229:] == 0)
+
+
+def test_upper_blocks_have_gradients_and_earlier_features_agree():
+    from equisymbol.ink_span import context
+    from equisymbol.reading_on import model
+
+    lang = context.Reader(4, depth=0)
+    lang.reader.body = torch.nn.ModuleList([TinyBlock() for _ in range(11)])
+    net = n.Navigator(lang)
+    x = torch.tensor([[0, 1, 0, 2, 3, 0, 0]])
+    args = torch.randn(4, 768), x, torch.tensor([6]), torch.tensor([1])
+    values, score = net.encode(*args)
+    expected = model.features(lang, *args)
+    assert torch.equal(values, expected[2]) and torch.equal(score, expected[3])
+    score.square().sum().backward()
+    assert all(
+        (layer.scale.grad is not None) == (i >= 6)
+        for i, layer in enumerate(lang.reader.body)
+    )
+
+
+class TinyBlock(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.scale = torch.nn.Parameter(torch.ones(768))
+
+    def forward(self, x, mask):
+        return x * self.scale
