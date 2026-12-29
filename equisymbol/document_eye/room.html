@@ -73,9 +73,14 @@
               <path d="m3 21 6-6 4 4 5-7 7 8" />
             </svg>
             <strong data-word="attach">Open a page</strong>
-            <small data-word="formats">PDF, image or EQG · optional</small>
+            <small data-word="formats">PDF, image, EQG or EQP · optional</small>
           </button>
-          <input type="file" hidden id="page" accept=".pdf,image/png,image/jpeg,image/webp,.eqg" />
+          <input
+            type="file"
+            hidden
+            id="page"
+            accept=".pdf,.eqp,image/png,image/jpeg,image/webp,.eqg"
+          />
           <div class="file" id="attached" hidden>
             <span id="filename"></span
             ><button class="clear" id="remove" type="button" data-word="remove">Remove</button>
@@ -148,14 +153,14 @@
                 <select id="format">
                   <option value="text" data-word="text">Text</option>
                   <option value="ids" data-word="ids">Token IDs</option>
-                  <option value="file" data-word="file">Image or EQG</option>
+                  <option value="file" data-word="file">Image, EQG or EQP</option>
                 </select>
                 <button type="button" id="choose" class="link" data-word="choose">Open file</button>
                 <input
                   hidden
                   type="file"
                   id="qfile"
-                  accept="image/png,image/jpeg,image/webp,.eqg"
+                  accept="image/png,image/jpeg,image/webp,.eqg,.eqp"
                 />
                 <button id="send" disabled type="submit">
                   <span data-word="send">Ask</span

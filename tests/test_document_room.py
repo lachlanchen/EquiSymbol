@@ -11,6 +11,8 @@ import pytest
 from PIL import Image
 
 from equisymbol.document_eye import room
+from equisymbol.language import see
+from equisymbol.visual_dialogue import layout
 
 
 class Spy:
@@ -30,19 +32,32 @@ class Spy:
             assert self.ready and not page
         else:
             assert not self.ready
-            self.src = dict(rgb=room.pages.identity(page)) if page is not None else None
+            self.src = (
+                dict(
+                    rgb=room.pages.identity(room.placed.image(page)), kind="positioned"
+                )
+                if page is not None
+                else None
+            )
         self.n += 1
         if q == "interrupt":
             raise ValueError("conversation is full")
         self.ready = q != "cap"
-        return room.runtime.Envelope(dict(page=self.src, number=self.n), {})
+        return room.runtime.Envelope(dict(page=self.src, number=self.n, sha256={}), {})
 
 
 @pytest.fixture
 def reader(monkeypatch):
     monkeypatch.setattr(room.conversation, "Conversation", Spy)
     monkeypatch.setattr(room.anchors, "attach", lambda *args: None)
-    return room.Workspace(NS(writer=object(), shelf=False, about={}, eye=object()))
+    return room.Workspace(
+        NS(
+            writer=NS(see=lambda im: see(layout.Page.take(im, ()))),
+            shelf=False,
+            about={},
+            eye=object(),
+        )
+    )
 
 
 def test_key_rotation_and_ttl(reader, monkeypatch):

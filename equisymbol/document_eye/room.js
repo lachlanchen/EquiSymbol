@@ -10,7 +10,7 @@ const text = {
   reset: "新对话",
   book: "选择一本书",
   attach: "打开资料",
-  formats: "PDF、图片或 EQG，也可以直接提问",
+  formats: "PDF、图片、EQG 或 EQP，可选",
   remove: "移除",
   page: "页码",
   mode: "阅读方式",
@@ -23,7 +23,7 @@ const text = {
   input: "输入方式",
   text: "文字",
   ids: "词元编号",
-  file: "图片或 EQG",
+  file: "图片、EQG 或 EQP",
   choose: "选择文件",
   send: "提问",
   close: "关闭",
@@ -139,8 +139,9 @@ function describe() {
       ["entry", "date"].includes(k)
         ? (c.fields || []).some((volume) => volume.tasks.includes(k))
         : k === "plates"
-        ? c.plates
-        : k === "extract" || (c.about.writer && (["discuss", "wide", "guided"].includes(k) || c.about.shelf))
+          ? c.plates
+          : k === "extract" ||
+            (c.about.writer && (["discuss", "wide", "guided"].includes(k) || c.about.shelf))
     )
       opt("action", k, name);
   }
@@ -224,7 +225,9 @@ function update() {
     const old = $("dictionary").value;
     $("fieldLabel").textContent = t("English dictionary", "英语词典");
     $("dictionary").replaceChildren();
-    state.cap.fields.filter((b) => b.tasks.includes(m)).forEach((b) => opt("dictionary", b.id, b.name));
+    state.cap.fields
+      .filter((b) => b.tasks.includes(m))
+      .forEach((b) => opt("dictionary", b.id, b.name));
     if ([...$("dictionary").options].some((o) => o.value === old)) $("dictionary").value = old;
   }
   show("archive", m === "plates");
@@ -241,16 +244,29 @@ function update() {
             "请输入单个汉字或关于它的简短问题，避免同时提及两个字。",
           ));
   }
-  if (v && !printed && state.cap.semantic && !["plates", "illustrate"].includes(m) && !$("number").value)
-    $("help").textContent += t(" Book search uses the 2B page encoder.", " 书籍检索启用 2B 页面编码器。");
+  if (
+    v &&
+    !printed &&
+    state.cap.semantic &&
+    !["plates", "illustrate"].includes(m) &&
+    !$("number").value
+  )
+    $("help").textContent += t(
+      " Book search uses the 2B page encoder.",
+      " 书籍检索启用 2B 页面编码器。",
+    );
   if (isPDF && !$("picker").hidden && !v) {
     $("help").textContent += $("number").value
       ? t(" Only your chosen page will be rendered.", " 仅读取指定页。")
       : state.cap.search_pdf
-        ? t(" Experimental picture search reads the PDF once. Enter a page number to skip the search.",
-            " 实验性图像检索会读取整份文档。指定页码可跳过检索。")
-        : t(" The first search reads the whole PDF. Enter a page number to skip it.",
-            " 首次检索需读取整份文档。指定页码可跳过检索。");
+        ? t(
+            " Experimental picture search reads the PDF once. Enter a page number to skip the search.",
+            " 实验性图像检索会读取整份文档。指定页码可跳过检索。",
+          )
+        : t(
+            " The first search reads the whole PDF. Enter a page number to skip it.",
+            " 首次检索需读取整份文档。指定页码可跳过检索。",
+          );
   }
   show("pageRow", !$("picker").hidden && (isPDF || !!book));
   $("total").textContent = book ? "/ " + book.count : "";
@@ -375,7 +391,11 @@ function fileBody(file) {
     const r = new FileReader();
     r.onload = () =>
       resolve({
-        kind: file.name.toLowerCase().endsWith(".eqg") ? "eqg" : "photo",
+        kind: file.name.toLowerCase().endsWith(".eqp")
+          ? "eqp"
+          : file.name.toLowerCase().endsWith(".eqg")
+            ? "eqg"
+            : "photo",
         value: r.result.split(",")[1],
       });
     r.onerror = () => reject(new Error("input"));
@@ -514,21 +534,39 @@ function printedReply(section, r, assets) {
   inspectPage(line, assets);
   section.append(line);
   if (r.reading && r.request?.reading !== r.reading) {
-    section.append(el("p", t(
-      "The question and heading readings differ. Check the original before relying on this match.",
-      "问题中识别到的单词与词头不同，使用前请核对原图。",
-    ), "warning"));
+    section.append(
+      el(
+        "p",
+        t(
+          "The question and heading readings differ. Check the original before relying on this match.",
+          "问题中识别到的单词与词头不同，使用前请核对原图。",
+        ),
+        "warning",
+      ),
+    );
   }
   if (r.status !== "ready") {
-    section.append(el("p", r.status === "no_label"
-      ? t("A heading was selected but no date was located.", "已定位到词头，未找到年代标记。")
-      : t("No heading was selected.", "未定位到词头。"), "warning"));
+    section.append(
+      el(
+        "p",
+        r.status === "no_label"
+          ? t("A heading was selected but no date was located.", "已定位到词头，未找到年代标记。")
+          : t("No heading was selected.", "未定位到词头。"),
+        "warning",
+      ),
+    );
   }
   if (assets["heading.png"]) {
-    section.append(el("p", t(
-      "Original scan below. Optical readings can be wrong.",
-      "下方为原始扫描，请核对识别结果。",
-    ), "caption"));
+    section.append(
+      el(
+        "p",
+        t(
+          "Original scan below. Optical readings can be wrong.",
+          "下方为原始扫描，请核对识别结果。",
+        ),
+        "caption",
+      ),
+    );
     const row = el("div", null, "history-line");
     proof(row, assets["heading.png"], t("Heading", "词头"));
     proof(row, assets["label.png"], t("Date label", "年代标记"));
@@ -662,6 +700,7 @@ function addResult(parsed, label) {
     [key]: t("Save glyphs", "保存字形"),
     [base + ".png"]: t("Save PNG", "保存图片"),
     "drawings.eqg": t("Historical forms", "历史字形"),
+    "page.eqp": t("Save page marks", "保存整页字形"),
   });
   if (assets[key]) {
     const keep = el("button", t("Use as question", "用作问题"), "link");
@@ -709,8 +748,30 @@ function addResult(parsed, label) {
     proof(detail, assets["original.png"], t("Full original page", "完整原页"));
   }
   if (r.page) proof(detail, assets["page.png"], t("Selected source", "已选资料"));
+  if (r.transport) {
+    const ok = Object.values(r.transport).every((s) => s.available);
+    detail.append(
+      el(
+        "p",
+        ok
+          ? t(
+              "EQP keeps the page layout and every mark. Open the file as a page or question. EQG keeps a strip.",
+              "EQP 保留布局与全部笔画，可作为资料或问题重新打开。EQG 只保留一列字形。",
+            )
+          : t(
+              "One positioned file exceeds 32 MiB. Use the PNG to reopen that picture.",
+              "有一份带位置的文件超过 32 MiB。请用 PNG 重新打开该图片。",
+            ),
+        "caption",
+      ),
+    );
+  }
   if (r.written?.[mode]) {
-    proof(detail, assets[mode + "-view.png"], t("The page as seen by the writer", "模型看到的页面"));
+    proof(
+      detail,
+      assets[mode + "-view.png"],
+      t("The page as seen by the writer", "模型看到的页面"),
+    );
     proof(detail, assets["selection.png"], t("Native reader selection", "自研模型选取区域"));
   }
   if (mode === "extract") proof(detail, assets["selection.png"], t("Selected area", "提取区域"));
@@ -778,7 +839,7 @@ function warn(error) {
       "请检查文件、问题、词元编号或页码，也可以尝试缩短输入。",
     ),
     source: t("Open a document before asking for an exact selection.", "提取原文需要先选择资料。"),
-    photo: t("Choose a picture or EQG stream for the question.", "请用图片或 EQG 字形流提问。"),
+    photo: t("Ask with a picture, EQG or EQP file.", "请用图片、EQG 或 EQP 提问。"),
     verify: t(
       "The reader could not verify an output. No answer was shown.",
       "输出校验未通过，未显示答案。",
@@ -839,7 +900,8 @@ async function submit(event) {
       if (mode === "plates" && $("edition").value) obj.scope = { edition: $("edition").value };
       if (["entry", "date"].includes(mode)) obj.scope = { edition: $("dictionary").value };
       if (!["illustrate", "plates", "entry", "date"].includes(mode)) {
-        if (!v && !state.page && ["wide", "guided", "extract"].includes(mode)) throw Error("source");
+        if (!v && !state.page && ["wide", "guided", "extract"].includes(mode))
+          throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
         if (!$("pageRow").hidden && $("number").value) {
           if (!$("number").checkValidity()) throw Error("input");

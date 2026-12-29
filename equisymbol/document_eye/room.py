@@ -10,7 +10,17 @@ from pathlib import Path
 from secrets import compare_digest, token_hex
 from time import monotonic
 
-from . import anchors, books, conversation, desk, library, pages, runtime, session
+from . import (
+    anchors,
+    books,
+    conversation,
+    desk,
+    library,
+    pages,
+    placed,
+    runtime,
+    session,
+)
 
 
 PACKAGE = "f7080eb018cb2e3541b9bbaf6cf8484790f1bd71de447f397558a138afe01f07"
@@ -234,7 +244,7 @@ class Workspace:
         # Rotate after success. A request that fails never authorizes another client.
         previous = self.ticket
         try:
-            out = self.talk.ask(question, follow=True)
+            out = placed.read(self.talk, self.net.writer, question, follow=True)
             self.source = anchors.attach(self.net.eye, out, self.source)
             out.record["citation"] = self.address
             return self._issue(out, self.talk.ready, started)
@@ -262,7 +272,7 @@ class Workspace:
             if not isinstance(selection, dict) or set(selection) != {"edition"}:
                 raise ValueError("Choose one dictionary")
             edition = selection["edition"]
-            out = self.fields(question, edition=edition, task=mode)
+            out = self.fields(placed.image(question), edition=edition, task=mode)
             return self._issue(out, False, started)
         if mode == "plates":
             if self.plates is None or page is not None:
@@ -272,19 +282,23 @@ class Workspace:
             if not isinstance(selection, dict) or selection.keys() - {"edition"}:
                 raise ValueError("Select one edition or both")
             return self._issue(
-                self.plates(question, selection.get("edition")), False, started
+                self.plates(placed.image(question), selection.get("edition")),
+                False,
+                started,
             )
         if mode not in ("auto", "discuss", "extract", "illustrate", "wide", "guided"):
             raise ValueError("Unknown conversation mode")
         original, address = self._choose(
-            question, page, {} if selection is None else selection
+            placed.image(question), page, {} if selection is None else selection
         )
         if mode in ("extract", "wide", "guided"):
             if original is None:
                 raise ValueError("Choose a page")
             if mode != "extract" and self.net.writer is None:
                 raise ValueError("Page writing needs the companion")
-            out = self.net.ask(question, page=original, mode=mode)
+            out = self.net.ask(
+                placed.image(question), page=placed.image(original), mode=mode
+            )
             if (
                 address is not None
                 and out.record["evidence"]["source"]["rgb"] != address["rgb"]
@@ -304,21 +318,25 @@ class Workspace:
         if self.talk is None:
             raise ValueError("This workspace has no companion writer")
         routing = None
+        visual = question
         if mode == "auto" and original is None and self.net.shelf:
             from equisymbol.language import _choice
 
             engine = self.net.writer
-            routing, signal = _choice(
-                engine._writers.app, engine.see(session.one(question)).read()
-            )
+            visual = engine.see(session.one(question))
+            routing, signal = _choice(engine._writers.app, visual.read())
             mode = "illustrate" if routing["action"] == "illustrate" else "discuss"
         if mode == "illustrate":
             if original is not None or not self.net.shelf:
                 raise ValueError("The dictionary takes the question alone")
-            out = self.net.ask(question, mode="illustrate")
+            out = self.net.ask(placed.image(question), mode="illustrate")
             keep = False
         else:
-            out = self.talk.ask(question, page=original)
+            try:
+                out = placed.read(self.talk, self.net.writer, visual, page=original)
+            except Exception:
+                self.clear()
+                raise
             if address is not None and out.record["page"]["rgb"] != address["rgb"]:
                 self.clear()
                 raise ArithmeticError("Reply did not use the selected raster")
@@ -371,7 +389,7 @@ class Application(desk.Application):
             return super().respond(obj, book=book)
         # Switching to conversation mode always releases the independent page cache.
         desk.Application.forget(self)
-        question = desk.part(obj["question"])
+        question = placed.item(obj["question"])
         if obj["room"] == "follow":
             if book is not None or set(obj) != {"question", "room", "continuation"}:
                 raise ValueError("Follow-up cannot change the source")
@@ -387,7 +405,7 @@ class Application(desk.Application):
         source = (
             book
             if book is not None
-            else desk.part(obj["page"])
+            else placed.item(obj["page"])
             if obj.get("page") is not None
             else None
         )
