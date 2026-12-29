@@ -6,7 +6,7 @@ from base64 import b64decode
 from zipfile import ZipFile
 from research.reading_library import study as previous
 from research.document_eye import study as z
-from research.document_eye.study import c
+from research.document_eye.study import c, s as s
 
 A = c.BASE / "reading-neighbors"
 W = c.HOME / "reading-neighbors"
