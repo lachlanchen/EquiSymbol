@@ -111,8 +111,8 @@ def assemble(table, ids, device):
     x = np.zeros((b, lessons.GROUP, width), np.int64)
     x[:, :, 1 : 1 + min(80, width - 1)] = q[:, None, : width - 1]
     for i, start in enumerate(nq + 2):
-        remain = width - start
-        x[i, :, start:] = lines[i, :, :remain]
+        remain = min(width - start, lines.shape[2])
+        x[i, :, start : start + remain] = lines[i, :, :remain]
     x = x.reshape(len(totals) * lessons.GROUP, width)
     hit = np.unpackbits(rows["starts"], axis=2, bitorder="little")[
         :, :, :columns

@@ -42,3 +42,12 @@ def test_ties_use_earlier_start_then_shorter():
     x = torch.zeros(2, 3)
     logs = n.energy(x, x, torch.zeros(4), torch.tensor([3, 3]))
     assert tuple(map(int, n.best_route(torch.zeros(2), logs)[:4])) == (0, 0, 0, 1)
+
+
+def test_long_and_short_questions_in_the_same_bucket():
+    p = "字" * 224
+    r = lsn.pack("文" * 80, "字", {p: (1, 2, 3)}, [(p, 1), (p, 1)], 0, 0)
+    t = lsn.pack("文" * 3, "字", {p: (1, 2, 3)}, [(p, 1), (p, 1)], 0, 1)
+    _, x, n, q, *_ = k.assemble(np.array([r, t], dtype=lsn.TABLE), [0, 1], "cpu")
+    assert n[4] == 230 and q[4] == 3 and x.shape == (8, 312)
+    assert torch.all(x[4, 5:229] == ord("字")) and torch.all(x[4, 229:] == 0)
