@@ -193,7 +193,8 @@ def verify(book, run, arm, label, checks):
                 n["failed"] += 1
             elif arm == "general":
                 assert row["limit"] == e.prior.LIMIT
-                out = replay(z, row, seen)
+                assert isinstance(row["marks"], int) and len(row["raw_marks"]) == 64
+                out = replay(z, dict(row, marks=row["raw_marks"]), seen)
                 n["cap"] += int(out.stop == "cap")
                 n["valid"] += int(row["record"]["valid"])
             else:
