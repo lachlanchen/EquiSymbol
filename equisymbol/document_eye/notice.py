@@ -24,10 +24,10 @@ RELEASE = "3578379d10fd2410b9077890be4e7f78289178c789126b4fc508fbdeeeaeb063"
 LIMIT = 960
 
 
-def value(raw):
+def value(raw, limit=LIMIT):
     raw = placed.image(raw)
     if isinstance(raw, str):
-        if not raw.strip() or len(raw) >= LIMIT:
+        if not raw.strip() or len(raw) >= limit:
             raise ValueError("Use a short nonempty passage and question")
         return "text", raw
     if isinstance(raw, list):
@@ -37,7 +37,7 @@ def value(raw):
             raise ValueError("Supply a short passage or an image")
         if raw.startswith(pages.MAGIC):
             marks = Carrier.receive(lexicon(), raw).ink
-            if not 0 < len(marks) < LIMIT:
+            if not 0 < len(marks) < limit:
                 raise ValueError("Choose a shorter stream")
             return "glyphs", marks
         # Validate dimensions and format before invoking the reading camera.
@@ -111,9 +111,15 @@ def gate(decision):
     )
 
 
-def pack(reply, forms, query, mode, test, stamp):
+def pack(reply, forms, query, mode, test, stamp, *, span=None):
     checking = gate(test)
-    if (mode == "screen") != (checking is not None) or mode not in ("screen", "quote"):
+    if (mode == "passage") != (span is not None):
+        raise ArithmeticError("Missing or unexpected whole-page decision")
+    if (mode == "screen") != (checking is not None) or mode not in (
+        "screen",
+        "quote",
+        "passage",
+    ):
         raise ArithmeticError("Incorrect extract policy")
     meta = dict(
         format="EquiSymbol/Notice/1",
@@ -132,7 +138,12 @@ def pack(reply, forms, query, mode, test, stamp):
             {},
         )
     field, a, b = reply.field, int(reply.left), int(reply.right)
-    if not 0 <= a < b <= len(field) or len(field) + len(query) > LIMIT or b - a > 96:
+    fits = (
+        len(field) + len(query) <= LIMIT
+        if span is None
+        else len(field) <= 4096 and len(query) <= 256
+    )
+    if not 0 <= a < b <= len(field) or not fits or b - a > 96:
         raise ArithmeticError("Invalid returned extent")
     original = field.stream(0, len(field))
     if original.cells[a:b] != reply.evidence.cells:
@@ -147,6 +158,11 @@ def pack(reply, forms, query, mode, test, stamp):
     left, right = max(a - 32, 0), min(len(field), b + 32)
     sample, rects = print_run.proof(Folio(original.cells[left:right]))
     files["excerpt.png"] = png(leaf.marked(sample, rects[a - left : b - left]))
+    if span is not None:
+        meta["attention"] = span
+        # The transcription may substitute a known glyph for a source crop.
+        # Keep those two visual streams independently retrievable.
+        meta["projection"] = bundle(files, "reading", reply.visual)
     name = reply.spelling().text
     if sum(map(len, files.values())) > 44 << 20:
         raise ValueError("Choose a smaller page")

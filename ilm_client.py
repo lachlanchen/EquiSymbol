@@ -80,6 +80,51 @@ def _integer(v):
     return isinstance(v, int) and not isinstance(v, bool)
 
 
+def _whole_page(r, decoded):
+    """Check the model's selected window against the returned physical interval."""
+    a = r["attention"]
+    n = r["marks"]
+    q = len(r["fields"]["question"])
+    if not 1 <= q <= 256 or not 1 <= n <= 4096 or r["model"]["system"] != "joint":
+        raise ReadingError("Invalid whole-page source")
+    w = min(n, 960 - q)
+    step = 960 - q - 191
+    hops = (n - w + step - 1) // step
+    origins = [(j * (n - w)) // max(1, hops) for j in range(hops + 1)]
+    edges = [0] + [(l + w - 95 + t) // 2 for l, t in zip(origins, origins[1:])] + [n]
+    k = a["index"]
+    i, j = r["location"]["answer"]
+    p = r["projection"]
+    if not (
+        all(
+            _integer(x)
+            for x in (a["group"], k, a["windows"], *a["context"], *a["starts"])
+        )
+        and a["group"] in (0, 1)
+        and 0 <= k <= hops
+        and a["windows"] == hops + 1
+        and a["context"] == [origins[k], origins[k] + w]
+        and a["starts"] == edges[k : k + 2]
+        and edges[k] <= i < edges[k + 1]
+        and j <= origins[k] + w
+        and all(
+            type(x) in (float, int) and isfinite(x) for x in (a["score"], a["cutoff"])
+        )
+        and a["above"] is (a["score"] >= a["cutoff"])
+        and decoded.get("reading.eqg")
+        and decoded.get("reading.png")
+        and len(p) == j - i
+        and all(
+            len(b) == 4
+            and all(_integer(v) for v in b)
+            and 0 <= b[0] < b[2]
+            and 0 <= b[1] < b[3]
+            for b in p
+        )
+    ):
+        raise ReadingError("Invalid whole-page answer address or visual projection")
+
+
 def _notice(record, decoded):
     mode = record["mode"]
     answer, stop, complete = record["copy"], record["stop"], record["complete"]
@@ -92,7 +137,7 @@ def _notice(record, decoded):
         and all(k in ("text", "tokens", "image", "glyphs") for k in forms.values())
     ):
         raise ReadingError("Invalid quotation source")
-    if mode == "quote":
+    if mode in ("quote", "passage"):
         if choice is not None or complete is not True:
             raise ReadingError("Expected an unconditional quotation")
     elif not (
@@ -141,7 +186,7 @@ def _notice(record, decoded):
             all(_integer(i) for i in (n, marks, lo, hi))
             and 0 <= lo < hi <= marks == len(src)
             and len(q) > 0
-            and marks + len(q) <= 960
+            and (mode == "passage" or marks + len(q) <= 960)
             and 1 <= hi - lo == n == len(record["positions"]) <= 96
             and stop == "interval"
             and span["quotation"] == [max(lo - 32, 0), min(marks, hi + 32)]
@@ -168,6 +213,8 @@ def _notice(record, decoded):
             )
         ):
             raise ReadingError("Missing or invalid source marks")
+        if mode == "passage":
+            _whole_page(record, decoded)
     return answer, stop, complete
 
 
@@ -201,7 +248,7 @@ def _checked(response):
         a = record["answer"]
         stem = "written"
         answer, stop, complete = a["text"], a["stop"], a["valid"]
-    elif mode in ("quote", "screen"):
+    elif mode in ("quote", "screen", "passage"):
         answer, stop, complete = _notice(record, decoded)
     elif mode == "highlight":
         answer, stop, complete = record["copy"], record["stop"], record["complete"]
@@ -430,8 +477,13 @@ class Reply:
                 {
                     "range": self.record.get("location", {}).get("answer"),
                     "support": self.record["decision"],
+                    **(
+                        {"attention": self.record["attention"]}
+                        if self.record["mode"] == "passage"
+                        else {}
+                    ),
                 }
-                if self.record["mode"] in ("quote", "screen")
+                if self.record["mode"] in ("quote", "screen", "passage")
                 else {}
             ),
             text=self.text,
@@ -686,6 +738,7 @@ def main(argv=None):
             "screenshot",
             "compose",
             "quote",
+            "passage",
             "screen",
             "highlight",
             "navigate",
@@ -704,7 +757,7 @@ def main(argv=None):
         type=Path,
         help="PDF, picture, UTF-8 .txt, EQG, EQP or saved dictionary reply folder",
     )
-    doc.add_argument("--passage", help="Print a short source passage as glyphs")
+    doc.add_argument("--passage", help="Print a source passage as glyphs")
     doc.add_argument(
         "--book", help="A library name or '*' to search all installed books"
     )
@@ -760,6 +813,7 @@ def main(argv=None):
                             "inquiry",
                             "compose",
                             "quote",
+                            "passage",
                             "screen",
                             "highlight",
                             "navigate",

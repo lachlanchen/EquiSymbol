@@ -100,11 +100,13 @@ class Workspace:
         navigator=None,
         highlighter=None,
         notices=None,
+        passage=None,
     ):
         self.composed = composed
         self.navigator = navigator
         self.highlighter = highlighter
         self.notices = notices
+        self.passage = passage
         self.net = net
         self.library = library
         self.plates = plates
@@ -160,6 +162,7 @@ class Workspace:
             navigate=self.navigator is not None,
             highlight=self.highlighter is not None,
             quote=self.notices is not None,
+            passage=self.passage is not None,
             screen=self.notices is not None and self.notices.checker is not None,
             inquiry=list(self.illustrated.view.names) if self.illustrated else [],
             plates=self.plates is not None,
@@ -327,6 +330,10 @@ class Workspace:
                 raise ValueError("Choose one dictionary")
             out = self.fields(placed.image(question), task=mode, **selection)
             return self._issue(out, False, started)
+        if mode == "passage":
+            if self.passage is None or page is None or selection not in (None, {}):
+                raise ValueError("Give a passage and a question to an enabled reader")
+            return self._issue(self.passage(page, question), False, started)
         if mode in ("quote", "screen"):
             if self.notices is None or page is None or selection not in (None, {}):
                 raise ValueError("Provide a short passage and a question")
