@@ -66,6 +66,20 @@ const modes = () => ({
       "未添加资料时，模型可以选择图解字典。选择不当会答非所问。",
     ),
   ],
+  wide: [
+    t("Read a page", "整页问答"),
+    t(
+      "Ask one question about a book or page. The writer sees the whole page. Check the answer against the source.",
+      "选择书籍或上传页面，提出一个问题。模型查看整页，请对照原文核实答案。",
+    ),
+  ],
+  guided: [
+    t("Read selected regions", "选区问答"),
+    t(
+      "The native reader chooses where the writer looks. Inspect the chosen regions to check what was left out.",
+      "自研阅读模型选择重点区域。可查看模型所见的内容，检查有无遗漏。",
+    ),
+  ],
   extract: [
     t("Select a quote", "摘录原文"),
     t(
@@ -110,7 +124,7 @@ function describe() {
     if (
       k === "plates"
         ? c.plates
-        : k === "extract" || (c.about.writer && (k === "discuss" || c.about.shelf))
+        : k === "extract" || (c.about.writer && (["discuss", "wide", "guided"].includes(k) || c.about.shelf))
     )
       opt("action", k, name);
   }
@@ -202,6 +216,8 @@ function update() {
             "请输入单个汉字或关于它的简短问题，避免同时提及两个字。",
           ));
   }
+  if (v && state.cap.semantic && !["plates", "illustrate"].includes(m) && !$("number").value)
+    $("help").textContent += t(" Book search uses the 2B page encoder.", " 书籍检索启用 2B 页面编码器。");
   show("pageRow", isPDF || !!book);
   $("total").textContent = book ? "/ " + book.count : "";
   if (book) $("number").max = book.count;
@@ -375,6 +391,10 @@ function links(root, assets, keys) {
 }
 function identity(r) {
   if (r.mode === "discuss") return ["written", r.answer.text, r.answer.stop, r.answer.valid];
+  if (r.written?.[r.mode]) {
+    const a = r.written[r.mode].answer;
+    return [r.mode + "-written", a.text, a.stop, a.valid];
+  }
   if (r.mode === "extract")
     return ["answer", r.evidence.readback, r.evidence.stop, r.evidence.complete];
   if (r.reply)
@@ -406,7 +426,12 @@ function origin(r, assets) {
       p.number +
       (cn ? " 页" : "") +
       " / " +
-      p.count;
+      p.count +
+      (p.rank?.method === "joint_typed"
+        ? t(" · print and text search", " · 视觉与文字联合检索")
+        : p.rank?.method === "picture"
+          ? t(" · picture search", " · 图像检索")
+          : "");
     $("where").textContent =
       selected +
       (p.rank ? t(" · auto", " · 自动") : "") +
@@ -614,6 +639,10 @@ function addResult(parsed, label) {
     proof(detail, assets["original.png"], t("Full original page", "完整原页"));
   }
   if (r.page) proof(detail, assets["page.png"], t("Selected source", "已选资料"));
+  if (r.written?.[mode]) {
+    proof(detail, assets[mode + "-view.png"], t("The page as seen by the writer", "模型看到的页面"));
+    proof(detail, assets["selection.png"], t("Native reader selection", "自研模型选取区域"));
+  }
   if (mode === "extract") proof(detail, assets["selection.png"], t("Selected area", "提取区域"));
   const more = Object.fromEntries(
     Object.keys(assets)
@@ -739,7 +768,7 @@ async function submit(event) {
       obj.mode = mode;
       if (mode === "plates" && $("edition").value) obj.scope = { edition: $("edition").value };
       if (!["illustrate", "plates"].includes(mode)) {
-        if (!v && !state.page && mode === "extract") throw Error("source");
+        if (!v && !state.page && ["wide", "guided", "extract"].includes(mode)) throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
         if (!$("pageRow").hidden && $("number").value) {
           if (!$("number").checkValidity()) throw Error("input");

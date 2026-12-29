@@ -109,6 +109,10 @@ class Workspace:
             about=self.net.about,
             ttl=TTL,
             books=books,
+            semantic=bool(
+                self.library
+                and hasattr(getattr(self.library, "books", None), "encoder")
+            ),
             plates=self.plates is not None,
             editions=list(self.plates.details.values()) if self.plates else [],
             history=self.plates.decision if self.plates else None,
@@ -139,6 +143,13 @@ class Workspace:
                 scope, number = head["book"], head["page"]
             else:
                 items = None
+            if items is not None:
+                semantic = hasattr(getattr(self.library, "books", None), "encoder")
+                items["method"] = (
+                    ("joint_typed" if isinstance(question, str) else "picture")
+                    if semantic
+                    else "optical"
+                )
             volume = self.library.volumes[scope]
         elif library.is_volume(page):
             volume = self.net.page(page)
@@ -234,20 +245,31 @@ class Workspace:
             return self._issue(
                 self.plates(question, selection.get("edition")), False, started
             )
-        if mode not in ("auto", "discuss", "extract", "illustrate"):
+        if mode not in ("auto", "discuss", "extract", "illustrate", "wide", "guided"):
             raise ValueError("Unknown conversation mode")
         original, address = self._choose(
             question, page, {} if selection is None else selection
         )
-        if mode == "extract":
+        if mode in ("extract", "wide", "guided"):
             if original is None:
                 raise ValueError("Choose a page")
-            out = self.net.ask(question, page=original, mode="extract")
+            if mode != "extract" and self.net.writer is None:
+                raise ValueError("Page writing needs the companion")
+            out = self.net.ask(question, page=original, mode=mode)
             if (
                 address is not None
                 and out.record["evidence"]["source"]["rgb"] != address["rgb"]
             ):
                 raise ArithmeticError("Page differs from citation")
+            if mode != "extract":
+                written = out.record["written"][mode]
+                if written["question"] != out.record["evidence"]["question"]["rgb"]:
+                    raise ArithmeticError("Question changed while writing")
+                if (
+                    mode == "wide"
+                    and written["view"] != out.record["evidence"]["source"]["rgb"]
+                ):
+                    raise ArithmeticError("Writer saw another page")
             out.record["citation"] = address
             return self._issue(out, False, started)
         if self.talk is None:
@@ -408,6 +430,11 @@ def main():
         action="store_true",
         help="Read original glyph columns from the two installed history volumes",
     )
+    p.add_argument(
+        "--semantic",
+        action="store_true",
+        help="Stage a 2B page encoder for library searches on the same GPU as the writer",
+    )
     group = p.add_mutually_exclusive_group()
     group.add_argument(
         "--library", action="store_true", help="Also open the configured private books"
@@ -429,6 +456,14 @@ def main():
 
         postings.verify_release()
         index = postings.Books
+    if a.semantic:
+        if not items or a.cpu:
+            p.error("--semantic requires --pdf or --library and a GPU")
+        from . import loan
+
+        if a.check:
+            loan.checkpoint()
+        index = loan.Books
     plates = None
     if a.history or a.library:
         from . import book_plates, history_release
