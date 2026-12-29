@@ -1,0 +1,13 @@
+# Reading two questions on ordinary Chinese print
+
+Only 27 articles qualified for the [Traditional Chinese comparison](../press-test/reservation.json). Even before length, overlap of questions or the two-answer requirement, at most 56 of 383 had both a title outside DRCD training and a title outside the reserved set. Run no answers on those 27. This is a new experiment on a different script distribution.
+
+Use the official [CMRC 2018](https://github.com/ymcui/cmrc2018) development release in its original simplified Chinese. Credit the CMRC 2018 contributors. Keep original text, positions, pictures and all model returns private. The public evidence reports aggregates and file digests. This development collection has been used in the project. The underlying language reader also used its training data. The comparison asks about changes in physical presentation. It cannot establish generalization to new topics, scripts or publishers.
+
+## Fixed transfer
+
+Adopt the [registered design](../press-test/protocol.md), changing only the underlying training and development files to CMRC 2018, the hash namespace to `press/cmrc/1/`, and the archive namespace. Preserve the existing DRCD reservation screen as an additional guard. Within CMRC 2018 exclude shared training titles, questions and normalized passages with any 64-character training run. Use the same paragraph, answer, normalization and eligibility conditions. Keep the first 96 eligible article pairs by the new rank. Require at least 64 before any reading. A missing source is a shortage. Never substitute an answer or question. The unrelated development data and any earlier shortfalls stay separate.
+
+The original five delivery forms, two questions per page, time and memory ceilings, exact source-interval check, ordered F1, PCG64(312031) article bootstrap and intervention criteria carry over. Use the [qualified reader](../reading-navigation/recount.json) at its strongest joint address. Count a whole interval only if the full reply has no duplicate or unassigned positions after removing whitespace. Use ordered F1 on original positions and report the corresponding spelling measure separately for Ink. Run the shared 8B writer with the fixed visual question, 1,280 page positions and at most 96 decisions. No answer options or OCR text. Reopen both receivers' answer images and glyph packets before joining any grades. Recount with a separate half-open line index and sequence comparison.
+
+The pictured typeface remains Noto Serif CJK TC. A regional outline can differ from what the reader saw in training. The text itself is unchanged. This transfer does not supply a Traditional Chinese performance estimate.
