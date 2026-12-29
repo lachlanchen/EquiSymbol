@@ -161,7 +161,7 @@ def main(pin):
         )
         measured = s.measure(energy)
     files = {INK: ink, LEDGER: c.rows(p.W / LEDGER, rows)}
-    assert len(rows) == 72 and p.rows(dict(files=files), LEDGER) == rows
+    assert len(rows) == 72 and p.rows(dict(files=files), LEDGER) == c.orjson.loads(c.orjson.dumps(rows))
     times = [x["item"] for r in rows for x in r["physical"].values()]
     p.publish(
         STAGE,
