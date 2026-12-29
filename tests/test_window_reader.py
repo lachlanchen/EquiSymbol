@@ -194,3 +194,26 @@ def test_sources_and_absence():
     assert annotation(q, "xyzabc", "en") == []
     assert annotation(dict(q, is_impossible="false"), "xyzabc", "zh") is None
     assert annotation(dict(q, is_impossible="true"), "xyzabc", "zh") == []
+
+
+def test_calibration_agrees_with_every_distinct_score_at_ties():
+    import numpy as np
+
+    from research.reading_windows.calibrate import threshold
+
+    rng = np.random.default_rng(7523)
+    for _ in range(96):
+        values = rng.integers(0, 11, size=75)
+        status = rng.integers(0, 3, size=75)
+        pos = int((status != 2).sum())
+        neg = 75 - pos
+        row = threshold(values, status == 0, status == 2)
+        options = []
+        for cut in sorted(set(values)):
+            k = sum(v >= cut and a == 0 for v, a in zip(values, status, strict=True))
+            z = sum(v < cut and a == 2 for v, a in zip(values, status, strict=True))
+            if 10 * k >= 9 * int((status == 0).sum()):
+                options.append((k * neg + z * pos, k, cut))
+        assert max(options)[-1] == row["cutoff"]
+    with pytest.raises(ValueError):
+        threshold([0, 1], [False, False], [True, False])
