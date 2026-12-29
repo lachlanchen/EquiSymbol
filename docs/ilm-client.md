@@ -1,0 +1,54 @@
+# Use the running reader from another program
+
+On a workstation with the [local reader and its weights](document-reader.md), start `tools/ilm` in one terminal. Leave it in the foreground. The same model serves the [browser](http://127.0.0.1:8269/) and the Python client. Neither requires an image when you ask a question. The client uses Python’s standard library. Only the server loads weights.
+
+The following examples run from the checkout in a second terminal.
+
+```bash
+tools/ilm-read --list
+tools/ilm-read --mode discuss 'Translate into English: 这座桥是去年建成的。'
+tools/ilm-read --mode discuss --document evidence/stream-v1/document-desk/sources/notice.png \
+  '字形设计课几点开始？' --follow '谁教字形设计课？' --out workshop
+```
+
+Check [the actual question sheet](../evidence/stream-v1/document-desk/sources/notice.png) against the written reply. The output folder contains one directory per turn (`01`, `02`). Each includes an answer image, a stream of visible marks (`written.eqg`), the decisions that produced them and a record with SHA-256 digests. Each new run needs a fresh directory. Leave out `--out` to print just one JSON line per turn.
+
+For a PDF you can specify the exact page. Page numbers start at the first sheet of the file, including any cover.
+
+```bash
+tools/ilm-read 'What is the title?' --mode discuss \
+  --document paper/visual-language/nature.pdf --page 1 --out title
+```
+
+Use `--mode extract` with a page for the small native reader. This also works with a CPU server started with `tools/ilm --cpu`. Its quotation consists of the selected marks. The text is an optical estimate. The writer can also inspect the whole page with `--mode wide` or a close view of selected lines with `--mode guided`. These replies contain newly written marks and may disagree with the page. The companion uses an 8B Qwen3-VL backbone. See the [comparison of the three approaches](../evidence/stream-v1/document-desk/).
+
+## Python
+
+```python
+from pathlib import Path
+from ilm_client import Reader
+
+reader = Reader()
+page = Path("evidence/stream-v1/document-desk/sources/notice.png")
+a = reader.ask("字形设计课几点开始？", page, mode="discuss")
+print(a.text, a.stop, a.seconds)
+if reader.can_follow:
+    print(reader.follow("谁教字形设计课？").text)
+if a.complete:
+    Path("reply.png").write_bytes(a.picture)
+    Path("reply.eqg").write_bytes(a.glyphs)
+```
+
+Pass a string for typed language, a list of integers for native token IDs, a `Path` for a PDF or image, or bytes for an image or a saved glyph stream. A positioned stream (`.eqp`) preserves two-dimensional placement. A strip (`.eqg`) preserves the ordered shapes. When the answer consists of historical drawings, use `a.picture` or `a.glyphs`. A missing text field does not mean the image is empty.
+
+The command accepts `--ask-file` for a picture of the question, `--ids` for a list of IDs and `-` for words read from standard input. Choose `--book NAME` to ask about a configured book or `--book '*'` to search the collection. Check the selected page and the marks before relying on any answer. New documents can be scanned in memory with a server started with `--search-pdf`.
+
+## Limits
+
+* Each server has one active conversation. Starting another question in the browser or in a different client replaces that conversation. Ask follow-ups within two minutes. Saved results exclude the continuation key.
+* This is a local, single-user interface. The client sends files directly to the loopback address and checks every returned file against the response manifest. A local process able to impersonate the server can also supply its own manifest. Use a trusted workstation. Saved folders contain readable copies of the submitted material.
+* A normal stop means the writer finished. It says nothing about correctness. Exit code 3 indicates an incomplete or unavailable answer. Code 2 indicates invalid input, connection failure or a response that could not be verified. Confirm the server is running if the first request fails. Close the foreground server with Ctrl+C.
+
+## 中文
+
+在项目根目录运行 `tools/ilm`，另开一个终端运行 `tools/ilm-read --list`。可以直接输入问题，也可以用 `--document` 给出截图、PDF 或保存的字形流。用 `--mode discuss` 阅读后，在两分钟内用 Python 的 `reader.follow(...)` 继续追问。只用 CPU 时，服务端加 `--cpu`，提问时指定页面并加 `--mode extract`。请对照原图核实人名、时间与数字。模型正常停止不代表答案正确。

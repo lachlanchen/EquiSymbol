@@ -1,0 +1,456 @@
+#!/usr/bin/env python3
+"""Standard-library client for a local EquiSymbol reader.
+
+Pass str for language, Path for a document, bytes for pictures or EQG/EQP,
+or a list of native token IDs. No model or browser is loaded by this file.
+"""
+
+from __future__ import annotations
+
+import argparse
+from base64 import b64encode, b64decode
+from dataclasses import dataclass
+from hashlib import sha256
+from http.client import HTTPConnection, HTTPException
+import json
+from math import isfinite
+from pathlib import Path
+import re
+from typing import Mapping
+from types import MappingProxyType
+
+
+class ReadingError(RuntimeError):
+    """No complete, verifiable transport response was received."""
+
+
+def _load(value, limit):
+    if isinstance(value, Path):
+        if not value.is_file() or not 0 < value.stat().st_size <= limit:
+            raise ValueError("Use a nonempty file within the page limit")
+        with value.open("rb") as stream:
+            value = stream.read(limit + 1)
+    if isinstance(value, bytes) and not 0 < len(value) <= limit:
+        raise ValueError("Input exceeds the page limit or is empty")
+    return value
+
+
+def _item(value):
+    value = _load(value, 32 << 20)
+    if isinstance(value, str):
+        if not value.strip() or len(value) > 8192:
+            raise ValueError("Supply a short nonempty question")
+        return dict(kind="text", value=value)
+    if isinstance(value, (list, tuple)):
+        if not 1 <= len(value) <= 8192 or any(
+            not isinstance(i, int) or isinstance(i, bool) or not 0 <= i < 2**31
+            for i in value
+        ):
+            raise ValueError("Use nonnegative native token IDs")
+        return dict(kind="ids", value=list(value))
+    if not isinstance(value, bytes):
+        raise TypeError("Expected str, Path, image bytes, marks or native IDs")
+    if value.startswith(b"%PDF-"):
+        raise ValueError("Use the document argument for a PDF")
+    kind = (
+        "eqg"
+        if value.startswith(b"eqglyph\x01")
+        else "eqp"
+        if value.startswith(b"EQPpos01")
+        else "photo"
+    )
+    return dict(kind=kind, value=b64encode(value).decode("ascii"))
+
+
+def _unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ReadingError("Duplicate key in response")
+    return obj
+
+
+def _checked(response):
+    record = response["record"]
+    files = response["files"]
+    if (
+        not isinstance(record, dict)
+        or not isinstance(files, dict)
+        or not isinstance(record.get("sha256"), dict)
+    ):
+        raise ReadingError("Missing response manifest")
+    hashes = record["sha256"]
+    if set(files) != set(hashes):
+        raise ReadingError("File set does not match its manifest")
+    decoded = {}
+    for k, s in files.items():
+        if (
+            not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,160}", k)
+            or k == "record.json"
+        ):
+            raise ReadingError("Unexpected file name")
+        b = b64decode(s, validate=True)
+        if sha256(b).hexdigest() != hashes[k]:
+            raise ReadingError("File and digest differ")
+        decoded[k] = b
+    mode = record["mode"]
+    answer = None
+    stem = "answer"
+    if mode == "discuss":
+        a = record["answer"]
+        stem = "written"
+        answer, stop, complete = a["text"], a["stop"], a["valid"]
+    elif mode == "extract":
+        a = record["evidence"]
+        answer, stop, complete = a["readback"], a["stop"], a["complete"]
+    elif mode in record.get("written", {}):
+        a = record["written"][mode]["answer"]
+        stem = mode + "-written"
+        answer, stop, complete = a["text"], a["stop"], a["valid"]
+    elif mode == "plates":
+        stop = record["selection"]["status"]
+        complete = stop == "ready"
+        stem = "history"
+    elif mode in ("entry", "date", "form"):
+        stop = record["stop"]
+        complete = record["status"] in ("ready", "candidate")
+    elif "reply" in record:
+        a = record["reply"]
+        answer, stop = a["text"], a["stop"]
+        complete = a["present"] and stop != "cap"
+    else:
+        raise ReadingError("Unknown kind of answer")
+    seconds = float(response["seconds"])
+    if not isfinite(seconds) or seconds < 0:
+        raise ReadingError("Wrong clock")
+    if (
+        not isinstance(complete, bool)
+        or not isinstance(stop, str)
+        or (answer is not None and not isinstance(answer, str))
+    ):
+        raise ReadingError("Incomplete response information")
+    if complete and not all(decoded.get(stem + suffix) for suffix in (".eqg", ".png")):
+        raise ReadingError("Completed answer has no visible stream")
+    return Reply(
+        record, MappingProxyType(decoded), answer, stop, complete, stem, seconds
+    )
+
+
+@dataclass(frozen=True)
+class Reply:
+    """A completion is a model stop. Check the page to evaluate correctness."""
+
+    record: dict
+    files: Mapping[str, bytes]
+    text: str | None
+    stop: str
+    complete: bool
+    stem: str
+    seconds: float
+
+    @property
+    def glyphs(self):
+        return self.files.get(self.stem + ".eqg")
+
+    @property
+    def picture(self):
+        return self.files.get(self.stem + ".png")
+
+    def summary(self):
+        doc = self.record.get("citation") or {}
+        return dict(
+            mode=self.record["mode"],
+            text=self.text,
+            stop=self.stop,
+            complete=self.complete,
+            book=doc.get("book"),
+            page=doc.get("number"),
+            seconds=self.seconds,
+            glyphs=self.stem + ".eqg" if self.glyphs else None,
+            picture=self.stem + ".png" if self.picture else None,
+        )
+
+    def save(self, folder):
+        """Create a private new folder. Write the record last, never the session key."""
+        folder = Path(folder)
+        folder.mkdir(mode=0o700, exist_ok=False)
+        for k, b in self.files.items():
+            with (folder / k).open("xb") as f:
+                f.write(b)
+        with (folder / "record.json").open("x", encoding="utf8") as f:
+            json.dump(self.record, f, indent=2, ensure_ascii=False, allow_nan=False)
+            f.write("\n")
+        return folder
+
+
+class Reader:
+    """For one person and one active conversation on the same workstation.
+
+    Each new ask replaces the previous conversation on this server. A follow
+    request uses only the ticket from the immediately preceding reply.
+    """
+
+    def __init__(self, port=8269, timeout=300):
+        if not isinstance(port, int) or not 1024 <= port <= 65535:
+            raise ValueError("Use a local unprivileged port")
+        if not isfinite(timeout) or timeout <= 0:
+            raise ValueError("Specify a finite positive timeout")
+        self.port = port
+        self.timeout = timeout
+        self._ticket = None
+
+    def _exchange(self, path, payload=None, pdf=None):
+        headers = {"Host": f"127.0.0.1:{self.port}", "Connection": "close"}
+        body = None
+        if payload is not None:
+            body = json.dumps(
+                payload, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+            ).encode()
+            headers["Origin"] = "http://" + headers["Host"]
+            headers["Content-Type"] = "application/json"
+            if pdf is not None:
+                body = len(body).to_bytes(4, "big") + body + pdf
+                headers["Content-Type"] = "application/octet-stream"
+        http = HTTPConnection("127.0.0.1", self.port, timeout=self.timeout)
+        try:
+            http.request("GET" if body is None else "POST", path, body, headers)
+            result = http.getresponse()
+            if result.status not in {200, 400, 409, 413, 422, 500}:
+                raise ReadingError(f"Unexpected local service (HTTP {result.status})")
+            if result.length is None or not 0 < result.length <= 384 << 20:
+                raise ReadingError("Unexpected reply length")
+            data = json.loads(result.read(), object_pairs_hook=_unique)
+            if not isinstance(data, dict):
+                raise ReadingError("Malformed response")
+            if "error" in data or result.status != 200:
+                code = data.get("error")
+                if code not in (
+                    "verify",
+                    "reader",
+                    "input",
+                    "size",
+                    "expired",
+                    "full",
+                    "busy",
+                ):
+                    code = "unrecognized response"
+                raise ReadingError(f"Local reader: {code}")
+            return data
+        except ConnectionRefusedError as exc:
+            raise ReadingError(
+                f"No local reader on {self.port}. Start ilm on this workstation."
+            ) from exc
+        finally:
+            http.close()
+
+    def capabilities(self):
+        info = self._exchange("/room")
+        if not isinstance(info.get("about"), dict) or not isinstance(
+            info["about"].get("modes"), list
+        ):
+            raise ReadingError("Unexpected service")
+        return info
+
+    @property
+    def can_follow(self):
+        return self._ticket is not None
+
+    def _turn(self, obj, pdf=None):
+        self._ticket = None
+        response = self._exchange("/book" if pdf else "/read", obj, pdf)
+        try:
+            reply = _checked(response)
+            ticket = response.get("continuation")
+            if ticket is not None and not re.fullmatch("[0-9a-f]{64}", ticket):
+                raise ReadingError("Invalid continuation")
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ReadingError("Could not verify the answer") from exc
+        self._ticket = ticket
+        return reply
+
+    def ask(
+        self,
+        question,
+        document=None,
+        *,
+        mode="auto",
+        book=None,
+        page=None,
+        edition=None,
+    ):
+        if document is not None and book is not None:
+            raise ValueError("Choose one document or library scope")
+        obj = dict(room="new", question=_item(question), mode=mode)
+        pdf = None
+        scope = {}
+        if document is not None:
+            value = _load(document, 256 << 20)
+            if isinstance(value, bytes) and value.startswith(b"%PDF-"):
+                pdf = value
+            else:
+                obj["page"] = _item(value)
+        if book is not None:
+            scope["book"] = None if book == "*" else book
+        if page is not None:
+            if not isinstance(page, int) or isinstance(page, bool) or page < 1:
+                raise ValueError("Page numbers start at one")
+            scope["page"] = page
+        if edition is not None:
+            if document is not None or scope:
+                raise ValueError("Edition already specifies a book")
+            scope["edition"] = edition
+        if scope:
+            obj["scope"] = scope
+        return self._turn(obj, pdf)
+
+    def follow(self, question):
+        if not self._ticket:
+            raise ReadingError("No active turn in this conversation")
+        return self._turn(
+            dict(room="follow", question=_item(question), continuation=self._ticket)
+        )
+
+
+def main(argv=None):
+    import sys
+
+    parser = argparse.ArgumentParser(
+        prog="ilm-read",
+        description="Read with the active local ilm session. A new request replaces the previous conversation on that server.",
+    )
+    parser.add_argument(
+        "question", nargs="?", help="Text, or '-' to read from standard input"
+    )
+    parser.add_argument(
+        "--ask-file",
+        type=Path,
+        help="A picture of the question, EQG stream or EQP page",
+    )
+    parser.add_argument("--ids", nargs="+", type=int, help="Native token IDs")
+    parser.add_argument("--port", type=int, default=8269)
+    parser.add_argument("--timeout", type=int, default=300, help="Seconds per response")
+    parser.add_argument(
+        "--list", action="store_true", help="Show available books and reading modes"
+    )
+    parser.add_argument(
+        "--mode",
+        default="auto",
+        choices=(
+            "auto",
+            "discuss",
+            "wide",
+            "guided",
+            "extract",
+            "illustrate",
+            "plates",
+            "date",
+            "entry",
+            "screenshot",
+            "form",
+        ),
+    )
+    doc = parser.add_mutually_exclusive_group()
+    doc.add_argument("--document", type=Path, help="PDF, picture, EQG or EQP")
+    doc.add_argument(
+        "--book", help="A library name or '*' to search all installed books"
+    )
+    doc.add_argument("--edition", help="Dictionary or historical edition")
+    parser.add_argument(
+        "--page", type=int, help="Select a numbered PDF page, starting at one"
+    )
+    parser.add_argument(
+        "--follow",
+        action="append",
+        default=[],
+        metavar="QUESTION",
+        help="Ask another question on this page after a discuss reply",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        help="New directory for the transcript, images and EQG streams",
+    )
+    args = parser.parse_args(argv)
+    try:
+        reader = Reader(args.port, args.timeout)
+        if args.list:
+            info = reader.capabilities()
+            print(
+                json.dumps(
+                    {
+                        k: info[k]
+                        for k in (
+                            "books",
+                            "fields",
+                            "editions",
+                            "semantic",
+                            "plates",
+                            "search_pdf",
+                            "screenshot",
+                            "forms",
+                        )
+                        if k in info
+                    }
+                    | dict(
+                        modes=info["about"]["modes"],
+                        writer=bool(info["about"].get("writer")),
+                    ),
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+            return 0
+        supplied = [
+            k for k in (args.question, args.ask_file, args.ids) if k is not None
+        ]
+        if len(supplied) != 1:
+            parser.error("Give one question as text, --ask-file or --ids")
+        q = supplied[0]
+        if q == "-":
+            q = sys.stdin.read(8193)
+        if args.out:
+            if args.out.exists() or args.out.is_symlink():
+                raise FileExistsError("Choose a new directory for the answers")
+            if not args.out.parent.is_dir():
+                raise FileNotFoundError("The parent output directory does not exist")
+        success = True
+        for i, question in enumerate([q, *args.follow]):
+            reply = (
+                reader.follow(question)
+                if i
+                else reader.ask(
+                    q,
+                    args.document,
+                    mode=args.mode,
+                    book=args.book,
+                    page=args.page,
+                    edition=args.edition,
+                )
+            )
+            out = {}
+            if args.out:
+                folder = args.out
+                if args.follow:
+                    if not i:
+                        folder.mkdir(mode=0o700)
+                    folder = folder / f"{i+1:02}"
+                out = dict(path=str(reply.save(folder)))
+            print(
+                json.dumps(
+                    dict(turn=i + 1, **reply.summary(), **out),
+                    ensure_ascii=False,
+                    allow_nan=False,
+                ),
+                flush=True,
+            )
+            if not reply.complete:
+                success = False
+                if not reader.can_follow:
+                    break
+        return 0 if success else 3
+    except (OSError, ValueError, HTTPException, ReadingError) as exc:
+        print(f"ilm-read: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
