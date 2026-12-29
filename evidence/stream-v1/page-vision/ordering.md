@@ -1,0 +1,5 @@
+# Recovering training pages by their recorded index
+
+The initial collection stopped at its first different archive index. The original [camera pass](../../../research/document_eye/streams.py) sorts the output by the question's source index after traversing the compressed image archive. The collector had incorrectly assumed that training index order was also the traversal order. Its temporary file was discarded before publication. That process used 20.38 CPU seconds, reached a process group peak of 12,173,611,008 bytes, and exited with an assertion before training. It left no board energy result.
+
+The [collector](../../../research/page_vision/collect.py) now requires the same filename, digest and dimensions, writes to the offset assigned to that index, then checks the digest of every piece group in order and of the entire byte stream. A repeated write, missing record or disagreement stops collection. The [evaluation roster](reservation.json), training index, validation subset, loss and learning order are unchanged.

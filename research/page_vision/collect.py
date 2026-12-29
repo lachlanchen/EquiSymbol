@@ -71,17 +71,22 @@ def main(pin):
     f = a.reader(keep)
     stats = {"train": Counter(), "calibration": Counter()}
     maximum = 0.0
-    compressed = sha256()
+    compressed = [None] * len(train.units)
+    rearranged = 0
 
     def generate(out):
-        nonlocal maximum
+        nonlocal maximum, rearranged
         used = 0
         for _, name, content in raw.blocks(archive, ("train",)):
             if name not in expected:
                 continue
             idx = expected.pop(name)
             u = train.units[idx]
-            assert idx == used and c.digest(content) == u["sha"]
+            # streams.py orders this roster by source index, not tar traversal.
+            # Place the recovered pieces at the original logical addresses.
+            assert c.digest(content) == u["sha"] and compressed[idx] is None
+            rearranged += int(idx != used)
+            out.seek(int(starts[idx, 0]) * a.BYTES * v.PIECE)
             pic = raw.decode(content, "L")
             assert list(pic.size) == u["size"]
             attrs, label = train.item(idx)
@@ -93,7 +98,8 @@ def main(pin):
                 and out.tell() == starts[idx, 0].item() * a.BYTES * v.PIECE
             )
             buf = data.tobytes()
-            compressed.update(buf)
+            assert len(buf) == starts[idx, 1].item() * a.BYTES * v.PIECE
+            compressed[idx] = sha256(buf).digest()
             out.write(buf)
             used += 1
             if used % 200 == 0 or used == len(train.units):
@@ -113,7 +119,14 @@ def main(pin):
         ),
     }
     board = ENERGY.measure(before)
-    assert compressed.hexdigest() == files[h.FEATURES]
+    verified = sha256()
+    with (h.W / h.FEATURES).open("rb") as archive_read:
+        for idx, (_, count, _, _) in enumerate(starts.tolist()):
+            value = archive_read.read(count * a.BYTES * v.PIECE)
+            assert sha256(value).digest() == compressed[idx]
+            verified.update(value)
+        assert not archive_read.read(1)
+    assert verified.hexdigest() == files[h.FEATURES]
     assert np.array_equal(starts, np.load(h.W / h.ARCHIVE, allow_pickle=False))
     total = sum(x["same"] for x in stats.values())
     qualified = total >= 0.99 * summary["positions"]
@@ -124,6 +137,7 @@ def main(pin):
         reservation=pin,
         scope=summary,
         course=stats,
+        archive_reordered=rearranged,
         max_abs_error=maximum,
         files=files,
         bytes=(h.W / h.FEATURES).stat().st_size,
