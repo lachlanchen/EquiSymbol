@@ -1,0 +1,429 @@
+"""One loopback process for a visual conversation, source inspection and books."""
+
+from __future__ import annotations
+from argparse import ArgumentParser
+from contextlib import contextmanager
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+from secrets import compare_digest, token_hex
+from time import monotonic
+
+from . import books, conversation, desk, library, pages, runtime, session
+
+
+PACKAGE = "f7080eb018cb2e3541b9bbaf6cf8484790f1bd71de447f397558a138afe01f07"
+TTL = 120
+PUBLIC = {
+    "/": ("room.html", "text/html"),
+    "/room.css": ("room.css", "text/css"),
+    "/room.js": ("room.js", "text/javascript"),
+    "/desk": ("desk.html", "text/html"),
+    "/library": ("books.html", "text/html"),
+}
+
+
+def sha_file(p):
+    with p.open("rb") as file:
+        digest = sha256()
+        for block in iter(lambda: file.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def manifest():
+    path = library.ROOT / "evidence/stream-v1/document-eye/package.json"
+    if sha_file(path) != PACKAGE:
+        raise ArithmeticError("Changed document reader release")
+    return json.loads(path.read_bytes())["files"][runtime.NAME]
+
+
+class Route(books.Route):
+    def do_GET(self):
+        if self.headers.get_all("Host") != [self.server.host]:
+            return self.send({}, 403)
+        url = self.path.partition("?")[0]
+        if url == "/room":
+            return self.send(self.server.capabilities)
+        if url in PUBLIC:
+            if url == "/library" and self.server.library is None:
+                return self.send({}, 404)
+            key, kind = PUBLIC[url]
+            path = Path(__file__).with_name(key)
+            if url == "/desk":
+                nav = '<a href="/">Conversation · 对话</a>'
+                if self.server.library is not None:
+                    nav += '<a href="/library">Library · 书架</a>'
+                raw = (
+                    path.read_text()
+                    .replace('<button id="language"', nav + '<button id="language"', 1)
+                    .encode()
+                )
+            elif url == "/library":
+                raw = (
+                    path.read_text()
+                    .replace('class="here" href="/"', 'class="here" href="/library"')
+                    .replace(
+                        '<a href="/desk"',
+                        '<a href="/">Chat · 对话</a><a href="/desk"',
+                        1,
+                    )
+                ).encode()
+            else:
+                raw = path.read_bytes()
+            return self.send(raw, kind=kind + "; charset=utf-8")
+        return super().do_GET()
+
+
+class Workspace:
+    """At most one active conversation. A replaced tab cannot enter the next one."""
+
+    def __init__(self, net, library=None, plates=None):
+        self.net = net
+        self.library = library
+        self.plates = plates
+        self.talk = conversation.Conversation(net) if net.writer is not None else None
+        self.clear()
+
+    def clear(self):
+        self.until = 0.0
+        self.address = None
+        self.source = None
+        self.ticket = None
+        if self.talk is not None:
+            self.talk.reset()
+
+    def expunge(self):
+        if self.until and monotonic() >= self.until:
+            self.clear()
+
+    def features(self):
+        books = []
+        if self.library is not None:
+            books = [
+                dict(name=k, count=len(v.identities))
+                for k, v in self.library.volumes.items()
+            ]
+        return dict(
+            about=self.net.about,
+            ttl=TTL,
+            books=books,
+            plates=self.plates is not None,
+            bytes_page=pages.MAX_FILE,
+            bytes_pdf=library.PDF_MAX,
+        )
+
+    def _choose(self, question, page, selection):
+        """Read a complete PDF once, passing only a selected raster to the writer."""
+        if not isinstance(selection, dict) or selection.keys() - {"book", "page"}:
+            raise ValueError("Unexpected scope")
+        number = selection.get("page")
+        if number is not None:
+            books.valid_page(number)
+        scope = selection.get("book")
+        if "book" in selection:
+            if self.library is None or page is not None:
+                raise ValueError("Choose a book or supply the document directly")
+            if scope is not None and (
+                not isinstance(scope, str) or scope not in self.library.volumes
+            ):
+                raise ValueError("Unknown volume")
+            if number is not None and scope is None:
+                raise ValueError("A page number needs a specific volume")
+            if number is None:
+                items = self.library.search(question, scope)
+                head = items["results"][0]
+                scope, number = head["book"], head["page"]
+            else:
+                items = None
+            volume = self.library.volumes[scope]
+        elif library.is_volume(page):
+            volume = self.net.page(page)
+            if number is None:
+                info, first = volume.select(self.net.eye, question)
+                number = info["selected"]
+                items = dict(
+                    ties=info["ties"],
+                    results=[
+                        dict(page=n, score=info["scores"][n - 1])
+                        for n in info["order"][:12]
+                    ],
+                )
+                if first.key != volume.identities[number - 1]:
+                    raise ArithmeticError("Selected page does not match source")
+            else:
+                items = None
+        elif number is not None:
+            raise ValueError("A page number requires multiple pages")
+        else:
+            return page, None
+        if not 1 <= number <= len(volume.identities):
+            raise ValueError("Page out of range")
+        doc = volume.page(number - 1)
+        digest = volume.identities[number - 1]
+        if doc.key != digest or pages.identity(doc.picture) != digest:
+            raise ArithmeticError("Page changed during selection")
+        if scope is not None:
+            pdf = volume.directory["source_sha256"]
+        elif isinstance(page, bytes):
+            pdf = pages.sha(page)
+        else:
+            pdf = None
+        return doc.picture, dict(
+            book=scope,
+            number=number,
+            count=len(volume.identities),
+            pdf=pdf,
+            rgb=digest,
+            rank=items,
+        )
+
+    def _issue(self, out, stamp, started):
+        if stamp:
+            self.ticket = token_hex(32)
+            self.until = monotonic() + TTL
+        else:
+            self.clear()
+        return dict(
+            **desk.encode(out),
+            continuation=self.ticket,
+            ttl=TTL,
+            seconds=monotonic() - started,
+        )
+
+    def follow(self, question, ticket):
+        started = monotonic()
+        self.expunge()
+        if (
+            not isinstance(ticket, str)
+            or len(ticket) != 64
+            or not ticket.isascii()
+            or self.ticket is None
+            or not compare_digest(self.ticket, ticket)
+        ):
+            return dict(error="expired")
+        # Rotate after success. A request that fails never authorizes another client.
+        previous = self.ticket
+        try:
+            out = self.talk.ask(question, follow=True)
+            out.record["citation"] = self.address
+            return self._issue(out, self.talk.ready, started)
+        except ValueError as error:
+            if "conversation is full" in str(error):
+                self.clear()
+                return dict(error="full")
+            raise
+        finally:
+            if self.ticket == previous:
+                self.clear()
+
+    def fresh(self, question, *, page=None, selection=None, mode="discuss"):
+        started = monotonic()
+        self.clear()
+        if mode == "plates":
+            if self.plates is None or page is not None or selection:
+                raise ValueError("Use a single question for historical forms")
+            return self._issue(self.plates(question), False, started)
+        if mode not in ("auto", "discuss", "extract", "illustrate"):
+            raise ValueError("Unknown conversation mode")
+        original, address = self._choose(
+            question, page, {} if selection is None else selection
+        )
+        if mode == "extract":
+            if original is None:
+                raise ValueError("Choose a page")
+            out = self.net.ask(question, page=original, mode="extract")
+            if (
+                address is not None
+                and out.record["evidence"]["source"]["rgb"] != address["rgb"]
+            ):
+                raise ArithmeticError("Page differs from citation")
+            out.record["citation"] = address
+            return self._issue(out, False, started)
+        if self.talk is None:
+            raise ValueError("This workspace has no companion writer")
+        routing = None
+        if mode == "auto" and original is None and self.net.shelf:
+            from equisymbol.language import _choice
+
+            engine = self.net.writer
+            routing, signal = _choice(
+                engine._writers.app, engine.see(session.one(question)).read()
+            )
+            mode = "illustrate" if routing["action"] == "illustrate" else "discuss"
+        if mode == "illustrate":
+            if original is not None or not self.net.shelf:
+                raise ValueError("The dictionary takes the question alone")
+            out = self.net.ask(question, mode="illustrate")
+            keep = False
+        else:
+            out = self.talk.ask(question, page=original)
+            if address is not None and out.record["page"]["rgb"] != address["rgb"]:
+                self.clear()
+                raise ArithmeticError("Reply did not use the selected raster")
+            self.address = address
+            out.record["citation"] = address
+            keep = self.talk.ready
+        if routing is not None:
+            out.record["decision"] = routing
+            out.files["action.eqg"] = signal
+            out.record["sha256"]["action.eqg"] = pages.sha(signal)
+        return self._issue(out, keep, started)
+
+
+class Application(desk.Application):
+    def __init__(self, workspace, port=8269):
+        self.workspace = workspace
+        self.library = workspace.library
+        self.capabilities = workspace.features()
+        super().__init__(workspace.net, port)
+        self.RequestHandlerClass = Route
+
+    def forget(self):
+        super().forget()
+        self.workspace.clear()
+
+    def service_actions(self):
+        super().service_actions()
+        if (
+            self.workspace.until
+            and self.workspace.until <= monotonic()
+            and self.lock.acquire(False)
+        ):
+            try:
+                self.workspace.expunge()
+            finally:
+                self.lock.release()
+
+    def respond(self, obj, *, book=None):
+        if not isinstance(obj, dict):
+            raise ValueError("Expected request")
+        if "library" in obj:
+            if self.library is None or book is not None:
+                raise ValueError("Library unavailable")
+            self.forget()
+            return self.library.request(obj)
+        if "room" not in obj:
+            self.workspace.clear()
+            return super().respond(obj, book=book)
+        # Switching to conversation mode always releases the independent page cache.
+        desk.Application.forget(self)
+        question = desk.part(obj["question"])
+        if obj["room"] == "follow":
+            if book is not None or set(obj) != {"question", "room", "continuation"}:
+                raise ValueError("Follow-up cannot change the source")
+            return self.workspace.follow(question, obj["continuation"])
+        if obj["room"] != "new" or set(obj) - {
+            "question",
+            "room",
+            "page",
+            "scope",
+            "mode",
+        }:
+            raise ValueError("Invalid reading request")
+        source = (
+            book
+            if book is not None
+            else desk.part(obj["page"])
+            if obj.get("page") is not None
+            else None
+        )
+        return self.workspace.fresh(
+            question, page=source, selection=obj.get("scope"), mode=obj["mode"]
+        )
+
+
+@contextmanager
+def opened(*, cpu=False, dictionary=True, items=(), index=None, plates=None):
+    pin = manifest()
+    if items:
+        books.checked(items)
+    with session.open_reader(
+        writer=not cpu, pin=pin, shelf=bool(dictionary and not cpu)
+    ) as model:
+        room = None
+        if items:
+            collection = books.restore(model, items)
+            if index:
+                collection = index(
+                    zip(collection.names, collection.volumes, strict=True)
+                )
+            room = books.Collection(model, collection)
+        user = Workspace(model, room, plates)
+        try:
+            yield user
+        finally:
+            user.clear()
+            if room:
+                room.preview.cache_clear()
+                room.cover.cache_clear()
+
+
+def serve(user, port):
+    with Application(user, port) as app:
+        print(f"Open http://{app.host}/ on this computer. Ctrl+C to close.", flush=True)
+        try:
+            app.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            app.forget()
+
+
+def main():
+    p = ArgumentParser(
+        description="Read visually. Host a private conversation on this machine."
+    )
+    p.add_argument(
+        "--cpu", action="store_true", help="Native page extraction without a companion"
+    )
+    p.add_argument(
+        "--no-dictionary",
+        action="store_true",
+        help="Disable optional illustrated dictionary",
+    )
+    p.add_argument("--port", type=int, default=8269)
+    p.add_argument(
+        "--check",
+        action="store_true",
+        help="Check model releases and any configured PDFs without opening the server",
+    )
+    group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--library", action="store_true", help="Also open the configured private books"
+    )
+    group.add_argument(
+        "--pdf",
+        action="append",
+        type=Path,
+        help="Add a trusted local PDF to the library. Repeat for additional volumes.",
+    )
+    a = p.parse_args()
+    os.umask(0o077)
+    if not 1024 <= a.port <= 65535:
+        p.error("Choose an unprivileged port")
+    items = books.sources(a.pdf) if a.pdf or a.library else ()
+    index = None
+    if items:
+        from . import postings
+
+        postings.verify_release()
+        index = postings.Books
+    if a.check:
+        runtime.load_spec(runtime.HOME, manifest())
+        for name, _ in PUBLIC.values():
+            if not Path(__file__).with_name(name).is_file():
+                raise FileNotFoundError(name)
+        print(
+            f"Verified native model, interface and {books.checked(items) if items else 0:,} local pages."
+        )
+        return
+    with opened(
+        cpu=a.cpu, dictionary=not a.no_dictionary, items=items, index=index
+    ) as user:
+        serve(user, a.port)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,105 @@
+"""Exercise only the static client on a disposable loopback port. No model replies."""
+
+from contextlib import contextmanager
+from pathlib import Path
+import sys
+from threading import Thread
+from types import SimpleNamespace
+from playwright.sync_api import sync_playwright
+
+from equisymbol.document_eye import room
+
+
+@contextmanager
+def static_page():
+    features = dict(
+        about=dict(writer=True, shelf=True),
+        books=[{"name": "Bound volume", "count": 31}],
+        ttl=120,
+        plates=False,
+    )
+    ui = SimpleNamespace(
+        features=lambda: features,
+        library=True,
+        clear=lambda: None,
+        until=0,
+        net=SimpleNamespace(about={}),
+    )
+    with room.Application(ui, 0) as app:
+        t = Thread(target=app.serve_forever, daemon=True)
+        t.start()
+        try:
+            yield "http://" + app.host
+        finally:
+            app.shutdown()
+            t.join(3)
+            assert not t.is_alive()
+
+
+def audit(page):
+    data = page.evaluate("""() => {
+       let v=document.getElementById('send').getBoundingClientRect(),
+       h=document.documentElement;
+       return [h.clientWidth,h.clientHeight,h.scrollWidth,h.scrollHeight,v.top,v.bottom];
+    }""")
+    x, y, u, v, a, b = data
+    assert x >= u and y >= v and 0 < a < b <= y, data
+
+
+def check(browser, url, out):
+    observed = []
+    for language, dim in [
+        ("en", (1380, 880)),
+        ("zh", (398, 814)),
+        ("en", (359, 663)),
+        ("en", (690, 780)),
+    ]:
+        page = browser.new_page(
+            locale=language, viewport=dict(zip(("width", "height"), dim))
+        )
+        page.on("pageerror", lambda e: observed.append(str(e)))
+        page.set_default_timeout(8000)
+        assert page.goto(url).ok
+        page.locator("#send:enabled").wait_for()
+        audit(page)
+        if out:
+            page.wait_for_timeout(170)
+            page.screenshot(
+                full_page=True,
+                animations="disabled",
+                path=out / (language + str(dim[0]) + ".png"),
+            )
+        page.locator("#bookpick").click()
+        assert page.locator("#volume").input_value() == "*"
+        page.locator("#volume").select_option("0")
+        page.locator("#number").fill("15")
+        page.locator("#locale").click()
+        assert page.locator("#number").input_value() == "15"
+        page.locator("#reset").click()
+        assert not page.locator("#volume").input_value()
+        page.locator("#action").select_option("illustrate")
+        assert not page.locator("#attach").is_visible()
+        audit(page)
+        page.close()
+    assert observed == [], observed
+
+
+def main(path=None):
+    with static_page() as url, sync_playwright() as pw:
+        browser = pw.chromium.launch(
+            headless=True,
+            args=[
+                "--disable-gpu",
+                "--disable-background-networking",
+                "--disable-dev-shm-usage",
+            ],
+        )
+        try:
+            check(browser, url, Path(path) if path else None)
+        finally:
+            browser.close()
+    print("4 client layouts passed")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

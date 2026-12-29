@@ -1,0 +1,55 @@
+#!/bin/bash
+# Foreground only. Leave the working directory available for relative paths.
+set -euo pipefail
+umask 077
+root="$(dirname "$(dirname "$(readlink -f "$0")")")"
+export PATH="$HOME/miniconda3/bin:/usr/local/cuda-13.0/bin:/usr/local/bin:/usr/bin:/bin"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false VECLIB_MAXIMUM_THREADS=1
+export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=-1
+unset PYTHONPATH WORLD_SIZE LOCAL_RANK EQUISYMBOL_ILM_ROOT
+run=()
+args=()
+cpu=0
+inspect=0
+port=8269
+server=1
+while (( $# )); do
+    case "$1" in
+        --pdf) args+=("$1" "$(realpath -sm -- "${2:?Missing file name}")"); shift ;;
+        --pdf=*|--port=*) echo "Use a space after $1" >&2; exit 2 ;;
+        --port) port="${2:?Missing port}"; args+=("$1" "$2"); shift ;;
+        --check|-h|--help) cpu=1;server=0;inspect=1;args+=("$1");;
+        --cpu) cpu=1;args+=("$1");;
+        *) args+=("$1") ;;
+    esac
+    shift
+done
+cd "$root"
+[[ $port =~ ^[1-9][0-9]{3,4}$ ]] && (( port>=1024 && port<=65535 )) || { echo 'Invalid port' >&2; exit 2; }
+{
+    free -h
+    tmux list-sessions -F '#S' 2>/dev/null | grep -Ei '^(ilm|equisymbol|radial)' || :
+    ps -e -o pid=,comm= | awk '$2 ~ /^(python|lean|Xvfb|x11vnc|websockify|qemu)/ { print $1 }' | while read -r pid; do
+        case "$(readlink "/proc/$pid/cwd" || :)" in
+        "$root"*|"$HOME"/ProjectsLFS/ImagizedLanguageModel*) echo "$pid $(cat "/proc/$pid/comm" 2>/dev/null || :)" ;;
+        esac
+    done
+    echo "Desktop ports in use $(ss -lntH | awk '{print $4}' | grep -Ec ':(59|60|61)..$' || :)"
+    if (( server )) && [[ -n $(ss -lntH "sport = :$port") ]]; then
+        echo "Port $port is busy. Open the existing desk or set --port."; exit 1
+    fi
+    if (( !inspect && $(awk '/MemAvailable:/ {print $2}' /proc/meminfo) <= 25165824 )); then
+        echo "Less than 24 GiB available for a new session."; exit 1
+    fi
+} >&2
+mem=11G
+if (( cpu == 0 )); then
+    export CUDA_VISIBLE_DEVICES=0
+    run=("$HOME/.local/bin/with-current-nvidia")
+    if [[ $("${run[@]}" nvidia-smi -i 0 --query-gpu=memory.used --format=csv,noheader,nounits) -gt 900 ]]; then
+        echo 'GPU 0 is in use. Wait for the current job to finish.' >&2; exit 1
+    fi
+    mem=20G
+fi
+exec systemd-run --quiet --user --scope -p MemoryMax="$mem" -p MemorySwapMax=0 "${run[@]}" taskset -c 10 "$HOME/miniconda3/bin/python" -u -m equisymbol.document_eye.room "${args[@]}"

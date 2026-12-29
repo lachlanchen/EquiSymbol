@@ -1,0 +1,767 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+let cn = (navigator.language || "").toLowerCase().startsWith("zh");
+const t = (en, zh) => (cn ? zh : en);
+const text = {
+  talk: "对话",
+  desk: "阅读台",
+  shelf: "书架",
+  source: "阅读资料",
+  reset: "新对话",
+  book: "选择一本书",
+  attach: "打开资料",
+  formats: "PDF、图片或 EQG，也可以直接提问",
+  remove: "移除",
+  page: "页码",
+  mode: "阅读方式",
+  eyebrow: "视觉语言模型",
+  welcome: "看图，读书，或直接提问。",
+  askFile: "用图片提问",
+  search: "搜索我的书",
+  fresh: "独立提问",
+  question: "问题",
+  input: "输入方式",
+  text: "文字",
+  ids: "词元编号",
+  file: "图片或 EQG",
+  choose: "选择文件",
+  send: "提问",
+  close: "关闭",
+};
+const state = {
+  busy: false,
+  cap: null,
+  ticket: null,
+  deadline: 0,
+  page: null,
+  question: null,
+  urls: [],
+  view: null,
+  flight: 0,
+};
+const el = (tag, word, className) => {
+  const node = document.createElement(tag);
+  if (word != null) node.textContent = word;
+  if (className) node.className = className;
+  return node;
+};
+const show = (id, b = true) => ($(id).hidden = !b);
+function opt(group, v, w) {
+  const it = el("option", w);
+  it.value = v;
+  $(group).append(it);
+}
+const modes = () => ({
+  discuss: [
+    t("Visual chat", "视觉对话"),
+    t(
+      "Read the question and any page as pictures. Follow up without attaching the page again.",
+      "以图像方式阅读问题和资料。可直接追问，无需再次添加资料。",
+    ),
+  ],
+  auto: [
+    t("Choose a reader", "自动选择"),
+    t(
+      "With no attachment, the model can choose the illustrated dictionary. A wrong choice can give an unrelated answer.",
+      "未添加资料时，模型可以选择图解字典。选择不当会答非所问。",
+    ),
+  ],
+  extract: [
+    t("Select a quote", "摘录原文"),
+    t(
+      "The native reader picks marks on the page. Check the selection before using it.",
+      "自研模型选取页面上的字形。请对照原文确认。",
+    ),
+  ],
+  illustrate: [
+    t("Illustrated entry", "图解字典"),
+    t(
+      "Search the illustrated collection for a character. Drawings are from recorded sources.",
+      "在图解资料中查找单字，图形来自已收录的来源。",
+    ),
+  ],
+  plates: [
+    t("Historical forms", "字形演变"),
+    t(
+      "Look for a column of original drawings in a local volume. Check the heading.",
+      "在本地书籍中寻找原始演变图列。请核实页首字形。",
+    ),
+  ],
+});
+function describe() {
+  const c = state.cap;
+  if (!c) return;
+  document.documentElement.lang = cn ? "zh" : "en";
+  document.title = t("Reading room · EquiSymbol", "阅览室 · EquiSymbol");
+  document.querySelectorAll("[data-word]").forEach((n) => {
+    n.dataset.en ||= n.textContent;
+    n.textContent = cn ? text[n.dataset.word] : n.dataset.en;
+  });
+  $("locale").textContent = t("中文", "English");
+  $("state").textContent = c.about.writer
+    ? t("Local · visual", "本地视觉模型")
+    : t("Local · CPU", "本地 CPU");
+  $("state").dataset.ready = "yes";
+  $("number").placeholder = t("Auto", "自动");
+  const old = $("action").value,
+    cover = $("volume").value;
+  $("action").replaceChildren();
+  for (const [k, [name]] of Object.entries(modes())) {
+    if (
+      k === "plates"
+        ? c.plates
+        : k === "extract" || (c.about.writer && (k === "discuss" || c.about.shelf))
+    )
+      opt("action", k, name);
+  }
+  if (old) $("action").value = old;
+  show("volume", c.books.length);
+  show("shelf", c.books.length);
+  show("bookpick", c.books.length);
+  $("volume").replaceChildren();
+  opt("volume", "", t("No book selected", "不选书"));
+  opt("volume", "*", t("Search all books", "搜索全部书籍"));
+  c.books.forEach((b, n) => opt("volume", String(n), b.name));
+  $("volume").value = cover;
+  $("intro").textContent = c.about.writer
+    ? t(
+        "Start with a question, add a document, or paste a screenshot. Open the glyphs behind an answer to see what the model actually wrote.",
+        "直接提问，也可以添加文档或粘贴截图。点开答案字形，查看模型实际写出的内容。",
+      )
+    : t(
+        "Open a document and ask a short question. The native reader will select marks from the original page.",
+        "请添加资料，提出一个简短的问题。自研模型会从页面中选取原始字形。",
+      );
+  $("notice").textContent = c.about.writer
+    ? t(
+        "Local processing · EquiSymbol with Qwen3-VL · Check important details against the source.",
+        "本地处理 · EquiSymbol 与 Qwen3-VL · 重要信息请核对原文。",
+      )
+    : t(
+        "Local processing · Native extraction only · Optical readings can be wrong.",
+        "本地处理 · 仅提取原文字形 · 图像识别可能出错。",
+      );
+  update();
+}
+function note(msg = "", bad = false) {
+  $("note").textContent = msg;
+  $("note").classList.toggle("bad", bad);
+}
+function busy(value) {
+  state.busy = value;
+  document
+    .querySelectorAll("main button:not(.proof),main select,main input,main textarea")
+    .forEach((n) => (n.disabled = value));
+  $("locale").disabled = value;
+}
+function followText() {
+  if (state.ticket) {
+    const seconds = Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000));
+    if (seconds > 0) {
+      note(t("Conversation active · ", "可继续追问 · ") + seconds + t(" s left", " 秒后过期"));
+    } else {
+      state.ticket = null;
+      update();
+      note(
+        t(
+          "Conversation expired. Your next question starts fresh.",
+          "对话状态已过期。下一次提问将独立进行。",
+        ),
+      );
+    }
+  }
+}
+function update() {
+  const v = $("volume").value,
+    isPDF = !!state.page?.name.toLowerCase().endsWith(".pdf");
+  const m = $("action").value;
+  if (!state.cap || !m) return;
+  const book = v !== "" && v !== "*" ? state.cap.books[Number(v)] : null;
+  $("help").textContent = modes()[m][1];
+  $("attach").classList.toggle("filled", !!v);
+  show("attached", !!state.page);
+  show("attach", !state.page);
+  show("picker", !["illustrate", "plates"].includes(m));
+  show("pageRow", isPDF || !!book);
+  $("total").textContent = book ? "/ " + book.count : "";
+  if (book) $("number").max = book.count;
+  else $("number").removeAttribute("max");
+  const code = $("format").value;
+  show("picked", !!state.question);
+  show("words", code !== "file");
+  $("words").required = code !== "file";
+  $("words").placeholder =
+    code === "ids"
+      ? t("Native numeric IDs, separated by spaces", "输入以空格分隔的自研词元编号")
+      : state.ticket
+        ? t("Ask a follow-up", "继续追问")
+        : t("Ask a question", "请输入问题");
+  $("choose").textContent =
+    code === "file" ? t("Choose file", "选择文件") : t("Picture or glyphs", "图片或字形");
+  show("fresh", !!state.ticket);
+  $("scope").textContent =
+    v && !$("picker").hidden
+      ? t(
+          "Page ranking can miss. Open the selected page or give its number.",
+          "检索可能出错。请查看原页，或指定页码。",
+        )
+      : isPDF && !$("picker").hidden
+        ? t(
+            "One page is read per answer. Blank page number selects automatically.",
+            "每次阅读一页。页码留空时自动选择。",
+          )
+        : "";
+}
+function clearOrigin() {
+  show("origin", false);
+  $("sample").removeAttribute("src");
+  $("ranked").replaceChildren();
+  $("where").textContent = "";
+}
+function start(over = false) {
+  const previous = state.ticket;
+  state.ticket = null;
+  state.deadline = 0;
+  clearOrigin();
+  if (previous && !state.busy) state.pending = send("/forget", {}).catch(() => null);
+  if (over) note(t("This question will start a new conversation.", "下一次提问将独立进行。"));
+  else note();
+  update();
+}
+function noPage() {
+  state.page = null;
+  $("page").value = "";
+  $("filename").textContent = "";
+  $("number").value = "";
+}
+function noQuestion() {
+  state.question = null;
+  $("qname").textContent = "";
+  $("qfile").value = "";
+  $("format").value = "text";
+}
+function removeAll() {
+  start();
+  noPage();
+  noQuestion();
+  $("volume").value = "";
+  $("words").value = "";
+  $("thread").replaceChildren();
+  $("large").removeAttribute("src");
+  state.urls.forEach((url) => URL.revokeObjectURL(url));
+  state.urls = [];
+  state.cards = 0;
+  show("hello");
+  update();
+  $("words").focus();
+}
+function pick(file, asPage) {
+  if (!file || state.busy || !state.cap) return;
+  const pdf = file.name.toLowerCase().endsWith(".pdf");
+  if (
+    !file.size ||
+    file.size > (pdf ? state.cap.bytes_pdf : state.cap.bytes_page) ||
+    (pdf && !asPage)
+  ) {
+    note(
+      t(
+        "Check the file size. Only the source accepts PDFs.",
+        "请检查文件大小。PDF 只能作为阅读资料。",
+      ),
+      true,
+    );
+    return;
+  }
+  if (asPage) {
+    state.page = file;
+    $("filename").textContent = file.name;
+    $("number").value = "";
+    $("volume").value = "";
+    if (["illustrate", "plates"].includes($("action").value)) $("action").value = "discuss";
+    start();
+    $("words").focus();
+  } else {
+    state.question = file;
+    $("qname").textContent = file.name;
+    $("format").value = "file";
+    update();
+  }
+}
+function drag(node, asPage) {
+  node.ondragover = (e) => {
+    e.preventDefault();
+    node.classList.add("active");
+  };
+  node.ondragleave = () => node.classList.remove("active");
+  node.ondrop = (e) => {
+    node.classList.remove("active");
+    e.preventDefault();
+    if (e.dataTransfer.files.length === 1) pick(e.dataTransfer.files[0], asPage);
+  };
+}
+function fileBody(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () =>
+      resolve({
+        kind: file.name.toLowerCase().endsWith(".eqg") ? "eqg" : "photo",
+        value: r.result.split(",")[1],
+      });
+    r.onerror = () => reject(new Error("input"));
+    r.readAsDataURL(file);
+  });
+}
+function packet(key, body) {
+  const data = atob(body),
+    bytes = Uint8Array.from(data, (s) => s.charCodeAt(0));
+  const file = new Blob([bytes], {
+    type: key.endsWith(".png") ? "image/png" : "application/octet-stream",
+  });
+  const ref = URL.createObjectURL(file);
+  state.urls.push(ref);
+  return { file, ref };
+}
+function view(src, title) {
+  $("viewname").textContent = title;
+  $("large").src = src;
+  $("large").alt = title;
+  $("viewer").showModal();
+}
+function proof(root, file, title) {
+  if (!file) return;
+  const button = el("button", null, "proof"),
+    image = el("img");
+  button.type = "button";
+  image.src = file.ref;
+  image.alt = title;
+  button.title = title;
+  button.append(image);
+  button.onclick = () => view(file.ref, title);
+  root.append(button);
+}
+function links(root, assets, keys) {
+  const box = el("div", null, "actions");
+  for (const [key, label] of Object.entries(keys)) {
+    const data = assets[key];
+    if (!data) continue;
+    const a = el("a", label);
+    a.download = key;
+    a.href = data.ref;
+    box.append(a);
+  }
+  if (box.childElementCount) root.append(box);
+  return box;
+}
+function identity(r) {
+  if (r.mode === "discuss") return ["written", r.answer.text, r.answer.stop, r.answer.valid];
+  if (r.mode === "extract")
+    return ["answer", r.evidence.readback, r.evidence.stop, r.evidence.complete];
+  if (r.reply)
+    return ["answer", r.reply.text, r.reply.stop, r.reply.present && r.reply.stop !== "cap"];
+  if (r.format === "EquiSymbol/BookHistory/1")
+    return ["history", null, r.selection.status, r.selection.status === "ready"];
+  throw Error("response");
+}
+function origin(r, assets) {
+  const p = r.citation,
+    doc =
+      assets["page.png"] ||
+      assets["selection.png"] ||
+      assets["original.png"] ||
+      assets["reference.png"];
+  if (!r.follow) clearOrigin();
+  if (doc) {
+    $("sample").src = doc.ref;
+    $("sample").alt = t("Original page", "原始页面");
+    $("sourceView").onclick = () => view(doc.ref, $("sample").alt);
+    show("sourceView");
+    show("origin");
+  }
+  if (p) {
+    show("origin");
+    const selected =
+      (p.book ? p.book + " · " : "") +
+      t("Page ", "第 ") +
+      p.number +
+      (cn ? " 页" : "") +
+      " / " +
+      p.count;
+    $("where").textContent =
+      selected +
+      (p.rank ? t(" · auto", " · 自动") : "") +
+      (p.rank?.ties > 1 ? t(" · tied", " · 并列") : "");
+    $("ranked").replaceChildren();
+    const choices = p.rank?.results?.slice(1, 4) || [];
+    for (const alt of choices) {
+      const name = alt.book && alt.book !== p.book ? alt.book + " · " : "";
+      const b = el("button", name + t("p. ", "第 ") + alt.page + (cn ? " 页" : ""));
+      b.type = "button";
+      b.onclick = () => {
+        if (alt.book) {
+          const i = state.cap.books.findIndex((v) => v.name === alt.book);
+          if (i < 0) return;
+          $("volume").value = String(i);
+        }
+        $("number").value = alt.page;
+        start(true);
+      };
+      $("ranked").append(b);
+    }
+    return selected;
+  }
+  return "";
+}
+function addResult(parsed, label) {
+  const { record: r, files } = parsed;
+  const assets = Object.fromEntries(Object.entries(files).map(([key, x]) => [key, packet(key, x)]));
+  const [base, answer, stop, ok] = identity(r);
+  const mode = r.mode || "plates";
+  const section = el("article");
+  section.append(el("div", label, "question"));
+  const header = el("div", null, "line");
+  const title = mode === "discuss" ? t("Visual reply", "视觉回复") : modes()[mode][0];
+  header.append(
+    el("strong", title),
+    el(
+      "span",
+      parsed.seconds.toFixed(2) +
+        " s" +
+        (r.number ? t(" · turn ", " · 第 ") + r.number + (cn ? " 次" : "") : ""),
+    ),
+  );
+  section.append(header);
+  const selected = origin(r, assets);
+  if (selected) section.append(el("p", selected, "caption"));
+  const written = assets[base + ".png"];
+  proof(section, written, t("Written glyphs", "输出字形"));
+  if (!ok || !written) {
+    section.append(
+      el(
+        "p",
+        stop === "cap"
+          ? t(
+              "The answer reached its limit and may be incomplete.",
+              "达到书写上限，回答可能不完整。",
+            )
+          : t(
+              "No complete answer. Check the source or ask independently.",
+              "未获得完整答案。请检查资料或独立提问。",
+            ),
+        "warning",
+      ),
+    );
+  }
+  if (mode === "extract") {
+    section.append(
+      el(
+        "p",
+        t(
+          "Source marks with an optical reading. Verify both against the page.",
+          "下方为光学识别结果，请与原始字形对照。",
+        ),
+        "caption",
+      ),
+    );
+  }
+  if (mode === "illustrate" && assets["reference.png"]) {
+    section.append(
+      el(
+        "p",
+        t("Dictionary source · open to verify the forms", "图解字典原图 · 点击查看字形"),
+        "caption",
+      ),
+    );
+    proof(section, assets["reference.png"], t("Illustrated source", "字典原图"));
+  }
+  if (r.evidence?.source?.clipped) {
+    section.append(
+      el(
+        "p",
+        t(
+          "The native reader reached its mark limit. Check omitted regions.",
+          "原文超出可提取字形数，请核对未读区域。",
+        ),
+        "warning",
+      ),
+    );
+  }
+  if (answer) section.append(el("div", answer, "excerpt"));
+  const key = base + ".eqg";
+  const buttons = links(section, assets, {
+    [key]: t("Save glyphs", "保存字形"),
+    [base + ".png"]: t("Save PNG", "保存图片"),
+    "drawings.eqg": t("Historical forms", "历史字形"),
+  });
+  if (assets[key]) {
+    const keep = el("button", t("Use as question", "用作问题"), "link");
+    keep.type = "button";
+    keep.onclick = () => {
+      pick(new File([assets[key].file], key), false);
+      $("send").focus();
+    };
+    buttons.append(keep);
+  }
+  const detail = el("details");
+  detail.append(el("summary", t("Inspect input and output", "查看输入与输出")));
+  if (r.mode === "discuss") {
+    const material = [
+      r.question.glyphs + t(" question marks", " 个问题字形"),
+      r.answer.size + t(" output marks", " 个输出字形"),
+      r.positions + t(" input positions", " 个输入位置"),
+      r.reused + t(" reused", " 个复用位置"),
+    ];
+    detail.append(el("p", material.join(" · "), "caption"));
+  }
+  if (r.answer?.feedback) detail.append(el("p", t("Stopped by ", "结束方式 ") + stop, "caption"));
+  proof(detail, assets["question.png"], t("Pictured question", "图像化问题"));
+  if (r.page) proof(detail, assets["page.png"], t("Selected source", "已选资料"));
+  if (mode === "extract") proof(detail, assets["selection.png"], t("Selected area", "提取区域"));
+  const more = Object.fromEntries(
+    Object.keys(assets)
+      .filter((k) => !k.startsWith(base + "."))
+      .map((k) => [k, k]),
+  );
+  const info = URL.createObjectURL(
+    new Blob([JSON.stringify(r, null, 2)], { type: "application/json" }),
+  );
+  state.urls.push(info);
+  assets["reading.json"] = { ref: info };
+  links(detail, assets, { ...more, "reading.json": t("Reading record", "阅读记录") });
+  section.append(detail);
+  show("hello", false);
+  $("thread").append(section);
+  state.cards = (state.cards || 0) + 1;
+  $("scroll").scrollTop = Math.max(
+    0,
+    $("scroll").scrollHeight - $("scroll").clientHeight - section.offsetHeight + 150,
+  );
+  requestAnimationFrame(() => section.scrollIntoView({ block: "start" }));
+}
+async function send(endpoint, payload, pdf = null) {
+  const raw = JSON.stringify(payload);
+  let body = raw;
+  if (pdf) {
+    const message = new TextEncoder().encode(raw);
+    const count = new DataView(new ArrayBuffer(4));
+    count.setUint32(0, message.byteLength);
+    body = new Blob([count, message, pdf]);
+  }
+  const reply = await fetch(endpoint, {
+    method: "POST",
+    body,
+    headers: { "Content-Type": pdf ? "application/octet-stream" : "application/json" },
+    cache: "no-store",
+  });
+  const values = await reply.json();
+  if (values.error || !reply.ok) throw Error(values.error || "response");
+  return values;
+}
+function warn(error) {
+  const msgs = {
+    expired: t(
+      "The conversation expired or another tab took over. Send again to start fresh.",
+      "对话已过期或被其他页面切换。可重新发送以开始新对话。",
+    ),
+    full: t(
+      "This conversation is full. Send again to start fresh.",
+      "本次对话已满。可重新发送以开始新对话。",
+    ),
+    busy: t(
+      "Another request is running. Wait for it to finish.",
+      "另一个请求正在处理，请稍后再试。",
+    ),
+    size: t("The source is too large. Try one page.", "文件过大。请尝试单页。"),
+    reader: t(
+      "Reading failed. Try a smaller image or start a new conversation.",
+      "阅读失败。请尝试较小的图片或开始新对话。",
+    ),
+    input: t(
+      "Check the file, question, token IDs or page number. Try a shorter input.",
+      "请检查文件、问题、词元编号或页码，也可以尝试缩短输入。",
+    ),
+    source: t("Open a document before asking for an exact selection.", "提取原文需要先选择资料。"),
+    photo: t("Choose a picture or EQG stream for the question.", "请用图片或 EQG 字形流提问。"),
+    verify: t(
+      "The reader could not verify an output. No answer was shown.",
+      "输出校验未通过，未显示答案。",
+    ),
+  };
+  if (!["busy", "photo", "source"].includes(error.message)) {
+    state.ticket = null;
+    update();
+  }
+  note(
+    msgs[error.message] ||
+      t(
+        "No response. Check that the local reader is still running.",
+        "未收到回复。请确认本地模型仍在运行。",
+      ),
+    true,
+  );
+}
+async function submit(event) {
+  event.preventDefault();
+  if (state.busy || !state.cap) return;
+  busy(true);
+  note(t("Reading…", "阅读中…"));
+  const box = $("words");
+  try {
+    if (state.pending) {
+      await state.pending;
+      state.pending = null;
+    }
+    const mode = $("action").value;
+    const kind = $("format").value;
+    let value = box.value;
+    let label = value.trim(),
+      q;
+    if (kind === "file") {
+      if (!state.question) throw Error("photo");
+      q = await fileBody(state.question);
+      label = state.question.name;
+    } else {
+      if (!label) throw Error("input");
+      if (kind === "ids") {
+        if (!/^\d+(?:[\s,]+\d+)*$/.test(label)) throw Error("input");
+        value = label.split(/[\s,]+/).map(Number);
+        if (!value.every((n) => Number.isSafeInteger(n) && n < 2147483648)) throw Error("input");
+      }
+      q = { kind, value };
+    }
+    const scope = {},
+      obj = { question: q },
+      v = $("volume").value;
+    let pdf = null;
+    if (state.ticket) {
+      obj.room = "follow";
+      obj.continuation = state.ticket;
+    } else {
+      obj.room = "new";
+      obj.mode = mode;
+      if (!["illustrate", "plates"].includes(mode)) {
+        if (!v && !state.page && mode === "extract") throw Error("source");
+        if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
+        if (!$("pageRow").hidden && $("number").value) {
+          if (!$("number").checkValidity()) throw Error("input");
+          scope.page = Number($("number").value);
+        }
+        obj.scope = scope;
+        if (state.page) {
+          if (state.page.name.toLowerCase().endsWith(".pdf")) pdf = state.page;
+          else obj.page = await fileBody(state.page);
+        }
+        if (!state.page && !v && state.question?.name.toLowerCase().endsWith(".pdf"))
+          throw Error("input");
+      }
+    }
+    const parsed = await send(pdf ? "/book" : "/read", obj, pdf);
+    state.ticket = parsed.continuation || null;
+    state.deadline = Date.now() + 1000 * parsed.ttl;
+    addResult(parsed, label);
+    noQuestion();
+    box.value = "";
+    update();
+    if (state.ticket) followText();
+    else note(t("Your next question starts fresh.", "下一次提问将独立进行。"));
+  } catch (err) {
+    warn(err);
+  } finally {
+    busy(false);
+    if (!$("words").hidden && window.innerWidth > 680) $("words").focus({ preventScroll: true });
+  }
+}
+$("write").onsubmit = submit;
+$("words").onkeydown = (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    e.preventDefault();
+    $("write").requestSubmit();
+  }
+};
+$("locale").onclick = () => {
+  cn = !cn;
+  describe();
+  followText();
+};
+$("reset").onclick = removeAll;
+$("fresh").onclick = () => {
+  start(true);
+  $("words").focus();
+};
+$("attach").onclick = () => $("page").click();
+$("page").onchange = (e) => {
+  pick(e.target.files[0], true);
+  e.target.value = "";
+};
+$("volume").onchange = () => {
+  noPage();
+  start();
+};
+$("bookpick").onclick = () => {
+  $("volume").value = "*";
+  noPage();
+  if ($("picker").hidden) $("action").value = "discuss";
+  start();
+  $("words").focus();
+};
+$("number").oninput = () => start();
+$("remove").onclick = () => {
+  noPage();
+  start();
+};
+$("action").onchange = () => start();
+$("format").onchange = () => {
+  if ($("format").value !== "file") {
+    state.question = null;
+    $("qfile").value = "";
+    update();
+    $("words").focus();
+  } else {
+    update();
+    $("qfile").click();
+  }
+};
+$("choose").onclick = $("photo").onclick = () => $("qfile").click();
+$("qfile").onchange = (e) => {
+  pick(e.target.files[0], false);
+  e.target.value = "";
+};
+$("unpick").onclick = () => {
+  noQuestion();
+  update();
+  $("words").focus();
+};
+$("close").onclick = () => $("viewer").close();
+drag($("attach"), true);
+drag($("compose"), false);
+window.addEventListener("paste", (e) => {
+  const f = e.clipboardData?.files[0];
+  if (f && !state.busy) {
+    e.preventDefault();
+    const asPage =
+      !state.page &&
+      !state.ticket &&
+      !$("volume").value &&
+      !$("picker").hidden &&
+      $("format").value !== "file";
+    pick(f, asPage);
+  }
+});
+setInterval(() => {
+  if (state.ticket && !state.busy) followText();
+}, 1000);
+async function init() {
+  busy(true);
+  note(t("Opening model…", "正在打开模型…"));
+  try {
+    const c = await fetch("/room", { cache: "no-store" });
+    if (!c.ok) throw Error("response");
+    state.cap = await c.json();
+    describe();
+    note();
+    busy(false);
+    if (window.innerWidth > 680) $("words").focus();
+  } catch (error) {
+    warn(error);
+  }
+}
+init();

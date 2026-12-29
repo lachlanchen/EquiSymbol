@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Reading room · EquiSymbol</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/room.css" />
+    <script defer src="/room.js"></script>
+  </head>
+  <body>
+    <header>
+      <a id="title" href="/">
+        <svg aria-hidden="true" viewBox="0 0 44 44" width="40" height="40" fill="none">
+          <rect x="1" y="1" width="42" height="42" rx="12" fill="#124940" />
+          <path
+            d="M12 13c4 0 8 1 10 4 2-3 6-4 10-4v16c-5 0-8 1-10 3-2-2-5-3-10-3Z"
+            stroke="#fbf7eb"
+            stroke-linejoin="round"
+            stroke-width="2.2"
+          />
+          <path d="M22 17v14" stroke="#fbf7eb" stroke-width="2" />
+          <path
+            d="M15 22h4m6-2h4m-4 4h4"
+            stroke="#f5c67a"
+            stroke-linecap="round"
+            stroke-width="1.6"
+          />
+        </svg>
+        <span>EquiSymbol</span>
+      </a>
+      <nav aria-label="Workspace">
+        <a aria-current="page" href="/" data-word="talk">Conversation</a>
+        <a href="/desk" data-word="desk">Reading desk</a>
+        <a hidden href="/library" id="shelf" data-word="shelf">Library</a>
+      </nav>
+      <div class="top-right">
+        <span id="state" role="status"></span><button id="locale" type="button">中文</button>
+      </div>
+    </header>
+    <main>
+      <aside aria-labelledby="sourcetitle">
+        <div class="aside-top">
+          <h2 id="sourcetitle" data-word="source">Source</h2>
+          <button id="reset" class="link" data-word="reset" type="button">New chat</button>
+        </div>
+        <div id="picker">
+          <label for="volume" hidden id="volumeLabel" class="sr" data-word="book"
+            >Choose a volume</label
+          >
+          <select id="volume" hidden></select>
+          <button type="button" id="attach" class="attach">
+            <svg
+              viewBox="0 0 28 28"
+              width="30"
+              height="30"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" rx="4" width="22" height="20" />
+              <circle cx="9" cy="10" r="2" />
+              <path d="m3 21 6-6 4 4 5-7 7 8" />
+            </svg>
+            <strong data-word="attach">Open a page</strong>
+            <small data-word="formats">PDF, image or EQG · optional</small>
+          </button>
+          <input type="file" hidden id="page" accept=".pdf,image/png,image/jpeg,image/webp,.eqg" />
+          <div class="file" id="attached" hidden>
+            <span id="filename"></span
+            ><button class="clear" id="remove" type="button" data-word="remove">Remove</button>
+          </div>
+          <div id="pageRow" hidden>
+            <label for="number" data-word="page">Page</label
+            ><input
+              type="number"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              id="number"
+              placeholder="Auto"
+            />
+            <span id="total"></span>
+          </div>
+        </div>
+        <div id="origin" hidden>
+          <button id="sourceView" type="button" hidden><img id="sample" alt="" /></button>
+          <div id="where"></div>
+          <div id="ranked"></div>
+        </div>
+        <div id="scope"></div>
+        <div class="aside-foot">
+          <label for="action" data-word="mode">Reading mode</label
+          ><select id="action"></select
+          ><small id="help"></small>
+        </div>
+      </aside>
+      <section class="conversation" aria-label="Visual conversation">
+        <div id="scroll">
+          <section id="hello">
+            <span class="over" data-word="eyebrow">Imagized Language Model</span>
+            <h1 data-word="welcome">Ask in words or pictures.</h1>
+            <p id="intro"></p>
+            <div class="features">
+              <button type="button" id="photo">
+                <span class="plus">＋</span
+                ><span data-word="askFile">Ask with a picture</span></button
+              ><button type="button" id="bookpick" hidden>
+                <span class="plus">↗</span><span data-word="search">Search my books</span>
+              </button>
+            </div>
+          </section>
+          <section id="thread" aria-live="polite" aria-relevant="additions"></section>
+        </div>
+        <footer>
+          <form id="write" autocomplete="off">
+            <div class="above">
+              <span id="note" role="status"></span>
+              <button id="fresh" type="button" class="link" hidden data-word="fresh">
+                Ask independently
+              </button>
+            </div>
+            <div id="compose">
+              <div id="picked" class="file" hidden>
+                <span id="qname"></span
+                ><button id="unpick" class="clear" type="button" data-word="remove">Remove</button>
+              </div>
+              <label class="sr" for="words" data-word="question">Question</label>
+              <textarea
+                rows="2"
+                maxlength="8192"
+                id="words"
+                required
+                placeholder="Ask a question"
+              ></textarea>
+              <div class="row">
+                <label class="sr" for="format" data-word="input">Input</label>
+                <select id="format">
+                  <option value="text" data-word="text">Text</option>
+                  <option value="ids" data-word="ids">Token IDs</option>
+                  <option value="file" data-word="file">Image or EQG</option>
+                </select>
+                <button type="button" id="choose" class="link" data-word="choose">Open file</button>
+                <input
+                  hidden
+                  type="file"
+                  id="qfile"
+                  accept="image/png,image/jpeg,image/webp,.eqg"
+                />
+                <button id="send" disabled type="submit">
+                  <span data-word="send">Ask</span
+                  ><svg
+                    viewBox="0 0 18 18"
+                    width="17"
+                    height="17"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    fill="none"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 9h12m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="notice"></div>
+          </form>
+        </footer>
+      </section>
+    </main>
+    <dialog id="viewer">
+      <div class="viewer-head">
+        <strong id="viewname"></strong
+        ><button type="button" id="close" data-word="close">Close</button>
+      </div>
+      <div class="full"><img id="large" alt="" /></div>
+    </dialog>
+    <noscript>This local application requires JavaScript. 本地应用需要 JavaScript。</noscript>
+  </body>
+</html>
