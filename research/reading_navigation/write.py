@@ -36,8 +36,11 @@ def main(pin):
         *k.SOURCES,
         gpu=True,
     )
-    selection, data, picks = d.load_cases(pin)
-    assert selection["rows"] == len(data.rows)
+    roster, data, picks = d.load_cases(pin)
+    original = s.W / "first-write.gz"
+    if original.exists():
+        c.check(original, "88357e22448984dbc0e73264ad6a8f6d4daa2e1f16742e65ce32f4c4dab1b2da")
+    assert roster["rows"] == len(data.rows)
     state = o.read("follow", FOLLOW)
     assert state["roster"] == s.ROSTER and state["preflight"] == k.PRE
     torch.set_float32_matmul_precision("highest")
@@ -92,13 +95,16 @@ def main(pin):
         responses.append(dict(id=row["id"], chosen=selection, arms=arms))
     board = k.limit(o.s.measure(start))
     files = {"calls.gz": c.rows(s.W / "calls.gz", responses)}
+    if original.exists():
+        c.check(original, files["calls.gz"])
     s.publish(
         "write",
         t,
         b,
         files=files,
         pickup=pin,
-        source=selection["reserve"],
+        source=roster["reserve"],
+        comparison_to_first=files["calls.gz"] if original.exists() else None,
         answer=FOLLOW,
         questions=len(responses),
         outputs=len(responses) * len(a.METHODS),
