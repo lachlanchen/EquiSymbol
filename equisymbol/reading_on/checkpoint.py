@@ -9,7 +9,7 @@ from equisymbol.quotes import verified, WEIGHTS
 from . import canvas as cv, live
 
 # Set only after an independent recount of all locked answer surfaces.
-AUDIT = None
+AUDIT = "6e37fefa773086e5416326082328aecba489afe3fd93d8468bf0adb30c838be0"
 
 
 def load(device="cpu", arm="follow", state_dir=None, *, pin=AUDIT):
