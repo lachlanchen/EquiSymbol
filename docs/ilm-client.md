@@ -74,6 +74,30 @@ Try a different room number and check whether the selection follows it. Use `mee
 * `reading.eqg` and `reading.png` show how the model read those marks. Recognition can substitute a more familiar shape for a rare one. Keep the original when this distinction matters.
 * `record.json` gives the selected interval and the supporting view. In Python, use `reply.record["attention"]` and `reply.record["location"]["answer"]`. Coordinates are zero-based with exclusive ends. Page positions count detected marks, which can omit or combine characters.
 
+## Check a receipt against its original lines
+
+Start `tools/ilm --cpu --receipts` or use the existing `--workspace` service with receipt weights installed. Choose **Read receipt amounts** in the browser and open one upright PNG, JPEG, WebP or positioned EQP. The reader takes the whole photograph. No question, cropping or store name is required. Use the file from a second terminal with
+
+```bash
+tools/ilm-read --mode receipt --document receipt.jpg --out reading
+```
+
+The command creates a private directory. Compare each reported amount with the selected line. For example, `total.png` shows the glyphs that the pen wrote, and `total-source.png` shows the unaltered crop. Each also has an EQG file. The shaded page is an overview. The coordinates in `record.json` refer to the full upright image, with the right and bottom edges excluded.
+
+```python
+from pathlib import Path
+from ilm_client import Reader
+
+reply = Reader().receipt(Path("receipt.jpg"))
+print(reply.summary()["amounts"])
+for field in reply.record["fields"]:
+    print(field["name"], field["status"], field["box"])
+```
+
+The five fields are subtotal, tax, total, cash and change. Numbers stay as written, including punctuation. An absent or incomplete field returns `null` in the summary. A question mark in the picture means the model declined to choose a location. A printed zero is a different answer. The per-field ranges partition the combined `answer.eqg` without adding any marks between fields. Do not treat the concatenation as a single number.
+
+The reader was trained on [CORD receipts](../evidence/stream-v1/detector-transfer/). It can read a discount as tax, merge two lines or miss a printed zero. The [worked example](../evidence/stream-v1/detector-transfer/photograph.md) contains both a correct total and a wrong tax. Verify the line and the amount on the receipt. No currency is inferred and the reader never posts a transaction.
+
 ## Read a PDF
 
 For a PDF you can specify the exact page. Page numbers start at the first sheet of the file, including any cover.
@@ -165,6 +189,8 @@ You can also save the lookup with `entry.save("horse")` and use `tools/ilm-read 
 * A normal stop means the writer finished. It says nothing about correctness. Exit code 3 indicates an incomplete or unavailable answer. Code 2 indicates invalid input, connection failure or a response that could not be verified. Confirm the server is running if the first request fails. Close the foreground server with Ctrl+C.
 
 ## 中文
+
+用 `tools/ilm --cpu --receipts` 启动本地服务。选择“读取小票金额”后打开整张小票，或在另一个终端运行 `tools/ilm-read --mode receipt --document receipt.jpg --out reading`。模型会尝试读取小计、税额、总额、现金和找零。请逐项对照原图。问号表示没有选中位置，不能当作零。有时数字本身读对了，但选中的其实是折扣行而非税额行。
 
 在项目根目录运行 `tools/ilm`，另开一个终端运行 `tools/ilm-read --list`。可以直接输入问题，也可以用 `--document` 给出截图、PDF 或保存的字形流。用 `--mode discuss` 阅读后，在两分钟内用 Python 的 `reader.follow(...)` 继续追问。只用 CPU 时，服务端加 `--cpu`，提问时指定页面并加 `--mode extract`。请对照原图核实人名、时间与数字。模型正常停止不代表答案正确。
 
