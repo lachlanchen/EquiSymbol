@@ -79,12 +79,16 @@
             type="file"
             hidden
             id="page"
-            accept=".pdf,.eqp,image/png,image/jpeg,image/webp,.eqg"
+            accept=".pdf,.txt,.eqp,image/png,image/jpeg,image/webp,.eqg"
           />
           <div class="file" id="attached" hidden>
             <span id="filename"></span
             ><button class="clear" id="remove" type="button" data-word="remove">Remove</button>
           </div>
+          <button class="link" type="button" id="paste" aria-haspopup="dialog">
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6V3h14v3m-7-3v14m-4 0h8"/></svg>
+            <span id="pasteLabel">Paste text</span>
+          </button>
           <div id="spreadRow" hidden>
             <label for="spread" data-word="view">View</label>
             <select id="spread">
@@ -171,7 +175,7 @@
                   hidden
                   type="file"
                   id="qfile"
-                  accept="image/png,image/jpeg,image/webp,.eqg,.eqp"
+                  accept=".txt,image/png,image/jpeg,image/webp,.eqg,.eqp"
                 />
                 <button id="send" disabled type="submit">
                   <span data-word="send">Ask</span
@@ -201,6 +205,18 @@
         ><button type="button" id="close" data-word="close">Close</button>
       </div>
       <div class="full"><img id="large" alt="" /></div>
+    </dialog>
+    <dialog id="editor" aria-labelledby="pasteTitle">
+      <form id="passageForm">
+        <label for="passage" id="pasteTitle" data-word="pasteTitle">Read a passage</label>
+        <p data-word="printHint">The reader prints this text as glyphs. You can inspect the exact image with the answer.</p>
+        <textarea id="passage" dir="auto" spellcheck="false" autocomplete="off" rows="8" required autofocus aria-describedby="textLimit"></textarea>
+        <small id="textLimit" role="status"></small>
+        <div class="edit-actions">
+          <button id="cancelPassage" type="button" class="link" data-word="cancel">Cancel</button>
+          <button id="applyPassage" type="submit" data-word="apply">Use passage</button>
+        </div>
+      </form>
     </dialog>
     <noscript>This local application requires JavaScript. 本地应用需要 JavaScript。</noscript>
   </body>

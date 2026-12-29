@@ -73,6 +73,33 @@ def check(browser, url, out):
                 animations="disabled",
                 path=out / (language + str(dim[0]) + ".png"),
             )
+        page.locator("#paste").click()
+        writer = page.locator("#passage")
+        assert writer.is_visible() and page.locator("#applyPassage").is_disabled()
+        writer.fill("a" * 8193)
+        assert page.locator("#applyPassage").is_disabled()
+        passage = "航标室移到北门。\nRevised location, north entrance."
+        writer.fill(passage)
+        if out:
+            page.screenshot(
+                animations="disabled", path=out / ("paste" + str(dim[0]) + ".png")
+            )
+        page.locator("#applyPassage").click()
+        assert page.locator("#filename").inner_text() == "passage.txt"
+        assert (
+            page.evaluate("async () => (await fileBody(state.page)).value") == passage
+        )
+        page.locator("#paste").click()
+        writer.wait_for(state="visible")
+        assert writer.input_value() == passage
+        writer.fill("Unsubmitted changes")
+        page.locator("#cancelPassage").click()
+        assert (
+            page.evaluate("async () => (await fileBody(state.page)).value") == passage
+        )
+        audit(page)
+        page.locator("#remove").click()
+        assert page.evaluate("() => state.page === null")
         page.locator("#bookpick").click()
         assert page.locator("#volume").input_value() == "*"
         page.locator("#volume").select_option("0")

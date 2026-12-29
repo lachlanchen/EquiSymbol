@@ -13,6 +13,22 @@ tools/ilm-read --mode discuss --document evidence/stream-v1/document-desk/source
 
 Check [the actual question sheet](../evidence/stream-v1/document-desk/sources/notice.png) against the written reply. The output folder contains one directory per turn (`01`, `02`). Each includes an answer image, a stream of visible marks (`written.eqg`), the decisions that produced them and a record with SHA-256 digests. Each new run needs a fresh directory. Leave out `--out` to print just one JSON line per turn.
 
+## Paste text as the page
+
+In the browser, choose **Paste text** under Source. Paste a passage and choose **Use passage**, then enter the question separately. To check the image the model read, open **Inspect input and output** below the reply. Choose **Edit text** to revise the source. Applying an edit begins a new conversation. A follow-up keeps the previous source.
+
+You can also open a UTF-8 `.txt` file. The server accepts up to 8,192 characters per text field. A particular reader can have a smaller limit. Use a short passage with a specific question.
+
+```bash
+tools/ilm-read --mode discuss 'How many pages did the visual writer get right?' \
+  --passage 'The small reader found both dates on 61 pages. The visual writer found both on 35.' \
+  --out comparison-note
+```
+
+In Python, pass the wording as a string, or use `reader.ask(question, Path("note.txt"), mode="discuss")`. The [original comparison](../evidence/stream-v1/printed-fields/) explains the two measures. You can use a saved `page.eqg` as a new document to send the pictured passage back without transcribing it.
+
+## Read a PDF
+
 For a PDF you can specify the exact page. Page numbers start at the first sheet of the file, including any cover.
 
 ```bash

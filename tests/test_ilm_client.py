@@ -176,3 +176,24 @@ def test_ambiguity():
 def test_invalid_input(x):
     with pytest.raises(ValueError):
         cli._item(x)
+
+
+def test_passage_and_text_file(server, tmp_path):
+    port, w = server
+    r = cli.Reader(port)
+    text = "第一行𠮷\nThe second line.\r\n"
+    for name in ("note.txt", "READ.TXT"):
+        path = tmp_path / name
+        path.write_bytes(text.encode("utf-8-sig"))
+        r.ask("a", path)
+        assert w.seen[-1][:2] == ("a", text)
+        r.ask(path)
+        assert w.seen[-1][:2] == (text, None)
+        for invalid in (b"\0rest", b"\xff", b" ", b"Z" * 8193):
+            path.write_bytes(invalid)
+            with pytest.raises(ValueError):
+                r.ask("a", path)
+    assert cli.main(["source?", "--passage", text, "--port", str(port)]) == 0
+    assert w.seen[-1][:2] == ("source?", text)
+    with pytest.raises(SystemExit):
+        cli.main(["x", "--document", str(path), "--passage", text, "--port", str(port)])

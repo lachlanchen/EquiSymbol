@@ -12,6 +12,10 @@ const text = {
   attach: "打开资料",
   formats: "PDF、图片、EQG 或 EQP，可选",
   remove: "移除",
+  pasteTitle: "粘贴阅读资料",
+  printHint: "模型将文字排成字形流。回答后可展开查看模型实际读到的图片。",
+  cancel: "取消",
+  apply: "使用这段文字",
   page: "页码",
   view: "查看",
   one: "单页",
@@ -230,6 +234,9 @@ function update() {
   $("attach").classList.toggle("filled", !!v);
   show("attached", !!state.page);
   show("attach", !state.page);
+  const editing = !!state.page && !state.reference && isText(state.page);
+  show("paste", !state.page || editing);
+  $("pasteLabel").textContent = editing ? t("Edit text", "编辑文字") : t("Paste text", "粘贴文字");
   const printed = ["entry", "date"].includes(m);
   show("picker", !printed && !["illustrate", "plates"].includes(m));
   show("printed", printed);
@@ -420,7 +427,20 @@ function drag(node, asPage) {
     if (e.dataTransfer.files.length === 1) pick(e.dataTransfer.files[0], asPage);
   };
 }
-function fileBody(file) {
+function isText(file) {
+  return file.name.toLowerCase().endsWith(".txt");
+}
+async function textOf(file) {
+  if (file.size > 8192 * 4 + 3) throw Error("input");
+  let value;
+  try {
+    value = new TextDecoder("utf-8", {fatal: true}).decode(await file.arrayBuffer());
+  } catch { throw Error("input"); }
+  if (!value.trim() || value.includes("\0") || Array.from(value).length > 8192) throw Error("input");
+  return value;
+}
+async function fileBody(file) {
+  if (isText(file)) return {kind: "text", value: await textOf(file)};
   return new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload = () =>
@@ -1002,6 +1022,38 @@ $("fresh").onclick = () => {
   $("words").focus();
 };
 $("attach").onclick = () => $("page").click();
+function countPassage() {
+  const text = $("passage").value;
+  const n = Array.from(text).length;
+  const ok = n <= 8192 && !!text.trim() && !text.includes("\0");
+  $("textLimit").textContent = n + t(" / 8,192 characters · shorter passages work best", " / 8,192 字 · 建议使用短文");
+  $("textLimit").classList.toggle("warning", !ok && n > 0);
+  $("applyPassage").disabled = !ok;
+}
+$("paste").onclick = async () => {
+  if (state.busy) return;
+  const original = state.page;
+  try {
+    $("passage").value = original && isText(original) ? await textOf(original) : "";
+  } catch (e) { warn(e); return; }
+  if (state.busy || state.page !== original) return;
+  countPassage();
+  $("editor").showModal();
+  $("passage").focus();
+};
+$("passage").oninput = countPassage;
+$("editor").onclose = () => {
+  if (!$("editor").open) $("passage").value = "";
+};
+$("cancelPassage").onclick = () => $("editor").close();
+$("passageForm").onsubmit = (event) => {
+  event.preventDefault();
+  countPassage();
+  if ($("applyPassage").disabled || state.busy) return;
+  const file = new File([$("passage").value], "passage.txt", {type:"text/plain;charset=utf-8"});
+  $("editor").close();
+  pick(file, true);
+};
 $("page").onchange = (e) => {
   pick(e.target.files[0], true);
   e.target.value = "";
@@ -1053,7 +1105,7 @@ drag($("attach"), true);
 drag($("compose"), false);
 window.addEventListener("paste", (e) => {
   const f = e.clipboardData?.files[0];
-  if (f && !state.busy) {
+  if (f && !state.busy && !$("editor").open) {
     e.preventDefault();
     const asPage =
       !state.page &&

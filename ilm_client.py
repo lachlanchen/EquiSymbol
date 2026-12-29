@@ -26,10 +26,17 @@ class ReadingError(RuntimeError):
 
 def _load(value, limit):
     if isinstance(value, Path):
+        text_file = value.suffix.casefold() == ".txt"
+        if text_file:
+            limit = min(limit, 4 * 8192 + 3)
         if not value.is_file() or not 0 < value.stat().st_size <= limit:
             raise ValueError("Use a nonempty file within the page limit")
         with value.open("rb") as stream:
             value = stream.read(limit + 1)
+        if text_file:
+            if len(value) > limit:
+                raise ValueError("Shorten the UTF-8 file")
+            value = value.decode("utf-8-sig")
     if isinstance(value, bytes) and not 0 < len(value) <= limit:
         raise ValueError("Input exceeds the page limit or is empty")
     return value
@@ -38,8 +45,8 @@ def _load(value, limit):
 def _item(value):
     value = _load(value, 32 << 20)
     if isinstance(value, str):
-        if not value.strip() or len(value) > 8192:
-            raise ValueError("Supply a short nonempty question")
+        if not value.strip() or len(value) > 8192 or "\x00" in value:
+            raise ValueError("Supply a short nonempty input")
         return dict(kind="text", value=value)
     if isinstance(value, (list, tuple)):
         if not 1 <= len(value) <= 8192 or any(
@@ -410,8 +417,9 @@ def main(argv=None):
     doc.add_argument(
         "--document",
         type=Path,
-        help="PDF, picture, EQG, EQP or saved dictionary reply folder",
+        help="PDF, picture, UTF-8 .txt, EQG, EQP or saved dictionary reply folder",
     )
+    doc.add_argument("--passage", help="Print a short source passage as glyphs")
     doc.add_argument(
         "--book", help="A library name or '*' to search all installed books"
     )
@@ -495,7 +503,7 @@ def main(argv=None):
                 if i
                 else reader.ask(
                     q,
-                    args.document,
+                    args.passage if args.passage is not None else args.document,
                     mode=args.mode,
                     book=args.book,
                     page=args.page,
