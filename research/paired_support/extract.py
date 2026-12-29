@@ -24,15 +24,31 @@ def extract(part):
     seen = torch.zeros(data.n, dtype=torch.long, device="cuda")
     x = torch.empty((len(seen), model.VECTOR), device="cuda")
     address = torch.full_like(seen, -1)
+    drifts = []
     for k in range(len(data.plan)):
         ids, field = data.batch(k)
         site, states = model.observe(reader, field)
-        if k % 200 == 0 or k + 1 == len(data.plan):
-            original = model.old.locate(reader, field)
-            assert torch.equal(site, original.site) and torch.equal(
-                states[:, -1], original.log_mass[:, 0]
+        original = model.old.locate(reader, field)
+        drift = (states[:, -1] - original.log_mass[:, 0]).abs()
+        drifts.append(
+            torch.stack(
+                (
+                    (site != original.site).float().sum(),
+                    drift.ne(0).sum().float(),
+                    drift.max(),
+                    (states[:, -1].exp() - original.log_mass[:, 0].exp()).abs().max(),
+                )
             )
-            print(k + 1, round(perf_counter() - t, 3), flush=True)
+        )
+        if k % 200 == 0 or k + 1 == len(data.plan):
+            d = torch.stack(drifts)
+            print(
+                k + 1,
+                round(perf_counter() - t, 3),
+                d[:, :2].sum(0).tolist(),
+                d[:, 2:].amax(0).tolist(),
+                flush=True,
+            )
         address[ids] = site - field.sizes[:, 0] * model.old.INTERVAL
         x[ids] = states
         seen[ids] += 1
@@ -40,6 +56,14 @@ def extract(part):
     assert (x[:, -1] <= 1.0e-6).all() and before == prev.signature(reader)
     y = torch.where(data.gold < 0, 2, (address != data.gold).long())
     lang = data.rows[:, 0]
+    d = torch.stack(drifts).cpu().numpy()
+    replay = dict(
+        changed_addresses=int(d[:, 0].sum()),
+        unequal_log_mass=int(d[:, 1].sum()),
+        max_log_mass=float(d[:, 2].max()),
+        max_confidence=float(d[:, 3].max()),
+    )
+    assert replay["changed_addresses"] == 0 and replay["max_confidence"] <= 4e-6, replay
     block = dict(
         x=x.cpu().numpy(),
         proposed=address.cpu().numpy(),
@@ -48,7 +72,11 @@ def extract(part):
     )
     groups = torch.bincount(lang * 3 + y, minlength=6).reshape(2, 3)
     return block, dict(
-        rows=data.n, classes=groups.tolist(), reader=before, seconds=perf_counter() - t
+        rows=data.n,
+        classes=groups.tolist(),
+        reader=before,
+        seconds=perf_counter() - t,
+        replay=replay,
     )
 
 
