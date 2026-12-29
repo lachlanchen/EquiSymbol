@@ -13,6 +13,17 @@ tools/ilm-read --mode discuss --document evidence/stream-v1/document-desk/source
 
 Check [the actual question sheet](../evidence/stream-v1/document-desk/sources/notice.png) against the written reply. The output folder contains one directory per turn (`01`, `02`). Each includes an answer image, a stream of visible marks (`written.eqg`), the decisions that produced them and a record with SHA-256 digests. Each new run needs a fresh directory. Leave out `--out` to print just one JSON line per turn.
 
+## Read a Chinese web screenshot
+
+On a research workstation with the private [screen adapter](../evidence/stream-v1/mark-transfer/), start the server with `tools/ilm --screenshot`. In another terminal run
+
+```bash
+tools/ilm-read --mode screenshot --document evidence/stream-v1/document-desk/sources/notice.png \
+  '字形设计课几点开始？' --out screen
+```
+
+The small reader magnifies likely lines. The companion writes an answer from the pictured lines and question. The selected view is in `screenshot-view.png`. Check it against the original. An omitted line can change the answer. Try `--mode wide` for a view of the full page.
+
 ## Paste text as the page
 
 In the browser, choose **Paste text** under Source. Paste a passage and choose **Use passage**, then enter the question separately. To check the image the model read, open **Inspect input and output** below the reply. Choose **Edit text** to revise the source. Applying an edit begins a new conversation. A follow-up keeps the previous source.

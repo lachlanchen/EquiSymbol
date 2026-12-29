@@ -83,6 +83,13 @@ const modes = () => ({
       "选择书籍或上传页面，提出一个问题。模型查看整页，请对照原文核实答案。",
     ),
   ],
+  screenshot: [
+    t("Chinese screenshot", "中文截图问答"),
+    t(
+      "A research model for Chinese webpages. The reader enlarges selected lines. Check the answer in the original screenshot.",
+      "针对中文网页训练的研究模型。阅读器放大选中的行，请对照原图核实回答。",
+    ),
+  ],
   guided: [
     t("Read selected regions", "选区问答"),
     t(
@@ -145,6 +152,10 @@ function describe() {
     cover = $("volume").value;
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
+    if (k === "screenshot") {
+      if (c.about.modes?.includes(k)) opt("action", k, name);
+      continue;
+    }
     if (
       ["entry", "date"].includes(k)
         ? (c.fields || []).some((volume) => volume.tasks.includes(k))
@@ -1010,7 +1021,7 @@ async function submit(event) {
         if (!$("matching").hidden && $("suggest").checked) obj.scope.suggest = true;
       }
       if (!["illustrate", "plates", "entry", "date"].includes(mode)) {
-        if (!v && !state.page && ["wide", "guided", "extract"].includes(mode))
+        if (!v && !state.page && ["wide", "guided", "screenshot", "extract"].includes(mode))
           throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
         if (!$("spreadRow").hidden && $("spread").value === "manual") {

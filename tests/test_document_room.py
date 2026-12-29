@@ -234,3 +234,37 @@ def test_preserve_unmatched_text_when_page_too_large():
         reply.record["links"]["status"] == "unsupported"
         and reply.record["answer"]["text"] == "X"
     )
+
+
+def test_explicit_screen_mode(reader):
+    with pytest.raises(ValueError, match="screenshot"):
+        reader.fresh("Why?", mode="screenshot")
+    reader.net.about["modes"] = ["extract", "screenshot"]
+    with pytest.raises(ValueError, match="page"):
+        reader.fresh("Why?", mode="screenshot")
+    seen = []
+
+    def ask(q, *, page, mode):
+        seen.append((q, page, mode))
+        return NS(
+            record=dict(
+                mode=mode,
+                evidence={"question": {"rgb": "aa"}},
+                written={mode: {"question": "aa"}},
+            ),
+            files={},
+        )
+
+    pic = Image.new("RGB", (64, 80), "blue")
+    reader.net.ask = ask
+    out = reader.fresh("Why?", page=pic, mode="screenshot")
+    assert out["continuation"] is None
+    assert len(seen) == 1 and seen[0][2] == "screenshot"
+    assert room.pages.identity(seen[0][1]) == room.pages.identity(pic)
+    assert reader.address is None
+
+
+def test_screenshot_requires_writer():
+    with pytest.raises(ValueError, match="GPU"):
+        with room.opened(cpu=True, screenshot=True):
+            pytest.fail("CPU accepted the update")

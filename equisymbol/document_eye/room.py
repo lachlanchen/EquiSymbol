@@ -309,12 +309,22 @@ class Workspace:
                 False,
                 started,
             )
-        if mode not in ("auto", "discuss", "extract", "illustrate", "wide", "guided"):
+        if mode == "screenshot" and "screenshot" not in self.net.about.get("modes", ()):
+            raise ValueError("Open the reader with --screenshot to use this mode")
+        if mode not in (
+            "auto",
+            "discuss",
+            "extract",
+            "illustrate",
+            "wide",
+            "guided",
+            "screenshot",
+        ):
             raise ValueError("Unknown conversation mode")
         original, address = self._choose(
             placed.image(question), page, {} if selection is None else selection
         )
-        if mode in ("extract", "wide", "guided"):
+        if mode in ("extract", "wide", "guided", "screenshot"):
             if original is None:
                 raise ValueError("Choose a page")
             if mode != "extract" and self.net.writer is None:
@@ -447,13 +457,20 @@ def opened(
     plates=None,
     fields=None,
     search_pdf=False,
+    screenshot=False,
 ):
     pin = manifest()
+    if screenshot and cpu:
+        raise ValueError("The screenshot update needs the GPU writer")
     if items:
         books.checked(items)
     with session.open_reader(
         writer=not cpu, pin=pin, shelf=bool(dictionary and not cpu)
     ) as model:
+        if screenshot:
+            from . import screen_release
+
+            model = screen_release.attach(model)
         room = None
         if items:
             collection = books.restore(model, items)
@@ -510,6 +527,11 @@ def main():
     )
     p.add_argument("--port", type=int, default=8269)
     p.add_argument(
+        "--screenshot",
+        action="store_true",
+        help="Enable the local Chinese screenshot adapter (research only)",
+    )
+    p.add_argument(
         "--check",
         action="store_true",
         help="Check model releases and any configured PDFs without opening the server",
@@ -548,6 +570,14 @@ def main():
     os.umask(0o077)
     if not 1024 <= a.port <= 65535:
         p.error("Choose an unprivileged port")
+    if a.screenshot:
+        if a.cpu:
+            p.error("--screenshot needs the GPU writer")
+        if a.check:
+            from . import screen_release
+
+            screen_release.checked(manifest())
+            print("Verified screenshot reader and attachment test.")
     items = books.sources(a.pdf) if a.pdf or a.library else ()
     index = None
     if items:
@@ -632,6 +662,7 @@ def main():
         plates=plates,
         fields=field_loader,
         search_pdf=a.search_pdf,
+        screenshot=a.screenshot,
     ) as user:
         serve(user, a.port)
 

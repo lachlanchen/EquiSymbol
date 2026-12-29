@@ -429,6 +429,7 @@ def main(argv=None):
             "discuss",
             "wide",
             "guided",
+            "screenshot",
             "extract",
             "illustrate",
             "plates",
