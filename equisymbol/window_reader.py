@@ -19,7 +19,7 @@ from torch.nn import functional as F
 from .phrase_reader import INTERVAL, D, Field
 from .phrase_runs import LIMIT
 
-QUESTION = 128
+QUESTION = 256  # The earlier short-passage release includes 212-mark questions.
 PAGE = 4096
 OVERLAP = 2 * INTERVAL - 1
 
