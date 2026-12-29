@@ -60,3 +60,37 @@ def test_closed_search_contrasts():
     assert result["totals"]["full"]["top1"] == n
     assert all(result["decision"].values())
     assert result["paired"]["bigram"]["top1"]["limits"] == [1.0, 1.0]
+
+
+def test_reused_answer_is_not_a_joint_hit():
+    from research.reading_library import write, grade, recount
+
+    units = [dict(page=n) for n in range(16)]
+    ranks = {k: np.arange(16).reshape(-1, 1) for k in ("full", "bigram", "patch")}
+    plan = write.requests(3, units, ranks)
+    assert len(plan) == 6 and len({(p, m) for _, p, m in plan}) == 3
+
+    def row(i):
+        return dict(
+            arms={
+                key: dict(
+                    page=int(key != "other_p"),
+                    normalized=1,
+                    literal=0,
+                    joint=int(key != "other_p"),
+                    lcs=1.0,
+                    stop="stop",
+                    stopped=True,
+                    complete_support=bool(i % 2),
+                    seconds=0.8 + i * 0.05,
+                    writer_s=0.7,
+                )
+                for key in write.ARMS
+            }
+        )
+
+    outcome = grade.aggregate([row(i) for i in range(16)])
+    assert outcome["summary"]["other_p"]["right_answer_wrong_page"] == 16
+    assert not outcome["joint_gain"]
+    assert recount.similarity("黄河", "河") == 2 / 3
+    assert recount.norm("甲。 A！") == "甲a"
