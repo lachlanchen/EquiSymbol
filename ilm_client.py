@@ -106,6 +106,68 @@ def _checked(response):
         a = record["answer"]
         stem = "written"
         answer, stop, complete = a["text"], a["stop"], a["valid"]
+    elif mode == "highlight":
+        answer, stop, complete = record["copy"], record["stop"], record["complete"]
+        n = record["length"]
+        span = record["location"]
+        lo, hi = span["answer"]
+        a, b = span["quotation"]
+        rows = record["fields"]
+        src, q = rows["source"], rows["question"]
+        marks = record["marks"]
+        if not (
+            record["format"] == "EquiSymbol/Highlight/1"
+            and record["task"] == mode
+            and complete is True
+            and stop == "interval"
+            and all(
+                type(i) is int
+                for i in [
+                    lo,
+                    hi,
+                    a,
+                    b,
+                    n,
+                    marks,
+                    src["visible"],
+                    q["visible"],
+                    span["windows"],
+                ]
+            )
+            and 0 <= lo < hi <= marks <= 8192
+            and (a, b) == (max(0, lo - 32), min(marks, hi + 32))
+            and 1 <= n == hi - lo <= 128
+            and marks == src["visible"] == len(src["boxes"])
+            and 1 <= q["visible"] == len(q["boxes"]) <= 128
+            and q["form"] in ("image", "glyphs", "text", "tokens")
+            and record["boxes"] == src["boxes"][lo:hi]
+            and len(record["positions"]) == n
+            and span["windows"] >= 1
+            and type(span["score"]) in (float, int)
+            and isfinite(span["score"])
+            and (
+                (answer is None and src["form"] in ("image", "glyphs"))
+                or (
+                    isinstance(answer, str)
+                    and src["form"] in ("text", "tokens")
+                    and len(answer) == n
+                )
+            )
+            and all(
+                decoded.get(k)
+                for k in (
+                    "source.png",
+                    "source.eqg",
+                    "question.png",
+                    "question.eqg",
+                    "source-marked.png",
+                    "excerpt.png",
+                    "answer.png",
+                    "answer.eqg",
+                )
+            )
+        ):
+            raise ReadingError("Invalid answer or source interval")
     elif mode == "navigate":
         answer, stop, complete = record["copy"], record["stop"], record["complete"]
         n = record["length"]
@@ -264,7 +326,7 @@ class Reply:
                     "range": self.record["location"]["answer"],
                     "windows": self.record["location"]["windows"],
                 }
-                if self.record["mode"] == "navigate"
+                if self.record["mode"] in ("navigate", "highlight")
                 else {}
             ),
             text=self.text,
@@ -518,6 +580,7 @@ def main(argv=None):
             "guided",
             "screenshot",
             "compose",
+            "highlight",
             "navigate",
             "extract",
             "illustrate",
@@ -589,6 +652,7 @@ def main(argv=None):
                             "plates",
                             "inquiry",
                             "compose",
+                            "highlight",
                             "navigate",
                             "search_pdf",
                             "spread",

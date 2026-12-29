@@ -98,9 +98,11 @@ class Workspace:
         uploaded=None,
         composed=None,
         navigator=None,
+        highlighter=None,
     ):
         self.composed = composed
         self.navigator = navigator
+        self.highlighter = highlighter
         self.net = net
         self.library = library
         self.plates = plates
@@ -154,6 +156,7 @@ class Workspace:
             fields=self.fields.details() if self.fields else [],
             compose=self.composed is not None,
             navigate=self.navigator is not None,
+            highlight=self.highlighter is not None,
             inquiry=list(self.illustrated.view.names) if self.illustrated else [],
             plates=self.plates is not None,
             editions=list(self.plates.details.values()) if self.plates else [],
@@ -320,6 +323,10 @@ class Workspace:
                 raise ValueError("Choose one dictionary")
             out = self.fields(placed.image(question), task=mode, **selection)
             return self._issue(out, False, started)
+        if mode == "highlight":
+            if self.highlighter is None or page is None or selection not in (None, {}):
+                raise ValueError("Choose a short passage and ask a question about it")
+            return self._issue(self.highlighter(page, question), False, started)
         if mode == "navigate":
             if self.navigator is None or page is None or selection not in (None, {}):
                 raise ValueError("Provide a question and a passage for visual search")
@@ -503,6 +510,7 @@ def opened(
     screenshot=False,
     composed=None,
     navigator=None,
+    highlighter=None,
 ):
     pin = manifest()
     if screenshot and cpu:
@@ -537,7 +545,9 @@ def opened(
             uploaded = spread_index.Directory(
                 encoder if encoder is not None else loan.Transient(), TTL
             )
-        user = Workspace(model, room, plates, active, uploaded, composed, navigator)
+        user = Workspace(
+            model, room, plates, active, uploaded, composed, navigator, highlighter
+        )
         try:
             yield user
         finally:
@@ -580,6 +590,11 @@ def options(argv=None):
             "illustrated histories, printed dictionaries, screenshot reader and PDF search. "
             "Use --pdf to substitute a custom library."
         ),
+    )
+    p.add_argument(
+        "--highlight",
+        action="store_true",
+        help="Copy a short answer in the original glyphs of a Chinese passage (research only)",
     )
     p.add_argument(
         "--navigate",
@@ -635,7 +650,7 @@ def options(argv=None):
     if not 1024 <= a.port <= 65535:
         p.error("Choose an unprivileged port")
     if a.workspace:
-        a.compose = a.navigate = True
+        a.compose = a.navigate = a.highlight = True
         if not a.cpu:
             a.search_pdf = a.screenshot = a.semantic = True
             if not a.pdf:
@@ -662,6 +677,12 @@ def main():
 
         navigator = passage_quote.open_search(composed)
         print("Verified visual search and quotation reader.", flush=True)
+    highlighter = None
+    if a.highlight:
+        from . import highlight
+
+        highlighter = highlight.restore(composed, navigator)
+        print("Opened native visual passage reader.", flush=True)
     if a.screenshot:
         if a.check:
             from . import screen_release
@@ -751,6 +772,7 @@ def main():
         screenshot=a.screenshot,
         composed=composed,
         navigator=navigator,
+        highlighter=highlighter,
     ) as user:
         serve(user, a.port)
 

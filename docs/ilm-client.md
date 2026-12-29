@@ -38,6 +38,21 @@ tools/ilm-read --mode discuss 'How many pages did the visual writer get right?' 
 
 In Python, pass the wording as a string, or use `reader.ask(question, Path("note.txt"), mode="discuss")`. The [original comparison](../evidence/stream-v1/printed-fields/) explains the two measures. You can use a saved `page.eqg` as a new document to send the pictured passage back without transcribing it.
 
+## Copy an answer in its original glyphs
+
+Start `tools/ilm --cpu --highlight` to open the passage reader alone, or use `tools/ilm --workspace` for the local collection of reading tools. On a machine without a GPU, `tools/ilm --cpu --workspace` also opens the native writer and the long passage search. In the browser choose **Quote a Chinese passage**, paste one paragraph as the source and enter the question separately. Change a time or place in the paragraph and ask the same question again.
+
+```bash
+tools/ilm-read --mode highlight '校车什么时候出发？' \
+  --passage '学校公告：校车每天下午四时从东门出发，到市中心车站。' --out bus
+tools/ilm-read --mode highlight '校车什么时候出发？' \
+  --document bus/source.eqg --out from-ink
+```
+
+`answer.eqg` holds the actual marks copied from a single interval. Open `answer.png` to read them and `excerpt.png` to inspect the selection. In Python, `reply.record["location"]["answer"]` gives the start and the exclusive end, counting from zero in the displayed order. For a picture these positions count detections. Check `source-marked.png` for missing lines or a bad cut. With text or native token IDs the client also returns the chosen slice of the supplied text. With a picture or glyph stream, `reply.text` is empty (`None`) even if you can recognize every letter.
+
+The [comparison on 96 articles](../evidence/stream-v1/visible-cut/) concerns short, answerable Chinese questions. Use at most 128 marks for the question and 8,192 for the passage. The reader **always selects a span** if it can read the page. If the answer may be missing, check the source before acting. For a document with a long introduction, try `--mode navigate` to inspect where the search placed the evidence. For a response written in different words use the writer in the GPU workspace.
+
 ## Read a PDF
 
 For a PDF you can specify the exact page. Page numbers start at the first sheet of the file, including any cover.

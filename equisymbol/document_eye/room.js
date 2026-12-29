@@ -97,8 +97,15 @@ const modes = () => ({
       "自研阅读模型选择重点区域。可查看模型所见的内容，检查有无遗漏。",
     ),
   ],
+  highlight: [
+    t("Quote a Chinese passage", "中文短文摘录"),
+    t(
+      "Use one passage and a short question. Paste text, choose a picture or reuse a glyph stream. Check the highlighted marks. An answer is always selected.",
+      "提供一段短文和一个简短问题。可粘贴文字、打开图片或复用字形流。即使文中没有答案也会摘录，请核对高亮原文。",
+    ),
+  ],
   navigate: [
-    t("Find an exact quote", "从长文摘录"),
+    t("Search a long Chinese passage", "从长文摘录"),
     t(
       "Paste up to 8,192 Chinese characters or open a glyph stream. Use a short question of up to 80 marks. For images, use one clear page. Check the highlighted source.",
       "粘贴最多 8,192 个汉字，或打开字形流。问题限 80 个字形。图片请使用清晰的单页。请核对高亮原文。",
@@ -173,7 +180,7 @@ function describe() {
     cover = $("volume").value;
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
-    if (k === "compose" || k === "navigate") {
+    if (["compose", "highlight", "navigate"].includes(k)) {
       if (c[k]) opt("action", k, name);
       continue;
     }
@@ -260,8 +267,8 @@ function followText() {
 }
 function update() {
   const m = $("action").value;
-  const v = ["compose", "navigate"].includes(m) ? "" : $("volume").value,
-    isPDF = !["compose", "navigate"].includes(m) && !!state.page?.name.toLowerCase().endsWith(".pdf");
+  const v = ["compose", "highlight", "navigate"].includes(m) ? "" : $("volume").value,
+    isPDF = !["compose", "highlight", "navigate"].includes(m) && !!state.page?.name.toLowerCase().endsWith(".pdf");
   if (!state.cap || !m) return;
   const book = v !== "" && v !== "*" ? state.cap.books[Number(v)] : null;
   const automatic = isPDF && state.cap.search_pdf;
@@ -360,13 +367,14 @@ function update() {
     if (book) $(id).max = book.count;
     else $(id).removeAttribute("max");
   }
-  const lookup = printed || ["illustrate", "plates", "inquiry", "compose", "navigate"].includes(m);
+  const lookup = printed || ["illustrate", "plates", "inquiry", "compose", "highlight", "navigate"].includes(m);
   const short = {
     entry: t("Look up an English word.", "查找英文词条。"),
     date: t("When was the word recorded?", "这个词见于哪个年代？"),
     illustrate: t("Open the illustrated dictionary.", "查阅图解字典。"),
     plates: t("Trace a Chinese character.", "查看汉字的历史字形。"),
     inquiry: t("Read an illustrated entry.", "查阅图文词条。"),
+    highlight: t("Find the answer in this passage.", "从短文中摘录答案。"),
     navigate: t("Find a quote in the original.", "在原文中寻找答案。"),
     compose: t("Write one mark at a time.", "逐个字形书写答案。"),
     extract: t("Find a passage on the page.", "从页面中摘录原文。"),
@@ -665,7 +673,7 @@ function shapeTrace(section, r, assets) {
   paint();
 }
 function identity(r) {
-  if (r.mode === "navigate") return ["answer", r.copy, r.stop, r.complete];
+  if (r.mode === "navigate" || r.mode === "highlight") return ["answer", r.copy, r.stop, r.complete];
   if (r.mode === "compose") return ["answer", null, r.stop, r.complete];
   if (r.format === "EquiSymbol/PrintedField/1")
     return ["answer", null, r.stop, r.status === "ready"];
@@ -685,7 +693,7 @@ function identity(r) {
 function origin(r, assets) {
   const p = r.citation,
     doc =
-      (["compose", "navigate"].includes(r.mode) && assets["source.png"]) ||
+      (["compose", "highlight", "navigate"].includes(r.mode) && assets["source.png"]) ||
       (r.mode === "inquiry" && assets["original.png"]) ||
       assets["page.png"] ||
       assets["selection.png"] ||
@@ -894,7 +902,7 @@ function addResult(parsed, label) {
   const isField = r.format === "EquiSymbol/PrintedField/1";
   if (isField) printedReply(section, r, assets);
   else if (base === "history") historyReply(section, r, assets);
-  else if (mode === "navigate") {
+  else if (mode === "navigate" || mode === "highlight") {
     proof(section, written, t("Quoted marks", "原文字形"));
     const [a,b] = r.location.answer;
     section.append(el("p", t(`Marks ${a+1}–${b} of ${r.marks}. Check the highlighted text. The reader always selects a quote.`,`第 ${a+1} 至 ${b} 个字形，共 ${r.marks} 个。即使原文没有答案，模型也会摘录。请核对高亮原文。`), "caption"));
@@ -1014,10 +1022,10 @@ function addResult(parsed, label) {
   }
   if (r.answer?.feedback) detail.append(el("p", t("Stopped by ", "结束方式 ") + stop, "caption"));
   proof(detail, assets["question.png"], t("Pictured question", "图像化问题"));
-  if (mode === "navigate") {
+  if (mode === "navigate" || mode === "highlight") {
     proof(detail, assets["source.png"], t("Original passage", "原文"));
     proof(detail, assets["source-marked.png"], t("Quotation on original", "摘录位置"));
-    const [start,end] = r.location.evidence;
+    const [start,end] = r.location.evidence || r.location.quotation;
     const [a,b] = r.location.quotation;
     if (start !== a || end !== b) {
       proof(detail, assets["evidence.png"], t("Highest ranked passage, a different window", "相关性最高的另一段原文"));
@@ -1178,7 +1186,7 @@ async function submit(event) {
     }
     const scope = {},
       obj = { question: q },
-      v = ["compose", "navigate"].includes(mode) ? "" : $("volume").value;
+      v = ["compose", "highlight", "navigate"].includes(mode) ? "" : $("volume").value;
     let pdf = null;
     if (state.ticket) {
       obj.room = "follow";
@@ -1192,7 +1200,7 @@ async function submit(event) {
         if (!$("matching").hidden && $("suggest").checked) obj.scope.suggest = true;
       }
       if (!["illustrate", "plates", "inquiry", "entry", "date"].includes(mode)) {
-        if (!v && !state.page && ["wide", "guided", "screenshot", "compose", "navigate", "extract"].includes(mode))
+        if (!v && !state.page && ["wide", "guided", "screenshot", "compose", "highlight", "navigate", "extract"].includes(mode))
           throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
         if (!$("spreadRow").hidden && $("spread").value === "manual") {
@@ -1208,8 +1216,8 @@ async function submit(event) {
         }
         obj.scope = scope;
         if (state.page) {
-          if (["compose","navigate"].includes(mode) && state.page.name.toLowerCase().endsWith(".pdf")) throw Error("input");
-          if (state.reference && !["compose","navigate"].includes(mode)) scope.reference = state.reference;
+          if (["compose","highlight","navigate"].includes(mode) && state.page.name.toLowerCase().endsWith(".pdf")) throw Error("input");
+          if (state.reference && !["compose","highlight","navigate"].includes(mode)) scope.reference = state.reference;
           else if (state.page.name.toLowerCase().endsWith(".pdf")) pdf = state.page;
           else obj.page = await fileBody(state.page);
         }
