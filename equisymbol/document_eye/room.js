@@ -94,6 +94,20 @@ const modes = () => ({
       "在图解资料中查找单字，图形来自已收录的来源。",
     ),
   ],
+  entry: [
+    t("Find a headword", "查英文词条"),
+    t(
+      "Choose a dictionary and enter one English word. Inspect the heading as printed, then open the page to read the entry.",
+      "选择词典，输入一个英文单词。核对词头原图后，打开对应页查看释义。",
+    ),
+  ],
+  date: [
+    t("Read a date code", "查词源年代标记"),
+    t(
+      "Ask a short question in English about the date printed beside a headword. The code is the dictionary’s label for the word.",
+      "使用英文简短询问某个词旁的年代标记。结果是本书标注的代码，请核对原图。",
+    ),
+  ],
   plates: [
     t("Historical forms", "字形演变"),
     t(
@@ -122,7 +136,9 @@ function describe() {
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
     if (
-      k === "plates"
+      ["entry", "date"].includes(k)
+        ? (c.fields || []).some((volume) => volume.tasks.includes(k))
+        : k === "plates"
         ? c.plates
         : k === "extract" || (c.about.writer && (["discuss", "wide", "guided"].includes(k) || c.about.shelf))
     )
@@ -201,7 +217,16 @@ function update() {
   $("attach").classList.toggle("filled", !!v);
   show("attached", !!state.page);
   show("attach", !state.page);
-  show("picker", !["illustrate", "plates"].includes(m));
+  const printed = ["entry", "date"].includes(m);
+  show("picker", !printed && !["illustrate", "plates"].includes(m));
+  show("printed", printed);
+  if (printed) {
+    const old = $("dictionary").value;
+    $("fieldLabel").textContent = t("English dictionary", "英语词典");
+    $("dictionary").replaceChildren();
+    state.cap.fields.filter((b) => b.tasks.includes(m)).forEach((b) => opt("dictionary", b.id, b.name));
+    if ([...$("dictionary").options].some((o) => o.value === old)) $("dictionary").value = old;
+  }
   show("archive", m === "plates");
   if (m === "plates") {
     $("help").textContent =
@@ -216,9 +241,9 @@ function update() {
             "请输入单个汉字或关于它的简短问题，避免同时提及两个字。",
           ));
   }
-  if (v && state.cap.semantic && !["plates", "illustrate"].includes(m) && !$("number").value)
+  if (v && !printed && state.cap.semantic && !["plates", "illustrate"].includes(m) && !$("number").value)
     $("help").textContent += t(" Book search uses the 2B page encoder.", " 书籍检索启用 2B 页面编码器。");
-  show("pageRow", isPDF || !!book);
+  show("pageRow", !$("picker").hidden && (isPDF || !!book));
   $("total").textContent = book ? "/ " + book.count : "";
   if (book) $("number").max = book.count;
   else $("number").removeAttribute("max");
@@ -313,7 +338,7 @@ function pick(file, asPage) {
     $("filename").textContent = file.name;
     $("number").value = "";
     $("volume").value = "";
-    if (["illustrate", "plates"].includes($("action").value))
+    if (["illustrate", "plates", "entry", "date"].includes($("action").value))
       $("action").value = state.cap.about.writer ? "discuss" : "extract";
     start();
     $("words").focus();
@@ -390,6 +415,8 @@ function links(root, assets, keys) {
   return box;
 }
 function identity(r) {
+  if (r.format === "EquiSymbol/PrintedField/1")
+    return ["answer", null, r.stop, r.status === "ready"];
   if (r.mode === "discuss") return ["written", r.answer.text, r.answer.stop, r.answer.valid];
   if (r.written?.[r.mode]) {
     const a = r.written[r.mode].answer;
@@ -457,6 +484,47 @@ function origin(r, assets) {
   }
   return "";
 }
+function inspectPage(line, assets) {
+  if (!state.cap.about.writer || !assets["original.png"]) return;
+  const next = el("button", t("Ask about this page", "就本页提问"), "link discuss-page");
+  next.type = "button";
+  next.onclick = () => {
+    if (state.busy) return;
+    $("action").value = "discuss";
+    pick(new File([assets["original.png"].file], "original.png", { type: "image/png" }), true);
+    $("words").focus();
+  };
+  line.append(next);
+}
+function printedReply(section, r, assets) {
+  const line = el("div", null, "history-line");
+  const tag = r.output?.tag?.text;
+  if (r.reading) line.append(el("span", t("Read as ", "识别为 ") + r.reading, "history-tag"));
+  if (tag) line.append(el("span", t("Printed code ", "标记读作 ") + tag, "history-tag"));
+  inspectPage(line, assets);
+  section.append(line);
+  if (r.reading && r.request?.reading !== r.reading) {
+    section.append(el("p", t(
+      "The question and heading readings differ. Check the original before relying on this match.",
+      "问题中识别到的单词与词头不同，使用前请核对原图。",
+    ), "warning"));
+  }
+  if (r.status !== "ready") {
+    section.append(el("p", r.status === "no_label"
+      ? t("A heading was selected but no date was located.", "已定位到词头，未找到年代标记。")
+      : t("No heading was selected.", "未定位到词头。"), "warning"));
+  }
+  if (assets["heading.png"]) {
+    section.append(el("p", t(
+      "Original scan below. Optical readings can be wrong.",
+      "下方为原始扫描，请核对识别结果。",
+    ), "caption"));
+    const row = el("div", null, "history-line");
+    proof(row, assets["heading.png"], t("Heading", "词头"));
+    proof(row, assets["label.png"], t("Date label", "年代标记"));
+    section.append(row);
+  }
+}
 function historyReply(section, r, assets) {
   const tag = r.request.nominated;
   const line = el("div", null, "history-line");
@@ -480,17 +548,7 @@ function historyReply(section, r, assets) {
     section.append(line);
     return;
   }
-  if (state.cap.about.writer && assets["original.png"]) {
-    const next = el("button", t("Ask about this page", "就本页提问"), "link discuss-page");
-    next.type = "button";
-    next.onclick = () => {
-      if (state.busy) return;
-      $("action").value = "discuss";
-      pick(new File([assets["original.png"].file], "original.png", { type: "image/png" }), true);
-      $("words").focus();
-    };
-    line.append(next);
-  }
+  inspectPage(line, assets);
   section.append(line);
   section.append(
     el(
@@ -533,9 +591,11 @@ function addResult(parsed, label) {
   const selected = origin(r, assets);
   if (selected) section.append(el("p", selected, "caption"));
   const written = assets[base + ".png"];
-  if (base === "history") historyReply(section, r, assets);
+  const isField = r.format === "EquiSymbol/PrintedField/1";
+  if (isField) printedReply(section, r, assets);
+  else if (base === "history") historyReply(section, r, assets);
   else proof(section, written, t("Written glyphs", "输出字形"));
-  if ((!ok || !written) && base !== "history") {
+  if ((!ok || !written) && base !== "history" && !isField) {
     section.append(
       el(
         "p",
@@ -634,7 +694,7 @@ function addResult(parsed, label) {
   }
   if (r.answer?.feedback) detail.append(el("p", t("Stopped by ", "结束方式 ") + stop, "caption"));
   proof(detail, assets["question.png"], t("Pictured question", "图像化问题"));
-  if (base === "history") {
+  if (base === "history" || isField) {
     proof(detail, written, t("Output glyph stream", "输出字形流"));
     proof(detail, assets["original.png"], t("Full original page", "完整原页"));
   }
@@ -767,7 +827,8 @@ async function submit(event) {
       obj.room = "new";
       obj.mode = mode;
       if (mode === "plates" && $("edition").value) obj.scope = { edition: $("edition").value };
-      if (!["illustrate", "plates"].includes(mode)) {
+      if (["entry", "date"].includes(mode)) obj.scope = { edition: $("dictionary").value };
+      if (!["illustrate", "plates", "entry", "date"].includes(mode)) {
         if (!v && !state.page && ["wide", "guided", "extract"].includes(mode)) throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
         if (!$("pageRow").hidden && $("number").value) {
@@ -839,6 +900,7 @@ $("remove").onclick = () => {
 };
 $("action").onchange = () => start();
 $("edition").onchange = () => start();
+$("dictionary").onchange = () => start();
 $("format").onchange = () => {
   if ($("format").value !== "file") {
     state.question = null;

@@ -79,10 +79,11 @@ class Route(books.Route):
 class Workspace:
     """At most one active conversation. A replaced tab cannot enter the next one."""
 
-    def __init__(self, net, library=None, plates=None):
+    def __init__(self, net, library=None, plates=None, fields=None):
         self.net = net
         self.library = library
         self.plates = plates
+        self.fields = fields
         self.talk = conversation.Conversation(net) if net.writer is not None else None
         self.clear()
 
@@ -113,6 +114,7 @@ class Workspace:
                 self.library
                 and hasattr(getattr(self.library, "books", None), "encoder")
             ),
+            fields=self.fields.details() if self.fields else [],
             plates=self.plates is not None,
             editions=list(self.plates.details.values()) if self.plates else [],
             history=self.plates.decision if self.plates else None,
@@ -235,6 +237,14 @@ class Workspace:
     def fresh(self, question, *, page=None, selection=None, mode="discuss"):
         started = monotonic()
         self.clear()
+        if mode in ("entry", "date"):
+            if self.fields is None or page is not None:
+                raise ValueError("This reading uses the original dictionary")
+            if not isinstance(selection, dict) or set(selection) != {"edition"}:
+                raise ValueError("Choose one dictionary")
+            edition = selection["edition"]
+            out = self.fields(question, edition=edition, task=mode)
+            return self._issue(out, False, started)
         if mode == "plates":
             if self.plates is None or page is not None:
                 raise ValueError("Use a single question for historical forms")
@@ -371,7 +381,9 @@ class Application(desk.Application):
 
 
 @contextmanager
-def opened(*, cpu=False, dictionary=True, items=(), index=None, plates=None):
+def opened(
+    *, cpu=False, dictionary=True, items=(), index=None, plates=None, fields=None
+):
     pin = manifest()
     if items:
         books.checked(items)
@@ -386,7 +398,8 @@ def opened(*, cpu=False, dictionary=True, items=(), index=None, plates=None):
                     zip(collection.names, collection.volumes, strict=True)
                 )
             room = books.Collection(model, collection)
-        user = Workspace(model, room, plates)
+        active = fields(room) if fields is not None else None
+        user = Workspace(model, room, plates, active)
         try:
             yield user
         finally:
@@ -429,6 +442,11 @@ def main():
         "--history",
         action="store_true",
         help="Read original glyph columns from the two installed history volumes",
+    )
+    p.add_argument(
+        "--fields",
+        action="store_true",
+        help="Open the local printed English dictionaries for visual entry lookup",
     )
     p.add_argument(
         "--semantic",
@@ -478,7 +496,38 @@ def main():
                 preview=history_release.PREVIEW,
             )
             print("Opened two history books", plates.decision["model"], flush=True)
+    field_loader = None
+    if a.fields or a.library:
+        from . import field_station, field_release
+
+        if a.fields or (
+            field_release.RECOUNT
+            and all(
+                (field_station.PRIVATE / (k + ".eqfields")).is_file()
+                for k in field_station.BOOKS
+            )
+        ):
+
+            def load_fields(room):
+                station = field_station.Desk.load(
+                    field_release.RECOUNT,
+                    items=items if a.library else None,
+                    collection=room if a.library else None,
+                )
+                if not station.details():
+                    raise ValueError("No qualified field task available")
+                print(
+                    "Opened printed fields for",
+                    len(station.details()),
+                    "books",
+                    flush=True,
+                )
+                return station
+
+            field_loader = load_fields
     if a.check:
+        if field_loader:
+            field_loader(None)
         runtime.load_spec(runtime.HOME, manifest())
         for name, _ in PUBLIC.values():
             if not Path(__file__).with_name(name).is_file():
@@ -493,6 +542,7 @@ def main():
         items=items,
         index=index,
         plates=plates,
+        fields=field_loader,
     ) as user:
         serve(user, a.port)
 
