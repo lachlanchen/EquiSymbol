@@ -167,3 +167,80 @@ def test_application_shapes(rig):
                 strict=True,
             )
         )
+
+
+def test_sealed_colour_roundtrip(rig):
+    import json
+    from research.reading_paper import study as s, seal, optical
+
+    net = p.Reader(rig)
+    units = tuple(
+        b"".join(p.outline(glyph) for glyph in lens.direct(v).ink.cells)
+        for v in ("山水火木山", "山火")
+    )
+    tapes = tuple(s.release.emit(v)[0] for v in units)
+    output = [s.coloured(unit) for unit in units]
+    images = [x[0] for x in output]
+    reports = [
+        optical.measure(net.grid, i, v, b)
+        for v, (i, b) in zip(units, output, strict=True)
+    ]
+    assert all(x["addresses"] and x["shapes"] for x in reports)
+    row = json.loads(json.dumps({"views": {"colour": reports}}))
+    for scene, req in [
+        ("registered", net.read(*map(s.image, images))),
+        ("anonymous", rig.read(*tapes, compose=True)),
+    ]:
+        result = seal.check(
+            req.report,
+            req.files,
+            (row, tapes, images),
+            scene,
+            rig.stamp,
+            rig.room.lookup,
+        )
+        assert result["length"] == req.report["length"]
+        assert result["stop"] == req.report["stop"]
+        if req.report["length"]:
+            req.report["trace"][0]["image"] = "0" * 64
+            with pytest.raises(AssertionError):
+                seal.check(
+                    req.report,
+                    req.files,
+                    (row, tapes, images),
+                    scene,
+                    rig.stamp,
+                    rig.room.lookup,
+                )
+
+
+def test_comparison_penalizes_caps_and_bad_photos():
+    from base64 import b64encode
+    from research.reading_paper import grade, study as s
+
+    raw = bytes(128)
+    token = b64encode(raw).decode()
+    row = dict(
+        key=dict(panel="historic", i=0),
+        batch={"display": s.c.digest(raw), "stop": "eos", "length": 1},
+        arms=dict(
+            anonymous=dict(
+                stop="eos", bits=[token], ms=1, length=1, display=s.c.digest(raw)
+            ),
+            legacy=dict(stop="rejected", ms=10),
+            registered=dict(stop="cap", bits=[token], ms=2, length=1),
+        ),
+    )
+    ref = dict(panel="historic", i=0, canonical=token, alternatives=[token])
+    result = grade.compare(row, ref)
+    assert result["scores"]["anonymous"]["best_edit"] == 1
+    assert result["scores"]["legacy"]["best_edit"] == 0
+    assert (
+        result["scores"]["registered"]["exact"] == 0
+        and not result["scores"]["registered"]["same"]
+    )
+    assert result["batch"]
+    summary = grade.results(
+        [{**result, "key": {"i": i}} for i in range(64)], np.random.default_rng(s.SEED)
+    )
+    assert summary["registered_minus"]["anonymous"]["best_edit"]["lo"] == -1
