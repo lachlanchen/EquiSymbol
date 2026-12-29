@@ -38,3 +38,28 @@ Training the [camera](retina.md) and training the reader were separate operation
 [Field](field.json) and [Predict](predict.json) each took 16,374 updates. Each model saw the same questions four times, twice with annotated coordinates and twice with the photograph-derived stream. Both started with the same weights in their shared blocks and saw the same hidden groups of four marks. Both estimate which sites belong in the answer and how that depends on the answer's length. A set of selected sites can omit the words between two parts of an answer. The [decision rule](../visual-overlap/) approximates expected overlap on a grid of answer lengths.
 
 Predict also learned to recover the hidden contextual states of a fixed full-view teacher. This follows the representation-prediction idea in [I-JEPA](https://arxiv.org/abs/2301.08243). Here the teacher incorporates clean visual identities from the annotations when available, and both fits use answer supervision. The teacher (84,434,690 stored entries) and the additional 592,512 predictor parameters serve only in training. Field updated 80,324,657 parameters and Predict updated 80,917,169. The [packaged reader](package.json), including both optical networks, has 81,932,350 parameters plus 6,832,885 buffer elements. Its five model files total 356,175,278 bytes. The respective fits took 883 and 1,116 seconds on one RTX 4090 D. The board meter registered 260 and 328 kJ during those intervals. These measurements exclude optical preparation and do not measure wall power.
+
+## How much can a selector fix?
+
+Of 256 questions, 15 returned the entire normalized answer. If we knew the target and could remove any of the selected marks, 35 answers were possible. Of the 91 questions asking for several parts, that change could recover just one. Searching the **whole page** for an ordered selection allowed 98 exact answers. Keeping alternative readings at each location raised this to 159.
+
+| Target | Questions | Actual | Deleting from selection | Selecting from page | Also choosing readings | Plus aligned labels | Annotation alone |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1–8 characters | 42 | 7 | 16 | 36 | 41 | 41 | 40 |
+| 9–32 | 70 | 7 | 15 | 44 | 59 | 59 | 58 |
+| Longer | 144 | 1 | 4 | 18 | 59 | 64 | 36 |
+| Single part | 165 | 15 | 34 | 85 | 121 | 124 | 107 |
+| Several parts | 91 | 0 | 1 | 13 | 38 | 40 | 27 |
+| All | 256 | 15 | 35 | 98 | 159 | 164 | 134 |
+
+These are [retrospective limits](reach.md) with access to the reference. Each location can spell its isolated transcription. The alternatives add the camera's five suggestions. The aligned labels add known letters where annotated boxes could be matched. The last column starts again from the annotation sequence alone. Ordering and label differences can make that column smaller. The first three rows partition by normalized target length, the next two by number of parts.
+
+A cell might contribute no letters, or several. Across 547,440 cells we found 39,888 empty and 62 expanding readings after normalization. A choice consumes the whole cell. The [two tests](../../../research/document_eye/subsequence.py) for an exact selection agreed. Normalizing cell by cell reproduced all 256 full-string readings after normalization. If letters within a cell could also be skipped, a target of length *m* sharing an ordered subsequence of maximum length *L* permits at most 2*L*/(*m* + *L*) in ordered F1. The mean of this relaxed ceiling was .756 on the selection, .971 on the page and .989 with alternatives. See the [Lean proof](../../../research/formal/ReadingReach.lean), [kernel checks](reach-kernel.json) and [results](reach.json).
+
+## What reaches the desk?
+
+The packaged [GPU reader](service-cuda.json) reproduced the selected addresses, crop coordinates, RGB content, stops and transcriptions of all 256 original replies. A different question on the same photograph preserved the recorded control selections and pixels on all 256. Two of these control replies changed transcription. In both, [changing only the size of the optical batch](packing.json) reversed two close scores for one identical crop. Padding to the original batch size recovered the old readings. The comparisons above retain the original assignments.
+
+On one RTX 4090 D the median from opening the photograph through transcription was 228 ms. Including the full file export raised it to 693 ms. A new question about a page still in memory took 42 ms through reading. These measurements exclude model loading, HTTP and the optional writer. Peak allocated GPU memory was 1.47 GB. On the [first 16 pages with one CPU thread](service-cpu.json), median times were 12.89 s, 13.35 s and 4.04 s respectively. Only 12 original and 10 changed-question replies on CPU matched the corresponding GPU records completely. Treat CPU behavior separately.
+
+[Inspect both browser sessions](../document-desk/) or [use the local desk](../../../docs/document-reader.md).
