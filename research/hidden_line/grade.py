@@ -27,15 +27,18 @@ def summary(rows):
     contrasts = {}
     m = tables["matched"]
     for k, d in tables.items():
-        if k in t.FIT:
+        # All four region readers, including the restored Outside selector,
+        # carry proposal sites. The original scorer names this format independent.
+        if k in t.READ:
             sub = [dict(arms={"independent": row["arms"][k]}) for row in rows]
             val = base.summary(sub, "independent", d, present)
         else:
             val = base.summary(rows, k, d, present)
         if k in t.READ:
-            val["proposals"] = dict(
-                sum((Counter(row["arms"][k]["proposals"]) for row in rows), Counter())
-            )
+            tally = Counter()
+            for row in rows:
+                tally.update(row["arms"][k]["proposals"])
+            val["proposals"] = dict(tally)
         val.update(
             omissions=int((d["absence_output"] * present).sum()),
             invented=int(
@@ -127,7 +130,7 @@ def main(pin):
             assert all(
                 v == part["stats"][key][k]
                 for k, v in past["splits"][s]["stats"][key].items()
-                if k not in ("seconds", "proposals")
+                if k != "seconds"
             )
     c.rows(t.W / t.GRADES, rows)
     t.publish(
