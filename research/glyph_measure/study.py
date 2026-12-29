@@ -56,6 +56,10 @@ def begin(stage, *items, gpu=False):
     return tick, c.common() | c.pins(
         [
             c.check(A / "protocol.md", PROTOCOL),
+            c.check(
+                A / "method.md",
+                "5b3459a28892b77b7528b6de4bf24a002c3fd9aeb66ddc29070a55d7f96e3228",
+            ),
             R / "study.py",
             R / "__init__.py",
             c.check(old.path("review"), CONTROL),
