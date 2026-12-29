@@ -161,6 +161,7 @@ class Workspace:
             compose=self.composed is not None,
             navigate=self.navigator is not None,
             highlight=self.highlighter is not None,
+            camera=getattr(self.highlighter, "camera", None),
             quote=self.notices is not None,
             passage=self.passage is not None,
             screen=self.notices is not None and self.notices.checker is not None,
@@ -640,6 +641,11 @@ def options(argv=None):
         help="Read an English or Chinese passage visually and quote the source",
     )
     p.add_argument(
+        "--camera",
+        action="store_true",
+        help="Use the trained Crop camera on pictured Chinese quotations (implies --highlight)",
+    )
+    p.add_argument(
         "--highlight",
         action="store_true",
         help="Copy a short answer in the original glyphs of a Chinese passage (research only)",
@@ -699,6 +705,8 @@ def options(argv=None):
         p.error("Choose an unprivileged port")
     if a.support:
         a.quote = True
+    if a.camera:
+        a.highlight = True
     if a.workspace:
         a.compose = a.navigate = a.highlight = a.quote = True
         if not a.cpu:
@@ -732,6 +740,11 @@ def main():
         from . import highlight
 
         highlighter = highlight.restore(composed, navigator)
+        if a.camera:
+            from . import crop
+
+            highlighter = crop.Reader(highlighter)
+            print("Verified Crop camera for pictured Chinese quotations.", flush=True)
         print("Opened native visual passage reader.", flush=True)
     notices = None
     if a.quote:

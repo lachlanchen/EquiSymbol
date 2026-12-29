@@ -49,6 +49,8 @@ tools/ilm-read --mode highlight '校车什么时候出发？' \
   --document bus/source.eqg --out from-ink
 ```
 
+For a photograph of horizontal Chinese print, try `tools/ilm --cpu --camera` on a workstation with the optional [Flow camera](../evidence/stream-v1/paper-margin/README.md) installed. Use the same `highlight` mode and pass `--document page.jpg`. The camera measures line marks and trims the white paper between them. It leaves typed paragraphs, ID lists and explicit glyph boundaries alone. The browser shows the selected area. Check it against the source, especially near a line break. Adding a border can affect the result. The camera makes no spelling or correctness guarantee.
+
 `answer.eqg` holds the actual marks copied from a single interval. Open `answer.png` to read them and `excerpt.png` to inspect the selection. In Python, `reply.record["location"]["answer"]` gives the start and the exclusive end, counting from zero in the displayed order. For a picture these positions count detections. Check `source-marked.png` for missing lines or a bad cut. With text or native token IDs the client also returns the chosen slice of the supplied text. With a picture or glyph stream, `reply.text` is empty (`None`) even if you can recognize every letter.
 
 The [comparison on 96 articles](../evidence/stream-v1/visible-cut/) concerns short, answerable Chinese questions. Use at most 128 marks for the question and 8,192 for the passage. The reader **always selects a span** if it can read the page. If the answer may be missing, check the source before acting. For a document with a long introduction, try `--mode navigate` to inspect where the search placed the evidence. For a response written in different words use the writer in the GPU workspace.

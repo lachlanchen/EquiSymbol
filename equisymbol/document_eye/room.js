@@ -292,7 +292,10 @@ function update() {
   }
   if (!automatic && ["pair", "two"].includes($("spread").value)) $("spread").value = "single";
   const spread = $("spread").value, manual = spread === "manual";
-  $("help").textContent = modes()[m][1];
+  $("help").textContent = m === "highlight" && state.cap.camera === "crop1"
+    ? t("Use a short passage or a clear, single column of dark Chinese print. The camera returns original strokes. A border or line break can change the answer. The reader always quotes a passage, so check the highlight.",
+        "可粘贴一段短文，或打开浅底深字、横排单栏的中文图片。模型会摘录原始笔画。边框和换行可能改变结果，即使答案缺失也会选择一段，请核对高亮原文。")
+    : modes()[m][1];
   $("attach").classList.toggle("filled", !!v);
   show("attached", !!state.page);
   show("attach", !state.page);
