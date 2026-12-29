@@ -161,7 +161,15 @@ def verify(label, output, head, packs, links, actions):
                 assert original.removed(r)
                 stats["failed"] += 1
                 continue
-            assert r["confidence"] == prior["scores"]["confidence"]
+            # Probability can round differently under repeated scatter addition.
+            # Always use the original recorded score and decision for both controls.
+            drift = abs(r["confidence"] - prior["scores"]["confidence"])
+            assert drift <= 4e-6, drift
+            stats["unequal_confidence"] += int(drift != 0)
+            stats["max_confidence_error"] = max(stats["max_confidence_error"], drift)
+            lang = r["decision"]["paired"]["language"]
+            cut = head["cuts"]["confidence"][lang]["threshold"]
+            assert (r["confidence"] >= cut) == (prior["scores"]["confidence"] >= cut)
             assert sorted(r["logits"]) == sorted(r["decision"]) == keys
             for k in keys:
                 d = decision(r["logits"][k], head["cuts"][k])
