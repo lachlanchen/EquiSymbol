@@ -95,7 +95,12 @@ def main(pin):
         learner.train()
         val, row = loss.objective(learner, batch, arm)
         val.backward()
-        assert row[-1] == 0 and row[-2] == 1 and torch.isfinite(row).all()
+        idx = loss.truth(batch, arm)[0].flatten(1)
+        tests_in_order = idx[:, 1:] > idx[:, :-1]
+        assert tests_in_order.all()
+        legacy = float(tests_in_order.float().mean())
+        print(arm, tests_in_order.numel(), legacy, row.tolist(), flush=True)
+        assert row[-1] == 0 and row[-2] == 1 and torch.isfinite(row).all(), row.tolist()
         assert all(p.grad is not None and torch.isfinite(p.grad).all() for p in params)
         assert all(p.grad is None for p in teacher.parameters())
         norm = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
@@ -104,7 +109,10 @@ def main(pin):
             learner.basis, teacher.basis
         )
         updates[arm] = dict(
-            values=dict(zip(loss.STATS, row.tolist(), strict=True)), norm=norm.item()
+            values=dict(zip(loss.STATS, row.tolist(), strict=True)),
+            norm=norm.item(),
+            legacy_mean=legacy,
+            checks=tests_in_order.numel(),
         )
     opt.state.clear()
     opt.zero_grad(set_to_none=True)

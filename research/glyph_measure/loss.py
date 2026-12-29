@@ -115,7 +115,7 @@ def objective(learner, batch, kind, amp=True):
                 hit.new_tensor(n),
                 true.sum(),
                 batch["last"].max(),
-                (at[:, 1:] > at[:, :-1]).float().mean(),
+                (at[:, 1:] > at[:, :-1]).all().float(),
                 (occupy.sum(1) - count).abs().max(),
             ]
         )
