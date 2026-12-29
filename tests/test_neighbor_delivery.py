@@ -92,9 +92,35 @@ def test_interface_and_independent_observer(tmp_path, monkeypatch):
             },
         )
 
-    stats = seal.audit(output(w.LEDGER), source, units, base.labels)
+    original = output(w.LEDGER)
+    stats = seal.audit(original, source, units, base.labels)
     assert stats["photos"] == 3 and stats["paths"] == 12 and stats["spellings"] == 24
     assert stats["replies"] == 8
+    from research.reading_neighbors import grade as g, verification as check
+    from research.reading_neighbors import fit, preflight, reserve
+
+    assert all(callable(x.main) for x in [fit, preflight, reserve])
+    vocab = {ch: n for n, ch in enumerate(base.labels)}
+    monkeypatch.setattr(g.atlas, "names", lambda: (vocab, base.labels))
+    refs = {
+        i: dict(
+            document=["禾", "木"],
+            document_bbox=[[2, 16, 3, 21], [17, 31, 3, 21]],
+            labels=["B", "O"],
+            answer=["禾"],
+        )
+        for i in range(3)
+    }
+    monkeypatch.setattr(g.scoring, "truth", lambda *_: refs)
+    grades = list(g.evaluate(original, source, units))
+    report = g.summarize(grades)
+    assert report["optical"]["unlabeled"] == 1
+    assert report["optical"]["totals"]["labels"] == 4
+    assert check.validate(grades, original, source, units) < 1e-8
+    assert check.reductions(report, grades) < 1e-10
+    report["means"]["reread"]["exact"] += 1
+    with pytest.raises(AssertionError):
+        check.reductions(report, grades)
     generated[2]["readings"]["page"] = "xxx"
     forged = output("changed.gz")
     with pytest.raises(ValueError):
