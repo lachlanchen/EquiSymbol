@@ -94,8 +94,12 @@ def answer(item, doc, query, lookup, bank, register, tally):
     else:
         with Image.open(BytesIO(v.original)) as x:
             pic = x.convert("RGBA")
+    # The source field was checked against its observation length in decode().
+    # The once-per-answer record carries a slot, not a duplicate page size.
+    if "n" in item:
+        assert item["n"] == len(a)
     count = early.pixels(
-        item,
+        dict(item, n=len(a)),
         lambda key: Carrier.receive(art.visual.lexicon(), lookup(key)),
         bank,
         register,
