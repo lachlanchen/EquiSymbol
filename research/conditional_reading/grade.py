@@ -184,7 +184,7 @@ def estimates(panel, rows):
 
 
 def routing(panel, rows):
-    role = "motion" if panel == "coqa" else "joint"
+    role = "motion" if panel in ("coqa", "archive") else "joint"
     assigned = [r for r in rows if r["route"] is not None]
     entered = [r for r in assigned if r["route"] == role]
     lost = [r for r in assigned if r["route"] != role]
@@ -335,7 +335,30 @@ def main(pin):
         metrics[k]["full"]["all"]["n"] == n
         for k, n in zip(old.PANELS, [1244, 1152, 7983, 400], strict=True)
     )
-    files = {TABLE: c.rows(s.W / TABLE, data)}
+    # A repeat after the archived-photo label correction has to preserve every
+    # original per-question score as well as the decision and the paired limits.
+    if (s.W / TABLE).exists():
+        first = s.path("first-result")
+        pin0 = "1de6c0dd2221f1063a22505d6a760128b813bb53eced898be398250843bfbb3c"
+        prior = c.read(first, pin0)
+        b[str(first)] = pin0
+        assert pin == prior["seal"]
+        files = prior["files"]
+        for previous, current in zip(s.rows(prior, TABLE), data, strict=True):
+            assert previous == c.orjson.loads(c.orjson.dumps(current))
+        for key, value in (
+            ("decision", outcome),
+            ("scores", metrics),
+            ("pairs", stats),
+            ("pooled", allthree),
+        ):
+            assert prior[key] == c.orjson.loads(c.orjson.dumps(value))
+        for k in set(activation) - {"archive"}:
+            assert prior["selection"][k] == c.orjson.loads(
+                c.orjson.dumps(activation[k])
+            )
+    else:
+        files = {TABLE: c.rows(s.W / TABLE, data)}
     s.finish(
         "result",
         t,
