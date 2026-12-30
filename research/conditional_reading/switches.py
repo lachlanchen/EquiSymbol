@@ -107,6 +107,41 @@ def close(x, y):
     assert isclose(x, y, abs_tol=2e-12, rel_tol=1e-11), (x, y)
 
 
+def reduction(actual, fixed, candidate, read, audit):
+    """Require exact headers, every address, focus and output. Bound mass drift by the stored logits."""
+    from math import expm1
+
+    dx = 0.0
+    dy = 0.0
+    for (h, a), (k, b) in zip(actual["views"], fixed["views"], strict=True):
+        assert h == k
+        if a == b:
+            continue
+        x = np.frombuffer(read(a), "<f4").reshape(-1, 4)
+        y = np.frombuffer(read(b), "<f4").reshape(-1, 4)
+        assert x.shape == y.shape and np.array_equal(x[:, ::3], y[:, ::3])
+        gap = np.abs(x[:, 1:3].astype(float) - y[:, 1:3])
+        # Same two columns and limit as turn_memory.seal.common_scores.
+        assert np.all(gap <= 2.0**-18)
+        dx = max(dx, float(gap[:, 0].max()))
+        dy = max(dy, float(gap[:, 1].max()))
+        audit["changed_floats"] += int(np.count_nonzero(gap))
+    p = actual["probability"]
+    q = candidate["probability"]
+    # The chosen numerator and its normalizer can each move by at most
+    # the corresponding maximum logit gap. exp(min(log p, 0)) is clipped.
+    gap = abs(p - q)
+    close_enough = isclose(p, q, abs_tol=2e-12, rel_tol=1e-11)
+    if not close_enough:
+        assert dx + dy > 0 and gap <= min(p, q) * expm1(dx + dy) + 2e-12
+    audit["beyond_original_tolerance"] += int(not close_enough)
+    audit["compared"] += 1
+    audit["largest_logit_gap"] = max(audit["largest_logit_gap"], dx, dy)
+    audit["largest_probability_gap"] = max(audit["largest_probability_gap"], gap)
+    audit["changed_probabilities"] += int(gap > 0)
+    audit["changed_score_rows"] += int(dx + dy > 0)
+
+
 def points(atom, question, group, i, j, answers, scorer):
     if group == "coqa":
         okay = g.old.admitted(atom)
@@ -185,7 +220,7 @@ def reconstruct(result, doc, info):
                         if not j["failure"]:
                             example = neutral if came else m if active else j
                             assert identity(record) == identity(example)
-                            close(record["probability"], example["probability"])
+                            reduction(record, m if active else j, example, read, info)
                             assert record["memory"] == (active and previous[policy])
                             info[
                                 policy
@@ -309,6 +344,7 @@ def main(pin):
     t, b = s.begin(
         "switch",
         s.R / "switches.py",
+        old.s.R / "seal.py",
         s.R / "seal.py",
         s.R / "grade.py",
         s.path("check"),
