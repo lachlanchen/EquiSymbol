@@ -1,0 +1,9 @@
+# Offline article reader installation
+
+A command that works when imported can fail when installed. Both former paper launchers exited at startup on this workstation because its installed Python rejected the requested flag. Keep those recorded scripts unchanged. Measure the replacement by invoking the installed command from a separate working directory and requiring that it find both the model and the supplied file.
+
+Reuse [all 24 established article questions](../printed-lines/questions.json) and the three original PDFs. Use ordinary typed questions, the optional short answer, a relative document name with spaces, and relative output directories. All 117 pages are in scope for `ilm-search`. The earlier camera in `ilm-paper` has a lower total pixel limit, exceeded by the longest article. Use pages 1 to 12 of each paper for that interface. Keep all eight questions, including those that need later pages. The two series measure installation and legibility of returned marks. Their different page budgets preclude an inference about which camera is better.
+
+Require six completed commands, directory and manifest closure for each reply, and a match of every hit location and source and answer glyph file from the complete search against the original signed typed returns. Count first and first-five hits on any of the earlier accepted support pages, exact short answers after the existing normalization, and both together. These questions are known and do not measure generalization. Preserve the unfiltered 24-question denominators and any failures. No tuning, substitution or resampling. A mismatch requires diagnosis before calling the installation verified.
+
+Run one command at a time on one core with the installed seven GiB limit, no process swap or GPU, up to 20 minutes per command and two hours in total. Reuse the original files via links. Keep receipt hashes and aggregate counts public, with document contents, answers and glyph files private.
