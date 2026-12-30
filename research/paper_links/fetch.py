@@ -1,7 +1,9 @@
 """Use the fixed one-request per document implementation on these new addresses."""
 
 from __future__ import annotations
-import re, sys, time
+import re
+import sys
+import time
 import requests
 from research.paper_on_desk.fetch import AGENT, MAX_PDF, ROBOTS, HALT, policy, read
 from . import study as s
