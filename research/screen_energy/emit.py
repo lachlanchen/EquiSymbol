@@ -166,7 +166,11 @@ def main(arm, pin):
     if media is not None:
         files[CACHE] = c.sha(s.W / CACHE)
     files[log(arm)] = c.rows(s.W / log(arm), replies)
-    assert list(c.consume(s.W / log(arm), files[log(arm)])) == replies
+    # JSON preserves the order of a positional tuple but reads it as a list.
+    # Compare every field in the representation available to a fresh process.
+    stored = c.consume(s.W / log(arm), files[log(arm)])
+    for disk, record in zip(stored, replies, strict=True):
+        assert disk == c.orjson.loads(c.orjson.dumps(record))
     s.finish(
         arm,
         t,
