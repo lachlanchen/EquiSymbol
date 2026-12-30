@@ -1,0 +1,15 @@
+# Does the same reader give the same answer when a page stays open?
+
+[The first session interface](../field-sessions/) changed three of 512 initial replies on repeated pages. All three were printed with serifs. Repeating each question as anonymous pictures and then entering it again as text preserved the changed answer. The interface used a different camera implementation and reconstructed the language input from compressed summaries.
+
+## Change
+
+Keep the original weights, routing decision, vocabulary, crop detector, question preparation, model and output formats. In a separate interface, RetainedField, retain the original line camera activations immediately after detection. On each question recompute the normal visual probabilities and matching columns exactly as the original single-request reader does. Save no question, answer, vocabulary-sized posterior per location or cross-page cache. Use one persistent owner with the same graph capture as the original paragraph comparison. The older interactive interface remains available. The scan and directly supplied glyph branches are unchanged.
+
+## Verification
+
+Replay every address from the earlier session comparison, in the same order, using the identical export procedure. This is an engineering repair evaluated on reused examples. It supplies no new evidence of accuracy. Require all 256 DocVQA scans and all 128 paragraph requests in each face to match their original single-request decisions on a first typed question, after the question is transported as pictures without labels, and on the repeated typed question. Recheck the address, camera, interval, boxes, both glyph streams, status, stop, spelling, holes, and the selected region of the live page. Keep the first set of display files in each group, all private. If any expected record differs, withhold the equivalence claim. Confidence drift alone is outside this visible criterion. Do not regenerate any earlier grade.
+
+For diagnosis on the printed requests only, compare the old interactive method, the same old camera geometry with direct language inputs from its detected states, the new retained method and a current single-request replay. Use the same question on each. Report the number of full crop tables that differ, separate geometry from subsequent calculation and check whether the original disagreements recur. A different selected interval alone cannot identify the cause. For pages routed to the scan camera report routing separately. Also exercise the public command on the first item per group and compare the recovered output against the ledger. Do not count these as additional accuracy trials.
+
+One GPU (19 GiB allocated), one host core (16 GiB, zero swap), 45 minutes. Keep wall time, measured peak usage and additional retained state bytes. No latency improvement is required. Offer the new interface as a separate way to inspect a page only after full visible agreement. If it fails, preserve the differences and keep the original single-request path.
