@@ -394,7 +394,7 @@ function response(rec) {
     const aux = node("section", undefined, "answer alt");
     const view = rec.companion.answer;
     aux.append(
-      node("h3", t("Local Qwen · five passages", "本地千问 · 综合五段资料")),
+      node("h3", t("Local Qwen · experimental", "本地千问 · 实验功能")),
     );
     aux.append(
       node("p", view.text ?? t("Open the glyph stream.", "请查看字形流。")),
@@ -414,8 +414,8 @@ function response(rec) {
       node(
         "small",
         t(
-          "Generated interpretation. Check the claims against the pages.",
-          "这是模型生成的解释，请对照原文核实。",
+          "Check the highlighted passages. The writer can give a plausible answer even when the selected pages miss the evidence.",
+          "请核对高亮的段落。选中的页面可能缺少依据，即使回答听起来很合理。",
         ),
       ),
     );

@@ -55,5 +55,8 @@ if (( cpu == 0 )); then
         echo 'GPU 0 is in use. Wait for the current job to finish.' >&2; exit 1
     fi
     mem=20G
+    for arg in "${args[@]}"; do
+        if [[ $arg == --motion ]]; then mem=14G; fi
+    done
 fi
 exec systemd-run --quiet --user --scope -p MemoryMax="$mem" -p MemorySwapMax=0 "${run[@]}" taskset -c 10 "$HOME/miniconda3/bin/python" -u -m equisymbol.document_eye.room "${args[@]}"

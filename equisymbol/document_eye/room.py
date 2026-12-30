@@ -13,7 +13,7 @@ from time import monotonic
 from . import (
     anchors,
     books,
-    conversation,
+    page_dialogue as conversation,
     desk,
     library,
     pages,
@@ -29,6 +29,9 @@ PUBLIC = {
     "/": ("room.html", "text/html"),
     "/room.css": ("room.css", "text/css"),
     "/room.js": ("room.js", "text/javascript"),
+    "/papers": ("papers.html", "text/html"),
+    "/papers.js": ("papers.js", "text/javascript"),
+    "/papers.css": ("papers.css", "text/css"),
     "/desk": ("desk.html", "text/html"),
     "/library": ("books.html", "text/html"),
 }
@@ -56,11 +59,14 @@ class Route(books.Route):
         url = self.path.partition("?")[0]
         if url == "/room":
             return self.send(self.server.capabilities)
-        if self.server.capabilities["about"].get("only") == "receipt" and url not in (
-            "/", "/room.css", "/room.js", "/model"
-        ):
+        if self.server.capabilities["about"].get("only") in (
+            "receipt",
+            "study",
+        ) and url not in ("/", "/room.css", "/room.js", "/model"):
             return self.send({}, 404)
         if url in PUBLIC:
+            if url.startswith("/papers") and not self.server.capabilities.get("papers"):
+                return self.send({}, 404)
             if url == "/library" and self.server.library is None:
                 return self.send({}, 404)
             key, kind = PUBLIC[url]
@@ -106,7 +112,9 @@ class Workspace:
         notices=None,
         passage=None,
         till=None,
+        study=None,
     ):
+        self.study = study
         self.till = till
         self.composed = composed
         self.navigator = navigator
@@ -127,6 +135,12 @@ class Workspace:
             from .pictured_history import Illustrated
 
             self.illustrated = Illustrated(net, plates, library.books)
+        self.short = (
+            {"text": True, "picture": False, "project": True, "support": False}
+            if net.writer is not None
+            else None
+        )
+        self.suggesting = None
         self.talk = conversation.Conversation(net) if net.writer is not None else None
         self.clear()
 
@@ -137,6 +151,9 @@ class Workspace:
         self.address = None
         self.source = None
         self.ticket = None
+        self.studying = False
+        if self.study is not None:
+            self.study.reset()
         if self.talk is not None:
             self.talk.reset()
 
@@ -167,6 +184,7 @@ class Workspace:
                 and hasattr(getattr(self.library, "books", None), "encoder")
             ),
             fields=self.fields.details() if self.fields else [],
+            short=self.short,
             compose=self.composed is not None,
             navigate=self.navigator is not None,
             highlight=self.highlighter is not None,
@@ -174,6 +192,8 @@ class Workspace:
             quote=self.notices is not None,
             passage=self.passage is not None,
             receipt=self.till is not None,
+            study=self.study.language if self.study is not None else None,
+            line_camera=getattr(self.study, "lines", None) is not None,
             screen=self.notices is not None and self.notices.checker is not None,
             inquiry=list(self.illustrated.view.names) if self.illustrated else [],
             plates=self.plates is not None,
@@ -301,6 +321,9 @@ class Workspace:
         # Rotate after success. A request that fails never authorizes another client.
         previous = self.ticket
         try:
+            if self.studying:
+                out = self.study.ask(question)
+                return self._issue(out, out.record["ready"], started)
             out = placed.read(self.talk, self.net.writer, question, follow=True)
             self.source = anchors.attach(self.net.eye, out, self.source)
             out.record["citation"] = self.address
@@ -336,6 +359,28 @@ class Workspace:
                 )
             )
         )
+        if mode == "short":
+            if not self.short or page is not None or selection not in (None, {}):
+                raise ValueError("Ask just one question without a document")
+            from .brief_answer import Question
+
+            source = placed.image(question)
+            photo = isinstance(source, bytes) and not source.startswith(desk.MAGIC)
+            if not self.short["picture" if photo else "text"]:
+                raise ValueError("This input needs visual chat")
+            use = self.short["support" if photo else "project"]
+            if use and photo and self.suggesting is None:
+                from equisymbol.turn_reader import Reader
+
+                self.suggesting = Reader.load(
+                    sha256="976d3b74bf5a4c0117d464266b2b9150a581e7f08bfcef2b08a20b96bcdd8b0e",
+                    device="cpu",
+                    graphs=False,
+                )
+            result = Question(self.net, self.suggesting).ask(
+                source, symbols=use, limit=192
+            )
+            return self._issue(result, False, started)
         if mode in ("entry", "date"):
             if self.fields is None or page is not None:
                 raise ValueError("This reading uses the original dictionary")
@@ -348,6 +393,25 @@ class Workspace:
                 raise ValueError("Choose one dictionary")
             out = self.fields(placed.image(question), task=mode, **selection)
             return self._issue(out, False, started)
+        if mode == "study":
+            lines = selection == {"camera": "lines"}
+            if (
+                self.study is None
+                or page is None
+                or (not lines and selection not in (None, {}))
+            ):
+                raise ValueError("Supply one supported passage or photograph")
+            try:
+                out = (
+                    self.study.ask(question, page, lines=True)
+                    if lines
+                    else self.study.ask(question, page)
+                )
+                self.studying = True
+                return self._issue(out, out.record["ready"], started)
+            except Exception:
+                self.clear()
+                raise
         if mode == "passage":
             if self.passage is None or page is None or selection not in (None, {}):
                 raise ValueError("Give a passage and a question to an enabled reader")
@@ -497,19 +561,33 @@ class Application(desk.Application):
         self.workspace = workspace
         self.library = workspace.library
         self.capabilities = workspace.features()
+        self.papers = getattr(workspace, "papers", None)
+        if self.papers is not None:
+            self.capabilities["papers"] = self.papers.features()
         super().__init__(workspace.net, port)
         self.RequestHandlerClass = Route
 
     def forget(self):
         super().forget()
         self.workspace.clear()
+        if self.papers is not None:
+            self.papers.clear()
 
     def service_actions(self):
         super().service_actions()
         due = self.workspace.until and self.workspace.until <= monotonic()
-        if (due or self.workspace.uploaded is not None) and self.lock.acquire(False):
+        reading_due = (
+            self.papers is not None
+            and self.papers.until
+            and self.papers.until <= monotonic()
+        )
+        if (
+            due or reading_due or self.workspace.uploaded is not None
+        ) and self.lock.acquire(False):
             try:
                 self.workspace.expunge()
+                if self.papers is not None:
+                    self.papers.expire()
             finally:
                 self.lock.release()
 
@@ -520,6 +598,23 @@ class Application(desk.Application):
             obj.get("room") != "receipt" or book is not None
         ):
             raise ValueError("This reader takes receipts only")
+        if self.capabilities["about"].get("only") == "study" and (
+            book is not None
+            or not (
+                obj.get("room") == "follow"
+                or obj.get("room") == "new"
+                and obj.get("mode") == "study"
+            )
+        ):
+            raise ValueError("Supply a passage and a question")
+        if obj.get("room") == "papers":
+            if not self.papers:
+                raise ValueError("Article reading is disabled")
+            desk.Application.forget(self)
+            self.workspace.clear()
+            return self.papers.request(obj, book)
+        if self.papers is not None:
+            self.papers.clear()
         if "library" in obj:
             if self.library is None or book is not None:
                 raise ValueError("Library unavailable")
@@ -576,6 +671,7 @@ def opened(
     notices=None,
     passages=False,
     receipts=False,
+    study=None,
 ):
     pin = manifest()
     if screenshot and cpu:
@@ -634,6 +730,7 @@ def opened(
             notices,
             long_reader,
             amounts,
+            study,
         )
         try:
             yield user
@@ -668,7 +765,29 @@ def options(argv=None):
         action="store_true",
         help="Disable optional illustrated dictionary",
     )
+    p.add_argument(
+        "--papers",
+        action="store_true",
+        help="Read full English articles as printed lines and search them by question",
+    )
+    p.add_argument(
+        "--motion",
+        action="store_true",
+        help="With --study-only, follow questions about one English story using two image inputs on a GPU.",
+    )
+    p.add_argument(
+        "--study-only",
+        action="store_true",
+        help="Read English screenshots and short passages with one native GPU reader. Add --cpu to run on a CPU.",
+    )
     p.add_argument("--port", type=int, default=8269)
+    p.add_argument(
+        "--all",
+        action="store_true",
+        help="Open the installed workspace with the selected follow-up model, "
+        "whole-passage reader, camera, supporting marks and receipts. "
+        "Use --cpu to run the native readers alone.",
+    )
     p.add_argument(
         "--workspace",
         action="store_true",
@@ -682,6 +801,15 @@ def options(argv=None):
         "--receipts",
         action="store_true",
         help="Read five money fields on a photograph, preserving the source and glyphs",
+    )
+    p.add_argument(
+        "--study",
+        choices=(
+            "english",
+            "cited",
+            "printed",
+        ),
+        help="Follow a sequence of questions about one page on the native CPU reader",
     )
     p.add_argument(
         "--passages",
@@ -761,6 +889,21 @@ def options(argv=None):
     a = p.parse_args(argv)
     if not 1024 <= a.port <= 65535:
         p.error("Choose an unprivileged port")
+    if a.motion and (not a.study_only or a.cpu):
+        p.error("Use --motion with --study-only on a GPU")
+    if a.study_only:
+        if any(
+            v
+            for k, v in vars(a).items()
+            if k not in ("port", "cpu", "check", "study_only", "motion")
+        ):
+            p.error("Use --study-only with --port, --cpu, --motion or --check")
+        return a
+    if a.all:
+        from equisymbol.follow_page import DEFAULT
+
+        a.workspace = a.passages = a.camera = a.support = a.receipts = a.papers = True
+        a.study = a.study or DEFAULT
     if a.support:
         a.quote = True
     if a.camera:
@@ -784,6 +927,18 @@ def options(argv=None):
 def main():
     a = options()
     os.umask(0o077)
+    if a.study_only:
+        from . import standalone
+
+        return standalone.main(a, serve)
+    study = None
+    if a.study:
+        from .question_series import Native
+
+        study = Native.open(a.study)
+        if a.all and a.study == "cited":
+            study.enable_lines()
+        print("Verified native follow-up model.", a.study, flush=True)
     composed = None
     if a.compose:
         from . import shape_reply
@@ -892,6 +1047,15 @@ def main():
             from . import passage
 
             passage.Reader.load(pin=passage.RELEASE)
+        if a.papers:
+            from .. import paper_search
+
+            paper_search.Engine.load(
+                shared=study.reader
+                if study is not None and study.language == "cited"
+                else None
+            )
+            print("Verified printed article reader.", flush=True)
         runtime.load_spec(runtime.HOME, manifest())
         for name, _ in PUBLIC.values():
             if not Path(__file__).with_name(name).is_file():
@@ -915,8 +1079,21 @@ def main():
         notices=notices,
         passages=a.passages,
         receipts=a.receipts,
+        study=study,
     ) as user:
-        serve(user, a.port)
+        if a.papers:
+            from .page_search import Station
+
+            user.papers = Station.open(user, allow_writer=True)
+            print(
+                "Printed papers available at http://127.0.0.1:%d/papers" % a.port,
+                flush=True,
+            )
+        try:
+            serve(user, a.port)
+        finally:
+            if a.papers:
+                user.papers.clear()
 
 
 if __name__ == "__main__":

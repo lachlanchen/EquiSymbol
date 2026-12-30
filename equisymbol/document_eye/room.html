@@ -33,6 +33,7 @@
       <nav aria-label="Workspace">
         <a aria-current="page" href="/" data-word="talk">Conversation</a>
         <a href="/desk" data-word="desk">Reading desk</a>
+        <a hidden href="/papers" data-word="papers">Papers</a>
         <a hidden href="/library" id="shelf" data-word="shelf">Library</a>
       </nav>
       <div class="top-right">
@@ -146,6 +147,7 @@
                 <span class="plus">↗</span><span data-word="search">Search my books</span>
               </button>
             </div>
+            <div id="tasklist" role="group" hidden></div>
           </section>
           <section id="thread" aria-live="polite" aria-relevant="additions"></section>
         </div>
@@ -157,6 +159,7 @@
                 Ask independently
               </button>
             </div>
+            <div id="pictureChoices" role="group" hidden></div>
             <div id="compose">
               <div id="picked" class="file" hidden>
                 <span id="qname"></span

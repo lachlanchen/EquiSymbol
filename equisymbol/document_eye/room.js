@@ -5,6 +5,7 @@ const t = (en, zh) => (cn ? zh : en);
 const text = {
   talk: "对话",
   desk: "阅读台",
+  papers: "阅论文",
   shelf: "书架",
   source: "阅读资料",
   reset: "新对话",
@@ -70,6 +71,10 @@ const modes = () => ({
       "以图像方式阅读问题和资料。可直接追问，无需再次添加资料。",
     ),
   ],
+  short: [
+    t("Short answer","简短回答"),
+    t("Ask by typing or sending a glyph packet. A fresh question with no attached source. Verify facts independently.", "请输入问题或发送字形流。单独提问，不附加资料。请另行核实事实。"),
+  ],
   auto: [
     t("Choose a reader", "自动选择"),
     t(
@@ -80,8 +85,8 @@ const modes = () => ({
   wide: [
     t("Read a page", "整页问答"),
     t(
-      "Ask one question about a book or page. The writer sees the whole page. Check the answer against the source.",
-      "选择书籍或上传页面，提出一个问题。模型查看整页，请对照原文核实答案。",
+      "Qwen3-VL-8B gives a short answer from the whole image, book page or PDF. Check small print against the source.",
+      "Qwen3-VL-8B 查看整张图片、书页或 PDF 页面并简短回答。细小文字请对照原图核实。",
     ),
   ],
   screenshot: [
@@ -94,8 +99,8 @@ const modes = () => ({
   guided: [
     t("Read selected regions", "选区问答"),
     t(
-      "The native reader chooses where the writer looks. Inspect the chosen regions to check what was left out.",
-      "自研阅读模型选择重点区域。可查看模型所见的内容，检查有无遗漏。",
+      "Our reader selects regions for Qwen3-VL-8B. Check the selection for missing details.",
+      "自研阅读模型选区后由 Qwen3-VL-8B 简答。请核对选区有无遗漏。",
     ),
   ],
   receipt: state.cap?.about?.total_only ? [
@@ -105,6 +110,11 @@ const modes = () => ({
     t("Read receipt amounts", "读取小票金额"),
     t("Open a clear receipt photo or a positioned EQP page. Inspect the proposed subtotal, tax, total, cash and change against their source lines.",
       "请打开清晰的小票照片或保留排版的 EQP 页面。对照原图核对小计、税额、总额、现金和找零。"),
+  ],
+  study: [
+    t("Follow a passage", "连续追问"),
+    t("Ask short questions in order about a passage of up to 4,096 marks. The local reader can reuse the previous question. Check its reading against the highlighted strokes.",
+      "阅读一段不超过 4,096 个字形的材料，依次输入简短问题。本地模型能参考上一问，请对照高亮的原文核实答案。"),
   ],
   passage: [
     t("Read a whole passage", "整段查读"),
@@ -185,6 +195,134 @@ const modes = () => ({
     ),
   ],
 });
+// Arrange the available readers by use. Selecting a task never sends a request.
+function organizeReaders() {
+  const menu=$("action"), selected=menu.value, options=Array.from(menu.options);
+  const shortcuts=$("tasklist");
+  if (!shortcuts) return;
+  shortcuts.replaceChildren();
+  shortcuts.hidden=options.length<2;
+  if (shortcuts.hidden) return;
+  const groups=[
+    [t("Conversation","对话"), ["discuss","short","auto"]],
+    [t("Read a passage","阅读文章"), ["study","screen","passage","quote","highlight","navigate","compose"]],
+    [t("Page and document","阅读页面与文档"), ["wide","guided","screenshot","extract"]],
+    [t("Character and word origins","字形与词源"), ["inquiry","plates","entry","date","illustrate"]],
+    [t("Amounts","金额"), ["receipt"]],
+  ];
+  const byName=new Map(options.map(o=>[o.value,o]));
+  const parts=[];
+  for (const [name,list] of groups) {
+    const section=document.createElement("optgroup");section.label=name;
+    for (const value of list) if (byName.has(value)) {
+      section.append(byName.get(value));
+      byName.delete(value);
+    }
+    if (section.children.length) parts.push(section);
+  }
+  menu.replaceChildren(...parts,...byName.values());
+  menu.value=selected;
+  const choices=[
+    ["discuss",t("Chat","对话")],
+    ["study",t("Ask about a passage","阅读追问")],
+    ["wide",t("Read an image or PDF","阅读图片或 PDF")],
+    ["inquiry",t("Trace a character","汉字演变")],
+    ["entry",t("Look up a word","查英文词源")],
+    ["receipt",t("Check a receipt","小票核对")],
+  ];
+  let count=0;
+  for(let [code,title] of choices) {
+    if (code==="inquiry" && !state.cap.inquiry?.length) code="plates";
+    if (!options.some(o=>o.value===code)) continue;
+    const b=el("button",title,"task");
+    b.type="button";b.dataset.for=code;b.setAttribute("aria-controls","action intro");
+    b.addEventListener("click",()=>{
+      if(state.busy || menu.value===code)return;
+      menu.value=code;
+      menu.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    shortcuts.append(b);count++;
+  }
+  shortcuts.hidden=count<2;
+}
+function pictureChoices(m) {
+  const group = $("pictureChoices");
+  const menu = $("action");
+  const hasPhoto = state.page && !state.reference &&
+    !/\.(txt|eqg|eqp|pdf)$/i.test(state.page.name);
+  const modes = ["discuss", "wide", "guided"];
+  group.hidden = !hasPhoto || state.ticket != null ||
+    !(m === "auto" || modes.includes(m)) ||
+    !modes.every(k => [...menu.options].some(o => o.value === k));
+  if (group.hidden) return;
+  if (!group.childElementCount) {
+    for (const key of modes) {
+      const button = el("button", "");
+      button.type = "button";
+      button.dataset.route = key;
+      button.setAttribute("aria-controls", "action help intro");
+      button.onclick = () => {
+        if (state.busy || menu.value === key) return;
+        menu.value = key;
+        menu.dispatchEvent(new Event("change", {bubbles: true}));
+      };
+      group.append(button);
+    }
+  }
+  group.setAttribute("aria-label", t("Read the attached image with Qwen3-VL-8B", "使用 Qwen3-VL-8B 阅读附图"));
+  const labels = {
+    discuss: t("Chat", "对话"),
+    wide: t("Whole image", "整图简答"),
+    guided: t("Selected areas", "选区简答"),
+  };
+  for (const button of group.children) {
+    const key = button.dataset.route;
+    button.disabled = state.busy;
+    button.setAttribute("aria-pressed", String(key === (m === "auto" ? "discuss" : m)));
+    button.textContent = labels[key];
+  }
+}
+function readerStatus(m) {
+  pictureChoices(m);
+  const tasks=$("tasklist");
+  if(tasks) {
+    tasks.setAttribute("aria-label",t("Choose a task","选择任务"));
+    for (const button of tasks.children) button.setAttribute("aria-pressed",String(button.dataset.for===m));
+  }
+  let choose=$("lineCamera");
+  if(!choose && state.cap?.line_camera) {
+    choose=el("button","","link");
+    choose.type="button";
+    choose.id="lineCamera";
+    choose.setAttribute("aria-pressed","false");
+    choose.setAttribute("aria-controls","help intro notice");
+    choose.addEventListener("click",()=>{
+      if(state.busy)return;
+      choose.setAttribute("aria-pressed",String(choose.getAttribute("aria-pressed")!=="true"));
+      start(!!state.ticket);
+    });
+    $("write").insertBefore(choose,$("compose"));
+  }
+  if(choose)choose.hidden=(m!=="study"||!state.cap?.line_camera);
+  if (!state.cap?.study || m!=="study") return;
+  const tag=choose?.getAttribute("aria-pressed")==="true" ? "printed" : state.cap.study;
+  if (choose) {
+    const selected=tag==="printed";
+    choose.textContent=selected ? t("✓ English screenshot reader","✓ 英文截图阅读") : t("Use English screenshot reader","启用英文截图阅读");
+    choose.title=selected ? t("Switch back to general reading and start a new conversation","切回通用阅读，并开始新对话") : t("Read printed English lines. Changing readers starts a new conversation.","逐行读取印刷英文。切换阅读方式将开始新对话。");
+    choose.style.margin="0 4px 10px";
+  }
+  const device=state.cap.about.device==="cuda:0" ? "GPU" : "CPU";
+  $("notice").textContent = t(
+    "EquiSymbol · Local "+device+" · Check the marked passage. A short learned answer may have no quotation.",
+    "EquiSymbol · 本地 "+device+" · 请复核高亮原文。模型生成的简短回答可能没有直接引文。");
+  const phase = tag==="printed" ? t("Read a clear screenshot of English text or paste a passage. Open the answer to compare the original marks with the model’s reading.", "选用清晰的英文截图，或粘贴文章。展开回答，可对照原始笔画与模型辨认的字形。")
+    : tag==="motion" ? t("Use an English story. Type a question or show its picture, then follow up on the same page. Check quoted answers against the highlighted marks.","使用英文短文。可以输入问题或上传问题图片，然后在同一页追问。请对照高亮原文核对摘录。")
+    : tag==="english" ? t("Use an English passage. Each question can refer to the last one.","请使用英文材料。可以联系前一问继续追问。")
+    : tag==="adaptive" ? t("The reader chooses between a conversation and an independent quotation. It can decline to quote.","模型可选择连续问答或独立摘录，也可拒绝摘录。")
+    : t("Paste English or Chinese text or open saved marks. Check the proposed supporting lines.","请粘贴英文或中文文章，或打开保存的字形。请核对模型标出的依据。");
+  $("intro").textContent=phase+" "+t("Use up to 4,096 marks and ask one short question at a time.","长度上限为 4,096 个字形。每次请提一个简短问题。");
+}
 function describe() {
   const c = state.cap;
   if (!c) return;
@@ -200,7 +338,15 @@ function describe() {
     : t("Local · CPU", "本地 CPU");
   $("state").dataset.ready = "yes";
   $("number").placeholder = t("Auto", "自动");
+  const papersLink=document.querySelector('[data-word="papers"]');
+  if(papersLink)papersLink.hidden=!c.papers;
   const only = c.about.only;
+  if (only === "study") {
+    document.querySelector('[data-word="desk"]').hidden = true;
+    document.querySelector('[data-word="talk"]').textContent = t("Read a passage","阅读短文");
+    document.title=t("Read a passage · EquiSymbol","阅读短文 · EquiSymbol");
+    $("state").textContent=c.about.device==="cuda:0" ? t("Native · GPU","自研模型 · GPU") : t("Native · CPU","自研模型 · CPU");
+  }
   if (only === "receipt") {
     document.querySelector('[data-word="desk"]').hidden = true;
     document.querySelector('[data-word="talk"]').textContent = t("Receipts", "小票");
@@ -210,10 +356,11 @@ function describe() {
   $("action").replaceChildren();
   for (const [k, [name]] of Object.entries(modes())) {
     if (only && only !== k) continue;
-    if (["compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(k)) {
+    if (["compose", "highlight", "navigate", "quote", "screen", "passage", "study", "receipt"].includes(k)) {
       if (c[k]) opt("action", k, name);
       continue;
     }
+    if (k === "short") { if (c.short) opt("action", k, name); continue; }
     if (k === "inquiry") {
       if (c.inquiry?.length) opt("action", k, name);
       continue;
@@ -233,6 +380,7 @@ function describe() {
       opt("action", k, name);
   }
   if (only || old) $("action").value = only || old;
+  organizeReaders();
   show("volume", c.books.length);
   show("shelf", c.books.length);
   show("bookpick", c.books.length);
@@ -256,7 +404,7 @@ function describe() {
         "Open a document and ask a short question. The native reader will select marks from the original page.",
         "请添加资料，提出一个简短的问题。自研模型会从页面中选取原始字形。",
       );
-  $("notice").textContent = only === "receipt"
+  state.notice = only === "receipt"
     ? t("Local reading · Check every amount and currency against the original.", "本地读取 · 请对照原件逐项核实金额和币种。")
     : c.about.writer
     ? t(
@@ -299,8 +447,8 @@ function followText() {
 }
 function update() {
   const m = $("action").value;
-  const v = ["compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(m) ? "" : $("volume").value,
-    isPDF = !["compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(m) && !!state.page?.name.toLowerCase().endsWith(".pdf");
+  const v = ["compose", "highlight", "navigate", "quote", "screen", "passage", "study", "receipt"].includes(m) ? "" : $("volume").value,
+    isPDF = !["compose", "highlight", "navigate", "quote", "screen", "passage", "study", "receipt"].includes(m) && !!state.page?.name.toLowerCase().endsWith(".pdf");
   if (!state.cap || !m) return;
   const book = v !== "" && v !== "*" ? state.cap.books[Number(v)] : null;
   const automatic = isPDF && state.cap.search_pdf;
@@ -334,7 +482,7 @@ function update() {
   document.querySelector("#send span").textContent=money ? (state.cap.about.total_only ? t("Read total","读取总额") : t("Read amounts","读取金额")) : t("Ask",text.send);
   $("pasteLabel").textContent = editing ? t("Edit text", "编辑文字") : t("Paste text", "粘贴文字");
   const printed = ["entry", "date"].includes(m);
-  show("picker", !printed && !["illustrate", "plates", "inquiry"].includes(m));
+  show("picker", m!=="short" && !printed && !["illustrate", "plates", "inquiry"].includes(m));
   show("printed", printed);
   if (printed) {
     const old = $("dictionary").value;
@@ -379,7 +527,7 @@ function update() {
     !printed &&
     state.cap.semantic &&
     spread === "single" &&
-    !["plates", "inquiry", "illustrate"].includes(m) &&
+    !["short", "plates", "inquiry", "illustrate"].includes(m) &&
     !$("number").value
   )
     $("help").textContent += t(
@@ -420,8 +568,11 @@ function update() {
     if (book) $(id).max = book.count;
     else $(id).removeAttribute("max");
   }
-  const lookup = printed || ["illustrate", "plates", "inquiry", "compose", "highlight", "navigate", "quote", "screen", "passage", "receipt"].includes(m);
+  const lookup = m==="short" || printed || ["illustrate", "plates", "inquiry", "compose", "highlight", "navigate", "quote", "screen", "passage", "study", "receipt"].includes(m);
   const short = {
+    wide: t("Ask about the whole page.", "查看整页，简短作答。"),
+    guided: t("Read selected areas.", "查看选区，简短作答。"),
+    short: t("Ask for a short answer.", "请简短作答。"),
     entry: t("Look up an English word.", "查找英文词条。"),
     date: t("When was the word recorded?", "这个词见于哪个年代？"),
     illustrate: t("Open the illustrated dictionary.", "查阅图解字典。"),
@@ -429,6 +580,7 @@ function update() {
     inquiry: t("Read an illustrated entry.", "查阅图文词条。"),
     screen: t("Does this passage answer the question?", "这段文字能回答问题吗？"),
     receipt: t("Read a receipt from its printed lines.", "对照小票原文读取金额。"),
+    study: t("Ask about this passage.", "就这段文字提问。"),
     passage: t("Ask about the passage.", "向这段材料提问。"),
     quote: t("Which passage answers the question?", "答案在短文中的哪一处？"),
     highlight: t("Find the answer in this passage.", "从短文中摘录答案。"),
@@ -438,6 +590,8 @@ function update() {
   };
   document.querySelector("#hello h1").textContent = short[m] || t("Ask in words or pictures.", text.welcome);
   $("intro").textContent = short[m] ? $("help").textContent : state.intro;
+  $("notice").textContent=state.notice;
+  readerStatus(m);
   show("bookpick", !lookup && state.cap.books.length > 0);
   const code = $("format").value;
   show("picked", !money && !!state.question);
@@ -548,7 +702,7 @@ function pick(file, asPage, reference = null) {
     $("filename").textContent = file.name;
     $("number").value = "";
     $("volume").value = "";
-    if (["illustrate", "plates", "inquiry", "entry", "date"].includes($("action").value))
+    if (["short","illustrate", "plates", "inquiry", "entry", "date"].includes($("action").value))
       $("action").value = state.cap.about.writer ? "discuss" : "extract";
     start();
     $("words").focus();
@@ -759,12 +913,13 @@ function amounts(section, r, assets) {
     "每行依次显示原图和模型输出的字形。问号表示模型没有选中位置，不等于零。点击图片可放大。"),"caption"));
 }
 function identity(r) {
+  if (r.mode === "study") return ["answer", r.reading.answer.text, r.stop, r.complete];
   if (r.mode==="receipt") return ["answer", null, r.stop, r.complete];
   if (["navigate", "highlight", "quote", "screen", "passage"].includes(r.mode)) return ["answer", r.copy, r.stop, r.complete];
   if (r.mode === "compose") return ["answer", null, r.stop, r.complete];
   if (r.format === "EquiSymbol/PrintedField/1")
     return ["answer", null, r.stop, r.status === "ready"];
-  if (r.mode === "discuss") return ["written", r.answer.text, r.answer.stop, r.answer.valid];
+  if (r.mode === "short" || r.mode === "discuss") return ["written", r.answer.text, r.answer.stop, r.answer.valid];
   if (r.written?.[r.mode]) {
     const a = r.written[r.mode].answer;
     return [r.mode + "-written", a.text, a.stop, a.valid];
@@ -967,6 +1122,179 @@ function historyReply(section, r, assets) {
   });
   section.append(drawings);
 }
+const NOTEBOOK_SHEET="*{box-sizing:border-box}html{background:#f4f3ef;color:#143830;font:16px/1.55 system-ui,sans-serif}\nbody{max-width:58rem;margin:auto;padding:clamp(12px,4vw,42px);overflow-wrap:anywhere}\nheader{border-top:4px solid #174a3f;padding-top:20px;margin-bottom:25px}\n.brand{font-weight:750;letter-spacing:.04em}h1,h2{font-family:Georgia,\"Noto Serif CJK SC\",serif;line-height:1.22;text-wrap:pretty}\nh1{font-weight:500;font-size:clamp(2.2rem,6vw,3.3rem);letter-spacing:-.025em;margin:.25em 0}\nh2{font-weight:600;font-size:clamp(1.45rem,4vw,2rem);margin:.65em 0;white-space:pre-wrap}\np{margin:.45rem 0;max-width:70ch;color:#455e56}.meta,figcaption{font-size:.87rem;letter-spacing:.01em}\nnav{margin-bottom:1.25rem}nav a{display:flex;padding:10px 4px;gap:20px;text-decoration:none;border-top:1px solid #c8d2cb;color:#164d40}\nnav a:hover span{text-decoration:underline}\narticle{background:white;border:1px solid #d6dcd6;border-radius:12px;padding:clamp(14px,4vw,30px);margin-bottom:24px}\narticle:target{outline:2px solid #18765b;outline-offset:3px}\n.byline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}\n.byline b{white-space:pre-wrap}.warn{font-weight:650;color:#983416}.good{color:#096651}\n.words{white-space:pre-wrap;font-size:1.125rem;line-height:1.65}.context{font-size:.94rem}\nsection{margin:1.4rem 0 .8rem;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}\nfigure{min-width:0;margin:0;padding:12px;border-radius:6px;border:1px solid #dee4de}\nfigure.answer,figure:only-child{grid-column:1/-1}figure.answer{border-left:4px solid #16634b}\nfigcaption{color:#426359;margin-bottom:9px;font-weight:600}img{display:block;height:auto;max-width:100%}\n.files{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}a{color:#115440}\n.files a{display:block;max-width:100%;text-decoration:none;background:#e9f2ed;padding:8px 12px;border-radius:6px;font-size:.9rem}\n.files a:hover{background:#d9e9df;text-decoration:underline}\nsummary{cursor:pointer;padding:8px 0;color:#165c4b;font-weight:500}\ndetails{border-top:1px solid #e5eae6;margin-top:15px}dl{font-size:.81rem}dt{font-weight:650;margin-top:.7rem}dd{font-family:monospace;margin:0}\n@media print{html{background:white}body{padding:0}article,figure{break-inside:avoid}nav,details,.files{display:none}}\n";
+// Only hold file handles that belong to visible turns. New chat releases the nodes.
+const savedReadings = new WeakMap();
+const maxNotebookBytes = 48 * 1024 * 1024;
+
+async function readingFile(file) {
+  const bytes = await file.arrayBuffer();
+  if (!bytes.byteLength) throw Error("integrity");
+  const sum = await crypto.subtle.digest("SHA-256", bytes);
+  const digest = Array.from(new Uint8Array(sum), n => n.toString(16).padStart(2,"0")).join("");
+  return { digest, bytes };
+}
+function notebookData(bytes, mime) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(Error("unreadable"));
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(new Blob([bytes], {type: mime}));
+  });
+}
+
+// Produce an inert document from plain strings and local binary data. Do not
+// serialize the application's DOM, API envelope, ticket, paths or HTML labels.
+async function notebook(turns, chinese) {
+  if (!turns.length || turns.some(x => !x)) throw Error("empty");
+  const size = turns.reduce((n,x)=>n+x.files.reduce((a,y)=>a+y.file.size,0),0);
+  if (size > maxNotebookBytes) throw Error("size");
+  const tr=(a,b)=>chinese?b:a;
+  const doc = document.implementation.createHTMLDocument(tr("Reading notebook","阅读笔记"));
+  doc.documentElement.lang = chinese ? "zh-Hans" : "en";
+  doc.head.querySelector("title").before(Object.assign(doc.createElement("meta"),{charset:"UTF-8"}));
+  doc.head.querySelector("meta").setAttribute("charset","utf-8");
+  const add=(p,key,line,cls)=>{
+    const node=doc.createElement(key);
+    if (line != null) node.textContent=String(line);
+    if (cls) node.className=cls;
+    p.append(node);
+    return node;
+  };
+  const policy=add(doc.head,"meta");
+  policy.httpEquiv="Content-Security-Policy";
+  policy.content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";
+  const viewport=add(doc.head,"meta");
+  viewport.name="viewport";
+  viewport.content="width=device-width,initial-scale=1";
+  add(doc.head,"style",NOTEBOOK_SHEET);
+  const top=add(doc.body,"header");
+  add(top,"div","EquiSymbol","brand");
+  add(top,"h1",doc.title);
+  add(top,"p",tr("These are model readings. Check the words against the saved images. A finished answer can still be wrong.",
+    "以下为模型输出。请对照保存的图像核实，生成完整的答案也可能有误。"));
+  if(turns.length>1) {
+    const index=add(doc.body,"nav");
+    turns.forEach((value,i)=>{
+      const row=add(index,"a");
+      row.href="#reading-"+(i+1);
+      add(row,"b",String(i+1).padStart(2,"0"));
+      add(row,"span",value.label);
+    });
+  }
+  const main=add(doc.body,"main");
+  for (const [i,value] of turns.entries()) {
+    const card=add(main,"article");
+    card.id="reading-"+(i+1);
+    card.dataset.mode=value.mode;
+    const line=add(card,"div",null,"byline");
+    add(line,"b",[String(i+1).padStart(2,"0"),value.title].join("   /   "));
+    const outcome=add(line,"span",value.ok ? tr("Finished","已完成") : tr("Incomplete or withheld","未完成或未作答"),value.ok?"good":"warn");
+    outcome.dataset.complete=String(value.ok);
+    add(card,"h2",value.label);
+    const text=add(card,"div",value.answer==null ? tr("No text rendition. Inspect the marks below.","无文字转写，请查看下方字形。") : value.answer,"words");
+    text.dataset.available=String(value.answer!=null);
+    const status=add(card,"p",[value.mode,value.stop,value.seconds.toFixed(2)+" s"].join("  ·  "),"meta");
+    status.dataset.stop=String(value.stop);
+    for(const note of value.notes) add(card,"p",note,"context");
+    const body=add(card,"section");
+    const files=add(card,"div",null,"files");
+    const detail=add(card,"details");
+    add(detail,"summary",tr("More images and file checks","其他图像与文件校验"));
+    const other=add(detail,"section");
+    const table=add(detail,"dl");
+    const seen=new Set();
+    const names=new Map([
+      [value.base+".png",tr("Original model output","原始模型输出")],
+      ["page-marked.png",tr("Location selected on the page","模型定位的证据")],
+      ["page-support.png",tr("Supporting passage","参考段落")],
+      ["source.png",tr("Source marks","原文字形")],
+      ["query-capture.png",tr("Question as supplied","提问图像")],
+      ["question.png",tr("Question read by the model","模型读取的问题")],
+      ["history.png",tr("Forms in printed order","按印刷顺序排列的字形")],
+      ["original.png",tr("Original page","页面原图")],
+    ]);
+    const priority=key=>names.has(key)?Array.from(names.keys()).indexOf(key):names.size;
+    for(const {key,file,expected} of [...value.files].sort((a,b)=>priority(a.key)-priority(b.key))) {
+      if (seen.has(key) || !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,156}\.(?:png|eqg|eqp)$/.test(key)) throw Error("integrity");
+      const {digest,bytes}=await readingFile(file);
+      if(digest!==expected)throw Error("integrity");
+      seen.add(key);
+      let member;
+      if(key.endsWith(".png")) {
+        if(new DataView(bytes).getUint32(0)!==0x89504e47)throw Error("integrity");
+        const figure=add(names.has(key)?body:other,"figure");
+        if (key===value.base+".png")figure.className="answer";
+        const caption=names.get(key)||key;
+        add(figure,"figcaption",caption);
+        member=add(figure,"img");
+        member.alt=caption;
+        member.src=await notebookData(bytes,"image/png");
+      } else {
+        member=add(files,"a",key);
+        member.download=key;
+        member.href=await notebookData(bytes,"application/octet-stream");
+      }
+      member.dataset.file=key;
+      member.dataset.sha256=digest;
+      add(table,"dt",key+"  ·  "+bytes.byteLength+" B");
+      add(table,"dd",digest);
+    }
+    if (!body.childElementCount) body.remove();
+    if (!files.childElementCount) files.remove();
+    if (!seen.size) detail.remove();
+    else add(detail,"p",tr("SHA-256 of each saved file. Save a glyph stream below the images to read it again.",
+      "以上为各文件的 SHA-256 校验值。可保存图像下方的字形流再次阅读。"),"meta");
+  }
+  return new Blob(["<!doctype html>\n",doc.documentElement.outerHTML],{type:"text/html;charset=utf-8"});
+}
+
+function attachNotebook(section, r, assets, item) {
+  const files=Object.entries(assets).filter(([k,x])=>x.file && /\.(png|eqg|eqp)$/.test(k))
+    .map(([key,x])=>({key,file:x.file,expected:r.sha256?.[key]}));
+  const notes=Array.from(new Set(Array.from(section.querySelectorAll(":scope > .caption,:scope > .warning"),
+    n=>n.textContent.trim()).filter(Boolean)));
+  savedReadings.set(section,{...item,notes,files});
+  const row=el("div",null,"save-sheet");
+  const info=el("span");
+  info.setAttribute("role","status");
+  const buttons=[];
+  function button(whole) {
+    const btn=el("button",whole?t("Save notebook so far","保存至此的笔记"):t("Save this reading","保存本条笔记"),"link");
+    btn.type="button";
+    btn.dataset.save=whole?"notebook":"reading";
+    btn.title=t("Local HTML with the displayed question, response and returned images. Keep private.",
+      "在本机保存含提问、回复和原图的 HTML 文件。请妥善保管。");
+    btn.onclick=async()=>{
+      const rows=Array.from($("thread").querySelectorAll("article"));
+      const turns=whole?rows.slice(0,rows.indexOf(section)+1):[section];
+      buttons.forEach(x=>x.disabled=true);
+      info.textContent=t("Checking files…","正在校验文件…");
+      try {
+        const payload=await notebook(turns.map(x=>savedReadings.get(x)),cn);
+        if(!section.isConnected)return;
+        const link=document.createElement("a"),url=URL.createObjectURL(payload);
+        link.download="EquiSymbol-"+(whole?"notes":"reading")+"-"+String(rows.indexOf(section)+1).padStart(2,"0")+".html";
+        link.href=url;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),30000);
+        info.textContent=t("Includes page images. Keep private.","含页面图像，请妥善保管。");
+      } catch(error) {
+        info.textContent=error.message==="size"?t("Over 48 MiB. Save fewer readings or individual files.","超过 48 MiB。请分条或分文件保存。"):
+          t("Could not verify every file. No notebook saved.","文件校验未通过，未保存笔记。");
+      } finally {
+        buttons.forEach(x=>x.disabled=false);
+      }
+    };
+    buttons.push(btn);row.append(btn);
+  }
+  button(false);
+  if($("thread").querySelector("article"))button(true);
+  row.append(info);
+  section.append(row);
+}
 function addResult(parsed, label) {
   const { record: r, files } = parsed;
   const assets = Object.fromEntries(Object.entries(files).map(([key, x]) => [key, packet(key, x)]));
@@ -990,7 +1318,31 @@ function addResult(parsed, label) {
   if (selected) section.append(el("p", selected, "caption"));
   const written = assets[base + ".png"];
   const isField = r.format === "EquiSymbol/PrintedField/1";
-  if (mode === "receipt") amounts(section,r,assets);
+  if (mode === "study") {
+    const view = r.reading, loc = view.evidence;
+    const history = !r.follow ? t("First question", "第一问")
+      : view.previous ? t("Read with the preceding question", "参考上一问")
+      : t("The previous question did not fit", "上一问过长，本次未纳入");
+    section.append(el("p", history, "caption"));
+    if (loc) {
+      section.append(el("strong", t("Original marks", "原文笔画")));
+      proof(section, assets["context.png"], t("Selected marks on the page", "选中的原文字形"));
+      section.append(el("p", t("Proposed reading of marks ", "辨认原文字形 ")+(loc.start+1)+"–"+loc.stop, "caption"));
+    } else if (r.stop === "declined") {
+      section.append(el("p", t("The reader declined this question. Try a more specific wording.", "本次未能定位答案，请尝试更具体的问题。"), "warning"));
+    } else {
+      section.append(el("p", t("Learned reply without a quotation. Check it against the page.", "模型回答未引用原文，请对照原页确认。"), "caption"));
+    }
+    proof(section, written, t("Returned marks", "回答字形"));
+    if (view.support) {
+      const region=view.support;
+      section.append(el("strong", t("Suggested passage", "建议核对的段落")));
+      proof(section, assets["support.png"], t("Proposed support in original marks", "模型选中的原文字形"));
+      section.append(el("p",t("Marks ","第 ")+(region.start+1)+"–"+region.stop+t(". This is a separate prediction. Check whether the passage supports the answer."," 个字形。段落和答案由模型分别预测，请核对原文。"),"caption"));
+      links(section,assets,{"page-support.png":t("See on page","查看原页标注"),"support.eqg":t("Save passage","保存段落字形")});
+    }
+  }
+  else if (mode === "receipt") amounts(section,r,assets);
   else if (isField) printedReply(section, r, assets);
   else if (base === "history") historyReply(section, r, assets);
   else if (mode === "quote" || mode === "screen" || mode === "passage") {
@@ -1030,7 +1382,7 @@ function addResult(parsed, label) {
     proof(section, assets["excerpt.png"], t("Quotation in context", "摘录所在段落"));
   }
   else proof(section, written, t("Written glyphs", "输出字形"));
-  if ((!ok || !written) && base !== "history" && mode !== "screen" && mode !== "receipt" && !isField) {
+  if ((!ok || !written) && base !== "history" && mode !== "screen" && mode !== "receipt" && mode !== "study" && !isField) {
     section.append(
       el(
         "p",
@@ -1099,6 +1451,7 @@ function addResult(parsed, label) {
     [key]: mode === "passage" ? t("Save original glyphs", "保存原文字形") : t("Save glyphs", "保存字形"),
     [base + ".png"]: t("Save PNG", "保存图片"),
     ...(mode === "inquiry" ? { "history.eqg": t("Save historical glyphs", "保存历史字形流"), "history.png": t("Save drawings", "保存字形图片") } : {}),
+    ...(mode === "study" && r.reading.evidence ? { "source.eqg": t("Save original marks", "保存原笔画"), "page-marked.png": t("Marked page", "查看高亮页") } : {}),
     ...(mode === "passage" ? { "reading.eqg": t("Save proposed glyphs", "保存辨认字形") } : {}),
     "drawings.eqg": t("Historical forms", "历史字形"),
     "page.eqp": t("Save page marks", "保存整页字形"),
@@ -1133,6 +1486,13 @@ function addResult(parsed, label) {
   }
   const detail = el("details");
   detail.append(el("summary", t("Inspect input and output", "查看输入与输出")));
+  if (r.mode === "short") {
+    const path = r.route === "symbols" ? t("Exact spelling recovered from glyphs", "由字形还原文字")
+      : r.route==="combined" ? t("Picture and proposed reading", "图片和辨认结果") : t("Read as a picture","读图提问");
+    detail.append(el("p", path+" · "+r.answer.size+t(" output marks"," 个输出字形"),"caption"));
+    detail.append(el("p",r.instruction,"caption"));
+    if(r.proposal) proof(detail,assets["proposal.png"],t("Proposed question","辨认的提问"));
+  }
   if (r.mode === "discuss") {
     const material = [
       r.question.glyphs + t(" question marks", " 个问题字形"),
@@ -1166,6 +1526,43 @@ function addResult(parsed, label) {
   if (base === "history" || isField) {
     proof(detail, written, t("Output glyph stream", "输出字形流"));
     proof(detail, assets["original.png"], t("Full original page", "完整原页"));
+  }
+  if (mode === "study") {
+    proof(detail, assets["page-marked.png"], t("Evidence on the original", "证据在原文中的位置"));
+    const view = r.reading;
+    if (view.capture) {
+      proof(detail,assets["query-capture.png"],t("Question as supplied","提问原图"));
+      proof(detail,assets["question.png"],t("Question read by the model","提问图像的识别结果"));
+      links(detail,assets,{"query-capture.eqg":t("Original question marks","提问的原始字形"),
+           "question.eqg":t("Question reading","识别后的提问字形")});
+    }
+    if (r.reading.evidence) proof(detail, assets["source.png"], t("Original cut", "原文字形"));
+    const altered=r.reading.changed.length;
+    const useLayer=(key,title)=>{
+      if(!assets[key])return;
+      const use=el("button",title,"link");
+      use.dataset.register=key.split(".")[0];
+      use.type="button";
+      use.onclick=()=>{
+        if(state.busy)return;
+        $("action").value="study";
+        noQuestion();
+        $("format").value="text";
+        $("words").value="";
+        pick(new File([assets[key].file],key,{type:"application/octet-stream"}),true);
+        note(t("A new reading starts with this strip. The original stays in the previous answer.","已采用这条字形流重新阅读。原图仍保留在上一条回复中。"));
+      };
+      detail.append(use);
+    };
+    if(altered){
+      detail.append(el("p",t("The model changed the appearance of "+altered+" out of "+r.page.marks+" marks. Compare both strips before reusing them.",
+      "全页共 "+r.page.marks+" 个字形，其中 "+altered+" 个与模型的辨认结果外形不同。请对照原图后再使用。"),"caption"));
+      proof(detail,assets["view.png"],t("Page through the reader","模型辨认的整页字形"));
+    }
+    links(detail,assets,{"page.eqg":t("Save original glyphs","保存原始字形"),
+      ...(altered?{"view.eqg":t("Save reading","保存辨认字形"),"view.png":t("Save reading image","保存辨认图片")}:{})});
+    useLayer("page.eqg",t("Read the original marks again","用原始字形重新提问"));
+    if(altered)useLayer("view.eqg",t("Use the proposed reading","用辨认字形重新提问"));
   }
   if (r.page) proof(detail, assets["page.png"], t("Selected source", "已选资料"));
   if (r.transport) {
@@ -1207,6 +1604,7 @@ function addResult(parsed, label) {
   assets["reading.json"] = { ref: info };
   links(detail, assets, { ...more, "reading.json": t("Reading record", "阅读记录") });
   section.append(detail);
+  attachNotebook(section,r,assets,{base,answer,stop,ok,label,mode,title,seconds:parsed.seconds});
   show("hello", false);
   $("thread").append(section);
   state.cards = (state.cards || 0) + 1;
@@ -1319,7 +1717,7 @@ async function submit(event) {
     }
     const scope = {},
       obj = { question: q },
-      v = ["compose", "highlight", "navigate", "quote", "screen", "passage"].includes(mode) ? "" : $("volume").value;
+      v = ["compose", "highlight", "navigate", "quote", "screen", "passage", "study"].includes(mode) ? "" : $("volume").value;
     let pdf = null;
     if (state.ticket) {
       obj.room = "follow";
@@ -1332,8 +1730,8 @@ async function submit(event) {
         obj.scope = { edition: $("dictionary").value };
         if (!$("matching").hidden && $("suggest").checked) obj.scope.suggest = true;
       }
-      if (!["illustrate", "plates", "inquiry", "entry", "date"].includes(mode)) {
-        if (!v && !state.page && ["wide", "guided", "screenshot", "compose", "highlight", "navigate", "quote", "screen", "passage", "extract"].includes(mode))
+      if (!["short","illustrate", "plates", "inquiry", "entry", "date"].includes(mode)) {
+        if (!v && !state.page && ["wide", "guided", "screenshot", "compose", "highlight", "navigate", "quote", "screen", "passage", "study", "extract"].includes(mode))
           throw Error("source");
         if (v !== "") scope.book = v === "*" ? null : state.cap.books[Number(v)].name;
         if (!$("spreadRow").hidden && $("spread").value === "manual") {
@@ -1348,10 +1746,11 @@ async function submit(event) {
           if (!$("number").checkValidity()) throw Error("input");
           scope.page = Number($("number").value);
         }
+        if(mode==="study" && $("lineCamera")?.getAttribute("aria-pressed")==="true") scope.camera="lines";
         obj.scope = scope;
         if (state.page) {
-          if (["compose","highlight","navigate","quote","screen","passage"].includes(mode) && state.page.name.toLowerCase().endsWith(".pdf")) throw Error("input");
-          if (state.reference && !["compose","highlight","navigate","quote","screen","passage"].includes(mode)) scope.reference = state.reference;
+          if (["compose","highlight","navigate","quote","screen","passage","study"].includes(mode) && state.page.name.toLowerCase().endsWith(".pdf")) throw Error("input");
+          if (state.reference && !["compose","highlight","navigate","quote","screen","passage","study"].includes(mode)) scope.reference = state.reference;
           else if (state.page.name.toLowerCase().endsWith(".pdf")) pdf = state.page;
           else obj.page = await fileBody(state.page);
         }

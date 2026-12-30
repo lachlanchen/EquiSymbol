@@ -222,7 +222,10 @@ def _notice(record, decoded):
 
 def _money(record, files):
     """Verify all 24 pen paths, mode choices and the exact stream partition."""
-    if record["format"] != "EquiSymbol/Amounts/1" or record["reader"] not in ("outside", "set"):
+    if record["format"] != "EquiSymbol/Amounts/1" or record["reader"] not in (
+        "outside",
+        "set",
+    ):
         raise ReadingError("Different receipt reader")
     width, height = record["source"]["size"]
     names = ("subtotal", "tax", "total", "cash", "change")
@@ -309,6 +312,127 @@ def _money(record, files):
     return None, stop, stop == "assigned"
 
 
+def _study(record, files):
+    """Verify a complete turn, including the physical provenance of a quotation."""
+    row = record["reading"]
+    page = record["page"]
+    role = row["action"]
+    mapping = row.get("view")
+    changed = row.get("changed")
+    if not (
+        isinstance(changed, list)
+        and all(
+            isinstance(i, int) and not isinstance(i, bool) and 0 <= i < page["marks"]
+            for i in changed
+        )
+        and sorted(set(changed)) == changed
+        and bool(mapping) == bool(changed)
+    ):
+        raise ReadingError("Invalid change list for the page")
+    if changed:
+        if not (
+            page["marks"] == mapping["marks"] == len(mapping["boxes"])
+            and files.get("view.eqg")
+            and files.get("view.png")
+            and sha256(files["view.eqg"]).hexdigest()
+            == mapping["packet"]
+            != page["packet"]
+            and sha256(files["view.png"]).hexdigest() == mapping["png"]
+        ):
+            raise ReadingError("Different layer or count of visible marks")
+    elif "view.eqg" in files or "view.png" in files:
+        raise ReadingError("Unexpected proposed view")
+    location = row.get("evidence")
+    n = record["number"]
+    if not (
+        record["format"] == "EquiSymbol/Study/1"
+        and row["number"] == row["turn"] == n
+        and n in range(1, 129)
+        and record["ready"] is (n < 128)
+        and record["follow"] is (n > 1)
+        and role in ("declined", "quote", "learned")
+        and record["stop"] == role
+        and record["complete"] is (role != "declined")
+        and page["packet"] == row["page"]
+        and record["question"] == row["question"]
+        and 1 <= row["page_marks"] == page["marks"] <= 4096
+    ):
+        raise ReadingError("Incomplete document conversation")
+    for name, obj, limit in (
+        ("page", page, 4096),
+        ("question", row["question"], 256),
+        ("source", row["source"], 96),
+        ("answer", row["answer"], 96),
+    ):
+        raw = files.get(name + ".eqg")
+        pic = files.get(name + ".png")
+        if not (
+            raw
+            and pic
+            and sha256(raw).hexdigest() == obj["packet"]
+            and sha256(pic).hexdigest() == obj["png"]
+            and 1 <= obj["marks"] == len(obj["boxes"]) <= limit
+        ):
+            raise ReadingError("Missing visual evidence")
+    if role == "quote":
+        if not location:
+            raise ReadingError("No citation for quotation")
+        a, b = location["start"], location["stop"]
+        if not (
+            0 <= a < b <= page["marks"]
+            and b - a == row["source"]["marks"]
+            and location["boxes"] == page["boxes"][a:b]
+            and files.get("page-marked.png")
+            and files.get("context.png")
+            and sha256(files["context.png"]).hexdigest() == location["preview"]
+        ):
+            raise ReadingError("The quotation does not point to this page")
+    elif location is not None or row["source"]["packet"] != row["answer"]["packet"]:
+        raise ReadingError("A learned answer cannot claim a page citation")
+    entry = row.get("support")
+    capture = row.get("capture")
+    if (
+        row.get("network") in ("printed", "motion")
+        and row.get("question_format") == "image"
+    ):
+        if not (
+            capture
+            and 1
+            <= capture["marks"]
+            == len(capture["boxes"])
+            == row["question"]["marks"]
+            <= 256
+            and all(
+                files.get("query-capture." + ext)
+                and sha256(files["query-capture." + ext]).hexdigest() == capture[key]
+                for ext, key in [("png", "png"), ("eqg", "packet")]
+            )
+        ):
+            raise ReadingError("The original question was lost")
+    elif capture or {"query-capture.png", "query-capture.eqg"}.intersection(files):
+        raise ReadingError("Unexpected question capture")
+    if row.get("network") in ("cited", "printed"):
+        if not entry:
+            raise ReadingError("The reader has no proposed supporting region")
+        start, end = entry["start"], entry["stop"]
+        strip = entry["stream"]
+        if not (
+            0 <= start < end <= page["marks"]
+            and end - start == strip["marks"] <= 256
+            and page["boxes"][start:end] == entry["boxes"]
+            and files.get("page-support.png")
+            and sha256(files["page-support.png"]).hexdigest() == entry["preview"]
+            and files.get("support.eqg")
+            and sha256(files["support.eqg"]).hexdigest() == strip["packet"]
+            and files.get("support.png")
+            and sha256(files["support.png"]).hexdigest() == strip["png"]
+        ):
+            raise ReadingError("Proposed source region does not match its visual files")
+    elif entry is not None:
+        raise ReadingError("Unexpected support field")
+    return row["answer"]["text"], role, record["complete"]
+
+
 def _checked(response):
     record = response["record"]
     files = response["files"]
@@ -335,10 +459,12 @@ def _checked(response):
     mode = record["mode"]
     answer = None
     stem = "answer"
-    if mode == "discuss":
+    if mode in ("discuss", "short"):
         a = record["answer"]
         stem = "written"
         answer, stop, complete = a["text"], a["stop"], a["valid"]
+    elif mode == "study":
+        answer, stop, complete = _study(record, decoded)
     elif mode == "receipt":
         answer, stop, complete = _money(record, decoded)
     elif mode in ("quote", "screen", "passage"):
@@ -580,6 +706,15 @@ class Reply:
                 else {}
             ),
             **(
+                dict(
+                    previous=self.record["reading"]["previous"],
+                    location=self.record["reading"]["evidence"],
+                    network=self.record["reading"]["network"],
+                )
+                if self.record["mode"] == "study"
+                else {}
+            ),
+            **(
                 {"amounts": self.record["values"]}
                 if self.record["mode"] == "receipt"
                 else {}
@@ -743,6 +878,7 @@ class Reader:
         compare_pages=False,
         edition=None,
         suggest=False,
+        lines=False,
     ):
         if document is not None and book is not None:
             raise ValueError("Choose one document or library scope")
@@ -814,6 +950,12 @@ class Reader:
             )
         if suggest:
             scope["suggest"] = True
+        if not isinstance(lines, bool):
+            raise ValueError("Expected a boolean camera switch")
+        if lines:
+            if mode != "study" or scope or "page" not in obj:
+                raise ValueError("Use the line camera with a study document")
+            scope["camera"] = "lines"
         if scope:
             obj["scope"] = scope
         return self._turn(obj, pdf)
@@ -853,12 +995,14 @@ def main(argv=None):
         choices=(
             "auto",
             "discuss",
+            "short",
             "wide",
             "guided",
             "screenshot",
             "compose",
             "quote",
             "passage",
+            "study",
             "receipt",
             "screen",
             "highlight",
@@ -883,6 +1027,11 @@ def main(argv=None):
         "--book", help="A library name or '*' to search all installed books"
     )
     doc.add_argument("--edition", help="Dictionary or historical edition")
+    parser.add_argument(
+        "--lines",
+        action="store_true",
+        help="Read a clear English screenshot with --mode study on an --all server",
+    )
     parser.add_argument(
         "--suggest",
         action="store_true",
@@ -914,7 +1063,15 @@ def main(argv=None):
         action="append",
         default=[],
         metavar="QUESTION",
-        help="Ask another question on this page after a discuss reply",
+        help="Ask another question on the same page. Repeat in conversation order.",
+    )
+    parser.add_argument(
+        "--follow-file",
+        dest="follow",
+        action="append",
+        metavar="IMAGE",
+        type=Path,
+        help="Follow up with a PNG or EQG question. May be interleaved with --follow.",
     )
     parser.add_argument(
         "--out",
@@ -940,6 +1097,8 @@ def main(argv=None):
                             "compose",
                             "quote",
                             "passage",
+                            "study",
+                            "line_camera",
                             "receipt",
                             "screen",
                             "highlight",
@@ -969,6 +1128,7 @@ def main(argv=None):
                 supplied
                 or args.document is None
                 or args.follow
+                or args.lines
                 or args.suggest
                 or args.page is not None
                 or args.pages
@@ -1007,6 +1167,7 @@ def main(argv=None):
                     compare_pages=args.compare_pages,
                     edition=args.edition,
                     suggest=args.suggest,
+                    lines=args.lines,
                 )
             )
             out = {}
