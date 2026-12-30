@@ -68,7 +68,7 @@ def score(net, array, n):
 
 def _attend(reader, view):
     return tuple(
-        reader.system.attention.read(part, *args) for part, *args in view.fields()
+        reader.system.attention.read(part, *args) for part, args in view.fields()
     )
 
 

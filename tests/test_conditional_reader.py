@@ -182,3 +182,12 @@ def test_paired_draws_are_constant_on_cloned_differences():
     scores, rep = grade.estimates("coqa", test)
     assert scores["packed-full"]["loss"] == 20 and np.allclose(rep["packed-full"], -0.4)
     assert np.array_equal(rep["full-motion"], np.zeros(10000))
+
+
+def test_local_tuple_reaches_all_four_attention_inputs():
+    def read(window, visual, rows, details, q):
+        return window, visual, rows, details, q
+
+    reader = NS(system=NS(attention=NS(read=read)))
+    view = NS(fields=lambda: iter([("left", (1, 2, 3, 4)), ("right", (5, 6, 7, 8))]))
+    assert r._attend(reader, view) == (("left", 1, 2, 3, 4), ("right", 5, 6, 7, 8))
