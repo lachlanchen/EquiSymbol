@@ -117,3 +117,16 @@ def test_files_and_argument_contract(tmp_path):
         ["--page", "a", "--page", "b", "--ask", "x", "--out", str(tmp_path / "new")]
     )
     assert len(a.page) == 2
+
+
+def test_actual_pdf_page_removal():
+    from io import BytesIO
+    from research.without_page.delivery import shorten
+    from equisymbol.document_eye import library
+
+    a, b, c = (Image.new("RGB", (127, 129), name) for name in ("blue", "green", "red"))
+    data = BytesIO()
+    a.save(data, "PDF", save_all=True, append_images=[b, c])
+    shortened = shorten(data.getvalue(), 2)
+    with library.pdf(shortened) as doc:
+        assert len(doc) == 2
