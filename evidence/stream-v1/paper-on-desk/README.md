@@ -6,6 +6,8 @@ The first whole-paper transfer missed its qualification criterion. The reader op
 
 The source is the development portion of [QASPER](https://aclanthology.org/2021.naacl-main.365/) and corresponding PDF editions from [arXiv](https://arxiv.org/). These questions were already studied with [supplied paragraph boundaries](../scientific-reading/). The inputs here are new. No labels or PDF character data enter the reader. It renders 475 pages, finds 10,853 blocks, loses 173 of them and proposes 1,304,165 marks. Both actual rankers searched the same observed glyphs. The learned 4,737-parameter ranker uses a separate optical and language model. We repeated the scoring with each paper's next different question on the 144 eligible questions.
 
+The region test uses the first five passages. The page test uses the first five distinct pages in the full ranking. Multiple high-ranked passages on one page can change which pages are eligible.
+
 | Input and ranker | Questions | Region at one | Region within five | Page within five | Exact short answer | Answer and its annotator's evidence at one |
 |---|---:|---:|---:|---:|---:|---:|
 | Original pixels, Match | 148 | 2 | 4 | 24 | 13 | 1 |
