@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from equisymbol.reading_on import filter as law
 
-from . import learning as l, reference, study as s
+from . import accelerator, learning as l, reference, study as s
 
 
 def verify_scan(allowed, width):
@@ -86,7 +86,7 @@ def confirm(lesson, packet, model):
 
 
 def main(pin):
-    start = s.start("preflight", *l.dependencies(), gpu=True)
+    start = accelerator.start("preflight", *l.dependencies(), gpu=True)
     data = s.read("materials", pin)
     assert data["verified"]
     scan = [

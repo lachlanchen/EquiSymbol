@@ -11,6 +11,7 @@ from safetensors.torch import load_file, save_file
 
 from . import learning as l, study as s
 from .study import c
+from . import accelerator
 
 TABLES = "weights.safetensors"
 LEDGER = "steps.jsonl"
@@ -19,7 +20,7 @@ LEDGER = "steps.jsonl"
 def run(previous, arm):
     assert arm in ("restart", "continue")
     carry = arm == "continue"
-    start = s.start(
+    start = accelerator.start(
         arm,
         *l.dependencies(),
         s.path("preflight"),
