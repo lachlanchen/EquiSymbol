@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+here="$(dirname "$(readlink -f "$0")")"
+export PATH="$HOME/miniconda3/bin:/usr/local/bin:/usr/bin:/bin"
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES-0}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1
+exec python3 -E -B -c '
+import sys
+sys.path[:1] = [sys.argv.pop(1)]
+sys.argv[0] = "ilm-trace"
+from equisymbol.answer_trace import main
+main()
+' "$(dirname "$here")" "$@"
