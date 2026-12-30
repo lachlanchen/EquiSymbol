@@ -1,0 +1,13 @@
+# Can the reader answer questions about its own reports?
+
+An application should let a reader move between a pictured page, an identified version of that page and a new question about it. The [release check](protocol.md) compares answers on a fixed panel from SQuADShifts. Here we use six separate public passages that can be shared in full. A user can try the same inputs, inspect each answer and ask different questions.
+
+## Example selection
+
+Use the opening paragraphs of six technical reports in this repository. Remove Markdown markup. Keep spelling, punctuation and word order. Use the passages, hashes, questions, order and literal short answers in [questions.json](questions.json), fixed before any reading. Every question is about the content of a source written after the answering network was trained. All six are English documents about our own technical work. Authors wrote the questions after reading them. The twelve answers are for checking the examples, with no claim of transfer to a population.
+
+## Four routes into one reader
+
+Use the actual **study-only** release and the regular client. Start each route and each passage from a new conversation. Run two questions in order in that session. Use typed input, native token IDs, and the actual EQG files from the typed responses. Compare all recovered input and answer packet hashes on these three paths. Also submit the page and both questions as independent PNG files captured from a browser. Use the default sans serif browser face for questions and a serif face for passages at ordinary desktop size. These screens test a different route and need not give the same answers. Count exact agreement after case folding, trimming whitespace and removing a single trailing sentence stop. Keep decimals intact. Show every result, including refusals and failures. Neither the answers nor their lengths enter the request. Keep the expected values out of production code.
+
+Repeat on one CPU and on one graphics card. Save every returned GPU answer and source strip in the picture condition. Choose the first exact pictured answer for a public screenshot and the first miss to show a limitation. Mark this selection, include the input files, and disclose the total with each example. If there is no such answer, omit the associated display. Do not modify the question, change the model or rerun a page for a better answer. Verify browser and command-line display against the regular client. All original images in this example are reproducible public project materials. One server and one local client on separate CPU cores, no swap, up to one GPU. Allow 20 GiB and 7 GiB host memory, 30 minutes per device and one GiB of disk.
