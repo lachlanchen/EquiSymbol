@@ -147,8 +147,17 @@ def render(text, path, pts, rng):
     return frame, w
 
 
+FALLBACKS = (
+    ROOT / "truetype/noto/NotoNaskhArabic-Regular.ttf",
+    ROOT / "truetype/dejavu/DejaVuSans.ttf",
+    ROOT / "opentype/noto/NotoSansCJK-Regular.ttc",
+)
+
+
 def inputs():
     return [
+        *FALLBACKS,
+        s.A / "blank.md",
         s.R / "strips.py",
         "equisymbol/line_alphabet.py",
         "equisymbol/visual_terms.py",
@@ -162,6 +171,7 @@ def main(pin):
     assert pin == RULE and __debug__
     cv2.setNumThreads(1)
     fa = faces()
+    blank = []
     t, b = s.begin("strips", *inputs(), *(p for p, _ in fa))
     sources = list(fields())
     codes = a.codes()
@@ -182,7 +192,21 @@ def main(pin):
                 path = fa[font_key][0]
                 size = int(rng.integers(14, 36))
                 left, part = phrase_pick(text, rng)
-                picture, width = render(part, path, size, rng)
+                try:
+                    picture, width = render(part, path, size, rng)
+                except ValueError as err:
+                    if str(err) != "Missing or truncated print":
+                        raise
+                    for fallback in FALLBACKS:
+                        try:
+                            picture, width = render(part, fallback, size, rng)
+                            blank.append(dict(ordinal=i, font=fallback.name))
+                            break
+                        except ValueError as ex:
+                            if str(ex) != "Missing or truncated print":
+                                raise
+                    else:
+                        raise
                 v = [codes.get(ch, a.UNREGISTERED) for ch in part]
                 y[i, : len(v) + 1] = [len(v), *v]
                 counts.update(v)
@@ -228,6 +252,14 @@ def main(pin):
         marks=sum(counts.values()),
         types=len(counts),
         unknown=counts[a.UNREGISTERED],
+        font_changes=blank,
+        earlier=dict(
+            failed_stage="empty strip",
+            wall_s_rounded=114,
+            cpu_seconds=114.25298,
+            peak_bytes=2029461504,
+            swap_bytes=0,
+        ),
         histogram={str(k): v for k, v in counts.items()},
         seed=SEED,
     )

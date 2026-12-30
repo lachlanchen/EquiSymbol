@@ -1,0 +1,5 @@
+# Empty line image during preparation
+
+The first training-strip build stopped before producing the index or any training weight. The log's SHA-256 is `26326f0e01ad7c0b44f612bd05ac01a700906a0d5c0f8db629ed37ee507657ec`. Replaying the random draw sequence located a 32-character training fragment in Arabic script at zero-based draw 77,162. Liberation Serif Italic produced no ink. A blank picture for a nonempty line would give false supervision.
+
+Before the replacement build, retain the exact same text, target codes, order, sizes and random augmentation draws. Only where the chosen font fails the whole-line check, try Noto Naskh Arabic, DejaVu Sans, then the local CJK face. Save each actual font choice and occurrence index. Outside the ASCII inventory the target remains the unregistered-shape class. This handles a failed raster. It supplies no evidence of Arabic character recognition or of complete font coverage for individual marks on mixed lines. Count costs of the failed preparation separately from the completed course.
