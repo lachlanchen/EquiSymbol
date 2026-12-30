@@ -1,0 +1,23 @@
+# Can the reader stop looking before it opens all five pages?
+
+The [five-page comparison](../reading-evidence/) improved the answer and its citation on nine books. It also added a median 4.80 seconds of checking. A linear penalty in log rank cannot certify a decision with an unread candidate if that page's evidence score is unrestricted. Change the evidence distribution once and exploit a bound which holds even for the most favourable unread sheet. The preceding aggregate outcomes are known. This is a further study on the same questions.
+
+## Assumption and decision
+
+Let $m$ be the mean of the two signed letter logit differences from the existing comparison. Assume a nominal evidence likelihood ratio $\exp m$. In a search for a single annotated page, a distractor can also discuss the answer. Replace the reference likelihood of a distractor by a mixture of an ordinary distractor and an evidence-bearing page with weight $\rho$. This gives a bounded ratio $\exp m/(1-\rho+\rho\exp m)$. It is a model of the choice problem. Neither the calibration nor the mixing weight has been measured.
+
+Use $\rho=1/16$ throughout, fixed as a sensitivity of one in sixteen to a second plausible page. Keep the original reciprocal-rank factor. After division by the constant ceiling $1/\rho$, compare
+
+$$s_j=\frac{1}{j(1+15\exp(-m_j))}.$$
+
+Visit candidates in rank order, retaining the earlier rank on a tie. Stop as soon as the incumbent score is at least $1/(k+1)$ after $k$ pages, or at the end. Use a stable logistic formula at finite margins. Check the choice independently by evaluating all five scores. The bound is exact for this modified score. The winner of the earlier unbounded rule may differ. Prove the stopping condition and the direction in which growing contamination can move a choice. Verify how many paired image calls disappear. Report timing of included calls from the archive as a replay estimate, separately from end-to-end time.
+
+## Comparison
+
+Keep all 72 book requests and 112 longer document requests from the [original protocol](../reading-evidence/protocol.md), including three impossible addresses. Use the original five page ranks. Check all recorded score margins and actual page hashes. Verify both the original and alternate-question lists and apply the same stopped rule to each, always answering the original question. Freeze decisions on all cases before looking up corresponding output words. An answer from the earlier comparison can transfer only at identical request, question picture and page picture. For any additional address, use the identical 8B Ink procedure to produce a new answer, never a reference answer. Independently verify returned glyphs and endings. Count all failed answers as misses.
+
+For each population compare the stopped selector to the earlier full rule, to the first suggestion, and to the stopped rule with displaced questions. Preserve the same page, answer and joint definitions. Use 10,000 paired PCG64 draws, seed 30270104, resampling questions within each book and whole documents with equal document weight on reports. Report percentile 95% intervals. Primary test on books. Require a mean saving of at least 40% of the five double-order votes, zero differences with exhaustive search under the bounded rule, and a joint-accuracy lower limit strictly above −3 percentage points against the original five-page rule and strictly positive against the other two controls. Require the same accuracy and vote criteria and a majority joint rate for any report recommendation. Retain the full option. Do not select another mixture weight from outcomes.
+
+For live use reissue all 72 real book requests to the local room through the standard client, via the full comparator and also via the stopped method if eligible. Check each picture, rank, logit, final choice, saved output and stop against the sealed readings. Count both disagreement and latency across actual calls, including failures. Require exact page and returned stream agreement with each method's own released results on all 72 requests for deployment, and require a lower median elapsed client time for the optional faster method. Report discrepancies without silently replacing earlier answers. No speed claim for attached documents or free chat.
+
+One GPU task at a time with at most one RTX 4090 D, up to 20 GiB server memory and a separate client limited to 7 GiB. Use one CPU per worker. Offline CPU checks have at most 11 GiB for one hour. Allow two hours per GPU stage, zero process swap, at most 4 GiB extra storage and no new training. Keep user books, titles beyond their existing identifier, images, individual scores and responses private.
