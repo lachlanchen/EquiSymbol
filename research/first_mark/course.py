@@ -25,11 +25,15 @@ def make(materials):
         return "".join(book.letters[i - 1] for i in ids)
 
     rows = []
-    ids = set()
+    ids = Counter()
+    examples = set()
     stats = Counter()
     for i, r in enumerate(prior.records(origin, "sources/train.jsonl.gz")):
-        assert r["id"] not in ids and r["group"] == "train"
-        ids.add(r["id"])
+        # Six published ids occur twice on different requests. Preserve both
+        # original positions and require distinct complete training examples.
+        assert r["group"] == "train"
+        ids[r["id"]] += 1
+        examples.add((r["passage"], r["question"], r["answer"]))
         story = passage(r["passage"])
         q = passage(r["question"])
         target = r["answer"]
@@ -46,7 +50,9 @@ def make(materials):
         stats["target"] += len(actions)
         stats["max_prompt"] = max(stats["max_prompt"], len(prompt))
         stats["max_answer"] = max(stats["max_answer"], len(actions))
-    assert len(rows) == s.TRAIN
+    assert len(examples) == len(rows) == s.TRAIN
+    stats["distinct_ids"] = len(ids)
+    stats["repeated_ids"] = sum(n > 1 for n in ids.values())
     files = {s.COURSE: c.rows(s.W / s.COURSE, rows)}
     stats["examples"] = len(rows)
     available = set(book.starts) - {book.space}
