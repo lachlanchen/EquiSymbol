@@ -1,0 +1,83 @@
+"""Immutable inputs and one-shot resource checks for rationale prediction."""
+
+import os
+from pathlib import Path
+
+from research.turn_memory import study as previous
+from research.turn_memory.study import c, energy
+
+NAME = "marked-evidence"
+R = Path("research/marked_evidence")
+A = c.BASE / NAME
+W = c.HOME / NAME
+PLAN = "91f71fd173d099435578826dae6590b4b1bd280b80c830f9df942904ca8446af"
+TREATMENTS = ("flat", "root")
+READERS = ("words", *TREATMENTS)
+MEDIA = ("clean", "typed", "substitute")
+SEED = 30270104
+INK = "equisymbol/marked_support.py"
+
+
+def path(stage):
+    return A / (stage + ".json")
+
+
+def begin(stage, *more, gpu=False):
+    t = c.start()
+    os.umask(0o077)
+    assert not path(stage).exists()
+    assert int(c.cost(t)["memory.max"]) <= (20 if gpu else 11) << 30
+    assert os.getenv("CUDA_VISIBLE_DEVICES", "") in (("0",) if gpu else ("-1", ""))
+    W.mkdir(parents=True, exist_ok=True, mode=0o700)
+    assert W.is_dir() and W.stat().st_uid == os.getuid()
+    assert not W.is_symlink() and W.stat().st_mode & 0o077 == 0
+    if gpu:
+        import torch
+
+        assert torch.cuda.device_count() == 1 and "4090" in torch.cuda.get_device_name(
+            0
+        )
+        torch.cuda.set_per_process_memory_fraction(0.94, 0)
+        torch.set_num_threads(1)
+        torch.set_float32_matmul_precision("high")
+        torch.backends.cudnn.benchmark = False
+    b = c.pins(
+        [
+            R / "__init__.py",
+            R / "study.py",
+            c.check(A / "protocol.md", PLAN),
+            "research/visual_dialogue/common.py",
+            "research/ink_span/study.py",
+            previous.R / "study.py",
+            *more,
+        ]
+    )
+    return t, b
+
+
+def read(stage, pin):
+    d = c.read(path(stage), pin)
+    assert d["stage"] == stage and d["bindings"][str(A / "protocol.md")] == PLAN
+    c.verify(d["bindings"])
+    return d
+
+
+def finish(stage, t, b, *, board=None, **values):
+    if board is not None:
+        v = energy.measure(board)
+        assert v["allocated"] < 23 << 30
+        values["board"] = v
+    c.verify(b)
+    cost = c.cost(t)
+    assert cost["memory.swap.peak"] == "0"
+    out = c.save(path(stage), dict(stage=stage, bindings=b, cost=cost, **values))
+    read(stage, out)
+    print(stage, out, flush=True)
+
+
+def file(doc, k):
+    return c.check(W / k, doc["files"][k])
+
+
+def rows(doc, k):
+    return c.consume(W / k, doc["files"][k])
