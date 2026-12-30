@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Read a paper · EquiSymbol</title>
+    <link rel="stylesheet" href="/papers.css" />
+    <script src="/papers.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><svg viewBox="0 0 40 40" aria-hidden="true" width="38" height="38">
+          <rect x="1" y="1" width="38" height="38" rx="9" fill="#15594a" />
+          <path
+            d="M9 11h9l2 2v17l-2-2H9zM31 11h-9l-2 2v17l2-2h9z"
+            stroke="white"
+            stroke-width="1.6"
+            fill="none"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 16h5m-5 5h5m6-4h5m-5 5h5"
+            stroke="#f5c67a"
+            stroke-width="2"
+          /></svg
+        >EquiSymbol</a
+      >
+      <nav>
+        <a href="/" data-zh="对话">Conversation</a
+        ><a href="/desk" data-zh="阅读台">Reading desk</a
+        ><a href="/papers" aria-current="page" data-zh="阅论文">Papers</a
+        ><a href="/library" id="books" hidden data-zh="书架">Library</a>
+      </nav>
+      <button type="button" id="lang">中文</button>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1 data-zh="在论文中找依据">Read a paper</h1>
+          <p data-zh="用英文提问。先查看原文和所在页，再核对模型的简短回答。">
+            Ask in English. Inspect the printed passages and their pages before
+            relying on a short answer.
+          </p>
+        </div>
+        <span class="local" id="local" role="status">…</span>
+      </div>
+      <form id="form">
+        <fieldset id="controls" disabled>
+          <legend class="sr" data-zh="检索与阅读">Read and search</legend>
+          <div class="flow">
+            <section>
+              <div class="row">
+                <label id="sourceLabel" for="paper" data-zh="资料"
+                  >Document</label
+                ><select id="srcMode" aria-labelledby="sourceLabel">
+                  <option value="file" data-zh="本地文件">Local file</option>
+                  <option value="text" data-zh="粘贴文字">Paste text</option>
+                  <option value="ids" data-zh="符号编号">Native IDs</option>
+                </select>
+              </div>
+              <div id="drop">
+                <input
+                  class="sr"
+                  id="paper"
+                  type="file"
+                  accept=".pdf,.txt,.md,.eqg,.png,.jpg,.jpeg,.webp,.tiff,.bmp"
+                />
+                <label for="paper" class="pick"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 30 32"
+                    width="31"
+                    height="32"
+                  >
+                    <path
+                      d="M6 2h12l6 6v22H6zm12 1v6h5M10 15h10m-10 5h7m-7 5h10"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"
+                      stroke-width="1.7"
+                    />
+                  </svg>
+                  <span
+                    ><strong id="filename" data-zh="选择或拖入文件"
+                      >Choose or drop a file</strong
+                    ><small data-zh="可信的 PDF、图片、纯文本或 EQG 字形流"
+                      >Trusted PDF, image, text or EQG glyph stream</small
+                    ></span
+                  ></label
+                >
+              </div>
+              <textarea
+                id="source"
+                rows="4"
+                aria-labelledby="sourceLabel"
+                hidden
+              ></textarea>
+              <div class="ranges" id="limits" hidden>
+                <label
+                  ><span data-zh="从第">First page</span>
+                  <input
+                    id="first"
+                    inputmode="numeric"
+                    type="number"
+                    min="1"
+                    placeholder="1"
+                /></label>
+                <label
+                  ><span data-zh="到第">Last page</span>
+                  <input id="last" inputmode="numeric" type="number" min="1"
+                /></label>
+              </div>
+              <small id="reuse"></small>
+            </section>
+            <section>
+              <div class="row">
+                <label for="query" id="qLabel" data-zh="问题">Question</label
+                ><select id="qMode" aria-labelledby="qLabel">
+                  <option value="text" data-zh="输入文字">Type text</option>
+                  <option value="file" data-zh="图片或字形">
+                    Image or glyphs
+                  </option>
+                  <option value="ids" data-zh="符号编号">Native IDs</option>
+                </select>
+              </div>
+              <textarea id="query" aria-labelledby="qLabel" rows="3"></textarea>
+              <input
+                id="qFile"
+                aria-labelledby="qLabel"
+                type="file"
+                accept=".png,.jpg,.jpeg,.webp,.bmp,.eqg,.txt,.md"
+                hidden
+              />
+              <label class="check" id="aux" hidden
+                ><input type="checkbox" id="compose" /><span
+                  data-zh="另请本地千问模型综合五段原文"
+                  >Also ask local Qwen to use all five passages</span
+                ></label
+              >
+            </section>
+          </div>
+          <div class="actions">
+            <button class="primary" id="read" data-zh="查找原文" type="submit">
+              Find passages
+            </button>
+            <button id="clear" type="button" data-zh="清除阅读内容">
+              Clear session
+            </button>
+            <span id="notice" aria-live="polite"></span>
+          </div>
+        </fieldset>
+      </form>
+      <p id="alert" role="alert" hidden></p>
+      <section id="output" aria-live="off" hidden>
+        <div class="summary">
+          <h2 tabindex="-1" id="heading" data-zh="相关段落">
+            Relevant passages
+          </h2>
+          <span id="stats"></span>
+        </div>
+        <p id="observed" class="recognition"></p>
+        <div id="answers"></div>
+        <div id="readings"></div>
+        <div id="marks"></div>
+      </section>
+      <aside id="hints">
+        <h2 data-zh="适用范围">Scope</h2>
+        <p
+          data-zh="适合印刷清晰的英文文章。模型在此电脑上直接读取页面图像，不读取 PDF 的文字层。多栏、表格、公式或陌生字体可能会导致漏读。所有位置都可对照原图核实。"
+        >
+          Best with clear English print. The reader works locally from page
+          pixels and ignores PDF text layers. Columns, tables, equations and
+          unfamiliar fonts can cause missed words. Check a proposed reading
+          against its source.
+        </p>
+        <p
+          data-zh="最多 256 页或 256 MiB。大文件请指定页码范围。按页面在文件中的顺序计数。首问需要时间建立索引，同一文件还可以继续提问。"
+        >
+          Use up to 256 pages and 256 MiB. For a dense document, select a
+          shorter page range. Pages count from the start of the file. Indexing
+          takes time on the first question. Ask more questions without reopening
+          the file.
+        </p>
+      </aside>
+    </main>
+  </body>
+</html>
