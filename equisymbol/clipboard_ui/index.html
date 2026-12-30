@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EquiSymbol · Quick Read</title>
+<link rel="stylesheet" href="/reader.css">
+<script defer src="/reader.js"></script>
+</head>
+<body>
+<header class="mast">
+<div class="brand"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="11"/><path d="M10 11H28M10 19H21M10 27H28M27 16V22"/></svg>EquiSymbol</div>
+<div class="actions"><span id="connection" data-t="offline">Starting…</span><button id="language" class="text" type="button" lang="zh">中文</button></div>
+</header>
+<main>
+<div class="title"><h1 data-t="title">Ask a page</h1><button type="button" class="text" id="reset" data-t="reset">Clear both</button></div>
+<form id="desk">
+<section class="source">
+<div class="top"><h2><span>01</span><label for="page" data-t="page">Page</label></h2>
+<div><button id="page-remove" type="button" class="text" data-t="remove" hidden>Remove</button><button id="page-edit" type="button" class="text" data-t="edit" hidden>Edit</button><button id="page-pick" type="button" class="small" data-t="open">Choose file</button></div></div>
+<div class="entry" id="page-box">
+<input id="page-file" type="file" accept=".txt,.png,.jpg,.jpeg,.webp,.eqg,.eqw,.json" hidden>
+<textarea id="page" spellcheck="false" dir="auto" maxlength="8192" placeholder="Paste a passage or screenshot here, or drop a page." data-p="passage"></textarea>
+<figure id="page-preview" hidden><img alt="Page" hidden><figcaption></figcaption></figure>
+</div>
+<div class="below"><span data-t="formats">Text, image, EQG, EQW or ID list</span><span id="page-size"></span></div>
+<div id="sheet" hidden><button type="button" class="enlarge" id="see"><img id="viewport" alt="Page as read"></button><div class="below"><span id="view-note" data-t="view">Page as read</span><button id="zoom" type="button" class="text" data-t="zoom">Enlarge</button></div></div>
+</section>
+<div class="right">
+<section class="request">
+<div class="top"><h2><span>02</span><label for="question" data-t="question">Question</label></h2>
+<div><button id="question-remove" type="button" class="text" data-t="remove" hidden>Remove</button><button id="question-pick" type="button" class="small" data-t="open">Choose file</button></div></div>
+<div class="entry" id="question-box">
+<input id="question-file" type="file" accept=".txt,.png,.jpg,.jpeg,.webp,.eqg,.eqw,.json" hidden>
+<textarea id="question" dir="auto" maxlength="2048" data-p="ask" placeholder="Ask one short question about the page."></textarea>
+<figure id="question-preview" hidden><img alt="Question" hidden><figcaption></figcaption></figure>
+</div>
+<div class="buttons"><span id="question-size"></span><button type="submit" id="send" disabled><span data-t="read">Read page</span><span aria-hidden="true">↗</span></button></div>
+<div id="notice" role="status" hidden></div>
+</section>
+<section class="result" aria-label="Answer" aria-live="polite">
+<div class="top"><h2><span>03</span><span data-t="reply">Answer</span></h2><span id="engine"></span></div>
+<div id="empty" data-t="empty">The answer will appear here. Each question starts a new reading.</div>
+<div id="result" hidden>
+<div id="word" dir="auto"></div><p class="explain" id="basis"></p>
+<div id="pictures"></div>
+<div class="bottom"><span id="elapsed"></span><a id="record" download="reading.json" data-t="record">Reading record</a></div>
+</div>
+</section>
+</div>
+</form>
+<footer><span data-t="help">Answers can be wrong. Compare them with the page before using them.</span><span data-t="local">Read on this computer</span></footer>
+</main>
+<dialog id="focus" aria-label="Page image"><button type="button" class="small" id="close" data-t="close">Close</button><div><img alt="Page"></div></dialog>
+</body></html>
