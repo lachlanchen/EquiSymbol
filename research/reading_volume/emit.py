@@ -46,7 +46,7 @@ def dependencies(pin, camera):
         c.check(eyes.path("restore"), camera),
         *audit.files(lenses["training"]["table"]),
         c.check(root / "reader.json", engine.old.ROOT),
-        c.check(root.parent / "scientific-reading/match.safetensors", engine.old.MATCH),
+        c.check(c.HOME / "scientific-reading/match.safetensors", engine.old.MATCH),
         surface.s.R / "emit.py",
         "radial/stream_folio.py",
         *("equisymbol/" + name + ".py" for name in (*surface.SOURCES, *ADDED)),
