@@ -1,0 +1,13 @@
+# Moving an address through a change of view
+
+[Kernel record](kernel.json) · [Proofs](../../../research/formal/WindowInk.lean) · [Writer](../../../equisymbol/continuing_ink.py) · [Checks](../../../tests/test_continuing_ink.py)
+
+Suppose a long page has to be read in overlapping windows. A site can have several local descriptions. Each description maps back to one address on the page. This map also keeps the special state for a letter drawn by the writer. The model needs one mass per physical position. That is different from one mass per letter shape. Several positions can have the same shape and different neighbours.
+
+Let \(f:V\to H\) be the map from descriptions to addresses. Pool a vector by summing over the fibres of \(f\). A sufficient condition for keeping exactly the same response probabilities is the following. From each description, the sum of transition weights into the descriptions of any destination must equal the transition weight between the corresponding addresses. The weights may include an observation of a particular next letter. This is the finite-state lumpability condition applied separately at each prefix.
+
+The Lean result **seam** gives two conditions that imply this property for the moving writer. Fresh weights must pool to the desired fresh distribution. Taking a step in a view must lead to the same physical address as stepping on the whole page. A view ending in the middle of a word fails that second condition if it forces a reset there. With one representative per physical site, **owned** establishes the first condition. A gap between the question and its passage is an intentional reset. Overlap between neighbouring windows is not.
+
+**filter**, **same_likelihood** and **same_posterior** show that pooling commutes with the update and with conditioning on the same positive-probability observation. **all_steps** iterates the identity for an arbitrary list of kernels. The **volume** identity then gives the same probability for a whole stopped answer. A different context vector can of course change the fresh predictions themselves. The result does not make independently encoded windows equivalent to a full-page attention layer.
+
+Training inverts each view's ownership map once. Inference concatenates the owned slices instead. The numerical fixtures compare both on the original window schedule through a 4,096-mark page with a 256-mark question, and force a winning continuation across an overlap. They also test the opposite case at the field boundary. The formal statement concerns the address law over real numbers. The implementation tests concern these two concrete assembly algorithms and finite precision.
