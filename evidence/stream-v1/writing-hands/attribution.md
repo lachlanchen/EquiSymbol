@@ -1,0 +1,7 @@
+# Locating a change of device
+
+In the first CPU replay of Hands the answers differed from the GPU. Preserve that finding, including all unavailable responses. This check asks what changed before or after the intermediate page. All cases were previously compared. It cannot qualify a different deployment.
+
+Inspect every turn of the existing CPU replay and count differences at the visible surface, exact wording, location and internal readback. Use the original exact criterion, including both questions. Score unchanged outputs by their original bytes. Reconstruct the sessions with at least one difference in the returned fields from the authenticated CPU reader and require the recorded answer and image tape hashes and field discrepancy flags to match. For the same sessions put the original GPU transcription directly into the CPU reader, along with its boxes and original crops. Preserve the two successive questions. Compare its quotations, source marks, positions, learned words and history against the GPU answers. Verify the substituted tape exactly. The comparison tests the effect of replacing the entire visual observation using the same language reader and does not distinguish individual operators inside the camera.
+
+One serial CPU process, one core, 10 GiB RAM, no swap, one hour, under 0.5 GiB of extra disk. Store only counts and content addresses publicly. No updates or new reader selection.
