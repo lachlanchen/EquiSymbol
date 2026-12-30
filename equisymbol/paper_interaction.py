@@ -49,10 +49,14 @@ class Interaction(paper_routes.Predictor):
         super().__init__(False)
 
     def forward(self, pair, query, field):
-        # One call on a shared shape. Do not optimize either branch in isolation.
-        bulk = torch.stack([pair, contextual(pair)], dim=0)
-        both = self.local(bulk * self.scale).squeeze(-1)
-        return both[0] - both[1], None, None
+        # Keep the shapes identical. Stacking the two blocks puts identical
+        # rows under different kernels near a vector tail on some CPUs.
+        erased = contextual(pair)
+        actual = self.local(pair * self.scale)
+        control = self.local(erased * self.scale)
+        fixed = (pair == erased).all(dim=-1)
+        score = (actual - control).squeeze(-1).masked_fill(fixed, 0.0)
+        return score, None, None
 
 
 def restore(path, pin):
@@ -85,7 +89,7 @@ def all_scores(original, fit, index, features):
     scores = dict(
         match=baseline,
         link=difference,
-        erase=baseline - no_links,
+        erase=np.where(np.any(pair[:, DIRECT] != 0, axis=1), baseline - no_links, 0.0),
         plain=plain,
         length=baseline.astype(np.float64) + np.log(mass),
         bm25=pair[:, 0].copy(),
