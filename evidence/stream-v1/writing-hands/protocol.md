@@ -1,0 +1,33 @@
+# Can a line reader recognize the same language in another hand?
+
+[Pair](../paired-type/) recognized 191 of 192 new passage strips exactly in familiar faces and none of 192 in AR PL UKai. It made 2,233 edits on the latter 4,608 signs. A change of type alone can make an answer unreachable. This follow-up tests whether varying the drawings during training helps a compact, continuous visual reader answer two questions about an entire Chinese page. English is a retention test. All success criteria below precede compilation of the new course.
+
+## Intervention
+
+Begin with the terminal Pair network and keep its 128 × 64 coordinates, vocabulary, alphabet, language reader, segmentation, free decoding and reply path fixed. Continue three copies on identical messages in identical order.
+
+* **Print** reads extra composition practice set in the familiar plain face.
+* **Hands** sees those messages at the same positions and scale with a mix of calligraphic, manuscript, handwritten and historical signs replacing the plain drawings.
+* **Predict** sees exactly the Hands inputs. It additionally predicts the representation of the aligned plain line under the fixed starting camera. Hide about a quarter of horizontal feature blocks from a training-only predictor. Average squared errors over the hidden frame positions of those lines. Add half this loss to the mean per-label connectionist temporal classification loss. Retain only the ordinary camera when serving.
+
+This separates the effect of visual diversity from the extra predictive objective. [Wang and colleagues](https://arxiv.org/abs/1907.05577) studied canonical glyphs in recognition. [I-JEPA](https://arxiv.org/abs/2301.08243) predicts representations of hidden regions. Here the target is another rendering of a supervised line, the target encoder stays fixed, and the application can inspect the emitted glyphs. Receptive fields overlap. A masked feature position does not imply the corresponding pixels are completely hidden.
+
+Use only [training drawings](../handwriting/character/sources.md), excluding every item labelled print in that source. Include the three training brush faces, the GuanGeKai samples, NCCU training examples and historical forms. When a chosen style lacks a drawing, use an available training drawing of that same letter or the plain form. Use a visible unknown for the open coordinate. Historical correspondences are labels inherited from the data collection. They do not establish an interpretation of an inscription. Reserve the fourth brush face, Long Cang, and UKai entirely from the new training. Report actual substitutions and their origin.
+
+Use the original 98,304 English and 98,304 Chinese training lines. In each of 16 passes draw 24 English and 24 Chinese examples for replay and 48 Chinese lines for composition per update. Shuffle each bank separately. Every replay line occurs eight times and every composition sixteen times. Use AdamW with a peak of 0.0004 after 768 warm-up steps, cosine decay to 0.00002, weight decay 0.01 and gradient norm limit 2. Training order seed 30270125. Match composition geometry including size, ink weight, slant and camera variations. No output-based stopping or checkpoint selection. A short restore and gradient check uses training inputs only and resets all updates.
+
+## Question answering
+
+Use the [same authenticated two-question archive](../two-questions/source.json). Retain all 128 Chinese and all 128 English cases. Produce a new Chinese page in each of UKai and Long Cang from each original passage, with word-independent horizontal wrapping, white background, alternate missing characters drawn from the plain training font and fallback counts recorded. No boxes, words, filenames or reading order supplied to the camera. Ask both original questions independently of any reference answer. Keep the second turn in the same page session. Test the same questions on the established displaced page as well. Use the two established layouts on both languages for retention. Test the original Pair and all three continuations, on identical inputs. Freeze the predictions and verify the page, question and answer images before grading. Keep private text, drawings, weights and response archives local.
+
+The principal outcome is exact answer agreement under the [original scorer](../../../research/paired_type/grade.py) on the two new Chinese layouts, counting nonresponses as misses. Also report both-correct pages, answer F1, page edit distance per reference mark, delivery, latency and results by font. Use the document as resampling unit, keeping the two layouts and both questions together. Use 10,000 paired PCG64 draws with seed 30270126 and 2.5 and 97.5 percentiles within each language. The same questions have previous measurements. This assesses transfer of print on known questions, without establishing transfer to new articles, photographed handwriting or other languages.
+
+* Claim a contribution from added drawings only if Hands exceeds Print in exact agreement and reduces normalized edit distance on the new layouts with both lower limits above zero.
+* Require the same comparison of Predict against Hands to claim a gain from the predictive objective.
+* For an application candidate require a positive lower limit on exact agreement and edit reduction over **both** Original and Print on the new layouts. Require no loss of more than three percentage points of exact agreement against Original on each language's established layouts, a positive lower limit over displaced pages on the new layouts, and at least 95% delivery on each of the three groups. Prefer Hands. Choose Predict in its place only if it alone qualifies or it also clears the additional predictive comparison. Otherwise retain the current readers.
+
+An eligible candidate still needs its own serial CPU and application replay before release. The intervals give engineering checks without adjustment for multiple comparisons. Preserve the complete primary comparison even if a style fails. Separate the old strip scores from the downstream task. Recheck the original 768 reserved strips, reporting the two original 192-passage groups separately. No claim of matching a general model from these tests.
+
+## Resources
+
+One job at a time, one CPU core, up to one 4090 D, no swap. Cap host memory at 11 GiB in CPU jobs and 20 GiB in GPU jobs, allocated accelerator memory below 23 GiB, four hours per stage, and 12 GiB additional disk for this comparison. Keep every terminal camera. Use no more than two extra held fonts. Bind sources by content and publish only evidence permitted for redistribution.
