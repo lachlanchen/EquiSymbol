@@ -7,7 +7,7 @@ import numpy as np
 from research.answer_transfer import verify
 from research.reading_confirmation import grade as prior
 from research.stream_exam_kit import load_rows
-from . import study as s, seal, emit, reserve
+from . import study as s, seal, emit, reserve, registered
 from .study import c
 from .reserve import FACES, NAMES
 
@@ -18,6 +18,9 @@ FILES = (
     *seal.FILES,
     s.path("seal"),
     s.R / "grade.py",
+    s.R / "registered.py",
+    s.A / "join.md",
+    c.check(registered.roster.OUT, registered.SOURCE),
     c.BASE / "reading-confirmation/result.json",
     "research/reading_confirmation/grade.py",
     "research/stream_exam_kit.py",
@@ -46,7 +49,7 @@ def official(docs):
     # Use the exact response ledger from before this experiment.
     record = c.read(c.BASE / "reading-confirmation/result.json", s.EARLIER)
     scores = list(load_rows(prior.LEDGER, record["ledger"]))
-    targets = c.read(prior.r.Y, c.read(prior.r.OUT)["targets"])
+    targets = registered.targets(docs)
     refs = {r["id"]: r for r in targets}
     assert len(refs) == len(targets) == len(docs) == len(scores) == 256
     old = {}

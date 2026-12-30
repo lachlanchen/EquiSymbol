@@ -235,6 +235,10 @@ def main(pin):
     )
     targets = c.read(prior.r.Y, c.read(prior.r.OUT)["targets"])
     originals = list(load_rows(prior.LEDGER, c.read(prior.OUT, s.EARLIER)["ledger"]))
+    labels = {t["id"]: t for t in targets}
+    assert len(labels) == len(targets) == 288
+    targets = [labels[x["id"]] for x in originals]
+    assert len(targets) == len({x["id"] for x in targets}) == 256
     indexed = {(r["network"], r["mode"], r["face"], r["i"], r["j"]): r for r in rows}
     assert len(indexed) == len(rows)
     groups = defaultdict(list)

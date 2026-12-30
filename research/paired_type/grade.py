@@ -8,6 +8,7 @@ import sys
 import numpy as np
 
 from research.stream_camera.grade import errors
+from research.two_questions import registered
 from . import study as s, emit as e
 from .study import c
 
@@ -25,6 +26,8 @@ SHEET = e.data.q.r
 def files(pin):
     return [
         s.R / "grade.py",
+        e.data.s.R / "registered.py",
+        c.BASE / "two-questions/join.md",
         s.R / "seal.py",
         s.R / "emit.py",
         e.source.s.R / "grade.py",
@@ -38,7 +41,7 @@ def references(pin):
     assert seal["verified"] and seal["counts"]["sessions"] == 256 * 13
     original = s.read("read", seal["read"])
     docs = e.records(original["roster"])
-    values = c.read(SHEET.Y, c.read(SHEET.OUT, REFERENCE)["targets"])
+    values = registered.targets(docs)
     answers = {r["id"]: r for r in values}
     assert len(values) == len(docs) == len(answers)
     for d in docs:
