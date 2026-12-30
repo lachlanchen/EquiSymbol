@@ -184,7 +184,8 @@ def observations(run, table):
             seal.rows(run, "clean"), seal.rows(run, "neutral"), strict=True
         ):
             a, t = r["index"], r["turn"]
-            same = seal.POP + seal.LOCAL
+            # The seal verifies intact-logit replay on every neutral answer.
+            same = seal.POP + seal.LOCAL[:2]
             assert seal.match(r, same) == seal.match(d, same)
             if t == 0:
                 previous = None

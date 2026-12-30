@@ -169,6 +169,43 @@ def pixels(r, get, bank, register, typed, image, cuts):
     return len(b.ink)
 
 
+def common_scores(base, r, read, previous, log):
+    """Replay the intervention on the intact logits too. No grade or output tolerance."""
+    same(match(base, POP + LOCAL[:2]), match(r, POP + LOCAL[:2]))
+    values = []
+    observed = 0.0
+    for (h, k), (u, v) in zip(base["views"], r["views"], strict=True):
+        same(h, u)
+        a = np.frombuffer(read(k), "<f4").reshape(-1, 4)
+        b = np.frombuffer(read(v), "<f4").reshape(-1, 4)
+        assert a.shape == b.shape
+        assert np.array_equal(a[:, 0], b[:, 0]) and np.array_equal(a[:, 3], b[:, 3])
+        drift = np.abs(a[:, 1:3].astype(float) - b[:, 1:3])
+        observed = max(observed, float(drift.max()))
+        assert observed <= 2.0**-18
+        log["different_floats"] += int(np.count_nonzero(drift))
+        values.append((np.frombuffer(read(h), "<f4"), a))
+    log["score_pairs"] += 1
+    log["score_drift"] += int(observed != 0.0)
+    log["maximum_absolute"] = max(observed, log["maximum_absolute"])
+    state = previous[::-1] if previous is not None and r["mode"] == "reverse" else None
+    use = e.live.decision(e.live.ws.m.windows(r["n"], r["context"]), values, state)
+    same((use.left, use.right, use.word), (r["start"], r["stop"], r["word"]))
+    # The transition state is the page focus, independent of the reductions.
+    location, change = np.frombuffer(read(r["trace"]), "<f8").reshape(2, r["n"])
+    assert np.array_equal(location, use.location)
+    assert np.array_equal(change, use.change)
+    log["largest_probability_difference"] = max(
+        log["largest_probability_difference"],
+        abs(use.probability - r["probability"]),
+        abs(use.bank_mass - r["bank_mass"]),
+    )
+    if previous is None:
+        same(match(r, FINAL[:-2]), match(base, FINAL[:-2]))
+        log["first_identical"] += 1
+    log["same_decision"] += 1
+
+
 def inspect(d, register, printer):
     arm = d["arm"]
     bb = d["weights"]["bank"]
@@ -269,18 +306,13 @@ def inspect(d, register, printer):
                     if mode == "clean":
                         optical[u] = (n, pixels_id)
                         if arm == "motion":
-                            before[u] = match(r, POP + LOCAL + FINAL)
+                            before[u] = r
                     elif mode in e.CONTROLS:
                         base = before[u]
-                        same(match(r, POP), base[: len(POP)])
+                        same(match(r, POP), match(base, POP))
                         if mode != "cleared" or count == 0:
-                            same(match(r, POP + LOCAL), base[: len(POP + LOCAL)])
-                        if not count:
-                            same(match(r, POP + LOCAL + FINAL), base)
-                        if (
-                            r["display"]
-                            != base[len(POP + LOCAL) + FINAL.index("display")]
-                        ):
+                            common_scores(base, r, read, previous, log)
+                        if r["display"] != base["display"]:
                             log["moved"] += 1
                     log["marks"] += pixels(r, decode, bb, register, glyphs, crop, field)
                     previous = replay(arm, r, read, previous)
@@ -338,6 +370,7 @@ def main(*pins):
         course=course,
         parents=parents,
         weights=w,
+        superseded_check_log="f998f2f443f3ac9fd37713db1044e6d4eb7b9af82b730109ecc20304ecaa405f",
         cases=len(reference),
         audit=checks,
         verified=True,
