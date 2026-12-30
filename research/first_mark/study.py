@@ -107,7 +107,7 @@ def start(key, *deps, gpu=False):
             os.environ["CUDA_VISIBLE_DEVICES"] == "0" and torch.cuda.device_count() == 1
         )
         assert "4090" in torch.cuda.get_device_name()
-        torch.set_per_process_memory_fraction(0.92, 0)
+        torch.cuda.set_per_process_memory_fraction(0.92, 0)
         torch.set_num_threads(1)
         torch.set_float32_matmul_precision("highest")
         torch.backends.cuda.matmul.allow_tf32 = False
