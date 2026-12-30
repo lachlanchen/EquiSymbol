@@ -1,0 +1,5 @@
+# Accounting for a complete typed cohort
+
+The first shared-reading attempt reached the final counter comparison. The original sealed archive records positive missing counts on four image cohorts. The typed cohort has 4,634 replies and omits the zero missing and error keys. Accessing that absent key failed before either output was committed. The temporary archive and ledger were discarded by the atomic writer. There was no score join. The log SHA-256 is `2cbffc51f1da97330152f239f5e2a47a516acafdbb3debec538f29c49cce1890`.
+
+The repeat checks each available count, interprets absent zero bins by the original Counter convention, and independently requires that replies plus missing inputs plus other failures equal the original total. The original error count includes missing inputs. All five original cohorts and deliberately damaged totals are covered by [tests](../../../tests/test_list_replay.py). The inputs, weights, shared computation, drift limits, [decision](protocol.md) and [replay rule](recovery.md) stay fixed. Timings on a successful run exclude the discarded attempts.

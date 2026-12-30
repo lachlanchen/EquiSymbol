@@ -42,3 +42,28 @@ def test_drift():
         other[0] = v
         with pytest.raises(AssertionError):
             seal.compare_rates(first, other, counters)
+
+
+def test_count_partition():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    prior = json.loads((root / "evidence/stream-v1/answer-sets/seal.json").read_bytes())
+    all_views = prior["counts"]["pooled"]
+    assert len(all_views) == 5 and "missing" not in all_views["typed"]
+    for history in all_views.values():
+        run = Counter(
+            records=4634, answers=history["answers"], rates=96 * history["sites"]
+        )
+        run["missing"] = 4634 - run["answers"]
+        paired.reconcile(run, history)
+        with pytest.raises(AssertionError):
+            paired.reconcile(run, dict(history, missing=1))
+        with pytest.raises(AssertionError):
+            paired.reconcile(run, dict(history, sites=history["sites"] - 1))
+        with pytest.raises(AssertionError):
+            paired.reconcile(
+                Counter(run, answers=run["answers"] - 1),
+                dict(history, answers=run["answers"] - 1),
+            )

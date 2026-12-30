@@ -124,6 +124,16 @@ def visit(net, req, prev, archive, save):
     )
 
 
+def reconcile(count, prior):
+    """Permit absent zero bins only if accounted for by the complete partition."""
+    assert count["records"] == prior["all"] == 4634
+    assert count["rates"] == 96 * prior["sites"]
+    assert count["answers"] == prior["answers"]
+    assert count["budget"] + count["missing"] == prior.get("errors", 0)
+    assert count["missing"] == prior.get("missing", 0)
+    assert count["answers"] + count["budget"] + count["missing"] == 4634
+
+
 def main(stock_pin):
     assert stock_pin == s.READ and __debug__
     t, b = s.begin("read", *files(), gpu=True)
@@ -215,11 +225,7 @@ def main(stock_pin):
                         )
                     yield dict(**item, **row, source=prev["source"])
                 for k, h in counts.items():
-                    assert (
-                        h["records"] == 4634
-                        and h["rates"] == 96 * verify["counts"]["pooled"][k]["sites"]
-                    )
-                    assert h["missing"] == verify["counts"]["pooled"][k]["missing"]
+                    reconcile(h, verify["counts"]["pooled"][k])
                     logs[k] = dict(
                         counts=dict(h),
                         elapsed=original.describe(wall[k]),
