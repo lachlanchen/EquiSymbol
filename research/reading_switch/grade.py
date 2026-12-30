@@ -47,7 +47,11 @@ def references(rows):
     pools = {k: origin.original(k) for k in ("wiki", "reddit")}
     printed = both.sources(both.s.read("source", s.TW))
     tw = {d["id"]: d["targets"] for d in registered.targets(printed)}
-    op_gold = result.references(op.cases(op.read("reserve", s.OP)))
+    op_gold = {
+        str(k): labels
+        for k, labels in result.references(op.cases(op.read("reserve", s.OP))).items()
+    }
+    assert len(op_gold) == s.GROUPS["other"]
     validation = enroll.verify(s.DV)
     doc = []
     for filename, _, pin in archives.entries("validation"):
