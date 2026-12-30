@@ -82,8 +82,11 @@ def launch(command, i, doc, file, b):
     records = []
     for j, entry in enumerate(data[1:]):
         relative = out + f"/q{j+1:03}"
-        assert entry["output"] == relative
         path = work / relative
+        # The installed command returns the caller's original path made
+        # absolute before loading the weights. Check the actual directory.
+        assert Path(entry["output"]) == path.absolute()
+        assert Path(entry["output"]).samefile(path)
         manifest.append(path / "reading.json")
         r = c.read(manifest[-1])
         assert set(z.name for z in path.iterdir()) == set(r["hashes"]) | {
