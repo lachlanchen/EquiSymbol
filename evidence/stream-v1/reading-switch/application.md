@@ -1,0 +1,11 @@
+# Verify the files a reader would actually open
+
+[Mixed workload](protocol.md) · [Original notices and paper questions](../document-desk/sources/) · [One-line image](../one-model/examples/print.png)
+
+After the benchmark, make all nine previous public requests to the command-line application. Use the original PNGs of the two schedules and the research article. Ask precisely the earlier questions in the recorded order. Run a fresh process for each, giving the program the image path and question alone, from an empty working directory. No process receives a target. Test an actual change of time, room and name. Retain the paper errors even if the count, title or time is wrong. Score full returned spellings with the same case and space rule as the workload, and report natural stops. Preserve complete output as local HTML, before rendering any previews. These are intentionally repeated demonstration items, separate from the mixed-workload statistics.
+
+Separately ask the old English coat question on the [single printed line](../../../research/one_model/replica.py) with the switch and on CPU. Feed the corresponding English text, its token IDs, native pictures, compact picture stream and framed picture in fresh native CPU processes. Test the two **input** fields together. Controls on this one sentence measure interoperability. Each native answer should be identical across encodings of the same glyphs. Retain any difference between input streams and the unsegmented picture. No claim of general reading quality rests on this sentence.
+
+For every output verify the binary packets and re-cut each native rectangular picture from the saved PNG. Open the results directly from disk in a real browser at desktop and phone widths. Check that every visible image loaded, answer and decision survived, and there is no horizontal overflow. Verify the only source rectangle overlay against the original predicted positions whenever present. Inspect the two revised schedule times, the paper count and the English printed question. Retain each failure and only repeat for a technical correction. Only public source applications may enter this report.
+
+One GPU at a time, one core, 16 GiB host memory and no swap. Allow at most 25 minutes and 512 MiB new demonstration files. End all processes after verification.
