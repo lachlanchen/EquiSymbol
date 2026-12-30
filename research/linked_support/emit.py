@@ -122,7 +122,9 @@ def main(pin, fit_pin):
     assert len(observations) == len(outcome)
     files[POLICY] = c.rows(s.W / POLICY, outcome)
     for name, cache in [(LOG, observations), (POLICY, outcome)]:
-        assert list(c.consume(s.W / name, files[name])) == cache
+        # Packet coordinates preserve sequence order, and JSON has only arrays.
+        for disk, record in zip(c.consume(s.W / name, files[name]), cache, strict=True):
+            assert disk == c.orjson.loads(c.orjson.dumps(record))
     s.finish(
         "read",
         t,

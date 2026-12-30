@@ -9,6 +9,48 @@ from . import study as s, emit
 from .study import c
 
 
+def first_attempt(current, events):
+    # These hashes precede the repeat. Count every change and retain the new observation.
+    first = s.W / "before-comparison"
+    hashes = {
+        emit.LOG: "4ecf655f2de1b99226e203ec72d1ec7e09bd35395211da6e2384a2bd5434fc05",
+        emit.POLICY: "b3c29e467053869542c5684208a61847421dd730daef14cac4b5c6f86ac09ca6",
+        emit.CACHE: "4b1a2e30f592b823732d13885f37d67bef9ca98a5e5e2f081a1f8e0b0e7e56f1",
+    }
+    for path, pin in hashes.items():
+        c.check(first / path, pin)
+    cnt = Counter()
+    for x, y, a, b in zip(
+        c.consume(first / emit.LOG, hashes[emit.LOG]),
+        events,
+        c.consume(first / emit.POLICY, hashes[emit.POLICY]),
+        s.rows(current, emit.POLICY),
+        strict=True,
+    ):
+        assert (
+            x["part"] == y["part"]
+            and x["ref"] == y["ref"]
+            and a["index"] == b["index"] == cnt["n"]
+        )
+        cnt["n"] += 1
+        cnt["response"] += x["reply"] != y["reply"]
+        cnt["flags"] += a["accepted"] != b["accepted"]
+        cnt["scores"] += a["scores"] != b["scores"]
+        for key in [
+            "original",
+            "answer",
+            "page",
+            "boxes",
+            "probability",
+            "question",
+            "start",
+            "end",
+            "stop",
+        ]:
+            cnt[key] += (x["trace"] or {}).get(key) != (y["trace"] or {}).get(key)
+    return dict(files=hashes, differences=cnt)
+
+
 def main(pin):
     t, b = s.begin(
         "seal",
@@ -17,6 +59,10 @@ def main(pin):
         s.R / "emit.py",
         s.R / "fit.py",
         s.R / "seal.py",
+        c.check(
+            s.A / "recovery.md",
+            "5622a98c243034564ba53e3d5aa238600da698b17d21242d773eb634a0d39812",
+        ),
         s.GP / "seal.py",
         "research/stream_camera/seal.py",
         c.check(s.path("read"), pin),
@@ -56,6 +102,7 @@ def main(pin):
         b,
         read=pin,
         calls=len(events),
+        initial=first_attempt(report, events),
         verified=True,
         unique=len(check.keys),
         checked=check.n,
