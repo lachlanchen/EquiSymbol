@@ -88,7 +88,7 @@ def response(r, save):
         prompt=r.prompt,
         cut=cut,
         items=items,
-        mode=asdict(r.mode),
+        mode={**asdict(r.mode), "nearest_gap": float(r.mode.nearest_gap)},
         rates=save(table(r.proposal, r.mode)),
         timings=r.timings,
     )
