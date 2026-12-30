@@ -114,6 +114,7 @@ def main(pin):
         checked = 0
         for rec, req in zip(ledger, emit.feed(*pages), strict=True):
             row, trial, cursor, source, query = req
+            assert cursor == row["donor" if trial == "displaced" else "ordinal"]
             assert (row["id"], row["ordinal"], row["group"], trial, cursor) == tuple(
                 rec[k] for k in ("id", "ordinal", "group", "trial", "source")
             )

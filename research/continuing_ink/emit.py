@@ -14,6 +14,7 @@ from equisymbol import story_writer
 from equisymbol.visible_reply import Carrier
 from radial.ilm.tokens import lexicon
 from research.stream_camera import emit as printed
+from research.screen_energy.readers import ledger
 from . import learning as l, materials, render, reserve, study as s, train
 from .study import c
 from . import accelerator
@@ -34,6 +35,7 @@ def bindings():
         s.R / "render.py",
         s.R / "emit.py",
         "research/stream_camera/emit.py",
+        "research/screen_energy/readers.py",
         "equisymbol/story_writer.py",
         "radial/stream_folio.py",
         *["equisymbol/" + key + ".py" for key in printed.SOURCES],
@@ -159,6 +161,18 @@ def main(pin, pictures):
     then = timed()
     desk, models = load(*tables)
     startup = timed() - then
+    base = ledger(desk.camera)
+    deployed = ledger((desk.camera, models["continue"]))
+    loaded = ledger((desk.camera, models))
+    assert base["parameters"] == 32165390
+    assert (
+        deployed["parameters"]
+        == base["parameters"] + tables[1]["continue"]["parameters"]
+    )
+    assert (
+        loaded["parameters"]
+        == deployed["parameters"] + tables[1]["restart"]["parameters"]
+    )
     stats = Counter()
     written = set()
     with TemporaryDirectory(dir=s.W) as tmp:
@@ -208,6 +222,7 @@ def main(pin, pictures):
         screens=pictures,
         counters=stats,
         payloads=len(written),
+        resident=dict(base=base, deployed=deployed, both=loaded),
         load=startup,
         methods=CONDITIONS,
     )
