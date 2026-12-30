@@ -58,3 +58,17 @@ Intervals use the 2.5 and 97.5 percentiles of 10,000 paired draws of whole docum
 Each group comprises 192 passage lines with 4,608 marks. These measurements concern complete strips. The [replay note](replay.md) explains the correction to the aggregate check before the question comparison.
 
 Hands and Predict each passed the requirements against both continuing in a single print face and the original camera. The advantage of Predict over Hands in transcription did not extend to answers (−0.78 percentage points, interval −2.73 to 1.17). Under the original rule Hands qualifies for a separate CPU replay. The single exact answer to the displaced passage, the very low accuracy in the brush face and the loss of five fully correct familiar lines relative to Original all constrain its use. A correct transcription is only one step in locating, selecting and reproducing an answer.
+
+## What carried over to the CPU?
+
+The [one-core replay](delivery.json) of all 1,024 Hands sessions took 334 seconds in the two-question calls. All 2,048 turns produced answers. Of these, 1,910 matched in all inspected fields and 2,034 in the fields returned to a reader. In 13 replies the wording changed. In another the returned fields differed while the displayed wording stayed the same. These differences rule out interchangeable deployment under the [stated requirement](application.md).
+
+| Source group | Turns | GPU exact | CPU exact | Different return | Different text |
+|---|---:|---:|---:|---:|---:|
+| English | 512 | 327 | 327 | 0 | 0 |
+| Chinese, earlier | 512 | 175 | 174 | 4 | 4 |
+| UKai | 256 | 65 | 65 | 3 | 2 |
+| Long Cang | 256 | 8 | 8 | 4 | 4 |
+| Exchanged | 512 | 1 | 1 | 3 | 3 |
+
+Across all 14 affected sessions, [replacing the entire visual observation](attribution.md) with the saved GPU glyph stream, boxes and crops restored five returned records and left nine different. The same CPU language reader processed both turns in each trial. None of the matching replies changed under the substitution. These differences arise at more than one step. Aggregating can conceal them. The earlier Chinese group gained one exact answer and lost two. No score on the GPU was changed. [Device check](attribution.json) · [Source](../../../research/writing_hands/attribution.py)
