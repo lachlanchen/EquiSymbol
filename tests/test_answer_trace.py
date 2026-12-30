@@ -88,3 +88,32 @@ def test_no_stop_masquerading_as_answer():
 def test_headless_roster_still_pinned():
     rows = list(s.roster())
     assert len(rows) == 12 and rows[0][0] == "screen-energy"
+
+
+def test_offline_view_and_unencoded_download(tmp_path):
+    from equisymbol import trace_view
+    from research.writing_application import browser
+
+    record, files = pair()
+    attack = "</script><script>throw Error('not content')</script>"
+    items = [
+        trace_view.one(record, files, question=attack, source=attack, reference=attack)
+    ]
+    path = tmp_path / "index.html"
+    path.write_bytes(trace_view.build(items))
+    assert attack.encode() not in path.read_bytes()
+    with browser.sync_playwright() as pw:
+        engine = pw.chromium.launch(
+            headless=True, args=["--disable-gpu", "--disable-background-networking"]
+        )
+        try:
+            result = browser.inspect(
+                engine,
+                path,
+                dict(width=390, height=800),
+                items,
+                tmp_path / "mobile.png",
+            )
+            assert result["methods"] == 4 and result["positions"] == 4
+        finally:
+            engine.close()

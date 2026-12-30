@@ -60,9 +60,14 @@ def fresh(case):
         return None, info
     target = W / "answer"
     info["stdout"] = json.loads(result.stdout)
+    info["viewer"] = c.sha(target / "index.html")
     return a.Trial(
         c.read(target / "trace.json"),
-        {p.name: p.read_bytes() for p in target.iterdir() if p.name != "trace.json"},
+        {
+            p.name: p.read_bytes()
+            for p in target.iterdir()
+            if p.name not in ("trace.json", "index.html")
+        },
     ), info
 
 
@@ -95,6 +100,10 @@ def main(past):
             "research/passage_application/examples.py",
             "tools/ilm-trace",
             *s.CODE,
+            "equisymbol/trace_view.html",
+            "equisymbol/trace_view.py",
+            "equisymbol/trace_view.js",
+            s.R / "browser.py",
             s.R / "study.py",
             s.R / "compare.py",
             s.R / "verify.py",

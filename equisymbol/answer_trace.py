@@ -252,6 +252,10 @@ def main():
     torch.set_num_threads(1)
     response = WriterStudy.load().ask(page, q)
     response.save(root)
+    from equisymbol import trace_view
+
+    with (root / "index.html").open("xb") as f:
+        f.write(trace_view.build([trace_view.one(response.record, response.files)]))
     print(
         json.dumps(
             {
