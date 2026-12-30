@@ -13,7 +13,7 @@ from equisymbol import visual_terms as alphabet
 from equisymbol.optics import press
 from equisymbol.visible_reply import Carrier
 from research.answer_sets import seal as checks, emit as previous, pictures as p
-from . import study as s, emit, numerical
+from . import study as s, paired as emit, numerical
 from .study import c, old
 
 OUT = "checked.jsonl.gz"
@@ -49,8 +49,13 @@ def verify_answer(
         ink = None
     full = np.frombuffer(get(entry["rates"]), "<f8").reshape(n, 96)
     columns = raw(a["rates"])
-    assert columns == previous.table(full, a2selection(a))
+    current = previous.table(full, a2selection(a))
+    assert len(current) == len(columns) and int(current != columns) == entry["changed"]
     checks.modes(columns, keys, a["mode"])
+    checks.modes(current, keys, entry["numeric"])
+    assert emit.actions(entry["numeric"]) == emit.actions(a["mode"])
+    assert emit.actions(entry["mode_items"]) == emit.actions(a["items"])
+    compare_rates(np.frombuffer(columns, "<f8"), np.frombuffer(current, "<f8"), stats)
     stats["rates"] += n * 96
     stats["retained"] += 96 + n * len(a["mode"]["inspected"])
     if entry["error"]:
@@ -86,7 +91,7 @@ def verify_answer(
     count = decision["sizes"]["mode"]
     assert (
         sorted(answer["items"][:count], key=lambda r: (r["start"], r["stop"]))
-        == a["items"]
+        == entry["mode_items"]
     )
     stats["visible"] += len(captions)
     public = {
@@ -95,6 +100,22 @@ def verify_answer(
     }
     public.update(f1={m: decision["utility"][k] for m, k in decision["sizes"].items()})
     return dict(items=captions, policy=public)
+
+
+def compare_rates(old_values, observed, stats):
+    """Check every saved total and occurrence. The final list cannot replace this check."""
+    assert old_values.shape == observed.shape and old_values.size >= 96
+    assert np.isfinite(old_values).all() and np.isfinite(observed).all()
+    delta = abs(old_values - observed)
+    relative = delta / np.maximum(np.maximum(abs(old_values), abs(observed)), 1.0e-300)
+    assert np.isfinite(delta).all() and delta.max() < 1.0e-4 and relative.max() < 1.0e-4
+    stats["tables_changed"] += int(bool(np.any(delta)))
+    stats["totals_changed"] += int(np.count_nonzero(delta[:96]))
+    stats["occurrences_changed"] += int(np.count_nonzero(delta[96:]))
+    stats["max_retained_delta"] = max(stats["max_retained_delta"], float(delta.max()))
+    stats["max_retained_relative"] = max(
+        stats["max_retained_relative"], float(relative.max())
+    )
 
 
 def a2selection(a):
