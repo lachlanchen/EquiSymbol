@@ -129,7 +129,11 @@ class Engine:
         return cls(printed_paper.Reader(base, sensor))
 
     def open(self, source, *, first=1, last=None):
-        return Volume(self.reader.open(source, first=first, last=last))
+        from .long_paper import open_volume
+
+        if isinstance(source, Path):
+            source = p.load_file(source)
+        return Volume(open_volume(self.reader, source, first, last))
 
 
 class Volume:

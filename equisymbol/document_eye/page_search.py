@@ -33,12 +33,12 @@ class Station:
         return cls(engine, writer)
 
     def features(self):
-        from .. import paper_reader as p, paper_search
+        from .. import paper_reader as p, paper_search, long_paper
 
         return dict(
             seconds=LIFETIME,
-            pages=p.MAX_PAGES,
-            marks=p.MAX_MARKS,
+            pages=long_paper.PAGES,
+            marks=long_paper.MARKS,
             writer=self.writer is not None,
             reader=p.ROOT,
             camera=paper_search.LINE,
