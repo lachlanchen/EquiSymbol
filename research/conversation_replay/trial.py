@@ -28,6 +28,7 @@ FILES = [
     t.S / "replay.py",
     Path("research/formal/NotebookReplay.lean"),
     PATH / "kernel.json",
+    PATH / "storage.md",
     *[
         Path("equisymbol/visual_dialogue") / (k + ".py")
         for k in (
@@ -111,19 +112,38 @@ def clock(talk, name, source, queries):
     )
 
 
-@torch.inference_mode()
-def same_branch(a, b):
-    left, right = a.notebook, b.notebook
-    assert left.storage() == right.storage()
-    x, y = left.history, right.history
-    if x is None or y is None:
-        assert x is y
+def snapshot(book):
+    """Take a private CPU copy with every bit retained, including signed zero."""
+    state = book.history
+    if state is None:
+        return book.storage(), None, ()
+    return (
+        book.storage(),
+        state.content.ids,
+        tuple(
+            x.detach().to("cpu", copy=True).contiguous()
+            for x in reading_notebook.tensors(state)
+        ),
+    )
+
+
+def same_branch(saved, live):
+    memory, ids, tensors = saved
+    assert memory == live.storage()
+    state = live.history
+    if state is None:
+        assert ids is None and not tensors
         return 0
-    assert x.content.ids == y.content.ids
-    # Poison the whole disposable area *after* committing the branch.
-    right.workspace.slots.fill_(float("nan"))
-    assert reading_notebook.same_bits(x, y)
-    return x.n
+    assert ids == state.content.ids
+    # Poison the disposable area *after* committing the branch. A stale
+    # reference into any scratch row must be visible in the comparison.
+    live.workspace.slots.fill_(float("nan"))
+    for x, y in zip(tensors, reading_notebook.tensors(state), strict=True):
+        assert x.shape == y.shape and x.dtype == y.dtype
+        assert torch.equal(
+            x.view(torch.uint8), y.detach().cpu().contiguous().view(torch.uint8)
+        )
+    return state.n
 
 
 @torch.inference_mode()
@@ -132,29 +152,37 @@ def check_history(a, b, src, queries):
     b.reset()
     b.notebook.workspace.slots.fill_(float("nan"))
     sizes = []
-    for j, q in enumerate(queries):
-        if j and not a.ready:
-            assert not b.ready
-            break
-        args = dict(
-            page=None if j else src, follow=bool(j), limit=64, show_inputs=False
-        )
-        try:
-            one = a.ask(q, **args)
-        except ValueError as e:
-            if "conversation is full" not in str(e):
-                raise
-            try:
-                b.ask(q, **args)
-            except ValueError as f:
-                assert str(e) == str(f)
+    ordinary = []
+    for talk in (a, b):
+        for j, q in enumerate(queries):
+            if j and not talk.ready:
+                if talk is b:
+                    assert len(ordinary) == j
                 break
-            raise AssertionError("Overflow was accepted")
-        two = b.ask(q, **args)
-        assert compare(two, one.record, one.files)["exact"]
-        sizes.append(same_branch(a, b))
-    a.reset()
-    b.reset()
+            try:
+                card = talk.ask(
+                    q,
+                    page=None if j else src,
+                    follow=bool(j),
+                    limit=64,
+                    show_inputs=False,
+                )
+            except ValueError as e:
+                if "conversation is full" not in str(e):
+                    raise
+                if talk is a:
+                    ordinary.append(str(e))
+                else:
+                    assert len(ordinary) == j + 1 and ordinary[j] == str(e)
+                break
+            if talk is a:
+                ordinary.append((card, snapshot(a.notebook)))
+            else:
+                one, saved = ordinary[j]
+                assert compare(card, one.record, one.files)["exact"]
+                sizes.append(same_branch(saved, b.notebook))
+        talk.reset()
+    assert len(sizes) == sum(not isinstance(v, str) for v in ordinary)
     return sizes
 
 
@@ -190,6 +218,7 @@ def note_pair(a, b, lang, ex):
     a.reset()
     b.reset()
     first = a.ask(q, page=src)
+    a.reset()
     second = b.ask(q, page=src)
     typed = compare(second, first.record, first.files)
     a.reset()
@@ -197,6 +226,7 @@ def note_pair(a, b, lang, ex):
     pg = first.files["page.eqg"]
     qs = first.files["question.eqg"]
     incoming = a.ask(qs, page=pg)
+    a.reset()
     again = b.ask(qs, page=pg)
     anonymous = compare(again, incoming.record, incoming.files)
     a.reset()
