@@ -166,7 +166,7 @@ def scientific():
 def turns():
     enrolled = census.s.read("census", s.CENSUS)
     for r in census.s.rows(enrolled, census.FIT):
-        yield r["story"], (q["question"] for q in r["questions"])
+        yield r["story"], (q["input_text"] for q in r["questions"])
 
 
 def read(record, lang):
