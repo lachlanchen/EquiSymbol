@@ -22,7 +22,7 @@ def main(pin):
         "render",
         c.check(s.path("source"), pin),
         s.R / "render.py",
-        s.OLD / "render.py",
+        "research/stream_camera/render.py",
         s.R / "source.py",
         "research/stream_camera/render.py",
         *[c.check(path, digest) for *_, path, digest in FACES.values()],
