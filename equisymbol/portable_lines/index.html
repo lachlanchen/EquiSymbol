@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';script-src 'unsafe-inline' 'wasm-unsafe-eval';style-src 'unsafe-inline';img-src data: blob:;worker-src blob:;connect-src 'none';form-action 'none';base-uri 'none'"
+    />
+    <title>Lines · EquiSymbol</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /*STYLES*/
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <symbol id="file" viewBox="0 0 24 24">
+          <path
+            d="M4 8V5a2 2 0 012-2h3m6 0h3a2 2 0 012 2v3m0 8v3a2 2 0 01-2 2h-3m-6 0H6a2 2 0 01-2-2v-3M2 12h20M8 8h8m-8 8h5"
+          />
+        </symbol>
+        <symbol id="exit" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </symbol>
+        <symbol id="pen" viewBox="0 0 24 24">
+          <path d="m6 13 10-10 5 5-10 10-7 2zm7-7 5 5" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12h17m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="download" viewBox="0 0 24 24">
+          <path d="M12 3v12m-6-6 6 6 6-6M4 16v4h16v-4" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="sheet">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 38 36" width="34" height="33" aria-hidden="true">
+            <path
+              d="M1 5q11-3 17 4v24Q10 26 1 29M37 5Q26 2 20 9v24q8-7 17-4"
+              fill="#135747"
+            />
+            <path
+              d="M5 11q5-1 9 2M5 16q5-1 9 2m10-5q4-3 9-2m-9 7q4-3 9-2"
+              stroke="#f5f4ee"
+              stroke-width="2"
+              fill="none"
+            />
+            <circle cx="30" cy="23" r="2.8" fill="#fcba7b" />
+          </svg>
+          <strong>Lines</strong><span>EquiSymbol</span>
+        </div>
+        <div class="toolbar">
+          <span class="state" data-state="loading" id="status"
+            >Loading on device</span
+          ><button id="help" class="quiet">How it works</button>
+        </div>
+      </header>
+      <main>
+        <div class="title">
+          <div>
+            <h1>Ask a page.</h1>
+            <p>
+              Find a short answer in English print. Everything runs on this
+              device.
+            </p>
+          </div>
+          <button id="clear" class="quiet secondary">New page</button>
+        </div>
+        <div class="columns">
+          <section id="pfield" class="card field page" aria-labelledby="plabel">
+            <div class="row">
+              <h2 id="plabel">Passage</h2>
+              <input
+                type="file"
+                hidden
+                id="pfile"
+                accept=".eqg,.txt,.png,.jpg,.jpeg,.webp,.bmp,.avif"
+              />
+              <button id="pchoose" class="link">
+                <svg><use href="#file" /></svg>Open file
+              </button>
+            </div>
+            <div id="pbody" class="body">
+              <textarea
+                id="ptext"
+                spellcheck="false"
+                maxlength="4200"
+                aria-labelledby="plabel"
+                placeholder="Type or paste the passage here."
+              ></textarea>
+              <div class="stage" id="pstage" hidden>
+                <div id="pname" class="name"></div>
+                <div id="pscroller" class="preview">
+                  <canvas id="pview"></canvas>
+                </div>
+              </div>
+              <div id="pviewtext" class="print" hidden></div>
+              <div id="pdrop" class="drop">
+                <span>Drop or paste an image</span
+                ><small>One column of clear, horizontal text</small
+                ><small>Images · TXT · EQG</small>
+              </div>
+            </div>
+            <div class="strip">
+              <span id="pinfo">0 / 4,096 glyphs</span
+              ><button class="quiet edit" id="pedit" hidden>
+                <svg><use href="#pen" /></svg> Edit passage</button
+              ><button class="quiet edit" id="premove" hidden>
+                <svg><use href="#exit" /></svg>Remove file
+              </button>
+            </div>
+          </section>
+          <div class="right">
+            <section id="qfield" class="card field" aria-labelledby="qlabel">
+              <div class="row">
+                <h2 id="qlabel">Question</h2>
+                <input
+                  type="file"
+                  hidden
+                  id="qfile"
+                  accept=".eqg,.txt,.png,.jpg,.jpeg,.webp,.bmp,.avif"
+                />
+                <button id="qchoose" class="link">
+                  <svg><use href="#file" /></svg>Open file
+                </button>
+              </div>
+              <div id="qbody" class="body">
+                <textarea
+                  id="qtext"
+                  maxlength="320"
+                  aria-labelledby="qlabel"
+                  placeholder="Ask about something in the passage."
+                ></textarea>
+                <div id="qstage" class="stage" hidden>
+                  <div id="qname" class="name"></div>
+                  <div class="preview"><canvas id="qview"></canvas></div>
+                </div>
+              </div>
+              <div class="strip">
+                <span id="qinfo">0 / 256 glyphs</span
+                ><button class="quiet edit" id="qremove" hidden>
+                  <svg><use href="#exit" /></svg>Remove file
+                </button>
+              </div>
+              <div class="action">
+                <button id="ask" class="primary" disabled>
+                  Read page <svg><use href="#arrow" /></svg>
+                </button>
+              </div>
+            </section>
+            <section class="card answer" aria-labelledby="response">
+              <div class="row">
+                <h2 id="response">Reading</h2>
+                <span id="kind" class="meta"></span>
+              </div>
+              <div class="answer-body">
+                <p id="empty">
+                  The answer will appear here as glyphs. A quote also lights up
+                  its source.
+                </p>
+                <p id="error" role="alert" hidden></p>
+                <div id="reply" hidden>
+                  <canvas
+                    id="glyphs"
+                    aria-label="Answer in the model's native visual alphabet"
+                  ></canvas>
+                  <p id="answer" dir="auto" aria-live="polite"></p>
+                  <p id="location"></p>
+                  <div class="buttons">
+                    <button class="quiet" id="copy">Copy text</button>
+                    <button class="quiet" id="png">
+                      <svg><use href="#download" /></svg> PNG
+                    </button>
+                    <button class="quiet" id="eqg">
+                      <svg><use href="#download" /></svg> EQG
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div id="elapsed" role="status" class="statusline"></div>
+            </section>
+          </div>
+        </div>
+        <section class="card detail" id="evidence" hidden>
+          <details id="evidence-box">
+            <summary>Inspect the glyph stream</summary>
+            <div id="explanation">
+              <div id="samples" hidden>
+                <h3>Original print</h3>
+                <p>
+                  The rectangles below come from the page, before projection
+                  into the print alphabet.
+                </p>
+                <div class="rail"><canvas id="cuts"></canvas></div>
+                <button id="source" class="quiet">
+                  <svg><use href="#download" /></svg> Source glyphs · EQG
+                </button>
+              </div>
+              <h3>Passage as read</h3>
+              <div class="print" id="transcript"></div>
+              <h3>Question as read</h3>
+              <div class="print" id="question"></div>
+              <h3>EquiSymbol addresses</h3>
+              <output id="codes"></output>
+              <p id="post"></p>
+            </div>
+          </details>
+        </section>
+        <footer>
+          <span>Lines &nbsp; / &nbsp; English print edition</span
+          ><span>Check the source before relying on an answer.</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="how" aria-labelledby="guide">
+      <div class="row">
+        <h2 id="guide">Reading with Lines</h2>
+        <button class="quiet" id="close" aria-label="Close">
+          <svg><use href="#exit" /></svg>
+        </button>
+      </div>
+      <article>
+        <h3>Give it a page and a question</h3>
+        <p>
+          Type, paste, drag a file or open a picture. A screenshot of one
+          English paragraph works best. The reader finds rows and separates the
+          marks itself. Use upright print and one column. Avoid handwriting,
+          tables and long captions. For a PDF, take a screenshot of the part you
+          need.
+        </p>
+        <h3>Ask for something the page says</h3>
+        <p>
+          Names, dates, places and short phrases work best. The reader can
+          select up to 96 glyphs or choose one of eight learned replies. It
+          always makes a choice on readable input, even if the answer is
+          missing. Each question stands alone.
+        </p>
+        <h3>Check the marks</h3>
+        <p>
+          Yellow marks locate a quotation. Open the glyph stream to compare the
+          original cuts with the model’s reading. The symbol □ stands for ink
+          outside the print register. Its picture survives in the answer. The
+          reader uses an unknown mark in its place.
+        </p>
+        <h3>Take an answer with you</h3>
+        <p>
+          PNG saves the model’s pictured answer. EQG preserves the glyph stream
+          in EquiSymbol’s exchange format. Streams made entirely of unregistered
+          cuts are read again as a picture. You can reopen a compatible stream
+          as a passage or a question. This edition accepts printable ASCII and
+          keeps unregistered source marks. Use the workstation for other
+          scripts.
+        </p>
+        <p>
+          The two neural networks and the print palette are inside this file.
+          The page needs no internet connection and saves no history. Downloaded
+          files and clipboard contents remain on your device.
+        </p>
+      </article>
+    </dialog>
+    <noscript
+      >Enable JavaScript and WebAssembly to open this local reader.</noscript
+    >
+    <script type="text/plain" id="worker">
+      /*WORKER*/
+    </script>
+    <script type="application/json" id="manifest">
+      /*SPEC*/
+    </script>
+    <script type="text/plain" id="binary">
+      /*WASM*/
+    </script>
+    <script type="text/plain" id="weights">
+      /*WEIGHTS*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
