@@ -22,7 +22,9 @@ The earlier [application check](../stream-camera/delivery.json) encountered both
 
 Among the 768 line-camera questions with both inputs pictured, ten turns changed at least one delivery field and nine changed the returned reading. The CPU gave five more exact answers than the GPU in this condition. We found differences even with typed inputs. The evidence does not isolate the numerical operation that caused them.
 
-Opening the readers took 5.62 seconds. The 1,728 sessions took another 3,124.7 seconds on one CPU core. The clock covers reading, production of both replies and storage of new packet bytes. Screen rendering and writing the final ledger were separate. The CPU reader passed its own criteria. The application also needs a live check with real questions.
+Opening the readers took 5.62 seconds. The 1,728 sessions took another 3,124.7 seconds on one CPU core. The clock covers reading, production of both replies and storage of new packet bytes. Screen rendering and writing the final ledger were separate.
+
+On the 384 sessions with intact pictured pages and questions, Lines took 225.77 seconds and Regions took 2,412.47 seconds, a factor of 10.69. The median two-question session took 0.477 and 5.739 seconds respectively in the wide layout, 0.567 and 6.171 seconds in the narrow layout. Opening the page alone took longer with Lines (96.51 versus 34.65 seconds in total). The saving came after the page was open. The readers shared a single archive. A packet already present needed no second write. It omits model loading and browser rendering. These observations come from one ordered pass on this CPU. The CPU reader passed its own criteria. The application also needs a live check with real questions.
 
 To reproduce the device comparison with the two sets of private packets, see [the verification pass](../../../research/desktop_reading/emit.py) and [the serialized fields](../../../research/paired_type/delivery.py). The following check runs from the project root.
 
