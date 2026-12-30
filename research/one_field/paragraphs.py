@@ -45,14 +45,14 @@ def binding(compiled, signed):
         **c.bind(c.RULE, *SOURCES),
         model=compiled,
         earlier=signed,
-        plan=b["plan"],
+        printing_plan=b["plan"],
         nominee=nominee["reader"],
     )
 
 
 def originals(b):
     signed = read(printing.OUT)
-    calls, docs = printing.q.inputs(b["plan"])
+    calls, docs = printing.q.inputs(b["printing_plan"])
     photos = read(printing.q.LEDGER)
     rows = list(printing.work(docs, photos, printing.selection.NOMINEE))
     prev = [
