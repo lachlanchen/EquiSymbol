@@ -128,3 +128,20 @@ def test_exact_contrast(monkeypatch):
     assert results[1]["curve"][0]["loss"] == results[2]["curve"][0]["loss"]
     assert results[2]["curve"][0]["alignment"] != results[3]["curve"][0]["alignment"]
     assert not results[0]["finish"]
+
+
+def test_inspection_after_fit(monkeypatch):
+    monkeypatch.setattr(train, "EPOCHS", 3)
+    table = train.Table(data()[0], "cpu")
+    first = train.fit(table, "predict")[0]
+    models = []
+    other = train.fit(table, "predict", after_fit=models.append)[0]
+    assert len(models) == 1 and all(not p.requires_grad for p in models[0].parameters())
+    assert all(
+        torch.equal(a, b)
+        for a, b in zip(first.parameters(), other.parameters(), strict=True)
+    )
+    assert any(
+        not torch.equal(a, b)
+        for a, b in zip(models[0].parameters(), other.paper.parameters(), strict=True)
+    )

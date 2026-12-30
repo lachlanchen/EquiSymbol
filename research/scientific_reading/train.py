@@ -105,7 +105,7 @@ def schedule(i, n):
     return LR * (0.55 + 0.45 * math.cos(math.pi * (i + 1 - width) / max(n - width, 1)))
 
 
-def fit(table, mode):
+def fit(table, mode, *, after_fit=None):
     torch.manual_seed(SEED)
     np.random.seed(SEED)
     net = Predictor(mode != "match").to(table.device)
@@ -180,6 +180,8 @@ def fit(table, mode):
         and wall > 0
         and all(torch.isfinite(v).all() for v in net.parameters())
     )
+    if after_fit is not None and teacher is not None:
+        after_fit(teacher)
     return net, dict(
         parameters=sum(v.numel() for v in net.parameters()),
         baseline=local,
@@ -201,6 +203,10 @@ def main(mode, pin, *previous):
     t, b = s.begin(
         mode,
         *prepare.bindings(),
+        c.check(
+            s.A / "alignment.md",
+            "2420f1109a6c7dd11289896de638d0ed1d9643742033126598ae2984fba309ec",
+        ),
         s.path("prepare"),
         *[s.path(k) for k in priors],
         gpu=True,
@@ -212,7 +218,15 @@ def main(mode, pin, *previous):
         x = dict(z)
         prepare.validate(x)
         table = Table(x, "cuda")
-    net, summary = fit(table, mode)
+    offline = {}
+
+    def retain(net):
+        offline[mode + "-analysis.safetensors"] = save(
+            {k: v.detach().cpu() for k, v in net.state_dict().items()}
+        )
+
+    net, summary = fit(table, mode, after_fit=retain)
+    assert len(offline) == int(mode in ("predict", "displaced"))
     for arm, old in zip(priors, previous, strict=True):
         r = s.read(arm, old)
         assert r["verified"] and r["prepare"] == pin
@@ -225,6 +239,9 @@ def main(mode, pin, *previous):
     raw = save(net.cpu().state_dict())
     f = filename(mode)
     files = {f: c.install(s.W / f, lambda stream: stream.write(raw))}
+    for key, value in offline.items():
+        files[key] = c.install(s.W / key, lambda stream: stream.write(value))
+        assert c.digest(value) == files[key]
     fresh = Predictor(mode != "match")
     fresh.load_state_dict(load(c.check(s.W / f, files[f]).read_bytes()), strict=True)
     assert all(
