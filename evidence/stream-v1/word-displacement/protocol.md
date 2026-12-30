@@ -1,0 +1,24 @@
+# Which marks belong on the same row?
+
+A label can occur repeatedly on a form. Copying beside one occurrence and copying below another are different decisions. The [small page reader](../page-memory/memory.md) encodes a mark's position, then averages features across stretches of writing. The resulting representation carries absolute location into attention. The [optical study](../document-reading/optical-results.md) also shows that the predicted word boundaries are imperfect. Can a relative comparison of *all the marks* in two such stretches improve actual answers?
+
+Record this design before learning the first page reader or inspecting any answers on the document comparison. Use the same projected curriculum and final shared base as Page. Reuse that fit as the first control. Keep the initial correction, identities of all frozen tensors, whole-page memory, seeds, order, number of training updates and optimizer schedule. Neither new fit may be lengthened or shortened after looking at replies. Decide feasibility on training alone. Use one RTX 4090 D, up to 77% of device memory, one CPU core, 16 GiB host memory, zero process swap, a one-hour preflight, 90 minutes per fit, 90 minutes per scoring stage and 5 GiB additional storage. Stop before comparison on an infeasible schedule.
+
+## Two additions of equal size
+
+For each attention head use one axis, alternating horizontal and vertical. A position is the center coordinate measured in half-page units. Use the existing four frequencies of the model. For each local run take the mean sine and cosine of each frequency over its located marks. A mark with an all-zero layout vector is unlocated. The empty average contributes zero. Neither the typed question nor an unreadable gap supplies the location of an imaginary word at the page center. At each of the four depths and twelve heads fit two coefficients per frequency starting at zero, 384 parameters in total. Compute the new part of the logit by adding eight channels to queries and keys, keeping the original content scale.
+
+* **Difference** averages the learned cosine and sine of the key coordinate minus the query coordinate over all pairs of located marks. An equal shift of these two runs preserves this added term.
+* **Sum** negates the query coordinate in that term. This uses exactly the same measurements, degrees of freedom and attention arithmetic. An equal shift of the two runs now moves their phase twice.
+
+Neither property makes the entire learned model invariant. The prior absolute layout path remains available to all three fits. Swapping either positions or visual evidence can change the answer. Check the compressed formula against explicit pairs, gradients, finite precision, empty positions, axis choice, translation and an example where replacing a run by its center loses information. Verify that the zero correction restores the original mathematical logits.
+
+## Application decision
+
+Use the same camera, page routing and question interface on all 5,349 [DocVQA](https://www.docvqa.org/datasets/docvqa) validation questions. Reuse authenticated frozen optical observations for this comparison. Score Difference, Sum and Page. For Difference also score the erased question and the original different-page control. Seal outputs before joining the observed answers. Verify the returned glyph images, addresses and baseline source identities. Keep unrecoverable cases in the denominators. Report raw exact matches and ANLS on all scans and separately on the existing 1,897 questions from sources absent in training. Split the full set by single and multiple fields, defined on the intact input. These are comparisons on shared validation sources.
+
+Require positive lower endpoints for paired ANLS gains over **both** Page and Sum on the unseen-source subset and over both damaged inputs on the full set. Require a nonnegative point gain relative to Page on the full set. Use paired 95% linear percentile intervals over 10,000 PCG64 bootstrap draws of document IDs with replacement, recomputing question-weighted means and using seed 611046 for each stratum. Preserve the original default on failure. A pass qualifies for checking with the real camera in a fresh process. It does not by itself establish faster or better general conversation.
+
+## Earlier work
+
+[Shaw et al.](https://arxiv.org/abs/1803.02155) use relative positions in attention. [RoFormer](https://arxiv.org/abs/2104.09864) uses rotations and [Fourier relative encodings](https://arxiv.org/abs/2302.01925) use a learned spectral representation. [BROS](https://arxiv.org/abs/2108.04539) addresses relative text layout on documents. The question here is narrower. Can exact averages over the observed ink of variable-length runs improve a small visual reader with a fixed optical front end, compared with a matched dependence on absolute location?
