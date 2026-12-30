@@ -1,0 +1,15 @@
+# Reading from an independent installation
+
+A successful call from the project folder can depend on source corpora, previous models, cached pages or the caller’s home directory. The [direct constructor study](../direct-reader/protocol.md) tests the language component. This deployment check extends it to the line camera, actual inputs, register display, browser and command-line application.
+
+## Before installation
+
+Run after verification of direct loading for the marked reader and a CPU release for [English screenshots](../desktop-reading/). Include the single CPU reader, optical weights, eight bank entries, glyph vocabulary, reading table, fonts or notices needed by the reader, small release records, program code and local web assets. Omit all source examples, prompts, training and grading data, external writers, earlier weights and credentials. Use the verified installation’s binary assets through hard links, without cloning any tensors. Treat this folder as read-only. Serve only on loopback. Copy code and configuration as a snapshot separate from the checkout. Give the folder an inventory with relative file names, lengths and checksums. The launch checks must reject file changes or an omitted observation weight before issuing any reading. The inventory checks for accidental changes. It is not a signature against a malicious change to the program and its inventory together.
+
+Run from outside the working directory, on the same Linux machine and one CPU core per process. Use Python isolated mode, a private empty home, offline model settings, no GPU and zero swap. No link from a file path in this installation may escape the folder. Report the absolute dependencies that remain, including the system fonts, compiler and Python environment. Keep one current, private installation only after verification. Never upload its assets.
+
+## Checks
+
+Use the full [public six-report collection](../passage-application/public.md) selected before the app evaluation. Start with an installed CPU reader and save all results on 12 questions read in each of four formats. Replay those requests against the separate installation with the ordinary client. Keep all 48 attempts. Compare availability, the two answer packets, all four visual input and output records, stopping, coordinates and memory indicators on every reply. Compare desktop and phone views on the fixed examples. Test the installed command on the first pictured pair and check the exported answers against the original service. Verify that the server can be started and stopped without network inference or a previous browser session.
+
+Require equal readings and the file integrity checks for support. Leave the direct application unchanged on failure. This test measures deployment fidelity. The questions have already been scored, the model remains private and the computer remains the same. Record failures and changes before retrying. Use one serial model owner with up to 10 GiB and a client with up to 7 GiB, one CPU each, zero process swap, at most an hour per stage and under 1 GiB additional storage.
