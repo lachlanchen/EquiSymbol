@@ -1,0 +1,13 @@
+# What is lost at a switch?
+
+The location score in [the current reader](../../../equisymbol/turn_reader.py) is computed **before** the previous location distribution shifts the answer scores. The previous distribution changes this answer. It cannot change the distribution written for the next turn. The [conditional reader](../../../equisymbol/conditional_reader.py) also preserves the last user question in both modes. Consequently, at a fixed weight precision, every possible history of mode selections on a successful input run uses just three local decisions.
+
+* A quotation with the refusal threshold (Joint).
+* The short-answer reader (Motion) with no prior. The previous question, when it fits, still appears.
+* The short-answer reader with its full prior from the preceding turn.
+
+This is a prospective diagnostic of those modes. The main comparisons and application criteria stay as in the [protocol](protocol.md). Test the property on the clean full-precision questions only. Include every unavailable input as zero. For independent questions, first questions and turns following a failure, reset the model as in the original release. Do not interpret a transcription failure as a missing state when the visual read succeeded.
+
+Reconstruct the short answer without a prior from archived per-window scores by setting the location adjustment to zero. Use the unchanged weights. When an output is new, rebuild the strip from the archived boxes and optical decisions or from the original visual bank. Require the same pixels on actual examples of each predicted route, including the displaced intervention. Compare the saved posteriors on all common Motion decisions. Fail the finite-history claim on any nonreproducible action, posterior or native output. Use the whole-turn eligibility and answer scoring of the original comparison. Preserve ties.
+
+Compute two label-informed upper bounds, the exact best path among the two reading modes at each turn and the looser bound that can select among all three local decisions independently. The latter can use a previous mode incompatible with its own earlier choice. Compare these with the actual policy, the two fixed modes and the collection convention. Report the exact decomposition into mode-selection and lost-location effects. Verify the dynamic program against exhaustive enumeration of all mode paths on every trajectory of at most ten turns. No new fit, decision change, title selection, release condition or public case records. This analysis consumes the completed receipts, without another neural inference. One CPU, up to 11 GiB host memory, no swap, at most 180 minutes and 2 GiB new local files under the original storage limit.
