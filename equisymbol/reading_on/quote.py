@@ -243,6 +243,22 @@ def room_for_training_state(root):
     return Optics(table), desk.stamp
 
 
+def writing_origin(writer):
+    """Verify the enclosing writer and return the original shared reader's stamp."""
+    live = writer.base
+    full, reader = live.stamp, live.desk.stamp
+    if not (
+        full.get("writing_audit") == checkpoint.AUDIT
+        and full.get("writing") == "follow"
+        and full.get("reader_coefficients") == reader["coefficients"]
+        and full.get("coefficients")
+        == reader["coefficients"] + sum(p.numel() for p in live.writer.parameters())
+        and all(full.get(k) == reader[k] for k in ("reader", "eye"))
+    ):
+        raise ValueError("Unknown visual writing release")
+    return reader
+
+
 def load(writer=None, *, state_dir=None):
     """Use only the committed terminal model after qualification on new questions."""
 
@@ -272,9 +288,7 @@ def load(writer=None, *, state_dir=None):
         base = pigment.Reader(optics)
     else:
         base = writer
-        origin = base.base.stamp
-        if origin["writing_audit"] != checkpoint.AUDIT or origin["writing"] != "follow":
-            raise ValueError("Unknown visual writing release")
+        origin = writing_origin(base)
     room = base.base.room
     if (
         origin["coefficients"] != 85836590

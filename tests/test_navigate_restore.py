@@ -62,3 +62,33 @@ def test_navigation_restores_table_through_follow(monkeypatch, tmp_path):
     manifests["preflight"]["roster"] = "different"
     with pytest.raises(ValueError, match="Unknown base"):
         quote.room_for_training_state(tmp_path)
+
+
+def test_combined_reader_keeps_its_original_size_and_identity():
+    reader = dict(eye="glyphs", reader="joint", coefficients=85836590)
+    full = dict(
+        **reader,
+        writing_audit=quote.checkpoint.AUDIT,
+        writing="follow",
+        reader_coefficients=reader["coefficients"],
+    )
+    full["coefficients"] += 3
+    base = SimpleNamespace(
+        stamp=full,
+        desk=SimpleNamespace(stamp=reader),
+        writer=SimpleNamespace(parameters=lambda: [SimpleNamespace(numel=lambda: 3)]),
+    )
+    writer = SimpleNamespace(base=base)
+    assert quote.writing_origin(writer) is reader
+    for field, value in [
+        ("coefficients", 85836590),
+        ("reader_coefficients", 85836593),
+        ("writing", "jump"),
+        ("reader", "alien"),
+        ("eye", "other"),
+        ("writing_audit", ""),
+    ]:
+        base.stamp = dict(full)
+        base.stamp[field] = value
+        with pytest.raises(ValueError, match="Unknown visual writing"):
+            quote.writing_origin(writer)
