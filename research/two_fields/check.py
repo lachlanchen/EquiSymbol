@@ -188,6 +188,22 @@ def scan_selections(inputs, outputs):
     return outputs
 
 
+def checked_shared_scores(inputs, emissions, scores):
+    """Bind compact grades to the page on the separately authenticated emission."""
+    if not (len(inputs) == len(emissions) == len(scores)):
+        raise ValueError("Shared score count")
+    for i, (q, e, g) in enumerate(zip(inputs, emissions, scores, strict=True)):
+        assert q["index"] == e["index"] == g["index"] == i
+        assert q["id"] == e["id"] == g["id"]
+        assert q["page"] == e["page"] and q["donor"] == e["donor"]
+        assert q["document"] == g["document"] and q["clean"] == g["clean"]
+        assert {"routes", "scores"} <= g.keys()
+        for key in ("source", "page"):
+            if key in g:
+                assert g[key] == e["page"]
+    return scores
+
+
 def reconstruct(versions, requests, aliases):
     origin, pooled, d, t, large, rendered, warm = versions
     camera = {
@@ -204,8 +220,10 @@ def reconstruct(versions, requests, aliases):
     specialist = source(d["files"], N, "answers.jsonl.gz")
     auto = source(rendered["files"], W / "documents", "answers.gz")
     old = source({"grades.jsonl.gz": origin["cases"]}, N, "grades.jsonl.gz")
-    new = source(
-        {"grades.gz": pooled["files"]["documents"]}, W / "documents", "grades.gz"
+    new = checked_shared_scores(
+        requests,
+        auto,
+        list(r.lines(W / "documents/grades.gz", pooled["files"]["documents"])),
     )
     texts = []
     possible = []

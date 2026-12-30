@@ -100,3 +100,21 @@ def test_no_reference_read_when_unpinned(tmp_path, monkeypatch):
     (tmp_path / "freeze.json").write_text("{}")
     with pytest.raises(ValueError):
         a.check_release("", "", "", "")
+
+
+def test_compact_scores_require_matching_sourced_emissions():
+    req = dict(index=0, id="Q", page="p", document="d", clean=True, donor="other")
+    emit = {k: req[k] for k in ("index", "id", "page", "donor")}
+    grade = {k: req[k] for k in ("index", "id", "clean", "document")}
+    grade.update(scores={}, routes={})
+    scores = [grade]
+    assert a.checked_shared_scores([req], [emit], scores) is scores
+    assert "page" not in grade
+    for key in emit:
+        with pytest.raises(AssertionError):
+            a.checked_shared_scores([req], [{**emit, key: "bad"}], scores)
+    for key in ("index", "id", "document", "page", "source", "clean"):
+        with pytest.raises(AssertionError):
+            a.checked_shared_scores([req], [emit], [{**grade, key: "bad"}])
+    with pytest.raises(ValueError):
+        a.checked_shared_scores([req], [], scores)
