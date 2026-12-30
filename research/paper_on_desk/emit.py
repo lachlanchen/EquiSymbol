@@ -42,7 +42,12 @@ def process(reader, raw, prompt, store, timer):
         item["arms"][arm] = dict(
             order=[asdict(x) for x in search.ranked], packet=envelope.record
         )
-        assert len(search.ranked) == int(prompt.index.valid.sum())
+        index = prompt.index.index
+        expected = {
+            key for key, ok in zip(index.fields, index.valid, strict=True) if ok
+        }
+        assert len(search.ranked) == len(expected)
+        assert {r.field for r in search.ranked} == expected
     return item
 
 
@@ -146,6 +151,11 @@ def main(downloads, practice_pin):
         b,
         board=meter,
         files=files,
+        recovery=dict(
+            log_sha256="8b1022fc598379618696d5539d5bf20c156d34160be00e2b36e0f1229ee40e0b",
+            completed_papers=0,
+            previous_attempt="An assertion looked for validity flags on Document instead of Index on the first query. No paper rows were released. The check now compares distinct valid fields. Costs cover the completed invocation.",
+        ),
         entries=len(seen),
         counts=dict(counts),
         durations=dict(timer),
