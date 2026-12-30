@@ -12,7 +12,7 @@ import threading
 from typing import Any
 
 import torch
-from PIL import Image
+from PIL import Image, ImageOps
 
 from radial.ilm.tokens import lexicon, Pieces
 from radial.stream_folio import Folio, TAG, png
@@ -123,15 +123,24 @@ def observe(raw):
         if (
             not isinstance(raw, Image.Image)
             or getattr(raw, "n_frames", 1) != 1
-            or raw.width * raw.height > 32_000_000
+            or raw.width * raw.height > 48_000_000
+            or max(raw.size) > 16384
+            or min(raw.size) < 1
         ):
-            raise ValueError("Supply one photograph up to 32 megapixels")
+            raise ValueError(
+                "Supply one photograph up to 48 megapixels and 16384 per side"
+            )
         if (
             raw.width >= 10
             and raw.height >= 10
             and raw.crop((0, 0, 4, 2)).convert("RGBA").tobytes() == TAG.tobytes()
         ):
             carrier = Carrier.make(lexicon(), Folio.read(raw).strip_labels())
+        elif raw.width * raw.height > 32_000_000:
+            # Rectangles always refer to the returned, upright working page.
+            # Leave explicit glyph frames alone: resampling changes their payload.
+            image = ImageOps.exif_transpose(raw).convert("RGBA")
+            return Field(resize(image, area=32_000_000))
         else:
             return Field(photo(raw))
     if not len(carrier.ink):

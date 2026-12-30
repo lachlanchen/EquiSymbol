@@ -191,3 +191,17 @@ def test_qwen_return():
     expert.model.generate = lambda **kw: torch.tensor([[8] * 10 + [42, 151645, 42]])
     with pytest.raises(ArithmeticError):
         expert.ask(field, field)
+
+
+def test_large_paper():
+    im = Image.new("1", (4100, 8000), 1)
+    im.getexif()[274] = 6
+    page = a.observe(im)
+    assert page.marks is None
+    w, h = page.source.size
+    assert page.picture().mode == "RGBA" and 31_980_000 <= w * h <= 32_000_000
+    assert abs(w / h - 8000 / 4100) < 1e-3
+    with pytest.raises(ValueError, match="48 megapixels"):
+        a.observe(Image.new("1", (6200, 8000)))
+    with pytest.raises(ValueError, match="16384 per side"):
+        a.observe(Image.new("1", (16385, 30)))
