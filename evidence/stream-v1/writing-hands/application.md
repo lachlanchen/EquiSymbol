@@ -1,0 +1,7 @@
+# Replaying the handwriting reader in the application
+
+The [independent comparison](check.json), SHA-256 `7704f21f77135926e291595fa202ce3f3bdf0481b1469e84c4348db307f018e4`, selects Hands. Retain every request for that reader, in source order within the original rotation. Restore the selected camera beside the unmodified language reader in one fresh CPU process. Replay both successive questions with the same pixels, including all displaced pages, and compare with the archive from the GPU. No further training or choice of camera.
+
+Require equality of stop, returned glyph stream and source crop, position, quotation or learned address, turn and supplied question on all 2,048 answers. Compare complete transcript readbacks and probabilities separately. Verify references by hash and compare actual bytes of matching records. Report any drift and complete time. With a failure keep this release as a diagnostic. With success try it as an explicit input choice for printed passages, retaining the established default. Verify both the standalone invocation and live browser at both layouts with the first available originals. Preserve low scores and all unavailable replies.
+
+One fresh serial process per step, one logical core, up to 11 GiB of RAM for CPU trials, zero swap, four hours, and less than one additional GiB of local storage. The optional shared application may later use the same single GPU limits as the original comparison. No message or answer wording is distributed.

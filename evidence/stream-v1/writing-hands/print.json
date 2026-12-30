@@ -1,0 +1,593 @@
+{
+  "arm": "print",
+  "bindings": {
+    ".local/stream-v1/printed-lines/image.u8": "494792688ef1de6cb885f0c15b2682f30245fc9dd99acd2411d4c6cc22a8edf1",
+    ".local/stream-v1/printed-lines/labels.u8": "ea630e14ea6d846a08e1b3f4b43348ef4762e8dd0a0df98ef45f8f46276cd0d5",
+    "/home/lachlan/ProjectsLFS/RadialSpacesLearning/.local/stream-v1/printed-lines/lines.safetensors": "190829e402143241ecbbecbf922ff097e11fd43d0afea74509e16fe04bb676b0",
+    "equisymbol/line_alphabet.py": "d3a325e8df3474b7bd31c07b6235ca2883bfb001ff61bcafeec93575997cde2e",
+    "equisymbol/line_encoder.py": "11330d20354bafa0f98727c1c58e0f1aa16c3d88a71e947e72d2fd72ae42d982",
+    "equisymbol/paired_type.py": "3fd990935767d8e00949420f2250cc05c68b4d17edbd8408f162944d4534cbe4",
+    "equisymbol/visual_grid.py": "7104d8d70368f352d728e8787e6a96087c9f82d9ce56ece1c3eb488e40676617",
+    "equisymbol/visual_terms.py": "99dc16f0fdc6289388158622f533e660767facc71aadb7b6be3dc29e444fde94",
+    "evidence/stream-v1/paired-type/learning.md": "95e4589587339b9d031e190d3592ed2c27ffb8807fd2a90f5469791bd08d53d3",
+    "evidence/stream-v1/paired-type/material.json": "93a3b88d9974e1d3d0735f63a859e42da3267630ae9aaa910ad4884f10c28118",
+    "evidence/stream-v1/paired-type/pair.json": "e6fd16291d344946e09f63078234f9682caa5085b5b4de1f6a202ce6d45dbadb",
+    "evidence/stream-v1/printed-lines/check.json": "4af02f4b13d2b8872293a0a7e523476e1efa47a2c8817a3fddbe36ea2c95214e",
+    "evidence/stream-v1/printed-lines/strips.json": "114cab7e1200b2f6b3bb51c9345ef9266bf97f9645c2e27eb2af6a916f95cad4",
+    "evidence/stream-v1/writing-hands/ink.json": "b6583cd52ee89acd59713c966f9d20862b91289e69513d614209bff797ad1795",
+    "evidence/stream-v1/writing-hands/preflight.json": "0fa7af1eba8f02b37b976195c4de70caf3fea568bc7333dfd6c42ebc2cb3c1ab",
+    "evidence/stream-v1/writing-hands/protocol.md": "7ee69039e1b367513d772556ee512151030c3ef18c727997c34eed4b8fc7c62a",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "models/glyph-stream/tiles/palette.bin": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/stream_actions.py": "5fe4b77660f43f1dd3ad8e5789ba34cbf8eca9637c0c38582a88569370888775",
+    "radial/stream_raster.py": "88fb6da9f781baea5e79b8c3aa89adf3c02fba48945d6ef1cb8dc8ea5c6f12a5",
+    "radial/stream_tape.py": "0bcaff5e6531ba3e91cf68b4f479581b62ebf40eb7842262717e34e7a53a7b27",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/paired_type/learning.py": "51703c86647874d7c8310f143c4030c67b48b5564ceb7dfe1d19a381592bfeca",
+    "research/paired_type/loss.py": "9e84f66755d869f7c241eece9d01c92cd440f7b32b0fb44b678a8d9ca3198e23",
+    "research/paired_type/material.py": "93d647346b3359477daa6cd9b2b63f273bab9cb8995cf34187603d6108752c8b",
+    "research/printed_lines/learning.py": "1f20760fa24f325c701e57f533bdd4ad2382890388c812f38d10bf080ce2b50a",
+    "research/printed_lines/strips.py": "a220654c7477242ef2c6c2c2014de2614d475997f07550dff8c30a281ab9ba52",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "research/writing_hands/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "research/writing_hands/ink.py": "19527614e5164e4677bb4163b0ad2fdad0802aaa76a2d78310e502381fe9d5b1",
+    "research/writing_hands/learn.py": "acebd14e4bc98245b2e28153b905c5083ccba60a4334256af4cd8a3e36f23d3d",
+    "research/writing_hands/preflight.py": "5f1f10949e657b271e4c798a4bd79b2fe9c4b05c614edfe298b4b6493b830ef3",
+    "research/writing_hands/study.py": "7befd302742c523e1bcc51e0c7e7bb9a24d32a852f689407306970b10b636568",
+    "research/writing_hands/train.py": "e25229dfc9ecc730006dd352fef993d2f44a91e3b603a90363513c3fb33c3cb7",
+    "tests/test_paired_type.py": "d6f6d9ef59c4b0a7b9289a53f0c637ae2b7f6783c1abf03e545b22ad00c4254b",
+    "tests/test_writing_hands.py": "017782220db2d9c3eef3e0201ce44d5c41aa818dd5c0d944f25b93ad495d52b2"
+  },
+  "board": {
+    "allocated": 7266631680,
+    "boundary": [
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 839250033334,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798634290.3190544
+      },
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 839401214655,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798634827.7348077
+      }
+    ],
+    "device": "NVIDIA GeForce RTX 4090 D",
+    "joules": 151181.321,
+    "reserved": 7314866176
+  },
+  "bytes": 8095936,
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 539.081873,
+    "invocation": "bac464eb303f441f96c5c212eaa89636",
+    "memory.max": "21474836480",
+    "memory.peak": "4754935808",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 3611120,
+    "wall_s": 539.9530570302159
+  },
+  "course": "6ce53760e782ec8f601f609195e04c0a1fffbf1dc28e0be046f7ea2d71d9a214",
+  "diagnostics": [
+    {
+      "balanced": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.00017855994519777596,
+      "seconds": 0.3507410567253828
+    },
+    {
+      "balanced": {
+        "cer": 0.005208333333333333,
+        "edits": 4,
+        "exact": 29,
+        "marks": 768,
+        "n": 32,
+        "proposed": 769
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0014858841010401188,
+        "edits": 2,
+        "exact": 30,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1345
+      },
+      "nll": 0.009408105164766312,
+      "seconds": 0.009610973298549652
+    },
+    {
+      "balanced": {
+        "cer": 0.010416666666666666,
+        "edits": 8,
+        "exact": 27,
+        "marks": 768,
+        "n": 32,
+        "proposed": 769
+      },
+      "chinese": {
+        "cer": 0.00390625,
+        "edits": 3,
+        "exact": 30,
+        "marks": 768,
+        "n": 32,
+        "proposed": 769
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.027635186910629272,
+      "seconds": 0.00968846119940281
+    },
+    {
+      "balanced": {
+        "cer": 0.0078125,
+        "edits": 6,
+        "exact": 26,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0013020833333333333,
+        "edits": 1,
+        "exact": 31,
+        "marks": 768,
+        "n": 32,
+        "proposed": 769
+      },
+      "english": {
+        "cer": 0.0007429420505200594,
+        "edits": 1,
+        "exact": 31,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1345
+      },
+      "nll": 0.012324770912528038,
+      "seconds": 0.009121272712945938
+    },
+    {
+      "balanced": {
+        "cer": 0.006510416666666667,
+        "edits": 5,
+        "exact": 28,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0013020833333333333,
+        "edits": 1,
+        "exact": 31,
+        "marks": 768,
+        "n": 32,
+        "proposed": 769
+      },
+      "english": {
+        "cer": 0.0007429420505200594,
+        "edits": 1,
+        "exact": 31,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.007318347692489624,
+      "seconds": 0.009692609310150146
+    },
+    {
+      "balanced": {
+        "cer": 0.0026041666666666665,
+        "edits": 2,
+        "exact": 30,
+        "marks": 768,
+        "n": 32,
+        "proposed": 769
+      },
+      "chinese": {
+        "cer": 0.0013020833333333333,
+        "edits": 1,
+        "exact": 31,
+        "marks": 768,
+        "n": 32,
+        "proposed": 769
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.005550425034016371,
+      "seconds": 0.009155899286270142
+    },
+    {
+      "balanced": {
+        "cer": 0.005208333333333333,
+        "edits": 4,
+        "exact": 28,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0013020833333333333,
+        "edits": 1,
+        "exact": 31,
+        "marks": 768,
+        "n": 32,
+        "proposed": 767
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.003463742323219776,
+      "seconds": 0.009135402739048004
+    },
+    {
+      "balanced": {
+        "cer": 0.0013020833333333333,
+        "edits": 1,
+        "exact": 31,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0007429420505200594,
+        "edits": 1,
+        "exact": 31,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1345
+      },
+      "nll": 0.00269155390560627,
+      "seconds": 0.009739905595779419
+    },
+    {
+      "balanced": {
+        "cer": 0.005208333333333333,
+        "edits": 4,
+        "exact": 28,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0013020833333333333,
+        "edits": 1,
+        "exact": 31,
+        "marks": 768,
+        "n": 32,
+        "proposed": 769
+      },
+      "english": {
+        "cer": 0.0007429420505200594,
+        "edits": 1,
+        "exact": 31,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1345
+      },
+      "nll": 0.004738961812108755,
+      "seconds": 0.009252287447452545
+    },
+    {
+      "balanced": {
+        "cer": 0.00390625,
+        "edits": 3,
+        "exact": 29,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.00390625,
+        "edits": 3,
+        "exact": 30,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.01586415432393551,
+      "seconds": 0.009929168969392776
+    },
+    {
+      "balanced": {
+        "cer": 0.00390625,
+        "edits": 3,
+        "exact": 29,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.0030028882902115583,
+      "seconds": 0.009317532181739807
+    },
+    {
+      "balanced": {
+        "cer": 0.0013020833333333333,
+        "edits": 1,
+        "exact": 31,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.0015580089529976249,
+      "seconds": 0.009303847327828407
+    },
+    {
+      "balanced": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.0004530911974143237,
+      "seconds": 0.009143451228737831
+    },
+    {
+      "balanced": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.0002446569560561329,
+      "seconds": 0.010065838694572449
+    },
+    {
+      "balanced": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.00016244876314885914,
+      "seconds": 0.009086079895496368
+    },
+    {
+      "balanced": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.0001266729668714106,
+      "seconds": 0.011267857626080513
+    },
+    {
+      "balanced": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "chinese": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 768,
+        "n": 32,
+        "proposed": 768
+      },
+      "english": {
+        "cer": 0.0,
+        "edits": 0,
+        "exact": 32,
+        "marks": 1346,
+        "n": 32,
+        "proposed": 1346
+      },
+      "nll": 0.00010508635023143142,
+      "seconds": 0.009636655449867249
+    }
+  ],
+  "duration": 512.6334127206355,
+  "earlier": null,
+  "examples": 3145728,
+  "files": {
+    "print.npy": "7a9fab491fbdd7e8381b2eb99bb24726310fab6c60f53909b5ea7a304caee129",
+    "print.safetensors": "35a9d69380ef47faf7491e440f2587b9eacb666d779d3702f6023e03e2d7cd6d"
+  },
+  "grid": "84867a53064acd6a27704a5a2a05192cd351c849eec5ab8f9d0fe535bf17f775",
+  "initial": "a2137a693200411ba68d2a4669d9e7812b652d9f2a4b801041d862da031ec0ec",
+  "log_keys": [
+    "step",
+    "rate",
+    "ctc",
+    "prediction",
+    "preclip_norm",
+    "elapsed"
+  ],
+  "parameters": {
+    "camera": 2019774,
+    "extension": 36670,
+    "shared": 1983104
+  },
+  "passes": 16,
+  "preflight": "0fa7af1eba8f02b37b976195c4de70caf3fea568bc7333dfd6c42ebc2cb3c1ab",
+  "restore": 0.0,
+  "stage": "print",
+  "state": "1d5662cb808ff0c4043e48b953b9be44c48b6a57c2dd3d0c04d01d1d7c446ac2",
+  "steps": 32768,
+  "training_only": 0
+}
