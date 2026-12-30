@@ -113,7 +113,24 @@ def reduction(actual, fixed, candidate, read, audit):
 
     dx = 0.0
     dy = 0.0
-    for (h, a), (k, b) in zip(actual["views"], fixed["views"], strict=True):
+    for item, control in zip(actual["views"], fixed["views"], strict=True):
+        if len(item) == 5:
+            # Joint stores the local winner, log mass, log strength and two
+            # language coordinates directly. Only the two middle scores enter.
+            assert (
+                len(control) == 5 and item[0] == control[0] and item[3:] == control[3:]
+            )
+            mass, strength = [
+                abs(float(x) - float(y))
+                for x, y in zip(item[1:3], control[1:3], strict=True)
+            ]
+            assert max(mass, strength) <= 2.0**-18
+            dx = max(dx, strength)
+            dy = max(dy, strength + mass)
+            audit["changed_floats"] += int(mass > 0) + int(strength > 0)
+            audit["joint_windows"] += 1
+            continue
+        (h, a), (k, b) = item, control
         assert h == k
         if a == b:
             continue
