@@ -1,0 +1,5 @@
+# Returning a proposed source passage alongside a short answer
+
+If the [evidence comparison](protocol.md) qualifies a reader, repeat the [three short reports and five input channels](../turn-memory/application.md) exactly using that reader with its native location distribution. Use the same private CPU limits, fully disclosed design and first report, independently of eligibility of any earlier conversation reader. In addition to checking actual answer sources and learned replies, reopen the predicted passage for every successful call. Each has its own glyph file, page positions and highlighted image. The proposed passage may differ from the answer or contain no answer. Do not convert a learned short reply into a quotation.
+
+Use a live local session and the first report to confirm continuity and stroke identity on the web desk and command line. These demonstrations exercise one application. They cannot estimate accuracy on future data. If neither new fit qualifies, keep both off the desk.
