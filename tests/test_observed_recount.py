@@ -22,12 +22,24 @@ def test_recount_uses_adjacent_pairs_in_each_collection():
         at = 0
         groups = []
         for n in sizes:
-            groups.append(np.arange(at, at + n))
+            groups.append((np.arange(at, at + n) * 1703 + 2319)[::-1])
             at += n
         x = rng.normal(size=(at, 2))
         for m in (101, 1024):
-            goal = result.interval(x, result.draws(groups, m))
+            goal = result.interval(x, result.draw_offsets(groups, m))
             fields = [[r[k] for k in ("mean", "low", "high")] for r in goal]
             np.testing.assert_allclose(
                 a.endpoints(a.weights(sizes, m), x), fields, rtol=0, atol=1e-13
             )
+
+
+def test_row_offsets_ignore_labels_and_reset_at_each_subset():
+    first = [2319, 49182, 785, 31]
+    second = [87328, 749, 12398, 688]
+    numbered = [list(range(4)), list(range(4, 8))]
+    np.testing.assert_array_equal(
+        result.draw_offsets([first, second], 120), result.draw_offsets(numbered, 120)
+    )
+    np.testing.assert_array_equal(
+        result.draw_offsets([second], 120), result.draw_offsets([numbered[0]], 120)
+    )

@@ -89,6 +89,17 @@ def draws(groups, nboot=10000):
     return np.hstack(parts)
 
 
+def draw_offsets(strata, nboot=10000):
+    # Publisher identifiers locate answers. The score arrays are stacked in
+    # the order in which the strata are passed to this comparison.
+    offset = 0
+    groups = []
+    for group in strata:
+        groups.append(range(offset, offset + len(group)))
+        offset += len(group)
+    return draws(groups, nboot)
+
+
 def interval(x, idx):
     lo, hi = np.percentile(x[idx].mean(1), [2.5, 97.5], axis=0)
     return [
@@ -106,7 +117,7 @@ def analyse(cases, rows, refs):
     for k in [*groups, "pooled"]:
         strata = allgroups if k == "pooled" else [groups[k]]
         ids = [i for group in strata for i in group]
-        idx = draws(strata)
+        idx = draw_offsets(strata)
         a = {
             mode: {side: [by[i, mode, side] for i in ids] for side in s.PICTURES}
             for mode in s.METHODS
