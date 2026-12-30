@@ -1,0 +1,2708 @@
+{
+  "bindings": {
+    "/home/lachlan/ProjectsLFS/ImagizedLanguageModel/data/raw/coqa/official_eval.py": "d42f70d686abc724a9169947a487f4509087ee69804277cc73950682cb700b4d",
+    "evidence/stream-v1/photographed-turns/protocol.md": "d1f40190942313f555a7f96307f2da08ff674d532e285a522b7a974c8a07b2b0",
+    "evidence/stream-v1/photographed-turns/read.json": "d8e8ba0724070df3027d560a912b6cc603972d47d45a04b490a59d5402dbc233",
+    "evidence/stream-v1/photographed-turns/seal.json": "5e6782de10ad8db8a5948d46436e6838a1b79b50c2db9dfd54a960ff04859eeb",
+    "evidence/stream-v1/photographed-turns/sources.json": "e60d9cb0706808c67e61077b06eb9224d8c680cd4eaf3ff412713cfea129d489",
+    "evidence/stream-v1/turn-memory/read-motion.json": "e7d9db406f2a5c76c2fa0aa24890820449b8c7d8758b294f7c01f69758d6b12e",
+    "evidence/stream-v1/turn-memory/release.json": "1e315649da193569170d8e36c382225e994cd2ab254fbe53b1249ff6f62dac85",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/photographed_turns/__init__.py": "e1d202b008b66067f1095e961ee041a6e06b2c6c6e4ab0c92f56db9b064bbc26",
+    "research/photographed_turns/grade.py": "1286f142ea07567054cedd808b6a7214af5e71456ae9c3f605f730c37d5100af",
+    "research/photographed_turns/study.py": "78be067bb2c69ed2e12f77556d65d602483a59d6ead0ddbd799c6703182fba79",
+    "research/stream_camera/grade.py": "5a7d3a27a1250b42a092e7647dcc103d6dd9f89ddc8bb297ef9564be5182225b",
+    "research/turn_memory/study.py": "55819690636510d5e3f8c7a2e312c9e52070287d0484c2e1b8d0336e0acf23c1",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 6.901116,
+    "invocation": "dbde10c5e8974e8aa282e4ea96c4f1f0",
+    "memory.max": "10737418240",
+    "memory.peak": "656904192",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1041664,
+    "wall_s": 6.920967904850841
+  },
+  "decision": {
+    "application": true,
+    "required": {
+      "archive": true,
+      "coverage": true,
+      "displaced_control": true,
+      "superiority": true
+    }
+  },
+  "draws": 10000,
+  "files": {
+    "turns.jsonl.gz": "b8a9a3d52853299d550f52e5ec47fdabadce1d47cb58e6cf944eda9de281188b"
+  },
+  "groups": {
+    "archive": {
+      "all": {
+        "arms": {
+          "displaced": {
+            "bank": 172,
+            "capture": 7.318994805216789,
+            "coverage": 0.995,
+            "em": 0.075,
+            "f1": 0.08096180555555556,
+            "full": 21.530492711812258,
+            "history": 300,
+            "missing": 0,
+            "n": 400,
+            "page_errors": 198,
+            "page_symbols": 114985,
+            "predict": 7.229982525110245,
+            "question_errors": 152,
+            "question_symbols": 26243,
+            "valid": 398
+          },
+          "keyboard": {
+            "bank": 64,
+            "capture": 3.512302039191127,
+            "coverage": 1.0,
+            "em": 0.68375,
+            "f1": 0.7693182632318661,
+            "full": 17.842946410179138,
+            "history": 300,
+            "missing": 0,
+            "n": 400,
+            "page_errors": 0,
+            "page_symbols": 114985,
+            "predict": 4.397402007132769,
+            "question_errors": 0,
+            "question_symbols": 26243,
+            "valid": 400
+          },
+          "lines": {
+            "bank": 62,
+            "capture": 7.21760899014771,
+            "coverage": 0.9975,
+            "em": 0.633125,
+            "f1": 0.7157865486229454,
+            "full": 23.21763828024268,
+            "history": 300,
+            "missing": 0,
+            "n": 400,
+            "page_errors": 198,
+            "page_symbols": 114985,
+            "predict": 7.6153004467487335,
+            "question_errors": 152,
+            "question_symbols": 26243,
+            "valid": 399
+          },
+          "page": {
+            "bank": 94,
+            "capture": 7.204977033659816,
+            "coverage": 0.99,
+            "em": 0.505625,
+            "f1": 0.5655727451141851,
+            "full": 22.307733964174986,
+            "history": 300,
+            "missing": 0,
+            "n": 400,
+            "page_errors": 198,
+            "page_symbols": 114985,
+            "predict": 6.393283188343048,
+            "question_errors": 7052,
+            "question_symbols": 26243,
+            "valid": 396
+          },
+          "question": {
+            "bank": 62,
+            "capture": 2.1920572742819786,
+            "coverage": 1.0,
+            "em": 0.650625,
+            "f1": 0.7253667253906222,
+            "full": 22.49760353937745,
+            "history": 300,
+            "missing": 0,
+            "n": 400,
+            "page_errors": 169,
+            "page_symbols": 114985,
+            "predict": 6.952115612104535,
+            "question_errors": 152,
+            "question_symbols": 26243,
+            "valid": 400
+          },
+          "regions": {
+            "bank": 95,
+            "capture": 2.895884895697236,
+            "coverage": 1.0,
+            "em": 0.513125,
+            "f1": 0.5657463562252962,
+            "full": 21.25337923504412,
+            "history": 300,
+            "missing": 0,
+            "n": 400,
+            "page_errors": 169,
+            "page_symbols": 114985,
+            "predict": 6.160430271178484,
+            "question_errors": 7052,
+            "question_symbols": 26243,
+            "valid": 400
+          }
+        },
+        "contrasts": {
+          "interaction": {
+            "em": {
+              "ci": [
+                -0.025,
+                0.0025
+              ],
+              "delta": -0.01,
+              "gains": 2,
+              "losses": 6
+            },
+            "f1": {
+              "ci": [
+                -0.02381912878787878,
+                0.004999999999999999
+              ],
+              "delta": -0.009406565656565656,
+              "gains": 3,
+              "losses": 8
+            }
+          },
+          "joint": {
+            "em": {
+              "ci": [
+                0.081875,
+                0.156875
+              ],
+              "delta": 0.12,
+              "gains": 71,
+              "losses": 22
+            },
+            "f1": {
+              "ci": [
+                0.11278075174250744,
+                0.1868062993417982
+              ],
+              "delta": 0.15004019239764924,
+              "gains": 88,
+              "losses": 24
+            }
+          },
+          "keyboard_gap": {
+            "em": {
+              "ci": [
+                0.01875,
+                0.0825
+              ],
+              "delta": 0.050625,
+              "gains": 33,
+              "losses": 13
+            },
+            "f1": {
+              "ci": [
+                0.024795659191706988,
+                0.08303976292294306
+              ],
+              "delta": 0.0535317146089205,
+              "gains": 43,
+              "losses": 14
+            }
+          },
+          "matched": {
+            "em": {
+              "ci": [
+                0.506234375,
+                0.60875
+              ],
+              "delta": 0.558125,
+              "gains": 238,
+              "losses": 7
+            },
+            "f1": {
+              "ci": [
+                0.5880593679502686,
+                0.6803747697334324
+              ],
+              "delta": 0.6348247430673901,
+              "gains": 281,
+              "losses": 7
+            }
+          },
+          "passage": {
+            "em": {
+              "ci": [
+                -0.025,
+                -0.00125
+              ],
+              "delta": -0.0125,
+              "gains": 3,
+              "losses": 9
+            },
+            "f1": {
+              "ci": [
+                -0.015277777777777777,
+                0.004431818181818183
+              ],
+              "delta": -0.00487689393939394,
+              "gains": 5,
+              "losses": 10
+            }
+          },
+          "passage_first": {
+            "em": {
+              "ci": [
+                -0.02,
+                0.005
+              ],
+              "delta": -0.0075,
+              "gains": 2,
+              "losses": 5
+            },
+            "f1": {
+              "ci": [
+                -0.0103125,
+                0.010209201388888875
+              ],
+              "delta": -0.00017361111111111104,
+              "gains": 3,
+              "losses": 5
+            }
+          },
+          "question": {
+            "em": {
+              "ci": [
+                0.09375,
+                0.170625
+              ],
+              "delta": 0.1325,
+              "gains": 74,
+              "losses": 20
+            },
+            "f1": {
+              "ci": [
+                0.1171707618082578,
+                0.19166243965023239
+              ],
+              "delta": 0.1549170863370432,
+              "gains": 90,
+              "losses": 24
+            }
+          },
+          "question_first": {
+            "em": {
+              "ci": [
+                0.098125,
+                0.17625
+              ],
+              "delta": 0.1375,
+              "gains": 74,
+              "losses": 19
+            },
+            "f1": {
+              "ci": [
+                0.12167243497125212,
+                0.1966051514585292
+              ],
+              "delta": 0.15962036916532601,
+              "gains": 90,
+              "losses": 22
+            }
+          }
+        }
+      },
+      "first": {
+        "arms": {
+          "displaced": {
+            "bank": 35,
+            "capture": 7.318994805216789,
+            "coverage": 0.99,
+            "em": 0.0375,
+            "f1": 0.04575,
+            "full": 5.383391147479415,
+            "history": 0,
+            "missing": 0,
+            "n": 100,
+            "page_errors": 198,
+            "page_symbols": 114985,
+            "predict": 1.7266325242817402,
+            "question_errors": 48,
+            "question_symbols": 6857,
+            "valid": 99
+          },
+          "keyboard": {
+            "bank": 5,
+            "capture": 3.512302039191127,
+            "coverage": 1.0,
+            "em": 0.7825,
+            "f1": 0.8649475801975802,
+            "full": 4.351804777979851,
+            "history": 0,
+            "missing": 0,
+            "n": 100,
+            "page_errors": 0,
+            "page_symbols": 114985,
+            "predict": 0.917207308113575,
+            "question_errors": 0,
+            "question_symbols": 6857,
+            "valid": 100
+          },
+          "lines": {
+            "bank": 7,
+            "capture": 7.21760899014771,
+            "coverage": 1.0,
+            "em": 0.7475,
+            "f1": 0.8338418803418803,
+            "full": 5.645530588924885,
+            "history": 0,
+            "missing": 0,
+            "n": 100,
+            "page_errors": 198,
+            "page_symbols": 114985,
+            "predict": 1.7031738180667162,
+            "question_errors": 48,
+            "question_symbols": 6857,
+            "valid": 100
+          },
+          "page": {
+            "bank": 29,
+            "capture": 7.204977033659816,
+            "coverage": 1.0,
+            "em": 0.5575,
+            "f1": 0.6109722222222222,
+            "full": 5.728187886998057,
+            "history": 0,
+            "missing": 0,
+            "n": 100,
+            "page_errors": 198,
+            "page_symbols": 114985,
+            "predict": 1.3507974613457918,
+            "question_errors": 2280,
+            "question_symbols": 6857,
+            "valid": 100
+          },
+          "question": {
+            "bank": 7,
+            "capture": 2.1920572742819786,
+            "coverage": 1.0,
+            "em": 0.7575,
+            "f1": 0.8416196581196581,
+            "full": 5.216633437201381,
+            "history": 0,
+            "missing": 0,
+            "n": 100,
+            "page_errors": 169,
+            "page_symbols": 114985,
+            "predict": 1.6090736351907253,
+            "question_errors": 48,
+            "question_symbols": 6857,
+            "valid": 100
+          },
+          "regions": {
+            "bank": 29,
+            "capture": 2.895884895697236,
+            "coverage": 1.0,
+            "em": 0.5575,
+            "f1": 0.6020833333333333,
+            "full": 5.065843673422933,
+            "history": 0,
+            "missing": 0,
+            "n": 100,
+            "page_errors": 169,
+            "page_symbols": 114985,
+            "predict": 1.4512525033205748,
+            "question_errors": 2280,
+            "question_symbols": 6857,
+            "valid": 100
+          }
+        },
+        "contrasts": {
+          "interaction": {
+            "em": {
+              "ci": [
+                -0.04024999999999977,
+                0.02
+              ],
+              "delta": -0.01,
+              "gains": 1,
+              "losses": 2
+            },
+            "f1": {
+              "ci": [
+                -0.05333333333333333,
+                0.02
+              ],
+              "delta": -0.016666666666666666,
+              "gains": 1,
+              "losses": 3
+            }
+          },
+          "joint": {
+            "em": {
+              "ci": [
+                0.1075,
+                0.2775
+              ],
+              "delta": 0.19,
+              "gains": 22,
+              "losses": 2
+            },
+            "f1": {
+              "ci": [
+                0.1489050747863248,
+                0.31770619658119653
+              ],
+              "delta": 0.231758547008547,
+              "gains": 27,
+              "losses": 2
+            }
+          },
+          "keyboard_gap": {
+            "em": {
+              "ci": [
+                -0.015,
+                0.0875
+              ],
+              "delta": 0.035,
+              "gains": 6,
+              "losses": 3
+            },
+            "f1": {
+              "ci": [
+                -0.008691468253968248,
+                0.07389912518037516
+              ],
+              "delta": 0.031105699855699855,
+              "gains": 8,
+              "losses": 4
+            }
+          },
+          "matched": {
+            "em": {
+              "ci": [
+                0.6225,
+                0.7925
+              ],
+              "delta": 0.71,
+              "gains": 73,
+              "losses": 0
+            },
+            "f1": {
+              "ci": [
+                0.714025908119658,
+                0.8568615384615386
+              ],
+              "delta": 0.7880918803418803,
+              "gains": 84,
+              "losses": 0
+            }
+          },
+          "passage": {
+            "em": {
+              "ci": [
+                -0.03,
+                0.02
+              ],
+              "delta": -0.005,
+              "gains": 2,
+              "losses": 2
+            },
+            "f1": {
+              "ci": [
+                -0.016680555555555542,
+                0.019444444444444445
+              ],
+              "delta": 0.0005555555555555558,
+              "gains": 2,
+              "losses": 3
+            }
+          },
+          "passage_first": {
+            "em": {
+              "ci": [
+                -0.03,
+                0.03
+              ],
+              "delta": 0.0,
+              "gains": 1,
+              "losses": 1
+            },
+            "f1": {
+              "ci": [
+                -0.0033333333333333314,
+                0.03
+              ],
+              "delta": 0.008888888888888889,
+              "gains": 1,
+              "losses": 1
+            }
+          },
+          "question": {
+            "em": {
+              "ci": [
+                0.115,
+                0.2775
+              ],
+              "delta": 0.195,
+              "gains": 22,
+              "losses": 2
+            },
+            "f1": {
+              "ci": [
+                0.14791666666666667,
+                0.31656063034188026
+              ],
+              "delta": 0.23120299145299147,
+              "gains": 28,
+              "losses": 2
+            }
+          },
+          "question_first": {
+            "em": {
+              "ci": [
+                0.115,
+                0.2875
+              ],
+              "delta": 0.2,
+              "gains": 22,
+              "losses": 2
+            },
+            "f1": {
+              "ci": [
+                0.15217451923076922,
+                0.3296404914529914
+              ],
+              "delta": 0.23953632478632478,
+              "gains": 28,
+              "losses": 2
+            }
+          }
+        }
+      },
+      "later": {
+        "arms": {
+          "displaced": {
+            "bank": 137,
+            "capture": 0.0,
+            "coverage": 0.9966666666666667,
+            "em": 0.0875,
+            "f1": 0.09269907407407406,
+            "full": 16.147101564332843,
+            "history": 300,
+            "missing": 0,
+            "n": 300,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 5.503350000828505,
+            "question_errors": 104,
+            "question_symbols": 19386,
+            "valid": 299
+          },
+          "keyboard": {
+            "bank": 59,
+            "capture": 0.0,
+            "coverage": 1.0,
+            "em": 0.6508333333333334,
+            "f1": 0.7374418242432947,
+            "full": 13.491141632199287,
+            "history": 300,
+            "missing": 0,
+            "n": 300,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 3.4801946990191936,
+            "question_errors": 0,
+            "question_symbols": 19386,
+            "valid": 300
+          },
+          "lines": {
+            "bank": 55,
+            "capture": 0.0,
+            "coverage": 0.9966666666666667,
+            "em": 0.595,
+            "f1": 0.6764347713833009,
+            "full": 17.572107691317797,
+            "history": 300,
+            "missing": 0,
+            "n": 300,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 5.912126628682017,
+            "question_errors": 104,
+            "question_symbols": 19386,
+            "valid": 299
+          },
+          "page": {
+            "bank": 65,
+            "capture": 0.0,
+            "coverage": 0.9866666666666667,
+            "em": 0.48833333333333334,
+            "f1": 0.5504395860781729,
+            "full": 16.57954607717693,
+            "history": 300,
+            "missing": 0,
+            "n": 300,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 5.042485726997256,
+            "question_errors": 4772,
+            "question_symbols": 19386,
+            "valid": 296
+          },
+          "question": {
+            "bank": 55,
+            "capture": 0.0,
+            "coverage": 1.0,
+            "em": 0.615,
+            "f1": 0.6866157478142773,
+            "full": 17.28097010217607,
+            "history": 300,
+            "missing": 0,
+            "n": 300,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 5.34304197691381,
+            "question_errors": 104,
+            "question_symbols": 19386,
+            "valid": 300
+          },
+          "regions": {
+            "bank": 66,
+            "capture": 0.0,
+            "coverage": 1.0,
+            "em": 0.49833333333333335,
+            "f1": 0.5536340305226174,
+            "full": 16.18753556162119,
+            "history": 300,
+            "missing": 0,
+            "n": 300,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 4.709177767857909,
+            "question_errors": 4772,
+            "question_symbols": 19386,
+            "valid": 300
+          }
+        },
+        "contrasts": {
+          "interaction": {
+            "em": {
+              "ci": [
+                -0.02666666666666667,
+                0.0033333333333333335
+              ],
+              "delta": -0.01,
+              "gains": 1,
+              "losses": 4
+            },
+            "f1": {
+              "ci": [
+                -0.022222222222222223,
+                0.007609427609427609
+              ],
+              "delta": -0.006986531986531987,
+              "gains": 2,
+              "losses": 5
+            }
+          },
+          "joint": {
+            "em": {
+              "ci": [
+                0.0525,
+                0.14166666666666666
+              ],
+              "delta": 0.09666666666666666,
+              "gains": 49,
+              "losses": 20
+            },
+            "f1": {
+              "ci": [
+                0.07887180475301081,
+                0.16892442766425336
+              ],
+              "delta": 0.1228007408606833,
+              "gains": 61,
+              "losses": 22
+            }
+          },
+          "keyboard_gap": {
+            "em": {
+              "ci": [
+                0.019166666666666665,
+                0.095
+              ],
+              "delta": 0.05583333333333333,
+              "gains": 27,
+              "losses": 10
+            },
+            "f1": {
+              "ci": [
+                0.024651467051467053,
+                0.09858129227798347
+              ],
+              "delta": 0.06100705285999403,
+              "gains": 35,
+              "losses": 10
+            }
+          },
+          "matched": {
+            "em": {
+              "ci": [
+                0.44083333333333335,
+                0.5716666666666667
+              ],
+              "delta": 0.5075,
+              "gains": 165,
+              "losses": 7
+            },
+            "f1": {
+              "ci": [
+                0.5224596527485315,
+                0.6433588316537767
+              ],
+              "delta": 0.5837356973092267,
+              "gains": 197,
+              "losses": 7
+            }
+          },
+          "passage": {
+            "em": {
+              "ci": [
+                -0.028333333333333332,
+                -0.0033333333333333335
+              ],
+              "delta": -0.015,
+              "gains": 1,
+              "losses": 7
+            },
+            "f1": {
+              "ci": [
+                -0.017083333333333332,
+                0.003013468013468013
+              ],
+              "delta": -0.0066877104377104386,
+              "gains": 3,
+              "losses": 7
+            }
+          },
+          "passage_first": {
+            "em": {
+              "ci": [
+                -0.023333333333333334,
+                0.0033333333333333335
+              ],
+              "delta": -0.01,
+              "gains": 1,
+              "losses": 4
+            },
+            "f1": {
+              "ci": [
+                -0.015416666666666667,
+                0.008888888888888889
+              ],
+              "delta": -0.003194444444444445,
+              "gains": 2,
+              "losses": 4
+            }
+          },
+          "question": {
+            "em": {
+              "ci": [
+                0.0675,
+                0.1575
+              ],
+              "delta": 0.11166666666666666,
+              "gains": 52,
+              "losses": 18
+            },
+            "f1": {
+              "ci": [
+                0.08579506574713176,
+                0.1752681149750363
+              ],
+              "delta": 0.12948845129839376,
+              "gains": 62,
+              "losses": 22
+            }
+          },
+          "question_first": {
+            "em": {
+              "ci": [
+                0.0725,
+                0.1625
+              ],
+              "delta": 0.11666666666666667,
+              "gains": 52,
+              "losses": 17
+            },
+            "f1": {
+              "ci": [
+                0.09019838996299592,
+                0.17813037892636274
+              ],
+              "delta": 0.13298171729165972,
+              "gains": 62,
+              "losses": 20
+            }
+          }
+        },
+        "domains": {
+          "cnn": {
+            "displaced": {
+              "bank": 18,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.016666666666666666,
+              "f1": 0.016666666666666666,
+              "full": 3.278466248884797,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.1420548725873232,
+              "question_errors": 22,
+              "question_symbols": 3792,
+              "valid": 60
+            },
+            "keyboard": {
+              "bank": 6,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.6083333333333333,
+              "f1": 0.7310832325354384,
+              "full": 2.9681084975600243,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.74274074845016,
+              "question_errors": 0,
+              "question_symbols": 3792,
+              "valid": 60
+            },
+            "lines": {
+              "bank": 6,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.5333333333333333,
+              "f1": 0.6555406746031748,
+              "full": 3.959109950810671,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.287248183041811,
+              "question_errors": 22,
+              "question_symbols": 3792,
+              "valid": 60
+            },
+            "page": {
+              "bank": 8,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.4583333333333333,
+              "f1": 0.5625609354413702,
+              "full": 3.4830641746520996,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.0538704618811607,
+              "question_errors": 1027,
+              "question_symbols": 3792,
+              "valid": 60
+            },
+            "question": {
+              "bank": 5,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.55,
+              "f1": 0.6576240079365081,
+              "full": 3.5186758805066347,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.1288959793746471,
+              "question_errors": 22,
+              "question_symbols": 3792,
+              "valid": 60
+            },
+            "regions": {
+              "bank": 8,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.475,
+              "f1": 0.5646442687747035,
+              "full": 3.751768358051777,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.9765808619558811,
+              "question_errors": 1027,
+              "question_symbols": 3792,
+              "valid": 60
+            }
+          },
+          "gutenberg": {
+            "displaced": {
+              "bank": 22,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.05,
+              "f1": 0.06053240740740741,
+              "full": 3.6429735478013754,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.0844134166836739,
+              "question_errors": 18,
+              "question_symbols": 3702,
+              "valid": 60
+            },
+            "keyboard": {
+              "bank": 10,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.49583333333333335,
+              "f1": 0.596123633991281,
+              "full": 2.9860729966312647,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.7391901575028896,
+              "question_errors": 0,
+              "question_symbols": 3702,
+              "valid": 60
+            },
+            "lines": {
+              "bank": 10,
+              "capture": 0.0,
+              "coverage": 0.9833333333333333,
+              "em": 0.475,
+              "f1": 0.5473604064780536,
+              "full": 3.581649996340275,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.163225419819355,
+              "question_errors": 18,
+              "question_symbols": 3702,
+              "valid": 59
+            },
+            "page": {
+              "bank": 14,
+              "capture": 0.0,
+              "coverage": 0.9666666666666667,
+              "em": 0.3625,
+              "f1": 0.41593434343434343,
+              "full": 3.885486049577594,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.0277360752224922,
+              "question_errors": 756,
+              "question_symbols": 3702,
+              "valid": 58
+            },
+            "question": {
+              "bank": 11,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.5416666666666666,
+              "f1": 0.5906263997440468,
+              "full": 4.201561661437154,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.1513106599450111,
+              "question_errors": 18,
+              "question_symbols": 3702,
+              "valid": 60
+            },
+            "regions": {
+              "bank": 14,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.4125,
+              "f1": 0.44648989898989905,
+              "full": 3.184270801022649,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.9546028487384319,
+              "question_errors": 756,
+              "question_symbols": 3702,
+              "valid": 60
+            }
+          },
+          "mctest": {
+            "displaced": {
+              "bank": 30,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.15,
+              "f1": 0.1574074074074074,
+              "full": 2.737357471138239,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.9882471654564142,
+              "question_errors": 12,
+              "question_symbols": 3838,
+              "valid": 60
+            },
+            "keyboard": {
+              "bank": 15,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7458333333333333,
+              "f1": 0.7945455932955933,
+              "full": 2.2113513089716434,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.5706124976277351,
+              "question_errors": 0,
+              "question_symbols": 3838,
+              "valid": 60
+            },
+            "lines": {
+              "bank": 15,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.6958333333333333,
+              "f1": 0.7664900377400377,
+              "full": 2.675146222114563,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.0001893937587738,
+              "question_errors": 12,
+              "question_symbols": 3838,
+              "valid": 60
+            },
+            "page": {
+              "bank": 14,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.65,
+              "f1": 0.6959344821844822,
+              "full": 2.5712475832551718,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.878444554284215,
+              "question_errors": 703,
+              "question_symbols": 3838,
+              "valid": 60
+            },
+            "question": {
+              "bank": 15,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.6958333333333333,
+              "f1": 0.7664900377400377,
+              "full": 2.604496445506811,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.913793882355094,
+              "question_errors": 12,
+              "question_symbols": 3838,
+              "valid": 60
+            },
+            "regions": {
+              "bank": 14,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.65,
+              "f1": 0.6959344821844822,
+              "full": 2.731899756938219,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.8416884317994118,
+              "question_errors": 703,
+              "question_symbols": 3838,
+              "valid": 60
+            }
+          },
+          "race": {
+            "displaced": {
+              "bank": 39,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.1125,
+              "f1": 0.12055555555555555,
+              "full": 3.0138711538165808,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.1069984249770641,
+              "question_errors": 29,
+              "question_symbols": 4011,
+              "valid": 60
+            },
+            "keyboard": {
+              "bank": 18,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.6708333333333333,
+              "f1": 0.7689933677433678,
+              "full": 2.5642550233751535,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.6842968892306089,
+              "question_errors": 0,
+              "question_symbols": 4011,
+              "valid": 60
+            },
+            "lines": {
+              "bank": 14,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.5666666666666667,
+              "f1": 0.6571527777777778,
+              "full": 3.544938562437892,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.2259074058383703,
+              "question_errors": 29,
+              "question_symbols": 4011,
+              "valid": 60
+            },
+            "page": {
+              "bank": 19,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.43333333333333335,
+              "f1": 0.501185828060828,
+              "full": 3.0424210261553526,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.970844442024827,
+              "question_errors": 1335,
+              "question_symbols": 4011,
+              "valid": 60
+            },
+            "question": {
+              "bank": 14,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.5833333333333334,
+              "f1": 0.6627083333333332,
+              "full": 3.549766283482313,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.0480839554220438,
+              "question_errors": 29,
+              "question_symbols": 4011,
+              "valid": 60
+            },
+            "regions": {
+              "bank": 20,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.4166666666666667,
+              "f1": 0.4845191613941614,
+              "full": 2.9439143780618906,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.9375630673021078,
+              "question_errors": 1335,
+              "question_symbols": 4011,
+              "valid": 60
+            }
+          },
+          "wikipedia": {
+            "displaced": {
+              "bank": 28,
+              "capture": 0.0,
+              "coverage": 0.9833333333333333,
+              "em": 0.10833333333333334,
+              "f1": 0.10833333333333334,
+              "full": 3.4744331426918507,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.1816361211240292,
+              "question_errors": 23,
+              "question_symbols": 4043,
+              "valid": 59
+            },
+            "keyboard": {
+              "bank": 10,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7333333333333333,
+              "f1": 0.7964632936507936,
+              "full": 2.7613538056612015,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.7433544062077999,
+              "question_errors": 0,
+              "question_symbols": 4043,
+              "valid": 60
+            },
+            "lines": {
+              "bank": 10,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7041666666666667,
+              "f1": 0.7556299603174603,
+              "full": 3.811262959614396,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.2355562262237072,
+              "question_errors": 23,
+              "question_symbols": 4043,
+              "valid": 60
+            },
+            "page": {
+              "bank": 10,
+              "capture": 0.0,
+              "coverage": 0.9666666666666667,
+              "em": 0.5375,
+              "f1": 0.5765823412698413,
+              "full": 3.5973272435367107,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.1115901935845613,
+              "question_errors": 951,
+              "question_symbols": 4043,
+              "valid": 58
+            },
+            "question": {
+              "bank": 10,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7041666666666667,
+              "f1": 0.7556299603174603,
+              "full": 3.4064698312431574,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.1009574998170137,
+              "question_errors": 23,
+              "question_symbols": 4043,
+              "valid": 60
+            },
+            "regions": {
+              "bank": 10,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.5375,
+              "f1": 0.5765823412698413,
+              "full": 3.5756822675466537,
+              "history": 60,
+              "missing": 0,
+              "n": 60,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 0.9987425580620766,
+              "question_errors": 951,
+              "question_symbols": 4043,
+              "valid": 60
+            }
+          }
+        }
+      }
+    },
+    "remaining": {
+      "all": {
+        "arms": {
+          "displaced": {
+            "bank": 654,
+            "capture": 28.248213067650795,
+            "coverage": 0.99125,
+            "em": 0.10359375,
+            "f1": 0.11563690996503499,
+            "full": 77.02192618884146,
+            "history": 1194,
+            "missing": 8,
+            "n": 1600,
+            "page_errors": 7197,
+            "page_symbols": 473755,
+            "predict": 18.990342682227492,
+            "question_errors": 330,
+            "question_symbols": 34940,
+            "valid": 1586
+          },
+          "keyboard": {
+            "bank": 271,
+            "capture": 11.947206765413284,
+            "coverage": 0.995,
+            "em": 0.73859375,
+            "f1": 0.8127894531789819,
+            "full": 66.82092785835266,
+            "history": 1194,
+            "missing": 8,
+            "n": 1600,
+            "page_errors": 6542,
+            "page_symbols": 473755,
+            "predict": 12.604739271104336,
+            "question_errors": 127,
+            "question_symbols": 34940,
+            "valid": 1592
+          },
+          "lines": {
+            "bank": 270,
+            "capture": 30.699289686977863,
+            "coverage": 0.994375,
+            "em": 0.7321875,
+            "f1": 0.8065844364075594,
+            "full": 82.03778238222003,
+            "history": 1194,
+            "missing": 8,
+            "n": 1600,
+            "page_errors": 7197,
+            "page_symbols": 473755,
+            "predict": 20.46288667432964,
+            "question_errors": 274,
+            "question_symbols": 34940,
+            "valid": 1591
+          },
+          "page": {
+            "bank": 293,
+            "capture": 29.942918376997113,
+            "coverage": 0.994375,
+            "em": 0.71609375,
+            "f1": 0.7920043901894357,
+            "full": 79.07985214143991,
+            "history": 1194,
+            "missing": 8,
+            "n": 1600,
+            "page_errors": 7197,
+            "page_symbols": 473755,
+            "predict": 18.465587383136153,
+            "question_errors": 960,
+            "question_symbols": 34940,
+            "valid": 1591
+          },
+          "question": {
+            "bank": 270,
+            "capture": 9.15576559305191,
+            "coverage": 0.995,
+            "em": 0.729375,
+            "f1": 0.803534708395535,
+            "full": 83.66371722146869,
+            "history": 1194,
+            "missing": 8,
+            "n": 1600,
+            "page_errors": 7115,
+            "page_symbols": 473755,
+            "predict": 20.573680110275745,
+            "question_errors": 274,
+            "question_symbols": 34940,
+            "valid": 1592
+          },
+          "regions": {
+            "bank": 292,
+            "capture": 11.678131651133299,
+            "coverage": 0.995,
+            "em": 0.7128125,
+            "f1": 0.7881014884037214,
+            "full": 81.01261173002422,
+            "history": 1194,
+            "missing": 8,
+            "n": 1600,
+            "page_errors": 7115,
+            "page_symbols": 473755,
+            "predict": 19.26428149268031,
+            "question_errors": 960,
+            "question_symbols": 34940,
+            "valid": 1592
+          }
+        },
+        "contrasts": {
+          "interaction": {
+            "em": {
+              "ci": [
+                -0.00453125,
+                0.00375
+              ],
+              "delta": -0.00046875,
+              "gains": 5,
+              "losses": 6
+            },
+            "f1": {
+              "ci": [
+                -0.0047361865942028986,
+                0.00301471005783166
+              ],
+              "delta": -0.000853173773690078,
+              "gains": 5,
+              "losses": 7
+            }
+          },
+          "joint": {
+            "em": {
+              "ci": [
+                0.0090625,
+                0.02953125
+              ],
+              "delta": 0.019375,
+              "gains": 56,
+              "losses": 25
+            },
+            "f1": {
+              "ci": [
+                0.009228233741179563,
+                0.027968697008663883
+              ],
+              "delta": 0.01848294800383795,
+              "gains": 61,
+              "losses": 32
+            }
+          },
+          "keyboard_gap": {
+            "em": {
+              "ci": [
+                -0.0025,
+                0.015625
+              ],
+              "delta": 0.00640625,
+              "gains": 41,
+              "losses": 32
+            },
+            "f1": {
+              "ci": [
+                -0.001567927471833723,
+                0.014141907213879867
+              ],
+              "delta": 0.006205016771423021,
+              "gains": 53,
+              "losses": 37
+            }
+          },
+          "matched": {
+            "em": {
+              "ci": [
+                0.60374609375,
+                0.65265625
+              ],
+              "delta": 0.62859375,
+              "gains": 1066,
+              "losses": 24
+            },
+            "f1": {
+              "ci": [
+                0.6668064822214915,
+                0.7143616453114094
+              ],
+              "delta": 0.690947526442524,
+              "gains": 1226,
+              "losses": 33
+            }
+          },
+          "passage": {
+            "em": {
+              "ci": [
+                -0.002109375,
+                0.008203125
+              ],
+              "delta": 0.003046875,
+              "gains": 17,
+              "losses": 11
+            },
+            "f1": {
+              "ci": [
+                -0.0005296318208512503,
+                0.00759421543413561
+              ],
+              "delta": 0.0034763148988692467,
+              "gains": 19,
+              "losses": 12
+            }
+          },
+          "passage_first": {
+            "em": {
+              "ci": [
+                -0.00171875,
+                0.00828125
+              ],
+              "delta": 0.00328125,
+              "gains": 12,
+              "losses": 7
+            },
+            "f1": {
+              "ci": [
+                8.587239583333323e-05,
+                0.00789473586309523
+              ],
+              "delta": 0.003902901785714285,
+              "gains": 14,
+              "losses": 8
+            }
+          },
+          "question": {
+            "em": {
+              "ci": [
+                0.00734375,
+                0.025390625
+              ],
+              "delta": 0.016328125,
+              "gains": 46,
+              "losses": 21
+            },
+            "f1": {
+              "ci": [
+                0.006573083349696801,
+                0.023666482641283088
+              ],
+              "delta": 0.015006633104968702,
+              "gains": 50,
+              "losses": 28
+            }
+          },
+          "question_first": {
+            "em": {
+              "ci": [
+                0.0075,
+                0.0259375
+              ],
+              "delta": 0.0165625,
+              "gains": 44,
+              "losses": 17
+            },
+            "f1": {
+              "ci": [
+                0.007041399583489429,
+                0.024207080929053583
+              ],
+              "delta": 0.015433219991813742,
+              "gains": 48,
+              "losses": 23
+            }
+          }
+        }
+      },
+      "first": {
+        "arms": {
+          "displaced": {
+            "bank": 139,
+            "capture": 28.248213067650795,
+            "coverage": 0.995,
+            "em": 0.04875,
+            "f1": 0.05666071428571428,
+            "full": 19.14930680207908,
+            "history": 0,
+            "missing": 2,
+            "n": 400,
+            "page_errors": 7197,
+            "page_symbols": 473755,
+            "predict": 4.5396314561367035,
+            "question_errors": 103,
+            "question_symbols": 10153,
+            "valid": 398
+          },
+          "keyboard": {
+            "bank": 37,
+            "capture": 11.947206765413284,
+            "coverage": 0.995,
+            "em": 0.795,
+            "f1": 0.8571282987845489,
+            "full": 16.246651392430067,
+            "history": 0,
+            "missing": 2,
+            "n": 400,
+            "page_errors": 6542,
+            "page_symbols": 473755,
+            "predict": 2.7942538801580667,
+            "question_errors": 37,
+            "question_symbols": 10153,
+            "valid": 398
+          },
+          "lines": {
+            "bank": 39,
+            "capture": 30.699289686977863,
+            "coverage": 0.995,
+            "em": 0.7875,
+            "f1": 0.8484809773559774,
+            "full": 20.78584396839142,
+            "history": 0,
+            "missing": 2,
+            "n": 400,
+            "page_errors": 7197,
+            "page_symbols": 473755,
+            "predict": 4.8544272892177105,
+            "question_errors": 93,
+            "question_symbols": 10153,
+            "valid": 398
+          },
+          "page": {
+            "bank": 47,
+            "capture": 29.942918376997113,
+            "coverage": 0.995,
+            "em": 0.763125,
+            "f1": 0.8292800844988345,
+            "full": 20.450591230764985,
+            "history": 0,
+            "missing": 2,
+            "n": 400,
+            "page_errors": 7197,
+            "page_symbols": 473755,
+            "predict": 4.255981842055917,
+            "question_errors": 316,
+            "question_symbols": 10153,
+            "valid": 398
+          },
+          "question": {
+            "bank": 39,
+            "capture": 9.15576559305191,
+            "coverage": 0.995,
+            "em": 0.778125,
+            "f1": 0.8423351440226441,
+            "full": 20.864791233092546,
+            "history": 0,
+            "missing": 2,
+            "n": 400,
+            "page_errors": 7115,
+            "page_symbols": 473755,
+            "predict": 4.945436906069517,
+            "question_errors": 93,
+            "question_symbols": 10153,
+            "valid": 398
+          },
+          "regions": {
+            "bank": 48,
+            "capture": 11.678131651133299,
+            "coverage": 0.995,
+            "em": 0.75125,
+            "f1": 0.8206342511655013,
+            "full": 20.199167916551232,
+            "history": 0,
+            "missing": 2,
+            "n": 400,
+            "page_errors": 7115,
+            "page_symbols": 473755,
+            "predict": 4.596210578456521,
+            "question_errors": 316,
+            "question_symbols": 10153,
+            "valid": 398
+          }
+        },
+        "contrasts": {
+          "interaction": {
+            "em": {
+              "ci": [
+                -0.0075,
+                0.0
+              ],
+              "delta": -0.0025,
+              "gains": 0,
+              "losses": 1
+            },
+            "f1": {
+              "ci": [
+                -0.0075,
+                0.0
+              ],
+              "delta": -0.0025,
+              "gains": 0,
+              "losses": 1
+            }
+          },
+          "joint": {
+            "em": {
+              "ci": [
+                0.015,
+                0.058125
+              ],
+              "delta": 0.03625,
+              "gains": 18,
+              "losses": 3
+            },
+            "f1": {
+              "ci": [
+                0.0075459821428571425,
+                0.04896008184523809
+              ],
+              "delta": 0.02784672619047619,
+              "gains": 19,
+              "losses": 5
+            }
+          },
+          "keyboard_gap": {
+            "em": {
+              "ci": [
+                -0.009375,
+                0.025
+              ],
+              "delta": 0.0075,
+              "gains": 9,
+              "losses": 6
+            },
+            "f1": {
+              "ci": [
+                -0.007219084821428572,
+                0.024610379464285712
+              ],
+              "delta": 0.008647321428571428,
+              "gains": 13,
+              "losses": 8
+            }
+          },
+          "matched": {
+            "em": {
+              "ci": [
+                0.694375,
+                0.78
+              ],
+              "delta": 0.73875,
+              "gains": 308,
+              "losses": 4
+            },
+            "f1": {
+              "ci": [
+                0.7514905045475357,
+                0.8291047647664834
+              ],
+              "delta": 0.7918202630702631,
+              "gains": 338,
+              "losses": 5
+            }
+          },
+          "passage": {
+            "em": {
+              "ci": [
+                -0.00125,
+                0.02375
+              ],
+              "delta": 0.010625,
+              "gains": 6,
+              "losses": 2
+            },
+            "f1": {
+              "ci": [
+                -0.003125,
+                0.018648437499999962
+              ],
+              "delta": 0.007395833333333334,
+              "gains": 6,
+              "losses": 2
+            }
+          },
+          "passage_first": {
+            "em": {
+              "ci": [
+                0.0,
+                0.024375
+              ],
+              "delta": 0.011875,
+              "gains": 6,
+              "losses": 1
+            },
+            "f1": {
+              "ci": [
+                -0.00125,
+                0.019791666666666666
+              ],
+              "delta": 0.008645833333333333,
+              "gains": 6,
+              "losses": 1
+            }
+          },
+          "question": {
+            "em": {
+              "ci": [
+                0.009375,
+                0.04375
+              ],
+              "delta": 0.025625,
+              "gains": 12,
+              "losses": 2
+            },
+            "f1": {
+              "ci": [
+                0.004115848214285714,
+                0.0385
+              ],
+              "delta": 0.02045089285714286,
+              "gains": 13,
+              "losses": 4
+            }
+          },
+          "question_first": {
+            "em": {
+              "ci": [
+                0.01,
+                0.045
+              ],
+              "delta": 0.026875,
+              "gains": 12,
+              "losses": 1
+            },
+            "f1": {
+              "ci": [
+                0.005700558035714285,
+                0.039607142857142855
+              ],
+              "delta": 0.02170089285714286,
+              "gains": 13,
+              "losses": 3
+            }
+          }
+        }
+      },
+      "later": {
+        "arms": {
+          "displaced": {
+            "bank": 515,
+            "capture": 0.0,
+            "coverage": 0.99,
+            "em": 0.121875,
+            "f1": 0.1352956418581419,
+            "full": 57.87261938676238,
+            "history": 1194,
+            "missing": 6,
+            "n": 1200,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 14.450711226090789,
+            "question_errors": 227,
+            "question_symbols": 24787,
+            "valid": 1188
+          },
+          "keyboard": {
+            "bank": 234,
+            "capture": 0.0,
+            "coverage": 0.995,
+            "em": 0.7197916666666667,
+            "f1": 0.7980098379771262,
+            "full": 50.574276465922594,
+            "history": 1194,
+            "missing": 6,
+            "n": 1200,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 9.810485390946269,
+            "question_errors": 90,
+            "question_symbols": 24787,
+            "valid": 1194
+          },
+          "lines": {
+            "bank": 231,
+            "capture": 0.0,
+            "coverage": 0.9941666666666666,
+            "em": 0.71375,
+            "f1": 0.7926189227580857,
+            "full": 61.25193841382861,
+            "history": 1194,
+            "missing": 6,
+            "n": 1200,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 15.608459385111928,
+            "question_errors": 181,
+            "question_symbols": 24787,
+            "valid": 1193
+          },
+          "page": {
+            "bank": 246,
+            "capture": 0.0,
+            "coverage": 0.9941666666666666,
+            "em": 0.7004166666666667,
+            "f1": 0.7795791587529686,
+            "full": 58.62926091067493,
+            "history": 1194,
+            "missing": 6,
+            "n": 1200,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 14.209605541080236,
+            "question_errors": 644,
+            "question_symbols": 24787,
+            "valid": 1193
+          },
+          "question": {
+            "bank": 231,
+            "capture": 0.0,
+            "coverage": 0.995,
+            "em": 0.713125,
+            "f1": 0.7906012298531646,
+            "full": 62.79892598837614,
+            "history": 1194,
+            "missing": 6,
+            "n": 1200,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 15.628243204206228,
+            "question_errors": 181,
+            "question_symbols": 24787,
+            "valid": 1194
+          },
+          "regions": {
+            "bank": 244,
+            "capture": 0.0,
+            "coverage": 0.995,
+            "em": 0.7,
+            "f1": 0.7772572341497941,
+            "full": 60.813443813472986,
+            "history": 1194,
+            "missing": 6,
+            "n": 1200,
+            "page_errors": 0,
+            "page_symbols": 0,
+            "predict": 14.66807091422379,
+            "question_errors": 644,
+            "question_symbols": 24787,
+            "valid": 1194
+          }
+        },
+        "contrasts": {
+          "interaction": {
+            "em": {
+              "ci": [
+                -0.005,
+                0.005625
+              ],
+              "delta": 0.00020833333333333335,
+              "gains": 5,
+              "losses": 5
+            },
+            "f1": {
+              "ci": [
+                -0.005203804347826088,
+                0.00467388401151988
+              ],
+              "delta": -0.0003042316982534373,
+              "gains": 5,
+              "losses": 6
+            }
+          },
+          "joint": {
+            "em": {
+              "ci": [
+                0.001875,
+                0.025833333333333333
+              ],
+              "delta": 0.01375,
+              "gains": 38,
+              "losses": 22
+            },
+            "f1": {
+              "ci": [
+                0.004746133330236592,
+                0.026264818493453003
+              ],
+              "delta": 0.015361688608291868,
+              "gains": 42,
+              "losses": 27
+            }
+          },
+          "keyboard_gap": {
+            "em": {
+              "ci": [
+                -0.004791666666666666,
+                0.017083333333333332
+              ],
+              "delta": 0.0060416666666666665,
+              "gains": 32,
+              "losses": 26
+            },
+            "f1": {
+              "ci": [
+                -0.0035933652429746164,
+                0.014704976056929176
+              ],
+              "delta": 0.005390915219040218,
+              "gains": 40,
+              "losses": 29
+            }
+          },
+          "matched": {
+            "em": {
+              "ci": [
+                0.563125,
+                0.6191666666666666
+              ],
+              "delta": 0.591875,
+              "gains": 758,
+              "losses": 20
+            },
+            "f1": {
+              "ci": [
+                0.6291240286071026,
+                0.6840291691133153
+              ],
+              "delta": 0.6573232808999442,
+              "gains": 888,
+              "losses": 28
+            }
+          },
+          "passage": {
+            "em": {
+              "ci": [
+                -0.005104166666666667,
+                0.0060416666666666665
+              ],
+              "delta": 0.0005208333333333333,
+              "gains": 11,
+              "losses": 9
+            },
+            "f1": {
+              "ci": [
+                -0.0018541781135531141,
+                0.006315100060718267
+              ],
+              "delta": 0.0021698087540478837,
+              "gains": 13,
+              "losses": 10
+            }
+          },
+          "passage_first": {
+            "em": {
+              "ci": [
+                -0.004791666666666666,
+                0.005625
+              ],
+              "delta": 0.0004166666666666667,
+              "gains": 6,
+              "losses": 6
+            },
+            "f1": {
+              "ci": [
+                -0.0014486483134920638,
+                0.006450595238095235
+              ],
+              "delta": 0.0023219246031746027,
+              "gains": 8,
+              "losses": 7
+            }
+          },
+          "question": {
+            "em": {
+              "ci": [
+                0.0030208333333333333,
+                0.02375
+              ],
+              "delta": 0.013229166666666667,
+              "gains": 34,
+              "losses": 19
+            },
+            "f1": {
+              "ci": [
+                0.0035678257632061985,
+                0.023176272394071308
+              ],
+              "delta": 0.013191879854243986,
+              "gains": 37,
+              "losses": 24
+            }
+          },
+          "question_first": {
+            "em": {
+              "ci": [
+                0.0027083333333333334,
+                0.023958333333333335
+              ],
+              "delta": 0.013125,
+              "gains": 32,
+              "losses": 16
+            },
+            "f1": {
+              "ci": [
+                0.003371533139892515,
+                0.02356271068341381
+              ],
+              "delta": 0.013343995703370706,
+              "gains": 35,
+              "losses": 20
+            }
+          }
+        },
+        "domains": {
+          "cnn": {
+            "displaced": {
+              "bank": 87,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.11770833333333333,
+              "f1": 0.13205554283679283,
+              "full": 12.602211570367217,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.9761362690478563,
+              "question_errors": 18,
+              "question_symbols": 4848,
+              "valid": 240
+            },
+            "keyboard": {
+              "bank": 39,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7364583333333333,
+              "f1": 0.8249349112216758,
+              "full": 11.065554635599256,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.0841359067708254,
+              "question_errors": 0,
+              "question_symbols": 4848,
+              "valid": 240
+            },
+            "lines": {
+              "bank": 38,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.725,
+              "f1": 0.8156909086964232,
+              "full": 13.270345943048596,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.265535593032837,
+              "question_errors": 18,
+              "question_symbols": 4848,
+              "valid": 240
+            },
+            "page": {
+              "bank": 39,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7208333333333333,
+              "f1": 0.8146492420297566,
+              "full": 12.821126969531178,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.9369809422641993,
+              "question_errors": 60,
+              "question_symbols": 4848,
+              "valid": 240
+            },
+            "question": {
+              "bank": 38,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7291666666666666,
+              "f1": 0.8177208232263378,
+              "full": 13.18977764993906,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.264364078640938,
+              "question_errors": 18,
+              "question_symbols": 4848,
+              "valid": 240
+            },
+            "regions": {
+              "bank": 39,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7260416666666667,
+              "f1": 0.8163853531408677,
+              "full": 13.171062905341387,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.074478004127741,
+              "question_errors": 60,
+              "question_symbols": 4848,
+              "valid": 240
+            }
+          },
+          "gutenberg": {
+            "displaced": {
+              "bank": 82,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.12604166666666666,
+              "f1": 0.1349501887001887,
+              "full": 12.00619974732399,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.97077327221632,
+              "question_errors": 21,
+              "question_symbols": 4880,
+              "valid": 240
+            },
+            "keyboard": {
+              "bank": 49,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.6614583333333334,
+              "f1": 0.7514028966918824,
+              "full": 10.375733038410544,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.9829410146921873,
+              "question_errors": 0,
+              "question_symbols": 4880,
+              "valid": 240
+            },
+            "lines": {
+              "bank": 49,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.6614583333333334,
+              "f1": 0.7487175207252564,
+              "full": 12.889724716544151,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.1756715271621943,
+              "question_errors": 21,
+              "question_symbols": 4880,
+              "valid": 240
+            },
+            "page": {
+              "bank": 55,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.6510416666666666,
+              "f1": 0.7376485147513592,
+              "full": 12.161785200238228,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.8495657425373793,
+              "question_errors": 128,
+              "question_symbols": 4880,
+              "valid": 240
+            },
+            "question": {
+              "bank": 49,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.65625,
+              "f1": 0.7437816813532758,
+              "full": 13.16599520854652,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.1645211931318045,
+              "question_errors": 21,
+              "question_symbols": 4880,
+              "valid": 240
+            },
+            "regions": {
+              "bank": 55,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.6385416666666667,
+              "f1": 0.725443653640248,
+              "full": 12.526038981974125,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.9971661251038313,
+              "question_errors": 128,
+              "question_symbols": 4880,
+              "valid": 240
+            }
+          },
+          "mctest": {
+            "displaced": {
+              "bank": 106,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.15104166666666666,
+              "f1": 0.16469644360269362,
+              "full": 8.308916572481394,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.3503370694816113,
+              "question_errors": 14,
+              "question_symbols": 4316,
+              "valid": 240
+            },
+            "keyboard": {
+              "bank": 54,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7427083333333333,
+              "f1": 0.8118356958730409,
+              "full": 7.340225804597139,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 1.4758710712194443,
+              "question_errors": 0,
+              "question_symbols": 4316,
+              "valid": 240
+            },
+            "lines": {
+              "bank": 54,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7427083333333333,
+              "f1": 0.8095865416707617,
+              "full": 8.833251615986228,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.5436976943165064,
+              "question_errors": 14,
+              "question_symbols": 4316,
+              "valid": 240
+            },
+            "page": {
+              "bank": 54,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7385416666666667,
+              "f1": 0.8096366217989669,
+              "full": 9.209924245253205,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.320414526388049,
+              "question_errors": 32,
+              "question_symbols": 4316,
+              "valid": 240
+            },
+            "question": {
+              "bank": 54,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7427083333333333,
+              "f1": 0.8109754305596507,
+              "full": 9.895042119547725,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.6701785400509834,
+              "question_errors": 14,
+              "question_symbols": 4316,
+              "valid": 240
+            },
+            "regions": {
+              "bank": 54,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7385416666666667,
+              "f1": 0.8110255106878558,
+              "full": 9.113953247666359,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.45520381256938,
+              "question_errors": 32,
+              "question_symbols": 4316,
+              "valid": 240
+            }
+          },
+          "race": {
+            "displaced": {
+              "bank": 120,
+              "capture": 0.0,
+              "coverage": 0.975,
+              "em": 0.13541666666666666,
+              "f1": 0.1527621452621453,
+              "full": 12.354904456064105,
+              "history": 234,
+              "missing": 6,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.078176576644182,
+              "question_errors": 150,
+              "question_symbols": 5134,
+              "valid": 234
+            },
+            "keyboard": {
+              "bank": 55,
+              "capture": 0.0,
+              "coverage": 0.975,
+              "em": 0.6385416666666667,
+              "f1": 0.7259090946499035,
+              "full": 11.6736527569592,
+              "history": 234,
+              "missing": 6,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.1788363438099623,
+              "question_errors": 90,
+              "question_symbols": 5134,
+              "valid": 234
+            },
+            "lines": {
+              "bank": 54,
+              "capture": 0.0,
+              "coverage": 0.975,
+              "em": 0.6479166666666667,
+              "f1": 0.7336405761313849,
+              "full": 13.406455915421247,
+              "history": 234,
+              "missing": 6,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.301178613677621,
+              "question_errors": 104,
+              "question_symbols": 5134,
+              "valid": 234
+            },
+            "page": {
+              "bank": 57,
+              "capture": 0.0,
+              "coverage": 0.975,
+              "em": 0.6354166666666666,
+              "f1": 0.7223674279832368,
+              "full": 12.613043369725347,
+              "history": 234,
+              "missing": 6,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.032916571944952,
+              "question_errors": 180,
+              "question_symbols": 5134,
+              "valid": 234
+            },
+            "question": {
+              "bank": 54,
+              "capture": 0.0,
+              "coverage": 0.975,
+              "em": 0.640625,
+              "f1": 0.7240274808932896,
+              "full": 13.393940698355436,
+              "history": 234,
+              "missing": 6,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.273264305666089,
+              "question_errors": 104,
+              "question_symbols": 5134,
+              "valid": 234
+            },
+            "regions": {
+              "bank": 57,
+              "capture": 0.0,
+              "coverage": 0.975,
+              "em": 0.6354166666666666,
+              "f1": 0.7187959994118083,
+              "full": 13.466117365285754,
+              "history": 234,
+              "missing": 6,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.0351561438292265,
+              "question_errors": 180,
+              "question_symbols": 5134,
+              "valid": 234
+            }
+          },
+          "wikipedia": {
+            "displaced": {
+              "bank": 120,
+              "capture": 0.0,
+              "coverage": 0.975,
+              "em": 0.07916666666666666,
+              "f1": 0.0920138888888889,
+              "full": 12.600387040525675,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.075288038700819,
+              "question_errors": 24,
+              "question_symbols": 5609,
+              "valid": 234
+            },
+            "keyboard": {
+              "bank": 37,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.8197916666666667,
+              "f1": 0.8759665914491281,
+              "full": 10.119110230356455,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 2.08870105445385,
+              "question_errors": 0,
+              "question_symbols": 5609,
+              "valid": 240
+            },
+            "lines": {
+              "bank": 36,
+              "capture": 0.0,
+              "coverage": 0.9958333333333333,
+              "em": 0.7916666666666666,
+              "f1": 0.8554590665666032,
+              "full": 12.852160222828388,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.3223759569227695,
+              "question_errors": 24,
+              "question_symbols": 5609,
+              "valid": 239
+            },
+            "page": {
+              "bank": 41,
+              "capture": 0.0,
+              "coverage": 0.9958333333333333,
+              "em": 0.75625,
+              "f1": 0.813593987201524,
+              "full": 11.823381125926971,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.0697277579456568,
+              "question_errors": 244,
+              "question_symbols": 5609,
+              "valid": 239
+            },
+            "question": {
+              "bank": 36,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.796875,
+              "f1": 0.85650073323327,
+              "full": 13.1541703119874,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.2559150867164135,
+              "question_errors": 24,
+              "question_symbols": 5609,
+              "valid": 240
+            },
+            "regions": {
+              "bank": 39,
+              "capture": 0.0,
+              "coverage": 1.0,
+              "em": 0.7614583333333333,
+              "f1": 0.8146356538681907,
+              "full": 12.536271313205361,
+              "history": 240,
+              "missing": 0,
+              "n": 240,
+              "page_errors": 0,
+              "page_symbols": 0,
+              "predict": 3.1060668285936117,
+              "question_errors": 244,
+              "question_symbols": 5609,
+              "valid": 240
+            }
+          }
+        }
+      }
+    }
+  },
+  "read": "d8e8ba0724070df3027d560a912b6cc603972d47d45a04b490a59d5402dbc233",
+  "references": "dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a",
+  "seal": "5e6782de10ad8db8a5948d46436e6838a1b79b50c2db9dfd54a960ff04859eeb",
+  "seed": 30270137,
+  "source": "e60d9cb0706808c67e61077b06eb9224d8c680cd4eaf3ff412713cfea129d489",
+  "stage": "result"
+}

@@ -1,0 +1,9 @@
+# A conversation through the public reader
+
+The [camera comparison](README.md) qualified the two Lines inputs in the Motion reader. Expose the same reader in a dedicated local GPU session. One session must progress through a story with no answer correction, teacher or manual segmentation. Retain the old CPU and independent quotation modes.
+
+Replay all 500 enrolled sessions in the released order through a separate client of the production loopback service. Compare all 2,000 statuses, displayed and original answer streams, roles and source addresses against the authenticated Lines conditions. Include unavailable sessions and report why any could not be opened. The addresses, original crops, re-entry packets and answer marks must be checked from the files served to a caller. Keep any changed status or differing glyphs in the denominator. Use one retry only after a technical failure identified without reading answer correctness. Report any incomplete pass separately. Do not substitute examples, generate new labels or rescore against reference answers.
+
+Independently exercise the actual browser with an original passage and a follow-up at desktop and phone widths. Use public technical examples, preserving the first two questions on the first report even on incorrect returns. Test submission both from a picture and through direct entry. No book, student or news passages are published. A fully matching API replay, successful browser checks and valid source addresses are necessary for the public application path. Retain a separate research path otherwise.
+
+Start one server on localhost. Charge authenticated restores, request and end-to-end time separately. One CPU core per process, a single 4090 D, 16 GiB server memory and 7 GiB client memory with process swap disabled. Allow 120 minutes, 23 GiB device allocation and at most 1 GiB of temporary files. End the server after checking.
