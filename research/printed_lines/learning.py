@@ -93,6 +93,8 @@ def labels(target):
 def likelihood(scores, target):
     x = scores.float().log_softmax(-1).transpose(0, 1).contiguous()
     tokens, length = labels(target)
+    # Native CTC consumes targets alongside the scores, lengths on host.
+    tokens = tokens.to(device=x.device, dtype=torch.long)
     sizes = torch.full_like(length, x.shape[0])
     return F.ctc_loss(x, tokens, sizes, length, blank=0, reduction="mean")
 
