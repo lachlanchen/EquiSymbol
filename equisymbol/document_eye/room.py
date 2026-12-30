@@ -153,8 +153,11 @@ class Workspace:
                 dict(name=k, count=len(v.identities))
                 for k, v in self.library.volumes.items()
             ]
+        from . import candidate_pages
+
         return dict(
             about=self.net.about,
+            compare_pages=candidate_pages.supported(self.net, self.library),
             ttl=TTL,
             search_pdf=self.uploaded is not None,
             spread=self.net.about.get("only") != "receipt",
@@ -401,9 +404,24 @@ class Workspace:
             "screenshot",
         ):
             raise ValueError("Unknown conversation mode")
-        original, address = self._choose(
-            placed.image(question), page, {} if selection is None else selection
-        )
+        comparing = isinstance(selection, dict) and "compare" in selection
+        if comparing:
+            from . import candidate_pages
+
+            if (
+                mode != "wide"
+                or set(selection) != {"book", "compare"}
+                or selection["compare"] is not True
+                or page is not None
+            ):
+                raise ValueError("Compare pages in one book in whole-page reading mode")
+            original, address = candidate_pages.choose(
+                self.net, self.library, placed.image(question), selection["book"]
+            )
+        else:
+            original, address = self._choose(
+                placed.image(question), page, {} if selection is None else selection
+            )
         if mode in ("extract", "wide", "guided", "screenshot"):
             if original is None:
                 raise ValueError("Choose a page")
@@ -426,6 +444,12 @@ class Workspace:
                     and written["view"] != out.record["evidence"]["source"]["rgb"]
                 ):
                     raise ArithmeticError("Writer saw another page")
+            if (
+                comparing
+                and address["rank"]["query"]
+                != out.record["evidence"]["question"]["rgb"]
+            ):
+                raise ArithmeticError("Writer saw a different question")
             out.record["citation"] = address
             return self._issue(out, False, started)
         if self.talk is None:

@@ -19,6 +19,7 @@ const text = {
   page: "页码",
   view: "查看",
   one: "单页",
+  compare: "比较前五页",
   manual: "指定两页",
   and: "和",
   top: "前两页 · 实验",
@@ -303,6 +304,10 @@ function update() {
   if (!state.cap || !m) return;
   const book = v !== "" && v !== "*" ? state.cap.books[Number(v)] : null;
   const automatic = isPDF && state.cap.search_pdf;
+  const compare = !!book && m === "wide" && state.cap.compare_pages;
+  const review = $("spread").querySelector('[value="compare"]');
+  review.hidden = review.disabled = !compare;
+  if (!compare && $("spread").value === "compare") $("spread").value = "single";
   for (const option of $("spread").options) {
     if (["pair", "two"].includes(option.value)) option.hidden = option.disabled = !automatic;
   }
@@ -381,7 +386,11 @@ function update() {
       " Book search uses the 2B page encoder.",
       " 书籍检索启用 2B 页面编码器。",
     );
-  if (spread !== "single" && (isPDF || book) && !$("picker").hidden) {
+  if (spread === "compare" && compare) {
+    $("help").textContent += t(
+      " The writer checks up to five candidate pages against your question before reading one. Allow several extra seconds.",
+      " 模型会对照问题逐页检查最多五张候选页，再选一页阅读。需要多等几秒。");
+  } else if (spread !== "single" && (isPDF || book) && !$("picker").hidden) {
     $("help").textContent += manual
       ? t(" Both pages share one view. Check small print at full size.",
           " 两页合成一个视图。请放大核对小字。")
@@ -450,7 +459,9 @@ function update() {
     code === "file" ? t("Choose file", "选择文件") : t("Picture or glyphs", "图片或字形");
   show("fresh", !!state.ticket);
   $("scope").textContent =
-    paged && spread !== "single"
+    paged && spread === "compare"
+      ? t("Check the chosen sheet. The answer may be on another page.", "请核对选中页，答案也可能在别处。")
+      : paged && spread !== "single"
       ? t("The two sheets appear in document order with a white gap.", "两页按原书顺序排列，中间留白。")
       : v && !$("picker").hidden
       ? t(
@@ -792,7 +803,9 @@ function origin(r, assets) {
       (cn ? " 页" : "") +
       " / " +
       p.count +
-      (p.rank?.method === "joint_typed"
+      (p.rank?.method === "compare"
+        ? t(" · compared ", " · 已比较 ") + p.rank.compared + t(" pages", " 页")
+        : p.rank?.method === "joint_typed"
         ? t(" · print and text search", " · 视觉与文字联合检索")
         : p.rank?.method === "picture_pair"
           ? t(" · joint search", " · 联合检索")
@@ -808,7 +821,7 @@ function origin(r, assets) {
       (p.rank?.ties > 1 ? t(" · tied", " · 并列") : "") +
       (p.rank?.reused ? t(" · index reused", " · 使用缓存索引") : "");
     $("ranked").replaceChildren();
-    const choices = p.rank?.results?.slice(1, 4) || [];
+    const choices = p.rank?.results?.slice(1, p.rank?.method === "compare" ? 5 : 4) || [];
     for (const alt of choices) {
       const name = alt.book && alt.book !== p.book ? alt.book + " · " : "";
       const b = el("button", name + t("p. ", "第 ") + alt.page + (cn ? " 页" : ""));
@@ -819,6 +832,7 @@ function origin(r, assets) {
           if (i < 0) return;
           $("volume").value = String(i);
         }
+        $("spread").value = "single";
         $("number").value = alt.page;
         start(true);
       };
@@ -1328,7 +1342,8 @@ async function submit(event) {
           scope.spread = ids.map((k) => Number($(k).value));
           if (scope.spread[0] === scope.spread[1]) throw Error("input");
         } else if (!$("spreadRow").hidden && $("spread").value !== "single") {
-          scope.spread = $("spread").value;
+          if ($("spread").value === "compare") scope.compare = true;
+          else scope.spread = $("spread").value;
         } else if (!$("pageRow").hidden && $("number").value) {
           if (!$("number").checkValidity()) throw Error("input");
           scope.page = Number($("number").value);

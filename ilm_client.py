@@ -740,6 +740,7 @@ class Reader:
         book=None,
         page=None,
         spread=None,
+        compare_pages=False,
         edition=None,
         suggest=False,
     ):
@@ -766,6 +767,20 @@ class Reader:
             if not isinstance(page, int) or isinstance(page, bool) or page < 1:
                 raise ValueError("Page numbers start at one")
             scope["page"] = page
+        if not isinstance(compare_pages, bool):
+            raise ValueError("The page comparison switch takes true or false")
+        if compare_pages:
+            if (
+                mode != "wide"
+                or not book
+                or book == "*"
+                or page is not None
+                or spread is not None
+            ):
+                raise ValueError(
+                    "Compare pages with mode wide and one local book, without page numbers"
+                )
+            scope["compare"] = True
         if spread is not None:
             if page is not None or (pdf is None and book in (None, "*")):
                 raise ValueError("Use a PDF or one volume and choose two pages")
@@ -875,6 +890,11 @@ def main(argv=None):
     )
     pages = parser.add_mutually_exclusive_group()
     pages.add_argument(
+        "--compare-pages",
+        action="store_true",
+        help="Check up to five pages of one local --book before writing with --mode wide",
+    )
+    pages.add_argument(
         "--pages",
         type=int,
         nargs=2,
@@ -926,6 +946,7 @@ def main(argv=None):
                             "navigate",
                             "search_pdf",
                             "spread",
+                            "compare_pages",
                             "screenshot",
                             "forms",
                         )
@@ -952,6 +973,7 @@ def main(argv=None):
                 or args.page is not None
                 or args.pages
                 or args.spread
+                or args.compare_pages
             ):
                 parser.error(
                     "Use --mode receipt --document IMAGE with no question or page number"
@@ -982,6 +1004,7 @@ def main(argv=None):
                     book=args.book,
                     page=args.page,
                     spread=args.pages or args.spread,
+                    compare_pages=args.compare_pages,
                     edition=args.edition,
                     suggest=args.suggest,
                 )

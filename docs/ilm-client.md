@@ -146,6 +146,18 @@ Pass a string for typed language, a list of integers for native token IDs, a `Pa
 
 The command accepts `--ask-file` for a picture of the question, `--ids` for a list of IDs and `-` for words read from standard input. Choose `--book NAME` to ask about a configured book or `--book '*'` to search the collection. Check the selected page and the marks before relying on any answer. New documents can be scanned in memory with a server started with `--search-pdf`.
 
+## Compare five pages of a book
+
+Start the local server with `tools/ilm --library --semantic` or `tools/ilm --workspace`. Select **Read a page**, choose a specific volume and set **View** to **Compare five pages**. The 2B encoder compares the pictured question with the pages of the book. The 8B model checks the five strongest candidates separately before answering from one sheet. The page number and alternatives let you return to a different candidate.
+
+```bash
+tools/ilm-read --mode wide --book evolution-2 --compare-pages '書中怎樣解釋「月」？' --out moon
+```
+
+In Python, pass `compare_pages=True` with `mode="wide"` and `book="evolution-2"`. Inspect `reply.record["citation"]["rank"]["results"]` for each candidate's page, initial rank, comparison and final score. These scores order the pictures. They are uncalibrated. A plausible answer can still refer to a different entry. To choose a page yourself, replace `--compare-pages` with `--page NUMBER`.
+
+The additional check took about five seconds per request on the [tested books](../evidence/stream-v1/reading-evidence/). The same study found much less support for it on long reports. It is available only for individual volumes in the local library.
+
 ## Look up a dictionary entry
 
 Start the server with `--fields` on a machine with the three local English dictionaries. Run `tools/ilm-read --list` to see each edition’s tasks. Choose `entry` for a heading or `date` for the printed date code in Ayto. A date code belongs to this dictionary’s entry. It cannot establish the first use of a word.
@@ -191,6 +203,8 @@ You can also save the lookup with `entry.save("horse")` and use `tools/ilm-read 
 * A normal stop means the writer finished. It says nothing about correctness. Exit code 3 indicates an incomplete or unavailable answer. Code 2 indicates invalid input, connection failure or a response that could not be verified. Confirm the server is running if the first request fails. Close the foreground server with Ctrl+C.
 
 ## 中文
+
+在本地启用书库和视觉编码器后，选择**整页问答**和一本书，在**查看**中选**比较前五页**。模型会对照问题逐页查看，再选一页作答。若内容不符，可以打开其他候选页，核对原文后指定页码提问。
 
 用 `tools/ilm --cpu --receipts` 启动本地服务。选择“读取小票金额”后打开整张小票，或在另一个终端运行 `tools/ilm-read --mode receipt --document receipt.jpg --out reading`。模型会尝试读取小计、税额、总额、现金和找零。请逐项对照原图。问号表示没有选中位置，不能当作零。有时数字本身读对了，但选中的其实是折扣行而非税额行。
 
