@@ -113,7 +113,9 @@ def main(pin):
         all_lines.extend(diag)
         score = {}
         for k, shuffled in (("passage", False), ("shuffled", True)):
-            score[k] = {}
+            both = [entry for entry in diag if entry["balanced"] == shuffled]
+            assert len(both) == 384
+            score[k] = {"both": parent.totals(both)}
             for group, unknown in (("held_font", True), ("earlier_fonts", False)):
                 part = [
                     d
