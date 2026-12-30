@@ -1,0 +1,19 @@
+# Choosing how to answer from marks shared with the question
+
+## Motivation
+
+In [three conversational collections](../question-policy/), letting a classifier see the question alone improved mean answer F1 over giving it the page as well. There was still a loss of 4.85 points on QuAC compared with specifying the task. A page can reveal the source of a story, which is an unreliable guide to the kind of answer the user expects. The relation between question and page might be more useful. We can conceal page content from the classifier except where the reader's eye encounters the same sequence on both sides.
+
+## One change
+
+Use the same two readers, prediction rule, training course, 529,953 learned selector parameters, seed 30270108, six passes in the same order, balanced loss and final state as the [earlier comparison](../question-policy/protocol.md). Retrain the selector only. In its page channel supply one measurement per question mark, in order. Starting at that mark, how long a consecutive run occurs somewhere on the page? Retain intervening spaces and punctuation. Unknown class zero on either side breaks a run. Use the original anonymous visual classes throughout. Clamp the length at 30.
+
+Give each length a fixed, balanced, equidistant 32-coordinate sign vector. For length x, coordinate j is the sign of the parity of the binary dot product of x+1 and j, j from 0 through 31. Use the same convolutional layers for this channel and for the original question embeddings. Keep 1% training blanking of positions, using a zero vector for a dropped length. This comparison measures the effect of making the shared runs available in this form. It cannot isolate the effect of code geometry. Hold the governing score threshold at zero, accumulating evidence through the current question only. Break at exactly the same document boundaries.
+
+## Comparisons
+
+Run on all 10,379 existing turns, including 76 failed inputs at zero. Keep selectors blind to answer strings, task names, expected responses, outcome files and example identifiers. Archive the score, route and state transitions in order before scoring. Independently recompute all trace lengths and decisions. Compare the same selector given the reversed page with the question unchanged. Reversal preserves individual class counts and breaks most long runs. Also displace the selector scores to another document as before. Join with the original [validated paths](../conditional-reading/switches.md) and scores on the same questions. Compare against the earlier selector with and without the page and against giving the desired task. Count initial and later decisions. Recompute the resulting F1 by an independent sum over changes of reader and lost history. These are repeated development measurements. No independent transfer claim follows.
+
+Use the previous 10,000 paired group resamples (seed 30270108), including the original story strata. Report turn means separately and weight the three collections equally for the summary. Require a strictly positive lower 95% limit on that summary against the earlier full and question-only policies and against displaced scores. Require a per-collection lower limit above −3 points against giving the intended task, with absolute F1 above 40 on each English collection and 55 on Chinese. An additional positive pooled lower limit against reversal is needed for an advantage specific to order. Keep the explicit choice if the comparison fails. A successful result allows a separate application test. Time training, feature extraction and routing. Reuse of answer scores cannot measure end-to-end speed.
+
+One job at a time, one CPU core and up to 11 GiB of unswappable host memory on CPU tasks or 20 GiB on the one 4090 D training job. Limit GPU allocation to 23 GiB, individual jobs to two hours and new files to 2 GiB. Keep weights and raw cases private.
