@@ -1,0 +1,9 @@
+# Checking repeated measurements on the first document
+
+The first source pass looked for the development question field in an original CoQA training case. Using its published training field allowed the overlap screen to finish. A first rehearsal looked for the index next to the conversation model. The verified index lives in the scientific reading folder. The [practice receipt](practice.json) binds both corrections. The source and rehearsal exit logs have SHA-256 values `6034f250d979233d816f50e655562ced8d75aa990e67960d9af63971f11a38dc` and `5c7b5d36af60173885004561e002a176bd8e166f462d8b04bf01073c5120f6b4`.
+
+The first English Pair run stopped at equality of a timed object and the corresponding response. That check included three real numbers as well as the reading. The interrupted packet archive and exit log remain private with digests `d90abfd49d7ae40cb62b07f5639ae9ab64d1050c8fc2eb571b055ee7a152820f` and `21486c48879646ea042ad8399c78e68add19f31abd88a9551cf4ad90f6da6587`. No references had been joined.
+
+In the [first-document measurement](first-pass.json), all six comparisons agreed on every discrete field, including glyphs, selected intervals and page order. All six differed in probability, mass of the short-answer bank and the logarithm of the normalizer. The largest of those differences was below 1.64 × 10⁻¹².
+
+We will preserve the outputs from the common pass. Use the first question of the first twelve documents per language and the original warm-up and alternating order for extra time measurements. Require exact agreement on every discrete output including the chosen action, coordinates, glyph packets and displayed pixels. Save all three real numbers from both executions. Report the largest discrepancy. Exclude no document and make no selection among answers. Timed calls do not contribute extra votes. Keep the scoring, branches, early exits, answer budgets and order of the principal trials unchanged.

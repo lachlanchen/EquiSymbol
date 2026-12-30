@@ -136,6 +136,7 @@ class Reader:
     def __init__(self, zip):
         self.checked = outputs.Packets(zip)
         self.n = Counter()
+        self.repeat = dict(probability=0.0, log_partition=0.0, bank_mass=0.0)
         self.bank = outputs.bank()
         self.delta = 0.0
 
@@ -236,6 +237,17 @@ class Reader:
                         set(info["timed"]) == {"sweep", "three"}
                         and min(info["timed"].values()) > 0
                     )
+                    assert set(info["replicas"]) == set(info["timed"])
+                    for mode, observation in info["replicas"].items():
+                        assert set(observation) == set(self.repeat)
+                        for key, (original, replay) in observation.items():
+                            assert (
+                                math.isfinite(replay)
+                                and original == row["answers"][mode]["decision"][key]
+                            )
+                            self.repeat[key] = max(
+                                self.repeat[key], abs(original - replay)
+                            )
                     self.n["measured"] += 1
                 else:
                     assert not info["timed"]
@@ -292,6 +304,7 @@ def main(stage, pin):
         checks=probe.checked.n,
         verified=True,
         drift=probe.delta,
+        repeat=probe.repeat,
     )
 
 
