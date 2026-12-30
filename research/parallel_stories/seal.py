@@ -17,7 +17,14 @@ def verify(art, archive, book, checked, mode):
     files = {k: archive.read(v) for k, v in art["files"].items()}
     r = art["record"]
     assert all(c.digest(value) == art["files"][name] for name, value in files.items())
-    response = app.Response(r, files)
+    # The producer inserts Root before Continue. The archive canonicalizes
+    # JSON keys alphabetically. Restore precisely the producer's layout
+    # before checking against its original, pre-serialization HTML digest.
+    assert set(r["controls"]) == {"root", "continue"}
+    screen = r | {
+        "controls": {name: r["controls"][name] for name in ("root", "continue")}
+    }
+    response = app.Response(screen, files)
     assert response.summary() == art["summary"] and r["mode"] == mode
     assert (
         r["assets"]["check"] == app.QUALIFICATION
