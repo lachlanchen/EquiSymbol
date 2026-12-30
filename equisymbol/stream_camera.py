@@ -49,7 +49,7 @@ class Observation:
             yield reply
 
     @classmethod
-    def from_reading(cls, capture):
+    def from_reading(cls, capture, *, register=None):
         picture = capture.original
         table = capture.cuts
         if (
@@ -75,7 +75,8 @@ class Observation:
         bounds = tuple(tuple(map(int, s[:4])) for s in table)
         src = Folio(tuple(Glyph.from_image(picture.crop(rect)) for rect in bounds))
         proposals = capture.visual.strip_labels()
-        register = line_capture.symbols()[0]
+        if register is None:
+            register = line_capture.symbols()[0]
         for i, k in enumerate(map(int, code)):
             if not -1 <= k < len(register):
                 raise ValueError("Invalid class")
@@ -96,7 +97,9 @@ def observe(sensor, source):
     block = next(sensor.read([image]))
     if block.reason or block.reading is None:
         raise ValueError(block.reason or "No readable line")
-    return Observation.from_reading(block.reading)
+    return Observation.from_reading(
+        block.reading, register=getattr(sensor, "register", None)
+    )
 
 
 def picture(raw):
