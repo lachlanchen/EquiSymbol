@@ -129,3 +129,26 @@ def blocks():
     assert N % (len(turns) * BATCH) == 0
     for k in range(N // BATCH):
         yield k, turns[k % len(turns)], order[k * BATCH : (k + 1) * BATCH]
+
+
+def observed_source():
+    """Authenticate the source freeze against its own version of the old UI client."""
+    import subprocess
+    from research.observed_pages import study as op
+
+    item = c.read(op.path("reserve"), OP)
+    rest = dict(item["bindings"])
+    expected = rest.pop("ilm_client.py")
+    blob = subprocess.check_output(
+        [
+            "git",
+            "cat-file",
+            "blob",
+            "16383b920746f9acf4e7275f046e858aa6c7560e:ilm_client.py",
+        ]
+    )
+    if c.digest(blob) != expected:
+        raise ValueError("Different historical observation client")
+    c.verify(rest)
+    assert item["stage"] == "reserve" and rest[str(op.A / "protocol.md")] == op.PLAN
+    return item

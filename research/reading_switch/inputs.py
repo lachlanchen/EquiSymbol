@@ -125,7 +125,7 @@ def original():
             r["question"],
         )
     del book, data
-    cases, questions = other.inputs(other.read("reserve", s.OP))
+    cases, questions = other.inputs(s.observed_source())
     for i, (r, q) in enumerate(zip(cases, questions, strict=True)):
         add(
             "other",

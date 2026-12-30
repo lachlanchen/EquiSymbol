@@ -49,7 +49,7 @@ def references(rows):
     tw = {d["id"]: d["targets"] for d in registered.targets(printed)}
     op_gold = {
         str(k): labels
-        for k, labels in result.references(op.cases(op.read("reserve", s.OP))).items()
+        for k, labels in result.references(op.cases(s.observed_source())).items()
     }
     assert len(op_gold) == s.GROUPS["other"]
     validation = enroll.verify(s.DV)
