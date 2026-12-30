@@ -1,0 +1,13 @@
+# Can a page stay open?
+
+A separate call to read a scan need not agree with a question asked after exporting and reopening its marks. The earlier [single reader](../one-field/protocol.md) evaluates the first path. Here we test its working interface in the same trained release, with no access to the correct answers. Freeze the design before learning any of the three shared adaptations. This is a delivery check on the same data. It cannot improve the primary score.
+
+### A page, a question and an interruption
+
+Use Aligned regardless of the ranking. Take the same 256 scan questions and both 128-question paragraph printings used for latency. Authenticate the original input bytes and compare against the first timed automatic reading of each request. Keep the camera decision automatic in every call. Restore the public model once. Reopen each source for a new session, ask the original question, present that question as unlabelled glyphs and then ask again in the initial form. Use the model's own picture of the question and clear the identifying labels before the second call. Every request counts. Never swap a question, skip a difficult case or fill a missing spelling.
+
+For each successful answer, read the source and working intervals from the open page. Compare these two selections with the actual returned ink. Use the public writer of numbered frames and optional sign packets. Reconstruct both strips from the numbered pictures, check the exact pixels, and decode the sign packet if a complete name exists. An unknown symbol must leave an actual image and a missing spelling. Count failed inputs, unreadable replies, and missing camera results separately. Distinguish a changed top reply from a probability difference and preserve the first disagreement by hash. Keep words and artwork private.
+
+Only transfer an earlier result to this interface on a complete match of camera, selected interval, crop coordinates, both glyph streams, stopping and spelling. Require agreement after the interruption too. A different posterior alone does not affect this comparison. On failure retain the one-shot path and report the limitation. Never change a registered answer or silently substitute it. A repair needs a new interface name, the same test, and explicit disclosure of reuse.
+
+Use one CPU and one 4090 D with at most 16 GiB host memory, 19 GiB allocated GPU memory, no swap and up to 45 minutes. Include wall time, peak memory and one-time restoration. Count 512 requests, three answers per session when possible. Check materializing the actual input and output files on the first request of each population. No speed or new accuracy claim follows from this replay.
