@@ -1,0 +1,120 @@
+from hashlib import sha256
+from pathlib import Path
+import runpy
+import sys
+
+import pytest
+
+T = Path(__file__).resolve().parents[1] / "tools"
+APP = runpy.run_path(str(T / "ilm-open"))
+ENTRIES = runpy.run_path(str(T / "ilm-menu"))
+
+
+def test_verify_html(tmp_path):
+    p = tmp_path / ".local/stream-v1/portable-lines/Lines.html"
+    p.parent.mkdir(parents=True)
+    sig = sha256(b"local").hexdigest()
+    with pytest.raises(ValueError):
+        APP["file_url"](tmp_path, sig)
+    p.write_bytes(b"local")
+    assert APP["file_url"](tmp_path, sig) == p.as_uri()
+    p.write_bytes(b"other")
+    with pytest.raises(ValueError):
+        APP["file_url"](tmp_path, sig)
+
+
+def test_entry_cleanup(tmp_path):
+    import shutil
+
+    if not shutil.which("desktop-file-validate"):
+        pytest.skip("Desktop tools not installed")
+    folder = tmp_path / "menu"
+    folder.mkdir()
+    root = tmp_path / "Real folder"
+    (root / "tools").mkdir(parents=True)
+    exe = root / "tools/ilm-open"
+    exe.write_text('#!/bin/sh\n[ "$1" = --lines ] && [ "$2" = --url-only ]\n')
+    exe.chmod(0o755)
+    install = ENTRIES["install"]
+    install(folder, root)
+    install(folder, root)
+    assert len(list(folder.iterdir())) == 2
+    f = folder / "equisymbol-lines.desktop"
+    assert f'Exec="{exe}" --lines' in f.read_text()
+    t = f.read_text()
+    f.write_text("User override")
+    with pytest.raises(FileExistsError):
+        install(folder, root, True)
+    assert f.read_text() == "User override" and len(list(folder.iterdir())) == 2
+    f.write_text(t)
+    install(folder, root, True)
+    assert not list(folder.iterdir())
+    with pytest.raises(ValueError):
+        ENTRIES["make"](tmp_path / "Some%f", "desk")
+
+
+@pytest.mark.parametrize(
+    "native,cpu,flags",
+    [
+        (False, False, ["--all", "--compose"]),
+        (False, True, ["--all", "--compose", "--cpu"]),
+        (True, True, ["--study-only", "--cpu"]),
+    ],
+)
+def test_profiles(native, cpu, flags, monkeypatch):
+    log = []
+    fn = APP["main"]
+    monkeypatch.setitem(
+        fn.__globals__, "foreground", lambda cmd, b: log.append((cmd[1:], b)) or 0
+    )
+    assert (
+        fn(
+            (["--native"] if native else [])
+            + (["--cpu"] if cpu else [])
+            + ["--url-only"]
+        )
+        == 0
+    )
+    assert log == [(flags, False)]
+
+
+def test_wait_for_service(monkeypatch):
+    log = []
+    run = APP["foreground"]
+    monkeypatch.setitem(run.__globals__, "show", lambda u, b: log.append((u, b)))
+    monkeypatch.setitem(run.__globals__, "health", lambda: log.append("live"))
+
+    def cmd(output, status):
+        return [
+            sys.executable,
+            "-c",
+            f"import time; print({output!r},flush=True); time.sleep(.15); raise SystemExit({status})",
+        ]
+
+    assert run(cmd("Already open", 5), True) == 5 and log == []
+    assert (
+        run(cmd("Printed papers available at " + APP["URL"] + "papers", 0), True) == 1
+        and log == []
+    )
+    assert run(cmd(APP["READY"] + "\n" + APP["READY"], 0), False) == 0
+    assert log == ["live", (APP["URL"], False)]
+
+
+def test_stop_on_interrupt(tmp_path, monkeypatch):
+    run = APP["foreground"]
+
+    def interrupt(*_):
+        raise KeyboardInterrupt()
+
+    saved = tmp_path / "exit"
+    monkeypatch.setitem(run.__globals__, "health", interrupt)
+    script = f"""import signal,time
+signal.signal(signal.SIGINT, lambda *_: exit(0))
+try:
+    print({APP["READY"]!r},flush=True)
+    time.sleep(60)
+finally:
+    open({str(saved)!r},"w").close()
+"""
+    assert run([sys.executable, "-c", script], False) == 130
+    assert saved.exists()

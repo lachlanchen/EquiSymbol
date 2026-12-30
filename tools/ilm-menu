@@ -1,0 +1,82 @@
+#!/usr/bin/python3 -IB
+"""Create the two reader menu entries for the signed workstation installation."""
+
+from argparse import ArgumentParser
+import os
+import tempfile
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+EDITION = "X-EquiSymbol-Source="
+
+
+def make(root, kind):
+    entry = root / "tools/ilm-open"
+    exe = os.fspath(entry)
+    if any(c in exe for c in '\t\n\r%"\x00\\$') or chr(96) in exe:
+        raise ValueError("Unsupported path for a menu entry.")
+    if kind == "lines":
+        return f"""[Desktop Entry]
+Type=Application
+Name=EquiSymbol Lines
+Name[zh_CN]=EquiSymbol 离线英文阅读
+Name[zh_TW]=EquiSymbol 離線英文閱讀
+Comment=Ask a question about an English passage in your browser
+Exec="{exe}" --lines
+Icon=accessories-dictionary
+Categories=Education;Languages;
+Terminal=false
+{EDITION}{exe}
+"""
+    if kind != "desk":
+        raise ValueError(kind)
+    return f"""[Desktop Entry]
+Type=Application
+Name=EquiSymbol Reading Desk
+Name[zh_CN]=EquiSymbol 视觉阅读台
+Name[zh_TW]=EquiSymbol 視覺閱讀台
+Comment=Open the local reader for questions, pictures and books. Keep its terminal open.
+Exec="{exe}"
+Icon=accessories-text-editor
+Categories=Education;Languages;
+Terminal=true
+{EDITION}{exe}
+"""
+
+
+def install(folder, root, remove=False):
+    links = {}
+    for kind in ("desk", "lines"):
+        f = folder / f"equisymbol-{kind}.desktop"
+        s = make(root, kind)
+        if f.is_symlink() or (f.exists() and (not f.is_file() or f.read_text() != s)):
+            raise FileExistsError(f"Keep the existing entry at {f}.")
+        links[f] = s
+    if remove:
+        for f in links:
+            f.unlink(missing_ok=True)
+        return
+    subprocess.run([root / "tools/ilm-open", "--lines", "--url-only"], check=True)
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder) as d:
+        for f, s in links.items():
+            p = Path(d) / f.name
+            p.write_text(s)
+            subprocess.run(["desktop-file-validate", p], check=True)
+        for f in links:
+            if not f.exists():
+                os.link(Path(d) / f.name, f)
+            print(f)
+
+
+if __name__ == "__main__":
+    p = ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--remove",
+        action="store_true",
+        help="Only remove links created by this installer.",
+    )
+    a = p.parse_args()
+    base = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share"
+    install(Path(base) / "applications", ROOT, a.remove)

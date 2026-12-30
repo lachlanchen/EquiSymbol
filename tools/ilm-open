@@ -1,0 +1,180 @@
+#!/usr/bin/python3 -IB
+"""Open an offline or foreground visual reader on the local workstation."""
+
+import argparse
+import hashlib
+import http.client
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+HOST = "127.0.0.1"
+PORT = 8269
+URL = f"http://{HOST}:{PORT}/"
+READY = f"Open {URL} on this computer. Ctrl+C to close."
+FILE_SHA = "b13e9d77bfecba68ea7286a44458000319fba61538f3e1528d5afb427fc951ef"
+
+
+def file_url(root=ROOT, expected=FILE_SHA):
+    """Hash the installed file before handing it to a browser."""
+    p = root / ".local/stream-v1/portable-lines/Lines.html"
+    if not expected or not p.is_file():
+        raise ValueError("The verified offline file is missing. Try ilm-open --native.")
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for part in iter(lambda: f.read(1 << 20), b""):
+            h.update(part)
+    if h.hexdigest() != expected:
+        raise ValueError(
+            "Offline file differs from the verified edition. Restore Lines.html."
+        )
+    return p.resolve().as_uri()
+
+
+def health():
+    # Connect directly to loopback. Never send a page or follow a redirect.
+    h = http.client.HTTPConnection(HOST, PORT, timeout=6)
+    try:
+        h.request("GET", "/room")
+        r = h.getresponse()
+        v = json.loads(r.read(4 << 20)) if r.status == 200 else None
+        if not (isinstance(v, dict) and isinstance(v.get("about"), dict)):
+            raise ValueError("The reader did not respond on loopback.")
+    finally:
+        h.close()
+
+
+def show(url, local):
+    print(url, flush=True)
+    if not local:
+        return
+    if not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        print(
+            "No graphical session. Open the link on this workstation.", file=sys.stderr
+        )
+        return
+    try:
+        b = subprocess.Popen(
+            ["/usr/bin/xdg-open", url], start_new_session=True, stdin=subprocess.DEVNULL
+        )
+        try:
+            if b.wait(timeout=1):
+                raise OSError("The desktop did not accept the link.")
+        except subprocess.TimeoutExpired:
+            pass
+    except OSError as e:
+        print(f"{e} Open the link above in your browser.", file=sys.stderr)
+
+
+def close(child):
+    if child.poll() is not None:
+        return
+    for stop, grace in [(signal.SIGINT, 12), (signal.SIGTERM, 5), (signal.SIGKILL, 3)]:
+        try:
+            os.killpg(child.pid, stop)
+            child.wait(timeout=grace)
+            return
+        except ProcessLookupError:
+            child.wait()
+            return
+        except subprocess.TimeoutExpired:
+            continue
+    raise RuntimeError("The reader is still stopping.")
+
+
+def foreground(cmd, local):
+    child = None
+    pending = False
+
+    def interrupt(*_):
+        nonlocal pending
+        pending = True
+        if child is not None:
+            raise KeyboardInterrupt
+
+    watched = (signal.SIGTERM, signal.SIGHUP, signal.SIGINT)
+    old = {s: signal.signal(s, interrupt) for s in watched}
+    try:
+        child = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            text=True,
+            start_new_session=True,
+            stdin=subprocess.DEVNULL,
+        )
+        if pending:
+            return 130
+        seen = False
+        for line in child.stdout:
+            print(line, end="", flush=True)
+            if not seen and line.rstrip("\r\n") == READY:
+                health()
+                if child.poll() is None:
+                    show(URL, local)
+                    seen = True
+        status = child.wait()
+        return status if status or seen else 1
+    except KeyboardInterrupt:
+        return 130
+    finally:
+        for s in watched:
+            signal.signal(s, signal.SIG_IGN)
+        if child is not None:
+            close(child)
+            child.stdout.close()
+        for s, fn in old.items():
+            signal.signal(s, fn)
+
+
+def options(args=None):
+    p = argparse.ArgumentParser(
+        description="Open the local visual desk. Keep this terminal open until you finish. Ctrl+C stops the desk."
+    )
+    g = p.add_mutually_exclusive_group()
+    g.add_argument(
+        "--lines",
+        action="store_true",
+        help="Open the offline English reader and exit. No server.",
+    )
+    g.add_argument(
+        "--native",
+        action="store_true",
+        help="Use the native English question reader only.",
+    )
+    p.add_argument(
+        "--cpu", action="store_true", help="Use the CPU and its supported tools."
+    )
+    p.add_argument(
+        "--url-only",
+        action="store_true",
+        help="Print the verified address without opening a browser.",
+    )
+    a = p.parse_args(args)
+    if a.lines and a.cpu:
+        p.error("Lines runs entirely in your browser. Use --lines alone.")
+    return a
+
+
+def main(args=None):
+    a = options(args)
+    try:
+        if a.lines:
+            show(file_url(), not a.url_only)
+            return 0
+        cmd = [str(ROOT / "tools/ilm")] + (
+            ["--study-only"] if a.native else ["--all", "--compose"]
+        )
+        if a.cpu:
+            cmd.append("--cpu")
+        return foreground(cmd, not a.url_only)
+    except (OSError, ValueError, http.client.HTTPException, RuntimeError) as e:
+        print(e, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
