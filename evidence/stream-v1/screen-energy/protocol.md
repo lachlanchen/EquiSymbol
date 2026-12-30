@@ -1,0 +1,32 @@
+# Reading two screenshots on a single graphics card
+
+On 768 [pictured questions](../stream-camera/) a small English reader gave 525 exact answers on two layouts of the same material. A demonstration of lower compute at useful accuracy needs measurements from other readers on the very same pictures. Measure what one resident application can return when one user asks about one paragraph, with no passage or question strings available to the reader.
+
+## Questions
+
+Use new paragraphs and comments from the same English [SQuADShifts](https://modestyachts.github.io/squadshifts-website/) collections ([Miller et al.](https://proceedings.mlr.press/v119/miller20a.html)). The Wikipedia article titles are reused. Model exposure to this public benchmark during pretraining is unknown. Select using the first two questions in publisher order. Use the same paragraph, question, and training exclusion rules as [the first selection](../../../research/stream_camera/select.py). Additionally exclude any previous paragraph, any exact previous normalized question or paragraph and any common run of 47 normalized characters with an earlier selected paragraph. Rank by SHA-256 of the UTF-8 string `screen-energy/1/{corpus}/{document}/{paragraph}`, breaking ties in source order. Reject repeated normalized paragraphs and questions. Take up to two paragraphs per Wikipedia article and up to 96 Reddit comments. Require at least 64 paragraphs per collection for a joint claim. Freeze the source hashes, order and donor indices.
+
+Use the same two browser printings and original sizes. Every request contains two PNGs, the complete page and one question. Run both questions on both layouts as independent requests. Reload the pictured page on every call. No reader sees the other question or a previous answer. There is no user transcription or manual cropping. Retain all failures as zero. Also ask the first question of every paragraph with the narrow page of the next other article or comment in the same collection, cycling in selected order.
+
+## Readers
+
+* **Lines**. The unchanged Root reader and complete English line camera, including the physical reply and its glyph reading. Use its ordinary maximum and record the entire native return, page coordinates, original strip and proposed spelling. Keep its eight learned short replies. No external language model or supplied answers.
+* **2B and 8B**. Use both existing local Qwen3-VL Instruct checkpoints directly, BF16, Transformers SDPA and the native processor. Supply the original page and question images in that order, followed by this instruction.
+
+> The first image shows a passage. The second image shows a question about it. Copy the shortest continuous passage fragment that exactly answers the question. Give only that fragment in the original language.
+
+Use the stock chat template, deterministic greedy generation, a KV cache and up to 96 new tokens including a stop. Decode only the continuation. Do not extract the best part of a reply. Bind the processor, input and continuation identifiers and reread the answer from the saved continuation. Keep the two baselines free of additional prompting, retrieval and local adapters. Never optimize on any answer. Seal all three output sets first.
+
+## Comparisons
+
+The primary measure is maximum normalized answer F1 against the publisher alternatives, with the same normalization as the prior study. Require completion before the limit. Also show exact answers, answers correct on both layouts, two questions answered correctly together, literal presence in the page, the effect of displacement on matched calls, coverage, length limits and failure types. Count exact native quotations with at least 80% precision and recall on annotated nonspace centres separately. Check the original pixels and all scores again.
+
+Average the four clean requests per paragraph and give equal weight to the two collections. Resample Wikipedia articles and Reddit comments separately, 10,000 paired PCG64 draws with seed 30270124, using paragraph-weighted means inside each collection and linear percentile limits at 2.5% and 97.5%. Compare Lines against each checkpoint separately. Require the lower paired F1 limit above minus three points on the 100-point scale for comparable quality and above zero for an improvement. Also require at least 95% complete requests and a positive lower bound over displacement for the native reader. Keep both comparisons even if they disagree. These thresholds are engineering tests. They do not adjust for multiple comparisons.
+
+## Time and energy
+
+Run one process at a time on the same 4090 D and one CPU core, batch one. Restore once. Warm on the first complete wide and narrow requests in each collection with no scoring or tuning. Report setup, warm-up and acquisition separately. Use the same order within each acquisition, including both layouts of each question. Time from PNG bytes already in memory to returned text, with synchronization. Include input preparation, reading, native glyph packet production or generation and final decoding. Archive rendering, file writes and post hoc audit are outside individual request latency. Bracket the entire intact acquisition with the board's cumulative energy counter. Include inter-call overhead, exclude warm-up and report displacement separately. Report total and median time, tail latency, whole-board energy, memory, loaded parameters, exact answers per second and per joule. These measure single-user demand on the tested stack. Host energy, training, server batching and idle subtraction are outside the comparison. No conversion from a parameter ratio to measured savings.
+
+A cost advantage at matched quality requires the quality criteria above and a lower limit above one on the paired ratio of total resident request time (comparison reader divided by Lines). State observed board ratios separately, without a confidence claim from one acquisition. Retain the original clock and counter boundaries. Keep exact training or pretraining provenance limitations visible. No reader or interface changes follow automatically.
+
+One existing accelerator, 20 GiB host RAM in GPU runs (11 GiB otherwise), 23 GiB allocated on the device, no swap, four hours per stage. Use up to 8 GiB of new storage, retain outputs and hashes, and keep source, model files and private answers local. Publish aggregate results. Preserve any aborted run before correcting an implementation problem.
