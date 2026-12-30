@@ -1,0 +1,29 @@
+#!/bin/bash
+# A single foreground process. Document filenames stay relative to the caller.
+set -euo pipefail
+umask 077
+here="$(dirname "$(readlink -f "$0")")"
+tool="${0##*/}"
+if [[ $tool == ilm-local ]]; then
+    command="${1:-}"
+    if (( $# )); then shift; fi
+else
+    command="${tool#ilm-}"
+fi
+case "$command" in
+    paper|search) limit=7 ;;
+    study|lists) limit=10 ;;
+    volume) limit=11 ;;
+    -h|--help|"") echo "Usage: ilm-local {study|lists|volume|paper|search} [options]"; exit 0 ;;
+    *) echo "Unknown reader" >&2; exit 2 ;;
+esac
+export PATH="$HOME/miniconda3/bin:/usr/local/bin:/usr/bin:/bin"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=-1
+unset WORLD_SIZE LOCAL_RANK EQUISYMBOL_ILM_ROOT PYTHONPATH PYTHONHOME
+if (( $(awk '/MemAvailable:/ {print $2}' /proc/meminfo) < limit*1024*1024 )); then
+    echo "The $command reader needs $limit GiB available before starting." >&2
+    exit 1
+fi
+exec systemd-run --quiet --user --scope -p "MemoryMax=${limit}G" -p MemorySwapMax=0 -p CPUQuota=100% "$HOME/miniconda3/bin/python" -E -B -u "$here/reader_entry.py" "$command" "$@"

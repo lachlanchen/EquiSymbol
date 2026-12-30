@@ -200,9 +200,10 @@ def standalone(folder, data, question, previous):
         # Keep the process tree inside the single measured cgroup.
         cmd = [
             sys.executable,
-            "-P",
-            "-m",
-            "equisymbol.volume_command",
+            "-E",
+            "-B",
+            str(Path("tools/reader_entry.py").resolve()),
+            "volume",
             *args,
             "--read",
             "question.json",
@@ -211,12 +212,8 @@ def standalone(folder, data, question, previous):
             "--compare",
         ]
         tic = perf_counter()
-        env = dict(
-            os.environ,
-            PYTHONDONTWRITEBYTECODE="1",
-            PYTHONPATH=str(Path.cwd()),
-            PYTHONSAFEPATH="1",
-        )
+        env = dict(os.environ)
+        env.pop("PYTHONPATH", None)
         p = subprocess.run(
             cmd, env=env, cwd=work, capture_output=True, timeout=3300, check=False
         )
@@ -360,6 +357,8 @@ def run(pin):
         pw.R / "print_pages.py",
         "research/printed_lines/whole.py",
         "tools/ilm-volume",
+        "tools/ilm-local",
+        "tools/reader_entry.py",
         print_pages.FACE,
         c.check(whole.s.path("questions"), whole.delivery.QUESTION),
         *(c.check(pw.path("pair-" + lang), p) for lang, p in s.PAIR.items()),
