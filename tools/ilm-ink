@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+here="$(dirname "$(dirname "$(readlink -f "$0")")")"
+unset PYTHONPATH PYTHONHOME
+export CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+exec "$HOME/miniconda3/bin/python" -IB -c 'import sys
+sys.path.insert(0,sys.argv.pop(1))
+from equisymbol.exchange_ink import main
+main()' "$here" "$@"
