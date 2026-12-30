@@ -1,0 +1,25 @@
+# When a user asks for a short answer
+
+In the [open conversation experiment](../open-questions/) the reader returned no whole alias and 825 of 1,152 conversations ran out of budget. Among 288 correctly projected questions, 279 replies reached the limit. We observed long elaborations after short answers. An application can offer an explicit short-answer mode. Test a change in the task instruction with no hidden reference text and no truncation of the resulting answer. The ordinary conversation remains available.
+
+## New examples and a fixed change
+
+Keep the [MKQA source, provenance, selection rules, grouping and alias metric](../open-questions/protocol.md). Reserve the next 96 eligible groups in the original SHA-256 order, ranks 97 to 192 inclusive. Check all 96 preceding addresses against the signed first release. Keep questions that happen to share wording and report repetitions. Use all three variants even when they coincide. Order conditions cyclically, advancing one place per question across groups. No history, prior exchanges or few-shot answers. No perturbation of the original text or printed question. The user selects a response style, independent of language, subject or answer type.
+
+* Conversation and Print conversation are the original Vision and Photograph with a 192-decision limit.
+* Short and Print short show the same unaltered vision inputs. Append a line break and the following fixed instruction after the original prompt in a new, single user turn. Use the same 192-decision limit, including the natural stop. No early cutting, postprocessing or second attempt.
+* Symbols and Combined are the [same two changes of representation](../open-questions/protocol.md), with this instruction appended. For projected input use the exact visible query text and the new instruction only. If the projection fails preserve Vision. Combined keeps the printed input even on a successful proposed reading.
+
+> Give only the shortest complete answer in the language of the question. Do not add an explanation, label or formatting.
+
+Use the installed writer and glyph feedback throughout. Check that all image tensor fingerprints agree across paired uses, the turn ending and token IDs implement the stated instruction and every accepted spelling reproduces the glyphs. Recheck native EQG and token correspondence. On the first group verify the two original conversations against the actual interface via separate fresh sessions. No change of decoding algorithm, weight, vocabulary, prompt by language or prompt based on evaluation results.
+
+## Counting
+
+Seal the original and printed questions and all 1,728 replies before answer-key access. Record time through feedback and display export. Count every unreadable, failed, invalid or capped output as zero on **all** quality measures. The primary measure is a whole alias under the earlier normalization, including its rule for numerals. Secondary measures are alias mention and best unit F1. Neither alias recall nor F1 ensures truth. Report both per variant and pooled, three-way concordance of correctness, token and glyph counts, stop status, repetitions and the number of complete projections. Retain original writings, answers, prompts, token IDs and images privately. Release only aggregates and hashes. Prior training exposure to MKQA is unknown. These are application metrics on answerable types and not the original benchmark score.
+
+Use 10,000 shared draws with replacement over intact groups, PCG64 seed 30270122. Report two-sided 95% percentile intervals using linear interpolation. Calculate differences for Short minus Conversation, Print short minus Print conversation, Symbols minus Short, Combined minus Print short and Print short minus Short. For time use the ratio of summed old to new elapsed times.
+
+For offering the short option on each input type, require both a positive pooled lower limit on whole alias gain and no loss greater than five points at the lower limit on mentions, at least 95% completion in each variant and a pooled lower limit above one on the time ratio. Require a positive lower limit on mentions too to claim the shorter answer increased mention quality. For also offering symbol projection require that Short passed, 95% successful projections, lower limits above −.04 on pooled whole and mention differences compared with Short, no more than five additional caps per variant and a pooled lower time-ratio limit above one. For adding the printed suggestion require that Print short passed and positive pooled lower limits for whole and mention differences from Print short. Make no superiority claim for a failed criterion. Keep the base visual conversation for all general questions. Check any qualified option on the real interface before deployment. No override by subject. Only model-generated text is shown.
+
+Use one RTX 4090 D, at most 23 GiB allocated, 20 GiB on the host for inference and 11 GiB otherwise. One CPU, zero process swap. At most four hours per stage, 12 GiB storage. Compare retry or reassembly to the record of each original attempt.
