@@ -83,7 +83,7 @@ def ctc(logs, labels, length):
     time = logs.shape[1]
     return F.ctc_loss(
         logs.transpose(0, 1).contiguous(),
-        labels,
+        labels.to(device=logs.device, dtype=torch.long),
         torch.full_like(length, time),
         length,
         blank=0,
