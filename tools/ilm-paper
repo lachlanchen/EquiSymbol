@@ -1,0 +1,16 @@
+#!/bin/bash
+# Offline workstation command. Preserve the caller's working directory.
+set -euo pipefail
+umask 077
+root="$(dirname "$(dirname "$(readlink -f "$0")")")"
+export PATH="$HOME/miniconda3/bin:/usr/local/bin:/usr/bin:/bin"
+export PYTHONPATH="$root" PYTHONSAFEPATH=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=-1
+unset WORLD_SIZE LOCAL_RANK EQUISYMBOL_ILM_ROOT
+if (( $(awk '/MemAvailable:/ {print $2}' /proc/meminfo) < 7*1024*1024 )); then
+  echo "Free at least 7 GiB before indexing." >&2
+  exit 1
+fi
+exec systemd-run --quiet --user --scope -p MemoryMax=7G -p MemorySwapMax=0 -p CPUQuota=100% "$HOME/miniconda3/bin/python" -P -u -m equisymbol.paper_packets "$@"
