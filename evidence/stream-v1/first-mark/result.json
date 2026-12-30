@@ -1,0 +1,2641 @@
+{
+  "added": 81713039,
+  "bindings": {
+    "equisymbol/continuing_ink.py": "69a0b31a9e6db35f19e73a85d06d3ee450693b51afcd57f8bbc53cb9d064dc7e",
+    "equisymbol/first_mark.py": "b3c2d8efcdba7025a826fbf8afd13a15dc5e6dab7c6bb378a61002c80075ad80",
+    "equisymbol/first_mark_visual.py": "243ef7d694ec1154d403d2c77bdc138be4298f68d49181031dba9d523348674a",
+    "equisymbol/reading_on/filter.py": "9e5fc773a78d02f563a46efd4ec8a948c203202ca6d63d1887e314e88e212a72",
+    "equisymbol/reading_on/model.py": "60ca35aa5dbd8d0969bb678ca3498326140bdc0d4c6e94de0e8fa939d573ef7a",
+    "equisymbol/story_writer.py": "86511f8200dff9feb7293891d0026625850a749129ce4fd7515eada188ed8024",
+    "equisymbol/strip_author.py": "ab07251ce078503c1659fdfac048f7fac99c032a124733ac74feefce09abf613",
+    "equisymbol/visible_reply.py": "575e24d7cb091b328d21df2827f2025b4416b7f7298f7bccab2304aac8540d7d",
+    "equisymbol/visual_dialogue/network.py": "f436acc1c8bcfa30392c97bcae9a2aab67eba5428494c232af254e16bd72f80f",
+    "evidence/stream-v1/continuing-ink/check.json": "826dcf6334605ceee88bb57dc2160e8280d31d61e68e23f4b58cf9439252ec82",
+    "evidence/stream-v1/continuing-ink/result.json": "316c1c4040981e4fce000b712ecc3e25ee953ac84082238f3900c0d9c55dfac7",
+    "evidence/stream-v1/first-mark/kernel.json": "29b99d8a844e4f48555cecc98852f3fbaa595e32420ce0d547c71999c7186521",
+    "evidence/stream-v1/first-mark/protocol.md": "f66554702ba5897fdbe7cf4853d6fa44f728189685b82878e7c1e752bb157efd",
+    "evidence/stream-v1/first-mark/seal.json": "055c5235177dd92f8205d2154dfc6c95b30eaf68e2f63b668213a12b6bf71d86",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/stream_actions.py": "5fe4b77660f43f1dd3ad8e5789ba34cbf8eca9637c0c38582a88569370888775",
+    "radial/stream_visual_slots.py": "d085018bf652385bfeafa6610539883a649bbaf4d1f79be5602d89739db73185",
+    "research/continuing_ink/grade.py": "aea86702422f8fa0b00557cfd33d081bad89d047771d4686710e3418420306a2",
+    "research/continuing_ink/pieces.py": "a55f0f2d603a39a4c5904053ab5e6d49c370f19e2582bb6e033de8db32c82d7a",
+    "research/continuing_ink/study.py": "55e421dfefb2e1f85566b9bce625cdc0aa1586b3396c30d67a520b6b97103295",
+    "research/first_mark/__init__.py": "3f1f5d7a32b6ad94968a2107d5ad57603df2adba07f81c5c92233b0a0dd3973f",
+    "research/first_mark/emit.py": "952a47b0b8c1904f01b2b6e74e2edaa4824daf7785076cf9fe3e9ee4717d25a2",
+    "research/first_mark/grade.py": "b95823b83b3990e9666d2f5ed11879e6a3f2a5273f53324fe237dc29bac012c8",
+    "research/first_mark/seal.py": "0651a6a44d00f1d8d7e2de624c7da6574b6382afbac1f1946e653f20fd267da4",
+    "research/first_mark/study.py": "e12294147f772596d876b1b17584c691239738212b7bc44e2fd649e8f88689ae",
+    "research/formal/FirstMark.lean": "abb00a931b8c8df5a26c50bebc430f0802f29e53d798070451b0ab0445854939",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "tests/test_first_mark.py": "104cef669c166aac4fd21ec813a87723e629d5ed97b45ed40523105d5f219ae2"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 1.952235,
+    "invocation": "df6a07b000d34601bd42595a49a5e822",
+    "memory.max": "9663676416",
+    "memory.peak": "610086912",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 994584,
+    "wall_s": 1.98234349116683
+  },
+  "decision": {
+    "application": "adapted",
+    "by_split": {
+      "test": {
+        "adapted": true,
+        "gain": false,
+        "mixed": false
+      },
+      "val": {
+        "adapted": true,
+        "gain": false,
+        "mixed": false
+      }
+    },
+    "qualifies": {
+      "adapted": true,
+      "gain": false,
+      "mixed": false
+    }
+  },
+  "draws": 10000,
+  "files": {
+    "grade/decisions.jsonl.gz": "e8db665b205d8290a8e041c90857171f5f494a2eb6a8a18cc093d6eb1586b716"
+  },
+  "groups": {
+    "test": {
+      "absent": {
+        "different": {
+          "guided": 298,
+          "mixed": 115,
+          "stock": 327
+        },
+        "n": 362,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.3980180977618801,
+            "interval": [
+              0.3548166666172742,
+              0.44242078476002583
+            ],
+            "losses": 61,
+            "wins": 279
+          },
+          "adapted-continue": {
+            "delta": 0.16515021690669213,
+            "interval": [
+              0.13099359630657167,
+              0.19956529678701268
+            ],
+            "losses": 83,
+            "wins": 203
+          },
+          "adapted-root": {
+            "delta": 0.1611785355004704,
+            "interval": [
+              0.1269375682772798,
+              0.19497840398129834
+            ],
+            "losses": 89,
+            "wins": 204
+          },
+          "adapted-stock": {
+            "delta": 0.055745536397438455,
+            "interval": [
+              0.01867983570318001,
+              0.09290985567703632
+            ],
+            "losses": 113,
+            "wins": 193
+          },
+          "guided-adapted": {
+            "delta": -0.1429100578773205,
+            "interval": [
+              -0.17823366033952365,
+              -0.10361426929964342
+            ],
+            "losses": 183,
+            "wins": 86
+          },
+          "mixed-adapted": {
+            "delta": -0.0073046137701094594,
+            "interval": [
+              -0.02966857700525625,
+              0.01641434718972948
+            ],
+            "losses": 47,
+            "wins": 57
+          },
+          "mixed-clean": {
+            "delta": 0.0027268991115783105,
+            "interval": [
+              -0.0024529357876003407,
+              0.010175339943881015
+            ],
+            "losses": 6,
+            "wins": 8
+          },
+          "mixed-continue": {
+            "delta": 0.15784560313658266,
+            "interval": [
+              0.1229112881079884,
+              0.19567637122907627
+            ],
+            "losses": 59,
+            "wins": 188
+          },
+          "mixed-displaced": {
+            "delta": 0.4088388189602087,
+            "interval": [
+              0.36067772472071014,
+              0.4650663919652248
+            ],
+            "losses": 55,
+            "wins": 285
+          },
+          "mixed-guided": {
+            "delta": 0.13560544410721107,
+            "interval": [
+              0.0897950242056699,
+              0.17893713641806114
+            ],
+            "losses": 54,
+            "wins": 158
+          },
+          "mixed-root": {
+            "delta": 0.15387392173036094,
+            "interval": [
+              0.1165503572810398,
+              0.19255441902791384
+            ],
+            "losses": 79,
+            "wins": 205
+          },
+          "mixed-stock": {
+            "delta": 0.048440922627329,
+            "interval": [
+              0.0021160179668408487,
+              0.09944826352973483
+            ],
+            "losses": 113,
+            "wins": 195
+          },
+          "stock-continue": {
+            "delta": 0.10940468050925367,
+            "interval": [
+              0.07426791462097034,
+              0.1415964927358682
+            ],
+            "losses": 132,
+            "wins": 199
+          },
+          "stock-root": {
+            "delta": 0.10543299910303194,
+            "interval": [
+              0.07741851093451645,
+              0.12940455941354445
+            ],
+            "losses": 122,
+            "wins": 202
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 87,
+            "f1": 0.5822221810135632,
+            "lcs": 0.5738879321924453,
+            "literal": 47,
+            "novel": 307,
+            "page": 45,
+            "question": 0,
+            "stop": 356,
+            "training": 5,
+            "valid": 356,
+            "words": 3053
+          },
+          "adapted_displaced": {
+            "exact": 0,
+            "f1": 0.18420408325168308,
+            "lcs": 0.17882956051654408,
+            "literal": 0,
+            "novel": 329,
+            "page": 17,
+            "question": 1,
+            "stop": 362,
+            "training": 20,
+            "valid": 362,
+            "words": 2027
+          },
+          "clean": {
+            "exact": 86,
+            "f1": 0.5721906681318754,
+            "lcs": 0.5662994779298377,
+            "literal": 49,
+            "novel": 291,
+            "page": 56,
+            "question": 0,
+            "stop": 350,
+            "training": 4,
+            "valid": 350,
+            "words": 3178
+          },
+          "continue": {
+            "exact": 52,
+            "f1": 0.41707196410687103,
+            "lcs": 0.41067000997542813,
+            "literal": 27,
+            "novel": 237,
+            "page": 96,
+            "question": 1,
+            "stop": 333,
+            "training": 6,
+            "valid": 333,
+            "words": 3486
+          },
+          "displaced": {
+            "exact": 0,
+            "f1": 0.16607874828324498,
+            "lcs": 0.15983256239341767,
+            "literal": 0,
+            "novel": 319,
+            "page": 26,
+            "question": 0,
+            "stop": 359,
+            "training": 17,
+            "valid": 359,
+            "words": 2207
+          },
+          "guided": {
+            "exact": 56,
+            "f1": 0.4393121231362426,
+            "lcs": 0.43249422951878125,
+            "literal": 29,
+            "novel": 260,
+            "page": 73,
+            "question": 1,
+            "stop": 334,
+            "training": 5,
+            "valid": 334,
+            "words": 3349
+          },
+          "mixed": {
+            "exact": 88,
+            "f1": 0.5749175672434537,
+            "lcs": 0.5682717794290836,
+            "literal": 50,
+            "novel": 294,
+            "page": 53,
+            "question": 0,
+            "stop": 350,
+            "training": 4,
+            "valid": 350,
+            "words": 3139
+          },
+          "root": {
+            "exact": 62,
+            "f1": 0.42104364551309276,
+            "lcs": 0.4171569974689581,
+            "literal": 0,
+            "novel": 1,
+            "page": 350,
+            "question": 2,
+            "stop": 362,
+            "training": 30,
+            "valid": 362,
+            "words": 1835
+          },
+          "stock": {
+            "exact": 35,
+            "f1": 0.5264766446161248,
+            "lcs": 0.512308218679925,
+            "literal": 11,
+            "novel": 325,
+            "page": 24,
+            "question": 0,
+            "stop": 349,
+            "training": 0,
+            "valid": 349,
+            "words": 4604
+          }
+        },
+        "stories": 23
+      },
+      "all": {
+        "different": {
+          "guided": 641,
+          "mixed": 238,
+          "stock": 710
+        },
+        "n": 919,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.5578679392517738,
+            "interval": [
+              0.5213753815361565,
+              0.5922234539514407
+            ],
+            "losses": 92,
+            "wins": 742
+          },
+          "adapted-continue": {
+            "delta": 0.16348964314104844,
+            "interval": [
+              0.13669138253964527,
+              0.192329569714002
+            ],
+            "losses": 173,
+            "wins": 412
+          },
+          "adapted-root": {
+            "delta": 0.1570462826441985,
+            "interval": [
+              0.13281707934511217,
+              0.18073442963408307
+            ],
+            "losses": 167,
+            "wins": 410
+          },
+          "adapted-stock": {
+            "delta": 0.09843945771717044,
+            "interval": [
+              0.0742255457337106,
+              0.12220697655729303
+            ],
+            "losses": 188,
+            "wins": 421
+          },
+          "guided-adapted": {
+            "delta": -0.13026212822457647,
+            "interval": [
+              -0.15511493048728006,
+              -0.10270318030663467
+            ],
+            "losses": 361,
+            "wins": 169
+          },
+          "mixed-adapted": {
+            "delta": -0.007286395725433541,
+            "interval": [
+              -0.02012269399820178,
+              0.005444394902727237
+            ],
+            "losses": 96,
+            "wins": 103
+          },
+          "mixed-clean": {
+            "delta": 8.038197463560618e-05,
+            "interval": [
+              -0.002233807621083602,
+              0.0030044211338175262
+            ],
+            "losses": 9,
+            "wins": 9
+          },
+          "mixed-continue": {
+            "delta": 0.1562032474156149,
+            "interval": [
+              0.12750931738206253,
+              0.1858984914690424
+            ],
+            "losses": 117,
+            "wins": 371
+          },
+          "mixed-displaced": {
+            "delta": 0.561927460361171,
+            "interval": [
+              0.5228687715700097,
+              0.601423564904601
+            ],
+            "losses": 85,
+            "wins": 743
+          },
+          "mixed-guided": {
+            "delta": 0.12297573249914293,
+            "interval": [
+              0.0964244470019918,
+              0.14878513885553973
+            ],
+            "losses": 101,
+            "wins": 300
+          },
+          "mixed-root": {
+            "delta": 0.14975988691876496,
+            "interval": [
+              0.12478327133955844,
+              0.17544444255839034
+            ],
+            "losses": 158,
+            "wins": 400
+          },
+          "mixed-stock": {
+            "delta": 0.09115306199173688,
+            "interval": [
+              0.0642413420557812,
+              0.11943979640485211
+            ],
+            "losses": 197,
+            "wins": 423
+          },
+          "stock-continue": {
+            "delta": 0.065050185423878,
+            "interval": [
+              0.029173808898804908,
+              0.10311684001665573
+            ],
+            "losses": 300,
+            "wins": 390
+          },
+          "stock-root": {
+            "delta": 0.058606824927028074,
+            "interval": [
+              0.028288385423647467,
+              0.09011222781529574
+            ],
+            "losses": 293,
+            "wins": 388
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 424,
+            "f1": 0.6958448693164764,
+            "lcs": 0.6916484398506898,
+            "literal": 351,
+            "novel": 440,
+            "page": 403,
+            "question": 1,
+            "stop": 911,
+            "training": 148,
+            "valid": 911,
+            "words": 5946
+          },
+          "adapted_displaced": {
+            "exact": 29,
+            "f1": 0.1379769300647026,
+            "lcs": 0.13517288591353965,
+            "literal": 26,
+            "novel": 560,
+            "page": 189,
+            "question": 3,
+            "stop": 919,
+            "training": 234,
+            "valid": 919,
+            "words": 3608
+          },
+          "clean": {
+            "exact": 424,
+            "f1": 0.6884780916164073,
+            "lcs": 0.6853815623139041,
+            "literal": 357,
+            "novel": 396,
+            "page": 440,
+            "question": 0,
+            "stop": 901,
+            "training": 152,
+            "valid": 901,
+            "words": 6102
+          },
+          "continue": {
+            "exact": 292,
+            "f1": 0.532355226175428,
+            "lcs": 0.528916369684747,
+            "literal": 219,
+            "novel": 317,
+            "page": 517,
+            "question": 2,
+            "stop": 882,
+            "training": 154,
+            "valid": 882,
+            "words": 6375
+          },
+          "displaced": {
+            "exact": 28,
+            "f1": 0.1266310132298718,
+            "lcs": 0.1233890187600075,
+            "literal": 25,
+            "novel": 539,
+            "page": 223,
+            "question": 8,
+            "stop": 914,
+            "training": 205,
+            "valid": 914,
+            "words": 4028
+          },
+          "guided": {
+            "exact": 324,
+            "f1": 0.5655827410918999,
+            "lcs": 0.5623079865750958,
+            "literal": 248,
+            "novel": 374,
+            "page": 452,
+            "question": 2,
+            "stop": 881,
+            "training": 144,
+            "valid": 881,
+            "words": 6165
+          },
+          "mixed": {
+            "exact": 424,
+            "f1": 0.6885584735910428,
+            "lcs": 0.6851647034445089,
+            "literal": 355,
+            "novel": 401,
+            "page": 435,
+            "question": 0,
+            "stop": 901,
+            "training": 151,
+            "valid": 901,
+            "words": 6102
+          },
+          "root": {
+            "exact": 310,
+            "f1": 0.5387985866722779,
+            "lcs": 0.5369221339096902,
+            "literal": 155,
+            "novel": 3,
+            "page": 895,
+            "question": 3,
+            "stop": 919,
+            "training": 153,
+            "valid": 918,
+            "words": 3576
+          },
+          "stock": {
+            "exact": 226,
+            "f1": 0.5974054115993059,
+            "lcs": 0.5905218923069049,
+            "literal": 155,
+            "novel": 638,
+            "page": 244,
+            "question": 0,
+            "stop": 891,
+            "training": 59,
+            "valid": 891,
+            "words": 8856
+          }
+        },
+        "stories": 23
+      },
+      "constructed": {
+        "different": {
+          "guided": 168,
+          "mixed": 68,
+          "stock": 170
+        },
+        "n": 184,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.28343769447824707,
+            "interval": [
+              0.22706445187225727,
+              0.34407738210136457
+            ],
+            "losses": 45,
+            "wins": 127
+          },
+          "adapted-continue": {
+            "delta": 0.17036108828424923,
+            "interval": [
+              0.11529776602311001,
+              0.21800817677241818
+            ],
+            "losses": 51,
+            "wins": 108
+          },
+          "adapted-root": {
+            "delta": 0.2045528784116946,
+            "interval": [
+              0.1517260450919537,
+              0.2532196077557684
+            ],
+            "losses": 46,
+            "wins": 117
+          },
+          "adapted-stock": {
+            "delta": 0.04440329019199984,
+            "interval": [
+              0.0013018705331912764,
+              0.0942687842118142
+            ],
+            "losses": 65,
+            "wins": 98
+          },
+          "guided-adapted": {
+            "delta": -0.16148628105281948,
+            "interval": [
+              -0.21080448191376944,
+              -0.10365305249935304
+            ],
+            "losses": 101,
+            "wins": 51
+          },
+          "mixed-adapted": {
+            "delta": -0.007056507052458322,
+            "interval": [
+              -0.03694634144024145,
+              0.026560453226203037
+            ],
+            "losses": 28,
+            "wins": 37
+          },
+          "mixed-clean": {
+            "delta": -0.001428600660916585,
+            "interval": [
+              -0.005872000625809284,
+              0.004055450235990937
+            ],
+            "losses": 6,
+            "wins": 6
+          },
+          "mixed-continue": {
+            "delta": 0.1633045812317909,
+            "interval": [
+              0.10841100532996541,
+              0.2212607722632624
+            ],
+            "losses": 36,
+            "wins": 106
+          },
+          "mixed-displaced": {
+            "delta": 0.2912234310425141,
+            "interval": [
+              0.23743752740889446,
+              0.3604816856102607
+            ],
+            "losses": 38,
+            "wins": 134
+          },
+          "mixed-guided": {
+            "delta": 0.15442977400036118,
+            "interval": [
+              0.09758159568597206,
+              0.21266022824729888
+            ],
+            "losses": 32,
+            "wins": 91
+          },
+          "mixed-root": {
+            "delta": 0.19749637135923623,
+            "interval": [
+              0.14147774723223142,
+              0.25883378179969235
+            ],
+            "losses": 40,
+            "wins": 120
+          },
+          "mixed-stock": {
+            "delta": 0.03734678313954152,
+            "interval": [
+              -0.01898112009866776,
+              0.10574993741585585
+            ],
+            "losses": 64,
+            "wins": 102
+          },
+          "stock-continue": {
+            "delta": 0.12595779809224936,
+            "interval": [
+              0.08185597578711148,
+              0.15804576063258588
+            ],
+            "losses": 63,
+            "wins": 109
+          },
+          "stock-root": {
+            "delta": 0.16014958821969474,
+            "interval": [
+              0.12180685909719553,
+              0.18526491095230604
+            ],
+            "losses": 50,
+            "wins": 119
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 16,
+            "f1": 0.48181020029832494,
+            "lcs": 0.4687496438044507,
+            "literal": 7,
+            "novel": 162,
+            "page": 15,
+            "question": 0,
+            "stop": 179,
+            "training": 2,
+            "valid": 179,
+            "words": 1487
+          },
+          "adapted_displaced": {
+            "exact": 0,
+            "f1": 0.19837250582007795,
+            "lcs": 0.19217366300750144,
+            "literal": 0,
+            "novel": 167,
+            "page": 8,
+            "question": 1,
+            "stop": 184,
+            "training": 10,
+            "valid": 184,
+            "words": 1035
+          },
+          "clean": {
+            "exact": 12,
+            "f1": 0.47618229390678324,
+            "lcs": 0.4661039270022715,
+            "literal": 5,
+            "novel": 153,
+            "page": 20,
+            "question": 0,
+            "stop": 175,
+            "training": 2,
+            "valid": 175,
+            "words": 1579
+          },
+          "continue": {
+            "exact": 2,
+            "f1": 0.31144911201407577,
+            "lcs": 0.30106432719081494,
+            "literal": 1,
+            "novel": 124,
+            "page": 46,
+            "question": 1,
+            "stop": 170,
+            "training": 3,
+            "valid": 170,
+            "words": 1731
+          },
+          "displaced": {
+            "exact": 0,
+            "f1": 0.18353026220335256,
+            "lcs": 0.1747538998152588,
+            "literal": 0,
+            "novel": 163,
+            "page": 14,
+            "question": 0,
+            "stop": 183,
+            "training": 6,
+            "valid": 183,
+            "words": 1126
+          },
+          "guided": {
+            "exact": 3,
+            "f1": 0.32032391924550546,
+            "lcs": 0.30908860469671917,
+            "literal": 1,
+            "novel": 135,
+            "page": 32,
+            "question": 1,
+            "stop": 168,
+            "training": 3,
+            "valid": 168,
+            "words": 1584
+          },
+          "mixed": {
+            "exact": 12,
+            "f1": 0.47475369324586664,
+            "lcs": 0.4631907375605705,
+            "literal": 5,
+            "novel": 155,
+            "page": 18,
+            "question": 0,
+            "stop": 175,
+            "training": 2,
+            "valid": 175,
+            "words": 1558
+          },
+          "root": {
+            "exact": 0,
+            "f1": 0.27725732188663044,
+            "lcs": 0.2721688001585952,
+            "literal": 0,
+            "novel": 1,
+            "page": 176,
+            "question": 2,
+            "stop": 184,
+            "training": 22,
+            "valid": 184,
+            "words": 887
+          },
+          "stock": {
+            "exact": 4,
+            "f1": 0.43740691010632515,
+            "lcs": 0.4193758000761767,
+            "literal": 0,
+            "novel": 170,
+            "page": 6,
+            "question": 0,
+            "stop": 176,
+            "training": 0,
+            "valid": 176,
+            "words": 2423
+          }
+        },
+        "stories": 23
+      },
+      "new": {
+        "different": {
+          "guided": 610,
+          "mixed": 224,
+          "stock": 674
+        },
+        "n": 873,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.5573919085211131,
+            "interval": [
+              0.5203744537354458,
+              0.5931438060403045
+            ],
+            "losses": 90,
+            "wins": 704
+          },
+          "adapted-continue": {
+            "delta": 0.1605356230350076,
+            "interval": [
+              0.13380432857251667,
+              0.18962608855403054
+            ],
+            "losses": 169,
+            "wins": 389
+          },
+          "adapted-root": {
+            "delta": 0.15380786072981179,
+            "interval": [
+              0.12948637381217476,
+              0.17838856147200421
+            ],
+            "losses": 162,
+            "wins": 389
+          },
+          "adapted-stock": {
+            "delta": 0.09848331841648748,
+            "interval": [
+              0.07402501417391669,
+              0.12253295938078788
+            ],
+            "losses": 182,
+            "wins": 399
+          },
+          "guided-adapted": {
+            "delta": -0.1279278532702224,
+            "interval": [
+              -0.1512440354963003,
+              -0.10163413583821225
+            ],
+            "losses": 341,
+            "wins": 166
+          },
+          "mixed-adapted": {
+            "delta": -0.0074787321274292235,
+            "interval": [
+              -0.0214185498613505,
+              0.006563659280274576
+            ],
+            "losses": 91,
+            "wins": 98
+          },
+          "mixed-clean": {
+            "delta": -0.0009237479903927929,
+            "interval": [
+              -0.0026488504433917833,
+              0.000813587430489475
+            ],
+            "losses": 8,
+            "wins": 8
+          },
+          "mixed-continue": {
+            "delta": 0.15305689090757837,
+            "interval": [
+              0.12482797515126984,
+              0.18247970414872455
+            ],
+            "losses": 115,
+            "wins": 352
+          },
+          "mixed-displaced": {
+            "delta": 0.5594148655913352,
+            "interval": [
+              0.519476624076989,
+              0.6010839374187275
+            ],
+            "losses": 83,
+            "wins": 705
+          },
+          "mixed-guided": {
+            "delta": 0.12044912114279319,
+            "interval": [
+              0.09472005044330771,
+              0.14456445878975513
+            ],
+            "losses": 100,
+            "wins": 285
+          },
+          "mixed-root": {
+            "delta": 0.14632912860238256,
+            "interval": [
+              0.12181814976381349,
+              0.1723456034179631
+            ],
+            "losses": 156,
+            "wins": 379
+          },
+          "mixed-stock": {
+            "delta": 0.09100458628905826,
+            "interval": [
+              0.06217595679876421,
+              0.120980298566733
+            ],
+            "losses": 191,
+            "wins": 401
+          },
+          "stock-continue": {
+            "delta": 0.062052304618520106,
+            "interval": [
+              0.026014189447930176,
+              0.10098838002478695
+            ],
+            "losses": 289,
+            "wins": 370
+          },
+          "stock-root": {
+            "delta": 0.055324542313324315,
+            "interval": [
+              0.023974218624048416,
+              0.08773586649879832
+            ],
+            "losses": 281,
+            "wins": 368
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 402,
+            "f1": 0.6933262698706938,
+            "lcs": 0.6893223665855315,
+            "literal": 334,
+            "novel": 416,
+            "page": 384,
+            "question": 1,
+            "stop": 865,
+            "training": 139,
+            "valid": 865,
+            "words": 5704
+          },
+          "adapted_displaced": {
+            "exact": 27,
+            "f1": 0.1359343613495807,
+            "lcs": 0.1331916615874054,
+            "literal": 24,
+            "novel": 534,
+            "page": 178,
+            "question": 3,
+            "stop": 873,
+            "training": 221,
+            "valid": 873,
+            "words": 3410
+          },
+          "clean": {
+            "exact": 402,
+            "f1": 0.6867712857336574,
+            "lcs": 0.6839252384050327,
+            "literal": 340,
+            "novel": 376,
+            "page": 416,
+            "question": 0,
+            "stop": 855,
+            "training": 143,
+            "valid": 855,
+            "words": 5862
+          },
+          "continue": {
+            "exact": 275,
+            "f1": 0.5327906468356861,
+            "lcs": 0.5291705905757368,
+            "literal": 208,
+            "novel": 301,
+            "page": 489,
+            "question": 2,
+            "stop": 838,
+            "training": 146,
+            "valid": 838,
+            "words": 6072
+          },
+          "displaced": {
+            "exact": 28,
+            "f1": 0.12643267215192922,
+            "lcs": 0.12328142212964552,
+            "literal": 25,
+            "novel": 511,
+            "page": 213,
+            "question": 8,
+            "stop": 868,
+            "training": 194,
+            "valid": 868,
+            "words": 3791
+          },
+          "guided": {
+            "exact": 306,
+            "f1": 0.5653984166004714,
+            "lcs": 0.5619511091538013,
+            "literal": 235,
+            "novel": 355,
+            "page": 428,
+            "question": 2,
+            "stop": 837,
+            "training": 137,
+            "valid": 837,
+            "words": 5901
+          },
+          "mixed": {
+            "exact": 401,
+            "f1": 0.6858475377432646,
+            "lcs": 0.6828968556450566,
+            "literal": 339,
+            "novel": 380,
+            "page": 412,
+            "question": 0,
+            "stop": 855,
+            "training": 142,
+            "valid": 855,
+            "words": 5871
+          },
+          "root": {
+            "exact": 293,
+            "f1": 0.539518409140882,
+            "lcs": 0.5375430825786619,
+            "literal": 144,
+            "novel": 3,
+            "page": 850,
+            "question": 3,
+            "stop": 873,
+            "training": 143,
+            "valid": 872,
+            "words": 3410
+          },
+          "stock": {
+            "exact": 212,
+            "f1": 0.5948429514542062,
+            "lcs": 0.5881877911216231,
+            "literal": 147,
+            "novel": 607,
+            "page": 230,
+            "question": 0,
+            "stop": 846,
+            "training": 55,
+            "valid": 846,
+            "words": 8493
+          }
+        },
+        "stories": 23
+      },
+      "new_constructed": {
+        "different": {
+          "guided": 163,
+          "mixed": 66,
+          "stock": 165
+        },
+        "n": 179,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.276319921467752,
+            "interval": [
+              0.21919891561564014,
+              0.33871911489394674
+            ],
+            "losses": 45,
+            "wins": 122
+          },
+          "adapted-continue": {
+            "delta": 0.1609309251647889,
+            "interval": [
+              0.10488440505433683,
+              0.2114369194124412
+            ],
+            "losses": 51,
+            "wins": 103
+          },
+          "adapted-root": {
+            "delta": 0.20065369365881608,
+            "interval": [
+              0.14638755654746713,
+              0.25336539537968106
+            ],
+            "losses": 45,
+            "wins": 113
+          },
+          "adapted-stock": {
+            "delta": 0.04212919713576253,
+            "interval": [
+              -0.0027406947476629317,
+              0.09407124625753283
+            ],
+            "losses": 63,
+            "wins": 95
+          },
+          "guided-adapted": {
+            "delta": -0.15408275939137991,
+            "interval": [
+              -0.207817520208203,
+              -0.09616079291922577
+            ],
+            "losses": 96,
+            "wins": 51
+          },
+          "mixed-adapted": {
+            "delta": -0.005915413732480959,
+            "interval": [
+              -0.03657679387161906,
+              0.0286585729231546
+            ],
+            "losses": 27,
+            "wins": 36
+          },
+          "mixed-clean": {
+            "delta": -0.0012653569008101411,
+            "interval": [
+              -0.0057785890148653605,
+              0.004341868905002411
+            ],
+            "losses": 5,
+            "wins": 6
+          },
+          "mixed-continue": {
+            "delta": 0.15501551143230796,
+            "interval": [
+              0.09964503855570118,
+              0.21811350282166833
+            ],
+            "losses": 36,
+            "wins": 102
+          },
+          "mixed-displaced": {
+            "delta": 0.28570908781362014,
+            "interval": [
+              0.22850506107428945,
+              0.3583943215132256
+            ],
+            "losses": 38,
+            "wins": 129
+          },
+          "mixed-guided": {
+            "delta": 0.14816734565889897,
+            "interval": [
+              0.09020951790435383,
+              0.21371944440190835
+            ],
+            "losses": 32,
+            "wins": 87
+          },
+          "mixed-root": {
+            "delta": 0.1947382799263351,
+            "interval": [
+              0.1373770913896507,
+              0.2618206365018188
+            ],
+            "losses": 40,
+            "wins": 116
+          },
+          "mixed-stock": {
+            "delta": 0.03621378340328158,
+            "interval": [
+              -0.021446451799533917,
+              0.10793250440115375
+            ],
+            "losses": 63,
+            "wins": 98
+          },
+          "stock-continue": {
+            "delta": 0.11880172802902637,
+            "interval": [
+              0.0745054293356882,
+              0.15063282574421172
+            ],
+            "losses": 62,
+            "wins": 105
+          },
+          "stock-root": {
+            "delta": 0.15852449652305353,
+            "interval": [
+              0.12260755226131428,
+              0.1828835796522967
+            ],
+            "losses": 48,
+            "wins": 116
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 15,
+            "f1": 0.47511251590477815,
+            "lcs": 0.46308378744180123,
+            "literal": 7,
+            "novel": 157,
+            "page": 15,
+            "question": 0,
+            "stop": 174,
+            "training": 2,
+            "valid": 174,
+            "words": 1455
+          },
+          "adapted_displaced": {
+            "exact": 0,
+            "f1": 0.1987925944370261,
+            "lcs": 0.19242059959057878,
+            "literal": 0,
+            "novel": 163,
+            "page": 8,
+            "question": 1,
+            "stop": 179,
+            "training": 9,
+            "valid": 179,
+            "words": 1015
+          },
+          "clean": {
+            "exact": 11,
+            "f1": 0.47046245907310735,
+            "lcs": 0.46149922158467066,
+            "literal": 5,
+            "novel": 149,
+            "page": 19,
+            "question": 0,
+            "stop": 170,
+            "training": 2,
+            "valid": 170,
+            "words": 1551
+          },
+          "continue": {
+            "exact": 2,
+            "f1": 0.31418159073998925,
+            "lcs": 0.3035067281283691,
+            "literal": 1,
+            "novel": 122,
+            "page": 44,
+            "question": 1,
+            "stop": 166,
+            "training": 3,
+            "valid": 166,
+            "words": 1708
+          },
+          "displaced": {
+            "exact": 0,
+            "f1": 0.18348801435867707,
+            "lcs": 0.17489624004311183,
+            "literal": 0,
+            "novel": 158,
+            "page": 14,
+            "question": 0,
+            "stop": 178,
+            "training": 6,
+            "valid": 178,
+            "words": 1100
+          },
+          "guided": {
+            "exact": 3,
+            "f1": 0.3210297565133982,
+            "lcs": 0.3094806063626905,
+            "literal": 1,
+            "novel": 132,
+            "page": 31,
+            "question": 1,
+            "stop": 164,
+            "training": 3,
+            "valid": 164,
+            "words": 1569
+          },
+          "mixed": {
+            "exact": 11,
+            "f1": 0.4691971021722972,
+            "lcs": 0.45972355097522277,
+            "literal": 5,
+            "novel": 151,
+            "page": 17,
+            "question": 0,
+            "stop": 170,
+            "training": 2,
+            "valid": 170,
+            "words": 1529
+          },
+          "root": {
+            "exact": 0,
+            "f1": 0.2744588222459621,
+            "lcs": 0.26922816303949015,
+            "literal": 0,
+            "novel": 1,
+            "page": 171,
+            "question": 2,
+            "stop": 179,
+            "training": 20,
+            "valid": 179,
+            "words": 877
+          },
+          "stock": {
+            "exact": 4,
+            "f1": 0.43298331876901563,
+            "lcs": 0.41506927891183015,
+            "literal": 0,
+            "novel": 165,
+            "page": 6,
+            "question": 0,
+            "stop": 171,
+            "training": 0,
+            "valid": 171,
+            "words": 2367
+          }
+        },
+        "stories": 22
+      }
+    },
+    "val": {
+      "absent": {
+        "different": {
+          "guided": 322,
+          "mixed": 134,
+          "stock": 341
+        },
+        "n": 386,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.4122474808834447,
+            "interval": [
+              0.3605214928840419,
+              0.4724385504354694
+            ],
+            "losses": 71,
+            "wins": 292
+          },
+          "adapted-continue": {
+            "delta": 0.16559702972781995,
+            "interval": [
+              0.12220454422880056,
+              0.20542543279905415
+            ],
+            "losses": 87,
+            "wins": 223
+          },
+          "adapted-root": {
+            "delta": 0.14139237666449098,
+            "interval": [
+              0.10232754478192992,
+              0.1810300325668735
+            ],
+            "losses": 83,
+            "wins": 208
+          },
+          "adapted-stock": {
+            "delta": 0.09075297924672855,
+            "interval": [
+              0.07202557161977856,
+              0.11156261611127659
+            ],
+            "losses": 108,
+            "wins": 205
+          },
+          "guided-adapted": {
+            "delta": -0.146572897965661,
+            "interval": [
+              -0.18480036582658255,
+              -0.10899368932064124
+            ],
+            "losses": 204,
+            "wins": 88
+          },
+          "mixed-adapted": {
+            "delta": -0.017432739851747765,
+            "interval": [
+              -0.036364124299534804,
+              0.0018178643574517479
+            ],
+            "losses": 67,
+            "wins": 54
+          },
+          "mixed-clean": {
+            "delta": 0.0034023373040507265,
+            "interval": [
+              -0.006050363498926031,
+              0.011984136867229787
+            ],
+            "losses": 6,
+            "wins": 5
+          },
+          "mixed-continue": {
+            "delta": 0.14816428987607216,
+            "interval": [
+              0.11450924581780843,
+              0.17803141600239125
+            ],
+            "losses": 70,
+            "wins": 195
+          },
+          "mixed-displaced": {
+            "delta": 0.4066317548797272,
+            "interval": [
+              0.3581732310636617,
+              0.474064315193554
+            ],
+            "losses": 63,
+            "wins": 291
+          },
+          "mixed-guided": {
+            "delta": 0.12914015811391324,
+            "interval": [
+              0.10224651294318252,
+              0.15638796541242003
+            ],
+            "losses": 61,
+            "wins": 161
+          },
+          "mixed-root": {
+            "delta": 0.1239596368127432,
+            "interval": [
+              0.08939578214179134,
+              0.15704691751390729
+            ],
+            "losses": 79,
+            "wins": 197
+          },
+          "mixed-stock": {
+            "delta": 0.0733202393949808,
+            "interval": [
+              0.04962494835939012,
+              0.09810911259461347
+            ],
+            "losses": 118,
+            "wins": 201
+          },
+          "stock-continue": {
+            "delta": 0.0748440504810914,
+            "interval": [
+              0.03132209807303817,
+              0.11517265980488332
+            ],
+            "losses": 138,
+            "wins": 205
+          },
+          "stock-root": {
+            "delta": 0.050639397417762425,
+            "interval": [
+              0.007438477235889026,
+              0.09203069659326668
+            ],
+            "losses": 137,
+            "wins": 200
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 98,
+            "f1": 0.5798387370243789,
+            "lcs": 0.5748819005831959,
+            "literal": 79,
+            "novel": 330,
+            "page": 53,
+            "question": 0,
+            "stop": 385,
+            "training": 3,
+            "valid": 385,
+            "words": 3132
+          },
+          "adapted_displaced": {
+            "exact": 1,
+            "f1": 0.16759125614093426,
+            "lcs": 0.16394262141455773,
+            "literal": 1,
+            "novel": 349,
+            "page": 19,
+            "question": 1,
+            "stop": 386,
+            "training": 19,
+            "valid": 386,
+            "words": 2048
+          },
+          "clean": {
+            "exact": 93,
+            "f1": 0.5590036598685805,
+            "lcs": 0.5540651183857396,
+            "literal": 75,
+            "novel": 317,
+            "page": 62,
+            "question": 0,
+            "stop": 380,
+            "training": 3,
+            "valid": 380,
+            "words": 3252
+          },
+          "continue": {
+            "exact": 52,
+            "f1": 0.414241707296559,
+            "lcs": 0.4086309792169887,
+            "literal": 39,
+            "novel": 268,
+            "page": 102,
+            "question": 0,
+            "stop": 372,
+            "training": 11,
+            "valid": 372,
+            "words": 4059
+          },
+          "displaced": {
+            "exact": 0,
+            "f1": 0.15577424229290396,
+            "lcs": 0.14985699623391363,
+            "literal": 0,
+            "novel": 326,
+            "page": 36,
+            "question": 3,
+            "stop": 384,
+            "training": 22,
+            "valid": 384,
+            "words": 2247
+          },
+          "guided": {
+            "exact": 51,
+            "f1": 0.43326583905871796,
+            "lcs": 0.42707366153689963,
+            "literal": 40,
+            "novel": 294,
+            "page": 79,
+            "question": 0,
+            "stop": 374,
+            "training": 11,
+            "valid": 374,
+            "words": 3891
+          },
+          "mixed": {
+            "exact": 93,
+            "f1": 0.5624059971726312,
+            "lcs": 0.5574674556897903,
+            "literal": 75,
+            "novel": 315,
+            "page": 64,
+            "question": 0,
+            "stop": 380,
+            "training": 3,
+            "valid": 380,
+            "words": 3261
+          },
+          "root": {
+            "exact": 64,
+            "f1": 0.438446360359888,
+            "lcs": 0.434642857173409,
+            "literal": 0,
+            "novel": 1,
+            "page": 370,
+            "question": 0,
+            "stop": 386,
+            "training": 29,
+            "valid": 386,
+            "words": 2126
+          },
+          "stock": {
+            "exact": 38,
+            "f1": 0.48908575777765034,
+            "lcs": 0.476261115727991,
+            "literal": 22,
+            "novel": 336,
+            "page": 28,
+            "question": 0,
+            "stop": 365,
+            "training": 1,
+            "valid": 365,
+            "words": 4790
+          }
+        },
+        "stories": 23
+      },
+      "all": {
+        "different": {
+          "guided": 651,
+          "mixed": 253,
+          "stock": 732
+        },
+        "n": 920,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.5359969225318303,
+            "interval": [
+              0.49651315580431243,
+              0.5787600271643889
+            ],
+            "losses": 101,
+            "wins": 717
+          },
+          "adapted-continue": {
+            "delta": 0.18541240850214083,
+            "interval": [
+              0.15443082697737992,
+              0.2127291346974392
+            ],
+            "losses": 161,
+            "wins": 436
+          },
+          "adapted-root": {
+            "delta": 0.17113285663244784,
+            "interval": [
+              0.13500791280799113,
+              0.2058244798780555
+            ],
+            "losses": 160,
+            "wins": 430
+          },
+          "adapted-stock": {
+            "delta": 0.11803689227073852,
+            "interval": [
+              0.09863077848453873,
+              0.13633568882705657
+            ],
+            "losses": 177,
+            "wins": 437
+          },
+          "guided-adapted": {
+            "delta": -0.14549714585154994,
+            "interval": [
+              -0.17090737805377496,
+              -0.11647057042140282
+            ],
+            "losses": 385,
+            "wins": 160
+          },
+          "mixed-adapted": {
+            "delta": -0.014020311739381482,
+            "interval": [
+              -0.02688071353548768,
+              0.0002782138953737073
+            ],
+            "losses": 116,
+            "wins": 95
+          },
+          "mixed-clean": {
+            "delta": 0.0013322375230463703,
+            "interval": [
+              -0.004171328175728677,
+              0.005537337823772737
+            ],
+            "losses": 10,
+            "wins": 9
+          },
+          "mixed-continue": {
+            "delta": 0.17139209676275935,
+            "interval": [
+              0.14508432478640204,
+              0.19391558853686328
+            ],
+            "losses": 122,
+            "wins": 383
+          },
+          "mixed-displaced": {
+            "delta": 0.5341086599388674,
+            "interval": [
+              0.497325811842151,
+              0.5761844935641179
+            ],
+            "losses": 90,
+            "wins": 715
+          },
+          "mixed-guided": {
+            "delta": 0.13147683411216846,
+            "interval": [
+              0.1074741856841264,
+              0.15108164595393625
+            ],
+            "losses": 103,
+            "wins": 307
+          },
+          "mixed-root": {
+            "delta": 0.15711254489306636,
+            "interval": [
+              0.12568377371893308,
+              0.18574367400472933
+            ],
+            "losses": 155,
+            "wins": 404
+          },
+          "mixed-stock": {
+            "delta": 0.10401658053135704,
+            "interval": [
+              0.08422688350533243,
+              0.1261370999062552
+            ],
+            "losses": 206,
+            "wins": 427
+          },
+          "stock-continue": {
+            "delta": 0.06737551623140232,
+            "interval": [
+              0.03430521050293644,
+              0.09460395107037252
+            ],
+            "losses": 290,
+            "wins": 401
+          },
+          "stock-root": {
+            "delta": 0.053095964361709325,
+            "interval": [
+              0.01673127064547837,
+              0.08511540254810779
+            ],
+            "losses": 290,
+            "wins": 387
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 414,
+            "f1": 0.683061829219355,
+            "lcs": 0.6804250938713068,
+            "literal": 362,
+            "novel": 437,
+            "page": 416,
+            "question": 0,
+            "stop": 916,
+            "training": 127,
+            "valid": 916,
+            "words": 6257
+          },
+          "adapted_displaced": {
+            "exact": 37,
+            "f1": 0.14706490668752473,
+            "lcs": 0.14497557863030086,
+            "literal": 34,
+            "novel": 599,
+            "page": 162,
+            "question": 7,
+            "stop": 920,
+            "training": 193,
+            "valid": 920,
+            "words": 3812
+          },
+          "clean": {
+            "exact": 407,
+            "f1": 0.6677092799569272,
+            "lcs": 0.6647687073681735,
+            "literal": 355,
+            "novel": 410,
+            "page": 436,
+            "question": 0,
+            "stop": 905,
+            "training": 126,
+            "valid": 905,
+            "words": 6296
+          },
+          "continue": {
+            "exact": 261,
+            "f1": 0.49764942071721424,
+            "lcs": 0.49437321020334646,
+            "literal": 200,
+            "novel": 335,
+            "page": 500,
+            "question": 3,
+            "stop": 887,
+            "training": 135,
+            "valid": 887,
+            "words": 7138
+          },
+          "displaced": {
+            "exact": 33,
+            "f1": 0.13493285754110615,
+            "lcs": 0.13170546572070924,
+            "literal": 30,
+            "novel": 562,
+            "page": 203,
+            "question": 15,
+            "stop": 916,
+            "training": 185,
+            "valid": 916,
+            "words": 4207
+          },
+          "guided": {
+            "exact": 285,
+            "f1": 0.537564683367805,
+            "lcs": 0.5339895345675968,
+            "literal": 219,
+            "novel": 400,
+            "page": 431,
+            "question": 1,
+            "stop": 889,
+            "training": 132,
+            "valid": 889,
+            "words": 6966
+          },
+          "mixed": {
+            "exact": 408,
+            "f1": 0.6690415174799735,
+            "lcs": 0.6661009448912198,
+            "literal": 355,
+            "novel": 408,
+            "page": 438,
+            "question": 0,
+            "stop": 905,
+            "training": 125,
+            "valid": 905,
+            "words": 6282
+          },
+          "root": {
+            "exact": 274,
+            "f1": 0.5119289725869072,
+            "lcs": 0.5100835132829385,
+            "literal": 120,
+            "novel": 1,
+            "page": 898,
+            "question": 2,
+            "stop": 920,
+            "training": 133,
+            "valid": 920,
+            "words": 3827
+          },
+          "stock": {
+            "exact": 208,
+            "f1": 0.5650249369486166,
+            "lcs": 0.5566021348531617,
+            "literal": 144,
+            "novel": 642,
+            "page": 229,
+            "question": 0,
+            "stop": 882,
+            "training": 46,
+            "valid": 882,
+            "words": 9343
+          }
+        },
+        "stories": 23
+      },
+      "constructed": {
+        "different": {
+          "guided": 165,
+          "mixed": 80,
+          "stock": 170
+        },
+        "n": 180,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.2816354083832581,
+            "interval": [
+              0.23045408667008196,
+              0.3496123082347292
+            ],
+            "losses": 46,
+            "wins": 124
+          },
+          "adapted-continue": {
+            "delta": 0.16417963285951492,
+            "interval": [
+              0.13025120291402642,
+              0.19875649519227917
+            ],
+            "losses": 42,
+            "wins": 116
+          },
+          "adapted-root": {
+            "delta": 0.17679272253326236,
+            "interval": [
+              0.1420341817352013,
+              0.21578408265996912
+            ],
+            "losses": 37,
+            "wins": 121
+          },
+          "adapted-stock": {
+            "delta": 0.07500435309612086,
+            "interval": [
+              0.04532358619320073,
+              0.11309375455935741
+            ],
+            "losses": 58,
+            "wins": 102
+          },
+          "guided-adapted": {
+            "delta": -0.11886223054554164,
+            "interval": [
+              -0.17516678662150437,
+              -0.07382218715633934
+            ],
+            "losses": 108,
+            "wins": 47
+          },
+          "mixed-adapted": {
+            "delta": -0.004983119481535605,
+            "interval": [
+              -0.03433558667479186,
+              0.016025073498823737
+            ],
+            "losses": 39,
+            "wins": 37
+          },
+          "mixed-clean": {
+            "delta": 0.008986369476565555,
+            "interval": [
+              -0.0015573525007487271,
+              0.019553727677112005
+            ],
+            "losses": 3,
+            "wins": 5
+          },
+          "mixed-continue": {
+            "delta": 0.15919651337797933,
+            "interval": [
+              0.12312758024184643,
+              0.19297659994720265
+            ],
+            "losses": 31,
+            "wins": 106
+          },
+          "mixed-displaced": {
+            "delta": 0.2883284795654655,
+            "interval": [
+              0.22988535081907463,
+              0.357645854945355
+            ],
+            "losses": 38,
+            "wins": 128
+          },
+          "mixed-guided": {
+            "delta": 0.11387911106400603,
+            "interval": [
+              0.0738117251446338,
+              0.15986235376388572
+            ],
+            "losses": 29,
+            "wins": 86
+          },
+          "mixed-root": {
+            "delta": 0.17180960305172674,
+            "interval": [
+              0.13464658992875936,
+              0.2069414605527619
+            ],
+            "losses": 32,
+            "wins": 118
+          },
+          "mixed-stock": {
+            "delta": 0.07002123361458525,
+            "interval": [
+              0.03745168246359904,
+              0.10836054677159045
+            ],
+            "losses": 57,
+            "wins": 104
+          },
+          "stock-continue": {
+            "delta": 0.08917527976339407,
+            "interval": [
+              0.05437865242591727,
+              0.12013037711291329
+            ],
+            "losses": 57,
+            "wins": 106
+          },
+          "stock-root": {
+            "delta": 0.10178836943714151,
+            "interval": [
+              0.06122784033246636,
+              0.13880422210828636
+            ],
+            "losses": 54,
+            "wins": 109
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 18,
+            "f1": 0.4807158571233216,
+            "lcs": 0.47456927946177363,
+            "literal": 15,
+            "novel": 160,
+            "page": 20,
+            "question": 0,
+            "stop": 180,
+            "training": 0,
+            "valid": 180,
+            "words": 1354
+          },
+          "adapted_displaced": {
+            "exact": 0,
+            "f1": 0.19908044874006348,
+            "lcs": 0.19685093442721582,
+            "literal": 0,
+            "novel": 167,
+            "page": 8,
+            "question": 1,
+            "stop": 180,
+            "training": 4,
+            "valid": 180,
+            "words": 987
+          },
+          "clean": {
+            "exact": 16,
+            "f1": 0.4667463681652204,
+            "lcs": 0.462773160338936,
+            "literal": 11,
+            "novel": 153,
+            "page": 25,
+            "question": 0,
+            "stop": 178,
+            "training": 1,
+            "valid": 178,
+            "words": 1361
+          },
+          "continue": {
+            "exact": 1,
+            "f1": 0.31653622426380673,
+            "lcs": 0.30804585752081165,
+            "literal": 1,
+            "novel": 127,
+            "page": 45,
+            "question": 0,
+            "stop": 173,
+            "training": 4,
+            "valid": 173,
+            "words": 1854
+          },
+          "displaced": {
+            "exact": 0,
+            "f1": 0.1874042580763205,
+            "lcs": 0.18385037856655861,
+            "literal": 0,
+            "novel": 160,
+            "page": 12,
+            "question": 1,
+            "stop": 180,
+            "training": 7,
+            "valid": 180,
+            "words": 1138
+          },
+          "guided": {
+            "exact": 4,
+            "f1": 0.3618536265777799,
+            "lcs": 0.354129279232783,
+            "literal": 3,
+            "novel": 145,
+            "page": 31,
+            "question": 0,
+            "stop": 176,
+            "training": 3,
+            "valid": 176,
+            "words": 1707
+          },
+          "mixed": {
+            "exact": 18,
+            "f1": 0.475732737641786,
+            "lcs": 0.47175952981550157,
+            "literal": 12,
+            "novel": 152,
+            "page": 26,
+            "question": 0,
+            "stop": 178,
+            "training": 1,
+            "valid": 178,
+            "words": 1372
+          },
+          "root": {
+            "exact": 0,
+            "f1": 0.30392313459005926,
+            "lcs": 0.2980062530519075,
+            "literal": 0,
+            "novel": 0,
+            "page": 171,
+            "question": 0,
+            "stop": 180,
+            "training": 16,
+            "valid": 180,
+            "words": 974
+          },
+          "stock": {
+            "exact": 2,
+            "f1": 0.4057115040272008,
+            "lcs": 0.3881350085396986,
+            "literal": 1,
+            "novel": 159,
+            "page": 12,
+            "question": 0,
+            "stop": 172,
+            "training": 2,
+            "valid": 172,
+            "words": 2352
+          }
+        },
+        "stories": 23
+      },
+      "new": {
+        "different": {
+          "guided": 624,
+          "mixed": 240,
+          "stock": 694
+        },
+        "n": 874,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.5329885819026463,
+            "interval": [
+              0.49484806617270016,
+              0.5741858350349727
+            ],
+            "losses": 98,
+            "wins": 679
+          },
+          "adapted-continue": {
+            "delta": 0.18614039639799154,
+            "interval": [
+              0.1563644174789314,
+              0.21211546151630717
+            ],
+            "losses": 153,
+            "wins": 417
+          },
+          "adapted-root": {
+            "delta": 0.1746411933756374,
+            "interval": [
+              0.13751553731123023,
+              0.21043063122185893
+            ],
+            "losses": 149,
+            "wins": 412
+          },
+          "adapted-stock": {
+            "delta": 0.12148360371961595,
+            "interval": [
+              0.10227312577536368,
+              0.1411674967540778
+            ],
+            "losses": 167,
+            "wins": 421
+          },
+          "guided-adapted": {
+            "delta": -0.14508394114766315,
+            "interval": [
+              -0.17200267840396424,
+              -0.11365147057574795
+            ],
+            "losses": 367,
+            "wins": 152
+          },
+          "mixed-adapted": {
+            "delta": -0.013268005004686875,
+            "interval": [
+              -0.027006055852557446,
+              0.0017265663701456638
+            ],
+            "losses": 109,
+            "wins": 89
+          },
+          "mixed-clean": {
+            "delta": 0.0025465200471426323,
+            "interval": [
+              -0.002420803292383979,
+              0.0062347356798476816
+            ],
+            "losses": 9,
+            "wins": 9
+          },
+          "mixed-continue": {
+            "delta": 0.17287239139330463,
+            "interval": [
+              0.1473172283707209,
+              0.19483268767946943
+            ],
+            "losses": 119,
+            "wins": 366
+          },
+          "mixed-displaced": {
+            "delta": 0.5324233769426487,
+            "interval": [
+              0.4982886822575387,
+              0.5725531262687078
+            ],
+            "losses": 87,
+            "wins": 679
+          },
+          "mixed-guided": {
+            "delta": 0.13181593614297626,
+            "interval": [
+              0.10616758968332321,
+              0.15214962746095265
+            ],
+            "losses": 101,
+            "wins": 291
+          },
+          "mixed-root": {
+            "delta": 0.16137318837095055,
+            "interval": [
+              0.12850648382330837,
+              0.19130734308175934
+            ],
+            "losses": 146,
+            "wins": 387
+          },
+          "mixed-stock": {
+            "delta": 0.10821559871492907,
+            "interval": [
+              0.0887420419096705,
+              0.13097743819781946
+            ],
+            "losses": 193,
+            "wins": 412
+          },
+          "stock-continue": {
+            "delta": 0.06465679267837557,
+            "interval": [
+              0.031992974298340235,
+              0.08960875424903467
+            ],
+            "losses": 279,
+            "wins": 379
+          },
+          "stock-root": {
+            "delta": 0.05315758965602147,
+            "interval": [
+              0.01530643541846151,
+              0.08677635300875536
+            ],
+            "losses": 275,
+            "wins": 369
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 393,
+            "f1": 0.6831562805454963,
+            "lcs": 0.6806350284883084,
+            "literal": 343,
+            "novel": 420,
+            "page": 387,
+            "question": 0,
+            "stop": 870,
+            "training": 121,
+            "valid": 870,
+            "words": 5964
+          },
+          "adapted_displaced": {
+            "exact": 37,
+            "f1": 0.15016769864284998,
+            "lcs": 0.14802561418902163,
+            "literal": 34,
+            "novel": 576,
+            "page": 143,
+            "question": 7,
+            "stop": 874,
+            "training": 183,
+            "valid": 874,
+            "words": 3613
+          },
+          "clean": {
+            "exact": 386,
+            "f1": 0.6673417554936668,
+            "lcs": 0.6643253699860006,
+            "literal": 336,
+            "novel": 394,
+            "page": 408,
+            "question": 0,
+            "stop": 861,
+            "training": 119,
+            "valid": 861,
+            "words": 5979
+          },
+          "continue": {
+            "exact": 247,
+            "f1": 0.49701588414750475,
+            "lcs": 0.4937415426240816,
+            "literal": 188,
+            "novel": 323,
+            "page": 467,
+            "question": 2,
+            "stop": 842,
+            "training": 128,
+            "valid": 842,
+            "words": 6785
+          },
+          "displaced": {
+            "exact": 32,
+            "f1": 0.1374648985981607,
+            "lcs": 0.13413494785977007,
+            "literal": 29,
+            "novel": 540,
+            "page": 185,
+            "question": 14,
+            "stop": 870,
+            "training": 174,
+            "valid": 870,
+            "words": 4035
+          },
+          "guided": {
+            "exact": 271,
+            "f1": 0.5380723393978332,
+            "lcs": 0.5345571430753241,
+            "literal": 207,
+            "novel": 384,
+            "page": 403,
+            "question": 1,
+            "stop": 845,
+            "training": 124,
+            "valid": 845,
+            "words": 6557
+          },
+          "mixed": {
+            "exact": 388,
+            "f1": 0.6698882755408094,
+            "lcs": 0.6668718900331433,
+            "literal": 336,
+            "novel": 392,
+            "page": 410,
+            "question": 0,
+            "stop": 861,
+            "training": 118,
+            "valid": 861,
+            "words": 5966
+          },
+          "root": {
+            "exact": 257,
+            "f1": 0.5085150871698588,
+            "lcs": 0.5068024531109409,
+            "literal": 111,
+            "novel": 1,
+            "page": 852,
+            "question": 2,
+            "stop": 874,
+            "training": 121,
+            "valid": 874,
+            "words": 3640
+          },
+          "stock": {
+            "exact": 193,
+            "f1": 0.5616726768258803,
+            "lcs": 0.5529218240488942,
+            "literal": 135,
+            "novel": 608,
+            "page": 220,
+            "question": 0,
+            "stop": 837,
+            "training": 43,
+            "valid": 837,
+            "words": 8915
+          }
+        },
+        "stories": 23
+      },
+      "new_constructed": {
+        "different": {
+          "guided": 157,
+          "mixed": 76,
+          "stock": 162
+        },
+        "n": 171,
+        "paired": {
+          "adapted-adapted_displaced": {
+            "delta": 0.28462269264905343,
+            "interval": [
+              0.23321430364192774,
+              0.3548182764839366
+            ],
+            "losses": 43,
+            "wins": 119
+          },
+          "adapted-continue": {
+            "delta": 0.15826855503223514,
+            "interval": [
+              0.12354400395831922,
+              0.19364213184021206
+            ],
+            "losses": 39,
+            "wins": 111
+          },
+          "adapted-root": {
+            "delta": 0.1727400578523093,
+            "interval": [
+              0.13581985183255527,
+              0.2143359888560852
+            ],
+            "losses": 35,
+            "wins": 114
+          },
+          "adapted-stock": {
+            "delta": 0.07495755919081426,
+            "interval": [
+              0.04476186188510063,
+              0.11519090852367438
+            ],
+            "losses": 53,
+            "wins": 99
+          },
+          "guided-adapted": {
+            "delta": -0.10800340375112406,
+            "interval": [
+              -0.16501463173624786,
+              -0.061538728192056656
+            ],
+            "losses": 103,
+            "wins": 44
+          },
+          "mixed-adapted": {
+            "delta": -0.00385912599965636,
+            "interval": [
+              -0.032885605053892104,
+              0.015276061694267597
+            ],
+            "losses": 38,
+            "wins": 34
+          },
+          "mixed-clean": {
+            "delta": 0.009459336291121638,
+            "interval": [
+              -0.0016606758982662835,
+              0.020390447285017085
+            ],
+            "losses": 3,
+            "wins": 5
+          },
+          "mixed-continue": {
+            "delta": 0.1544094290325788,
+            "interval": [
+              0.11660076649261866,
+              0.1877796987703271
+            ],
+            "losses": 31,
+            "wins": 100
+          },
+          "mixed-displaced": {
+            "delta": 0.2886572736566103,
+            "interval": [
+              0.22818517211277659,
+              0.35862883157045555
+            ],
+            "losses": 36,
+            "wins": 121
+          },
+          "mixed-guided": {
+            "delta": 0.1041442777514677,
+            "interval": [
+              0.06431919252551485,
+              0.14845722594415725
+            ],
+            "losses": 29,
+            "wins": 80
+          },
+          "mixed-root": {
+            "delta": 0.16888093185265296,
+            "interval": [
+              0.12911995660385842,
+              0.20528048282676628
+            ],
+            "losses": 31,
+            "wins": 110
+          },
+          "mixed-stock": {
+            "delta": 0.0710984331911579,
+            "interval": [
+              0.03794101549146026,
+              0.10999393163595746
+            ],
+            "losses": 52,
+            "wins": 101
+          },
+          "stock-continue": {
+            "delta": 0.08331099584142086,
+            "interval": [
+              0.04499647055749307,
+              0.11713348103082852
+            ],
+            "losses": 55,
+            "wins": 100
+          },
+          "stock-root": {
+            "delta": 0.09778249866149506,
+            "interval": [
+              0.0519249734610529,
+              0.13826313964218637
+            ],
+            "losses": 51,
+            "wins": 103
+          }
+        },
+        "scores": {
+          "adapted": {
+            "exact": 16,
+            "f1": 0.4818557222107633,
+            "lcs": 0.47538564046176546,
+            "literal": 13,
+            "novel": 152,
+            "page": 19,
+            "question": 0,
+            "stop": 171,
+            "training": 0,
+            "valid": 171,
+            "words": 1298
+          },
+          "adapted_displaced": {
+            "exact": 0,
+            "f1": 0.19723302956170985,
+            "lcs": 0.19488617239029132,
+            "literal": 0,
+            "novel": 158,
+            "page": 8,
+            "question": 1,
+            "stop": 171,
+            "training": 4,
+            "valid": 171,
+            "words": 925
+          },
+          "clean": {
+            "exact": 15,
+            "f1": 0.4685372599199853,
+            "lcs": 0.46475847886280414,
+            "literal": 10,
+            "novel": 145,
+            "page": 24,
+            "question": 0,
+            "stop": 169,
+            "training": 1,
+            "valid": 169,
+            "words": 1275
+          },
+          "continue": {
+            "exact": 1,
+            "f1": 0.3235871671785282,
+            "lcs": 0.31505348199849376,
+            "literal": 1,
+            "novel": 121,
+            "page": 42,
+            "question": 0,
+            "stop": 164,
+            "training": 4,
+            "valid": 164,
+            "words": 1777
+          },
+          "displaced": {
+            "exact": 0,
+            "f1": 0.18933932255449665,
+            "lcs": 0.18559839675474732,
+            "literal": 0,
+            "novel": 152,
+            "page": 12,
+            "question": 1,
+            "stop": 171,
+            "training": 6,
+            "valid": 171,
+            "words": 1097
+          },
+          "guided": {
+            "exact": 4,
+            "f1": 0.37385231845963923,
+            "lcs": 0.366502256792306,
+            "literal": 3,
+            "novel": 139,
+            "page": 28,
+            "question": 0,
+            "stop": 167,
+            "training": 2,
+            "valid": 167,
+            "words": 1598
+          },
+          "mixed": {
+            "exact": 17,
+            "f1": 0.47799659621110696,
+            "lcs": 0.47421781515392575,
+            "literal": 11,
+            "novel": 144,
+            "page": 25,
+            "question": 0,
+            "stop": 169,
+            "training": 1,
+            "valid": 169,
+            "words": 1286
+          },
+          "root": {
+            "exact": 0,
+            "f1": 0.309115664358454,
+            "lcs": 0.3035753624985488,
+            "literal": 0,
+            "novel": 0,
+            "page": 162,
+            "question": 0,
+            "stop": 171,
+            "training": 15,
+            "valid": 171,
+            "words": 921
+          },
+          "stock": {
+            "exact": 1,
+            "f1": 0.406898163019949,
+            "lcs": 0.38881429976660514,
+            "literal": 0,
+            "novel": 150,
+            "page": 12,
+            "question": 0,
+            "stop": 163,
+            "training": 2,
+            "valid": 163,
+            "words": 2241
+          }
+        },
+        "stories": 23
+      }
+    }
+  },
+  "prior": "826dcf6334605ceee88bb57dc2160e8280d31d61e68e23f4b58cf9439252ec82",
+  "seal": "055c5235177dd92f8205d2154dfc6c95b30eaf68e2f63b668213a12b6bf71d86",
+  "seed": 30270144,
+  "stage": "result"
+}
