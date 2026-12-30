@@ -1,0 +1,7 @@
+# Using a mixed-script eye in the application
+
+The [camera criteria](protocol.md) choose at most one set of weights. To check application delivery, restore the chosen camera on one CPU. Apply it to all 512 published-order page instances in the [two-question comparison](../two-questions/), with both original questions in order, separately in each face. Reuse only the input ledgers. Never supply a language or a reference. The signed assessment must precede the restore.
+
+Compare to the chosen native run at the same addresses. Report full record agreement (proposed page, cuts, questions, both answers, learned vocabulary or actual address, previous-question use and stop), answer-image agreement, wall times, peak memory and maximum probability drift separately. Interchangeable delivery requires agreement on both returned strips and actual address or bank outcome at every turn, including identical handling of unavailable calls. An exact whole-run claim requires agreement on the other observations too. Save any input discrepancies separately. A difference is a new endpoint. No transfer of scores to a different reply.
+
+If the comparison passes, expose the reader in the local application. Verify that the exact captured page and the proposed reading remain independently available and can each return to the reading layer. If neither camera qualifies, keep the previous deployment and record that outcome without an additional run. One CPU, 11 GiB maximum host memory and no process swap within the original limits. All individual inputs and replies remain private.
