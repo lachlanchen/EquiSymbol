@@ -1,0 +1,13 @@
+# Separating changes in arithmetic from changes in the list
+
+The first recovery stopped before publishing its first batch. The digest of a newly computed table was absent from the earlier archive (service log SHA-256 `c398b13046350bb09c899db8b240ebd3921b4e06c6790091ae8547dcb9608ea9`). The [original producer](../../../research/reading_lists/emit.py) required every floating-point bit to repeat. A small diagnostic observed different rate tables on 195 of 242 available inputs in the first 250. Its final log writer failed when a numerical array shadowed the receipt dictionary. The log is preserved locally under SHA-256 `eaa3552a5a7fcf4919ac74f4a1b7f07587bb2edeb5645360181c6a2233e3ef50`.
+
+The [corrected check](parity.json) used those same first 250 records. Of 242 available cases, 205 had changed rates, with maximum absolute drift about 0.0000021. Numerical fields in the item records also differed. No discrete decision or witness differed. Running the network again in the same process produced 13 different dense tables in the first 16 slots. Rechecking the table immediately before and after applying the new list rule to a *single* observation found no mutation. The source of variation within the accelerator is unresolved.
+
+## Recovery fixed before the complete comparison
+
+Preserve the failed bitwise comparison. Evaluate all policies on a single new reading per input. Save the full table, the actual mode and its selected lengths. Replay the old mode using its own saved table and replay the new mode using the columns of the new full table. Verify the new rule independently on that same full table.
+
+Require the original question, page, cuts, input failures, discrete set decisions, ordered witnesses, glyph addresses, source ink, returned display and positions to match. Compare **every** earlier retained length total and every stored occurrence rate with its corresponding entry in the new table, recording changes and maximum absolute and relative discrepancies. Keep the resulting discrepancy summaries even if all items agree. Require maximum absolute drift below 0.0001 and relative drift below 0.0001 with denominator the larger magnitude floored at 1e−300. These diagnostic bounds are fixed after the probe. They do not establish numerical identity. Recheck the original response grades too.
+
+Never take a probability, interval or list decision from the older release to supply a new prediction. Failure of a discrete check disqualifies replay. Keep the original materials, scoring rule, decision criteria, environment, budgets and test denominators. All policy comparisons use a shared read within this experiment. No claim of bitwise repeatability.

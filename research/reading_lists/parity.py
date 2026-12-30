@@ -26,7 +26,7 @@ def differences(record, prev):
 
 def run(stock_pin):
     assert stock_pin == s.READ
-    t, b = s.begin("parity", *files(), s.R / "parity.py", gpu=True)
+    t, binding = s.begin("parity", *files(), s.R / "parity.py", gpu=True)
     meter = s.energy.energy()
     prior = old.read("read-pooled", stock_pin)
     verify = old.read("seal", s.STOCK)
@@ -54,6 +54,23 @@ def run(stock_pin):
         == prior["weights"]
     )
     changes = Counter()
+
+    def actions(row):
+        def remove_numbers(x):
+            if isinstance(x, dict):
+                return {
+                    k: remove_numbers(v)
+                    for k, v in x.items()
+                    if k not in ("rates", "timings")
+                }
+            if isinstance(x, (list, tuple)):
+                return [remove_numbers(v) for v in x]
+            if isinstance(x, (float, np.floating)):
+                return "<number>"
+            return x
+
+        return orjson.dumps(remove_numbers(row), option=orjson.OPT_SORT_KEYS)
+
     first = None
     touched = rows = 0
     maximum = relative = 0.0
@@ -89,6 +106,17 @@ def run(stock_pin):
                 changes["mutation"] += 1
             wanted = prev["answer"]
             changed = differences(before, wanted)
+            if actions(before) != actions(wanted):
+                changes["actions"] += 1
+            if i < 16:
+                duplicate = net.ask(*req)
+                aux = original.response(duplicate, c.digest)
+                if differences(before, aux):
+                    changes["second"] += 1
+                if actions(before) != actions(aux):
+                    changes["other_actions"] += 1
+                if c.digest(duplicate.proposal.tobytes()) != old_hash:
+                    changes["dense"] += 1
             changes.update(changed)
             actual = original.table(state.proposal, state.mode)
             assert before["rates"] == c.digest(actual)
@@ -124,7 +152,7 @@ def run(stock_pin):
     s.finish(
         "parity",
         t,
-        b,
+        binding,
         board=meter,
         prior=stock_pin,
         restore=restore,
