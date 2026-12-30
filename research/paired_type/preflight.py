@@ -27,7 +27,7 @@ def check(arm, x, y, order):
     dense = torch.cat([pre[..., : m.g.EXT], pre[..., m.g.EXT :] + small.dense(h)], -1)
     reference = loss.ctc(dense, code.full, code.length)
     params = (p, *params)
-    actual = torch.autograd.grad(sparse.sum(), params)
+    actual = torch.autograd.grad(sparse.sum(), params, retain_graph=True)
     expected = torch.autograd.grad(reference.sum(), params)
     error = max(
         float((a - b).abs().max()) for a, b in zip(actual, expected, strict=True)
