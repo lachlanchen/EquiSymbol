@@ -73,13 +73,9 @@ def old_labels():
         assert (row["id"], row["group"]) == (prev["id"], prev["group"])
         gold = tests[i]["valid"] if k == "drop" else books[i][0]
         scores = {arm: prior.outcome(row, arm, gold, measure) for arm in s.ALL}
-        new = scores["retained"]
-        old = prev["paired"]
-        assert (new["em"], new["status"], new.get("packet")) == (
-            old["em"],
-            old["status"],
-            old.get("packet"),
-        )
+        # The historical picture table used CUDA for the final reader. The
+        # current series uses one CPU for every arm, including the control.
+        scores["historical_gpu"] = prev["paired"]
         return scores
 
     return grade
@@ -229,8 +225,23 @@ def compute(rows, qualified):
             )
             effects[a + "-" + b][metric] = comparison(av, bv, ix)
     retained = {}
+    hardware = {}
     for k in ("drop", "en", "zh"):
         earlier = [r for r in rows if r["corpus"] == k]
+        a = [r["fields"]["retained"] for r in earlier]
+        z = [r["fields"]["historical_gpu"] for r in earlier]
+        hardware[k] = dict(
+            n=len(earlier),
+            exact_gpu=sum(int(t["em"]) for t in z),
+            exact_cpu=sum(int(t["em"]) for t in a),
+            changed_packet=sum(
+                x.get("packet") != y.get("packet") for x, y in zip(a, z, strict=True)
+            ),
+            changed_status=sum(
+                x["status"] != y["status"] for x, y in zip(a, z, strict=True)
+            ),
+            changed_credit=sum(x["em"] != y["em"] for x, y in zip(a, z, strict=True)),
+        )
         retained[k] = dict(
             n=len(earlier),
             **{a: sum(int(r["fields"][a]["em"]) for r in earlier) for a in s.ALL},
@@ -254,6 +265,7 @@ def compute(rows, qualified):
         scores=groups,
         contrasts=effects,
         retention=retained,
+        previous_device=hardware,
         example=transfer,
         decision=decision(groups, effects, retained, qualified),
     )
