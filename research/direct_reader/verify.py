@@ -157,7 +157,40 @@ def guard(root, index, item, build):
 
 def run(directory, net, backend, item, request, blob):
     env = os.environ.copy()
-    env.pop("PYTHONPATH", None)
+    # Isolated HOME, no user-site search and no Python startup files. The
+    # same required third-party wheels are available to both isolated roots.
+    import site
+
+    root = Path(site.getusersitepackages())
+    library = directory.parent / "python"
+    library.mkdir(exist_ok=True)
+    packages = (
+        "PIL",
+        "cffi",
+        "cv2",
+        "defusedxml",
+        "orjson",
+        "pydot",
+        "regex",
+        "safetensors",
+        "tiktoken",
+        "tiktoken_ext",
+    )
+    wheels = ("pillow", "cffi", "opencv_python_headless", *packages[3:-1])
+    names = set(packages)
+    for name in wheels:
+        names.add(name + ".libs")
+        names.update(p.name for p in root.glob(name + "-*.dist-info"))
+    names.update(p.name for p in root.glob("_cffi_backend.*.so"))
+    for name in sorted(names):
+        src = root / name
+        if not src.exists():
+            continue
+        dest = library / name
+        if not dest.exists():
+            dest.symlink_to(src, target_is_directory=src.is_dir())
+        assert dest.is_symlink() and dest.resolve() == src.resolve()
+    env["PYTHONPATH"] = str(library)
     env.update(
         HOME=str(directory / "home"),
         PYTHONDONTWRITEBYTECODE="1",
@@ -241,6 +274,15 @@ def main(network, created, source):
     derived, earlier, old_path = make.catalog(network, meta["release"])
     assert derived == spec and meta["original_manifest"] == str(old_path)
     assert len(earlier) == len(spec["files"]) + len(meta["earlier"])
+    # Only the inherited pen reopens this historical descriptor. A clean
+    # checkout exposed the transitive read after the two indexes were sealed.
+    atlas = Path("evidence/stream-v1/page-encoder/writing/whole-ink/atlas.json")
+    ref = "29dd4569ff5dbb6265fdc206dd9bb170924fe25b15a2deb03ed3359dc45e5791"
+    assert c.sha(atlas) == ref and str(atlas) not in earlier
+    b[str(atlas)] = ref
+    supplemental = {str(atlas): dict(bytes=atlas.stat().st_size, sha256=ref)}
+    meta["earlier"].update(supplemental)
+    meta["original_bytes"] += atlas.stat().st_size
     batches, indices = inputs(source)
     first, all_cases = [msgpack.packb(buf, use_bin_type=True) for buf in batches]
     scripts = programs()
@@ -315,6 +357,7 @@ def main(network, created, source):
         novel=common["unknown"],
         comparisons=587,
         documents=len(indices),
+        inherited_only=supplemental,
         loaded_bytes=sizes,
         guards=["bad_manifest", "missing_asset"],
         verified=True,
