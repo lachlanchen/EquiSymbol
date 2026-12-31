@@ -26,6 +26,50 @@
     return svg;
   }
   const words = {
+    volume: ["Local books", "本机藏书"],
+    bothVolumes: ["Search both volumes", "两本书一起查找"],
+    secondVolume: ["汉字演变五百例 · 2nd edition", "汉字演变五百例 · 第 2 版"],
+    lastVolume: ["汉字演变五百例及续编", "汉字演变五百例及续编"],
+    bookNote: [
+      "Ask about one character in English or Chinese. You can also supply its printed picture. The reader looks for its column in the original books.",
+      "可用中文或英语询问一个汉字，也可以提供印刷图片。模型会在原书中寻找对应的字形栏。",
+    ],
+    bookHint: [
+      "Which character would you like to look up?",
+      "想查看哪个字的演变？",
+    ],
+    bookAction: ["Find the drawings", "查找字形"],
+    bookInput: ["Illustrated dictionary", "图解字典"],
+    bookEmpty: ["View a character through time", "查看汉字在不同时期的写法"],
+    formNote: [
+      "Open the source page and tap a drawing to see its original strokes. The reader can select the wrong column.",
+      "打开原页，点选字形即可检查原始笔画。模型可能会选错字形栏。",
+    ],
+    drawings: ["Book drawings", "原书字形"],
+    books: [
+      "The original local volumes or their index could not be verified.",
+      "无法验证本机原书或索引。",
+    ],
+    needQuestion: [
+      "Enter a question or a character first.",
+      "请先输入问题或一个汉字。",
+    ],
+    unclear_question: [
+      "I couldn't locate one character in the question. Try just the character.",
+      "模型未能确定所问的字，请试试只输入一个汉字。",
+    ],
+    no_column: [
+      "No matching column was found in this selection.",
+      "所选书中未找到相符的字形栏。",
+    ],
+    uncertain: [
+      "The match was uncertain. No drawing was returned.",
+      "无法确定对应字形，未返回图片。",
+    ],
+    ambiguous: [
+      "More than one page could match. Choose a volume to narrow the search.",
+      "多页可能包含此字，请选择一本书缩小范围。",
+    ],
     makeclip: ["Get selection", "提取选区"],
     local: ["On this device", "本机运行"],
     clear: ["Clear", "清空"],
@@ -432,6 +476,34 @@
   }
   const page = pad("paper", 4096),
     questionBox = pad("askbox", 256);
+  function displayMode(ready, running) {
+    const book = ready && model() === "history";
+    for (const id of ["paper", "example", "try"]) el(id).hidden = book;
+    el("books").hidden = !book;
+    el("volume").disabled = !book || running;
+    el("next").hidden = book || !example;
+    el("carry").hidden = book || !companion || !page.data().data.trim();
+    el("passage").querySelector("span").textContent = t(
+      book ? "bookInput" : "page",
+    );
+    el("waiting").querySelector("h3").textContent = t(
+      book ? "bookEmpty" : "empty",
+    );
+    el("waiting").querySelector("p").textContent = t(
+      book ? "formNote" : "emptyNote",
+    );
+    if (questionBox.channel.value === "text")
+      questionBox.edit.placeholder = t(book ? "bookHint" : "prompt");
+    if (book && !running)
+      el("submit").querySelector("span").textContent = t("bookAction");
+  }
+  function leaveBooks() {
+    if (model() === "history") {
+      el("model").value = d.default;
+      example = null;
+      resetPrior();
+    }
+  }
   function controls() {
     const running = !!flight,
       ready = !!d;
@@ -457,7 +529,7 @@
     el("antecedent").hidden = !prior || !ready || !props().previous;
     el("last").textContent = prior ? prior.name : "";
     el("talk").hidden = el("back").hidden = !companion;
-    el("carry").hidden = !companion || !page.data().data.trim();
+    displayMode(ready, running);
     if (ready) {
       const p = props(),
         experimental = p.research;
@@ -493,6 +565,8 @@
     el("waiting").hidden = false;
     el("method").textContent = "";
     el("pageimg").removeAttribute("src");
+    el("ticket").removeAttribute("src");
+    el("citation").textContent = "";
     for (const id of [
       "ink",
       "transcript",
@@ -879,6 +953,7 @@
     };
   }
   el("usepage").onclick = () => {
+    leaveBooks();
     const item = reuse();
     item.picture = imageURL(item.thumb);
     questionBox.set(null, false);
@@ -914,6 +989,21 @@
     img.src = imageURL(r.blobs[s.png]);
     img.alt = t("answer");
     if (s.marks > 12) img.className = "long";
+    el("citation").hidden = el("ticket").hidden = !r.book;
+    if (r.book) {
+      const b = r.book;
+      img.className = "drawings";
+      el("ticket").src = imageURL(r.blobs[b.prompt]);
+      el("citation").textContent =
+        b.focus +
+        " · " +
+        b.volume +
+        " · " +
+        L("PDF page ", "PDF 第 ") +
+        b.number +
+        " / " +
+        b.count;
+    }
     el("ink").replaceChildren(img);
     el("transcript").textContent = s.text === null ? t("blocked") : s.text;
     el("transcript").classList.toggle("opaque", s.text == null);
@@ -961,7 +1051,9 @@
       r.release !== d.readers[key].pin ||
       !r.strips.page ||
       !r.strips.answer ||
-      !r.strips.question
+      (key === "history"
+        ? !r.book || !r.blobs[r.book.prompt]
+        : !r.strips.question)
     )
       throw Error("digest");
     await verifyInk(r.blobs, r.strips);
@@ -1092,6 +1184,7 @@
       };
       el("clipp").onclick = () => {
         questionBox.set(null, false);
+        leaveBooks();
         page.set(src);
         questionBox.focus();
       };
@@ -1121,7 +1214,10 @@
     warn();
     clearResult();
     resetPrior();
-    if (!data.page.data.trim() || !data.question.data.trim())
+    if (key === "history") {
+      data.page = el("volume").value || null;
+      if (!data.question.data.trim()) return warn("needQuestion");
+    } else if (!data.page.data.trim() || !data.question.data.trim())
       return warn("missing");
     flight = new AbortController();
     controls();
@@ -1187,6 +1283,10 @@
     page.focus();
     win.scrollTop = 0;
   };
+  el("volume").onchange = () => {
+    clearResult();
+    warn();
+  };
   el("model").onchange = () => {
     resetPrior();
     clearResult();
@@ -1227,6 +1327,7 @@
         const src = session.source,
           old = page.data();
         if (old.kind !== src.field.kind || old.data !== src.field.data) {
+          leaveBooks();
           clearAll();
           page.set({
             ...src,

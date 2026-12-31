@@ -102,6 +102,15 @@
           </h2>
           <button id="example" class="sample" data-t="example"></button>
         </div>
+        <section id="books" hidden>
+          <label for="volume" data-t="volume"></label>
+          <select id="volume">
+            <option value="" data-t="bothVolumes"></option>
+            <option value="evolution-2" data-t="secondVolume"></option>
+            <option value="evolution-supplement" data-t="lastVolume"></option>
+          </select>
+          <p data-t="bookNote"></p>
+        </section>
         <div id="paper"></div>
         <div class="section-heading second">
           <h2 id="ask-label" data-t="question"></h2>
@@ -218,6 +227,7 @@
           <h3 id="state" aria-live="polite"></h3>
         </div>
         <div id="result" hidden>
+          <div id="citation" hidden></div>
           <div id="ink" class="strip"></div>
           <div class="caption">
             <span id="transcript"></span
@@ -293,6 +303,7 @@
           <div id="links"></div>
           <details id="details">
             <summary data-t="details"></summary>
+            <img alt="Question" id="ticket" hidden />
             <pre id="receipt"></pre>
           </details>
         </div>

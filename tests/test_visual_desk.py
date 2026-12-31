@@ -176,3 +176,59 @@ def test_subsequence_selects_physical_marks_only():
     ]:
         with pytest.raises(BadInput):
             desk.answer({**request, key: x})
+
+
+def test_book_rotations_preserve_exact_private_drawings():
+    from equisymbol.day import drawings
+    from equisymbol.visual_dialogue.plates import unturn
+    from radial.stream_routing import orient
+    from radial.stream_folio import png
+    from PIL import Image
+
+    base = Image.new("RGB", (76, 44), "white")
+    boxes = [[3, 7, 19, 29], [39, 12, 61, 41]]
+    for x in range(base.width):
+        for y in range(base.height):
+            base.putpixel((x, y), (x, y, (x + 6 * y) % 256))
+    for turn in range(4):
+        upright = orient(base, turn)
+        rt = drawings.oriented_boxes(boxes, base.size, turn)
+        assert [unturn(row, upright.size, turn) for row in rt] == boxes
+        ink = Folio(tuple(Glyph.from_image(upright.crop(q)) for q in rt))
+        ref = w.Record()
+        wanted = ref.add("answer", ink)
+        files = {
+            "history.eqg": b64decode(ref.blobs[wanted["packet"]]),
+            "history.png": b64decode(ref.blobs[wanted["png"]]),
+            "original.png": png(base),
+            "question.png": png(base.crop(boxes[0])),
+        }
+        raw = SimpleNamespace(
+            files=files,
+            record=dict(
+                selection=dict(status="ready"),
+                source=dict(
+                    items=[
+                        dict(box=box, sha=g.digest) for box, g in zip(boxes, ink.cells)
+                    ],
+                    turns=turn,
+                    key=ink.fingerprint,
+                ),
+                sha256={k: sha256(v).hexdigest() for k, v in files.items()},
+                boxes=wanted["boxes"],
+                request=dict(nominated="B"),
+                citation=dict(id="x", name="A", number=1, count=7, original="p"),
+            ),
+        )
+        public = w.Record()
+        report = drawings.to_reader(raw, public)
+        assert report["turns"] == turn and public.strips["answer"] == wanted
+        assert public.strips["page"]["packet"] == wanted["packet"]
+        assert report["raw_boxes"] == boxes and public.strips["page"]["boxes"] == rt
+        files["original.png"] = b"corrupt"
+        with pytest.raises(ArithmeticError):
+            drawings.to_reader(raw, w.Record())
+    with pytest.raises(ValueError):
+        drawings.oriented_boxes([[0, 0, 77, 11]], base.size, 0)
+    with pytest.raises(ValueError):
+        drawings.oriented_boxes(boxes, base.size, 4)

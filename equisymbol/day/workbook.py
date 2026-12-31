@@ -11,6 +11,7 @@ from ..immediate import field, encode
 from ..page_packets import Folio, packet, value, digest, notice
 from ..follow_page import RELEASES
 from .workbook_models import EXTRA
+from . import drawings
 
 
 READERS = {
@@ -31,10 +32,13 @@ READERS = {
         purpose_zh="识别单栏横排文字。请核对原图和读入的字形。",
     ),
     **EXTRA,
+    **drawings.registered(),
 }
 
 
 def restore(name):
+    if name == "history" and name in READERS:
+        return drawings.restore()
     if name in EXTRA:
         from .workbook_models import restore_extra
 
@@ -339,6 +343,12 @@ class Desk:
         with self.lock:
             start = perf_counter()
             check(cancel)
+            if (
+                isinstance(row, dict)
+                and row.get("reader") == "history"
+                and "history" in READERS
+            ):
+                return drawings.history_answer(self, row, pulse, cancel)
             (fmt, paper), (channel, q), previous = inputs(row)
             key = row["reader"]
             if self.key != key and pulse:
