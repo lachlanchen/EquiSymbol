@@ -94,6 +94,22 @@ def check(browser, case, phone, folder):
                     state=expected["state"],
                 )
             )
+        # A later question on the same page can reuse the paired file in
+        # memory. Keep the prior question for the published fourth turn.
+        stage(p, page, questions[2])
+        r, _ = p.send("third")
+        assert b.canonical(b.state(r)) == case["trials"][2]["state"]
+        p.box("keeppage").filter(has_text="Keep both views").click()
+        p.box("paper").locator(".attachment").filter(
+            has_text="Same page · EQR"
+        ).wait_for()
+        assert p.box("antecedent").is_visible() and p.box("follow").is_checked()
+        p.attach("askbox", questions[3], "png")
+        held, chain = p.send("fourth")
+        assert b.canonical(b.state(held)) == case["trials"][3]["paired"]
+        assert held["used_previous"] and chain["channel"] == ["paired", "image"]
+        assert p.box("keeppage").is_hidden() and download(p, "page") == saved
+        p.snap(folder / "follow.png")
         new = altered(q0)
         stage(p, saved, new)
         obj, extra = p.send("unlabelled")
@@ -117,6 +133,8 @@ def check(browser, case, phone, folder):
     book, _ = inspect(browser, folder / "offline", replay, phone)
     return dict(
         comparisons=records,
+        followup=chain,
+        followup_screen=sha(folder / "follow.png"),
         unnamed=extra,
         modified=change,
         rejected=rejected,

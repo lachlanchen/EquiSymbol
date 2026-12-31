@@ -104,20 +104,27 @@ def inputs(row):
             ) as e:
                 raise BadInput("bookmarkError") from e
         else:
-            kind, previous = value(field(previous), 256)
+            kind, previous = read_field(previous, "previous")
             if kind != "glyphs":
                 raise BadInput("previous")
     return (
-        read_field(row["page"], "page"),
-        read_field(row["question"], "question"),
+        read_field(row["page"], "page", paired=row["reader"] == "printed"),
+        read_field(row["question"], "question", paired=row["reader"] == "printed"),
         previous,
     )
 
 
-def read_field(data, key):
-    limit = {"page": 4096, "question": 256}[key]
+def read_field(data, key, *, paired=False):
+    limit = {"page": 4096, "question": 256, "previous": 256}[key]
     try:
-        channel, raw = value(field(data), limit)
+        payload = field(data)
+        if isinstance(payload, bytes) and payload.startswith(b"eqread01"):
+            if not paired:
+                raise ValueError("Use the Screenshots reader for paired glyphs")
+            from ..paired_stream import PairedStrip
+
+            return "paired", PairedStrip.loads(payload, limit=limit).observation()
+        channel, raw = value(payload, limit)
         if channel == "tokens" and len(raw.text) > limit:
             raise ValueError
     except (ValueError, OSError, UnicodeError, IndexError, OverflowError, TypeError):

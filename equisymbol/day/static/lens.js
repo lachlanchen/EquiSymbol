@@ -94,6 +94,7 @@
     ],
     try: ["Try two questions", "试试两个问题"],
     copy: ["Copy", "复制"],
+    keepPage: ["Keep both views", "保留原文与读法"],
     asPage: ["Use as passage", "用作原文"],
     asQuestion: ["Use as question", "用作问题"],
     toChat: ["Attach passage in chat", "附到对话中"],
@@ -213,8 +214,8 @@
       "无法验证返回的字形，未保留回答。",
     ],
     unsupported: [
-      "Use a PNG, JPEG, WebP, EQG, TXT or JSON file.",
-      "请选择 PNG、JPEG、WebP、EQG、TXT 或 JSON 文件。",
+      "Use a PNG, JPEG, WebP, EQG, EQR, TXT or JSON file.",
+      "请选择 PNG、JPEG、WebP、EQG、EQR、TXT 或 JSON 文件。",
     ],
     sample: ["Example", "示例"],
     receiptCopy: [
@@ -235,6 +236,7 @@
     loading: ["Opening the example…", "正在打开示例…"],
     glyphs: ["Glyphs", "字形"],
     image: ["Picture", "图片"],
+    paired: ["Paired glyphs", "双层字形"],
     tokens: ["Token IDs", "词元 ID"],
     followIgnored: [
       "The previous question did not fit and was omitted.",
@@ -332,7 +334,7 @@
     file.type = "file";
     file.hidden = true;
     file.accept =
-      ".png,.jpg,.jpeg,.webp,.eqg,.txt,.json,image/png,image/jpeg,image/webp";
+      ".png,.jpg,.jpeg,.webp,.eqg,.eqr,.txt,.json,image/png,image/jpeg,image/webp";
     upload.append(icon("upload"), buttonText);
     for (const k of ["text", "ids"]) channel.append(new Option("", k));
     attach.tabIndex = 0;
@@ -538,7 +540,7 @@
             });
         } else {
           if (
-            !/\.(png|jpg|jpeg|webp|eqg)$/.test(name) &&
+            !/\.(png|jpg|jpeg|webp|eqg|eqr)$/.test(name) &&
             !/^image\/(png|jpeg|webp)$/.test(file.type)
           )
             throw Error("unsupported");
@@ -547,7 +549,7 @@
             set({
               name: file.name,
               field: fieldBlob(buf.split(",")[1]),
-              picture: name.endsWith(".eqg") ? null : buf,
+              picture: /\.(eqg|eqr)$/.test(name) ? null : buf,
             });
         }
       } catch (e) {
@@ -873,6 +875,36 @@
     for (const url of objectURLs) URL.revokeObjectURL(url);
     objectURLs = [];
   }
+  async function pairedBytes([raw, proposed]) {
+    // The page can be made before any question. Keep the two fields separate.
+    const length = 16 + raw.length + proposed.length;
+    if (length + 32 > 16777216) throw Error("limit");
+    const record = new Uint8Array(length + 32);
+    record.set(new TextEncoder().encode("eqread01"));
+    const frame = new DataView(record.buffer);
+    frame.setUint32(8, raw.length);
+    frame.setUint32(12, proposed.length);
+    record.set(raw, 16);
+    record.set(proposed, 16 + raw.length);
+    const sig = await crypto.subtle.digest(
+      "SHA-256",
+      record.subarray(0, length),
+    );
+    record.set(new Uint8Array(sig), length);
+    return record;
+  }
+  function pairOf(r, key) {
+    if (!globalThis.crypto?.subtle || r?.reader !== "printed") return null;
+    const { page, view, capture, question } = r.strips;
+    const fields =
+      ["page", "view"].includes(key) && ["image", "paired"].includes(r.input)
+        ? [page, view || page]
+        : ["question", "capture"].includes(key) && capture
+          ? [capture, question]
+          : null;
+    if (!fields || fields[0].marks !== fields[1].marks) return null;
+    return fields.map((x) => bytes(r.blobs[x.packet]));
+  }
   function saveOptions() {
     const key = el("export").value,
       a = answer.strips[key],
@@ -894,6 +926,32 @@
       bytes(answer.blobs[a.packet]),
       "application/octet-stream",
     );
+    const pair = pairOf(answer, key);
+    if (pair) {
+      const generation = objectURLs;
+      pairedBytes(pair)
+        .then((record) => {
+          if (objectURLs !== generation) return;
+          save(
+            L("Both views · EQR", "双层字形 · EQR"),
+            ".eqr",
+            record,
+            "application/octet-stream",
+          );
+        })
+        .catch((e) => {
+          if (objectURLs === generation) {
+            links.append(
+              make(
+                "span",
+                e.message === "limit"
+                  ? L("Both views exceed 16 MiB.", "两层字形合计超过 16 MiB。")
+                  : t("digest"),
+              ),
+            );
+          }
+        });
+    }
     save("PNG", ".png", bytes(answer.blobs[a.png]), "image/png");
     if (a.framed)
       save(
@@ -980,6 +1038,13 @@
               interval(item),
           )
           .join("   /   "),
+      );
+    if (r.input === "paired" || r.question_input === "paired")
+      parts.push(
+        L(
+          "Using the reading supplied with the crops. Check both views. Boxes refer to the new contact sheet.",
+          "模型使用文件中保存的读法。请对照两层字形，选框指向重新排版的原始字形。",
+        ),
       );
     if (r.changed.length)
       parts.push(
@@ -1210,6 +1275,40 @@
       thumb: answer.blobs[s.png],
     };
   }
+  const keepPage = make("button");
+  keepPage.id = "keeppage";
+  keepPage.dataset.t = "keepPage";
+  keepPage.hidden = true;
+  el("usepage").before(keepPage);
+  keepPage.onclick = async () => {
+    const source = answer,
+      fields = pairOf(source, "page");
+    if (!fields || flight) return;
+    keepPage.disabled = true;
+    try {
+      const file = new Blob([await pairedBytes(fields)], {
+        type: "application/octet-stream",
+      });
+      const data = await fileData(file);
+      if (answer !== source || flight) return;
+      example = null;
+      // Preserve the previous question, never the previous answer.
+      page.set(
+        {
+          field: fieldBlob(data.split(",")[1]),
+          name: L("Same page · EQR", "同一原文 · EQR"),
+        },
+        false,
+      );
+      questionBox.set(null);
+      questionBox.focus();
+      el("paper").scrollIntoView({ block: "nearest" });
+    } catch (e) {
+      if (answer === source) warn(e.message === "limit" ? "size" : "digest");
+    } finally {
+      keepPage.disabled = false;
+    }
+  };
   el("usepage").onclick = () => {
     leaveBooks();
     const item = reuse();
@@ -1277,6 +1376,10 @@
         : s.text;
     el("transcript").classList.toggle("opaque", s?.text == null);
     el("copy").hidden = s?.text == null;
+    keepPage.hidden =
+      !globalThis.crypto?.subtle ||
+      r.reader !== "printed" ||
+      r.input !== "image";
     el("usepage").hidden = el("usequestion").hidden = !s;
     el("talk").disabled = !s;
     el("copy").querySelector("span").textContent = t("copy");
