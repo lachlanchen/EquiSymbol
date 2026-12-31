@@ -1,0 +1,40 @@
+# Can a long page teach a visual reader which passage to trust?
+
+The [report trial](../visual-desk/reports-result.json) returned nine correct, located quotations in 26 questions. In a [subsequent search](../visual-desk/address-limit.md), 25 of those answer strips existed at an acceptable location in the camera’s reading. Sixteen failures were consequently possible to fix by selection alone. The earlier 2025 reports motivated this study. Do not fit on them or include them in the primary test.
+
+[Clark and Gardner](https://aclanthology.org/P18-1078/) studied how to compare answer scores across paragraphs. Our [visual window reader](../reading-windows/) learns a probability of answering somewhere on a page. This trial asks a different question within an answerable page. If the reader already learns which marks to return inside the right view, how much does it gain by learning **which view** owns those marks? The two fits see exactly the same page, question, positions and alternatives.
+
+## One difference
+
+Start both runs at the original Joint weights. Retain the Region camera, paper gap, 960-position views, maximum answer of 96 marks and the ownership of starts. The question and page meet as streams of marks. No question rules, text search, additional language model, reference addresses or report facts enter the reader.
+
+Let π(v) be the fraction of starts that view v owns, b(v) its learned support score, and q(s|v) the distribution over intervals starting in v. At inference for both models, the weight of s is proportional to π(v) exp b(v) q(s|v). Every question asks for a quotation. There is no null action in this experiment. The earlier refusal reader remains a separate option.
+
+* **Inside** receives the negative log of q on the one annotated interval in its owning view.
+* **Across** also receives the negative log of the normalized weight of that view, π(v) exp b(v) divided by the sum over views.
+
+These are ordinary conditional likelihoods. Including the second term makes the loss exactly the negative log probability of the physical address among all page intervals. Both methods receive the same small auxiliary language loss and the same view batches, so the extra supervision does not require a second forward pass. Include the unchanged Joint model scored by the same conditional decoder and the original Screenshots application on actual report pictures.
+
+## Fitting material and scope
+
+Use only English questions and paragraphs from the authenticated [earlier training records](../visual-evidence/) made from the training part of [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/index.html). Keep punctuation and the original paragraph order. For every article, split available paragraphs into maximal runs of consecutive publisher indices. Take disjoint blocks of four from the start of each run, dropping any incomplete last block. Place one space between paragraphs. Admit pages of 1,000 to 3,350 characters. Admit each query with one valid labelled site, a nonempty question of at most 256 characters and a nonempty answer of at most 96. Each positive site must reproduce its source substring and have exactly one owner in the enlarged input. Repeated wording can occur elsewhere. The target is the publisher's address. Retain at most 24,576 lessons by ascending SHA-256 of the string ArticleLesson1/ followed by the existing record ID.
+
+Use three passes in the existing visual window batches, the existing Joint optimizer and rate schedule, an auxiliary language coefficient of 0.05, gradient norm limit one, and BF16 on one GPU. Verify first and largest batches and reset all changes before optimizing. Use the terminal states only. Charge both fits and keep the earlier model intact. No test report or development question will select a checkpoint, rule or cutoff.
+
+## Actual pages
+
+Take the complete second PDF page in printed order from each numbered main [Atlantic report for 2024](https://www.nhc.noaa.gov/data/tcr/?basin=atl&season=2024) AL01–AL19 and [eastern Pacific report for 2024](https://www.nhc.noaa.gov/data/tcr/index.php?basin=epac&season=2024) EP01–EP14. Include the potential cyclone and depression reports and contents pages. Use the standard 144 dpi rendering and a second, independent image for the question. Before fitting, read the reports and write two English questions per page. Each should have one identifiable answer location in the printed material and the two locations must be disjoint. Prefer ordinary requests about different facts in the document. No hazard advice. Store the words and the bounding rectangles privately and commit the questions, input checksums and answer commitments before training. If any page is genuinely inaccessible or lacks two facts, document it and do not replace it. Require at least twelve eligible reports per basin. Do not imply that the 66 planned questions are a random sample of real users.
+
+For every included question, give all four readers just the two images. Give Across the same question with the next report in its basin in a cycle as an additional control. Retain all outputs as EQG and PNG including the original ink where it differs from the proposed spelling. For the three Joint variants, compute camera features once if identical and record any sharing. Measure the full independent serving cost separately if sharing. Validate all output identities before scoring. The 2025 answer and location rule is unchanged. Require exact normalized words, and both precision and recall of at least 0.8 in maximum one-to-one location matching. A refusal, unidentified output or processing failure counts as a miss. Record the number of pages with two correct responses. The displaced condition is measured by exact words against the original key, since the page coordinates have changed.
+
+## Existing encyclopedia material
+
+Use the original English SQuAD 2.0 development articles as a separate mechanism check. They include previously measured questions. Assemble new four-paragraph pages by the same block and width rule on publisher indices, in source order. Keep the first eligible question in each paragraph with at least one valid answer of at most 96 positions and question length 1–256. Score Joint, Inside and Across on the complete typed streams. Accept any published valid reference. Report exact words, correct owner of a reference address and exact address separately. Claim no fresh-domain confirmation from these articles.
+
+## Decisions
+
+For each comparison take the mean of the two binary outcomes in a report. Resample whole reports with replacement within basin 10,000 times (NumPy PCG64, seed 30270188), pooling the two basins by number of reports. Compare Across with Inside, Joint and Screenshots, and exact words with the displaced pages. Report gains and losses and paired percentile intervals. On the encyclopedia check resample whole articles and pool by question count. The primary scientific comparison is Across minus Inside on joint correctness of words and location in the new reports. A 95% lower bound above zero is required to claim improvement there. Other comparisons are descriptive.
+
+Offer Across as an optional single-question English reader for answerable pages only if it reaches half the new report questions with correct words and location, answers both on at least a quarter of pages, has a positive lower bound over the Screenshots application and over displaced pages, and gives at least as many complete answers as Inside and Joint. Otherwise keep the measured readers unchanged. Show the first paired gain and first loss, where present. These checks concern factual extraction, not free conversation, real-time forecasting or interpretation of risk.
+
+Use a single serial model owner with one CPU and at most one RTX 4090 D. Limits per stage are 20 GiB host RAM, no swap, 23 GiB allocated GPU memory and three hours. Limit new disk use to 5 GiB. On failure preserve the partial receipts, describe any amendment and repeat only the affected stage. Retain protected material locally.
