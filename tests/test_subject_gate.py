@@ -96,3 +96,53 @@ def test_shapes():
     assert len(r) == 11 * 20 + 2 and sum(x["language"] == "glyph" for x in r) == 46
     assert max(rate(i) for i in range(1, UPDATES + 1)) == 0.002
     assert rate(UPDATES) == pytest.approx(0.0002)
+
+
+def test_source_pair_resampling():
+    from research.subject_gate import grade, check, study as s
+
+    rows = []
+    for book in s.h.BOOKS:
+        for j in range(10):
+            for lang in ["zh", "en"]:
+                for k in ["direct", "pair", "glyph"]:
+                    for side in range(2):
+                        for view in ["camera", "standard"]:
+                            if lang == "en" and k == "glyph":
+                                continue
+
+                            def success(a):
+                                if k == "glyph":
+                                    return j % 2
+                                correct = (
+                                    a == "visual"
+                                    or a == "single"
+                                    and k == "direct"
+                                    or a == "pair"
+                                    and k == "pair"
+                                )
+                                return correct or (j <= 3 and side == 1)
+
+                            rows.append(
+                                dict(
+                                    book=book,
+                                    group=j,
+                                    kind=k,
+                                    language=lang,
+                                    face=view,
+                                    appeared=j % 2,
+                                    subject=(book, j, side),
+                                    grades={
+                                        a: {f: bool(success(a)) for f in grade.FIELDS}
+                                        for a in s.ARMS
+                                    },
+                                    second={a: a == "pair" for a in s.ARMS},
+                                )
+                            )
+    report = grade.summary(rows)
+    check.verify(rows, report)
+    assert report["changes"]["single"]["interval"] == [0.5, 0.5]
+    assert grade.decision(dict(new=report, retained=report))["selected"] == "visual"
+    assert check.covers([0, 0, 2, 2], [0, 0, 2, 1]) and not check.covers(
+        [0, 0, 2, 2], [0, 0, 1, 1]
+    )
