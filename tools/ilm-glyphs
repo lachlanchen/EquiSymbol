@@ -3,6 +3,7 @@
 set -euo pipefail
 umask 077
 root="$(dirname "$(dirname "$(readlink -f "$0")")")"
+export ILM_CALLER_DIRECTORY="$PWD"
 cd "$root"
 export PATH="$HOME/miniconda3/bin:/usr/local/cuda-13.0/bin:/usr/local/bin:/usr/bin:/bin"
 export CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1

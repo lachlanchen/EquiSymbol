@@ -117,7 +117,7 @@ def run(probe, root, samples):
         folder = root / name
         folder.mkdir()
         start(probe, "bilingual", page)
-        source(probe, "question", ask)
+        source(probe, "askbox", ask)
         t = perf_counter()
         details = (
             capture(probe, folder, r["native"])
