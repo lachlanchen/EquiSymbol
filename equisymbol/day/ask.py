@@ -8,7 +8,7 @@ from pathlib import Path
 import os
 import sys
 
-from ..glyphs import Reader
+from ..glyphs import Reader, PDFPage
 from . import workbook
 
 
@@ -32,6 +32,12 @@ def run(arguments):
     parser.add_argument(
         "--previous", type=Path, help="Earlier question.eqg for a follow-up"
     )
+    parser.add_argument(
+        "--page-number",
+        type=int,
+        metavar="N",
+        help="For a trusted PDF in --page-file, render page N (first is 1)",
+    )
     parser.add_argument("--volume", choices=workbook.drawings.CHOICES)
     parser.add_argument(
         "--out",
@@ -53,6 +59,14 @@ def run(arguments):
         page = args.volume
     elif page is None or args.volume:
         parser.error("Pass a page and a question for this reader")
+    if args.page_number is not None:
+        if not args.page_file or args.page_number < 1:
+            parser.error(
+                "Give a trusted PDF with --page-file and a positive page number"
+            )
+        page = PDFPage(page, args.page_number)
+    elif isinstance(page, Path) and page.suffix.lower() == ".pdf":
+        parser.error("Choose the PDF page with --page-number N")
     if args.previous and not workbook.READERS[args.reader]["previous"]:
         parser.error("This model handles single questions")
     folder = root / args.out

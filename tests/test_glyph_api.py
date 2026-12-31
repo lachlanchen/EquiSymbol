@@ -102,3 +102,37 @@ def test_paths_do_not_turn_string_prompts_into_files(tmp_path):
     assert w.field(g._input(str(a))) == str(a)
     with pytest.raises(ValueError):
         g.Reader("invalid")
+
+
+def test_pdf_raster_uses_no_words(tmp_path, monkeypatch):
+    import pymupdf
+    from PIL import Image
+    from io import BytesIO
+
+    def make(file, latent):
+        with pymupdf.open() as pdf:
+            pdf.new_page(width=250, height=120)
+            p = pdf.new_page(width=240, height=152)
+            p.insert_text((20, 50), "This line is printed.")
+            p.insert_text((20, 96), latent, render_mode=3)
+            pdf.save(file)
+
+    a, b = tmp_path / "capture.pdf", tmp_path / "other.pdf"
+    make(a, "A name in the layer")
+    make(b, "A different name")
+
+    def fail(*args, **kwargs):
+        raise AssertionError("Text extraction invoked")
+
+    monkeypatch.setattr(pymupdf.Page, "get_text", fail)
+    raw, meta = g.PDFPage(a, 2).raster()
+    other, note = g.PDFPage(b, 2).raster()
+    assert (
+        raw == other and meta["pdf"] != note["pdf"] and meta["raster"] == g.digest(raw)
+    )
+    assert meta["number"] == meta["pages"] == 2
+    with Image.open(BytesIO(raw)) as image:
+        assert image.size == (480, 304) and image.convert("L").getextrema() == (0, 255)
+    for n in (False, 0, 3, -1):
+        with pytest.raises(ValueError):
+            g.PDFPage(a, n).raster()

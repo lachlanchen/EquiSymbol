@@ -201,6 +201,45 @@ class Reading:
         return dest
 
 
+@dataclass(frozen=True, slots=True)
+class PDFPage:
+    """Render one numbered page of a trusted local PDF. No text-layer access."""
+
+    path: Path
+    number: int
+
+    def raster(self):
+        import pymupdf
+        from .visible_pdf import pixels, render
+
+        if (
+            not isinstance(self.number, int)
+            or isinstance(self.number, bool)
+            or self.number < 1
+        ):
+            raise ValueError("Choose a positive PDF page number")
+        source = Path(self.path)
+        if not source.is_file():
+            raise ValueError("Select a trusted local PDF file")
+        cap = 85 << 20
+        with source.open("rb") as f:
+            raw = f.read(cap + 1)
+        if len(raw) > cap or not raw.startswith(b"%PDF-"):
+            raise ValueError("Select a PDF of at most 85 MiB")
+        with pymupdf.open(stream=raw, filetype="pdf") as doc:
+            picture = render(doc, self.number - 1)
+            info = dict(
+                pdf=digest(raw),
+                number=self.number,
+                pages=len(doc),
+                dpi=144,
+                width=picture.width,
+                height=picture.height,
+            )
+        data = pixels(picture)
+        return data, dict(**info, raster=digest(data))
+
+
 class Reader:
     """One cached native reader at a time. Previous questions are explicit."""
 
@@ -216,6 +255,11 @@ class Reader:
         For the history reader, page is None for automatic volume selection
         or the name of a locally installed volume.
         """
+        pdf = None
+        if isinstance(page, PDFPage):
+            if self.reader == "history":
+                raise ValueError("The illustrated dictionary uses its own volumes")
+            page, pdf = page.raster()
         data = dict(
             mode="lens",
             reader=self.reader,
@@ -223,4 +267,7 @@ class Reader:
             question=_input(question),
             previous=None if previous is None else _input(previous),
         )
-        return Reading._receive(self._desk.answer(data))
+        result = Reading._receive(self._desk.answer(data))
+        if pdf is not None:
+            result.record["document"] = pdf
+        return result
