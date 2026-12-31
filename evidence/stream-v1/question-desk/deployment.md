@@ -1,0 +1,15 @@
+# What does a bilingual reading actually require?
+
+The [fitted count](../return-value/) covers the language network. A complete reading also needs the visual front end, its projections, fixed material and the code that handles the pictures. The six learned or precomputed files named in the release do not by themselves specify a runnable system. Measure one usable path from two pictures to the next question. Keep the preceding [terminal comparison](command.md) and model unchanged.
+
+## Scope
+
+Use the live terminal reader’s single native bilingual model on CPU, with neither the writing companion nor any collection of answers. Form a private installation from a whitelist of project sources and data, using the index with SHA-256 `6c9b8c73ae7088f931ec5fff1c29795738df4a2359d5085d1970d75e9bf08f37`. Keep the address table and phrase lexicon it requires. Allow the native alphabet and tile data, including the notices where supplied. Exclude training texts, benchmark inputs, book and source archives, earlier weights, external language assets and browser profiles. Store a list of lengths and hashes. Reuse the existing verified data through hard links and make no second weight store. Support installation from a measured manifest. The inventory checks for missing or changed files in a trusted environment.
+
+Count distinct parameters at restore with each shared object counted once. Report the language network, individual front ends and their sum separately from buffers and tables, package bytes, process peak memory and cold time. Verify inclusion of all Torch parameters retained in the clean process for the reading. Record the installed Python and library versions and remaining external requirements. A parameter total does not measure file size or time. No cross-device efficiency comparison is planned.
+
+## Decision
+
+Run the installed code in an isolated Python process with a fresh home, no GPU, no model network access and no checkout on its import path. Allow a first pass to discover the project code required by the same four demonstration routes. Repeat in a clean restricted installation using that list. Exercise all [eight eclipse examples](design.md) as text and in pictures using the real first reply in the second question, without feeding in any stored answer. Compare returned packet, image and joined question hashes to the successful browser run, counting declines and retaining mistakes. Reopen an actual reply from disk in a separate process. Test the two historical forms in the editor at the packet boundary and check the installed terminal command from outside the source tree. The demonstration scores cannot establish new task accuracy. A failed file, retained parameter, reply or relocation check rules out claiming a portable path. Do not alter model files to obtain a pass.
+
+Allow one CPU core, no swap, up to 7 GiB host memory and 30 minutes for the deployment check. Keep paths and traces local. Publish only the replicating code, inventory, measured aggregate costs and digests of outputs already approved for publication.
