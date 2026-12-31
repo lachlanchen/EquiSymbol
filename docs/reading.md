@@ -1,0 +1,94 @@
+# Ask a page, then check the print
+
+On the training workstation start with **EquiSymbol Visual Reader**. Paste a passage, a picture of a page or an earlier answer. Type a question or add a picture of it. The reader returns marks you can inspect and use in another question. No upload to an external service is needed.
+
+| I want to… | Launch | What reads the question |
+| --- | --- | --- |
+| Find and check a quotation, use a picture for either field or reuse a drawing | [`ilm-glyphs`](glyphs.md) | Native readers on the CPU |
+| Take one English paragraph offline in a single file | `ilm-open --lines` | Native Lines inside the browser |
+| Search local books, inspect a receipt or switch between documents | `ilm-open` | Native tools and an optional local Qwen3-VL reader |
+| Write or translate a message | [`ilm-daily`](daily.md) | Local Qwen3-VL for chat, native Lines for a short English reading |
+
+Start one at a time. Leave the terminal open for a local service and press **Ctrl+C** to stop it. The offline file runs until you close its tab.
+
+On a different computer, the [public glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html) can open the answer files below. [Reverse two historical drawings](../evidence/stream-v1/reopened-answers/) or [compare the tests and their limits](../evidence/stream-v1/). The viewer works on stored results and your own marks. To ask a new question, use a trained reader.
+
+## Inspect the input and reuse a reply
+
+```bash
+ilm-glyphs
+```
+
+Select **Load example** and choose **Read and answer**. Under **Inspect marks**, compare the returned answer to the passage that supplied it. Choose **Use as passage** to read the answer again, or download **Answer** as **EQG**. The saved stream can cross from the browser to [another program](glyphs-cli.md). You can keep a drawing even when it has no spelling.
+
+* **English & Chinese · Answer or calculate** uses one bilingual reader. Try [the paired example](../evidence/stream-v1/retained-answers/#a-worked-example-in-two-languages). Inspect the selected numbers and operation. The model can choose the wrong part of the picture. A decimal calculator executes its choice.
+* **English · Screenshots** can use both the original cuts and a proposed reading. Choose **Keep both views** to save an EQR. Open [a saved page](../evidence/stream-v1/paired-stream/example/page.eqr) with [the first](../evidence/stream-v1/paired-stream/example/first.eqr) or [second question](../evidence/stream-v1/paired-stream/example/second.eqr). Check what the model read against [the original picture](../evidence/stream-v1/visual-desk/camera/page.png). You need the original for page coordinates. An EQR gives you both glyph layers on a new sheet.
+
+[Inspect an actual reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Follow a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Application and limitations](glyphs.md)
+
+These linked pages show completed readings. Open the installed app to ask a new question.
+
+## One English passage
+
+```bash
+ilm-open --lines
+```
+
+Paste the passage and type a question. For printed material, choose the picture in either field, or use a picture for both. Start with a clear, horizontal, single-column passage. **Original print** shows what the camera received. Compare **Passage as read** and **Question as read** before using the answer. Save its picture for a person or the EQG file for another reader.
+
+This file contains the line camera and the trained answer network. A browser executes both without a server. No question goes to a cloud model. The pictures and the private weights stay on the workstation. [Offline results](../evidence/stream-v1/portable-lines/) include the limits of this edition.
+
+## A longer conversation
+
+```bash
+ilm-open
+```
+
+Leave the terminal open. Wait for the browser to appear. With a browser already open, use `ilm-open --url-only` to start the desk and print the address. The service binds to [this workstation](http://127.0.0.1:8269/) while it is running. The same address on a phone points to the phone itself. Press **Ctrl+C** in the launching terminal to finish.
+
+* **English** · Choose **Ask about a passage**. Paste a page, ask a short question and keep that page for a follow-up. A proposed supporting passage is a second prediction. For a yes or no answer, read it and decide whether it actually supports the reply.
+* **Chinese** · Choose **Read a whole passage** to look for a quotation. Keep the original printed marks when a name has an unusual character. For the history of a character, use the illustrated dictionary option. A copied form comes from a particular entry. A written account is a separate model output.
+* **Receipts** · Choose **Read receipt amounts**. Compare the result with the selected line. A percentage, a discount and a tax can have similar neighbours. See [the actual substitution](receipts.md).
+* **Photo, poster or document** · Attach the picture or paste a screenshot. Choose **Whole image** for a short answer or **Selected areas** to inspect the regions the reader chose. Both use Qwen3-VL-8B. **Chat** can give a longer explanation. Compare small type, signs and amounts with the picture. The [160 original questions](../evidence/stream-v1/observed-pages/) include both successes and wrong answers.
+* **Open questions** · The conversation writer uses a local Qwen3-VL companion. For a short factual request with typed or encoded input, try **Short answer**. [The comparison](../evidence/stream-v1/answer-briefly/) measures whole answers in three language versions. Extra explanation, a correct spelling and a supported fact are different properties.
+
+Save the conversation for review before closing the session. Saved HTML and glyph packets can contain information from the original page. Keep them private when the source is private.
+
+Use `ilm-open --native` for the English network alone. Add `--cpu` to avoid taking a GPU. The CPU desk has fewer tools. Use one foreground service at a time. The launcher will not redirect an occupied port, stop an existing reader or start a background training job.
+
+## A file another program can read
+
+A single command on the workstation can read a stored page without an HTTP service. In the project directory, try two questions from the [example](../evidence/stream-v1/marked-evidence/example/). Choose a new destination folder.
+
+```bash
+src=evidence/stream-v1/marked-evidence/example
+ilm-study --network cited --page "$src/page.eqg" \
+    --read "$src/001/question.eqg" --ask "How many company keys were there?" \
+    --out second-reading
+```
+
+Open `second-reading/index.html` to read the results. Find the proposed location and action for each turn in `read.json`. Compare `002/source.png` with `002/answer.png`. The files `002/source.eqg` and `002/answer.eqg` preserve the two streams. When a supporting passage is available, `002/page-support.png` shows the proposed region.
+
+In [the stored reading](../evidence/stream-v1/marked-evidence/example/), the reader marked [the phrase around the company count](../evidence/stream-v1/marked-evidence/example/002/page-support.png) and returned [51](../evidence/stream-v1/marked-evidence/example/002/answer.png). Download [the two glyphs](../evidence/stream-v1/marked-evidence/example/002/answer.eqg) and open them in Visual Reader to inspect the strokes.
+
+The command also accepts a typed `--passage`, a page image, UTF-8 text, saved EQG or EQP, or a JSON array of native token identifiers. Supply questions in order with `--ask` or `--read`. Keep the page within 4,096 marks and each question within 256. A single short request leaves more room for the page.
+
+## What makes the quotation visual?
+
+The compact models take marks and positions. The line camera proposes a reading but preserves the original cut. The text input layer draws known glyphs. Another program can supply the intermediate packet directly. The model chooses where to start and stop, or in some readers a small learned answer. Its response carries images first. A string or a sequence of identifiers can be recovered where the marks have known readings. Coordinates tell you what to inspect. They cannot establish that the proposed answer is true.
+
+[Programmatic access](ilm-client.md) · [Book search](document-reader.md) · [Story reader](story-reader.md) · [Local commands](local-readers.md)
+
+## Installation boundary
+
+The commands here describe a configured Linux workstation with trained weights and source books. A source clone does not include private data or the complete fitted models. In an installed checkout `tools/ilm-menu` registers all four menu entries for the current user. Remove just those entries with `tools/ilm-menu --remove`. Neither command runs a model at login.
+
+## 在工作站上使用
+
+没有安装模型时，可以在[字形查看器](https://lachlan.lazying.art/EquiSymbol/marks.html)里[重排「樊」的两幅原图](../evidence/stream-v1/reopened-answers/)。查看器可以打开和保存字形文件。要提出新问题，请使用训练好的阅读器。
+
+在应用菜单打开 **EquiSymbol 字形阅读器**，粘贴文字、图片或添加保存的字形文件。原文和问题都可以用图片。查看答案时可以逐字核对原图，选择「用作原文」能把回答直接交还给模型。可以用[同一篇中英文短文](../evidence/stream-v1/retained-answers/#a-worked-example-in-two-languages)检查模型怎样选数、选运算和引用原文。中文里，数字后面的量词和题目的要求会影响答案。
+
+离线阅读英文短文时，在应用菜单打开 **EquiSymbol Lines**。可以直接粘贴文字，也可以把段落和问题分别作为图片交给模型。回答后请对照原图检查文字。保存的 EQG 文件可以重新输入模型。
+
+连续追问、查字形或读书时，打开 **EquiSymbol Reading Desk**。等浏览器打开后，在「阅读追问」里读英文段落，或用「整段查读」查找中文原文。粘贴图片时，可以直接选「整图简答」，也可以用「选区简答」查看阅读范围。这两项由本机 Qwen3-VL-8B 协助回答。字形来自书中的具体条目。模型写出的说明需要另行核实。使用完毕后，在启动阅读台的终端按 **Ctrl+C**。

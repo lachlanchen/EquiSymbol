@@ -6,7 +6,7 @@
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
 
-**[Visual Reader](docs/glyphs.md)** · [Try a saved reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Trace a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Python and CLI](docs/glyphs-cli.md)
+**[Start here · 从这里开始](docs/reading.md)** · [What the models can do](evidence/stream-v1/) · [Visual Reader](docs/glyphs.md) · [Try a saved reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Trace a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Python and CLI](docs/glyphs-cli.md)
 
 On the training workstation, run `ilm-glyphs` or open **EquiSymbol Visual Reader**. Type a page or give it a screenshot, a PDF page or an earlier answer. Ask in words or with a second picture. Inspect the chosen marks and reuse any of them, even a sign with no spelling. This reader runs on the CPU. The optional chat companion is separate.
 
