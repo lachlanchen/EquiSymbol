@@ -1,6 +1,10 @@
 # Ask about a passage
 
-Run `ilm-link` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
+Run `ilm-menu --open` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
+
+**Save a paragraph you can use as input.** Under a reply, choose **Save paragraph PNG**. You can read the PNG in an image viewer. Press **Clear**, attach it under **Passage** or **Question** and ask again. The reader recovers each drawn mark from the actual pixels, including unfamiliar signs. Use the file as saved. A screenshot or a copy stripped of its layout data goes to the camera as an ordinary image. If there is no paragraph button, choose **Answer** in the save panel and use **EQG**. The original `ilm-link` entry still runs the grid reader.
+
+[![The model quoted a sentence from the second pictured notice](../evidence/stream-v1/paragraph-png/reader/desktop/note-2-photo.png)](../evidence/stream-v1/paragraph-png/)
 
 [Open a saved reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Inspect a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Commands and Python](glyphs-cli.md)
 

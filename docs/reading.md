@@ -4,7 +4,7 @@ On the training workstation start with **EquiSymbol Visual Reader**. Paste a pas
 
 | I want to… | Launch | What reads the question |
 | --- | --- | --- |
-| Find and check a quotation, use a picture for either field or reuse a drawing | [`ilm-link`](glyphs.md) | Native readers on the CPU |
+| Ask a question, check the quotation or reopen a paragraph PNG | [`ilm-menu --open`](glyphs.md) | Native readers on the CPU |
 | Teach the reader to quote a passage from examples | [`tools/ilm-course`](quotation.md) | Private training and CPU reading |
 | Follow an answer across two selected English pages | [`ilm-follow`](glyphs.md#follow-an-english-quotation-with-the-adapted-reader) | Native two-page reader on the CPU |
 | Take one English paragraph offline in a single file | `ilm-open --lines` | Native Lines inside the browser |

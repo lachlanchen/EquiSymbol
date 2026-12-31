@@ -4,6 +4,8 @@
 
 A page can arrive as a picture, typed text or a file of marks. The reader can return a strip of the original print. Each output mark keeps its image, even if no character name is available. Another reader can use the returned strip as input.
 
+[Read a saved answer again](paragraph-png/). The paragraph PNG preserves the physical marks and their order. See the [Chinese question with the saved glyphs](paragraph-png/reader/phone/zh-print-solar-second-png.png), the [English notice](paragraph-png/reader/desktop/note-2-photo.png) and all 3,809 checks on returned passages. [Compare the training results on full document scans](page-memory/).
+
 [![The two historical forms in the viewer](reopened-answers/desktop.png)](reopened-answers/)
 
 **Try a case where transcription loses the answer.** The two images above both stand for 樊. Return the bronze form first, then the seal form. Now reverse the request. A transcript of two identical modern characters would conceal a mistake. [Compare the two questions](point-and-read/) and [rearrange the answer](reopened-answers/). Both drawings come from the linked Wikimedia Commons entries.
