@@ -2,6 +2,8 @@
 """Create local application menu entries for the signed workstation installation."""
 
 from argparse import ArgumentParser
+from hashlib import sha256
+import json
 import os
 import tempfile
 from pathlib import Path
@@ -11,7 +13,23 @@ ROOT = Path(__file__).resolve().parents[1]
 EDITION = "X-EquiSymbol-Source="
 
 
-def make(root, kind, *, follow=False):
+COURSE = Path(".local/stream-v1/notice-lessons/small")
+NOTICE_PIN = "bc288f40ed25c3dda905670822016611c472d051a103954312a184e1a1308646"
+
+
+def verify_notices(root):
+    exe = root / "tools/ilm-course"
+    if not exe.is_file() or not os.access(exe, os.X_OK):
+        raise OSError("Missing executable " + str(exe))
+    fit = (root / COURSE / "fit.json").read_bytes()
+    if sha256(fit).hexdigest() != NOTICE_PIN:
+        raise ValueError("Unrecognized privacy course.")
+    check = json.loads(fit)["weights"]
+    if sha256((root / COURSE / "update.safetensors").read_bytes()).hexdigest() != check:
+        raise ValueError("The quotation update has changed.")
+
+
+def make(root, kind, *, follow=False, notices=False):
     entry = root / {"daily": "tools/ilm-daily", "glyphs": "tools/ilm-link"}.get(
         kind, "tools/ilm-open"
     )
@@ -35,18 +53,39 @@ Keywords=EquiSymbol;ILM;glyphs;page;image;reader;
 Terminal=true
 {EDITION}{exe}
 """
+        commands = []
         if follow:
             action = entry.with_name("ilm-follow")
             if not os.access(action, os.X_OK):
                 raise OSError("Missing executable " + str(action))
-            body += f"""Actions=NextPage;
-
+            commands.append(
+                (
+                    "NextPage",
+                    f"""
 [Desktop Action NextPage]
 Name=Carry a reply between English pages
 Name[zh_CN]=在英文页面之间传递字形
 Name[zh_TW]=在英文頁面之間傳遞字形
 Exec="{action}"
-"""
+""",
+                )
+            )
+        if notices:
+            commands.append(
+                (
+                    "Notices",
+                    f"""
+[Desktop Action Notices]
+Name=Find a quotation in an English privacy notice
+Name[zh_CN]=从英文隐私声明中摘录原文
+Name[zh_TW]=從英文隱私聲明中摘錄原文
+Exec="{root}/tools/ilm-course" open "{root / COURSE}" --pin {NOTICE_PIN}
+""",
+                )
+            )
+        if commands:
+            body += "Actions=" + "".join(key + ";" for key, _ in commands) + "\n"
+            body += "".join(row for _, row in commands)
         return body
     if kind == "daily":
         return f"""[Desktop Entry]
@@ -92,9 +131,13 @@ Terminal=true
 """
 
 
-def install(folder, root, remove=False, daily=False, glyphs=False, follow=False):
-    if follow and not glyphs:
-        raise ValueError("Use --glyphs with --follow to update just the visual reader.")
+def install(
+    folder, root, remove=False, daily=False, glyphs=False, follow=False, notices=False
+):
+    if (follow or notices) and not glyphs:
+        raise ValueError("Use --glyphs to add actions to the visual reader.")
+    if notices and not remove:
+        verify_notices(root)
     links = {}
     upgrades = {}
     if daily and glyphs:
@@ -109,22 +152,32 @@ def install(folder, root, remove=False, daily=False, glyphs=False, follow=False)
     for kind in kinds:
         f = folder / f"equisymbol-{kind}.desktop"
         s = make(root, kind)
-        forms = {s}
-        if (
-            kind == "glyphs"
-            and (root / "tools/ilm-follow").is_file()
-            and os.access(root / "tools/ilm-follow", os.X_OK)
-        ):
-            forms.add(make(root, kind, follow=True))
-        if f.is_symlink() or (
-            f.exists() and (not f.is_file() or f.read_text() not in forms)
-        ):
+        forms = {s: (False, False)}
+        if kind == "glyphs":
+            forms[make(root, kind, notices=True)] = (False, True)
+            if (root / "tools/ilm-follow").is_file() and os.access(
+                root / "tools/ilm-follow", os.X_OK
+            ):
+                for option in (False, True):
+                    forms[make(root, kind, follow=True, notices=option)] = (
+                        True,
+                        option,
+                    )
+        if f.is_symlink() or (f.exists() and not f.is_file()):
             raise FileExistsError(f"Keep the existing entry at {f}.")
-        if follow:
-            extended = make(root, kind, follow=True)
-            if f.exists() and f.read_text() == s:
-                upgrades[f] = s
-            s = extended
+        current = f.read_text() if f.exists() else s
+        if current not in forms:
+            raise FileExistsError(f"Keep the existing entry at {f}.")
+        prior_follow, prior_notice = forms[current]
+        if follow or notices:
+            s = make(
+                root,
+                kind,
+                follow=follow or prior_follow,
+                notices=notices or prior_notice,
+            )
+            if f.exists() and current != s:
+                upgrades[f] = current
         links[f] = s
     if remove:
         for f in links:
@@ -168,8 +221,21 @@ if __name__ == "__main__":
         action="store_true",
         help="Add the two-page English reader as an action on --glyphs.",
     )
+    p.add_argument(
+        "--notices",
+        action="store_true",
+        help="Add the trained English quotation course to --glyphs.",
+    )
     a = p.parse_args()
-    if a.follow and not a.glyphs:
-        p.error("--follow requires --glyphs")
+    if (a.follow or a.notices) and not a.glyphs:
+        p.error("The optional reading actions require --glyphs")
     base = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share"
-    install(Path(base) / "applications", ROOT, a.remove, a.daily, a.glyphs, a.follow)
+    install(
+        Path(base) / "applications",
+        ROOT,
+        a.remove,
+        a.daily,
+        a.glyphs,
+        a.follow,
+        a.notices,
+    )

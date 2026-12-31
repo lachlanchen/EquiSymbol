@@ -168,3 +168,59 @@ def test_visual_reader_optional_follow_action(tmp_path):
     assert file.read_text() == upgraded
     install(folder, root, glyphs=True, remove=True)
     assert not file.exists()
+
+
+def test_visual_reader_notices_action_preserves_desk(tmp_path, monkeypatch):
+    import hashlib
+    import shutil
+    import json
+
+    if not shutil.which("desktop-file-validate"):
+        pytest.skip("Desktop tools not installed")
+    folder, root = tmp_path / "menu", tmp_path / "User space"
+    exe = root / "tools/ilm-link"
+    exe.parent.mkdir(parents=True)
+    exe.write_text("#!/bin/bash\nexit 1\n")
+    exe.chmod(0o755)
+    for v in ("ilm-follow", "ilm-course"):
+        exe.with_name(v).hardlink_to(exe)
+    install = ENTRIES["install"]
+    file = folder / "equisymbol-glyphs.desktop"
+    install(folder, root, glyphs=True, follow=True)
+    classic = file.read_text()
+    with pytest.raises(ValueError):
+        install(folder, root, notices=True)
+    with pytest.raises(OSError):
+        install(folder, root, glyphs=True, notices=True)
+    assert file.read_text() == classic
+    course = root / ENTRIES["COURSE"]
+    course.mkdir(parents=True)
+    fit = course / "fit.json"
+    fit.write_text(json.dumps(dict(weights=hashlib.sha256(b"test").hexdigest())))
+    pin = hashlib.sha256(fit.read_bytes()).hexdigest()
+    monkeypatch.setitem(install.__globals__, "NOTICE_PIN", pin)
+    w = course / "update.safetensors"
+    w.write_bytes(b"modified")
+    with pytest.raises(ValueError):
+        install(folder, root, glyphs=True, notices=True)
+    w.write_bytes(b"test")
+    install(folder, root, glyphs=True, notices=True)
+    current = file.read_text()
+    assert (
+        current.count("[Desktop Action Notices]")
+        == current.count("[Desktop Action NextPage]")
+        == 1
+    )
+    assert f'Exec="{exe}"' in current
+    assert (
+        f'Exec="{exe.with_name("ilm-course")}" open "{course}" --pin {pin}' in current
+    )
+    for flags in (dict(follow=True), dict(notices=True), {}):
+        install(folder, root, glyphs=True, **flags)
+        assert file.read_text() == current
+    file.write_text(current + "# private\n")
+    with pytest.raises(FileExistsError):
+        install(folder, root, glyphs=True, notices=True)
+    file.write_text(current)
+    install(folder, root, glyphs=True, remove=True)
+    assert not file.exists()
