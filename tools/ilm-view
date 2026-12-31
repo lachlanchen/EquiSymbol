@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+here="$(dirname "$(dirname "$(readlink -f "$0")")")"
+export CUDA_VISIBLE_DEVICES=0
+unset PYTHONPATH PYTHONHOME
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+exec_args=()
+if [[ -x "$HOME/.local/bin/with-current-nvidia" ]]; then
+  exec_args+=("$HOME/.local/bin/with-current-nvidia")
+fi
+exec "${exec_args[@]}" "$HOME/miniconda3/bin/python" -IB -c 'import os,sys,site
+sys.path.insert(sys.path.index(site.getsitepackages()[0]),site.getusersitepackages())
+root = sys.argv.pop(1)
+sys.path.insert(0,root)
+sys.argv[0]="ilm-view"
+from equisymbol.view_cli import main
+sys.exit(main())' "$here" "$@"
