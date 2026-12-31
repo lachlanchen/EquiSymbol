@@ -158,9 +158,14 @@ async def serve(args):
 
 
 def main():
+    if sys.argv[1:2] == ["ask"]:
+        from .linked_run import run
+
+        return run(sys.argv[2:])
     parser = argparse.ArgumentParser(
         allow_abbrev=False,
         description="Read a page, save the marks or insert them into a new question.",
+        epilog="Use ilm-link ask --help for file and terminal access to the bilingual reader.",
     )
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument(
