@@ -4,7 +4,7 @@ On the training workstation start with **EquiSymbol Visual Reader**. Paste a pas
 
 | I want to… | Launch | What reads the question |
 | --- | --- | --- |
-| Find and check a quotation, use a picture for either field or reuse a drawing | [`ilm-glyphs`](glyphs.md) | Native readers on the CPU |
+| Find and check a quotation, use a picture for either field or reuse a drawing | [`ilm-reader`](glyphs.md) | Native readers on the CPU |
 | Take one English paragraph offline in a single file | `ilm-open --lines` | Native Lines inside the browser |
 | Search local books, inspect a receipt or switch between documents | `ilm-open` | Native tools and an optional local Qwen3-VL reader |
 | Write or translate a message | [`ilm-daily`](daily.md) | Local Qwen3-VL for chat, native Lines for a short English reading |
@@ -16,11 +16,13 @@ On a different computer, the [public glyph viewer](https://lachlan.lazying.art/E
 ## Inspect the input and reuse a reply
 
 ```bash
-ilm-glyphs
+ilm-reader
 ```
 
 Select **Load example** and choose **Read and answer**. Under **Inspect marks**, compare the returned answer to the passage that supplied it. Choose **Use as passage** to read the answer again, or download **Answer** as **EQG**. The saved stream can cross from the browser to [another program](glyphs-cli.md). You can keep a drawing even when it has no spelling.
 
+* **English & Chinese · Read or calculate a number** can choose different operations on the same page. [Try three pictured questions](../evidence/stream-v1/return-value/desk/), inspect the operands and load the answer as another page.
+* **Chinese · Printed styles** uses neighbouring marks when the print is hard to read. [Ask two questions from pictures](../evidence/stream-v1/reading-chain/desk/). Compare the proposed reading with the source. Most answers failed on the more difficult fonts.
 * **English & Chinese · Answer or calculate** uses one bilingual reader. Try [the paired example](../evidence/stream-v1/retained-answers/#a-worked-example-in-two-languages). Inspect the selected numbers and operation. The model can choose the wrong part of the picture. A decimal calculator executes its choice.
 * **English · Screenshots** can use both the original cuts and a proposed reading. Choose **Keep both views** to save an EQR. Open [a saved page](../evidence/stream-v1/paired-stream/example/page.eqr) with [the first](../evidence/stream-v1/paired-stream/example/first.eqr) or [second question](../evidence/stream-v1/paired-stream/example/second.eqr). Check what the model read against [the original picture](../evidence/stream-v1/visual-desk/camera/page.png). You need the original for page coordinates. An EQR gives you both glyph layers on a new sheet.
 

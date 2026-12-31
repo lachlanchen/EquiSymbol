@@ -1,12 +1,14 @@
 # Ask about a passage
 
-Run `ilm-glyphs` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
+Run `ilm-reader` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
 
 [Open a saved reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Inspect a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Commands and Python](glyphs-cli.md)
 
 The saved pages show what the model received and what it answered. They open without running the model. To try a different question, launch the reader and enter your own passage or picture.
 
 [![The reader inspecting a pictured question](../evidence/stream-v1/visual-desk/screens/photos.png)](https://lachlan.lazying.art/EquiSymbol/reading/camera.html)
+
+For a short report try [two figures and their difference](../evidence/stream-v1/return-value/desk/). For Chinese print try [the same questions in three fonts](../evidence/stream-v1/reading-chain/desk/). The original `ilm-glyphs` command still opens the earlier set of readers.
 
 ## First reading
 
@@ -61,10 +63,12 @@ This reader keeps a short visual memory. An earlier question can be dropped if i
 * **Chinese & English · Find evidence** can leave a question unanswered. It considers one question at a time. Its cutoff is a model decision. The page can contain the answer even when the reader declines.
 * **Chinese · Character history** looks up one character in two local illustrated dictionaries. Enter a question containing the character or show its printed form. Open the source page and check the column. The drawings come from the books and retain their printed order. A sequence can have a mistaken heading or incomplete drawings. It cannot by itself explain a character's etymology.
 * **English & Chinese · Answer or calculate** uses the same trained model to locate a quotation, select an arithmetic operation or decline in either language. Ask one complete question at a time.
+* **English & Chinese · Read or calculate a number** chooses whether to read a printed value, quote words, calculate or decline. Check both operands. The model sometimes repeats a value instead of calculating.
+* **Chinese · Printed styles** can read two pictured inputs and use the previous question. Its evaluation used digital fonts.
 * **English · Numbers** can select numbers and return an arithmetic result. Verify each highlighted quantity and the operation against the passage.
 * **English · Review evidence** looks for a quotation in a single review. A blank reply means the reader declined to answer. It can also pick a sentence that expresses the wrong opinion.
 
-The research label means a reader missed at least one criterion in its recorded trial. [The results](../evidence/stream-v1/visual-desk/) give the scope of each comparison.
+Readers marked **Research only** have limited evidence or missed a criterion in a recorded trial. [The results](../evidence/stream-v1/visual-desk/) give the scope of each comparison.
 
 ## Open a report
 
