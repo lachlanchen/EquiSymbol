@@ -20,7 +20,11 @@ def correct(row, media, cache):
         data = media.read(k + ".eqg")
         assert c.digest(data) == k
         glyphs = reading.opaque(data)
-        cache[k] = reading.channel(glyphs).spelling()
+        label = reading.channel(glyphs).spelling()
+        if label is None:
+            assert len(glyphs) == 1 and reading.lexicon().known(glyphs.cells[0]) == " "
+            label = " "
+        cache[k] = label
     guesses = [r["text"] for r in row["suggestions"]]
     assert guesses[0] == cache[k] and len(guesses) == len(set(guesses)) <= 5
     return guesses

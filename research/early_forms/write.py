@@ -4,7 +4,7 @@ from zipfile import ZIP_STORED, ZipFile
 from time import perf_counter
 import sys
 import numpy as np
-from equisymbol.document_eye import earlier as ink
+from equisymbol.document_eye import earlier as ink, literal_reading
 from research.book_history import directory
 from research.reading_library import editions as ed
 from . import study as t
@@ -25,7 +25,7 @@ def add(packet, media, seen):
 
 def answer(candidates, media, seen):
     out = (
-        add(ink.render(ink.reading.spelled(candidates[0]["text"])), media, seen)
+        add(ink.render(literal_reading.mark(candidates[0]["text"])), media, seen)
         if candidates
         else None
     )
@@ -69,6 +69,7 @@ def main(pin):
         "write",
         t.path("fit"),
         t.R / "write.py",
+        t.S / "literal_reading.py",
         t.R / "roster.py",
         h.R / "directory.py",
     )
@@ -77,7 +78,9 @@ def main(pin):
     samples = c.read(t.file(roster, t.PANELS))
     assert len(samples) == 144
     start = perf_counter()
-    reader = ink.Reader.load(t.file(model, t.MODEL), model["files"][t.MODEL])
+    reader = literal_reading.Reader.load(
+        t.file(model, t.MODEL), model["files"][t.MODEL]
+    )
     camera = scan.camera()
     index, book = directory.get(t.INDEX)
     setup = perf_counter() - start
