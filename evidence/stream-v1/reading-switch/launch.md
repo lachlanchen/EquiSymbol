@@ -1,0 +1,7 @@
+# Workstation launch
+
+The three model runs used Python modules in one resident process. The first independent application command exited before loading a reader. The isolated Python process could not find the workstation installation of safetensors. The failure log has SHA-256 `44cb09e7cdafa07f34e6db65ee1dfe9eba21a319205e0461b5e57e8c900e23d4`.
+
+The updated `tools/ilm-ask` and `tools/ilm-open --quick` add the configured user package directory explicitly. They retain isolated mode and do not add the caller's directory to imports. The command-line check from outside the checkout now imports the application.
+
+The [measurement](emit.json) also records the historical, unused shell launcher. Its [exact version](https://github.com/lachlanchen/EquiSymbol/blob/5d193cb32d6ce23255a78746a7a7f5d726cb1c1a/tools/ilm-ask) has SHA-256 `0c12330938023532dc94e903b144b2ca2442fc5dd8002573ed9d8c3c7bc0d559`. The application check binds the revised file separately. No earlier receipt, prediction or score was changed.

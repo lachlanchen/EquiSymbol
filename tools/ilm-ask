@@ -10,7 +10,9 @@ exec_args=()
 if [[ -x "$HOME/.local/bin/with-current-nvidia" ]]; then
   exec_args+=("$HOME/.local/bin/with-current-nvidia")
 fi
-exec "${exec_args[@]}" "$HOME/miniconda3/bin/python" -IB -c 'import sys
+exec "${exec_args[@]}" "$HOME/miniconda3/bin/python" -IB -c 'import sys,site
+sys.path.insert(-1,site.getusersitepackages())
 sys.path.insert(0,sys.argv.pop(1))
+sys.argv[0]="ilm-ask"
 from equisymbol.ask_page import main
 main()' "$here" "$@"

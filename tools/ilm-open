@@ -181,7 +181,8 @@ def main(args=None):
                 str(home / "miniconda3/bin/python"),
                 "-IB",
                 "-c",
-                "import sys;sys.path.insert(0,sys.argv.pop(1));from equisymbol.immediate import main;main()",
+                ("import sys,site;sys.path.insert(-1,site.getusersitepackages());"
+                 "sys.path.insert(0,sys.argv.pop(1));from equisymbol.immediate import main;main()"),
                 str(ROOT),
             ]
         if a.cpu:
