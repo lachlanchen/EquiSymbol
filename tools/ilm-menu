@@ -29,7 +29,7 @@ def verify_notices(root):
         raise ValueError("The quotation update has changed.")
 
 
-def make(root, kind, *, follow=False, notices=False):
+def make(root, kind, *, follow=False, notices=False, paragraphs=False):
     entry = root / {"daily": "tools/ilm-daily", "glyphs": "tools/ilm-link"}.get(
         kind, "tools/ilm-open"
     )
@@ -39,6 +39,11 @@ def make(root, kind, *, follow=False, notices=False):
     if not os.access(entry, os.X_OK):
         raise OSError("Missing executable " + str(entry))
     if kind == "glyphs":
+        menu = root / "tools/ilm-menu"
+        if paragraphs and not os.access(menu, os.X_OK):
+            raise OSError("Missing executable " + str(menu))
+        open_reader = f'"{menu}" --open'
+        old_reader = f'"{exe}"'
         body = f"""[Desktop Entry]
 Type=Application
 Name=EquiSymbol Visual Reader
@@ -46,18 +51,21 @@ Name[zh_CN]=EquiSymbol 字形阅读器
 Name[zh_TW]=EquiSymbol 字形閱讀器
 Comment=Ask about a passage or an image, inspect the ink and reuse the answer. Keep the terminal open.
 Comment[zh_CN]=阅读段落和图片，查看字形并重复使用答案。使用时请保持终端打开。
-Exec="{exe}"
+Exec={open_reader if paragraphs else old_reader}
 Icon=accessories-dictionary
 Categories=Education;Languages;
 Keywords=EquiSymbol;ILM;glyphs;page;image;reader;
 Terminal=true
 {EDITION}{exe}
 """
+        if paragraphs:
+            body = body.replace(EDITION + exe, EDITION + str(menu))
         commands = []
         if follow:
             action = entry.with_name("ilm-follow")
             if not os.access(action, os.X_OK):
                 raise OSError("Missing executable " + str(action))
+            target = open_reader + " --start linked" if paragraphs else f'"{action}"'
             commands.append(
                 (
                     "NextPage",
@@ -66,11 +74,16 @@ Terminal=true
 Name=Carry a reply between English pages
 Name[zh_CN]=在英文页面之间传递字形
 Name[zh_TW]=在英文頁面之間傳遞字形
-Exec="{action}"
+Exec={target}
 """,
                 )
             )
         if notices:
+            destination = (
+                open_reader + " --start quotation"
+                if paragraphs
+                else f'"{root}/tools/ilm-course" open "{root / COURSE}" --pin {NOTICE_PIN}'
+            )
             commands.append(
                 (
                     "Notices",
@@ -79,7 +92,7 @@ Exec="{action}"
 Name=Find a quotation in an English privacy notice
 Name[zh_CN]=从英文隐私声明中摘录原文
 Name[zh_TW]=從英文隱私聲明中摘錄原文
-Exec="{root}/tools/ilm-course" open "{root / COURSE}" --pin {NOTICE_PIN}
+Exec={destination}
 """,
                 )
             )
@@ -132,9 +145,16 @@ Terminal=true
 
 
 def install(
-    folder, root, remove=False, daily=False, glyphs=False, follow=False, notices=False
+    folder,
+    root,
+    remove=False,
+    daily=False,
+    glyphs=False,
+    follow=False,
+    notices=False,
+    paragraphs=False,
 ):
-    if (follow or notices) and not glyphs:
+    if (follow or notices or paragraphs) and not glyphs:
         raise ValueError("Use --glyphs to add actions to the visual reader.")
     if notices and not remove:
         verify_notices(root)
@@ -152,29 +172,41 @@ def install(
     for kind in kinds:
         f = folder / f"equisymbol-{kind}.desktop"
         s = make(root, kind)
-        forms = {s: (False, False)}
+        forms = {s: (False, False, False)}
         if kind == "glyphs":
-            forms[make(root, kind, notices=True)] = (False, True)
-            if (root / "tools/ilm-follow").is_file() and os.access(
-                root / "tools/ilm-follow", os.X_OK
-            ):
-                for option in (False, True):
-                    forms[make(root, kind, follow=True, notices=option)] = (
-                        True,
-                        option,
-                    )
+            for carry in (False, True):
+                if carry and not os.access(root / "tools/ilm-follow", os.X_OK):
+                    continue
+                for paper in (False, True):
+                    if paper and not os.access(root / "tools/ilm-menu", os.X_OK):
+                        continue
+                    for option in (False, True):
+                        forms[
+                            make(
+                                root,
+                                kind,
+                                follow=carry,
+                                notices=option,
+                                paragraphs=paper,
+                            )
+                        ] = (
+                            carry,
+                            option,
+                            paper,
+                        )
         if f.is_symlink() or (f.exists() and not f.is_file()):
             raise FileExistsError(f"Keep the existing entry at {f}.")
         current = f.read_text() if f.exists() else s
         if current not in forms:
             raise FileExistsError(f"Keep the existing entry at {f}.")
-        prior_follow, prior_notice = forms[current]
-        if follow or notices:
+        prior_follow, prior_notice, prior_paper = forms[current]
+        if follow or notices or paragraphs:
             s = make(
                 root,
                 kind,
                 follow=follow or prior_follow,
                 notices=notices or prior_notice,
+                paragraphs=paragraphs or prior_paper,
             )
             if f.exists() and current != s:
                 upgrades[f] = current
@@ -202,6 +234,79 @@ def install(
             print(f)
 
 
+def launch(start, no_browser):
+    """Run in the foreground using the same local resources as the earlier readers."""
+    os.umask(0o077)
+    os.chdir(ROOT)
+    home = Path.home()
+    os.environ.update(
+        PATH=f"{home}/miniconda3/bin:/usr/local/cuda-13.0/bin:/usr/local/bin:/usr/bin:/bin",
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        CUDA_VISIBLE_DEVICES="-1",
+        OMP_NUM_THREADS="1",
+        OPENBLAS_NUM_THREADS="1",
+        MKL_NUM_THREADS="1",
+        NUMEXPR_NUM_THREADS="1",
+        TOKENIZERS_PARALLELISM="false",
+        RAYON_NUM_THREADS="1",
+    )
+    for key in ("PYTHONPATH", "PYTHONHOME", "WORLD_SIZE", "LOCAL_RANK"):
+        os.environ.pop(key, None)
+    subprocess.run(["free", "-h"], check=True)
+    subprocess.run(["tmux", "list-sessions", "-F", "#S"], check=False)
+    for cwd in Path("/proc").glob("[0-9]*/cwd"):
+        try:
+            work = cwd.readlink()
+            if any(
+                work.is_relative_to(p)
+                for p in (ROOT, ROOT.parent / "ImagizedLanguageModel")
+            ):
+                print(cwd.parent.name, (cwd.parent / "comm").read_text().strip())
+        except OSError:
+            pass
+    ports = subprocess.check_output(["ss", "-lntH"], text=True)
+    print(
+        "Desktop ports in use",
+        sum(
+            5900 <= int(entry.split()[3].rsplit(":", 1)[-1]) < 6200
+            for entry in ports.splitlines()
+        ),
+        flush=True,
+    )
+    bootstrap = """import site,sys
+sys.path.insert(sys.path.index(site.getsitepackages()[0]),site.getusersitepackages())
+sys.path.insert(0,sys.argv.pop(1))
+sys.argv[0]='EquiSymbol'
+from equisymbol.day.paragraphs import main
+sys.exit(main())"""
+    args = [
+        "systemd-run",
+        "--quiet",
+        "--user",
+        "--scope",
+        "-p",
+        "MemoryMax=10G",
+        "-p",
+        "CPUQuota=100%",
+        "-p",
+        "MemorySwapMax=0",
+        "taskset",
+        "-c",
+        "10",
+        str(home / "miniconda3/bin/python"),
+        "-uIB",
+        "-c",
+        bootstrap,
+        str(ROOT),
+        "--start",
+        start,
+    ]
+    if no_browser:
+        args.append("--no-browser")
+    os.execvp(args[0], args)
+
+
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument(
@@ -226,8 +331,32 @@ if __name__ == "__main__":
         action="store_true",
         help="Add the trained English quotation course to --glyphs.",
     )
+    p.add_argument(
+        "--paragraphs",
+        action="store_true",
+        help="Use the combined reader and reversible PNGs for --glyphs.",
+    )
+    subset.add_argument(
+        "--open",
+        action="store_true",
+        help="Open the combined visual reader without changing desktop entries.",
+    )
+    p.add_argument(
+        "--no-browser",
+        action="store_true",
+        help="Print the address without opening a browser.",
+    )
+    p.add_argument(
+        "--start", choices=("unified", "linked", "quotation", "values", "history")
+    )
     a = p.parse_args()
-    if (a.follow or a.notices) and not a.glyphs:
+    if a.open:
+        if a.remove or a.follow or a.notices or a.paragraphs:
+            p.error("Use --open separately from installation options.")
+        launch(a.start or "unified", a.no_browser)
+    if a.start or a.no_browser:
+        p.error("Use --start or --no-browser with --open.")
+    if (a.follow or a.notices or a.paragraphs) and not a.glyphs:
         p.error("The optional reading actions require --glyphs")
     base = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share"
     install(
@@ -238,4 +367,5 @@ if __name__ == "__main__":
         a.glyphs,
         a.follow,
         a.notices,
+        a.paragraphs,
     )
