@@ -1,0 +1,180 @@
+#find-file {
+  margin: 10px 0 0;
+  justify-content: flex-start;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.file-panel {
+  --amber: #8d4315;
+  font-size: 0.909rem;
+}
+.file-panel input {
+  border: 1px solid #b7c9c1;
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--c);
+  background: #fff;
+  font: inherit;
+}
+#file-query,
+#file-pick {
+  width: 100%;
+  margin-bottom: 10px;
+}
+#file-pick::file-selector-button {
+  border: 0;
+  padding: 7px 9px;
+  background: var(--mint);
+  color: var(--g);
+  border-radius: 6px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+.file-row,
+.file-nav,
+.file-matches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.file-form button {
+  border: 1px solid var(--line);
+}
+.file-form button.primary {
+  border-color: var(--g);
+}
+.file-panel .file-info {
+  font-size: 0.86rem;
+  color: var(--mid);
+}
+.file-nav {
+  padding: 10px 0;
+}
+#file-num {
+  width: 5em;
+  padding: 7px;
+}
+.file-status {
+  color: var(--mid);
+  min-height: 1.6em;
+  font-variant-numeric: tabular-nums;
+}
+.file-hits {
+  display: grid;
+  gap: 9px;
+  background: var(--paper);
+  border-radius: 11px;
+}
+.file-hits:not(:empty) {
+  padding: 10px;
+}
+#inside .file-hits p {
+  margin: 0;
+}
+button.file-hit {
+  display: grid;
+  grid-template-columns: 66px auto minmax(0, 1fr);
+  gap: 12px;
+  border: 1px solid #d4ddd8;
+  border-radius: 10px;
+  text-align: left;
+  white-space: normal;
+  background: white;
+  font-weight: 400;
+  line-height: 1.46;
+  padding: 8px;
+}
+.file-hit:hover,
+.file-hit:focus-visible {
+  border-color: var(--g);
+  background: #f6faf7;
+}
+.file-hit b {
+  color: var(--g);
+}
+.file-hit span {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#inside .file-hit img {
+  display: block;
+  border: 1px solid var(--line);
+  max-height: 90px;
+  margin: 0 auto;
+  cursor: pointer;
+}
+.file-panel .risk {
+  color: var(--amber);
+  padding: 10px 12px;
+  background: #fff6eb;
+  border-radius: 9px;
+}
+.file-number {
+  display: block;
+  color: var(--g);
+  font-weight: 650;
+  font-size: 1.75rem;
+  overflow-wrap: anywhere;
+  margin-top: 8px;
+}
+.file-term {
+  display: block;
+  color: var(--c);
+  background: var(--mint);
+  font-size: 1.1em;
+  white-space: pre-wrap;
+  padding: 9px 12px;
+  margin: 12px auto;
+}
+.file-matches {
+  margin: 7px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+.file-matches b {
+  font-variant-numeric: tabular-nums;
+}
+.file-matches canvas {
+  width: min(210px, 100%);
+  height: auto;
+  max-width: 100%;
+  border: 1px solid var(--line);
+}
+.file-trace,
+.file-open {
+  scroll-margin: 14px;
+}
+@media (max-width: 600px) {
+  .file-panel input {
+    font-size: 16px;
+  }
+  #file-open {
+    padding: 9px;
+  }
+  .file-nav {
+    gap: 4px;
+  }
+  button.file-hit {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 5px 9px;
+  }
+  .file-hit img {
+    grid-row: span 2;
+  }
+  .file-hit span {
+    -webkit-line-clamp: 3;
+    font-size: 0.86rem;
+  }
+  .file-hit b {
+    font-size: 0.84rem;
+  }
+  .file-panel button {
+    white-space: normal;
+  }
+}
