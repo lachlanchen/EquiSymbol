@@ -16,7 +16,12 @@ def check_optical(raw, links, hole, counts):
     labels, penalty = records[:, :3], records[:, 3:]
     grid = (labels[:, 0] >= 96) & (labels[:, 0] != hole)
     assert np.all(labels[grid] >= 96) and np.all(labels[grid] < 8288)
-    assert np.all(labels[grid] != hole) and np.all(labels[~grid] == labels[~grid, :1])
+    # emit.capture appends (-1,0,0,0,0,0,0) after each line.
+    end = labels[:, 0] == -1
+    fixed = ~(grid | end)
+    assert not np.any(records[end, 1:])
+    assert np.all(labels[grid] != hole)
+    assert np.all(labels[fixed] == labels[fixed, :1])
     assert np.all(penalty >= 0) and not np.any(penalty[~grid])
     assert np.all((labels[:, 0] == -1) | (labels[:, 0] > 0))
     if len(labels):
@@ -29,7 +34,7 @@ def check_optical(raw, links, hole, counts):
     if not len(limits):
         return
     for j, mode in enumerate(("forward", "backward"), 1):
-        changed = labels[:, j] != labels[:, 0]
+        changed = grid & (labels[:, j] != labels[:, 0])
         costs = penalty[:, 2 * j - 2 : 2 * j].sum(1)
         assert not costs[~changed].any()
 
