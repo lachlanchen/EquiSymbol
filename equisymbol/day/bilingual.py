@@ -3,7 +3,9 @@
 from .. import bilingual_reader as language
 from .desk import check
 
-RELEASE = None
+from . import workbook_models
+
+RELEASE = getattr(workbook_models, "BILINGUAL", None)
 
 
 def register():
@@ -45,7 +47,9 @@ def metadata(*, en=False, zh=False, receipt=None):
 
 
 def restore():
-    return language.Reader.load()
+    return language.Reader.load(
+        summarize=bool(getattr(workbook_models, "BILINGUAL_FAST", False))
+    )
 
 
 def answer(reader, paper, question, record, cancel):

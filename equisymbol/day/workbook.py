@@ -48,7 +48,15 @@ def restore(name):
         return restore_extra(name)
     from .. import follow_page
 
-    return follow_page.load(name)
+    engine = follow_page.load(name)
+    if name in ("cited", "english"):
+        from . import workbook_models
+
+        if getattr(workbook_models, "REUSE", False):
+            from ..mark_sheet import Reader
+
+            return Reader(engine)
+    return engine
 
 
 def inputs(row):
@@ -366,7 +374,9 @@ class Desk:
                 if pulse:
                     pulse("read")
                 out = Record()
-                if key == "bilingual":
+                if key in EXTRA and READERS[key].get("can_decline"):
+                    result = self.engine.respond(paper, q, out, cancel)
+                elif key == "bilingual":
                     result = bilingual.answer(self.engine, paper, q, out, cancel)
                 elif READERS[key].get("calculator"):
                     result = calculation(self.engine, paper, q, out, cancel)
