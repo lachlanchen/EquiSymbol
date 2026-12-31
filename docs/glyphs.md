@@ -28,6 +28,12 @@ Suppose one page names a place and a second page lists populations. You can carr
 
 To try this with two pictures and a question, [open the eclipse example](../evidence/stream-v1/question-desk/). Use the same second page for both eclipses. This reader works one question at a time. You decide what to ask next. A wrong first answer can send the reader to the wrong row.
 
+### Follow an English quotation with the adapted reader
+
+On the training workstation, close the reader first. Right-click **EquiSymbol Visual Reader** and choose **Carry a reply between English pages** where desktop actions are supported. You can also run `ilm-follow`. The selected reader uses the same fields and answer files. Read the first page, choose **Insert into question**, supply the words around the answer, and replace the original page with the second. Inspect the marks in the new question before reading. A missing first answer stops the transfer.
+
+[The adapted model](../evidence/stream-v1/retained-actions/) got both steps right on 33 of 92 new pictured problems, compared with 15 for the earlier model. The test supplied the passages and the two questions. Check the first quotation before relying on the second answer. The normal desktop launch still opens `ilm-link`. It is the better choice for the Chinese examples. On the [typed lunar question](../evidence/stream-v1/question-desk/second/), `ilm-follow` returned a zero where the usual bilingual reader returned 地球.
+
 ## Bring your own page
 
 Paste text, a screenshot or a photograph of a single horizontal column. Either field accepts its own file. For screenshots choose **English · Screenshots**, then compare **Original page** with **Page as read**. The latter appears when the camera proposed different marks. You can inspect the question the same way. Use a sharp crop if the camera merges columns. Text and EQG can be used without a picture. For the IDs option, use a JSON array exported from this desk. Other models can give the same numbers different meanings.

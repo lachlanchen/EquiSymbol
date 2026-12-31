@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EDITION = "X-EquiSymbol-Source="
 
 
-def make(root, kind):
+def make(root, kind, *, follow=False):
     entry = root / {"daily": "tools/ilm-daily", "glyphs": "tools/ilm-link"}.get(
         kind, "tools/ilm-open"
     )
@@ -21,7 +21,7 @@ def make(root, kind):
     if not os.access(entry, os.X_OK):
         raise OSError("Missing executable " + str(entry))
     if kind == "glyphs":
-        return f"""[Desktop Entry]
+        body = f"""[Desktop Entry]
 Type=Application
 Name=EquiSymbol Visual Reader
 Name[zh_CN]=EquiSymbol 字形阅读器
@@ -35,6 +35,19 @@ Keywords=EquiSymbol;ILM;glyphs;page;image;reader;
 Terminal=true
 {EDITION}{exe}
 """
+        if follow:
+            action = entry.with_name("ilm-follow")
+            if not os.access(action, os.X_OK):
+                raise OSError("Missing executable " + str(action))
+            body += f"""Actions=NextPage;
+
+[Desktop Action NextPage]
+Name=Carry a reply between English pages
+Name[zh_CN]=在英文页面之间传递字形
+Name[zh_TW]=在英文頁面之間傳遞字形
+Exec="{action}"
+"""
+        return body
     if kind == "daily":
         return f"""[Desktop Entry]
 Type=Application
@@ -79,8 +92,11 @@ Terminal=true
 """
 
 
-def install(folder, root, remove=False, daily=False, glyphs=False):
+def install(folder, root, remove=False, daily=False, glyphs=False, follow=False):
+    if follow and not glyphs:
+        raise ValueError("Use --glyphs with --follow to update just the visual reader.")
     links = {}
+    upgrades = {}
     if daily and glyphs:
         raise ValueError("Select one entry or use the full menu.")
     kinds = (
@@ -93,8 +109,22 @@ def install(folder, root, remove=False, daily=False, glyphs=False):
     for kind in kinds:
         f = folder / f"equisymbol-{kind}.desktop"
         s = make(root, kind)
-        if f.is_symlink() or (f.exists() and (not f.is_file() or f.read_text() != s)):
+        forms = {s}
+        if (
+            kind == "glyphs"
+            and (root / "tools/ilm-follow").is_file()
+            and os.access(root / "tools/ilm-follow", os.X_OK)
+        ):
+            forms.add(make(root, kind, follow=True))
+        if f.is_symlink() or (
+            f.exists() and (not f.is_file() or f.read_text() not in forms)
+        ):
             raise FileExistsError(f"Keep the existing entry at {f}.")
+        if follow:
+            extended = make(root, kind, follow=True)
+            if f.exists() and f.read_text() == s:
+                upgrades[f] = s
+            s = extended
         links[f] = s
     if remove:
         for f in links:
@@ -109,7 +139,12 @@ def install(folder, root, remove=False, daily=False, glyphs=False):
             p.write_text(s)
             subprocess.run(["desktop-file-validate", p], check=True)
         for f in links:
-            if not f.exists():
+            if f in upgrades:
+                # Upgrade only the byte-identical shortcut installed by an earlier release.
+                if f.is_symlink() or f.read_text() != upgrades[f]:
+                    raise FileExistsError(f"Entry changed at {f}.")
+                os.replace(Path(d) / f.name, f)
+            elif not f.exists():
                 os.link(Path(d) / f.name, f)
             print(f)
 
@@ -128,6 +163,13 @@ if __name__ == "__main__":
     subset.add_argument(
         "--daily", action="store_true", help="Only install EquiSymbol Daily."
     )
+    p.add_argument(
+        "--follow",
+        action="store_true",
+        help="Add the two-page English reader as an action on --glyphs.",
+    )
     a = p.parse_args()
+    if a.follow and not a.glyphs:
+        p.error("--follow requires --glyphs")
     base = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share"
-    install(Path(base) / "applications", ROOT, a.remove, a.daily, a.glyphs)
+    install(Path(base) / "applications", ROOT, a.remove, a.daily, a.glyphs, a.follow)

@@ -5,6 +5,7 @@ On the training workstation start with **EquiSymbol Visual Reader**. Paste a pas
 | I want to… | Launch | What reads the question |
 | --- | --- | --- |
 | Find and check a quotation, use a picture for either field or reuse a drawing | [`ilm-link`](glyphs.md) | Native readers on the CPU |
+| Follow an answer across two selected English pages | [`ilm-follow`](glyphs.md#follow-an-english-quotation-with-the-adapted-reader) | Native two-page reader on the CPU |
 | Take one English paragraph offline in a single file | `ilm-open --lines` | Native Lines inside the browser |
 | Search local books, inspect a receipt or switch between documents | `ilm-open` | Native tools and an optional local Qwen3-VL reader |
 | Write or translate a message | [`ilm-daily`](daily.md) | Local Qwen3-VL for chat, native Lines for a short English reading |
@@ -99,6 +100,8 @@ The commands here describe a configured Linux workstation with trained weights a
 在应用菜单打开 **EquiSymbol 字形阅读器**，粘贴文字、图片或添加保存的字形文件。原文和问题都可以用图片。查看答案时可以逐字核对原图，选择「用作原文」能把回答直接交还给模型。可以用[同一篇中英文短文](../evidence/stream-v1/retained-answers/#a-worked-example-in-two-languages)检查模型怎样选数、选运算和引用原文。中文里，数字后面的量词和题目的要求会影响答案。
 
 在命令行运行 `ilm-link` 也能打开这个阅读器。答完第一题，选择「插入新问题」，在原字形前后补上文字，再选「设为问题」。换一页原文，提交新问题。也可以先「保存 EQG」，下次直接打开。[用日食和月食试一下](../evidence/stream-v1/question-desk/)。遇到中文印刷体，可以试「中文 · 结合前后字形」。遇到人名或数字时要对照原图。
+
+如果两页都是英文，也可以先关闭原来的阅读器，再运行 `ilm-follow`。这个版本经过了跨页问答训练。请提供两页资料和两步问题，先核对第一次返回的字形，再把它放进下一题。[查看实际结果](../evidence/stream-v1/retained-actions/)。
 
 离线阅读英文短文时，在应用菜单打开 **EquiSymbol Lines**。可以直接粘贴文字，也可以把段落和问题分别作为图片交给模型。回答后请对照原图检查文字。保存的 EQG 文件可以重新输入模型。
 

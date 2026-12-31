@@ -130,3 +130,41 @@ finally:
 """
     assert run([sys.executable, "-c", script], False) == 130
     assert saved.exists()
+
+
+def test_visual_reader_optional_follow_action(tmp_path):
+    import shutil
+
+    if not shutil.which("desktop-file-validate"):
+        pytest.skip("Desktop tools not installed")
+    folder, root = tmp_path / "menu", tmp_path / "Demo directory"
+    tools = root / "tools"
+    tools.mkdir(parents=True)
+    exe = tools / "ilm-link"
+    exe.write_text("#!/bin/bash\nexit 1\n")
+    exe.chmod(0o755)
+    install = ENTRIES["install"]
+    file = folder / "equisymbol-glyphs.desktop"
+    install(folder, root, glyphs=True)
+    classic = file.read_bytes()
+    with pytest.raises(OSError):
+        install(folder, root, glyphs=True, follow=True)
+    assert file.read_bytes() == classic
+    (tools / "ilm-follow").hardlink_to(exe)
+    file.write_bytes(classic + b"# customized\n")
+    with pytest.raises(FileExistsError):
+        install(folder, root, glyphs=True, follow=True)
+    file.write_bytes(classic)
+    install(folder, root, glyphs=True, follow=True)
+    upgraded = file.read_text()
+    assert (
+        upgraded.startswith(classic.decode())
+        and f'Exec="{tools}/ilm-follow"' in upgraded
+    )
+    assert upgraded.count("[Desktop Action NextPage]") == 1
+    assert list(folder.iterdir()) == [file]
+    install(folder, root, glyphs=True)
+    install(folder, root, glyphs=True, follow=True)
+    assert file.read_text() == upgraded
+    install(folder, root, glyphs=True, remove=True)
+    assert not file.exists()
