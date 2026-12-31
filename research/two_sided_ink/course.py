@@ -68,7 +68,7 @@ def sources():
     return a, d
 
 
-def projection(palette, labels, docs):
+def projection(palette, labels, docs, diagnostic=()):
     assert (
         len(labels) == grid.N and labels[0] == 0 and len(set(labels.tolist())) == grid.N
     )
@@ -87,6 +87,10 @@ def projection(palette, labels, docs):
             for field in [record["passage"], *record["questions"]]:
                 yield [translate.get(ch, hole) for ch in field]
                 yield [key(ch) for ch in field]
+        for row in diagnostic:
+            chars = [palette.keys[i] for i in row]
+            yield [key(ch) for ch in chars]
+            yield [translate.get(ch, hole) for ch in chars]
 
     return new, Screen(held()), hole
 
@@ -101,7 +105,14 @@ def projected(pin):
     ) as inp:
         labels = inp["labels"].copy()
     a, d = sources()
-    table, screen, hole = projection(palette, labels, a + d)
+    # The 768 earlier strips enter the veto in both projections too.
+    base, m = old.fit.old, old.fit.m
+    record = base.read("material", old.s.hx.MATERIAL)
+    diagnostic = np.fromfile(
+        base.file(record, m.CODES), "<u2", offset=m.N * 24 * 2, count=2 * m.EXTRA * 24
+    ).reshape(-1, 24)
+    assert diagnostic.shape == (768, 24)
+    table, screen, hole = projection(palette, labels, a + d, diagnostic)
     assert len(screen.grams) > 0
     return course, table, screen, hole
 

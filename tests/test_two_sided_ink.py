@@ -142,3 +142,108 @@ def test_backoff_and_missing_adjacency(monkeypatch):
     )
     assert np.isclose(np.exp(scores[1, 1]), expected)
     assert np.array_equal(scores[1], counts.logits([0, 1, 1, 3, 4])[1])
+
+
+def test_group_selection_and_independent_draws(monkeypatch):
+    from research.two_sided_ink import emit as e, grade as grade, check as check
+
+    monkeypatch.setattr(e, "GROUPS", {k: 7 for k in e.GROUPS})
+    rows = []
+    for k, n in e.GROUPS.items():
+        for m in e.MODES:
+            for i in range(n):
+                for face in ("a", "b"):
+                    success = k != "displaced" and (m in ("dense", "product") or i == 1)
+                    events = [
+                        dict(
+                            exact=success,
+                            f1=float(success),
+                            delivered=True,
+                            readable=True,
+                            learned=False,
+                        )
+                        for _ in range(2)
+                    ]
+                    rows.append(
+                        dict(
+                            group=k,
+                            mode=m,
+                            i=i,
+                            view=face,
+                            events=events,
+                            changed=False,
+                            edits=int(not success),
+                            marks=20,
+                            seconds=0.0,
+                            opened=0.0,
+                            placed=None,
+                            replies=[m, m],
+                            both=success,
+                        )
+                    )
+    summary, diff = grade.effects(rows)
+    assert grade.decide(summary, diff)["selected"] == "product"
+    pairs = {(r["group"], r["mode"], r["i"], r["view"]): r for r in rows}
+    n, delta = check.estimates(pairs, summary, diff)
+    assert delta < 1e-11 and n == 168
+    assert check.text_credits("Lin Y.", ["Y. Lin"], "en") == (False, 1.0)
+    assert check.text_credits("写 字", ["写字"], "zh") == (True, 1.0)
+
+
+def test_styled_occurrence():
+    from research.two_sided_ink import grade
+
+    rec = {"passage": "前 后\n前后"}
+    frame = grade.centres(rec["passage"], "basic", True)
+    x, y = frame["boxes"][0]
+    e = {
+        "group": "story",
+        "view": "basic_original",
+        "events": [
+            dict(
+                stop="complete",
+                word=None,
+                answer={"text": "前"},
+                boxes=[[x - 1, y - 1, x + 1, y + 1]],
+            )
+        ]
+        * 2,
+    }
+    assert grade.placed(e, rec, [[(0, 1)], [(4, 5)]]) == [True, False]
+
+
+def test_labels_and_support():
+    from research.two_sided_ink import seal
+    from collections import Counter
+
+    v = np.zeros((4, 9), "<i4")
+    v[-1, 0] = -1
+    v[0, :5] = 2
+    v[1, :5] = 100
+    v[2, :5] = 137
+    v[1, 3] = 121
+    v[1, 7] = lens.LIMIT - 1
+    out = Counter()
+    seal.inspect(v.tobytes(), 137, out)
+    assert out["grid"] == 1 and out["dense_moves"] == 1
+    v[1, 7] = lens.LIMIT
+    with pytest.raises(AssertionError):
+        seal.inspect(v.tobytes(), 137, out)
+    v[1, 7] = 0
+    v[2, 1] = 138
+    with pytest.raises(AssertionError):
+        seal.inspect(v.tobytes(), 137, out)
+
+
+def test_real_camera_grid_shapes_and_reference_search():
+    from research.two_sided_ink import lines
+
+    gap = 8123
+    r = np.random.default_rng(73)
+    z = r.normal(size=(8, p.N)).astype("f4")
+    z[:, gap] = -np.inf
+    eyes = [r.normal(size=(8, k)).astype("f4") for k in (p.H, p.W)]
+    ids = r.integers(0, 4000, 8)
+    assert np.array_equal(
+        lines.exhaustive(ids, eyes, z, gap), lens.choose(ids, eyes, z, gap)
+    )
