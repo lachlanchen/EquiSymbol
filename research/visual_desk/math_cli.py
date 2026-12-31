@@ -114,7 +114,12 @@ def original(tag, pin, tmp):
             ] == held.dw.c.digest(page)
             assert device["hash_question"] == held.dw.c.digest(q)
             assert device["answer"] == actual["files"]["answer.eqg"] == item["packet"]
-            assert device["answer_png"] == actual["files"]["answer.png"] == item["png"]
+            assert device["answer_png"] == actual["files"]["answer.png"]
+            assert (
+                device["answer_framed"]
+                == actual["files"]["answer-framed.png"]
+                == item["png"]
+            )
         results.append(
             dict(
                 example=name,

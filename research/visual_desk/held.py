@@ -198,6 +198,12 @@ def check_math(probe, folder):
         a = [(r["start"], r["stop"]) for r in res["locations"]]
         b = [(r["start"], r["stop"]) for r in gold["operands"]]
         assert probe.down("EQG") == b64decode(res["blobs"][bits["answer"]])
+        # The experiment archived a lossless PNG with rulers. The browser
+        # exposes that file and a separate unframed display of the same ink.
+        framed = res["strips"]["answer"]["framed"]
+        for title, key in (("PNG", bits["answer_png"]), ("Framed PNG", framed)):
+            blob = probe.down(title)
+            assert sha(blob) == key and blob == b64decode(res["blobs"][key])
         probe.snap(folder / (label + ".png"))
         entries.append(
             dict(
@@ -205,7 +211,8 @@ def check_math(probe, folder):
                 **bits,
                 gpu=item["packet"],
                 packet_matches=bits["answer"] == item["packet"],
-                png_matches=bits["answer_png"] == item["png"],
+                answer_framed=framed,
+                png_matches=framed == item["png"],
                 action_matches=item["status"] == res["action"],
                 location_matches=a == b,
                 hash_page=dw.c.digest(p),
