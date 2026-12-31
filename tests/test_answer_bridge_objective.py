@@ -106,3 +106,24 @@ def test_first_refusal_is_terminal():
 
     a, b, d = read_pair(SimpleNamespace(read=read), 1, "?", 2, "", "")
     assert calls == [1] and a[0].answer is None and b is d is None
+
+
+def test_restore_original_direct_value_targets_keeps_the_windows():
+    from research.answer_bridge.learning import restore_expression_labels
+    from research.return_value.learning import Printed
+    import numpy as np
+
+    lesson = Printed.__new__(Printed)
+    a = np.array([[3, 2], [9, 4]], dtype="i4")
+    lesson.labels = a
+    lesson.device = "cpu"
+    lesson.expressions = torch.tensor([[4, 1], [4, 0]])
+    lesson.target = torch.tensor([[3, 3], [9, 4]])
+    with pytest.raises(ValueError):
+        restore_expression_labels(lesson)
+    assert lesson.labels is a
+    lesson.target = torch.as_tensor(a, dtype=torch.long)
+    restore_expression_labels(lesson)
+    assert lesson.window_targets is a
+    q = SimpleNamespace(documents=[1, 0])
+    assert lesson.labels(q).tolist() == [[4, 0], [4, 1]]

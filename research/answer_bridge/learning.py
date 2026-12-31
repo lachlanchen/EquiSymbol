@@ -159,12 +159,30 @@ class Books(prior.Books):
         return out
 
 
+def restore_expression_labels(lesson):
+    """Apply the same fourth-task restore as return_value.printed_targets.
+
+    The incoming batch builder has a host array named 'labels' that
+    shadows Printed.labels. Keep the array alongside its device tensor.
+    """
+    if not isinstance(lesson, incoming.Printed):
+        raise TypeError("Expected the original printed-value lesson")
+    windows = vars(lesson)["labels"]
+    if not isinstance(windows, np.ndarray) or not torch.equal(
+        lesson.target.cpu(), torch.as_tensor(windows, dtype=torch.long)
+    ):
+        raise ValueError("Window targets changed before rehearsal")
+    lesson.window_targets = vars(lesson).pop("labels")
+    assert callable(lesson.labels)
+
+
 def schedule(pin):
     doc = s.read("course", pin)
     assert doc["verified"]
     for k in doc["files"]:
         s.file(doc, k)
     base, steps, source = incoming.schedule(s.REHEARSAL)
+    restore_expression_labels(base[3])
     r = random.Random(s.SEED)
     # Sampling without replacement is over the former updates. A former course
     # may have visited the same item on more than one update.
@@ -179,6 +197,10 @@ def schedule(pin):
     ]
     assert min(counts) > 0 and counts[4] == 2 * counts[5]
     assert counts[5] == lessons[5].n * s.EPOCHS
+    assert (
+        old.digest(plan)
+        == "d53d7822d31f4f7eb8f0e5bda374341e4788c330c68cc7def209ef7b1f8850a5"
+    )
     return (
         lessons,
         plan,
@@ -289,6 +311,7 @@ def dependencies():
         *[s.R / v for v in ("train.py", "learning.py")],
         s.path("course"),
         "research/return_value/learning.py",
+        "research/return_value/printed_targets.py",
         "research/return_value/study.py",
         "research/reading_quantities/learning.py",
         "research/reading_quantities/study.py",
