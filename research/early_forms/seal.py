@@ -85,11 +85,33 @@ def inspect(scores, names, observed, z, used):
     return 1
 
 
+def restore_channels(reader, cells, recorded):
+    """Use the actual optical batch width, preserving every recorded score."""
+    width = len(cells)
+    if width not in (1, 2):
+        raise ValueError("Expected one or two drawings")
+    strip, measures, p = reader.observe(cells)
+    assert strip == cells and p.shape == (3, width, recorded.shape[-1])
+    # The collection recorded the last cell of *each* prefix, not the
+    # first cell from within the longer optical batch.
+    assert np.array_equal(p[:, -1], recorded[width - 1, :3])
+    assert np.array_equal(
+        reader.later(measures), recorded[width - 1, 3 + PROBES.index("column")]
+    )
+    drift = 0.0
+    if width == 2:
+        assert np.array_equal(p[1:, 0], recorded[0, 1:3])
+        drift = float(np.abs(p[0, 0] - recorded[0, 0]).max())
+    return p, drift
+
+
 def audit(writer):
     f = t.read("fit", writer["fit"])
     labels = c.read(t.file(f, t.MODEL))
     _, book = directory.get(t.INDEX)
     names = sorted(set(labels["labels"]) | set(book.names))
+    reader = ink.Reader.load(t.file(f, t.MODEL), f["files"][t.MODEL])
+    assert tuple(names) == reader.names
     weights = [np.array(f["fits"][k]["weights"]) for k in ("student", "shuffle")]
     assert weights[0].tolist() == labels["weights"]
     roster = t.read("roster", f["roster"])
@@ -101,6 +123,9 @@ def audit(writer):
     totals = Counter()
     used = set()
     diff = 0.0
+    batch_peak = 0.0
+    batch_changes = 0
+    spaces = Counter()
     with ZipFile(t.file(writer, t.MEDIA)) as z:
         for i, row in enumerate(records):
             src = entries[i]
@@ -127,7 +152,9 @@ def audit(writer):
                     totals["returned_" + key] += 1
                     totals["new_shapes"] += packet["source"]["unknown"]
                     totals["drawings"] += s
-                    p = laws[i, :s, :3].transpose(1, 0, 2)
+                    p, drift = restore_channels(reader, cells, laws[i])
+                    batch_changes += int(drift > 0.0)
+                    batch_peak = max(batch_peak, drift)
                     diff = max(
                         diff, float(competition(p, weights, laws[i, s - 1, 3:-1]))
                     )
@@ -143,11 +170,20 @@ def audit(writer):
                         scores = laws[i, s - 1, 3 + PROBES.index(k)]
                     totals["replies"] += inspect(scores, names, arm, z, used)
                     totals["requested"] += 1
+                    if arm["suggestions"] and arm["suggestions"][0]["text"] == " ":
+                        spaces[k] += 1
         assert len(used) == len(z.namelist()) == writer["media"] and used == set(
             z.namelist()
         )
     assert totals["requested"] == 144 * 2 * 7
-    return dict(physical=totals, law_error=diff, objects=len(used))
+    return dict(
+        physical=totals,
+        law_error=diff,
+        objects=len(used),
+        blank=spaces,
+        batch_peak=batch_peak,
+        batch_changes=batch_changes,
+    )
 
 
 def main(pin):
