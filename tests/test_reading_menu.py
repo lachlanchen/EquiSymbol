@@ -35,17 +35,29 @@ def test_entry_cleanup(tmp_path):
     exe = root / "tools/ilm-open"
     exe.write_text('#!/bin/sh\n[ "$1" = --lines ] && [ "$2" = --url-only ]\n')
     exe.chmod(0o755)
+    for sibling in ("ilm-daily", "ilm-glyphs"):
+        (exe.parent / sibling).hardlink_to(exe)
     install = ENTRIES["install"]
+    install(folder, root, glyphs=True)
+    shortcut = folder / "equisymbol-glyphs.desktop"
+    assert f'Exec="{exe.parent}/ilm-glyphs"' in shortcut.read_text()
+    assert list(folder.iterdir()) == [shortcut]
+    install(folder, root, remove=True, glyphs=True)
+    install(folder, root, daily=True)
+    assert list(folder.iterdir()) == [folder / "equisymbol-daily.desktop"]
+    install(folder, root, remove=True, daily=True)
+    with pytest.raises(ValueError):
+        install(folder, root, daily=True, glyphs=True)
     install(folder, root)
     install(folder, root)
-    assert len(list(folder.iterdir())) == 2
+    assert len(list(folder.iterdir())) == 4
     f = folder / "equisymbol-lines.desktop"
     assert f'Exec="{exe}" --lines' in f.read_text()
     t = f.read_text()
     f.write_text("User override")
     with pytest.raises(FileExistsError):
         install(folder, root, True)
-    assert f.read_text() == "User override" and len(list(folder.iterdir())) == 2
+    assert f.read_text() == "User override" and len(list(folder.iterdir())) == 4
     f.write_text(t)
     install(folder, root, True)
     assert not list(folder.iterdir())

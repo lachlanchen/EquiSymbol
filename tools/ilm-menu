@@ -12,12 +12,29 @@ EDITION = "X-EquiSymbol-Source="
 
 
 def make(root, kind):
-    entry = root / ("tools/ilm-daily" if kind == "daily" else "tools/ilm-open")
-    if not os.access(entry, os.X_OK):
-        raise OSError("Missing executable " + str(entry))
+    entry = root / {"daily": "tools/ilm-daily", "glyphs": "tools/ilm-glyphs"}.get(
+        kind, "tools/ilm-open"
+    )
     exe = os.fspath(entry)
     if any(c in exe for c in '\t\n\r%"\x00\\$') or chr(96) in exe:
         raise ValueError("Unsupported path for a menu entry.")
+    if not os.access(entry, os.X_OK):
+        raise OSError("Missing executable " + str(entry))
+    if kind == "glyphs":
+        return f"""[Desktop Entry]
+Type=Application
+Name=EquiSymbol Visual Reader
+Name[zh_CN]=EquiSymbol 字形阅读器
+Name[zh_TW]=EquiSymbol 字形閱讀器
+Comment=Ask about a passage or an image, inspect the ink and reuse the answer. Keep the terminal open.
+Comment[zh_CN]=阅读段落和图片，查看字形并重复使用答案。使用时请保持终端打开。
+Exec="{exe}"
+Icon=accessories-dictionary
+Categories=Education;Languages;
+Keywords=EquiSymbol;ILM;glyphs;page;image;reader;
+Terminal=true
+{EDITION}{exe}
+"""
     if kind == "daily":
         return f"""[Desktop Entry]
 Type=Application
@@ -62,9 +79,17 @@ Terminal=true
 """
 
 
-def install(folder, root, remove=False, daily=False):
+def install(folder, root, remove=False, daily=False, glyphs=False):
     links = {}
-    kinds = ("daily",) if daily else ("desk", "lines", "daily")
+    if daily and glyphs:
+        raise ValueError("Select one entry or use the full menu.")
+    kinds = (
+        ("daily",)
+        if daily
+        else ("glyphs",)
+        if glyphs
+        else ("desk", "lines", "daily", "glyphs")
+    )
     for kind in kinds:
         f = folder / f"equisymbol-{kind}.desktop"
         s = make(root, kind)
@@ -96,9 +121,13 @@ if __name__ == "__main__":
         action="store_true",
         help="Only remove links created by this installer.",
     )
-    p.add_argument(
+    subset = p.add_mutually_exclusive_group()
+    subset.add_argument(
+        "--glyphs", action="store_true", help="Only install the visual reader."
+    )
+    subset.add_argument(
         "--daily", action="store_true", help="Only install EquiSymbol Daily."
     )
     a = p.parse_args()
     base = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share"
-    install(Path(base) / "applications", ROOT, a.remove, a.daily)
+    install(Path(base) / "applications", ROOT, a.remove, a.daily, a.glyphs)
