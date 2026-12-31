@@ -1,0 +1,306 @@
+<link rel="stylesheet" href="/lens.css" />
+<svg
+  aria-hidden="true"
+  width="0"
+  height="0"
+  class="sprites"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <symbol id="book" viewBox="0 0 24 24">
+    <path
+      d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15M5 9h4M5 13h4M15 9h4M15 13h4"
+    />
+  </symbol>
+  <symbol id="arr" viewBox="0 0 24 24">
+    <path d="M4 12h15m-6-6 6 6-6 6" />
+  </symbol>
+  <symbol id="upload" viewBox="0 0 24 24">
+    <path d="M12 4v12m-5-7 5-5 5 5M4 15v5h16v-5" />
+  </symbol>
+  <symbol id="focus" viewBox="0 0 24 24">
+    <path
+      d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M6 12c4-6 8-6 12 0-4 6-8 6-12 0Z"
+    />
+    <circle cx="12" cy="12" r="1" />
+  </symbol>
+  <symbol id="reset" viewBox="0 0 24 24">
+    <path d="M4 4v6h6m-6 0a8 8 0 1 1 1 7" />
+  </symbol>
+  <symbol id="down" viewBox="0 0 24 24">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+  </symbol>
+  <symbol id="copy" viewBox="0 0 24 24">
+    <rect x="8" y="8" width="12" height="13" rx="2" />
+    <path d="M15 5V3H4v12h1" />
+  </symbol>
+  <symbol id="chat" viewBox="0 0 24 24">
+    <path
+      d="M5 18V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-7l-5 3zM9 9h8m-8 4h4"
+    />
+  </symbol>
+  <symbol id="stop" viewBox="0 0 24 24">
+    <rect x="6" y="6" width="12" height="12" fill="currentColor" rx="2" />
+  </symbol>
+</svg>
+<dialog id="window" aria-label="EquiSymbol">
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+          <rect
+            x="1"
+            y="1"
+            width="34"
+            height="34"
+            rx="10"
+            fill="#124c46"
+            stroke="none"
+          />
+          <path
+            d="M8 10h6l4 3 4-3h6v15h-6l-4 2-4-2H8z"
+            stroke="#fff"
+            fill="none"
+            stroke-width="1.65"
+          />
+          <path
+            d="M11.5 15h3m-3 4h3m7-4h3m-3 4h3m-6.5-5v12"
+            stroke="#f4b762"
+            stroke-width="1.65"
+          /></svg
+        >EquiSymbol
+      </div>
+      <span class="local"
+        ><i></i><span data-t="local">On this device</span></span
+      >
+      <nav>
+        <button id="lang">中文</button>
+        <button id="clear">
+          <svg><use href="#reset" /></svg><span data-t="clear"></span>
+        </button>
+        <button id="back" hidden>
+          <svg><use href="#chat" /></svg><span data-t="chat"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1 data-t="title"></h1>
+        <p data-t="line"></p>
+      </div>
+      <label id="switch"
+        ><span data-t="reader"></span
+        ><select id="model"></select
+      ></label>
+    </div>
+    <div class="layout">
+      <section class="leaf input" aria-labelledby="passage">
+        <div class="section-heading">
+          <h2 id="passage">
+            <svg><use href="#book" /></svg><span data-t="page"></span>
+          </h2>
+          <button id="example" class="sample" data-t="example"></button>
+        </div>
+        <div id="paper"></div>
+        <div class="section-heading second">
+          <h2 id="ask-label" data-t="question"></h2>
+          <button id="next" class="sample" hidden data-t="next"></button>
+        </div>
+        <div id="askbox"></div>
+        <div id="antecedent" hidden>
+          <label
+            ><input type="checkbox" id="follow" checked /><span
+              data-t="follow"
+            ></span
+          ></label>
+          <span id="last"></span>
+        </div>
+        <button id="submit" class="go" disabled>
+          <span data-t="submit"></span><svg><use href="#arr" /></svg>
+        </button>
+        <p id="purpose" class="fine"></p>
+        <button id="carry" hidden>
+          <svg><use href="#chat" /></svg><span data-t="toChat"></span>
+        </button>
+        <div id="warning" role="alert" hidden></div>
+      </section>
+      <section
+        id="output"
+        class="leaf output"
+        tabindex="-1"
+        aria-labelledby="answer-title"
+      >
+        <div class="section-heading">
+          <h2 id="answer-title">
+            <svg><use href="#focus" /></svg><span data-t="answer"></span>
+          </h2>
+          <span class="tag" id="method"></span>
+        </div>
+        <div id="waiting">
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="0 0 348 138" width="348" height="138" fill="none">
+              <path d="M1 112H347" stroke="#dce4db" stroke-dasharray="2 6" />
+              <g transform="rotate(-7 108 76)">
+                <rect
+                  x="51"
+                  y="27"
+                  width="109"
+                  height="91"
+                  rx="6"
+                  fill="#ebe8dc"
+                  stroke="#cfcabc"
+                />
+                <rect
+                  x="58"
+                  y="19"
+                  width="109"
+                  height="91"
+                  rx="6"
+                  fill="#fff"
+                  stroke="#a8bab2"
+                />
+                <path
+                  d="M72 36h44M72 47h77M72 57h70M72 80h80M72 90h38"
+                  stroke="#b1c6bb"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="69"
+                  y="61"
+                  width="48"
+                  height="14"
+                  rx="3"
+                  fill="#f9dfad"
+                />
+                <path
+                  d="M74 68h6m6 0h11m5 0h9m12 0h19"
+                  stroke="#357469"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </g>
+              <path
+                d="M130 69h65l-4-4m4 4-4 4"
+                stroke="#4b8476"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <g fill="#fff" stroke="#a8bab2">
+                <rect x="209" y="51" width="34" height="37" rx="4" />
+                <rect x="248" y="51" width="34" height="37" rx="4" />
+                <rect x="287" y="51" width="34" height="37" rx="4" />
+              </g>
+              <path
+                d="M218 78l8-18 8 18m-13-6h10m25-7h19m-15-6v19m11-19v19m-11-7h11m-11 7h11m26-4 4 4 10-14"
+                stroke="#166054"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M210 96h110"
+                stroke="#d49a43"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <h3 data-t="empty"></h3>
+          <p data-t="emptyNote"></p>
+          <button id="try" class="quiet">
+            <span data-t="try"></span><svg><use href="#arr" /></svg>
+          </button>
+        </div>
+        <div id="progress" hidden>
+          <span class="spinner"></span>
+          <h3 id="state" aria-live="polite"></h3>
+        </div>
+        <div id="result" hidden>
+          <div id="ink" class="strip"></div>
+          <div class="caption">
+            <span id="transcript"></span
+            ><button id="copy">
+              <svg><use href="#copy" /></svg><span data-t="copy"></span>
+            </button>
+          </div>
+          <p class="fine" id="notes"></p>
+          <div class="reuse">
+            <button id="usepage" data-t="asPage"></button>
+            <button id="usequestion" data-t="asQuestion"></button>
+            <button id="talk" hidden data-t="inChat"></button>
+          </div>
+          <div class="divider"></div>
+          <div class="section-heading inspect">
+            <h2 data-t="inspect"></h2>
+            <select id="plane" aria-label="Glyph stream"></select>
+          </div>
+          <div class="toolbar">
+            <div id="legend"></div>
+            <span class="zoom">
+              <button id="less" aria-label="Zoom out">−</button
+              ><button id="reset" aria-label="Fit">100%</button
+              ><button id="more" aria-label="Zoom in">+</button>
+            </span>
+          </div>
+          <div class="viewport" id="viewport">
+            <div id="sheet">
+              <img id="pageimg" alt="" /><canvas
+                id="overlay"
+                aria-label="Glyph coordinates"
+              ></canvas>
+            </div>
+          </div>
+          <div id="probe">
+            <canvas id="tile" width="120" height="120"></canvas>
+            <div>
+              <div id="address"></div>
+              <div id="coords"></div>
+            </div>
+            <div class="step">
+              <button id="before" aria-label="Previous mark">‹</button
+              ><button id="after" aria-label="Next mark">›</button>
+            </div>
+          </div>
+          <p class="fine" id="finding"></p>
+          <div class="cliptools">
+            <button id="begin">Select marks</button>
+            <details id="readback">
+              <summary></summary>
+              <p></p>
+            </details>
+          </div>
+          <section id="rulerbar" hidden>
+            <div class="section-heading">
+              <span id="clipline"></span
+              ><button id="makeclip" data-t="makeclip"></button>
+            </div>
+            <div id="clipok" hidden>
+              <div id="peek"></div>
+              <div class="reuse">
+                <button id="clipp" data-t="asPage"></button
+                ><button id="clipq" data-t="asQuestion"></button
+                ><a id="downclip">EQG ↓</a>
+              </div>
+            </div>
+          </section>
+          <div class="divider"></div>
+          <div class="section-heading save">
+            <strong data-t="save"></strong
+            ><select id="export" aria-label="Export stream"></select>
+          </div>
+          <div id="links"></div>
+          <details id="details">
+            <summary data-t="details"></summary>
+            <pre id="receipt"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span data-t="footer"></span
+      ><span>EquiSymbol · <b data-t="native"></b></span>
+    </footer>
+  </main>
+</dialog>

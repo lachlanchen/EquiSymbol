@@ -1,0 +1,47 @@
+#!/bin/bash
+# One foreground process. The browser never starts a separate inference worker.
+set -euo pipefail
+umask 077
+root="$(dirname "$(dirname "$(readlink -f "$0")")")"
+cd "$root"
+export PATH="$HOME/miniconda3/bin:/usr/local/cuda-13.0/bin:/usr/local/bin:/usr/bin:/bin"
+export CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false RAYON_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+unset PYTHONPATH PYTHONHOME WORLD_SIZE LOCAL_RANK
+run=()
+if [[ -x "$HOME/.local/bin/with-current-nvidia" ]]; then
+    run+=("$HOME/.local/bin/with-current-nvidia")
+fi
+check=0
+mem=10G
+for arg in "$@"; do
+    case $arg in -h|--help|--check) check=1 ;; --writer|--writer=*) mem=20G ;; esac
+done
+if [[ "$mem" == 10G ]]; then
+    run=()
+    export CUDA_VISIBLE_DEVICES=-1
+fi
+if (( check )); then
+    run=()
+    export CUDA_VISIBLE_DEVICES=-1
+    prefix=()
+else
+    {
+      free -h
+      tmux list-sessions -F '#S' 2>/dev/null | grep -Ei '^(ilm|equisymbol|radial)' || :
+      ps -e -o pid=,comm= | awk '$2 ~ /^(python|lean|Xvfb|x11vnc|websockify|qemu)/ { print $1 }' | while read -r pid; do
+        case "$(readlink "/proc/$pid/cwd" || :)" in
+          "$root"*|"$HOME"/ProjectsLFS/ImagizedLanguageModel*) echo "project $pid $(cat "/proc/$pid/comm" 2>/dev/null || :)" ;;
+        esac
+      done
+      echo "Desktop ports in use $(ss -lntH | awk '{print $4}' | grep -Ec ':(59|60|61)..$' || :)"
+    } >&2
+    prefix=(systemd-run --quiet --user --scope -p MemoryMax="$mem" -p MemorySwapMax=0)
+fi
+exec "${prefix[@]}" "${run[@]}" taskset -c 10 "$HOME/miniconda3/bin/python" -uIB -c 'import site,sys
+sys.path.insert(sys.path.index(site.getsitepackages()[0]),site.getusersitepackages())
+sys.path.insert(0,sys.argv.pop(1))
+sys.argv[0]="ilm-glyphs"
+from equisymbol.day.visual import main
+sys.exit(main())' "$root" "$@"
