@@ -1,0 +1,874 @@
+{
+  "bindings": {
+    "equisymbol/responsive_page.py": "26b0b2586c68ca76515f6ee7458c4c6ea16104e288b6722dbe670cce009c0ed1",
+    "evidence/stream-v1/retained-answers/kernel.json": "2e5bdb812547f4f510a797ec0e2decb84d8d5c8bc846e27c3b210929ef04cc1a",
+    "evidence/stream-v1/retained-answers/law.md": "ae4f3f25847331902a2e84c24827f4a100d09b88a29e40ad278cd484f09b4685",
+    "evidence/stream-v1/retained-answers/protocol.md": "373a225bdf2450c0359a19eeaca439f3112dc2412429935d7f931f3f39f5422e",
+    "research/answer_address/calibrate.py": "69364e9efcfb7965d1404f3d6c507ef948806ab4d4d3bb8a3ac84a1a00ae3a17",
+    "research/answer_address/study.py": "87f75eea29e78c0412c8a0889af277b65a606086d684ca4150a76844f35e3ce5",
+    "research/continuing_ink/grade.py": "aea86702422f8fa0b00557cfd33d081bad89d047771d4686710e3418420306a2",
+    "research/formal/RetainedAnswers.lean": "bf03b3b37111ccfaf49134d895deb149dd3e8c2dc7a2780e39ad484997615f8c",
+    "research/paired_refusal/movies.py": "e47be54431177d366a7e5f901685538378d82125520e91928cb0364e7c214ef8",
+    "research/paired_refusal/policy.py": "9780a775cb6cfac97053eb7836fb4f1af1f542ccd09b23a2ee02bf1d1d3fbd0f",
+    "research/paired_refusal/stories.py": "a391afc57f5c41c3ef92ac5491f7886bdba5b5931da883c1f63adb61ec5acf51",
+    "research/paired_refusal/study.py": "b3d1e96d7067c373f5e43049d23ee8220b42a7a3179ea043149a2b6fd79a67d3",
+    "research/retained_answers/__init__.py": "ac0928c322116efdf047389c6588a715d14b7bf839d4565b2b363240489d35e3",
+    "research/retained_answers/film_score.py": "213c7393de79d0e6236ddb9949ecf4bd5e93f04ff5188ae3695fcd4718ab8194",
+    "research/retained_answers/movies.py": "6dfdd41c05184f2d03255c89e21c76e299afe06ff77fbba1764612911026099a",
+    "research/retained_answers/policy.py": "f3a5943af1b717317e940551d8d5da442a786ca8c2e06624edb0f09e1922a02c",
+    "research/retained_answers/study.py": "8850ea969ad4fcc1c695b8ca81317c8fd154d77d65442d84a9945fe2674b693a",
+    "research/retained_answers/survey.py": "a5e4b2e96dc6a8e3ae94532e0f7f03f598cf4b49a7ecccc895e06a335d2cfbcd",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "tests/test_retained_answers.py": "ea76e0ff6927e71ee7dae4a4cb691ce633dee8e2005ffded019e5652cfa91601"
+  },
+  "comparisons": {
+    "constrained": {
+      "pictured_all": {
+        "estimates": {
+          "answer": {
+            "change": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "page": [
+              0.3088235294117647,
+              0.19696969696969696,
+              0.4264705882352941
+            ],
+            "paired": [
+              0.3088235294117647,
+              0.19696969696969696,
+              0.4264705882352941
+            ]
+          },
+          "both": {
+            "change": [
+              0.014705882352941166,
+              0.0,
+              0.046153846153846156
+            ],
+            "page": [
+              0.08823529411764706,
+              0.028985507246376812,
+              0.15714285714285714
+            ],
+            "paired": [
+              0.10294117647058823,
+              0.0410958904109589,
+              0.17647058823529413
+            ]
+          },
+          "refusal": {
+            "change": [
+              0.05882352941176472,
+              0.014084507042253502,
+              0.11940298507462682
+            ],
+            "page": [
+              0.25,
+              0.14925373134328357,
+              0.3582089552238806
+            ],
+            "paired": [
+              0.3088235294117647,
+              0.19718309859154928,
+              0.4264705882352941
+            ]
+          }
+        },
+        "films": 43,
+        "questions": 68,
+        "totals": {
+          "page": {
+            "answer": 21,
+            "any_answer": 66,
+            "both": 6,
+            "declined_both": 1,
+            "failed_views": 2,
+            "failure": 2,
+            "refusal": 17,
+            "wrong_answer": 51,
+            "wrong_decline": 3
+          },
+          "paired": {
+            "answer": 21,
+            "any_answer": 65,
+            "both": 7,
+            "declined_both": 2,
+            "failed_views": 2,
+            "failure": 2,
+            "refusal": 21,
+            "wrong_answer": 47,
+            "wrong_decline": 4
+          }
+        },
+        "transitions": {
+          "00": 61,
+          "01": 1,
+          "11": 6
+        }
+      },
+      "pictured_first": {
+        "estimates": {
+          "answer": {
+            "change": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "page": [
+              0.3442622950819672,
+              0.2222222222222222,
+              0.46875
+            ],
+            "paired": [
+              0.3442622950819672,
+              0.2222222222222222,
+              0.46875
+            ]
+          },
+          "both": {
+            "change": [
+              0.016393442622950824,
+              0.0,
+              0.051724137931034475
+            ],
+            "page": [
+              0.09836065573770492,
+              0.03278688524590164,
+              0.1746031746031746
+            ],
+            "paired": [
+              0.11475409836065574,
+              0.046875,
+              0.1935483870967742
+            ]
+          },
+          "refusal": {
+            "change": [
+              0.0655737704918033,
+              0.015873015873015872,
+              0.12903225806451613
+            ],
+            "page": [
+              0.2786885245901639,
+              0.16417910447761194,
+              0.3939393939393939
+            ],
+            "paired": [
+              0.3442622950819672,
+              0.2222222222222222,
+              0.46551724137931033
+            ]
+          }
+        },
+        "films": 41,
+        "questions": 61,
+        "totals": {
+          "page": {
+            "answer": 21,
+            "any_answer": 59,
+            "both": 6,
+            "declined_both": 1,
+            "failed_views": 2,
+            "failure": 2,
+            "refusal": 17,
+            "wrong_answer": 44,
+            "wrong_decline": 2
+          },
+          "paired": {
+            "answer": 21,
+            "any_answer": 58,
+            "both": 7,
+            "declined_both": 2,
+            "failed_views": 2,
+            "failure": 2,
+            "refusal": 21,
+            "wrong_answer": 40,
+            "wrong_decline": 3
+          }
+        },
+        "transitions": {
+          "00": 54,
+          "01": 1,
+          "11": 6
+        }
+      },
+      "pictured_second": {
+        "estimates": null,
+        "films": 5,
+        "questions": 7,
+        "totals": {
+          "page": {
+            "answer": 0,
+            "any_answer": 7,
+            "both": 0,
+            "declined_both": 0,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 0,
+            "wrong_answer": 7,
+            "wrong_decline": 1
+          },
+          "paired": {
+            "answer": 0,
+            "any_answer": 7,
+            "both": 0,
+            "declined_both": 0,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 0,
+            "wrong_answer": 7,
+            "wrong_decline": 1
+          }
+        },
+        "transitions": {
+          "00": 7
+        }
+      },
+      "typed_all": {
+        "estimates": {
+          "answer": {
+            "change": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "page": [
+              0.4411764705882353,
+              0.3188405797101449,
+              0.5588235294117647
+            ],
+            "paired": [
+              0.4411764705882353,
+              0.3188405797101449,
+              0.5588235294117647
+            ]
+          },
+          "both": {
+            "change": [
+              0.01470588235294118,
+              0.0,
+              0.046153846153846156
+            ],
+            "page": [
+              0.1323529411764706,
+              0.059679543459174735,
+              0.2112676056338028
+            ],
+            "paired": [
+              0.14705882352941177,
+              0.07246376811594203,
+              0.22727272727272727
+            ]
+          },
+          "refusal": {
+            "change": [
+              0.0735294117647059,
+              0.015384615384615385,
+              0.13846153846153847
+            ],
+            "page": [
+              0.23529411764705882,
+              0.1323529411764706,
+              0.34782608695652173
+            ],
+            "paired": [
+              0.3088235294117647,
+              0.2028985507246377,
+              0.417910447761194
+            ]
+          }
+        },
+        "films": 43,
+        "questions": 68,
+        "totals": {
+          "page": {
+            "answer": 30,
+            "any_answer": 67,
+            "both": 9,
+            "declined_both": 1,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 16,
+            "wrong_answer": 52,
+            "wrong_decline": 1
+          },
+          "paired": {
+            "answer": 30,
+            "any_answer": 67,
+            "both": 10,
+            "declined_both": 1,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 21,
+            "wrong_answer": 47,
+            "wrong_decline": 2
+          }
+        },
+        "transitions": {
+          "00": 58,
+          "01": 1,
+          "11": 9
+        }
+      },
+      "typed_first": {
+        "estimates": {
+          "answer": {
+            "change": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "page": [
+              0.47540983606557374,
+              0.34545454545454546,
+              0.6065573770491803
+            ],
+            "paired": [
+              0.47540983606557374,
+              0.34545454545454546,
+              0.6065573770491803
+            ]
+          },
+          "both": {
+            "change": [
+              0.01639344262295081,
+              0.0,
+              0.05084745762711865
+            ],
+            "page": [
+              0.14754098360655737,
+              0.06666666666666667,
+              0.23728813559322035
+            ],
+            "paired": [
+              0.16393442622950818,
+              0.08196721311475409,
+              0.25396825396825395
+            ]
+          },
+          "refusal": {
+            "change": [
+              0.08196721311475408,
+              0.017241379310344862,
+              0.15254237288135591
+            ],
+            "page": [
+              0.26229508196721313,
+              0.15,
+              0.3846491228070171
+            ],
+            "paired": [
+              0.3442622950819672,
+              0.22950819672131148,
+              0.4603174603174603
+            ]
+          }
+        },
+        "films": 41,
+        "questions": 61,
+        "totals": {
+          "page": {
+            "answer": 29,
+            "any_answer": 60,
+            "both": 9,
+            "declined_both": 1,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 16,
+            "wrong_answer": 45,
+            "wrong_decline": 1
+          },
+          "paired": {
+            "answer": 29,
+            "any_answer": 60,
+            "both": 10,
+            "declined_both": 1,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 21,
+            "wrong_answer": 40,
+            "wrong_decline": 1
+          }
+        },
+        "transitions": {
+          "00": 51,
+          "01": 1,
+          "11": 9
+        }
+      },
+      "typed_second": {
+        "estimates": null,
+        "films": 5,
+        "questions": 7,
+        "totals": {
+          "page": {
+            "answer": 1,
+            "any_answer": 7,
+            "both": 0,
+            "declined_both": 0,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 0,
+            "wrong_answer": 7,
+            "wrong_decline": 0
+          },
+          "paired": {
+            "answer": 1,
+            "any_answer": 7,
+            "both": 0,
+            "declined_both": 0,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 0,
+            "wrong_answer": 7,
+            "wrong_decline": 1
+          }
+        },
+        "transitions": {
+          "00": 7
+        }
+      }
+    },
+    "previous": {
+      "pictured_all": {
+        "estimates": {
+          "answer": {
+            "change": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "page": [
+              0.3088235294117647,
+              0.19696969696969696,
+              0.4264705882352941
+            ],
+            "paired": [
+              0.3088235294117647,
+              0.19696969696969696,
+              0.4264705882352941
+            ]
+          },
+          "both": {
+            "change": [
+              0.058823529411764705,
+              0.014084507042253523,
+              0.11940298507462686
+            ],
+            "page": [
+              0.08823529411764706,
+              0.028985507246376812,
+              0.15714285714285714
+            ],
+            "paired": [
+              0.14705882352941177,
+              0.07246376811594203,
+              0.22857142857142856
+            ]
+          },
+          "refusal": {
+            "change": [
+              0.25,
+              0.14285714285714288,
+              0.3623188405797101
+            ],
+            "page": [
+              0.25,
+              0.14925373134328357,
+              0.3582089552238806
+            ],
+            "paired": [
+              0.5,
+              0.373134328358209,
+              0.6231884057971014
+            ]
+          }
+        },
+        "films": 43,
+        "questions": 68,
+        "totals": {
+          "page": {
+            "answer": 21,
+            "any_answer": 66,
+            "both": 6,
+            "declined_both": 1,
+            "failed_views": 2,
+            "failure": 2,
+            "refusal": 17,
+            "wrong_answer": 51,
+            "wrong_decline": 3
+          },
+          "paired": {
+            "answer": 21,
+            "any_answer": 59,
+            "both": 10,
+            "declined_both": 8,
+            "failed_views": 2,
+            "failure": 2,
+            "refusal": 34,
+            "wrong_answer": 34,
+            "wrong_decline": 10
+          }
+        },
+        "transitions": {
+          "00": 58,
+          "01": 4,
+          "11": 6
+        }
+      },
+      "pictured_first": {
+        "estimates": {
+          "answer": {
+            "change": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "page": [
+              0.3442622950819672,
+              0.2222222222222222,
+              0.46875
+            ],
+            "paired": [
+              0.3442622950819672,
+              0.2222222222222222,
+              0.46875
+            ]
+          },
+          "both": {
+            "change": [
+              0.06557377049180327,
+              0.015625,
+              0.13114754098360654
+            ],
+            "page": [
+              0.09836065573770492,
+              0.03278688524590164,
+              0.1746031746031746
+            ],
+            "paired": [
+              0.16393442622950818,
+              0.08196721311475409,
+              0.25396825396825395
+            ]
+          },
+          "refusal": {
+            "change": [
+              0.2622950819672132,
+              0.15384615384615385,
+              0.380952380952381
+            ],
+            "page": [
+              0.2786885245901639,
+              0.16417910447761194,
+              0.3939393939393939
+            ],
+            "paired": [
+              0.5409836065573771,
+              0.4098360655737705,
+              0.6716476212686567
+            ]
+          }
+        },
+        "films": 41,
+        "questions": 61,
+        "totals": {
+          "page": {
+            "answer": 21,
+            "any_answer": 59,
+            "both": 6,
+            "declined_both": 1,
+            "failed_views": 2,
+            "failure": 2,
+            "refusal": 17,
+            "wrong_answer": 44,
+            "wrong_decline": 2
+          },
+          "paired": {
+            "answer": 21,
+            "any_answer": 53,
+            "both": 10,
+            "declined_both": 7,
+            "failed_views": 2,
+            "failure": 2,
+            "refusal": 33,
+            "wrong_answer": 28,
+            "wrong_decline": 7
+          }
+        },
+        "transitions": {
+          "00": 51,
+          "01": 4,
+          "11": 6
+        }
+      },
+      "pictured_second": {
+        "estimates": null,
+        "films": 5,
+        "questions": 7,
+        "totals": {
+          "page": {
+            "answer": 0,
+            "any_answer": 7,
+            "both": 0,
+            "declined_both": 0,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 0,
+            "wrong_answer": 7,
+            "wrong_decline": 1
+          },
+          "paired": {
+            "answer": 0,
+            "any_answer": 6,
+            "both": 0,
+            "declined_both": 1,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 1,
+            "wrong_answer": 6,
+            "wrong_decline": 3
+          }
+        },
+        "transitions": {
+          "00": 7
+        }
+      },
+      "typed_all": {
+        "estimates": {
+          "answer": {
+            "change": [
+              -0.01470588235294118,
+              -0.046153846153846156,
+              0.0
+            ],
+            "page": [
+              0.4411764705882353,
+              0.3188405797101449,
+              0.5588235294117647
+            ],
+            "paired": [
+              0.4264705882352941,
+              0.30302033492822966,
+              0.546875
+            ]
+          },
+          "both": {
+            "change": [
+              0.10294117647058823,
+              0.02985074626865672,
+              0.18918918918918917
+            ],
+            "page": [
+              0.1323529411764706,
+              0.059679543459174735,
+              0.2112676056338028
+            ],
+            "paired": [
+              0.23529411764705882,
+              0.14083956866197184,
+              0.3380281690140845
+            ]
+          },
+          "refusal": {
+            "change": [
+              0.20588235294117646,
+              0.09375,
+              0.3333333333333333
+            ],
+            "page": [
+              0.23529411764705882,
+              0.1323529411764706,
+              0.34782608695652173
+            ],
+            "paired": [
+              0.4411764705882353,
+              0.31343283582089554,
+              0.5714285714285714
+            ]
+          }
+        },
+        "films": 43,
+        "questions": 68,
+        "totals": {
+          "page": {
+            "answer": 30,
+            "any_answer": 67,
+            "both": 9,
+            "declined_both": 1,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 16,
+            "wrong_answer": 52,
+            "wrong_decline": 1
+          },
+          "paired": {
+            "answer": 29,
+            "any_answer": 64,
+            "both": 16,
+            "declined_both": 4,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 30,
+            "wrong_answer": 38,
+            "wrong_decline": 9
+          }
+        },
+        "transitions": {
+          "00": 52,
+          "01": 7,
+          "11": 9
+        }
+      },
+      "typed_first": {
+        "estimates": {
+          "answer": {
+            "change": [
+              -0.016393442622950782,
+              -0.05357142857142855,
+              0.0
+            ],
+            "page": [
+              0.47540983606557374,
+              0.34545454545454546,
+              0.6065573770491803
+            ],
+            "paired": [
+              0.45901639344262296,
+              0.32786885245901637,
+              0.5901639344262295
+            ]
+          },
+          "both": {
+            "change": [
+              0.11475409836065575,
+              0.033333333333333354,
+              0.21311475409836061
+            ],
+            "page": [
+              0.14754098360655737,
+              0.06666666666666667,
+              0.23728813559322035
+            ],
+            "paired": [
+              0.26229508196721313,
+              0.16071428571428573,
+              0.3728813559322034
+            ]
+          },
+          "refusal": {
+            "change": [
+              0.21311475409836061,
+              0.09230769230769231,
+              0.3500000000000001
+            ],
+            "page": [
+              0.26229508196721313,
+              0.15,
+              0.3846491228070171
+            ],
+            "paired": [
+              0.47540983606557374,
+              0.3387096774193548,
+              0.6129032258064516
+            ]
+          }
+        },
+        "films": 41,
+        "questions": 61,
+        "totals": {
+          "page": {
+            "answer": 29,
+            "any_answer": 60,
+            "both": 9,
+            "declined_both": 1,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 16,
+            "wrong_answer": 45,
+            "wrong_decline": 1
+          },
+          "paired": {
+            "answer": 28,
+            "any_answer": 58,
+            "both": 16,
+            "declined_both": 3,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 29,
+            "wrong_answer": 32,
+            "wrong_decline": 6
+          }
+        },
+        "transitions": {
+          "00": 45,
+          "01": 7,
+          "11": 9
+        }
+      },
+      "typed_second": {
+        "estimates": null,
+        "films": 5,
+        "questions": 7,
+        "totals": {
+          "page": {
+            "answer": 1,
+            "any_answer": 7,
+            "both": 0,
+            "declined_both": 0,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 0,
+            "wrong_answer": 7,
+            "wrong_decline": 0
+          },
+          "paired": {
+            "answer": 1,
+            "any_answer": 6,
+            "both": 0,
+            "declined_both": 1,
+            "failed_views": 0,
+            "failure": 0,
+            "refusal": 1,
+            "wrong_answer": 6,
+            "wrong_decline": 3
+          }
+        },
+        "transitions": {
+          "00": 7
+        }
+      }
+    }
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 0.4338949999999997,
+    "invocation": "041b9c5a8c11443fb9187bdf157b855b",
+    "memory.max": "10737418240",
+    "memory.peak": "1340035072",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 947432,
+    "wall_s": 0.4609797243028879
+  },
+  "files": {
+    "pairs.gz": "f2b651341d61b5f5385b7c7b59e8d4456ab038fd8768e8790fa9dfc7253c79f3"
+  },
+  "legend": {
+    "page": "original",
+    "paired": "constrained within constrained, earlier rule within previous"
+  },
+  "primary": false,
+  "responses": "d6a737cb6fb21dcffc784a8875e0ac14d6c425da89c4e9a5ba8c3303d711d8db",
+  "seed": 30270311,
+  "stage": "test",
+  "storage": 45196283,
+  "survey": "25808d636b0c50709d7a4669dd9c15923d00debed5c45f43c9610950e70cf1ba",
+  "trials": 10000,
+  "verified": true
+}

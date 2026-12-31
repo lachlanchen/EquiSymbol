@@ -98,6 +98,41 @@ ilm-glyphs ask --reader printed --page-file "$sample/page.png" \
 The two input files are the complete source pictures. The answer EQG file keeps the boundaries of the marks that the reader returned. Its pixels remain usable even if the model has no spelling for a mark.
 
 
+## Give one bilingual model two pictures
+
+From a checkout with the installed models, pass both the page and the question as images. Choose a new directory for each result.
+
+```bash
+demo=evidence/stream-v1/retained-answers/example
+ilm-glyphs ask --reader unified --page-file "$demo/en/page.png" \
+  --question-file "$demo/en/q1.png" --out read-en
+ilm-glyphs ask --reader unified --page-file "$demo/zh/page.png" \
+  --question-file "$demo/zh/q1.png" --out read-zh
+```
+
+The page and question can also be text or EQG, independently. Use the same reader from Python to make a new question depend on two emitted glyph streams.
+
+```python
+from pathlib import Path
+from equisymbol.glyphs import Reader
+from equisymbol.compose import compose
+
+sample = Path("evidence/stream-v1/retained-answers/example/en")
+reader = Reader("unified")
+page = sample / "page.png"
+a = reader.ask(page, sample / "q3.png")
+b = reader.ask(page, sample / "q4.png")
+if a.answer is not None and b.answer is not None:
+    sheet = compose(
+        "The adapted reader got ", a.answer,
+        " totals right. The five-field reader got ", b.answer,
+        " totals right.",
+    )
+    print(reader.ask(sheet.page, sample / "q6.png").record["action"])
+```
+
+Here the program supplies the connecting words. The model supplies the two quantities as marks. Inspect the [input files and outputs](../evidence/stream-v1/retained-answers/). Decisions on a compact passage can differ from decisions on the original page.
+
 ## Preserve two views of a screenshot
 
 Reopen the same page twice with two different questions. Each file contains the ordered crops and the proposed reading of just that field.

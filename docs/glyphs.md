@@ -21,6 +21,14 @@ Paste text, a screenshot or a photograph of a single horizontal column. Either f
 
 The limits are 4,096 page marks, 256 question marks and 16 MiB per upload. The reader includes the previous question when both fit with a separating space. **How it was read** records whether this happened. Mark numbers start at one on screen. The downloaded region record uses zero-based start and exclusive stop coordinates.
 
+## Use the same reader in English and Chinese
+
+Choose **English & Chinese · Answer or calculate**. Read a short passage with one question. The model can quote part of the page, select numbers for a calculation or leave an answer blank. Inspect the highlighted operand positions and operation. A fixed decimal calculator evaluates the selected operation. The reader decides where to look and which operation to try.
+
+Try the [English page](../evidence/stream-v1/retained-answers/example/en/page.png) with [its first question](../evidence/stream-v1/retained-answers/example/en/q1.png). Or open [the Chinese version](../evidence/stream-v1/retained-answers/example/zh/page.png) with [the Chinese question](../evidence/stream-v1/retained-answers/example/zh/q1.png). You can type instead. For instance, ask **留出了多少张扫描件？** The page says 147. Compare the answer with the page even if the model sounds certain. A wrong operation, misplaced number or missed refusal can look plausible.
+
+The bilingual reader handles one question at a time. You can save each answer as an EQG and combine it with other marks. The [worked example](../evidence/stream-v1/retained-answers/#a-worked-example-in-two-languages) uses the third and fourth replies to make a shorter passage for a new calculation. The same page marks can have different interpretations under different questions. Save the source image as well if you want the reader to look again.
+
 ## Ask again after closing the browser
 
 Choose **English · Screenshots**. Read an image of a passage with a question. With **Keep both views**, the next question sees the camera's proposed reading and can still quote the original marks. It can use the preceding question too. To make this work across sessions, choose **Original page** under **Save** and select **Both views · EQR**. The file holds the cropped marks in reading order and the reader's proposed marks, one for each position. Save a pictured question separately under **Question as read**.
@@ -52,6 +60,7 @@ This reader keeps a short visual memory. An earlier question can be dropped if i
 * **English · Screenshots** uses a line camera. Start with one column of horizontal print.
 * **Chinese & English · Find evidence** can leave a question unanswered. It considers one question at a time. Its cutoff is a model decision. The page can contain the answer even when the reader declines.
 * **Chinese · Character history** looks up one character in two local illustrated dictionaries. Enter a question containing the character or show its printed form. Open the source page and check the column. The drawings come from the books and retain their printed order. A sequence can have a mistaken heading or incomplete drawings. It cannot by itself explain a character's etymology.
+* **English & Chinese · Answer or calculate** uses the same trained model to locate a quotation, select an arithmetic operation or decline in either language. Ask one complete question at a time.
 * **English · Numbers** can select numbers and return an arithmetic result. Verify each highlighted quantity and the operation against the passage.
 * **English · Review evidence** looks for a quotation in a single review. A blank reply means the reader declined to answer. It can also pick a sentence that expresses the wrong opinion.
 
@@ -67,7 +76,7 @@ Choose **Save full reading**. A single HTML file holds the page, the question, t
 
 A saved reading can include a complete book page or a private message. Treat the file like the original. Words and IDs will be missing when the stream includes an unnamed mark. The drawing itself is still available.
 
-If you reopen the **Original page** packet as glyphs, the camera’s proposed reading is missing. An identical set of crops can give a different answer. Save the full reading as well. The [four questions and calculation](../evidence/stream-v1/visual-desk/) show where that difference mattered.
+If you reopen **Original page** as a single EQG, the camera’s proposed reading is missing. **English · Screenshots** can save it with **Both views · EQR**. An identical set of crops can give a different answer. Save the full reading as well. The [four questions and calculation](../evidence/stream-v1/visual-desk/) show where that difference mattered.
 
 ## Separate writing
 
