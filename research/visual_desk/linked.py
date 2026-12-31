@@ -212,6 +212,11 @@ def offline(browser, folder, pin):
     assert (
         sha(data[base / "joined/answer.eqg"]) == d["calculations"]["joined"]["answer"]
     )
+    direct = d["calculations"]["direct"]
+    for suffix, key in (("png", "answer_png"), ("eqg", "answer")):
+        replay = folder / "direct" / ("answer." + suffix)
+        assert sha(replay) == direct[key]
+        data[base / "direct" / replay.name] = replay.read_bytes()
     public.update(data)
     result = dict(
         verified=True,
