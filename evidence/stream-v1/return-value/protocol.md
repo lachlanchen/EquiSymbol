@@ -1,0 +1,37 @@
+# Read the value or calculate a different one
+
+[Initial training](../reading-quantities/) · [Observed failure](../variable-questions/) · [Source for the additional views](https://arxiv.org/abs/2009.11506) · [Source for the independent questions](https://aclanthology.org/2022.findings-naacl.104/)
+
+On a fixed picture, two calculation questions elicited two right answers on 44 or 42 of 64 pairs, depending on the loss. When one or both questions asked for a quantity already present in the text neither fit answered both correctly on any of 320 pairs. In an earlier illustration about receipt scans, fixing a subtraction also lost two of the stated quantities. Does practice retrieving individual values from the **same ink** teach a reader when to return an observed quantity?
+
+This is a new study. The original decisions and panel shortages remain unchanged. Register the following before counting the added training views, scoring another page in the external collection or starting this fit. Existence of unused groups and the old aggregate count are known. No UnbiasedMWP or Math23K record may be used to train, select or calibrate the reader.
+
+## One change to learning
+
+Repeat the Calculation course from the original bilingual parent. Keep the camera, 26,678,215 trainable parameters, answer choices, operating points and public response format. Add pairs of masked clauses from genuine Chinese word problems in the **training** file of [Ape210K](https://github.com/Chenny0808/ape210k/tree/52c52ebb517fdcd3dc69e908cc45f8bb0a121094/data). Keep the earlier training source assignments. Do not open Ape test data.
+
+* Use the same final-clause cut for the passage. Keep ordinary single-line passages of at most 320 marks and within the existing training geometry. Take the first occurrence of each passage pattern. Require at least two distinct nonnegative decimal values in separate clauses, each unique on the passage. Each selected clause must have one numeral, at least two CJK characters outside it and at most 96 characters. Reject indistinguishable remainders. Draw at most 12,288 passage patterns by SHA-256 rank using the prefix `return-value/` and the passage pattern key in hexadecimal.
+* Take the first eligible pair in order on each retained passage. For each of its two quantities, show the original full passage. In the separate clause replace that quantity by 多少 or 几 and use a question mark at the end. Show both mask variants once in all, with both quantities using the same mask at each presentation. The label is the observed address in the unchanged passage. Reject a probe that matches the original final question or a second probe on the same page after normalization. These are derived cloze views. They are not additional human questions. Preserve the words, addresses and masking choices for audit.
+* Minimize the negative log probability of the single quantity address including positive-answer and copy-branch mass. Keep the script term. The original 162,549 article questions, 68,897 DROP questions and eight presentations of 2,510 Chinese calculations keep their previous objectives. Mix in the extra updates by a fixed shuffle. Keep the earlier learning rate schedule as a function of the fraction of training completed. A preflight tests gradients and restoration on real material and discards all changes. Fit once to the terminal step. Count extra examples and compute. The comparison tests the expanded course as a whole.
+
+No clause splitting, artificial mask, rewriting of questions or branch restriction at inference. There is no user input indicating whether a number should be copied, computed or declined.
+
+## New pictures
+
+Reproduce the [previous publisher screening and selection](../variable-questions/protocol.md), including its exclusions against Ape training and validation and Math23K. Rebuild and compare the full first 384 selected pairs by their addresses. **Exclude their passage patterns.** In the rest keep the same published question pairs, number and operation labels and within-context priority. Reject any remaining passage pattern in the new cloze course. For each of the three groups, retain the next 192 passage patterns in the original hash order, or all if fewer. Require at least 64 in each. Keep the groups separate. The three strata have two arithmetic questions, one of each kind, or two direct value questions. Report their equal-weight mean separately from pooled counts. The selected answers differ within every pair.
+
+Freeze eligible sources, pictures, controls, group membership and labels before fitting. Render separate Noto Serif CJK Medium images of page and question. Use unmodified wording for the typed path. For picture exchange give each question the page from the next retained pattern cyclically within its group. Run the original, Result, Calculation and the new reader independently for every case. Verify all returned packets, ink, stops, selected addresses and decisions before joining labels. Count camera failures and unavailable replies as misses. Include the 887 earlier pictured questions and the worked receipt example for retention and diagnosis. Reuse their earlier frozen scores on the three old models.
+
+## Decision
+
+A right reply requires the exact decimal answer. A separate support score also requires the demonstrated direct action or calculation with the annotated values. Report identical nonempty replies, both correct, both reversed, individual correctness and operation support. Report direct questions separately, including those on mixed pairs. Within each stratum resample whole pairs with replacement 10,000 times using PCG64 seed 30270408 in the order arithmetic, mixed, direct. Share indices across conditions, use percentile 95% intervals, and treat all comparisons as conditional on one trained state per course.
+
+For an optional number reader require all the following on the pictures.
+
+* Both-right accuracy at least one third in each stratum, and at least 60% individual accuracy both for direct and for arithmetic questions. Require positive lower bounds for gains in both-right accuracy in mixed and direct pairs against each of the three earlier models.
+* At most five percentage points lower both-right accuracy in the arithmetic stratum compared with each of the earlier fits. Require a strictly positive lower limit in each stratum over the new reader's own exchanged page and over reversed replies.
+* No more than five points lost on each original retention panel relative to the original reader. Require at least 60% individual accuracy in each question type in the typed test as well.
+
+On a pass verify the installed reader on the workstation before exposing an option. Keep the existing defaults. On a miss preserve all measurements and keep the fitted state for research. Do not use these outcomes for cutoff selection. Even success would cover a limited arithmetic grammar on screened, typeset Chinese questions. A numerically correct reply can still have an incorrect reason.
+
+One job at a time, one core, zero swap, one RTX 4090 D for training with less than 23 GiB allocated and at most 16 GiB host memory. CPU phases have at most 11 GiB. Three hours per stage, at most 8 GiB additional storage. Publish only aggregates, hashes, scripts and outputs for the earlier project example. Keep private source material, model files and per-question ledgers on the workstation.
