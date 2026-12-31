@@ -1,0 +1,2787 @@
+{
+  "bindings": {
+    "equisymbol/chain_camera.py": "4123fd9fd7db2463e23711185b48ad2db93fd3e14559e8739e149e2c02569677",
+    "equisymbol/reading_chain.py": "d1f389e8dd987e952661bfcd21aefb5d2a7c1ee9de2cc4d7d19daad9c5299b78",
+    "equisymbol/side_camera.py": "7fc7fa3367248e496d3c7810ab13d08d6a5a104cf296e476c59bafa96baa4ff8",
+    "equisymbol/side_predictor.py": "64c666be7eaffe350b1769a3a2f90ba69922c29a616a4888c06968002b428dbd",
+    "equisymbol/visual_grid.py": "7104d8d70368f352d728e8787e6a96087c9f82d9ce56ece1c3eb488e40676617",
+    "evidence/stream-v1/reading-chain/check.json": "b39c09be5d7887aa61445df957e8329ec8419638c515b3af49e0ca1257f0c7f1",
+    "evidence/stream-v1/reading-chain/fit.json": "9c454eb72f05e861477c368416e8ca70f028cf54b561b6a59b339dd6282d9a2c",
+    "evidence/stream-v1/reading-chain/result.json": "d01e8efdc694f7d8a522d38296e8e940b61fc585990509fa923905a6573eca98",
+    "evidence/stream-v1/reading-confirmation/sources.json": "0d355be4fb1de43132ba1b929b3d9ec0bc5ab9e5b74eb3f0d838669d6489c759",
+    "evidence/stream-v1/story-layout/check.json": "35dad5bedc71aa6d8d3085a09a7866117378375e7963b8f4ce8eb4268a1b07fb",
+    "evidence/stream-v1/story-layout/source.json": "aa936d1edbea2d39572bdaf42edf2c16f264d7685cebaf22aec6d5ce809a62ed",
+    "evidence/stream-v1/surprising-ink/train-data.json": "ad128fb3bdb758444c4529ddf122a563dede2ddf831df63c936544410f499390",
+    "evidence/stream-v1/two-sided-ink/kernel.json": "7f3397dd541cbfb39b528246ca0b366ec90fa38084d846a98ccb6149faf7f2eb",
+    "evidence/stream-v1/two-sided-ink/protocol.md": "069d759ff5337898664ceb87f68f12affca89418936d7ef9249be9a822eb29aa",
+    "evidence/stream-v1/two-sided-ink/seal.json": "381106f2aea3757aacd233373d9e3a97c2c18f906557601094c5e3de53fd3ab4",
+    "research/formal/SidePredictor.lean": "e71087f35e2aedb7781f8e60dd1e97ec603151500981af4041f05b8b107f9f11",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/paired_type/grade.py": "2d0fc17879b6f8db5056ee430a9c14db07731c5092631922e915d64002d98a2f",
+    "research/reading_chain/grade.py": "e88f6b592e6605a9dae11bc7c93ad18b208488693786279bfceac8d8356edc73",
+    "research/stream_camera/grade.py": "5a7d3a27a1250b42a092e7647dcc103d6dd9f89ddc8bb297ef9564be5182225b",
+    "research/two_questions/registered.py": "06f3b3103a23406bfda59c3055ba6c5d04be6571f2a62ff17232688424ecc066",
+    "research/two_sided_ink/__init__.py": "98844962282ff2a5004961829fc188ef27fca78f5c71df28e6de1659196acf19",
+    "research/two_sided_ink/check.py": "c7c8e0e9bf655d8833eedc39c29694a6c118b6b7926baaba047b7ad06fed0758",
+    "research/two_sided_ink/course.py": "407336d2e85664ab7391eaddffe0af88477aeb2a45d34704b475a98af1cc37ff",
+    "research/two_sided_ink/emit.py": "97db4d52f05402b3930b268dd9d90b53222c8afcc3d4610c4fa534df1ee7ef50",
+    "research/two_sided_ink/grade.py": "80ab4dc9279c8cfc55068d831195204d9b63ef620fadece8d9fca31f2398bbfb",
+    "research/two_sided_ink/lines.py": "13a16fe7ec0fb04a614d641145a9c260786a4c0808e81122a1730b14d77ae56d",
+    "research/two_sided_ink/seal.py": "44b11ff9a3a663287c2e9cdec5c421406f353c17f667164fff9b560d02fe3c07",
+    "research/two_sided_ink/study.py": "0a5406d9bee01458376c5fb5b799087e1ec94a9dfce0f09d04770cbb91c6149f",
+    "research/two_sided_ink/train.py": "c27d09eb533bbb3c35072a8d9e6bede9cd290d1dbf2e054c3908787c24a2f60a",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "research/writing_hands/grade.py": "626d886256685ebeb2673bab2fa41df4b6ce244c988e8d848477bf914b5f60b8",
+    "tests/test_two_sided_ink.py": "1d437677d174267df88db48e13e77766b961116844e0de95989f4fd72443d80e"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 17.840225,
+    "invocation": "cc0e5e5cde4c42ca8af3b7ad0b9e6f6d",
+    "memory.max": "11811160064",
+    "memory.peak": "2911707136",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1113960,
+    "wall_s": 18.379934703931212
+  },
+  "decision": {
+    "close": true,
+    "methods": {
+      "dense": {
+        "beats_counts": true,
+        "checks": {
+          "delivery_en": true,
+          "delivery_story": true,
+          "delivery_stream": true,
+          "delivery_zh": true,
+          "displaced": true,
+          "edits": true,
+          "exact": true,
+          "retain_en": true,
+          "retain_stream": true,
+          "retain_zh": true
+        },
+        "qualified": true
+      },
+      "product": {
+        "beats_counts": false,
+        "checks": {
+          "delivery_en": true,
+          "delivery_story": true,
+          "delivery_stream": true,
+          "delivery_zh": true,
+          "displaced": true,
+          "edits": true,
+          "exact": false,
+          "retain_en": true,
+          "retain_stream": true,
+          "retain_zh": true
+        },
+        "qualified": false
+      }
+    },
+    "selected": "dense"
+  },
+  "differences": {
+    "displaced": {},
+    "en": {
+      "counts-forward": {
+        "both": [
+          -0.00390625,
+          -0.01171875,
+          0.0
+        ],
+        "changed": 1,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exact": [
+          -0.001953125,
+          -0.005859375,
+          0.0
+        ],
+        "f1": [
+          -0.000651041666666667,
+          -0.001953125000000001,
+          0.0
+        ],
+        "gains": 0,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 1
+      },
+      "dense-counts": {
+        "both": [
+          0.00390625,
+          0.0,
+          0.01171875
+        ],
+        "changed": 1,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          6.723321858864034e-06,
+          0.0,
+          2.01699655765921e-05
+        ],
+        "exact": [
+          0.001953125,
+          0.0,
+          0.005859375
+        ],
+        "f1": [
+          0.001953125,
+          0.0,
+          0.005859375
+        ],
+        "gains": 1,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 0
+      },
+      "dense-forward": {
+        "both": [
+          0.0,
+          -0.01171875,
+          0.01171875
+        ],
+        "changed": 2,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          6.723321858864034e-06,
+          0.0,
+          2.01699655765921e-05
+        ],
+        "exact": [
+          0.0,
+          -0.005859375,
+          0.005859375
+        ],
+        "f1": [
+          0.001302083333333333,
+          -0.001953125000000001,
+          0.005859375
+        ],
+        "gains": 1,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 1
+      },
+      "product-counts": {
+        "both": [
+          0.00390625,
+          0.0,
+          0.01171875
+        ],
+        "changed": 1,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exact": [
+          0.001953125,
+          0.0,
+          0.005859375
+        ],
+        "f1": [
+          0.001953125,
+          0.0,
+          0.005859375
+        ],
+        "gains": 1,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 0
+      },
+      "product-dense": {
+        "both": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": 0,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          -6.723321858864034e-06,
+          -2.01699655765921e-05,
+          0.0
+        ],
+        "exact": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 0
+      },
+      "product-forward": {
+        "both": [
+          0.0,
+          -0.01171875,
+          0.01171875
+        ],
+        "changed": 2,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exact": [
+          0.0,
+          -0.005859375,
+          0.005859375
+        ],
+        "f1": [
+          0.001302083333333333,
+          -0.001953125000000001,
+          0.005859375
+        ],
+        "gains": 1,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 1
+      }
+    },
+    "story": {
+      "counts-displaced": {
+        "both": [
+          0.02654867256637168,
+          0.01327433628318584,
+          0.0420353982300885
+        ],
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.0,
+          -0.006229753342614759,
+          0.006381735247577541
+        ],
+        "exact": [
+          0.14380530973451328,
+          0.12278761061946902,
+          0.16592920353982302
+        ],
+        "f1": [
+          0.2451501483002051,
+          0.2208245504042299,
+          0.27072205632018326
+        ],
+        "legible": [
+          -0.0011061946902654867,
+          -0.00331858407079646,
+          0.0
+        ]
+      },
+      "counts-forward": {
+        "both": [
+          -0.00663716814159292,
+          -0.017699115044247787,
+          0.004424778761061947
+        ],
+        "changed": 249,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.011568595958133358,
+          0.009989324961427423,
+          0.013167995975298856
+        ],
+        "exact": [
+          0.004424778761061947,
+          -0.00663716814159292,
+          0.015486725663716814
+        ],
+        "f1": [
+          0.0076605464245681565,
+          -0.004284676880519625,
+          0.01969153174742159
+        ],
+        "gains": 16,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 12
+      },
+      "dense-counts": {
+        "both": [
+          0.008849557522123894,
+          -0.0022123893805309734,
+          0.022123893805309734
+        ],
+        "changed": 192,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.014180921539813577,
+          0.012974244415694629,
+          0.015429504246730891
+        ],
+        "exact": [
+          0.012168141592920354,
+          0.0022123893805309734,
+          0.022123893805309734
+        ],
+        "f1": [
+          0.008937964698281047,
+          -0.0023574800327638354,
+          0.02086044830688733
+        ],
+        "gains": 18,
+        "legible": [
+          0.0011061946902654867,
+          0.0,
+          0.00331858407079646
+        ],
+        "losses": 7
+      },
+      "dense-displaced": {
+        "both": [
+          0.035398230088495575,
+          0.01991150442477876,
+          0.05309734513274336
+        ],
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          -6.140614074254184e-20,
+          -0.0060748831726098315,
+          0.006188441281063109
+        ],
+        "exact": [
+          0.15597345132743362,
+          0.13274336283185842,
+          0.18141592920353983
+        ],
+        "f1": [
+          0.2528786457462849,
+          0.22646190040047234,
+          0.2803021807060587
+        ],
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "dense-forward": {
+        "both": [
+          0.0022123893805309734,
+          -0.00663716814159292,
+          0.011061946902654867
+        ],
+        "changed": 260,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.025749517497946937,
+          0.023971349945583986,
+          0.02751797811178832
+        ],
+        "exact": [
+          0.016592920353982302,
+          0.004424778761061947,
+          0.028761061946902654
+        ],
+        "f1": [
+          0.016598511122849206,
+          0.003647853932491386,
+          0.029709691227524232
+        ],
+        "gains": 25,
+        "legible": [
+          0.0011061946902654867,
+          0.0,
+          0.00331858407079646
+        ],
+        "losses": 10
+      },
+      "forward-displaced": {
+        "both": [
+          0.033185840707964605,
+          0.017699115044247787,
+          0.05088495575221239
+        ],
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.0,
+          -0.0068186365040748325,
+          0.00698672409962941
+        ],
+        "exact": [
+          0.13938053097345132,
+          0.11836283185840708,
+          0.16150442477876106
+        ],
+        "f1": [
+          0.23715048897539218,
+          0.21232499432139004,
+          0.2626891582390048
+        ],
+        "legible": [
+          -0.0011061946902654867,
+          -0.00331858407079646,
+          0.0
+        ]
+      },
+      "product-counts": {
+        "both": [
+          0.004424778761061947,
+          -0.004424778761061947,
+          0.01327433628318584
+        ],
+        "changed": 191,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.00775614593935891,
+          0.0065453571387293135,
+          0.009056274574401052
+        ],
+        "exact": [
+          0.004424778761061947,
+          -0.0055309734513274336,
+          0.014380530973451327
+        ],
+        "f1": [
+          -0.0009889044597485564,
+          -0.011783783816477102,
+          0.009646479467186558
+        ],
+        "gains": 12,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 8
+      },
+      "product-dense": {
+        "both": [
+          -0.004424778761061947,
+          -0.015486725663716814,
+          0.00663716814159292
+        ],
+        "changed": 172,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          -0.006424775600454664,
+          -0.007412755242134454,
+          -0.005410271534755441
+        ],
+        "exact": [
+          -0.007743362831858407,
+          -0.017699115044247787,
+          0.0011061946902654867
+        ],
+        "f1": [
+          -0.0099268691580296,
+          -0.02147029955254581,
+          0.001022998683506074
+        ],
+        "gains": 7,
+        "legible": [
+          -0.0011061946902654867,
+          -0.00331858407079646,
+          0.0
+        ],
+        "losses": 14
+      },
+      "product-displaced": {
+        "both": [
+          0.030973451327433628,
+          0.015486725663716814,
+          0.048672566371681415
+        ],
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.0,
+          -0.006367372211837488,
+          0.006432351341130635
+        ],
+        "exact": [
+          0.14823008849557523,
+          0.1261061946902655,
+          0.17146017699115043
+        ],
+        "f1": [
+          0.2431477865246006,
+          0.21720901915215193,
+          0.26970952400596127
+        ],
+        "legible": [
+          -0.0011061946902654867,
+          -0.00331858407079646,
+          0.0
+        ]
+      },
+      "product-forward": {
+        "both": [
+          -0.0022123893805309734,
+          -0.011061946902654867,
+          0.00663716814159292
+        ],
+        "changed": 251,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.019324741897492254,
+          0.017659360909818945,
+          0.02103026357204814
+        ],
+        "exact": [
+          0.008849557522123894,
+          -0.0022123893805309734,
+          0.01991150442477876
+        ],
+        "f1": [
+          0.0066716419648196025,
+          -0.005467083834794884,
+          0.018277480137467897
+        ],
+        "gains": 17,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 9
+      }
+    },
+    "stream": {
+      "counts-forward": {
+        "both": [
+          0.0,
+          -0.015625,
+          0.015625
+        ],
+        "changed": 144,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.008657257423122174,
+          0.0064591481637741935,
+          0.010867040048028548
+        ],
+        "exact": [
+          -0.001953125,
+          -0.021484375,
+          0.017578125
+        ],
+        "f1": [
+          0.002910935443487951,
+          -0.014438877940763482,
+          0.019510298223963638
+        ],
+        "gains": 12,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 13
+      },
+      "dense-counts": {
+        "both": [
+          0.0078125,
+          0.0,
+          0.01953125
+        ],
+        "changed": 133,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.014154381287477891,
+          0.012335477969816667,
+          0.015938037866507743
+        ],
+        "exact": [
+          0.021484375,
+          0.0078125,
+          0.037109375
+        ],
+        "f1": [
+          0.01974021353233662,
+          0.00616073052261871,
+          0.03382213971783407
+        ],
+        "gains": 13,
+        "legible": [
+          -0.001953125,
+          -0.005859375,
+          0.0
+        ],
+        "losses": 2
+      },
+      "dense-forward": {
+        "both": [
+          0.0078125,
+          -0.0078125,
+          0.0234375
+        ],
+        "changed": 138,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.022811638710600067,
+          0.020643985343122527,
+          0.025013310523862856
+        ],
+        "exact": [
+          0.01953125,
+          0.00390625,
+          0.037109375
+        ],
+        "f1": [
+          0.022651148975824573,
+          0.006568871723344182,
+          0.038845074062902746
+        ],
+        "gains": 15,
+        "legible": [
+          -0.001953125,
+          -0.005859375,
+          0.0
+        ],
+        "losses": 5
+      },
+      "product-counts": {
+        "both": [
+          0.00390625,
+          0.0,
+          0.01171875
+        ],
+        "changed": 124,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.008331537833701955,
+          0.006583348600474009,
+          0.010056851826854077
+        ],
+        "exact": [
+          0.009765625,
+          -0.001953125,
+          0.0234375
+        ],
+        "f1": [
+          0.007844687010613974,
+          -0.005073196091178437,
+          0.021017618740858644
+        ],
+        "gains": 8,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 3
+      },
+      "product-dense": {
+        "both": [
+          -0.00390625,
+          -0.015625,
+          0.0078125
+        ],
+        "changed": 97,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          -0.005822843453775938,
+          -0.007300322043219554,
+          -0.004327538502523369
+        ],
+        "exact": [
+          -0.01171875,
+          -0.025390625,
+          0.001953125
+        ],
+        "f1": [
+          -0.011895526521722643,
+          -0.02497226754291627,
+          0.0007044860150138714
+        ],
+        "gains": 4,
+        "legible": [
+          0.001953125,
+          0.0,
+          0.005859375
+        ],
+        "losses": 10
+      },
+      "product-forward": {
+        "both": [
+          0.00390625,
+          -0.01171875,
+          0.01953125
+        ],
+        "changed": 135,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.016988795256824132,
+          0.014760717337629048,
+          0.01929061199262274
+        ],
+        "exact": [
+          0.0078125,
+          -0.009765625,
+          0.02734375
+        ],
+        "f1": [
+          0.010755622454101929,
+          -0.005504962714313513,
+          0.026691559821874492
+        ],
+        "gains": 13,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 9
+      }
+    },
+    "zh": {
+      "counts-forward": {
+        "both": [
+          -0.00390625,
+          -0.01171875,
+          0.0
+        ],
+        "changed": 4,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.0001545938470238623,
+          -9.226212240826798e-05,
+          0.00039216726579910155
+        ],
+        "exact": [
+          -0.001953125,
+          -0.005859375,
+          0.0
+        ],
+        "f1": [
+          -0.0006315852490421456,
+          -0.0016298491379310343,
+          0.0
+        ],
+        "gains": 0,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 1
+      },
+      "dense-counts": {
+        "both": [
+          0.00390625,
+          0.0,
+          0.01171875
+        ],
+        "changed": 1,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          -5.294540817803059e-05,
+          -0.00019137590853559986,
+          8.273319191999104e-05
+        ],
+        "exact": [
+          0.001953125,
+          0.0,
+          0.005859375
+        ],
+        "f1": [
+          6.734913793103418e-05,
+          0.0,
+          0.00020204741379310255
+        ],
+        "gains": 1,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 0
+      },
+      "dense-forward": {
+        "both": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": 3,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          0.00010164843884583174,
+          -0.00017791434547579442,
+          0.00039223238933709057
+        ],
+        "exact": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f1": [
+          -0.0005642361111111114,
+          -0.0015201822916666664,
+          0.0
+        ],
+        "gains": 0,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 0
+      },
+      "product-counts": {
+        "both": [
+          0.00390625,
+          0.0,
+          0.01171875
+        ],
+        "changed": 1,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          -0.00013361140171525026,
+          -0.0002805950226664157,
+          -2.713369235158723e-06
+        ],
+        "exact": [
+          0.001953125,
+          0.0,
+          0.005859375
+        ],
+        "f1": [
+          6.734913793103418e-05,
+          0.0,
+          0.00020204741379310255
+        ],
+        "gains": 1,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 0
+      },
+      "product-dense": {
+        "both": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": 0,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          -8.066599353721967e-05,
+          -0.00021972520468306134,
+          4.2958326625969216e-05
+        ],
+        "exact": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 0
+      },
+      "product-forward": {
+        "both": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": 3,
+        "delivery": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "edit_reduction": [
+          2.098244530861207e-05,
+          -0.00027959624488965224,
+          0.0002987557009563596
+        ],
+        "exact": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "f1": [
+          -0.0005642361111111114,
+          -0.0015201822916666664,
+          0.0
+        ],
+        "gains": 0,
+        "legible": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "losses": 0
+      }
+    }
+  },
+  "files": {
+    "scored.jsonl.gz": "2648e1fd47206030375a0f708cb5adb2c489cacb6c6de02b1774cfa2b6ea2096"
+  },
+  "prior_answers": 1536,
+  "seal": "381106f2aea3757aacd233373d9e3a97c2c18f906557601094c5e3de53fd3ab4",
+  "stage": "result",
+  "storage": 1005248619,
+  "summary": {
+    "displaced": {
+      "counts": {
+        "all": {
+          "answers": 904,
+          "changed": 0,
+          "completed": 904,
+          "edit_rate": 0.1840692979028266,
+          "edits": 14131,
+          "first": 1,
+          "hits": 1,
+          "learned": 679,
+          "located": null,
+          "marks": 76770,
+          "means": {
+            "both": 0.0,
+            "delivery": 1.0,
+            "error": 0.18601532834109222,
+            "exact": 0.0011061946902654867,
+            "f1": 0.00700624625723601,
+            "legible": 1.0
+          },
+          "median": 0.1885834988206625,
+          "opening": 0.004509470425546169,
+          "pairs": 0,
+          "quoted": 225,
+          "second": 0,
+          "seconds": 90.93193059973419,
+          "views": 452
+        },
+        "views": {
+          "kai_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.061664712778429075,
+            "edits": 2367,
+            "first": 1,
+            "hits": 1,
+            "learned": 290,
+            "located": null,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.06310242015353554,
+              "exact": 0.0022123893805309734,
+              "f1": 0.01116226221896925,
+              "legible": 1.0
+            },
+            "median": 0.17874653823673725,
+            "opening": 0.004965535365045071,
+            "pairs": 0,
+            "quoted": 162,
+            "second": 0,
+            "seconds": 43.64334229193628,
+            "views": 226
+          },
+          "long_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.30647388302722417,
+            "edits": 11764,
+            "first": 0,
+            "hits": 0,
+            "learned": 389,
+            "located": null,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.308928236528649,
+              "exact": 0.0,
+              "f1": 0.0028502302955027686,
+              "legible": 1.0
+            },
+            "median": 0.19631002936512232,
+            "opening": 0.004271689802408218,
+            "pairs": 0,
+            "quoted": 63,
+            "second": 0,
+            "seconds": 47.28858830779791,
+            "views": 226
+          }
+        }
+      },
+      "dense": {
+        "all": {
+          "answers": 904,
+          "changed": 0,
+          "completed": 904,
+          "edit_rate": 0.1701315618079979,
+          "edits": 13061,
+          "first": 1,
+          "hits": 1,
+          "learned": 689,
+          "located": null,
+          "marks": 76770,
+          "means": {
+            "both": 0.0,
+            "delivery": 1.0,
+            "error": 0.1718344068012787,
+            "exact": 0.0011061946902654867,
+            "f1": 0.00821571350943731,
+            "legible": 1.0
+          },
+          "median": 0.1894038813188672,
+          "opening": 0.0045103225857019424,
+          "pairs": 0,
+          "quoted": 215,
+          "second": 0,
+          "seconds": 90.4967987332493,
+          "views": 452
+        },
+        "views": {
+          "kai_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.057678780773739745,
+            "edits": 2214,
+            "first": 1,
+            "hits": 1,
+            "learned": 292,
+            "located": null,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.059054514010961116,
+              "exact": 0.0022123893805309734,
+              "f1": 0.011750707890670628,
+              "legible": 1.0
+            },
+            "median": 0.1780642233788967,
+            "opening": 0.0050883907824754715,
+            "pairs": 0,
+            "quoted": 160,
+            "second": 0,
+            "seconds": 43.336153857409954,
+            "views": 226
+          },
+          "long_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.2825843428422561,
+            "edits": 10847,
+            "first": 0,
+            "hits": 0,
+            "learned": 397,
+            "located": null,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.28461429959159606,
+              "exact": 0.0,
+              "f1": 0.00468071912820399,
+              "legible": 1.0
+            },
+            "median": 0.19602178409695625,
+            "opening": 0.004171064123511314,
+            "pairs": 0,
+            "quoted": 55,
+            "second": 0,
+            "seconds": 47.16064487583935,
+            "views": 226
+          }
+        }
+      },
+      "forward": {
+        "all": {
+          "answers": 904,
+          "changed": 0,
+          "completed": 904,
+          "edit_rate": 0.19544092744561678,
+          "edits": 15004,
+          "first": 1,
+          "hits": 1,
+          "learned": 703,
+          "located": null,
+          "marks": 76770,
+          "means": {
+            "both": 0.0,
+            "delivery": 1.0,
+            "error": 0.19758392429922564,
+            "exact": 0.0011061946902654867,
+            "f1": 0.007345359157480721,
+            "legible": 1.0
+          },
+          "median": 0.1886849720031023,
+          "opening": 0.004486433230340481,
+          "pairs": 0,
+          "quoted": 201,
+          "second": 0,
+          "seconds": 91.54998521320522,
+          "views": 452
+        },
+        "views": {
+          "kai_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.06778689592288654,
+            "edits": 2602,
+            "first": 1,
+            "hits": 1,
+            "learned": 306,
+            "located": null,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.06961578799191301,
+              "exact": 0.0022123893805309734,
+              "f1": 0.010355904510538883,
+              "legible": 1.0
+            },
+            "median": 0.17784357443451881,
+            "opening": 0.004931754432618618,
+            "pairs": 0,
+            "quoted": 146,
+            "second": 0,
+            "seconds": 43.666588485240936,
+            "views": 226
+          },
+          "long_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.323094958968347,
+            "edits": 12402,
+            "first": 0,
+            "hits": 0,
+            "learned": 397,
+            "located": null,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.32555206060653835,
+              "exact": 0.0,
+              "f1": 0.0043348138044225605,
+              "legible": 1.0
+            },
+            "median": 0.19582820869982243,
+            "opening": 0.0041836099699139595,
+            "pairs": 0,
+            "quoted": 55,
+            "second": 0,
+            "seconds": 47.88339672796428,
+            "views": 226
+          }
+        }
+      },
+      "product": {
+        "all": {
+          "answers": 904,
+          "changed": 0,
+          "completed": 904,
+          "edit_rate": 0.1766054448352221,
+          "edits": 13558,
+          "first": 1,
+          "hits": 1,
+          "learned": 682,
+          "located": null,
+          "marks": 76770,
+          "means": {
+            "both": 0.0,
+            "delivery": 1.0,
+            "error": 0.17825918240173338,
+            "exact": 0.0011061946902654867,
+            "f1": 0.008019703573092021,
+            "legible": 1.0
+          },
+          "median": 0.18721640948206186,
+          "opening": 0.004466562531888485,
+          "pairs": 0,
+          "quoted": 222,
+          "second": 0,
+          "seconds": 90.38255474157631,
+          "views": 452
+        },
+        "views": {
+          "kai_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.06135209066041422,
+            "edits": 2355,
+            "first": 1,
+            "hits": 1,
+            "learned": 291,
+            "located": null,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.06275420139460956,
+              "exact": 0.0022123893805309734,
+              "f1": 0.012035573816547268,
+              "legible": 1.0
+            },
+            "median": 0.1775823263451457,
+            "opening": 0.00512660201638937,
+            "pairs": 0,
+            "quoted": 161,
+            "second": 0,
+            "seconds": 42.4747957456857,
+            "views": 226
+          },
+          "long_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.29185879901003,
+            "edits": 11203,
+            "first": 0,
+            "hits": 0,
+            "learned": 391,
+            "located": null,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.2937641634088572,
+              "exact": 0.0,
+              "f1": 0.004003833329636776,
+              "legible": 1.0
+            },
+            "median": 0.19775101356208324,
+            "opening": 0.0040593743324279785,
+            "pairs": 0,
+            "quoted": 61,
+            "second": 0,
+            "seconds": 47.90775899589062,
+            "views": 226
+          }
+        }
+      }
+    },
+    "en": {
+      "counts": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.0011987948956575232,
+          "edits": 152,
+          "first": 170,
+          "hits": 326,
+          "learned": 22,
+          "located": null,
+          "marks": 126794,
+          "means": {
+            "both": 0.41796875,
+            "delivery": 1.0,
+            "error": 0.001128384544192933,
+            "exact": 0.63671875,
+            "f1": 0.7790596430100125,
+            "legible": 0.990234375
+          },
+          "median": 0.22759934701025486,
+          "opening": 0.013362528756260872,
+          "pairs": 107,
+          "quoted": 490,
+          "second": 156,
+          "seconds": 60.95823669061065,
+          "views": 256
+        },
+        "views": {
+          "sans": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.001750871492341909,
+            "edits": 111,
+            "first": 84,
+            "hits": 163,
+            "learned": 11,
+            "located": null,
+            "marks": 63397,
+            "means": {
+              "both": 0.4140625,
+              "delivery": 1.0,
+              "error": 0.0016531404019036761,
+              "exact": 0.63671875,
+              "f1": 0.7778072333103371,
+              "legible": 0.98828125
+            },
+            "median": 0.2261020252481103,
+            "opening": 0.013267256319522858,
+            "pairs": 53,
+            "quoted": 245,
+            "second": 79,
+            "seconds": 30.353668520227075,
+            "views": 128
+          },
+          "serif": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0006467182989731375,
+            "edits": 41,
+            "first": 86,
+            "hits": 163,
+            "learned": 11,
+            "located": null,
+            "marks": 63397,
+            "means": {
+              "both": 0.421875,
+              "delivery": 1.0,
+              "error": 0.0006036286864821892,
+              "exact": 0.63671875,
+              "f1": 0.7803120527096877,
+              "legible": 0.9921875
+            },
+            "median": 0.23049926105886698,
+            "opening": 0.013463347218930721,
+            "pairs": 54,
+            "quoted": 245,
+            "second": 77,
+            "seconds": 30.604568170383573,
+            "views": 128
+          }
+        }
+      },
+      "dense": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.0011909080871334607,
+          "edits": 151,
+          "first": 171,
+          "hits": 327,
+          "learned": 22,
+          "located": null,
+          "marks": 126794,
+          "means": {
+            "both": 0.421875,
+            "delivery": 1.0,
+            "error": 0.001121661222334069,
+            "exact": 0.638671875,
+            "f1": 0.7810127680100125,
+            "legible": 0.990234375
+          },
+          "median": 0.22434115782380104,
+          "opening": 0.013484654948115349,
+          "pairs": 108,
+          "quoted": 490,
+          "second": 156,
+          "seconds": 59.84662122838199,
+          "views": 256
+        },
+        "views": {
+          "sans": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0017350978752937835,
+            "edits": 110,
+            "first": 84,
+            "hits": 163,
+            "learned": 11,
+            "located": null,
+            "marks": 63397,
+            "means": {
+              "both": 0.4140625,
+              "delivery": 1.0,
+              "error": 0.0016396937581859483,
+              "exact": 0.63671875,
+              "f1": 0.7778072333103371,
+              "legible": 0.98828125
+            },
+            "median": 0.22302564047276974,
+            "opening": 0.013296637684106827,
+            "pairs": 53,
+            "quoted": 245,
+            "second": 79,
+            "seconds": 29.554458394646645,
+            "views": 128
+          },
+          "serif": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0006467182989731375,
+            "edits": 41,
+            "first": 87,
+            "hits": 164,
+            "learned": 11,
+            "located": null,
+            "marks": 63397,
+            "means": {
+              "both": 0.4296875,
+              "delivery": 1.0,
+              "error": 0.0006036286864821892,
+              "exact": 0.640625,
+              "f1": 0.7842183027096877,
+              "legible": 0.9921875
+            },
+            "median": 0.2249866984784603,
+            "opening": 0.013620949350297451,
+            "pairs": 55,
+            "quoted": 245,
+            "second": 77,
+            "seconds": 30.292162833735347,
+            "views": 128
+          }
+        }
+      },
+      "forward": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.0011987948956575232,
+          "edits": 152,
+          "first": 170,
+          "hits": 327,
+          "learned": 22,
+          "located": null,
+          "marks": 126794,
+          "means": {
+            "both": 0.421875,
+            "delivery": 1.0,
+            "error": 0.001128384544192933,
+            "exact": 0.638671875,
+            "f1": 0.7797106846766793,
+            "legible": 0.990234375
+          },
+          "median": 0.22744980454444885,
+          "opening": 0.013171999715268612,
+          "pairs": 108,
+          "quoted": 490,
+          "second": 157,
+          "seconds": 61.40065424144268,
+          "views": 256
+        },
+        "views": {
+          "sans": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.001750871492341909,
+            "edits": 111,
+            "first": 84,
+            "hits": 163,
+            "learned": 11,
+            "located": null,
+            "marks": 63397,
+            "means": {
+              "both": 0.4140625,
+              "delivery": 1.0,
+              "error": 0.0016531404019036761,
+              "exact": 0.63671875,
+              "f1": 0.7778072333103371,
+              "legible": 0.98828125
+            },
+            "median": 0.2234841799363494,
+            "opening": 0.013054774142801762,
+            "pairs": 53,
+            "quoted": 245,
+            "second": 79,
+            "seconds": 30.615304067730904,
+            "views": 128
+          },
+          "serif": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0006467182989731375,
+            "edits": 41,
+            "first": 86,
+            "hits": 164,
+            "learned": 11,
+            "located": null,
+            "marks": 63397,
+            "means": {
+              "both": 0.4296875,
+              "delivery": 1.0,
+              "error": 0.0006036286864821892,
+              "exact": 0.640625,
+              "f1": 0.781614136043021,
+              "legible": 0.9921875
+            },
+            "median": 0.2321634367108345,
+            "opening": 0.013190156780183315,
+            "pairs": 55,
+            "quoted": 245,
+            "second": 78,
+            "seconds": 30.785350173711777,
+            "views": 128
+          }
+        }
+      },
+      "product": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.0011987948956575232,
+          "edits": 152,
+          "first": 171,
+          "hits": 327,
+          "learned": 22,
+          "located": null,
+          "marks": 126794,
+          "means": {
+            "both": 0.421875,
+            "delivery": 1.0,
+            "error": 0.001128384544192933,
+            "exact": 0.638671875,
+            "f1": 0.7810127680100125,
+            "legible": 0.990234375
+          },
+          "median": 0.22844549920409918,
+          "opening": 0.012947730720043182,
+          "pairs": 108,
+          "quoted": 490,
+          "second": 156,
+          "seconds": 60.90729313530028,
+          "views": 256
+        },
+        "views": {
+          "sans": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.001750871492341909,
+            "edits": 111,
+            "first": 84,
+            "hits": 163,
+            "learned": 11,
+            "located": null,
+            "marks": 63397,
+            "means": {
+              "both": 0.4140625,
+              "delivery": 1.0,
+              "error": 0.0016531404019036761,
+              "exact": 0.63671875,
+              "f1": 0.7778072333103371,
+              "legible": 0.98828125
+            },
+            "median": 0.2220959383994341,
+            "opening": 0.01289739366620779,
+            "pairs": 53,
+            "quoted": 245,
+            "second": 79,
+            "seconds": 29.5852243732661,
+            "views": 128
+          },
+          "serif": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0006467182989731375,
+            "edits": 41,
+            "first": 87,
+            "hits": 164,
+            "learned": 11,
+            "located": null,
+            "marks": 63397,
+            "means": {
+              "both": 0.4296875,
+              "delivery": 1.0,
+              "error": 0.0006036286864821892,
+              "exact": 0.640625,
+              "f1": 0.7842183027096877,
+              "legible": 0.9921875
+            },
+            "median": 0.23331987112760544,
+            "opening": 0.012999250553548336,
+            "pairs": 55,
+            "quoted": 245,
+            "second": 77,
+            "seconds": 31.322068762034178,
+            "views": 128
+          }
+        }
+      }
+    },
+    "story": {
+      "counts": {
+        "all": {
+          "answers": 904,
+          "changed": 0,
+          "completed": 904,
+          "edit_rate": 0.1840692979028266,
+          "edits": 14131,
+          "first": 72,
+          "hits": 131,
+          "learned": 459,
+          "located": 123,
+          "marks": 76770,
+          "means": {
+            "both": 0.02654867256637168,
+            "delivery": 1.0,
+            "error": 0.18601532834109227,
+            "exact": 0.14491150442477876,
+            "f1": 0.25215639455744127,
+            "legible": 0.9988938053097345
+          },
+          "median": 0.18851314298808575,
+          "opening": 0.004437721334397793,
+          "pairs": 12,
+          "quoted": 445,
+          "second": 59,
+          "seconds": 91.64948603324592,
+          "views": 452
+        },
+        "views": {
+          "kai_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.061664712778429075,
+            "edits": 2367,
+            "first": 64,
+            "hits": 117,
+            "learned": 111,
+            "located": 109,
+            "marks": 38385,
+            "means": {
+              "both": 0.05309734513274336,
+              "delivery": 1.0,
+              "error": 0.06310242015353554,
+              "exact": 0.2588495575221239,
+              "f1": 0.4297253028161934,
+              "legible": 0.9977876106194691
+            },
+            "median": 0.1785675436258316,
+            "opening": 0.00514476653188467,
+            "pairs": 12,
+            "quoted": 341,
+            "second": 53,
+            "seconds": 43.60489008575678,
+            "views": 226
+          },
+          "long_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.30647388302722417,
+            "edits": 11764,
+            "first": 8,
+            "hits": 14,
+            "learned": 348,
+            "located": 14,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.3089282365286489,
+              "exact": 0.030973451327433628,
+              "f1": 0.07458748629868875,
+              "legible": 1.0
+            },
+            "median": 0.1985823018476367,
+            "opening": 0.004234202206134796,
+            "pairs": 0,
+            "quoted": 104,
+            "second": 6,
+            "seconds": 48.04459594748914,
+            "views": 226
+          }
+        }
+      },
+      "dense": {
+        "all": {
+          "answers": 904,
+          "changed": 0,
+          "completed": 904,
+          "edit_rate": 0.1701315618079979,
+          "edits": 13061,
+          "first": 78,
+          "hits": 142,
+          "learned": 461,
+          "located": 134,
+          "marks": 76770,
+          "means": {
+            "both": 0.035398230088495575,
+            "delivery": 1.0,
+            "error": 0.1718344068012787,
+            "exact": 0.1570796460176991,
+            "f1": 0.26109435925572233,
+            "legible": 1.0
+          },
+          "median": 0.18716452084481716,
+          "opening": 0.004413701593875885,
+          "pairs": 16,
+          "quoted": 443,
+          "second": 64,
+          "seconds": 90.75920972414315,
+          "views": 452
+        },
+        "views": {
+          "kai_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.057678780773739745,
+            "edits": 2214,
+            "first": 65,
+            "hits": 121,
+            "learned": 113,
+            "located": 113,
+            "marks": 38385,
+            "means": {
+              "both": 0.07079646017699115,
+              "delivery": 1.0,
+              "error": 0.059054514010961116,
+              "exact": 0.2676991150442478,
+              "f1": 0.43284162898626777,
+              "legible": 1.0
+            },
+            "median": 0.17537638265639544,
+            "opening": 0.004860903136432171,
+            "pairs": 16,
+            "quoted": 339,
+            "second": 56,
+            "seconds": 43.549457501620054,
+            "views": 226
+          },
+          "long_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.2825843428422561,
+            "edits": 10847,
+            "first": 13,
+            "hits": 21,
+            "learned": 348,
+            "located": 21,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.28461429959159606,
+              "exact": 0.046460176991150445,
+              "f1": 0.08934708952517659,
+              "legible": 1.0
+            },
+            "median": 0.19726029317826033,
+            "opening": 0.004116538912057877,
+            "pairs": 0,
+            "quoted": 104,
+            "second": 8,
+            "seconds": 47.20975222252309,
+            "views": 226
+          }
+        }
+      },
+      "forward": {
+        "all": {
+          "answers": 904,
+          "changed": 0,
+          "completed": 904,
+          "edit_rate": 0.19544092744561678,
+          "edits": 15004,
+          "first": 73,
+          "hits": 127,
+          "learned": 475,
+          "located": 119,
+          "marks": 76770,
+          "means": {
+            "both": 0.033185840707964605,
+            "delivery": 1.0,
+            "error": 0.19758392429922564,
+            "exact": 0.1404867256637168,
+            "f1": 0.24449584813287303,
+            "legible": 0.9988938053097345
+          },
+          "median": 0.19180378690361977,
+          "opening": 0.004577299579977989,
+          "pairs": 15,
+          "quoted": 429,
+          "second": 54,
+          "seconds": 92.37169475667179,
+          "views": 452
+        },
+        "views": {
+          "kai_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.06778689592288654,
+            "edits": 2602,
+            "first": 65,
+            "hits": 114,
+            "learned": 128,
+            "located": 106,
+            "marks": 38385,
+            "means": {
+              "both": 0.06637168141592921,
+              "delivery": 1.0,
+              "error": 0.06961578799191301,
+              "exact": 0.252212389380531,
+              "f1": 0.41575070125429137,
+              "legible": 0.9977876106194691
+            },
+            "median": 0.18035287875682116,
+            "opening": 0.005111800506711006,
+            "pairs": 15,
+            "quoted": 324,
+            "second": 49,
+            "seconds": 43.72039993107319,
+            "views": 226
+          },
+          "long_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.323094958968347,
+            "edits": 12402,
+            "first": 8,
+            "hits": 13,
+            "learned": 347,
+            "located": 13,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.32555206060653835,
+              "exact": 0.028761061946902654,
+              "f1": 0.0732409950114545,
+              "legible": 1.0
+            },
+            "median": 0.2016081791371107,
+            "opening": 0.004325954243540764,
+            "pairs": 0,
+            "quoted": 105,
+            "second": 5,
+            "seconds": 48.6512948255986,
+            "views": 226
+          }
+        }
+      },
+      "product": {
+        "all": {
+          "answers": 904,
+          "changed": 0,
+          "completed": 904,
+          "edit_rate": 0.1766054448352221,
+          "edits": 13558,
+          "first": 71,
+          "hits": 135,
+          "learned": 469,
+          "located": 128,
+          "marks": 76770,
+          "means": {
+            "both": 0.030973451327433628,
+            "delivery": 1.0,
+            "error": 0.17825918240173338,
+            "exact": 0.14933628318584072,
+            "f1": 0.2511674900976927,
+            "legible": 0.9988938053097345
+          },
+          "median": 0.18919792585074902,
+          "opening": 0.004424606449902058,
+          "pairs": 14,
+          "quoted": 435,
+          "second": 64,
+          "seconds": 91.60739468969405,
+          "views": 452
+        },
+        "views": {
+          "kai_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.06135209066041422,
+            "edits": 2355,
+            "first": 63,
+            "hits": 117,
+            "learned": 117,
+            "located": 110,
+            "marks": 38385,
+            "means": {
+              "both": 0.061946902654867256,
+              "delivery": 1.0,
+              "error": 0.06275420139460956,
+              "exact": 0.2588495575221239,
+              "f1": 0.4206994043407897,
+              "legible": 0.9977876106194691
+            },
+            "median": 0.17935947328805923,
+            "opening": 0.004884907975792885,
+            "pairs": 14,
+            "quoted": 335,
+            "second": 54,
+            "seconds": 43.496961519122124,
+            "views": 226
+          },
+          "long_original": {
+            "answers": 452,
+            "changed": 0,
+            "completed": 452,
+            "edit_rate": 0.29185879901003,
+            "edits": 11203,
+            "first": 8,
+            "hits": 18,
+            "learned": 352,
+            "located": 18,
+            "marks": 38385,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.2937641634088571,
+              "exact": 0.03982300884955752,
+              "f1": 0.08163557585459556,
+              "legible": 1.0
+            },
+            "median": 0.19825649913400412,
+            "opening": 0.004151671193540096,
+            "pairs": 0,
+            "quoted": 100,
+            "second": 10,
+            "seconds": 48.11043317057192,
+            "views": 226
+          }
+        }
+      }
+    },
+    "stream": {
+      "counts": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.18937252685132844,
+          "edits": 8040,
+          "first": 45,
+          "hits": 84,
+          "learned": 155,
+          "located": 82,
+          "marks": 42456,
+          "means": {
+            "both": 0.046875,
+            "delivery": 1.0,
+            "error": 0.1916380883015101,
+            "exact": 0.1640625,
+            "f1": 0.33888790450766365,
+            "legible": 1.0
+          },
+          "median": 0.18036746513098478,
+          "opening": 0.004286457784473896,
+          "pairs": 12,
+          "quoted": 357,
+          "second": 39,
+          "seconds": 50.825038058683276,
+          "views": 256
+        },
+        "views": {
+          "kai": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0521952138684756,
+            "edits": 1108,
+            "first": 39,
+            "hits": 69,
+            "learned": 63,
+            "located": 67,
+            "marks": 21228,
+            "means": {
+              "both": 0.09375,
+              "delivery": 1.0,
+              "error": 0.05509861819685928,
+              "exact": 0.26953125,
+              "f1": 0.462141170361951,
+              "legible": 1.0
+            },
+            "median": 0.17473074700683355,
+            "opening": 0.0043526822701096535,
+            "pairs": 12,
+            "quoted": 193,
+            "second": 30,
+            "seconds": 23.829680187627673,
+            "views": 128
+          },
+          "long": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.3265498398341813,
+            "edits": 6932,
+            "first": 6,
+            "hits": 15,
+            "learned": 92,
+            "located": 15,
+            "marks": 21228,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.32817755840616075,
+              "exact": 0.05859375,
+              "f1": 0.21563463865337562,
+              "legible": 1.0
+            },
+            "median": 0.19035907927900553,
+            "opening": 0.004230502061545849,
+            "pairs": 0,
+            "quoted": 164,
+            "second": 9,
+            "seconds": 26.995357871055603,
+            "views": 128
+          }
+        }
+      },
+      "dense": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.17535801771245524,
+          "edits": 7445,
+          "first": 54,
+          "hits": 95,
+          "learned": 151,
+          "located": 93,
+          "marks": 42456,
+          "means": {
+            "both": 0.0546875,
+            "delivery": 1.0,
+            "error": 0.17748370701403204,
+            "exact": 0.185546875,
+            "f1": 0.35862811804000017,
+            "legible": 0.998046875
+          },
+          "median": 0.17807274870574474,
+          "opening": 0.00431316252797842,
+          "pairs": 14,
+          "quoted": 361,
+          "second": 41,
+          "seconds": 50.15927874483168,
+          "views": 256
+        },
+        "views": {
+          "kai": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.050358017712455246,
+            "edits": 1069,
+            "first": 43,
+            "hits": 73,
+            "learned": 63,
+            "located": 71,
+            "marks": 21228,
+            "means": {
+              "both": 0.1015625,
+              "delivery": 1.0,
+              "error": 0.053479439578336785,
+              "exact": 0.28515625,
+              "f1": 0.4741360623420046,
+              "legible": 1.0
+            },
+            "median": 0.1755398828536272,
+            "opening": 0.004515486769378185,
+            "pairs": 13,
+            "quoted": 193,
+            "second": 30,
+            "seconds": 23.732228733599186,
+            "views": 128
+          },
+          "long": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.30035801771245524,
+            "edits": 6376,
+            "first": 11,
+            "hits": 22,
+            "learned": 88,
+            "located": 22,
+            "marks": 21228,
+            "means": {
+              "both": 0.0078125,
+              "delivery": 1.0,
+              "error": 0.30148797444972725,
+              "exact": 0.0859375,
+              "f1": 0.24312017373799527,
+              "legible": 0.99609375
+            },
+            "median": 0.18548532482236624,
+            "opening": 0.004032577387988567,
+            "pairs": 1,
+            "quoted": 168,
+            "second": 11,
+            "seconds": 26.427050011232495,
+            "views": 128
+          }
+        }
+      },
+      "forward": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.19815809308460525,
+          "edits": 8413,
+          "first": 50,
+          "hits": 85,
+          "learned": 158,
+          "located": 83,
+          "marks": 42456,
+          "means": {
+            "both": 0.046875,
+            "delivery": 1.0,
+            "error": 0.20029534572463215,
+            "exact": 0.166015625,
+            "f1": 0.3359769690641753,
+            "legible": 1.0
+          },
+          "median": 0.1798617374151945,
+          "opening": 0.0043277740478515625,
+          "pairs": 12,
+          "quoted": 354,
+          "second": 35,
+          "seconds": 50.334934048354626,
+          "views": 256
+        },
+        "views": {
+          "kai": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.056010928961748634,
+            "edits": 1189,
+            "first": 43,
+            "hits": 70,
+            "learned": 62,
+            "located": 68,
+            "marks": 21228,
+            "means": {
+              "both": 0.09375,
+              "delivery": 1.0,
+              "error": 0.05947019492473579,
+              "exact": 0.2734375,
+              "f1": 0.476555427649425,
+              "legible": 1.0
+            },
+            "median": 0.17460286989808083,
+            "opening": 0.0043277740478515625,
+            "pairs": 12,
+            "quoted": 194,
+            "second": 27,
+            "seconds": 23.36021581478417,
+            "views": 128
+          },
+          "long": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.34030525720746185,
+            "edits": 7224,
+            "first": 7,
+            "hits": 15,
+            "learned": 96,
+            "located": 15,
+            "marks": 21228,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.34112049652452847,
+              "exact": 0.05859375,
+              "f1": 0.1953985104789257,
+              "legible": 1.0
+            },
+            "median": 0.18970870971679688,
+            "opening": 0.004289732314646244,
+            "pairs": 0,
+            "quoted": 160,
+            "second": 8,
+            "seconds": 26.974718233570457,
+            "views": 128
+          }
+        }
+      },
+      "product": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.18119935933672507,
+          "edits": 7693,
+          "first": 49,
+          "hits": 89,
+          "learned": 151,
+          "located": 87,
+          "marks": 42456,
+          "means": {
+            "both": 0.05078125,
+            "delivery": 1.0,
+            "error": 0.18330655046780808,
+            "exact": 0.173828125,
+            "f1": 0.34673259151827757,
+            "legible": 1.0
+          },
+          "median": 0.17707598023116589,
+          "opening": 0.004180124029517174,
+          "pairs": 13,
+          "quoted": 361,
+          "second": 40,
+          "seconds": 50.0099568143487,
+          "views": 256
+        },
+        "views": {
+          "kai": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.052477859430940264,
+            "edits": 1114,
+            "first": 43,
+            "hits": 73,
+            "learned": 63,
+            "located": 71,
+            "marks": 21228,
+            "means": {
+              "both": 0.1015625,
+              "delivery": 1.0,
+              "error": 0.05580518556504027,
+              "exact": 0.28515625,
+              "f1": 0.46918814567533795,
+              "legible": 1.0
+            },
+            "median": 0.17249398212879896,
+            "opening": 0.004370877519249916,
+            "pairs": 13,
+            "quoted": 193,
+            "second": 30,
+            "seconds": 23.678330939263105,
+            "views": 128
+          },
+          "long": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.3099208592425099,
+            "edits": 6579,
+            "first": 6,
+            "hits": 16,
+            "learned": 88,
+            "located": 16,
+            "marks": 21228,
+            "means": {
+              "both": 0.0,
+              "delivery": 1.0,
+              "error": 0.31080791537057567,
+              "exact": 0.0625,
+              "f1": 0.22427703736121665,
+              "legible": 1.0
+            },
+            "median": 0.19025235529989004,
+            "opening": 0.004135170020163059,
+            "pairs": 0,
+            "quoted": 168,
+            "second": 10,
+            "seconds": 26.331625875085592,
+            "views": 128
+          }
+        }
+      }
+    },
+    "zh": {
+      "counts": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.0010363670623704541,
+          "edits": 44,
+          "first": 106,
+          "hits": 174,
+          "learned": 118,
+          "located": null,
+          "marks": 42456,
+          "means": {
+            "both": 0.109375,
+            "delivery": 1.0,
+            "error": 0.0011854670581283677,
+            "exact": 0.33984375,
+            "f1": 0.5116098294103368,
+            "legible": 1.0
+          },
+          "median": 0.1735793612897396,
+          "opening": 0.0041542500257492065,
+          "pairs": 28,
+          "quoted": 394,
+          "second": 68,
+          "seconds": 47.697872864082456,
+          "views": 256
+        },
+        "views": {
+          "sans": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0008479366873940079,
+            "edits": 18,
+            "first": 54,
+            "hits": 87,
+            "learned": 58,
+            "located": null,
+            "marks": 21228,
+            "means": {
+              "both": 0.1015625,
+              "delivery": 1.0,
+              "error": 0.0009152096350419645,
+              "exact": 0.33984375,
+              "f1": 0.5194391625239603,
+              "legible": 1.0
+            },
+            "median": 0.17659225594252348,
+            "opening": 0.0040713222697377205,
+            "pairs": 13,
+            "quoted": 198,
+            "second": 33,
+            "seconds": 23.450694365426898,
+            "views": 128
+          },
+          "serif": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0012247974373469004,
+            "edits": 26,
+            "first": 52,
+            "hits": 87,
+            "learned": 60,
+            "located": null,
+            "marks": 21228,
+            "means": {
+              "both": 0.1171875,
+              "delivery": 1.0,
+              "error": 0.001455724481214771,
+              "exact": 0.33984375,
+              "f1": 0.5037804962967133,
+              "legible": 1.0
+            },
+            "median": 0.17208934668451548,
+            "opening": 0.004178319126367569,
+            "pairs": 15,
+            "quoted": 196,
+            "second": 35,
+            "seconds": 24.247178498655558,
+            "views": 128
+          }
+        }
+      },
+      "dense": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.0010834746561145657,
+          "edits": 46,
+          "first": 107,
+          "hits": 175,
+          "learned": 118,
+          "located": null,
+          "marks": 42456,
+          "means": {
+            "both": 0.11328125,
+            "delivery": 1.0,
+            "error": 0.0012384124663063984,
+            "exact": 0.341796875,
+            "f1": 0.5116771785482679,
+            "legible": 1.0
+          },
+          "median": 0.17329564969986677,
+          "opening": 0.004133094102144241,
+          "pairs": 29,
+          "quoted": 394,
+          "second": 68,
+          "seconds": 47.6319132540375,
+          "views": 256
+        },
+        "views": {
+          "sans": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0008479366873940079,
+            "edits": 18,
+            "first": 54,
+            "hits": 87,
+            "learned": 58,
+            "located": null,
+            "marks": 21228,
+            "means": {
+              "both": 0.1015625,
+              "delivery": 1.0,
+              "error": 0.000885704298424559,
+              "exact": 0.33984375,
+              "f1": 0.5194391625239603,
+              "legible": 1.0
+            },
+            "median": 0.1691563641652465,
+            "opening": 0.0040490897372365,
+            "pairs": 13,
+            "quoted": 198,
+            "second": 33,
+            "seconds": 23.428330186754465,
+            "views": 128
+          },
+          "serif": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0013190126248351234,
+            "edits": 28,
+            "first": 53,
+            "hits": 88,
+            "learned": 60,
+            "located": null,
+            "marks": 21228,
+            "means": {
+              "both": 0.125,
+              "delivery": 1.0,
+              "error": 0.0015911206341882376,
+              "exact": 0.34375,
+              "f1": 0.5039151945725754,
+              "legible": 1.0
+            },
+            "median": 0.179609514772892,
+            "opening": 0.004222927615046501,
+            "pairs": 16,
+            "quoted": 196,
+            "second": 35,
+            "seconds": 24.203583067283034,
+            "views": 128
+          }
+        }
+      },
+      "forward": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.0012012436404748444,
+          "edits": 51,
+          "first": 107,
+          "hits": 175,
+          "learned": 118,
+          "located": null,
+          "marks": 42456,
+          "means": {
+            "both": 0.11328125,
+            "delivery": 1.0,
+            "error": 0.0013400609051522304,
+            "exact": 0.341796875,
+            "f1": 0.512241414659379,
+            "legible": 1.0
+          },
+          "median": 0.17055662721395493,
+          "opening": 0.004110272973775864,
+          "pairs": 29,
+          "quoted": 394,
+          "second": 68,
+          "seconds": 47.38177954778075,
+          "views": 256
+        },
+        "views": {
+          "sans": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.000942151874882231,
+            "edits": 20,
+            "first": 54,
+            "hits": 87,
+            "learned": 58,
+            "located": null,
+            "marks": 21228,
+            "means": {
+              "both": 0.1015625,
+              "delivery": 1.0,
+              "error": 0.001020205214175475,
+              "exact": 0.33984375,
+              "f1": 0.5194391625239603,
+              "legible": 1.0
+            },
+            "median": 0.17169703170657158,
+            "opening": 0.0039774756878614426,
+            "pairs": 13,
+            "quoted": 198,
+            "second": 33,
+            "seconds": 23.459019595757127,
+            "views": 128
+          },
+          "serif": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.001460335406067458,
+            "edits": 31,
+            "first": 53,
+            "hits": 88,
+            "learned": 60,
+            "located": null,
+            "marks": 21228,
+            "means": {
+              "both": 0.125,
+              "delivery": 1.0,
+              "error": 0.0016599165961289854,
+              "exact": 0.34375,
+              "f1": 0.5050436667947976,
+              "legible": 1.0
+            },
+            "median": 0.17055662721395493,
+            "opening": 0.004186038859188557,
+            "pairs": 16,
+            "quoted": 196,
+            "second": 35,
+            "seconds": 23.922759952023625,
+            "views": 128
+          }
+        }
+      },
+      "product": {
+        "all": {
+          "answers": 512,
+          "changed": 0,
+          "completed": 512,
+          "edit_rate": 0.001154136046730733,
+          "edits": 49,
+          "first": 107,
+          "hits": 175,
+          "learned": 118,
+          "located": null,
+          "marks": 42456,
+          "means": {
+            "both": 0.11328125,
+            "delivery": 1.0,
+            "error": 0.001319078459843618,
+            "exact": 0.341796875,
+            "f1": 0.5116771785482679,
+            "legible": 1.0
+          },
+          "median": 0.17142844013869762,
+          "opening": 0.004140129312872887,
+          "pairs": 29,
+          "quoted": 394,
+          "second": 68,
+          "seconds": 47.5160066075623,
+          "views": 256
+        },
+        "views": {
+          "sans": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.0008479366873940079,
+            "edits": 18,
+            "first": 54,
+            "hits": 87,
+            "learned": 58,
+            "located": null,
+            "marks": 21228,
+            "means": {
+              "both": 0.1015625,
+              "delivery": 1.0,
+              "error": 0.0009152096350419645,
+              "exact": 0.33984375,
+              "f1": 0.5194391625239603,
+              "legible": 1.0
+            },
+            "median": 0.17007396649569273,
+            "opening": 0.004084398970007896,
+            "pairs": 13,
+            "quoted": 198,
+            "second": 33,
+            "seconds": 23.50285360775888,
+            "views": 128
+          },
+          "serif": {
+            "answers": 256,
+            "changed": 0,
+            "completed": 256,
+            "edit_rate": 0.001460335406067458,
+            "edits": 31,
+            "first": 53,
+            "hits": 88,
+            "learned": 60,
+            "located": null,
+            "marks": 21228,
+            "means": {
+              "both": 0.125,
+              "delivery": 1.0,
+              "error": 0.0017229472846452716,
+              "exact": 0.34375,
+              "f1": 0.5039151945725754,
+              "legible": 1.0
+            },
+            "median": 0.17253000661730766,
+            "opening": 0.004163441248238087,
+            "pairs": 16,
+            "quoted": 196,
+            "second": 35,
+            "seconds": 24.013152999803424,
+            "views": 128
+          }
+        }
+      }
+    }
+  },
+  "verified": true
+}
