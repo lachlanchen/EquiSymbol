@@ -31,7 +31,7 @@ MAIN = tuple(
 def inputs(pin):
     closing = s.read("closure", pin)
     large, items = seal.open_run(closing["release"])
-    assert closing["ink"]["frames"] + closing["ink"]["missing"] == len(items)
+    assert closing["ink"]["frames"] + closing["ink"].get("missing", 0) == len(items)
     assert all(
         closing["replies"][k]["responses"] == v[0]["n"] for k, v in large.items()
     )

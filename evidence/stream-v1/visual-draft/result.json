@@ -1,0 +1,2389 @@
+{
+  "accounted_bytes": 20726954,
+  "bindings": {
+    "evidence/stream-v1/unread-print/check.json": "3a07311329fd682042b33e617e5dcf56e17115e236805411d3cf6948e4d5ec30",
+    "evidence/stream-v1/unread-print/seal.json": "988cc24626251149ff3b67d162c6aeb5747a4d11ca2aa40957198b511a488b0e",
+    "evidence/stream-v1/visual-draft/closure.json": "aa57c266f2ccb6ec22312c00d6fc9c897dd082ed50f089bd942f860dd2f9c163",
+    "evidence/stream-v1/visual-draft/protocol.md": "f3631ae6824040d3662b56ff51b9fdf0adf60310019107f08ed8d3455a6cef2d",
+    "research/reading_switch/grade.py": "e80cda76f909017bc60aa7c0ce72d84a483244714f4a630203bcc18492c0b6ec",
+    "research/unread_print/grade.py": "3a1c75e418e08996f4e3cfd3fe120ca355d7401606fd66fc602266af07ab5cac",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "research/visual_draft/__init__.py": "6168bf903e1bb78463292aae8d85df4643b33255b8b7a94535c7d0efe25620b6",
+    "research/visual_draft/grade.py": "5d03b5c4368861f0acc3b4937d2b96103f9a8dfd6fb7e8b3806d0c141ae29fa7",
+    "research/visual_draft/study.py": "8d4c14825ecf8b761fc0053d0cd83a54e0e935e265536a6403eb80ad715c195f"
+  },
+  "closure": "aa57c266f2ccb6ec22312c00d6fc9c897dd082ed50f089bd942f860dd2f9c163",
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 6.581648,
+    "invocation": "d0f6ab4a478a4fe69a18170550ca89e1",
+    "memory.max": "9663676416",
+    "memory.peak": "1762910208",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1327568,
+    "wall_s": 6.919191308319569
+  },
+  "draws": 10000,
+  "groups": {
+    "Captured Doc": {
+      "n": 32,
+      "pairs": {
+        "8b/general-2b/general": {
+          "change": 0.03125,
+          "ci": [
+            0.0,
+            0.09375
+          ],
+          "gains": 1,
+          "losses": 0
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.03125,
+          "ci": [
+            0.0,
+            0.09375
+          ],
+          "gains": 1,
+          "losses": 0
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "readers": {
+        "2b/general": {
+          "available": 32,
+          "decision": {
+            "fixed": 32
+          },
+          "exact": 23,
+          "native": 0,
+          "ns": 12107775629,
+          "similarity": 0.9096937764270614,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 12107775629
+        },
+        "2b/switch": {
+          "available": 32,
+          "decision": {
+            "scan": 32
+          },
+          "exact": 23,
+          "native": 0,
+          "ns": 12823867056,
+          "similarity": 0.9096937764270614,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 12823867056
+        },
+        "8b/general": {
+          "available": 32,
+          "decision": {
+            "fixed": 32
+          },
+          "exact": 24,
+          "native": 0,
+          "ns": 24643019719,
+          "similarity": 0.9277173509884649,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 24643019719
+        },
+        "8b/switch": {
+          "available": 32,
+          "decision": {
+            "scan": 32
+          },
+          "exact": 24,
+          "native": 0,
+          "ns": 25046019831,
+          "similarity": 0.9277173509884649,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 25046019831
+        }
+      }
+    },
+    "RICO": {
+      "n": 32,
+      "pairs": {
+        "8b/general-2b/general": {
+          "change": 0.03125,
+          "ci": [
+            -0.0625,
+            0.125
+          ],
+          "gains": 2,
+          "losses": 1
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.03125,
+          "ci": [
+            -0.0625,
+            0.125
+          ],
+          "gains": 2,
+          "losses": 1
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "readers": {
+        "2b/general": {
+          "available": 32,
+          "decision": {
+            "fixed": 32
+          },
+          "exact": 25,
+          "native": 0,
+          "ns": 9115508676,
+          "similarity": 0.9152739184918819,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 9115508676
+        },
+        "2b/switch": {
+          "available": 32,
+          "decision": {
+            "scan": 32
+          },
+          "exact": 25,
+          "native": 0,
+          "ns": 9685787228,
+          "similarity": 0.9152739184918819,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 9685787228
+        },
+        "8b/general": {
+          "available": 32,
+          "decision": {
+            "fixed": 32
+          },
+          "exact": 26,
+          "native": 0,
+          "ns": 19548062534,
+          "similarity": 0.9441359079516974,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 19548062534
+        },
+        "8b/switch": {
+          "available": 32,
+          "decision": {
+            "scan": 32
+          },
+          "exact": 26,
+          "native": 0,
+          "ns": 19925560607,
+          "similarity": 0.9441359079516974,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 19925560607
+        }
+      }
+    },
+    "ZH_DocVQA": {
+      "n": 64,
+      "pairs": {
+        "8b/general-2b/general": {
+          "change": 0.125,
+          "ci": [
+            0.03125,
+            0.21875
+          ],
+          "gains": 9,
+          "losses": 1
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.125,
+          "ci": [
+            0.03125,
+            0.21875
+          ],
+          "gains": 9,
+          "losses": 1
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "readers": {
+        "2b/general": {
+          "available": 63,
+          "decision": {
+            "fixed": 64
+          },
+          "exact": 34,
+          "native": 0,
+          "ns": 32674249206,
+          "similarity": 0.7051756865496437,
+          "stop": {
+            "eos": 63,
+            "limit": 1
+          },
+          "total_ns": 32674249206
+        },
+        "2b/switch": {
+          "available": 63,
+          "decision": {
+            "scan": 64
+          },
+          "exact": 34,
+          "native": 0,
+          "ns": 34297346825,
+          "similarity": 0.7051756865496437,
+          "stop": {
+            "eos": 63,
+            "limit": 1
+          },
+          "total_ns": 34297346825
+        },
+        "8b/general": {
+          "available": 64,
+          "decision": {
+            "fixed": 64
+          },
+          "exact": 42,
+          "native": 0,
+          "ns": 60356281688,
+          "similarity": 0.7989022389569339,
+          "stop": {
+            "eos": 64
+          },
+          "total_ns": 60356281688
+        },
+        "8b/switch": {
+          "available": 64,
+          "decision": {
+            "scan": 64
+          },
+          "exact": 42,
+          "native": 0,
+          "ns": 62614869642,
+          "similarity": 0.7989022389569339,
+          "stop": {
+            "eos": 64
+          },
+          "total_ns": 62614869642
+        }
+      }
+    },
+    "all": {
+      "n": 392,
+      "pairs": {
+        "8b/general-2b/general": {
+          "change": 0.09693877551020408,
+          "ci": [
+            0.058673469387755105,
+            0.13520408163265307
+          ],
+          "gains": 51,
+          "losses": 13
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.04336734693877551,
+          "ci": [
+            0.015306122448979591,
+            0.07142857142857142
+          ],
+          "gains": 26,
+          "losses": 9
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            -0.03571428571428571,
+            0.03571428571428571
+          ],
+          "gains": 26,
+          "losses": 26
+        }
+      },
+      "readers": {
+        "2b/general": {
+          "available": 388,
+          "decision": {
+            "fixed": 392
+          },
+          "exact": 224,
+          "native": 0,
+          "ns": 88749273485,
+          "similarity": 0.7354337251121366,
+          "stop": {
+            "eos": 388,
+            "limit": 4
+          },
+          "total_ns": 88749273485
+        },
+        "2b/switch": {
+          "available": 389,
+          "decision": {
+            "lines": 187,
+            "scan": 205
+          },
+          "exact": 245,
+          "native": 187,
+          "ns": 71545943741,
+          "similarity": 0.7782715907854012,
+          "stop": {
+            "complete": 187,
+            "eos": 202,
+            "limit": 3
+          },
+          "total_ns": 71545943741
+        },
+        "8b/general": {
+          "available": 392,
+          "decision": {
+            "fixed": 392
+          },
+          "exact": 262,
+          "native": 0,
+          "ns": 153916124525,
+          "similarity": 0.8406718280862227,
+          "stop": {
+            "eos": 392
+          },
+          "total_ns": 153916124525
+        },
+        "8b/switch": {
+          "available": 392,
+          "decision": {
+            "lines": 187,
+            "scan": 205
+          },
+          "exact": 262,
+          "native": 187,
+          "ns": 126131265732,
+          "similarity": 0.8228440441686999,
+          "stop": {
+            "complete": 187,
+            "eos": 205
+          },
+          "total_ns": 126131265732
+        }
+      }
+    },
+    "en": {
+      "camera": {
+        "page": {
+          "edits": 646,
+          "exact": 43,
+          "length": 121823,
+          "normal_edits": 529,
+          "normal_exact": 62,
+          "normal_length": 100188,
+          "ns": 13154833605,
+          "seen": 188,
+          "unknown": 22
+        },
+        "q": {
+          "edits": 15,
+          "exact": 174,
+          "length": 7929,
+          "normal_edits": 1,
+          "normal_exact": 187,
+          "normal_length": 6655,
+          "ns": 2052466125,
+          "seen": 188,
+          "unknown": 1
+        }
+      },
+      "n": 188,
+      "pairs": {
+        "2b/both-2b/displaced": {
+          "change": 0.0797872340425532,
+          "ci": [
+            0.03723404255319149,
+            0.1276595744680851
+          ],
+          "gains": 17,
+          "losses": 2
+        },
+        "2b/both-2b/general": {
+          "change": 0.0851063829787234,
+          "ci": [
+            0.047872340425531915,
+            0.1276595744680851
+          ],
+          "gains": 16,
+          "losses": 0
+        },
+        "2b/both-2b/switch": {
+          "change": -0.026595744680851064,
+          "ci": [
+            -0.10106382978723404,
+            0.05319148936170213
+          ],
+          "gains": 24,
+          "losses": 29
+        },
+        "2b/marks-2b/both": {
+          "change": 0.0425531914893617,
+          "ci": [
+            -0.010638297872340425,
+            0.10106382978723404
+          ],
+          "gains": 18,
+          "losses": 10
+        },
+        "2b/marks-2b/general": {
+          "change": 0.1276595744680851,
+          "ci": [
+            0.06914893617021277,
+            0.18617021276595744
+          ],
+          "gains": 30,
+          "losses": 6
+        },
+        "8b/both-8b/displaced": {
+          "change": 0.07446808510638298,
+          "ci": [
+            0.031914893617021274,
+            0.11702127659574468
+          ],
+          "gains": 16,
+          "losses": 2
+        },
+        "8b/both-8b/general": {
+          "change": 0.015957446808510637,
+          "ci": [
+            -0.02127659574468085,
+            0.05851063829787234
+          ],
+          "gains": 9,
+          "losses": 6
+        },
+        "8b/both-8b/switch": {
+          "change": 0.015957446808510637,
+          "ci": [
+            -0.05851063829787234,
+            0.0851063829787234
+          ],
+          "gains": 25,
+          "losses": 22
+        },
+        "8b/general-2b/general": {
+          "change": 0.11170212765957446,
+          "ci": [
+            0.05851063829787234,
+            0.16489361702127658
+          ],
+          "gains": 25,
+          "losses": 4
+        },
+        "8b/marks-8b/both": {
+          "change": 0.010638297872340425,
+          "ci": [
+            -0.03723404255319149,
+            0.05851063829787234
+          ],
+          "gains": 12,
+          "losses": 10
+        },
+        "8b/marks-8b/general": {
+          "change": 0.026595744680851064,
+          "ci": [
+            -0.02127659574468085,
+            0.0797872340425532
+          ],
+          "gains": 15,
+          "losses": 10
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            -0.07446808510638298,
+            0.07446808510638298
+          ],
+          "gains": 26,
+          "losses": 26
+        }
+      },
+      "qualified": {
+        "2b": {
+          "both": true,
+          "marks": false
+        },
+        "8b": {
+          "both": false,
+          "marks": false
+        }
+      },
+      "readers": {
+        "2b/both": {
+          "available": 187,
+          "decision": {
+            "both": 188
+          },
+          "exact": 127,
+          "native": 0,
+          "ns": 22720726859,
+          "similarity": 0.8263921667205772,
+          "stop": {
+            "eos": 187,
+            "limit": 1
+          },
+          "total_ns": 37928026589
+        },
+        "2b/displaced": {
+          "available": 183,
+          "decision": {
+            "displaced": 188
+          },
+          "exact": 112,
+          "native": 0,
+          "ns": 27190873850,
+          "similarity": 0.7318101579876897,
+          "stop": {
+            "eos": 183,
+            "limit": 5
+          },
+          "total_ns": 42398173580
+        },
+        "2b/general": {
+          "available": 187,
+          "decision": {
+            "fixed": 188
+          },
+          "exact": 111,
+          "native": 0,
+          "ns": 23882264887,
+          "similarity": 0.7467863919851805,
+          "stop": {
+            "eos": 187,
+            "limit": 1
+          },
+          "total_ns": 23882264887
+        },
+        "2b/marks": {
+          "available": 188,
+          "decision": {
+            "marks": 188
+          },
+          "exact": 135,
+          "native": 0,
+          "ns": 13170907159,
+          "similarity": 0.8579358380220009,
+          "stop": {
+            "eos": 188
+          },
+          "total_ns": 28378206889
+        },
+        "2b/switch": {
+          "available": 188,
+          "decision": {
+            "lines": 187,
+            "scan": 1
+          },
+          "exact": 132,
+          "native": 187,
+          "ns": 3855433657,
+          "similarity": 0.83610789913369,
+          "stop": {
+            "complete": 187,
+            "eos": 1
+          },
+          "total_ns": 3855433657
+        },
+        "8b/both": {
+          "available": 188,
+          "decision": {
+            "both": 188
+          },
+          "exact": 135,
+          "native": 0,
+          "ns": 39210973316,
+          "similarity": 0.892636909974409,
+          "stop": {
+            "eos": 188
+          },
+          "total_ns": 54418273046
+        },
+        "8b/displaced": {
+          "available": 187,
+          "decision": {
+            "displaced": 188
+          },
+          "exact": 121,
+          "native": 0,
+          "ns": 42580100004,
+          "similarity": 0.8381591329488994,
+          "stop": {
+            "eos": 187,
+            "limit": 1
+          },
+          "total_ns": 57787399734
+        },
+        "8b/general": {
+          "available": 188,
+          "decision": {
+            "fixed": 188
+          },
+          "exact": 132,
+          "native": 0,
+          "ns": 36146809840,
+          "similarity": 0.8732807251744821,
+          "stop": {
+            "eos": 188
+          },
+          "total_ns": 36146809840
+        },
+        "8b/marks": {
+          "available": 188,
+          "decision": {
+            "marks": 188
+          },
+          "exact": 137,
+          "native": 0,
+          "ns": 23680340513,
+          "similarity": 0.8933842312693724,
+          "stop": {
+            "eos": 188
+          },
+          "total_ns": 38887640243
+        },
+        "8b/switch": {
+          "available": 188,
+          "decision": {
+            "lines": 187,
+            "scan": 1
+          },
+          "exact": 132,
+          "native": 187,
+          "ns": 5234186899,
+          "similarity": 0.83610789913369,
+          "stop": {
+            "complete": 187,
+            "eos": 1
+          },
+          "total_ns": 5234186899
+        }
+      }
+    },
+    "en-news": {
+      "camera": {
+        "page": {
+          "edits": 513,
+          "exact": 5,
+          "length": 58499,
+          "normal_edits": 450,
+          "normal_exact": 7,
+          "normal_length": 48727,
+          "ns": 6246569473,
+          "seen": 92,
+          "unknown": 22
+        },
+        "q": {
+          "edits": 12,
+          "exact": 81,
+          "length": 4143,
+          "normal_exact": 92,
+          "normal_length": 3497,
+          "ns": 1118965274,
+          "seen": 92
+        }
+      },
+      "n": 92,
+      "pairs": {
+        "2b/both-2b/displaced": {
+          "change": 0.05434782608695652,
+          "ci": [
+            0.010869565217391304,
+            0.10869565217391304
+          ],
+          "gains": 5,
+          "losses": 0
+        },
+        "2b/both-2b/general": {
+          "change": 0.07608695652173914,
+          "ci": [
+            0.021739130434782608,
+            0.13043478260869565
+          ],
+          "gains": 7,
+          "losses": 0
+        },
+        "2b/both-2b/switch": {
+          "change": 0.010869565217391304,
+          "ci": [
+            -0.08695652173913043,
+            0.11956521739130435
+          ],
+          "gains": 12,
+          "losses": 11
+        },
+        "2b/marks-2b/both": {
+          "change": 0.043478260869565216,
+          "ci": [
+            -0.010869565217391304,
+            0.10869565217391304
+          ],
+          "gains": 6,
+          "losses": 2
+        },
+        "2b/marks-2b/general": {
+          "change": 0.11956521739130435,
+          "ci": [
+            0.043478260869565216,
+            0.1956521739130435
+          ],
+          "gains": 13,
+          "losses": 2
+        },
+        "8b/both-8b/displaced": {
+          "change": 0.03260869565217391,
+          "ci": [
+            0.0,
+            0.07608695652173914
+          ],
+          "gains": 3,
+          "losses": 0
+        },
+        "8b/both-8b/general": {
+          "change": 0.010869565217391304,
+          "ci": [
+            -0.03260869565217391,
+            0.05434782608695652
+          ],
+          "gains": 3,
+          "losses": 2
+        },
+        "8b/both-8b/switch": {
+          "change": 0.043478260869565216,
+          "ci": [
+            -0.043478260869565216,
+            0.13043478260869565
+          ],
+          "gains": 11,
+          "losses": 7
+        },
+        "8b/general-2b/general": {
+          "change": 0.09782608695652174,
+          "ci": [
+            0.03260869565217391,
+            0.16304347826086957
+          ],
+          "gains": 10,
+          "losses": 1
+        },
+        "8b/marks-8b/both": {
+          "change": 0.021739130434782608,
+          "ci": [
+            -0.03260869565217391,
+            0.07608695652173914
+          ],
+          "gains": 4,
+          "losses": 2
+        },
+        "8b/marks-8b/general": {
+          "change": 0.03260869565217391,
+          "ci": [
+            -0.010869565217391304,
+            0.08695652173913043
+          ],
+          "gains": 4,
+          "losses": 1
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "8b/switch-8b/general": {
+          "change": -0.03260869565217391,
+          "ci": [
+            -0.13043478260869565,
+            0.06521739130434782
+          ],
+          "gains": 10,
+          "losses": 13
+        }
+      },
+      "qualified": {
+        "2b": {
+          "both": true,
+          "marks": false
+        },
+        "8b": {
+          "both": false,
+          "marks": false
+        }
+      },
+      "readers": {
+        "2b/both": {
+          "available": 91,
+          "decision": {
+            "both": 92
+          },
+          "exact": 68,
+          "native": 0,
+          "ns": 10981969846,
+          "similarity": 0.8757673210606819,
+          "stop": {
+            "eos": 91,
+            "limit": 1
+          },
+          "total_ns": 18347504593
+        },
+        "2b/displaced": {
+          "available": 90,
+          "decision": {
+            "displaced": 92
+          },
+          "exact": 63,
+          "native": 0,
+          "ns": 12910793340,
+          "similarity": 0.7978723947007643,
+          "stop": {
+            "eos": 90,
+            "limit": 2
+          },
+          "total_ns": 20276328087
+        },
+        "2b/general": {
+          "available": 92,
+          "decision": {
+            "fixed": 92
+          },
+          "exact": 61,
+          "native": 0,
+          "ns": 11064919601,
+          "similarity": 0.8001133738342846,
+          "stop": {
+            "eos": 92
+          },
+          "total_ns": 11064919601
+        },
+        "2b/marks": {
+          "available": 92,
+          "decision": {
+            "marks": 92
+          },
+          "exact": 72,
+          "native": 0,
+          "ns": 6596354435,
+          "similarity": 0.9019833317096646,
+          "stop": {
+            "eos": 92
+          },
+          "total_ns": 13961889182
+        },
+        "2b/switch": {
+          "available": 92,
+          "decision": {
+            "lines": 91,
+            "scan": 1
+          },
+          "exact": 67,
+          "native": 91,
+          "ns": 1931171101,
+          "similarity": 0.869521279847604,
+          "stop": {
+            "complete": 91,
+            "eos": 1
+          },
+          "total_ns": 1931171101
+        },
+        "8b/both": {
+          "available": 92,
+          "decision": {
+            "both": 92
+          },
+          "exact": 71,
+          "native": 0,
+          "ns": 19740968033,
+          "similarity": 0.9359913751246418,
+          "stop": {
+            "eos": 92
+          },
+          "total_ns": 27106502780
+        },
+        "8b/displaced": {
+          "available": 91,
+          "decision": {
+            "displaced": 92
+          },
+          "exact": 68,
+          "native": 0,
+          "ns": 21841030393,
+          "similarity": 0.920534463663401,
+          "stop": {
+            "eos": 91,
+            "limit": 1
+          },
+          "total_ns": 29206565140
+        },
+        "8b/general": {
+          "available": 92,
+          "decision": {
+            "fixed": 92
+          },
+          "exact": 70,
+          "native": 0,
+          "ns": 18814278792,
+          "similarity": 0.9147265279767803,
+          "stop": {
+            "eos": 92
+          },
+          "total_ns": 18814278792
+        },
+        "8b/marks": {
+          "available": 92,
+          "decision": {
+            "marks": 92
+          },
+          "exact": 73,
+          "native": 0,
+          "ns": 12160685400,
+          "similarity": 0.931530587091952,
+          "stop": {
+            "eos": 92
+          },
+          "total_ns": 19526220147
+        },
+        "8b/switch": {
+          "available": 92,
+          "decision": {
+            "lines": 91,
+            "scan": 1
+          },
+          "exact": 67,
+          "native": 91,
+          "ns": 3337391602,
+          "similarity": 0.869521279847604,
+          "stop": {
+            "complete": 91,
+            "eos": 1
+          },
+          "total_ns": 3337391602
+        }
+      }
+    },
+    "en-reviews": {
+      "camera": {
+        "page": {
+          "edits": 133,
+          "exact": 38,
+          "length": 63324,
+          "normal_edits": 79,
+          "normal_exact": 55,
+          "normal_length": 51461,
+          "ns": 6908264132,
+          "seen": 96
+        },
+        "q": {
+          "edits": 3,
+          "exact": 93,
+          "length": 3786,
+          "normal_edits": 1,
+          "normal_exact": 95,
+          "normal_length": 3158,
+          "ns": 933500851,
+          "seen": 96,
+          "unknown": 1
+        }
+      },
+      "n": 96,
+      "pairs": {
+        "2b/both-2b/displaced": {
+          "change": 0.10416666666666667,
+          "ci": [
+            0.03125,
+            0.17708333333333334
+          ],
+          "gains": 12,
+          "losses": 2
+        },
+        "2b/both-2b/general": {
+          "change": 0.09375,
+          "ci": [
+            0.041666666666666664,
+            0.15625
+          ],
+          "gains": 9,
+          "losses": 0
+        },
+        "2b/both-2b/switch": {
+          "change": -0.0625,
+          "ci": [
+            -0.17708333333333334,
+            0.052083333333333336
+          ],
+          "gains": 12,
+          "losses": 18
+        },
+        "2b/marks-2b/both": {
+          "change": 0.041666666666666664,
+          "ci": [
+            -0.052083333333333336,
+            0.13541666666666666
+          ],
+          "gains": 12,
+          "losses": 8
+        },
+        "2b/marks-2b/general": {
+          "change": 0.13541666666666666,
+          "ci": [
+            0.041666666666666664,
+            0.22916666666666666
+          ],
+          "gains": 17,
+          "losses": 4
+        },
+        "8b/both-8b/displaced": {
+          "change": 0.11458333333333333,
+          "ci": [
+            0.041666666666666664,
+            0.1875
+          ],
+          "gains": 13,
+          "losses": 2
+        },
+        "8b/both-8b/general": {
+          "change": 0.020833333333333332,
+          "ci": [
+            -0.041666666666666664,
+            0.08333333333333333
+          ],
+          "gains": 6,
+          "losses": 4
+        },
+        "8b/both-8b/switch": {
+          "change": -0.010416666666666666,
+          "ci": [
+            -0.125,
+            0.09375
+          ],
+          "gains": 14,
+          "losses": 15
+        },
+        "8b/general-2b/general": {
+          "change": 0.125,
+          "ci": [
+            0.041666666666666664,
+            0.20833333333333334
+          ],
+          "gains": 15,
+          "losses": 3
+        },
+        "8b/marks-8b/both": {
+          "change": 0.0,
+          "ci": [
+            -0.08333333333333333,
+            0.08333333333333333
+          ],
+          "gains": 8,
+          "losses": 8
+        },
+        "8b/marks-8b/general": {
+          "change": 0.020833333333333332,
+          "ci": [
+            -0.07291666666666667,
+            0.11458333333333333
+          ],
+          "gains": 11,
+          "losses": 9
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "8b/switch-8b/general": {
+          "change": 0.03125,
+          "ci": [
+            -0.07291666666666667,
+            0.13541666666666666
+          ],
+          "gains": 16,
+          "losses": 13
+        }
+      },
+      "qualified": {
+        "2b": {
+          "both": true,
+          "marks": false
+        },
+        "8b": {
+          "both": false,
+          "marks": false
+        }
+      },
+      "readers": {
+        "2b/both": {
+          "available": 96,
+          "decision": {
+            "both": 96
+          },
+          "exact": 59,
+          "native": 0,
+          "ns": 11738757013,
+          "similarity": 0.7790743104779771,
+          "stop": {
+            "eos": 96
+          },
+          "total_ns": 19580521996
+        },
+        "2b/displaced": {
+          "available": 93,
+          "decision": {
+            "displaced": 96
+          },
+          "exact": 49,
+          "native": 0,
+          "ns": 14280080510,
+          "similarity": 0.6685005144709931,
+          "stop": {
+            "eos": 93,
+            "limit": 3
+          },
+          "total_ns": 22121845493
+        },
+        "2b/general": {
+          "available": 95,
+          "decision": {
+            "fixed": 96
+          },
+          "exact": 50,
+          "native": 0,
+          "ns": 12817345286,
+          "similarity": 0.6956813677131223,
+          "stop": {
+            "eos": 95,
+            "limit": 1
+          },
+          "total_ns": 12817345286
+        },
+        "2b/marks": {
+          "available": 96,
+          "decision": {
+            "marks": 96
+          },
+          "exact": 63,
+          "native": 0,
+          "ns": 6574552724,
+          "similarity": 0.8157236565713227,
+          "stop": {
+            "eos": 96
+          },
+          "total_ns": 14416317707
+        },
+        "2b/switch": {
+          "available": 96,
+          "decision": {
+            "lines": 96
+          },
+          "exact": 65,
+          "native": 96,
+          "ns": 1924262556,
+          "similarity": 0.804086742616189,
+          "stop": {
+            "complete": 96
+          },
+          "total_ns": 1924262556
+        },
+        "8b/both": {
+          "available": 96,
+          "decision": {
+            "both": 96
+          },
+          "exact": 64,
+          "native": 0,
+          "ns": 19470005283,
+          "similarity": 0.851088880872103,
+          "stop": {
+            "eos": 96
+          },
+          "total_ns": 27311770266
+        },
+        "8b/displaced": {
+          "available": 96,
+          "decision": {
+            "displaced": 96
+          },
+          "exact": 53,
+          "native": 0,
+          "ns": 20739069611,
+          "similarity": 0.759216107680836,
+          "stop": {
+            "eos": 96
+          },
+          "total_ns": 28580834594
+        },
+        "8b/general": {
+          "available": 96,
+          "decision": {
+            "fixed": 96
+          },
+          "exact": 62,
+          "native": 0,
+          "ns": 17332531048,
+          "similarity": 0.8335618308222794,
+          "stop": {
+            "eos": 96
+          },
+          "total_ns": 17332531048
+        },
+        "8b/marks": {
+          "available": 96,
+          "decision": {
+            "marks": 96
+          },
+          "exact": 64,
+          "native": 0,
+          "ns": 11519655113,
+          "similarity": 0.8568273069394011,
+          "stop": {
+            "eos": 96
+          },
+          "total_ns": 19361420096
+        },
+        "8b/switch": {
+          "available": 96,
+          "decision": {
+            "lines": 96
+          },
+          "exact": 65,
+          "native": 96,
+          "ns": 1896795297,
+          "similarity": 0.804086742616189,
+          "stop": {
+            "complete": 96
+          },
+          "total_ns": 1896795297
+        }
+      }
+    },
+    "images": {
+      "n": 160,
+      "pairs": {
+        "8b/general-2b/general": {
+          "change": 0.05625,
+          "ci": [
+            0.0,
+            0.1125
+          ],
+          "gains": 15,
+          "losses": 6
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.05625,
+          "ci": [
+            0.0,
+            0.1125
+          ],
+          "gains": 15,
+          "losses": 6
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "readers": {
+        "2b/general": {
+          "available": 159,
+          "decision": {
+            "fixed": 160
+          },
+          "exact": 106,
+          "native": 0,
+          "ns": 56731419691,
+          "similarity": 0.838087331122002,
+          "stop": {
+            "eos": 159,
+            "limit": 1
+          },
+          "total_ns": 56731419691
+        },
+        "2b/switch": {
+          "available": 159,
+          "decision": {
+            "scan": 160
+          },
+          "exact": 106,
+          "native": 0,
+          "ns": 59707952748,
+          "similarity": 0.838087331122002,
+          "stop": {
+            "eos": 159,
+            "limit": 1
+          },
+          "total_ns": 59707952748
+        },
+        "8b/general": {
+          "available": 160,
+          "decision": {
+            "fixed": 160
+          },
+          "exact": 115,
+          "native": 0,
+          "ns": 110953662470,
+          "similarity": 0.8767115327141349,
+          "stop": {
+            "eos": 160
+          },
+          "total_ns": 110953662470
+        },
+        "8b/switch": {
+          "available": 160,
+          "decision": {
+            "scan": 160
+          },
+          "exact": 115,
+          "native": 0,
+          "ns": 113929537676,
+          "similarity": 0.8767115327141349,
+          "stop": {
+            "eos": 160
+          },
+          "total_ns": 113929537676
+        }
+      }
+    },
+    "movie_poster": {
+      "n": 32,
+      "pairs": {
+        "8b/general-2b/general": {
+          "change": -0.03125,
+          "ci": [
+            -0.1875,
+            0.125
+          ],
+          "gains": 3,
+          "losses": 4
+        },
+        "8b/switch-2b/switch": {
+          "change": -0.03125,
+          "ci": [
+            -0.1875,
+            0.125
+          ],
+          "gains": 3,
+          "losses": 4
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "readers": {
+        "2b/general": {
+          "available": 32,
+          "decision": {
+            "fixed": 32
+          },
+          "exact": 24,
+          "native": 0,
+          "ns": 2833886180,
+          "similarity": 0.9551175875917801,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 2833886180
+        },
+        "2b/switch": {
+          "available": 32,
+          "decision": {
+            "scan": 32
+          },
+          "exact": 24,
+          "native": 0,
+          "ns": 2900951639,
+          "similarity": 0.9551175875917801,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 2900951639
+        },
+        "8b/general": {
+          "available": 32,
+          "decision": {
+            "fixed": 32
+          },
+          "exact": 23,
+          "native": 0,
+          "ns": 6406298529,
+          "similarity": 0.9138999267166455,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 6406298529
+        },
+        "8b/switch": {
+          "available": 32,
+          "decision": {
+            "scan": 32
+          },
+          "exact": 23,
+          "native": 0,
+          "ns": 6343087596,
+          "similarity": 0.9138999267166455,
+          "stop": {
+            "eos": 32
+          },
+          "total_ns": 6343087596
+        }
+      }
+    },
+    "zh": {
+      "camera": {
+        "page": {
+          "edits": 2619,
+          "exact": 10,
+          "length": 9785,
+          "normal_edits": 21,
+          "normal_exact": 31,
+          "normal_length": 7122,
+          "ns": 1456386163,
+          "seen": 44,
+          "unknown": 1
+        },
+        "q": {
+          "edits": 40,
+          "exact": 7,
+          "length": 523,
+          "normal_edits": 3,
+          "normal_exact": 41,
+          "normal_length": 523,
+          "ns": 328519870,
+          "seen": 44
+        }
+      },
+      "n": 44,
+      "pairs": {
+        "2b/both-2b/displaced": {
+          "change": 0.09090909090909091,
+          "ci": [
+            0.0,
+            0.20454545454545456
+          ],
+          "gains": 5,
+          "losses": 1
+        },
+        "2b/both-2b/general": {
+          "change": 0.18181818181818182,
+          "ci": [
+            0.09090909090909091,
+            0.29545454545454547
+          ],
+          "gains": 8,
+          "losses": 0
+        },
+        "2b/both-2b/switch": {
+          "change": 0.18181818181818182,
+          "ci": [
+            0.09090909090909091,
+            0.29545454545454547
+          ],
+          "gains": 8,
+          "losses": 0
+        },
+        "2b/marks-2b/both": {
+          "change": -0.09090909090909091,
+          "ci": [
+            -0.20454545454545456,
+            0.0
+          ],
+          "gains": 1,
+          "losses": 5
+        },
+        "2b/marks-2b/general": {
+          "change": 0.09090909090909091,
+          "ci": [
+            -0.022727272727272728,
+            0.22727272727272727
+          ],
+          "gains": 6,
+          "losses": 2
+        },
+        "8b/both-8b/displaced": {
+          "change": 0.022727272727272728,
+          "ci": [
+            -0.09090909090909091,
+            0.13636363636363635
+          ],
+          "gains": 4,
+          "losses": 3
+        },
+        "8b/both-8b/general": {
+          "change": 0.022727272727272728,
+          "ci": [
+            -0.045454545454545456,
+            0.09090909090909091
+          ],
+          "gains": 2,
+          "losses": 1
+        },
+        "8b/both-8b/switch": {
+          "change": 0.022727272727272728,
+          "ci": [
+            -0.045454545454545456,
+            0.09090909090909091
+          ],
+          "gains": 2,
+          "losses": 1
+        },
+        "8b/general-2b/general": {
+          "change": 0.18181818181818182,
+          "ci": [
+            0.022727272727272728,
+            0.3409090909090909
+          ],
+          "gains": 11,
+          "losses": 3
+        },
+        "8b/marks-8b/both": {
+          "change": -0.022727272727272728,
+          "ci": [
+            -0.1590909090909091,
+            0.11363636363636363
+          ],
+          "gains": 4,
+          "losses": 5
+        },
+        "8b/marks-8b/general": {
+          "change": 0.0,
+          "ci": [
+            -0.11363636363636363,
+            0.11363636363636363
+          ],
+          "gains": 4,
+          "losses": 4
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.18181818181818182,
+          "ci": [
+            0.022727272727272728,
+            0.3409090909090909
+          ],
+          "gains": 11,
+          "losses": 3
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "qualified": {
+        "2b": {
+          "both": false,
+          "marks": false
+        },
+        "8b": {
+          "both": false,
+          "marks": false
+        }
+      },
+      "readers": {
+        "2b/both": {
+          "available": 44,
+          "decision": {
+            "both": 44
+          },
+          "exact": 15,
+          "native": 0,
+          "ns": 5062371806,
+          "similarity": 0.4960230267046118,
+          "stop": {
+            "eos": 44
+          },
+          "total_ns": 6847277839
+        },
+        "2b/displaced": {
+          "available": 43,
+          "decision": {
+            "displaced": 44
+          },
+          "exact": 11,
+          "native": 0,
+          "ns": 7137520000,
+          "similarity": 0.3930139507858664,
+          "stop": {
+            "eos": 43,
+            "limit": 1
+          },
+          "total_ns": 8922426033
+        },
+        "2b/general": {
+          "available": 42,
+          "decision": {
+            "fixed": 44
+          },
+          "exact": 7,
+          "native": 0,
+          "ns": 8135588907,
+          "similarity": 0.3136410357096198,
+          "stop": {
+            "eos": 42,
+            "limit": 2
+          },
+          "total_ns": 8135588907
+        },
+        "2b/marks": {
+          "available": 44,
+          "decision": {
+            "marks": 44
+          },
+          "exact": 11,
+          "native": 0,
+          "ns": 4431330520,
+          "similarity": 0.501849310150308,
+          "stop": {
+            "eos": 44
+          },
+          "total_ns": 6216236553
+        },
+        "2b/switch": {
+          "available": 42,
+          "decision": {
+            "scan": 44
+          },
+          "exact": 7,
+          "native": 0,
+          "ns": 7982557336,
+          "similarity": 0.3136410357096198,
+          "stop": {
+            "eos": 42,
+            "limit": 2
+          },
+          "total_ns": 7982557336
+        },
+        "8b/both": {
+          "available": 44,
+          "decision": {
+            "both": 44
+          },
+          "exact": 16,
+          "native": 0,
+          "ns": 8847703328,
+          "similarity": 0.574402752451533,
+          "stop": {
+            "eos": 44
+          },
+          "total_ns": 10632609361
+        },
+        "8b/displaced": {
+          "available": 44,
+          "decision": {
+            "displaced": 44
+          },
+          "exact": 15,
+          "native": 0,
+          "ns": 8502696499,
+          "similarity": 0.537823089227133,
+          "stop": {
+            "eos": 44
+          },
+          "total_ns": 10287602532
+        },
+        "8b/general": {
+          "available": 44,
+          "decision": {
+            "fixed": 44
+          },
+          "exact": 15,
+          "native": 0,
+          "ns": 6815652215,
+          "similarity": 0.5702894327894329,
+          "stop": {
+            "eos": 44
+          },
+          "total_ns": 6815652215
+        },
+        "8b/marks": {
+          "available": 44,
+          "decision": {
+            "marks": 44
+          },
+          "exact": 15,
+          "native": 0,
+          "ns": 5572252350,
+          "similarity": 0.5973440667519615,
+          "stop": {
+            "eos": 44
+          },
+          "total_ns": 7357158383
+        },
+        "8b/switch": {
+          "available": 44,
+          "decision": {
+            "scan": 44
+          },
+          "exact": 15,
+          "native": 0,
+          "ns": 6967541157,
+          "similarity": 0.5702894327894329,
+          "stop": {
+            "eos": 44
+          },
+          "total_ns": 6967541157
+        }
+      }
+    },
+    "zh-news": {
+      "camera": {
+        "page": {
+          "edits": 2588,
+          "length": 7096,
+          "normal_edits": 12,
+          "normal_exact": 16,
+          "normal_length": 4447,
+          "ns": 845091581,
+          "seen": 24
+        },
+        "q": {
+          "edits": 23,
+          "exact": 4,
+          "length": 295,
+          "normal_edits": 3,
+          "normal_exact": 21,
+          "normal_length": 295,
+          "ns": 165072508,
+          "seen": 24
+        }
+      },
+      "n": 24,
+      "pairs": {
+        "2b/both-2b/displaced": {
+          "change": 0.0,
+          "ci": [
+            -0.125,
+            0.125
+          ],
+          "gains": 1,
+          "losses": 1
+        },
+        "2b/both-2b/general": {
+          "change": 0.125,
+          "ci": [
+            0.0,
+            0.2916666666666667
+          ],
+          "gains": 3,
+          "losses": 0
+        },
+        "2b/both-2b/switch": {
+          "change": 0.125,
+          "ci": [
+            0.0,
+            0.2916666666666667
+          ],
+          "gains": 3,
+          "losses": 0
+        },
+        "2b/marks-2b/both": {
+          "change": -0.041666666666666664,
+          "ci": [
+            -0.20833333333333334,
+            0.08333333333333333
+          ],
+          "gains": 1,
+          "losses": 2
+        },
+        "2b/marks-2b/general": {
+          "change": 0.08333333333333333,
+          "ci": [
+            -0.08333333333333333,
+            0.25
+          ],
+          "gains": 3,
+          "losses": 1
+        },
+        "8b/both-8b/displaced": {
+          "change": -0.041666666666666664,
+          "ci": [
+            -0.16666666666666666,
+            0.08333333333333333
+          ],
+          "gains": 1,
+          "losses": 2
+        },
+        "8b/both-8b/general": {
+          "change": 0.0,
+          "ci": [
+            -0.125,
+            0.125
+          ],
+          "gains": 1,
+          "losses": 1
+        },
+        "8b/both-8b/switch": {
+          "change": 0.0,
+          "ci": [
+            -0.125,
+            0.125
+          ],
+          "gains": 1,
+          "losses": 1
+        },
+        "8b/general-2b/general": {
+          "change": 0.16666666666666666,
+          "ci": [
+            -0.041666666666666664,
+            0.375
+          ],
+          "gains": 6,
+          "losses": 2
+        },
+        "8b/marks-8b/both": {
+          "change": 0.0,
+          "ci": [
+            -0.20937499999999906,
+            0.20833333333333334
+          ],
+          "gains": 4,
+          "losses": 4
+        },
+        "8b/marks-8b/general": {
+          "change": 0.0,
+          "ci": [
+            -0.20833333333333334,
+            0.20833333333333334
+          ],
+          "gains": 3,
+          "losses": 3
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.16666666666666666,
+          "ci": [
+            -0.041666666666666664,
+            0.375
+          ],
+          "gains": 6,
+          "losses": 2
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "qualified": {
+        "2b": {
+          "both": false,
+          "marks": false
+        },
+        "8b": {
+          "both": false,
+          "marks": false
+        }
+      },
+      "readers": {
+        "2b/both": {
+          "available": 24,
+          "decision": {
+            "both": 24
+          },
+          "exact": 7,
+          "native": 0,
+          "ns": 2149675293,
+          "similarity": 0.5034536417688592,
+          "stop": {
+            "eos": 24
+          },
+          "total_ns": 3159839382
+        },
+        "2b/displaced": {
+          "available": 24,
+          "decision": {
+            "displaced": 24
+          },
+          "exact": 7,
+          "native": 0,
+          "ns": 3065237218,
+          "similarity": 0.4832378063404849,
+          "stop": {
+            "eos": 24
+          },
+          "total_ns": 4075401307
+        },
+        "2b/general": {
+          "available": 23,
+          "decision": {
+            "fixed": 24
+          },
+          "exact": 4,
+          "native": 0,
+          "ns": 3309678027,
+          "similarity": 0.4031517094017094,
+          "stop": {
+            "eos": 23,
+            "limit": 1
+          },
+          "total_ns": 3309678027
+        },
+        "2b/marks": {
+          "available": 24,
+          "decision": {
+            "marks": 24
+          },
+          "exact": 6,
+          "native": 0,
+          "ns": 1460008492,
+          "similarity": 0.5336080586080586,
+          "stop": {
+            "eos": 24
+          },
+          "total_ns": 2470172581
+        },
+        "2b/switch": {
+          "available": 23,
+          "decision": {
+            "scan": 24
+          },
+          "exact": 4,
+          "native": 0,
+          "ns": 3178924427,
+          "similarity": 0.4031517094017094,
+          "stop": {
+            "eos": 23,
+            "limit": 1
+          },
+          "total_ns": 3178924427
+        },
+        "8b/both": {
+          "available": 24,
+          "decision": {
+            "both": 24
+          },
+          "exact": 8,
+          "native": 0,
+          "ns": 4876051212,
+          "similarity": 0.5460022522522522,
+          "stop": {
+            "eos": 24
+          },
+          "total_ns": 5886215301
+        },
+        "8b/displaced": {
+          "available": 24,
+          "decision": {
+            "displaced": 24
+          },
+          "exact": 9,
+          "native": 0,
+          "ns": 4423215156,
+          "similarity": 0.5645833333333333,
+          "stop": {
+            "eos": 24
+          },
+          "total_ns": 5433379245
+        },
+        "8b/general": {
+          "available": 24,
+          "decision": {
+            "fixed": 24
+          },
+          "exact": 8,
+          "native": 0,
+          "ns": 3716027314,
+          "similarity": 0.5918269230769231,
+          "stop": {
+            "eos": 24
+          },
+          "total_ns": 3716027314
+        },
+        "8b/marks": {
+          "available": 24,
+          "decision": {
+            "marks": 24
+          },
+          "exact": 8,
+          "native": 0,
+          "ns": 2801956051,
+          "similarity": 0.6261675824175824,
+          "stop": {
+            "eos": 24
+          },
+          "total_ns": 3812120140
+        },
+        "8b/switch": {
+          "available": 24,
+          "decision": {
+            "scan": 24
+          },
+          "exact": 8,
+          "native": 0,
+          "ns": 3839261573,
+          "similarity": 0.5918269230769231,
+          "stop": {
+            "eos": 24
+          },
+          "total_ns": 3839261573
+        }
+      }
+    },
+    "zh-reviews": {
+      "camera": {
+        "page": {
+          "edits": 31,
+          "exact": 10,
+          "length": 2689,
+          "normal_edits": 9,
+          "normal_exact": 15,
+          "normal_length": 2675,
+          "ns": 611294582,
+          "seen": 20,
+          "unknown": 1
+        },
+        "q": {
+          "edits": 17,
+          "exact": 3,
+          "length": 228,
+          "normal_exact": 20,
+          "normal_length": 228,
+          "ns": 163447362,
+          "seen": 20
+        }
+      },
+      "n": 20,
+      "pairs": {
+        "2b/both-2b/displaced": {
+          "change": 0.2,
+          "ci": [
+            0.05,
+            0.4
+          ],
+          "gains": 4,
+          "losses": 0
+        },
+        "2b/both-2b/general": {
+          "change": 0.25,
+          "ci": [
+            0.05,
+            0.45
+          ],
+          "gains": 5,
+          "losses": 0
+        },
+        "2b/both-2b/switch": {
+          "change": 0.25,
+          "ci": [
+            0.05,
+            0.45
+          ],
+          "gains": 5,
+          "losses": 0
+        },
+        "2b/marks-2b/both": {
+          "change": -0.15,
+          "ci": [
+            -0.3,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 3
+        },
+        "2b/marks-2b/general": {
+          "change": 0.1,
+          "ci": [
+            -0.1,
+            0.3
+          ],
+          "gains": 3,
+          "losses": 1
+        },
+        "8b/both-8b/displaced": {
+          "change": 0.1,
+          "ci": [
+            -0.1,
+            0.3
+          ],
+          "gains": 3,
+          "losses": 1
+        },
+        "8b/both-8b/general": {
+          "change": 0.05,
+          "ci": [
+            0.0,
+            0.15
+          ],
+          "gains": 1,
+          "losses": 0
+        },
+        "8b/both-8b/switch": {
+          "change": 0.05,
+          "ci": [
+            0.0,
+            0.15
+          ],
+          "gains": 1,
+          "losses": 0
+        },
+        "8b/general-2b/general": {
+          "change": 0.2,
+          "ci": [
+            0.0,
+            0.4
+          ],
+          "gains": 5,
+          "losses": 1
+        },
+        "8b/marks-8b/both": {
+          "change": -0.05,
+          "ci": [
+            -0.15,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 1
+        },
+        "8b/marks-8b/general": {
+          "change": 0.0,
+          "ci": [
+            -0.15,
+            0.15
+          ],
+          "gains": 1,
+          "losses": 1
+        },
+        "8b/switch-2b/switch": {
+          "change": 0.2,
+          "ci": [
+            0.0,
+            0.4
+          ],
+          "gains": 5,
+          "losses": 1
+        },
+        "8b/switch-8b/general": {
+          "change": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "qualified": {
+        "2b": {
+          "both": true,
+          "marks": false
+        },
+        "8b": {
+          "both": false,
+          "marks": false
+        }
+      },
+      "readers": {
+        "2b/both": {
+          "available": 20,
+          "decision": {
+            "both": 20
+          },
+          "exact": 8,
+          "native": 0,
+          "ns": 2912696513,
+          "similarity": 0.48710628862751504,
+          "stop": {
+            "eos": 20
+          },
+          "total_ns": 3687438457
+        },
+        "2b/displaced": {
+          "available": 19,
+          "decision": {
+            "displaced": 20
+          },
+          "exact": 4,
+          "native": 0,
+          "ns": 4072282782,
+          "similarity": 0.2847453241203241,
+          "stop": {
+            "eos": 19,
+            "limit": 1
+          },
+          "total_ns": 4847024726
+        },
+        "2b/general": {
+          "available": 19,
+          "decision": {
+            "fixed": 20
+          },
+          "exact": 3,
+          "native": 0,
+          "ns": 4825910880,
+          "similarity": 0.20622822727911222,
+          "stop": {
+            "eos": 19,
+            "limit": 1
+          },
+          "total_ns": 4825910880
+        },
+        "2b/marks": {
+          "available": 20,
+          "decision": {
+            "marks": 20
+          },
+          "exact": 5,
+          "native": 0,
+          "ns": 2971322028,
+          "similarity": 0.4637388120010071,
+          "stop": {
+            "eos": 20
+          },
+          "total_ns": 3746063972
+        },
+        "2b/switch": {
+          "available": 19,
+          "decision": {
+            "scan": 20
+          },
+          "exact": 3,
+          "native": 0,
+          "ns": 4803632909,
+          "similarity": 0.20622822727911222,
+          "stop": {
+            "eos": 19,
+            "limit": 1
+          },
+          "total_ns": 4803632909
+        },
+        "8b/both": {
+          "available": 20,
+          "decision": {
+            "both": 20
+          },
+          "exact": 8,
+          "native": 0,
+          "ns": 3971652116,
+          "similarity": 0.6084833526906699,
+          "stop": {
+            "eos": 20
+          },
+          "total_ns": 4746394060
+        },
+        "8b/displaced": {
+          "available": 20,
+          "decision": {
+            "displaced": 20
+          },
+          "exact": 6,
+          "native": 0,
+          "ns": 4079481343,
+          "similarity": 0.5057107962996923,
+          "stop": {
+            "eos": 20
+          },
+          "total_ns": 4854223287
+        },
+        "8b/general": {
+          "available": 20,
+          "decision": {
+            "fixed": 20
+          },
+          "exact": 7,
+          "native": 0,
+          "ns": 3099624901,
+          "similarity": 0.5444444444444444,
+          "stop": {
+            "eos": 20
+          },
+          "total_ns": 3099624901
+        },
+        "8b/marks": {
+          "available": 20,
+          "decision": {
+            "marks": 20
+          },
+          "exact": 7,
+          "native": 0,
+          "ns": 2770296299,
+          "similarity": 0.5627558479532164,
+          "stop": {
+            "eos": 20
+          },
+          "total_ns": 3545038243
+        },
+        "8b/switch": {
+          "available": 20,
+          "decision": {
+            "scan": 20
+          },
+          "exact": 7,
+          "native": 0,
+          "ns": 3128279584,
+          "similarity": 0.5444444444444444,
+          "stop": {
+            "eos": 20
+          },
+          "total_ns": 3128279584
+        }
+      }
+    }
+  },
+  "records": "54c754c6c3bf6b51a30483c9f1b04932a610fd8e7b3356ae31a0cf62c14f8f42",
+  "seed": 20270101,
+  "stage": "result"
+}
