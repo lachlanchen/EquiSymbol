@@ -2,7 +2,7 @@
 
 Two historical forms of [樊](../evidence/stream-v1/reopened-answers/) have the same spelling. If only those two spellings survive, how can the reader show which drawing came first? A second problem arises when the reader can reproduce the shapes exactly but chooses the wrong one.
 
-These seven Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
+These eight Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
 
 ## Keep a symbol distinct
 
@@ -55,13 +55,25 @@ Subtract the minimum of $k$ and collect the positive differences. Even two alway
 
 [Proofs of recovery, sensitivity and a failure of forced choice](../research/formal/AnswerBridge.lean) · [What each statement assumes](../evidence/stream-v1/answer-bridge/law.md)
 
+## How much can the model change and still give the same answer?
+
+A reader gives two possible quotations probabilities 0.6 and 0.3 and puts 0.1 on a third outcome. Suppose all three have the same decision cost. The closest distribution in forward relative entropy that lets a rival catch up is $(0.45,0.45,0.1)$. The cost of reaching this tie is
+
+$$
+0.6\log(0.6/0.45)+0.3\log(0.3/0.45)\simeq 0.051\ \text{nats}.
+$$
+
+Any smaller change preserves the first choice. In the application, refusal has its own multiplier. We compare the winner to each rival with these multipliers fixed. Calculations that yield the same number share an outcome. A guarantee about the number still allows the reader to switch from copying a printed 5 to adding 2 and 3. To see what changed, keep the addresses of the operands as well.
+
+[Proof](../research/formal/RetainedActions.lean) · [Weighted decision and its limits](../evidence/stream-v1/retained-actions/law.md) · [Eight checked statements](../evidence/stream-v1/retained-actions/kernel.json)
+
 ## Check the statements
 
 From the repository root, use Lean 4.12.0 and the built mathlib project pinned in [the code check](../evidence/stream-v1/theory/code.json). On the training workstation the checker locates the adjacent ILM project automatically. Elsewhere, set `--lean` and `--mathlib-project` explicitly.
 
 ```sh
 python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
-    PointAndRead TurnAttention ReadingQuantities AnswerBridge
+    PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions
 ```
 
-The checker asks Lean for the dependencies of 74 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
+The checker asks Lean for the dependencies of 82 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
