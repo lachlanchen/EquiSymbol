@@ -118,6 +118,65 @@ def programs(root=ROOT, starts=START):
     return sorted(keep)
 
 
+def needed():
+    """Find user-only dependencies that vanish under the isolated launcher."""
+    import sys
+
+    probe = (
+        "import importlib.util as i, json;"
+        "print(json.dumps([k for k in ('safetensors','orjson') if i.find_spec(k) is None]))"
+    )
+    names = json.loads(subprocess.check_output([sys.executable, "-IB", "-c", probe]))
+    if not isinstance(names, list) or any(
+        k not in ("safetensors", "orjson") for k in names
+    ):
+        raise ValueError("Cannot determine isolated Python dependencies")
+    return names
+
+
+def wheel_members(package):
+    """Return files recorded in the installed wheel, including any notices.
+
+    Install only the local build of these extensions, never a site-packages
+    directory or its startup hooks. This remains a same-machine installation.
+    """
+    from base64 import urlsafe_b64encode
+    from importlib.metadata import distribution
+
+    if package not in ("safetensors", "orjson"):
+        raise ValueError("No extension rule for this dependency")
+    dist = distribution(package)
+    root = Path(dist.locate_file("")).resolve()
+    files = {}
+    for part in dist.files or ():
+        name = str(part)
+        first = part.parts[0]
+        if first == package:
+            if part.suffix not in (".py", ".so", ".pyd") or "__pycache__" in part.parts:
+                continue
+        elif first == package + "-" + dist.version + ".dist-info":
+            if part.name not in (
+                "METADATA",
+                "WHEEL",
+            ) and not part.name.upper().startswith(("LICENSE", "NOTICE", "COPYING")):
+                continue
+        else:
+            continue
+        path = root / local(name)
+        h = part.hash
+        if path.resolve() != path or not path.is_file() or not h or h.mode != "sha256":
+            raise ValueError("Missing extension file or checksum")
+        key = digest(path)
+        if urlsafe_b64encode(bytes.fromhex(key)).decode().rstrip("=") != h.value:
+            raise ValueError("Extension differs from its installed record")
+        files[name] = (path, key)
+    if package + "/__init__.py" not in files or not any(
+        k.endswith((".so", ".pyd")) for k in files
+    ):
+        raise ValueError("Incomplete local extension " + package)
+    return files
+
+
 def collect():
     from . import desktop_capture, direct_reader, paper_search
     from .follow_page import RELEASES
@@ -151,6 +210,18 @@ def collect():
             record(k, "notice")
     for k in programs():
         record(k, "program")
+    for package in needed():
+        for name, (path, key) in wheel_members(package).items():
+            slot = "packages/" + name
+            if slot in catalog:
+                raise ValueError("Duplicate program path")
+            catalog[slot] = dict(
+                src=name,
+                package=package,
+                kind="extension",
+                bytes=path.stat().st_size,
+                sha256=key,
+            )
     sizes = Counter()
     for d in catalog.values():
         sizes[d["kind"]] += d["bytes"]
@@ -165,8 +236,17 @@ def collect():
 
 
 def place(source, root, inventory):
+    libraries = {}
     for rel, d in inventory["files"].items():
-        src = source / local(d["src"])
+        if d["kind"] == "extension":
+            name = d["package"]
+            if name not in libraries:
+                libraries[name] = wheel_members(name)
+            if rel != "packages/" + d["src"]:
+                raise ValueError("Unexpected extension destination")
+            src = libraries[name][d["src"]][0]
+        else:
+            src = source / local(d["src"])
         dst = root / local(rel)
         if src.resolve() != src or digest(src) != d["sha256"]:
             raise ValueError("Changed installation source")

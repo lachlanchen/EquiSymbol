@@ -77,6 +77,8 @@ def main(argv=None):
     cli.add_argument("args", nargs="...")
     flags = cli.parse_args(argv)
     info = verify()
+    if info["files"] and any(r["kind"] == "extension" for r in info["files"].values()):
+        sys.path.insert(1, str(ROOT / "packages"))
     if flags.action == "client":
         import runpy
 

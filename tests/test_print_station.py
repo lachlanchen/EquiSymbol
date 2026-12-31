@@ -79,3 +79,25 @@ def test_names_stay_local(tmp_path):
             kit.local(name)
     with pytest.raises(FileExistsError):
         kit.install(tmp_path)
+
+
+def test_user_only_extensions_have_no_startup_files_or_external_links(tmp_path):
+    with pytest.raises(ValueError):
+        kit.wheel_members("../something")
+    assets = {}
+    for pkg in kit.needed():
+        for name, (src, key) in kit.wheel_members(pkg).items():
+            assert not name.endswith((".pth", ".pyc"))
+            assets["packages/" + name] = dict(
+                src=name,
+                package=pkg,
+                bytes=src.stat().st_size,
+                sha256=key,
+                kind="extension",
+            )
+    folder = tmp_path / "installation"
+    folder.mkdir()
+    kit.place(tmp_path, folder, dict(files=assets))
+    for name, item in assets.items():
+        f = folder / name
+        assert f.resolve() == f and kit.digest(f) == item["sha256"]
