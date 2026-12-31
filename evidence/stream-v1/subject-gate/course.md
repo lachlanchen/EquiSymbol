@@ -1,0 +1,5 @@
+# How many printed strips make one pass?
+
+The [original lesson ledger](../book-history/lessons.json) and its three arrays contain **12,288** strips per collection, 36,864 altogether. The [protocol](protocol.md) misstated that number as 18,432 by treating two collections as the whole course. With batches of 96, each pass takes 384 updates. Six full passes take 2,304 updates and present 221,184 strips. We use those complete passes, with no extra samples.
+
+This correction follows the page and question reservation and precedes fitting the gate or opening any of its predictions. All original inputs, comparisons and thresholds are unchanged. The fit verifies each array against its original hash, consumes every row exactly once per pass, and saves the six permutation hashes. The image-only head uses 96 input features, an intermediate width of 64 and 16 positive factor pairs, with log responses bounded between −8 and +8. A fixed score of −12 selects Single when no pair is eligible. The count baseline uses bins 0–7, 8–15, and so on.
