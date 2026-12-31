@@ -18,7 +18,11 @@ from . import boot, server, workbook
 
 HERE = server.HERE
 HOST = server.HOST
-ASSETS = {"/lens.css": "text/css", "/lens.js": "text/javascript"}
+ASSETS = {
+    "/lens.css": "text/css",
+    "/lens.js": "text/javascript",
+    "/leaf.js": "text/javascript",
+}
 ROOT = """<!doctype html>
 <html lang="en">
 <head>
@@ -45,6 +49,7 @@ def application(desk, port):
         raise RuntimeError("Invalid visual desk")
     tag = (
         '<template id="visual-desk">' + inner + "</template>"
+        '<script defer src="/leaf.js"></script>'
         '<script defer src="/lens.js"></script>'
     )
 

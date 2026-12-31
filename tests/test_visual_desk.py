@@ -127,7 +127,7 @@ def test_shadow_controls_cannot_be_shadowed_by_svg_symbols():
 
     ids = re.findall(r'\bid="([^"]+)"', (visual.HERE / "lens.html").read_text())
     assert len(ids) == len(set(ids))
-    assert {"copy", "reset", "submit", "focus-panel"}.issubset(ids)
+    assert {"copy", "reset", "submit", "focus-panel", "leaf", "leafnote"}.issubset(ids)
 
 
 def test_browser_boundary():
@@ -137,12 +137,14 @@ def test_browser_boundary():
             host = {"Host": "127.0.0.1:8269"}
             origin = {**host, "Origin": "http://127.0.0.1:8269"}
             assert (await client.get("/")).status == 400
-            for path in ["/", "/lens.css", "/lens.js", "/example", "/about"]:
+            for path in ["/", "/lens.css", "/lens.js", "/leaf.js", "/example", "/about"]:
                 res = await client.get(path, headers=host)
                 assert res.status == 200 and res.headers["Cache-Control"] == "no-store"
                 assert "default-src 'none'" in res.headers["Content-Security-Policy"]
                 if path == "/":
-                    assert (await res.text()).count('src="/lens.js"') == 1
+                    body = await res.text()
+                    for src in ('src="/lens.js"', 'src="/leaf.js"'):
+                        assert body.count(src) == 1
                 if path == "/example":
                     x = await res.json()
                     assert set(x) == {"page", "first", "next"}

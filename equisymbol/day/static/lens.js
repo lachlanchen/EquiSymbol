@@ -100,6 +100,15 @@
     inChat: ["Discuss answer", "在对话中讨论"],
     inspect: ["Inspect marks", "逐字查看"],
     save: ["Save", "保存"],
+    leaf: ["Save full reading", "保存完整阅读页"],
+    leafNote: [
+      "Offline HTML includes the page and question.",
+      "离线 HTML 文件包含原页与问题。",
+    ],
+    leafLimit: [
+      "This reading exceeds 48 MiB. Save the individual strips instead.",
+      "本页超过 48 MiB，请分别保存各段字形。",
+    ],
     details: ["How it was read", "本次阅读详情"],
     footer: [
       "Your inputs stay on this computer. Verify the highlighted marks before relying on a reply.",
@@ -928,6 +937,34 @@
       "application/json",
     );
   }
+  // A saved page is separate from the export selector for an individual strip.
+  el("leaf").onclick = () => {
+    const current = answer;
+    if (!current) return;
+    try {
+      const spec = d.readers[current.reader];
+      const html = window.EquiSymbolReadingFile(current, {
+        cn,
+        t,
+        L,
+        displayName,
+        reader:
+          (spec.research ? t("research") + " · " : "") +
+          (cn ? spec.title_zh : spec.title),
+        info: info(current),
+        summary: findSelection(current),
+      });
+      const url = URL.createObjectURL(html);
+      const link = make("a");
+      link.href = url;
+      link.download = "EquiSymbol-reading.html";
+      link.click();
+      // Let the browser claim the download before discarding its memory.
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (e) {
+      warn(e?.message === "leafLimit" ? "leafLimit" : "digest");
+    }
+  };
   function findSelection(r) {
     const loc = r.locations;
     const parts = [];
