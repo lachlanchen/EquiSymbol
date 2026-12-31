@@ -1,0 +1,120 @@
+#composer {
+  border: 1px solid var(--edge);
+  padding: clamp(16px, 4vw, 26px);
+  background: var(--paper);
+  color: var(--text);
+  width: min(555px, 95vw);
+  max-height: 93dvh;
+  border-radius: 18px;
+  overscroll-behavior: contain;
+  box-shadow: 0 22px 80px #122d2850;
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    "Noto Sans CJK SC",
+    sans-serif;
+}
+#composer::backdrop {
+  background: #0a2e2a88;
+}
+#composer h2 {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+#composer .fine {
+  font-size: 14px;
+  margin: 5px 0 17px;
+}
+#composer label,
+.join-preview,
+.join-original > span {
+  display: flex;
+  font-size: 13px;
+  font-weight: 610;
+  color: var(--muted);
+  justify-content: space-between;
+}
+#composer input {
+  margin: 6px 0 0;
+  width: 100%;
+  font-size: 16px;
+  background: white;
+  border-radius: 9px;
+  padding: 9px 12px;
+  border: 1px solid #b9cabe;
+  cursor: text;
+}
+.join-original {
+  background: var(--mint);
+  margin: 11px 0;
+  padding: 9px 12px;
+  border-radius: 9px;
+}
+.join-original > span {
+  color: var(--ink);
+}
+#join-source,
+#joined-ink {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  padding: 6px 0 2px;
+}
+#composer img {
+  background: white;
+  padding: 4px;
+  height: 32px;
+  width: auto;
+  border-radius: 4px;
+}
+#joined-ink {
+  margin-top: 7px;
+  min-height: 56px;
+  padding: 8px;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+}
+#joined-ink img {
+  height: 36px;
+}
+.join-preview {
+  margin-top: 19px;
+}
+#join-error {
+  color: #8e361b;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.join-choices {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0 0;
+}
+#join-cancel {
+  margin-right: auto;
+}
+#apply-join,
+#window #compose {
+  background: var(--ink);
+  color: white;
+}
+#apply-join:hover,
+#window #compose:hover {
+  background: var(--fern);
+}
+#join-file {
+  display: block;
+  margin: 3px 0;
+}
+@media (max-width: 420px) {
+  #composer button,
+  #composer a {
+    padding: 9px 6px;
+  }
+}

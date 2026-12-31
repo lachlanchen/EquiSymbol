@@ -1,0 +1,39 @@
+<dialog id="composer" aria-labelledby="joined-title">
+  <h2 id="joined-title" data-t="joinTitle"></h2>
+  <p class="fine" data-t="joinTip"></p>
+  <div class="join-frame">
+    <label for="before-ink" data-t="beforeInk"></label>
+    <input
+      id="before-ink"
+      maxlength="512"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+    />
+    <div class="join-original">
+      <span id="mark-count"></span>
+      <div id="join-source"></div>
+    </div>
+    <label for="after-ink" data-t="afterInk"></label>
+    <input
+      id="after-ink"
+      maxlength="512"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+    />
+  </div>
+  <div class="join-preview">
+    <span data-t="joinPreview"></span
+    ><span id="joint-count" role="status"></span>
+  </div>
+  <div id="joined-ink"></div>
+  <p id="join-error" role="alert" hidden></p>
+  <div class="join-choices">
+    <button id="join-cancel" data-t="cancelJoin"></button>
+    <a id="save-join" hidden download="question.eqg" data-t="saveJoin"></a>
+    <button id="apply-join" disabled data-t="useJoin"></button>
+  </div>
+</dialog>
