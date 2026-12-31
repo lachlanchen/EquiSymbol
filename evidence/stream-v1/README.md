@@ -1,6 +1,6 @@
 # What can a reader do with a stream of glyphs?
 
-[Open the viewer](https://lachlan.lazying.art/EquiSymbol/marks.html) · [Run the application](../../docs/reading.md) · [Use the Python interface](../../docs/glyphs-cli.md#python)
+[Open the viewer](https://lachlan.lazying.art/EquiSymbol/marks.html) · [Run the application](../../docs/reading.md) · [Use the Python interface](../../docs/glyphs-cli.md#python) · [Trace the mathematical claims in Lean](../../docs/reading-mathematics.md)
 
 A page can arrive as a picture, typed text or a file of marks. The reader can return a strip of the original print. Each output mark keeps its image, even if no character name is available. Another reader can use the returned strip as input.
 

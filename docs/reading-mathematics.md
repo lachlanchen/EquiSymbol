@@ -1,0 +1,54 @@
+# What must a visual reader keep?
+
+Two historical forms of [樊](../evidence/stream-v1/reopened-answers/) have the same spelling. If only those two spellings survive, how can the reader show which drawing came first? A second problem arises when the reader can reproduce the shapes exactly but chooses the wrong one.
+
+These six Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
+
+## Keep a symbol distinct
+
+Take all $2^n$ binary words. For a word $a$ and each possible $k$, send the pair of signs $((-1)^{a\cdot k},-(-1)^{a\cdot k})$. The two wires balance every symbol. Distinct symbols differ in exactly $2^n$ signs. At $n=14$ correlation decoding therefore tolerates 8,191 arbitrary sign errors. At 8,192 there can be a tie.
+
+That protection costs space. In Euclidean dimension $d$ there can be at most $d+1$ mutually equidistant points with positive separation. A learned 640-dimensional layer cannot have this geometry for all 16,384 symbols. Splitting off the 12,288 rarer rows into 320 coefficients per row and one shared 320 by 640 projection saves 3,727,360 learned scalars in that table. This is a separate decision from the optional code, which needs 4,096 bytes per symbol when packed. A conventional 14-bit address fits in two bytes. Equal distances impose no rule about how often the language model should produce each symbol.
+
+[Code and correction radius](../research/formal/StreamCode.lean) · [Dimension and table size](../research/formal/StreamDimension.lean) · [Measurements](../evidence/stream-v1/theory/)
+
+## Reopen a picture
+
+A proposal $p$ determines what a reader will select for each possible question. Let $R(p)$ contain the positions any of those questions can reveal. Suppose every source position can independently hold any mark from a finite set $G$, and different proposals give different decision functions. Then the fewest possible states for exact replay, including the quoted ink, is
+
+$$
+\sum_p |G|^{|R(p)|}.
+$$
+
+Keep the proposal and the marks at reachable positions. This suffices. Conversely, a question can expose any disagreement on a reachable mark. If the application lets a reader inspect every position, all ink is reachable. The formula counts distinguishable states in this setting. It gives no minimum file size for a particular photograph.
+
+[Proof](../research/formal/ReadingAgain.lean) · [All 26 replies reproduced, nine exact and located](../evidence/stream-v1/paired-stream/)
+
+## Ask for two things together
+
+A drawing can be the right shape from the wrong entry. Suppose a set of checked positions all refer to the requested head and carry total probability $s$, and the requested sequence has probability $t$ under the same law. At least $s+t-1$ belongs to both events. If $s+t>1.5$, their intersection beats every disjoint alternative. The bound holds even when the two events depend on one another. The guarantee concerns probability in the model. It cannot certify that the source label is correct.
+
+[Joint decision](../research/formal/PointAndRead.lean) · [Drawing order in two languages](../evidence/stream-v1/point-and-read/)
+
+## Reuse attention
+
+Fix the page, wording and local features. Let $x_a(i)$ be the score of reply $a$ if all previous attention falls on position $i$. The score under an attention distribution is a weighted average of these scores. Thus $a$ remains among the best replies under **every** distribution exactly when it beats or ties every rival at **each** position. One failing position gives a concrete counterexample. This test allows ties, which can still matter for the final choice.
+
+[Linear score criterion](../research/formal/TurnAttention.lean) · [Application to follow-up questions](../evidence/stream-v1/turn-memory/stability.md)
+
+## Check the reason for a number
+
+Several calculations may yield the same number. Let $a>0$ be the probability assigned to the $k$ actions with the right operator and operands, and let $b$ be the mass of the other actions producing that number. Requiring the calculation as well as the result adds $\log(1+b/a)$ to the loss in nats. If $a>kb$, at least one compatible action has more probability than **all** the incompatible ones together. The highest-probability explanation for that number must then be compatible. A correct result by itself gives no such guarantee.
+
+[Loss and decision rule](../research/formal/ReadingQuantities.lean) · [What the numerical experiment measures](../evidence/stream-v1/reading-quantities/law.md)
+
+## Check the statements
+
+From the repository root, use Lean 4.12.0 and the built mathlib project pinned in [the code check](../evidence/stream-v1/theory/code.json). On the training workstation the checker locates the adjacent ILM project automatically. Elsewhere, set `--lean` and `--mathlib-project` explicitly.
+
+```sh
+python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
+    PointAndRead TurnAttention ReadingQuantities
+```
+
+The checker asks Lean for the dependencies of 64 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
