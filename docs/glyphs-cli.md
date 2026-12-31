@@ -62,6 +62,76 @@ For the ordinary passage reader (`cited`), pass its saved question as `--previou
 
 [How the visual state is checked](../evidence/stream-v1/visual-memory/) · [Open-page measurements](../evidence/stream-v1/visual-desk/sequence.json)
 
+## Carry the original marks to a new page
+
+### Two illustrated pages from the terminal
+
+Run these commands in the [project directory](../) on the training workstation. The first command reads a picture of a question and a picture of a passage. The second page gives radii for two different bodies. The reader gets the first reply between two stretches of new text. Keep the adjacent spaces.
+
+```bash
+base=evidence/stream-v1/question-desk/desk/inputs/en-print-solar
+ilm-link ask --page-file "$base-first.png" \
+  --question-file "$base-ask.png" --then-file "$base-second.png" \
+  --before "What is the mean radius of " --after " in kilometers?" \
+  --out eclipse
+```
+
+Read `eclipse/first/answer.png` beside `eclipse/second/question.png`. Inspect the first saved answer in a new process with the same second page.
+
+```bash
+ilm-link ask --page-file "$base-second.png" \
+  --reuse eclipse/first/answer.eqg \
+  --before "What is the mean radius of " --after " in kilometers?" \
+  --out from-strip
+cmp eclipse/second/question.eqg from-strip/question.eqg
+```
+
+Each reading writes a private folder with `record.json`, the page, the question and any answer. Keep the EQG files for re-entry. The `insert` record links the original reply to a half-open range in the new question. Start counting at zero. The reader can decline, leaving no answer file. If it declines on the first page, it skips the second. Choose a fresh output path each time.
+
+Use `--page`, `--question` and `--then` for literal text. Each corresponding file argument also accepts a UTF-8 text file, a native ID array in JSON, an EQG file or a supported image. For a page of a trusted PDF, give the file and its one-based `--page-number` or `--then-number`. The text-only invocation below uses the same local reader. It can make different choices on pictures and typed passages.
+
+```bash
+ilm-link ask --page "日食发生时，月球运行到太阳和地球之间。月球的影子落在地球上，地面上部分地区的阳光被遮挡。" \
+  --question "日食发生时，哪个天体运行到太阳和地球之间？" \
+  --then "地球的平均半径是6371千米。月球的平均半径是1737千米。这两个数值都四舍五入到最接近的整数。" \
+  --before 请问 --after "的平均半径是多少千米？" --out solar-cn
+```
+
+[See the saved results](https://lachlan.lazying.art/EquiSymbol/reading/link.html?lang=zh) · [Compare terminal files to the browser](../evidence/stream-v1/question-desk/desk/command.json)
+
+[Run this reader outside the source tree](../evidence/stream-v1/question-desk/independent.md). The measured folder includes the complete bilingual model, its cameras, table and alphabet. Its Python dependencies are separate.
+
+### In a Python session
+
+See [the two pages](../evidence/stream-v1/question-desk/) in the browser. The example below uses the numerical reader on the training workstation. It opens three pictures. The first answer enters a second question without a string conversion. Spaces in the two text fragments count.
+
+```python
+from pathlib import Path
+from equisymbol.day import reader
+from equisymbol.linked_question import marks, read_pair
+from equisymbol.responsive_page import Reader
+
+where = Path("evidence/stream-v1/question-desk/desk/inputs")
+def picture(which):
+    return (where / f"en-print-solar-{which}.png").read_bytes()
+
+eye = Reader.load(reader.INDEX, pin=reader.PIN)
+a, bridge, b = read_pair(
+    eye, picture("first"), picture("ask"), picture("second"),
+    "What is the mean radius of ", " in kilometers?",
+)
+if bridge is not None:
+    strip = marks(bridge.packet)
+    assert strip.cells[bridge.start:bridge.stop] == a[0].answer.ink.strip_labels().cells
+    with open("question.eqg", "xb") as file:
+        file.write(bridge.packet)
+    if b[0].answer is not None:
+        with open("answer.eqg", "xb") as file:
+            file.write(b[0].answer.packet().payload)
+```
+
+Open either file with **Add file**. Run in a directory without existing output files. The example leaves a file untouched if its name is taken. A refusal on the first page returns no assembled question or second reading. A refusal on the second page still allows you to inspect the question. The [comparison script](../research/question_desk/replay.py) checks the exact files delivered by the browser.
+
 ## Combine two answers without transcription
 
 An answer file can be a fragment of a new question or page. The following example uses the third and fourth answers the **English · Screenshots** reader gave to [four pictured questions](../evidence/stream-v1/visual-desk/camera/) about a receipt experiment. The labels and punctuation come from the caller. The numbers come from the two files.

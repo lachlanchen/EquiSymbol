@@ -12,7 +12,7 @@ EDITION = "X-EquiSymbol-Source="
 
 
 def make(root, kind):
-    entry = root / {"daily": "tools/ilm-daily", "glyphs": "tools/ilm-glyphs"}.get(
+    entry = root / {"daily": "tools/ilm-daily", "glyphs": "tools/ilm-link"}.get(
         kind, "tools/ilm-open"
     )
     exe = os.fspath(entry)

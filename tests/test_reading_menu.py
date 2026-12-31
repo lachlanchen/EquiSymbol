@@ -35,12 +35,12 @@ def test_entry_cleanup(tmp_path):
     exe = root / "tools/ilm-open"
     exe.write_text('#!/bin/sh\n[ "$1" = --lines ] && [ "$2" = --url-only ]\n')
     exe.chmod(0o755)
-    for sibling in ("ilm-daily", "ilm-glyphs"):
+    for sibling in ("ilm-daily", "ilm-link"):
         (exe.parent / sibling).hardlink_to(exe)
     install = ENTRIES["install"]
     install(folder, root, glyphs=True)
     shortcut = folder / "equisymbol-glyphs.desktop"
-    assert f'Exec="{exe.parent}/ilm-glyphs"' in shortcut.read_text()
+    assert f'Exec="{exe.parent}/ilm-link"' in shortcut.read_text()
     assert list(folder.iterdir()) == [shortcut]
     install(folder, root, remove=True, glyphs=True)
     install(folder, root, daily=True)

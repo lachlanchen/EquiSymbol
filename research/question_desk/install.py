@@ -29,6 +29,13 @@ ALPHABET = (
     ),
 )
 START = "research/question_desk/start.py"
+# Imported by the application's print layout, even on a plain English request.
+PRINT_LAYOUT = (
+    "research/twin_print/__init__.py",
+    "research/twin_print/draw.py",
+    "research/visual_dialogue/__init__.py",
+    "research/visual_dialogue/common.py",
+)
 
 
 def models():
@@ -66,8 +73,9 @@ def portfolio(code):
         if (
             name != START
             and name not in assets
+            and name not in PRINT_LAYOUT
             and (
-                not name.endswith(".py")
+                not name.endswith((".py", ".cpp"))
                 or not name.startswith(("radial/", "equisymbol/"))
             )
         ):

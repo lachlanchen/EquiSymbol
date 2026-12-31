@@ -21,6 +21,8 @@ Start with [the original picture](visual-desk/camera/page.png) and [a picture of
 | [Answer from customer reviews](review-reading/) | 2,140 questions about reviews, some without an answer | The mean of answerable word F1 and correct refusal rose from 40.26 to 52.31 with calibration and to 60.73 after adaptation. |
 | [Read the same language in different hands](writing-hands/) | Chinese questions on passages in two unfamiliar fonts | Training with a wider variety of forms raised exact answers from 16 to 73 of 512. That leaves 439 misses. |
 | [Answer one question and decline another](retained-answers/) | Two accounts of the same film, on pictures | The bilingual model with constrained cutoffs got both decisions right on 7 of 68 pairs. The earlier reader got 6. The interval includes zero. |
+| [Read both sides of a mark](two-sided-ink/) | Two successive questions on difficult Chinese print | Two-sided context raised exact answers from 127 to 142 of 904. Most questions still failed. The [desk](two-sided-ink/desk/) preserves the original shapes. |
+| [Put an answer into a question](question-desk/) | Use a strip on another page in English or Chinese | The local reader returned both facts in eight eclipse demonstrations. In [128 pictured problems](answer-bridge/) it solved 33. Training raised that count to 74 or 75 and missed the English retention requirement. |
 
 These rows use several trained readers, including different task heads and cameras. Their sample sizes and metrics differ. No combined accuracy is defined.
 

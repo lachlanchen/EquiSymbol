@@ -2,7 +2,7 @@
 
 Two historical forms of [樊](../evidence/stream-v1/reopened-answers/) have the same spelling. If only those two spellings survive, how can the reader show which drawing came first? A second problem arises when the reader can reproduce the shapes exactly but chooses the wrong one.
 
-These six Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
+These seven Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
 
 ## Keep a symbol distinct
 
@@ -42,13 +42,26 @@ Several calculations may yield the same number. Let $a>0$ be the probability ass
 
 [Loss and decision rule](../research/formal/ReadingQuantities.lean) · [What the numerical experiment measures](../evidence/stream-v1/reading-quantities/law.md)
 
+## Carry an answer across a page boundary
+
+If an answer consists of $m$ marks, insert those marks intact after $j$ new ones. The half-open interval $[j,j+m)$ recovers the answer, including drawings with no spelling. The receiving reader can still ignore those marks. Hold its page and surrounding question fixed. Suppose two ways of making the inserted strip yield distributions $p$ and $q$ over the strips, with a separate outcome for failure. Let $k(x)$ be the receiver’s chance of a correct answer after strip $x$. Then
+
+$$
+\left|\sum_x (p(x)-q(x)) k(x)\right| \leq
+(\max_x k(x)-\min_x k(x))\,\frac{1}{2}\sum_x |p(x)-q(x)|.
+$$
+
+Subtract the minimum of $k$ and collect the positive differences. Even two always-distinct strips cannot change correctness if the receiver gives each the same chance of success. That is why [the two-page study](../evidence/stream-v1/answer-bridge/) measures both exact answers and exchanges the inserted strip.
+
+[Proofs of recovery, sensitivity and a failure of forced choice](../research/formal/AnswerBridge.lean) · [What each statement assumes](../evidence/stream-v1/answer-bridge/law.md)
+
 ## Check the statements
 
 From the repository root, use Lean 4.12.0 and the built mathlib project pinned in [the code check](../evidence/stream-v1/theory/code.json). On the training workstation the checker locates the adjacent ILM project automatically. Elsewhere, set `--lean` and `--mathlib-project` explicitly.
 
 ```sh
 python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
-    PointAndRead TurnAttention ReadingQuantities
+    PointAndRead TurnAttention ReadingQuantities AnswerBridge
 ```
 
-The checker asks Lean for the dependencies of 64 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
+The checker asks Lean for the dependencies of 74 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.

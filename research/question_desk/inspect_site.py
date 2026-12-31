@@ -99,6 +99,11 @@ def run(browser, m, url, small):
                 if k == "forms":
                     assert n == 2
                 assert tab.locator(".picture rect").count() == 2 * n
+                assert tab.evaluate("""() => [...document.querySelectorAll('.picture svg')].every(svg=>{
+                    const ref=svg.parentElement.querySelector('img').getBoundingClientRect()
+                    const a=svg.getBoundingClientRect()
+                    return ['x','y','width','height'].every(f=>Math.abs(a[f]-ref[f])<1)
+                })""")
                 for i, b in enumerate(tab.locator("#selection button").all()):
                     b.click()
                     assert b.get_attribute("aria-pressed") == "true"

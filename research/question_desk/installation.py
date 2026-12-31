@@ -20,7 +20,7 @@ ROOT = fit.ROOT
 LOCAL = c.HOME / "question-desk"
 DESK = PUB / "desk"
 PLAN = "dba8b048f2f421e21fd28263ea6abf41cf9a6194712d0ab1d70cb317a30161ea"
-DEPLOY = LOCAL / "native"
+DEPLOY = LOCAL.resolve() / "native"
 OLD = c.BASE / "reopened-answers/desktop.eqg"
 
 
@@ -28,7 +28,7 @@ def project():
     files = subprocess.check_output(
         ["git", "ls-files", "-z", "--", "equisymbol", "radial"], text=True
     ).split("\0")
-    return [f for f in files if f.endswith(".py")]
+    return [f for f in files if f.endswith((".py", ".cpp"))] + list(fit.PRINT_LAYOUT)
 
 
 def invoke(folder, label, *args, reject=False):
@@ -63,7 +63,7 @@ def invoke(folder, label, *args, reject=False):
     (folder / (label + ".stdout")).write_bytes(proc.stdout)
     (folder / (label + ".stderr")).write_bytes(proc.stderr)
     if bool(proc.returncode) != reject:
-        raise RuntimeError(label + "\n" + proc.stderr.decode(errors="replace")[-700:])
+        raise RuntimeError(label + "\n" + proc.stderr.decode(errors="replace")[-2950:])
     return duration
 
 
@@ -183,7 +183,7 @@ def main(pin, cli):
     start = c.start()
     os.umask(0o077)
     assert (
-        not DEPLOY.exists()
+        not DEPLOY.is_symlink()
         and not (PUB / "installation.json").exists()
         and not (PUB / "inventory.json").exists()
     )
@@ -212,7 +212,9 @@ def main(pin, cli):
         print(
             "Discovery", len(original["code"]), original["arrays"]["total"], flush=True
         )
-        material = fit.portfolio(original["code"])
+        material = fit.portfolio(
+            [name for name in original["code"] if name != "__main__.py"]
+        )
         inventory = temp / "inventory.json"
         inventory.write_bytes(fit.encode(material))
         stamp = digest(inventory)
@@ -266,10 +268,17 @@ def main(pin, cli):
             modified_code_rejected=True,
             verified=True,
         )
-        selected.rename(DEPLOY)
-        assert validate(DEPLOY) == material
-        invoke(target, "moved", DEPLOY.resolve(), "--check")
+        relocated = temp / "moved"
+        selected.rename(relocated)
+        assert validate(relocated) == material
+        invoke(target, "moved", relocated, "--check")
         assert stamp.encode() in (target / "moved.stdout").read_bytes()
+        if not DEPLOY.exists() and not DEPLOY.is_symlink():
+            relocated.rename(DEPLOY)
+        assert not DEPLOY.is_symlink() and validate(DEPLOY) == material
+        assert digest(DEPLOY / "inventory.json") == stamp
+        invoke(target, "installed", DEPLOY, "--check")
+        assert stamp.encode() in (target / "installed.stdout").read_bytes()
         (PUB / "inventory.json").write_bytes(inventory.read_bytes())
         print(stamp, c.save(PUB / "installation.json", receipt))
 

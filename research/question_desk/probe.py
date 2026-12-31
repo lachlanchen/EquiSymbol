@@ -24,6 +24,10 @@ def retained(engine):
     modules = dict(
         answer=engine.model,
         lines=core.eye,
+        # These are distinct objects derived from the frozen camera. Report
+        # their resident cost separately from independently fitted arrays.
+        folded_body=core.bands.body,
+        folded_location=core.bands.locate,
         projection=core.projector,
         glyphs=core.language.writer.writer.camera,
     )
@@ -43,7 +47,13 @@ def retained(engine):
                     all_params.add(id(x))
                 if not x.numel():
                     continue
-                assert x.device.type == "cpu" and x.is_contiguous()
+                assert x.device.type == "cpu" and (
+                    x.is_contiguous()
+                    or (
+                        x.ndim == 4
+                        and x.is_contiguous(memory_format=torch.channels_last)
+                    )
+                )
                 identity = x.untyped_storage().data_ptr()
                 address = (identity, x.storage_offset(), x.numel(), str(x.dtype))
                 if address in seen:
@@ -58,9 +68,25 @@ def retained(engine):
                     digest(x.detach().reshape(-1).view(torch.uint8).numpy().tobytes()),
                 ]
             registries[kind][label] = dict(elements=cells, bytes=physical)
+    assert core.bands.bytes == sum(
+        registries["parameters"][name]["bytes"]
+        for name in ["folded_body", "folded_location"]
+    )
     gc.collect()
     alive = {id(z) for z in gc.get_objects() if issubclass(type(z), torch.nn.Parameter)}
-    assert alive == all_params, (len(alive - all_params), len(all_params - alive))
+    if alive != all_params:
+        from collections import Counter
+
+        other = alive - all_params
+        parents = Counter()
+        for x in gc.get_objects():
+            if not issubclass(type(x), torch.nn.Module) or not hasattr(x, "_modules"):
+                continue
+            if any(id(v) in other for v in x.parameters()):
+                parents[(str(type(x)), sum(v.numel() for v in x.parameters()))] += 1
+        raise ArithmeticError(
+            (len(other), len(all_params - alive), str(parents)[-2000:])
+        )
     return dict(
         **registries,
         total=sum(z["elements"] for z in registries["parameters"].values()),
@@ -79,11 +105,17 @@ def run(root, private, training, parent):
         if event in ("socket.connect", "socket.getaddrinfo", "socket.gethostbyname"):
             blocked.append(event)
             raise RuntimeError("Unexpected network use")
+        if event == "subprocess.Popen":
+            for a in args[1]:
+                if str(a).endswith(".cpp"):
+                    source = Path(a).resolve()
+                    assert source.is_relative_to(root)
+                    accessed.add(str(source.relative_to(root)))
         if event != "open" or not isinstance(args[0], (str, bytes, os.PathLike)):
             return
         p = Path(os.fsdecode(args[0])).absolute()
         if p.is_relative_to(root):
-            if p.suffix == ".py":
+            if p.suffix in (".py", ".cpp"):
                 accessed.add(str(p.relative_to(root)))
         elif not p.is_relative_to(private) and (
             p.is_relative_to(training) or p.is_relative_to(parent)

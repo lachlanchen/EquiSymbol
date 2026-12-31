@@ -258,6 +258,7 @@ h3 {
   width: 100%;
 }
 .picture.packet {
+  width: fit-content;
   margin: 6px 0;
 }
 .picture svg {
@@ -503,6 +504,10 @@ dialog::backdrop {
   }
   h1 {
     font-size: 36px;
+    text-wrap: balance;
+  }
+  h1:lang(zh) {
+    font-size: clamp(26px, 8.4vw, 36px);
   }
   .bar {
     height: 60px;

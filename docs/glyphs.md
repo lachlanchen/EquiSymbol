@@ -1,6 +1,6 @@
 # Ask about a passage
 
-Run `ilm-reader` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
+Run `ilm-link` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
 
 [Open a saved reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Inspect a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Commands and Python](glyphs-cli.md)
 
@@ -16,6 +16,17 @@ For a short report try [two figures and their difference](../evidence/stream-v1/
 2. In **Inspect marks**, tap a mark to view the actual pixels and coordinates. **Selected ink** shows the quotation. **Suggested evidence** is the reader's estimate of a useful region. It can be wrong or incomplete. For an answer from the learned set, no quotation is highlighted.
 3. Choose **Second question** and read again. The previous question can provide context. Change the passage to start over. The answer itself never enters a follow-up unless you explicitly reuse it.
 4. Under **Save**, choose **Answer**, then **EQG**. Open the downloaded file through **Add file** on a new passage. **Use as passage** does the same thing without writing a file.
+
+## Put an answer in another question
+
+Suppose one page names a place and a second page lists populations. You can carry the place name over exactly as the first reader wrote it.
+
+1. Read the first page and inspect the answer. Choose **Insert into question**. To use an older answer, add its EQG file to the question field and choose **Add words around this strip**.
+2. In **Before the strip**, enter `What is the population of ` with the trailing space. In **After the strip**, enter `?`. Check the preview. The limit is 256 marks, including the answer and spaces.
+3. Choose **Save EQG** if you want to keep the assembled question. Choose **Set question**. This clears the earlier question history.
+4. Replace the passage with the second page. Check that the question still shows the inserted marks. Choose **Read and answer**. Inspect the new quotation on the new page.
+
+To try this with two pictures and a question, [open the eclipse example](../evidence/stream-v1/question-desk/). Use the same second page for both eclipses. This reader works one question at a time. You decide what to ask next. A wrong first answer can send the reader to the wrong row.
 
 ## Bring your own page
 
@@ -64,6 +75,7 @@ This reader keeps a short visual memory. An earlier question can be dropped if i
 * **Chinese · Character history** looks up one character in two local illustrated dictionaries. Enter a question containing the character or show its printed form. Open the source page and check the column. The drawings come from the books and retain their printed order. A sequence can have a mistaken heading or incomplete drawings. It cannot by itself explain a character's etymology.
 * **English & Chinese · Answer or calculate** uses the same trained model to locate a quotation, select an arithmetic operation or decline in either language. Ask one complete question at a time.
 * **English & Chinese · Read or calculate a number** chooses whether to read a printed value, quote words, calculate or decline. Check both operands. The model sometimes repeats a value instead of calculating.
+* **Chinese · Read both sides of a mark** uses the marks before and after the one in question. This can help in long passages, but it can change a name. Inspect the [original and estimated marks](../evidence/stream-v1/two-sided-ink/desk/).
 * **Chinese · Printed styles** can read two pictured inputs and use the previous question. Its evaluation used digital fonts.
 * **English · Numbers** can select numbers and return an arithmetic result. Verify each highlighted quantity and the operation against the passage.
 * **English · Review evidence** looks for a quotation in a single review. A blank reply means the reader declined to answer. It can also pick a sentence that expresses the wrong opinion.

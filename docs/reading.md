@@ -4,24 +4,31 @@ On the training workstation start with **EquiSymbol Visual Reader**. Paste a pas
 
 | I want to… | Launch | What reads the question |
 | --- | --- | --- |
-| Find and check a quotation, use a picture for either field or reuse a drawing | [`ilm-reader`](glyphs.md) | Native readers on the CPU |
+| Find and check a quotation, use a picture for either field or reuse a drawing | [`ilm-link`](glyphs.md) | Native readers on the CPU |
 | Take one English paragraph offline in a single file | `ilm-open --lines` | Native Lines inside the browser |
 | Search local books, inspect a receipt or switch between documents | `ilm-open` | Native tools and an optional local Qwen3-VL reader |
 | Write or translate a message | [`ilm-daily`](daily.md) | Local Qwen3-VL for chat, native Lines for a short English reading |
 
 Start one at a time. Leave the terminal open for a local service and press **Ctrl+C** to stop it. The offline file runs until you close its tab.
 
+[Follow an answer across two pages](https://lachlan.lazying.art/EquiSymbol/reading/link.html?lang=en) · [逐字核对两页之间的传递](https://lachlan.lazying.art/EquiSymbol/reading/link.html?lang=zh) · [Inspect two historical forms](https://lachlan.lazying.art/EquiSymbol/reading/link.html?case=forms)
+
+The replay includes every question and miss. Choose **Image input** to see the three original pictures. Switch to **Typed input** for the words. Use the arrows under **Compare one glyph** to check a cell against its place in the second question. [Run it with your own files](glyphs-cli.md#carry-the-original-marks-to-a-new-page).
+
 On a different computer, the [public glyph viewer](https://lachlan.lazying.art/EquiSymbol/marks.html) can open the answer files below. [Reverse two historical drawings](../evidence/stream-v1/reopened-answers/) or [compare the tests and their limits](../evidence/stream-v1/). The viewer works on stored results and your own marks. To ask a new question, use a trained reader.
 
 ## Inspect the input and reuse a reply
 
 ```bash
-ilm-reader
+ilm-link
 ```
 
 Select **Load example** and choose **Read and answer**. Under **Inspect marks**, compare the returned answer to the passage that supplied it. Choose **Use as passage** to read the answer again, or download **Answer** as **EQG**. The saved stream can cross from the browser to [another program](glyphs-cli.md). You can keep a drawing even when it has no spelling.
 
+Use **Insert into question** to put an answer between new words. The next page receives the actual marks you chose. [Ask a question about an eclipse](../evidence/stream-v1/question-desk/) and reuse the reply, even after closing the browser.
+
 * **English & Chinese · Read or calculate a number** can choose different operations on the same page. [Try three pictured questions](../evidence/stream-v1/return-value/desk/), inspect the operands and load the answer as another page.
+* **Chinese · Read both sides of a mark** [compares two views](../evidence/stream-v1/two-sided-ink/desk/) of the same print. The original shapes are always available.
 * **Chinese · Printed styles** uses neighbouring marks when the print is hard to read. [Ask two questions from pictures](../evidence/stream-v1/reading-chain/desk/). Compare the proposed reading with the source. Most answers failed on the more difficult fonts.
 * **English & Chinese · Answer or calculate** uses one bilingual reader. Try [the paired example](../evidence/stream-v1/retained-answers/#a-worked-example-in-two-languages). Inspect the selected numbers and operation. The model can choose the wrong part of the picture. A decimal calculator executes its choice.
 * **English · Screenshots** can use both the original cuts and a proposed reading. Choose **Keep both views** to save an EQR. Open [a saved page](../evidence/stream-v1/paired-stream/example/page.eqr) with [the first](../evidence/stream-v1/paired-stream/example/first.eqr) or [second question](../evidence/stream-v1/paired-stream/example/second.eqr). Check what the model read against [the original picture](../evidence/stream-v1/visual-desk/camera/page.png). You need the original for page coordinates. An EQR gives you both glyph layers on a new sheet.
@@ -90,6 +97,8 @@ The commands here describe a configured Linux workstation with trained weights a
 没有安装模型时，可以在[字形查看器](https://lachlan.lazying.art/EquiSymbol/marks.html)里[重排「樊」的两幅原图](../evidence/stream-v1/reopened-answers/)。查看器可以打开和保存字形文件。要提出新问题，请使用训练好的阅读器。
 
 在应用菜单打开 **EquiSymbol 字形阅读器**，粘贴文字、图片或添加保存的字形文件。原文和问题都可以用图片。查看答案时可以逐字核对原图，选择「用作原文」能把回答直接交还给模型。可以用[同一篇中英文短文](../evidence/stream-v1/retained-answers/#a-worked-example-in-two-languages)检查模型怎样选数、选运算和引用原文。中文里，数字后面的量词和题目的要求会影响答案。
+
+在命令行运行 `ilm-link` 也能打开这个阅读器。答完第一题，选择「插入新问题」，在原字形前后补上文字，再选「设为问题」。换一页原文，提交新问题。也可以先「保存 EQG」，下次直接打开。[用日食和月食试一下](../evidence/stream-v1/question-desk/)。遇到中文印刷体，可以试「中文 · 结合前后字形」。遇到人名或数字时要对照原图。
 
 离线阅读英文短文时，在应用菜单打开 **EquiSymbol Lines**。可以直接粘贴文字，也可以把段落和问题分别作为图片交给模型。回答后请对照原图检查文字。保存的 EQG 文件可以重新输入模型。
 
