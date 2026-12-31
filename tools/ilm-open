@@ -182,7 +182,7 @@ def main(args=None):
                 "-IB",
                 "-c",
                 ("import sys,site;sys.path.insert(sys.path.index(site.getsitepackages()[0]),site.getusersitepackages());"
-                 "import os;root=sys.argv.pop(1);sys.path.insert(0,root);os.chdir(root);"
+                 "sys.path.insert(0,sys.argv.pop(1));"
                  "from equisymbol.immediate import main;main()"),
                 str(ROOT),
             ]

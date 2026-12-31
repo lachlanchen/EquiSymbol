@@ -208,7 +208,17 @@ async def serve(cpu):
         torch.set_num_threads(1)
         if not cpu:
             torch.cuda.set_per_process_memory_fraction(0.82, 0)
-        model = sw.Reader.load(native_only=cpu, device="cpu" if cpu else "cuda:0")
+        # The optical reader resolves legacy weight names at load time only.
+        # Restore the caller's directory before opening the HTTP listener.
+        original = os.open(".", os.O_DIRECTORY | os.O_RDONLY)
+        try:
+            os.chdir(sw.ROOT)
+            model = sw.Reader.load(native_only=cpu, device="cpu" if cpu else "cuda:0")
+        finally:
+            try:
+                os.fchdir(original)
+            finally:
+                os.close(original)
         runner = web.AppRunner(
             server(model, cpu=cpu), access_log=None, auto_decompress=False
         )
