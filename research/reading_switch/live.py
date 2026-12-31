@@ -165,8 +165,9 @@ def launch(cpu, book):
 
 
 def download(page, sel):
+    # Same published links and bytes. Pace consecutive saves like individual clicks.
     with page.expect_download(timeout=12000) as d1:
-        page.locator(sel).click()
+        page.locator(sel).click(delay=230)
     data = d1.value.path().read_bytes()
     d1.value.delete()
     return data
@@ -317,6 +318,7 @@ def trials(p, cpu, mode):
     rows = []
 
     def test(label, old, save=False):
+        print("reader", who + label, flush=True)
         row, out = play(tab, who + label, old, save=save, errors=errors)
         rows.append(row)
         return out
