@@ -65,7 +65,7 @@ def initial(ink, reply):
         r.update(
             start=part.start,
             stop=part.stop,
-            source=ink.picture(part.evidence),
+            source=ink.picture(part.source),
             boxes=part.boxes,
         )
     else:

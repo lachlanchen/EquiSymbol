@@ -107,3 +107,26 @@ def test_independent_matching():
             [k, 0] if gen.randrange(5) else None for k in range(gen.randrange(1, 13))
         ]
         assert g.located(chars, boxes, points) == v.matched(chars, boxes, points)
+
+
+def test_original_page_operand():
+    from equisymbol.paragraph_reader import Operand
+    from research.notice_lessons.emit import initial
+
+    ink = SimpleNamespace(add=lambda x: x, picture=lambda x: x)
+    x = Operand(2, 3, None, "paper", "proposal", [[1, 1, 2, 2]])
+    answer = SimpleNamespace(
+        operation="quote", packet=lambda: "proposal", operands=(x,)
+    )
+    r = SimpleNamespace(answer=answer, decision=SimpleNamespace(probability=0.2))
+    assert initial(ink, r) == dict(
+        action="quote",
+        start=2,
+        stop=3,
+        answer="proposal",
+        boxes=x.boxes,
+        source="paper",
+        probability=0.2,
+    )
+    answer.operation = "sum"
+    assert initial(ink, r)["operands"][0]["source"] == "paper"
