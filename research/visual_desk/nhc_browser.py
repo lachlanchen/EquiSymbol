@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from base64 import b64decode
 import json
 import sys
 import os
@@ -11,6 +12,7 @@ from playwright.sync_api import sync_playwright
 from .browser import Probe, information
 from .held import source, start, denied
 from .nhc import checked, sha, dump, PUBLIC, ROOT
+from .nhc_panel import sources
 from .nhc_read import PANEL, RUN, check_panel
 
 
@@ -48,10 +50,44 @@ def chosen(pin):
         yield tag, first, page, ask, output
 
 
+def pick(probe, idx, page):
+    """Attach the publisher's actual document, then select its printed page."""
+    doc = sources()[idx - 1]
+    f = ROOT / Path(doc["url"]).name
+    assert doc["i"] == idx and sha(f) == doc["sha"] and doc["page"] == 2
+    probe.click("clear")
+    probe.box("model").select_option("printed")
+    paper = probe.box("paper")
+    paper.locator("input[type=file]").set_input_files(f)
+    field = probe.box("sheet-number")
+    load = paper.get_by_role("button", name="Open page")
+    for n in (1, 2):
+        if n == 1:
+            assert field.input_value() == "1"
+        else:
+            field.fill("2")
+        assert not paper.locator(".attachment").is_visible()
+        load.click()
+        paper.locator(".attachment span").filter(
+            has_text=f.name + " · " + str(n) + " / "
+        ).wait_for()
+        raw = b64decode(
+            paper.locator(".attachment img").evaluate("e=>e.src.split(',')[1]"),
+            validate=True,
+        )
+        assert (raw == page) == (n == 2)
+        probe.check()
+    return doc["sha"]
+
+
 def run(probe, dest, selection):
     results = []
     for tag, row, page, ask, expected in selection:
-        start(probe, "printed", page)
+        if probe.phone:
+            start(probe, "printed", page)
+            pdf = None
+        else:
+            pdf = pick(probe, row["source"], page)
         source(probe, "askbox", ask)
         t = perf_counter()
         if expected is not None:
@@ -60,6 +96,15 @@ def run(probe, dest, selection):
             assert r["input"] == r["question_input"] == "image"
             assert sha(probe.down("EQG")) == row["answer"]
             assert sha(probe.down("PNG")) == row["image"]
+            meta = json.loads(probe.down("Record"))
+            assert meta["strips"] == r["strips"]
+            if pdf:
+                assert meta["document"] == expected["document"]
+                assert meta["document"]["pdf"] == pdf and meta["document"][
+                    "raster"
+                ] == sha(page)
+            else:
+                assert "document" not in meta
             assert r["strips"]["page"]["packet"] == expected["strips"]["page"]["packet"]
             probe.box("plane").select_option("page")
             probe.box("pageimg").evaluate("e=>e.decode()")
@@ -76,6 +121,7 @@ def run(probe, dest, selection):
                 id=row["id"],
                 phone=probe.phone,
                 page=sha(page),
+                pdf=pdf,
                 question=sha(ask),
                 seconds=perf_counter() - t,
                 matched=True,

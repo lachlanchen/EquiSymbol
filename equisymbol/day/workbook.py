@@ -312,6 +312,25 @@ def cut(row):
     )
 
 
+def raster(row):
+    """Page selection shares the single request queue with the other PDF tools."""
+    from ..glyphs import PDFPage
+    from ..immediate import LIMIT
+
+    if set(row) != {"mode", "document", "number"}:
+        raise BadInput("pdf")
+    raw = field(row["document"])
+    if not isinstance(raw, bytes):
+        raise BadInput("pdf")
+    try:
+        image, info = PDFPage(raw, row["number"]).raster()
+    except (ValueError, RuntimeError, OSError, IndexError, OverflowError) as exc:
+        raise BadInput("pdf") from exc
+    if len(image) > LIMIT:
+        raise BadInput("size")
+    return dict(image=encode(image), info=info)
+
+
 class Desk:
     """One in-memory model cache. A fresh conversation per request, no server history."""
 
@@ -341,6 +360,10 @@ class Desk:
         return True
 
     def answer(self, row, pulse=None, cancel=None):
+        if isinstance(row, dict) and row.get("mode") == "raster":
+            with self.lock:
+                check(cancel)
+                return raster(row)
         if isinstance(row, dict) and row.get("mode") == "cut":
             with self.lock:
                 check(cancel)

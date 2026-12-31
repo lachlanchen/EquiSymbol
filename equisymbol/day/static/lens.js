@@ -107,8 +107,8 @@
     ],
     native: ["Local visual model", "本机视觉模型"],
     paste: [
-      "Paste a passage here or drop a picture, EQG or text file.",
-      "粘贴原文，或拖入图片、EQG 字形流或文本文件。",
+      "Paste a passage or drop an image, a trusted PDF, EQG or text file.",
+      "粘贴原文，或拖入图片、可信 PDF、EQG 字形流或文本文件。",
     ],
     prompt: ["What would you like to find?", "你想了解什么？"],
     text: ["Text", "文字"],
@@ -161,6 +161,14 @@
     previous: [
       "The previous question could not be restored. Try again without it.",
       "无法还原前一个问题。请重试。",
+    ],
+    pdf: [
+      "Choose a page in an unlocked, trusted PDF.",
+      "请选择可信、未加密的 PDF 中的有效页码。",
+    ],
+    renderFirst: [
+      "Open the selected PDF page first.",
+      "请先打开选中的 PDF 页面。",
     ],
     size: [
       "Use a smaller file or a shorter passage.",
@@ -311,6 +319,93 @@
     attach.hidden = true;
     bar.append(upload, channel, clear, count);
     wrap.append(edit, file, attach, bar);
+    const picker = make("div", undefined, "sheet-picker"),
+      fileTitle = make("strong"),
+      notice = make("small"),
+      label = make("label"),
+      number = make("input"),
+      openPage = make("button"),
+      total = make("span");
+    let picked = null;
+    if (isPage) {
+      picker.hidden = true;
+      file.accept += ",.pdf,application/pdf";
+      number.type = "number";
+      number.inputMode = "numeric";
+      number.min = "1";
+      number.step = "1";
+      number.required = true;
+      label.htmlFor = number.id = "sheet-number";
+      openPage.type = "button";
+      picker.append(fileTitle, label, number, total, openPage, notice);
+      wrap.insertBefore(picker, edit);
+      number.oninput = () => {
+        if (attachment) set(null, true, picked);
+        else warn();
+      };
+      number.onkeydown = (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!flight && !attachment) openPage.click();
+        }
+      };
+      openPage.onclick = async () => {
+        if (!picked || flight || attachment) return;
+        if (!number.reportValidity()) return;
+        const n = number.valueAsNumber,
+          pdf = picked,
+          guard = ++epoch;
+        const controller = new AbortController();
+        flight = controller;
+        clearResult();
+        warn();
+        controls();
+        work("loading");
+        try {
+          const data = (await fileData(pdf)).split(",")[1];
+          const res = await requestJSON(
+            "/answer",
+            {
+              mode: "raster",
+              document: fieldBlob(data),
+              number: n,
+            },
+            controller.signal,
+          );
+          const msg = JSON.parse(await res.text());
+          if (!res.ok || msg.error) throw Error(msg.error || "pdf");
+          const { image, info } = msg.result;
+          if (info.number !== n || info.pages < n || info.dpi !== 144 || !image)
+            throw Error("pdf");
+          const original = await crypto.subtle.digest(
+            "SHA-256",
+            await pdf.arrayBuffer(),
+          );
+          if (hex(original) !== info.pdf) throw Error("digest");
+          await verifyInk({ [info.raster]: image }, {});
+          if (guard !== epoch || controller.signal.aborted) return;
+          total.textContent = "/ " + info.pages;
+          number.max = String(info.pages);
+          set(
+            {
+              name: pdf.name + " · " + n + " / " + info.pages,
+              picture: imageURL(image),
+              field: fieldBlob(image),
+              pdf: info,
+            },
+            true,
+            pdf,
+          );
+        } catch (e) {
+          if (guard === epoch && !controller.signal.aborted) warn(e.message);
+        } finally {
+          flight = null;
+          clearResult();
+          controls();
+        }
+      };
+    }
     function translate() {
       const label = isPage ? t("page") : t("question");
       edit.setAttribute("aria-label", label);
@@ -327,6 +422,14 @@
             ? t("paste")
             : t("prompt");
       buttonText.textContent = t("file");
+      if (isPage) {
+        label.textContent = L("Page", "页码");
+        openPage.textContent = L("Open page", "打开该页");
+        notice.textContent = L(
+          "Trusted PDFs up to 16 MiB. Only visible page pixels go to the reader.",
+          "仅处理 16 MiB 以内的可信 PDF。模型只读取可见页面像素。",
+        );
+      }
       clear.textContent = t("remove");
       for (const o of channel.options) o.textContent = t(o.value);
       update();
@@ -339,8 +442,12 @@
         : channel.value === "ids"
           ? "JSON"
           : n.toLocaleString() + " / " + limit.toLocaleString();
-      edit.hidden = channel.hidden = !!attachment;
-      attach.hidden = clear.hidden = !attachment;
+      edit.hidden = channel.hidden = !!attachment || !!picked;
+      attach.hidden = !attachment;
+      clear.hidden = !attachment && !picked;
+      count.hidden = !!picked;
+      picker.hidden = !picked;
+      openPage.hidden = !!attachment;
     }
     function notify() {
       if (isPage) {
@@ -352,8 +459,15 @@
       update();
       controls();
     }
-    function set(src, inform = true) {
+    function set(src, inform = true, pdf = null) {
       ++version;
+      if (picked !== pdf) {
+        fileTitle.textContent = pdf?.name || "";
+        total.textContent = "";
+        number.removeAttribute("max");
+        number.value = "1";
+      }
+      picked = pdf;
       attachment = null;
       file.value = "";
       edit.value = "";
@@ -384,6 +498,15 @@
       try {
         if (file.size > 16777216 || !file.size) throw Error("size");
         const name = file.name.toLowerCase();
+        if (
+          isPage &&
+          (name.endsWith(".pdf") || file.type === "application/pdf")
+        ) {
+          set(null, true, file);
+          number.select();
+          number.focus();
+          return;
+        }
         if (/\.(txt|json)$/.test(name)) {
           const data = new TextDecoder("utf-8", { fatal: true }).decode(
             await file.arrayBuffer(),
@@ -466,10 +589,11 @@
       channel,
       focus: () => (attachment ? attach : edit).focus(),
       src: () => attachment,
+      pending: () => !!picked && !attachment,
       data: () =>
         attachment?.field || { kind: channel.value, data: edit.value },
       disable: (state) => {
-        for (const x of [upload, edit, channel, clear, file])
+        for (const x of [upload, edit, channel, clear, file, number, openPage])
           x.disabled = state;
       },
     };
@@ -668,6 +792,17 @@
         "   " +
         t(r.action === "read" ? "number" : r.action),
     ];
+    if (r.document)
+      lines.push(
+        "PDF  " +
+          r.document.number +
+          " / " +
+          r.document.pages +
+          "  ·  " +
+          r.document.dpi +
+          " dpi\n" +
+          r.document.pdf,
+      );
     if (r.gate)
       lines.push(
         L("Evidence score / cutoff", "证据分数 / 阈值") +
@@ -1083,16 +1218,15 @@
       throw Error("digest");
     await verifyInk(r.blobs, r.strips);
   }
+  const hex = (hash) =>
+    Array.from(new Uint8Array(hash), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
   async function verifyInk(blobs, strips) {
     const r = { blobs, strips };
     for (const [pin, str] of Object.entries(r.blobs)) {
       const actual = await crypto.subtle.digest("SHA-256", bytes(str));
-      if (
-        Array.from(new Uint8Array(actual), (b) =>
-          b.toString(16).padStart(2, "0"),
-        ).join("") !== pin
-      )
-        throw Error("digest");
+      if (hex(actual) !== pin) throw Error("digest");
     }
     for (const m of Object.values(r.strips)) {
       if (
@@ -1242,7 +1376,8 @@
     if (key === "history") {
       data.page = el("volume").value || null;
       if (!data.question.data.trim()) return warn("needQuestion");
-    } else if (!data.page.data.trim() || !data.question.data.trim())
+    } else if (page.pending()) return warn("renderFirst");
+    else if (!data.page.data.trim() || !data.question.data.trim())
       return warn("missing");
     flight = new AbortController();
     controls();
@@ -1274,6 +1409,7 @@
       if (!seen || buf) throw Error("network");
       await validate(seen, key);
       if (ver !== epoch || flight.signal.aborted) return;
+      if (key !== "history" && page.src()?.pdf) seen.document = page.src().pdf;
       show(seen);
       if (props().previous) {
         const m = seen.strips.question;

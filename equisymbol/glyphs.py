@@ -223,7 +223,7 @@ class Reading:
 class PDFPage:
     """Render one numbered page of a trusted local PDF. No text-layer access."""
 
-    path: Path
+    path: Path | bytes
     number: int
 
     def raster(self):
@@ -236,12 +236,15 @@ class PDFPage:
             or self.number < 1
         ):
             raise ValueError("Choose a positive PDF page number")
-        source = Path(self.path)
-        if not source.is_file():
-            raise ValueError("Select a trusted local PDF file")
         cap = 85 << 20
-        with source.open("rb") as f:
-            raw = f.read(cap + 1)
+        if isinstance(self.path, bytes):
+            raw = self.path
+        else:
+            source = Path(self.path)
+            if not source.is_file():
+                raise ValueError("Select a trusted local PDF file")
+            with source.open("rb") as f:
+                raw = f.read(cap + 1)
         if len(raw) > cap or not raw.startswith(b"%PDF-"):
             raise ValueError("Select a PDF of at most 85 MiB")
         with pymupdf.open(stream=raw, filetype="pdf") as doc:

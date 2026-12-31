@@ -232,3 +232,53 @@ def test_book_rotations_preserve_exact_private_drawings():
         drawings.oriented_boxes([[0, 0, 77, 11]], base.size, 0)
     with pytest.raises(ValueError):
         drawings.oriented_boxes(boxes, base.size, 4)
+
+
+def test_visible_page_bytes_only(tmp_path):
+    from equisymbol.immediate import encode
+    from equisymbol.glyphs import PDFPage
+    import pymupdf
+
+    f = tmp_path / "script.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page(width=114, height=50)
+        p = doc.new_page(width=121, height=55)
+        p.insert_text((5, 20), "Seen")
+        p.insert_text((5, 40), "Invisible", render_mode=3)
+        doc.save(f)
+
+    ref, meta = PDFPage(f, 2).raster()
+    wire = dict(
+        mode="raster",
+        document=dict(kind="pixels", data=encode(f.read_bytes())),
+        number=2,
+    )
+
+    async def test():
+        d = w.Desk()
+        async with TestClient(TestServer(visual.application(d, 8269))) as client:
+            host = {"Host": "127.0.0.1:8269"}
+            assert (await client.post("/answer", headers=host, json=wire)).status == 403
+
+            async def post(**changes):
+                res = await client.post(
+                    "/answer",
+                    headers={**host, "Origin": "http://127.0.0.1:8269"},
+                    json={**wire, **changes},
+                )
+                assert res.status == 200 and res.headers["Cache-Control"] == "no-store"
+                return json.loads(await res.text())
+
+            for n in [True, 0, 3, "1", 1.5]:
+                assert await post(number=n) == {"error": "pdf"}
+            assert await post(extra=0) == {"error": "pdf"}
+            assert await post(document=make(str(f))) == {"error": "pdf"}
+            assert await post(document=dict(kind="pixels", data=encode(b"broken"))) == {
+                "error": "pdf"
+            }
+            msg = await post()
+            assert msg == {"result": {"image": encode(ref), "info": meta}}
+            assert meta["width"] == 242 and meta["height"] == 110
+            assert d.engine is None
+
+    asyncio.run(test())
