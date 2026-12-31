@@ -266,6 +266,70 @@ def trials(br, size, folder, ledger, office, rows):
     tab.select_option("#mode", "native")
     typed = run("paste", passage["q"])
     assert typed["reading"]["reply"]["answer"] == w["reading"]["reply"]["answer"]
+    # Convert an uncut original into two real streams, without reading a PDF layer.
+    reset(tab)
+    tab.click("#file")
+    tab.set_input_files("#pick", VIEW / "input.png")
+    with tab.expect_response(ORIGIN + "/ink") as camera:
+        tab.click(".intoInk")
+    assert camera.value.ok, camera.value.status
+    response = camera.value.json()
+    tab.wait_for_selector("#proofread", timeout=15000)
+    draft = response["draft"]
+    assert tab.input_value("#proofread") == draft["text"]
+    assert 1 <= len(draft["boxes"]) == len(draft["text"])
+    assert tab.evaluate(
+        "() => {let x=document.querySelector('dialog');return x.scrollWidth<=x.clientWidth+1}"
+    )
+    from equisymbol import reading_switch as sw
+    from radial.stream_folio import Glyph
+
+    img = sw.observe((VIEW / "input.png").read_bytes()).picture()
+    for label, code in [("ink", 0), ("proposal", 1)]:
+        with tab.expect_download() as packet:
+            tab.locator("#inside .links button").nth(code).click()
+        saved = packet.value.path()
+        assert c.sha(saved) == draft[label]["sha"]
+        stream = sw.observe(saved.read_bytes()).marks
+        assert sw.card(stream) == draft[label]
+        if label == "ink":
+            assert all(
+                Glyph.from_image(img.crop(b)) == g
+                for b, g in zip(draft["boxes"], stream.ink.cells, strict=True)
+            )
+    tab.locator("canvas.indexInk").click()
+    assert tab.evaluate(
+        "() => {const a=document.getElementById('proofread');return a.selectionEnd>a.selectionStart}"
+    )
+    capture("glyphs")
+    tab.click("#useReading")
+    assert not tab.locator(".intoInk").count()
+    glyph_live = run("camera", passage["q"])
+    assert glyph_live["model"] == "native"
+    tab.click("#attachments .chip button:first-child")
+    tab.click("#actions .primary")
+    tab.wait_for_selector("#stage.empty")
+    tab.click(".intoInk")
+    tab.wait_for_selector("#proofread", timeout=15000)
+    tab.fill("#proofread", passage["passage"])
+    # Exercise a manual edit even if the initial transcription happened to be exact.
+    if draft["text"] == passage["passage"]:
+        tab.fill("#proofread", passage["passage"] + " ")
+    tab.click("#useReading")
+    assert tab.evaluate("() => session.source.field.kind==='text'")
+    assert tab.input_value("#mode") == "read"
+    adjusted = run("edited", passage["q"])
+    assert adjusted["model"] == "native"
+    ink = dict(
+        n=len(draft["boxes"]),
+        unknown=draft["proposal"]["unidentified"],
+        camera=response["camera"],
+        observed=draft["ink"]["sha"],
+        proposed=draft["proposal"]["sha"],
+        matched=glyph_live["reading"]["reply"]["text"] == v["reading"]["reply"]["text"],
+        after_edit=adjusted["reading"]["reply"]["text"]
+        == v["reading"]["reply"]["text"],
+    )
     reset(tab)
     # A two-page PDF uses different public posters on each page.
     tab.click("#file")
@@ -300,6 +364,7 @@ def trials(br, size, folder, ledger, office, rows):
     return dict(
         answers=seen,
         shots=shots,
+        ink=ink,
         shape=shape,
         no_external_requests=True,
         cancelled=True,
@@ -319,6 +384,8 @@ def main(pin, owner):
         "tools/ilm-daily",
         s.CODE / "boot.py",
         s.CODE / "server.py",
+        s.CODE / "capture.py",
+        "equisymbol/draft_reader.py",
         s.CODE / "desk.py",
         "equisymbol/reading_switch.py",
         *sorted(STYLE.glob("*")),

@@ -129,6 +129,8 @@ def test_server():
                 headers={**h, "Content-Type": "application/json"},
             )
             assert p.status == 400
+            p = await w.post("/ink", headers=h, json=q("private"))
+            assert p.status == 400 and await p.json() == {"error": "eye"}
             p = await w.post("/answer", headers=h, json={"text": "a"})
             assert p.status == 200 and json.loads(
                 (await p.text()).splitlines()[-1]
@@ -151,3 +153,37 @@ def test_office():
     )
     assert not all(t.test_reply("purchase", 1, "$51", t.QA[1][2][1]))
     assert all(t.test_reply("purchase", 1, " 51", t.QA[1][2][1]))
+
+
+def test_capture(monkeypatch):
+    from PIL import Image
+    from equisymbol import draft_reader as reader
+    from equisymbol.day.capture import Inspect
+    import numpy as np
+
+    class Camera:
+        register = reader.sw.printed("字").ink.cells
+
+        def read(self, images):
+            yield SimpleNamespace(
+                reason=None,
+                reading=SimpleNamespace(
+                    original=images[0],
+                    visual=reader.sw.printed("字").ink,
+                    cuts=np.array([[2, 3, 9, 12, 0, 0]], dtype=np.int32),
+                ),
+            )
+
+    camera = Inspect()
+    camera.camera = Camera()
+    pic = Image.new("RGB", (19, 15), "white")
+    pic.paste("black", (2, 6, 4, 10))
+    actual = camera(dict(kind="pixels", data=desk.wire.encode(reader.sw.png(pic))))
+    assert reader.sw.observe(
+        desk.wire.field(dict(kind="pixels", data=actual["proposed"]))
+    ).marks.characters == ("字",)
+    assert actual["observed"] != actual["proposed"] and actual["draft"]["text"] == "字"
+    assert (actual["width"], actual["height"]) == pic.size
+    assert actual["draft"]["boxes"] == [[2, 3, 9, 12]]
+    with pytest.raises(ValueError):
+        camera(dict(kind="pixels", data=actual["observed"]))

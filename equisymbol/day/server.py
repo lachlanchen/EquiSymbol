@@ -83,6 +83,9 @@ def app_for(desk, port):
             return problem("size", 413)
 
     app = web.Application(middlewares=[local], client_max_size=LIMIT)
+    from .capture import Inspect
+
+    inspect = Inspect()
     active = None
     busy = False
     pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="desk")
@@ -123,6 +126,14 @@ def app_for(desk, port):
                 return problem("size", 408)
             except INPUT as exc:
                 return problem(reason(exc))
+            if req.path == "/ink":
+                try:
+                    reply = await loop.run_in_executor(pool, inspect, data)
+                    return web.json_response(reply, headers=HEAD)
+                except INPUT as exc:
+                    return problem("size" if str(exc) == "size" else "eye")
+                except Exception as exc:
+                    return problem(reason(exc), 500)
             if req.path == "/page":
                 try:
                     img = await loop.run_in_executor(pool, pdf_page, data)
@@ -192,6 +203,7 @@ def app_for(desk, port):
     for path in FILES:
         app.router.add_get(path, main)
     app.router.add_get("/about", about)
+    app.router.add_post("/ink", work)
     app.router.add_post("/page", work)
     app.router.add_post("/answer", work)
     return app

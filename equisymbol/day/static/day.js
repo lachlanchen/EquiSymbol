@@ -11,6 +11,10 @@ let active = null,
   changing = false;
 const say = (en, cn) => (zh ? cn : en);
 const words = {
+  eye: [
+    "No clear lines found. Try a single horizontal text block, or keep the photo for Chat.",
+    "未能提取清晰的行。请尝试单栏横排文字，或保留原图用于对话。",
+  ],
   replace: [
     "Clear the typed question to use a picture instead.",
     "使用图片提问前请清空文字。",
@@ -532,6 +536,19 @@ function chips() {
     else b.prepend(icon("paper"));
     b.disabled = !!(changing || active);
     box.append(b);
+    if ((src.thumb || src.picture) && !src.photoSource) {
+      const scan = button(
+        say("To glyphs", "转字形"),
+        () => inspectPrint(src, which),
+        "intoInk",
+      );
+      scan.disabled = b.disabled;
+      title(
+        scan,
+        say("Inspect and reuse the printed marks", "核对并复用图中文字"),
+      );
+      box.append(scan);
+    }
     const clear = button(
       "",
       () => {
@@ -606,8 +623,205 @@ function viewSource(src, which) {
       button(t("change"), () => pdfSource(src.file, src.number), "primary"),
     );
 }
+// All three choices keep their identity. Sending the proposed EQG stream
+// preserves unknown marks, while a manual correction becomes new typed text.
+async function inspectPrint(src, which) {
+  if (changing || active) return;
+  const slot = modal(say("Read the print", "提取印刷字形"));
+  const status = elt(
+    "p",
+    "",
+    say("Locating marks with Hands…", "正在用 Hands 定位字形…"),
+  );
+  slot.append(status);
+  const controller = new AbortController();
+  function cancel() {
+    controller.abort();
+  }
+  $("modal").addEventListener("close", cancel, { once: true });
+  try {
+    const http = await request("/ink", src.field, controller.signal);
+    const res = await http.json();
+    if (!status.isConnected || !$("modal").open) return;
+    if (res.error) throw new Error(res.error);
+    const draft = res.draft;
+    const n = draft.boxes.length,
+      missing = draft.proposal.unidentified;
+    status.className = "infoline";
+    status.textContent =
+      say(
+        "Hands · " + n + " marks · " + missing + " without spelling",
+        "Hands · " + n + " 个字形 · " + missing + " 个未编码",
+      ) +
+      " · " +
+      Math.round(res.ms) +
+      " ms";
+    const original = photo(res.preview, src.name);
+    await original.decode();
+    if (!status.isConnected || !$("modal").open) return;
+    const board = elt("canvas", "indexInk");
+    board.width = original.naturalWidth;
+    board.height = original.naturalHeight;
+    title(
+      board,
+      say(
+        "Select a printed character to find it below",
+        "点击一个印刷字形，定位下方的识别结果",
+      ),
+    );
+    const ctx = board.getContext("2d");
+    const kx = board.width / res.width,
+      ky = board.height / res.height;
+    const editor = elt("textarea", "draftInk");
+    editor.value = draft.text;
+    editor.id = "proofread";
+    editor.maxLength = 8192;
+    editor.spellcheck = false;
+    editor.autocomplete = "off";
+    title(editor, say("Review the proposed reading", "核对识别文字"));
+    const notes = elt(
+      "p",
+      "readTips",
+      say(
+        "Tap a mark above or select text below to compare. Check names and numbers. A square may stand for an unknown shape. Use glyphs to keep that shape.",
+        "点击上图字形或选中下方文字来核对。请核实姓名和数字。方框可能代表未识别的字形。使用字形流可保留原形。",
+      ),
+    );
+    const offsets = [0];
+    for (const c of draft.text) offsets.push(offsets.at(-1) + c.length);
+    function highlight(a = 0, b = 0) {
+      ctx.drawImage(original, 0, 0);
+      if (editor.value !== draft.text) return;
+      ctx.fillStyle = "rgba(247,176,34,.32)";
+      ctx.strokeStyle = "#d45712";
+      ctx.lineWidth = Math.max(1.1, board.width / 680);
+      for (let j = 0; j < n; j++) {
+        if (offsets[j + 1] <= a || offsets[j] >= b) continue;
+        const [x, y, r, s] = draft.boxes[j];
+        const rect = [kx * x, ky * y, kx * (r - x), ky * (s - y)];
+        ctx.fillRect(...rect);
+        ctx.strokeRect(...rect);
+      }
+    }
+    function select() {
+      const a = editor.selectionStart;
+      highlight(a, Math.max(a + 1, editor.selectionEnd));
+    }
+    board.onclick = (e) => {
+      if (editor.value !== draft.text) return;
+      const box = board.getBoundingClientRect();
+      const x = (res.width * (e.clientX - box.left)) / box.width,
+        y = (res.height * (e.clientY - box.top)) / box.height;
+      let found = -1,
+        best = Infinity;
+      for (const [i, [l, t, r, b]] of draft.boxes.entries()) {
+        const d = Math.hypot(
+          Math.max(l - x, 0, x - r),
+          Math.max(t - y, 0, y - b),
+        );
+        if (d < best) {
+          best = d;
+          found = i;
+        }
+      }
+      if (found < 0) return;
+      editor.focus({ preventScroll: true });
+      editor.setSelectionRange(offsets[found], offsets[found + 1]);
+      select();
+    };
+    editor.onselect = editor.onkeyup = editor.onclick = select;
+    const actions = elt("div", "links");
+    const stem = safeFile(src.name);
+    actions.append(
+      link(say("Original ink", "原始笔画"), () =>
+        make(stem + "-ink.eqg", "application/octet-stream", blob(res.observed)),
+      ),
+      link(say("Proposed glyphs", "识别字形"), () =>
+        make(
+          stem + "-proposed.eqg",
+          "application/octet-stream",
+          blob(res.proposed),
+        ),
+      ),
+      link(say("Text", "文字"), () =>
+        make(stem + ".txt", "text/plain;charset=utf-8", editor.value),
+      ),
+    );
+    slot.append(board, notes, editor, actions);
+    const apply = button(
+      "",
+      () => {
+        const changed = editor.value !== draft.text;
+        if (changed && !editor.value.trim()) return;
+        accept(
+          {
+            name:
+              src.name +
+              " · " +
+              (changed ? say("edited", "已编辑") : say("glyphs", "字形")),
+            mode: session.mode,
+            photoSource: src,
+            caption: editor.value,
+            field: changed
+              ? { kind: "text", data: editor.value }
+              : { kind: "pixels", data: res.proposed },
+          },
+          which,
+        );
+      },
+      "primary",
+    );
+    apply.id = "useReading";
+    const revert = button(say("Reset edits", "还原识别结果"), () => {
+      editor.value = draft.text;
+      show();
+    });
+    function show() {
+      const edited = editor.value !== draft.text;
+      revert.hidden = !edited;
+      apply.disabled = edited && !editor.value.trim();
+      apply.textContent = edited
+        ? say("Use edited text", "使用修改后的文字")
+        : say("Use glyphs", "使用字形流");
+      board.classList.toggle("changed", edited);
+      highlight();
+    }
+    editor.oninput = show;
+    $("actions").append(revert, button(t("cancel"), closeModal), apply);
+    show();
+  } catch (e) {
+    if (status.isConnected && !controller.signal.aborted) {
+      status.className = "warning";
+      status.textContent = t(err(e));
+    }
+  } finally {
+    $("modal").removeEventListener("close", cancel);
+  }
+}
 function review(src, which) {
-  if (src.field.kind === "text" && !which) pasteText(src.field.data);
+  if (src.photoSource) {
+    const slot = modal(src.name);
+    slot.append(elt("p", "", src.caption));
+    const photo = src.photoSource;
+    if (photo.thumb) slot.append(frame(photo.thumb, photo.name));
+    $("actions").append(
+      button(
+        say("Use original picture", "换回原图"),
+        () => accept(photo, which),
+        "primary",
+      ),
+    );
+    if (src.field.kind === "pixels")
+      $("actions").append(
+        link("EQG", () =>
+          make(
+            safeFile(src.name) + ".eqg",
+            "application/octet-stream",
+            blob(src.field.data),
+          ),
+        ),
+      );
+  } else if (src.field.kind === "text" && !which) pasteText(src.field.data);
   else viewSource(src, which);
 }
 function pasteText(initial = "") {
@@ -1203,6 +1417,13 @@ $("help").onclick = () => {
     say(
       "Drop a file or paste a screenshot here. Use JPG, PNG, WebP, a trusted PDF, text, a JSON array of token IDs in an .ids file or an EQG/EQW stream. One source is shared across a conversation. Changing it opens a new thread. Up to 16 MiB per file.",
       "可拖放 JPG、PNG、WebP、可信 PDF、文本、内含 JSON 编号数组的 .ids 文件或 EQG/EQW 字形流。也能粘贴截图。同一会话共用一份原文，更换时开启新会话。每个文件限 16 MiB。",
+    ),
+  );
+  row(
+    say("To glyphs", "转字形"),
+    say(
+      "Select To glyphs on a photo to compare each proposed mark with its original cut. Keep unknown shapes in EQG, or edit the reading and use the corrected text. Select the attachment to return to the original picture.",
+      "点击照片上的“转字形”逐字对照。直接使用 EQG 可以保留未识别的字形，也可编辑后使用修订文字。点击附件可换回原图。",
     ),
   );
   row(

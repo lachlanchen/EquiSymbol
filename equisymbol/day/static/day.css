@@ -829,3 +829,34 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+.chip .intoInk {
+  white-space: nowrap;
+  padding: 6px 8px;
+  flex-shrink: 0;
+  color: var(--g);
+  font-weight: 600;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+}
+.indexInk {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 40dvh;
+  cursor: crosshair;
+  box-shadow: 0 0 0 1px var(--line);
+  margin: 0 auto;
+}
+.indexInk.changed {
+  cursor: default;
+}
+.infoline,
+.readTips {
+  font-size: 0.9rem;
+  color: var(--mid);
+}
+#inside .draftInk {
+  height: clamp(7rem, 18dvh, 18rem);
+  line-height: 1.5;
+}
