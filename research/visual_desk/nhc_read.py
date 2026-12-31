@@ -11,7 +11,7 @@ import torch
 
 from equisymbol.glyphs import Reader, PDFPage
 from equisymbol.day import workbook
-from .browser import information
+from .browser import information, pictured
 from .nhc import PUBLIC, ROOT, sha, checked, dump
 from .nhc_panel import sources, DOCUMENTS, VIEWS
 
@@ -38,7 +38,21 @@ def check_panel():
     panel = json.loads(checked(PUBLIC / "questions.json", PANEL))
     assert panel["documents"] == DOCUMENTS and tuple(panel["views"]) == VIEWS
     assert sha(Path("research/visual_desk/nhc_panel.py")) == panel["program"]
-    assert sha(Path("research/visual_desk/browser.py")) == panel["typesetter"]
+    path = Path("research/visual_desk/browser.py")
+    now = path.read_bytes()
+    if sha(now) != panel["typesetter"]:
+        # Chromium streaming required a change to the Probe class. The original
+        # seal covers the whole file. Verify the original, then compare every
+        # byte up to the browser harness and every saved question image.
+        from subprocess import check_output
+        old = "e1912a5e20fdf2d889a05174a59c52e24484f53d"
+        prior = check_output(["git", "show", old + ":" + str(path)])
+        assert sha(prior) == panel["typesetter"]
+        sep = b"\nclass Probe:"
+        assert sep in prior and prior.partition(sep)[0] == now.partition(sep)[0]
+    for item in panel["questions"]:
+        sealed = checked(ROOT / (item["ink"] + ".png"), item["ink"])
+        assert pictured(item["question"]) == sealed
     return panel
 
 
