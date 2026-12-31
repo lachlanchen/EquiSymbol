@@ -68,3 +68,7 @@ The starting model missed every one of these 27 questions. Calculation gave 15 o
 **Decision.** Keep both fitted states for research. Neither exercise panel supports the planned release. The paired test also exposes a practical problem with treating every page of quantities as a calculation. A reader must still be able to answer a question about a number already present on the page.
 
 We graded 4,851 replies after the [joint output seal](freeze.json). The [recount](check.json) reconstructed credits and all 24 paired intervals. Raw text, labels and page images remain private. Scores refer only to these [fixed readers](read.json) and the [declared subsets](result.json).
+
+## Asking for the stated number
+
+A [new reader trained on masked clauses](../return-value/) answered both questions correctly on 121 of 192 previously unused mixed pairs. The two arithmetic controls still scored zero on this group. The new study preserves these earlier results.
