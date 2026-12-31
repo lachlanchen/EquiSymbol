@@ -166,8 +166,6 @@ def _test(step, prior):
 
 def follow(session, question, state, *, compact):
     """Resume before each follow-up. No gradients or changes to the original reader."""
-    from . import turn_reader as t
-
     if session.engine.mode != "motion" or session.count != 0:
         raise ValueError("Use a fresh Motion session")
 
@@ -196,10 +194,16 @@ def follow(session, question, state, *, compact):
             session.ask(state)
             mode = "replayed"
         step = session.ask(question)
+    return step, describe(step, mode, certificate)
+
+
+def describe(step, mode, certificate=None):
+    from . import turn_reader as t
+
     baseline = t.decision(step.observation.windows, step.views)
     a = step.output
     moved = (a.left, a.right, a.word) != (baseline.left, baseline.right, baseline.word)
-    return step, dict(
+    return dict(
         route=mode,
         margin=None if certificate is None else certificate.margin,
         clearance=None if certificate is None else certificate.gap,

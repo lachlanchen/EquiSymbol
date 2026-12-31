@@ -171,12 +171,16 @@ async def launch(args):
 
 
 def main():
+    if sys.argv[1:2] == ["read"]:
+        from .read import run
+
+        return run(sys.argv[2:])
     if sys.argv[1:2] == ["ask"]:
         from .ask import run
 
         return run(sys.argv[2:])
     p = argparse.ArgumentParser(
-        epilog="Use ilm-glyphs ask --help to read files directly without opening a server.",
+        epilog="Use ilm-glyphs ask for one query or ilm-glyphs read for several on one page.",
         description="Read text or pictures and reuse the actual answer marks.",
     )
     p.add_argument(

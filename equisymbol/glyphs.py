@@ -306,6 +306,12 @@ class Reader:
         self.reader = reader
         self._desk = workbook.Desk()
 
+    def open(self, page):
+        """Keep one page open locally. Use with reader.open(page) as book."""
+        from .open_glyph_page import OpenPage
+
+        return OpenPage(self, page)
+
     def ask(self, page, question, *, previous=None):
         """Pass text, integer IDs, a Path, image bytes, Folio, Strip or EQG bytes.
 

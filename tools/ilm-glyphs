@@ -19,7 +19,10 @@ mem=10G
 for arg in "$@"; do
     case $arg in -h|--help|--check) check=1 ;; --writer|--writer=*) mem=20G ;; esac
 done
-if [[ "$mem" == 10G ]]; then
+if [[ "${1:-}" == read || "${1:-}" == ask ]]; then
+    mem=8G
+fi
+if [[ "$mem" != 20G ]]; then
     run=()
     export CUDA_VISIBLE_DEVICES=-1
 fi

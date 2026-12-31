@@ -107,23 +107,22 @@ def inputs(row):
             kind, previous = value(field(previous), 256)
             if kind != "glyphs":
                 raise BadInput("previous")
-    for key, limit in (("page", 4096), ("question", 256)):
-        try:
-            channel, raw = value(field(row[key]), limit)
-            if channel == "tokens" and len(raw.text) > limit:
-                raise ValueError
-        except (
-            ValueError,
-            OSError,
-            UnicodeError,
-            IndexError,
-            OverflowError,
-            TypeError,
-        ):
-            raise BadInput(key) from None
-        if key == "page":
-            paper = (channel, raw)
-    return paper, (channel, raw), previous
+    return (
+        read_field(row["page"], "page"),
+        read_field(row["question"], "question"),
+        previous,
+    )
+
+
+def read_field(data, key):
+    limit = {"page": 4096, "question": 256}[key]
+    try:
+        channel, raw = value(field(data), limit)
+        if channel == "tokens" and len(raw.text) > limit:
+            raise ValueError
+    except (ValueError, OSError, UnicodeError, IndexError, OverflowError, TypeError):
+        raise BadInput(key) from None
+    return channel, raw
 
 
 class Record:
@@ -228,6 +227,12 @@ def strip_answer(
     else:
         step = session.ask(ask)
     check(cancel)
+    return strip_result(name, engine, session, step, capture, record, **more)
+
+
+def strip_result(name, engine, session, step, capture, record, **more):
+    from .. import visual_memory as memory
+
     read = getattr(session, "last_picture", None) or capture
     if read is not None:
         if len(read) != step.question:
