@@ -136,3 +136,25 @@ def test_pdf_raster_uses_no_words(tmp_path, monkeypatch):
     for n in (False, 0, 3, -1):
         with pytest.raises(ValueError):
             g.PDFPage(a, n).raster()
+
+
+def test_genuine_decline_kept_separate(monkeypatch, tmp_path):
+    from equisymbol.day import workbook_models
+    from equisymbol.shared_turns import UNKNOWN
+
+    d = specimen()
+    d.update(reader="mixed", action="declined", locations=[])
+    h = d["strips"]["answer"]["packet"]
+    monkeypatch.setitem(w.READERS, "mixed", {"pin": d["release"]})
+    table = {"bank": {UNKNOWN: h}}
+    monkeypatch.setattr(workbook_models, "TRANSFER", table, raising=False)
+    result = g.Reading._receive(d)
+    assert result.answer is None and g.digest(result.emission.eqg) == h
+    out = result.save(tmp_path / "result")
+    assert (
+        not any(out.glob("answer*"))
+        and g.digest((out / "decline.eqg").read_bytes()) == h
+    )
+    table["bank"][UNKNOWN] = "0" * 64
+    with pytest.raises(ArithmeticError):
+        g.Reading._receive(d)

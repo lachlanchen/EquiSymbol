@@ -193,9 +193,10 @@ def reread(wb, folder):
         if original["failure"]:
             continue
         replay = ask(net, "mixed-" + label, paper, prompt)
-        assert sha(replay.answer.eqg) == original["display"]
+        assert (replay.answer is None) == original["reject"]
+        assert sha(replay.emission.eqg) == original["display"]
         assert (
-            sha(replay.strips.get("original", replay.answer).eqg)
+            sha(replay.strips.get("original", replay.emission).eqg)
             == original["original"]
         )
     del net

@@ -150,6 +150,11 @@ class Reading:
 
     @property
     def answer(self):
+        """Accepted answer only. A printed rejection remains available as emission."""
+        return None if self.record["action"] == "declined" else self.emission
+
+    @property
+    def emission(self):
         return self.strips.get("answer")
 
     @property
@@ -166,9 +171,21 @@ class Reading:
         blobs = _decode(result["blobs"])
         rows = {k: Strip._unpack(m, blobs) for k, m in result["strips"].items()}
         declined = result["action"] == "declined"
+        # The research conversation reader can emit a learned bank entry
+        # meaning "unknown". Keep its exact glyphs apart from any answer.
+        printed_decline = declined and result["reader"] == "mixed"
+        if printed_decline:
+            from .day.workbook_models import TRANSFER
+            from .shared_turns import UNKNOWN
+
+            if (
+                "answer" not in rows
+                or digest(rows["answer"].eqg) != TRANSFER["bank"][UNKNOWN]
+            ):
+                raise ArithmeticError("Invalid refusal strip")
         if (
             "page" not in rows
-            or declined == ("answer" in rows)
+            or (declined and not printed_decline) == ("answer" in rows)
             or (declined and result["locations"])
         ):
             raise ArithmeticError("Missing or inconsistent reply")
@@ -190,7 +207,8 @@ class Reading:
         dest = Path(directory)
         files = {}
         for k, strip in self.strips.items():
-            files.update(strip.files(k))
+            name = "decline" if k == "answer" and self.answer is None else k
+            files.update(strip.files(name))
         if self.prompt is not None:
             files["prompt.png"] = self.prompt
         files["record.json"] = _json(
