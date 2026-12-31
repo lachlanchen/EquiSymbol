@@ -78,7 +78,11 @@ def inspect(browser, kind, phone):
             assert tab.locator("html").evaluate("n=>n.scrollWidth===n.clientWidth")
         tab.locator("summary").click()
         files = {}
-        for a in tab.locator("a[download]").all():
+        for i, a in enumerate(tab.locator("a[download]").all()):
+            # Ten rapid downloads triggered Chromium's burst limiter. Pace
+            # requests in the verifier so every original link is still clicked.
+            if i and i % 8 == 0:
+                tab.wait_for_timeout(1200)
             ref = a.get_attribute("download")
             assert ref not in files and Path(ref).name == ref
             with tab.expect_download(timeout=12000) as e:

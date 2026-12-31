@@ -152,7 +152,11 @@ def inspect(browser, folder, hashes, phone):
         assert links.count() == len(content)
         receipt = {}
         out = {}
-        for link in links.all():
+        for i, link in enumerate(links.all()):
+            # Ten rapid downloads triggered Chromium's burst limiter. Pace
+            # requests in the verifier so every original link is still clicked.
+            if i and i % 8 == 0:
+                tab.wait_for_timeout(1200)
             with tab.expect_download() as event:
                 link.click()
             download = event.value
