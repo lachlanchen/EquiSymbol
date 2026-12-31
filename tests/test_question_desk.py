@@ -88,3 +88,47 @@ def test_same_host_body_and_result():
             assert data["strip"]["text"] == "Units in 2010?"
 
     asyncio.run(one())
+
+
+def test_one_browser_for_native_reading_and_optional_writer():
+    from threading import Lock
+    from types import SimpleNamespace
+
+    other = SimpleNamespace(
+        size="8b",
+        revision="fixture",
+        lock=Lock(),
+        core=None,
+        about=lambda: dict(writer="8b"),
+    )
+    desk = Desk(other)
+    assert desk.other is other and desk.lock is other.lock
+
+    async def one():
+        async with TestClient(TestServer(application(desk, 8307))) as client:
+            host = {"Host": "127.0.0.1:8307"}
+            page = await client.get("/", headers=host)
+            text = await page.text()
+            assert page.status == 200 and text.count('id="composer"') == 1
+            assert 'src="/files.js"' in text and 'src="/lens.js"' in text
+            about = await client.get("/about", headers=host)
+            data = await about.json()
+            assert (
+                data["lens"]["readers"]["values"]
+                and data["files"]
+                and data["writer"] == "8b"
+            )
+            bad = await client.post("/answer", json=request(), headers=host)
+            assert bad.status == 403
+            reply = await client.post(
+                "/answer",
+                json=request(),
+                headers={**host, "Origin": "http://127.0.0.1:8307"},
+            )
+            assert (
+                json.loads(await reply.text())["result"]["strip"]["text"]
+                == "Units in 2010?"
+            )
+            assert desk.engine is None
+
+    asyncio.run(one())

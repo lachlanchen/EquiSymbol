@@ -10,6 +10,20 @@ export CUDA_VISIBLE_DEVICES=-1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export TOKENIZERS_PARALLELISM=false RAYON_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 unset PYTHONPATH PYTHONHOME WORLD_SIZE LOCAL_RANK
+writer=0
+ram=10G
+run=()
+for arg in "$@"; do
+    if [[ "$arg" == "--writer" ]]; then writer=1; fi
+done
+for arg in "$@"; do
+    case "$arg" in --help|-h|--check) writer=0 ;; esac
+done
+if (( writer )); then
+    export CUDA_VISIBLE_DEVICES=0
+    ram=20G
+    if [[ -x "$HOME/.local/bin/with-current-nvidia" ]]; then run=("$HOME/.local/bin/with-current-nvidia"); fi
+fi
 prefix=()
 if [[ "${1:-}" != "-h" && "${1:-}" != "--help" ]]; then
     {
@@ -22,9 +36,9 @@ if [[ "${1:-}" != "-h" && "${1:-}" != "--help" ]]; then
       done
       echo "Desktop ports in use $(ss -lntH | awk '{print $4}' | grep -Ec ':(59|60|61)..$' || :)"
     } >&2
-    prefix=(systemd-run --quiet --user --scope -p MemoryMax=10G -p CPUQuota=100% -p MemorySwapMax=0)
+    prefix=(systemd-run --quiet --user --scope -p MemoryMax="$ram" -p CPUQuota=100% -p MemorySwapMax=0)
 fi
-exec "${prefix[@]}" taskset -c 10 "$HOME/miniconda3/bin/python" -uIB -c 'import site,sys
+exec "${prefix[@]}" "${run[@]}" taskset -c 10 "$HOME/miniconda3/bin/python" -uIB -c 'import site,sys
 sys.path.insert(sys.path.index(site.getsitepackages()[0]),site.getusersitepackages())
 sys.path.insert(0,sys.argv.pop(1))
 sys.argv[0]="ilm-link"

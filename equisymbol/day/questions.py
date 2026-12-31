@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
+import subprocess
+import os
 import asyncio
 import socket
 import sys
@@ -120,13 +123,21 @@ def application(desk, port):
     return app
 
 
-async def serve(desk, args):
+async def serve(args):
     with socket.socket() as s:
         s.settimeout(0.2)
         if not s.connect_ex((visual.HOST, args.port)):
             raise RuntimeError(
                 "Another reader is open. Close it before starting this one."
             )
+    other = None
+    if args.writer:
+        if visual.available() < 24 << 20:
+            raise RuntimeError(
+                "Insufficient memory for the optional writer. Use ilm-link without --writer."
+            )
+        other = visual.open_desk("8b").other
+    desk = Desk(other)
     app = web.AppRunner(
         application(desk, args.port),
         access_log=None,
@@ -148,9 +159,15 @@ async def serve(desk, args):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Read a page, save the marks or insert them into a new question."
+        allow_abbrev=False,
+        description="Read a page, save the marks or insert them into a new question.",
     )
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument(
+        "--writer",
+        action="store_true",
+        help="Add chat and PDF tools using the local Qwen3-VL-8B companion on GPU 0. The visual reader still answers on the CPU.",
+    )
     parser.add_argument("--port", type=int, default=visual.PORT)
     parser.add_argument(
         "--check",
@@ -160,21 +177,28 @@ def main():
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("Choose a local port between 1024 and 65535.")
+    if not args.writer or args.check:
+        os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
     import torch
 
     torch.set_num_threads(1)
     try:
-        desk = Desk()
         if args.check:
+            desk = Desk()
             assets()
             for key in (reader.styles.KEY, reader.KEY):
                 desk.load(key)
                 print(key, desk.about()["lens"]["readers"][key]["pin"], flush=True)
+            if args.writer:
+                visual.boot.inspect("8b")
         else:
-            asyncio.run(serve(desk, args))
+            from ..view_cli import gpu
+
+            with gpu() if args.writer else nullcontext():
+                asyncio.run(serve(args))
     except KeyboardInterrupt:
         return 0
-    except (OSError, RuntimeError, ValueError) as err:
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as err:
         print(err, file=sys.stderr)
         return 1
     return 0
