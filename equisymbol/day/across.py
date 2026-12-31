@@ -262,7 +262,14 @@ async def serve(port, first, show):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["ask"]:
+        from .across_run import run
+
+        return run(sys.argv[2:])
+    p = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Use ilm-across ask --help to save both readings without opening a window.",
+    )
     p.add_argument("--port", type=int, default=visual.PORT)
     p.add_argument(
         "--start",
