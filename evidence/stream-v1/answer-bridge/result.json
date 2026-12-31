@@ -1,0 +1,1226 @@
+{
+  "bindings": {
+    "evidence/stream-v1/answer-bridge/edition.json": "b30a022f901cb83d696db7a5e5b79f50cf544e3617c310557b556cbe4843acf9",
+    "evidence/stream-v1/answer-bridge/oracle.json": "261cf702fb6c1e1de0a7da74741b1bcc295cded5265634eba779b85a59a65869",
+    "evidence/stream-v1/answer-bridge/protocol.md": "5e2c903cd05bea5216395144b5722af200437c9eb9cf85be7709161a3164bd15",
+    "evidence/stream-v1/return-value/check.json": "8132af53ce0e5448eb97e15d8de16ef23c75e288dfa3dfe75a32bca45b5cc75f",
+    "research/answer_address/grade.py": "fa53049ae8dc34fb36ea15875202a6bae40e1b97bab9ec4399b8b34681c19309",
+    "research/answer_bridge/grade.py": "3071b8c4093dbbc93e55383c956b3859cddb362cd7c36495c9df5dc7c55d94f7",
+    "research/answer_bridge/oracle.py": "2857f2106d75ea4e267f90e037504af14726dfc7f68ab4e6f904e3410e50a55f",
+    "research/answer_bridge/study.py": "124e5157ae46ea321137f393c264391659d4c1627fde3367e28ee4a13f02e10b",
+    "research/bilingual_desk/grade.py": "739969dee2ba8502c911305290059561b4c2d99b70d3075673c067e13615a1b1",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/return_value/grade.py": "51c2fa8a56157f0bded8f413e2f4c9590a7a7ce0660f17fe52a3cd446ae346da",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 0.8793320000000007,
+    "invocation": "ebf93e14dafc4313b190eaab9e0f5c80",
+    "memory.max": "11811160064",
+    "memory.peak": "1087811584",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 950044,
+    "wall_s": 1.0772850085049868
+  },
+  "decision": {
+    "choice": "incoming",
+    "methods": {
+      "paired": {
+        "qualifies": false,
+        "requirements": {
+          "en": false,
+          "joint": true,
+          "link": true,
+          "switch": true,
+          "zh": true
+        }
+      },
+      "separate": {
+        "qualifies": false,
+        "requirements": {
+          "en": false,
+          "joint": true,
+          "link": true,
+          "switch": true,
+          "zh": true
+        }
+      }
+    }
+  },
+  "files": {
+    "outcomes.gz": "28afb933d25dda2e5c40fdd9023bfd9cc639e718513a4c70621a6b801d07efd3",
+    "retention.gz": "4974df7b0f076d4cf9be91ed91df6ab9fff230695aeba819aa0574ad31fe5804"
+  },
+  "oracle": "261cf702fb6c1e1de0a7da74741b1bcc295cded5265634eba779b85a59a65869",
+  "retention": {
+    "en": {
+      "incoming": 105,
+      "n": 256,
+      "paired": 77,
+      "separate": 76
+    },
+    "switch": {
+      "incoming": 991,
+      "n": 1152,
+      "paired": 993,
+      "separate": 988
+    },
+    "zh": {
+      "incoming": 189,
+      "n": 248,
+      "paired": 189,
+      "separate": 190
+    }
+  },
+  "scores": {
+    "pictured": {
+      "contrasts": {
+        "incoming_oracle_via": {
+          "ci": [
+            -0.00019531249999982236,
+            0.1328125
+          ],
+          "delta": 0.0625,
+          "losses": 5,
+          "wins": 13
+        },
+        "incoming_via_direct": {
+          "ci": [
+            0.0234375,
+            0.2421875
+          ],
+          "delta": 0.1328125,
+          "losses": 15,
+          "wins": 32
+        },
+        "incoming_via_exchanged": {
+          "ci": [
+            0.1484375,
+            0.328125
+          ],
+          "delta": 0.234375,
+          "losses": 5,
+          "wins": 35
+        },
+        "paired_incoming_both": {
+          "ci": [
+            0.234375,
+            0.421875
+          ],
+          "delta": 0.328125,
+          "losses": 5,
+          "wins": 47
+        },
+        "paired_incoming_direct": {
+          "ci": [
+            0.2109375,
+            0.3828125
+          ],
+          "delta": 0.296875,
+          "losses": 3,
+          "wins": 41
+        },
+        "paired_incoming_first": {
+          "ci": [
+            0.15625,
+            0.3203125
+          ],
+          "delta": 0.2421875,
+          "losses": 4,
+          "wins": 35
+        },
+        "paired_incoming_oracle": {
+          "ci": [
+            0.1484375,
+            0.3359375
+          ],
+          "delta": 0.2421875,
+          "losses": 5,
+          "wins": 36
+        },
+        "paired_incoming_via": {
+          "ci": [
+            0.1953125,
+            0.3984375
+          ],
+          "delta": 0.296875,
+          "losses": 6,
+          "wins": 44
+        },
+        "paired_oracle_via": {
+          "ci": [
+            -0.03125,
+            0.046875
+          ],
+          "delta": 0.0078125,
+          "losses": 3,
+          "wins": 4
+        },
+        "paired_separate_both": {
+          "ci": [
+            0.0,
+            0.0234375
+          ],
+          "delta": 0.0078125,
+          "losses": 0,
+          "wins": 1
+        },
+        "paired_separate_direct": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "losses": 0,
+          "wins": 0
+        },
+        "paired_separate_first": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "losses": 0,
+          "wins": 0
+        },
+        "paired_separate_oracle": {
+          "ci": [
+            0.0,
+            0.0234375
+          ],
+          "delta": 0.0078125,
+          "losses": 0,
+          "wins": 1
+        },
+        "paired_separate_via": {
+          "ci": [
+            0.0,
+            0.0234375
+          ],
+          "delta": 0.0078125,
+          "losses": 0,
+          "wins": 1
+        },
+        "paired_via_direct": {
+          "ci": [
+            0.0390625,
+            0.2265625
+          ],
+          "delta": 0.1328125,
+          "losses": 11,
+          "wins": 28
+        },
+        "paired_via_exchanged": {
+          "ci": [
+            0.203125,
+            0.359375
+          ],
+          "delta": 0.28125,
+          "losses": 2,
+          "wins": 38
+        },
+        "separate_incoming_both": {
+          "ci": [
+            0.2265625,
+            0.4140625
+          ],
+          "delta": 0.3203125,
+          "losses": 5,
+          "wins": 46
+        },
+        "separate_incoming_direct": {
+          "ci": [
+            0.2109375,
+            0.3828125
+          ],
+          "delta": 0.296875,
+          "losses": 3,
+          "wins": 41
+        },
+        "separate_incoming_first": {
+          "ci": [
+            0.15625,
+            0.3203125
+          ],
+          "delta": 0.2421875,
+          "losses": 4,
+          "wins": 35
+        },
+        "separate_incoming_oracle": {
+          "ci": [
+            0.140625,
+            0.328125
+          ],
+          "delta": 0.234375,
+          "losses": 5,
+          "wins": 35
+        },
+        "separate_incoming_via": {
+          "ci": [
+            0.1875,
+            0.390625
+          ],
+          "delta": 0.2890625,
+          "losses": 6,
+          "wins": 43
+        },
+        "separate_oracle_via": {
+          "ci": [
+            -0.03125,
+            0.046875
+          ],
+          "delta": 0.0078125,
+          "losses": 3,
+          "wins": 4
+        },
+        "separate_via_direct": {
+          "ci": [
+            0.03125,
+            0.21875
+          ],
+          "delta": 0.125,
+          "losses": 12,
+          "wins": 28
+        },
+        "separate_via_exchanged": {
+          "ci": [
+            0.1953125,
+            0.3515625
+          ],
+          "delta": 0.2734375,
+          "losses": 2,
+          "wins": 37
+        }
+      },
+      "table": {
+        "all": {
+          "incoming": {
+            "actions": {
+              "direct": {
+                "decline": 16,
+                "quote": 112
+              },
+              "exchanged": {
+                "decline": 40,
+                "no_bridge": 6,
+                "quote": 81,
+                "sum": 1
+              },
+              "first": {
+                "decline": 6,
+                "quote": 122
+              },
+              "oracle": {
+                "decline": 20,
+                "quote": 108
+              },
+              "via": {
+                "decline": 34,
+                "no_bridge": 6,
+                "quote": 88
+              }
+            },
+            "both": 33,
+            "bypassed": 18,
+            "changed": 83,
+            "direct": 34,
+            "exchanged": 21,
+            "first": 66,
+            "first_accept": 122,
+            "lost": 5,
+            "n": 128,
+            "no_first": 0,
+            "no_second": 6,
+            "oracle": 59,
+            "rescued": 13,
+            "second_accept": 88,
+            "via": 51
+          },
+          "paired": {
+            "actions": {
+              "direct": {
+                "decline": 1,
+                "quote": 127
+              },
+              "exchanged": {
+                "decline": 5,
+                "quote": 123
+              },
+              "first": {
+                "quote": 128
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 127
+              },
+              "via": {
+                "decline": 1,
+                "quote": 127
+              }
+            },
+            "both": 75,
+            "bypassed": 14,
+            "changed": 65,
+            "direct": 72,
+            "exchanged": 53,
+            "first": 97,
+            "first_accept": 128,
+            "lost": 3,
+            "n": 128,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 90,
+            "rescued": 4,
+            "second_accept": 127,
+            "via": 89
+          },
+          "separate": {
+            "actions": {
+              "direct": {
+                "decline": 1,
+                "quote": 127
+              },
+              "exchanged": {
+                "decline": 5,
+                "quote": 123
+              },
+              "first": {
+                "quote": 128
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 127
+              },
+              "via": {
+                "decline": 1,
+                "quote": 127
+              }
+            },
+            "both": 74,
+            "bypassed": 14,
+            "changed": 64,
+            "direct": 72,
+            "exchanged": 53,
+            "first": 97,
+            "first_accept": 128,
+            "lost": 3,
+            "n": 128,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 89,
+            "rescued": 4,
+            "second_accept": 127,
+            "via": 88
+          }
+        },
+        "natural": {
+          "incoming": {
+            "actions": {
+              "direct": {
+                "decline": 3,
+                "quote": 6
+              },
+              "exchanged": {
+                "decline": 6,
+                "quote": 3
+              },
+              "first": {
+                "quote": 9
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 8
+              },
+              "via": {
+                "decline": 2,
+                "quote": 7
+              }
+            },
+            "both": 4,
+            "bypassed": 2,
+            "changed": 7,
+            "direct": 3,
+            "exchanged": 0,
+            "first": 5,
+            "first_accept": 9,
+            "lost": 0,
+            "n": 9,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 6,
+            "rescued": 0,
+            "second_accept": 7,
+            "via": 6
+          },
+          "paired": {
+            "actions": {
+              "direct": {
+                "quote": 9
+              },
+              "exchanged": {
+                "decline": 2,
+                "quote": 7
+              },
+              "first": {
+                "quote": 9
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 8
+              },
+              "via": {
+                "quote": 9
+              }
+            },
+            "both": 6,
+            "bypassed": 2,
+            "changed": 4,
+            "direct": 7,
+            "exchanged": 5,
+            "first": 6,
+            "first_accept": 9,
+            "lost": 1,
+            "n": 9,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 8,
+            "rescued": 1,
+            "second_accept": 9,
+            "via": 8
+          },
+          "separate": {
+            "actions": {
+              "direct": {
+                "quote": 9
+              },
+              "exchanged": {
+                "decline": 2,
+                "quote": 7
+              },
+              "first": {
+                "quote": 9
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 8
+              },
+              "via": {
+                "quote": 9
+              }
+            },
+            "both": 6,
+            "bypassed": 2,
+            "changed": 4,
+            "direct": 7,
+            "exchanged": 5,
+            "first": 6,
+            "first_accept": 9,
+            "lost": 1,
+            "n": 9,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 8,
+            "rescued": 1,
+            "second_accept": 9,
+            "via": 8
+          }
+        },
+        "relation": {
+          "incoming": {
+            "actions": {
+              "direct": {
+                "decline": 13,
+                "quote": 106
+              },
+              "exchanged": {
+                "decline": 34,
+                "no_bridge": 6,
+                "quote": 78,
+                "sum": 1
+              },
+              "first": {
+                "decline": 6,
+                "quote": 113
+              },
+              "oracle": {
+                "decline": 19,
+                "quote": 100
+              },
+              "via": {
+                "decline": 32,
+                "no_bridge": 6,
+                "quote": 81
+              }
+            },
+            "both": 29,
+            "bypassed": 16,
+            "changed": 76,
+            "direct": 31,
+            "exchanged": 21,
+            "first": 61,
+            "first_accept": 113,
+            "lost": 5,
+            "n": 119,
+            "no_first": 0,
+            "no_second": 6,
+            "oracle": 53,
+            "rescued": 13,
+            "second_accept": 81,
+            "via": 45
+          },
+          "paired": {
+            "actions": {
+              "direct": {
+                "decline": 1,
+                "quote": 118
+              },
+              "exchanged": {
+                "decline": 3,
+                "quote": 116
+              },
+              "first": {
+                "quote": 119
+              },
+              "oracle": {
+                "quote": 119
+              },
+              "via": {
+                "decline": 1,
+                "quote": 118
+              }
+            },
+            "both": 69,
+            "bypassed": 12,
+            "changed": 61,
+            "direct": 65,
+            "exchanged": 48,
+            "first": 91,
+            "first_accept": 119,
+            "lost": 2,
+            "n": 119,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 82,
+            "rescued": 3,
+            "second_accept": 118,
+            "via": 81
+          },
+          "separate": {
+            "actions": {
+              "direct": {
+                "decline": 1,
+                "quote": 118
+              },
+              "exchanged": {
+                "decline": 3,
+                "quote": 116
+              },
+              "first": {
+                "quote": 119
+              },
+              "oracle": {
+                "quote": 119
+              },
+              "via": {
+                "decline": 1,
+                "quote": 118
+              }
+            },
+            "both": 68,
+            "bypassed": 12,
+            "changed": 60,
+            "direct": 65,
+            "exchanged": 48,
+            "first": 91,
+            "first_accept": 119,
+            "lost": 2,
+            "n": 119,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 81,
+            "rescued": 3,
+            "second_accept": 118,
+            "via": 80
+          }
+        }
+      }
+    },
+    "typed": {
+      "contrasts": {
+        "incoming_oracle_via": {
+          "ci": [
+            0.0078125,
+            0.1328125
+          ],
+          "delta": 0.0703125,
+          "losses": 3,
+          "wins": 12
+        },
+        "incoming_via_direct": {
+          "ci": [
+            0.0234375,
+            0.2265625
+          ],
+          "delta": 0.125,
+          "losses": 13,
+          "wins": 29
+        },
+        "incoming_via_exchanged": {
+          "ci": [
+            0.1328125,
+            0.3046875
+          ],
+          "delta": 0.21875,
+          "losses": 5,
+          "wins": 33
+        },
+        "paired_incoming_both": {
+          "ci": [
+            0.2109375,
+            0.40625
+          ],
+          "delta": 0.3125,
+          "losses": 5,
+          "wins": 45
+        },
+        "paired_incoming_direct": {
+          "ci": [
+            0.2109375,
+            0.3984375
+          ],
+          "delta": 0.3046875,
+          "losses": 3,
+          "wins": 42
+        },
+        "paired_incoming_first": {
+          "ci": [
+            0.1640625,
+            0.3359375
+          ],
+          "delta": 0.25,
+          "losses": 3,
+          "wins": 35
+        },
+        "paired_incoming_oracle": {
+          "ci": [
+            0.1484375,
+            0.3203125
+          ],
+          "delta": 0.234375,
+          "losses": 5,
+          "wins": 35
+        },
+        "paired_incoming_via": {
+          "ci": [
+            0.1953125,
+            0.3828125
+          ],
+          "delta": 0.2890625,
+          "losses": 5,
+          "wins": 42
+        },
+        "paired_oracle_via": {
+          "ci": [
+            -0.0234375,
+            0.0546875
+          ],
+          "delta": 0.015625,
+          "losses": 2,
+          "wins": 4
+        },
+        "paired_separate_both": {
+          "ci": [
+            0.0,
+            0.0234375
+          ],
+          "delta": 0.0078125,
+          "losses": 0,
+          "wins": 1
+        },
+        "paired_separate_direct": {
+          "ci": [
+            0.0,
+            0.0234375
+          ],
+          "delta": 0.0078125,
+          "losses": 0,
+          "wins": 1
+        },
+        "paired_separate_first": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "losses": 0,
+          "wins": 0
+        },
+        "paired_separate_oracle": {
+          "ci": [
+            0.0,
+            0.0234375
+          ],
+          "delta": 0.0078125,
+          "losses": 0,
+          "wins": 1
+        },
+        "paired_separate_via": {
+          "ci": [
+            0.0,
+            0.0234375
+          ],
+          "delta": 0.0078125,
+          "losses": 0,
+          "wins": 1
+        },
+        "paired_via_direct": {
+          "ci": [
+            0.0078125,
+            0.203125
+          ],
+          "delta": 0.109375,
+          "losses": 13,
+          "wins": 27
+        },
+        "paired_via_exchanged": {
+          "ci": [
+            0.1953125,
+            0.3515625
+          ],
+          "delta": 0.2734375,
+          "losses": 3,
+          "wins": 38
+        },
+        "separate_incoming_both": {
+          "ci": [
+            0.203125,
+            0.3984375
+          ],
+          "delta": 0.3046875,
+          "losses": 5,
+          "wins": 44
+        },
+        "separate_incoming_direct": {
+          "ci": [
+            0.2109375,
+            0.3828125
+          ],
+          "delta": 0.296875,
+          "losses": 3,
+          "wins": 41
+        },
+        "separate_incoming_first": {
+          "ci": [
+            0.1640625,
+            0.3359375
+          ],
+          "delta": 0.25,
+          "losses": 3,
+          "wins": 35
+        },
+        "separate_incoming_oracle": {
+          "ci": [
+            0.140625,
+            0.3125
+          ],
+          "delta": 0.2265625,
+          "losses": 5,
+          "wins": 34
+        },
+        "separate_incoming_via": {
+          "ci": [
+            0.1875,
+            0.375
+          ],
+          "delta": 0.28125,
+          "losses": 5,
+          "wins": 41
+        },
+        "separate_oracle_via": {
+          "ci": [
+            -0.0234375,
+            0.0546875
+          ],
+          "delta": 0.015625,
+          "losses": 2,
+          "wins": 4
+        },
+        "separate_via_direct": {
+          "ci": [
+            0.0078125,
+            0.203125
+          ],
+          "delta": 0.109375,
+          "losses": 14,
+          "wins": 28
+        },
+        "separate_via_exchanged": {
+          "ci": [
+            0.1875,
+            0.34375
+          ],
+          "delta": 0.265625,
+          "losses": 3,
+          "wins": 37
+        }
+      },
+      "table": {
+        "all": {
+          "incoming": {
+            "actions": {
+              "direct": {
+                "decline": 18,
+                "quote": 110
+              },
+              "exchanged": {
+                "decline": 45,
+                "no_bridge": 5,
+                "quote": 77,
+                "sum": 1
+              },
+              "first": {
+                "decline": 5,
+                "quote": 123
+              },
+              "oracle": {
+                "decline": 20,
+                "quote": 108
+              },
+              "via": {
+                "decline": 37,
+                "no_bridge": 5,
+                "quote": 86
+              }
+            },
+            "both": 34,
+            "bypassed": 16,
+            "changed": 82,
+            "direct": 34,
+            "exchanged": 22,
+            "first": 66,
+            "first_accept": 123,
+            "lost": 3,
+            "n": 128,
+            "no_first": 0,
+            "no_second": 5,
+            "oracle": 59,
+            "rescued": 12,
+            "second_accept": 86,
+            "via": 50
+          },
+          "paired": {
+            "actions": {
+              "direct": {
+                "quote": 128
+              },
+              "exchanged": {
+                "decline": 5,
+                "quote": 123
+              },
+              "first": {
+                "quote": 128
+              },
+              "oracle": {
+                "decline": 2,
+                "quote": 126
+              },
+              "via": {
+                "decline": 1,
+                "quote": 127
+              }
+            },
+            "both": 74,
+            "bypassed": 13,
+            "changed": 66,
+            "direct": 73,
+            "exchanged": 52,
+            "first": 98,
+            "first_accept": 128,
+            "lost": 2,
+            "n": 128,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 89,
+            "rescued": 4,
+            "second_accept": 127,
+            "via": 87
+          },
+          "separate": {
+            "actions": {
+              "direct": {
+                "quote": 128
+              },
+              "exchanged": {
+                "decline": 5,
+                "quote": 123
+              },
+              "first": {
+                "quote": 128
+              },
+              "oracle": {
+                "decline": 2,
+                "quote": 126
+              },
+              "via": {
+                "decline": 1,
+                "quote": 127
+              }
+            },
+            "both": 73,
+            "bypassed": 13,
+            "changed": 65,
+            "direct": 72,
+            "exchanged": 52,
+            "first": 98,
+            "first_accept": 128,
+            "lost": 2,
+            "n": 128,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 88,
+            "rescued": 4,
+            "second_accept": 127,
+            "via": 86
+          }
+        },
+        "natural": {
+          "incoming": {
+            "actions": {
+              "direct": {
+                "decline": 3,
+                "quote": 6
+              },
+              "exchanged": {
+                "decline": 7,
+                "quote": 2
+              },
+              "first": {
+                "quote": 9
+              },
+              "oracle": {
+                "decline": 2,
+                "quote": 7
+              },
+              "via": {
+                "decline": 3,
+                "quote": 6
+              }
+            },
+            "both": 4,
+            "bypassed": 2,
+            "changed": 6,
+            "direct": 3,
+            "exchanged": 1,
+            "first": 5,
+            "first_accept": 9,
+            "lost": 0,
+            "n": 9,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 6,
+            "rescued": 0,
+            "second_accept": 6,
+            "via": 6
+          },
+          "paired": {
+            "actions": {
+              "direct": {
+                "quote": 9
+              },
+              "exchanged": {
+                "decline": 2,
+                "quote": 7
+              },
+              "first": {
+                "quote": 9
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 8
+              },
+              "via": {
+                "quote": 9
+              }
+            },
+            "both": 6,
+            "bypassed": 2,
+            "changed": 4,
+            "direct": 7,
+            "exchanged": 5,
+            "first": 6,
+            "first_accept": 9,
+            "lost": 1,
+            "n": 9,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 8,
+            "rescued": 1,
+            "second_accept": 9,
+            "via": 8
+          },
+          "separate": {
+            "actions": {
+              "direct": {
+                "quote": 9
+              },
+              "exchanged": {
+                "decline": 2,
+                "quote": 7
+              },
+              "first": {
+                "quote": 9
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 8
+              },
+              "via": {
+                "quote": 9
+              }
+            },
+            "both": 6,
+            "bypassed": 2,
+            "changed": 4,
+            "direct": 7,
+            "exchanged": 5,
+            "first": 6,
+            "first_accept": 9,
+            "lost": 1,
+            "n": 9,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 8,
+            "rescued": 1,
+            "second_accept": 9,
+            "via": 8
+          }
+        },
+        "relation": {
+          "incoming": {
+            "actions": {
+              "direct": {
+                "decline": 15,
+                "quote": 104
+              },
+              "exchanged": {
+                "decline": 38,
+                "no_bridge": 5,
+                "quote": 75,
+                "sum": 1
+              },
+              "first": {
+                "decline": 5,
+                "quote": 114
+              },
+              "oracle": {
+                "decline": 18,
+                "quote": 101
+              },
+              "via": {
+                "decline": 34,
+                "no_bridge": 5,
+                "quote": 80
+              }
+            },
+            "both": 30,
+            "bypassed": 14,
+            "changed": 76,
+            "direct": 31,
+            "exchanged": 21,
+            "first": 61,
+            "first_accept": 114,
+            "lost": 3,
+            "n": 119,
+            "no_first": 0,
+            "no_second": 5,
+            "oracle": 53,
+            "rescued": 12,
+            "second_accept": 80,
+            "via": 44
+          },
+          "paired": {
+            "actions": {
+              "direct": {
+                "quote": 119
+              },
+              "exchanged": {
+                "decline": 3,
+                "quote": 116
+              },
+              "first": {
+                "quote": 119
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 118
+              },
+              "via": {
+                "decline": 1,
+                "quote": 118
+              }
+            },
+            "both": 68,
+            "bypassed": 11,
+            "changed": 62,
+            "direct": 66,
+            "exchanged": 47,
+            "first": 92,
+            "first_accept": 119,
+            "lost": 1,
+            "n": 119,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 81,
+            "rescued": 3,
+            "second_accept": 118,
+            "via": 79
+          },
+          "separate": {
+            "actions": {
+              "direct": {
+                "quote": 119
+              },
+              "exchanged": {
+                "decline": 3,
+                "quote": 116
+              },
+              "first": {
+                "quote": 119
+              },
+              "oracle": {
+                "decline": 1,
+                "quote": 118
+              },
+              "via": {
+                "decline": 1,
+                "quote": 118
+              }
+            },
+            "both": 67,
+            "bypassed": 11,
+            "changed": 61,
+            "direct": 65,
+            "exchanged": 47,
+            "first": 92,
+            "first_accept": 119,
+            "lost": 1,
+            "n": 119,
+            "no_first": 0,
+            "no_second": 0,
+            "oracle": 80,
+            "rescued": 3,
+            "second_accept": 118,
+            "via": 78
+          }
+        }
+      }
+    }
+  },
+  "stage": "result",
+  "storage": 1202333668,
+  "verified": true
+}
