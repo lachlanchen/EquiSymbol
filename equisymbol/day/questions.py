@@ -12,7 +12,7 @@ import sys
 
 from aiohttp import web
 
-from . import reader, server, visual, workbook
+from . import reader, server, surrounding, visual, workbook
 from .desk import BadInput, check
 from .. import linked_question as link
 
@@ -56,7 +56,7 @@ def assemble(row):
     )
 
 
-class Desk(reader.Desk):
+class Desk(surrounding.Desk):
     def answer(self, row, pulse=None, cancel=None):
         if isinstance(row, dict) and row.get("mode") == "insert":
             with self.lock:
@@ -186,7 +186,7 @@ def main():
         if args.check:
             desk = Desk()
             assets()
-            for key in (reader.styles.KEY, reader.KEY):
+            for key in (reader.styles.KEY, reader.KEY, surrounding.KEY):
                 desk.load(key)
                 print(key, desk.about()["lens"]["readers"][key]["pin"], flush=True)
             if args.writer:
