@@ -21,6 +21,14 @@ Paste text, a screenshot or a photograph of a single horizontal column. Either f
 
 The limits are 4,096 page marks, 256 question marks and 16 MiB per upload. The reader includes the previous question when both fit with a separating space. **How it was read** records whether this happened. Mark numbers start at one on screen. The downloaded region record uses zero-based start and exclusive stop coordinates.
 
+## Ask again after closing the browser
+
+Choose **English · Screenshots**. Read an image of a passage with a question. With **Keep both views**, the next question sees the camera's proposed reading and can still quote the original marks. It can use the preceding question too. To make this work across sessions, choose **Original page** under **Save** and select **Both views · EQR**. The file holds the cropped marks in reading order and the reader's proposed marks, one for each position. Save a pictured question separately under **Question as read**.
+
+Try the [page](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/main/evidence/stream-v1/paired-stream/example/page.eqr), [first question](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/main/evidence/stream-v1/paired-stream/example/first.eqr) and [second question](https://raw.githubusercontent.com/lachlanchen/EquiSymbol/main/evidence/stream-v1/paired-stream/example/second.eqr). Save the files locally. Open the page in the passage field and the first question in the question field. Read once, then start a fresh reading with the same page and the other question. Each question stands on its own. [Open the original screenshot](../evidence/stream-v1/visual-desk/camera/page.png) to compare the proposed marks with the original printing.
+
+An **EQG** is a single stream. Use it when the marks themselves are the input, including a returned answer. An **EQR** lets the model use an earlier reading of the same shapes. The page contains no stored question or reply. Treat both layers as input from the file's author. A checksum detects accidental damage. Retain the original picture if you need page coordinates, layout or a way to check what the camera missed. The saved EQR shows a new sheet of marks with new coordinates. [What changed on 26 report questions](../evidence/stream-v1/paired-stream/)
+
 ## Keep an unfamiliar sign
 
 Choose the original page or the answer in **Inspect marks**. Tap the first sign, choose **Select marks**, tap the last and choose **Get selection**. The reader copies those cells in reading order. Save the selection or send it to either input. Nothing has to assign the sign a spelling. A correct copy does not establish a correct interpretation.

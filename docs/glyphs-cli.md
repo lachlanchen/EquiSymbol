@@ -98,6 +98,40 @@ ilm-glyphs ask --reader printed --page-file "$sample/page.png" \
 The two input files are the complete source pictures. The answer EQG file keeps the boundaries of the marks that the reader returned. Its pixels remain usable even if the model has no spelling for a mark.
 
 
+## Preserve two views of a screenshot
+
+Reopen the same page twice with two different questions. Each file contains the ordered crops and the proposed reading of just that field.
+
+```bash
+pair=evidence/stream-v1/paired-stream/example
+ilm-glyphs ask --reader printed --page-file "$pair/page.eqr" \
+  --question-file "$pair/first.eqr" --out first-reopened
+ilm-glyphs ask --reader printed --page-file "$pair/page.eqr" \
+  --question-file "$pair/second.eqr" --out second-reopened
+```
+
+For a follow-up supply the preceding reading's `question.eqg` with `--previous`. Use EQR for the passage or current question. To capture a page and check both layers in Python, run the following from the project environment.
+
+```python
+from pathlib import Path
+from equisymbol.glyphs import Reader
+from equisymbol.paired_stream import PairedStrip
+
+sample = Path("evidence/stream-v1/visual-desk/camera")
+reader = Reader("printed")
+first = reader.ask(sample / "page.png", sample / "ask0/question.png")
+page = PairedStrip.from_answer(first, "page")
+question = PairedStrip.from_answer(first, "question")
+copy = reader.ask(page.eqr, question.eqr)
+assert copy.emission.eqg == first.emission.eqg
+assert copy.record["locations"] == first.record["locations"]
+assert PairedStrip.loads(page.eqr) == page
+another = reader.ask(page.eqr, sample / "ask1/question.png")
+print(len(page), first.emission.text, another.emission.text)
+```
+
+`page.original` and `page.reading` are parallel folios. A `page.select(i, j)` slice keeps both layers and excludes position `j`. The proposal can contain an error. Supplying a trusted raw EQG deliberately asks the reader to use those shapes directly, skipping any earlier proposal. The two inputs can lead to [different answers](../evidence/stream-v1/paired-stream/). Both commands run the same local Screenshots reader.
+
 ## A page from a report
 
 ```bash
