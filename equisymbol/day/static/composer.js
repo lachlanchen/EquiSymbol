@@ -15,6 +15,7 @@ const composer = (() => {
     saveJoin: ["Save EQG", "保存 EQG"],
     cancelJoin: ["Cancel", "取消"],
     useJoin: ["Set question", "设为问题"],
+    chatJoin: ["Draft in new chat", "在新对话中起草"],
     joined: ["New question", "新问题"],
     notValid: [
       "The question needs a readable EQG file and up to 256 marks in all.",
@@ -25,6 +26,8 @@ const composer = (() => {
       "暂时无法核对问题，请重试。",
     ],
   });
+  const chatLink = el("ask-join");
+  chatLink.hidden = !companion;
   const pane = el("composer"),
     first = el("before-ink"),
     last = el("after-ink"),
@@ -46,7 +49,7 @@ const composer = (() => {
   function invalidate() {
     ++ticket;
     clearTimeout(timer);
-    use.disabled = true;
+    chatLink.disabled = use.disabled = true;
     save.hidden = true;
     if (href) URL.revokeObjectURL(href);
     href = null;
@@ -128,7 +131,7 @@ const composer = (() => {
         );
         save.href = href;
         save.hidden = false;
-        use.disabled = false;
+        chatLink.disabled = use.disabled = false;
       } catch (err) {
         if (id === ticket)
           tell(err.message === "notValid" ? "notValid" : "cannotJoin");
@@ -155,6 +158,16 @@ const composer = (() => {
     first.focus();
     refresh(true);
   }
+  chatLink.onclick = () => {
+    if (!companion || !ready || flight || active || changing || !pane.open)
+      return;
+    const q = ready;
+    clear();
+    win.close();
+    fresh();
+    session.mode = "ask";
+    accept(q, true);
+  };
   use.onclick = () => {
     if (!ready || flight || !pane.open) return;
     const q = ready;
