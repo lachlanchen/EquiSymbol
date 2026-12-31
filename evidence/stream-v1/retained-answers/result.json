@@ -1,0 +1,938 @@
+{
+  "bindings": {
+    "equisymbol/responsive_page.py": "26b0b2586c68ca76515f6ee7458c4c6ea16104e288b6722dbe670cce009c0ed1",
+    "evidence/stream-v1/paired-refusal/result.json": "71e88c33f043480d8d41c240a277ed91033788f3e2cf02249ff23e7166e8de70",
+    "evidence/stream-v1/paired-refusal/verification.json": "9c98e3c901c30dcee622548924b8431472a6dbde9ca3bbf2f5f5dd24db09e615",
+    "evidence/stream-v1/retained-answers/kernel.json": "2e5bdb812547f4f510a797ec0e2decb84d8d5c8bc846e27c3b210929ef04cc1a",
+    "evidence/stream-v1/retained-answers/law.md": "ae4f3f25847331902a2e84c24827f4a100d09b88a29e40ad278cd484f09b4685",
+    "evidence/stream-v1/retained-answers/protocol.md": "373a225bdf2450c0359a19eeaca439f3112dc2412429935d7f931f3f39f5422e",
+    "research/answer_address/calibrate.py": "69364e9efcfb7965d1404f3d6c507ef948806ab4d4d3bb8a3ac84a1a00ae3a17",
+    "research/answer_address/emit.py": "acefac65dbef13fac2c198eaa9a07a9e2be430b29f1ab0563da28badaa79aa64",
+    "research/answer_address/grade.py": "fa53049ae8dc34fb36ea15875202a6bae40e1b97bab9ec4399b8b34681c19309",
+    "research/answer_address/seal.py": "5d65db01b259e646313c6f7d6f8f2bbbb4c8d53b76c70a9196efc4b38ea8eea6",
+    "research/answer_address/study.py": "87f75eea29e78c0412c8a0889af277b65a606086d684ca4150a76844f35e3ce5",
+    "research/formal/RetainedAnswers.lean": "bf03b3b37111ccfaf49134d895deb149dd3e8c2dc7a2780e39ad484997615f8c",
+    "research/paired_refusal/check.py": "46c33bcfaea10299487850d755068dc70473a422e1a805e3c0e381952c37ce5c",
+    "research/paired_refusal/fit.py": "68abf8c0e716057edf9fa78e313e9b7efc32d6a2f73e4b805d9dbd42adb7e457",
+    "research/paired_refusal/grade.py": "6144e79c2096296f39eb2d7b112b9a7fb3d298702e2c3c51db8b61e5ef9f8a26",
+    "research/paired_refusal/policy.py": "9780a775cb6cfac97053eb7836fb4f1af1f542ccd09b23a2ee02bf1d1d3fbd0f",
+    "research/paired_refusal/project.py": "7b1e2143137105cb6c89adc52219a44363c1abb605cfc8cf993dd42e86d691dc",
+    "research/paired_refusal/study.py": "b3d1e96d7067c373f5e43049d23ee8220b42a7a3179ea043149a2b6fd79a67d3",
+    "research/paragraph_arithmetic/seal.py": "7ef77834aabc7867f25a8bce7cb8982d9baa701fc2c500c1b3c1b80bf6a0c12c",
+    "research/retained_answers/__init__.py": "ac0928c322116efdf047389c6588a715d14b7bf839d4565b2b363240489d35e3",
+    "research/retained_answers/development.py": "2b519f821fe41fa0938fa4d4231f7113cbc3b5dc5fa5b3a6932927fb14b0e140",
+    "research/retained_answers/policy.py": "f3a5943af1b717317e940551d8d5da442a786ca8c2e06624edb0f09e1922a02c",
+    "research/retained_answers/study.py": "8850ea969ad4fcc1c695b8ca81317c8fd154d77d65442d84a9945fe2674b693a",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "tests/test_retained_answers.py": "ea76e0ff6927e71ee7dae4a4cb691ce633dee8e2005ffded019e5652cfa91601"
+  },
+  "changes": {
+    "00": 4178,
+    "01": 13,
+    "10": 2,
+    "11": 7117
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 0.5603599999999997,
+    "invocation": "b2e9e2ab0ef6411189446395ad3bc95a",
+    "memory.max": "10737418240",
+    "memory.peak": "581296128",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 953764,
+    "wall_s": 0.5865024495869875
+  },
+  "decision": {
+    "gates": {
+      "drop_retained": true,
+      "drop_sensitivity": true,
+      "en_both": true,
+      "en_quotes": true,
+      "en_refusal": true,
+      "en_retained": true,
+      "en_sensitivity": true,
+      "typed": true,
+      "zh_both": true,
+      "zh_quotes": true,
+      "zh_refusal": true,
+      "zh_retained": true,
+      "zh_sensitivity": true
+    },
+    "optional": true
+  },
+  "earlier": "9c98e3c901c30dcee622548924b8431472a6dbde9ca3bbf2f5f5dd24db09e615",
+  "files": {
+    "outcomes.gz": "baa873809a441cc5e9f5140ddc678e36f8eed1c27c9ac45043abf43551937006"
+  },
+  "fit": "d6f03da53625f67958feae394ca0a93ab3cd2d2ef3daa7626fa938b8d66cc344",
+  "previous": {
+    "drop": {
+      "groups": 192,
+      "n": 383,
+      "old": {
+        "actions": {
+          "complement": 19,
+          "difference": 123,
+          "literal": 56,
+          "quote": 150,
+          "read": 11,
+          "sum": 24
+        },
+        "all_correct": 96,
+        "f1": 0.6980939947780679,
+        "hits": 257,
+        "moved": {
+          "actions": {
+            "complement": 16,
+            "difference": 24,
+            "literal": 220,
+            "quote": 116,
+            "read": 3,
+            "sum": 4
+          },
+          "f1": 0.084177545691906,
+          "hits": 30,
+          "n": 383,
+          "negative": 0,
+          "positive": 30
+        },
+        "n": 383,
+        "negative": 0,
+        "paired_minus": {
+          "delta": -0.005221932114882507,
+          "high": 0.02610966057441253,
+          "low": -0.036897615131578895
+        },
+        "paired_minus_both": {
+          "delta": -0.015625,
+          "high": 0.036458333333333336,
+          "low": -0.06770833333333333
+        },
+        "positive": 257,
+        "sensitivity": {
+          "delta": 0.5926892950391645,
+          "high": 0.6510416666666666,
+          "low": 0.5352480417754569
+        }
+      },
+      "page": {
+        "actions": {
+          "complement": 20,
+          "difference": 121,
+          "literal": 53,
+          "quote": 156,
+          "read": 10,
+          "sum": 23
+        },
+        "all_correct": 93,
+        "f1": 0.6960313315926894,
+        "hits": 256,
+        "moved": {
+          "actions": {
+            "complement": 6,
+            "decline": 27,
+            "difference": 14,
+            "literal": 222,
+            "quote": 108,
+            "read": 2,
+            "sum": 4
+          },
+          "f1": 0.0693733681462141,
+          "hits": 25,
+          "n": 383,
+          "negative": 0,
+          "positive": 25
+        },
+        "n": 383,
+        "negative": 0,
+        "paired_minus": {
+          "delta": -0.0026109660574412533,
+          "high": 0.0,
+          "low": -0.007853403141361256
+        },
+        "paired_minus_both": {
+          "delta": 0.0,
+          "high": 0.0,
+          "low": 0.0
+        },
+        "positive": 256,
+        "sensitivity": {
+          "delta": 0.6031331592689295,
+          "high": 0.660574412532637,
+          "low": 0.5442467396653544
+        }
+      },
+      "paired": {
+        "actions": {
+          "complement": 20,
+          "decline": 2,
+          "difference": 121,
+          "literal": 53,
+          "quote": 154,
+          "read": 10,
+          "sum": 23
+        },
+        "all_correct": 93,
+        "f1": 0.6934203655352481,
+        "hits": 255,
+        "moved": {
+          "actions": {
+            "complement": 6,
+            "decline": 50,
+            "difference": 14,
+            "literal": 216,
+            "quote": 91,
+            "read": 2,
+            "sum": 4
+          },
+          "f1": 0.0693733681462141,
+          "hits": 25,
+          "n": 383,
+          "negative": 0,
+          "positive": 25
+        },
+        "n": 383,
+        "negative": 0,
+        "positive": 255,
+        "sensitivity": {
+          "delta": 0.6005221932114883,
+          "high": 0.6588541666666666,
+          "low": 0.5404699738903395
+        }
+      },
+      "positives": 383
+    },
+    "en": {
+      "groups": 128,
+      "n": 256,
+      "old": {
+        "actions": {
+          "decline": 92,
+          "quote": 164
+        },
+        "all_correct": 22,
+        "f1": 0.4375,
+        "hits": 112,
+        "moved": {
+          "actions": {
+            "decline": 219,
+            "quote": 37
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 256,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 256,
+        "negative": 71,
+        "paired_minus": {
+          "delta": 0.0859375,
+          "high": 0.140625,
+          "low": 0.03125
+        },
+        "paired_minus_both": {
+          "delta": 0.0390625,
+          "high": 0.109375,
+          "low": -0.03125
+        },
+        "positive": 41,
+        "sensitivity": {
+          "delta": 0.3203125,
+          "high": 0.40625,
+          "low": 0.2421875
+        }
+      },
+      "page": {
+        "actions": {
+          "decline": 68,
+          "quote": 188
+        },
+        "all_correct": 18,
+        "f1": 0.37890625,
+        "hits": 97,
+        "moved": {
+          "actions": {
+            "decline": 193,
+            "quote": 63
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 256,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 256,
+        "negative": 56,
+        "paired_minus": {
+          "delta": 0.14453125,
+          "high": 0.19140625,
+          "low": 0.09765625
+        },
+        "paired_minus_both": {
+          "delta": 0.0703125,
+          "high": 0.1328125,
+          "low": 0.0078125
+        },
+        "positive": 41,
+        "sensitivity": {
+          "delta": 0.3203125,
+          "high": 0.40625,
+          "low": 0.2421875
+        }
+      },
+      "paired": {
+        "actions": {
+          "decline": 141,
+          "quote": 115
+        },
+        "all_correct": 27,
+        "f1": 0.5234375,
+        "hits": 134,
+        "moved": {
+          "actions": {
+            "decline": 234,
+            "quote": 22
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 256,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 256,
+        "negative": 100,
+        "positive": 34,
+        "sensitivity": {
+          "delta": 0.265625,
+          "high": 0.34375,
+          "low": 0.1953125
+        }
+      },
+      "positives": 128
+    },
+    "typed": {
+      "groups": 582,
+      "n": 9536,
+      "old": {
+        "actions": {
+          "complement": 1124,
+          "difference": 2395,
+          "literal": 1272,
+          "quote": 4050,
+          "read": 106,
+          "sum": 589
+        },
+        "all_correct": 57,
+        "f1": 0.7128229865771814,
+        "hits": 6513,
+        "n": 9536,
+        "negative": 0,
+        "paired_minus": {
+          "delta": 0.003145973154362416,
+          "high": 0.009160032655688237,
+          "low": -0.0030402034443678325
+        },
+        "paired_minus_both": {
+          "delta": -0.012027491408934709,
+          "high": 0.005154639175257732,
+          "low": -0.029209621993127148
+        },
+        "positive": 6513
+      },
+      "page": {
+        "actions": {
+          "complement": 1124,
+          "decline": 28,
+          "difference": 2323,
+          "literal": 1287,
+          "quote": 4072,
+          "read": 90,
+          "sum": 612
+        },
+        "all_correct": 50,
+        "f1": 0.7169043624161077,
+        "hits": 6552,
+        "n": 9536,
+        "negative": 0,
+        "paired_minus": {
+          "delta": -0.0009437919463087249,
+          "high": -0.00031714821578134115,
+          "low": -0.0016589413632209873
+        },
+        "paired_minus_both": {
+          "delta": 0.0,
+          "high": 0.0,
+          "low": 0.0
+        },
+        "positive": 6552
+      },
+      "paired": {
+        "actions": {
+          "complement": 1121,
+          "decline": 69,
+          "difference": 2323,
+          "literal": 1286,
+          "quote": 4035,
+          "read": 90,
+          "sum": 612
+        },
+        "all_correct": 50,
+        "f1": 0.7152223154362418,
+        "hits": 6543,
+        "n": 9536,
+        "negative": 0,
+        "positive": 6543
+      },
+      "positives": 9536
+    },
+    "zh": {
+      "groups": 124,
+      "n": 248,
+      "old": {
+        "actions": {
+          "decline": 133,
+          "quote": 115
+        },
+        "all_correct": 66,
+        "f1": 0.7459677419354839,
+        "hits": 185,
+        "moved": {
+          "actions": {
+            "decline": 245,
+            "quote": 3
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 248,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 248,
+        "negative": 105,
+        "paired_minus": {
+          "delta": 0.024193548387096774,
+          "high": 0.06451612903225806,
+          "low": -0.020161290322580645
+        },
+        "paired_minus_both": {
+          "delta": 0.04838709677419355,
+          "high": 0.12096774193548387,
+          "low": -0.03225806451612903
+        },
+        "positive": 80,
+        "sensitivity": {
+          "delta": 0.6451612903225806,
+          "high": 0.7258064516129032,
+          "low": 0.5564516129032258
+        }
+      },
+      "page": {
+        "actions": {
+          "decline": 125,
+          "quote": 123
+        },
+        "all_correct": 71,
+        "f1": 0.7620967741935484,
+        "hits": 189,
+        "moved": {
+          "actions": {
+            "decline": 245,
+            "quote": 3
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 248,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 248,
+        "negative": 104,
+        "paired_minus": {
+          "delta": 0.008064516129032258,
+          "high": 0.028225806451612902,
+          "low": -0.012096774193548387
+        },
+        "paired_minus_both": {
+          "delta": 0.008064516129032258,
+          "high": 0.04032258064516129,
+          "low": -0.024193548387096774
+        },
+        "positive": 85,
+        "sensitivity": {
+          "delta": 0.6854838709677419,
+          "high": 0.7661290322580645,
+          "low": 0.5967741935483871
+        }
+      },
+      "paired": {
+        "actions": {
+          "decline": 132,
+          "quote": 116
+        },
+        "all_correct": 72,
+        "f1": 0.7701612903225806,
+        "hits": 191,
+        "moved": {
+          "actions": {
+            "decline": 246,
+            "quote": 2
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 248,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 248,
+        "negative": 108,
+        "positive": 83,
+        "sensitivity": {
+          "delta": 0.6693548387096774,
+          "high": 0.75,
+          "low": 0.5806451612903226
+        }
+      },
+      "positives": 124
+    }
+  },
+  "projection": "be92e4c6d784b3fb14a28b3525ceeece6a0d5b684645ab40675fd5020798d7b1",
+  "scores": {
+    "drop": {
+      "groups": 192,
+      "n": 383,
+      "old": {
+        "actions": {
+          "complement": 19,
+          "difference": 123,
+          "literal": 56,
+          "quote": 150,
+          "read": 11,
+          "sum": 24
+        },
+        "all_correct": 96,
+        "f1": 0.6980939947780679,
+        "hits": 257,
+        "moved": {
+          "actions": {
+            "complement": 16,
+            "difference": 24,
+            "literal": 220,
+            "quote": 116,
+            "read": 3,
+            "sum": 4
+          },
+          "f1": 0.084177545691906,
+          "hits": 30,
+          "n": 383,
+          "negative": 0,
+          "positive": 30
+        },
+        "n": 383,
+        "negative": 0,
+        "paired_minus": {
+          "delta": -0.0026109660574412533,
+          "high": 0.028720626631853787,
+          "low": -0.034031413612565446
+        },
+        "paired_minus_both": {
+          "delta": -0.015625,
+          "high": 0.036458333333333336,
+          "low": -0.06770833333333333
+        },
+        "positive": 257,
+        "sensitivity": {
+          "delta": 0.5926892950391645,
+          "high": 0.6510416666666666,
+          "low": 0.5352480417754569
+        }
+      },
+      "page": {
+        "actions": {
+          "complement": 20,
+          "difference": 121,
+          "literal": 53,
+          "quote": 156,
+          "read": 10,
+          "sum": 23
+        },
+        "all_correct": 93,
+        "f1": 0.6960313315926894,
+        "hits": 256,
+        "moved": {
+          "actions": {
+            "complement": 6,
+            "decline": 27,
+            "difference": 14,
+            "literal": 222,
+            "quote": 108,
+            "read": 2,
+            "sum": 4
+          },
+          "f1": 0.0693733681462141,
+          "hits": 25,
+          "n": 383,
+          "negative": 0,
+          "positive": 25
+        },
+        "n": 383,
+        "negative": 0,
+        "paired_minus": {
+          "delta": 0.0,
+          "high": 0.0,
+          "low": 0.0
+        },
+        "paired_minus_both": {
+          "delta": 0.0,
+          "high": 0.0,
+          "low": 0.0
+        },
+        "positive": 256,
+        "sensitivity": {
+          "delta": 0.6031331592689295,
+          "high": 0.660574412532637,
+          "low": 0.5442467396653544
+        }
+      },
+      "paired": {
+        "actions": {
+          "complement": 20,
+          "difference": 121,
+          "literal": 53,
+          "quote": 156,
+          "read": 10,
+          "sum": 23
+        },
+        "all_correct": 93,
+        "f1": 0.6960313315926894,
+        "hits": 256,
+        "moved": {
+          "actions": {
+            "complement": 6,
+            "decline": 36,
+            "difference": 14,
+            "literal": 221,
+            "quote": 100,
+            "read": 2,
+            "sum": 4
+          },
+          "f1": 0.0693733681462141,
+          "hits": 25,
+          "n": 383,
+          "negative": 0,
+          "positive": 25
+        },
+        "n": 383,
+        "negative": 0,
+        "positive": 256,
+        "sensitivity": {
+          "delta": 0.6031331592689295,
+          "high": 0.660574412532637,
+          "low": 0.5442467396653544
+        }
+      },
+      "positives": 383
+    },
+    "en": {
+      "groups": 128,
+      "n": 256,
+      "old": {
+        "actions": {
+          "decline": 92,
+          "quote": 164
+        },
+        "all_correct": 22,
+        "f1": 0.4375,
+        "hits": 112,
+        "moved": {
+          "actions": {
+            "decline": 219,
+            "quote": 37
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 256,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 256,
+        "negative": 71,
+        "paired_minus": {
+          "delta": -0.0234375,
+          "high": 0.02734375,
+          "low": -0.07421875
+        },
+        "paired_minus_both": {
+          "delta": 0.0,
+          "high": 0.0546875,
+          "low": -0.0546875
+        },
+        "positive": 41,
+        "sensitivity": {
+          "delta": 0.3203125,
+          "high": 0.40625,
+          "low": 0.2421875
+        }
+      },
+      "page": {
+        "actions": {
+          "decline": 68,
+          "quote": 188
+        },
+        "all_correct": 18,
+        "f1": 0.37890625,
+        "hits": 97,
+        "moved": {
+          "actions": {
+            "decline": 193,
+            "quote": 63
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 256,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 256,
+        "negative": 56,
+        "paired_minus": {
+          "delta": 0.03515625,
+          "high": 0.05859375,
+          "low": 0.015625
+        },
+        "paired_minus_both": {
+          "delta": 0.03125,
+          "high": 0.0625,
+          "low": 0.0078125
+        },
+        "positive": 41,
+        "sensitivity": {
+          "delta": 0.3203125,
+          "high": 0.40625,
+          "low": 0.2421875
+        }
+      },
+      "paired": {
+        "actions": {
+          "decline": 83,
+          "quote": 173
+        },
+        "all_correct": 22,
+        "f1": 0.4140625,
+        "hits": 106,
+        "moved": {
+          "actions": {
+            "decline": 212,
+            "quote": 44
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 256,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 256,
+        "negative": 65,
+        "positive": 41,
+        "sensitivity": {
+          "delta": 0.3203125,
+          "high": 0.40625,
+          "low": 0.2421875
+        }
+      },
+      "positives": 128
+    },
+    "typed": {
+      "groups": 582,
+      "n": 9536,
+      "old": {
+        "actions": {
+          "complement": 1124,
+          "difference": 2395,
+          "literal": 1272,
+          "quote": 4050,
+          "read": 106,
+          "sum": 589
+        },
+        "all_correct": 57,
+        "f1": 0.7128229865771814,
+        "hits": 6513,
+        "n": 9536,
+        "negative": 0,
+        "paired_minus": {
+          "delta": 0.004089765100671141,
+          "high": 0.010108617289209736,
+          "low": -0.0021136233985352406
+        },
+        "paired_minus_both": {
+          "delta": -0.012027491408934709,
+          "high": 0.005154639175257732,
+          "low": -0.029209621993127148
+        },
+        "positive": 6513
+      },
+      "page": {
+        "actions": {
+          "complement": 1124,
+          "decline": 28,
+          "difference": 2323,
+          "literal": 1287,
+          "quote": 4072,
+          "read": 90,
+          "sum": 612
+        },
+        "all_correct": 50,
+        "f1": 0.7169043624161077,
+        "hits": 6552,
+        "n": 9536,
+        "negative": 0,
+        "paired_minus": {
+          "delta": 0.0,
+          "high": 0.0,
+          "low": 0.0
+        },
+        "paired_minus_both": {
+          "delta": 0.0,
+          "high": 0.0,
+          "low": 0.0
+        },
+        "positive": 6552
+      },
+      "paired": {
+        "actions": {
+          "complement": 1124,
+          "decline": 32,
+          "difference": 2323,
+          "literal": 1287,
+          "quote": 4068,
+          "read": 90,
+          "sum": 612
+        },
+        "all_correct": 50,
+        "f1": 0.7167994966442955,
+        "hits": 6552,
+        "n": 9536,
+        "negative": 0,
+        "positive": 6552
+      },
+      "positives": 9536
+    },
+    "zh": {
+      "groups": 124,
+      "n": 248,
+      "old": {
+        "actions": {
+          "decline": 133,
+          "quote": 115
+        },
+        "all_correct": 66,
+        "f1": 0.7459677419354839,
+        "hits": 185,
+        "moved": {
+          "actions": {
+            "decline": 245,
+            "quote": 3
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 248,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 248,
+        "negative": 105,
+        "paired_minus": {
+          "delta": 0.024193548387096774,
+          "high": 0.06451612903225806,
+          "low": -0.020161290322580645
+        },
+        "paired_minus_both": {
+          "delta": 0.04838709677419355,
+          "high": 0.12096774193548387,
+          "low": -0.03225806451612903
+        },
+        "positive": 80,
+        "sensitivity": {
+          "delta": 0.6451612903225806,
+          "high": 0.7258064516129032,
+          "low": 0.5564516129032258
+        }
+      },
+      "page": {
+        "actions": {
+          "decline": 125,
+          "quote": 123
+        },
+        "all_correct": 71,
+        "f1": 0.7620967741935484,
+        "hits": 189,
+        "moved": {
+          "actions": {
+            "decline": 245,
+            "quote": 3
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 248,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 248,
+        "negative": 104,
+        "paired_minus": {
+          "delta": 0.008064516129032258,
+          "high": 0.028225806451612902,
+          "low": -0.012096774193548387
+        },
+        "paired_minus_both": {
+          "delta": 0.008064516129032258,
+          "high": 0.04032258064516129,
+          "low": -0.024193548387096774
+        },
+        "positive": 85,
+        "sensitivity": {
+          "delta": 0.6854838709677419,
+          "high": 0.7661290322580645,
+          "low": 0.5967741935483871
+        }
+      },
+      "paired": {
+        "actions": {
+          "decline": 132,
+          "quote": 116
+        },
+        "all_correct": 72,
+        "f1": 0.7701612903225806,
+        "hits": 191,
+        "moved": {
+          "actions": {
+            "decline": 246,
+            "quote": 2
+          },
+          "f1": 0.0,
+          "hits": 0,
+          "n": 248,
+          "negative": 0,
+          "positive": 0
+        },
+        "n": 248,
+        "negative": 108,
+        "positive": 83,
+        "sensitivity": {
+          "delta": 0.6693548387096774,
+          "high": 0.75,
+          "low": 0.5806451612903226
+        }
+      },
+      "positives": 124
+    }
+  },
+  "seed": 30270310,
+  "stage": "result",
+  "storage": 5961276,
+  "trials": 10000,
+  "verified": true
+}

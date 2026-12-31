@@ -70,6 +70,10 @@ EXTRA["math"] = dict(
 
 
 def restore_extra(name):
+    if name == "unified":
+        from .unified_answers import Unified
+
+        return Unified(HOME / "retained-answers" / "reader.json", EXTRA[name]["pin"])
     if name == "reviews":
         from .review_quotes import Review
 
@@ -111,4 +115,16 @@ EXTRA["reviews"] = dict(
     can_decline=True,
     research=False,
     verification="1061fb5b4a466c664b7094ca584adb2fcbda58c4dbb8f21275edf236c9e6d9cd",
+)
+
+EXTRA["unified"] = dict(
+    title="English & Chinese · Answer or calculate",
+    title_zh="中英文 · 作答或计算",
+    pin="cfe56f4eb7ea83c443226e2eb6ec9c8d6b0ae2e3d3803b96293bfc376703b0b3",
+    verification="c835fd8e33e6e7f5d5535a72a240501854ad98db2c5331993ea3592d5b980431",
+    can_decline=True,
+    previous=False,
+    research=False,
+    purpose="Read one question. The reader can quote, calculate with numbers on the page or decline. Check its choice against the original marks.",
+    purpose_zh="每次读一个问题。模型可以引用原文、计算或弃答。请核对所引用的字形。",
 )
