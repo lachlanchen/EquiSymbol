@@ -1,0 +1,435 @@
+{
+  "bindings": {
+    "equisymbol/addressed_reader.py": "2fedd914e9f3d6d8d90092771d3b1491518752e5116d8341b13db4ac34bcd33b",
+    "equisymbol/direct_reader.py": "25a7027850d36091742e81bbcd50171f4f59f75cad44a737c5107092095f9363",
+    "equisymbol/evidence_reader.py": "53d95bf8e3745db3b939f969bc11d160da8e9a86b3824655008bf2ff89459414",
+    "equisymbol/number_places.py": "e2954417150e0804712b04e0c22a74abe95ab50fd47da18eeed7ece4bbff933e",
+    "equisymbol/numerical_vision.py": "5234774ee40ec2f8d4d0ec4eb151bf7d4f2981795550dd73073fec8189ba362e",
+    "equisymbol/phrase_reader.py": "b8dc120149f1490a32e44c95be01f36b218eca6366afdd9534ab9295e7d2d55f",
+    "equisymbol/phrase_runs.cpp": "da54c78c2b30119a50514b85609b76e93a565a5ec342857a07ef3d2736c6bdfb",
+    "equisymbol/phrase_runs.py": "48de297ec0cf463fa4482ba5c08c0445f13adbbb5c7cfd5674f29743b99bacc2",
+    "equisymbol/phrase_system.py": "2b78409b07ac0abf58364a3e01e19228d40e6ded64746b31c7edd686f90adf3c",
+    "equisymbol/visual_cache.py": "deec18c7a0cf3e09dd60ac22573d1fd3b0948ffe30615d41c875bd8dbc17f476",
+    "equisymbol/window_reader.py": "cce99956d31e9ade06b530297bcec3c9a048aaa46cfa72358c96dc0f16ac6c4e",
+    "evidence/stream-v1/answer-address/course.json": "7535df3f1065ad379285b4daff19a52ef27492c805f52a640e26921d232cfd59",
+    "evidence/stream-v1/answer-address/kernel.json": "4b633082c7a5505d8cdbea70a251ce4c5654b98abb33e972f04e2feeeaff19ce",
+    "evidence/stream-v1/answer-address/law.md": "022b17faf2b99804aafcefcdfe577b56b989081450fa8998837e81ef6bd0ff5b",
+    "evidence/stream-v1/answer-address/protocol.md": "c0f4fa3c1ff125d2cfa32ee61690b65b386bca0389b3f30a230b908e5c4d7520",
+    "evidence/stream-v1/paragraph-arithmetic/course.json": "b051cb271d543225d06b8a2d6e38b765e6c453cd48767a63096b746eecd2131f",
+    "evidence/stream-v1/paragraph-arithmetic/places.json": "ef0a69504c3fa67f44df0c5912ee75b5fb483b70a37df3116c0cf0e58ca64af6",
+    "evidence/stream-v1/reading-windows/course.json": "96e00b64502a1923fbd2bcb3e7dc721a96a208fdef8866b152a8ec1abfb383cb",
+    "evidence/stream-v1/reading-windows/joint.json": "6c2e939558ee9e42819a4ec3ac41e44ff089d52a1ff07e214416d658312eeaa8",
+    "radial/ilm/paper.py": "5b7efda77f503310a243229f9617297df4f2cc1d5c703b85f3a61749e5e1cab9",
+    "radial/stream_attention_transfer.py": "dfc9b2f18f14a6147d6a8f1d4e251fc04df288c67f9431241aeaff4c84d85603",
+    "radial/stream_pointer_vision.py": "6519c3fba3d153f117ec718fe745ee19c7077057beb1f0279db00e5890a09c4d",
+    "radial/stream_unlabelled_reader.py": "d9c69504bf9819b200aa8399c9f6f68bf5ddd48f41c193bd678ca38daa3443ac",
+    "research/answer_address/__init__.py": "441972f348461b1fcd53a10438d5d8860fb0648dc50826078b128f57d5b5806a",
+    "research/answer_address/course.py": "788423dc10a40c7633d054be3cc39f3b95cab832554680651f33e50c3027d46b",
+    "research/answer_address/learning.py": "94d30977d76708e796d2198a60d31aa1b31b5d2ccd1b6b6746fecc5ed655984a",
+    "research/answer_address/study.py": "87f75eea29e78c0412c8a0889af277b65a606086d684ca4150a76844f35e3ce5",
+    "research/answer_address/train.py": "dada41f7edb92a23ce06f781eb3724642ffa191618befffb63bba485a9274df9",
+    "research/formal/AnswerAddress.lean": "934e24382b41d2ffda0cd1ed2bb2582caf223f8ec34754891869ab3d1e094375",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/paragraph_arithmetic/course.py": "3abbdac8898e68feaf3fdd5f38d86f0d7d2bc1894261c1decc1ae014b40d4b55",
+    "research/paragraph_arithmetic/learning.py": "f01e6e7c8dabb698ed9d5a7bd2c6c970887926d49c59e964728bef16c87e6027",
+    "research/paragraph_arithmetic/study.py": "6dd55a88383238d43773bc99a650246550314b9ddc5f087cbfe086916cc87138",
+    "research/paragraph_arithmetic/train.py": "69d326974e0c1fe647b4020736f498c5fa7139846201caf23ea3d9f8c40f9472",
+    "research/reading_transfer/batches.py": "e9e255bc47c8e680b1a8d755e00fafc4147cec6efe76979b3f1895fe749c4dd8",
+    "research/reading_transfer/overlap.py": "26ce17aec4d99ae1bd0f3846057f7a01aadec39e45a0e3ec54dc52668b5c2c66",
+    "research/reading_windows/build.py": "e98723d2aeb0d3d6b58e5a62646aee7111b7741be02428ae15666c58ce69ef51",
+    "research/reading_windows/learning.py": "e4b7b954679924ff383f0fa874893abcb724132f9b663facf2f45de8310dbf96",
+    "research/reading_windows/reserve.py": "00914536a0f106bba78306ff57ddd5d35a458b20a8aecb8e67190ba0860b3960",
+    "research/reading_windows/study.py": "52316e894bed614fb2ae86efd4d3497c60625df1d5d1e25d2f9438b66b527f11",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "research/visual_evidence/project.py": "da5006ff7ecc1d7703d8165aaf7bb05865fa1e94d7a52f149dd495f414a03582",
+    "research/visual_language/cache.py": "b31f44eb52d3e9bf09bf8cf2f4a73d2006c5166e31431fc70767aab825f6da9f",
+    "research/visual_support/course.py": "a26ac11f19db904eecd8c5b2f9dec76d478a65f9d3ba95bfbdb8454d75168747",
+    "tests/test_addressed_reader.py": "06d1e01cc57d430b937dd6d934fb90172720f3e0502bdf2e8bdefd512a031ad6"
+  },
+  "board": {
+    "allocated": 9370220544,
+    "boundary": [
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 849828995323,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798711322.461565
+      },
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 849830416459,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798711337.7221613
+      }
+    ],
+    "device": "NVIDIA GeForce RTX 4090 D",
+    "joules": 1421.136,
+    "reserved": 10382999552
+  },
+  "checks": {
+    "address": [
+      {
+        "drift": 3.7183818735186946e-07,
+        "looks": 29,
+        "n": 10,
+        "part": 0,
+        "values": [
+          47.318912506103516,
+          14.618606567382812,
+          44.287899017333984,
+          5.455772399902344,
+          0.006938528269529343,
+          4.537288665771484
+        ]
+      },
+      {
+        "drift": 1.8725270556352314e-07,
+        "looks": 32,
+        "n": 11,
+        "part": 0,
+        "values": [
+          71.71467590332031,
+          14.362580299377441,
+          62.16208267211914,
+          4.707179069519043,
+          0.0004429789260029793,
+          6.292377948760986
+        ]
+      },
+      {
+        "drift": 9.394084716785045e-07,
+        "looks": 32,
+        "n": 19,
+        "part": 0,
+        "values": [
+          93.22499084472656,
+          12.486300468444824,
+          41.40694046020508,
+          14.127859115600586,
+          0.0018165335059165955,
+          4.870323657989502
+        ]
+      },
+      {
+        "drift": 1.6566209937174392e-07,
+        "looks": 32,
+        "n": 10,
+        "part": 0,
+        "values": [
+          62.5345458984375,
+          19.920833587646484,
+          51.40283966064453,
+          4.615677833557129,
+          0.0006785336881875992,
+          5.38364315032959
+        ]
+      },
+      {
+        "drift": 3.166464845882899e-08,
+        "looks": 1,
+        "n": 1,
+        "part": 0,
+        "values": [
+          0.0574418269097805,
+          0.0574418269097805,
+          3.5084891319274902,
+          0.05534616485238075,
+          0.00047697871923446655,
+          0.9441768527030945
+        ]
+      },
+      {
+        "drift": 3.91331592242139e-07,
+        "looks": 32,
+        "n": 32,
+        "part": 1,
+        "values": [
+          32.35185623168945,
+          2.7357099056243896,
+          19.47328758239746,
+          8.027709007263184,
+          8.274819374084473,
+          15.697471618652344
+        ]
+      },
+      {
+        "drift": 1.5081081827794662e-07,
+        "looks": 32,
+        "n": 12,
+        "part": 1,
+        "values": [
+          29.372894287109375,
+          7.2928690910339355,
+          30.55683135986328,
+          2.0731101036071777,
+          5.734407424926758,
+          4.1924824714660645
+        ]
+      },
+      {
+        "drift": 3.545081748157486e-07,
+        "looks": 32,
+        "n": 11,
+        "part": 1,
+        "values": [
+          13.540925979614258,
+          5.625579357147217,
+          17.07573127746582,
+          6.519662857055664,
+          1.802497148513794,
+          2.677839756011963
+        ]
+      },
+      {
+        "drift": 3.2510684477848883e-07,
+        "looks": 32,
+        "n": 12,
+        "part": 1,
+        "values": [
+          25.58453369140625,
+          8.385828971862793,
+          24.312114715576172,
+          3.3806262016296387,
+          4.809303283691406,
+          3.810070514678955
+        ]
+      },
+      {
+        "drift": 2.074009892716333e-07,
+        "looks": 4,
+        "n": 1,
+        "part": 1,
+        "values": [
+          0.1435852348804474,
+          0.1435852348804474,
+          14.673869132995605,
+          0.9994574785232544,
+          1.424551010131836e-05,
+          0.0005282759666442871
+        ]
+      },
+      {
+        "drift": 8.128845019328423e-08,
+        "looks": 1,
+        "n": 1,
+        "part": 0,
+        "values": [
+          1.6506232023239136,
+          1.6506232023239136,
+          98.82886505126953,
+          0.8080169558525085,
+          5.02467155456543e-05,
+          0.1919327974319458
+        ]
+      }
+    ],
+    "page": [
+      {
+        "drift": 2.1705753394662963e-07,
+        "looks": 29,
+        "n": 10,
+        "part": 0,
+        "values": [
+          46.71347427368164,
+          14.046195983886719,
+          42.30894088745117,
+          4.7389326095581055,
+          0.010448934510350227,
+          5.250617980957031
+        ]
+      },
+      {
+        "drift": 1.5594941626950742e-07,
+        "looks": 32,
+        "n": 11,
+        "part": 0,
+        "values": [
+          71.8292007446289,
+          14.616689682006836,
+          48.568878173828125,
+          4.150396347045898,
+          0.0005383715033531189,
+          6.849065780639648
+        ]
+      },
+      {
+        "drift": 1.0209406362537976e-06,
+        "looks": 32,
+        "n": 19,
+        "part": 0,
+        "values": [
+          92.75226593017578,
+          12.550009727478027,
+          39.769287109375,
+          13.957279205322266,
+          0.002490609884262085,
+          5.040230751037598
+        ]
+      },
+      {
+        "drift": 1.667654385695272e-07,
+        "looks": 32,
+        "n": 10,
+        "part": 0,
+        "values": [
+          57.14838790893555,
+          18.108356475830078,
+          36.90021896362305,
+          4.386029243469238,
+          0.0008389335125684738,
+          5.613131523132324
+        ]
+      },
+      {
+        "drift": 6.158086618412995e-08,
+        "looks": 1,
+        "n": 1,
+        "part": 0,
+        "values": [
+          0.06583540141582489,
+          0.06583540141582489,
+          3.9333157539367676,
+          0.06239702180027962,
+          0.001317974179983139,
+          0.9362850189208984
+        ]
+      },
+      {
+        "drift": 2.302011995469755e-07,
+        "looks": 32,
+        "n": 32,
+        "part": 1,
+        "values": [
+          30.68291473388672,
+          2.7071194648742676,
+          19.02571678161621,
+          8.25163459777832,
+          8.796895980834961,
+          14.951468467712402
+        ]
+      },
+      {
+        "drift": 1.9394457839716495e-07,
+        "looks": 32,
+        "n": 12,
+        "part": 1,
+        "values": [
+          30.014713287353516,
+          7.521620750427246,
+          37.719268798828125,
+          1.9113764762878418,
+          5.724748611450195,
+          4.363874435424805
+        ]
+      },
+      {
+        "drift": 2.630985429519228e-07,
+        "looks": 32,
+        "n": 11,
+        "part": 1,
+        "values": [
+          12.580482482910156,
+          4.233828544616699,
+          14.454691886901855,
+          6.417109966278076,
+          1.993186354637146,
+          2.5897037982940674
+        ]
+      },
+      {
+        "drift": 2.5172216466806674e-07,
+        "looks": 32,
+        "n": 12,
+        "part": 1,
+        "values": [
+          24.924636840820312,
+          8.208456993103027,
+          22.642213821411133,
+          3.315072536468506,
+          4.58212947845459,
+          4.102797985076904
+        ]
+      },
+      {
+        "drift": 1.6717999584692222e-07,
+        "looks": 4,
+        "n": 1,
+        "part": 1,
+        "values": [
+          0.17535680532455444,
+          0.17535680532455444,
+          17.876571655273438,
+          0.9987465143203735,
+          0.0001163482666015625,
+          0.0011371374130249023
+        ]
+      },
+      {
+        "drift": 6.35153405426081e-08,
+        "looks": 1,
+        "n": 1,
+        "part": 0,
+        "values": [
+          2.140712261199951,
+          2.140712261199951,
+          116.31707000732422,
+          0.8823773860931396,
+          5.048513412475586e-05,
+          0.1175721287727356
+        ]
+      }
+    ]
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 14.617588,
+    "invocation": "b17a6d99a7f14595b4c12435ce638699",
+    "memory.max": "21474836480",
+    "memory.peak": "3495010304",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 2410260,
+    "wall_s": 15.326425839215517
+  },
+  "course": "7535df3f1065ad379285b4daff19a52ef27492c805f52a640e26921d232cfd59",
+  "initial": "fe9d75b0d369e27ae202d0b9c93e2a9816dae2592b620c8ad87219f36b7ea5ca",
+  "parameters": {
+    "all": 26678215,
+    "inherited": 21739748,
+    "trained": 26678215
+  },
+  "plan": {
+    "cases": [
+      162549,
+      68897
+    ],
+    "digests": [
+      "455d510e0e0a02373814179e56c612e997f53d6520faead3276898841d04b227",
+      "09c335c82bbe59f758e5403ce2db13cb0d269e80fe091c405821c54377a89f11"
+    ],
+    "exposures": 462892,
+    "seed": 30270186,
+    "steps": [
+      13065,
+      13063
+    ],
+    "updates": 26128,
+    "views": [
+      273567,
+      133903
+    ]
+  },
+  "stage": "preflight",
+  "storage": 18577175,
+  "verified": true
+}
