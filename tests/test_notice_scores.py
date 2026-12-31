@@ -160,3 +160,24 @@ def test_initial_always_short(monkeypatch):
         96,
         145,
     ]
+
+
+def test_hidden_probability_drift_is_separate():
+    import pytest
+    from research.notice_lessons.freeze import same_output
+
+    def one(p, **changes):
+        arm = dict(start=8, stop=10, source="ink", answer="signs", probability=p)
+        arm.update(changes)
+        return dict(view="picture", arms=dict(small=arm))
+
+    assert same_output(one(0.5), one(0.5 + 2**-24)) == {"small": 2**-24}
+    for edit in (
+        dict(start=7),
+        dict(source="new"),
+        dict(answer="other"),
+        dict(stop=20),
+        dict(probability=float("nan")),
+    ):
+        with pytest.raises(AssertionError):
+            same_output(one(0.5), one(0.5, **edit))

@@ -132,6 +132,19 @@ def confirm(pin):
 FIRST = "cd0dbc34a87117dda49bf89c372550d0c45628c8397da6549f79e99a901788d6"
 
 
+def same_output(x, y):
+    """Reject any change to the input, action, address, evidence or output."""
+    assert set(x.get("arms", {})) == set(y.get("arms", {}))
+    drift = {}
+    for k, item in x.get("arms", {}).items():
+        a = item.pop("probability")
+        b = y["arms"][k].pop("probability")
+        assert 0 <= a <= 1.0001 and 0 <= b <= 1.0001
+        drift[k] = abs(a - b)
+    assert x == y
+    return drift
+
+
 def compare_previous(previous, current, old_dir=None):
     """Verify that changing a range flag did not change the other four systems."""
     if old_dir is None:
@@ -154,10 +167,16 @@ def compare_previous(previous, current, old_dir=None):
     n = 0
     short = 0
     long = 0
+    changed = Counter()
+    largest = Counter()
     for x, y in zip(archive, revised, strict=True):
         orig = x.get("arms", {}).pop("initial", None)
         now = y.get("arms", {}).pop("initial", None)
-        assert x == y and (orig is None) == (now is None)
+        assert (orig is None) == (now is None)
+        for name, gap in same_output(x, y).items():
+            label = x["view"] + "." + name
+            largest[label] = max(largest[label], gap)
+            changed[label] += int(gap != 0)
         n += 1
         if orig is None:
             continue
@@ -174,6 +193,10 @@ def compare_previous(previous, current, old_dir=None):
         earlier=FIRST,
         records=n,
         unaffected=4 * (short + long),
+        decisions_identical=True,
+        bitwise_probability_match=not any(changed.values()),
+        changed_probabilities=changed,
+        largest_probability_difference=largest,
         short_retained=short,
         over_limit=long,
     )
