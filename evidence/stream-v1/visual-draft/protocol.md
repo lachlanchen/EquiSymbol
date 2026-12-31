@@ -1,0 +1,19 @@
+# Can the daily reader use a visual draft?
+
+In the [additional screen check](../unread-print/), when both the question and the page were photographs of Chinese type, the selected reader returned only seven of 44 exact answers. On English print it returned 132 of 188. In conversation the [daily reader](../day/protocol.md) can already send a photograph to a general vision model. The proposal here is to make **the model's own ordered glyph stream** available as an intermediate reading. A person can inspect, correct or reuse that reading independently of the answer.
+
+## Comparison on the same material
+
+Keep all 392 original pairs from the previous study. Compare the existing 2B and 8B installations separately. For the wider installation generate both the fixed general response and the actual automatic selection on all 392 requests. Preserve the selector weights and the direct Lines decision. In the compact installation use the saved original responses. This checks substitution of the larger writer, including the cost of relying on the direct reader. Keep display scale and dark backgrounds as recorded.
+
+On the 232 pairs of independent screen images, pass both pictures through [Hands](../writing-hands/) without any original text. This is a 2,019,774 parameter camera. Save all locations, proposed marks and original ink, including unnamed shapes. Check the proposed question and page against the printed strings only after generation. Report edit counts, completely correct transcriptions, unknowns and failures. Offer the uncorrected packet to the two installations in three ways.
+
+* **Marks.** Give the writer only the two proposed readings in source order. This asks whether the task can be solved through the visual alphabet alone. A failed or empty capture counts as a failure.
+* **Both.** Give the writer its original pictures and both proposed readings. Tell it that a visual reading may be wrong.
+* **Displaced.** Replace the proposed page reading with the reading of the original control page. Keep the actual pictures and proposed question fixed. Credit the same answers as before.
+
+Preserve the actual display of each unrecognized glyph in all visual records. Use a single hollow square for each unavailable spelling in the prompt. Fall back to the original visual reader for a missing draft in Both and Displaced, with the reason visible. No system may access an answer list, source text or collection label during generation. Ask for the shortest answer in the original language, greedy generation, stop at EOS with a 96-piece ceiling throughout. Use the existing metric on stopped replies, freeze all replies from both models before scoring, and check the saved packets and answer counts.
+
+Report separately for Chinese and English. Give the aggregate by collection and model, timings and memory, and paired 95% percentile intervals (10,000 question resamples within collection, NumPy PCG64 seed 20270101). For evidence that a draft helps a particular writer and language, require a positive lower bound against both the unaided writer and the displaced draft. For stand-alone visual transcription as a replacement require a lower bound of at least −.02 against the original, plus a lower total wall time including the camera. A result on this reused material can justify offering a control. Leave the automatic choice alone pending fresh confirmation. Inspect the integration even if neither passes. In particular a readable crop may still lead to a poor answer.
+
+The page test is an extension of an existing comparison. It has no fresh-training interpretation. No new tuning on these questions. Serial execution on one CPU, at most one RTX 4090 D, 20 GiB host, no process swap, less than 22.6 GiB allocated on the device and at most 100 minutes per stage. Limit extra local files to 3 GiB. Publish measures, hashes and code. Keep source content, screens, answers, glyph packets and the underlying camera private.
