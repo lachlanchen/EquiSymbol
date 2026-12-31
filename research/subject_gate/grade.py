@@ -41,7 +41,13 @@ def outcomes(f):
             if q["kind"] == "pair":
                 assert group[q["target"]] == q["pair"]
             key = target["book"], target["page"]
-            truth = score.measurable(index, key, target)
+            # The new manual panel has geometry but no caption annotations.
+            # This is exactly the geometry test used by book_history.score.measurable.
+            found = index.by_id[key]["record"]["items"]
+            truth = len(found) == len(target["boxes"]) > 0 and all(
+                score.intersection(u["box"], v) >= 0.5
+                for u, v in zip(found, target["boxes"])
+            )
             grades = {}
             for arm, k in r["choose"].items():
                 a = r["calls"][k]
@@ -51,7 +57,7 @@ def outcomes(f):
                     issued=item is not None,
                     pointer=a["question"]["nominated"] == target["head"],
                     page=right,
-                    complete=right and truth["geometry"],
+                    complete=right and truth,
                 )
             exposure = (
                 panel["subjects"][q["target"]]["shown"] if tag == "new" else False

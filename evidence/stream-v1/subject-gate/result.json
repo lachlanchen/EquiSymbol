@@ -1,0 +1,613 @@
+{
+  "bindings": {
+    "equisymbol/document_eye/history.py": "d6d0e53e5d61d5b9f52685a0644c0ea603eb679d93f32bfd942ab523a734ea8e",
+    "equisymbol/visual_dialogue/ink.py": "4b3739d4f8c96a4ae3268ef2efbbe0d9c5882e6ac9d6c14b783bba3d9999a52f",
+    "evidence/stream-v1/book-history/review.json": "251c4c94464fe90ea4a8193b1a5c5376a0a77781e50556b80bf5eaf55460444b",
+    "evidence/stream-v1/subject-gate/freeze.json": "ddcf619bb035d75f01cc330795c2ee0e2aee8f9743ba2670a2f53db69234ca3e",
+    "evidence/stream-v1/subject-gate/protocol.md": "a3829d3a77813a15ba41fb7d9dc07966de54a6907d1c0fba8eb37cfa7b5827d1",
+    "research/book_history/score.py": "951a3fe17b272888ad0f11bfbace3e9975cdc5ad52f3a46c51aa1e79bc2af973",
+    "research/book_history/study.py": "1d68d90194a38a9cc9e595caaa2750287ba89b129084901b72a7ddc1bf114860",
+    "research/book_history/turns.py": "a77ee15d149da5a222d77fd2bb0d2250e052d7bd86fc8653be35bee73ddf3146",
+    "research/glyph_fixation/study.py": "e2c8c7b57a7ce6a710c4f1c8f0897125ca1026d83fb1a6da9d524dbd4837d01c",
+    "research/subject_gate/__init__.py": "831c6dae71e4593db2bf3dbac616019f8247f06c2443c1f3d7615e3d37e040a0",
+    "research/subject_gate/emit.py": "b7ff10fa85c1922a8e2a949181ca4904f1666ea0db0283d7ba6efa1190041c70",
+    "research/subject_gate/grade.py": "8a34eda0fb81afda2078347f8288e52cf572c9ce792b7535701b5f820dd004a5",
+    "research/subject_gate/questions.py": "fe1ca81b72619fb9db79f63327b85c5174fddd856c7ff9f8a0ef5e54f9d9487b",
+    "research/subject_gate/review.py": "0936cac311f340c71aa468eb4d89755a0636a6f134be6bb4f48ce8c83dfc2d38",
+    "research/subject_gate/study.py": "0b39bcac8fb9be0686d6cd88eaad49ffcd88d81d9dda37b7a39d42620aac7552",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "bytes_added": 28325727,
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 6.362595999999999,
+    "invocation": "9b2f36715d9c4f0bb51b127ebfd8ba6b",
+    "memory.max": "11811160064",
+    "memory.peak": "517652480",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 830968,
+    "wall_s": 6.372331690043211
+  },
+  "decision": {
+    "checks": {
+      "against_pair": false,
+      "against_single": true,
+      "count_control": true,
+      "half": true,
+      "new_coverage": true,
+      "new_direct": true,
+      "new_isolated": true,
+      "new_reversals": true,
+      "retained_coverage": true,
+      "retained_direct": false,
+      "retained_isolated": true,
+      "retained_reversals": true
+    },
+    "over_count": false,
+    "selected": "single"
+  },
+  "freeze": "ddcf619bb035d75f01cc330795c2ee0e2aee8f9743ba2670a2f53db69234ca3e",
+  "grades": "1f7f2cf3bf038133e04639f4803de1252c4f0334e7a767385804a7a5d920fe45",
+  "panels": {
+    "new": {
+      "changes": {
+        "count": {
+          "delta": 0.041666666666666664,
+          "gain": 7,
+          "interval": [
+            -0.010416666666666666,
+            0.10416666666666667
+          ],
+          "loss": 3
+        },
+        "pair": {
+          "delta": 0.0,
+          "gain": 0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "loss": 0
+        },
+        "single": {
+          "delta": 0.2604166666666667,
+          "gain": 28,
+          "interval": [
+            0.17708333333333334,
+            0.3541666666666667
+          ],
+          "loss": 3
+        }
+      },
+      "groups": {
+        "count": {
+          "all_four": 4,
+          "pair": 24,
+          "single": 23,
+          "total": 47
+        },
+        "n": 24,
+        "pair": {
+          "all_four": 6,
+          "pair": 28,
+          "single": 23,
+          "total": 51
+        },
+        "single": {
+          "all_four": 0,
+          "pair": 3,
+          "single": 23,
+          "total": 26
+        },
+        "visual": {
+          "all_four": 6,
+          "pair": 28,
+          "single": 23,
+          "total": 51
+        }
+      },
+      "lost_isolated": 0,
+      "requests": {
+        "appeared": {
+          "count": {
+            "complete": 84,
+            "issued": 122,
+            "page": 91,
+            "pair_calls": 51,
+            "pointer": 97
+          },
+          "n": 132,
+          "pair": {
+            "complete": 87,
+            "issued": 122,
+            "page": 94,
+            "pair_calls": 132,
+            "pointer": 103
+          },
+          "single": {
+            "complete": 80,
+            "issued": 120,
+            "page": 86,
+            "pair_calls": 0,
+            "pointer": 89
+          },
+          "visual": {
+            "complete": 87,
+            "issued": 122,
+            "page": 94,
+            "pair_calls": 65,
+            "pointer": 103
+          }
+        },
+        "direct": {
+          "count": {
+            "complete": 126,
+            "issued": 176,
+            "page": 136,
+            "pair_calls": 71,
+            "pointer": 144
+          },
+          "n": 192,
+          "pair": {
+            "complete": 132,
+            "issued": 178,
+            "page": 142,
+            "pair_calls": 192,
+            "pointer": 153
+          },
+          "single": {
+            "complete": 121,
+            "issued": 174,
+            "page": 130,
+            "pair_calls": 0,
+            "pointer": 135
+          },
+          "visual": {
+            "complete": 132,
+            "issued": 178,
+            "page": 142,
+            "pair_calls": 93,
+            "pointer": 153
+          }
+        },
+        "en": {
+          "count": {
+            "complete": 82,
+            "issued": 96,
+            "page": 88,
+            "pair_calls": 23,
+            "pointer": 96
+          },
+          "n": 96,
+          "pair": {
+            "complete": 81,
+            "issued": 95,
+            "page": 87,
+            "pair_calls": 96,
+            "pointer": 95
+          },
+          "single": {
+            "complete": 82,
+            "issued": 96,
+            "page": 88,
+            "pair_calls": 0,
+            "pointer": 96
+          },
+          "visual": {
+            "complete": 81,
+            "issued": 95,
+            "page": 87,
+            "pair_calls": 4,
+            "pointer": 95
+          }
+        },
+        "glyph": {
+          "count": {
+            "complete": 82,
+            "issued": 96,
+            "page": 88,
+            "pair_calls": 0,
+            "pointer": 96
+          },
+          "n": 96,
+          "pair": {
+            "complete": 82,
+            "issued": 96,
+            "page": 88,
+            "pair_calls": 96,
+            "pointer": 96
+          },
+          "single": {
+            "complete": 82,
+            "issued": 96,
+            "page": 88,
+            "pair_calls": 0,
+            "pointer": 96
+          },
+          "visual": {
+            "complete": 82,
+            "issued": 96,
+            "page": 88,
+            "pair_calls": 0,
+            "pointer": 96
+          }
+        },
+        "pair": {
+          "count": {
+            "complete": 140,
+            "issued": 188,
+            "page": 152,
+            "pair_calls": 168,
+            "pointer": 168
+          },
+          "n": 192,
+          "pair": {
+            "complete": 148,
+            "issued": 188,
+            "page": 160,
+            "pair_calls": 192,
+            "pointer": 177
+          },
+          "single": {
+            "complete": 78,
+            "issued": 183,
+            "page": 83,
+            "pair_calls": 0,
+            "pointer": 90
+          },
+          "visual": {
+            "complete": 148,
+            "issued": 188,
+            "page": 160,
+            "pair_calls": 185,
+            "pointer": 177
+          }
+        },
+        "unseen": {
+          "count": {
+            "complete": 42,
+            "issued": 54,
+            "page": 45,
+            "pair_calls": 20,
+            "pointer": 47
+          },
+          "n": 60,
+          "pair": {
+            "complete": 45,
+            "issued": 56,
+            "page": 48,
+            "pair_calls": 60,
+            "pointer": 50
+          },
+          "single": {
+            "complete": 41,
+            "issued": 54,
+            "page": 44,
+            "pair_calls": 0,
+            "pointer": 46
+          },
+          "visual": {
+            "complete": 45,
+            "issued": 56,
+            "page": 48,
+            "pair_calls": 28,
+            "pointer": 50
+          }
+        },
+        "zh": {
+          "count": {
+            "complete": 44,
+            "issued": 80,
+            "page": 48,
+            "pair_calls": 48,
+            "pointer": 48
+          },
+          "n": 96,
+          "pair": {
+            "complete": 51,
+            "issued": 83,
+            "page": 55,
+            "pair_calls": 96,
+            "pointer": 58
+          },
+          "single": {
+            "complete": 39,
+            "issued": 78,
+            "page": 42,
+            "pair_calls": 0,
+            "pointer": 39
+          },
+          "visual": {
+            "complete": 51,
+            "issued": 83,
+            "page": 55,
+            "pair_calls": 89,
+            "pointer": 58
+          }
+        }
+      }
+    },
+    "retained": {
+      "changes": {
+        "count": {
+          "delta": 0.109375,
+          "gain": 33,
+          "interval": [
+            0.046875,
+            0.171875
+          ],
+          "loss": 12
+        },
+        "pair": {
+          "delta": -0.015625,
+          "gain": 1,
+          "interval": [
+            -0.036458333333333336,
+            0.005208333333333333
+          ],
+          "loss": 4
+        },
+        "single": {
+          "delta": 0.16145833333333334,
+          "gain": 43,
+          "interval": [
+            0.10416666666666667,
+            0.21875
+          ],
+          "loss": 12
+        }
+      },
+      "groups": {
+        "count": {
+          "all_four": 5,
+          "pair": 23,
+          "single": 49,
+          "total": 72
+        },
+        "n": 48,
+        "pair": {
+          "all_four": 2,
+          "pair": 57,
+          "single": 39,
+          "total": 96
+        },
+        "single": {
+          "all_four": 0,
+          "pair": 10,
+          "single": 52,
+          "total": 62
+        },
+        "visual": {
+          "all_four": 1,
+          "pair": 53,
+          "single": 40,
+          "total": 93
+        }
+      },
+      "lost_isolated": 0,
+      "requests": {
+        "appeared": {
+          "count": {
+            "complete": 0,
+            "issued": 0,
+            "page": 0,
+            "pair_calls": 0,
+            "pointer": 0
+          },
+          "n": 0,
+          "pair": {
+            "complete": 0,
+            "issued": 0,
+            "page": 0,
+            "pair_calls": 0,
+            "pointer": 0
+          },
+          "single": {
+            "complete": 0,
+            "issued": 0,
+            "page": 0,
+            "pair_calls": 0,
+            "pointer": 0
+          },
+          "visual": {
+            "complete": 0,
+            "issued": 0,
+            "page": 0,
+            "pair_calls": 0,
+            "pointer": 0
+          }
+        },
+        "direct": {
+          "count": {
+            "complete": 269,
+            "issued": 364,
+            "page": 277,
+            "pair_calls": 176,
+            "pointer": 318
+          },
+          "n": 384,
+          "pair": {
+            "complete": 246,
+            "issued": 361,
+            "page": 255,
+            "pair_calls": 384,
+            "pointer": 294
+          },
+          "single": {
+            "complete": 276,
+            "issued": 356,
+            "page": 284,
+            "pair_calls": 0,
+            "pointer": 329
+          },
+          "visual": {
+            "complete": 257,
+            "issued": 361,
+            "page": 266,
+            "pair_calls": 109,
+            "pointer": 305
+          }
+        },
+        "en": {
+          "count": {
+            "complete": 161,
+            "issued": 181,
+            "page": 167,
+            "pair_calls": 65,
+            "pointer": 191
+          },
+          "n": 192,
+          "pair": {
+            "complete": 161,
+            "issued": 181,
+            "page": 167,
+            "pair_calls": 192,
+            "pointer": 191
+          },
+          "single": {
+            "complete": 161,
+            "issued": 181,
+            "page": 167,
+            "pair_calls": 0,
+            "pointer": 191
+          },
+          "visual": {
+            "complete": 161,
+            "issued": 181,
+            "page": 167,
+            "pair_calls": 0,
+            "pointer": 191
+          }
+        },
+        "glyph": {
+          "count": {
+            "complete": 161,
+            "issued": 180,
+            "page": 167,
+            "pair_calls": 0,
+            "pointer": 188
+          },
+          "n": 192,
+          "pair": {
+            "complete": 161,
+            "issued": 180,
+            "page": 167,
+            "pair_calls": 192,
+            "pointer": 189
+          },
+          "single": {
+            "complete": 161,
+            "issued": 180,
+            "page": 167,
+            "pair_calls": 0,
+            "pointer": 188
+          },
+          "visual": {
+            "complete": 161,
+            "issued": 180,
+            "page": 167,
+            "pair_calls": 0,
+            "pointer": 188
+          }
+        },
+        "pair": {
+          "count": {
+            "complete": 239,
+            "issued": 364,
+            "page": 247,
+            "pair_calls": 198,
+            "pointer": 276
+          },
+          "n": 384,
+          "pair": {
+            "complete": 300,
+            "issued": 360,
+            "page": 310,
+            "pair_calls": 384,
+            "pointer": 350
+          },
+          "single": {
+            "complete": 144,
+            "issued": 350,
+            "page": 148,
+            "pair_calls": 0,
+            "pointer": 168
+          },
+          "visual": {
+            "complete": 290,
+            "issued": 353,
+            "page": 300,
+            "pair_calls": 343,
+            "pointer": 340
+          }
+        },
+        "unseen": {
+          "count": {
+            "complete": 269,
+            "issued": 364,
+            "page": 277,
+            "pair_calls": 176,
+            "pointer": 318
+          },
+          "n": 384,
+          "pair": {
+            "complete": 246,
+            "issued": 361,
+            "page": 255,
+            "pair_calls": 384,
+            "pointer": 294
+          },
+          "single": {
+            "complete": 276,
+            "issued": 356,
+            "page": 284,
+            "pair_calls": 0,
+            "pointer": 329
+          },
+          "visual": {
+            "complete": 257,
+            "issued": 361,
+            "page": 266,
+            "pair_calls": 109,
+            "pointer": 305
+          }
+        },
+        "zh": {
+          "count": {
+            "complete": 108,
+            "issued": 183,
+            "page": 110,
+            "pair_calls": 111,
+            "pointer": 127
+          },
+          "n": 192,
+          "pair": {
+            "complete": 85,
+            "issued": 180,
+            "page": 88,
+            "pair_calls": 192,
+            "pointer": 103
+          },
+          "single": {
+            "complete": 115,
+            "issued": 175,
+            "page": 117,
+            "pair_calls": 0,
+            "pointer": 138
+          },
+          "visual": {
+            "complete": 96,
+            "issued": 180,
+            "page": 99,
+            "pair_calls": 109,
+            "pointer": 114
+          }
+        }
+      }
+    }
+  },
+  "stage": "result"
+}
