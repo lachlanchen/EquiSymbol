@@ -63,7 +63,11 @@ def inspect(size):
     for name, _ in FILES.values():
         if not (HERE / name).is_file():
             raise OSError("Missing app asset " + name)
+    from .. import draft_reader
+
     sw.Reader.load(native_only=True, device="cpu", graphs=False)
+    draft_reader.load("cpu")
+    print("Lines and Hands verified.")
     if size != "native":
         ink_choice.restore("photo", page_auto.PHOTO, "cpu")
         from research.reading_field.study import folder

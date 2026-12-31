@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -IB
-"""Create the two reader menu entries for the signed workstation installation."""
+"""Create local application menu entries for the signed workstation installation."""
 
 from argparse import ArgumentParser
 import os
@@ -12,10 +12,27 @@ EDITION = "X-EquiSymbol-Source="
 
 
 def make(root, kind):
-    entry = root / "tools/ilm-open"
+    entry = root / ("tools/ilm-daily" if kind == "daily" else "tools/ilm-open")
+    if not os.access(entry, os.X_OK):
+        raise OSError("Missing executable " + str(entry))
     exe = os.fspath(entry)
     if any(c in exe for c in '\t\n\r%"\x00\\$') or chr(96) in exe:
         raise ValueError("Unsupported path for a menu entry.")
+    if kind == "daily":
+        return f"""[Desktop Entry]
+Type=Application
+Name=EquiSymbol Daily
+Name[zh_CN]=EquiSymbol 日常助手
+Name[zh_TW]=EquiSymbol 日常助手
+Comment=Read a screen, write a message or ask a follow-up locally. Keep the terminal open.
+Comment[zh_CN]=在本机读取截图、撰写消息和连续提问。使用时请保持终端打开。
+Exec="{exe}"
+Icon=accessories-text-editor
+Categories=Office;
+Keywords=EquiSymbol;ILM;chat;reading;glyph;Qwen;
+Terminal=true
+{EDITION}{exe}
+"""
     if kind == "lines":
         return f"""[Desktop Entry]
 Type=Application
@@ -45,9 +62,10 @@ Terminal=true
 """
 
 
-def install(folder, root, remove=False):
+def install(folder, root, remove=False, daily=False):
     links = {}
-    for kind in ("desk", "lines"):
+    kinds = ("daily",) if daily else ("desk", "lines", "daily")
+    for kind in kinds:
         f = folder / f"equisymbol-{kind}.desktop"
         s = make(root, kind)
         if f.is_symlink() or (f.exists() and (not f.is_file() or f.read_text() != s)):
@@ -57,7 +75,8 @@ def install(folder, root, remove=False):
         for f in links:
             f.unlink(missing_ok=True)
         return
-    subprocess.run([root / "tools/ilm-open", "--lines", "--url-only"], check=True)
+    if "lines" in kinds:
+        subprocess.run([root / "tools/ilm-open", "--lines", "--url-only"], check=True)
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder) as d:
         for f, s in links.items():
@@ -77,6 +96,9 @@ if __name__ == "__main__":
         action="store_true",
         help="Only remove links created by this installer.",
     )
+    p.add_argument(
+        "--daily", action="store_true", help="Only install EquiSymbol Daily."
+    )
     a = p.parse_args()
     base = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share"
-    install(Path(base) / "applications", ROOT, a.remove)
+    install(Path(base) / "applications", ROOT, a.remove, a.daily)
