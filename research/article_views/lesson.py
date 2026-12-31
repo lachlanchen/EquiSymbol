@@ -15,9 +15,8 @@ ROOT = s.WORK / "practice"
 # Keep the signed earlier learner intact. Only the on-disk structure is
 # repeated here. Scheduling, packing, materialization and updates use its ABI.
 class Lesson(learning.Lesson):
-    def __init__(self, record, arm, device="cuda"):
+    def __init__(self, record, arm, device="cuda", *, root=ROOT):
         assert arm in ("train", "mechanism")
-        root = ROOT
         path = root / arm
 
         def file(p):
