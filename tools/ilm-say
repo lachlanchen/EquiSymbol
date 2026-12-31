@@ -1,0 +1,296 @@
+#!/usr/bin/python3 -IB
+"""Standard-library client for the foreground EquiSymbol Daily application."""
+
+from argparse import ArgumentParser
+import base64
+from hashlib import sha256
+from http.client import HTTPConnection, HTTPException
+import json
+import os
+from pathlib import Path
+import sys
+
+ADDRESS = "127.0.0.1"
+MODES = dict(chat="ask", read="read", lines="native")
+VERSION = "daily/1"
+
+
+def field(path):
+    path = Path(path)
+    if not path.is_file() or not 0 < path.stat().st_size <= 16 << 20:
+        raise ValueError("Expected a file of up to 16 MiB")
+    data = path.read_bytes()
+    suffix = path.suffix.lower()
+    if suffix in (".txt", ".md", ".ids"):
+        return dict(
+            kind="ids" if suffix == ".ids" else "text", data=data.decode("utf-8-sig")
+        )
+    return dict(kind="pixels", data=base64.b64encode(data).decode("ascii"))
+
+
+def wire(value):
+    return json.dumps(
+        value, allow_nan=False, ensure_ascii=False, separators=(",", ":")
+    ).encode("utf8")
+
+
+class Daily:
+    """A local reader. Each call carries its own source and history."""
+
+    def __init__(self, port=8269):
+        if not 1024 <= port <= 65535:
+            raise ValueError("Invalid local port")
+        self.port = port
+
+    def _call(self, path, record=None, progress=None):
+        h = HTTPConnection(ADDRESS, self.port, timeout=240)
+        try:
+            head = {
+                "Origin": f"http://{ADDRESS}:{self.port}",
+                "Content-Type": "application/json",
+            }
+            data = wire(record) if record is not None else None
+            if data is not None and len(data) >= 48 << 20:
+                raise ValueError(
+                    "The source and history together exceed the local limit"
+                )
+            h.request(
+                "POST" if record is not None else "GET", path, body=data, headers=head
+            )
+            resp = h.getresponse()
+            if resp.status != 200:
+                error = resp.read(1000)
+                raise ValueError(
+                    "Desk returned "
+                    + str(resp.status)
+                    + " "
+                    + json.loads(error).get("error", "")
+                )
+            if path == "/answer":
+                for line in resp:
+                    row = json.loads(line)
+                    if "error" in row:
+                        raise ValueError("Desk returned " + row["error"])
+                    if "result" in row:
+                        return row["result"]
+                    if progress:
+                        progress(row["partial"])
+                raise ValueError("The desk stopped before a final answer")
+            return json.loads(resp.read())
+        except (ConnectionError, TimeoutError) as ex:
+            raise ValueError(
+                "Start ilm-daily and wait for the local link to appear"
+            ) from ex
+        finally:
+            h.close()
+
+    def info(self):
+        about = self._call("/about")
+        if (
+            about.get("native") != "EquiSymbol Lines"
+            or "writer" not in about
+            or "turns" not in about
+        ):
+            raise ValueError("Port in use by another application")
+        return about
+
+    def source(self, path, page=1):
+        item = field(path)
+        if Path(path).suffix.lower() == ".pdf":
+            item = dict(
+                kind="pixels",
+                data=self._call("/page", dict(number=page, document=item))["image"],
+            )
+        elif page != 1:
+            raise ValueError("Select a page number only for a PDF")
+        return item
+
+    def inspect(self, source):
+        return self._call("/ink", source)
+
+    def ask(self, question, *, source=None, mode="chat", history=(), progress=None):
+        q = dict(kind="text", data=question) if isinstance(question, str) else question
+        if mode != "chat" and (not source or history):
+            raise ValueError("A standalone reading needs a source and no history")
+        return self._call(
+            "/answer",
+            dict(mode=MODES[mode], question=q, page=source, history=list(history)),
+            progress,
+        )
+
+
+def unpack(data, expected=None):
+    raw = base64.b64decode(data, validate=True)
+    if expected and sha256(raw).hexdigest() != expected:
+        raise ValueError("Returned file hash does not match")
+    return raw
+
+
+def artifacts(result):
+    reply = result["reading"]["reply"]
+    for name, data in result["images"].items():
+        if name not in ("original", "answer", "question", "page"):
+            raise ValueError("Unknown file")
+        if data.get("png"):
+            yield name + ".png", unpack(data["png"], data.get("sha"))
+        if data.get("eqg"):
+            yield name + ".eqg", unpack(data["eqg"], (reply.get(name) or {}).get("sha"))
+
+
+def continuation(question, page, history, result):
+    reply = result["reading"]["reply"]
+    if (
+        reply["stop"] not in ("eos", "complete")
+        or not reply["text"]
+        or "<|" in reply["text"]
+    ):
+        return None
+    return dict(
+        format=VERSION,
+        page=page,
+        history=[*history, dict(question=question, answer=reply["text"])],
+    )
+
+
+def main():
+    parser = ArgumentParser(
+        description="Use an already running ilm-daily. With no question, read it from stdin."
+    )
+    question = parser.add_mutually_exclusive_group()
+    question.add_argument("message", nargs="?")
+    question.add_argument(
+        "--question-file",
+        type=Path,
+        help="A picture of the question, glyphs, IDs or UTF-8 text.",
+    )
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
+        "--source", type=Path, help="One picture, text file, IDs, PDF, EQG or EQW."
+    )
+    source.add_argument(
+        "--resume",
+        type=Path,
+        help="Continue from a trusted conversation.json saved here.",
+    )
+    parser.add_argument("--page", type=int, default=1, help="PDF page, starting at 1.")
+    parser.add_argument("--port", type=int, default=8269)
+    parser.add_argument(
+        "--mode",
+        default="chat",
+        choices=[*MODES, "glyphs"],
+        help="glyphs only converts the given source.",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        help="Create a new private directory including the actual packets.",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Write the reading and stop record to stdout.",
+    )
+    args = parser.parse_args()
+    if args.page != 1 and not args.source:
+        parser.error("--page requires --source")
+    if args.resume and args.mode != "chat":
+        parser.error("Resume in chat mode")
+    if args.mode == "glyphs" and (
+        args.message or args.question_file or not args.source
+    ):
+        parser.error("Glyph conversion only accepts a source")
+    os.umask(0o077)
+    try:
+        if args.out and (args.out.exists() or args.out.is_symlink()):
+            raise ValueError("Use a new output directory")
+        link = Daily(args.port)
+        link.info()
+        page = link.source(args.source, args.page) if args.source else None
+        history = []
+        if args.resume:
+            if not args.resume.is_file() or args.resume.stat().st_size > 48 << 20:
+                raise ValueError("Invalid conversation file")
+            old = json.loads(args.resume.read_bytes())
+            if old["format"] != VERSION or not isinstance(old["history"], list):
+                raise ValueError("Invalid conversation file")
+            history = old["history"]
+            page = old["page"]
+        good = True
+        if args.mode == "glyphs":
+            v = link.inspect(page)
+            summary = v["draft"]
+            text = summary["text"]
+            pieces = {
+                "camera.json": wire(
+                    dict(
+                        width=v["width"],
+                        height=v["height"],
+                        model=v["camera"],
+                        **summary,
+                    )
+                ),
+                "observed.eqg": unpack(v["observed"], summary["ink"]["sha"]),
+                "proposed.eqg": unpack(v["proposed"], summary["proposal"]["sha"]),
+                "preview.png": unpack(v["preview"]),
+            }
+        else:
+            if args.question_file:
+                q = field(args.question_file)
+            else:
+                body = (
+                    args.message if args.message is not None else sys.stdin.read(8193)
+                )
+                if not body.strip() or len(body) > 8192:
+                    raise ValueError("Use a question between 1 and 8192 characters")
+                q = dict(kind="text", data=body)
+            result = link.ask(q, source=page, history=history, mode=args.mode)
+            reply = result["reading"]["reply"]
+            text = reply["text"] or ""
+            summary = {k: v for k, v in result.items() if k != "images"}
+            pieces = dict(artifacts(result))
+            pieces["result.json"] = wire(summary)
+            resume = continuation(q, page, history, result)
+            if resume is not None:
+                pieces["conversation.json"] = wire(resume)
+            good = reply["stop"] in ("eos", "complete") and bool(reply["answer"])
+            if not args.json:
+                print(
+                    "Reader",
+                    result["model"],
+                    "·",
+                    reply["stop"],
+                    "·",
+                    round(result["duration_ms"]),
+                    "ms",
+                    file=sys.stderr,
+                )
+        if args.out:
+            args.out.mkdir(parents=True, mode=0o700)
+            for name, raw in pieces.items():
+                (args.out / name).write_bytes(raw)
+            (args.out / "text.txt").write_bytes(text.encode("utf8"))
+        if args.json:
+            print(wire(summary).decode())
+        elif text:
+            print(text)
+        elif good:
+            print(
+                "The reply has unnamed marks. Use --out to keep the answer image.",
+                file=sys.stderr,
+            )
+        return 0 if good else 3
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        UnicodeError,
+        RecursionError,
+        HTTPException,
+        OSError,
+    ) as exc:
+        print("ilm-say:", exc, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
