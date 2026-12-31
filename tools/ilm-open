@@ -182,7 +182,8 @@ def main(args=None):
                 "-IB",
                 "-c",
                 ("import sys,site;sys.path.insert(-1,site.getusersitepackages());"
-                 "sys.path.insert(0,sys.argv.pop(1));from equisymbol.immediate import main;main()"),
+                 "import os;root=sys.argv.pop(1);sys.path.insert(0,root);os.chdir(root);"
+                 "from equisymbol.immediate import main;main()"),
                 str(ROOT),
             ]
         if a.cpu:

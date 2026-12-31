@@ -10,9 +10,24 @@ exec_args=()
 if [[ -x "$HOME/.local/bin/with-current-nvidia" ]]; then
   exec_args+=("$HOME/.local/bin/with-current-nvidia")
 fi
-exec "${exec_args[@]}" "$HOME/miniconda3/bin/python" -IB -c 'import sys,site
+exec "${exec_args[@]}" "$HOME/miniconda3/bin/python" -IB -c 'import os,sys,site
 sys.path.insert(-1,site.getusersitepackages())
-sys.path.insert(0,sys.argv.pop(1))
+root = sys.argv.pop(1)
+sys.path.insert(0,root)
+# Nested optical readers still load some trained assets relative to this root.
+# Anchor file arguments in the original working directory before switching.
+paths = {"--page-file", "--ask-file", "--out"}
+i = 1
+while i < len(sys.argv):
+    key, eq, value = sys.argv[i].partition("=")
+    if key in paths and eq and value:
+        sys.argv[i] = key + eq + os.path.abspath(value)
+    elif not eq and key in paths | {"--page", "--ask"}:
+        i += 1
+        if i < len(sys.argv) and key in paths and not sys.argv[i].startswith("-"):
+            sys.argv[i] = os.path.abspath(sys.argv[i])
+    i += 1
+os.chdir(root)
 sys.argv[0]="ilm-ask"
 from equisymbol.ask_page import main
 main()' "$here" "$@"
