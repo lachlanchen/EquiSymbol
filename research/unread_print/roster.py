@@ -48,34 +48,34 @@ def select():
     eligible = {k: [] for k in NAMES}
     counts = {k: Counter() for k in NAMES}
     for j, (k, d, p, qs) in enumerate(raw):
-        c = counts[k]
-        c["source"] += 1
+        count = counts[k]
+        count["source"] += 1
         if j in overlaps:
-            c["earlier"] += 1
+            count["earlier"] += 1
         elif norm(d) in history.documents:
-            c["prior_document"] += 1
+            count["prior_document"] += 1
         elif len(norm(p)) < old.RUN:
-            c["short"] += 1
+            count["short"] += 1
         elif history.overlaps(p):
-            c["prior_run"] += 1
+            count["prior_run"] += 1
         elif j in hits:
-            c["training_run"] += 1
+            count["training_run"] += 1
         elif not fonts[k[:2]].supports(p):
-            c["unsupported"] += 1
+            count["unsupported"] += 1
         else:
             eligible[k].append((uid(k, p), d, p, qs))
     x, y = [], []
     for k, rows in eligible.items():
-        c = counts[k]
-        c["eligible"] = len(rows)
+        count = counts[k]
+        count["eligible"] = len(rows)
         for u, d, p, qs in sorted(rows, key=lambda row: (s.enroll(row[0]), row[0])):
-            c["visited"] += 1
+            count["visited"] += 1
             if norm(d) in history.documents or history.overlaps(p):
-                c["overlap"] += 1
+                count["overlap"] += 1
                 continue
-            choice = first.choose(p, qs, fonts[k[:2]], history.questions, c)
+            choice = first.choose(p, qs, fonts[k[:2]], history.questions, count)
             if not choice:
-                c["unpaired"] += 1
+                count["unpaired"] += 1
                 continue
             questions, spans = choice
             texts = [q["question"] for q in questions]
@@ -87,8 +87,8 @@ def select():
             )
             y.append(dict(key=k, id=u, ids=[q["id"] for q in questions], targets=spans))
             history.remember(d, p, texts)
-            c["enrolled"] += 1
-            if c["enrolled"] == limit(k):
+            count["enrolled"] += 1
+            if count["enrolled"] == limit(k):
                 break
     return (
         x,
