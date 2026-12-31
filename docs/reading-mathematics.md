@@ -2,7 +2,7 @@
 
 Two historical forms of [樊](../evidence/stream-v1/reopened-answers/) have the same spelling. If only those two spellings survive, how can the reader show which drawing came first? A second problem arises when the reader can reproduce the shapes exactly but chooses the wrong one.
 
-These ten Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
+These eleven Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
 
 ## Keep a symbol distinct
 
@@ -79,13 +79,32 @@ A 4,096-mark page contains 8,390,656 possible continuous answers. The local sele
 
 [Lean derivation](../research/formal/LongQuotes.lean) · [Cost and limitation](../evidence/stream-v1/notice-lessons/law.md) · [Ten checked statements](../evidence/stream-v1/notice-lessons/kernel.json)
 
+## Can the question alone explain a two-page answer?
+
+Suppose a page has two possible facts $x,y$, one about subject $u$ and one about $v$. Keep the page fixed. Write $z(u,p)$ for the log ratio of the probabilities of copying the indicated places for $x$ and $y$ when the subject is $u$ and the question is $p$. Give the two subjects their usual questions, then exchange just the questions. The margins are
+
+$$
+a=z(u,p)-z(v,q), \qquad b=z(u,q)-z(v,p).
+$$
+
+A reader that ignores the inserted name has $a=-b$. For $\ell(t)=\ln(1+\exp(-t))$ its average penalty is at least one bit, or $\ln 2$ in natural units. At fixed weights the mean penalty equals
+
+$$
+\ell((a+b)/2)+\tfrac12\ln\left(1+
+ \left[\frac{e^{-a/2}-e^{-b/2}}{1+e^{-(a+b)/2}}\right]^2\right).
+$$
+
+The last term vanishes exactly when both margins agree. Going below one bit requires the subject to move the odds in the right direction for at least one of the two questions. That condition is weak. In the order $(u,p),(u,q),(v,p),(v,q)$, take log odds $m+1,3m+1,2m+1,1$ for any $m>0$. Both margins equal $m$, but the reader always prefers $x$. This is why the evaluation asks for the actual answer to each question and checks both answers after exchanging the inserted strips. During training the two updates can occur at different weights.
+
+[Proof and counterexample](../research/formal/CrossedLessons.lean) · [Controlled teaching comparison](../evidence/stream-v1/crossed-lessons/protocol.md) · [How to measure the margins](../evidence/stream-v1/crossed-lessons/mechanism.md)
+
 ## Check the statements
 
 From the repository root, use Lean 4.12.0 and the built mathlib project pinned in [the code check](../evidence/stream-v1/theory/code.json). On the training workstation the checker locates the adjacent ILM project automatically. Elsewhere, set `--lean` and `--mathlib-project` explicitly.
 
 ```sh
 python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
-    PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts LongQuotes
+    PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts LongQuotes CrossedLessons
 ```
 
-The checker asks Lean for the dependencies of 101 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
+The checker asks Lean for the dependencies of 112 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
