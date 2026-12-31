@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect a visual reader’s saved answers, follow the same marks onto a second page and download the glyph streams. Includes two historical Chinese forms.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-@@CSS_HASH@@'; script-src 'sha256-@@JS_HASH@@'; base-uri 'none'; form-action 'none'; connect-src 'none';">
+<title>One answer, two pages · EquiSymbol</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="frame bar">
+<a class="brand" href="../"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#192f38"/><path d="M16 2a14 14 0 0 1 0 28 19 19 0 0 0 0-28" fill="#e29b57"/><path d="M7 13h15M7 19h15" stroke="white" stroke-width="2.5"/></svg>EquiSymbol</a>
+<span class="rule"></span><span class="collection" data-t="lab"></span>
+<button id="lang" type="button"></button>
+</div></header>
+<main class="frame">
+<article>
+<div class="lead">
+<div>
+<p class="eyebrow"><i></i><span data-t="recorded"></span></p>
+<h1 id="title"></h1>
+<p id="description"></p>
+</div>
+<svg class="transit" viewBox="0 0 192 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".7"><ellipse cx="96" cy="60" rx="96" ry="25" transform="rotate(-20 96 60)"/><path d="M2 60h188M96 4v112" stroke-dasharray="2 4"/></g><circle cx="96" cy="60" r="47" fill="#e8a75c"/><circle cx="108" cy="57" r="42" fill="#173641"/><circle cx="17" cy="77" r="8" fill="#097668"/><circle cx="157" cy="22" r="3"/></svg>
+</div>
+<nav class="choose" aria-label="Examples">
+<div class="options" role="group" id="story">
+<button data-story="solar" data-t="solar"></button>
+<button data-story="lunar" data-t="lunar"></button>
+<button data-story="forms" data-t="forms"></button>
+</div>
+<div class="options" role="group" id="mode">
+<button data-mode="print" data-t="print"></button>
+<button data-mode="type" data-t="typed"></button>
+</div>
+</nav>
+<p id="total"></p>
+<div id="stages"></div>
+<section id="loupe" hidden>
+<div class="crossbar"><h2 data-t="inspect"></h2>
+<span id="identical" role="status"></span></div>
+<div class="compare">
+<button id="prev" aria-label="Previous">←</button>
+<figure><canvas id="a"></canvas><figcaption id="acap"></figcaption></figure>
+<span id="equals">=</span>
+<figure><canvas id="b"></canvas><figcaption id="bcap"></figcaption></figure>
+<button id="next" aria-label="Next">→</button>
+</div>
+<div id="selection"></div>
+</section>
+<p id="explain"></p>
+<details id="run">
+<summary data-t="live"></summary>
+<p data-t="how"></p>
+<pre><code id="command"></code></pre>
+<p data-t="save"></p>
+<a data-t="manual" href="https://github.com/lachlanchen/EquiSymbol/blob/main/docs/reading.md"></a>
+</details>
+<details><summary data-t="details"></summary>
+<p id="about"></p><p id="id"></p>
+<p class="links"><a href="https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/question-desk" data-t="records"></a>
+<a href="../marks.html" data-t="marks"></a><a href="https://science.nasa.gov/moon/eclipses/">NASA</a>
+<a href="https://ssd.jpl.nasa.gov/planets/phys_par.html" data-t="planet"></a>
+<a href="https://ssd.jpl.nasa.gov/sats/phys_par/" data-t="moon"></a>
+</p></details>
+<noscript>Enable JavaScript to inspect the saved readings offline. <a href="https://github.com/lachlanchen/EquiSymbol/tree/main/evidence/stream-v1/question-desk">All source and response files</a>.</noscript>
+</article>
+</main>
+<dialog aria-labelledby="big-title" id="zoom"><div class="crossbar"><strong id="big-title"></strong><button id="close" type="button" aria-label="Close">×</button></div><div class="overflow"><img id="big" alt=""></div><button id="resize"></button></dialog>
+<script type="application/json" id="packets">@@DATA@@</script><script>@@SOURCE@@</script>
+</body>
+</html>
