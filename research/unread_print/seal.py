@@ -54,7 +54,8 @@ def main(pin):
     differences = Counter(cpu=0, replay=0)
     delta = 0.0
     with ZipFile(c.check(s.WORK / s.MARKS, doc["streams"])) as z:
-        for (i, method, view), ret in by.items():
+        for (i, view, method), ret in by.items():
+            assert (i, view, method) == (ret["index"], ret["view"], ret["method"])
             row = rows[i]
             origin = ret["page"]
             question = raw[ret["question"]] if row["screen"] else row["q"]
@@ -69,7 +70,7 @@ def main(pin):
                 assert len(out["region"]) == out["original"]["marks"]
             if method != "switch":
                 assert (
-                    not ret["logit"]
+                    ret["logit"] is None
                     and ret["decision"] == "fixed"
                     and method == out["engine"]
                 )
