@@ -1,0 +1,134 @@
+{
+  "accounted_bytes": 19583230,
+  "bindings": {
+    "evidence/stream-v1/day/browser.json": "83f61518a78842cf5ca0691369bc7fce69b0ad2d0b0a3bb02be3ba0deb740940",
+    "evidence/stream-v1/day/protocol.md": "a6ed515514a6e5cc371a43845d11c6d61a056f569201a5a5944d450d80409e08",
+    "research/day/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/day/client.py": "d9a5fc47ab7976f1d1faede81cb3bd46ffb878387ee7ea963d046579be86b06d",
+    "research/day/study.py": "03c7a6f3cb4ff855aa39402cc9f8ba741ca826962584457042b8ed317d8448ec",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "tools/ilm-say": "b174b220c98edecef438e650e14553882bca24c237bcccdfc90ef0931b76d5fc"
+  },
+  "browser": "83f61518a78842cf5ca0691369bc7fce69b0ad2d0b0a3bb02be3ba0deb740940",
+  "calls": [
+    {
+      "answer": "最后一班前往B7登机口的摆渡车于09:18从D登机口出发。如果您错过它，请拨打8025。",
+      "files": {
+        "answer.eqg": "f2e2b246084799c0369a6d1c8c49d10a965e487cc88eb68cdb41727aaa0f2618",
+        "answer.png": "921a0a158f05a2badb0175467428b146941f5506e1aaf49ab8d66636c9131472",
+        "conversation.json": "ab702577d5a133cb329f72fe58d4672787a9d72399a2d0eff5a6a84870d9ce90",
+        "result.json": "82b62392d4af839aeae46dc514e39d59a98d87e728b4b9dca365c318629c5fd4",
+        "text.txt": "5aaaaa84d2072483658026d72506f3c9fafe98223b0126bc6147ac01baffa417"
+      },
+      "label": "translate-one",
+      "model": "8b",
+      "stop": "eos",
+      "wall": 0.9764143042266369
+    },
+    {
+      "answer": "Last shuttle to B7 departs D at 09:38. Missed? Call 8025.",
+      "files": {
+        "answer.eqg": "7337e8a0c1ccca79aba1bbf81f00621bdd0b3af4c1b1a12fdbc3456d5d2bc74e",
+        "answer.png": "56a633a03cac6fa9ebeb7b5a4b7617879ea67dff56b72221be6673147a4076ce",
+        "conversation.json": "4d74f3815905418f597cbdb255a27813d06cdb231cc99186071cb58ad4e6611f",
+        "result.json": "88c230e1976b577c483cd7b417c387228ca706a3cfb47372c5f2dad0cc6cb339",
+        "text.txt": "72807d6d9f49e4dba91aa9ae3793295b488ccf0a86b83746679b5751ac22db35"
+      },
+      "label": "translate-two",
+      "model": "8b",
+      "stop": "eos",
+      "wall": 0.7038934268057346
+    },
+    {
+      "answer": "会议室费用：85 × 3 = 255 元  \n总费用：255 + 36 = 291 元\n\n答案：  \n会议室费用：255  \n总费用：291",
+      "files": {
+        "answer.eqg": "3f0693365d476103e74b7bb0d998079a4528859573ed6aa9a634438f9eaa2f6c",
+        "answer.png": "0f8d410cc9548336173338e80d6cf20eda33c1c1f7f8af0bc1e6073053278c77",
+        "conversation.json": "c206fc49481fa1d866575fb208d0955d5faa287981e2cc071d4bb6c58299c70e",
+        "result.json": "e9fae3a02c6a31018080447c753a1162791bbe56528de4b015d7c081bd283832",
+        "text.txt": "fedca33ca746381166b0368703e731887cfab43949485fbba115f799b5730b83"
+      },
+      "label": "费用-one",
+      "model": "8b",
+      "stop": "eos",
+      "wall": 1.2106582932174206
+    },
+    {
+      "answer": "255 - 85 + 36 = 206",
+      "files": {
+        "answer.eqg": "235d3eb30fba714657a501ffa92c6408dc84c4e273e50fc97c9973e527029907",
+        "answer.png": "e0f5b5910eb88650f166d3876f534196b84fc7221f06f2c3aca019e149a65540",
+        "conversation.json": "dc3760d32e4160b95c6fc88cd68d748b27bfd253022dec9301bbd0cf3209ad1b",
+        "result.json": "78f280f109684d364e6bc78ab93911d39646eb013275555d1d36170e0c9a5a42",
+        "text.txt": "8dbdea231ac2b11d9ec580b4ae45343a0295059629b7e3baad748041cc5451d6"
+      },
+      "label": "费用-two",
+      "model": "8b",
+      "stop": "eos",
+      "wall": 0.43555300682783127
+    },
+    {
+      "files": {
+        "camera.json": "50dfc7d34d78400557f72cab1abdd7a2578075c4955e3e12446b74fa827cb52a",
+        "observed.eqg": "78e64296547265bd8fbfe78b58e8cf7485b43b1af7b13b0934a5a953b3bb3b2a",
+        "preview.png": "bd846b4e6bc7f114f40aa31c947caa9586dffaacb80fddca9b8d2ff4358f7e66",
+        "proposed.eqg": "de330b2597454777a2e43a26c686ad18ab945c1ba6721042ef937d8e1048efa0",
+        "text.txt": "a79a281beb635372dfbe0f42a49f1bc5a200fa3a02da855621fbf4024639aa79"
+      },
+      "label": "print",
+      "wall": 0.09241187013685703
+    },
+    {
+      "answer": "768",
+      "files": {
+        "answer.eqg": "6033d06a2fc6b1556b0bc063a182f706c1f8c6c24f029bbf33d173309e2a85c1",
+        "answer.png": "e4e6f6b34b0c15b6a98e6e3341d5a428556ff3f2164a7ce34d91239128c0d687",
+        "conversation.json": "4eef175edba2daa809681863d99cd804365db614a309bcf4dc449b9cf908a089",
+        "original.eqg": "6033d06a2fc6b1556b0bc063a182f706c1f8c6c24f029bbf33d173309e2a85c1",
+        "original.png": "e4e6f6b34b0c15b6a98e6e3341d5a428556ff3f2164a7ce34d91239128c0d687",
+        "page.eqg": "de330b2597454777a2e43a26c686ad18ab945c1ba6721042ef937d8e1048efa0",
+        "page.png": "4c409fa9b5b78992d9a9f3f2aa10f532d9a563ee58cbd0646c8131cb6f5f79bd",
+        "question.eqg": "c6d52979792e2675f74025f4441ac26e7d37e0053a96b0a77f43993c704bf02d",
+        "question.png": "c21c4bc7374ace5612127ce84db63bc6b28477183e6de51d667f9b3beb176b8f",
+        "result.json": "604b331b04d9cc3678e0ef9f2d22a933c9cab81cb5632ad29d9a842d2992f54f",
+        "text.txt": "f7b856c054de7ccced087ad4f9413380ec494e40abc818b840aaad990ca3c5bc"
+      },
+      "label": "line",
+      "model": "native",
+      "stop": "complete",
+      "wall": 0.13678921572864056
+    },
+    {
+      "answer": "地点 E26 15:05",
+      "files": {
+        "answer.eqg": "64ab054bcef19fa6f734ecb94829b7c80575334ad8d4981cf4619ae0d213b23d",
+        "answer.png": "d6820686abac36090b1cee5a300284c6c1bff3ba2f7faf3154b664df0c5d08bc",
+        "conversation.json": "21cdbb41716834efdfce1f329489299e90653d634d8f21f8036c70c8a2bca17d",
+        "result.json": "4295091d92647dbe1cceb8b1bfb402186bb7ea37c0eb504c41fafd92209f2aaf",
+        "text.txt": "5a498426cb9577edf179bb2cc957659f20102ee095c30d43c5e5654ec84e20a7"
+      },
+      "label": "page",
+      "model": "8b",
+      "stop": "eos",
+      "wall": 0.6783148963004351
+    }
+  ],
+  "cost": {
+    "cores": [
+      11
+    ],
+    "cpu_s": 0.03643900000000011,
+    "invocation": "fb14ef6f1f5740e6b973affb14ab7273",
+    "memory.max": "7516192768",
+    "memory.peak": "585101312",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 932376,
+    "wall_s": 4.440502801910043
+  },
+  "existing_preserved": true,
+  "matched": true,
+  "model": "8b",
+  "os": "Linux",
+  "stage": "client"
+}

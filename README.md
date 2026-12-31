@@ -6,6 +6,12 @@
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
 
+**[EquiSymbol Daily](docs/daily.md)** · [中文示例](evidence/stream-v1/day/screens/phone-chat.png) · [Accuracy and errors](evidence/stream-v1/day/) · [The independent visual reader](evidence/stream-v1/paired-clocks/)
+
+On the training workstation, run `ilm-daily` or open **EquiSymbol Daily**. Type a message, paste a screenshot or choose a page of a PDF. **To glyphs** pairs each mark with the camera’s reading. Keep the raw ink when a sign has no name. Lines can answer directly on short English passages. A local Qwen3-VL companion handles open conversation. The interface identifies the responding model.
+
+[![Select one letter and inspect its location on the original screenshot](evidence/stream-v1/day/screens/desktop-glyphs.png)](docs/daily.md)
+
 **[Read a receipt on CPU](docs/receipts.md)** · [Desktop example](evidence/stream-v1/receipt-transfer/portable/en-US.png) · [中文示例](evidence/stream-v1/receipt-transfer/portable/zh-CN.png) · [Batch and Python](docs/receipts.md#process-several-photographs-directly)
 
 **[Ask about a PDF or screenshot](docs/document-reader.md)** · [Desktop](evidence/stream-v1/document-desk/gpu/desktop.png) · [手机界面](evidence/stream-v1/document-desk/gpu/mobile.png) · [What changed when the workshop moved?](evidence/stream-v1/document-desk/)
