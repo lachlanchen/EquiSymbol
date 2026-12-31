@@ -125,7 +125,12 @@ def printed(pg, text, codes):
     if (pixels[:, :, 0] != pixels[:, :, 1]).any() or (
         pixels[:, :, 0] != pixels[:, :, 2]
     ).any():
-        raise ValueError("Need grayscale print")
+        # Resolve browser subpixel antialiasing once, before either
+        # polarity is shown. Preserve every pixel coordinate.
+        pic = pic.convert("L").convert("RGB")
+        standard = BytesIO()
+        pic.save(standard, "PNG")
+        raw = standard.getvalue()
     rev = BytesIO()
     ImageOps.invert(pic).save(rev, "PNG")
     return raw, rev.getvalue()
