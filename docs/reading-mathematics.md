@@ -2,7 +2,7 @@
 
 Two historical forms of [樊](../evidence/stream-v1/reopened-answers/) have the same spelling. If only those two spellings survive, how can the reader show which drawing came first? A second problem arises when the reader can reproduce the shapes exactly but chooses the wrong one.
 
-These nine Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
+These ten Lean files follow a mark from the input to the displayed answer. Each statement concerns a specific model of an operation. The links beside it give the separate measurements on trained readers.
 
 ## Keep a symbol distinct
 
@@ -73,13 +73,19 @@ Keep the recipient page and question fixed. Choose between two actual first repl
 
 [Finite information loss and equality conditions](../research/formal/CarriedFacts.lean) · [Why an incorrect answer can carry one bit](../evidence/stream-v1/carried-answer/law.md) · [Nine checked statements](../evidence/stream-v1/carried-answer/kernel.json)
 
+## How far can the answer reach?
+
+A 4,096-mark page contains 8,390,656 possible continuous answers. The local selector learned a joint score for widths through 96. In the extension a nonnegative crossing charge separates each longer score into a start and an end term. Two prefix computations yield the total mass and a maximizing witness. Once two starts are both eligible for a wide ending, a later ending cannot reverse their order.
+
+[Lean derivation](../research/formal/LongQuotes.lean) · [Cost and limitation](../evidence/stream-v1/notice-lessons/law.md) · [Ten checked statements](../evidence/stream-v1/notice-lessons/kernel.json)
+
 ## Check the statements
 
 From the repository root, use Lean 4.12.0 and the built mathlib project pinned in [the code check](../evidence/stream-v1/theory/code.json). On the training workstation the checker locates the adjacent ILM project automatically. Elsewhere, set `--lean` and `--mathlib-project` explicitly.
 
 ```sh
 python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
-    PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts
+    PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts LongQuotes
 ```
 
-The checker asks Lean for the dependencies of 91 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
+The checker asks Lean for the dependencies of 101 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
