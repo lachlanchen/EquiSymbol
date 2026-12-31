@@ -266,7 +266,7 @@ def verify_application(root, network, mode, case, app, expected):
                     "all=>all.map(i=>i.getAttribute('href'))"
                 )
                 assert all(
-                    (folder / p).is_file() and folder in (folder / p).resolve().parents
+                    (folder / p).is_file() and folder.resolve() in (folder / p).resolve().parents
                     for p in links
                 )
                 shots[key] = tab.screenshot(full_page=True, animations="disabled")
