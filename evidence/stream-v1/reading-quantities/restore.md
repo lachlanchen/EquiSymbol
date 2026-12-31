@@ -1,0 +1,9 @@
+# Checking a reloaded answer distribution
+
+The [first training job](interruption.json) wrote Result's weights, update statistics and ordered batches. The final weight signature agreed across saves. The comparison then stopped because we imported an earlier test that requires every log probability to be finite. The test fails even when the same model serves both sides.
+
+A quotation that runs past the last mark has probability zero. Its log probability is negative infinity. We applied the [existing geometric check](../answer-address/restore.md) to both readers. It requires exactly those negative infinities inside the owned starts. It also requires every other value to be finite, every corresponding replay tensor to be equal, and the sum of each quotation distribution to be within 0.00002 of one.
+
+The [recovery procedure](../../../research/quantity_restore/train.py) compared all printed loss and gradient summaries with the original ledger and recounted the presentations of every training item from its batch schedule. It loaded the terminal state twice and kept the same probes, the first and the longest by window count in each teaching set. Both criteria pick the same one-window Chinese exercise. The six probes on [Result](result_only.json) included 21,810 impossible quotation intervals, counting repeated probes. The largest normalization error was 0.00001073. No update was repeated.
+
+Training Result took 473.25 seconds in the measured loop. The original process consumed 489.92 CPU seconds and reached 3,597,983,744 bytes of host memory with zero swap. Its peak GPU allocation and board energy are unavailable. The GPU counters in the recovered receipt span only the restore. The second fit retained the original optimization loop, checked by comparing its Python syntax tree before the first update.
