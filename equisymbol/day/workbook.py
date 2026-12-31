@@ -11,7 +11,7 @@ from ..immediate import field, encode
 from ..page_packets import Folio, packet, value, digest, notice
 from ..follow_page import RELEASES
 from .workbook_models import EXTRA
-from . import drawings
+from . import drawings, bilingual
 
 
 READERS = {
@@ -31,12 +31,15 @@ READERS = {
         purpose="Read a single column of horizontal print. Check the captured marks.",
         purpose_zh="识别单栏横排文字。请核对原图和读入的字形。",
     ),
+    **bilingual.register(),
     **EXTRA,
     **drawings.registered(),
 }
 
 
 def restore(name):
+    if name == "bilingual" and name in READERS:
+        return bilingual.restore()
     if name == "history" and name in READERS:
         return drawings.restore()
     if name in EXTRA:
@@ -363,7 +366,9 @@ class Desk:
                 if pulse:
                     pulse("read")
                 out = Record()
-                if READERS[key].get("calculator"):
+                if key == "bilingual":
+                    result = bilingual.answer(self.engine, paper, q, out, cancel)
+                elif READERS[key].get("calculator"):
                     result = calculation(self.engine, paper, q, out, cancel)
                 else:
                     result = strip_answer(

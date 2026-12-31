@@ -668,6 +668,14 @@
         "   " +
         t(r.action === "read" ? "number" : r.action),
     ];
+    if (r.gate)
+      lines.push(
+        L("Evidence score / cutoff", "证据分数 / 阈值") +
+          "   " +
+          r.gate.score.toFixed(3) +
+          " / " +
+          r.gate.threshold.toFixed(3),
+      );
     if (Number.isFinite(r.mass))
       lines.push(
         L("Selected model mass, uncalibrated", "模型给出的质量，未经校准") +
@@ -986,9 +994,11 @@
     el("result").hidden = false;
     el("method").textContent = t(r.action === "read" ? "number" : r.action);
     const img = make("img");
-    img.src = imageURL(r.blobs[s.png]);
-    img.alt = t("answer");
-    if (s.marks > 12) img.className = "long";
+    if (s) {
+      img.src = imageURL(r.blobs[s.png]);
+      img.alt = t("answer");
+      if (s.marks > 12) img.className = "long";
+    }
     el("citation").hidden = el("ticket").hidden = !r.book;
     if (r.book) {
       const b = r.book;
@@ -1004,23 +1014,29 @@
         " / " +
         b.count;
     }
-    el("ink").replaceChildren(img);
-    el("transcript").textContent = s.text === null ? t("blocked") : s.text;
-    el("transcript").classList.toggle("opaque", s.text == null);
-    el("copy").hidden = s.text == null;
+    el("ink").replaceChildren(...(s ? [img] : []));
+    el("ink").hidden = !s;
+    el("transcript").textContent = !s
+      ? L(
+          "The reader found too little support to quote an answer. Check the page below or ask a more specific question.",
+          "读者没有找到充分依据，未摘录答案。可以核对下方原文，或问得更具体。",
+        )
+      : s.text === null
+        ? t("blocked")
+        : s.text;
+    el("transcript").classList.toggle("opaque", s?.text == null);
+    el("copy").hidden = s?.text == null;
+    el("usepage").hidden = el("usequestion").hidden = !s;
+    el("talk").disabled = !s;
     el("copy").querySelector("span").textContent = t("copy");
     el("notes").textContent =
-      s.marks +
-      " " +
-      t("mark") +
-      " · " +
-      t("status") +
+      (s ? s.marks + " " + t("mark") + " · " + t("status") : t("declined")) +
       " · " +
       Math.round(r.seconds * 1000).toLocaleString() +
       " ms";
     el("finding").textContent = findSelection(r);
     el("receipt").textContent = t("receiptCopy") + "\n" + info(r);
-    el("usequestion").disabled = s.marks > 256;
+    el("usequestion").disabled = !s || s.marks > 256;
     const items = Object.keys(r.strips),
       keys = [
         "page",
@@ -1036,7 +1052,7 @@
       el(id).replaceChildren(...keys.map((k) => new Option(displayName(k), k)));
       el(id).value = keys.includes(keep)
         ? keep
-        : id === "plane"
+        : id === "plane" || !s
           ? "page"
           : "answer";
     }
@@ -1050,7 +1066,16 @@
       r.reader !== key ||
       r.release !== d.readers[key].pin ||
       !r.strips.page ||
-      !r.strips.answer ||
+      (!r.strips.answer &&
+        !(
+          d.readers[key].can_decline &&
+          r.action === "declined" &&
+          !r.locations.length &&
+          !r.strips.original
+        )) ||
+      (d.readers[key].can_decline &&
+        r.action === "declined" &&
+        !!r.strips.answer) ||
       (key === "history"
         ? !r.book || !r.blobs[r.book.prompt]
         : !r.strips.question)
