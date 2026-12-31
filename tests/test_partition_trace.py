@@ -47,3 +47,33 @@ def test_release_recording_on_error():
         with Trace():
             raise RuntimeError("stopped")
     assert F.log_softmax is original
+
+
+@pytest.mark.parametrize(
+    ("quoted", "raw"), [(True, 0.62), (False, 0.29), (True, 0.7000003)]
+)
+def test_quote_branch_preserved_in_service_quotient(quoted, raw):
+    import numpy as np
+    from research.retained_actions.audit_partition import observed_score
+
+    numeric = np.array([0.29, 0.0100001])
+    denominator = 0.7 + numeric.sum()
+    total = 0.70004 + numeric.sum()
+    yes = 0.99
+    reported = yes * (min(0.7, raw) if quoted else raw) / denominator
+    args = dict(
+        total=total,
+        quote_prior=0.7,
+        numeric=numeric,
+        is_quote=quoted,
+        raw=raw,
+        yes=yes,
+        restored=raw * yes / total,
+    )
+    checked = observed_score(**args, reported=reported)
+    assert checked["old_difference"] > 1e-10 and checked["served_error"] < 1e-16
+    assert checked["clipped"] == (quoted and raw > 0.7)
+    with pytest.raises(AssertionError):
+        observed_score(**args, reported=yes * raw)
+    with pytest.raises(AssertionError):
+        observed_score(**args, reported=yes * raw / total)

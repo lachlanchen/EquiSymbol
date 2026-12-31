@@ -20,6 +20,35 @@ TRACE = "0986cea4c7620bd035b48ce2e4d322755ec4dddd375752a0270fc1ab6e9d15e6"
 NOTE = "6e7bb81982ad1c7b5a1541c90fccc97bb00e4de3a7abd63d0b5a8610e2e5e8b3"
 
 
+QUOTIENT = "c843093d08e8a46bca102ca23348d16633b87590e4779c8a7cf43d487d3b31cd"
+
+
+def observed_score(
+    *, total, quote_prior, numeric, is_quote, raw, yes, restored, reported
+):
+    """Trace the two normalizers, using no decoded values for the denominator.
+
+    The service transfers the whole quotation branch mass and its best
+    location. Only the numerical part is expanded when it calls choose().
+    """
+    served = float(quote_prior + numeric.sum(dtype=np.float64))
+    peak = min(raw, float(quote_prior)) if is_quote else raw
+    assert abs(served - 1) < 2e-5 and total > 0
+    assert abs(raw * yes / total - restored) < 1e-10
+    # Compare both scores in identical units, also before the common division.
+    unscaled = abs(yes * peak - reported * served)
+    error = abs(yes * peak / served - reported)
+    assert error < 1.0e-10 and unscaled < 1.0e-10, (error, unscaled)
+    return dict(
+        original_weight_error=unscaled,
+        served_error=error,
+        served_total=served,
+        clipped=raw != peak,
+        old_difference=abs(restored * total - reported),
+        normalized_difference=abs(restored - reported),
+    )
+
+
 class Trace:
     """One CPU-only audit process. Intercept a single call without changing the returned tensor."""
 
@@ -129,8 +158,18 @@ def expand(output, g, view, places, packet, source, record):
         assert int(table[gold - 1 - len(quote)]) == g.best.value
     assert 1 + int(labels[1:].argmax()) == gold
     delta = abs(labels[gold] - g.probability)
-    record["original_weight_error"] = abs(labels[gold] * total - g.probability)
-    assert record["original_weight_error"] < 1.0e-10
+    record.update(
+        observed_score(
+            total=total,
+            quote_prior=k[0],
+            numeric=numeric,
+            is_quote=g.best.kind == grammar.QUOTED,
+            raw=float(np.concatenate([quote, pooled])[gold - 1]),
+            yes=yes,
+            restored=float(labels[gold]),
+            reported=g.probability,
+        )
+    )
     price = np.ones_like(labels)
     price[0] = math.exp(g.cutoff)
     assert win == (0 if labels[gold] < price[0] * labels[0] else gold)
@@ -214,6 +253,7 @@ def main(pin):
         "radius",
         c.check(s.path("roundoff"), TRACE),
         c.check(s.A / "roundoff.md", NOTE),
+        c.check(s.A / "quotient.md", QUOTIENT),
         s.R / "audit_partition.py",
         "tests/test_partition_trace.py",
         c.check(s.A / "stability.md", old_check.PLAN),
@@ -283,6 +323,16 @@ def main(pin):
         max_abs_residual=max(abs(row["residual"]) for row in observations),
         max_after_trace=max(abs(row["corrected"]) for row in observations),
         max_score_error=max(row["original_weight_error"] for row in observations),
+        max_served_error=max(row["served_error"] for row in observations),
+        max_original_difference=max(row["old_difference"] for row in observations),
+        raw_score_failures=sum(row["old_difference"] >= 1e-10 for row in observations),
+        max_adjusted_difference=max(
+            row["normalized_difference"] for row in observations
+        ),
+        caps=sum(row["clipped"] for row in observations),
+        max_served_normalizer_error=max(
+            abs(row["served_total"] - 1) for row in observations
+        ),
     )
     files = {"boundaries.gz": c.rows(s.W / "boundaries.gz", all_rows)}
     assert (

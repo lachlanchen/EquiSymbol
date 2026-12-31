@@ -1,0 +1,9 @@
+# Checking a reported score in the correct units
+
+The [second check](https://github.com/lachlanchen/EquiSymbol/blob/46f08490/research/retained_actions/audit_partition.py) stopped before its first group of eight pictures. Its comparison of a raw weight to a reported score omitted a division already made by the service. Both are observable from the same forward pass. The [earlier rounding trace](roundoff.md) concerns a separate normalization of the full distribution.
+
+Let $q$ be the prior probability of quoting, $s$ the sum of the legal numerical route masses, $a$ the positive root probability, and $m$ the mass of the winning positive answer before any correction. The [reader](../../../equisymbol/paragraph_reader.py) retains only the best address in each window. For a quotation it caps $m$ at $q$. The [action selector](../../../equisymbol/number_places.py) returns $m/(q+s)$ and the [decision](../../../equisymbol/responsive_page.py) reports $p=am/(q+s)$. The earlier assertion compared $am$ directly to $p$.
+
+Check both $|am-p(q+s)|$ and $|am/(q+s)-p|$ below $10^{-10}$. Include any caps in this calculation. Keep the original comparison in the measurements and report the number of failures. For the separate stability calculation, continue to normalize the unmodified weights over all physical addresses by their own expanded positive total. Report the largest drift in winning probability and require exactly the same winner, refusal, original output and decision checks. No inference, scoring or selection rule changes.
+
+The second process exited with status 1 after 30 seconds with 27.390951 CPU seconds, 2,836,230,144 bytes peak memory and no swap. Invocation `dab3503601974577ab879249ca82e76f`. Its source has SHA-256 `e4322a9fb06b272f8017bf61180dfa9d441af0e25e661647593517a1339a5941` and its log `7caea7453e0f588701d5a4c3e119cc1867f6aeb75015a1a6baf46aa4fa2caf50`.
