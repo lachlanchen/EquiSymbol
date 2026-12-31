@@ -139,7 +139,7 @@ def typed(data, reader, archive):
             parts = {}
             for k, (raw, odds, script) in zip(s.ARMS, modes, strict=True):
                 engine = reader[k]
-                sheet = base.Sheet(page, engine.pen.alphabet)
+                sheet = base.Sheet(page, base.lexicon().alphabet)
                 assert len(raw[-1][1]) == len(slots)
                 d = live.visual.distribution(q, n, raw)
                 choice = live.decide(d, y[: len(slots)], odds, script, engine.cuts)
