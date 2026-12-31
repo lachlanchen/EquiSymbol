@@ -186,6 +186,23 @@ def inspect(d, key, values, expected=None, save=None):
 def exercise(d, cases, panel, folder):
     assert d.box("model").input_value() == "across"
     browser.settings(d, "en")
+    assert d.box("paper textarea").get_attribute("aria-label") == "Page 1"
+    assert d.box("second-source textarea").get_attribute("aria-label") == "Page 2"
+    d.box("model").select_option("unified")
+    assert d.box("second-panel").is_hidden()
+    assert d.box("paper textarea").get_attribute("aria-label") != "Page 1"
+    d.box("model").select_option("across")
+    assert d.box("paper textarea").get_attribute("aria-label") == "Page 1"
+    assert (
+        d.box("paper .filebar button")
+        .first.get_attribute("aria-label")
+        .startswith("Page 1")
+    )
+    assert (
+        d.box("second-source .filebar button")
+        .first.get_attribute("aria-label")
+        .startswith("Page 2")
+    )
     out = {}
     font = Print("en")
     for j in range(2):

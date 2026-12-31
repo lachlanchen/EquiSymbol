@@ -180,6 +180,16 @@ def assets(js):
             '    const isPage = id === "paper" || id === "second-source";',
         ),
         (
+            '      const label = isPage ? t("page") : t("question");',
+            '      const label = !isPage ? t("question") : id === "second-source" '
+            '? L("Page 2", "第二页") : d && model() === "across" '
+            '? L("Page 1", "第一页") : t("page");',
+        ),
+        (
+            '  el("model").onchange = () => {',
+            '  el("model").onchange = () => {\n    page.translate();',
+        ),
+        (
             "    displayMode(ready, running);",
             "    displayMode(ready, running);\n    across.sync(ready,running);",
         ),
