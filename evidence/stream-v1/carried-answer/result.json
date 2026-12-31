@@ -1,0 +1,743 @@
+{
+  "bindings": {
+    "evidence/stream-v1/answer-bridge/edition.json": "b30a022f901cb83d696db7a5e5b79f50cf544e3617c310557b556cbe4843acf9",
+    "evidence/stream-v1/carried-answer/freeze.json": "9acaea0c20fa1f4e3f567a8a48357dab48944dbdef1119ddaa41dcff917a8c88",
+    "evidence/stream-v1/carried-answer/protocol.md": "98b66174f07ae2a3266b29618aaf540fdf0aa4d663bf281dab7f0afa94c632d1",
+    "research/answer_bridge/grade.py": "3071b8c4093dbbc93e55383c956b3859cddb362cd7c36495c9df5dc7c55d94f7",
+    "research/carried_answer/freeze.py": "ce89e7b3812847256dc43453df6e60499761febf6d9919dc59b872eb994671fc",
+    "research/carried_answer/grade.py": "314a1e2e173ab80dc1b3fd5636eaf84ef4feb339741a29e725b9b588fb47aee6",
+    "research/carried_answer/study.py": "71a2ee0aab010b73c58bc5f0243a2912c82d510a7e27b3f2a9f9153658c95230",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/reading_windows/reserve.py": "00914536a0f106bba78306ff57ddd5d35a458b20a8aecb8e67190ba0860b3960",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "tests/test_carried_result.py": "bea9075f37896c42fd8bb5169165a3b850b2f5b5bca966d0af5952005c8d6147"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 1.3279340000000004,
+    "invocation": "6d987fbb7a0742c9baf39b9d0fe7bf93",
+    "memory.max": "11811160064",
+    "memory.peak": "625274880",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 943328,
+    "wall_s": 1.3584586568176746
+  },
+  "draws": 10000,
+  "files": {
+    "outcomes.gz": "63ca25de6488903e73a90388dbd463d0cb2d98788e8b814b5d6609424a69c5a6"
+  },
+  "freeze": "9acaea0c20fa1f4e3f567a8a48357dab48944dbdef1119ddaa41dcff917a8c88",
+  "gates": {
+    "bare": true,
+    "direct": true,
+    "exchange": true,
+    "majority": false,
+    "parent": true
+  },
+  "qualifies": false,
+  "scores": {
+    "early_pictured": {
+      "contrasts": {
+        "carry_incoming_both": {
+          "ci": [
+            0.3515625,
+            0.5234375
+          ],
+          "delta": 0.4375,
+          "losses": 1,
+          "wins": 57
+        },
+        "carry_incoming_direct": {
+          "ci": [
+            0.2265625,
+            0.3828125
+          ],
+          "delta": 0.3046875,
+          "losses": 1,
+          "wins": 40
+        },
+        "carry_incoming_first": {
+          "ci": [
+            0.4375,
+            0.625
+          ],
+          "delta": 0.53125,
+          "losses": 1,
+          "wins": 69
+        },
+        "carry_incoming_via": {
+          "ci": [
+            0.3515625,
+            0.5390625
+          ],
+          "delta": 0.4453125,
+          "losses": 1,
+          "wins": 58
+        },
+        "carry_via_bare": {
+          "ci": [
+            0.0625,
+            0.2109375
+          ],
+          "delta": 0.1328125,
+          "losses": 4,
+          "wins": 21
+        },
+        "carry_via_direct": {
+          "ci": [
+            0.0234375,
+            0.1796875
+          ],
+          "delta": 0.1015625,
+          "losses": 6,
+          "wins": 19
+        },
+        "carry_via_exchanged": {
+          "ci": [
+            0.1796875,
+            0.3671875
+          ],
+          "delta": 0.2734375,
+          "losses": 3,
+          "wins": 38
+        },
+        "incoming_via_bare": {
+          "ci": [
+            -0.109375,
+            0.046875
+          ],
+          "delta": -0.03125,
+          "losses": 13,
+          "wins": 9
+        },
+        "incoming_via_direct": {
+          "ci": [
+            -0.125,
+            0.0546875
+          ],
+          "delta": -0.0390625,
+          "losses": 19,
+          "wins": 14
+        },
+        "incoming_via_exchanged": {
+          "ci": [
+            0.0234375,
+            0.1640625
+          ],
+          "delta": 0.09375,
+          "losses": 7,
+          "wins": 19
+        }
+      },
+      "n": 128,
+      "table": {
+        "carry": {
+          "actions": {
+            "bare": {
+              "decline": 1,
+              "quote": 127
+            },
+            "direct": {
+              "decline": 1,
+              "quote": 127
+            },
+            "exchanged": {
+              "quote": 128
+            },
+            "first": {
+              "quote": 128
+            },
+            "via": {
+              "decline": 1,
+              "quote": 127
+            }
+          },
+          "bare": 69,
+          "both": 67,
+          "bypassed": 19,
+          "changed": 62,
+          "direct": 73,
+          "exchanged": 51,
+          "first": 97,
+          "first_accept": 128,
+          "pairs": {
+            "both": 20,
+            "direct": 20,
+            "via": 31
+          },
+          "second_accept": 127,
+          "via": 86
+        },
+        "incoming": {
+          "actions": {
+            "bare": {
+              "decline": 60,
+              "quote": 66,
+              "sum": 2
+            },
+            "direct": {
+              "decline": 16,
+              "quote": 112
+            },
+            "exchanged": {
+              "decline": 37,
+              "no_bridge": 42,
+              "quote": 49
+            },
+            "first": {
+              "decline": 42,
+              "quote": 85,
+              "sum": 1
+            },
+            "via": {
+              "decline": 24,
+              "no_bridge": 42,
+              "quote": 60,
+              "sum": 2
+            }
+          },
+          "bare": 33,
+          "both": 11,
+          "bypassed": 18,
+          "changed": 52,
+          "direct": 34,
+          "exchanged": 17,
+          "first": 29,
+          "first_accept": 86,
+          "pairs": {
+            "both": 1,
+            "direct": 4,
+            "via": 6
+          },
+          "second_accept": 62,
+          "via": 29
+        }
+      }
+    },
+    "second_pictured": {
+      "contrasts": {
+        "carry_incoming_both": {
+          "ci": [
+            0.2826086956521739,
+            0.5
+          ],
+          "delta": 0.391304347826087,
+          "losses": 1,
+          "wins": 37
+        },
+        "carry_incoming_direct": {
+          "ci": [
+            0.25,
+            0.42391304347826086
+          ],
+          "delta": 0.33695652173913043,
+          "losses": 0,
+          "wins": 31
+        },
+        "carry_incoming_first": {
+          "ci": [
+            0.22826086956521738,
+            0.4891304347826087
+          ],
+          "delta": 0.358695652173913,
+          "losses": 4,
+          "wins": 37
+        },
+        "carry_incoming_via": {
+          "ci": [
+            0.31521739130434784,
+            0.4891304347826087
+          ],
+          "delta": 0.40217391304347827,
+          "losses": 1,
+          "wins": 38
+        },
+        "carry_via_bare": {
+          "ci": [
+            0.07608695652173914,
+            0.2826086956521739
+          ],
+          "delta": 0.17391304347826086,
+          "losses": 3,
+          "wins": 19
+        },
+        "carry_via_direct": {
+          "ci": [
+            0.07608695652173914,
+            0.22826086956521738
+          ],
+          "delta": 0.15217391304347827,
+          "losses": 2,
+          "wins": 16
+        },
+        "carry_via_exchanged": {
+          "ci": [
+            0.10869565217391304,
+            0.34782608695652173
+          ],
+          "delta": 0.22826086956521738,
+          "losses": 3,
+          "wins": 24
+        },
+        "incoming_via_bare": {
+          "ci": [
+            -0.043478260869565216,
+            0.13043478260869565
+          ],
+          "delta": 0.043478260869565216,
+          "losses": 6,
+          "wins": 10
+        },
+        "incoming_via_direct": {
+          "ci": [
+            -0.010869565217391304,
+            0.18478260869565216
+          ],
+          "delta": 0.08695652173913043,
+          "losses": 10,
+          "wins": 18
+        },
+        "incoming_via_exchanged": {
+          "ci": [
+            -0.010869565217391304,
+            0.16304347826086957
+          ],
+          "delta": 0.07608695652173914,
+          "losses": 5,
+          "wins": 12
+        }
+      },
+      "n": 92,
+      "table": {
+        "carry": {
+          "actions": {
+            "bare": {
+              "quote": 92
+            },
+            "direct": {
+              "quote": 92
+            },
+            "exchanged": {
+              "decline": 1,
+              "quote": 91
+            },
+            "first": {
+              "quote": 92
+            },
+            "via": {
+              "quote": 92
+            }
+          },
+          "bare": 44,
+          "both": 45,
+          "bypassed": 15,
+          "changed": 45,
+          "direct": 46,
+          "exchanged": 39,
+          "first": 62,
+          "first_accept": 92,
+          "pairs": {
+            "both": 12,
+            "direct": 9,
+            "via": 21
+          },
+          "second_accept": 92,
+          "via": 60
+        },
+        "incoming": {
+          "actions": {
+            "bare": {
+              "decline": 39,
+              "quote": 53
+            },
+            "direct": {
+              "decline": 3,
+              "quote": 89
+            },
+            "exchanged": {
+              "decline": 36,
+              "no_bridge": 20,
+              "quote": 36
+            },
+            "first": {
+              "decline": 20,
+              "quote": 71,
+              "sum": 1
+            },
+            "via": {
+              "decline": 24,
+              "no_bridge": 20,
+              "quote": 48
+            }
+          },
+          "bare": 19,
+          "both": 9,
+          "bypassed": 14,
+          "changed": 40,
+          "direct": 15,
+          "exchanged": 16,
+          "first": 29,
+          "first_accept": 72,
+          "pairs": {
+            "both": 1,
+            "direct": 0,
+            "via": 2
+          },
+          "second_accept": 48,
+          "via": 23
+        }
+      }
+    },
+    "wiki_pictured": {
+      "contrasts": {
+        "carry_incoming_both": {
+          "ci": [
+            0.328125,
+            0.4739583333333333
+          ],
+          "delta": 0.4010416666666667,
+          "losses": 1,
+          "wins": 78
+        },
+        "carry_incoming_direct": {
+          "ci": [
+            0.234375,
+            0.390625
+          ],
+          "delta": 0.3125,
+          "losses": 6,
+          "wins": 66
+        },
+        "carry_incoming_first": {
+          "ci": [
+            0.5677083333333334,
+            0.7291666666666666
+          ],
+          "delta": 0.6510416666666666,
+          "losses": 1,
+          "wins": 126
+        },
+        "carry_incoming_via": {
+          "ci": [
+            0.265625,
+            0.4375
+          ],
+          "delta": 0.3541666666666667,
+          "losses": 10,
+          "wins": 78
+        },
+        "carry_via_bare": {
+          "ci": [
+            0.026041666666666668,
+            0.16145833333333334
+          ],
+          "delta": 0.09375,
+          "losses": 15,
+          "wins": 33
+        },
+        "carry_via_direct": {
+          "ci": [
+            0.020833333333333332,
+            0.14583333333333334
+          ],
+          "delta": 0.08333333333333333,
+          "losses": 13,
+          "wins": 29
+        },
+        "carry_via_exchanged": {
+          "ci": [
+            0.2864583333333333,
+            0.453125
+          ],
+          "delta": 0.3697916666666667,
+          "losses": 6,
+          "wins": 77
+        },
+        "incoming_via_bare": {
+          "ci": [
+            -0.08854166666666667,
+            0.0
+          ],
+          "delta": -0.041666666666666664,
+          "losses": 13,
+          "wins": 5
+        },
+        "incoming_via_direct": {
+          "ci": [
+            -0.03125,
+            0.109375
+          ],
+          "delta": 0.041666666666666664,
+          "losses": 16,
+          "wins": 24
+        },
+        "incoming_via_exchanged": {
+          "ci": [
+            0.010416666666666666,
+            0.09895833333333333
+          ],
+          "delta": 0.052083333333333336,
+          "losses": 5,
+          "wins": 15
+        }
+      },
+      "n": 192,
+      "table": {
+        "carry": {
+          "actions": {
+            "bare": {
+              "quote": 192
+            },
+            "direct": {
+              "quote": 192
+            },
+            "exchanged": {
+              "quote": 192
+            },
+            "first": {
+              "quote": 192
+            },
+            "via": {
+              "quote": 192
+            }
+          },
+          "bare": 81,
+          "both": 83,
+          "bypassed": 16,
+          "changed": 150,
+          "direct": 83,
+          "exchanged": 28,
+          "first": 138,
+          "first_accept": 192,
+          "pairs": {
+            "both": 18,
+            "direct": 20,
+            "via": 28
+          },
+          "second_accept": 192,
+          "via": 99
+        },
+        "incoming": {
+          "actions": {
+            "bare": {
+              "decline": 43,
+              "quote": 149
+            },
+            "direct": {
+              "decline": 11,
+              "quote": 181
+            },
+            "exchanged": {
+              "decline": 41,
+              "no_bridge": 52,
+              "quote": 99
+            },
+            "first": {
+              "decline": 52,
+              "quote": 140
+            },
+            "via": {
+              "decline": 38,
+              "no_bridge": 52,
+              "quote": 102
+            }
+          },
+          "bare": 39,
+          "both": 6,
+          "bypassed": 25,
+          "changed": 85,
+          "direct": 23,
+          "exchanged": 21,
+          "first": 13,
+          "first_accept": 140,
+          "pairs": {
+            "both": 0,
+            "direct": 1,
+            "via": 5
+          },
+          "second_accept": 102,
+          "via": 31
+        }
+      }
+    },
+    "wiki_typed": {
+      "contrasts": {
+        "carry_incoming_both": {
+          "ci": [
+            0.3489583333333333,
+            0.4947916666666667
+          ],
+          "delta": 0.421875,
+          "losses": 0,
+          "wins": 81
+        },
+        "carry_incoming_direct": {
+          "ci": [
+            0.21875,
+            0.375
+          ],
+          "delta": 0.296875,
+          "losses": 6,
+          "wins": 63
+        },
+        "carry_incoming_first": {
+          "ci": [
+            0.5989583333333334,
+            0.7708333333333334
+          ],
+          "delta": 0.6875,
+          "losses": 2,
+          "wins": 134
+        },
+        "carry_incoming_via": {
+          "ci": [
+            0.2760416666666667,
+            0.4479166666666667
+          ],
+          "delta": 0.3645833333333333,
+          "losses": 9,
+          "wins": 79
+        },
+        "carry_via_bare": {
+          "ci": [
+            0.046875,
+            0.18229166666666666
+          ],
+          "delta": 0.11458333333333333,
+          "losses": 13,
+          "wins": 35
+        },
+        "carry_via_direct": {
+          "ci": [
+            0.052083333333333336,
+            0.17708333333333334
+          ],
+          "delta": 0.11458333333333333,
+          "losses": 10,
+          "wins": 32
+        },
+        "carry_via_exchanged": {
+          "ci": [
+            0.3072916666666667,
+            0.4739583333333333
+          ],
+          "delta": 0.390625,
+          "losses": 5,
+          "wins": 80
+        },
+        "incoming_via_bare": {
+          "ci": [
+            -0.09375,
+            -0.010416666666666666
+          ],
+          "delta": -0.052083333333333336,
+          "losses": 15,
+          "wins": 5
+        },
+        "incoming_via_direct": {
+          "ci": [
+            -0.020833333333333332,
+            0.11458333333333333
+          ],
+          "delta": 0.046875,
+          "losses": 14,
+          "wins": 23
+        },
+        "incoming_via_exchanged": {
+          "ci": [
+            -0.010416666666666666,
+            0.09375
+          ],
+          "delta": 0.041666666666666664,
+          "losses": 10,
+          "wins": 18
+        }
+      },
+      "n": 192,
+      "table": {
+        "carry": {
+          "actions": {
+            "bare": {
+              "quote": 192
+            },
+            "direct": {
+              "quote": 192
+            },
+            "exchanged": {
+              "quote": 192
+            },
+            "first": {
+              "quote": 192
+            },
+            "via": {
+              "quote": 192
+            }
+          },
+          "bare": 81,
+          "both": 89,
+          "bypassed": 14,
+          "changed": 151,
+          "direct": 81,
+          "exchanged": 28,
+          "first": 149,
+          "first_accept": 192,
+          "pairs": {
+            "both": 20,
+            "direct": 19,
+            "via": 29
+          },
+          "second_accept": 192,
+          "via": 103
+        },
+        "incoming": {
+          "actions": {
+            "bare": {
+              "decline": 43,
+              "quote": 149
+            },
+            "direct": {
+              "decline": 9,
+              "quote": 183
+            },
+            "exchanged": {
+              "decline": 37,
+              "no_bridge": 51,
+              "quote": 104
+            },
+            "first": {
+              "decline": 51,
+              "quote": 141
+            },
+            "via": {
+              "decline": 38,
+              "no_bridge": 51,
+              "quote": 103
+            }
+          },
+          "bare": 43,
+          "both": 8,
+          "bypassed": 25,
+          "changed": 101,
+          "direct": 24,
+          "exchanged": 25,
+          "first": 17,
+          "first_accept": 141,
+          "pairs": {
+            "both": 1,
+            "direct": 1,
+            "via": 6
+          },
+          "second_accept": 103,
+          "via": 33
+        }
+      }
+    }
+  },
+  "seed": 30270424,
+  "stage": "result",
+  "storage": 1706398232,
+  "verified": true
+}
