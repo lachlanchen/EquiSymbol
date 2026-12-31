@@ -98,13 +98,41 @@ The last term vanishes exactly when both margins agree. Going below one bit requ
 
 [Proof and counterexample](../research/formal/CrossedLessons.lean) · [Controlled teaching comparison](../evidence/stream-v1/crossed-lessons/protocol.md) · [How to measure the margins](../evidence/stream-v1/crossed-lessons/mechanism.md)
 
+## When is a second look useful?
+
+A line reader pays $d_i$ to name a sign $i$. It chooses $a$. An independent view of the crop adds an integer cost $r_i$ between zero and $B$ inclusive. If a tie leaves the original choice in place, the crop can be skipped for **every** such view exactly when
+
+$$
+d_i-d_a \ge B \quad\hbox{for every }i\ne a .
+$$
+
+The largest possible improvement over $a$ is $B$. Conversely, if any competing cost falls inside that radius, charging $B$ only to $a$ makes the old decision lose. This witness uses the bound alone. A particular encoder might never produce it. If the original loses strictly, the shortlist inside the radius contains **every** new minimum. That fact lets the reader omit the extra neural calculation at confident sites and still resolve ties at the others.
+
+A larger weight on the crop need not yield more edits. Take two base costs $(0,2)$ and crop penalties $(8,4)$, multiply the latter by a strength and cap the products at ten. Increasing the strength from zero to one to two gives $(0,2)$, $(8,6)$ and $(10,10)$. The first reading wins, loses, then wins the tie. We compare all 17 strengths on the training strips.
+
+[Proof and witness](../research/formal/LocalGlance.lean) · [Second look at a printed sign](../evidence/stream-v1/local-glance/protocol.md)
+
+## When should a reader ask for a check?
+
+For a proposed quotation fix what the reader knows about its position. Let $p_i$ be the chance of exact credit given one further observation $i$ of its ink. Write $m$ for the average of $p_i$ under the conditional distribution of the observations. Suppose the old score is $a$ and the new score is $b_i$. For the binary outcome $Y$, the gain in mean squared prediction error is
+
+$$
+\mathbb E[(Y-a)^2-(Y-b_i)^2]
+=\mathbb E[(p_i-m)^2]+(a-m)^2-\mathbb E[(b_i-p_i)^2].
+$$
+
+The value of seeing the marks depends on how much they can change the conditional probability and how accurately the model learns that change. Better scores can still lead to worse decisions. If a correct answer earns one point, an error costs four and review earns zero, the break-even probability is 0.80. At a true probability of 0.79, a score of 0.81 is closer than 0.70 but prompts the user to accept an answer with an expected loss of 0.05 points. Report both the quality of the score and the consequences of using it.
+
+[Squared loss and decision bound](../research/formal/InkConfidence.lean) · [Check a proposed answer on an original scan](../evidence/stream-v1/ink-confidence/protocol.md)
+
 ## Check the statements
 
 From the repository root, use Lean 4.12.0 and the built mathlib project pinned in [the code check](../evidence/stream-v1/theory/code.json). On the training workstation the checker locates the adjacent ILM project automatically. Elsewhere, set `--lean` and `--mathlib-project` explicitly.
 
 ```sh
 python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
-    PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts LongQuotes CrossedLessons
+    PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts LongQuotes CrossedLessons \
+    LocalGlance InkConfidence
 ```
 
-The checker asks Lean for the dependencies of 112 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
+The checker asks Lean for the dependencies of 127 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
