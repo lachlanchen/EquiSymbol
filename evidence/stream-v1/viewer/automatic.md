@@ -1,0 +1,7 @@
+# Checking the optional image choice on the workstation
+
+The [new classifier](../ink-choice/) qualifies on the earlier image mixture. Its separately trained glyph colleague lost four answers. Test `ilm-view --auto` as a single installed command. Restore once with both readers for a batch and once for a local browser. Use the original nine picture and question pairs from [the clipboard test](../reading-switch/), then all twelve questions about reports as mixed inputs. Run the twelve direct text pairs as a separate condition within that batch. Keep the direct route fixed at Lines. No user switch by language, classifier changes, answer conditioning or retry of individual mistakes.
+
+Use the ordinary page and question inputs and retain all evidence, including wrong answers. Compare browser to batch on all 21 pictures on desktop and phone. Check the actual selected reader, stopping, reply spelling, original crop bytes and returned packet. Independently replay each photo choice on CPU and check that all supplied text pages took the direct route and gave the same visible return as the native application. Save all discrepancies. The CLI and UI must agree for a verified deployment. These examples test the interface. Do not pool their scores with the transfer study.
+
+One process tree at a time, one GPU, one CPU, 16 GiB host, zero swap, at most 25 minutes and 512 MiB new files. Preserve unsuccessful runs.
