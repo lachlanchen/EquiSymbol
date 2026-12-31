@@ -52,3 +52,5 @@ Keep the existing reader. On the earlier UKai and Long Cang pages, Repeat added 
 ## Equipment and reproducibility
 
 Each continuation started from Hands with a fresh optimizer and used 32,768 updates of 96 examples. All ran serially. The four training intervals were [Repeat](repeat.json) 522.6 s, [Cover](cover.json) 524.7 s, [Row](row.json) 546.0 s, [Cross](cross.json) 551.6 s. The [release](restore.json), [measurements](read.json) and [source roster](source.json) distinguish fitting, restoration and actual inference. The check covers 10,520 replies. Trial-level and summary counts refer to the same receipts.
+
+[The follow-up](../story-layout/) treats whitespace as layout. On 226 additional stories Cross reduced transcription errors relative to Row by 3.58 per 100 signs. It gave 167 exact replies and Row gave 168, from the same 904 questions.
