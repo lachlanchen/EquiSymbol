@@ -170,7 +170,11 @@ def main(tag, pin, check):
     verify = s.signed("verification", check)
     scores = s.signed("result", verify["result"])
     outputs = s.signed("freeze", scores["freeze"])
-    assert verify["verified"] and scores["serving"] and outputs["qualified"]
+    assert verify["verified"]
+    # The earlier session comparison gates only the shared-page command.
+    # The original independent calculator remains installed either way.
+    shared = scores["serving"] and outputs["qualified"]
+    assert isinstance(shared, bool)
     panel = s.signed("panel", outputs["panel"])
     t, b = s.start(
         "commands",
@@ -197,13 +201,17 @@ def main(tag, pin, check):
     with TemporaryDirectory(dir=s.W) as folder:
         tmp = Path(folder)
         one = original(tag, pin, tmp)
-        many = [
-            time
-            for view in s.TYPES
-            for time in compare(
-                panel, s.signed(view, outputs["views"][view]), view, tmp
-            )
-        ]
+        many = (
+            [
+                time
+                for view in s.TYPES
+                for time in compare(
+                    panel, s.signed(view, outputs["views"][view]), view, tmp
+                )
+            ]
+            if shared
+            else []
+        )
     s.finish(
         "commands",
         t,
@@ -213,6 +221,9 @@ def main(tag, pin, check):
         browser=pin,
         examples=one,
         series=many,
+        shared_authorized=shared,
+        original_qualified=outputs["qualified"],
+        original_serving=scores["serving"],
         calls=len(one) + len(many),
         replies=sum(k["replies"] for k in one + many),
         files=sum(k["files"] for k in one + many),
