@@ -1,0 +1,72 @@
+# Ask about a passage
+
+Run `ilm-glyphs` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
+
+[Open a saved reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Inspect a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Commands and Python](glyphs-cli.md)
+
+The saved pages show what the model received and what it answered. They open without running the model. To try a different question, launch the reader and enter your own passage or picture.
+
+[![The reader inspecting a pictured question](../evidence/stream-v1/visual-desk/screens/photos.png)](https://lachlan.lazying.art/EquiSymbol/reading/camera.html)
+
+## First reading
+
+1. Choose **Load example**, then **Read and answer**. The page is a published note about receipt scans. The two files contain the passage and question. The reader decides which marks to return.
+2. In **Inspect marks**, tap a mark to view the actual pixels and coordinates. **Selected ink** shows the quotation. **Suggested evidence** is the reader's estimate of a useful region. It can be wrong or incomplete. For an answer from the learned set, no quotation is highlighted.
+3. Choose **Second question** and read again. The previous question can provide context. Change the passage to start over. The answer itself never enters a follow-up unless you explicitly reuse it.
+4. Under **Save**, choose **Answer**, then **EQG**. Open the downloaded file through **Add file** on a new passage. **Use as passage** does the same thing without writing a file.
+
+## Bring your own page
+
+Paste text, a screenshot or a photograph of a single horizontal column. Either field accepts its own file. For screenshots choose **English · Screenshots**, then compare **Original page** with **Page as read**. The latter appears when the camera proposed different marks. You can inspect the question the same way. Use a sharp crop if the camera merges columns. Text and EQG can be used without a picture. For the IDs option, use a JSON array exported from this desk. Other models can give the same numbers different meanings.
+
+The limits are 4,096 page marks, 256 question marks and 16 MiB per upload. The reader includes the previous question when both fit with a separating space. **How it was read** records whether this happened. Mark numbers start at one on screen. The downloaded region record uses zero-based start and exclusive stop coordinates.
+
+## Keep an unfamiliar sign
+
+Choose the original page or the answer in **Inspect marks**. Tap the first sign, choose **Select marks**, tap the last and choose **Get selection**. The reader copies those cells in reading order. Save the selection or send it to either input. Nothing has to assign the sign a spelling. A correct copy does not establish a correct interpretation.
+
+* **EQG** keeps physical cells and their order, even when some marks have no name.
+* **PNG** is a picture for viewing. **Framed PNG**, when offered on the answer, carries visible rulers for lossless reuse. An ordinary screenshot may lead to a new optical interpretation.
+* **TXT** and **IDs** appear only when the complete spelling survives readback. Each token need not correspond to exactly one glyph.
+* **Record** saves the reader identity, coordinates, times and available spellings for all mark streams in this reading. Treat the record and any downloads as private if the passage is private.
+
+## Follow a question across readings
+
+Choose **English · Conversation**. Your next question can refer to a place the model was considering on the previous turn. Keep **Include the previous question** checked to use that history.
+
+Under **Next focus**, compare the peaks along the page. Height shows the square root of each mark’s weight. Tap a position to see the corresponding source mark. The bar describes a prediction for the next step. The quoted answer is shown separately. Save a **Bookmark** if you want to close the window. Open the same page in another reading, select the same reader, then choose **Open bookmark**. You can also open a bookmark made by [the local command](glyphs-cli.md).
+
+This reader keeps a short visual memory. An earlier question can be dropped if it would make the combined query longer than 256 marks. It does not retain a transcript of the conversation. Bookmarks contain the actual question marks and a location distribution. Keep them private.
+
+## Choose a reading task
+
+* **English · Passage** returns a quotation or a short learned response. Its suggested region can help you check the original.
+* **English · Screenshots** uses a line camera. Start with one column of horizontal print.
+* **Chinese & English · Find evidence** can leave a question unanswered. It considers one question at a time. Its cutoff is a model decision. The page can contain the answer even when the reader declines.
+* **Chinese · Character history** looks up one character in two local illustrated dictionaries. Enter a question containing the character or show its printed form. Open the source page and check the column. The drawings come from the books and retain their printed order. A sequence can have a mistaken heading or incomplete drawings. It cannot by itself explain a character's etymology.
+* **English · Numbers** can select numbers and return an arithmetic result. Verify each highlighted quantity and the operation against the passage.
+* **English · Review evidence** looks for a quotation in a single review. A blank reply means the reader declined to answer. It can also pick a sentence that expresses the wrong opinion.
+
+The research label means a reader missed at least one criterion in its recorded trial. [The results](../evidence/stream-v1/visual-desk/) give the scope of each comparison.
+
+## Open a report
+
+Select a PDF as the page input, choose the page number and inspect the preview before submitting. Use a trusted local document of at most 16 MiB. The camera receives the rendered page. It cannot query hidden text in the PDF. A table of contents, a scan with a wide margin or a layout with several columns may need a more specific image. Try the same question on a clear screenshot of one section and check what changed.
+
+## Save a whole reading
+
+Choose **Save full reading**. A single HTML file holds the page, the question, the proposed answer, the locations and the available downloads. Save it somewhere private. It works with the reader stopped and the computer offline. Open [the first answer](https://lachlan.lazying.art/EquiSymbol/reading/first.html) and [the follow-up](https://lachlan.lazying.art/EquiSymbol/reading/second.html) to compare the same source. Download an EQG to keep using its marks.
+
+A saved reading can include a complete book page or a private message. Treat the file like the original. Words and IDs will be missing when the stream includes an unnamed mark. The drawing itself is still available.
+
+If you reopen the **Original page** packet as glyphs, the camera’s proposed reading is missing. An identical set of crops can give a different answer. Save the full reading as well. The [four questions and calculation](../evidence/stream-v1/visual-desk/) show where that difference mattered.
+
+## Separate writing
+
+To discuss a page, run `ilm-glyphs --writer 8b` with one compatible GPU available. Select **Visual reader** in [Daily](daily.md). Return to **Chat** to write, translate or ask a broader question. **Discuss answer** attaches the actual answer packet. The companion is Qwen3-VL-8B-Instruct. Its responses are separate from the visual reader's quotations. Check dates, names and quantities yourself.
+
+## Limits
+
+The reader works best when the passage contains the answer. A quotation may copy the wrong number perfectly. Read the surrounding text before using it. A learned short reply has no verified position in the passage. The model scores in the record are uncalibrated. A full book, handwriting and a complicated table can all require a different reader.
+
+Run `tools/ilm-glyphs --check` from the repository to verify the installed native readers. The launch scripts use workstation paths and local weights. A source checkout alone does not contain the complete models.

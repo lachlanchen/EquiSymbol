@@ -6,6 +6,14 @@
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
 
+**[Visual Reader](docs/glyphs.md)** · [Try a saved reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Trace a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Python and CLI](docs/glyphs-cli.md)
+
+On the training workstation, run `ilm-glyphs` or open **EquiSymbol Visual Reader**. Type a page or give it a screenshot, a PDF page or an earlier answer. Ask in words or with a second picture. Inspect the chosen marks and reuse any of them, even a sign with no spelling. This reader runs on the CPU. The optional chat companion is separate.
+
+[![A printed page and question in the local Visual Reader](evidence/stream-v1/visual-desk/screens/photos.png)](docs/glyphs.md)
+
+On [2,140 questions about customer reviews](evidence/stream-v1/review-reading/), targeted training raised the balanced score from 40.26 to 60.73. On [complete pages from tropical cyclone reports](evidence/stream-v1/visual-desk/reports-result.md), the earlier screenshot reader located the correct words only 9 times in 26 questions. Check the evidence before using an answer. [The saved examples](evidence/stream-v1/visual-desk/) let you examine actual replies without installing weights. They preserve individual readings and cannot answer new questions.
+
 **[EquiSymbol Daily](docs/daily.md)** · [中文示例](evidence/stream-v1/day/screens/phone-chat.png) · [Accuracy and errors](evidence/stream-v1/day/) · [The independent visual reader](evidence/stream-v1/paired-clocks/)
 
 On the training workstation, run `ilm-daily` or open **EquiSymbol Daily**. Type a message, paste a screenshot or choose a page of a PDF. **To glyphs** pairs each mark with the camera’s reading. Keep the raw ink when a sign has no name. Lines can answer directly on short English passages. A local Qwen3-VL companion handles open conversation. The interface identifies the responding model.
