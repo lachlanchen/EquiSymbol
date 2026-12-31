@@ -16,7 +16,7 @@ On **392 additional questions** an image classifier selected EquiSymbol Lines 18
 | RICO screens | 32 | 1 | 25 | 25 | 2 |
 | ZH_DocVQA | 64 | 0 | 34 | 34 | 2 |
 | Film posters | 32 | 0 | 24 | 24 | 0 |
-| **All** | **undefined* | **undefined* | **undefined* | **undefined* | **undefined* |
+| **All** | **392** | **133** | **224** | **245** | **6** |
 
 English screen questions accounted for the entire improvement. The classifier chose Lines on 187 of 188. In aggregate this gave 132 correct answers against Qwen's 111. For all 44 Chinese screens and all 160 original images the classifier chose Qwen. Chinese screen reading remains weak. Only seven of 44 answers matched. Chinese questions about the original ZH_DocVQA images were typed, and 34 of 64 matched. The collections, questions and image layouts differ.
 
