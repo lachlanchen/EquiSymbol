@@ -66,6 +66,24 @@ def training():
     return imgs, cells
 
 
+def embedded(k):
+    from base64 import b64encode
+
+    _, leaf, face, checksum = FACES[k]
+    path = c.check(Path("/usr/share/fonts") / leaf, checksum)
+    if path.suffix == ".ttf":
+        data = path.read_bytes()
+    else:
+        # Chromium cannot select a member by its family name in an
+        # offline collection. Extract that member with all its outlines.
+        with TTFont(path, fontNumber=face, recalcTimestamp=False) as font:
+            blob = BytesIO()
+            font.save(blob)
+            data = blob.getvalue()
+    flavor = "ttf" if path.suffix == ".ttf" else "otf"
+    return "data:font/" + flavor + ";base64," + b64encode(data).decode("ascii")
+
+
 def room(browser, k, dark):
     page = browser.new_page(
         viewport=dict(width=716, height=720),
@@ -76,7 +94,7 @@ def room(browser, k, dark):
     )
     ink, paper = ("black", "white") if dark else ("white", "black")
     page.set_content(f"""<!doctype html><meta charset=utf-8>
-    <style>@font-face {{font-family:Study;src:local('{FACES[k][0]}')}}
+    <style>@font-face {{font-family:Study;src:url('{embedded(k)}')}}
     *{{margin:0;padding:0;box-sizing:border-box}}
     body{{background:{paper}}}
     main{{font:400 20px/30px Study,sans-serif;color:{ink};background:{paper};
