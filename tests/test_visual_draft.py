@@ -65,3 +65,35 @@ def test_design():
     assert len(a) == 696 and len(b) == 1480
     assert [x for x in b if x[1] in s.TYPES] == a
     assert all((j - i) % 232 == 2 for i, k, j in a if k == "displaced")
+
+
+def test_recount_and_intervals():
+    from research.visual_draft import grade, verify
+
+    table = []
+    for i in range(17):
+        r = dict(
+            index=i, group=("a" if i % 3 else "b"), screen=True, arms={}, camera={}
+        )
+        for field in ("q", "page"):
+            r["camera"][field] = grade.signal(dict(draft=None, ns=30), "a中")
+        for j, arm in enumerate(s.TYPES + ("general", "switch")):
+            for k, size in enumerate(("2b", "8b")):
+                val = (i + 2 * j + k) % 3
+                r["arms"][size + "/" + arm] = dict(
+                    ns=20 + i,
+                    total_ns=20 + i + j,
+                    exact=int(val == 2),
+                    native=0,
+                    available=1,
+                    stop="eos",
+                    decision=arm,
+                    similarity=val / 2,
+                )
+        table.append(r)
+    totals = grade.collect(table)
+    assert verify.check_subset(table, totals) == 13
+    a = next(iter(totals["pairs"].values()))
+    a["losses"] += 1
+    with pytest.raises(AssertionError):
+        verify.check_subset(table, totals)
