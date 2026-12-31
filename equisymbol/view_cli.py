@@ -29,6 +29,11 @@ def parser():
             metavar="FILE",
             help="Photo, text file, JSON IDs, EQG, EQW or framed PNG",
         )
+    p.add_argument(
+        "--auto",
+        action="store_true",
+        help="For image pages, let a trained selector choose Lines or local Qwen3-VL-2B. Direct glyphs and text still use Lines.",
+    )
     group = p.add_mutually_exclusive_group()
     group.add_argument(
         "--batch",
@@ -190,7 +195,7 @@ async def listen(core):
         await runner.cleanup()
 
 
-def restore():
+def restore(auto=False):
     import torch
     from .page_view import Viewer
 
@@ -206,7 +211,12 @@ def restore():
     here = Path.cwd()
     try:
         os.chdir(ROOT)
-        core = Viewer.load()
+        if auto:
+            from .page_auto import Auto
+
+            core = Auto.load()
+        else:
+            core = Viewer.load()
     finally:
         os.chdir(here)
     torch.cuda.synchronize()
@@ -220,7 +230,7 @@ def main():
     try:
         validate(args)
         with gpu():
-            core, elapsed = restore()
+            core, elapsed = restore(auto=args.auto)
             if args.serve:
                 try:
                     asyncio.run(listen(core))

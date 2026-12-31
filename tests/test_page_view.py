@@ -87,3 +87,31 @@ def test_flags(tmp_path):
     cli.validate(
         p.parse_args(["--ask", "x", "--page", "b", "--out", str(tmp_path / "new")])
     )
+
+
+def test_automatic_is_explicit_and_only_photographic():
+    from equisymbol.page_auto import Auto
+
+    p = cli.parser()
+    assert not p.parse_args(["--serve"]).auto
+    assert p.parse_args(["--serve", "--auto"]).auto
+    queries = []
+
+    class General:
+        def ask(self, q, p):
+            queries.append(True)
+            return pv.sw.Reply("general", "eos", None)
+
+    class Selection:
+        def measure(self, p):
+            queries.append(p.size)
+            return 1.0
+
+    reader = Auto(Selection(), None, General())
+    reader._native = lambda q, p: pv.sw.Reply("native", "complete", None)
+    text = "Hello"
+    for page in [text, pv.sw.printed(text).payload, pv.sw.printed(text).ink.framed()]:
+        assert reader.ask("Who?", page).reply.engine == "native"
+    assert not queries
+    v = reader.ask("Who?", Image.new("L", (64, 32)))
+    assert v.reply.engine == "general" and queries == [(64, 32), True]
