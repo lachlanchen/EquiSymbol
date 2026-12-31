@@ -232,6 +232,10 @@ def trials(br, size, folder, ledger, office, rows):
     with tab.expect_download() as download:
         tab.get_by_text("answer.eqg", exact=True).click()
     assert c.sha(download.value.path()) == v["reading"]["reply"]["answer"]["sha"]
+    from equisymbol.reading_switch import observe, spelling
+
+    saved = observe(download.value.path()).marks
+    assert spelling(saved) == v["reading"]["reply"]["text"]
     with tab.expect_download() as download:
         tab.get_by_text("answer.png", exact=True).click()
     assert c.sha(download.value.path()) == v["images"]["answer"]["sha"]
@@ -316,6 +320,7 @@ def main(pin, owner):
         s.CODE / "boot.py",
         s.CODE / "server.py",
         s.CODE / "desk.py",
+        "equisymbol/reading_switch.py",
         *sorted(STYLE.glob("*")),
     )
     check = s.read("check", pin)
