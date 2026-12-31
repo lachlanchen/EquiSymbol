@@ -18,7 +18,13 @@ ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / ".local/stream-v1/book-history/index.json.gz"
 CHOICES = ("evolution-2", "evolution-supplement")
 # Only the independently checked decision may enable this feature.
-DECISION = None
+DECISION = {
+    "check": "6aa91d25f3feb24f826c71f596087679919e8c558e6de5d4585ff30639265401",
+    "prior": "51b9f980aba886530fd1d6353cf4e6afbc8aa31437970e03ea877589e4f8ea97",
+    "arm": "single",
+    "weights": "0a040556d811323bdeaae5b961625fa1bbd2849b48a94a58bd76b0aa99800911",
+    "fit": "f5d0bbf73b5cfe6d4a8c647bf904269640a8048cc7b415042e3a1d5528ff4fc7",
+}
 
 
 def registered():
