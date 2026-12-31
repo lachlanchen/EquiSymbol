@@ -322,7 +322,7 @@
     const picker = make("div", undefined, "sheet-picker"),
       fileTitle = make("strong"),
       notice = make("small"),
-      label = make("label"),
+      pageLabel = make("label"),
       number = make("input"),
       openPage = make("button"),
       total = make("span");
@@ -335,9 +335,9 @@
       number.min = "1";
       number.step = "1";
       number.required = true;
-      label.htmlFor = number.id = "sheet-number";
+      pageLabel.htmlFor = number.id = "sheet-number";
       openPage.type = "button";
-      picker.append(fileTitle, label, number, total, openPage, notice);
+      picker.append(fileTitle, pageLabel, number, total, openPage, notice);
       wrap.insertBefore(picker, edit);
       number.oninput = () => {
         if (attachment) set(null, true, picked);
@@ -423,7 +423,7 @@
             : t("prompt");
       buttonText.textContent = t("file");
       if (isPage) {
-        label.textContent = L("Page", "页码");
+        pageLabel.textContent = L("Page", "页码");
         openPage.textContent = L("Open page", "打开该页");
         notice.textContent = L(
           "Trusted PDFs up to 16 MiB. Only visible page pixels go to the reader.",
