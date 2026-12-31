@@ -7,7 +7,7 @@ import sys
 import numpy as np
 
 from equisymbol.number_places import scan, spelling, reference, SCALE, LITERALS, MAXIMUM
-from . import study as s, course, panel
+from . import study as s, course, panel, occurrence
 from .study import c
 
 
@@ -66,7 +66,7 @@ def reference_rows(data, decoder):
     keys = set()
     answers = []
     overlap = Counter()
-    for k, doc in course.corpus("dev").items():
+    for k, doc in occurrence.annotated().items():
         h = c.digest(clean(doc["passage"]))
         seen = h in pages
         same = bool(doc.get("wiki_url") and doc["wiki_url"] in titles)
@@ -276,6 +276,7 @@ def main(pin):
         s.R / "grade.py",
         s.R / "panel.py",
         s.R / "course.py",
+        s.R / "occurrence.py",
         s.R / "seal.py",
         s.path("freeze"),
         s.path("panel"),

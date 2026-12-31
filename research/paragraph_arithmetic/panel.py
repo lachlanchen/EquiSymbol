@@ -11,7 +11,7 @@ import sys
 from research.two_questions import emit as old
 from research.reading_confirmation.reserve import printer
 
-from . import study as s, course
+from . import study as s, course, occurrence
 from .study import c
 
 SIZE = 192
@@ -26,6 +26,7 @@ def dependencies():
     return [
         s.R / "panel.py",
         *course.dependencies(),
+        s.R / "occurrence.py",
         s.R / "learning.py",
         s.R / "train.py",
         "research/answer_transfer/printer.py",
@@ -125,7 +126,7 @@ def main(*pins):
     with TemporaryDirectory(dir=s.W) as work:
         root = Path(work) / "dev"
         root.mkdir()
-        report = course.prepare("dev", root)
+        report = occurrence.prepare(root)
         assert report["coverage"]["retained"] == report["coverage"]["original"] == {}
         assert (
             report["compiled"]["questions"] == 9536 and report["compiled"]["sites"] == 0

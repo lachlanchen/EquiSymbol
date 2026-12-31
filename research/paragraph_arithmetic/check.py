@@ -8,7 +8,7 @@ import sys
 
 import numpy as np
 
-from . import study as s, course
+from . import study as s, occurrence
 from .study import c
 
 
@@ -53,6 +53,7 @@ def main(pin):
         s.path("freeze"),
         s.R / "check.py",
         s.R / "course.py",
+        s.R / "occurrence.py",
     )
     result = s.read("result", pin)
     assert result["verified"]
@@ -64,7 +65,7 @@ def main(pin):
     evaluate = runpy.run_path(
         str(c.check(s.W / "evaluator.orig", s.METRIC)), run_name="_drop_replay"
     )["evaluate_json"]
-    original = course.corpus("dev")
+    original = occurrence.annotated()
     tags = [(t["key"], t["id"]) for t in rows]
     assert tags == [
         (k, x["query_id"]) for k, v in original.items() for x in v["qa_pairs"]
