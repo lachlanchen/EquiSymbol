@@ -19,3 +19,5 @@ All 256 scans and 128 sans-serif trials agreed with the earlier interface. Three
 ## Boundaries
 
 The comparison drops posterior scores, so this check does not assess probability drift. The 512 sessions use 256 scan requests and 128 paragraph requests in each of two fonts. These are repeated inputs from the timing study. The model has 21,265,143 parameters. The process took 270.8 seconds on one RTX 4090 D, including checks. It used 395.8 MiB of peak allocated GPU memory. These measurements cover a verification job with file handling. They do not estimate interactive latency.
+
+[Retaining the detector state](../retained-field/) recovered two of these three differences. The remaining paragraph also changed on a fresh single request.
