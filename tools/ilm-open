@@ -181,7 +181,7 @@ def main(args=None):
                 str(home / "miniconda3/bin/python"),
                 "-IB",
                 "-c",
-                ("import sys,site;sys.path.insert(-1,site.getusersitepackages());"
+                ("import sys,site;sys.path.insert(sys.path.index(site.getsitepackages()[0]),site.getusersitepackages());"
                  "import os;root=sys.argv.pop(1);sys.path.insert(0,root);os.chdir(root);"
                  "from equisymbol.immediate import main;main()"),
                 str(ROOT),
