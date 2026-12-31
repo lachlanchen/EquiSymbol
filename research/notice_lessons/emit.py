@@ -84,7 +84,7 @@ def observe(view, lens, readers, ink):
     arms = {"original": initial(ink, lens.inspect(view, (places, args)))}
     for k, model in readers.items():
         scores = model(args[0], pos, n)
-        arms[k] = quote(ink, fit.choose(view, scores))
+        arms[k] = quote(ink, fit.choose(view, scores, limited=(k == "initial")))
         if k == "small":
             arms["limited"] = quote(ink, fit.choose(view, scores, True))
     assert tuple(arms) == s.ARMS
@@ -93,6 +93,8 @@ def observe(view, lens, readers, ink):
             continue
         i, j = a["start"], a["stop"]
         assert a["boxes"] == view.original.region(i, j)
+        if k in ("initial", "limited", "original"):
+            assert j - i <= long_quotes.INTERVAL
     return arms
 
 

@@ -129,10 +129,61 @@ def confirm(pin):
     return predictions, panel
 
 
+FIRST = "cd0dbc34a87117dda49bf89c372550d0c45628c8397da6549f79e99a901788d6"
+
+
+def compare_previous(previous, current, old_dir=None):
+    """Verify that changing a range flag did not change the other four systems."""
+    if old_dir is None:
+        old_dir = s.W / "unrestricted-initial"
+    assert previous["selection"] == current["selection"]
+    b = dict(previous["bindings"])
+    assert (
+        b.pop("research/notice_lessons/emit.py")
+        == "7fe00c0c6ef45d92637d10d67ce289f9edc27b85bd3b2d94735a67089123faa9"
+    )
+    assert b == {
+        n: v
+        for n, v in current["bindings"].items()
+        if n != "research/notice_lessons/emit.py"
+    }
+    for n in FILES:
+        c.check(old_dir / n, previous["files"][n])
+    archive = c.consume(old_dir / FILES[0], previous["files"][FILES[0]])
+    revised = s.rows(current, FILES[0])
+    n = 0
+    short = 0
+    long = 0
+    for x, y in zip(archive, revised, strict=True):
+        orig = x.get("arms", {}).pop("initial", None)
+        now = y.get("arms", {}).pop("initial", None)
+        assert x == y and (orig is None) == (now is None)
+        n += 1
+        if orig is None:
+            continue
+        assert orig["action"] == now["action"] == "quote"
+        assert now["stop"] - now["start"] <= 96
+        if orig["stop"] - orig["start"] > 96:
+            long += 1
+        else:
+            # Conditional probability changes when long intervals are removed.
+            assert all(orig[k] == now[k] for k in orig if k != "probability")
+            short += 1
+    assert n == previous["records"] == current["records"] == 7618 and long == 773
+    return dict(
+        earlier=FIRST,
+        records=n,
+        unaffected=4 * (short + long),
+        short_retained=short,
+        over_limit=long,
+    )
+
+
 def main(pin):
     tick, b = s.begin(
         "freeze",
         s.path("read"),
+        c.check(s.path("unrestricted-initial"), FIRST),
         s.R / "emit.py",
         s.R / "freeze.py",
         s.E / "linked_question.py",
@@ -140,11 +191,21 @@ def main(pin):
     d = s.read("read", pin)
     panel = s.read("selection", d["selection"])
     assert d["verified"] and set(d["files"]) == set(FILES)
+    parity = compare_previous(c.read(s.path("unrestricted-initial"), FIRST), d)
     with ZipFile(s.file(d, FILES[1])) as copies, ZipFile(
         s.file(panel, "inputs.zip")
     ) as inputs:
         n = validate(copies, inputs, d, panel)
-    s.finish("freeze", tick, b, read=pin, counts=n, files=d["files"], verified=True)
+    s.finish(
+        "freeze",
+        tick,
+        b,
+        read=pin,
+        comparison=parity,
+        counts=n,
+        files=d["files"],
+        verified=True,
+    )
 
 
 if __name__ == "__main__":

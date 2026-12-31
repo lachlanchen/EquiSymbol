@@ -130,3 +130,33 @@ def test_original_page_operand():
     )
     answer.operation = "sum"
     assert initial(ink, r)["operands"][0]["source"] == "paper"
+
+
+def test_initial_always_short(monkeypatch):
+    from research.notice_lessons import emit
+
+    flags = {}
+    monkeypatch.setattr(emit.lessons, "locations", lambda *args: (1, 2))
+    monkeypatch.setattr(emit, "initial", lambda *args: dict(action="declined"))
+
+    def pick(view, scores, limited=False):
+        flags.setdefault(scores, []).append(limited)
+        return 96 if limited else 145
+
+    monkeypatch.setattr(emit.fit, "choose", pick)
+    monkeypatch.setattr(
+        emit,
+        "quote",
+        lambda ink, n: dict(action="quote", start=0, stop=n, boxes=(0, n)),
+    )
+    lens = SimpleNamespace(fields=lambda v: ([], [{}]), inspect=lambda *args: None)
+    original = SimpleNamespace(region=lambda i, j: (i, j))
+    models = {k: (lambda *a, k=k: k) for k in ("initial", "small", "full")}
+    a = emit.observe(SimpleNamespace(original=original), lens, models, None)
+    assert flags == {"initial": [True], "small": [False, True], "full": [False]}
+    assert [a[k]["stop"] for k in ("initial", "small", "limited", "full")] == [
+        96,
+        145,
+        96,
+        145,
+    ]
