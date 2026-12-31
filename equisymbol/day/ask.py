@@ -30,7 +30,9 @@ def run(arguments):
             help="Printed or saved " + key,
         )
     parser.add_argument(
-        "--previous", type=Path, help="Earlier question.eqg for a follow-up"
+        "--previous",
+        type=Path,
+        help="Earlier question.eqg or conversation memory.eqm on this page",
     )
     parser.add_argument(
         "--page-number",

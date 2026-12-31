@@ -173,16 +173,28 @@ class Reading:
         declined = result["action"] == "declined"
         # The research conversation reader can emit a learned bank entry
         # meaning "unknown". Keep its exact glyphs apart from any answer.
-        printed_decline = declined and result["reader"] == "mixed"
+        printed_decline = declined and result["reader"] in ("mixed", "english")
         if printed_decline:
-            from .day.workbook_models import TRANSFER
-            from .shared_turns import UNKNOWN
+            if result["reader"] == "mixed":
+                from .day.workbook_models import TRANSFER
+                from .shared_turns import UNKNOWN
 
-            if (
-                "answer" not in rows
-                or digest(rows["answer"].eqg) != TRANSFER["bank"][UNKNOWN]
-            ):
+                pin = TRANSFER["bank"][UNKNOWN]
+            else:
+                from .visual_memory import DECLINE
+
+                pin = DECLINE
+            if "answer" not in rows or digest(rows["answer"].eqg) != pin:
                 raise ArithmeticError("Invalid refusal strip")
+        if result["reader"] == "english":
+            from . import visual_memory as memory
+
+            m = result["bookmark"]
+            restored = memory.restore(m, m["page"], result["release"])
+            if restored.question != rows["question"].ink or len(restored.prior) != len(
+                rows["page"]
+            ):
+                raise ArithmeticError("Memory belongs to another input")
         if (
             "page" not in rows
             or (declined and not printed_decline) == ("answer" in rows)
@@ -209,6 +221,13 @@ class Reading:
         for k, strip in self.strips.items():
             name = "decline" if k == "answer" and self.answer is None else k
             files.update(strip.files(name))
+        if "bookmark" in self.record:
+            from .visual_memory import bytes_of
+
+            m = self.record["bookmark"]
+            files["memory.eqm"] = bytes_of(m)
+            files["focus.png"] = b64decode(m["focus"], validate=True)
+            files["context.eqg"] = b64decode(m["query"], validate=True)
         if self.prompt is not None:
             files["prompt.png"] = self.prompt
         files["record.json"] = _json(
@@ -261,6 +280,23 @@ class PDFPage:
         return data, dict(**info, raster=digest(data))
 
 
+def _history(previous):
+    if previous is None:
+        return None
+    if isinstance(previous, Reading):
+        if "bookmark" in previous.record:
+            return dict(kind="bookmark", data=previous.record["bookmark"])
+        return _input(previous.strips["question"])
+    if isinstance(previous, Path) and previous.suffix.lower() == ".eqm":
+        from .visual_memory import MAXIMUM, load_bytes
+
+        if not previous.is_file():
+            raise ValueError("Expected a saved bookmark")
+        with previous.open("rb") as f:
+            return dict(kind="bookmark", data=load_bytes(f.read(MAXIMUM + 1)))
+    return _input(previous)
+
+
 class Reader:
     """One cached native reader at a time. Previous questions are explicit."""
 
@@ -273,6 +309,8 @@ class Reader:
     def ask(self, page, question, *, previous=None):
         """Pass text, integer IDs, a Path, image bytes, Folio, Strip or EQG bytes.
 
+        For English conversation, set previous to a Reading on this page or a
+        Path to its memory.eqm. A question.eqg alone replays just that question.
         For the history reader, page is None for automatic volume selection
         or the name of a locally installed volume.
         """
@@ -286,7 +324,7 @@ class Reader:
             reader=self.reader,
             page=page if self.reader == "history" else _input(page),
             question=_input(question),
-            previous=None if previous is None else _input(previous),
+            previous=_history(previous),
         )
         result = Reading._receive(self._desk.answer(data))
         if pdf is not None:

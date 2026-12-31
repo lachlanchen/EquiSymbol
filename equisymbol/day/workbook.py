@@ -11,6 +11,7 @@ from ..immediate import field, encode
 from ..page_packets import Folio, packet, value, digest, notice
 from ..follow_page import RELEASES
 from .workbook_models import EXTRA
+from . import workbook_models
 from . import drawings, bilingual
 
 
@@ -37,6 +38,19 @@ READERS = {
 }
 
 
+if getattr(workbook_models, "FOCUS", None):
+    READERS["english"] = dict(
+        title="English · Conversation",
+        title_zh="英文 · 连续提问",
+        pin=RELEASES["english"],
+        previous=True,
+        bookmark=True,
+        **workbook_models.FOCUS,
+        purpose="Ask several questions about one passage. Inspect where the reader looked last.",
+        purpose_zh="对同一段原文连续提问，查看模型上一次关注的位置。",
+    )
+
+
 def restore(name):
     if name == "bilingual" and name in READERS:
         return bilingual.restore()
@@ -50,8 +64,6 @@ def restore(name):
 
     engine = follow_page.load(name)
     if name in ("cited", "english"):
-        from . import workbook_models
-
         if getattr(workbook_models, "REUSE", False):
             from ..mark_sheet import Reader
 
@@ -72,9 +84,29 @@ def inputs(row):
     if previous is not None:
         if not READERS[row["reader"]]["previous"]:
             raise BadInput("previous")
-        kind, previous = value(field(previous), 256)
-        if kind != "glyphs":
-            raise BadInput("previous")
+        if isinstance(previous, dict) and previous.get("kind") == "bookmark":
+            if row["reader"] != "english" or set(previous) != {"kind", "data"}:
+                raise BadInput("previous")
+            from .. import visual_memory as memory
+
+            try:
+                previous = memory.restore(
+                    previous["data"], memory.source(row["page"]), RELEASES["english"]
+                )
+            except (
+                ValueError,
+                KeyError,
+                OSError,
+                ArithmeticError,
+                IndexError,
+                TypeError,
+                AttributeError,
+            ) as e:
+                raise BadInput("bookmarkError") from e
+        else:
+            kind, previous = value(field(previous), 256)
+            if kind != "glyphs":
+                raise BadInput("previous")
     for key, limit in (("page", 4096), ("question", 256)):
         try:
             channel, raw = value(field(row[key]), limit)
@@ -174,16 +206,27 @@ def observe_question(engine, raw):
     return original.stream(0, image.n, proposed=True), original
 
 
-def strip_answer(name, engine, paper, ask, previous, record, cancel):
+def strip_answer(
+    name, engine, paper, ask, previous, record, cancel, *, page=None, compact=False
+):
     session = engine.open(paper)
-    if previous is not None:
+    if name != "english" and previous is not None:
         session.ask(previous)
         check(cancel)
     if name == "printed":
         capture = None
     else:
         ask, capture = observe_question(engine, ask)
-    step = session.ask(ask)
+    more = {}
+    if name == "english":
+        from .. import visual_memory as memory
+
+        step, trace = memory.follow(session, ask, previous, compact=compact)
+        more = dict(
+            memory=trace, bookmark=memory.capture(step, page, RELEASES["english"])
+        )
+    else:
+        step = session.ask(ask)
     check(cancel)
     read = getattr(session, "last_picture", None) or capture
     if read is not None:
@@ -222,7 +265,8 @@ def strip_answer(name, engine, paper, ask, previous, record, cancel):
             raise ArithmeticError("A learned answer cannot claim a location")
         action = (
             "declined"
-            if hasattr(engine, "declined") and engine.declined(step)
+            if (hasattr(engine, "declined") and engine.declined(step))
+            or (name == "english" and current.word == memory.UNKNOWN)
             else "learned"
         )
     if name in ("printed", "cited"):
@@ -237,6 +281,7 @@ def strip_answer(name, engine, paper, ask, previous, record, cancel):
         changed=changed,
         windows=len(view.windows),
         mass=float(current.probability),
+        **more,
     )
 
 
@@ -404,8 +449,16 @@ class Desk:
                 elif READERS[key].get("calculator"):
                     result = calculation(self.engine, paper, q, out, cancel)
                 else:
+                    extra = {}
+                    if key == "english":
+                        from .. import visual_memory as memory
+
+                        extra = dict(
+                            page=memory.source(row["page"]),
+                            compact=READERS[key]["compact"],
+                        )
                     result = strip_answer(
-                        key, self.engine, paper, q, previous, out, cancel
+                        key, self.engine, paper, q, previous, out, cancel, **extra
                     )
                 check(cancel)
                 now = perf_counter()
