@@ -103,7 +103,7 @@ def send(d, task, scope, channel):
     then = perf_counter()
     with d.tab.expect_response(lambda x: x.url == URL + "/answer") as msg:
         d.click("submit")
-    body = msg.value.body()
+    body = d.body(msg.value)
     lines = list(map(json.loads, body.splitlines()))
     return lines[-1], perf_counter() - then
 

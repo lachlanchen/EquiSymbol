@@ -65,7 +65,7 @@ def specimens():
 def capture(probe, folder, expected):
     with probe.tab.expect_response(lambda r: r.url == URL + "/answer") as event:
         probe.click("submit")
-    last = json.loads(event.value.body().splitlines()[-1])
+    last = json.loads(probe.body(event.value).splitlines()[-1])
     assert "result" in last
     record = last["result"]
     probe.box("result").wait_for()

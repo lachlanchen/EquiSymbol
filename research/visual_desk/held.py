@@ -114,7 +114,7 @@ def start(probe, arm, page):
 def denied(probe):
     with probe.tab.expect_response(lambda x: x.url == URL + "/answer") as event:
         probe.click("submit")
-    out = json.loads(event.value.body().splitlines()[-1])
+    out = json.loads(probe.body(event.value).splitlines()[-1])
     assert "error" in out
     probe.box("warning").wait_for()
     assert probe.box("result").is_hidden() and probe.box("antecedent").is_hidden()

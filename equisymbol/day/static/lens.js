@@ -212,6 +212,17 @@
       "Marks are numbered from one. Ranges include both ends.",
       "字形从 1 开始编号，范围包含首尾。",
     ],
+    pdfLoad: ["Opening the PDF page…", "正在打开 PDF 页面…"],
+    pageFirst: [
+      "Open the original page before importing its bookmark.",
+      "请先打开原文，再导入该页书签。",
+    ],
+    bookmarkError: [
+      "Check the bookmark and use the identical page file or text with the same reader.",
+      "请检查书签，并使用相同的读者和原始文件或文字。",
+    ],
+    resume: ["Open bookmark", "打开书签"],
+    focus: ["Next focus", "下次关注"],
     loading: ["Opening the example…", "正在打开示例…"],
     glyphs: ["Glyphs", "字形"],
     image: ["Picture", "图片"],
@@ -361,7 +372,7 @@
         clearResult();
         warn();
         controls();
-        work("loading");
+        work("pdfLoad");
         try {
           const data = (await fileData(pdf)).split(",")[1];
           const res = await requestJSON(
@@ -650,6 +661,8 @@
     );
     el("submit").classList.toggle("abort", running);
     el("next").hidden = !example;
+    el("resume").hidden = !ready || !props().bookmark;
+    el("resume").disabled = running;
     el("antecedent").hidden = !prior || !ready || !props().previous;
     el("last").textContent = prior ? prior.name : "";
     el("talk").hidden = el("back").hidden = !companion;
@@ -780,6 +793,23 @@
       t(r.input) + " / " + t(r.question_input),
       r.release,
     ];
+    if (r.memory)
+      names.push(
+        L("Previous focus", "上一问的位置权重") +
+          " · " +
+          {
+            first: L("New page", "新页面"),
+            replayed: L("One question replayed", "重读上一问"),
+            certified: L(
+              "From the image. Confidence is approximate.",
+              "来自位置图。置信度为近似值。",
+            ),
+            recovered: L(
+              "Reconstructed using the saved glyphs",
+              "使用保存的字形重建",
+            ),
+          }[r.memory.route],
+      );
     const timings = [
       (1000 * r.restore_s).toFixed(0),
       (1000 * r.warm_s).toFixed(0),
@@ -867,6 +897,20 @@
       save("IDs", ".json", JSON.stringify(a.addresses), "application/json");
     if (a.text !== null)
       save("TXT", ".txt", a.text, "text/plain;charset=utf-8");
+    if (answer.bookmark) {
+      save(
+        L("Bookmark", "书签"),
+        "-memory.eqm",
+        JSON.stringify(answer.bookmark),
+        "application/octet-stream",
+      );
+      save(
+        L("Focus PNG", "位置权重 PNG"),
+        "-focus.png",
+        bytes(answer.bookmark.focus),
+        "image/png",
+      );
+    }
     const { blobs, ...record } = answer;
     save(
       t("receipt"),
@@ -913,6 +957,18 @@
       parts.push(
         L("This reply has no selected span.", "此回答没有对应原文的选区。"),
       );
+    if (r.memory?.used_focus)
+      parts.push(
+        r.memory.changed_choice
+          ? L(
+              "The previous focus changed the choice. This does not establish correctness.",
+              "上一问的关注位置改变了本次选择，仍需核对。",
+            )
+          : L(
+              "The same selection wins with or without previous focus.",
+              "无论是否使用上一问的位置权重，模型的选择都相同。",
+            ),
+      );
     if (r.used_previous) parts.push(t("followUsed"));
     if (!r.used_previous && r.offered_previous) parts.push(t("followIgnored"));
     return parts.join("\n");
@@ -957,6 +1013,18 @@
           const [x, y, r, b] = bx[j];
           ctx.fillRect(x, y, r - x, b - y);
         }
+      }
+      const trace = ribbons.get(answer);
+      if (trace) {
+        const peak = Math.max(...trace);
+        for (let j = 0; j < trace.length; j++) {
+          if (!trace[j]) continue;
+          const [x, y, r, b] = bx[j];
+          ctx.fillStyle = "#1d6593";
+          ctx.globalAlpha = Math.sqrt(trace[j] / peak);
+          ctx.fillRect(x, y, r - x, Math.max(2, (b - y) * 0.16));
+        }
+        ctx.globalAlpha = 1;
       }
       ctx.fillStyle = "#cf543f";
       for (const j of answer.changed) {
@@ -1003,6 +1071,15 @@
       L("Mark ", "字形 ") + (pointer + 1) + " / " + view.marks;
     el("coords").textContent =
       "(" + x + ", " + y + ") · " + w + " × " + h + " px";
+    const trace = ribbons.get(answer);
+    const onPage = trace && (activePlane === "page" || activePlane === "view");
+    el("dot").textContent = onPage
+      ? L("Mark ", "字形 ") +
+        (pointer + 1) +
+        " · " +
+        ((trace[pointer] * 100) / 65535).toFixed(3) +
+        "%"
+      : "";
     el("before").disabled = pointer === 0;
     el("after").disabled = pointer + 1 === view.marks;
     if (move) focusMark();
@@ -1023,6 +1100,7 @@
       if (answer.locations.some((v) => v.kind === "support"))
         kinds.push("support");
       if (answer.changed.length) kinds.push("changed");
+      if (ribbons.has(answer)) kinds.push("focus");
       for (const k of kinds) legend.append(make("span", t(k), k));
     }
     el("readback").querySelector("summary").textContent = L(
@@ -1125,6 +1203,7 @@
     const r = record,
       s = r.strips.answer;
     answer = r;
+    drawRibbon();
     el("progress").hidden = el("waiting").hidden = true;
     el("result").hidden = false;
     el("method").textContent = t(r.action === "read" ? "number" : r.action);
@@ -1195,6 +1274,133 @@
     display(el("plane").value);
     if (move) focusResult();
   }
+  const ribbons = new WeakMap();
+  // PNG filter 0, one 16-bit grey row, no metadata. Read the PNG samples
+  // directly to avoid losing low ink values in the browser's 8-bit canvas.
+  async function traceRibbon(r) {
+    const x = r.bookmark;
+    await checkBookmark(x);
+    if (x.n !== r.strips.page.marks || x.last !== r.strips.question.marks)
+      throw Error("digest");
+    if (!globalThis.DecompressionStream) return;
+    const a = bytes(x.focus);
+    const stream = new Blob([a.slice(41, -16)])
+      .stream()
+      .pipeThrough(new DecompressionStream("deflate"));
+    const buffer = await new Response(stream).arrayBuffer();
+    const data = new DataView(buffer);
+    if (buffer.byteLength !== 1 + x.n * 2 || data.getUint8(0) !== 0)
+      throw Error("digest");
+    const row = Uint16Array.from(
+      { length: x.n },
+      (_, i) => 65535 - data.getUint16(1 + 2 * i),
+    );
+    if (row.reduce((n, j) => n + j, 0) !== 65535) throw Error("digest");
+    ribbons.set(r, row);
+  }
+  async function checkBookmark(x) {
+    if (
+      !x ||
+      x.format !== "EquiSymbol/Focus/1" ||
+      !Number.isInteger(x.n) ||
+      x.n < 1 ||
+      x.n > 4096 ||
+      typeof x.focus !== "string" ||
+      x.focus.length > 12000
+    )
+      throw Error("bookmarkError");
+    // The canonical record has only ASCII fields and integers.
+    const ordered = Object.create(null);
+    for (const k of Object.keys(x).sort()) if (k !== "check") ordered[k] = x[k];
+    const hash = async (v) => hex(await crypto.subtle.digest("SHA-256", v));
+    if (
+      (await hash(new TextEncoder().encode(JSON.stringify(ordered)))) !==
+        x.check ||
+      (await hash(bytes(x.focus))) !== x.raster
+    )
+      throw Error("bookmarkError");
+  }
+  el("resume").onclick = () => el("memoryfile").click();
+  el("memoryfile").onchange = async () => {
+    const input = el("memoryfile"),
+      file = input.files[0],
+      ver = epoch,
+      old = page.data();
+    input.value = "";
+    if (flight || !file) return;
+    const same = () =>
+      !flight &&
+      epoch === ver &&
+      model() === "english" &&
+      old.data === page.data().data;
+    try {
+      if (!old.data.trim() || page.pending()) throw Error("pageFirst");
+      if (!file.size || file.size > 2097152) throw Error("size");
+      const data = JSON.parse(await file.text());
+      await checkBookmark(data);
+      if (!same()) return;
+      prior = { field: { kind: "bookmark", data }, name: file.name };
+      el("follow").checked = true;
+      clearResult();
+      warn();
+      controls();
+      questionBox.focus();
+    } catch (e) {
+      if (same()) {
+        resetPrior();
+        controls();
+        warn(
+          e.message === "pageFirst" || e.message === "size"
+            ? e.message
+            : "bookmarkError",
+        );
+      }
+    }
+  };
+  function drawRibbon() {
+    const row = ribbons.get(answer);
+    const pane = el("focus-panel");
+    pane.hidden = !row;
+    if (!row) return;
+    const canvas = el("positions");
+    const n = row.length,
+      peak = Math.max(...row);
+    canvas.width = Math.min(n, 900);
+    canvas.height = 54;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#1d6593";
+    for (let i = 0; i < n; i++)
+      if (row[i]) {
+        const h = Math.max(1, Math.ceil(51 * Math.sqrt(row[i] / peak)));
+        ctx.fillRect(Math.floor((i * canvas.width) / n), 54 - h, 1, h);
+      }
+    el("toPeak").textContent =
+      L("Inspect peak", "查看峰值") + " · " + (row.indexOf(peak) + 1);
+    el("focus-note").textContent = L(
+      "Position weight passed to the next question. Height shows its square root. Check the quotation separately.",
+      "传给下一问的位置权重。高度对应权重的平方根，请另外核对引文。",
+    );
+  }
+  async function goTo(i) {
+    const current = answer;
+    if (!current) return;
+    if (activePlane !== "page" || !el("pageimg").naturalWidth) {
+      el("plane").value = "page";
+      await display("page");
+    }
+    if (answer === current && activePlane === "page") inspect(i, true);
+  }
+  el("positions").onclick = (e) => {
+    if (!answer) return;
+    const rect = el("positions").getBoundingClientRect();
+    goTo(
+      Math.floor((answer.bookmark.n * (e.clientX - rect.left)) / rect.width),
+    );
+  };
+  el("toPeak").onclick = () => {
+    const v = ribbons.get(answer);
+    if (v) goTo(v.indexOf(Math.max(...v)));
+  };
   async function validate(r, key) {
     if (
       r.native !== true ||
@@ -1216,6 +1422,7 @@
         : !r.strips.question)
     )
       throw Error("digest");
+    if (d.readers[key].bookmark) await traceRibbon(r);
     await verifyInk(r.blobs, r.strips);
   }
   const hex = (hash) =>
@@ -1414,7 +1621,9 @@
       if (props().previous) {
         const m = seen.strips.question;
         prior = {
-          field: fieldBlob(seen.blobs[m.packet]),
+          field: seen.bookmark
+            ? { kind: "bookmark", data: seen.bookmark }
+            : fieldBlob(seen.blobs[m.packet]),
           name: m.text === null ? m.marks + " " + t("mark") : m.text,
         };
       }

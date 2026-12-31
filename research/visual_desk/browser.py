@@ -172,6 +172,20 @@ class Probe:
             if r.request.url.startswith(URL + "/")
             else r.abort(),
         )
+        # Chromium can evict completed streams before CDP getResponseBody.
+        # Inspect a clone in the browser and leave the UI's stream untouched.
+        tab.add_init_script("""(() => {
+            const original = window.fetch;
+            window.fetch = function(...args) {
+                const request = args[0];
+                const url = new URL(request.url || request, location.href);
+                const response = original.apply(this, args);
+                if (url.origin === location.origin && url.pathname === '/answer') {
+                    window.__deskRead = response.then(r => r.clone().text());
+                }
+                return response;
+            };
+        })()""")
         tab.goto(URL + "/")
         self.mount = tab.locator("#glyph-reader")
         if writer:
@@ -213,6 +227,11 @@ class Probe:
         x.locator("select").select_option("ids" if ids else "text")
         x.locator("textarea").fill(json.dumps(text) if ids else text)
 
+    def body(self, response):
+        assert response.url == URL + "/answer"
+        assert response.request.method == "POST"
+        return self.tab.evaluate("() => window.__deskRead").encode("utf8")
+
     def send(self, name, retain=None):
         t = perf_counter()
         with self.tab.expect_response(
@@ -220,7 +239,7 @@ class Probe:
         ) as event:
             self.click("submit")
         got = event.value
-        lines = [json.loads(row) for row in got.body().splitlines()]
+        lines = [json.loads(row) for row in self.body(got).splitlines()]
         if "result" not in lines[-1]:
             raise ValueError((name, lines[-1]))
         result = lines[-1]["result"]

@@ -23,13 +23,13 @@
     />
     <circle cx="12" cy="12" r="1" />
   </symbol>
-  <symbol id="reset" viewBox="0 0 24 24">
+  <symbol id="icon-reset" viewBox="0 0 24 24">
     <path d="M4 4v6h6m-6 0a8 8 0 1 1 1 7" />
   </symbol>
   <symbol id="down" viewBox="0 0 24 24">
     <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
   </symbol>
-  <symbol id="copy" viewBox="0 0 24 24">
+  <symbol id="icon-copy" viewBox="0 0 24 24">
     <rect x="8" y="8" width="12" height="13" rx="2" />
     <path d="M15 5V3H4v12h1" />
   </symbol>
@@ -75,7 +75,7 @@
       <nav>
         <button id="lang">中文</button>
         <button id="clear">
-          <svg><use href="#reset" /></svg><span data-t="clear"></span>
+          <svg><use href="#icon-reset" /></svg><span data-t="clear"></span>
         </button>
         <button id="back" hidden>
           <svg><use href="#chat" /></svg><span data-t="chat"></span>
@@ -117,6 +117,8 @@
           <button id="next" class="sample" hidden data-t="next"></button>
         </div>
         <div id="askbox"></div>
+        <input id="memoryfile" type="file" accept=".eqm" hidden />
+        <button id="resume" class="sample" hidden data-t="resume"></button>
         <div id="antecedent" hidden>
           <label
             ><input type="checkbox" id="follow" checked /><span
@@ -232,7 +234,7 @@
           <div class="caption">
             <span id="transcript"></span
             ><button id="copy">
-              <svg><use href="#copy" /></svg><span data-t="copy"></span>
+              <svg><use href="#icon-copy" /></svg><span data-t="copy"></span>
             </button>
           </div>
           <p class="fine" id="notes"></p>
@@ -245,6 +247,13 @@
           <div class="section-heading inspect">
             <h2 data-t="inspect"></h2>
             <select id="plane" aria-label="Glyph stream"></select>
+          </div>
+          <div id="focus-panel" hidden>
+            <div>
+              <button class="sample" id="toPeak"></button><span id="dot"></span>
+            </div>
+            <canvas width="200" height="54" id="positions"></canvas>
+            <p class="fine" id="focus-note"></p>
           </div>
           <div class="toolbar">
             <div id="legend"></div>

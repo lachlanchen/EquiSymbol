@@ -122,6 +122,14 @@ def test_cache_is_single_and_reader_is_explicit(monkeypatch):
     assert mixed.answer({"mode": "ask"}) == {"mode": "ask"}
 
 
+def test_shadow_controls_cannot_be_shadowed_by_svg_symbols():
+    import re
+
+    ids = re.findall(r'\bid="([^"]+)"', (visual.HERE / "lens.html").read_text())
+    assert len(ids) == len(set(ids))
+    assert {"copy", "reset", "submit", "focus-panel"}.issubset(ids)
+
+
 def test_browser_boundary():
     async def test():
         app = visual.application(w.Desk(), 8269)
