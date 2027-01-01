@@ -231,7 +231,7 @@ def glyph_grid():
         allchars,
         supply("gb2312"),
         supply("big5"),
-        sorted(bank),
+        sorted(ch for ch in bank if ch is not None),
     ):
         for ch in seq:
             if (
