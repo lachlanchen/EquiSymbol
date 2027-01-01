@@ -12,6 +12,10 @@ With both inputs pictured, it found the exact answer to **202 of 256 English que
 
 [![A Chinese question and answer with the original marks, model reading and highlighted passage](evidence/stream-v1/open-reading/examples/desktop-zh.png)](https://lachlan.lazying.art/EquiSymbol/read.html)
 
+**[Read Traditional Chinese · 讀繁體](https://lachlan.lazying.art/EquiSymbol/read-traditional.html)** · [How the two forms share one key](evidence/stream-v1/script-twins/) · [Phone view](evidence/stream-v1/script-twins/examples/phone-zh.png)
+
+A new camera recognizes 1,834 additional forms. The reader can compare 書 and 书 under one key and still return the spelling it saw. With both changes, exact answers rose from 60 to **134 of 246** on typeset questions and passages from DRCD development. The two earlier language panels changed by two answers each, up in English and down in simplified Chinese.
+
 ## More ways to read and write
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.

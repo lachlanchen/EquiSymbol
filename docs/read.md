@@ -12,6 +12,14 @@ Give the reader one paragraph and ask a question its words can answer. The answe
 
 Try asking *Where does the group meet on Friday?* about the English example. The question printed in the example asks about Tuesday. Compare the two highlights.
 
+## 繁體中文
+
+[開啟繁體版](https://lachlan.lazying.art/EquiSymbol/read-traditional.html)　[實際畫面與測試結果](../evidence/stream-v1/script-twins/)
+
+選「繁體」範例並按「查找答案」。把問題改成「大家下午去哪裡參觀？」再試一次。對照「原跡」和「模型辨讀」，就能看出圖中的字和模型讀到的字有沒有差異。「儲存雙層 EQR」會同時保留兩者。讀回時可將檔案放入原文欄，按「只讀取」檢查字形。繁體版會合併部分字形來理解原文，仍按畫面中的寫法回答。遇到一字多義，請核對原文。儲存離線版約需 75 MB。
+
+The [Traditional Chinese edition](https://lachlan.lazying.art/EquiSymbol/read-traditional.html) accepts all four input methods. The question reader compares forms such as 書 and 书 under the same key and keeps the original script in the answer. It adds 1,834 recognizable forms. Save offline from that edition to keep its camera. The Python instructions below continue to use the original camera.
+
 ## 中文用法
 
 第一次打开时会下载约 52 MB 的模型。点击 **中文** 切换界面。直接输入一段文字和问题就能用，也可以分别选用图片、字形文件或本模型的字形编号。图片宜选横排、单栏、清晰的一段文字。模型在当前设备上运行。
