@@ -98,7 +98,14 @@ class Decisions:
         prob = self.mix.float().sigmoid() * self.source.present[:, None]
         q = self.positions.float().softmax(-1)
         index = (self.source.addresses - 1).clamp_min(0)[:, None, :].expand_as(q)
-        assigned = torch.zeros_like(g).scatter_add_(2, index, q)
+        if q.shape[1] == 1:
+            assigned = (
+                torch.zeros_like(g, dtype=torch.float64)
+                .scatter_add_(2, index, q.double())
+                .float()
+            )
+        else:
+            assigned = torch.zeros_like(g).scatter_add_(2, index, q)
         return g, (1 - prob.unsqueeze(-1)) * g + prob.unsqueeze(-1) * assigned
 
     def nll(self, labels):

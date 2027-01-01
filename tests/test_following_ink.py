@@ -110,3 +110,76 @@ def test_long_reader():
     ) == letters.replace(b" ", b"")
     with pytest.raises(ValueError):
         list(runs.fields(b"\n", Identity()))
+
+
+def test_radius_and_endpoint():
+    from research.following_ink import certificate as cert
+
+    generator = torch.tensor([[0.1, 0.7, 0.2], [0.25, 0.25, 0.5]], dtype=torch.double)
+    mixed = torch.tensor([[0.2, 0.2, 0.6], [0.375, 0.25, 0.375]], dtype=torch.double)
+    ids = 1 + mixed.argmax(1, keepdim=True)
+    endpoints = cert.summary(mixed, generator, ids, ids * 0, ids * 0).tolist()
+    assert endpoints[0][6] == pytest.approx(4 / 9)
+    assert endpoints[1][6] == 0
+    for row in endpoints:
+
+        def issue(k):
+            return dict(
+                actions=[] if k == 1 else [k], stop="eos" if k == 1 else "limit"
+            )
+
+        result = cert.check([row], issue(int(row[0])), issue(int(row[8])))
+        assert result["changed"] and result["first_change"] == 0
+
+
+def test_no_later_term_can_mask_early_crossing():
+    from research.following_ink import certificate as cert
+
+    generator = torch.tensor(
+        [[0.0, 1.0, 0.0], [0.1, 0.7, 0.2], [0.0, 0.4, 0.6]], dtype=torch.double
+    )
+    mixed = torch.tensor(
+        [[0.1, 0.7, 0.2], [0.3, 0.3, 0.4], [0.1, 0.5, 0.4]], dtype=torch.double
+    )
+    ids = 1 + mixed.argmax(1, keepdim=True)
+    steps = cert.summary(mixed, generator, ids, ids * 0, ids * 0).tolist()
+    r = cert.check(
+        steps, dict(actions=[2, 3, 2], stop="limit"), dict(actions=[2, 2], stop="eos")
+    )
+    assert r["witness"] == r["first_change"] == 1
+    assert r["radius"] == pytest.approx(1 / 6)
+
+
+def test_reuse_an_actual_strip_and_unnamed_ink():
+    from research.following_ink import certificate as cert, study, bank, camera
+    from equisymbol.ink_translation.reading import Input
+    from pathlib import Path
+
+    if (
+        not study.initial.path("book").exists()
+        or not Path(study.CHECKPOINT / "tokenizer.json").exists()
+    ):
+        pytest.skip("Needs the local camera")
+    data = study.inventory()
+    pipe = Input(data)
+    table, report = bank.prepare(
+        data["grid"], study.c.read(study.pretrain("tokenizer.json"))
+    )
+    assert (
+        report["images"] == 8286 and report["shared"] == 95 and report["controls"] == 5
+    )
+    en = runs.English(table)
+    packet, props = camera.typed("A字B 123", b"A\x7fB 123", pipe)
+    assert props["status"] == "ready"
+    encoded = en.encode(pipe.inspect(packet).marks)
+    assert encoded.addresses[1] & 127 == 0
+    net = model.Writer(model.Shape(en.size, 32, 48, 2, 4, 2, 8, 16))
+    torch.manual_seed(23)
+    lines = [encoded, en.encode(b"Tuesday")]
+    full = cert.Record()
+    replies = write.write(net, pipe.ink, lines, trace=full, limit=7)
+    plain = write.write(net, pipe.ink, lines, mode="generate", limit=7)
+    for chain, x, y in zip(full.read(replies), replies, plain, strict=True):
+        cert.check(chain, x.record(), y.record())
+        if x.packet:
+            assert pipe.ink.reopen(x.packet) == list(x.actions)

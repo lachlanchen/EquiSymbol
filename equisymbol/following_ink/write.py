@@ -65,7 +65,7 @@ def write(net, ink, lines, *, mode="full", replace=None, limit=a.LIMIT, trace=No
         probability = added if mode == "full" else plain
         winner = torch.where(running, 1 + probability.argmax(-1), a.STOP)
         if trace is not None:
-            trace(step, page, result, winner, running)
+            trace(step, page, result, winner, running, plain, added)
         # The observer issues the only usable next-state inputs.
         mark = sheet(winner)
         ids.append(mark)
