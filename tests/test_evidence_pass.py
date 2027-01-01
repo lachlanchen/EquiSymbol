@@ -96,3 +96,53 @@ def test_publisher_unanswerable_label_blocks_plausible_answer():
     assert not sources.surface(
         row, "It is closed.", "b", "books", "en", "train", counts
     )
+
+
+def test_operating_decisions_and_article_intervals():
+    from research.evidence_pass import actions, grade, check
+
+    for label in ("en", "external", "retained_zh"):
+        rows = []
+        independent = []
+        gold = {}
+        c = dict(support=0.1, logMass=-1)
+        for j in range(20):
+            if label != "en" and j % 3 == 0 and not label.startswith("retained_"):
+                continue
+            pos = (j % 2 == 0) or label.startswith("retained_")
+            uid = str(j)
+            valid = j != 7
+            exposure = dict(
+                status="chosen" if valid else "unavailable",
+                support=0.05 if j % 3 == 1 else 0.25,
+                logMass=-0.6 if j % 4 == 2 else -1.5,
+            )
+            got = actions.actions(exposure, c)
+            exact = pos and j % 5 != 0 and valid
+            group = str(j if label == "external" else j // 4)
+            gold[uid] = dict(
+                yes=pos, lang="en", group=group, gold=["help"] if pos else []
+            )
+            row = dict(
+                uid=uid,
+                lang="en",
+                support=exposure["support"],
+                logMass=exposure["logMass"],
+                pair=str(j // 2),
+                p=str(j // 2),
+                group=group,
+                yes=pos,
+                valid=valid,
+                exact=exact,
+                decision=got,
+                latency_ms=12,
+            )
+            rows.append(row)
+            independent.append(
+                check.recount(dict(row, answer="help" if exact else "hi"), gold, c)
+            )
+        result = grade.report(rows, label)
+        assert not gold and result["policies"]["none"]["answers"] == 0
+        out = check.uncertainty(independent, label, result)
+        assert out["intervals"] == {"en": 16, "external": 12, "retained_zh": 4}[label]
+        assert out["maximum_error"] < 1e-12
