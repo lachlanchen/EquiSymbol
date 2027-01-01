@@ -127,3 +127,60 @@ def test_alphabet_needs_actual_rgba():
     })().catch(e=>{console.error(e);process.exitCode=1;});
     """)
     assert res == [-1, 10, 8287, [33, 127, 127]]
+
+
+def test_offline_and_malformed_packages(tmp_path):
+    from equisymbol.portable_writer import application
+    from io import BytesIO
+    import re
+    from base64 import b64decode
+
+    eye = tmp_path / "example.bin"
+    eye.write_bytes(bytes(301) + b"compact reader")
+    parts = application.header(
+        application.joined(b"let probe=1", dict(size=1), None), b"sample", "<&", False
+    )
+    data = BytesIO()
+    application.merge(data, parts, eye, eye)
+    html = data.getvalue().decode()
+    assert (
+        "@@" not in html
+        and "connect-src 'none'" in html
+        and "http" not in html.split("<style>")[1].split("</style>")[0]
+    )
+    records = re.findall(
+        r'<script type="application/octet-stream" data-part="(\w+)"[^>]*>([^<]+)</script>',
+        html,
+    )
+    assert [(k, b64decode(d)) for k, d in records] == [
+        (v, eye.read_bytes()) for v in ("reader", "writer")
+    ]
+    for file in ("desk.js", "desk-worker.js"):
+        subprocess.run(["node", "--check", str(application.UI / file)], check=True)
+    assert (
+        node("""
+    (async()=>{
+      try { await installWriter(Uint8Array.from([1]),{}, {size:1,sha:"bad"}); }
+      catch(e){console.log(JSON.stringify(e.message));}
+    })();
+    """)
+        == "Incorrect writer file."
+    )
+
+
+def test_paired_glyph_bound():
+    from research.portable_writer.calibrate import stats
+    from research.portable_writer.numeric import Parallel
+
+    x = np.zeros((2, 256), dtype="f4")
+    x[1, :128] = 1.0
+    x[1, 128:] = -0.5
+    w = np.vstack([x[1] * -1, x[1], x[0]])
+    ref = Parallel({"row.weight": w, "row.bias": np.zeros(3, dtype="f4")})
+    test = ref.linear("row", x)
+    assert np.array_equal(test[0], [0.0, 0.0, 0.0])
+    assert np.allclose(test[1], [-160, 160, 0], atol=0.01)
+    probe = stats(x @ w.T, test)
+    assert probe["certified"] == 1 and probe["changed"] == 0
+    probe = stats(x @ w.T, -test)
+    assert probe["certified"] == 0 and probe["changed"] == 1

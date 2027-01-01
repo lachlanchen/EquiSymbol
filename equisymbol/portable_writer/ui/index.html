@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Ink Desk · EquiSymbol</title>
+<style>@@STYLE@@</style></head>
+<body>
+<header><div class="brand"><span class="seal" aria-hidden="true">言</span><b>EquiSymbol</b><span class="loc">Ink Desk</span></div>
+<div class="headtools"><span class="local"><i></i><span data-zh="本机运行">On this device</span></span><button class="plain" id="lang" lang="zh">中文</button></div></header>
+<main>
+<div class="intro"><div><h1 data-zh="从原文到字形">Read in ink</h1>
+<p data-zh="输入文字或打开一页图片，查看笔画、查询原文或将英文翻译成中文。">Type or open a page. Inspect the marks, ask about the passage or translate English into Chinese.</p></div>
+<details class="about"><summary data-zh="使用说明">How to use</summary>
+<p data-zh="适合清晰的单栏横排印刷文字。打开图片、已存字流、文本文件或编码数组。也可以直接粘贴图片。">Use clear horizontal print in a single column. Paste an image or open a photo, a saved strip, plain text or a JSON array of token IDs.</p>
+<p data-zh="提问和原文使用相同语言。答案摘自原文，即使原文没有答案，也可能选出错误片段。">Ask in the language of the source. An answer quotes a chosen span. The reader can select an unrelated span when the answer is absent.</p>
+<p data-zh="翻译为试验功能。请核对姓名、否定词和数字。每个字先写成图，再按图续写。保存的 EQR 同时包含原图和识别结果。">Check names, numbers and negations before using a translation. Each predicted image is read back before the next step. EQR saves the source marks and the reading together.</p>
+</details>
+</div>
+<nav aria-label="Task" id="actions">
+<button data-op="translate" aria-pressed="true" data-zh="英译中">Translate</button>
+<button data-op="answer" aria-pressed="false" data-zh="原文问答">Ask the page</button>
+<button data-op="read" aria-pressed="false" data-zh="读取字流">Read glyphs</button>
+</nav>
+<div class="layout">
+<section class="panel input">
+<div class="row"><h2 data-zh="原文">Source</h2><button id="clear" class="plain end" data-zh="清空">Clear</button></div>
+<div class="sheet" id="sheet">
+<textarea rows="4" id="text" spellcheck="false" aria-label="Source passage" placeholder="Type a passage or drop a page here"></textarea>
+<div class="attached" id="file_view" hidden><img id="preview" alt=""><span id="file_name"></span></div>
+</div>
+<div class="row files"><input hidden type="file" id="file" accept=".txt,.json,.eqg,.eqr,image/*"><button id="attach" data-zh="打开文件">Open file</button><button id="example" class="plain" data-zh="英文图片示例">Try a printed page</button></div>
+<div id="asking" hidden>
+<label for="question" data-zh="用原文的语言提问">Question in the same language</label>
+<textarea id="question" rows="2" spellcheck="false" placeholder="Ask for a detail from the passage"></textarea>
+<div class="row files"><input hidden type="file" id="qfile" accept=".txt,.json,.eqg,.eqr,image/*"><button id="qattach" data-zh="打开问题文件">Open question</button><button id="qclear" class="plain" data-zh="清空问题">Clear question</button></div>
+<label id="checkline" hidden><input id="proof" type="checkbox"> <span data-zh="试验性证据检查，可能判断有误">Flag weak evidence · experimental</span></label>
+</div>
+<div class="launch"><button class="run" id="run" disabled><span id="run_name">Translate to Chinese</span> <span aria-hidden="true">→</span></button><span id="status" role="status">Loading the reader…</span></div>
+<div id="view" hidden>
+<div class="row"><h3 data-zh="原始笔画">Original marks</h3><span class="end small" id="letters"></span></div>
+<div class="paper" id="original"></div>
+<div class="row"><h3 data-zh="识别字形">Reading</h3><button id="inspect" class="plain end" aria-expanded="false" data-zh="逐字检查">Inspect a mark</button></div>
+<div id="proposed" class="paper"></div>
+<div id="magnifier" hidden>
+<div class="row"><button id="back" aria-label="Previous glyph">‹</button><canvas id="rawCell" width="96" height="96"></canvas><canvas id="keyCell" width="96" height="96"></canvas><button id="next" aria-label="Next glyph">›</button>
+<span class="small" id="cursor"></span></div>
+<input id="slot" type="range" min="1" max="1" value="1" aria-label="Mark number">
+<div class="row"><input id="newCell" aria-label="New reading" autocomplete="off"><button id="apply" data-zh="更改识别字形">Edit reading</button></div>
+<p class="small" data-zh="只更改一个字的识别结果。原始图像保留，可保存新的字流。">Only the reading changes. The original crop stays in the saved pair.</p></div>
+<p id="readback" class="reading" dir="auto"></p>
+<div class="row"><button class="plain" id="saveInput" data-zh="保存原文 EQR">Save source EQR</button><button class="plain" id="saveInk" data-zh="原图 EQG">Original EQG</button><button class="plain" id="saveReading" data-zh="识别 EQG">Reading EQG</button></div>
+<p class="small" id="questionInk" hidden></p>
+</div>
+</section>
+<section class="panel result" aria-label="Output">
+<div class="row"><h2 id="answerHeading" data-zh="输出字流">Written glyphs</h2><span id="size" class="small end"></span></div>
+<div id="empty">
+<div class="diagram" aria-hidden="true"><span>字</span><span class="dash"></span><span>形</span></div>
+<p id="prompt"></p></div>
+<div id="out" hidden><div id="answer" class="paper"></div>
+<p id="warning" role="alert" hidden></p>
+<div id="rawReply" hidden><h3 data-zh="原始图像">From the original</h3><div class="paper" id="cut"></div></div>
+<p class="reading" id="plain" dir="auto"></p>
+<div id="buttons" hidden>
+<div class="row"><button id="reuse" data-zh="作为原文继续提问">Ask about this</button><button id="copy" data-zh="复制文字">Copy text</button></div>
+<div class="row saves"><button class="plain" id="save" data-zh="保存 EQR">Save EQR</button><button class="plain" id="saveEQG" data-zh="字流 EQG">Glyphs EQG</button><button class="plain" id="savePNG" data-zh="字形图片">Save PNG</button></div></div>
+<p id="metrics" class="small"></p><details id="steps"><summary data-zh="查看处理记录">Reading details</summary><pre id="trace"></pre></details></div>
+<p id="advice" class="small"></p>
+</section>
+</div>
+<footer><span>EquiSymbol · Ink Desk</span><details><summary data-zh="模型与来源">Models &amp; sources</summary><pre id="about">@@NOTICE@@</pre></details></footer>
+</main>
+<script type="application/octet-stream" id="code">@@WORKER@@</script>
+<script type="application/octet-stream" id="exampleData">@@EXAMPLE@@</script>
+@@PACKETS@@
+<script>@@SCRIPT@@</script>
+</body></html>

@@ -1,0 +1,521 @@
+:root {
+  color-scheme: light;
+  --ink: #152f32;
+  --quiet: #536965;
+  --paper: #f5f3ea;
+  --teal: #135e59;
+  --soft: #d7dfd4;
+  --clay: #a33823;
+  --warm: #fffdf8;
+  font:
+    16px/1.52 "Avenir Next",
+    "Segoe UI",
+    "Noto Sans CJK SC",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+header,
+main {
+  width: min(1160px, 92vw);
+  margin: auto;
+}
+header,
+footer,
+.brand,
+.headtools,
+.local,
+.row,
+.intro,
+.launch,
+nav,
+.diagram {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+.intro {
+  justify-content: space-between;
+}
+header {
+  height: 78px;
+  border-bottom: 1px solid #b6c3b3;
+}
+footer {
+  margin: 23px 0 48px;
+  font-size: 0.81rem;
+  color: var(--quiet);
+  align-items: flex-start;
+  gap: 2em;
+}
+footer details {
+  max-width: 69%;
+}
+.brand {
+  gap: 13px;
+  font-size: 1.21rem;
+  letter-spacing: -0.04em;
+}
+.seal {
+  background: #ae3a25;
+  color: white;
+  line-height: 35px;
+  width: 35px;
+  text-align: center;
+  border-radius: 3px;
+  font:
+    600 24px/35px "Noto Serif CJK TC",
+    serif;
+}
+.loc {
+  font:
+    italic 1.17rem Georgia,
+    serif;
+  border-left: 1px solid #a4b4ac;
+  padding-left: 13px;
+  letter-spacing: 0;
+}
+.headtools {
+  gap: 21px;
+}
+.local {
+  font-size: 0.83rem;
+  color: var(--quiet);
+  gap: 8px;
+}
+.local i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #158665;
+}
+.intro {
+  margin: 36px 0 23px;
+  gap: 2em;
+  align-items: flex-start;
+  position: relative;
+}
+h1,
+h2,
+.reading,
+#empty p {
+  font-family: Georgia, "Noto Serif CJK SC", serif;
+}
+h1 {
+  font-size: clamp(2.3rem, 4.3vw, 3.8rem);
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+  font-weight: 500;
+}
+.intro p {
+  margin-top: 10px;
+  color: var(--quiet);
+  max-width: 48em;
+}
+summary {
+  color: var(--teal);
+  cursor: pointer;
+  font-weight: 600;
+}
+details.about {
+  font-size: 0.9rem;
+  padding-top: 1em;
+  flex: none;
+}
+details.about[open] {
+  background: var(--warm);
+  border: 1px solid var(--soft);
+  border-radius: 10px;
+  box-shadow: 0 9px 30px #142d281a;
+  padding: 1.3em;
+  position: absolute;
+  max-width: min(100%, 400px);
+  right: 0;
+  z-index: 2;
+}
+nav {
+  gap: 6px;
+  margin-bottom: 17px;
+}
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+}
+button {
+  background: transparent;
+  border: 1px solid #b8ccc4;
+  border-radius: 7px;
+  font-size: 0.89rem;
+  line-height: 1.31;
+  padding: 0.66em 0.95em;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--teal);
+}
+button.plain {
+  border: 0;
+  padding: 0.64em 0.2em;
+}
+button:hover {
+  background: #e6eee4;
+}
+button.plain:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+nav button {
+  border-radius: 20em;
+  color: var(--quiet);
+  padding: 0.66em 1.42em;
+  border-color: #bccbbf;
+}
+nav [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid #d37642;
+  outline-offset: 2px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.panel {
+  min-width: 0;
+  border-radius: 14px;
+  background: var(--warm);
+  border: 1px solid var(--soft);
+  padding: clamp(17px, 2vw, 29px);
+  box-shadow: 0 3px 9px #142d2805;
+}
+.row {
+  flex-wrap: wrap;
+  gap: 7px 15px;
+}
+h2 {
+  font-weight: 500;
+  font-size: 1.55rem;
+  letter-spacing: -0.014em;
+}
+h3,
+.small,
+#checkline,
+#status,
+footer,
+.files {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+h3 {
+  margin: 1em 0 0.8em;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.end {
+  margin-left: auto;
+}
+#text,
+#question,
+.attached {
+  margin: 15px 0 10px;
+  padding: 13px 15px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #bbc9c0;
+  line-height: 1.6;
+  background: white;
+}
+textarea {
+  display: block;
+  resize: vertical;
+  font-size: 1.04rem;
+}
+#text {
+  min-height: 146px;
+}
+.attached {
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--quiet);
+  font-size: 0.8rem;
+  min-height: 87px;
+}
+#preview {
+  display: block;
+  max-height: 15em;
+  max-width: 100%;
+  margin: 3px auto 0.6em;
+  object-fit: contain;
+}
+#sheet.hover {
+  outline: 3px dashed #af5d25;
+}
+#asking {
+  margin-top: 18px;
+}
+label {
+  display: block;
+  font-size: 0.92rem;
+}
+#checkline {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+}
+.launch {
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+button.run {
+  font-size: 0.98rem;
+  padding: 0.91em 1.2em;
+  display: flex;
+  gap: 24px;
+  background: var(--teal);
+  color: white;
+  border: 0;
+}
+.run:hover {
+  background: #19433f;
+}
+#status,
+.small,
+#empty {
+  color: var(--quiet);
+}
+#status {
+  flex: 1 1 132px;
+  overflow-wrap: anywhere;
+}
+#status[role="alert"] {
+  color: var(--clay);
+}
+.result {
+  display: flex;
+  flex-direction: column;
+}
+#empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  flex: 1;
+}
+.diagram {
+  gap: 11px;
+  margin-bottom: 18px;
+}
+.diagram span:not(.dash) {
+  display: block;
+  border: 1px solid #afc3b7;
+  border-radius: 4px;
+  font:
+    31px/57px "Noto Serif CJK TC",
+    serif;
+  text-align: center;
+  width: 58px;
+  background:
+    linear-gradient(90deg, transparent 49%, #d9e3d8 49.8%, transparent 52%),
+    linear-gradient(0deg, transparent 49%, #d9e3d8 49.8%, transparent 52%);
+  color: #386a61;
+}
+.diagram .dash {
+  height: 1px;
+  width: 36px;
+  background: #8dab9d;
+}
+#empty p {
+  max-width: 22em;
+  text-align: center;
+  font-size: 1.08rem;
+}
+#view {
+  margin-top: 22px;
+  border-top: 1px solid var(--soft);
+}
+.paper {
+  border: 1px solid #dde5da;
+  background: white;
+  border-radius: 5px;
+  overflow: auto;
+  max-height: 260px;
+  padding: 12px 10px;
+  min-height: 52px;
+}
+.paper canvas {
+  display: block;
+  width: 100%;
+}
+.result .paper {
+  margin: 18px 0;
+}
+.reading {
+  font-size: 1.17rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 14px 0;
+}
+#plain {
+  font-size: 1.54rem;
+}
+.saves {
+  margin-top: 9px;
+}
+#warning {
+  padding: 8px 10px;
+  font-size: 0.92rem;
+  color: var(--clay);
+  border-left: 3px solid var(--clay);
+  background: #fbf0e6;
+}
+#metrics,
+#steps,
+#questionInk {
+  margin: 10px 0;
+}
+#steps {
+  font-size: 0.81rem;
+}
+#advice {
+  margin-top: auto;
+  padding-top: 19px;
+  border-top: 1px solid var(--soft);
+}
+#magnifier {
+  background: #eff3ea;
+  border-radius: 8px;
+  margin-top: 10px;
+  padding: 13px;
+}
+#magnifier canvas {
+  width: min(75px, 15vw);
+  height: auto;
+  image-rendering: pixelated;
+  background: white;
+  border: 1px solid #bccbbc;
+}
+#slot {
+  accent-color: var(--teal);
+  width: 100%;
+  margin: 12px 0;
+}
+#newCell {
+  width: 3.5em;
+  font-size: 1.1rem;
+  text-align: center;
+}
+#magnifier p {
+  margin-top: 8px;
+}
+pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-height: 22em;
+  overflow: auto;
+  font-size: 0.8rem;
+  line-height: 1.43;
+}
+@media (max-width: 790px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  header {
+    height: 59px;
+  }
+  .loc,
+  .local {
+    display: none;
+  }
+  .intro {
+    margin: 18px 0 15px;
+    gap: 9px;
+    flex-direction: column;
+  }
+  .intro p {
+    font-size: 0.92rem;
+  }
+  .about[open] {
+    position: static !important;
+  }
+  details.about {
+    padding: 0;
+  }
+  .row {
+    gap: 6px 10px;
+  }
+  nav {
+    gap: 4px;
+    margin-bottom: 11px;
+    flex-wrap: wrap;
+  }
+  nav button {
+    padding: 0.65em 0.89em;
+    font-size: 0.83rem;
+  }
+  #text {
+    min-height: 111px;
+  }
+  .launch {
+    margin-top: 13px;
+  }
+  #plain {
+    font-size: 1.28rem;
+  }
+  .result .paper {
+    margin: 10px 0;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+  .paper {
+    max-height: 182px;
+    padding: 8px;
+  }
+  #empty {
+    min-height: 148px;
+  }
+  .diagram {
+    margin: 10px 0;
+  }
+  #empty p {
+    font-size: 1rem;
+  }
+  button.plain {
+    font-size: 0.83rem;
+  }
+  footer {
+    gap: 1em;
+  }
+  .saves {
+    gap: 5px 11px;
+  }
+}
