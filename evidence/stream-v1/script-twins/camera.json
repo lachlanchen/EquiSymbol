@@ -1,0 +1,485 @@
+{
+  "added_floats": 193,
+  "bindings": {
+    "equisymbol/line_alphabet.py": "d3a325e8df3474b7bd31c07b6235ca2883bfb001ff61bcafeec93575997cde2e",
+    "equisymbol/line_encoder.py": "11330d20354bafa0f98727c1c58e0f1aa16c3d88a71e947e72d2fd72ae42d982",
+    "equisymbol/paired_type.py": "3fd990935767d8e00949420f2250cc05c68b4d17edbd8408f162944d4534cbe4",
+    "equisymbol/script_twins/__init__.py": "3a3b0d015cd0ab9f3d7b09b952a095574476006939a240d2ad03cad41838a44e",
+    "equisymbol/script_twins/addresses.py": "0e1c79506081cdcf0290a6375cfbfb0c4f328eb56f3af7480aa693947acde04c",
+    "equisymbol/script_twins/vision.py": "1d0d70fef432fc17ac29cc1735586ebdbd55badd6168faa97c6e463fb5cd55ce",
+    "equisymbol/visual_grid.py": "7104d8d70368f352d728e8787e6a96087c9f82d9ce56ece1c3eb488e40676617",
+    "equisymbol/visual_terms.py": "99dc16f0fdc6289388158622f533e660767facc71aadb7b6be3dc29e444fde94",
+    "evidence/stream-v1/open-reading/camera.json": "a45b2567195312d02d163d975b3788dc5bd570e526e277ea319605454065820d",
+    "evidence/stream-v1/open-reading/export.json": "eda99c37b64d9e3af0afbb51c9d6135ec9b86a9e61093a85f34950ab5232c3ee",
+    "evidence/stream-v1/open-reading/python.json": "0937ba9850e7cc8f9d817ddd246a62c2d9ba1a7375fee674bc5218914e7f0321",
+    "evidence/stream-v1/open-reading/score.json": "d7b79d17889ef715159037a5bd0fe3e534e0bdda949fe1103b9ed34f5fba5b06",
+    "evidence/stream-v1/open-reading/strips.json": "d988c6e595768dac9d39b663adbbe845aa74e9e720b55a298e3e3d2890aa9f0f",
+    "evidence/stream-v1/script-twins/protocol.md": "165fc514663a93ec9a1996cc81f9b1aeac753ef345a9ec3bce7ed2dbdbfbf5ef",
+    "evidence/stream-v1/script-twins/strips.json": "6a2cf796af0471c16f52d7a6506700a8cc4aee995235521894b8ecf65e45526d",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "models/glyph-stream/tiles/palette.bin": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/open_reading/camera.py": "2a154417f93407e0bcbb23fe51efd0ab7757c9774dc37ea8380f7b460ec5bd62",
+    "research/open_reading/lines.py": "b2f76e0ed54c23adf96d034d8b9f5964082e9e0c4cdc81c45a55149bddbae2f7",
+    "research/open_reading/study.py": "0e8005a9ef9433181432896c3bcf9f8d6f12913b44ce72796f1a82ce78182692",
+    "research/paired_type/learning.py": "51703c86647874d7c8310f143c4030c67b48b5564ceb7dfe1d19a381592bfeca",
+    "research/paired_type/loss.py": "9e84f66755d869f7c241eece9d01c92cd440f7b32b0fb44b678a8d9ca3198e23",
+    "research/paired_type/material.py": "93d647346b3359477daa6cd9b2b63f273bab9cb8995cf34187603d6108752c8b",
+    "research/printed_lines/learning.py": "1f20760fa24f325c701e57f533bdd4ad2382890388c812f38d10bf080ce2b50a",
+    "research/printed_lines/strips.py": "a220654c7477242ef2c6c2c2014de2614d475997f07550dff8c30a281ab9ba52",
+    "research/script_twins/__init__.py": "40ea3302f48e866cccbe7dfd2a4840f6f655121081da1a1c3a27d67e01ef5c78",
+    "research/script_twins/fit.py": "cd0a700b929da0ebd468cb11b8dde79b77f59c7c08e71492c1cd7a1a658a48e3",
+    "research/script_twins/inventory.py": "decc6676e5eab06741db5d6099c474303ec4e28902a08982e260f26c55b4d1d5",
+    "research/script_twins/lines.py": "4e57ce9704d2ae542fcdbc77ef47c4a53ccb15d51bfd91c6a3cbb3935d651c2a",
+    "research/script_twins/objective.py": "33f7cc70c13d46bdfb9eebd31446f04db2b9e47b953911c5aae9a46b6b71a2e7",
+    "research/script_twins/reserve.py": "629bffc576e83e77de89b6b202b2d189b3b4a2fbea09d55f80cac1bf11953002",
+    "research/script_twins/study.py": "a53c8d73a7d169bbb217d4c0606991a1e3cecf4e33a2ac05b116fe198b080ded",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "tests/test_script_twins.py": "ce475a8f7eb2f4b02c0a16dd004f1226562b23b3d572e21ec769905a36d735b7"
+  },
+  "board": {
+    "allocated": 12884901888,
+    "boundary": [
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 858658076751,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798832440.151722
+      },
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 858697542433,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798832603.0131874
+      }
+    ],
+    "device": "NVIDIA GeForce RTX 4090 D",
+    "joules": 39465.682,
+    "reserved": 12931039232
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 159.092641,
+    "invocation": "3c211e5b24e64e82989652df20dcd9dd",
+    "memory.max": "8589934592",
+    "memory.peak": "5390798848",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 2327264,
+    "wall_s": 162.94297593832016
+  },
+  "diagnostics": "First 24 practice strips in each group, with both scripts read in their own forms.",
+  "draws": 786432,
+  "files": {
+    "eye.safetensors": "3bf693f78c8600cf4ab2c65459620b6fee2b81a86d22e3788ad3648ce10e2f1a"
+  },
+  "history": [
+    {
+      "fit": {
+        "adapted": {
+          "cer": 0.0047169811320754715,
+          "edits": 2,
+          "exact": 22,
+          "marks": 424,
+          "n": 24,
+          "proposed": 424
+        },
+        "coverage": {
+          "cer": 0.034722222222222224,
+          "edits": 20,
+          "exact": 13,
+          "marks": 576,
+          "n": 24,
+          "proposed": 576
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 892,
+          "n": 24,
+          "proposed": 892
+        },
+        "loss": 0.04187146946787834,
+        "simplified": {
+          "cer": 0.002564102564102564,
+          "edits": 1,
+          "exact": 23,
+          "marks": 390,
+          "n": 24,
+          "proposed": 390
+        }
+      },
+      "learning_rate": 0.0002444967107680059,
+      "mean": 0.34471027767358464,
+      "norm_peak": 12.10202407836914,
+      "step": 1024,
+      "wall_s": 15.779798325151205
+    },
+    {
+      "fit": {
+        "adapted": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 424,
+          "n": 24,
+          "proposed": 424
+        },
+        "coverage": {
+          "cer": 0.005208333333333333,
+          "edits": 3,
+          "exact": 21,
+          "marks": 576,
+          "n": 24,
+          "proposed": 576
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 892,
+          "n": 24,
+          "proposed": 892
+        },
+        "loss": 0.012966057285666466,
+        "simplified": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 390,
+          "n": 24,
+          "proposed": 390
+        }
+      },
+      "learning_rate": 0.0002210509747231349,
+      "mean": 0.0296529788170119,
+      "norm_peak": 6.539883136749268,
+      "step": 2048,
+      "wall_s": 15.412016212940216
+    },
+    {
+      "fit": {
+        "adapted": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 424,
+          "n": 24,
+          "proposed": 424
+        },
+        "coverage": {
+          "cer": 0.005208333333333333,
+          "edits": 3,
+          "exact": 21,
+          "marks": 576,
+          "n": 24,
+          "proposed": 577
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 892,
+          "n": 24,
+          "proposed": 892
+        },
+        "loss": 0.006795073859393597,
+        "simplified": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 390,
+          "n": 24,
+          "proposed": 390
+        }
+      },
+      "learning_rate": 0.00018284729818691614,
+      "mean": 0.016655606695621827,
+      "norm_peak": 8.051268577575684,
+      "step": 3072,
+      "wall_s": 15.504474356770515
+    },
+    {
+      "fit": {
+        "adapted": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 424,
+          "n": 24,
+          "proposed": 424
+        },
+        "coverage": {
+          "cer": 0.003472222222222222,
+          "edits": 2,
+          "exact": 22,
+          "marks": 576,
+          "n": 24,
+          "proposed": 576
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 892,
+          "n": 24,
+          "proposed": 892
+        },
+        "loss": 0.004283269867300987,
+        "simplified": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 390,
+          "n": 24,
+          "proposed": 390
+        }
+      },
+      "learning_rate": 0.00013607790026064556,
+      "mean": 0.009557697527952769,
+      "norm_peak": 3.4666354656219482,
+      "step": 4096,
+      "wall_s": 15.650979842990637
+    },
+    {
+      "fit": {
+        "adapted": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 424,
+          "n": 24,
+          "proposed": 424
+        },
+        "coverage": {
+          "cer": 0.001736111111111111,
+          "edits": 1,
+          "exact": 23,
+          "marks": 576,
+          "n": 24,
+          "proposed": 576
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 892,
+          "n": 24,
+          "proposed": 892
+        },
+        "loss": 0.002447801874950528,
+        "simplified": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 390,
+          "n": 24,
+          "proposed": 390
+        }
+      },
+      "learning_rate": 8.832336965862159e-05,
+      "mean": 0.004472826310689015,
+      "norm_peak": 4.6141886711120605,
+      "step": 5120,
+      "wall_s": 15.507840361446142
+    },
+    {
+      "fit": {
+        "adapted": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 424,
+          "n": 24,
+          "proposed": 424
+        },
+        "coverage": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 576,
+          "n": 24,
+          "proposed": 576
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 892,
+          "n": 24,
+          "proposed": 892
+        },
+        "loss": 0.0010013158898800611,
+        "simplified": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 390,
+          "n": 24,
+          "proposed": 390
+        }
+      },
+      "learning_rate": 4.7323969710917644e-05,
+      "mean": 0.00285958572681011,
+      "norm_peak": 2.5920214653015137,
+      "step": 6144,
+      "wall_s": 15.408505907282233
+    },
+    {
+      "fit": {
+        "adapted": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 424,
+          "n": 24,
+          "proposed": 424
+        },
+        "coverage": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 576,
+          "n": 24,
+          "proposed": 576
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 892,
+          "n": 24,
+          "proposed": 892
+        },
+        "loss": 0.0006914652767591178,
+        "simplified": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 390,
+          "n": 24,
+          "proposed": 390
+        }
+      },
+      "learning_rate": 1.972506260557233e-05,
+      "mean": 0.0019592855242365204,
+      "norm_peak": 2.3275461196899414,
+      "step": 7168,
+      "wall_s": 15.637348664924502
+    },
+    {
+      "fit": {
+        "adapted": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 424,
+          "n": 24,
+          "proposed": 424
+        },
+        "coverage": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 576,
+          "n": 24,
+          "proposed": 576
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 892,
+          "n": 24,
+          "proposed": 892
+        },
+        "loss": 0.0006872554658912122,
+        "simplified": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 24,
+          "marks": 390,
+          "n": 24,
+          "proposed": 390
+        }
+      },
+      "learning_rate": 1e-05,
+      "mean": 0.0015243754018285927,
+      "norm_peak": 1.1301411390304565,
+      "step": 8192,
+      "wall_s": 15.453370206058025
+    }
+  ],
+  "initial": {
+    "adapted": {
+      "cer": 0.12735849056603774,
+      "edits": 54,
+      "exact": 2,
+      "marks": 424,
+      "n": 24,
+      "proposed": 425
+    },
+    "coverage": {
+      "cer": 0.4895833333333333,
+      "edits": 282,
+      "exact": 0,
+      "marks": 576,
+      "n": 24,
+      "proposed": 576
+    },
+    "english": {
+      "cer": 0.0,
+      "edits": 0,
+      "exact": 24,
+      "marks": 892,
+      "n": 24,
+      "proposed": 892
+    },
+    "loss": 3.1944968700408936,
+    "simplified": {
+      "cer": 0.0,
+      "edits": 0,
+      "exact": 24,
+      "marks": 390,
+      "n": 24,
+      "proposed": 390
+    }
+  },
+  "initial_parameters": "b231587ae71bbe8ed3f06b537649f9d28a8ab8f7be28893c0ae2d09e3d889d3f",
+  "order": "5a5ad60300217dc054a796841b9159665077a577ae5f495d643c82a2fdf66178",
+  "order_seed": 30270207,
+  "original": "d988c6e595768dac9d39b663adbbe845aa74e9e720b55a298e3e3d2890aa9f0f",
+  "parameters": {
+    "camera": 2019967,
+    "extension": 36863,
+    "shared": 1983104
+  },
+  "parent": "a45b2567195312d02d163d975b3788dc5bd570e526e277ea319605454065820d",
+  "parent_parameters": {
+    "camera": 2019774,
+    "extension": 36670,
+    "shared": 1983104
+  },
+  "reload_max": 0.0,
+  "reservation": "4f1fa5c62c0ad5769b45ca0fb334cd14a79be3fe365f7000cc0b706ced303bc2",
+  "seed": 30270208,
+  "stage": "camera",
+  "storage": 1657770903,
+  "strips": "6a2cf796af0471c16f52d7a6506700a8cc4aee995235521894b8ecf65e45526d",
+  "terminal_parameters": "da3ae401b47cc25f1d72589ac31f2328650b7be23a5ac5fd7d7dc9c4102a0c81",
+  "updates": 8192,
+  "verified": true
+}
