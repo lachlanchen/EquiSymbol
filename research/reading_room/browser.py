@@ -60,6 +60,9 @@ def sources():
                 for k in (
                     "reading_room",
                     "read_cells",
+                    "aligned",
+                    "unified_answers",
+                    "workbook_models",
                     "glance",
                     "paragraphs",
                     "questions",
@@ -76,6 +79,8 @@ def sources():
             "equisymbol/paired_stream.py",
             "equisymbol/local_glance.py",
             "equisymbol/stream_camera.py",
+            "equisymbol/responsive_page.py",
+            "equisymbol/turn_reader.py",
             "equisymbol/page_packets.py",
             "equisymbol/paragraph_png.py",
             "equisymbol/glyphs.py",
@@ -337,6 +342,38 @@ def run(d, root, docs, books):
         record = quoted(d, root, lang + "-after", included)
         assert rows[-1]["proposed"] == record["cells"]["page"]
         use[lang] = record
+        # Reopen both layers in the main reader. Its decision must be
+        # unchanged. Quote evidence now has to come from the first layer.
+        d.click("clear")
+        d.box("model").select_option("unified")
+        d.attach("paper", pair, "eqr")
+        d.type("askbox", pack["ask"][0])
+        reading = paper.wire(d)["result"]
+        seen = quoted(d, root, lang + "-both", reading)
+        assert (
+            reading["input"] == "paired"
+            and reading["locations"] == included["locations"]
+        )
+        assert seen["cells"]["answer"] == record["cells"]["answer"]
+        assert seen["cells"]["page"] == before["observed"]
+        assert seen["cells"].get("view", before["observed"]) == before["proposed"]
+        assert reading["changed"] == paired["changed"]
+        saved, steps = unpack(reading)
+        for i, spot in enumerate(reading["locations"]):
+            left, right = spot["start"], spot["stop"]
+            raw_cells = steps["page"].cells[left:right]
+            proposed_cells = steps.get("view", steps["page"]).cells[left:right]
+            field = "original" if spot["kind"] == "quote" else "operand" + str(i + 1)
+            if raw_cells != proposed_cells:
+                assert steps[field].cells == raw_cells
+        seen["locations"] = reading["locations"]
+        for key in ("answer", "question", "original", "operand1", "operand2"):
+            if key not in steps:
+                continue
+            for label, ext in (("packet", "eqg"), ("png", "png")):
+                blob = saved[reading["strips"][key][label]]
+                (root / f"{lang}-both-{key}.{ext}").write_bytes(blob)
+        use[lang + "_both"] = seen
         # Compare asking directly, keeping the original uncut page and question.
         start(d, "unified", raw)
         source(d, "askbox", q)

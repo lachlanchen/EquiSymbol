@@ -12,7 +12,16 @@ from time import perf_counter
 
 from aiohttp import web
 from PIL import Image
-from . import across, glance, paragraphs, questions, server, visual, workbook as w
+from . import (
+    across,
+    aligned,
+    glance,
+    paragraphs,
+    questions,
+    server,
+    visual,
+    workbook as w,
+)
 from .desk import BadInput, check
 from .. import glass_stream
 
@@ -158,6 +167,8 @@ class Desk(across.Desk, glance.Desk):
             return super().answer(row, pulse, cancel)
         if row.get("reader") == KEY:
             result = self.receive(row, pulse, cancel)
+        elif aligned.supplied(row):
+            result = aligned.answer(self, row, pulse, cancel)
         else:
             result = super().answer(row, pulse, cancel)
         check(cancel)
@@ -188,6 +199,10 @@ def script():
         (
             "  function pairOf(r, key) {",
             '  function pairOf(r, key) {\n    if (r?.reader==="transcribe") return marks.pair(r,key);',
+        ),
+        (
+            'r?.reader !== "printed"',
+            '!(r?.reader==="printed" || (["values","unified"].includes(r?.reader) && (r?.input==="paired" || r?.question_input==="paired")))',
         ),
         ("    across.clear();", "    across.clear();\n    marks.clear();"),
         (

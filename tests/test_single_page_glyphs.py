@@ -134,3 +134,53 @@ def test_two_visual_streams_one_file(tmp_path, monkeypatch):
     r.save(tmp_path / "saved")
     assert eye.read(tmp_path / "saved/both.eqr").paired == pair.eqr
     assert eye.desk.engine is None
+
+
+def test_questions_use_right_layer_and_keep_left_crop(monkeypatch):
+    from types import SimpleNamespace
+    from equisymbol.day import aligned
+    from equisymbol.paired_stream import PairedStrip
+    from equisymbol.reading_session import _Fixed
+    from equisymbol.visible_reply import Carrier
+    from radial.ilm.tokens import lexicon
+
+    monkeypatch.setattr(room, "camera", never)
+    eye = read_cells.Eye()
+    a, b, c, d = (eye.read(x).proposed for x in ("aO", "a0", "Q", "?"))
+    src = PairedStrip(a.ink, b.ink)
+    q = PairedStrip(c.ink, d.ink)
+
+    class Fake:
+        def open(self, incoming):
+            assert incoming == b.eqg
+            return SimpleNamespace(n=2, photo=False, field=_Fixed(b.ink, b.ink))
+
+        def read(self, paper, question):
+            assert question == d.eqg
+            ask = Carrier.receive(lexicon(), question).ink
+            return None, SimpleNamespace(question=ask, original=paper.field), None
+
+    _, v, cap = aligned.Aligned(Fake()).read(src.observation(), q.observation())
+    assert cap.stream(0, 1) == c.ink
+    assert v.original.stream(0, 2) == a.ink
+    assert v.original.stream(0, 2, proposed=True) == b.ink
+    assert v.original.stream(1, 2) == a.select(1, 2).ink
+    assert v.original.region(1, 2) == src.observation().region(1, 2)
+    row = dict(
+        mode="lens",
+        reader="unified",
+        page=glyphs._input(src.eqr),
+        question=glyphs._input(q.eqr),
+        previous=None,
+    )
+    assert aligned.supplied(row)
+    assert aligned.supplied(dict(row, page=glyphs._input("text")))
+    assert not aligned.supplied(dict(row, reader="history"))
+    assert not aligned.supplied(
+        dict(row, page=glyphs._input("text"), question=glyphs._input("text"))
+    )
+    with pytest.raises(room.BadInput):
+        eye.desk.answer(dict(row, previous=glyphs._input(c.eqg)))
+    with pytest.raises(room.BadInput):
+        eye.desk.answer(dict(row, page=glyphs._input(src.eqr[:-1])))
+    assert eye.desk.engine is None
