@@ -276,6 +276,9 @@ def main(pin):
             assert z == meta
             for arm in emit.NATURAL:
                 row = receipts.pop((meta["ordinal"], arm))
+                if image.width * image.height > 16_000_000:
+                    assert row["status"] == "unavailable" and row["stage"] == "page"
+                    assert row["error"] == "Choose an image up to 16 megapixels."
                 v.test(row, image, None, packets)
         assert not receipts
         controls = check_upright(out, extra, panel, v, packets)

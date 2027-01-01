@@ -134,7 +134,9 @@ def main(pin):
     }
     shops = [x for x, _ in vendors()]
     assert len(shops) == 51 and len(set(v["pid"] for v in examples)) == len(examples)
-    assert max(x["w"] * x["h"] for x in shops) <= 16_000_000
+    # Oversize vendor pages go to the common camera, which records a refusal.
+    over = sum(x["w"] * x["h"] > 16_000_000 for x in shops)
+    assert max(x["w"] * x["h"] for x in shops) <= 64_000_000
     assert (
         c.digest(s.code.base().encode())
         == old.read("export", s.EXPORTED)["files"]["read-engine.js"]
@@ -157,6 +159,7 @@ def main(pin):
         upright=len(pop["cases"]),
         source_pages=len(examples),
         publisher_scans=len(shops),
+        over_camera_limit=over,
     )
 
 

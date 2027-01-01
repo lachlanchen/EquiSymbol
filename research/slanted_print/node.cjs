@@ -9,7 +9,9 @@ const send = (x) => process.stdout.write(JSON.stringify(x) + "\n");
 function decode(x) {
   const { width: w, height: h, n } = x;
   const arr = z.inflateSync(Buffer.from(x.data, "base64"));
-  if (![1, 3].includes(n) || arr.length !== n * w * h || w * h > 16e6)
+  // This fixture transport accepts the full page. plane() inside both
+  // unmodified cameras enforces the actual 16 megapixel limit.
+  if (![1, 3].includes(n) || arr.length !== n * w * h || w * h > 64e6)
     throw Error("Wrong input");
   const data = new Uint8ClampedArray(w * h * 4);
   for (let i = 0; i < w * h; i++) {
