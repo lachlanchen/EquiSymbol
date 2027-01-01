@@ -1,0 +1,9 @@
+# Can a second reading justify showing the chain?
+
+This is a retrospective decision test. The [published scores](README.md) already show 37 correct finals after incorrect first steps for Ordinary on 256 pictured questions. The individual overlaps for this analysis have yet to be counted.
+
+Use the already authenticated joint ledger. Compare the intact two-step reader with a policy that displays a chain only when it has both answers and a second reading on the two joined pages emits **the identical nonempty final glyph packet**. No teacher, donor, answer list, confidence tuning or spelling normalization enters the decision. Use all three states, separate typed and pictured panels for 2Wiki and both previously used pictured MuSiQue panels. For each display rule count complete correctness, wrong first with correct final, right first with wrong final, neither, withheld answers and retained correct chains. Empty selections have undefined precision. Count agreement errors even if both paths make the same mistake.
+
+Treat Ordinary on 2Wiki pictures as the diagnostic of interest. A useful review flag would retain at least half the correct chains while leaving at least 80% of displayed chains correct on each pictured panel, and improve conditional precision on each. Do not change releases on this evidence. Also compute an upper bound for any selector limited to the three existing intact two-step replies per pictured request. Separately allow the corresponding typed replies on 2Wiki. A selector that sees the labels attains each bound by picking a correct chain if one exists. Preserve both replies of one run together. This shows how much room there is for choosing between existing responses before training another model.
+
+Use only the original grades and packet hashes. Cross-check all totals and the selector bounds independently from sets of successful request IDs. One CPU, no GPU, no swap, under two GiB and five minutes. Publish aggregate counts only.
