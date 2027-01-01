@@ -1,0 +1,623 @@
+{
+  "arm": "write",
+  "audit": "7661617cba46a46d4452b6fff8afd62bcd8d499119868edcebd4cf477c37f410",
+  "bindings": {
+    "equisymbol/ink_translation/__init__.py": "f44f817fb4ee580c17a514e19365a64f0041fa8484014c2cdcf833e8f6b0f068",
+    "equisymbol/ink_translation/addresses.py": "c7611a1beff3c5c164b82d956e877bdbb8b4d265cca7ba43888d3cc55f00918e",
+    "equisymbol/ink_translation/cli.py": "da84abe9fc344704c8048775b3c0825e890faf4c513d6d58bd300d3c3bdb50e2",
+    "equisymbol/ink_translation/desk.py": "92eae3dad61d3f871c34991343e640d7c6440148fea45f5189a4e9c43c270174",
+    "equisymbol/ink_translation/model.py": "07711225c05ce45042fb6016347dbe82ed8e5ecc890b03d05697fdb576d2df1e",
+    "equisymbol/ink_translation/pen.py": "3276e67118a39d40399fd101ebecdb9a0f85abf07297e6cd67ecebc135ee6cf4",
+    "equisymbol/ink_translation/reading.py": "314c2eb2a45b8bd9015ddc44cd963ca3eac3c00fc203277520c3f30ebf0a83b0",
+    "equisymbol/ink_translation/runtime.py": "a27dc23eb71992a76438d75358947ac9af8f0d2a65b4b8be131ef818a9c636dc",
+    "equisymbol/ink_translation/service.py": "dbbcba3505b4075c298545f85cf4d0ee141810506330e4feba859e73d909b4c5",
+    "equisymbol/ink_translation/ui/app.css": "06763c88ec6a4ae5352132991a1c4f6606f7c236b8ff1d790eefe8cbe89255c4",
+    "equisymbol/ink_translation/ui/app.js": "256c580719189a5f51b2b9fc0b57b7e6469c0cd9ce1ac0e00661238cb96703eb",
+    "equisymbol/ink_translation/ui/group.png": "20f789d49b6675a2d3c87cd0097c35ba8b002ac6f925c7fa567964dd5ce30032",
+    "equisymbol/ink_translation/ui/index.html": "4f3399dcce3c08ecd28825018b31cb038885f8518b8702df72886d1d3ae8f457",
+    "equisymbol/ink_translation/ui/visit.png": "f1f2ce24f8bba46f807baff013c4f8728c0689104db7a67cdad42aa5c401e6b0",
+    "equisymbol/line_alphabet.py": "d3a325e8df3474b7bd31c07b6235ca2883bfb001ff61bcafeec93575997cde2e",
+    "equisymbol/open_reading/join.js": "bc9b5cd93e4a295f81973df16caabfd98e4a16f2e1b2fabeb94c89f7a53ca596",
+    "equisymbol/open_reading/kernels.js": "a44c44caec43f97c949ba29cfdbb5ef5d2ba8152dfc9851246f275ed4160e014",
+    "equisymbol/open_reading/open.js": "48096cf049ccaee31a51f4f3446edd0cf8a1fec881efd0744dc0ec79c220149b",
+    "equisymbol/open_reading/packets.js": "46e051c1ce0f75d9a86c5b9ae2aa7e156222b19f95304aee3ed773ca7e17c9dc",
+    "equisymbol/open_reading/session.js": "682357c67efea09b7003a39bb7ddaa4b37b68dd8aa4549869d72b86caba9b6c6",
+    "equisymbol/paired_stream.py": "a00b2e2d9265802e73633e4eb2ce204aa0f7b9d592b8ed43e99033541ea6d976",
+    "equisymbol/portable_lines/page.js": "257fcbb726edd347cd0535450d568dc101bbc743d33652eb95ae95297a517dfc",
+    "equisymbol/visual_grid.py": "7104d8d70368f352d728e8787e6a96087c9f82d9ce56ece1c3eb488e40676617",
+    "evidence/stream-v1/ink-translation/audit.json": "7661617cba46a46d4452b6fff8afd62bcd8d499119868edcebd4cf477c37f410",
+    "evidence/stream-v1/ink-translation/protocol.md": "a3a3f2e34474cf041cf57edb4001a4efb61c8a2521bf8d46ec3606df1891a5ce",
+    "evidence/stream-v1/ink-translation/training.md": "2520e6be1b15b1df40ea672232efb33a399000df0f2d9ce7dff9efb59260d27b",
+    "evidence/stream-v1/open-reading/export.json": "eda99c37b64d9e3af0afbb51c9d6135ec9b86a9e61093a85f34950ab5232c3ee",
+    "evidence/stream-v1/open-reading/python.json": "0937ba9850e7cc8f9d817ddd246a62c2d9ba1a7375fee674bc5218914e7f0321",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "models/glyph-stream/tiles/palette.bin": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/ink_translation/__init__.py": "9cf7c453102c6dd8be57bd430d296538e0db1de4c3946ddaae2f61396f7922d4",
+    "research/ink_translation/book.py": "2b6ff2c3460081a188c90119e150cd69b657baa8651c027356c87012820ab923",
+    "research/ink_translation/browser.py": "2dac18e0c0d0eba173f3676897881d3c90cc4c1d156aa1c807da928258392884",
+    "research/ink_translation/download.py": "0f28792375a8811fa3e1ffaabf38f495bad90063b3a4cce5a0851af9b6faa8f0",
+    "research/ink_translation/emit.py": "debd05c6ab7b3fad5c22f40abaebbdad527bdb4e8a23d5597cf0325eeb41466c",
+    "research/ink_translation/read.py": "527519669197b6ba00126dff5267d5b3bf388706c0413f50ad65e154598baf93",
+    "research/ink_translation/study.py": "1a94ef85173583fb8f33af3526c7734a42abe25734faf506fce3741cd644032b",
+    "research/open_reading/browser.py": "8c6a363bcb66986d672282de341e1f85573f92c24cdc084e3a5609870a9111f2",
+    "research/open_reading/site.py": "e4ee143306183f24435f0a4dd3261d153b0e7a5ddfc0b04e4d183d3337797e49",
+    "research/open_reading/study.py": "0e8005a9ef9433181432896c3bcf9f8d6f12913b44ce72796f1a82ce78182692",
+    "research/vision_paths.py": "c84aa27d588643cb981a2c74402b579425cf33a58bc455f3eb1b60ed10f0996f",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "tools/ilm-translate": "1162f3f3fd6dc2cb0303395d2b49f23aff8957a8a3e429b0e2d2c21f1c82d0dc",
+    "tools/read_glyphs.py": "3c43fd75768583adcdd4d689f2229667277b25d18f4eb2640ff6e9c8244ed56e"
+  },
+  "browser": "148.0.7778.96",
+  "checks": {
+    "desktop": {
+      "en": {
+        "bounds": [
+          31,
+          51
+        ],
+        "browser_s": 0.5936019942164421,
+        "original": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+        "served_s": 0.451742110773921,
+        "sha": "7c8b988f103e64e4fac1cd652650ec653cc2ada510abfc656abf117a6f4bc10f",
+        "stop": [],
+        "text": "Green Street Library"
+      },
+      "en_second": {
+        "bounds": [
+          105,
+          116
+        ],
+        "browser_s": 0.5308924447745085,
+        "original": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+        "served_s": 0.3607631679624319,
+        "sha": "3da7bafd21c59fd54fb1100ffceb90ff9f7aacceacb2a2c0c27e54a6dd4e77a5",
+        "stop": [],
+        "text": "City Museum"
+      },
+      "ids": {
+        "bounds": null,
+        "browser_s": 0.6815873552113771,
+        "original": "53011c95fdba60844d3497663fd88d357c7c1ec86d422d6e6f76e7fe37fefad9",
+        "served_s": 0.514030247926712,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "image": {
+        "bounds": null,
+        "browser_s": 1.0768445562571287,
+        "original": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+        "served_s": 0.9094510525465012,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "long": {
+        "bounds": null,
+        "browser_s": 1.1323464196175337,
+        "original": "b0aeb571ebf4a762e935881473d8a14d7ef3b45afa8ef64de6e3e3b84300125f",
+        "served_s": 0.9805050529539585,
+        "sha": "b893e0b23c119de041144690eb8caf76436fb9f10154cef9ed0723bf50e8bd8c",
+        "stop": [
+          "eos",
+          "eos"
+        ],
+        "text": "公园每天早上八点开门。游客可以在南边的大门租车。 沿着河道去到城市里最古老的桥。在桥的另一边，你可以买面包，水果和茶。岛上最后一艘船下午四点起程 回程需要30分钟"
+      },
+      "marks": {
+        "bounds": null,
+        "browser_s": 0.6733080334961414,
+        "original": "53011c95fdba60844d3497663fd88d357c7c1ec86d422d6e6f76e7fe37fefad9",
+        "served_s": 0.5233028717339039,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "reopen": {
+        "bounds": null,
+        "browser_s": 0.17416181042790413,
+        "original": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "served_s": 0.03141346760094166,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "saved": {
+        "bounds": null,
+        "browser_s": 0.16328922100365162,
+        "original": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "served_s": 0.031289635226130486,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "second": {
+        "bounds": null,
+        "browser_s": 0.8177157118916512,
+        "original": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+        "served_s": 0.6824966575950384,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "typed": {
+        "bounds": null,
+        "browser_s": 0.6540536042302847,
+        "original": "53011c95fdba60844d3497663fd88d357c7c1ec86d422d6e6f76e7fe37fefad9",
+        "served_s": 0.5278220344334841,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "unencoded": {
+        "bounds": null,
+        "browser_s": 0.13079664669930935,
+        "original": "2c0dfdca2a2d4ee5d42189369ba753aaf656a5fbd6f54bfcafeb46e3b8fba084",
+        "served_s": 0.0048759207129478455,
+        "sha": "2c0dfdca2a2d4ee5d42189369ba753aaf656a5fbd6f54bfcafeb46e3b8fba084",
+        "stop": [],
+        "text": "土￼A￼β"
+      },
+      "zh": {
+        "bounds": [
+          13,
+          18
+        ],
+        "browser_s": 0.38899305649101734,
+        "original": "3cc0e2bd5dbbb39451904233943b7271d59aeaba50c410cca682026fe5b6e96e",
+        "served_s": 0.2548867501318455,
+        "sha": "c9b68767ea08e5e0530924e93c13fa7bdde2a6cf66c969906d25ddbfd35fce8d",
+        "stop": [],
+        "text": "海滨图书馆"
+      },
+      "zh_second": {
+        "bounds": [
+          28,
+          32
+        ],
+        "browser_s": 0.3853993732482195,
+        "original": "3cc0e2bd5dbbb39451904233943b7271d59aeaba50c410cca682026fe5b6e96e",
+        "served_s": 0.26491616666316986,
+        "sha": "101fd36d8dd1c7c59b46c468f37e9b07a1600affe5c686664e496740b0530360",
+        "stop": [],
+        "text": "市博物馆"
+      }
+    },
+    "phone": {
+      "en": {
+        "bounds": [
+          31,
+          51
+        ],
+        "browser_s": 0.5083065368235111,
+        "original": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+        "served_s": 0.36018325947225094,
+        "sha": "7c8b988f103e64e4fac1cd652650ec653cc2ada510abfc656abf117a6f4bc10f",
+        "stop": [],
+        "text": "Green Street Library"
+      },
+      "en_second": {
+        "bounds": [
+          105,
+          116
+        ],
+        "browser_s": 0.5079477000981569,
+        "original": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+        "served_s": 0.3292200695723295,
+        "sha": "3da7bafd21c59fd54fb1100ffceb90ff9f7aacceacb2a2c0c27e54a6dd4e77a5",
+        "stop": [],
+        "text": "City Museum"
+      },
+      "ids": {
+        "bounds": null,
+        "browser_s": 0.8353868052363396,
+        "original": "53011c95fdba60844d3497663fd88d357c7c1ec86d422d6e6f76e7fe37fefad9",
+        "served_s": 0.6882422305643559,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "image": {
+        "bounds": null,
+        "browser_s": 1.0115062091499567,
+        "original": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+        "served_s": 0.870566489174962,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "long": {
+        "bounds": null,
+        "browser_s": 1.5862529203295708,
+        "original": "b0aeb571ebf4a762e935881473d8a14d7ef3b45afa8ef64de6e3e3b84300125f",
+        "served_s": 1.391419569030404,
+        "sha": "b893e0b23c119de041144690eb8caf76436fb9f10154cef9ed0723bf50e8bd8c",
+        "stop": [
+          "eos",
+          "eos"
+        ],
+        "text": "公园每天早上八点开门。游客可以在南边的大门租车。 沿着河道去到城市里最古老的桥。在桥的另一边，你可以买面包，水果和茶。岛上最后一艘船下午四点起程 回程需要30分钟"
+      },
+      "marks": {
+        "bounds": null,
+        "browser_s": 0.6974683869630098,
+        "original": "53011c95fdba60844d3497663fd88d357c7c1ec86d422d6e6f76e7fe37fefad9",
+        "served_s": 0.5501533858478069,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "reopen": {
+        "bounds": null,
+        "browser_s": 0.1561151146888733,
+        "original": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "served_s": 0.023777082562446594,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "saved": {
+        "bounds": null,
+        "browser_s": 0.18841341696679592,
+        "original": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "served_s": 0.023727064952254295,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "second": {
+        "bounds": null,
+        "browser_s": 0.8563417661935091,
+        "original": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+        "served_s": 0.6784567423164845,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "typed": {
+        "bounds": null,
+        "browser_s": 0.7134095914661884,
+        "original": "53011c95fdba60844d3497663fd88d357c7c1ec86d422d6e6f76e7fe37fefad9",
+        "served_s": 0.5656539164483547,
+        "sha": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+        "stop": [
+          "eos"
+        ],
+        "text": "每周二，这个阅读小组在绿街图书馆会面， 同一个小组在城市博物馆会面， 短暂地参观。"
+      },
+      "unencoded": {
+        "bounds": null,
+        "browser_s": 0.1537492834031582,
+        "original": "2c0dfdca2a2d4ee5d42189369ba753aaf656a5fbd6f54bfcafeb46e3b8fba084",
+        "served_s": 0.00560344010591507,
+        "sha": "2c0dfdca2a2d4ee5d42189369ba753aaf656a5fbd6f54bfcafeb46e3b8fba084",
+        "stop": [],
+        "text": "土￼A￼β"
+      },
+      "zh": {
+        "bounds": [
+          13,
+          18
+        ],
+        "browser_s": 0.40780071169137955,
+        "original": "3cc0e2bd5dbbb39451904233943b7271d59aeaba50c410cca682026fe5b6e96e",
+        "served_s": 0.27528906613588333,
+        "sha": "c9b68767ea08e5e0530924e93c13fa7bdde2a6cf66c969906d25ddbfd35fce8d",
+        "stop": [],
+        "text": "海滨图书馆"
+      },
+      "zh_second": {
+        "bounds": [
+          28,
+          32
+        ],
+        "browser_s": 0.33342541567981243,
+        "original": "3cc0e2bd5dbbb39451904233943b7271d59aeaba50c410cca682026fe5b6e96e",
+        "served_s": 0.2112510148435831,
+        "sha": "101fd36d8dd1c7c59b46c468f37e9b07a1600affe5c686664e496740b0530360",
+        "stop": [],
+        "text": "市博物馆"
+      }
+    }
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 15.967386999999997,
+    "invocation": "9fe120b2e4af4ab4998288de156ff2b9",
+    "memory.max": "6442450944",
+    "memory.peak": "1232031744",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1005664,
+    "wall_s": 35.92978432029486
+  },
+  "counts": {
+    "screen": {
+      "same": 4
+    },
+    "typeset": {
+      "same": 4
+    }
+  },
+  "eligible": false,
+  "example_files": {
+    "desktop-quote.png": "b4840f1e1449a878a7caff083be5f077bbafaf8be991e59ce0eeabb6f40888fd",
+    "desktop-reply.png": "9fd93d3e81dfa37fbbf583285e4ca7ea9401448c2076111c2fca4d2b9b378e23",
+    "desktop-source.eqr": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+    "desktop-translation.eqr": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+    "desktop-writer.png": "b3333f35b4c71b157fd9099ca5360fe784a62f724d4a6d24bd50c95300207512",
+    "phone-quote.png": "a83758f0e9561e3c27008cfd42cfe9cc825417c5405ac7af711d9d8b8932656a",
+    "phone-reply.png": "9fd93d3e81dfa37fbbf583285e4ca7ea9401448c2076111c2fca4d2b9b378e23",
+    "phone-source.eqr": "694bd788387cfa5c69f50335b7087ee6e14881e77ce8493a3a0cb8ff763532d3",
+    "phone-translation.eqr": "62e86ed6a02a0b7cb4b7a4ac1dffa2091ef79aba606e5c8bd9db9036fc2e24f2",
+    "phone-writer.png": "dd3bc96a9bba3e8b0cb8bfd2edd33c2d13ac77976da75c1cd4abf148e803685a",
+    "sample-0.eqr": "abac057207384b8c3302779ab3ac871138a1f9efd53b9d8c3f41df7fbbac7ee8",
+    "sample-0.png": "657819f4876809ce394f64a6ae802d27d025c343e171f5234959e3642bfeedb1",
+    "sample-1.eqr": "d525718102003517bc36641f01bb69234bef8ac3d75da67c08c19496be9c16e7",
+    "sample-1.png": "d5cb82b6cab91efd23b5c7be97d88ef2033f00a997df08786b27438fd9e32f23",
+    "sample-2.eqr": "1cc56308e503857924522d551dde82a3fc227206e08cfdf5eb44172febdae1bb",
+    "sample-2.png": "c36814b1a4c7e5006764e70c0529374df09406b5520f8d906d235070ab6d0d25",
+    "sample-3.eqr": "f1d3e44cb424f4399ed868d4383b5cb25623a10ee6f1755c91a9b521fbd62c65",
+    "sample-3.png": "f54ad084f6a82f1b7a72b1e72dff6dd8dd51464087bc53dfa9983620f7e36ea0",
+    "sample-4.eqr": "0fc02ce9d67173c528c909ed8f603fe674eefc95385a6db2a588427fb523c0a2",
+    "sample-4.png": "22d0f12c6afdc77d37de8814d8bcda1ce4592024bc6dd1096e14b29d3d6b89ea",
+    "sample-5.eqr": "72671d63b8543690a9d0f6d0d7836abcf153e84f37088a639117e42327564de6",
+    "sample-5.png": "130df51f399a19e1169ede2b5290ad726b58881fbda0c0132eaefc5575effa89",
+    "sample-6.eqr": "bdb6b2bbac8fff3347c75225d88bf181a7d50c61f93877de6bd3c695c879a496",
+    "sample-6.png": "dbf2c7e03798fee652e8fa87a8367bf666579da92c88adf2d27d03591d369efb",
+    "sample-7.eqr": "fc0788c8c1e74c0a778d5f1c090ff1de94638979662c5bfbc632716ab5a0d1f7",
+    "sample-7.png": "eef1ee7bc115816903368d628b22bed5fcbf02181945326b1e477af46e0597a5"
+  },
+  "original": [
+    {
+      "answer": "bf77ebb786e04ae060a7cb1ba579b8447f45cf6977a950b48be3b21174614932",
+      "browser_s": 0.4376222398132086,
+      "match": true,
+      "original": "bf77ebb786e04ae060a7cb1ba579b8447f45cf6977a950b48be3b21174614932",
+      "panel": "typeset",
+      "photo": "c6a2070a9aad5f2d197c73672107df767ed0a6fe71399ddab75b326a17a7f734",
+      "served_s": 0.2851524706929922,
+      "source": "2c938bfacaf4a090eb62c119df354363830c6f12e02bd17925789a6afc8ae725",
+      "status": "attempt",
+      "stop": [
+        "eos"
+      ]
+    },
+    {
+      "answer": "d5dd4c5a0ac1e931d889bc824074ec42a5a7d11df07c787dd4a3865ca1ef799b",
+      "browser_s": 0.8962693847715855,
+      "match": true,
+      "original": "d5dd4c5a0ac1e931d889bc824074ec42a5a7d11df07c787dd4a3865ca1ef799b",
+      "panel": "typeset",
+      "photo": "60799dcc009fa7cc767f5a074c73a5fe5aa57a46cd942d519a2c65bc0ce5f431",
+      "served_s": 0.7503053285181522,
+      "source": "45ee0f7c0b40ebacf304ce9dad797e3164a8d7f6f8c0d654f9500c118a1c35d5",
+      "status": "attempt",
+      "stop": [
+        "eos"
+      ]
+    },
+    {
+      "answer": "3a99a228ae0798c54bd3b3dd4009169648c0bb1d3260afa5baba7051d754f5e7",
+      "browser_s": 1.788107680156827,
+      "match": true,
+      "original": "3a99a228ae0798c54bd3b3dd4009169648c0bb1d3260afa5baba7051d754f5e7",
+      "panel": "typeset",
+      "photo": "54d6d166639ae31638e608558d6a7443b737c245079218d91e6101faa5dc569f",
+      "served_s": 1.617996908724308,
+      "source": "05dce93ef2340222d26b078c49d1fd771f8b1ac653bd2ffcd03a6235e3dd67b6",
+      "status": "attempt",
+      "stop": [
+        "eos"
+      ]
+    },
+    {
+      "answer": "668aca021b1156972e787badef247b429b4275d3b95242ec4350a78570a0c6f4",
+      "browser_s": 1.2338482923805714,
+      "match": true,
+      "original": "668aca021b1156972e787badef247b429b4275d3b95242ec4350a78570a0c6f4",
+      "panel": "typeset",
+      "photo": "3a37d406f57f522f6347252c056afb8dede5566f7217139fca99e4da7619217d",
+      "served_s": 1.0852321721613407,
+      "source": "b5bbc8f36e0c0167f965f8fb5c0c063517e63e022b74a928a707f74c6ce4be94",
+      "status": "attempt",
+      "stop": [
+        "eos"
+      ]
+    },
+    {
+      "answer": "bf77ebb786e04ae060a7cb1ba579b8447f45cf6977a950b48be3b21174614932",
+      "browser_s": 0.3984678369015455,
+      "match": true,
+      "original": "bf77ebb786e04ae060a7cb1ba579b8447f45cf6977a950b48be3b21174614932",
+      "panel": "screen",
+      "photo": "ab5ed8e02f22fec1d2f573a2d9b224bee7af3920858dccbef34860533f026868",
+      "served_s": 0.27713371254503727,
+      "source": "b92548203467d746ecd16cce8fd97b4d349e1d301371bb772f3b09c4e96d86e2",
+      "status": "attempt",
+      "stop": [
+        "eos"
+      ]
+    },
+    {
+      "answer": "8539225293f7ce39c96c997e6dde2123c51672968f6a055e8db72092630aeaef",
+      "browser_s": 1.5035963170230389,
+      "match": true,
+      "original": "8539225293f7ce39c96c997e6dde2123c51672968f6a055e8db72092630aeaef",
+      "panel": "screen",
+      "photo": "7f513f01057b42a81dada53e6292689e137ba732c9ef8b09c6d339524c6a489d",
+      "served_s": 1.3235610201954842,
+      "source": "acada23ddd682dc4ae17f3bf3a9fd496c9d198dcbc47152aed659912680e1c6d",
+      "status": "attempt",
+      "stop": [
+        "eos"
+      ]
+    },
+    {
+      "answer": "fac58edc2915d7f347d8bcb5a7b11c90262fa952ba32c7f198ef181cfa5dc695",
+      "browser_s": 0.9894677959382534,
+      "match": true,
+      "original": "fac58edc2915d7f347d8bcb5a7b11c90262fa952ba32c7f198ef181cfa5dc695",
+      "panel": "screen",
+      "photo": "adb9a1372cf655ed3a3e9e53b2384d9fdef4202433f0573b2032419749a40fea",
+      "served_s": 0.8570484295487404,
+      "source": "0fa50c40c7d50ba7b1fa1704be1e1fd73614933f29f4433003d92162d69dd5d8",
+      "status": "attempt",
+      "stop": [
+        "eos"
+      ]
+    },
+    {
+      "answer": "6d89081e54c1bebfe9138bb9e4ea282983cdc397e68da622075677bdd7418e00",
+      "browser_s": 1.9775508046150208,
+      "match": true,
+      "original": "6d89081e54c1bebfe9138bb9e4ea282983cdc397e68da622075677bdd7418e00",
+      "panel": "screen",
+      "photo": "368c341b2a180b384813b5250f7ee33c8d3cb5cc78c8dde0a90ea1f097b9340b",
+      "served_s": 1.8015720527619123,
+      "source": "30128e741b5f4901eaa60fab14f1028a1ee6e9662131f1114b4baf55a668842c",
+      "status": "attempt",
+      "stop": [
+        "eos"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "bounds": null,
+      "browser_s": 0.40447159484028816,
+      "original": "acd86e398cbaf4f036a9176b2a62e89d193131da3f8387c730333b475446a94c",
+      "served_s": 0.2757669873535633,
+      "sha": "abac057207384b8c3302779ab3ac871138a1f9efd53b9d8c3f41df7fbbac7ee8",
+      "source": "The library closes at six on Sunday. Please return your books before then.",
+      "stop": [
+        "eos"
+      ],
+      "text": "图书馆周日六点关门 请在那之前还你的书"
+    },
+    {
+      "bounds": null,
+      "browser_s": 0.3721818421036005,
+      "original": "17f37ce0f8665fa6c5f7bb0255c429e46043e9f9058dc94c450b293495dcb8d4",
+      "served_s": 0.24006762355566025,
+      "sha": "d525718102003517bc36641f01bb69234bef8ac3d75da67c08c19496be9c16e7",
+      "source": "The train to Shanghai leaves at 8:15 on Friday morning.",
+      "stop": [
+        "eos"
+      ],
+      "text": "上海的火车在星期五早上8点15分出发"
+    },
+    {
+      "bounds": null,
+      "browser_s": 0.29919244535267353,
+      "original": "fdf3508d40f54562f1a6ec14262186d4bd5fc1b15d8a606b2626b746c1277e22",
+      "served_s": 0.17686726711690426,
+      "sha": "1cc56308e503857924522d551dde82a3fc227206e08cfdf5eb44172febdae1bb",
+      "source": "Please bring two bottles of water and three clean towels.",
+      "stop": [
+        "eos"
+      ],
+      "text": "请带两瓶水和三条干净的毛巾"
+    },
+    {
+      "bounds": null,
+      "browser_s": 0.39899945072829723,
+      "original": "8d76aed749a0ff044bda971aa49748de8a6a50847589dde72c3621d708d1b977",
+      "served_s": 0.2689037136733532,
+      "sha": "f1d3e44cb424f4399ed868d4383b5cb25623a10ee6f1755c91a9b521fbd62c65",
+      "source": "I paid 29 dollars for two tickets, including the booking fee.",
+      "stop": [
+        "eos"
+      ],
+      "text": "我花了29美元买两张票， 包括预订费。"
+    },
+    {
+      "bounds": null,
+      "browser_s": 0.38708725199103355,
+      "original": "126b9ccd20404bc9f6563dfc32cc94555573b3b8fc9aaf63827dc7ad8ae73048",
+      "served_s": 0.2406264115124941,
+      "sha": "0fc02ce9d67173c528c909ed8f603fe674eefc95385a6db2a588427fb523c0a2",
+      "source": "The bridge is closed today, so we will walk along the river.",
+      "stop": [
+        "eos"
+      ],
+      "text": "今天桥已经关闭，所以我们将沿河行走。"
+    },
+    {
+      "bounds": null,
+      "browser_s": 0.4024088904261589,
+      "original": "df13cea5b74d931a795da7a9386bc692e4d8f0503bdc4726658c87c850b78acc",
+      "served_s": 0.2664212994277477,
+      "sha": "72671d63b8543690a9d0f6d0d7836abcf153e84f37088a639117e42327564de6",
+      "source": "Nora bought a new notebook, but she did not buy a pen.",
+      "stop": [
+        "eos"
+      ],
+      "text": "诺拉买了一本新笔记本， 但她没有买笔。"
+    },
+    {
+      "bounds": null,
+      "browser_s": 0.7292996719479561,
+      "original": "373817143be1d4c82565db628ab4ae97f93459548e8c9d77be7d9dfb68e944ad",
+      "served_s": 0.5044227335602045,
+      "sha": "bdb6b2bbac8fff3347c75225d88bf181a7d50c61f93877de6bd3c695c879a496",
+      "source": "The museum will be open from 9 am to 5 pm on October 12. Children under 12 can enter for free.",
+      "stop": [
+        "eos"
+      ],
+      "text": "10月12日，博物馆将于上午9时至下午5时开放，12岁以下的儿童可免费进入。"
+    },
+    {
+      "bounds": null,
+      "browser_s": 0.8246222399175167,
+      "original": "ae6e86be9235390c0f1963a22de37aef0b819fa720a9bda6b258e746100ec751",
+      "served_s": 0.6599495112895966,
+      "sha": "fc0788c8c1e74c0a778d5f1c090ff1de94638979662c5bfbc632716ab5a0d1f7",
+      "source": "At the end of the meeting, Alice handed the key to Mei and left before anyone could ask her a question.",
+      "stop": [
+        "eos"
+      ],
+      "text": "会议结束后，爱丽丝把钥匙递给了美， 在任何人问她一个问题之前， 她就离开了。"
+    }
+  ],
+  "reader": "5fd06c127744aed7540cd5c512aa5d24a3041250ca6dac001f54b1723d2567f0",
+  "remote_requests": 0,
+  "restore_s": 2.084300061687827,
+  "score": "ef785d772dfcbe54f3f02b6d5e5a846450ffc87812e70f95aa13ce86e26e5fc8",
+  "spec": {
+    "arm": "write",
+    "audit": "7661617cba46a46d4452b6fff8afd62bcd8d499119868edcebd4cf477c37f410",
+    "frozen": "c8747fe8b99050338ff6fd69aa1d15b2215109aebc320d17d10534fb2b20366d",
+    "trainable": 64772192,
+    "verified": true,
+    "vocabulary": "0f96449fc0885049645d40292d783728942a3c155683ef510b4cf0b5c120aa92",
+    "weights": "d88feb22a2e97175797db13982c9ea3d0de626f632fa2bcc7c8dfda0204f3616"
+  },
+  "stage": "browser",
+  "storage": 1448035908,
+  "verified": true
+}

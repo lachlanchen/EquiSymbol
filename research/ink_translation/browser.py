@@ -41,9 +41,24 @@ AUTHORED = [
 PASSAGE = "The park opens every morning at eight. Visitors can rent bicycles at the south gate. Take the river path to the oldest bridge in the city. On the other side of the bridge you can buy bread, fruit and tea. The last boat for the island leaves at four in the afternoon. The return trip takes about thirty minutes."
 
 
+_wire = []
+
+
 @contextmanager
 def local(session):
     with service.Local(session) as app:
+        # Chromium does not retain a body consumed as an NDJSON stream.
+        # Compare the visible DOM and downloads with the same events at send.
+        class Observed(app.RequestHandlerClass):
+            def do_POST(self):
+                _wire.clear()
+                return super().do_POST()
+
+            def push(self, **data):
+                _wire.append(json.dumps(data, ensure_ascii=False, allow_nan=False))
+                return super().push(**data)
+
+        app.RequestHandlerClass = Observed
         owner = Thread(target=app.serve_forever, args=(0.16,))
         owner.start()
         try:
@@ -80,8 +95,8 @@ def run(page, operation, *, allow_empty=False):
     with page.expect_response(lambda x: x.url.endswith("/read")) as request:
         page.locator("#submit").click()
     response = request.value
-    lines = [json.loads(x) for x in response.body().splitlines()]
     page.wait_for_function("()=>!document.querySelector('#submit').disabled")
+    lines = [json.loads(x) for x in _wire]
     if page.locator("#error").is_visible():
         raise AssertionError("Request did not produce its original response")
     assert response.ok and lines and lines[-1]["event"] == "result"
