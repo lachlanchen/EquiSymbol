@@ -98,6 +98,20 @@ The last term vanishes exactly when both margins agree. Going below one bit requ
 
 [Proof and counterexample](../research/formal/CrossedLessons.lean) · [Controlled teaching comparison](../evidence/stream-v1/crossed-lessons/protocol.md) · [How to measure the margins](../evidence/stream-v1/crossed-lessons/mechanism.md)
 
+## What can learning the endpoints guarantee?
+
+Suppose the requested strip appears twice. A longer answer might start at the first copy and end at the second. Count it once among the wrong answers, even though it competes at both ends.
+
+Write $z>0$ for the sum of the masses of all correct occurrences. Group the wrong strips by which correct endpoints they share. Let $a$ count mass sharing only a start, $b$ only an end and $c$ both. The extra training loss is
+
+$$L=\\tfrac12\\left(\\log\\frac{z+a+c}{z}+\\log\\frac{z+b+c}{z}\\right).$$
+
+Expanding the product gives $e^{2L}z^2=z(z+a+b+c)+zc+(a+c)(b+c)$. The two remaining terms are nonnegative. Thus the wrong mass in this union is at most $(e^{2L}-1)z$. Below half a natural log of two, the correct occurrences together outweigh all these rivals combined. At the threshold a single rival sharing only the start can tie.
+
+This is a local guarantee about total mass. A different passage sharing neither endpoint can win by any factor even at zero extra loss. That is why the [training comparison](../evidence/stream-v1/quote-ends/protocol.md) retains the likelihood of the complete answer and scores both steps of a reading.
+
+[Lean proof](../research/formal/QuoteEnds.lean) · [Kernel check](../evidence/stream-v1/quote-ends/kernel.json)
+
 ## When is a second look useful?
 
 A line reader pays $d_i$ to name a sign $i$. It chooses $a$. An independent view of the crop adds an integer cost $r_i$ between zero and $B$ inclusive. If a tie leaves the original choice in place, the crop can be skipped for **every** such view exactly when
@@ -132,7 +146,7 @@ From the repository root, use Lean 4.12.0 and the built mathlib project pinned i
 ```sh
 python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
     PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts LongQuotes CrossedLessons \
-    LocalGlance InkConfidence
+    QuoteEnds LocalGlance InkConfidence
 ```
 
-The checker asks Lean for the dependencies of 127 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
+The checker asks Lean for the dependencies of 132 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
