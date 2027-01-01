@@ -52,7 +52,8 @@ class Verify:
         assert n == len(rec["keys"]) == len(rec["text"]) == len(rec["cuts"])
         assert rec["keys"] == [self.index.get(x, 95) for x in rec["text"]]
         assert rec["unknown"] == rec["keys"].count(95)
-        if arm == "plain":
+        # "print" is the published upright arm. Neither baseline uses tilt.
+        if arm in ("plain", "print"):
             assert "tilt" not in rec
             delta = 0
         else:

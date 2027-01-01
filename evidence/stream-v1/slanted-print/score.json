@@ -1,0 +1,767 @@
+{
+  "bindings": {
+    "equisymbol/open_reading/join.js": "bc9b5cd93e4a295f81973df16caabfd98e4a16f2e1b2fabeb94c89f7a53ca596",
+    "equisymbol/open_reading/kernels.js": "a44c44caec43f97c949ba29cfdbb5ef5d2ba8152dfc9851246f275ed4160e014",
+    "equisymbol/open_reading/open.js": "48096cf049ccaee31a51f4f3446edd0cf8a1fec881efd0744dc0ec79c220149b",
+    "equisymbol/open_reading/packets.js": "46e051c1ce0f75d9a86c5b9ae2aa7e156222b19f95304aee3ed773ca7e17c9dc",
+    "equisymbol/open_reading/session.js": "682357c67efea09b7003a39bb7ddaa4b37b68dd8aa4549869d72b86caba9b6c6",
+    "equisymbol/portable_lines/page.js": "257fcbb726edd347cd0535450d568dc101bbc743d33652eb95ae95297a517dfc",
+    "equisymbol/slanted_print/__init__.py": "f3724a5dda59f5a5199b0392554f313af274e12d72600c87d5583f01bc59cbe5",
+    "equisymbol/slanted_print/bundle.py": "333fdc0702a890ab8b83f3ca4b7162551b58c879cf425743dc8cdf39e0f7af87",
+    "equisymbol/slanted_print/incline.js": "f53db1b5c3126183d61bfd22f75463cf7a158cf970fc3c4560dc5c0376ab9d74",
+    "evidence/stream-v1/open-reading/export.json": "eda99c37b64d9e3af0afbb51c9d6135ec9b86a9e61093a85f34950ab5232c3ee",
+    "evidence/stream-v1/open-reading/python.json": "0937ba9850e7cc8f9d817ddd246a62c2d9ba1a7375fee674bc5218914e7f0321",
+    "evidence/stream-v1/open-reading/score.json": "d7b79d17889ef715159037a5bd0fe3e534e0bdda949fe1103b9ed34f5fba5b06",
+    "evidence/stream-v1/receipt-transfer/seal.json": "f6764428b4b69763f8b5973ff0ae4c4507c18b7dc1cc15e6f9c1eaa1216657b2",
+    "evidence/stream-v1/slanted-print/protocol.md": "4180038baedd56af4fd69db92e478b2223bab842b1458715cd9f601f4614059c",
+    "evidence/stream-v1/slanted-print/verification.json": "fe17fbbdf4cc16e7d7afc6e5fb26019541ed3cbf2e1d427b848eb9e9f35139bc",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/open_reading/corpus.py": "382690d516aa3e6b3144dbf18eff5adcd522789556769cf788e17775fee95783",
+    "research/open_reading/study.py": "0e8005a9ef9433181432896c3bcf9f8d6f12913b44ce72796f1a82ce78182692",
+    "research/receipt_transfer/study.py": "a24a68eca64de6641f9e9be899806c946c6b122873e932e93c8586737e8af93f",
+    "research/slanted_print/__init__.py": "08e4b108aac4372163d69305951c49ecf93e61cc87bcfa6ff365a2e7469feb89",
+    "research/slanted_print/grade.py": "e330e31a3547f74081cc4bc703e70b5be8a3c65dadd0996775bfbe0e96ad0beb",
+    "research/slanted_print/study.py": "b8975b8c0a9f004947a797176fd592efd6cab740ec1d7c3df0effd4cfc417be9",
+    "research/slanted_print/verify.py": "017745a3ff55ce0bc733dbe1adeec45db827618f23d708c26e52e840ff3603bf",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 5.385252000000001,
+    "invocation": "4f0effb9411941b0bb651d2aae0d20dd",
+    "memory.max": "6442450944",
+    "memory.peak": "1423753216",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1285208,
+    "wall_s": 5.841709155589342
+  },
+  "decision": {
+    "natural_gain": false,
+    "optional": true
+  },
+  "draws": 10000,
+  "files": {
+    "scores.jsonl.gz": "3c5d169df9e035018a3f5dd31955c2d424a826eb5e36c5191e35d5c2cf1d6ffe"
+  },
+  "panels": {
+    "en": {
+      "criteria": {
+        "coverage": true,
+        "improvement": true,
+        "question": true,
+        "retention": true,
+        "usable": true
+      },
+      "tilted": {
+        "arms": {
+          "auto": {
+            "both": 31,
+            "exact": 78,
+            "f1": 0.8816798941798942,
+            "page": {
+              "cer": 0.0002964622175373872,
+              "chars": 30358,
+              "compact_chars": 25571,
+              "compact_edits": 7,
+              "edits": 9,
+              "no_space_cer": 0.0002737476047084588,
+              "readable": 48
+            },
+            "page_slope": {
+              "absolute_deg": [
+                0.016344666210140524,
+                0.039041639185512546
+              ],
+              "available": 48,
+              "images": 48,
+              "moved": 48,
+              "search_lift_ms": [
+                27.594532499997513,
+                39.52897840000077
+              ],
+              "tried": 113,
+              "within_half_degree": 48
+            },
+            "question": {
+              "cer": 0.0003360779700890607,
+              "chars": 5951,
+              "compact_chars": 5051,
+              "compact_edits": 2,
+              "edits": 2,
+              "no_space_cer": 0.0003959611958028113,
+              "readable": 96
+            },
+            "question_slope": {
+              "absolute_deg": [
+                0.031188388296361502,
+                0.0750868435456854
+              ],
+              "available": 96,
+              "images": 96,
+              "moved": 96,
+              "search_lift_ms": [
+                4.229851999998573,
+                11.162647749998541
+              ],
+              "tried": 121,
+              "within_half_degree": 96
+            },
+            "stages": {},
+            "time": {
+              "layer_bytes": [
+                7892.5,
+                19459.0
+              ],
+              "ms": [
+                584.4722409999995,
+                1358.6656597500096
+              ],
+              "reload_ms": [
+                22.07979599999817,
+                39.93060425000067
+              ],
+              "saved_packets": 96,
+              "total_s": 71.83547884900001,
+              "unshared_ms": [
+                1109.8893355000037,
+                1424.7035261999984
+              ],
+              "warm_ms": [
+                378.1357040000021,
+                560.4356761500004
+              ]
+            },
+            "unavailable": 0
+          },
+          "companion": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.026858847171347174,
+            "stages": {},
+            "unavailable": 0
+          },
+          "known": {
+            "both": 31,
+            "exact": 78,
+            "f1": 0.8816798941798942,
+            "page": {
+              "cer": 0.0002964622175373872,
+              "chars": 30358,
+              "compact_chars": 25571,
+              "compact_edits": 7,
+              "edits": 9,
+              "no_space_cer": 0.0002737476047084588,
+              "readable": 48
+            },
+            "page_slope": {
+              "absolute_deg": [
+                0.014448778149395824,
+                0.028034860463225886
+              ],
+              "available": 48,
+              "images": 48,
+              "moved": 48,
+              "search_lift_ms": [
+                0.9335219999975379,
+                2.306489849997705
+              ],
+              "tried": 0,
+              "within_half_degree": 48
+            },
+            "question": {
+              "cer": 0.0003360779700890607,
+              "chars": 5951,
+              "compact_chars": 5051,
+              "compact_edits": 2,
+              "edits": 2,
+              "no_space_cer": 0.0003959611958028113,
+              "readable": 96
+            },
+            "question_slope": {
+              "absolute_deg": [
+                0.01916166514518647,
+                0.04189623519892116
+              ],
+              "available": 96,
+              "images": 96,
+              "moved": 96,
+              "search_lift_ms": [
+                0.17945249999684165,
+                0.38323025000136113
+              ],
+              "tried": 0,
+              "within_half_degree": 96
+            },
+            "stages": {},
+            "time": {
+              "layer_bytes": [
+                7892.5,
+                19465.75
+              ],
+              "ms": [
+                545.7538839999997,
+                1347.3340022499997
+              ],
+              "reload_ms": [
+                20.795000499998423,
+                45.2808507500049
+              ],
+              "saved_packets": 96,
+              "total_s": 69.64299778200001,
+              "unshared_ms": [
+                1080.8566830000018,
+                1411.0454073999995
+              ],
+              "warm_ms": [
+                356.60460399999965,
+                493.0255613000001
+              ]
+            },
+            "unavailable": 0
+          },
+          "plain": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.001736111111111111,
+            "page": {
+              "cer": 0.8334541142367745,
+              "chars": 30358,
+              "compact_chars": 25571,
+              "compact_edits": 21442,
+              "edits": 25302,
+              "no_space_cer": 0.8385280200226819,
+              "readable": 48
+            },
+            "page_slope": {
+              "absolute_deg": [
+                4.0,
+                7.5
+              ],
+              "available": 48,
+              "images": 48,
+              "moved": 0,
+              "search_lift_ms": [
+                0.0,
+                0.0
+              ],
+              "tried": 0,
+              "within_half_degree": 0
+            },
+            "question": {
+              "cer": 0.6941690472189548,
+              "chars": 5951,
+              "compact_chars": 5051,
+              "compact_edits": 3581,
+              "edits": 4131,
+              "no_space_cer": 0.7089685210849337,
+              "readable": 96
+            },
+            "question_slope": {
+              "absolute_deg": [
+                4.0,
+                7.5
+              ],
+              "available": 96,
+              "images": 96,
+              "moved": 0,
+              "search_lift_ms": [
+                0.0,
+                0.0
+              ],
+              "tried": 0,
+              "within_half_degree": 0
+            },
+            "stages": {},
+            "time": {
+              "layer_bytes": [
+                139020.0,
+                219397.0
+              ],
+              "ms": [
+                192.99837649999972,
+                1221.7962085000008
+              ],
+              "reload_ms": [
+                37.871776499998305,
+                68.55301274999783
+              ],
+              "saved_packets": 96,
+              "total_s": 31.758351401000006,
+              "unshared_ms": [
+                231.45026599999983,
+                1257.0598375000004
+              ],
+              "warm_ms": [
+                128.42595749999964,
+                496.8866330999998
+              ]
+            },
+            "unavailable": 0
+          }
+        },
+        "articles": 48,
+        "n": 96,
+        "paired": {
+          "companion": {
+            "ci": [
+              0.7395833333333334,
+              0.8854166666666666
+            ],
+            "lost": 0,
+            "mean": 0.8125,
+            "won": 78
+          },
+          "known": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "lost": 0,
+            "mean": 0.0,
+            "won": 0
+          },
+          "plain": {
+            "ci": [
+              0.7395833333333334,
+              0.8854166666666666
+            ],
+            "lost": 0,
+            "mean": 0.8125,
+            "won": 78
+          }
+        },
+        "paragraphs": 48
+      },
+      "upright": {
+        "arms": {
+          "auto": {
+            "both": 78,
+            "exact": 202,
+            "f1": 0.8669372906505259,
+            "stages": {},
+            "unavailable": 0
+          },
+          "plain": {
+            "both": 78,
+            "exact": 202,
+            "f1": 0.8669372906505259,
+            "stages": {},
+            "unavailable": 0
+          }
+        },
+        "articles": 48,
+        "n": 256,
+        "paired": {
+          "plain": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "lost": 0,
+            "mean": 0.0,
+            "won": 0
+          }
+        },
+        "paragraphs": 128
+      }
+    },
+    "zh": {
+      "criteria": {
+        "coverage": true,
+        "improvement": true,
+        "question": true,
+        "retention": true,
+        "usable": true
+      },
+      "tilted": {
+        "arms": {
+          "auto": {
+            "both": 23,
+            "exact": 62,
+            "f1": 0.8797944075012523,
+            "page": {
+              "cer": 0.011905856394226349,
+              "chars": 21754,
+              "compact_chars": 21639,
+              "compact_edits": 214,
+              "edits": 259,
+              "no_space_cer": 0.009889551273164194,
+              "readable": 48
+            },
+            "page_slope": {
+              "absolute_deg": [
+                0.019328446239818664,
+                0.054191202332806825
+              ],
+              "available": 48,
+              "images": 48,
+              "moved": 48,
+              "search_lift_ms": [
+                32.85968949999369,
+                41.96430404998391
+              ],
+              "tried": 113,
+              "within_half_degree": 48
+            },
+            "question": {
+              "cer": 0.009114583333333334,
+              "chars": 1536,
+              "compact_chars": 1534,
+              "compact_edits": 14,
+              "edits": 14,
+              "no_space_cer": 0.009126466753585397,
+              "readable": 96
+            },
+            "question_slope": {
+              "absolute_deg": [
+                0.11649237921316435,
+                0.42785615692457285
+              ],
+              "available": 96,
+              "images": 96,
+              "moved": 94,
+              "search_lift_ms": [
+                3.00980799998797,
+                7.157666250004695
+              ],
+              "tried": 133,
+              "within_half_degree": 94
+            },
+            "stages": {},
+            "time": {
+              "layer_bytes": [
+                8890.0,
+                46567.5
+              ],
+              "ms": [
+                1363.4387835000016,
+                2964.421844749988
+              ],
+              "reload_ms": [
+                14.554599500013865,
+                33.693346999985806
+              ],
+              "saved_packets": 96,
+              "total_s": 137.63321191600002,
+              "unshared_ms": [
+                1810.944062500006,
+                3275.3815271499966
+              ],
+              "warm_ms": [
+                704.373333500007,
+                1390.07113225
+              ]
+            },
+            "unavailable": 0
+          },
+          "companion": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.05937984597780071,
+            "stages": {},
+            "unavailable": 0
+          },
+          "known": {
+            "both": 22,
+            "exact": 61,
+            "f1": 0.8842368094620365,
+            "page": {
+              "cer": 0.011859887836719684,
+              "chars": 21754,
+              "compact_chars": 21639,
+              "compact_edits": 215,
+              "edits": 258,
+              "no_space_cer": 0.00993576412958085,
+              "readable": 48
+            },
+            "page_slope": {
+              "absolute_deg": [
+                0.016490670228101134,
+                0.03612907520862363
+              ],
+              "available": 48,
+              "images": 48,
+              "moved": 48,
+              "search_lift_ms": [
+                1.354379999997036,
+                2.930065849989478
+              ],
+              "tried": 0,
+              "within_half_degree": 48
+            },
+            "question": {
+              "cer": 0.010416666666666666,
+              "chars": 1536,
+              "compact_chars": 1534,
+              "compact_edits": 16,
+              "edits": 16,
+              "no_space_cer": 0.010430247718383311,
+              "readable": 96
+            },
+            "question_slope": {
+              "absolute_deg": [
+                0.027863925415767543,
+                0.0691902270080198
+              ],
+              "available": 96,
+              "images": 96,
+              "moved": 96,
+              "search_lift_ms": [
+                0.08784050000394927,
+                0.22127799998634146
+              ],
+              "tried": 0,
+              "within_half_degree": 96
+            },
+            "stages": {},
+            "time": {
+              "layer_bytes": [
+                8888.5,
+                44170.25
+              ],
+              "ms": [
+                1293.3859779999912,
+                2934.6709512499947
+              ],
+              "reload_ms": [
+                14.190763999999035,
+                34.73834075000923
+              ],
+              "saved_packets": 96,
+              "total_s": 135.71826704699996,
+              "unshared_ms": [
+                1846.651365999991,
+                3225.5689604000054
+              ],
+              "warm_ms": [
+                695.8830129999915,
+                1389.0860479999856
+              ]
+            },
+            "unavailable": 0
+          },
+          "plain": {
+            "both": 0,
+            "exact": 3,
+            "f1": 0.05504019701111368,
+            "page": {
+              "cer": 0.7887285096993656,
+              "chars": 21754,
+              "compact_chars": 21639,
+              "compact_edits": 17061,
+              "edits": 17158,
+              "no_space_cer": 0.7884375433245528,
+              "readable": 48
+            },
+            "page_slope": {
+              "absolute_deg": [
+                4.0,
+                7.5
+              ],
+              "available": 48,
+              "images": 48,
+              "moved": 0,
+              "search_lift_ms": [
+                0.0,
+                0.0
+              ],
+              "tried": 0,
+              "within_half_degree": 0
+            },
+            "question": {
+              "cer": 0.62890625,
+              "chars": 1536,
+              "compact_chars": 1534,
+              "compact_edits": 965,
+              "edits": 966,
+              "no_space_cer": 0.6290743155149935,
+              "readable": 96
+            },
+            "question_slope": {
+              "absolute_deg": [
+                4.0,
+                7.5
+              ],
+              "available": 96,
+              "images": 96,
+              "moved": 0,
+              "search_lift_ms": [
+                0.0,
+                0.0
+              ],
+              "tried": 0,
+              "within_half_degree": 0
+            },
+            "stages": {},
+            "time": {
+              "layer_bytes": [
+                239143.0,
+                511088.0
+              ],
+              "ms": [
+                212.21057949999886,
+                2123.0245252500026
+              ],
+              "reload_ms": [
+                54.28621150000254,
+                115.0656394999969
+              ],
+              "saved_packets": 96,
+              "total_s": 51.41223438200007,
+              "unshared_ms": [
+                254.47068349999608,
+                2579.015741300002
+              ],
+              "warm_ms": [
+                143.3714575000049,
+                1029.8875958999981
+              ]
+            },
+            "unavailable": 0
+          }
+        },
+        "articles": 48,
+        "n": 96,
+        "paired": {
+          "companion": {
+            "ci": [
+              0.53125,
+              0.75
+            ],
+            "lost": 0,
+            "mean": 0.6458333333333334,
+            "won": 62
+          },
+          "known": {
+            "ci": [
+              0.0,
+              0.03125
+            ],
+            "lost": 0,
+            "mean": 0.010416666666666666,
+            "won": 1
+          },
+          "plain": {
+            "ci": [
+              0.5,
+              0.71875
+            ],
+            "lost": 1,
+            "mean": 0.6145833333333334,
+            "won": 60
+          }
+        },
+        "paragraphs": 48
+      },
+      "upright": {
+        "arms": {
+          "auto": {
+            "both": 55,
+            "exact": 164,
+            "f1": 0.87988175245512,
+            "stages": {},
+            "unavailable": 0
+          },
+          "plain": {
+            "both": 55,
+            "exact": 164,
+            "f1": 0.87988175245512,
+            "stages": {},
+            "unavailable": 0
+          }
+        },
+        "articles": 128,
+        "n": 256,
+        "paired": {
+          "plain": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "lost": 0,
+            "mean": 0.0,
+            "won": 0
+          }
+        },
+        "paragraphs": 128
+      }
+    }
+  },
+  "receipts": {
+    "arms": {
+      "auto": {
+        "cer": 0.8424867336813495,
+        "edits": 19528,
+        "equal": 0.8508864572811901,
+        "moved": 7,
+        "time": {
+          "layer_bytes": [
+            600416.5,
+            2267429.4000000004
+          ],
+          "ms": [
+            473.746604999993,
+            2867.928001499982
+          ],
+          "reload_ms": [
+            250.32326749998902,
+            407.76891414999847
+          ],
+          "saved_packets": 44,
+          "total_s": 58.93177276299999,
+          "unshared_ms": [
+            473.746604999993,
+            2867.928001499982
+          ],
+          "warm_ms": null
+        },
+        "unavailable": 7
+      },
+      "plain": {
+        "cer": 0.8522369386082229,
+        "edits": 19754,
+        "equal": 0.859783793731847,
+        "moved": 0,
+        "time": {
+          "layer_bytes": [
+            600416.5,
+            2267429.4000000004
+          ],
+          "ms": [
+            488.75597499999276,
+            2814.5410459999985
+          ],
+          "reload_ms": [
+            242.9317405000038,
+            458.4377841499824
+          ],
+          "saved_packets": 44,
+          "total_s": 55.924730510999915,
+          "unshared_ms": [
+            488.75597499999276,
+            2814.5410459999985
+          ],
+          "warm_ms": null
+        },
+        "unavailable": 7
+      }
+    },
+    "better": 3,
+    "characters": 23179,
+    "ci": [
+      -0.004944622125412319,
+      0.02726492368188045
+    ],
+    "mean": 0.008897336450656863,
+    "n": 51,
+    "worse": 3
+  },
+  "seed": 30270221,
+  "stage": "score",
+  "storage": 104479004,
+  "verification": "fe17fbbdf4cc16e7d7afc6e5fb26019541ed3cbf2e1d427b848eb9e9f35139bc",
+  "verified": true
+}

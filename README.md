@@ -20,6 +20,10 @@ A new camera recognizes 1,834 additional forms. The reader can compare 書 and �
 
 This optional reader learned to withhold a quotation when the passage appears to lack an answer. On printed English pages it answered one question exactly and declined an unsupported one on 71/128 pages. A threshold on span confidence did both on 19. On an external Chinese set only 19/179 displayed answers were exact. Always check the highlighted words.
 
+**[Read tilted print · 阅读倾斜文字](https://lachlan.lazying.art/EquiSymbol/read-angle.html)** · [Inspect the original marks](evidence/stream-v1/slanted-print/)
+
+The reader estimates page and question angles separately. On rotated print, exact answers rose from 0 to 78 of 96 in English and from 3 to 62 of 96 in Chinese. Full receipt scans remain difficult.
+
 ## More ways to read and write
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.

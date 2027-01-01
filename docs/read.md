@@ -12,6 +12,10 @@ Give the reader one paragraph and ask a question its words can answer. The answe
 
 Try asking *Where does the group meet on Friday?* about the English example. The question printed in the example asks about Tuesday. Compare the two highlights.
 
+## When a picture is tilted
+
+[Read tilted print · 阅读倾斜文字](https://lachlan.lazying.art/EquiSymbol/read-angle.html) estimates the orientation of each picture before reading. Use one horizontal passage with a small tilt. Choose **Save offline** to keep a copy. [Original outputs and limits](../evidence/stream-v1/slanted-print/)
+
 ## When a passage may have no answer
 
 [Try the optional support check · 试用原文判断](https://lachlan.lazying.art/EquiSymbol/read-evidence.html)　[All results](../evidence/stream-v1/evidence-pass/)

@@ -256,7 +256,7 @@ def main(pin):
     for decision, counts in verify_answers(roster, raw, signed, results):
         toggles.append(decision)
     natural = verify_scans(roster["vendors"], raw, scans, results["receipts"])
-    expected = dict(optional=all(toggles), natural_gain=natural)
+    expected = dict(optional=all(toggles), natural_gain=bool(natural))
     assert expected == results["decision"] and len(toggles) == 2
     counts.update(vendor_edits=2 * len(scans), intervals=counts["intervals"] + 1)
     print(expected, counts, flush=True)
