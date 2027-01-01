@@ -1,0 +1,317 @@
+{
+  "bindings": {
+    "equisymbol/open_reading/__init__.py": "f1a5f4856c92c3ef0a01507f2e54c826fd87879de66117d4d637e07d6798261c",
+    "evidence/stream-v1/open-reading/outputs.json": "d1e9bc6cc214681cf4009cb915c4410a5e22f1251e61c0aec9a2d2d601547c47",
+    "evidence/stream-v1/open-reading/protocol.md": "e2e3143bda5689fa95b7fc365fb32448753b8d69fa75ccc8bab28a04ac4a991d",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "models/glyph-stream/tiles/palette.bin": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/open_reading/__init__.py": "3bb82d6e7051ac2fa01a3da9f7bc66d34c48fcea1e0bec9f3a1a1f76f7fd1b6f",
+    "research/open_reading/corpus.py": "382690d516aa3e6b3144dbf18eff5adcd522789556769cf788e17775fee95783",
+    "research/open_reading/emit.py": "1673c17179106eac7d345ac36ad4d3b58f34d4192aa70e696dd47ee92fb35fb0",
+    "research/open_reading/grade.py": "e925cd57040aad3b10599b795da5f1b327a7bfc57e6e1c014df3748cdf92918e",
+    "research/open_reading/reserve.py": "d9584e6191ebe8bf53ee4a39153c3779fa35f914719775a68b79e1e53dfdb110",
+    "research/open_reading/study.py": "0e8005a9ef9433181432896c3bcf9f8d6f12913b44ce72796f1a82ce78182692",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "browser_verification_required": true,
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 6.011121000000001,
+    "invocation": "016dee8f026a49038899fa2b69548898",
+    "memory.max": "6442450944",
+    "memory.peak": "871751680",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 807860,
+    "wall_s": 6.134424462914467
+  },
+  "estimates": {
+    "en": {
+      "arms": {
+        "companion": {
+          "both": 0,
+          "exact": 3,
+          "f1": 0.03537814182345432,
+          "failures": {},
+          "ms_with_cache": [
+            627.4465074999971,
+            842.888444500004
+          ],
+          "offered_cells": 4953,
+          "rate": {
+            "ci": [
+              0.0,
+              0.026515151515151516
+            ],
+            "mean": 0.01171875
+          },
+          "unclassified": 0
+        },
+        "donor": {
+          "both": 0,
+          "exact": 0,
+          "f1": 0.00404122786935287,
+          "failures": {},
+          "ms_with_cache": [
+            731.1510239999625,
+            1769.1703470000066
+          ],
+          "offered_cells": 6027,
+          "rate": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "unclassified": 0
+        },
+        "print": {
+          "both": 78,
+          "exact": 202,
+          "f1": 0.8669372906505259,
+          "failures": {},
+          "ms_with_cache": [
+            627.4465074999971,
+            842.888444500004
+          ],
+          "offered_cells": 4953,
+          "rate": {
+            "ci": [
+              0.7401574803149606,
+              0.8359375
+            ],
+            "mean": 0.7890625
+          },
+          "unclassified": 0
+        },
+        "typed": {
+          "both": 82,
+          "exact": 206,
+          "f1": 0.8790466656505259,
+          "failures": {},
+          "ms_with_cache": [
+            537.9919665000343,
+            734.7622447500053
+          ],
+          "offered_cells": 4916,
+          "rate": {
+            "ci": [
+              0.7559055118110236,
+              0.850814916276779
+            ],
+            "mean": 0.8046875
+          },
+          "unclassified": 0
+        }
+      },
+      "n": 256,
+      "page": {
+        "cer": 0.00042303229549410173,
+        "cer_no_spaces": 0.00042999039688113635,
+        "chars": 82736,
+        "compact_chars": 69769,
+        "compact_edits": 30,
+        "edits": 35,
+        "intact": 109,
+        "n": 128,
+        "readable": 128
+      },
+      "pairs": 128,
+      "printed_minus": {
+        "companion": {
+          "ci": [
+            0.7261904761904762,
+            0.8269266917293232
+          ],
+          "gains": 199,
+          "losses": 0,
+          "mean": 0.77734375
+        },
+        "donor": {
+          "ci": [
+            0.7401574803149606,
+            0.8359375
+          ],
+          "gains": 202,
+          "losses": 0,
+          "mean": 0.7890625
+        },
+        "typed": {
+          "ci": [
+            -0.03571428571428571,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 4,
+          "mean": -0.015625
+        }
+      },
+      "quantitative_pass": true,
+      "question": {
+        "cer": 0.0,
+        "cer_no_spaces": 0.0,
+        "chars": 16002,
+        "compact_chars": 13585,
+        "compact_edits": 0,
+        "edits": 0,
+        "intact": 256,
+        "n": 256,
+        "readable": 256
+      },
+      "titles": 48
+    },
+    "zh": {
+      "arms": {
+        "companion": {
+          "both": 0,
+          "exact": 0,
+          "f1": 0.05322206096224621,
+          "failures": {},
+          "ms_with_cache": [
+            931.4912009999971,
+            2130.8788057499623
+          ],
+          "offered_cells": 3438,
+          "rate": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "unclassified": 0
+        },
+        "donor": {
+          "both": 0,
+          "exact": 0,
+          "f1": 0.045436279756263645,
+          "failures": {},
+          "ms_with_cache": [
+            1363.0824955000426,
+            3591.437014999974
+          ],
+          "offered_cells": 5914,
+          "rate": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0
+          },
+          "unclassified": 0
+        },
+        "print": {
+          "both": 55,
+          "exact": 164,
+          "f1": 0.8798817524551197,
+          "failures": {},
+          "ms_with_cache": [
+            931.4912009999971,
+            2130.8788057499623
+          ],
+          "offered_cells": 3438,
+          "rate": {
+            "ci": [
+              0.578125,
+              0.69921875
+            ],
+            "mean": 0.640625
+          },
+          "unclassified": 0
+        },
+        "typed": {
+          "both": 56,
+          "exact": 166,
+          "f1": 0.879996081188718,
+          "failures": {},
+          "ms_with_cache": [
+            854.5747509999783,
+            2027.9865062500176
+          ],
+          "offered_cells": 3461,
+          "rate": {
+            "ci": [
+              0.5859375,
+              0.70703125
+            ],
+            "mean": 0.6484375
+          },
+          "unclassified": 0
+        }
+      },
+      "n": 256,
+      "page": {
+        "cer": 0.005280422433794703,
+        "cer_no_spaces": 0.0032043024603890247,
+        "chars": 62495,
+        "compact_chars": 62104,
+        "compact_edits": 199,
+        "edits": 330,
+        "intact": 34,
+        "n": 128,
+        "readable": 128
+      },
+      "pairs": 128,
+      "printed_minus": {
+        "companion": {
+          "ci": [
+            0.578125,
+            0.69921875
+          ],
+          "gains": 164,
+          "losses": 0,
+          "mean": 0.640625
+        },
+        "donor": {
+          "ci": [
+            0.578125,
+            0.69921875
+          ],
+          "gains": 164,
+          "losses": 0,
+          "mean": 0.640625
+        },
+        "typed": {
+          "ci": [
+            -0.03125,
+            0.01171875
+          ],
+          "gains": 3,
+          "losses": 5,
+          "mean": -0.0078125
+        }
+      },
+      "quantitative_pass": true,
+      "question": {
+        "cer": 0.006386637189879637,
+        "cer_no_spaces": 0.006391347099311701,
+        "chars": 4071,
+        "compact_chars": 4068,
+        "compact_edits": 26,
+        "edits": 26,
+        "intact": 239,
+        "n": 256,
+        "readable": 256
+      },
+      "titles": 128
+    }
+  },
+  "export": "eda99c37b64d9e3af0afbb51c9d6135ec9b86a9e61093a85f34950ab5232c3ee",
+  "files": {
+    "scores.jsonl.gz": "990a3049e2f9f5fb0c993eeefbd354058f030c7ae42f96c9e0ae3cae98eb8275"
+  },
+  "outputs": "d1e9bc6cc214681cf4009cb915c4410a5e22f1251e61c0aec9a2d2d601547c47",
+  "packets": 1536,
+  "physical_files": 1464,
+  "quantitative_pass": true,
+  "reservation": "8ee4f9de7b8b79d5c4d902a0759af3e9ac684a0c078a649e642870ff309a3cdf",
+  "stage": "score",
+  "storage": 6804218274,
+  "verified": true,
+  "verified_answer_cells": 28709
+}

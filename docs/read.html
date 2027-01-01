@@ -1,0 +1,3256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xL7Lwxnc5n15jDBsiOkB4mPEGfMlm+0HBtpsBI0Ef9k=' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; img-src blob: data:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf9f5">
+<title>Read · EquiSymbol</title>
+<link rel="icon" href="data:,">
+<style>:root {
+  color-scheme: light;
+  --bg: #f7f6f0;
+  --card: #fffefa;
+  --ink: #162e2b;
+  --sub: #4d615e;
+  --hair: #dbdfd9;
+  --wash: #f0f5ef;
+  --brand: #095951;
+  --gold: #ffdf89;
+  --muted: #667570;
+  font:
+    16px/1.5 system-ui,
+    "Noto Sans CJK SC",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  min-height: 38px;
+  background: var(--card);
+  border: 1px solid #cbd4ce;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  line-height: 1.3;
+  font-weight: 560;
+  padding: 0.6em 1em;
+}
+button:hover:not(:disabled),
+button:active:not(:disabled) {
+  color: var(--brand);
+  border-color: #62918b;
+  background: #eff6f1;
+}
+:focus-visible {
+  outline: 3px solid #21867f;
+  outline-offset: 2px;
+}
+button.plain {
+  background: transparent;
+  border-color: transparent;
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #a8bbb6;
+  text-underline-offset: 4px;
+  padding: 0.5em;
+}
+button.primary {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+  padding: 0.74em 1.3em;
+}
+button.primary:hover:not(:disabled) {
+  color: white;
+  background: #123b38;
+}
+button:disabled {
+  opacity: 0.57;
+  cursor: default;
+}
+header {
+  border-bottom: 1px solid var(--hair);
+}
+main,
+.bar {
+  width: min(1170px, 100% - 88px);
+  margin: auto;
+}
+.bar,
+.brand,
+nav,
+.row,
+.head,
+.demo,
+.subhead,
+.stripe,
+.local,
+.tabs,
+.tools,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar,
+.head,
+.stripe,
+.subhead,
+.tools,
+footer {
+  justify-content: space-between;
+}
+.bar {
+  min-height: 75px;
+}
+.brand {
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  font-size: 1.21rem;
+}
+.brand svg {
+  width: 33px;
+  fill: var(--brand);
+}
+.brand span {
+  font-size: 1rem;
+  border-left: 1px solid #c0cac5;
+  padding-left: 12px;
+  color: var(--sub);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.head {
+  align-items: baseline;
+  margin: 38px 0 26px;
+  flex-wrap: wrap;
+}
+h1 {
+  font:
+    500 clamp(2rem, 3.55vw, 3.1rem) / 1.13 Georgia,
+    "Noto Serif CJK SC",
+    serif;
+  letter-spacing: -0.035em;
+  margin-bottom: 11px;
+}
+:lang(zh) h1 {
+  font-weight: 620;
+  letter-spacing: 0.035em;
+}
+h2,
+.tools label {
+  font-size: 1.07rem;
+  font-weight: 630;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 0.96rem;
+  font-weight: 620;
+}
+p {
+  color: var(--sub);
+  text-wrap: pretty;
+}
+.local,
+.fine,
+.limit,
+#timing,
+#note,
+footer,
+.fileinfo {
+  font-size: 0.83rem;
+  color: var(--sub);
+}
+.local {
+  white-space: nowrap;
+  gap: 7px;
+}
+.local span:first-child {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: #247b64;
+  box-shadow: 0 0 0 4px #247b6414;
+}
+.boards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.paper,
+dialog {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  box-shadow: 0 3px 9px #1a302a04;
+  border-radius: 18px;
+  padding: 25px 27px;
+}
+.demo {
+  font-size: 0.88rem;
+  color: var(--sub);
+  border-bottom: 1px solid var(--hair);
+  padding-bottom: 16px;
+  gap: 8px;
+}
+.demo button {
+  min-height: 34px;
+  font-size: 0.8rem;
+}
+.end {
+  margin-left: auto;
+}
+.tools {
+  margin: 20px 0 9px;
+  flex-wrap: wrap;
+}
+.tabs {
+  border: 1px solid #dae1da;
+  border-radius: 9px;
+  gap: 0;
+  background: #f1f4ef;
+  padding: 2px;
+}
+.tabs button {
+  color: #425852;
+  border: 0;
+  background: transparent;
+  border-radius: 7px;
+  min-height: 30px;
+  font-size: 0.8rem;
+  padding: 5px 13px;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--brand);
+  box-shadow: 0 1px 4px #35534026;
+}
+textarea,
+.well {
+  border: 1px solid #bdc9c3;
+  background: white;
+  border-radius: 10px;
+  display: block;
+  padding: 13px 14px;
+  width: 100%;
+  min-height: 86px;
+  resize: vertical;
+  line-height: 1.58;
+}
+textarea::placeholder {
+  color: #66746f;
+}
+#p textarea,
+#p .well {
+  min-height: 185px;
+}
+#p textarea {
+  height: 197px;
+}
+#q textarea {
+  height: 84px;
+}
+.well {
+  background: #fbfcfa;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  border-style: dashed;
+  justify-items: center;
+  gap: 7px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  cursor: pointer;
+}
+.well:hover {
+  background: #f3f9f4;
+}
+.well > * {
+  max-width: 100%;
+  min-width: 0;
+}
+#p .well {
+  height: 197px;
+}
+#q .well {
+  height: 104px;
+}
+.well img {
+  max-height: 142px;
+  object-fit: contain;
+}
+#q .well img {
+  max-height: 52px;
+}
+.well .fileinfo {
+  max-width: min(420px, 60vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drag {
+  outline: 3px dashed var(--brand);
+  outline-offset: 5px;
+  border-radius: 10px;
+}
+.limit {
+  margin-top: 8px;
+}
+.actions {
+  margin-top: 20px;
+}
+.row {
+  flex-wrap: wrap;
+}
+.status {
+  margin-top: 14px;
+}
+progress {
+  height: 7px;
+  width: 100%;
+  accent-color: var(--brand);
+}
+#note {
+  overflow-wrap: anywhere;
+}
+#note.error {
+  color: #9d321d;
+  font-weight: 550;
+}
+.output {
+  min-height: 396px;
+  scroll-margin: 15px;
+}
+.output:focus {
+  outline: none;
+}
+.stripe {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hair);
+  min-height: 51px;
+}
+#waiting {
+  text-align: center;
+  padding: 34px 0 40px;
+}
+#waiting svg {
+  display: block;
+  width: min(240px, 68%);
+  margin: 0 auto 18px;
+}
+#waiting h3 {
+  font-size: 1.18rem;
+}
+#waiting p {
+  font-size: 0.94rem;
+  max-width: 325px;
+  margin: 7px auto;
+}
+.caution {
+  padding: 13px 18px;
+  color: #665431;
+  background: #fbf3db;
+  border-radius: 10px;
+  margin-top: 13px;
+}
+.folio {
+  margin: 13px 0 8px;
+}
+.subhead h3 {
+  color: var(--sub);
+  font-size: 0.89rem;
+}
+.rail {
+  max-height: 235px;
+  overflow: auto;
+  border: 1px solid var(--hair);
+  background: white;
+  border-radius: 10px;
+  min-height: 63px;
+  padding: 12px;
+  display: flex;
+  align-items: safe center;
+  margin-bottom: 9px;
+}
+.rail canvas {
+  flex: none;
+  display: block;
+}
+#written {
+  font:
+    500 1.3rem/1.45 Georgia,
+    "Noto Serif CJK SC",
+    serif;
+  max-height: 192px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px 0 6px;
+}
+.downloads {
+  margin-top: 17px;
+}
+.inspect,
+details {
+  border-top: 1px solid var(--hair);
+  margin-top: 18px;
+  padding-top: 17px;
+}
+#focus {
+  margin-top: 12px;
+  max-height: 350px;
+  overflow: auto;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: white;
+}
+#under {
+  display: block;
+  width: 100%;
+}
+.inspect p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+  max-height: 240px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+#read-q {
+  font-weight: 600;
+  color: var(--ink);
+}
+mark {
+  background: var(--gold);
+  color: var(--ink);
+}
+summary {
+  cursor: pointer;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+details .row,
+details p,
+dialog p {
+  margin-top: 12px;
+}
+details p,
+details pre {
+  font-size: 0.83rem;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 230px;
+  overflow: auto;
+  user-select: all;
+  font-size: 0.8rem;
+  color: var(--sub);
+}
+#credits pre {
+  user-select: text;
+  max-height: none;
+}
+dialog {
+  width: min(680px, 98vw);
+  max-height: 88vh;
+  box-shadow: 0 12px 48px #15252430;
+}
+dialog::backdrop {
+  background: #132b2c68;
+}
+footer {
+  margin-top: 26px;
+  border-top: 1px solid var(--hair);
+  padding: 18px 0 40px;
+}
+@media (max-width: 1060px) {
+  main,
+  .bar {
+    width: calc(100% - 48px);
+  }
+  .paper {
+    padding: 20px;
+  }
+  .boards {
+    gap: 16px;
+  }
+  .local {
+    display: none;
+  }
+  .head {
+    margin: 28px 0 20px;
+  }
+}
+@media (max-width: 830px) {
+  .boards {
+    grid-template-columns: 100%;
+  }
+  main,
+  .bar {
+    max-width: 680px;
+  }
+  .head {
+    margin: 22px 0 18px;
+  }
+  #p textarea,
+  #p .well {
+    height: 149px;
+    min-height: 140px;
+  }
+  .output {
+    min-height: unset;
+  }
+  .tools {
+    margin-top: 14px;
+  }
+  .bar {
+    min-height: 66px;
+  }
+  nav {
+    gap: 5px;
+  }
+  .demo {
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 570px) {
+  main,
+  .bar {
+    width: calc(100% - 28px);
+  }
+  button {
+    padding: 7px 10px;
+    font-size: 0.83rem;
+  }
+  .bar {
+    gap: 3px;
+  }
+  .brand {
+    font-size: 1.04rem;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 25px;
+  }
+  .brand span {
+    display: none;
+  }
+  .demo {
+    gap: 5px;
+  }
+  .paper,
+  dialog {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .head p {
+    font-size: 0.95rem;
+  }
+  h1 {
+    font-size: 1.95rem;
+  }
+  .tabs button {
+    padding: 6px 10px;
+  }
+  .actions {
+    margin-top: 14px;
+    gap: 5px;
+  }
+  #waiting {
+    padding: 20px 0;
+  }
+  #p textarea,
+  #p .well {
+    height: 143px;
+  }
+  .inspect p {
+    font-size: 1rem;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  #waiting h3 {
+    font-size: 1.07rem;
+  }
+  .tools label {
+    font-size: 1rem;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .demo {
+    font-size: 0.815rem;
+  }
+  .demo button {
+    padding: 6px 9px;
+  }
+  nav button,
+  nav button.plain {
+    font-size: 0.755rem;
+    padding: 5px 8px;
+  }
+  .subhead button {
+    min-height: 32px;
+  }
+  .stripe {
+    min-height: 38px;
+    padding-bottom: 11px;
+  }
+  .bar {
+    min-height: 58px;
+  }
+  .limit {
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 370px) {
+  nav button,
+  nav button.plain {
+    padding: 5px;
+    font-size: 0.7rem;
+  }
+  .brand svg {
+    display: none;
+  }
+  .brand {
+    font-size: 0.98rem;
+  }
+  .demo button {
+    padding: 5px;
+  }
+  .paper {
+    padding: 14px;
+  }
+  .tabs button {
+    font-size: 0.78rem;
+    padding: 5px 8px;
+  }
+  button.primary {
+    padding: 0.74em 0.95em;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="0" y="0" width="42" height="42" rx="11"/><path d="M9 10v22h7M25 10h8v22h-8M14 17h14M14 25h14" stroke="#faf9f5" stroke-width="3" fill="none"/></svg> EquiSymbol <span>Read</span></div>
+<nav><button id="library" class="plain" data-zh="使用说明">Guide</button><button id="language" lang="zh">中文</button><button id="save" data-zh="保存离线版">Save offline</button></nav>
+</div></header>
+<main>
+<div class="head">
+<div><h1 data-zh="从原文中找答案">Answers in the original ink</h1>
+<p data-zh="给出一段中英文文字或图片。模型从原文中选出回答，并交还相应字形。">Give the reader a passage in English or Chinese. It selects a reply and returns the marks it read.</p></div>
+<div class="local"><span></span><span data-zh="仅在此设备上运行">Runs on this device</span></div>
+</div>
+<div class="boards">
+<section class="paper inputs" aria-label="Inputs">
+<div class="demo"><span data-zh="示例图片">Try a print</span>
+<button id="example-en" data-zh="英文">English</button><button id="example-zh" data-zh="中文">Chinese</button>
+<button class="end plain" id="clear" data-zh="清空">Clear</button></div>
+<div id="p" class="entry"></div>
+<div id="q" class="entry"></div>
+<div class="limit"><span id="limit" data-zh="问题可留空，只读取字形。">Leave the question blank to read the whole passage.</span></div>
+<div class="row actions">
+<button id="ask" class="primary" data-zh="查找答案">Find answer</button>
+<button id="scan" data-zh="只读取">Read only</button>
+<button id="stop" class="plain end" hidden data-zh="停止">Stop</button>
+</div>
+<div class="status" role="status">
+<progress max="100" hidden></progress>
+<div id="note"></div>
+</div>
+</section>
+<div class="right">
+<section class="paper output" aria-label="Model reading" id="results" tabindex="-1">
+<div class="stripe"><h2 id="label" data-zh="读取结果">Reading</h2><span id="timing"></span></div>
+<div id="waiting">
+<svg aria-hidden="true" viewBox="0 0 300 134"><g fill="#fffdfa" stroke="#a5b2af"><rect x="48" y="12" width="157" height="108" rx="6"/><path stroke-width="4" stroke-linecap="round" d="M64 30h58m10 0h48M64 46h22m10 0h84M64 62h72m10 0h30M64 78h18m10 0h55M64 94h54m10 0h44"/></g><g fill="#fff6d7" stroke="#c28a34"><rect x="89" y="53" width="53" height="17" rx="2"/><path d="M142 62h32v14" fill="none"/></g><rect x="143" y="76" width="110" height="46" rx="6" fill="#105953"/><g fill="#fffcf0" font-size="23" text-anchor="middle" font-family="serif"><text x="167" y="107">言</text><text x="198" y="107">A</text><text x="228" y="107">β</text></g></svg>
+<h3 data-zh="对照原迹与识别结果">Compare the marks</h3>
+<p data-zh="这里会显示提取的原图字形和模型的辨读。两条字形流都可以保存后再次使用。">The original glyphs and the model’s reading will appear here. You can save and reuse both streams.</p>
+</div>
+<div id="reading" hidden>
+<div id="qual" class="caution" hidden></div>
+<div class="folio" id="ink">
+<div class="subhead"><h3 data-zh="原迹">Original marks</h3><button class="plain" id="source-png">PNG ↓</button></div>
+<div class="rail" role="region" tabindex="0" aria-label="Observed marks"><canvas id="a"></canvas></div>
+<div class="subhead"><h3 data-zh="模型辨读">Model reading</h3><button class="plain" id="view-png">PNG ↓</button></div>
+<div class="rail" role="region" tabindex="0" aria-label="Proposed marks"><canvas id="b"></canvas></div>
+</div>
+<div id="written" dir="auto"></div>
+<p class="fine" id="why"></p>
+<div class="row downloads"><button id="pair" class="primary" data-zh="保存双层 EQR">Save both · EQR</button><button id="again" data-zh="用作原文">Use as passage</button><button class="plain" id="copy" data-zh="复制文字">Copy text</button></div>
+<div class="inspect" id="look">
+<h3 data-zh="在原文中查看">On the page</h3>
+<div id="focus" hidden><canvas id="under"></canvas></div>
+<p id="read-q"></p>
+<p id="read-p"></p>
+</div>
+<details id="tech">
+<summary data-zh="字形流与地址">Glyph streams and addresses</summary>
+<div class="row"><button id="source-eqg" data-zh="原迹 EQG">Original EQG</button><button id="view-eqg" data-zh="辨读 EQG">Reading EQG</button></div>
+<p data-zh="EQG 只含一条字形流。EQR 同时保留两条，可重新提问。没有编码的图形仍能以像素形式保存在文件中。">EQG carries one layer. EQR keeps both so you can ask again. Unnamed shapes travel as pixels.</p>
+<pre id="stats"></pre>
+<button id="tokens" data-zh="保存辨读编码 JSON">Save reading IDs · JSON</button>
+</details>
+</div>
+</section>
+<p class="caution fine" data-zh="请核对原文。没有答案时，模型依然可能选出一段无关文字。">Check the passage. The reader may choose unrelated words when the page has no answer.</p>
+</div>
+</div>
+<footer><span>EquiSymbol · 5fd06c1277</span><button class="plain" id="show" data-zh="模型、数据与许可">Model, data &amp; credits</button></footer>
+</main>
+<dialog id="help">
+<div class="stripe"><h2 data-zh="使用说明">Using the reader</h2><button id="close" data-zh="关闭">Close</button></div>
+<p data-zh="输入或粘贴一段文字，拖入横排单栏图片，或打开字形文件。原文和问题可以用不同格式。点击“只读取”可保存整段文字的字形流。">Type or paste text, drop a single-column image, or open a glyph file. The two inputs can use different formats. Read only saves the whole passage as glyphs.</p>
+<p data-zh="问答最多共 960 个字形，回答最多 96 个。只读取最多 4,096 个。支持清晰印刷体。避免手写、竖排和多栏页面。选区位置按模型的切分计算，可能跨越换行。">Use up to 960 glyphs for passage and question together. A reply spans up to 96. Read only handles up to 4,096. Use clear horizontal print. Avoid handwriting and complex layouts. Automatic cuts may cross line breaks.</p>
+<p data-zh="数字地址为此模型的编码。仅有地址不能还原附带图形，请使用 EQR 或 EQG 保留像素。输入文字会规范化并合并空白。">The IDs use the EquiSymbol vocabulary. Addresses alone cannot recover embedded pictures. Keep EQR or EQG for the pixels. Typed text is normalized and repeated whitespace is folded.</p>
+<p data-zh="首次使用会下载模型，输入内容留在本页。选择“保存离线版”会保存模型和工具，不含你的材料。请使用支持 WebAssembly SIMD 和压缩流的近期浏览器。">First use downloads the model. Inputs stay in this tab. Save offline stores a clean copy with the model and no personal inputs. Use a recent browser with WebAssembly SIMD and compression streams.</p>
+<div id="record"></div>
+<details id="credits"><summary data-zh="来源与许可">Credits and notices</summary><pre>EquiSymbol  ·  Read
+
+A single-column print reader. It proposes a passage from supplied marks. It can
+select the wrong passage and it may misread characters. Compare both layers.
+The application runs the camera and question reader locally.
+
+The camera learns from randomly initialized weights. The reading network
+adapts the multilingual MiniLM attention blocks with a compressed physical
+vocabulary and an answer selector. All question-and-answer training comes
+from the training portions of the following two resources.
+
+SQuAD 1.1, Stanford University
+Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev and Percy Liang (2016).
+https://rajpurkar.github.io/SQuAD-explorer/
+https://aclanthology.org/D16-1264/
+
+CMRC 2018, Chinese Machine Reading Comprehension
+Yiming Cui and colleagues (2019).
+https://github.com/ymcui/cmrc2018
+https://aclanthology.org/D19-1600/
+
+Both corpora include material from Wikipedia contributors. Their CC BY-SA
+4.0 terms apply to the data and adaptations of the data, including any such
+material in this distribution. Changes include typography, normalized spaces
+and punctuation, aligned addresses, sampling, fitting and compression.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://www.wikipedia.org/
+
+Multilingual MiniLM, Microsoft
+Wenhui Wang and colleagues (2020).
+https://arxiv.org/abs/2002.10957
+https://huggingface.co/microsoft/Multilingual-MiniLM-L12-H384/tree/6e8c1ec6b4ec4e3fc6eb7d2cd834fcd582b61daf
+https://github.com/microsoft/unilm/blob/master/LICENSE
+The attention blocks, starting vocabulary and position embeddings have been
+adapted. The original checkpoint and SentencePiece tokenizer are unnecessary
+to run the reader.
+
+The native EquiSymbol tile atlas contains Noto CJK and Hanazono shapes.
+The upstream notices follow. This attribution covers the specified inputs
+and adaptations. No new licence for unrelated project material is implied.
+
+The MIT License (MIT)
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: noto-cjk
+Upstream-Contact: https://github.com/notofonts/noto-cjk/issues
+Source: https://github.com/notofonts/noto-cjk
+Files-Excluded:
+ .gitattributes
+ .gitignore
+ Sans/Mono/NotoSansMonoCJKhk-Bold.otf
+ Sans/Mono/NotoSansMonoCJKhk-Regular.otf
+ Sans/Mono/NotoSansMonoCJKjp-Bold.otf
+ Sans/Mono/NotoSansMonoCJKjp-Regular.otf
+ Sans/Mono/NotoSansMonoCJKkr-Bold.otf
+ Sans/Mono/NotoSansMonoCJKkr-Regular.otf
+ Sans/Mono/NotoSansMonoCJKsc-Bold.otf
+ Sans/Mono/NotoSansMonoCJKsc-Regular.otf
+ Sans/Mono/NotoSansMonoCJKtc-Bold.otf
+ Sans/Mono/NotoSansMonoCJKtc-Regular.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Black.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Bold.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-DemiLight.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Light.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Medium.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf
+ Sans/OTF/Japanese/NotoSansCJKjp-Thin.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Black.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Bold.otf
+ Sans/OTF/Korean/NotoSansCJKkr-DemiLight.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Light.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Medium.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Regular.otf
+ Sans/OTF/Korean/NotoSansCJKkr-Thin.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Black.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-DemiLight.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Light.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Medium.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+ Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Thin.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Black.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Bold.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-DemiLight.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Light.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Medium.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Regular.otf
+ Sans/OTF/TraditionalChinese/NotoSansCJKtc-Thin.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Black.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Bold.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-DemiLight.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Light.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Medium.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Regular.otf
+ Sans/OTF/TraditionalChineseHK/NotoSansCJKhk-Thin.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Black.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Bold.otf
+ Sans/SubsetOTF/HK/NotoSansHK-DemiLight.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Light.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Medium.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Regular.otf
+ Sans/SubsetOTF/HK/NotoSansHK-Thin.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Black.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Bold.otf
+ Sans/SubsetOTF/JP/NotoSansJP-DemiLight.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Light.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Medium.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Regular.otf
+ Sans/SubsetOTF/JP/NotoSansJP-Thin.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Black.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Bold.otf
+ Sans/SubsetOTF/KR/NotoSansKR-DemiLight.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Light.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Medium.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Regular.otf
+ Sans/SubsetOTF/KR/NotoSansKR-Thin.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Black.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Bold.otf
+ Sans/SubsetOTF/SC/NotoSansSC-DemiLight.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Light.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Medium.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Regular.otf
+ Sans/SubsetOTF/SC/NotoSansSC-Thin.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Black.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Bold.otf
+ Sans/SubsetOTF/TC/NotoSansTC-DemiLight.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Light.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Medium.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Regular.otf
+ Sans/SubsetOTF/TC/NotoSansTC-Thin.otf
+ Sans/SuperOTC/NotoSansCJK.ttc.zip
+ Sans/Variable/OTC/NotoSansCJK-VF.ttf.ttc
+ Sans/Variable/OTC/NotoSansMonoCJK-VF.ttf.ttc
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKhk-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKjp-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKkr-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKsc-VF.otf
+ Sans/Variable/OTF/Mono/NotoSansMonoCJKtc-VF.otf
+ Sans/Variable/OTF/NotoSansCJKhk-VF.otf
+ Sans/Variable/OTF/NotoSansCJKjp-VF.otf
+ Sans/Variable/OTF/NotoSansCJKkr-VF.otf
+ Sans/Variable/OTF/NotoSansCJKsc-VF.otf
+ Sans/Variable/OTF/NotoSansCJKtc-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansHK-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansJP-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansKR-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansSC-VF.otf
+ Sans/Variable/OTF/Subset/NotoSansTC-VF.otf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKhk-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKjp-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKkr-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKsc-VF.ttf
+ Sans/Variable/TTF/Mono/NotoSansMonoCJKtc-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKhk-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKjp-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKkr-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKsc-VF.ttf
+ Sans/Variable/TTF/NotoSansCJKtc-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansHK-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansJP-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansKR-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf
+ Sans/Variable/TTF/Subset/NotoSansTC-VF.ttf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Black.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Bold.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-ExtraLight.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Light.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Medium.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-Regular.otf
+ Serif/OTF/Japanese/NotoSerifCJKjp-SemiBold.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Black.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Bold.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-ExtraLight.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Light.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Medium.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-Regular.otf
+ Serif/OTF/Korean/NotoSerifCJKkr-SemiBold.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Black.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Bold.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-ExtraLight.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Light.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Medium.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf
+ Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-SemiBold.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Black.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Bold.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-ExtraLight.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Light.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Medium.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-Regular.otf
+ Serif/OTF/TraditionalChinese/NotoSerifCJKtc-SemiBold.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Black.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Bold.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-ExtraLight.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Light.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Medium.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-Regular.otf
+ Serif/OTF/TraditionalChineseHK/NotoSerifCJKhk-SemiBold.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Black.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Bold.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-ExtraLight.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Light.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Medium.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-Regular.otf
+ Serif/SubsetOTF/HK/NotoSerifHK-SemiBold.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Black.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Bold.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-ExtraLight.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Light.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Medium.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf
+ Serif/SubsetOTF/JP/NotoSerifJP-SemiBold.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Black.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Bold.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-ExtraLight.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Light.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Medium.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-Regular.otf
+ Serif/SubsetOTF/KR/NotoSerifKR-SemiBold.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Black.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-ExtraLight.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Light.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Medium.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf
+ Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Black.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-ExtraLight.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Light.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Medium.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-Regular.otf
+ Serif/SubsetOTF/TC/NotoSerifTC-SemiBold.otf
+ Serif/Variable/OTC/NotoSerifCJK-VF.ttf.ttc
+ Serif/Variable/OTF/NotoSerifCJKhk-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKjp-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKkr-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKsc-VF.otf
+ Serif/Variable/OTF/NotoSerifCJKtc-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifHK-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifJP-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifKR-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifSC-VF.otf
+ Serif/Variable/OTF/Subset/NotoSerifTC-VF.otf
+ Serif/Variable/TTF/NotoSerifCJKhk-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKjp-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKkr-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKsc-VF.ttf
+ Serif/Variable/TTF/NotoSerifCJKtc-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifHK-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifJP-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifKR-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifSC-VF.ttf
+ Serif/Variable/TTF/Subset/NotoSerifTC-VF.ttf
+
+Files: *
+Copyright: 2010-2012, Google Corporation
+License: SIL-1.1
+
+Files: debian/*
+Copyright: 2013, Vasudev Kamath &lt;kamathvasudev@gmail.com&gt;
+           2013-2015, Jonas Smedegaard &lt;dr@jones.dk&gt;
+           2015-2022, ChangZhuo Chen (陳昌倬) &lt;czchen@debian.org&gt;
+License: GPL-3+
+
+License: SIL-1.1
+ -----------------------------------------------------------
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ -----------------------------------------------------------
+ .
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ &quot;Font Software&quot; refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+ .
+ &quot;Reserved Font Name&quot; refers to any names specified as such after the
+ copyright statement(s).
+ .
+ &quot;Original Version&quot; refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ &quot;Modified Version&quot; refers to any derivative made by adding to,
+ deleting, or substituting -- in part or in whole -- any of the
+ components of the Original Version, by changing formats or by porting
+ the Font Software to a new environment.
+ .
+ &quot;Author&quot; refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ PERMISSION &amp; CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components, in
+ Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or
+ in the appropriate machine-readable metadata fields within text or
+ binary files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the
+ corresponding Copyright Holder. This restriction only applies to the
+ primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+ be distributed entirely under this license, and must not be distributed
+ under any other license. The requirement for fonts to remain under this
+ license does not apply to any document created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void if any of the above conditions are
+ not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License version 3 can be found in &quot;/usr/share/common-licenses/GPL-3&quot;.
+
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: GlyphWiki Project
+Upstream-Contact: Koichi Kamichi &lt;kamichi@fonts.jp&gt;
+Source: http://fonts.jp/hanazono/
+Comment:
+  This package was debianized by Nobuhiro Iwamatsu &lt;iwamatsu@nigauri.org&gt; on
+  Mon, 13 Oct 2008 13:48:12 +0000.
+ .
+  Upstream Author: Koichi Kamichi &lt;kamichi@fonts.jp&gt;
+ .
+  Last checked against: 20110516
+
+Files: *
+Copyright: Copyright 2008, 2009, 2010, 2011 GlyphWiki Project.
+License: Hanazono-Font-License or Open-Font-License
+
+License: Hanazono-Font-License
+  -----------------------------------------------------------
+  Hanazono Font License
+  -----------------------------------------------------------
+ .
+  This font is a free software.
+  Unlimited permission is granted to use, copy, and distribute it, with
+  or without modification, either commercially and noncommercially.
+  THIS FONT IS PROVIDED &quot;AS IS&quot; WITHOUT WARRANTY.
+  License of this document is same as the font.
+ .
+  Copyright 2008, 2009, 2010, 2011 GlyphWiki Project.
+ .
+  Japanese Version:
+  -----------------------------------------------------------
+  花園フォント ライセンス
+  -----------------------------------------------------------
+ .
+  このフォントはフリー（自由な）ソフトウエアです。
+  あらゆる改変の有無に関わらず、また商業的な利用であっても、自由に利用、
+  複製、再配布することができますが、全て無保証とさせていただきます。
+  このライセンス文書についても、フォントと同様の扱いとします。
+ .
+  Copyright 2008, 2009, 2010, 2011 GlyphWiki Project.
+
+License: Open-Font-License
+  Copyright (c) 2011, GlyphWiki Project (kamichi@fonts.jp),
+  with Reserved Font Name &quot;Hanazono Font&quot;, &quot;HanaMinA&quot;, &quot;HanaMinB&quot;,
+  &quot;花園フォント&quot;, &quot;花園明朝A&quot;, and &quot;花園明朝B&quot;.
+ .
+  This Font Software is licensed under the SIL Open Font License, Version 1.1.
+  This license is copied below, and is also available with a FAQ at:
+  http://scripts.sil.org/OFL
+ .
+  -----------------------------------------------------------
+  SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+  -----------------------------------------------------------
+ .
+  PREAMBLE
+  The goals of the Open Font License (OFL) are to stimulate worldwide
+  development of collaborative font projects, to support the font creation
+  efforts of academic and linguistic communities, and to provide a free and
+  open framework in which fonts may be shared and improved in partnership
+  with others.
+ .
+  The OFL allows the licensed fonts to be used, studied, modified and
+  redistributed freely as long as they are not sold by themselves. The
+  fonts, including any derivative works, can be bundled, embedded, 
+  redistributed and/or sold with any software provided that any reserved
+  names are not used by derivative works. The fonts and derivatives,
+  however, cannot be released under any other type of license. The
+  requirement for fonts to remain under this license does not apply
+  to any document created using the fonts or their derivatives.
+ .
+  DEFINITIONS
+  &quot;Font Software&quot; refers to the set of files released by the Copyright
+  Holder(s) under this license and clearly marked as such. This may
+  include source files, build scripts and documentation.
+ .
+  &quot;Reserved Font Name&quot; refers to any names specified as such after the
+  copyright statement(s).
+ .
+  &quot;Original Version&quot; refers to the collection of Font Software components as
+  distributed by the Copyright Holder(s).
+ .
+  &quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+  or substituting -- in part or in whole -- any of the components of the
+  Original Version, by changing formats or by porting the Font Software to a
+  new environment.
+ .
+  &quot;Author&quot; refers to any designer, engineer, programmer, technical
+  writer or other person who contributed to the Font Software.
+ .
+  PERMISSION &amp; CONDITIONS
+  Permission is hereby granted, free of charge, to any person obtaining
+  a copy of the Font Software, to use, study, copy, merge, embed, modify,
+  redistribute, and sell modified and unmodified copies of the Font
+  Software, subject to the following conditions:
+ .
+  1) Neither the Font Software nor any of its individual components,
+  in Original or Modified Versions, may be sold by itself.
+ .
+  2) Original or Modified Versions of the Font Software may be bundled,
+  redistributed and/or sold with any software, provided that each copy
+  contains the above copyright notice and this license. These can be
+  included either as stand-alone text files, human-readable headers or
+  in the appropriate machine-readable metadata fields within text or
+  binary files as long as those fields can be easily viewed by the user.
+ .
+  3) No Modified Version of the Font Software may use the Reserved Font
+  Name(s) unless explicit written permission is granted by the corresponding
+  Copyright Holder. This restriction only applies to the primary font name as
+  presented to the users.
+ .
+  4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+  Software shall not be used to promote, endorse or advertise any
+  Modified Version, except to acknowledge the contribution(s) of the
+  Copyright Holder(s) and the Author(s) or with their explicit written
+  permission.
+ .
+  5) The Font Software, modified or unmodified, in part or in whole,
+  must be distributed entirely under this license, and must not be
+  distributed under any other license. The requirement for fonts to
+  remain under this license does not apply to any document created
+  using the Font Software.
+ .
+  TERMINATION
+  This license becomes null and void if any of the above conditions are
+  not met.
+ .
+  DISCLAIMER
+  THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+  OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+  COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+  INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+  DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+  OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details>
+</dialog>
+<script type="application/octet-stream" id="payload"></script>
+<script type="application/octet-stream" id="engine">// Text recognition from unlabelled RGBA. No browser text API is used.
+function paperScanner(kernel, spec) {
+  const bound = (x, a, b) => Math.min(Math.max(x, a), b);
+  function even(x) {
+    const y = Math.floor(x);
+    return x - y === 0.5 ? (y % 2 ? y + 1 : y) : Math.round(x);
+  }
+  function plane({ width: w, height: h, data }) {
+    if (
+      !Number.isInteger(w) ||
+      !Number.isInteger(h) ||
+      Math.min(w, h) < 2 ||
+      w * h > 16e6 ||
+      data.length !== w * h * 4
+    )
+      throw Error("Choose an image up to 16 megapixels.");
+    let total = 0,
+      dark = 0;
+    const L = new Uint8Array(w * h),
+      hist = new Float64Array(256);
+    for (let i = 0, j = 0; i < L.length; i++, j += 4) {
+      const rgb =
+        (data[j] * 19595 + data[j + 1] * 38470 + data[j + 2] * 7471 + 32768) >>>
+        16;
+      const v = 255 - Math.round(((255 - rgb) * data[j + 3]) / 255);
+      if (v < 128) dark++;
+      hist[v]++;
+      L[i] = v;
+      total += v;
+    }
+    const neg = 2 * dark > L.length;
+    if (neg) {
+      hist.reverse();
+      total = L.length * 255 - total;
+    }
+    if (!neg) for (let i = 0; i < L.length; i++) L[i] = 255 - L[i];
+    let sum = 0,
+      score = -1,
+      n = 0,
+      threshold = 0;
+    for (let i = 0; i < 256; i++) {
+      n += hist[i];
+      sum += hist[i] * i;
+      const d = sum * L.length - n * total;
+      const v = (d * d) / Math.max(1, n * (L.length - n));
+      if (v > score) {
+        threshold = i;
+        score = v;
+      }
+    }
+    return { w, h, L, cut: 255 - Math.min(threshold, 224) };
+  }
+
+  function rows({ w, h, L, cut }) {
+    let groups = [];
+    const gap = Math.min(2, Math.floor(w * 0.0016));
+    for (let y = 0; y < h; y++) {
+      let pixels = 0;
+      for (let x = y * w, end = x + w; x < end; x++) pixels += +(L[x] >= cut);
+      if (pixels < Math.max(1, w * 0.0015)) continue;
+      const prev = groups.at(-1);
+      if (prev && y - prev[1] <= gap) prev[1] = y + 1;
+      else groups.push([y, y + 1]);
+    }
+    if (!groups.length)
+      throw Error("No lines found. Try a closer, sharper picture.");
+    const all = groups.map(([a, b]) => b - a).sort((a, b) => a - b);
+    const body = bound(
+      Math.floor((all[all.length >> 1] + all[(all.length - 1) >> 1]) / 2),
+      3,
+      64,
+    );
+    let spans = [];
+    for (const [a, b] of groups) {
+      const prev = spans.at(-1);
+      if (
+        prev &&
+        a - prev[1] <= Math.max(1, body >> 2) &&
+        Math.min(b - a, prev[1] - prev[0]) < body * 0.43
+      )
+        prev[1] = b;
+      else spans.push([a, b]);
+    }
+    const boxes = [];
+    for (const [a, b] of spans) {
+      let x = w,
+        r = -1;
+      for (let y = a; y < b; y++)
+        for (let j = 0; j < w; j++)
+          if (L[y * w + j] >= cut) {
+            x = Math.min(x, j);
+            r = Math.max(r, j);
+          }
+      if (r > x) boxes.push([x, a, r + 1, b]);
+    }
+    if (boxes.length > 120)
+      throw Error("Choose a shorter passage with one column.");
+    return boxes;
+  }
+
+  function weights(n, d, vertical = false) {
+    const scale = n / d;
+    return Array.from({ length: d }, (_, i) => {
+      let p = Math.fround((i + 0.5) * scale - 0.5);
+      if (!vertical) p = bound(p, 0, n - 1);
+      let a = Math.floor(p),
+        b = even((p - a) * 2048);
+      return [Math.max(0, a), Math.min(a + 1, n - 1), 2048 - b, b];
+    });
+  }
+  function area(n, d) {
+    const scale = n / d;
+    return Array.from({ length: d }, (_, i) => {
+      let a = i * scale,
+        b = (i + 1) * scale,
+        cells = [];
+      for (let j = Math.floor(a); j < Math.min(n, Math.ceil(b)); j++) {
+        let u = Math.min(j + 1, b) - Math.max(j, a);
+        if (u > 1e-3) cells.push([j, Math.fround(u / scale)]);
+      }
+      return cells;
+    });
+  }
+
+  function resize({ w, L }, [x, y, r, b]) {
+    const h = b - y,
+      cols = r - x;
+    const width = bound(even((cols * 24) / h), 1, 1520);
+    const stride = Math.max(768, Math.ceil((width + 16) / 256) * 256);
+    let buffer = new Uint8Array(stride * 32);
+    if (h <= 24) {
+      let xs = weights(cols, width),
+        ys = weights(h, 24, true);
+      for (let i = 0; i < 24; i++) {
+        const [u, v, c, d] = ys[i];
+        let p = w * (y + u) + x,
+          q = w * (y + v) + x,
+          t = (4 + i) * stride + 8;
+        for (const [a, j, l, s] of xs) {
+          const m = (l * L[p + a] + s * L[p + j]) >> 4,
+            n = (l * L[q + a] + s * L[q + j]) >> 4;
+          buffer[t++] = (((c * m) >> 16) + ((d * n) >> 16) + 2) >> 2;
+        }
+      }
+    } else {
+      const xs = area(cols, width),
+        ys = area(h, 24),
+        fr = Math.fround;
+      for (let i = 0; i < 24; i++) {
+        let t = (4 + i) * stride + 8;
+        for (let j = 0; j < width; j++) {
+          let v = 0;
+          for (const [u, d] of ys[i]) {
+            let z = 0,
+              p = w * (y + u) + x;
+            for (const [a, c] of xs[j]) z = fr(z + fr(L[p + a] * c));
+            v = fr(v + fr(z * d));
+          }
+          buffer[t++] = bound(even(v), 0, 255);
+        }
+      }
+    }
+    return { width, buffer };
+  }
+  function align({ w, L }, rect, labels, width) {
+    const [x, y, r, b] = rect;
+    const cols = r - x;
+    const centers = [],
+      keys = [];
+    for (let i = 0; i < labels.length; ) {
+      let j = i + 1;
+      while (j < labels.length && labels[j] === labels[i]) j++;
+      if (labels[i] !== 0) {
+        centers.push((((i + j - 1) * 2 + 0.5 - 8) * cols) / width);
+        const k = spec.frame[labels[i]];
+        keys.push(k === -1 ? 95 : k);
+      }
+      i = j;
+    }
+    let n = keys.length;
+    if (!n) return [];
+    if (n > cols) throw Error("Too many symbols in a line. Try a larger scan.");
+    const density = new Float32Array(cols);
+    for (let i = y; i < b; i++)
+      for (let j = 0; j < cols; j++) density[j] += L[i * w + x + j];
+    for (let j = 0; j < cols; j++) density[j] /= b - y;
+    const radius = Math.min(5, Math.floor((b - y) * 0.14));
+    const cuts = [x];
+    let used = 0;
+    for (let i = 1; i < n; i++) {
+      const proposed = even((centers[i] + centers[i - 1]) / 2);
+      let cost = Infinity,
+        best = proposed;
+      if (radius)
+        for (let d = -radius; d <= radius; d++) {
+          const t = bound(proposed + d, 1, cols - 1);
+          const c =
+            0.5 * Math.fround(density[t - 1] + density[t]) + 5 * Math.abs(d);
+          if (c < cost) {
+            cost = c;
+            best = t;
+          }
+        }
+      used = Math.max(used, bound(best - i, 0, cols - n));
+      cuts.push(x + i + used);
+    }
+    cuts.push(r);
+    return keys.map((v, i) => [cuts[i], y, cuts[i + 1], b, v, 0]);
+  }
+  function separator({ L, w }, prev, next) {
+    let best = 256,
+      x = Math.max(0, next[0] - 1),
+      y = next[1];
+    const lo = Math.min(prev[3], next[1]) * w,
+      hi = Math.max(prev[3], next[1]) * w;
+    for (let i = lo; i < hi; i++)
+      if (L[i] < best) {
+        best = L[i];
+        x = i % w;
+        y = Math.floor(i / w);
+        if (!best) break;
+      }
+    return [x, y, x + 1, y + 1, 0, 1];
+  }
+  function read(image, limit, progress = () => {}) {
+    const p = plane(image),
+      lines = rows(p);
+    const cuts = [];
+    let i = 0;
+    for (const rect of lines) {
+      progress(++i, lines.length);
+      const { width, buffer } = resize(p, rect);
+      const labels = kernel.photograph(buffer);
+      const c = align(p, rect, labels, width);
+      if (!c.length) continue;
+      if (cuts.length) {
+        const prev = cuts.at(-1);
+        const a = spec.alphabet;
+        if (
+          cuts.length > 1 &&
+          a[prev[4]] === "-" &&
+          /[A-Za-z]/.test(a[cuts.at(-2)[4]] ?? "") &&
+          /[a-z]/.test(a[c[0][4]] ?? "")
+        )
+          cuts.pop();
+        else if (prev[4] && c[0][4]) cuts.push(separator(p, prev, c[0]));
+      }
+      cuts.push(...c);
+      if (cuts.length > limit + 1)
+        throw Error(
+          "More than " + limit + " glyphs. Select a shorter passage.",
+        );
+    }
+    if (!cuts.length || cuts.length > limit || cuts[0][5] || cuts.at(-1)[5])
+      throw Error("Choose one clear column of English print.");
+    return { cuts, keys: cuts.map((x) => x[4]), lines: lines.length };
+  }
+  return { plane, rows, resize, align, read };
+}
+
+// Shared deskew-free scanner. Retain even a line with no proposed names.
+function scanPrint(kernel, spec) {
+  const { plane, rows, resize, align } = paperScanner(kernel, spec);
+  function separator({ L, w }, prev, next) {
+    let best = 256,
+      x = Math.max(0, next[0] - 1),
+      y = next[1];
+    const lo = Math.min(prev[3], next[1]) * w,
+      hi = Math.max(prev[3], next[1]) * w;
+    for (let i = lo; i < hi; i++)
+      if (L[i] < best) {
+        best = L[i];
+        x = i % w;
+        y = Math.floor(i / w);
+        if (!best) break;
+      }
+    return [x, y, x + 1, y + 1, 0, 1];
+  }
+  function read(image, limit, progress = () => {}) {
+    const p = plane(image),
+      lines = rows(p);
+    const cuts = [];
+    let i = 0;
+    for (const rect of lines) {
+      progress(++i, lines.length);
+      const { width, buffer } = resize(p, rect);
+      const labels = kernel.photograph(buffer);
+      const c = align(p, rect, labels, width);
+      if (!c.length) c.push([...rect, 95, 0]);
+      if (cuts.length) {
+        const prev = cuts.at(-1);
+        // Preserve the original cut at a line end. Add one separator
+        // only across likely Latin words. Do not turn a column of Han
+        // into a sequence of one-word paragraphs.
+        const left = cuts
+            .slice(-24)
+            .map((x) => spec.alphabet[x[4]])
+            .join(""),
+          right = c
+            .slice(0, 24)
+            .map((x) => spec.alphabet[x[4]])
+            .join("");
+        if (
+          prev[4] &&
+          c[0][4] &&
+          !left.endsWith("-") &&
+          !/\p{Script=Han}/u.test(left + right)
+        )
+          cuts.push(separator(p, prev, c[0]));
+      }
+      cuts.push(...c);
+      if (cuts.length > limit + 1)
+        throw Error(
+          "More than " + limit + " glyphs. Select a shorter passage.",
+        );
+    }
+    if (!cuts.length || cuts.length > limit || cuts[0][5] || cuts.at(-1)[5])
+      throw Error("Choose one clear column of print.");
+    return { cuts, keys: cuts.map((x) => x[4]), lines: lines.length };
+  }
+  return read;
+}
+
+// The byte alphabet belongs to exchange. The reader only receives the
+// physical index of a recognized glyph, or 95 for a literal picture.
+function glyphPackets(spec, atlas) {
+  const encoder = new TextEncoder(),
+    decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }),
+    string = (arr) => String.fromCharCode(...arr),
+    digest = async (b) =>
+      new Uint8Array(await crypto.subtle.digest("SHA-256", b)),
+    hex = (b) => Array.from(b, (v) => v.toString(16).padStart(2, "0")).join("");
+  const ok = (t) => {
+    if (!t)
+      throw Error(
+        "Invalid or damaged glyph stream. Check the file or its token addresses.",
+      );
+  };
+  function join(items) {
+    const buf = new Uint8Array(items.reduce((n, v) => n + v.length, 0));
+    let cursor = 0;
+    for (const v of items) {
+      buf.set(v, cursor);
+      cursor += v.length;
+    }
+    return buf;
+  }
+  const vocab = Uint8Array.from(spec.vocab.match(/../g), (x) =>
+    parseInt(x, 16),
+  );
+  const dim = (a, b) => new Uint8Array(new Uint32Array([a, b]).buffer);
+  const symbols = Array.from(spec.tiles),
+    alphabet = Array.from(spec.alphabet);
+  const known = new Map(symbols.map((x, i) => [x, i]));
+  const imageOrder = new Map(alphabet.map((x, i) => [x, i]));
+  const imageKey = (ch) => imageOrder.get(ch) ?? 95;
+  const seen = new Map(),
+    byPixels = new Map();
+  ok(atlas.length === symbols.length * 256);
+  for (let i = 0; i < symbols.length; i++) {
+    byPixels.set(string(atlas.subarray(256 * i, 256 * (i + 1))), symbols[i]);
+  }
+  ok(byPixels.size === symbols.length);
+  // Canonical hex frames preserve scalar values outside the type atlas.
+  // They supply no identity evidence to visual attention.
+  const face = [
+    [7, 5, 5, 5, 7],
+    [2, 6, 2, 2, 7],
+    [7, 1, 7, 4, 7],
+    [7, 1, 7, 1, 7],
+    [5, 5, 7, 1, 1],
+    [7, 4, 7, 1, 7],
+    [7, 4, 7, 5, 7],
+    [7, 1, 2, 2, 2],
+    [7, 5, 7, 5, 7],
+    [7, 5, 7, 1, 7],
+    [2, 5, 7, 5, 5],
+    [6, 5, 6, 5, 6],
+    [7, 4, 4, 4, 7],
+    [6, 5, 5, 5, 6],
+    [7, 4, 7, 4, 7],
+    [7, 4, 7, 4, 4],
+  ];
+  function packed(ch) {
+    const i = known.get(ch);
+    if (i !== undefined) return atlas.subarray(256 * i, 256 * (i + 1));
+    const u = ch.codePointAt(0);
+    ok(Array.from(ch).length === 1 && !(u >= 0xd800 && u <= 0xdfff));
+    const target = new Uint8Array(256).fill(255);
+    const dot = (x, y, q) => {
+      target[y * 8 + (x >>> 2)] &= ~((3 - q) << (6 - 2 * (x % 4)));
+    };
+    for (let k = 1; k < 31; k++) {
+      dot(k, 1, 1);
+      dot(k, 30, 1);
+      dot(1, k, 1);
+      dot(30, k, 1);
+    }
+    for (let k = 0; k < 6; k++) {
+      const shape = face[(u >>> (20 - 4 * k)) & 15];
+      for (let y = 0; y < 10; y++)
+        for (let x = 0; x < 6; x++) {
+          if (shape[y >> 1] & (4 >> (x >> 1)))
+            dot([5, 13, 21][k % 3] + x, (k < 3 ? 5 : 17) + y, 0);
+        }
+    }
+    return target;
+  }
+  function cell(ch) {
+    if (seen.has(ch)) return seen.get(ch);
+    const a = packed(ch),
+      data = new Uint8Array(4096).fill(255);
+    for (let k = 0; k < 1024; k++) {
+      const q = 85 * ((a[k >> 2] >>> (6 - 2 * (k % 4))) & 3);
+      data[4 * k] = data[4 * k + 1] = data[4 * k + 2] = q;
+    }
+    const out = { w: 32, h: 32, data };
+    if (seen.size >= 1024) seen.clear();
+    seen.set(ch, out);
+    return out;
+  }
+  function name({ w, h, data }) {
+    if (w !== 32 || h !== 32 || data.length !== 4096) return null;
+    const raw = new Uint8Array(256);
+    for (let i = 0; i < 1024; i++) {
+      let x = data[4 * i];
+      if (
+        data[4 * i + 3] !== 255 ||
+        x !== data[4 * i + 1] ||
+        x !== data[4 * i + 2] ||
+        x % 85
+      )
+        return null;
+      raw[i >> 2] |= (x / 85) << (6 - 2 * (i % 4));
+    }
+    const key = string(raw);
+    if (byPixels.has(key)) return byPixels.get(key);
+    if (data[4 * 33] !== 85) return null;
+    let n = 0;
+    for (let k = 0; k < 6; k++) {
+      let rows = [];
+      for (let y = 0; y < 5; y++) {
+        let z = 0;
+        for (let x = 0; x < 3; x++) {
+          let i = 32 * ((k < 3 ? 5 : 17) + 2 * y) + [5, 13, 21][k % 3] + 2 * x;
+          z = 2 * z + Number(data[4 * i] === 0);
+        }
+        rows.push(z);
+      }
+      const p = face.findIndex((v) => rows.every((n, j) => n === v[j]));
+      if (p < 0) return null;
+      n = 16 * n + p;
+    }
+    if (n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff)) return null;
+    const ch = String.fromCodePoint(n);
+    return string(packed(ch)) === key ? ch : null;
+  }
+  const tokens = spec.tokens.map((t) => atob(t));
+  const rank = new Map(tokens.map((w, i) => [w, i]));
+  function split(word) {
+    const raw = string(encoder.encode(word));
+    if (rank.has(raw)) return [rank.get(raw)];
+    const parts = raw.split("");
+    while (parts.length > 1) {
+      let best = Infinity,
+        p = -1;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const z = rank.get(parts[i] + parts[i + 1]);
+        if (z < best) {
+          best = z;
+          p = i;
+        }
+      }
+      if (p < 0) break;
+      parts.splice(p, 2, parts[p] + parts[p + 1]);
+    }
+    return parts.map((v) => rank.get(v));
+  }
+  function encode(s) {
+    const parts =
+      s.match(
+        /'s|'t|'re|'ve|'m|'ll|'d|\p{Script=Han}| ?(?:(?!\p{Script=Han})\p{L})+|\p{N}| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+/giu,
+      ) ?? [];
+    ok(parts.join("") === s);
+    return parts.flatMap(split);
+  }
+  function decode(ids, limit) {
+    ok(Array.isArray(ids) && ids.length > 0 && ids.length <= 4 * limit);
+    let raw = "";
+    for (const i of ids) {
+      ok(Number.isInteger(i) && i >= 0 && i < tokens.length);
+      raw += tokens[i];
+      ok(raw.length <= 4 * limit);
+    }
+    const text = decoder.decode(Uint8Array.from(raw, (x) => x.charCodeAt(0)));
+    ok(Array.from(text).length <= limit && encode(text).join() === ids.join());
+    return text;
+  }
+  const hash = ({ w, h, data }) => digest(join([dim(w, h), data]));
+  const folio = (hashes) =>
+    digest(join([encoder.encode("folio/1"), ...hashes]));
+  const side = 256,
+    len = 32;
+  const wire = Array.from({ length: side }, (_, i) => {
+    const row = new Uint8Array(len);
+    for (let j = 0; j < side; j++) {
+      let a = i & j;
+      a ^= a >> 4;
+      a ^= a >> 2;
+      a ^= a >> 1;
+      row[j >> 3] |= (a & 1) << (7 - (j % 8));
+    }
+    return row;
+  });
+  const lookup = new Map(wire.map((r, i) => [hex(r), i]));
+  function address(data, cursor) {
+    const hi = lookup.get(hex(data.subarray(cursor, cursor + len)));
+    const lo = lookup.get(hex(data.subarray(cursor + len, cursor + 2 * len)));
+    ok(hi !== undefined && lo !== undefined);
+    return hi * side + lo;
+  }
+  async function zip(g) {
+    const z = await new Response(
+      new Blob([g.data]).stream().pipeThrough(new CompressionStream("deflate")),
+    ).arrayBuffer();
+    ok(
+      g.w > 0 &&
+        g.h > 0 &&
+        Math.max(g.w, g.h) <= 16384 &&
+        g.data.length === g.w * g.h * 4,
+    );
+    return join([
+      new Uint8Array(new Uint16Array([g.w, g.h]).buffer),
+      new Uint8Array(new Uint32Array([z.byteLength]).buffer),
+      new Uint8Array(z),
+    ]);
+  }
+  async function unzip(z, w, h) {
+    ok(w > 0 && h > 0 && w * h <= 4e6);
+    const data = new Uint8Array(w * h * 4),
+      reader = new Blob([z])
+        .stream()
+        .pipeThrough(new DecompressionStream("deflate"))
+        .getReader();
+    let n = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        ok(n + value.length <= data.length);
+        data.set(value, n);
+        n += value.length;
+      }
+    } finally {
+      await reader.cancel();
+    }
+    ok(n === data.length);
+    return { w, h, data };
+  }
+
+  async function pieces(items, func) {
+    const out = [];
+    for (let i = 0; i < items.length; i += 16)
+      out.push(...(await Promise.all(items.slice(i, i + 16).map(func))));
+    return out;
+  }
+  async function pack(cells) {
+    ok(cells.length >= 1 && cells.length <= 4096);
+    const hashes = await Promise.all(cells.map(hash));
+    const ids = [],
+      order = [],
+      pool = [],
+      objects = new Map();
+    let fixed = "",
+      pixels = 0;
+    function close() {
+      if (fixed) ids.push(...encode(fixed));
+      fixed = "";
+    }
+    for (let i = 0; i < cells.length; i++) {
+      const look = name(cells[i]);
+      if (look !== null) {
+        fixed += look;
+        continue;
+      }
+      close();
+      const key = hex(hashes[i]);
+      pixels += cells[i].w * cells[i].h;
+      ok(pixels <= 16e6);
+      if (!objects.has(key)) {
+        objects.set(key, objects.size);
+        pool.push(cells[i]);
+        order.push(hashes[i]);
+      }
+      ids.push(spec.start + objects.get(key));
+    }
+    close();
+    const codes = join(ids.flatMap((id) => [wire[id >> 8], wire[id % 256]]));
+    const root = await folio(hashes);
+    const head = join([
+      encoder.encode("eqglyph\x01"),
+      vocab,
+      await folio(order),
+      root,
+      dim(codes.length, pool.length),
+    ]);
+    const data = join([head, codes, ...(await pieces(pool, zip))]);
+    return { ids, data, objects: pool.length, pixels: hex(root) };
+  }
+  async function unpack(buffer, limit = 4096) {
+    const d = new DataView(buffer),
+      a = new Uint8Array(buffer);
+    ok(
+      a.length >= 112 &&
+        a.length <= 40e6 &&
+        hex(a.subarray(0, 8)) === "6571676c79706801" &&
+        hex(a.subarray(8, 40)) === spec.vocab,
+    );
+    const size = d.getUint32(104, true),
+      n = d.getUint32(108, true);
+    ok(
+      size > 0 &&
+        size % 64 === 0 &&
+        size <= limit * 4 * 64 &&
+        n <= limit &&
+        112 + size <= a.length,
+    );
+    const parts = [];
+    let total = 0,
+      i = 112 + size;
+    for (let k = 0; k < n; k++) {
+      ok(i + 8 <= a.length);
+      const w = d.getUint16(i, true),
+        h = d.getUint16(i + 2, true),
+        bytes = d.getUint32(i + 4, true);
+      i += 8;
+      total += w * h;
+      ok(
+        w > 0 &&
+          h > 0 &&
+          Math.max(w, h) <= 16384 &&
+          w * h <= 4e6 &&
+          total <= 16e6 &&
+          bytes > 0 &&
+          bytes <= 5 * w * h + 32 &&
+          i + bytes <= a.length,
+      );
+      parts.push([a.subarray(i, i + bytes), w, h]);
+      i += bytes;
+    }
+    ok(i === a.length);
+    const pool = await pieces(parts, (x) => unzip(...x)),
+      order = await Promise.all(pool.map(hash));
+    ok(
+      pool.every((g) => name(g) === null) && new Set(order.map(hex)).size === n,
+    );
+    ok(hex(await folio(order)) === hex(a.subarray(40, 72)));
+    const cells = [],
+      keys = [];
+    let ids = [],
+      next = 0;
+    total = 0;
+    function close() {
+      if (!ids.length) return;
+      for (const ch of decode(ids, limit - cells.length)) {
+        cells.push(cell(ch));
+        keys.push(imageKey(ch));
+      }
+      ids = [];
+    }
+    for (let p = 112; p < 112 + size; p += 64) {
+      const id = address(a, p);
+      if (id < spec.start) {
+        ids.push(id);
+        continue;
+      }
+      close();
+      const k = id - spec.start;
+      ok(k <= next && k < n);
+      if (k === next) next++;
+      total += pool[k].w * pool[k].h;
+      ok(total <= 16e6 && cells.length < limit);
+      cells.push(pool[k]);
+      keys.push(95);
+    }
+    close();
+    ok(n === next && cells.length > 0 && cells.length <= limit);
+    const id = hex(await folio(await Promise.all(cells.map(hash))));
+    ok(id === hex(a.subarray(72, 104)));
+    return { keys, cells, pixels: id };
+  }
+  async function pair(original, reading) {
+    const header = new Uint8Array(16);
+    header.set(encoder.encode("eqread01"));
+    const lengths = new DataView(header.buffer);
+    lengths.setUint32(8, original.length);
+    lengths.setUint32(12, reading.length);
+    ok(
+      original.length &&
+        reading.length &&
+        original.length + reading.length + 48 <= 16 << 20,
+    );
+    const payload = join([header, original, reading]);
+    return join([payload, await digest(payload)]);
+  }
+  async function divide(buffer, limit = 4096) {
+    const bytes = new Uint8Array(buffer);
+    ok(
+      bytes.length > 48 &&
+        bytes.length <= 16 << 20 &&
+        decoder.decode(bytes.subarray(0, 8)) === "eqread01",
+    );
+    const d = new DataView(buffer),
+      a = d.getUint32(8),
+      b = d.getUint32(12);
+    ok(
+      a > 0 &&
+        b > 0 &&
+        a + b + 48 === bytes.length &&
+        hex(await digest(bytes.subarray(0, -32))) === hex(bytes.subarray(-32)),
+    );
+    const original = await unpack(buffer.slice(16, 16 + a), limit);
+    const reading = await unpack(buffer.slice(16 + a, -32), limit);
+    ok(original.cells.length === reading.cells.length);
+    return { original, reading };
+  }
+  return {
+    name,
+    cell,
+    encode,
+    decode,
+    pack,
+    unpack,
+    pair,
+    divide,
+    imageKey,
+    frame: spec.frame,
+    alphabet,
+  };
+}
+
+/* Shared SIMD runtime. This function is serialised into an isolated Web Worker. */
+function readerKernels(wasm, spec, bytes) {
+  const fail = (message) => {
+    throw Error(message);
+  };
+  const api = new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports;
+  const memory = api.memory.buffer;
+  function view(cls, k, count) {
+    const address = api.address(k);
+    if (!address) fail("Missing memory");
+    return new cls(memory, address, count);
+  }
+  const fp = new Float32Array(65536);
+  for (let j = 0; j < 65536; j++) {
+    const m = j & 1023,
+      e = (j >> 10) & 31;
+    fp[j] =
+      (j >= 32768 ? -1 : 1) *
+      (e === 0 ? m * 2 ** -24 : (1024 + m) * 2 ** (e - 25));
+  }
+  let cursor = 0;
+  for (const [id, size, half] of spec.tensors) {
+    let dst = api.reserve(id, size * (1 + half));
+    if (!dst || size <= 0 || cursor + size > bytes.length)
+      fail("Parameter store is full or incomplete");
+    if (half) {
+      const src = new Uint16Array(
+        bytes.buffer,
+        bytes.byteOffset + cursor,
+        size / 2,
+      );
+      const target = new Float32Array(memory, dst, size / 2);
+      for (let i = 0; i < src.length; i++) target[i] = fp[src[i]];
+    } else
+      new Uint8Array(memory, dst, size).set(
+        bytes.subarray(cursor, cursor + size),
+      );
+    cursor += size;
+  }
+  if (cursor !== bytes.length || cursor !== spec.weightBytes)
+    fail("Incomplete weight stream");
+  const points = view(Int32Array, 7, 3);
+  const input = view(Uint8Array, 0, 32 * 1536);
+  const strip = view(Uint16Array, 1, 960);
+  const frame = view(Uint16Array, 8, 384);
+  const out = view(Float32Array, 10, 12);
+
+  function photograph(plane) {
+    const n = plane.length / 32;
+    input.set(plane);
+    const t = api.camera(n);
+    if (!t || points[0] !== spec.eyeEnd) fail("Invalid image tape");
+    return frame.slice(0, t);
+  }
+
+  function locate(page, question) {
+    const q = question.length,
+      n = page.length + q;
+    if (!q || !page.length || n > 960)
+      fail("Use 1 to 960 marks in the question and page together.");
+    strip.set(question);
+    strip.set(page, q);
+    if (!api.read(q, n, 0, page.length) || points[1] !== spec.bodyEnd)
+      fail("Invalid visual field.");
+    const [first, end, logMass] = out;
+    if (
+      !(
+        Number.isInteger(first) &&
+        Number.isInteger(end) &&
+        first >= 0 &&
+        first < end &&
+        end <= page.length &&
+        end - first <= 96 &&
+        Number.isFinite(logMass) &&
+        logMass <= 0.00001
+      )
+    )
+      fail("No valid answer interval.");
+    return { first, end, logMass, runs: points[2] };
+  }
+  return { photograph, locate };
+}
+
+// Input adapters return synchronized arrays of immutable image cells.
+// The only question-dependent operation is locate(). It returns a cut.
+function createBook(kernel, wire) {
+  const scan = scanPrint(kernel, wire);
+  const mark = (t) => wire.name(t) ?? "\uFFFC";
+  const named = (g) => wire.imageKey(wire.name(g));
+  const cleaned = (x) =>
+    x
+      .normalize("NFKC")
+      .replace(/[‐‑–—−]/g, "-")
+      .replace(/[‘’]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/\s/gu, " ")
+      .replace(/[\p{C}\p{Zl}\p{Zp}]/gu, "")
+      .replace(/ +/g, " ")
+      .trim();
+  function crop(image, [l, t, r, b]) {
+    const w = r - l,
+      h = b - t,
+      data = new Uint8Array(w * h * 4);
+    for (let j = 0; j < h; j++) {
+      const k = ((t + j) * image.width + l) * 4;
+      data.set(image.data.subarray(k, k + 4 * w), j * 4 * w);
+    }
+    return { data, w, h };
+  }
+  function make(original, reading, info = {}) {
+    const keys = reading.map(named);
+    if (!keys.length || keys.length !== original.length || keys.length > 4096)
+      throw Error("Use a stream of 1 to 4,096 glyphs.");
+    return { keys, original, reading, ...info };
+  }
+  function surface(input, limit = 4096, progress) {
+    if (!input) throw Error("Choose a page or enter a passage.");
+    if (input.kind === "image") {
+      const v = scan(input.image, limit, progress);
+      const original = v.cuts.map((rect) => crop(input.image, rect));
+      const proposal = v.keys.map((k, i) =>
+        k === 95 ? original[i] : wire.cell(wire.alphabet[k]),
+      );
+      // The reading is itself ink. Recover its addresses even in the
+      // singleton case of an exact unclassified photograph of a known tile.
+      return make(original, proposal, { cuts: v.cuts, lines: v.lines });
+    }
+    if (input.kind === "text" || input.kind === "tokens") {
+      const text =
+        input.kind === "text"
+          ? cleaned(input.text)
+          : wire.decode(input.ids, limit);
+      const chars = Array.from(text);
+      if (!chars.length || chars.length > limit)
+        throw Error("Use between 1 and " + limit.toLocaleString() + " glyphs.");
+      const plane = chars.map(wire.cell);
+      return make(plane, plane);
+    }
+    if (input.kind === "eqg") {
+      return wire
+        .unpack(input.buffer, limit)
+        .then((v) => make(v.cells, v.cells));
+    }
+    if (input.kind === "eqr") {
+      return wire
+        .divide(input.buffer, limit)
+        .then((v) => make(v.original.cells, v.reading.cells));
+    }
+    throw Error(
+      "Expected text, a picture, an EQG or EQR, or a list of token addresses.",
+    );
+  }
+  function section(page, first, end) {
+    if (
+      !Number.isInteger(first) ||
+      !Number.isInteger(end) ||
+      first < 0 ||
+      first >= end ||
+      end > page.keys.length
+    )
+      throw Error("Select a valid range on the original page.");
+    return make(
+      page.original.slice(first, end),
+      page.reading.slice(first, end),
+      {
+        cuts: page.cuts?.slice(first, end) ?? null,
+        lines: 0,
+      },
+    );
+  }
+  function locate(page, question) {
+    if (!page || !question) throw Error("Both page and question need glyphs.");
+    if (
+      page.keys.every((x) => !x || x === 95) ||
+      question.keys.every((x) => !x || x === 95)
+    )
+      throw Error(
+        "Some print must be recognized to answer. Read only still preserves unnamed marks.",
+      );
+    const a = kernel.locate(page.keys, question.keys);
+    return { ...a, answer: section(page, a.first, a.end) };
+  }
+  function summary(v) {
+    return {
+      text: v.reading.map(mark).join(""),
+      unknown: v.keys.filter((x) => x === 95).length,
+      anonymous: v.reading.filter((g) => wire.name(g) === null).length,
+      count: v.keys.length,
+      rows: v.lines ?? 0,
+    };
+  }
+  async function issue(field) {
+    const a = await wire.pack(field.original);
+    const b =
+      field.original === field.reading ? a : await wire.pack(field.reading);
+    const eqr = await wire.pair(a.data, b.data);
+    const copy = await wire.divide(eqr.buffer);
+    const decoded = make(copy.original.cells, copy.reading.cells);
+    if (
+      a.pixels !== copy.original.pixels ||
+      b.pixels !== copy.reading.pixels ||
+      decoded.keys.some((k, i) => k !== field.keys[i])
+    )
+      throw Error("Could not verify the returned marks.");
+    return { observed: a, proposed: b, eqr, ...summary(decoded) };
+  }
+  return { surface, summary, section, locate, issue, make };
+}
+
+async function openReader(payload, expected) {
+  if (payload.byteLength !== expected.size)
+    throw Error("Incomplete model file.");
+  const digest = async (buf) =>
+    Array.from(
+      new Uint8Array(await crypto.subtle.digest("SHA-256", buf)),
+      (i) => i.toString(16).padStart(2, "0"),
+    ).join("");
+  if ((await digest(payload)) !== expected.sha)
+    throw Error("Model file did not match its published digest.");
+  const data = new Uint8Array(expected.raw);
+  const chunks = new Blob([payload])
+    .stream()
+    .pipeThrough(new DecompressionStream("gzip"))
+    .getReader();
+  let n = 0;
+  try {
+    for (;;) {
+      const { done, value } = await chunks.read();
+      if (done) break;
+      if (n + value.length > data.length)
+        throw Error("Invalid decompressed model length.");
+      data.set(value, n);
+      n += value.length;
+    }
+  } finally {
+    await chunks.cancel();
+  }
+  const sizes = new Uint32Array(data.buffer, 8, 4);
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  if (
+    decoder.decode(data.subarray(0, 8)) !== "EQBOOK01" ||
+    data.length !== n ||
+    sizes.reduce((a, x) => a + x, 24) !== n
+  )
+    throw Error("Unexpected model.");
+  const [config, program, tiles, weights] = sizes;
+  let cursor = 24;
+  const take = (length) => data.slice(cursor, (cursor += length));
+  const spec = JSON.parse(decoder.decode(take(config)));
+  const wasm = take(program);
+  const atlas = take(tiles);
+  const coefficients = data.subarray(cursor);
+  if (
+    weights !== spec.weightBytes ||
+    (await digest(coefficients)) !== spec.weightSha
+  )
+    throw Error("The model contains incomplete tensors.");
+  const kernel = readerKernels(wasm, spec, coefficients);
+  const wire = glyphPackets(spec, atlas);
+  const book = createBook(kernel, wire);
+  return { kernel, wire, book };
+}
+
+// Appended after the same inference engine used by the offline evaluation.
+// This worker has no I/O. Reuse the observed page when only the question changes.
+{
+  let book, cached;
+  async function run({ op, payload, expected, page, question, version }) {
+    if (op === "load") {
+      ({ book } = await openReader(payload, expected));
+      self.postMessage({ op: "ready" });
+      return;
+    }
+    if (op === "forget") {
+      cached = null;
+      return;
+    }
+    if (!book) throw Error("Open the model first.");
+    const t = performance.now();
+    const scan = (d, label) =>
+      book.surface(d, 4096, (i, n) =>
+        self.postMessage({ op: "scan", label, i, n }),
+      );
+    let p = cached?.version === version ? cached.field : null;
+    const reused = !!p;
+    if (!p) {
+      cached = null;
+      p = await scan(page, "p");
+      cached = { version, field: p };
+    }
+    const q = question ? await scan(question, "q") : null;
+    const camera = performance.now();
+    const { answer, first, end, logMass, runs } = q
+      ? book.locate(p, q)
+      : { answer: p, first: 0, end: p.keys.length };
+    const located = performance.now();
+    const issue = await book.issue(answer);
+    const { observed, proposed, eqr } = issue;
+    self.postMessage(
+      {
+        op: "reply",
+        p: book.summary(p),
+        q: q ? book.summary(q) : null,
+        first,
+        end,
+        logMass,
+        runs,
+        reused,
+        observed,
+        proposed,
+        eqr,
+        cuts: answer.cuts,
+        original: answer.original,
+        reading: answer.reading,
+        text: issue.text,
+        count: issue.count,
+        unknown: issue.unknown,
+        anonymous: issue.anonymous,
+        ms: {
+          read: camera - t,
+          find: located - camera,
+          pack: performance.now() - located,
+        },
+      },
+      [...new Set([observed.data.buffer, proposed.data.buffer, eqr.buffer])],
+    );
+  }
+  self.onmessage = ({ data }) =>
+    run(data).catch((e) =>
+      self.postMessage({ op: "failed", error: e.message || String(e) }),
+    );
+}
+</script>
+<script>"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id),
+    expect = {"raw":61625370,"sha":"5fd06c127744aed7540cd5c512aa5d24a3041250ca6dac001f54b1723d2567f0","size":52359239,"file":"read-5fd06c127744aed7.eqm","en":"On paired development questions, normalized exact answers from pictured questions and passages reached 202/256 in English and 164/256 in Chinese. SQuAD and CMRC passages here were held out of this fit. Multilingual MiniLM may have encountered them earlier. These results concern fresh typesetting, with no camera photography.","zh":"开发集上，问题与段落均为排印图片，规范化后答案完全正确的次数为英文 202/256、中文 164/256。来自 SQuAD 和 CMRC 的双问题段落，未用于本次训练。多语 MiniLM 的预训练资料可能包含原文。图片为重新排印，结果不代表手机拍照效果。"},
+    examples = {"en":{"page":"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","question":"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"},"zh":{"page":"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","question":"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"}};
+  const embedded = $("payload").textContent,
+    offline = !!embedded.length;
+  // Save this before restoring any inputs or populating the page.
+  const pristine = offline
+    ? null
+    : "<!doctype html>\n" + document.documentElement.outerHTML;
+  const mib = (expect.size / 1048576).toFixed(1);
+  const labels = new Map(
+    [...document.querySelectorAll("[data-zh]")].map((x) => [
+      x,
+      [x.textContent, x.dataset.zh],
+    ]),
+  );
+  const T = (en, han) => (zh ? han : en);
+  let zh = navigator.language.startsWith("zh"),
+    busy = false,
+    last = null,
+    artifact = null,
+    thread = null,
+    ready = false,
+    serial = 0,
+    waiting = null,
+    controller = null,
+    seq = 0;
+  const progress = document.querySelector("progress");
+  function node(tag, cls, label) {
+    let el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (label) el.textContent = label;
+    return el;
+  }
+  function message(x, amount, bad = false) {
+    $("note").textContent = x;
+    $("note").className = bad ? "error" : "";
+    progress.hidden = amount === undefined;
+    if (amount === null) progress.removeAttribute("value");
+    else if (amount !== undefined) progress.value = amount * 100;
+  }
+  function banner() {
+    if (offline)
+      return T(
+        "Offline edition. The model is in this file.",
+        "离线版本，已包含模型。",
+      );
+    if (ready)
+      return T(
+        "Model ready. You can ask another question.",
+        "模型已就绪，可以继续提问。",
+      );
+    if (artifact) return T("Model file verified.", "已核对模型文件。");
+    return T(
+      "First use downloads " + mib + " MiB. Your files stay in this tab.",
+      "首次使用下载 " + mib + " MiB。你的文件只在本页处理。",
+    );
+  }
+  function lock(value) {
+    busy = value;
+    for (let x of document.querySelectorAll("button,textarea,input")) {
+      if (
+        !["stop", "library", "close", "show"].includes(x.id) &&
+        x.closest("dialog") === null
+      )
+        x.disabled = busy;
+    }
+    $("stop").hidden = !value;
+    $("results").setAttribute("aria-busy", String(value));
+  }
+  function forget() {
+    last = null;
+    $("reading").hidden = true;
+    $("waiting").hidden = false;
+    $("timing").textContent = "";
+    $("label").textContent = T("Reading", "读取结果");
+    for (const k of ["a", "b", "under"]) {
+      $(k).width = 1;
+      $(k).height = 1;
+    }
+    for (const k of ["written", "stats", "read-p", "read-q", "why", "qual"])
+      $(k).replaceChildren();
+    if (!busy) message(banner());
+  }
+  function download(data, name, type = "application/octet-stream") {
+    const blob = data instanceof Blob ? data : new Blob([data], { type });
+    const a = node("a"),
+      url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function png(canvas, name) {
+    canvas.toBlob((blob) => {
+      if (blob) download(blob, name + ".png");
+      else
+        message(
+          T("Image too wide to save.", "图片太宽，无法保存。"),
+          undefined,
+          true,
+        );
+    }, "image/png");
+  }
+  function alertUser(e) {
+    const error = e.message || String(e);
+    const glossary = [
+      [
+        /No lines|No usable|Unable to separate|Choose one clear/,
+        "未能分辨印刷行。请使用清晰的单栏横排图片。",
+      ],
+      [/Use 1 to 960/, "原文和问题总计最多 960 个字形。"],
+      [
+        /Choose a shorter|More than|Use between/,
+        "请缩短原文。仅读取最多 4,096 个字形。",
+      ],
+      [/Some print/, "识别到的文字不足以作答。只读取仍可保留未知字形。"],
+      [/packet|glyph|stream|valid data/i, "请检查输入的字形文件或数字地址。"],
+    ];
+    message(
+      zh ? (glossary.find(([re]) => re.test(error))?.[1] ?? error) : error,
+      undefined,
+      true,
+    );
+  }
+  function acquire(key, kind) {
+    const area = $(key);
+    const head = node("div", "tools"),
+      title = node("label"),
+      switcher = node("div", "tabs");
+    const typing = node("textarea"),
+      well = node("button", "well"),
+      image = node("img"),
+      caption = node("span", "fileinfo"),
+      choose = node("input");
+    typing.id = key + "-text";
+    typing.autocomplete = "off";
+    typing.spellcheck = false;
+    typing.maxLength = 81920;
+    well.type = "button";
+    well.id = key + "-file";
+    choose.id = key + "-open";
+    choose.type = "file";
+    choose.hidden = true;
+    choose.accept = ".eqr,.eqg,.json,.txt,.png,.jpg,.jpeg,.webp,.bmp";
+    choose.autocomplete = "off";
+    image.hidden = true;
+    image.alt = "";
+    well.append(image, caption);
+    head.append(title, switcher);
+    area.append(head, typing, well, choose);
+    let mode = "text",
+      file,
+      where = null,
+      rev = 0,
+      stored = { text: "", tokens: "" },
+      stamp = 0,
+      authored = false,
+      bitmap = null;
+    const tabs = ["text", "file", "tokens"].map((v, i) => {
+      const tab = node("button");
+      switcher.append(tab);
+      tab.type = "button";
+      tab.id = key + "-mode-" + v;
+      tab.onclick = () => {
+        adopt(v);
+        if (v !== "file") typing.focus();
+        else if (!file) choose.click();
+        else well.focus();
+      };
+      return tab;
+    });
+    function labels() {
+      let a = kind ? T("Question", "问题") : T("Passage", "原文");
+      title.textContent = a;
+      title.htmlFor = mode === "file" ? well.id : typing.id;
+      typing.setAttribute("aria-label", a);
+      typing.placeholder =
+        mode === "tokens"
+          ? T(
+              "Paste a JSON list of EquiSymbol IDs",
+              "粘贴 JSON 格式的 EquiSymbol 地址数组",
+            )
+          : kind
+            ? T("What would you like to find?", "想从文中找什么？")
+            : T(
+                "Paste a paragraph or a screenshot here.",
+                "粘贴一段文字或截图。",
+              );
+      tabs.forEach((tab, i) => {
+        tab.textContent = [T("Text", "文字"), T("File", "文件"), "IDs"][i];
+        tab.setAttribute(
+          "aria-pressed",
+          String(["text", "file", "tokens"][i] === mode),
+        );
+      });
+      well.setAttribute("aria-label", a + " · " + T("Open file", "打开文件"));
+      caption.textContent = file
+        ? file.name + " · " + T("Replace", "替换")
+        : T(
+            "Choose or drop an image, EQR or EQG",
+            "打开或拖入图片、EQR 或 EQG 文件",
+          );
+      if (file) caption.title = file.name;
+      else caption.removeAttribute("title");
+      typing.hidden = mode === "file";
+      well.hidden = !typing.hidden;
+    }
+    function changed() {
+      rev++;
+      if (!kind) thread?.postMessage({ op: "forget" });
+      forget();
+      authored = false;
+    }
+    function dropFile() {
+      where && URL.revokeObjectURL(where);
+      where = file = bitmap = null;
+      image.hidden = true;
+      image.removeAttribute("src");
+      choose.value = "";
+    }
+    function adopt(m) {
+      if (m !== mode) {
+        if (mode !== "file") stored[mode] = typing.value;
+        mode = m;
+        typing.value = stored[m] || "";
+        changed();
+      }
+      labels();
+    }
+    async function take(f, example = false) {
+      if (!f || busy) return;
+      try {
+        const tag = ++stamp;
+        if (!f.size || f.size > 16 * 1024 * 1024)
+          throw Error(
+            T(
+              "Choose a nonempty file up to 16 MiB.",
+              "文件不能为空或超过 16 MiB。",
+            ),
+          );
+        if (/\.(json|txt)$/i.test(f.name)) {
+          if (f.size > 81920)
+            throw Error(T("Choose a shorter file.", "文本文件太长。"));
+          const value = await f.text();
+          if (tag !== stamp || busy) return;
+          dropFile();
+          adopt(/\.json$/i.test(f.name) ? "tokens" : "text");
+          typing.value = value;
+          changed();
+          return;
+        }
+        if (
+          !/\.(eqr|eqg|png|jpeg|jpg|webp|bmp)$/i.test(f.name) &&
+          !/^image\/(png|jpeg|webp|bmp)$/.test(f.type)
+        )
+          throw Error(
+            T(
+              "Open a PNG, JPEG, WebP, EQR or EQG.",
+              "请选择 PNG、JPEG、WebP、EQR 或 EQG 文件。",
+            ),
+          );
+        const picture = !/\.eq[rg]$/i.test(f.name);
+        let data;
+        if (picture) {
+          const reader = await createImageBitmap(f);
+          try {
+            if (tag !== stamp || busy) return;
+            const { width, height } = reader;
+            if (
+              Math.min(width, height) < 2 ||
+              Math.max(width, height) > 16384 ||
+              width * height > 16e6
+            )
+              throw Error(
+                T(
+                  "Choose an image up to 16 megapixels.",
+                  "图片应不超过 1,600 万像素。",
+                ),
+              );
+            const c = node("canvas");
+            c.width = width;
+            c.height = height;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(reader, 0, 0);
+            data = ctx.getImageData(0, 0, width, height);
+            c.width = 1;
+            c.height = 1;
+          } finally {
+            reader.close();
+          }
+        }
+        dropFile();
+        file = f;
+        bitmap = data;
+        if (picture) {
+          where = URL.createObjectURL(f);
+          image.src = where;
+          image.hidden = false;
+        }
+        adopt("file");
+        changed();
+        authored = example;
+      } catch (e) {
+        alertUser(e);
+      }
+    }
+    function reset() {
+      stamp++;
+      dropFile();
+      stored = { text: "", tokens: "" };
+      typing.value = "";
+      adopt("text");
+      changed();
+    }
+    function present() {
+      return mode === "file" ? !!file : !!typing.value.trim();
+    }
+    async function get() {
+      if (!present()) return null;
+      if (mode === "text") return { kind: mode, text: typing.value };
+      if (mode === "tokens") {
+        try {
+          const ids = JSON.parse(typing.value);
+          if (
+            !Array.isArray(ids) ||
+            !ids.length ||
+            ids.length > 16384 ||
+            !ids.every(Number.isSafeInteger)
+          )
+            throw Error();
+          return { kind: mode, ids };
+        } catch {
+          throw Error(
+            T(
+              "Enter a JSON array of token IDs.",
+              "请输入 JSON 格式的数字地址数组。",
+            ),
+          );
+        }
+      }
+      if (bitmap)
+        return {
+          kind: "image",
+          image: {
+            width: bitmap.width,
+            height: bitmap.height,
+            data: bitmap.data,
+          },
+        };
+      return {
+        kind: file.name.slice(-3).toLowerCase(),
+        buffer: await file.arrayBuffer(),
+      };
+    }
+    typing.oninput = () => {
+      stamp++;
+      changed();
+    };
+    well.onclick = () => choose.click();
+    choose.onchange = () => {
+      take(choose.files[0]);
+      choose.value = "";
+    };
+    area.ondragover = (e) => {
+      e.preventDefault();
+      if (!busy) area.classList.add("drag");
+    };
+    area.ondragleave = () => area.classList.remove("drag");
+    area.ondrop = (e) => {
+      e.preventDefault();
+      area.classList.remove("drag");
+      if (!busy) take(e.dataTransfer.files[0]);
+    };
+    area.onpaste = (e) => {
+      if (!busy && e.clipboardData?.files?.length) {
+        e.preventDefault();
+        take(e.clipboardData.files[0]);
+      }
+    };
+    typing.onkeydown = (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        $("ask").click();
+      }
+    };
+    labels();
+    return {
+      labels,
+      take,
+      reset,
+      present,
+      get,
+      own: () =>
+        !!(
+          !authored &&
+          (file || present() || Object.values(stored).some(Boolean))
+        ),
+      version: () => rev,
+      pixels: () => (mode === "file" ? bitmap : null),
+    };
+  }
+  const page = acquire("p", false),
+    question = acquire("q", true);
+  function replaceBoth(demo) {
+    if (
+      (page.own() || question.own()) &&
+      !confirm(
+        demo
+          ? T(
+              "Replace the current inputs with the example?",
+              "用示例替换当前输入吗？",
+            )
+          : T("Clear the current inputs?", "清除当前输入吗？"),
+      )
+    )
+      return false;
+    page.reset();
+    question.reset();
+    return true;
+  }
+  $("clear").onclick = () => replaceBoth(false);
+  const base64 = (x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0));
+  for (const lang of ["en", "zh"]) {
+    $("example-" + lang).onclick = async () => {
+      if (!replaceBoth(true)) return;
+      const file = (k) =>
+        new File(
+          [base64(examples[lang][k])],
+          "print-" + lang + "-" + k + ".png",
+          { type: "image/png" },
+        );
+      await Promise.all([
+        page.take(file("page"), true),
+        question.take(file("question"), true),
+      ]);
+    };
+  }
+  document.addEventListener("dragover", (e) => e.preventDefault());
+  document.addEventListener("drop", (e) => e.preventDefault());
+
+  function check(ticket) {
+    if (ticket !== serial) throw new DOMException("Stopped", "AbortError");
+  }
+  function interrupt(failed) {
+    ++serial;
+    controller?.abort();
+    controller = null;
+    thread?.terminate();
+    thread = null;
+    ready = false;
+    waiting?.reject(new DOMException("Stopped", "AbortError"));
+    waiting = null;
+    lock(false);
+    if (!failed) message(T("Stopped. You can try again.", "已停止，可重试。"));
+  }
+  async function readPayload(ticket) {
+    if (artifact) return artifact;
+    if (
+      !window.crypto?.subtle ||
+      !window.DecompressionStream ||
+      !window.CompressionStream ||
+      !window.Worker
+    )
+      throw Error(
+        T(
+          "Use a current browser on HTTPS, localhost or an offline file.",
+          "请用近期浏览器打开 HTTPS、本机页面或离线版。",
+        ),
+      );
+    const data = new Uint8Array(expect.size);
+    if (offline) {
+      message(T("Opening the offline model…", "正在打开离线模型…"), null);
+      let n = 0;
+      for (let k = 0; k < embedded.length; k += 262144) {
+        const x = base64(embedded.slice(k, k + 262144));
+        data.set(x, n);
+        n += x.length;
+      }
+      if (n !== data.length) throw Error("Incomplete model");
+    } else {
+      message(T("Downloading the model…", "正在下载模型…"), 0);
+      controller = new AbortController();
+      const response = await fetch(expect.file, {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        redirect: "error",
+        signal: controller.signal,
+      });
+      if (!response.ok)
+        throw Error(
+          T(
+            "Could not load the model. Check the connection and try again.",
+            "模型下载失败，请检查连接后重试。",
+          ),
+        );
+      const handle = response.body.getReader();
+      let n = 0;
+      try {
+        for (;;) {
+          const { done, value } = await handle.read();
+          check(ticket);
+          if (done) break;
+          if (n + value.length > data.length)
+            throw Error("Unexpected file size");
+          data.set(value, n);
+          n += value.length;
+          message(
+            T("Loading", "下载中") +
+              " · " +
+              Math.floor((n / data.length) * 100) +
+              "% · " +
+              mib +
+              " MiB",
+            n / data.length,
+          );
+        }
+        if (n !== expect.size) throw Error("Incomplete model");
+      } finally {
+        await handle.cancel();
+      }
+    }
+    const digest = Array.from(
+      new Uint8Array(await crypto.subtle.digest("SHA-256", data)),
+      (x) => x.toString(16).padStart(2, "0"),
+    ).join("");
+    check(ticket);
+    if (digest !== expect.sha)
+      throw Error(
+        T("Incorrect model file. Please try again.", "模型校验失败，请重试。"),
+      );
+    artifact = data;
+    return artifact;
+  }
+  function send(msg) {
+    if (waiting) throw Error("Task in progress");
+    return new Promise((resolve, reject) => {
+      waiting = { resolve, reject };
+      try {
+        thread.postMessage(msg);
+      } catch (e) {
+        waiting = null;
+        reject(e);
+      }
+    });
+  }
+  async function start(ticket) {
+    if (ready) return;
+    const payload = await readPayload(ticket);
+    check(ticket);
+    if (!thread) {
+      const url = URL.createObjectURL(
+        new Blob([$("engine").textContent], { type: "text/javascript" }),
+      );
+      try {
+        thread = new Worker(url);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+      thread.onmessage = ({ data }) => {
+        if (data.op === "scan") {
+          const { label, i, n } = data;
+          const status =
+            label === "p" ? T("Passage", "原文") : T("Question", "问题");
+          message(status + " · " + i + " / " + n, i / n);
+          return;
+        }
+        const task = waiting;
+        waiting = null;
+        if (data.op === "failed") task?.reject(Error(data.error));
+        else task?.resolve(data);
+      };
+      thread.onerror = () => {
+        interrupt(true);
+        message(
+          T(
+            "Could not start the local model. Check browser support.",
+            "无法启动本地模型，请检查浏览器兼容性。",
+          ),
+          undefined,
+          true,
+        );
+      };
+    }
+    message(T("Preparing the reader…", "正在加载阅读器…"), null);
+    const r = await send({ op: "load", payload, expected: expect });
+    if (r.op !== "ready") throw Error("Model could not start");
+    ready = true;
+  }
+  // Preserve every channel and native cell dimension in the files. The PNG
+  // contact sheet may wrap after a glyph but the packet retains every cut.
+  function strip(id, cells) {
+    const c = $(id);
+    const rows = [];
+    const limit = 1200;
+    let total = 0;
+    for (const item of cells) {
+      const { w, h } = item;
+      let row = rows.at(-1);
+      if (
+        !row ||
+        row.w + w > limit ||
+        (w > 128 && row.w > 0) ||
+        (h > 128 && row.w > 0)
+      ) {
+        row = { w: 0, h: 0, cells: [] };
+        rows.push(row);
+      }
+      row.w += w;
+      row.h = Math.max(row.h, h);
+      row.cells.push(item);
+    }
+    const h = rows.reduce((n, r) => n + r.h, 0) + 4 * (rows.length - 1);
+    const w = Math.max(...rows.map((r) => r.w));
+    const tooBig = h > 16384 || w * h > 16000000;
+    $(id === "a" ? "source-png" : "view-png").hidden = tooBig;
+    const draw = tooBig ? rows.slice(0, 1) : rows;
+    c.width = tooBig ? draw[0].w : w;
+    c.height = tooBig ? draw[0].h : h;
+    const ctx = c.getContext("2d");
+    for (const row of draw) {
+      let x = 0;
+      for (const g of row.cells) {
+        ctx.putImageData(
+          new ImageData(
+            new Uint8ClampedArray(
+              g.data.buffer,
+              g.data.byteOffset,
+              g.data.length,
+            ),
+            g.w,
+            g.h,
+          ),
+          x,
+          total + Math.floor((row.h - g.h) / 2),
+        );
+        x += g.w;
+      }
+      total += row.h + 4;
+    }
+    // Zoom short glyph runs for the reader. Their file remains at 1:1.
+    const zoom = Math.max(
+      1,
+      Math.min(3, 54 / c.height, (c.parentElement.clientWidth - 27) / c.width),
+    );
+    c.style.width = Math.round(zoom * c.width) + "px";
+    c.style.height = "auto";
+    c.parentElement.scrollTo(0, 0);
+    return tooBig;
+  }
+  function inspect(r) {
+    const p = page.pixels();
+    $("look").hidden = !r.q;
+    $("focus").hidden = !p || !r.cuts || !r.q;
+    if (!$("focus").hidden) {
+      const c = $("under");
+      c.width = p.width;
+      c.height = p.height;
+      const ctx = c.getContext("2d");
+      ctx.putImageData(p, 0, 0);
+      ctx.fillStyle = "rgba(246, 182, 21,.33)";
+      for (const [l, t, u, v, a, extra] of r.cuts)
+        if (!extra) ctx.fillRect(l, t, u - l, v - t);
+      $("focus").scrollTop = Math.max(
+        0,
+        (c.getBoundingClientRect().height * r.cuts[0][1]) / p.height - 70,
+      );
+    }
+    if (r.q) {
+      $("read-q").textContent = r.q.text;
+      const x = Array.from(r.p.text),
+        m = node("mark", null, x.slice(r.first, r.end).join(""));
+      $("read-p").replaceChildren(
+        x.slice(0, r.first).join(""),
+        m,
+        x.slice(r.end).join(""),
+      );
+      const area = $("read-p");
+      area.scrollTop = 0;
+      area.scrollTop =
+        m.getBoundingClientRect().top - area.getBoundingClientRect().top - 50;
+    }
+  }
+  function paint(r) {
+    $("waiting").hidden = true;
+    $("reading").hidden = false;
+    $("label").textContent = r.q
+      ? T("Selected answer", "选中的回答")
+      : T("Passage reading", "原文辨读");
+    $("timing").textContent =
+      Math.round(r.ms.read + r.ms.find + r.ms.pack) +
+      " ms" +
+      (r.reused ? T(" · page reused", " · 复用原文") : "");
+    const one = strip("a", r.original),
+      two = strip("b", r.reading);
+    $("written").textContent = r.text;
+    const loose = [
+      r.anonymous
+        ? T(
+            "Some marks have no text name. Keep the EQR for their ink.",
+            "部分字形无法用文字表示，请用 EQR 保留图形。",
+          )
+        : null,
+      one || two
+        ? T(
+            "Large sheet. Preview shows the first row. EQR contains every glyph.",
+            "长页仅预览首行，EQR 中保留全部字形。",
+          )
+        : null,
+      r.q && r.p.unknown + r.q.unknown
+        ? T(
+            "Some input marks are outside the reader’s alphabet.",
+            "部分输入字形未列入模型词表。",
+          )
+        : null,
+    ].filter(Boolean);
+    $("qual").hidden = !loose.length;
+    $("qual").textContent = loose.join(" ");
+    $("why").textContent = r.q
+      ? T(
+          "Marks " +
+            (r.first + 1) +
+            "–" +
+            r.end +
+            " of " +
+            r.p.count +
+            " · check the highlight below.",
+          "原文第 " +
+            (r.first + 1) +
+            " 至 " +
+            r.end +
+            " 个字形，共 " +
+            r.p.count +
+            " 个。请核对高亮处。",
+        )
+      : T(
+          r.count + " marks in the original order.",
+          r.count + " 个字形，顺序与原文相同。",
+        );
+    $("tokens").hidden = !!r.proposed.objects;
+    $("copy").hidden = !!r.anonymous;
+    $("stats").textContent = JSON.stringify(
+      {
+        ...(r.q
+          ? {
+              page: r.p.count,
+              question: r.q.count,
+              from_zero: r.first,
+              end_exclusive: r.end,
+              runs: r.runs,
+              span_mass: Number(Math.exp(r.logMass).toPrecision(4)),
+            }
+          : {}),
+        marks: r.count,
+        literal: r.anonymous,
+        reading_ids: r.proposed.ids,
+        original_sha256: r.observed.pixels,
+        reading_sha256: r.proposed.pixels,
+        compute_ms: Object.fromEntries(
+          Object.entries(r.ms).map(([k, v]) => [k, Math.round(v)]),
+        ),
+      },
+      null,
+      2,
+    ).replace(/\[\s+[\d,\s]+\]/g, (x) => x.replace(/\s+/g, " "));
+    inspect(r);
+  }
+  async function use(op) {
+    if (busy) return;
+    const ticket = ++serial;
+    try {
+      if (op !== "save" && !page.present())
+        throw Error(
+          T(
+            "Enter a passage first or try one of the prints.",
+            "请先输入原文，或选择示例图片。",
+          ),
+        );
+      if (op !== "save") forget();
+      lock(true);
+      if (op === "save") {
+        const data = await readPayload(ticket);
+        const chunks = [];
+        const point =
+          pristine.indexOf('id="payload">') + 'id="payload">'.length;
+        chunks.push(pristine.slice(0, point));
+        for (let i = 0; i < data.length; i += 49152) {
+          chunks.push(
+            btoa(String.fromCharCode(...data.subarray(i, i + 49152))),
+          );
+          if (i % 3145728 === 0) {
+            message(
+              T("Saving a clean copy…", "正在生成离线版…"),
+              i / data.length,
+            );
+            await new Promise((ok) => setTimeout(ok, 0));
+            check(ticket);
+          }
+        }
+        chunks.push(pristine.slice(point));
+        download(
+          new Blob(chunks, { type: "text/html;charset=utf-8" }),
+          "EquiSymbol-Read.html",
+        );
+        message(
+          T(
+            "Open the saved HTML in your browser to read offline.",
+            "使用浏览器打开保存的 HTML 文件即可离线使用。",
+          ),
+        );
+        return;
+      }
+      const source = await page.get(),
+        query = op === "ask" ? await question.get() : null;
+      check(ticket);
+      await start(ticket);
+      check(ticket);
+      message(T("Reading the marks…", "正在辨读字形…"), null);
+      const r = await send({
+        op: "read",
+        page: source,
+        question: query,
+        version: page.version(),
+      });
+      check(ticket);
+      last = r;
+      paint(r);
+      message(banner());
+      if (matchMedia("(max-width:830px)").matches) {
+        $("results").focus({ preventScroll: true });
+        $("results").scrollIntoView({ block: "start" });
+      }
+    } catch (e) {
+      if (ticket === serial) {
+        if (!ready) interrupt(true);
+        alertUser(e);
+      }
+    } finally {
+      if (ticket === serial) {
+        controller = null;
+        lock(false);
+      }
+    }
+  }
+  $("ask").onclick = () => use("ask");
+  $("scan").onclick = () => use("scan");
+  $("stop").onclick = () => interrupt(false);
+  $("save").onclick = () => use("save");
+  $("save").hidden = offline;
+  $("again").onclick = async () => {
+    if (!last) return;
+    const d = last.eqr;
+    if (!replaceBoth(true)) return;
+    await page.take(new File([d], "reading.eqr"));
+    message(
+      T(
+        "Both layers loaded. Ask a new question or read the strip.",
+        "双层字形已加载，可以继续提问或直接读取。",
+      ),
+    );
+    $("q-text").focus();
+  };
+  $("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(last.text);
+      message(T("Text copied.", "已复制文字。"));
+    } catch {
+      const s = window.getSelection();
+      s.selectAllChildren($("written"));
+      message(T("Select Copy to keep the text.", "已选中文字，可手动复制。"));
+    }
+  };
+  $("pair").onclick = () => download(last.eqr, "reading.eqr");
+  $("source-eqg").onclick = () => download(last.observed.data, "original.eqg");
+  $("view-eqg").onclick = () => download(last.proposed.data, "reading.eqg");
+  $("source-png").onclick = () => png($("a"), "original");
+  $("view-png").onclick = () => png($("b"), "reading");
+  $("tokens").onclick = () =>
+    download(
+      JSON.stringify(last.proposed.ids),
+      "reading.json",
+      "application/json",
+    );
+  function translate() {
+    document.documentElement.lang = zh ? "zh-Hans" : "en";
+    for (const [x, v] of labels) x.textContent = v[+zh];
+    page.labels();
+    question.labels();
+    $("language").textContent = zh ? "English" : "中文";
+    $("language").lang = zh ? "en" : "zh";
+    $("record").textContent = "";
+    const p = node("p", null, T(expect.en, expect.zh));
+    $("record").append(p);
+    if (last) paint(last);
+    message(banner());
+  }
+  $("language").onclick = () => {
+    zh = !zh;
+    translate();
+  };
+  $("library").onclick = () => {
+    $("help").showModal();
+    $("help").scrollTop = 0;
+  };
+  $("close").onclick = () => $("help").close();
+  $("show").onclick = () => {
+    $("credits").open = true;
+    $("help").showModal();
+    $("credits").scrollIntoView();
+  };
+  translate();
+})();
+</script>
+</body>
+</html>

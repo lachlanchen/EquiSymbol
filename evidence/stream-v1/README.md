@@ -1,5 +1,7 @@
 # What can a reader do with a stream of glyphs?
 
+[Read a pictured question and page in one browser tab](open-reading/) · [Try it](https://lachlan.lazying.art/EquiSymbol/read.html). The reader found exact answers for 202/256 English and 164/256 Chinese questions on held-out prints. The [examples](open-reading/examples/) contain the actual reusable two-layer replies.
+
 [Open the viewer](https://lachlan.lazying.art/EquiSymbol/marks.html) · [Run the application](../../docs/reading.md) · [Use the Python interface](../../docs/glyphs-cli.md#python) · [Trace the mathematical claims in Lean](../../docs/reading-mathematics.md)
 
 A page can arrive as a picture, typed text or a file of marks. The reader can return a strip of the original print. Each output mark keeps its image, even if no character name is available. Another reader can use the returned strip as input.

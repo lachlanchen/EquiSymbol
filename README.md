@@ -4,6 +4,16 @@
 
 # EquiSymbol
 
+**[Try EquiSymbol Read · 打开双语阅读器](https://lachlan.lazying.art/EquiSymbol/read.html)** · [Offline and Python](docs/read.md) · [Measured accuracy](evidence/stream-v1/open-reading/)
+
+Type a paragraph or give the reader a picture. Ask a question in text or print. It hands back the original marks it selected and its reading of them. Save both as a reusable glyph stream. After a 52 MB download, the model runs in the browser, including offline.
+
+With both inputs pictured, it found the exact answer to **202 of 256 English questions** and **164 of 256 Chinese questions** on held-out typeset passages. Those tasks have short answers in the passage. Check the highlight before relying on a quotation.
+
+[![A Chinese question and answer with the original marks, model reading and highlighted passage](evidence/stream-v1/open-reading/examples/desktop-zh.png)](https://lachlan.lazying.art/EquiSymbol/read.html)
+
+## More ways to read and write
+
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.
 
 **[Start here · 从这里开始](docs/reading.md)** · [What the models can do](evidence/stream-v1/) · [Visual Reader](docs/glyphs.md) · [Try a saved reading](https://lachlan.lazying.art/EquiSymbol/reading/camera.html) · [Trace a calculation](https://lachlan.lazying.art/EquiSymbol/reading/calculation.html) · [Python and CLI](docs/glyphs-cli.md)

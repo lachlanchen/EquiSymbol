@@ -1,6 +1,8 @@
 # Ask a page, then check the print
 
-On the training workstation start with **EquiSymbol Visual Reader**. Paste a passage, a picture of a page or an earlier answer. Type a question or add a picture of it. The reader returns marks you can inspect and use in another question. No upload to an external service is needed.
+For one printed or typed paragraph, [open EquiSymbol Read](https://lachlan.lazying.art/EquiSymbol/read.html). Ask a question in English or Chinese and check the selected glyphs against the page. [Offline version, Python and 中文说明](read.md).
+
+For the full set of tools on the training workstation start with **EquiSymbol Visual Reader**. Paste a passage, a picture of a page or an earlier answer. Type a question or add a picture of it. The reader returns marks you can inspect and use in another question. No upload to an external service is needed.
 
 | I want to… | Launch | What reads the question |
 | --- | --- | --- |
