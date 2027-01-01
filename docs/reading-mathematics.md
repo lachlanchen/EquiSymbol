@@ -153,6 +153,18 @@ There are two limits. With both pixels in each neighbourhood, the inputs $(0,4)$
 
 [Lean proof](../research/formal/InkPressure.lean) · [Kernel check](../evidence/stream-v1/ink-pressure/kernel.json)
 
+## Can another occurrence resolve a reading?
+
+Suppose several marks have the same binary shape. Site $i$ has integer cost $g_i(x)$ above its cheapest reading. Pick a shared name $h$ and allow any site to dissent at cost $C>0$. For that site the cheapest choice costs $\min(g_i(h),C)$. It can accept $h$ or keep its own best reading and pay $C$. We keep the local reading at equality.
+
+For a group of $n$ marks the total cost is therefore
+
+$$ nC - \sum_i \max\{0,C-g_i(h)\}. $$
+
+An absent name earns zero. In a nonempty group some name earns at least $C$, so the positive entries alone suffice to recover **all** optimal shared names. A lead greater than $C$ survives one more observation of arbitrary quality. Equality can create a tie. The [implementation](../equisymbol/repeated_shapes.py) leaves every site unchanged if several names finish first. This conservative fallback can differ from an optimal joint assignment. Identical shapes can carry different meanings, and several occurrences may all be misread in the same way.
+
+[Lean proof](../research/formal/RepeatedShapes.lean) · [Kernel check](../evidence/stream-v1/repeated-shapes/kernel.json) · [Checks against enumeration](../tests/test_repeated_shapes.py)
+
 ## Check the statements
 
 From the repository root, use Lean 4.12.0 and the built mathlib project pinned in [the code check](../evidence/stream-v1/theory/code.json). On the training workstation the checker locates the adjacent ILM project automatically. Elsewhere, set `--lean` and `--mathlib-project` explicitly.
@@ -160,7 +172,7 @@ From the repository root, use Lean 4.12.0 and the built mathlib project pinned i
 ```sh
 python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
     PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts LongQuotes CrossedLessons \
-    QuoteEnds LocalGlance InkConfidence InkPressure
+    QuoteEnds LocalGlance InkConfidence InkPressure RepeatedShapes
 ```
 
-The checker asks Lean for the dependencies of 141 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
+The checker asks Lean for the dependencies of 148 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
