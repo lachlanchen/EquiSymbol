@@ -38,6 +38,21 @@ On the training workstation, close the reader first. Right-click **EquiSymbol Vi
 
 [The adapted model](../evidence/stream-v1/retained-actions/) got both steps right on 33 of 92 new pictured problems, compared with 15 for the earlier model. The test supplied the passages and the two questions. Check the first quotation before relying on the second answer. The normal desktop launch still opens `ilm-link`. It is the better choice for the Chinese examples. On the [typed lunar question](../evidence/stream-v1/question-desk/second/), `ilm-follow` returned a zero where the usual bilingual reader returned 地球.
 
+### Ask one question across two English pages
+
+Close the current reader and run `ilm-across` on the training workstation. Choose the two pages in reading order. The first should identify a subject, the second should give the requested fact about it. Enter a single question. The model reads the first page, places its actual answer glyphs before the question, and reads the second page with that longer question. A refusal at the first step stops the reading. Inspect both selections. A red underline means the original crop and the working glyph differ. This can happen across a whole line when the font changes. The final answer can look right even when the first one is wrong.
+
+For a saved reading, use a new output directory. Each input can be typed or supplied from a file. The following command uses two existing page images and a question saved as a glyph stream.
+
+```bash
+ilm-across ask --first-file first.png --second-file second.png \
+  --question-file question.eqg --out reading
+```
+
+Use `--question "…"` to type the question instead. To select a page from a trusted PDF, use `--first-file report.pdf --first-number 3`. Page numbers start at one.
+
+This [experimental option](../evidence/stream-v1/two-readings/) uses Carry. On [256 paired printed questions](../evidence/stream-v1/crossed-lessons/), it got both steps right 83 times. Further training increased that count to 108, still below the threshold for replacing this reader.
+
 ## Bring your own page
 
 Paste text, a screenshot or a photograph of a single horizontal column. Either field accepts its own file. For screenshots choose **English · Screenshots**, then compare **Original page** with **Page as read**. The latter appears when the camera proposed different marks. You can inspect the question the same way. Use a sharp crop if the camera merges columns. Text and EQG can be used without a picture. For the IDs option, use a JSON array exported from this desk. Other models can give the same numbers different meanings.

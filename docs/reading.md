@@ -6,6 +6,7 @@ On the training workstation start with **EquiSymbol Visual Reader**. Paste a pas
 | --- | --- | --- |
 | Ask a question, check the quotation or reopen a paragraph PNG | [`ilm-menu --open`](glyphs.md) | Native readers on the CPU |
 | Teach the reader to quote a passage from examples | [`tools/ilm-course`](quotation.md) | Private training and CPU reading |
+| Ask one question across two English pages | [`ilm-across`](glyphs.md#ask-one-question-across-two-english-pages) | Experimental CPU reader that passes its first answer into the next question |
 | Follow an answer across two selected English pages | [`ilm-follow`](glyphs.md#follow-an-english-quotation-with-the-adapted-reader) | Native two-page reader on the CPU |
 | Take one English paragraph offline in a single file | `ilm-open --lines` | Native Lines inside the browser |
 | Search local books, inspect a receipt or switch between documents | `ilm-open` | Native tools and an optional local Qwen3-VL reader |

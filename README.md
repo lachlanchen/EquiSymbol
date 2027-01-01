@@ -10,6 +10,8 @@ Read a question, a page or the model's own answer as a stream of visible marks. 
 
 On the training workstation, run `ilm-menu --open` or open **EquiSymbol Visual Reader**. Type a page or give it a screenshot, a PDF page or an earlier answer. Ask in words or with a second picture. Inspect the chosen marks and reuse any of them, even a sign with no spelling. The reader runs on the CPU. [Compare the first answer with the next question, one glyph at a time](https://lachlan.lazying.art/EquiSymbol/reading/link.html?lang=en) · [中文演示](https://lachlan.lazying.art/EquiSymbol/reading/link.html?lang=zh). [Put an answer in a new question](evidence/stream-v1/question-desk/) and change the page. The optional chat companion is separate.
 
+**[Ask one question across two English pages](evidence/stream-v1/two-readings/).** The first reply becomes part of the question on page two. Try `ilm-across` on the training workstation or inspect [the original screen](evidence/stream-v1/two-readings/reader/desktop/print0/second.png). The experimental reader got both steps right on 83 of 256 pictured questions. [Additional training](evidence/stream-v1/crossed-lessons/) raised this to 108, below the threshold for replacing the reader.
+
 **[Save a reply as a reusable paragraph](evidence/stream-v1/paragraph-png/).** Open the PNG in an image viewer or attach it to another question. The reader recovered every mark of 3,809 model replies from their visible pixels and layout. Those replies include the mistakes.
 
 [![A sentence quoted by the reader, saved as a reusable PNG](evidence/stream-v1/paragraph-png/reader/desktop/note-2-photo-paragraph.png)](evidence/stream-v1/paragraph-png/reader/desktop/note-2-photo.png)
