@@ -1,0 +1,18 @@
+{
+  "attempt": "equisymbol-open-reader-reader-143.service",
+  "invocation": "c0838322cd944957ac35cf6aa47507dc",
+  "reader_sha256": "1cfc518458191d7b0a03c9a915f09be44e6fb502cd485ca72f196f8847e55950",
+  "log_sha256": "92f8fa5f6bd4f2cf69d997dd8579a167b04c39c0b4fc06ddb5107652c142046b",
+  "training_steps": 15480,
+  "training_s": 423.67,
+  "wall_s": 435.320449,
+  "cpu_s": 433.187992,
+  "peak_host_bytes": 2644611072,
+  "swap_bytes": 0,
+  "board_joules": null,
+  "exit": 1,
+  "condition": "Restoring the serialized state reproduced its tensor digest, finite positions and all first training batch winners on the GPU. The absolute logit deviation failed the check below 0.0001. The size of that deviation was not logged. The process exited before saving a file. No held evaluation.",
+  "recovery": "Repeat the same schedule and preserve terminal weights and history first. Keep the GPU winner and finite mask checks, report GPU logit drift and run a second pass through the original network. Require bitwise equality on a single host thread at full float precision for the original and reloaded scores. The first run's drift has no measured attribution.",
+  "replacement": "equisymbol-open-reader-reader-143-b.service",
+  "course_sha256": "9694cf257820781133437dca32c1afbccdd5f6812869b57d66f6f5ec944a62d6"
+}

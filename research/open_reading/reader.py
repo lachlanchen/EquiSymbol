@@ -147,21 +147,50 @@ class Lessons:
     __getitem__ = opt.Course.__getitem__
 
 
+def compare_reload(net, restored, field):
+    """Keep the original GPU comparison and check every weight on one CPU.
+
+    Repeated evaluations on the same device with the same instance measure
+    variation unrelated to serialization. Use one host thread and FP32 to
+    make the serialization comparison independent of atomic accumulation.
+    """
+    assert code(restored) == code(net)
+    assert all(torch.isfinite(t).all() for t in restored.state_dict().values())
+    assert torch.get_num_threads() == 1
+
+    @torch.inference_mode()
+    def delta(a, b):
+        valid = torch.isfinite(a)
+        assert torch.equal(valid, torch.isfinite(b))
+        return dict(
+            max=float((a[valid] - b[valid]).abs().max()),
+            changed=int((a.argmax(-1) != b.argmax(-1)).sum()),
+        )
+
+    with torch.inference_mode():
+        net.eval()
+        restored.cuda().eval()
+        a = net(field)
+        repeat = delta(a, net(field))
+        gpu = delta(a, restored(field))
+        assert gpu["changed"] == 0, gpu
+        torch.set_float32_matmul_precision("highest")
+        cpu = type(field)(*(x.cpu() for x in field))
+        first = net.cpu()(cpu)
+        second = restored.cpu()(cpu)
+        fixed = delta(first, second)
+        assert fixed["max"] < 1e-4 and fixed["changed"] == 0, fixed
+        assert torch.equal(first, second)
+    print("checked", repeat, gpu, fixed, flush=True)
+    return dict(
+        rows=len(a), max=fixed["max"], cpu_bitwise=True, gpu=gpu, same_network=repeat
+    )
+
+
 def reload(net, raw, batch):
     restored = deep(len(net.book.codes))
     restored.load_state_dict(load(raw), strict=True)
-    assert code(restored) == code(net)
-    assert all(torch.isfinite(t).all() for t in restored.state_dict().values())
-    restored.cuda().eval()
-    with torch.inference_mode():
-        a = net.eval()(batch[0])
-        b = restored(batch[0])
-    assert torch.equal(a.argmax(-1), b.argmax(-1))
-    mask = torch.isfinite(a)
-    assert torch.equal(mask, torch.isfinite(b))
-    err = float((a[mask] - b[mask]).abs().max())
-    assert err < 1e-4
-    return dict(rows=len(a), max=err)
+    return compare_reload(net, restored, batch[0])
 
 
 def main(pin):
@@ -226,11 +255,11 @@ def main(pin):
             for name, value in net.state_dict().items()
         }
     )
-    replay = reload(net, raw, trials[0])
     files = {
         WEIGHTS: c.install(s.W / WEIGHTS, lambda f: f.write(raw)),
         HISTORY: c.rows(s.W / HISTORY, outputs),
     }
+    replay = reload(net, s.file(dict(files=files), WEIGHTS).read_bytes(), trials[0])
     s.finish(
         "reader",
         t,
