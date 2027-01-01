@@ -1,5 +1,15 @@
 # EquiSymbol Read · 从原文中找答案
 
+**[Read a page · 中英阅读器](https://lachlan.lazying.art/EquiSymbol/read-page.html)**　[See both Chinese scripts and the measurements](../evidence/stream-v1/coherent-reading/)
+
+The combined version reads English, simplified Chinese and traditional Chinese in one session. Give it a paragraph of clear horizontal type. It estimates the direction of mildly tilted print. The check for a missing answer is optional. Inspect the original even if the reply looks plausible. Save the offline file once to use this reader without a network.
+
+选择“英文”“简体”或“繁體”可试读一组图片，也可以输入自己的段落和问题。查看高亮原文，核对原迹和模型辨读的字形。选“保存双层 EQR”可保留两层字形。选“用作原文”可继续提问。收起选段的判断在中文上较弱，使用前请核实。
+
+To open the same reader from Python, use `from equisymbol.coherent_reading.reader import Reader` in the examples below, or open the [command-line guide](../evidence/stream-v1/coherent-reading/#local-use).
+
+## Original two-language reader
+
 **[Open the reader · 打开阅读器](https://lachlan.lazying.art/EquiSymbol/read.html)**　[See the test and original outputs](../evidence/stream-v1/open-reading/)
 
 Give the reader one paragraph and ask a question its words can answer. The answer includes the marks cut from the page, the model’s reading of them and a highlight in the source. It works in English and Chinese. The first download is about 52 MB. Everything you enter stays in the tab.

@@ -4,13 +4,15 @@
 
 # EquiSymbol
 
-**[Try EquiSymbol Read · 打开双语阅读器](https://lachlan.lazying.art/EquiSymbol/read.html)** · [Offline and Python](docs/read.md) · [Measured accuracy](evidence/stream-v1/open-reading/)
+**[Read a page · 从字形读懂一页](https://lachlan.lazying.art/EquiSymbol/read-page.html)** · [Offline and Python](docs/read.md) · [Results and costs](evidence/stream-v1/coherent-reading/) · [Earlier reader](https://lachlan.lazying.art/EquiSymbol/read.html)
 
-Type a paragraph or give the reader a picture. Ask a question in text or print. It hands back the original marks it selected and its reading of them. Save both as a reusable glyph stream. After a 52 MB download, the model runs in the browser, including offline.
+Type a paragraph, drop in a picture or open a saved glyph stream. Ask a question in writing or in print. The answer includes the marks cut from the page and the model’s reading of them. Use the answer as the next passage or save both layers together. The combined reader runs in your browser and has a downloadable offline edition.
 
-With both inputs pictured, it found the exact answer to **202 of 256 English questions** and **164 of 256 Chinese questions** on held-out typeset passages. On [publisher screenshots](evidence/stream-v1/museum-screens/) it found 11/16 English, 14/16 simplified Chinese and 10/16 traditional Chinese answers. Those tasks have short answers in the passage. Check the highlight before relying on a quotation.
+It quoted **38 of 48** exact answers from [museum website screenshots](evidence/stream-v1/museum-screens/) and **0 of 48** when given different screenshots. With both inputs pictured on previously evaluated development passages, it found 204/256 English, 162/256 simplified Chinese and 134/246 traditional Chinese answers. Check the highlight. It can choose a nearby phrase even when the question has no answer. The optional evidence check is weak on external Chinese questions.
 
-[![A Chinese question and answer with the original marks, model reading and highlighted passage](evidence/stream-v1/open-reading/examples/desktop-zh.png)](https://lachlan.lazying.art/EquiSymbol/read.html)
+[![The morning meeting place in Traditional Chinese, with the original ink, the reading and the location on the page](evidence/stream-v1/coherent-reading/examples/desktop-tc.png)](https://lachlan.lazying.art/EquiSymbol/read-page.html)
+
+### What each component contributes
 
 **[Read Traditional Chinese · 讀繁體](https://lachlan.lazying.art/EquiSymbol/read-traditional.html)** · [How the two forms share one key](evidence/stream-v1/script-twins/) · [Phone view](evidence/stream-v1/script-twins/examples/phone-zh.png)
 
