@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="local" content="%%REQUEST%%" />
+    <title>Read &amp; Write · EquiSymbol</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/app.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38">
+          <rect width="38" height="38" rx="10" fill="currentColor" />
+          <path
+            d="M9 11H20M9 19H18M9 27H20M26 11V27M22 15L26 11L30 15"
+            stroke="white"
+            stroke-width="2.7"
+            fill="none"
+          />
+        </svg>
+        <div><b>EquiSymbol</b><span data-i="sub">Read &amp; Write</span></div>
+      </div>
+      <div>
+        <span class="local" data-i="local">On this computer</span>
+        <button id="lang" lang="zh" class="line">中文</button>
+      </div>
+    </header>
+    <main>
+      <div class="mast">
+        <h1 data-i="title">Read a page. Write in Chinese.</h1>
+        <p data-i="lead">
+          Type or paste text, drop a picture, or open a saved stream. Start with
+          short lines of horizontal print.
+        </p>
+      </div>
+      <div class="two">
+        <section class="card" aria-labelledby="pageHead">
+          <div class="bar">
+            <h2 id="pageHead" data-i="source">Passage</h2>
+            <button class="link" data-i="clear" id="clear">Clear</button>
+          </div>
+          <div id="inputs"></div>
+          <div class="row examples">
+            <span data-i="try">Try a scan</span
+            ><button id="group" class="soft" data-i="group">
+              Reading group</button
+            ><button id="visit" class="soft" data-i="visit">周末参观</button>
+          </div>
+          <div class="divider"></div>
+          <fieldset>
+            <legend data-i="task">Choose a task</legend>
+            <label
+              ><input type="radio" name="mode" value="translate" checked /><span
+                data-i="translate"
+                >English → Chinese</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="mode" value="answer" /><span
+                data-i="ask"
+                >Find an answer</span
+              ></label
+            >
+            <label
+              ><input type="radio" name="mode" value="read" /><span
+                data-i="read"
+                >Read only</span
+              ></label
+            >
+          </fieldset>
+          <div id="ask" hidden>
+            <h3 data-i="question">Question</h3>
+            <div id="query"></div>
+          </div>
+          <p class="note" id="tip"></p>
+          <button class="strong" id="submit" data-i="write">
+            Translate to Chinese
+          </button>
+        </section>
+        <section id="result" class="card" aria-labelledby="replyHead">
+          <div class="bar">
+            <h2 id="replyHead" data-i="reply">Reply</h2>
+            <span id="status" role="status"></span>
+          </div>
+          <p id="error" role="alert" hidden></p>
+          <div id="idle">
+            <div class="type" aria-hidden="true">
+              <span>文</span><span>A</span><span class="blank"></span>
+            </div>
+            <h3 data-i="wait">Your reply will appear here</h3>
+            <p data-i="explain">
+              Watch the writer make each mark. Open its glyphs as a new passage
+              or save both layers in a single file.
+            </p>
+          </div>
+          <section id="live" hidden>
+            <h3 data-i="ink">Writer’s glyphs</h3>
+            <div id="trail"></div>
+          </section>
+          <div id="ready" hidden>
+            <p id="outputText" dir="auto"></p>
+            <div id="warnings"></div>
+            <div class="row">
+              <button class="strong" id="reuse" data-i="use">
+                Use as passage
+              </button>
+              <button class="line" id="copy" data-i="copy">Copy text</button>
+              <button class="line" id="save" data-i="save">Save .eqr</button>
+            </div>
+            <div id="detail"></div>
+          </div>
+        </section>
+      </div>
+      <aside id="audit" hidden>
+        <div class="bar">
+          <h2 data-i="inspect">What the reader saw</h2>
+          <button class="line" id="log" data-i="log">Save trace</button>
+        </div>
+        <div id="trace"></div>
+      </aside>
+      <footer>
+        <span data-i="limits"
+          >Experimental. Check names, numbers and wording against the original
+          before relying on a reply.</span
+        ><code>%%ID%%</code>
+      </footer>
+    </main>
+    <template id="field">
+      <div class="field">
+        <div class="input">
+          <textarea rows="5" spellcheck="false" dir="auto"></textarea>
+          <div hidden class="preview">
+            <img alt="" />
+            <p></p>
+          </div>
+          <div class="row chip">
+            <input
+              hidden
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/bmp,.eqg,.eqr,.json,.txt"
+            />
+            <button class="line open" data-i="open">Open file</button>
+            <button class="line remove" hidden data-i="remove">
+              Remove file
+            </button>
+            <select>
+              <option value="text" data-i="txt">Text</option>
+              <option value="tokens" data-i="tok">Token IDs</option>
+            </select>
+          </div>
+        </div>
+        <div class="hint" data-i="formats">
+          PNG, JPEG, WebP, BMP, TXT, JSON, EQG or EQR · up to 16 MiB
+        </div>
+      </div>
+    </template>
+  </body>
+</html>
