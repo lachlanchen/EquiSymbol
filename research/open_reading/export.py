@@ -102,7 +102,11 @@ def qa(net, grid, trie, ask):
         for index, (_, p, items) in enumerate(
             islice(corpus.lesson(lang, Counter()), 6)
         ):
-            q = items[0]["q"]
+            # A training window can start or end on a space. Compare the
+            # same full typed input after the public adapter folds whitespace.
+            offered = p
+            p = corpus.clean(offered)
+            q = corpus.clean(items[0]["q"])
             sizes = np.asarray([[len(q), len(p)]], "<i4")
             shape = np.fromiter((grid.codes.get(ch, 0) for ch in q + p), "<u2")
             grouped = lex.group(shape, sizes)
@@ -122,13 +126,14 @@ def qa(net, grid, trie, ask):
             tag = f"{lang}-{index}"
             found = ask(
                 dict(
-                    page=dict(kind="text", text=p),
+                    page=dict(kind="text", text=offered),
                     pageId="p" + tag,
                     query=dict(kind="text", text=q),
                     queryId="q" + tag,
                 )
             )
             assert found["status"] == "chosen" and valid == found["runs"]
+            assert found["p"]["text"] == p and found["q"]["text"] == q
             reply = PairedStrip.loads(base64.b64decode(found["eqr"]))
             assert (
                 reply.original.fingerprint == reply.reading.fingerprint == found["view"]
@@ -137,6 +142,8 @@ def qa(net, grid, trie, ask):
             results.append(
                 dict(
                     lang=lang,
+                    window=len(offered),
+                    typed=len(p),
                     runs=valid,
                     same=first == found["first"] and first + sub + 1 == found["end"],
                     logmass_difference=abs(found["logMass"] - logmass),
