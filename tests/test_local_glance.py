@@ -115,3 +115,56 @@ def test_analyze_does_not_offer_an_unnamed_glyph():
     assert base.tolist() == [1, EXT + 2, EXT + N - 1, EXT + 3]
     assert list(sites) == [3]
     assert tally == dict(sites=2, no_template=1)
+
+
+def test_recount_across_arms_and_fonts(monkeypatch):
+    from research.local_glance import grade, check, emit
+
+    monkeypatch.setattr(emit, "GROUPS", dict.fromkeys(emit.GROUPS, 4))
+    pairs = {}
+    for g in emit.GROUPS:
+        for m in emit.MODES:
+            for i in range(4):
+                for face in ("a", "b"):
+                    win = m == "look" and g != "displaced" and (i != 1 or face == "a")
+                    event = dict(
+                        exact=win,
+                        f1=float(win),
+                        delivered=True,
+                        readable=True,
+                        learned=False,
+                    )
+                    pairs[g, m, i, face] = dict(
+                        i=i,
+                        group=g,
+                        mode=m,
+                        view=face,
+                        events=[event, event],
+                        both=win,
+                        changed=False,
+                        edits=int(not win),
+                        marks=10,
+                        placed=[win, win]
+                        if g in ("story", "stream", "transfer")
+                        else None,
+                        observed=[0, 0],
+                        replies=[win, win],
+                        seconds=0.1,
+                        opened=0.01,
+                    )
+    table, diff = grade.effects(list(reversed(list(pairs.values()))))
+    assert check.estimates(pairs, table, diff)[0] == 84
+    assert grade.decide(table, diff)["pending_recount"]
+    assert diff["story"]["dense"]["observed_changed"] == 0
+    assert diff["story"]["dense"]["replies_changed"] == 14
+    diff["story"]["shift"]["exact"][1] = 0
+    assert not grade.decide(table, diff)["pending_recount"]
+
+
+def test_location_requires_the_right_occurrence():
+    from research.local_glance.check import located
+
+    raw = dict(stop="complete", word=None, answer=dict(text="字"), boxes=[[0, 0, 5, 6]])
+    centres = [(2, 2), (5, 2)]
+    assert located(raw, "字字", [(0, 1)], centres)
+    assert not located(raw, "字字", [(1, 2)], centres)
