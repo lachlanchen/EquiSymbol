@@ -160,3 +160,16 @@ def test_exact_order_controls_and_recount():
     combined["page_minus_quote"]["exact"]["ci"][0] = 0.1
     with pytest.raises(AssertionError):
         audit.verify_arrays(combined, mats)
+
+
+def test_orders_bound_into_same_application():
+    from equisymbol.reading_order import application
+    import json
+
+    for options in (["page"], ["quote"], ["page", "quote"]):
+        code = application.ui(options)
+        assert b"__ORDERS_ALLOWED__" not in code
+        assert b"const allowed = " + json.dumps(options).encode() + b";" in code
+    for options in ([], ["page", "page"], ["ask"]):
+        with pytest.raises(ValueError):
+            application.ui(options)
