@@ -125,5 +125,13 @@ const marks = (() => {
     inspect(i,true);
   };
   clear();
-  return {sync,clear,ask,description,inspect};
+  function pair(r,key) {
+    if (!globalThis.crypto?.subtle || !["image","paired"].includes(r.input)) return null;
+    if (key !== "page" && key !== "answer") return null;
+    const {page,answer} = r.strips;
+    if (page.marks !== answer.marks) return null;
+    const fields = [page,answer].map(x => bytes(r.blobs[x.packet]));
+    return fields[0].length + fields[1].length + 48 <= 16777216 ? fields : null;
+  }
+  return {sync,clear,ask,description,inspect,pair};
 })();

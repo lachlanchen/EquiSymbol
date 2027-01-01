@@ -14,7 +14,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 from rapidfuzz.distance import Levenshtein
 
-from equisymbol import linked_question as link, paragraph_png
+from equisymbol import linked_question as link, paragraph_png, paired_stream
 from equisymbol.day import reading_room as room
 from research.local_glance import browser as second
 from research.paragraph_png import browser as paper
@@ -73,6 +73,7 @@ def sources():
                 )
             ],
             "equisymbol/glass_stream.py",
+            "equisymbol/paired_stream.py",
             "equisymbol/local_glance.py",
             "equisymbol/stream_camera.py",
             "equisymbol/page_packets.py",
@@ -315,6 +316,20 @@ def run(d, root, docs, books):
             )
         if lang == "en":
             use["unique"] = singleton(d, r)
+        pair = d.down("双层字形 · EQR" if lang == "zh" else "Both views · EQR")
+        before = rows[-1]
+        both = paired_stream.parts(pair)
+        assert [c.digest(x) for x in both] == [before["observed"], before["proposed"]]
+        (root / (lang + "-picture.eqr")).write_bytes(pair)
+        d.click("clear")
+        d.box("model").select_option(room.KEY)
+        d.attach("paper", pair, "eqr")
+        paired = wire(d)
+        rows.append(inspect(d, root, lang + "-paired", paired, reference=script))
+        for field in ("observed", "proposed", "letters", "edits", "altered"):
+            assert rows[-1][field] == before[field]
+        assert rows[-1]["input"] == "paired"
+        assert d.down("双层字形 · EQR" if lang == "zh" else "Both views · EQR") == pair
         d.click("usepage")
         assert d.box("model").input_value() == "unified"
         d.type("askbox", pack["ask"][0])

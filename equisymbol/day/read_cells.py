@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 
 from . import reading_room as room
-from .. import glyphs as g, paragraph_png
+from .. import glyphs as g, paragraph_png, paired_stream
 
 
 @dataclass(frozen=True)
@@ -54,9 +54,24 @@ class Cells:
             original, reading, p, {key: v for key, v in r.items() if key != "blobs"}
         )
 
+    @property
+    def paired(self):
+        """Two streams, without a spelling, a question or page layout."""
+        if self.record["input"] not in ("image", "paired"):
+            return None
+        a, b = self.observed.eqg, self.proposed.eqg
+        if (
+            len(a) + len(b) + paired_stream.HEADER.size + paired_stream.CHECKSUM
+            > paired_stream.LIMIT
+        ):
+            return None
+        return paired_stream.pack(a, b)
+
     def save(self, path):
         path = Path(path)
         files = {**self.observed.files("observed"), **self.proposed.files("proposed")}
+        if (pair := self.paired) is not None:
+            files["both.eqr"] = pair
         if self.page is not None:
             files["paragraph.png"] = self.page
         files["reading.json"] = g._json(
@@ -121,6 +136,9 @@ def convert(args):
                 dict(
                     observed=str(dest / "observed.eqg"),
                     proposed=str(dest / "proposed.eqg"),
+                    paired=str(dest / "both.eqr")
+                    if (dest / "both.eqr").exists()
+                    else None,
                     marks=len(z.observed),
                     changed=len(z.record["changed"]),
                     text=z.proposed.text,

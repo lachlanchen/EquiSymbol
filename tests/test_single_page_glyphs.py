@@ -114,3 +114,23 @@ def test_reject_packet_drift():
     raw["blobs"][raw["strips"]["page"]["png"]] = "AAAA"
     with pytest.raises(ArithmeticError):
         room.label_matches(raw)
+
+
+def test_two_visual_streams_one_file(tmp_path, monkeypatch):
+    from equisymbol.paired_stream import PairedStrip
+
+    monkeypatch.setattr(room, "camera", never)
+    eye = read_cells.Eye()
+    a, b = (eye.read(x) for x in ("0米", "O米"))
+    assert a.paired is None
+    pair = PairedStrip(a.observed.ink, b.proposed.ink)
+    r = eye.read(pair.eqr)
+    assert r.observed.ink == a.observed.ink and r.proposed.ink == b.proposed.ink
+    assert (
+        r.record["changed"] == [0]
+        and r.record["same_shape"]["answer"][1] == r.record["same_shape"]["page"][1]
+    )
+    assert r.paired == pair.eqr and not r.record["camera_used"]
+    r.save(tmp_path / "saved")
+    assert eye.read(tmp_path / "saved/both.eqr").paired == pair.eqr
+    assert eye.desk.engine is None

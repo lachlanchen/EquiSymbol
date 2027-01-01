@@ -185,6 +185,10 @@ def script():
             '    if (model() === "history") {',
             '    marks.ask();\n    if (model() === "history") {',
         ),
+        (
+            "  function pairOf(r, key) {",
+            '  function pairOf(r, key) {\n    if (r?.reader==="transcribe") return marks.pair(r,key);',
+        ),
         ("    across.clear();", "    across.clear();\n    marks.clear();"),
         (
             "    if (move) focusMark();",
