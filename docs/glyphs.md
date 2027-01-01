@@ -1,6 +1,18 @@
 # Ask about a passage
 
-Run `ilm-menu --open` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
+Run `equisymbol` on the training workstation. The **Visual reader** opens in your browser. The terminal prints its address. Leave the terminal open and press **Ctrl+C** there when you finish. The default reader uses the CPU and makes no request to a writing assistant.
+
+## Read a page before asking a question
+
+Choose **Read only**. Attach an image under **Passage** or paste a few lines of English or Chinese. You can also open an EQG glyph stream, EQR pair, saved paragraph PNG, a JSON array of this reader’s IDs or a trusted local PDF page. The reader makes one ordered stream of observed shapes and a second stream of proposed readings. Select a mark to see its location. **Next** beside the count of matching pixels cycles through the other occurrences. The comparison removes white margins and retains exact color and opacity. Variations in stroke weight can break a match. Blank cells do not count.
+
+On a picture, choose **Both views · EQR** to keep the two streams together. You can drop this file into the passage box for a later question. The main reader uses the saved reading and quotes evidence from the original marks on a newly laid out sheet. Keep the source file for its original page layout. To keep only the proposal, choose **Answer** in the export menu and save **EQG**. Save the **Original page** version to keep only what the reader saw. EQG keeps shapes without a character code.
+
+**Ask about this page** returns to question mode. On an uncut image, the question reader uses its own camera and can disagree with the initial reading. Reopen the EQR or use the answer as your next passage to keep the first reading fixed. Check every highlighted passage and number in the source, especially in unfamiliar print.
+
+[See a reading on desktop and phone](../evidence/stream-v1/reading-room/) · [Save both streams from Python](glyphs-cli.md#turn-a-picture-into-a-reusable-glyph-stream)
+
+## Keep the answer
 
 **Save a paragraph you can use as input.** Under a reply, choose **Save paragraph PNG**. You can read the PNG in an image viewer. Press **Clear**, attach it under **Passage** or **Question** and ask again. The reader recovers each drawn mark from the actual pixels, including unfamiliar signs. Use the file as saved. A screenshot or a copy stripped of its layout data goes to the camera as an ordinary image. If there is no paragraph button, choose **Answer** in the save panel and use **EQG**. The original `ilm-link` entry still runs the grid reader.
 

@@ -2,6 +2,38 @@
 
 Use the installed `ilm-glyphs` launcher on the training workstation. The `ask` command runs the same reader as the [browser](glyphs.md) in a foreground CPU process. It does not start a server. It creates a new directory for each reading and refuses to overwrite one. The examples below start from the repository root.
 
+## Turn a picture into a reusable glyph stream
+
+Run the same native camera as **Read only**. On this workstation, use a new output directory for each call. No answer model is required to make the cuts.
+
+```bash
+cd /path/to/EquiSymbol
+demo=evidence/stream-v1/reading-room/reader/desktop
+tools/equisymbol glyphs "$demo/en-picture-page.png" --out my-page
+tools/equisymbol glyphs my-page/both.eqr --out reopened
+cmp my-page/observed.eqg reopened/observed.eqg
+cmp my-page/proposed.eqg reopened/proposed.eqg
+tools/equisymbol glyphs --text '月亮绕地球运行。' --out typed
+tools/equisymbol glyphs "$demo/drawings-page.eqg" --out forms
+```
+
+A picture gives you `observed.png` with the original cuts in `reading.json`, the ordered crops in `observed.eqg`, the model's proposed strip in `proposed.eqg` and the pair in `both.eqr` if the two layers fit in 16 MiB. The same command accepts a trusted PDF with `--page 1`. It reads a rendering of that page. The EQR restores the crops but lays them out again, so keep the original image to preserve its geometry. Digital words, IDs and individual EQG streams have just one layer. A compatible strip also gives you a reusable `paragraph.png`.
+
+```python
+from pathlib import Path
+from equisymbol.day.read_cells import Eye
+
+eye = Eye()
+src = Path("evidence/stream-v1/reading-room/reader/desktop/zh-picture-page.png")
+page = eye.read(src)
+print(len(page.observed), page.record["changed"])
+print(page.proposed.text)  # None if any mark has no known code
+assert eye.read(page.paired).observed.ink == page.observed.ink
+page.save("my-chinese-reading")
+```
+
+Both the app and the command preserve unfamiliar drawings if they arrive as individual cells. A new photograph can introduce boundary, ordering and reading errors. Check the original image before relying on any name or number.
+
 ## Two questions from a published passage
 
 ```bash

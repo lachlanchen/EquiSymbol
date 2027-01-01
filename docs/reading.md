@@ -4,10 +4,11 @@ On the training workstation start with **EquiSymbol Visual Reader**. Paste a pas
 
 | I want to… | Launch | What reads the question |
 | --- | --- | --- |
-| Ask a question, check the quotation or reopen a paragraph PNG | [`ilm-menu --open`](glyphs.md) | Native readers on the CPU |
-| Recheck uncertain characters on a horizontal Chinese page | [`ilm-glance`](../evidence/stream-v1/local-glance/) | Experimental line and character readers on the CPU |
+| Inspect a page without asking anything | [`equisymbol --start transcribe`](glyphs.md#read-a-page-before-asking-a-question) | Native line and glyph readers |
+| Ask a question, check the quotation or reopen a paragraph PNG | [`equisymbol`](glyphs.md) | Native readers on the CPU |
+| Recheck uncertain characters on a horizontal Chinese page | [`equisymbol --start glance`](../evidence/stream-v1/local-glance/) | Experimental line and character readers on the CPU |
 | Teach the reader to quote a passage from examples | [`tools/ilm-course`](quotation.md) | Private training and CPU reading |
-| Ask one question across two English pages | [`ilm-across`](glyphs.md#ask-one-question-across-two-english-pages) | Experimental CPU reader that passes its first answer into the next question |
+| Ask one question across two English pages | [`equisymbol --start across`](glyphs.md#ask-one-question-across-two-english-pages) | Experimental CPU reader that passes its first answer into the next question |
 | Follow an answer across two selected English pages | [`ilm-follow`](glyphs.md#follow-an-english-quotation-with-the-adapted-reader) | Native two-page reader on the CPU |
 | Take one English paragraph offline in a single file | `ilm-open --lines` | Native Lines inside the browser |
 | Search local books, inspect a receipt or switch between documents | `ilm-open` | Native tools and an optional local Qwen3-VL reader |
@@ -94,9 +95,11 @@ The compact models take marks and positions. The line camera proposes a reading 
 
 ## Installation boundary
 
-The commands here describe a configured Linux workstation with trained weights and source books. A source clone does not include private data or the complete fitted models. In an installed checkout `tools/ilm-menu` registers all four menu entries for the current user. Remove just those entries with `tools/ilm-menu --remove`. Neither command runs a model at login.
+The commands here describe a configured Linux workstation with trained weights and source books. A source clone does not include private data or the complete fitted models. On this workstation `tools/equisymbol` launches the same reader as the menu. It runs only while the terminal is open. Check the shortcut with `python tools/visual_menu.py`. The `--restore` option returns the reader entry to its previous version and keeps the terminal command. `--upgrade` verifies the browser and command results before switching the shortcut back. Other applications retain their original entries.
 
 ## 在工作站上使用
+
+运行 `equisymbol` 或打开 **EquiSymbol 字形阅读器**。想先看看模型读出了什么，可以选择「只读字形」。输入文字、图片或以前保存的字形流，点击任一字形就能查看原图中对应的位置。用「双层字形 · EQR」保存原图切片和模型读法，再把这个文件作为原文提问。回答引用的字形可以和原始切片逐个核对。字形文件保留笔画，原始版面还需要原图。[查看中英文实测](../evidence/stream-v1/reading-room/)
 
 没有安装模型时，可以在[字形查看器](https://lachlan.lazying.art/EquiSymbol/marks.html)里[重排「樊」的两幅原图](../evidence/stream-v1/reopened-answers/)。查看器可以打开和保存字形文件。要提出新问题，请使用训练好的阅读器。
 
