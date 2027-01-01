@@ -36,3 +36,16 @@ On the training workstation run `ilm-glance`. Load the [pictured passage](reader
 The example comes from the project's [Chinese introduction](../../../i18n/README.zh-Hans.md). It mentions a model used in earlier work. This reader ran locally on the CPU with no external model. It returned [七点](reader/desktop/long/first-paragraph.png) and [中文](reader/desktop/long/second-paragraph.png) in three styles. Download the [second native answer](reader/desktop/long/second.eqg) to keep the marks.
 
 The [browser check](reader/result.json) repeated eight archived questions per layout, including both original and additional font pairs. All outputs matched the saved decisions. A further nine calls per layout read the introduction and reused each second answer. In all six reuses the incoming page packet matched the previous answer. Desktop and phone results agreed. Chromium emulated the phone layout. The example checks the interface and carries no weight in the accuracy table.
+
+## A crop can contain the right mark and carry the wrong name
+
+In QingKe HuangYou, the ratio of recognized marks to printed marks was 0.992, yet 22,785 of 37,940 Han characters on the passages failed a stricter local test. For each printed character we placed a point at the centre of its drawn box. A success required one predicted crop containing that centre alone and carrying the exact character. We checked the assignment in both directions on the archived pages.
+
+| Style | Han centres on completed pages | Isolated, correct | Isolated, other name | Isolated, unnamed | Shared or missing |
+|---|---:|---:|---:|---:|---:|
+| UKai | 37,940 | 36,403 | 431 | 1 | 1,105 |
+| Long Cang | 37,940 | 33,945 | 3,635 | 3 | 357 |
+| XiaoWei | 37,416 | 34,160 | 2,607 | 612 | 37 |
+| QingKe HuangYou | 37,940 | 15,155 | 22,029 | 94 | 662 |
+
+Each passage counts once. Three XiaoWei pages with 524 further Han characters had no reading. On the question images, only 1,744 of 4,464 Han characters passed in QingKe HuangYou. Of the 22,785 failures on its passages, 22,123 (97.1%) were isolated by the centre test. A rectangle containing one centre can still clip a stroke or include a neighbour's ink. The predominance of wrong names motivates testing transfer across drawing styles. The [diagnostic plan](centres.md) and [two-way recount](centres.json) use the same pages as the answer comparison.
