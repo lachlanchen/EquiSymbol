@@ -175,7 +175,7 @@ def main(pin):
     ) as pages, ZipFile(
         s.file(out, emit.PACKETS)
     ) as packets, sync_playwright() as play:
-        file = Path(td) / "Read.html"
+        file = Path(td).resolve() / "Read.html"
         browser = play.chromium.launch(
             headless=True,
             args=[
