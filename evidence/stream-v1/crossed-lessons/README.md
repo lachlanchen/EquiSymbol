@@ -86,3 +86,20 @@ The memory figures are allocated GPU memory and the host control group peak. The
 Majority and progress over Carry use both steps. The other 2Wiki comparisons in this table use final answers. Beating a comparator requires a positive lower limit. Retention uses the earlier MuSiQue panels and a five-point tolerance. Crossed practice also needs a positive lower limit on the strict switch comparison with Ordinary and a lower limit of at least minus three points on both-answer accuracy.
 
 Keep Carry in the experimental [two-page application](../two-readings/). Both candidate fits missed the majority requirement. The crossed lesson also missed both criteria for attributing a gain to the exchange itself. The additional practice helped on the Wikipedia material, with no consistent gain on the earlier MuSiQue questions. A useful next test would isolate where a reader loses the answer after a verified first step.
+
+## Can agreement protect the reader?
+
+We tested a [fixed display rule](agreement.md) after seeing the training results. Take the same model and read the joined pages once. Show the two-step answer only if the first reply exists and the final glyph packet is nonempty and identical to the one from the joined pages. The table counts requests with both answers correct among the chains shown. These are the same questions as above.
+
+| Ordinary | All questions | Before filtering | After filtering | Good chains hidden | Wrong first, correct final still shown |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2Wiki pictures | 256 | 108/256 | 85/167 | 23 | 26 |
+| 2Wiki type | 256 | 118/256 | 98/177 | 20 | 25 |
+| MuSiQue A pictures | 128 | 65/124 | 50/83 | 15 | 15 |
+| MuSiQue B pictures | 92 | 46/91 | 32/55 | 14 | 10 |
+
+On 2Wiki pictures, requiring agreement increased precision from 42.2% to 50.9%. Both paths could give the same final answer even when the intervening name was wrong. Among 167 agreements, 26 had only the final answer right, 42 had only the first right and 14 had neither right. No pictured panel reached the required 80% precision. The application keeps both replies visible for inspection.
+
+Even an oracle choosing among the three intact pictured chains could solve at most 115 of the 256 requests. For each request its best score is the maximum of three binary correctness indicators. Summing these maxima counts the union of successes. Adding all three typed chains raises the union to exactly 128. No selector among those six saved chains can reach a strict majority. A reader that draws a new conclusion from their evidence is outside this bound. The next learning problem is especially clear on the 73 pictured Ordinary requests where the first answer was already correct and the second was wrong.
+
+[Aggregate counts](agreement.json) · [Calculation](../../../research/crossed_lessons/agreement.py) · [Checks](../../../tests/test_chain_agreement.py)
