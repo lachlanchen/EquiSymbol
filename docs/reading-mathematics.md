@@ -139,6 +139,20 @@ The value of seeing the marks depends on how much they can change the conditiona
 
 [Squared loss and decision bound](../research/formal/InkConfidence.lean) · [Check a proposed answer on an original scan](../evidence/stream-v1/ink-confidence/protocol.md)
 
+## Can a thicker stroke erase a character?
+
+The [style experiment](../evidence/stream-v1/ink-pressure/protocol.md) changes a glyph before shrinking it to a line. A horizontal pass replaces the value at pixel $i$ by
+
+$$y_i=(1-a_i)x_i+a_i\max_{j\in N_i}x_j,\qquad 0\leq a_i<1.$$
+
+Every neighbourhood contains its own centre. Thinning applies the same operation after reversing brightness. A vertical pass follows. For a fixed pen, each pass keeps a uniform input error within its original bound. More surprisingly, **the original real-valued image is uniquely recoverable**, even when the maximum receives almost all the weight.
+
+Here is the inverse. Start each upper bound at $u_i=y_i$. Recover a pixel with the largest remaining bound. When a neighbour $j$ becomes known, lower the bound to the smaller of its current value and $(y_i-a_i x_j)/(1-a_i)$. Why can we recover the largest bound exactly? If the local maximum has already been read, its inequality is tight. Otherwise every unread value is at most the chosen bound. Any strictly smaller centre would give an observation below the bound. The Lean proof checks this step and the injectivity of both passes. [Exact arithmetic checks](../tests/test_pen_inverse.py) recover every four-pixel input and weight assignment on two three-value grids (6,561 pairs).
+
+There are two limits. With both pixels in each neighbourhood, the inputs $(0,4)$ at weight $3/4$ and $(2,4)$ at weight $1/2$ both give $(3,4)$. A reader generally does not know the pen. Even with a known weight of $3/4$, rounding $(0.75,1)$ to bytes erases the difference between the inputs $(0,1)$ and $(1,1)$. The result covers neither the camera's resizing nor recognition under an unknown style.
+
+[Lean proof](../research/formal/InkPressure.lean) · [Kernel check](../evidence/stream-v1/ink-pressure/kernel.json)
+
 ## Check the statements
 
 From the repository root, use Lean 4.12.0 and the built mathlib project pinned in [the code check](../evidence/stream-v1/theory/code.json). On the training workstation the checker locates the adjacent ILM project automatically. Elsewhere, set `--lean` and `--mathlib-project` explicitly.
@@ -146,7 +160,7 @@ From the repository root, use Lean 4.12.0 and the built mathlib project pinned i
 ```sh
 python -m research.check_stream_theory StreamCode StreamDimension ReadingAgain \
     PointAndRead TurnAttention ReadingQuantities AnswerBridge RetainedActions CarriedFacts LongQuotes CrossedLessons \
-    QuoteEnds LocalGlance InkConfidence
+    QuoteEnds LocalGlance InkConfidence InkPressure
 ```
 
-The checker asks Lean for the dependencies of 132 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
+The checker asks Lean for the dependencies of 141 declarations and permits only propositional extensionality, classical choice and quotient soundness. It checks the stated mathematics. The [application guide](reading.md) shows how to test the reader on actual files.
