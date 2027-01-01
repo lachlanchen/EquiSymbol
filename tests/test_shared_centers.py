@@ -38,3 +38,27 @@ def test_charge_address_bytes_and_zero_only_appearance():
         == normal["floating"] - normal["groups"]["book"]
     )
     assert alt["groups"]["book"] == n * 384
+
+
+def test_resample_indivisible_articles():
+    from research.shared_centers.grade import report, MEASURES, MODES
+
+    rows = []
+    for k in range(5):
+        for j in range(2):
+            scores = {}
+            for mode in MODES:
+                # Two multi-page articles with a single underperforming mode.
+                hit = int(mode != "blind" or j == 0)
+                scores[mode] = {
+                    x: dict(exact=hit, f1=hit, missing=False, bounds=[hit, hit + 1])
+                    for x in MEASURES
+                }
+            rows.append(dict(pid=str(k), side=j, group=k // 2, scores=scores))
+    x = report(rows)
+    assert x["titles"] == 3 and x["questions"] == 10
+    assert x["arms"]["blind"]["print"]["both"] == 0
+    assert x["paired"]["shared_minus_dense"]["print"]["ci"] == [0, 0]
+    assert x["paired"]["shared_minus_blind"]["print"] == dict(
+        losses=0, gains=5, different_intervals=5, mean=0.5, ci=[0.5, 0.5]
+    )
