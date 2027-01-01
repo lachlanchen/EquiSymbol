@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%SCRIPT_HASH%%' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; img-src blob: data:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf9f5">
+<title>Read · EquiSymbol</title>
+<link rel="icon" href="data:,">
+<style>%%CSS%%</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="0" y="0" width="42" height="42" rx="11"/><path d="M9 10v22h7M25 10h8v22h-8M14 17h14M14 25h14" stroke="#faf9f5" stroke-width="3" fill="none"/></svg> EquiSymbol <span>Read</span></div>
+<nav><button id="library" class="plain" data-zh="使用说明">Guide</button><button id="language" lang="zh">中文</button><button id="save" data-zh="保存离线版">Save offline</button></nav>
+</div></header>
+<main>
+<div class="head">
+<div><h1 data-zh="从原文中找答案">Answers in the original ink</h1>
+<p data-zh="给出一段中英文文字或图片。模型从原文中选出回答，并交还相应字形。">Give the reader a passage in English or Chinese. It selects a reply and returns the marks it read.</p></div>
+<div class="local"><span></span><span data-zh="仅在此设备上运行">Runs on this device</span></div>
+</div>
+<div class="boards">
+<section class="paper inputs" aria-label="Inputs">
+<div class="demo"><span data-zh="示例图片">Try a print</span>
+<button id="example-en" data-zh="英文">English</button><button id="example-zh" data-zh="中文">Chinese</button>
+<button class="end plain" id="clear" data-zh="清空">Clear</button></div>
+<div id="p" class="entry"></div>
+<div id="q" class="entry"></div>
+<div class="limit"><span id="limit" data-zh="问题可留空，只读取字形。">Leave the question blank to read the whole passage.</span></div>
+<div class="row actions">
+<button id="ask" class="primary" data-zh="查找答案">Find answer</button>
+<button id="scan" data-zh="只读取">Read only</button>
+<button id="stop" class="plain end" hidden data-zh="停止">Stop</button>
+</div>
+<div class="status" role="status">
+<progress max="100" hidden></progress>
+<div id="note"></div>
+</div>
+</section>
+<div class="right">
+<section class="paper output" aria-label="Model reading" id="results" tabindex="-1">
+<div class="stripe"><h2 id="label" data-zh="读取结果">Reading</h2><span id="timing"></span></div>
+<div id="waiting">
+<svg aria-hidden="true" viewBox="0 0 300 134"><g fill="#fffdfa" stroke="#a5b2af"><rect x="48" y="12" width="157" height="108" rx="6"/><path stroke-width="4" stroke-linecap="round" d="M64 30h58m10 0h48M64 46h22m10 0h84M64 62h72m10 0h30M64 78h18m10 0h55M64 94h54m10 0h44"/></g><g fill="#fff6d7" stroke="#c28a34"><rect x="89" y="53" width="53" height="17" rx="2"/><path d="M142 62h32v14" fill="none"/></g><rect x="143" y="76" width="110" height="46" rx="6" fill="#105953"/><g fill="#fffcf0" font-size="23" text-anchor="middle" font-family="serif"><text x="167" y="107">言</text><text x="198" y="107">A</text><text x="228" y="107">β</text></g></svg>
+<h3 data-zh="对照原迹与识别结果">Compare the marks</h3>
+<p data-zh="这里会显示提取的原图字形和模型的辨读。两条字形流都可以保存后再次使用。">The original glyphs and the model’s reading will appear here. You can save and reuse both streams.</p>
+</div>
+<div id="reading" hidden>
+<div id="qual" class="caution" hidden></div>
+<div class="folio" id="ink">
+<div class="subhead"><h3 data-zh="原迹">Original marks</h3><button class="plain" id="source-png">PNG ↓</button></div>
+<div class="rail" role="region" tabindex="0" aria-label="Observed marks"><canvas id="a"></canvas></div>
+<div class="subhead"><h3 data-zh="模型辨读">Model reading</h3><button class="plain" id="view-png">PNG ↓</button></div>
+<div class="rail" role="region" tabindex="0" aria-label="Proposed marks"><canvas id="b"></canvas></div>
+</div>
+<div id="written" dir="auto"></div>
+<p class="fine" id="why"></p>
+<div class="row downloads"><button id="pair" class="primary" data-zh="保存双层 EQR">Save both · EQR</button><button id="again" data-zh="用作原文">Use as passage</button><button class="plain" id="copy" data-zh="复制文字">Copy text</button></div>
+<div class="inspect" id="look">
+<h3 data-zh="在原文中查看">On the page</h3>
+<div id="focus" hidden><canvas id="under"></canvas></div>
+<p id="read-q"></p>
+<p id="read-p"></p>
+</div>
+<details id="tech">
+<summary data-zh="字形流与地址">Glyph streams and addresses</summary>
+<div class="row"><button id="source-eqg" data-zh="原迹 EQG">Original EQG</button><button id="view-eqg" data-zh="辨读 EQG">Reading EQG</button></div>
+<p data-zh="EQG 只含一条字形流。EQR 同时保留两条，可重新提问。没有编码的图形仍能以像素形式保存在文件中。">EQG carries one layer. EQR keeps both so you can ask again. Unnamed shapes travel as pixels.</p>
+<pre id="stats"></pre>
+<button id="tokens" data-zh="保存辨读编码 JSON">Save reading IDs · JSON</button>
+</details>
+</div>
+</section>
+<p class="caution fine" data-zh="请核对原文。没有答案时，模型依然可能选出一段无关文字。">Check the passage. The reader may choose unrelated words when the page has no answer.</p>
+</div>
+</div>
+<footer><span>EquiSymbol · %%ID%%</span><button class="plain" id="show" data-zh="模型、数据与许可">Model, data &amp; credits</button></footer>
+</main>
+<dialog id="help">
+<div class="stripe"><h2 data-zh="使用说明">Using the reader</h2><button id="close" data-zh="关闭">Close</button></div>
+<p data-zh="输入或粘贴一段文字，拖入横排单栏图片，或打开字形文件。原文和问题可以用不同格式。点击“只读取”可保存整段文字的字形流。">Type or paste text, drop a single-column image, or open a glyph file. The two inputs can use different formats. Read only saves the whole passage as glyphs.</p>
+<p data-zh="问答最多共 960 个字形，回答最多 96 个。只读取最多 4,096 个。支持清晰印刷体。避免手写、竖排和多栏页面。选区位置按模型的切分计算，可能跨越换行。">Use up to 960 glyphs for passage and question together. A reply spans up to 96. Read only handles up to 4,096. Use clear horizontal print. Avoid handwriting and complex layouts. Automatic cuts may cross line breaks.</p>
+<p data-zh="数字地址为此模型的编码。仅有地址不能还原附带图形，请使用 EQR 或 EQG 保留像素。输入文字会规范化并合并空白。">The IDs use the EquiSymbol vocabulary. Addresses alone cannot recover embedded pictures. Keep EQR or EQG for the pixels. Typed text is normalized and repeated whitespace is folded.</p>
+<p data-zh="首次使用会下载模型，输入内容留在本页。选择“保存离线版”会保存模型和工具，不含你的材料。请使用支持 WebAssembly SIMD 和压缩流的近期浏览器。">First use downloads the model. Inputs stay in this tab. Save offline stores a clean copy with the model and no personal inputs. Use a recent browser with WebAssembly SIMD and compression streams.</p>
+<div id="record"></div>
+<details id="credits"><summary data-zh="来源与许可">Credits and notices</summary><pre>%%CREDIT%%</pre></details>
+</dialog>
+<script type="application/octet-stream" id="payload"></script>
+<script type="application/octet-stream" id="engine">%%ENGINE%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>
