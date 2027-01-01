@@ -1,0 +1,40 @@
+EquiSymbol  ·  Read
+
+A single-column print reader. It proposes a passage from supplied marks. It can
+select the wrong passage and it may misread characters. Compare both layers.
+The application runs the camera and question reader locally.
+
+The camera learns from randomly initialized weights. The reading network
+adapts the multilingual MiniLM attention blocks with a compressed physical
+vocabulary and an answer selector. All question-and-answer training comes
+from the training portions of the following two resources.
+
+SQuAD 1.1, Stanford University
+Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev and Percy Liang (2016).
+https://rajpurkar.github.io/SQuAD-explorer/
+https://aclanthology.org/D16-1264/
+
+CMRC 2018, Chinese Machine Reading Comprehension
+Yiming Cui and colleagues (2019).
+https://github.com/ymcui/cmrc2018
+https://aclanthology.org/D19-1600/
+
+Both corpora include material from Wikipedia contributors. Their CC BY-SA
+4.0 terms apply to the data and adaptations of the data, including any such
+material in this distribution. Changes include typography, normalized spaces
+and punctuation, aligned addresses, sampling, fitting and compression.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://www.wikipedia.org/
+
+Multilingual MiniLM, Microsoft
+Wenhui Wang and colleagues (2020).
+https://arxiv.org/abs/2002.10957
+https://huggingface.co/microsoft/Multilingual-MiniLM-L12-H384/tree/6e8c1ec6b4ec4e3fc6eb7d2cd834fcd582b61daf
+https://github.com/microsoft/unilm/blob/master/LICENSE
+The attention blocks, starting vocabulary and position embeddings have been
+adapted. The original checkpoint and SentencePiece tokenizer are unnecessary
+to run the reader.
+
+The native EquiSymbol tile atlas contains Noto CJK and Hanazono shapes.
+The upstream notices follow. This attribution covers the specified inputs
+and adaptations. No new licence for unrelated project material is implied.
