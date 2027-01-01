@@ -1,0 +1,101 @@
+#trail button {
+  display: grid;
+  place-items: center;
+  padding: 1px;
+  min-height: 38px;
+  min-width: 28px;
+  border-radius: 5px;
+  background: white;
+}
+#trail button.backed {
+  border-bottom: 3px solid var(--green);
+}
+#trail button[aria-pressed="true"] {
+  outline: 2px solid var(--deep);
+  outline-offset: -2px;
+  background: var(--glow);
+}
+#trail button:focus-visible {
+  outline: 3px solid #965a21;
+  outline-offset: -3px;
+}
+#trail button:hover {
+  border-color: var(--green);
+}
+.origin {
+  margin-top: 18px;
+  background: var(--paper);
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.origin .bar {
+  font-size: 0.85rem;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.origin .bar:first-child {
+  margin-bottom: 12px;
+}
+.origin .bar h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 104px;
+}
+.origin progress {
+  width: 100%;
+  accent-color: var(--deep);
+  height: 10px;
+}
+.origin .spot,
+.origin .match img {
+  height: 38px;
+  width: 38px;
+  object-fit: contain;
+  background: white;
+  image-rendering: pixelated;
+}
+.origin .match {
+  padding: 5px 8px 5px 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: white;
+  font-size: 0.81rem;
+}
+.origin .match img {
+  height: 28px;
+  width: 28px;
+}
+.origin .row {
+  gap: 8px;
+}
+.origin .stepper {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.origin .older {
+  font-size: 0.97rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.origin .note {
+  font-size: 0.84rem;
+  margin: 9px 0 2px;
+  line-height: 1.45;
+}
+.origin input {
+  font-size: 1.2rem;
+  width: 54px;
+  height: 40px;
+  text-align: center;
+  border: 1px solid #8ba59a;
+  background: #fff;
+  border-radius: 7px;
+}
+.origin button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
