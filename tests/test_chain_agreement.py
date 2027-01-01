@@ -36,3 +36,23 @@ def test_keep_consensus_errors_and_count_losses():
     )
     assert count(rows, False)["complete"] == 2
     assert count(rows[-1:], True)["precision"] is None
+
+
+def test_error_descriptions_do_not_regrade_substrings():
+    from research.crossed_lessons.misses import miss, normalize
+
+    def classify(x):
+        return miss(normalize(x), "london", "don", "oliver")
+
+    assert [
+        classify(x)
+        for x in [
+            None,
+            "ＬＯＮＤＯＮ!",
+            "Don",
+            "Oliver",
+            "Lond",
+            "London 1",
+            "Portsmouth",
+        ]
+    ] == ["empty", "exact", "other_fact", "subject", "shorter", "longer", "other"]
