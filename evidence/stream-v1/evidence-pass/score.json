@@ -1,0 +1,918 @@
+{
+  "bindings": {
+    "equisymbol/evidence_pass/__init__.py": "fb443ea4a06f7d59795b4ec1cc7ad74dd4e0b2d00d5b6ec8bc58fa5d5a0a3bd7",
+    "evidence/stream-v1/evidence-pass/outputs.json": "1c2fbf197a9c8c1ca279276071fd74215ccdb1a0abbc7a198533bfecc4a72af2",
+    "evidence/stream-v1/evidence-pass/protocol.md": "711d567d8f210ffd2898dde5cbed2e69bfec8fda17316cf812091112d7299693",
+    "evidence/stream-v1/open-reading/export.json": "eda99c37b64d9e3af0afbb51c9d6135ec9b86a9e61093a85f34950ab5232c3ee",
+    "evidence/stream-v1/open-reading/outputs.json": "d1e9bc6cc214681cf4009cb915c4410a5e22f1251e61c0aec9a2d2d601547c47",
+    "evidence/stream-v1/open-reading/python.json": "0937ba9850e7cc8f9d817ddd246a62c2d9ba1a7375fee674bc5218914e7f0321",
+    "evidence/stream-v1/open-reading/score.json": "d7b79d17889ef715159037a5bd0fe3e534e0bdda949fe1103b9ed34f5fba5b06",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "models/glyph-stream/tiles/palette.bin": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+    "research/evidence_pass/__init__.py": "691282652d78a47600c42b60a0a9a4864dfb7a139e1353e5c5dc4302fa0c71cb",
+    "research/evidence_pass/actions.py": "f8b1d72157b7ffb23907419107ac03568acbed34943492e1ca0c3f17811c02b3",
+    "research/evidence_pass/calibrate.py": "672fabbc585c3896929ac8b24b8bb40b1a4603117adac82dce388ece4d373a07",
+    "research/evidence_pass/emit.py": "8d4997bf3b69aa08cd3dc0893d5efdfd5f38e31f6b24328185be459bf9229935",
+    "research/evidence_pass/grade.py": "6dd763dd2b0b610c19ec41b2a1ff2dcf1b68c09f6bbb88f2139a6187b488b4a6",
+    "research/evidence_pass/sources.py": "f3fa1ed0e2516eb6fd379b484f025df886dab029a7cf2039b581b213c4b28c7c",
+    "research/evidence_pass/study.py": "bd03fe8fee5ef0716c3dbb9fd5b8c3fcf6d33d730d49650c9be113dbca028cb1",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/open_reading/corpus.py": "382690d516aa3e6b3144dbf18eff5adcd522789556769cf788e17775fee95783",
+    "research/open_reading/grade.py": "e925cd57040aad3b10599b795da5f1b327a7bfc57e6e1c014df3748cdf92918e",
+    "research/open_reading/reserve.py": "d9584e6191ebe8bf53ee4a39153c3779fa35f914719775a68b79e1e53dfdb110",
+    "research/open_reading/study.py": "0e8005a9ef9433181432896c3bcf9f8d6f12913b44ce72796f1a82ce78182692",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 7.370996,
+    "invocation": "6f4c91576df34b02be053db35753cedb",
+    "memory.max": "6442450944",
+    "memory.peak": "1347604480",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1220348,
+    "wall_s": 7.399757444858551
+  },
+  "cut": {
+    "logMass": -0.825583279132843,
+    "support": 0.04612686485052109
+  },
+  "decision": {
+    "checks": {
+      "balanced_en": true,
+      "balanced_zh": true,
+      "external": true,
+      "keep_retained_en": true,
+      "keep_retained_zh": true,
+      "pair_gain_en": true,
+      "pair_gain_zh": true,
+      "paired_en": true,
+      "paired_zh": true,
+      "unchanged": true
+    },
+    "optional": true
+  },
+  "files": {
+    "grades.jsonl.gz": "47b1a46b2c284f4a539354a3012dca8fe871e8f364d05f859b8ca9736c3f6ee4"
+  },
+  "outputs": "1c2fbf197a9c8c1ca279276071fd74215ccdb1a0abbc7a198533bfecc4a72af2",
+  "results": {
+    "en": {
+      "eligible": true,
+      "latency_s": 283.0763905059997,
+      "median_ms": 1028.747608499987,
+      "n": 256,
+      "negative": 128,
+      "policies": {
+        "all": {
+          "accepted_correct": 98,
+          "answers": 256,
+          "balanced": 0.3828125,
+          "correct_declines": 0,
+          "coverage": 1.0,
+          "decline_rate": 0.0,
+          "pairs": 0,
+          "positive_rate": 0.765625,
+          "precision": 0.3828125,
+          "retained": 1.0
+        },
+        "logMass": {
+          "accepted_correct": 86,
+          "answers": 198,
+          "balanced": 0.4609375,
+          "correct_declines": 32,
+          "coverage": 0.7734375,
+          "decline_rate": 0.25,
+          "pairs": 19,
+          "positive_rate": 0.671875,
+          "precision": 0.43434343434343436,
+          "retained": 0.8775510204081632
+        },
+        "map": {
+          "accepted_correct": 85,
+          "answers": 132,
+          "balanced": 0.7265625,
+          "correct_declines": 101,
+          "coverage": 0.515625,
+          "decline_rate": 0.7890625,
+          "pairs": 67,
+          "positive_rate": 0.6640625,
+          "precision": 0.6439393939393939,
+          "retained": 0.8673469387755102
+        },
+        "none": {
+          "accepted_correct": 0,
+          "answers": 0,
+          "balanced": 0.5,
+          "correct_declines": 128,
+          "coverage": 0.0,
+          "decline_rate": 1.0,
+          "pairs": 0,
+          "positive_rate": 0.0,
+          "precision": null,
+          "retained": 0.0
+        },
+        "support": {
+          "accepted_correct": 89,
+          "answers": 144,
+          "balanced": 0.71875,
+          "correct_declines": 95,
+          "coverage": 0.5625,
+          "decline_rate": 0.7421875,
+          "pairs": 71,
+          "positive_rate": 0.6953125,
+          "precision": 0.6180555555555556,
+          "retained": 0.9081632653061225
+        }
+      },
+      "support_minus": {
+        "all": {
+          "balanced": {
+            "ci": [
+              0.2840909090909091,
+              0.38372093023255816
+            ],
+            "value": 0.3359375
+          },
+          "gains": 95,
+          "losses": 9,
+          "negative": {
+            "ci": [
+              0.664,
+              0.816793893129771
+            ],
+            "value": 0.7421875
+          },
+          "pair": {
+            "ci": [
+              0.44715447154471544,
+              0.6640625
+            ],
+            "value": 0.5546875
+          },
+          "positive": {
+            "ci": [
+              -0.125,
+              -0.023622047244094488
+            ],
+            "value": -0.0703125
+          }
+        },
+        "logMass": {
+          "balanced": {
+            "ci": [
+              0.19318181818181818,
+              0.3206178079070296
+            ],
+            "value": 0.2578125
+          },
+          "gains": 80,
+          "losses": 14,
+          "negative": {
+            "ci": [
+              0.392,
+              0.5923076923076923
+            ],
+            "value": 0.4921875
+          },
+          "pair": {
+            "ci": [
+              0.304,
+              0.5078156001984127
+            ],
+            "value": 0.40625
+          },
+          "positive": {
+            "ci": [
+              -0.05555555555555555,
+              0.10158249261810995
+            ],
+            "value": 0.0234375
+          }
+        },
+        "map": {
+          "balanced": {
+            "ci": [
+              -0.03571428571428571,
+              0.019845238095238037
+            ],
+            "value": -0.0078125
+          },
+          "gains": 5,
+          "losses": 7,
+          "negative": {
+            "ci": [
+              -0.08527131782945736,
+              -0.015384615384615385
+            ],
+            "value": -0.046875
+          },
+          "pair": {
+            "ci": [
+              -0.007936507936507936,
+              0.07633587786259542
+            ],
+            "value": 0.03125
+          },
+          "positive": {
+            "ci": [
+              -0.0078125,
+              0.07575757575757576
+            ],
+            "value": 0.03125
+          }
+        },
+        "none": {
+          "balanced": {
+            "ci": [
+              0.14453125,
+              0.2926829268292683
+            ],
+            "value": 0.21875
+          },
+          "gains": 89,
+          "losses": 33,
+          "negative": {
+            "ci": [
+              -0.336,
+              -0.183206106870229
+            ],
+            "value": -0.2578125
+          },
+          "pair": {
+            "ci": [
+              0.44715447154471544,
+              0.6640625
+            ],
+            "value": 0.5546875
+          },
+          "positive": {
+            "ci": [
+              0.5937436483739837,
+              0.792
+            ],
+            "value": 0.6953125
+          }
+        }
+      },
+      "titles": 35,
+      "valid": 256,
+      "yes": 128
+    },
+    "external": {
+      "eligible": true,
+      "latency_s": 288.2611869529994,
+      "median_ms": 858.3640230000019,
+      "n": 256,
+      "negative": 128,
+      "policies": {
+        "all": {
+          "accepted_correct": 20,
+          "answers": 256,
+          "balanced": 0.078125,
+          "correct_declines": 0,
+          "coverage": 1.0,
+          "decline_rate": 0.0,
+          "pairs": null,
+          "positive_rate": 0.15625,
+          "precision": 0.078125,
+          "retained": 1.0
+        },
+        "logMass": {
+          "accepted_correct": 16,
+          "answers": 148,
+          "balanced": 0.3359375,
+          "correct_declines": 70,
+          "coverage": 0.578125,
+          "decline_rate": 0.546875,
+          "pairs": null,
+          "positive_rate": 0.125,
+          "precision": 0.10810810810810811,
+          "retained": 0.8
+        },
+        "map": {
+          "accepted_correct": 17,
+          "answers": 148,
+          "balanced": 0.35546875,
+          "correct_declines": 74,
+          "coverage": 0.578125,
+          "decline_rate": 0.578125,
+          "pairs": null,
+          "positive_rate": 0.1328125,
+          "precision": 0.11486486486486487,
+          "retained": 0.85
+        },
+        "none": {
+          "accepted_correct": 0,
+          "answers": 0,
+          "balanced": 0.5,
+          "correct_declines": 128,
+          "coverage": 0.0,
+          "decline_rate": 1.0,
+          "pairs": null,
+          "positive_rate": 0.0,
+          "precision": null,
+          "retained": 0.0
+        },
+        "support": {
+          "accepted_correct": 19,
+          "answers": 179,
+          "balanced": 0.28125,
+          "correct_declines": 53,
+          "coverage": 0.69921875,
+          "decline_rate": 0.4140625,
+          "pairs": null,
+          "positive_rate": 0.1484375,
+          "precision": 0.10614525139664804,
+          "retained": 0.95
+        }
+      },
+      "support_minus": {
+        "all": {
+          "balanced": {
+            "ci": [
+              0.16015625,
+              0.24609375
+            ],
+            "value": 0.203125
+          },
+          "gains": 53,
+          "losses": 1,
+          "negative": {
+            "ci": [
+              0.328125,
+              0.5
+            ],
+            "value": 0.4140625
+          },
+          "pair": null,
+          "positive": {
+            "ci": [
+              -0.0234375,
+              0.0
+            ],
+            "value": -0.0078125
+          }
+        },
+        "logMass": {
+          "balanced": {
+            "ci": [
+              -0.1171875,
+              0.00390625
+            ],
+            "value": -0.0546875
+          },
+          "gains": 25,
+          "losses": 39,
+          "negative": {
+            "ci": [
+              -0.25,
+              -0.015625
+            ],
+            "value": -0.1328125
+          },
+          "pair": null,
+          "positive": {
+            "ci": [
+              0.0,
+              0.0546875
+            ],
+            "value": 0.0234375
+          }
+        },
+        "map": {
+          "balanced": {
+            "ci": [
+              -0.109375,
+              -0.04296875
+            ],
+            "value": -0.07421875
+          },
+          "gains": 2,
+          "losses": 21,
+          "negative": {
+            "ci": [
+              -0.234375,
+              -0.1015625
+            ],
+            "value": -0.1640625
+          },
+          "pair": null,
+          "positive": {
+            "ci": [
+              0.0,
+              0.0390625
+            ],
+            "value": 0.015625
+          }
+        },
+        "none": {
+          "balanced": {
+            "ci": [
+              -0.26953125,
+              -0.1640625
+            ],
+            "value": -0.21875
+          },
+          "gains": 19,
+          "losses": 75,
+          "negative": {
+            "ci": [
+              -0.671875,
+              -0.5
+            ],
+            "value": -0.5859375
+          },
+          "pair": null,
+          "positive": {
+            "ci": [
+              0.0859375,
+              0.2109375
+            ],
+            "value": 0.1484375
+          }
+        }
+      },
+      "titles": 256,
+      "valid": 256,
+      "yes": 128
+    },
+    "retained_en": {
+      "eligible": true,
+      "latency_s": 259.63490780299924,
+      "median_ms": 892.4215079999412,
+      "n": 256,
+      "negative": 0,
+      "policies": {
+        "all": {
+          "accepted_correct": 202,
+          "answers": 256,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 1.0,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.7890625,
+          "precision": 0.7890625,
+          "retained": 1.0
+        },
+        "logMass": {
+          "accepted_correct": 185,
+          "answers": 224,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 0.875,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.72265625,
+          "precision": 0.8258928571428571,
+          "retained": 0.9158415841584159
+        },
+        "map": {
+          "accepted_correct": 170,
+          "answers": 209,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 0.81640625,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.6640625,
+          "precision": 0.8133971291866029,
+          "retained": 0.8415841584158416
+        },
+        "none": {
+          "accepted_correct": 0,
+          "answers": 0,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 0.0,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.0,
+          "precision": null,
+          "retained": 0.0
+        },
+        "support": {
+          "accepted_correct": 176,
+          "answers": 220,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 0.859375,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.6875,
+          "precision": 0.8,
+          "retained": 0.8712871287128713
+        }
+      },
+      "support_minus": {
+        "all": {
+          "balanced": null,
+          "gains": 0,
+          "losses": 26,
+          "negative": null,
+          "pair": null,
+          "positive": {
+            "ci": [
+              -0.14401328124999999,
+              -0.0625
+            ],
+            "value": -0.1015625
+          }
+        },
+        "logMass": {
+          "balanced": null,
+          "gains": 14,
+          "losses": 23,
+          "negative": null,
+          "pair": null,
+          "positive": {
+            "ci": [
+              -0.08984375,
+              0.02
+            ],
+            "value": -0.03515625
+          }
+        },
+        "map": {
+          "balanced": null,
+          "gains": 6,
+          "losses": 0,
+          "negative": null,
+          "pair": null,
+          "positive": {
+            "ci": [
+              0.007692307692307693,
+              0.04296875
+            ],
+            "value": 0.0234375
+          }
+        },
+        "none": {
+          "balanced": null,
+          "gains": 176,
+          "losses": 0,
+          "negative": null,
+          "pair": null,
+          "positive": {
+            "ci": [
+              0.6190294438386041,
+              0.7518804166905814
+            ],
+            "value": 0.6875
+          }
+        }
+      },
+      "titles": 48,
+      "valid": 256,
+      "yes": 256
+    },
+    "retained_zh": {
+      "eligible": true,
+      "latency_s": 466.3057952650022,
+      "median_ms": 1612.0463834999828,
+      "n": 256,
+      "negative": 0,
+      "policies": {
+        "all": {
+          "accepted_correct": 164,
+          "answers": 256,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 1.0,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.640625,
+          "precision": 0.640625,
+          "retained": 1.0
+        },
+        "logMass": {
+          "accepted_correct": 162,
+          "answers": 234,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 0.9140625,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.6328125,
+          "precision": 0.6923076923076923,
+          "retained": 0.9878048780487805
+        },
+        "map": {
+          "accepted_correct": 163,
+          "answers": 250,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 0.9765625,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.63671875,
+          "precision": 0.652,
+          "retained": 0.9939024390243902
+        },
+        "none": {
+          "accepted_correct": 0,
+          "answers": 0,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 0.0,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.0,
+          "precision": null,
+          "retained": 0.0
+        },
+        "support": {
+          "accepted_correct": 163,
+          "answers": 252,
+          "balanced": null,
+          "correct_declines": 0,
+          "coverage": 0.984375,
+          "decline_rate": null,
+          "pairs": null,
+          "positive_rate": 0.63671875,
+          "precision": 0.6468253968253969,
+          "retained": 0.9939024390243902
+        }
+      },
+      "support_minus": {
+        "all": {
+          "balanced": null,
+          "gains": 0,
+          "losses": 1,
+          "negative": null,
+          "pair": null,
+          "positive": {
+            "ci": [
+              -0.01171875,
+              0.0
+            ],
+            "value": -0.00390625
+          }
+        },
+        "logMass": {
+          "balanced": null,
+          "gains": 2,
+          "losses": 1,
+          "negative": null,
+          "pair": null,
+          "positive": {
+            "ci": [
+              -0.0078125,
+              0.015625
+            ],
+            "value": 0.00390625
+          }
+        },
+        "map": {
+          "balanced": null,
+          "gains": 0,
+          "losses": 0,
+          "negative": null,
+          "pair": null,
+          "positive": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "value": 0.0
+          }
+        },
+        "none": {
+          "balanced": null,
+          "gains": 163,
+          "losses": 0,
+          "negative": null,
+          "pair": null,
+          "positive": {
+            "ci": [
+              0.57421875,
+              0.69921875
+            ],
+            "value": 0.63671875
+          }
+        }
+      },
+      "titles": 128,
+      "valid": 256,
+      "yes": 256
+    },
+    "zh": {
+      "eligible": true,
+      "latency_s": 257.8313846510007,
+      "median_ms": 907.9181404999981,
+      "n": 256,
+      "negative": 128,
+      "policies": {
+        "all": {
+          "accepted_correct": 46,
+          "answers": 256,
+          "balanced": 0.1796875,
+          "correct_declines": 0,
+          "coverage": 1.0,
+          "decline_rate": 0.0,
+          "pairs": 0,
+          "positive_rate": 0.359375,
+          "precision": 0.1796875,
+          "retained": 1.0
+        },
+        "logMass": {
+          "accepted_correct": 45,
+          "answers": 216,
+          "balanced": 0.2578125,
+          "correct_declines": 21,
+          "coverage": 0.84375,
+          "decline_rate": 0.1640625,
+          "pairs": 5,
+          "positive_rate": 0.3515625,
+          "precision": 0.20833333333333334,
+          "retained": 0.9782608695652174
+        },
+        "map": {
+          "accepted_correct": 41,
+          "answers": 146,
+          "balanced": 0.484375,
+          "correct_declines": 83,
+          "coverage": 0.5703125,
+          "decline_rate": 0.6484375,
+          "pairs": 25,
+          "positive_rate": 0.3203125,
+          "precision": 0.2808219178082192,
+          "retained": 0.8913043478260869
+        },
+        "none": {
+          "accepted_correct": 0,
+          "answers": 0,
+          "balanced": 0.5,
+          "correct_declines": 128,
+          "coverage": 0.0,
+          "decline_rate": 1.0,
+          "pairs": 0,
+          "positive_rate": 0.0,
+          "precision": null,
+          "retained": 0.0
+        },
+        "support": {
+          "accepted_correct": 42,
+          "answers": 164,
+          "balanced": 0.45703125,
+          "correct_declines": 75,
+          "coverage": 0.640625,
+          "decline_rate": 0.5859375,
+          "pairs": 22,
+          "positive_rate": 0.328125,
+          "precision": 0.25609756097560976,
+          "retained": 0.9130434782608695
+        }
+      },
+      "support_minus": {
+        "all": {
+          "balanced": {
+            "ci": [
+              0.23528863037752415,
+              0.3203125
+            ],
+            "value": 0.27734375
+          },
+          "gains": 75,
+          "losses": 4,
+          "negative": {
+            "ci": [
+              0.4961832061068702,
+              0.6742468287526426
+            ],
+            "value": 0.5859375
+          },
+          "pair": {
+            "ci": [
+              0.1076923076923077,
+              0.24603174603174602
+            ],
+            "value": 0.171875
+          },
+          "positive": {
+            "ci": [
+              -0.06300462442194725,
+              -0.007633587786259542
+            ],
+            "value": -0.03125
+          }
+        },
+        "logMass": {
+          "balanced": {
+            "ci": [
+              0.144,
+              0.25193798449612403
+            ],
+            "value": 0.19921875
+          },
+          "gains": 65,
+          "losses": 14,
+          "negative": {
+            "ci": [
+              0.3076923076923077,
+              0.5307812499999999
+            ],
+            "value": 0.421875
+          },
+          "pair": {
+            "ci": [
+              0.0625,
+              0.20967741935483872
+            ],
+            "value": 0.1328125
+          },
+          "positive": {
+            "ci": [
+              -0.05737704918032787,
+              0.0078125
+            ],
+            "value": -0.0234375
+          }
+        },
+        "map": {
+          "balanced": {
+            "ci": [
+              -0.051587301587301584,
+              -0.00390625
+            ],
+            "value": -0.02734375
+          },
+          "gains": 1,
+          "losses": 8,
+          "negative": {
+            "ci": [
+              -0.109375,
+              -0.023076923076923078
+            ],
+            "value": -0.0625
+          },
+          "pair": {
+            "ci": [
+              -0.04959710743801652,
+              0.0
+            ],
+            "value": -0.0234375
+          },
+          "positive": {
+            "ci": [
+              0.0,
+              0.024
+            ],
+            "value": 0.0078125
+          }
+        },
+        "none": {
+          "balanced": {
+            "ci": [
+              -0.10317460317460317,
+              0.01968503937007874
+            ],
+            "value": -0.04296875
+          },
+          "gains": 42,
+          "losses": 53,
+          "negative": {
+            "ci": [
+              -0.5038167938931297,
+              -0.32575317124735736
+            ],
+            "value": -0.4140625
+          },
+          "pair": {
+            "ci": [
+              0.1076923076923077,
+              0.24603174603174602
+            ],
+            "value": 0.171875
+          },
+          "positive": {
+            "ci": [
+              0.24806201550387597,
+              0.4126984126984127
+            ],
+            "value": 0.328125
+          }
+        }
+      },
+      "titles": 35,
+      "valid": 256,
+      "yes": 128
+    }
+  },
+  "stage": "score",
+  "storage": 2475315291,
+  "verification": {
+    "cases": 1280,
+    "cells": 23316,
+    "changes": {},
+    "literal": 0,
+    "repeated": 32,
+    "retention_checked": 512
+  },
+  "verified": true
+}

@@ -16,6 +16,10 @@ With both inputs pictured, it found the exact answer to **202 of 256 English que
 
 A new camera recognizes 1,834 additional forms. The reader can compare 書 and 书 under one key and still return the spelling it saw. With both changes, exact answers rose from 60 to **134 of 246** on typeset questions and passages from DRCD development. The two earlier language panels changed by two answers each, up in English and down in simplified Chinese.
 
+**[Can the page answer? · 原文里有答案吗？](https://lachlan.lazying.art/EquiSymbol/read-evidence.html)** · [Tests and tradeoffs](evidence/stream-v1/evidence-pass/) · [Inspect a withheld answer](evidence/stream-v1/evidence-pass/examples/desktop-en-changed.png)
+
+This optional reader learned to withhold a quotation when the passage appears to lack an answer. On printed English pages it answered one question exactly and declined an unsupported one on 71/128 pages. A threshold on span confidence did both on 19. On an external Chinese set only 19/179 displayed answers were exact. Always check the highlighted words.
+
 ## More ways to read and write
 
 Read a question, a page or the model's own answer as a stream of visible marks. A reply can mix ordinary words with a drawing from an illustrated dictionary. Save that reply and ask the model to read it again. The strokes survive even when the drawing has no character code.

@@ -12,6 +12,14 @@ Give the reader one paragraph and ask a question its words can answer. The answe
 
 Try asking *Where does the group meet on Friday?* about the English example. The question printed in the example asks about Tuesday. Compare the two highlights.
 
+## When a passage may have no answer
+
+[Try the optional support check · 试用原文判断](https://lachlan.lazying.art/EquiSymbol/read-evidence.html)　[All results](../evidence/stream-v1/evidence-pass/)
+
+Choose **English** and ask the pictured question. Keep the page, switch the question to text and ask *Who founded the museum?* The reader withholds a suggestion. **Inspect withheld quotation** reveals the phrase it would have shown. Save either layer or both. A refusal can hide a correct reply. This model was most useful in English. On a separate Chinese test only 19 of 179 displayed answers were exact.
+
+选择英文示例并查找答案。保留原文，把问题改成 *Who founded the museum?*，再试一次。选择「查看被放弃的选段」可以核对模型原本选中的文字。模型也可能放弃正确答案。独立中文测试中，显示的 179 条答案只有 19 条完全匹配，请务必核对原文。
+
 ## 繁體中文
 
 [開啟繁體版](https://lachlan.lazying.art/EquiSymbol/read-traditional.html)　[實際畫面與測試結果](../evidence/stream-v1/script-twins/)
