@@ -66,6 +66,12 @@ These two short notices were written for the application separately from the eva
 
 Changing Tuesday to Friday moved the quotation from Green Street Library to City Museum. Changing the Chinese question from the meeting place in the morning to the afternoon visit moved it from 海滨图书馆 to 市博物馆. The first Chinese crop has a small fragment of neighbouring ink at its left edge. [The source record](specimens.json) lists each rectangle. The [browser test](browser.json) repeated the first reserved paragraph in each language, the two notices, changed questions, token input, damaged streams and unnamed shapes. It used a desktop window and a narrow mobile viewport in Chromium on the same workstation. The narrow run opened an offline file. [Python](python.json) used the same engine through Node.
 
+## Online and offline verification
+
+We opened the [public reader](online.json) in fresh Chromium. The only two requests fetched the HTML and model. The browser completed both examples with both questions and reopened the two answers. We recovered the complete model from the offline file the browser saved. A first inspection of the large network response failed when Chromium evicted it from its developer cache. The export check instead verifies the bytes kept by the application. The exported page matched the earlier local browser download byte for byte.
+
+The [standalone build](installed.json) produced an alternative HTML file from the same model and a clean checkout. It passed the same six checks with networking disabled. [A separate test](../museum-screens/) uses website screenshots in English, simplified Chinese and traditional Chinese.
+
 ## Fitting and size
 
 * [Camera](camera.json). 2,019,774 parameters. We rendered 196,608 lines and trained for 24,576 updates. See [training lines and fonts](strips.json).

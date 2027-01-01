@@ -8,7 +8,7 @@
 
 Type a paragraph or give the reader a picture. Ask a question in text or print. It hands back the original marks it selected and its reading of them. Save both as a reusable glyph stream. After a 52 MB download, the model runs in the browser, including offline.
 
-With both inputs pictured, it found the exact answer to **202 of 256 English questions** and **164 of 256 Chinese questions** on held-out typeset passages. Those tasks have short answers in the passage. Check the highlight before relying on a quotation.
+With both inputs pictured, it found the exact answer to **202 of 256 English questions** and **164 of 256 Chinese questions** on held-out typeset passages. On [publisher screenshots](evidence/stream-v1/museum-screens/) it found 11/16 English, 14/16 simplified Chinese and 10/16 traditional Chinese answers. Those tasks have short answers in the passage. Check the highlight before relying on a quotation.
 
 [![A Chinese question and answer with the original marks, model reading and highlighted passage](evidence/stream-v1/open-reading/examples/desktop-zh.png)](https://lachlan.lazying.art/EquiSymbol/read.html)
 
