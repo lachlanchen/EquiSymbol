@@ -169,7 +169,7 @@ def main(pin):
                     ordinal=i,
                     lang=lang,
                     labels=c.digest(y[i].tobytes()),
-                    ink=c.digest(raw),
+                    image_sha256=c.digest(raw),
                     **m,
                 )
             assert count["lines"] == N

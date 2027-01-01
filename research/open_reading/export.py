@@ -3,6 +3,7 @@
 import base64
 from collections import Counter
 from itertools import islice
+from pathlib import Path
 import sys
 from time import perf_counter
 
@@ -33,7 +34,7 @@ def notice():
 def sources():
     return [
         *NOTICES,
-        *bundle.SOURCES,
+        *(p.relative_to(Path.cwd()) for p in bundle.SOURCES),
         *driver.SOURCES,
         *s.TILES,
         s.R / "export.py",
