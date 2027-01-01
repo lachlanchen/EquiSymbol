@@ -1,0 +1,39 @@
+#repeat {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 10px;
+  margin-top:5px;
+  color:#465f58;
+  font-size:12px;
+  line-height:1.45;
+}
+#repeat[hidden], #repeat button[hidden], #ask-now[hidden], #just-read[hidden] { display:none; }
+#repeat button {
+  padding:4px 8px;
+  font-weight:600;
+  font-size:12px;
+  line-height:1.4;
+  border:1px solid #d8c6af;
+  border-radius:6px;
+  color:#744718;
+  background-color:#fffaf0;
+  white-space:normal;
+  text-align:start;
+}
+#just-read {
+  margin-inline-start:auto;
+  flex-shrink:0;
+}
+#just-read:not([hidden]) + #example { margin-inline-start:8px; }
+#ask-now {
+  align-self:flex-start;
+  margin-block:9px 0;
+}
+@media(max-width:520px){
+  #just-read:not([hidden]) + #example { margin-inline-start:0; }
+  #passage:has(+ #just-read:not([hidden])){ margin-inline-end:auto; }
+  #passage + #just-read { margin-inline-start:0; }
+  .section-heading:has(> #just-read:not([hidden])){ flex-wrap:wrap; gap:4px 8px; }
+}

@@ -1,0 +1,116 @@
+"""Digital and unencoded inputs use precisely the same marks across the public interface."""
+
+import json
+
+import pytest
+from PIL import Image
+
+from equisymbol import glass_stream as gs, glyphs, paragraph_png as png
+from equisymbol.day import reading_room as room, read_cells, paragraphs
+from radial.stream_folio import Folio, Glyph, PAPER
+
+
+def never():
+    raise AssertionError("No camera for a digital or already segmented input")
+
+
+def test_colour_is_part_of_the_address():
+    im = Image.new("RGBA", (10, 3), PAPER)
+    im.putpixel((0, 0), (255, 0, 0, 255))
+    im.putpixel((2, 0), (0, 130, 0, 255))
+    im.putpixel((4, 0), (255, 0, 0, 255))
+    im.putpixel((6, 0), (255, 0, 0, 254))
+    assert im.convert("L").getpixel((0, 0)) == im.convert("L").getpixel((2, 0))
+    rects = [(0, 0, 1, 1), (2, 0, 4, 3), (4, 0, 5, 2), (6, 0, 7, 3), (7, 1, 8, 3)]
+    assert gs.concordance([("a", (im, rects)), ("b", (im, rects[:1]))]) == dict(
+        a=[1, 2, 1, 3, 0], b=[1]
+    )
+
+
+def test_unencoded_and_repeated_ink(tmp_path, monkeypatch):
+    monkeypatch.setattr(room, "camera", never)
+    im = Image.new("RGBA", (39, 29), PAPER)
+    im.putpixel((24, 3), (36, 120, 221, 200))
+    g = Glyph.from_image(im, text="A")
+    src = Folio((g, g))
+    eye = read_cells.Eye()
+    original = eye.read(src)
+    assert original.observed.text is None and original.proposed.ids is None
+    assert original.observed.ink == src.strip_labels()
+    assert original.record["same_shape"] == {"page": [1, 1], "answer": [1, 1]}
+    original.save(tmp_path / "opaque")
+    with pytest.raises(FileExistsError):
+        original.save(tmp_path / "opaque")
+    assert original.page and png.load(original.page) == original.proposed.ink
+    for s in (
+        original.page,
+        original.proposed,
+        original.observed.eqg,
+        tmp_path / "opaque/observed.eqg",
+    ):
+        other = eye.read(s)
+        assert (
+            other.proposed.eqg == original.observed.eqg
+            and not other.record["camera_used"]
+        )
+    assert eye.desk.engine is None
+
+
+def test_four_ways(monkeypatch, tmp_path):
+    monkeypatch.setattr(room, "camera", never)
+    eye = read_cells.Eye()
+    expected = eye.read("Have 水")
+    assert expected.observed.text == "Have 水" and expected.proposed.ids
+    assert expected.observed.eqg == expected.proposed.eqg
+    for source in (list(expected.proposed.ids), expected.observed.eqg, expected.page):
+        z = eye.read(source)
+        assert z.record["changed"] == [] and z.proposed.eqg == expected.observed.eqg
+    assert eye.desk.engine is None
+    root = tmp_path / "letters"
+    assert read_cells.convert(["--text", "Have 水", "--out", str(root)]) == 0
+    meta = json.loads((root / "reading.json").read_bytes())
+    assert (root / "proposed.eqg").read_bytes() == expected.observed.eqg
+    assert not (root.stat().st_mode & 0o077)
+    assert all(
+        glyphs.digest((root / k).read_bytes()) == v for k, v in meta["files"].items()
+    )
+
+
+def test_isolation():
+    v = room.Desk(first=room.KEY)
+    config = v.about()["lens"]
+    assert config["default"] == room.KEY
+    assert {"across", "linked", "history", "glance", "unified", room.KEY} <= config[
+        "readers"
+    ].keys()
+    assert room.KEY not in paragraphs.Desk().about()["lens"]["readers"]
+    with pytest.raises(room.BadInput):
+        v.answer(
+            {
+                "reader": room.KEY,
+                "mode": "lens",
+                "page": glyphs._input("Read"),
+                "question": glyphs._input("Now?"),
+            }
+        )
+    assert v.engine is None
+    js = room.assets()["/lens.js"]
+    assert js.count("    marks.inspect(ctx,view);") == 1
+    assert js.count("  boot();") == 1
+    assert "delete data.question;" in js and "across.verify" in js
+    with pytest.raises(ValueError):
+        gs.read("alien", "", never)
+
+
+def test_reject_packet_drift():
+    raw = room.Desk().answer(
+        {"mode": "lens", "reader": room.KEY, "page": glyphs._input("100")}
+    )
+    assert raw["camera_used"] is False and raw["changed"] == []
+    with pytest.raises(ArithmeticError):
+        read_cells.Cells.receive(dict(raw, changed=[0]))
+    with pytest.raises(ValueError):
+        read_cells.Cells.receive(dict(raw, reader="across"))
+    raw["blobs"][raw["strips"]["page"]["png"]] = "AAAA"
+    with pytest.raises(ArithmeticError):
+        room.label_matches(raw)
