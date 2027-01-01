@@ -183,3 +183,77 @@ def test_reuse_an_actual_strip_and_unnamed_ink():
         cert.check(chain, x.record(), y.record())
         if x.packet:
             assert pipe.ink.reopen(x.packet) == list(x.actions)
+
+
+def test_aggregate_every_section_keep_same_digits_in_order():
+    from research.following_ink import grade, audit
+
+    rows = [
+        dict(stop="eos", text="第２", count=2),
+        dict(stop="limit", text="天2次", count=3),
+    ]
+    t = grade.details(None, rows, "第2天2次", "2d 2x")
+    assert t["complete"] == 1 and t["sequence"] and t["common"] == t["hit"] == 2
+    assert t["order"] == t["pooled"] == 1 and t["empty"] == 0
+    for reply in [
+        "",
+        " ",
+        "星期五到达，然后星期五再走。",
+        " 1０1",
+        "五月蓝天",
+        "天2天",
+        "五月蓝天下",
+    ]:
+        for ref in ["第2天2次", "五月蓝天", "星期五到达，然后星期一再走。"]:
+            result = grade.old.measures(reply, ref)
+            assert audit.overlap(reply, ref) == pytest.approx(
+                (result["order"], result["pooled"])
+            )
+    assert audit.numeric("2 2４ 24") == ["2", "24", "24"]
+
+
+def test_recompute_cluster_interval_with_repeated_sections():
+    from research.following_ink import grade, audit
+
+    def item(group, a, b):
+        def record(v):
+            return dict(picture=dict(order=v, exchanged=0.1, sequence=bool(v)))
+
+        return dict(
+            group=group,
+            eligible=True,
+            methods=dict(full=record(a), write=record(b), generate=record(0.0)),
+        )
+
+    rows = [
+        item("doc2", 0.3, 0.1),
+        item("doc1", 0.5, 0.6),
+        item("doc1", 0.5, 0.6),
+        item("doc3", 0, 0.2),
+    ]
+    stats = grade.compare(rows)["earlier"]
+    replay = audit.bootstrap([0.2, -0.1, -0.1, -0.2], [x["group"] for x in rows])
+    assert replay == pytest.approx([stats["mean"], *stats["ci"]])
+
+
+def test_reading_uses_visible_text_and_first_speech_block():
+    from research.following_ink import verify, ballot
+
+    inputs = [
+        dict(section=0, domain="speech", order=i, id=i, group=i, prompt="Notice")
+        for i in range(87)
+    ]
+    inputs.append(
+        dict(section=1, domain="speech", order=0, id=42, prompt="Not selected")
+    )
+    loc = {("document", i, "picture"): i % 2 or None for i in range(32)}
+    proposals = [
+        {},
+        dict(answers={a: dict(text="通知", stop="eos") for a in ("full", "write")}),
+    ]
+    cards, links, _ = verify.conceal(inputs, loc, proposals, b"A" * 32)
+    assert len(cards) == 32 and len(links) == 64 and all(z["case"] != 42 for z in links)
+    submitted = {z["id"]: "W" if z["reply"] else "M" for z in cards}
+    assert len(ballot.validate(cards, submitted)) == 32
+    with pytest.raises(AssertionError):
+        ballot.validate(cards, dict.fromkeys(submitted, "W"))
