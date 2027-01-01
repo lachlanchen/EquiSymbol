@@ -69,7 +69,7 @@ const marks = (() => {
       "模型已将本页切为字形，插入 " + n + " 个空格。请和原图逐一核对。"
     );
   }
-  function inspect(ctx,view) {
+  function highlight(ctx,view) {
     clear();
     const all=answer.same_shape, key=all?.[activePlane]?.[pointer];
     if (!key || anchor!==null) return;
@@ -133,5 +133,5 @@ const marks = (() => {
     const fields = [page,answer].map(x => bytes(r.blobs[x.packet]));
     return fields[0].length + fields[1].length + 48 <= 16777216 ? fields : null;
   }
-  return {sync,clear,ask,description,inspect,pair};
+  return {sync,clear,ask,description,inspect:highlight,pair};
 })();

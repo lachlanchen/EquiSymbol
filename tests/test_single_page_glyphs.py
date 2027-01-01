@@ -96,6 +96,7 @@ def test_isolation():
     assert v.engine is None
     js = room.assets()["/lens.js"]
     assert js.count("    marks.inspect(ctx,view);") == 1
+    assert "inspect:highlight" in js and "function inspect(ctx," not in js
     assert js.count("  boot();") == 1
     assert "delete data.question;" in js and "across.verify" in js
     with pytest.raises(ValueError):
