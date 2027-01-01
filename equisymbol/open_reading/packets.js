@@ -411,6 +411,7 @@ function glyphPackets(spec, atlas) {
     pair,
     divide,
     imageKey,
+    frame: spec.frame,
     alphabet,
   };
 }

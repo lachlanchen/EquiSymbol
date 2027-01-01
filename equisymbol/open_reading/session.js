@@ -1,7 +1,7 @@
 // Input adapters return synchronized arrays of immutable image cells.
 // The only question-dependent operation is locate(). It returns a cut.
 function createBook(kernel, wire) {
-  const scan = scanPrint(kernel, { alphabet: wire.alphabet });
+  const scan = scanPrint(kernel, wire);
   const mark = (t) => wire.name(t) ?? "\uFFFC";
   const named = (g) => wire.imageKey(wire.name(g));
   const cleaned = (x) =>

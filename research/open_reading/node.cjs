@@ -97,5 +97,6 @@ async function main() {
 }
 main().catch((err) => {
   console.error(err);
+  process.stdin.destroy();
   process.exitCode = 1;
 });

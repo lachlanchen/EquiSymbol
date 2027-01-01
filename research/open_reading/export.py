@@ -183,6 +183,29 @@ def main(camera_pin, reader_pin):
     with driver.session(files, identity) as (init, ask):
         sensor = optical(eye, papers, ask)
         print("camera", sensor, flush=True)
+        # Drive a printed line through alignment as well as the raw camera.
+        from PIL import Image, ImageDraw, ImageFont
+        from io import BytesIO
+
+        sheet = Image.new("L", (330, 50), 255)
+        ImageDraw.Draw(sheet).text(
+            (10, 5),
+            "Reading in print.",
+            fill=0,
+            font=ImageFont.truetype("DejaVuSans.ttf", size=30),
+        )
+        buf = BytesIO()
+        sheet.save(buf, format="PNG")
+        trial = ask(
+            dict(
+                pageId="ink",
+                page=driver.picture(buf.getvalue()),
+                queryId="demo",
+                query=dict(kind="text", text="Reading where?"),
+            )
+        )
+        assert trial["status"] == "chosen" and len(trial["p"]["keys"]) >= 5
+        sensor["print_cells"] = len(trial["p"]["keys"])
         field = qa(model, grid, trie, ask)
         print("reader", field["identical"], field["fit"], flush=True)
     s.finish(

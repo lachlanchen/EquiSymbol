@@ -49,17 +49,35 @@ def test_wire(tmp_path):
     (tmp_path / "from.eqr").write_bytes(PairedStrip(expected, reading).eqr)
     data, masks = pack.alphabet()
     data.update(alphabet=" " + "a" * 94 + "\ufffc" + "七", text=x)
+    data["frame"] = [-1, 96, -1]
     assert data["start"] == 16384
     (tmp_path / "spec.json").write_text(json.dumps(data))
     (tmp_path / "masks").write_bytes(masks)
     trial = (
-        Path("equisymbol/open_reading/packets.js").read_text()
+        "\n".join(
+            Path("equisymbol", source).read_text()
+            for source in (
+                "portable_lines/page.js",
+                "open_reading/packets.js",
+                "open_reading/join.js",
+                "open_reading/session.js",
+            )
+        )
         + """
 const fs=require("node:fs");
 const assert=require("node:assert/strict");
 async function test(){
  const spec=JSON.parse(fs.readFileSync("spec.json","utf8"));
  const reader=glyphPackets(spec,new Uint8Array(fs.readFileSync("masks")));
+ const image={width:70,height:40,data:new Uint8ClampedArray(70*40*4).fill(255)};
+ for(let y=8;y<32;y++) for(let x=8;x<62;x++) {
+   if(x<30||x>40) image.data.fill(0,4*(x+y*70),4*(x+y*70)+3);
+ }
+ const camera={photograph:()=>Uint16Array.from([0,0,0,1,1,1,0,0,0,2,2,2,0])};
+ const seen=createBook(camera,reader).surface({kind:"image",image});
+ assert.deepEqual(seen.keys,[96,95]);
+ assert.equal(reader.name(seen.reading[0]),"七");
+ assert.strictEqual(seen.reading[1],seen.original[1]);
  const z=new Uint8Array(fs.readFileSync("from.eqr"));
  const pair=await reader.divide(z.buffer);
  assert.equal(pair.original.cells.length,Array.from(spec.text).length+2);
