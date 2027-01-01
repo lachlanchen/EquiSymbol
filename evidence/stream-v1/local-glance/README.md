@@ -49,3 +49,7 @@ In QingKe HuangYou, the ratio of recognized marks to printed marks was 0.992, ye
 | QingKe HuangYou | 37,940 | 15,155 | 22,029 | 94 | 662 |
 
 Each passage counts once. Three XiaoWei pages with 524 further Han characters had no reading. On the question images, only 1,744 of 4,464 Han characters passed in QingKe HuangYou. Of the 22,785 failures on its passages, 22,123 (97.1%) were isolated by the centre test. A rectangle containing one centre can still clip a stroke or include a neighbour's ink. The predominance of wrong names motivates testing transfer across drawing styles. The [diagnostic plan](centres.md) and [two-way recount](centres.json) use the same pages as the answer comparison.
+
+## When the spelling fails
+
+Across these pictures, 4,024 isolated Han characters in questions were read incorrectly. In 2,716 cases the page camera also isolated at least one occurrence of the right character. [Matching a 16 × 16 binary pattern](finding-signs.md) found 1,582 of them without false links. Matching the proposed names recovered 501 under the same rule. On the larger set including correctly read queries, matching names covered more occurrences. This comparison looks for the same sign within a typeface. It leaves all the original answers unchanged.
