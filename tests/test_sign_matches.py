@@ -52,3 +52,12 @@ def test_mistaken_tied_question():
     assert key["false_absent"] == 1 and key["false"] == 2
     assert key["any"] == 2 and stats["name"]["any"] == 1
     assert stats["name"]["clean"] == 1
+
+
+def test_zero_unidentified_in_sparse_archive():
+    # A completed question had no unidentified mark, so the key was absent.
+    rows = {"page": {"exact": 8}, "question": {"exact": 6, "other": 1, "han": 7}}
+    camera = Counter(
+        pictures=452, queries=7, isolated=7, misread=1, reachable=2, exists=3
+    )
+    a.verify({"camera": {"trim": camera}}, rows, {"page": 8, "question": 7})

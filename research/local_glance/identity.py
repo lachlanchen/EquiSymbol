@@ -199,6 +199,8 @@ def evaluate(page, query, stats):
 
 
 def verify(data, base, totals):
+    # JSON omits zero-count buckets in the archived Counter for each field.
+    base = {name: Counter(row) for name, row in base.items()}
     for k in ("page", "question"):
         assert (
             totals[k] == base[k]["exact"] + base[k]["other"] + base[k]["unidentified"]
