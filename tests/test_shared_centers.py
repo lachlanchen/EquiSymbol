@@ -62,3 +62,15 @@ def test_resample_indivisible_articles():
     assert x["paired"]["shared_minus_blind"]["print"] == dict(
         losses=0, gains=5, different_intervals=5, mean=0.5, ci=[0.5, 0.5]
     )
+
+
+def test_motion_bound_exact_and_opposition():
+    from research.shared_centers.geometry import measure
+
+    addr = torch.zeros(4, 1, dtype=torch.uint8)
+    visited = torch.tensor([True, True, False, False])
+    for direction, expected in ((1, 0.5), (-1, 0)):
+        grad = torch.tensor([1, direction, 0, 0], dtype=torch.double).reshape(4, 1, 1)
+        result = measure(grad, addr, visited, torch.tensor([[1 + direction]]), 1)
+        assert result["retained"] == expected and result["limit"] == 0.5
+        assert result["split_gain"] == expected
