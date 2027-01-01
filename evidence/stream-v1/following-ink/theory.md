@@ -1,0 +1,13 @@
+# How far can a writer move toward its other answer?
+
+[Design](protocol.md) · [Visible-feedback theorem](../../../research/formal/InkTranslation.lean) · [Proof](../../../research/formal/VisibleCopy.lean)
+
+The new head has two routes. Each position contributes its weight to the printed mark it shows. Their sum is a distribution C over glyphs. With gate a and generator G the completed law is F = (1 − a) G + a C. The positions alone need not rank the glyphs correctly. In the three-position fixture, two copies of one mark with masses 0.3 and 0.3 outweigh a different mark with mass 0.4.
+
+It is possible to say more than whether a generated answer changed after a switch. Multiply every learned copy gate by the **same** factor 1 − t. At a fixed visible history the score is then (1 − t) F + t G. Consider a recorded winner x and a rival y. Write d = F(x) − F(y) and e = G(y) − G(x). At that step the advantage is d − t(d + e). A rival with e no greater than zero can never strictly overtake x. For a rival with e positive, its crossing is d/(d + e).
+
+Take the minimum crossing over the full recorded trajectory, including its actual stop, using 1 if there is no such crossing. For t strictly below this radius the same deterministic decoder returns the same marks. For t strictly above the radius and at most 1 the complete decision record must differ somewhere. At equality the priority order matters. The lower guarantee uses a fixed, total tie order. An unreached state need not resemble any state on the trajectory. If a new answer agreed up to the earliest failing position it would have the same state there. If it diverged earlier, it already changed. The result works also at a hard cap when one compares all decisions actually made. A stop and an early interruption are different observations.
+
+## Numerical test registered before fitting
+
+For the native mixture evaluate the radius on its own recorded prefixes. Keep the full and generator-only *probabilities at those prefixes* distinct from a free decoder run with the second route removed. Compute the minimum from double-precision differences of the stored single-precision scores. Keep actions, margins, winning rival and tie counts. Verify interval comparisons at some interior fractions and at the generator endpoint, keeping the camera and order of the batch fixed. Report the proportion of statements changed by the complete switch and inspect discrepancies at endpoints. Rounding and implementation of a batched kernel are empirical questions. The theorem concerns interpolation of exact endpoint scores. It never assumes that changing a gate merely slightly improves an answer or that a stable message is accurate. No change to the learning or delivery criteria.
