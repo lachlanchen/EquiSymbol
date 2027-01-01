@@ -1,0 +1,708 @@
+{
+  "bindings": {
+    "equisymbol/open_reading/__init__.py": "f1a5f4856c92c3ef0a01507f2e54c826fd87879de66117d4d637e07d6798261c",
+    "evidence/stream-v1/open-reading/score.json": "d7b79d17889ef715159037a5bd0fe3e534e0bdda949fe1103b9ed34f5fba5b06",
+    "evidence/stream-v1/shared-centers/choices.json": "508306e01bc24b3c6c633ebd9553863226dc80f20af30eea18cc8407c511b350",
+    "evidence/stream-v1/shared-centers/protocol.md": "51842832cb90dc3f009ddf91c8589951a38933cec0c59d39311184b60d96154b",
+    "models/glyph-stream/bytes.json": "98de8154a5583711163b1229caeb972dcd8a5fa31c4a4e8e209cad2c9d7ed4ed",
+    "models/glyph-stream/tiles/manifest.json": "d81d3c7ca1749f60718dec6b309125b5611aed20cdd8c124e1bd5ec4d1f2fea7",
+    "models/glyph-stream/tiles/palette.bin": "d2fc6d0196d4a1fcec59d2e713b58b33c9bda3b0a09c62abb55a8cf022cddee7",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/open_reading/check.py": "fb98e37b74cf0b11dc4d29988750c4ebf2fe38f22ebe634bf59594529e90c416",
+    "research/open_reading/grade.py": "e925cd57040aad3b10599b795da5f1b327a7bfc57e6e1c014df3748cdf92918e",
+    "research/open_reading/study.py": "0e8005a9ef9433181432896c3bcf9f8d6f12913b44ce72796f1a82ce78182692",
+    "research/shared_centers/__init__.py": "8b38c8c62dff378a642e99f03142e57efe1ff32c77d4c9ce6323605a37d88c49",
+    "research/shared_centers/choices.py": "605a85280f9e9189850d4c4868ecbf874d20d61ac0bd9997679582842e9048e9",
+    "research/shared_centers/grade.py": "dd3de117acbbb09568a346a42f2f111542dab1c678fa1c7e2713a9f2d7682126",
+    "research/shared_centers/study.py": "b21d810d59144a0fd38c237d08eed2bd8d297c4d0c93091bff99b5081effad8d",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "checks": {
+    "memory": true,
+    "reduction": 0.3187915670293021,
+    "stroke": false,
+    "vocabulary": true
+  },
+  "choices": "508306e01bc24b3c6c633ebd9553863226dc80f20af30eea18cc8407c511b350",
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 13.681859,
+    "invocation": "11f5b8de902e492b8cf285070c6f8bd8",
+    "memory.max": "6442450944",
+    "memory.peak": "668897280",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1050764,
+    "wall_s": 13.706290008500218
+  },
+  "estimates": {
+    "en": {
+      "arms": {
+        "blind": {
+          "companion": {
+            "both": 0,
+            "exact": 3,
+            "f1": 0.03537814182345432,
+            "missing": 0,
+            "rate": 0.01171875
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.004171436202686203,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 78,
+            "exact": 201,
+            "f1": 0.8660692350949704,
+            "missing": 0,
+            "rate": 0.78515625
+          },
+          "typed": {
+            "both": 81,
+            "exact": 204,
+            "f1": 0.8742723600949703,
+            "missing": 0,
+            "rate": 0.796875
+          }
+        },
+        "browser": {
+          "companion": {
+            "both": 0,
+            "exact": 3,
+            "f1": 0.03537814182345432,
+            "missing": 0,
+            "rate": 0.01171875
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.00404122786935287,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 78,
+            "exact": 202,
+            "f1": 0.8669372906505259,
+            "missing": 0,
+            "rate": 0.7890625
+          },
+          "typed": {
+            "both": 82,
+            "exact": 206,
+            "f1": 0.8790466656505259,
+            "missing": 0,
+            "rate": 0.8046875
+          }
+        },
+        "dense": {
+          "companion": {
+            "both": 0,
+            "exact": 3,
+            "f1": 0.037591683490120986,
+            "missing": 0,
+            "rate": 0.01171875
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.0024213344525844524,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 77,
+            "exact": 197,
+            "f1": 0.865879693733554,
+            "missing": 0,
+            "rate": 0.76953125
+          },
+          "typed": {
+            "both": 81,
+            "exact": 201,
+            "f1": 0.877989068733554,
+            "missing": 0,
+            "rate": 0.78515625
+          }
+        },
+        "published": {
+          "companion": {
+            "both": 0,
+            "exact": 3,
+            "f1": 0.03537814182345432,
+            "missing": 0,
+            "rate": 0.01171875
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.00404122786935287,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 79,
+            "exact": 203,
+            "f1": 0.8708435406505259,
+            "missing": 0,
+            "rate": 0.79296875
+          },
+          "typed": {
+            "both": 82,
+            "exact": 206,
+            "f1": 0.8790466656505259,
+            "missing": 0,
+            "rate": 0.8046875
+          }
+        },
+        "shared": {
+          "companion": {
+            "both": 0,
+            "exact": 3,
+            "f1": 0.035127473374256465,
+            "missing": 0,
+            "rate": 0.01171875
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.004467942358567359,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 78,
+            "exact": 201,
+            "f1": 0.8652289734921409,
+            "missing": 0,
+            "rate": 0.78515625
+          },
+          "typed": {
+            "both": 81,
+            "exact": 204,
+            "f1": 0.8734320984921409,
+            "missing": 0,
+            "rate": 0.796875
+          }
+        }
+      },
+      "paired": {
+        "published_minus_browser": {
+          "companion": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 1,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "donor": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 0,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "print": {
+            "ci": [
+              0.0,
+              0.012195121951219513
+            ],
+            "different_intervals": 1,
+            "gains": 1,
+            "losses": 0,
+            "mean": 0.00390625
+          },
+          "typed": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 0,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          }
+        },
+        "shared_minus_blind": {
+          "companion": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 22,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "donor": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 90,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "print": {
+            "ci": [
+              -0.022226368159203976,
+              0.02032520325203252
+            ],
+            "different_intervals": 22,
+            "gains": 4,
+            "losses": 4,
+            "mean": 0.0
+          },
+          "typed": {
+            "ci": [
+              -0.022226368159203976,
+              0.02032520325203252
+            ],
+            "different_intervals": 22,
+            "gains": 4,
+            "losses": 4,
+            "mean": 0.0
+          }
+        },
+        "shared_minus_dense": {
+          "companion": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 22,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "donor": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 102,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "print": {
+            "ci": [
+              -0.003937007874015748,
+              0.03781671759612933
+            ],
+            "different_intervals": 22,
+            "gains": 8,
+            "losses": 4,
+            "mean": 0.015625
+          },
+          "typed": {
+            "ci": [
+              -0.007751937984496124,
+              0.03225806451612903
+            ],
+            "different_intervals": 21,
+            "gains": 7,
+            "losses": 4,
+            "mean": 0.01171875
+          }
+        },
+        "shared_minus_published": {
+          "companion": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 20,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "donor": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 84,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "print": {
+            "ci": [
+              -0.023622047244094488,
+              0.007352941176470588
+            ],
+            "different_intervals": 20,
+            "gains": 2,
+            "losses": 4,
+            "mean": -0.0078125
+          },
+          "typed": {
+            "ci": [
+              -0.023622047244094488,
+              0.007352941176470588
+            ],
+            "different_intervals": 20,
+            "gains": 2,
+            "losses": 4,
+            "mean": -0.0078125
+          }
+        }
+      },
+      "paragraphs": 128,
+      "questions": 256,
+      "titles": 48
+    },
+    "zh": {
+      "arms": {
+        "blind": {
+          "companion": {
+            "both": 0,
+            "exact": 1,
+            "f1": 0.0588214539827605,
+            "missing": 0,
+            "rate": 0.00390625
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.046093643293309144,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 49,
+            "exact": 159,
+            "f1": 0.8665277796190115,
+            "missing": 0,
+            "rate": 0.62109375
+          },
+          "typed": {
+            "both": 51,
+            "exact": 163,
+            "f1": 0.8648059174967587,
+            "missing": 0,
+            "rate": 0.63671875
+          }
+        },
+        "browser": {
+          "companion": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.05322206096224621,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.045436279756263645,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 55,
+            "exact": 164,
+            "f1": 0.8798817524551197,
+            "missing": 0,
+            "rate": 0.640625
+          },
+          "typed": {
+            "both": 56,
+            "exact": 166,
+            "f1": 0.879996081188718,
+            "missing": 0,
+            "rate": 0.6484375
+          }
+        },
+        "dense": {
+          "companion": {
+            "both": 0,
+            "exact": 1,
+            "f1": 0.05998624027336309,
+            "missing": 0,
+            "rate": 0.00390625
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.044410555255791094,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 52,
+            "exact": 158,
+            "f1": 0.8711116202170145,
+            "missing": 0,
+            "rate": 0.6171875
+          },
+          "typed": {
+            "both": 55,
+            "exact": 162,
+            "f1": 0.8763833758806139,
+            "missing": 0,
+            "rate": 0.6328125
+          }
+        },
+        "published": {
+          "companion": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.05322206096224621,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.045436279756263645,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 55,
+            "exact": 164,
+            "f1": 0.8798817524551197,
+            "missing": 0,
+            "rate": 0.640625
+          },
+          "typed": {
+            "both": 56,
+            "exact": 166,
+            "f1": 0.879996081188718,
+            "missing": 0,
+            "rate": 0.6484375
+          }
+        },
+        "shared": {
+          "companion": {
+            "both": 0,
+            "exact": 1,
+            "f1": 0.054941572398815454,
+            "missing": 0,
+            "rate": 0.00390625
+          },
+          "donor": {
+            "both": 0,
+            "exact": 0,
+            "f1": 0.044596530818704426,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "print": {
+            "both": 59,
+            "exact": 167,
+            "f1": 0.878400002447571,
+            "missing": 0,
+            "rate": 0.65234375
+          },
+          "typed": {
+            "both": 57,
+            "exact": 168,
+            "f1": 0.875965972710804,
+            "missing": 0,
+            "rate": 0.65625
+          }
+        }
+      },
+      "paired": {
+        "published_minus_browser": {
+          "companion": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 0,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "donor": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 0,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "print": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 0,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "typed": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 0,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          }
+        },
+        "shared_minus_blind": {
+          "companion": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 48,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "donor": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 122,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "print": {
+            "ci": [
+              -0.00390625,
+              0.06640625
+            ],
+            "different_intervals": 48,
+            "gains": 16,
+            "losses": 8,
+            "mean": 0.03125
+          },
+          "typed": {
+            "ci": [
+              -0.015625,
+              0.0546875
+            ],
+            "different_intervals": 46,
+            "gains": 14,
+            "losses": 9,
+            "mean": 0.01953125
+          }
+        },
+        "shared_minus_dense": {
+          "companion": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 57,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "donor": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 128,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "print": {
+            "ci": [
+              -0.00390625,
+              0.07421875
+            ],
+            "different_intervals": 57,
+            "gains": 18,
+            "losses": 9,
+            "mean": 0.03515625
+          },
+          "typed": {
+            "ci": [
+              -0.01953125,
+              0.06640625
+            ],
+            "different_intervals": 58,
+            "gains": 19,
+            "losses": 13,
+            "mean": 0.0234375
+          }
+        },
+        "shared_minus_published": {
+          "companion": {
+            "ci": [
+              0.0,
+              0.01171875
+            ],
+            "different_intervals": 44,
+            "gains": 1,
+            "losses": 0,
+            "mean": 0.00390625
+          },
+          "donor": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "different_intervals": 98,
+            "gains": 0,
+            "losses": 0,
+            "mean": 0.0
+          },
+          "print": {
+            "ci": [
+              -0.02734375,
+              0.05078125
+            ],
+            "different_intervals": 44,
+            "gains": 14,
+            "losses": 11,
+            "mean": 0.01171875
+          },
+          "typed": {
+            "ci": [
+              -0.02734375,
+              0.04296875
+            ],
+            "different_intervals": 44,
+            "gains": 12,
+            "losses": 10,
+            "mean": 0.0078125
+          }
+        }
+      },
+      "paragraphs": 128,
+      "questions": 256,
+      "titles": 128
+    }
+  },
+  "files": {
+    "grades.jsonl.gz": "e23e0b9d4d79d7fb3a62eda48c59a0e47ddb18290557dfbc021fc9afddfab64c"
+  },
+  "score": "d7b79d17889ef715159037a5bd0fe3e534e0bdda949fe1103b9ed34f5fba5b06",
+  "stage": "result",
+  "storage": 427961027,
+  "verification": {
+    "cells": 113074,
+    "unclassified": 2,
+    "unique": 2125
+  },
+  "verified": true
+}
