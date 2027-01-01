@@ -9,7 +9,7 @@ import cv2
 import torch
 from safetensors.torch import load
 
-from equisymbol import stream_camera as sc
+from equisymbol import observed_failures, stream_camera as sc
 from research.local_glance import emit as old, study as ref
 from research.writing_hands import study as hand
 from . import reserve as data, study as s
@@ -27,6 +27,9 @@ def bindings():
         *old.dependencies(),
         *data.files(),
         s.R / "emit.py",
+        s.A / "recording.json",
+        "equisymbol/observed_failures.py",
+        "tests/test_observed_failures.py",
         s.R / "train.py",
         s.R / "preflight.py",
         "equisymbol/local_glance.py",
@@ -68,7 +71,7 @@ def selection(prediction):
 
 
 def system(name, pin):
-    cam = ref.load(s.GLASS)
+    cam = observed_failures.Camera.reuse(ref.load(s.GLASS))
     assert cam.mode == "look"
     if name == "hands":
         weights = hand.read("hands", pin)
