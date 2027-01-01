@@ -1,0 +1,554 @@
+{
+  "bindings": {
+    "equisymbol/line_alphabet.py": "d3a325e8df3474b7bd31c07b6235ca2883bfb001ff61bcafeec93575997cde2e",
+    "equisymbol/line_encoder.py": "11330d20354bafa0f98727c1c58e0f1aa16c3d88a71e947e72d2fd72ae42d982",
+    "equisymbol/open_reading/__init__.py": "f1a5f4856c92c3ef0a01507f2e54c826fd87879de66117d4d637e07d6798261c",
+    "equisymbol/paired_type.py": "3fd990935767d8e00949420f2250cc05c68b4d17edbd8408f162944d4534cbe4",
+    "equisymbol/visual_grid.py": "7104d8d70368f352d728e8787e6a96087c9f82d9ce56ece1c3eb488e40676617",
+    "equisymbol/visual_terms.py": "99dc16f0fdc6289388158622f533e660767facc71aadb7b6be3dc29e444fde94",
+    "evidence/stream-v1/open-reading/protocol.md": "e2e3143bda5689fa95b7fc365fb32448753b8d69fa75ccc8bab28a04ac4a991d",
+    "evidence/stream-v1/open-reading/strips.json": "d988c6e595768dac9d39b663adbbe845aa74e9e720b55a298e3e3d2890aa9f0f",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "research/ink_span/study.py": "ff176bb43cc1163711b6b1ee9323898e006e433d8b99e48622b25a3fb2c39e16",
+    "research/open_reading/__init__.py": "3bb82d6e7051ac2fa01a3da9f7bc66d34c48fcea1e0bec9f3a1a1f76f7fd1b6f",
+    "research/open_reading/camera.py": "2a154417f93407e0bcbb23fe51efd0ab7757c9774dc37ea8380f7b460ec5bd62",
+    "research/open_reading/lines.py": "b2f76e0ed54c23adf96d034d8b9f5964082e9e0c4cdc81c45a55149bddbae2f7",
+    "research/open_reading/study.py": "0e8005a9ef9433181432896c3bcf9f8d6f12913b44ce72796f1a82ce78182692",
+    "research/paired_type/learning.py": "51703c86647874d7c8310f143c4030c67b48b5564ceb7dfe1d19a381592bfeca",
+    "research/paired_type/loss.py": "9e84f66755d869f7c241eece9d01c92cd440f7b32b0fb44b678a8d9ca3198e23",
+    "research/paired_type/material.py": "93d647346b3359477daa6cd9b2b63f273bab9cb8995cf34187603d6108752c8b",
+    "research/printed_lines/learning.py": "1f20760fa24f325c701e57f533bdd4ad2382890388c812f38d10bf080ce2b50a",
+    "research/printed_lines/strips.py": "a220654c7477242ef2c6c2c2014de2614d475997f07550dff8c30a281ab9ba52",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "board": {
+    "allocated": 5948638208,
+    "boundary": [
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 857798141062,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798827384.7135503
+      },
+      {
+        "boards": [
+          {
+            "id": 0,
+            "millijoules": 857907515960,
+            "uuid": "GPU-077122e0-45dd-912d-2a45-28db58a3245b"
+          }
+        ],
+        "time": 1798827774.7494297
+      }
+    ],
+    "device": "NVIDIA GeForce RTX 4090 D",
+    "joules": 109374.898,
+    "reserved": 6159335424
+  },
+  "coarse": 97,
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 387.798115,
+    "invocation": "12e550961b4746ae985e96117c8dbf8b",
+    "memory.max": "8589934592",
+    "memory.peak": "5334163456",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 2158560,
+    "wall_s": 390.1092414725572
+  },
+  "diagnostics": "First 32 English training lines, first 32 Chinese training lines and first 32 shuffled extension training lines. No development measurement.",
+  "draws": 2359296,
+  "epochs": [
+    {
+      "epoch": 1,
+      "fit": {
+        "balanced": {
+          "cer": 0.3763020833333333,
+          "edits": 289,
+          "exact": 0,
+          "marks": 768,
+          "n": 32,
+          "proposed": 763
+        },
+        "chinese": {
+          "cer": 0.029850746268656716,
+          "edits": 16,
+          "exact": 22,
+          "marks": 536,
+          "n": 32,
+          "proposed": 539
+        },
+        "english": {
+          "cer": 0.0016652789342214821,
+          "edits": 2,
+          "exact": 31,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.6250075101852417,
+        "seconds": 0.02564169280230999
+      },
+      "last": 0.6692448854446411,
+      "mean": 2.644098513672361,
+      "norm_peak": 175.71871948242188,
+      "step": 2048,
+      "wall_s": 30.28338697180152
+    },
+    {
+      "epoch": 2,
+      "fit": {
+        "balanced": {
+          "cer": 0.0546875,
+          "edits": 42,
+          "exact": 10,
+          "marks": 768,
+          "n": 32,
+          "proposed": 770
+        },
+        "chinese": {
+          "cer": 0.009328358208955223,
+          "edits": 5,
+          "exact": 27,
+          "marks": 536,
+          "n": 32,
+          "proposed": 537
+        },
+        "english": {
+          "cer": 0.0008326394671107411,
+          "edits": 1,
+          "exact": 31,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.07512946426868439,
+        "seconds": 0.009172191843390465
+      },
+      "last": 0.14772355556488037,
+      "mean": 0.2010665627894923,
+      "norm_peak": 5.057531356811523,
+      "step": 4096,
+      "wall_s": 30.092980183660984
+    },
+    {
+      "epoch": 3,
+      "fit": {
+        "balanced": {
+          "cer": 0.0390625,
+          "edits": 30,
+          "exact": 15,
+          "marks": 768,
+          "n": 32,
+          "proposed": 768
+        },
+        "chinese": {
+          "cer": 0.0018656716417910447,
+          "edits": 1,
+          "exact": 31,
+          "marks": 536,
+          "n": 32,
+          "proposed": 536
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.049285709857940674,
+        "seconds": 0.009442431852221489
+      },
+      "last": 0.06683677434921265,
+      "mean": 0.07637776228875737,
+      "norm_peak": 4.345723628997803,
+      "step": 6144,
+      "wall_s": 30.256375478580594
+    },
+    {
+      "epoch": 4,
+      "fit": {
+        "balanced": {
+          "cer": 0.01953125,
+          "edits": 15,
+          "exact": 20,
+          "marks": 768,
+          "n": 32,
+          "proposed": 769
+        },
+        "chinese": {
+          "cer": 0.0037313432835820895,
+          "edits": 2,
+          "exact": 30,
+          "marks": 536,
+          "n": 32,
+          "proposed": 536
+        },
+        "english": {
+          "cer": 0.0008326394671107411,
+          "edits": 1,
+          "exact": 31,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1202
+        },
+        "nll": 0.03539600223302841,
+        "seconds": 0.009145570918917656
+      },
+      "last": 0.03628867492079735,
+      "mean": 0.04756032680370481,
+      "norm_peak": 5.246201515197754,
+      "step": 8192,
+      "wall_s": 30.181436732411385
+    },
+    {
+      "epoch": 5,
+      "fit": {
+        "balanced": {
+          "cer": 0.013020833333333334,
+          "edits": 10,
+          "exact": 23,
+          "marks": 768,
+          "n": 32,
+          "proposed": 769
+        },
+        "chinese": {
+          "cer": 0.0037313432835820895,
+          "edits": 2,
+          "exact": 30,
+          "marks": 536,
+          "n": 32,
+          "proposed": 537
+        },
+        "english": {
+          "cer": 0.0016652789342214821,
+          "edits": 2,
+          "exact": 30,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.02731824479997158,
+        "seconds": 0.009481379762291908
+      },
+      "last": 0.015891434624791145,
+      "mean": 0.03123140808406788,
+      "norm_peak": 3.4539201259613037,
+      "step": 10240,
+      "wall_s": 30.154993824660778
+    },
+    {
+      "epoch": 6,
+      "fit": {
+        "balanced": {
+          "cer": 0.00390625,
+          "edits": 3,
+          "exact": 29,
+          "marks": 768,
+          "n": 32,
+          "proposed": 768
+        },
+        "chinese": {
+          "cer": 0.0018656716417910447,
+          "edits": 1,
+          "exact": 31,
+          "marks": 536,
+          "n": 32,
+          "proposed": 537
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.007451796904206276,
+        "seconds": 0.010982740670442581
+      },
+      "last": 0.013581286184489727,
+      "mean": 0.019764957171219066,
+      "norm_peak": 4.2637619972229,
+      "step": 12288,
+      "wall_s": 30.15708465874195
+    },
+    {
+      "epoch": 7,
+      "fit": {
+        "balanced": {
+          "cer": 0.00390625,
+          "edits": 3,
+          "exact": 29,
+          "marks": 768,
+          "n": 32,
+          "proposed": 768
+        },
+        "chinese": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 536,
+          "n": 32,
+          "proposed": 536
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.006617337465286255,
+        "seconds": 0.009361878037452698
+      },
+      "last": 0.012912418693304062,
+      "mean": 0.012651637674252925,
+      "norm_peak": 2.7556192874908447,
+      "step": 14336,
+      "wall_s": 30.460844475775957
+    },
+    {
+      "epoch": 8,
+      "fit": {
+        "balanced": {
+          "cer": 0.0013020833333333333,
+          "edits": 1,
+          "exact": 31,
+          "marks": 768,
+          "n": 32,
+          "proposed": 768
+        },
+        "chinese": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 536,
+          "n": 32,
+          "proposed": 536
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.004070705734193325,
+        "seconds": 0.009406840428709984
+      },
+      "last": 0.0019949052948504686,
+      "mean": 0.006944404576984198,
+      "norm_peak": 2.1233644485473633,
+      "step": 16384,
+      "wall_s": 30.06382509879768
+    },
+    {
+      "epoch": 9,
+      "fit": {
+        "balanced": {
+          "cer": 0.0026041666666666665,
+          "edits": 2,
+          "exact": 30,
+          "marks": 768,
+          "n": 32,
+          "proposed": 768
+        },
+        "chinese": {
+          "cer": 0.0018656716417910447,
+          "edits": 1,
+          "exact": 31,
+          "marks": 536,
+          "n": 32,
+          "proposed": 536
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.006501567550003529,
+        "seconds": 0.009363126009702682
+      },
+      "last": 0.006634085439145565,
+      "mean": 0.0036119533535980963,
+      "norm_peak": 1.9984314441680908,
+      "step": 18432,
+      "wall_s": 30.118003567680717
+    },
+    {
+      "epoch": 10,
+      "fit": {
+        "balanced": {
+          "cer": 0.0013020833333333333,
+          "edits": 1,
+          "exact": 31,
+          "marks": 768,
+          "n": 32,
+          "proposed": 768
+        },
+        "chinese": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 536,
+          "n": 32,
+          "proposed": 536
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.0012082322500646114,
+        "seconds": 0.00942348875105381
+      },
+      "last": 0.001292028115130961,
+      "mean": 0.0016043614830962838,
+      "norm_peak": 1.756547451019287,
+      "step": 20480,
+      "wall_s": 30.190268559381366
+    },
+    {
+      "epoch": 11,
+      "fit": {
+        "balanced": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 768,
+          "n": 32,
+          "proposed": 768
+        },
+        "chinese": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 536,
+          "n": 32,
+          "proposed": 536
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.0005336979520507157,
+        "seconds": 0.00917300395667553
+      },
+      "last": 0.0010522657539695501,
+      "mean": 0.0007300697495793429,
+      "norm_peak": 1.5038878917694092,
+      "step": 22528,
+      "wall_s": 30.019507551565766
+    },
+    {
+      "epoch": 12,
+      "fit": {
+        "balanced": {
+          "cer": 0.0013020833333333333,
+          "edits": 1,
+          "exact": 31,
+          "marks": 768,
+          "n": 32,
+          "proposed": 768
+        },
+        "chinese": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 536,
+          "n": 32,
+          "proposed": 536
+        },
+        "english": {
+          "cer": 0.0,
+          "edits": 0,
+          "exact": 32,
+          "marks": 1201,
+          "n": 32,
+          "proposed": 1201
+        },
+        "nll": 0.0005545900203287601,
+        "seconds": 0.009194344282150269
+      },
+      "last": 7.490793359465897e-05,
+      "mean": 0.0003669122772578248,
+      "norm_peak": 2.031355857849121,
+      "step": 24576,
+      "wall_s": 30.032133201137185
+    }
+  ],
+  "files": {
+    "eye.safetensors": "c6407031f3e5bd9a63918d2bc079b546fcc62b44f10d58acfe6a994bc49f4dff"
+  },
+  "initial": {
+    "balanced": {
+      "cer": 1.0221354166666667,
+      "edits": 785,
+      "exact": 0,
+      "marks": 768,
+      "n": 32,
+      "proposed": 111
+    },
+    "chinese": {
+      "cer": 1.0,
+      "edits": 536,
+      "exact": 0,
+      "marks": 536,
+      "n": 32,
+      "proposed": 32
+    },
+    "english": {
+      "cer": 0.9991673605328892,
+      "edits": 1200,
+      "exact": 0,
+      "marks": 1201,
+      "n": 32,
+      "proposed": 37
+    },
+    "nll": 34.7161979675293,
+    "seconds": 0.5877432841807604
+  },
+  "initial_parameters": "1babd12955c6087ed5be7c302fe9d2187e2fa20420dc4f0159420cf786c7fb90",
+  "order_seed": 30270120,
+  "parameters": {
+    "camera": 2019774,
+    "extension": 36670,
+    "shared": 1983104
+  },
+  "reload_max": 0.0,
+  "reservation": "8ee4f9de7b8b79d5c4d902a0759af3e9ac684a0c078a649e642870ff309a3cdf",
+  "schedule": "b2d773145a4ae495a58aea9097b26ea40c86846269eeb682496389043d87b1db",
+  "seed": 30270206,
+  "shape": [
+    128,
+    64
+  ],
+  "stage": "camera",
+  "storage": 4917707189,
+  "strips": "d988c6e595768dac9d39b663adbbe845aa74e9e720b55a298e3e3d2890aa9f0f",
+  "terminal_parameters": "dfbb127720e860e0d18cbe49d5f58e1c3560bf64ee80e21eab928766019dd46b",
+  "updates": 24576,
+  "verified": true
+}
