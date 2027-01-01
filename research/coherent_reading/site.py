@@ -131,9 +131,12 @@ def claims(result):
 
 
 def main(pin):
+    from equisymbol.coherent_reading.restore import ordered
+
     t, b = s.begin(
         "site",
         s.R / "site.py",
+        s.E / "restore.py",
         *desk.FILES,
         *CREDIT,
         "research/open_reading/site.py",
@@ -149,7 +152,7 @@ def main(pin):
     data = s.read("score", checkdoc["score"])
     assert checkdoc["decision"] == data["decision"] and data["decision"]["direct"]
     x = s.read("export", data["export"])
-    model, patch, tilt, engine, cut = s.update(x)
+    model, patch, tilt, engine, cut = ordered(s.update(x))
     worker = code.editor(model, patch, tilt)
     assert c.digest(worker) == engine
     spec = s.original("open-reading/site")["spec"]

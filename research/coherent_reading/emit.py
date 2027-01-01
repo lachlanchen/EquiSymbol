@@ -140,13 +140,17 @@ def emit(reader, archive, packets, tally, start):
 
 
 def main(pin):
-    t, b = s.begin("outputs", s.R / "emit.py", c.check(s.path("export"), pin))
+    from equisymbol.coherent_reading.restore import ordered
+
+    t, b = s.begin(
+        "outputs", s.R / "emit.py", s.E / "restore.py", c.check(s.path("export"), pin)
+    )
     info = s.read("export", pin)
     packets = set()
     tally = Counter()
     files = {}
     before = perf_counter()
-    with Reader(s.update(info)) as reader:
+    with Reader(ordered(s.update(info))) as reader:
         restore = perf_counter() - before
 
         def fill(fd):

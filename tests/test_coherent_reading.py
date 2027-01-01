@@ -131,3 +131,24 @@ def test_common_ui(has_support):
     assert (b'id="check"' in html) == has_support
     assert b"example-tc" in html and b"EquiSymbol-Pages.html" in html
     assert b"column_shift_px" in html and b"DEMONSTRATIONS_HERE" not in html
+
+
+def test_export_restores_sorted_json_without_rekeying(monkeypatch):
+    from equisymbol.coherent_reading import restore
+    import json
+
+    def editor(_, spec, flag):
+        return (json.dumps(spec) + str(flag)).encode()
+
+    monkeypatch.setattr(restore, "editor", editor)
+    meta = dict(sha="abc", size=16, raw=33, base="old")
+    expected = restore.digest(editor(b"", meta, True))
+    record = json.loads(json.dumps(meta, sort_keys=True))
+    assert restore.digest(editor(b"", record, True)) != expected
+    item = (b"", record, True, expected, 0.02)
+    assert list(restore.ordered(item)[1]) == list(meta)
+    import pytest
+
+    for key in ("sha", "size", "raw", "base", "new"):
+        with pytest.raises(ValueError):
+            restore.ordered((b"", dict(record, **{key: False}), True, expected, 0.02))

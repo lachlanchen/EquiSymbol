@@ -8,6 +8,7 @@ import time
 
 from safetensors.numpy import load_file
 from equisymbol.coherent_reading import bundle as unified
+from equisymbol.coherent_reading.restore import ordered
 from equisymbol.open_reading import bundle as common
 from research.ink_translation import book
 from . import study as s
@@ -19,6 +20,7 @@ def main(plan, writer_pin, camera_pin):
     t, b = s.begin(
         "export",
         s.R / "export.py",
+        camera.E / "restore.py",
         trained.R / "book.py",
         trained.E / "addresses.py",
         "equisymbol/visual_grid.py",
@@ -59,7 +61,7 @@ def main(plan, writer_pin, camera_pin):
     joint = decision["direct"]
     js = common.js()
     if joint:
-        update, model, tilt, key, floor = camera.update(doc)
+        update, model, tilt, key, floor = ordered(camera.update(doc))
         js = unified.editor(update, model, tilt)
         assert c.digest(js) == key and model["base"] == first["sha"]
     compiler = time.perf_counter()
