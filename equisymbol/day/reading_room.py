@@ -54,6 +54,44 @@ def camera():
     return local_glance.Camera(first, dense, glass, step)
 
 
+def keep_packet(record, kind, field, pair):
+    """Preserve a verified wire image, even when the encoder uses different compression."""
+    if kind not in ("glyphs", "paired"):
+        return
+    raw = w.field(field)
+    from ..paired_stream import parts
+    from ..visible_reply import Carrier
+    from radial.ilm.tokens import lexicon
+
+    if kind == "paired":
+        layers = parts(raw)
+    elif isinstance(raw, bytes) and raw.startswith(b"eqglyph\x01"):
+        layers = (raw, raw)
+    else:
+        return
+    replaced = set()
+    for key, layer, ink in zip(
+        ("page", "answer"), layers, (pair.observed, pair.proposed), strict=True
+    ):
+        meta = record.strips[key]
+        digest = w.digest(layer)
+        if digest == meta["packet"]:
+            continue
+        checked = Carrier.receive(lexicon(), layer)
+        if checked.ink != ink:
+            raise ArithmeticError("The supplied glyphs have changed")
+        if checked.corrections:
+            # Leave the fresh, corrected packet in place.
+            continue
+        if not checked.unidentified:
+            meta["addresses"] = list(checked.addresses)
+        replaced.add(meta["packet"])
+        meta["packet"] = digest
+        record.blobs[digest] = w.encode(layer)
+    for digest in replaced - {item["packet"] for item in record.strips.values()}:
+        del record.blobs[digest]
+
+
 def label_matches(reply):
     def planes():
         for k, v in reply["strips"].items():
@@ -133,6 +171,7 @@ class Desk(across.Desk, glance.Desk):
             log = w.Record()
             log.add("page", pair.observed, field=pair.photo)
             log.add("answer", pair.proposed)
+            keep_packet(log, kind, row["page"], pair)
             changed = pair.changed
             when = perf_counter()
             reply = dict(
@@ -203,6 +242,12 @@ def script():
         (
             'r?.reader !== "printed"',
             '!(r?.reader==="printed" || (["values","unified"].includes(r?.reader) && (r?.input==="paired" || r?.question_input==="paired")))',
+        ),
+        ('"Read differently", "识别有变化"', '"Changed shape", "字形有变化"'),
+        ('"Different readings on "', '"Different pixels on "'),
+        (
+            '" 个字形的读法有变化。请对比两种视图。"',
+            '" 处字形的像素有变化。请对比原始图样与模型读法。"',
         ),
         ("    across.clear();", "    across.clear();\n    marks.clear();"),
         (

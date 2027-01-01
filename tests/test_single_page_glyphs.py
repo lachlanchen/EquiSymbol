@@ -185,3 +185,23 @@ def test_questions_use_right_layer_and_keep_left_crop(monkeypatch):
     with pytest.raises(room.BadInput):
         eye.desk.answer(dict(row, page=glyphs._input(src.eqr[:-1])))
     assert eye.desk.engine is None
+
+
+def test_keep_browser_compression_of_unnamed_shapes(monkeypatch):
+    from pathlib import Path
+    from equisymbol.paired_stream import pack
+
+    monkeypatch.setattr(room, "camera", never)
+    sample = (
+        Path(__file__).resolve().parents[1]
+        / "evidence/stream-v1/reopened-answers/desktop.eqg"
+    ).read_bytes()
+    eye = read_cells.Eye()
+    r = eye.read(sample)
+    assert r.observed.text is r.proposed.ids is None
+    assert r.observed.eqg == r.proposed.eqg == sample
+    digital = eye.read("樊樊").proposed.eqg
+    for both in (pack(sample, digital), pack(digital, sample), pack(sample, sample)):
+        pair = eye.read(both)
+        assert pair.paired == both
+        assert pair.record["camera_used"] is False
