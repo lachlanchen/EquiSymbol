@@ -7,13 +7,12 @@ written into the public record. Each comparison specifies the prior hash tree.
 from collections import Counter
 from zipfile import ZipFile
 
-from equisymbol.paired_stream import PairedStrip
 from research.ink_in_context import compose
 from research.marked_paragraphs import study as marks, capture, freeze
 from research.reading_spaces import study as gap, replies
 from research.written_numbers import study as calc, emit, panel
 from research.visual_dialogue import common as c
-from . import examples
+from . import examples, individual as audit
 
 
 def compare(stream, key, stats, what):
@@ -22,7 +21,9 @@ def compare(stream, key, stats, what):
         ok = key is None
     else:
         raw = stream.eqr
-        ok = c.digest(raw) == key and PairedStrip.loads(raw).eqr == raw
+        ok = c.digest(raw) == key
+        if ok:
+            audit.reopen(raw, key, Counter(), source=what == "input")
     stats[what + "_same"] += int(ok)
     return ok
 
@@ -60,11 +61,12 @@ def boundaries(app, pin):
     sample = list(first(gap.rows(rows, "requests.gz"), "lang"))
     assert len(sample) == 6
     index = {(d["rank"], d["face"]): d for d in gap.rows(print_, "photos.gz")}
-    dec = {
-        (d["rank"], d["face"]): d
-        for d in gap.rows(answers, replies.DECISIONS)
-        if d["mode"] == "gaps"
+    records = list(gap.rows(answers, replies.DECISIONS))
+    row_ids = {
+        (r["rank"], r["face"]): i for i, r in enumerate(records) if r["mode"] == "gaps"
     }
+    live = {}
+    dec = {(d["rank"], d["face"]): d for d in records if d["mode"] == "gaps"}
     stats = Counter()
     with ZipFile(gap.file(print_, "print.zip")) as media:
         for e in sample:
@@ -82,6 +84,10 @@ def boundaries(app, pin):
                 ]
                 result = app.submit(p, "answer", q, layout="spaces")
                 examples.typed_check(result)
+                assert audit.equal(result.source, prior["p"]) and audit.equal(
+                    result.question, prior["q"]
+                )
+                live[row_ids[key]] = audit.quotation(result)
                 ans = prior["reply"]
                 stop = result.report["writing"]["stop"] == ans["stop"]
                 bounds = result.report["bounds"] == ans["interval"]
@@ -98,7 +104,8 @@ def boundaries(app, pin):
                     )
                 )
     assert stats["scheduled"] == 12
-    return dict(pass_all=stats["same"] == 12, counts=stats)
+    verified = audit.spaced(app, paper, records, live)
+    return dict(pass_all=stats["same"] == 12, counts=stats, shape=verified)
 
 
 def calculations(app, pin):
@@ -110,11 +117,11 @@ def calculations(app, pin):
     assert calls["panel"] == open_["panel"]
     from equisymbol.glyph_studio import profile
 
-    index = {
-        (d["key"], d["view"]): d
-        for d in calc.rows(calls, emit.REPLIES)
-        if d["model"] == "trained"
-    }
+    cameras = calc.read("observe", calls["observe"])
+    records = [d for d in calc.rows(calls, emit.REPLIES) if d["model"] == "trained"]
+    row_ids = {(r["key"], r["view"]): i for i, r in enumerate(records)}
+    live = {k: {} for k in ("work", "number")}
+    index = {(d["key"], d["view"]): d for d in records}
     tasks = list(first(calc.rows(data, panel.QUESTIONS), "corpus"))
     assert len(tasks) == 6 and len(index) == 1800
     stats = {k: Counter() for k in ("work", "number")}
@@ -137,7 +144,9 @@ def calculations(app, pin):
                     )
                     reply = app.submit(field, k)
                     assert reply.report["parameters"] == profile.WRITING[k]
-                    examples.typed_check(reply)
+                    assert audit.equal(reply.source, prior["packet"])
+                    audit.check_ink(reply, cnt)
+                    live[k][row_ids[d["key"], view]] = audit.written(reply)
                     issued = reply.report["writing"]
                     ans = prior["answers"][k]
                     stop = issued["stop"] == ans["stop"]
@@ -159,7 +168,11 @@ def calculations(app, pin):
                         )
                     )
     assert all(v["scheduled"] == 12 for v in stats.values())
-    return dict(pass_all=all(v["same"] == 12 for v in stats.values()), counts=stats)
+    return dict(
+        pass_all=all(v["same"] == 12 for v in stats.values()),
+        counts=stats,
+        shape=audit.arithmetic(app, cameras, records, live),
+    )
 
 
 def illustrations(app, pin):
@@ -180,6 +193,7 @@ def illustrations(app, pin):
     rows = capture.inputs()
     assert len(photos) == 1782 and len(answers) == 1188
     drifts = []
+    live = {}
     for kind, cnt in stats.items():
         with compose.archive(
             marks.SOURCE, "two" if kind == "two" else "four.zip"
@@ -231,6 +245,21 @@ def illustrations(app, pin):
                             list(x) if x else None for x in t["picture"]["cuts"]
                         ] == record["cuts"]
                         choice = t["writing"]["decision"]
+                        assert audit.equal(z.source, ref["source"]) and audit.equal(
+                            z.question, ref["question"]
+                        )
+                        active = choice["index"]
+                        place = record["positions"][active]
+                        assert t["bounds"] == [place, place + 1] and t["writing"][
+                            "intervals"
+                        ] == [t["bounds"]]
+                        assert z.reply.eqr == z.citation.eqr
+                        live[i, view, j] = (
+                            (active,),
+                            place,
+                            audit.output(z.reply),
+                            t["writing"]["stop"],
+                        )
                         numeric = max(
                             abs(a - b)
                             for a, b in zip(
@@ -262,4 +291,5 @@ def illustrations(app, pin):
         pass_all=all(v["same"] == 8 for v in stats.values()),
         counts=stats,
         max_logit_difference=max(drifts),
+        shape=audit.drawings(app, doc, answers, live),
     )

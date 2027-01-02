@@ -53,6 +53,16 @@ def main(spaces, numbers, marks):
         c.check(drawings.path("check"), marks),
         s.S / "replay.py",
         s.S / "trial.py",
+        s.S / "individual.py",
+        "tests/test_studio_shapes.py",
+        c.check(
+            s.P / "reopening.md",
+            "c82c55bad2ce76d1116c41ee4b66b0d1c7a112868b2daced23c596c3fa93e7d1",
+        ),
+        "research/reading_spaces/replies.py",
+        "research/answer_runs/emit.py",
+        "research/written_numbers/emit.py",
+        "research/marked_paragraphs/observe.py",
         s.APP / "profile.py",
         s.APP / "__init__.py",
         s.APP / "__main__.py",
@@ -125,6 +135,8 @@ def main(spaces, numbers, marks):
         calculation=work,
         web=web,
         replay=complete,
+        schedule_replay=replay.audit.accepted(private),
+        initial_attempt="fa69d461342fb94cc43222f4a77ce83ffee8a0fd6f5bc44259e6a3d8b3167904",
     )
 
 
