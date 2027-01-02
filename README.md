@@ -14,7 +14,7 @@ It quoted **38 of 48** exact answers from [museum website screenshots](evidence/
 
 **[Glyph Studio · 字形工作台](docs/illustrated.md)** · [An entire illustrated line](evidence/stream-v1/glyph-studio/trial/en-0.png) · [Saved answer](evidence/stream-v1/glyph-studio/trial/en-0-answer-0.eqr) · [On the workstation](evidence/stream-v1/illustrated-port/)
 
-Run `ilm-glyph-studio` on the training workstation. Drop in a notice and ask which sign marks the north gate. The model finds the drawings in the line and returns the selected ink. Save a glyph as the next input, even if it has no character code. You can also type, translate or ask for the steps of a calculation. The installation uses a local Qwen3 4B language model with trained visual components and task-specific weights. It can misread the page, pick the wrong sign or give a plausible but incorrect calculation. Check the original.
+Run `ilm-glyph-studio` on the training workstation. [Quick quote](docs/illustrated.md#read-while-the-gpu-is-in-use) runs on the CPU, including during training. The larger 4B writer loads on demand. Drop in a notice and ask which sign marks the north gate. The model finds the drawings in the line and returns the selected ink. Save a glyph as the next input, even if it has no character code. You can also type, translate or ask for the steps of a calculation. The installation uses a local Qwen3 4B language model with trained visual components and task-specific weights. It can misread the page, pick the wrong sign or give a plausible but incorrect calculation. Check the original.
 
 [![Selecting the sign at the north gate in the installed version](evidence/stream-v1/illustrated-port/installed/en.png)](docs/illustrated.md)
 

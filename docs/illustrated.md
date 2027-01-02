@@ -4,6 +4,14 @@
 
 Open **EquiSymbol Glyph Studio** on the training workstation or run `ilm-glyph-studio`. With the browser open, switch tasks without reloading the full model. Run `ilm-glyph-studio --no-open` to print a local address instead. Close the terminal with Ctrl+C when finished. The [lighter web reader](https://lachlan.lazying.art/EquiSymbol/read-page.html) runs separately, without the drawing selector or arithmetic writer.
 
+## Read while the GPU is in use
+
+In **Ask a page** choose **Single column** or the two-column option. Try pasting a paragraph and typing a question. **Quick quote · CPU** returns one interval and the original marks, even when training occupies the GPU. A warning indicates weak support. This reader proposes something even when the answer is missing. In the [workstation check](../evidence/stream-v1/ready-studio/), 11 of 48 questions on exchanged screenshots received no warning. Check the highlighted location before using the answer.
+
+Use **Find a quotation · 4B** to request the larger writer. It can decline. It loads once on the first request that needs it. If the GPU is busy, the text and images stay on the form so you can still ask for a quick quotation. The window was available in 1.4 seconds with the GPU locked. The first 4B question with the GPU free took 39.0 seconds including loading. The command line for an individual question still uses the original writer.
+
+[![The two reading buttons and a date with its source](../evidence/stream-v1/ready-studio/en.png)](../evidence/stream-v1/ready-studio/en.png)
+
 ## Ask about a whole picture
 
 1. Open [the English gate notice](../evidence/stream-v1/glyph-studio/camera/en-0.png) and save the original PNG. In **Ask a page** drop it in **Passage**. Choose **Find a drawing · Latin print**. Ask *What is the seal at the north gate?*
@@ -43,6 +51,10 @@ ilm-glyph-studio --mode work --out books \
 The installed model returned `12*8=96; 96-27=69 | 69` and stopped. This is a question written for the example. In a [larger comparison](../evidence/stream-v1/written-numbers/), 142 of 400 pictured problems with changed numbers still had incorrect final answers with the step writer.
 
 ## 用整张图片提问
+
+在“页面问答”下选择单栏或双栏，再点**快速摘录 · CPU**。训练占用显卡时也能提问、保存并重新打开字形流。它总会摘取一段话。把页面换成无关截图后，48 道题里有 11 道仍未触发警告，请核对原图。需要较大模型时点**查找引文 · 4B**，首次加载可能要等约一分钟。显卡忙时会保留输入。
+
+[查看中文界面的实际回答](../evidence/stream-v1/ready-studio/zh.png)
 
 在训练工作站打开 **EquiSymbol 字形工作台**，或运行 `ilm-glyph-studio`。可以直接输入正文和问题，也能粘贴截图、打开字形流、读入本模型的词元编号。无需上传图片。
 
