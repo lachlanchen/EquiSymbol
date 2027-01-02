@@ -1,0 +1,34 @@
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.offer .go {
+  width: auto;
+  flex: 1 1 10.8rem;
+  gap: 0.45rem;
+  text-align: start;
+}
+.offer #quick {
+  background: var(--soft);
+  color: var(--deep);
+  border: 1px solid #bed8d0;
+}
+.offer #quick:not(:disabled):hover {
+  background: #cde7dc;
+}
+#courseNote {
+  margin: 0.68rem 0 0;
+}
+.originTag {
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 440px) {
+  .offer .go {
+    flex-basis: 100%;
+    padding: 0.78rem 0.9rem;
+  }
+}
