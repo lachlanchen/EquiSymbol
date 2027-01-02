@@ -6,8 +6,8 @@ root="$(dirname "$(dirname "$(readlink -f "$0")")")"
 export ILM_CALLER_DIRECTORY="$PWD"
 # A release linked inside a training checkout must share the same advisory lock.
 case "$root" in
-    */.local/stream-v1/illustrated-port/edition)
-        source_root="${root%/.local/stream-v1/illustrated-port/edition}"
+    */.local/stream-v1/illustrated-port/edition|*/.local/stream-v1/field-bundle/edition)
+        source_root="${root%/.local/stream-v1/*/edition}"
         if [[ -z "${EQUISYMBOL_ILM_ROOT:-}" ]]; then
             for path in "$(dirname "$source_root")" "$(dirname "$source_root")/ImagizedLanguageModel"; do
                 if [[ -f "$path/docs/first-imagized-language-model-goal.md" ]]; then
