@@ -49,10 +49,13 @@ def check(result, ref, key):
         import json
 
         saved = json.loads(s.prior(ref, trace))
+        # The cursor returns a list of tuples. Compare both reports on the
+        # public JSON wire, which represents each half-open pair as an array.
+        writing = json.loads(json.dumps(result.report["writing"], allow_nan=False))
         for field in ("status", "bounds", "writing"):
             if field == "writing":
                 for sub in ("stop", "intervals", "glyphs", "matches"):
-                    assert saved[field][sub] == result.report[field][sub]
+                    assert saved[field][sub] == writing[sub], (key, sub)
                 assert [v["action"] for v in saved[field]["steps"]] == [
                     v["action"] for v in result.report[field]["steps"]
                 ]
