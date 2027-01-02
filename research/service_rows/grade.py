@@ -123,7 +123,7 @@ def evaluate(rec, task, page, same):
         if view == "screen":
             points, part = geometry(block, trace["picture"]["cuts"], bounds)
         else:
-            assert block == task["task"]["page"]
+            assert block == task["task"]["page"].replace("\n", " ")
             points, part = [], []
         if not absent:
             cell = page["rows"][k][role]
@@ -147,7 +147,8 @@ def evaluate(rec, task, page, same):
                 )
             else:
                 a, b = task["expected"]
-                assert block[a:b] == gold
+                assert task["task"]["page"][a:b] == gold
+                assert block[a:b] == gold.replace("\n", " ")
                 where = bounds is not None and [a, b] == list(bounds)
                 spans = panel.transcribe(page)[1]
                 wrong = bounds is not None and any(
@@ -227,7 +228,11 @@ def replay(rows, jobs, pages, z):
                 assert len(pair) == len(rec["text"][role])
                 audited[role] += 1
             a = get(ids["input"])
-            assert rec["text"]["question"] == q["task"]["question"]
+            assert rec["text"]["question"] == q["task"]["question"].replace("？", "?")
+            if rec["text"]["question"] != q["task"]["question"]:
+                audited["punctuation"] += 1
+            if q["view"] == "typed" and rec["text"]["input"] != q["task"]["page"]:
+                audited["separators"] += 1
             for key, label_ in (
                 ("input", "input"),
                 ("question", "question"),

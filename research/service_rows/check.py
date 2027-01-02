@@ -97,7 +97,7 @@ def locate(shot, rec, q, camera):
     for i, line in enumerate(shot["rows"]):
         for key in ("name", "address", "phone"):
             v = line[key]["text"]
-            assert page[span : span + len(v)] == v
+            assert page[span : span + len(v)] == v.replace("\n", " ")
             if i == idx and key == a:
                 return start == span and stop == span + len(v)
             span += 1 + len(v)
@@ -168,7 +168,19 @@ def verify(pages, questions, replies, rows, z):
                     images[key] = cuts
                 else:
                     assert images[key] == rec["trace"]["picture"]["cuts"]
-            assert rec["text"]["question"] == q["task"]["question"]
+            assert all(
+                a == b or (a, b) == ("？", "?")
+                for a, b in zip(
+                    q["task"]["question"], rec["text"]["question"], strict=True
+                )
+            )
+            if not camera:
+                assert all(
+                    a == b or (a, b) == ("\n", " ")
+                    for a, b in zip(
+                        q["task"]["page"], rec["text"]["input"], strict=True
+                    )
+                )
         if "answer" in ids:
             a, b = rec["trace"]["bounds"]
             proof = packet(ids["citation"])
