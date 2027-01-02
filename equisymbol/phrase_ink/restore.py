@@ -96,6 +96,7 @@ def restore(abc, seed=30270306, device="cuda", root=a.DIRECTORY):
     net.geometry()
     net.reset_delta()
     loaded = set()
+    physical = 0
     with ExitStack() as stack:
         files = {
             n: stack.enter_context(
@@ -105,12 +106,14 @@ def restore(abc, seed=30270306, device="cuda", root=a.DIRECTORY):
         }
 
         def get(k):
+            nonlocal physical
             if k in loaded:
                 raise ValueError("Repeated base address")
             loaded.add(k)
             row = files[names[k]].get_tensor(k)
             if row.dtype != torch.bfloat16:
                 raise ValueError("Expected bfloat16 parameters")
+            physical += row.numel() * row.element_size()
             return row
 
         assign(net, abc, device, get("model.embed_tokens.weight"))
@@ -133,9 +136,13 @@ def restore(abc, seed=30270306, device="cuda", root=a.DIRECTORY):
                 if pos != len(tgt):
                     raise ValueError("Unassigned rows")
         net.output.copy_(get("model.norm.weight"))
+    # The pin's index reports 655,360 extra bytes. Use the actual tensor
+    # shapes in the authenticated shards, and verify the metadata separately.
     if (
         loaded != names.keys()
-        or net.count()["base"] * 2 != manifest["metadata"]["total_size"]
+        or physical != 8044936192
+        or net.count()["base"] * 2 != physical
+        or manifest["metadata"]["total_size"] - physical != 655360
     ):
         raise ValueError("Unassigned checkpoint weights")
     return net.eval()
