@@ -12,6 +12,10 @@ It quoted **38 of 48** exact answers from [museum website screenshots](evidence/
 
 [![The morning meeting place in Traditional Chinese, with the original ink, the reading and the location on the page](evidence/stream-v1/coherent-reading/examples/desktop-tc.png)](https://lachlan.lazying.art/EquiSymbol/read-page.html)
 
+**[Local 4B reader and writer](docs/read-write.md)** · [A Chinese question about an English image](evidence/stream-v1/answer-runs/examples/desktop-cross.png) · [Saved answer](evidence/stream-v1/answer-runs/examples/desktop-cross-answer.eqr) · [Training and limits](evidence/stream-v1/answer-runs/)
+
+The workstation edition uses one pretrained body with separate updates for answering and translating. On the same pictured questions, learning to quote raised exact answers from 96 to 216 of 256 in English and from 58 to 173 of 256 in Simplified Chinese. A Chinese question on an English page gave the correct English answer in 61 of 96 cases. The reader can decline a question. It still missed 100 of 128 answerable questions on DuReader Checklist.
+
 ### What each component contributes
 
 **[Read Traditional Chinese · 讀繁體](https://lachlan.lazying.art/EquiSymbol/read-traditional.html)** · [How the two forms share one key](evidence/stream-v1/script-twins/) · [Phone view](evidence/stream-v1/script-twins/examples/phone-zh.png)
