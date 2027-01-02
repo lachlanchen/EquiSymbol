@@ -278,3 +278,59 @@ def test_weight_by_sampled_software_families():
     assert x["free"]["fields"]["mean"] == 0
     v = x["frozen"]["fields"]
     assert v["mean"] == 0.25 and v["ci"] == [0, 1]
+
+
+def test_audit_order_and_bootstrap_match():
+    from research.local_glyphs import audit, grade
+    from research.ink_translation.grade import measures
+
+    fixture = "%s and %% %d, %s."
+    expected = "有 %% %d / %s %s！"
+    assert audit.carve(fixture, [], {})[0] == ["%s", "%d", "%s"]
+    for method in ["", expected, fixture, "有 漢字", " 有 %% %d / %s %s!"]:
+        assert audit.chrf(method, expected) == pytest.approx(
+            measures(method, expected)["order"]
+        )
+    row = dict(
+        group="turned",
+        stop="eos",
+        display="有 %% "
+        + symbols.OPAQUE
+        + " / "
+        + symbols.OPAQUE
+        + " "
+        + symbols.OPAQUE
+        + "！",
+        hidden=[[v, v] for v in "cbc"],
+    )
+    shapes = list("abcdefgh")
+    assert not audit.recount(row, fixture, expected, shapes)[1]
+    row["hidden"][-1] = ["b", "b"]
+    assert audit.recount(row, fixture, expected, shapes)[1] == 1
+
+    def method(k):
+        return dict(
+            status="eos", drawings=0, wanted=0, **dict.fromkeys(grade.FIELDS, k)
+        )
+
+    trials = [
+        dict(
+            id=j,
+            family=k,
+            changed=False,
+            repeated=True,
+            distinct=1,
+            recovered=True,
+            methods=dict(
+                frame=method(1), free=method(1), frozen=method(float(k == "a"))
+            ),
+        )
+        for j, k in enumerate("aaab")
+    ]
+    panel = grade.panel(trials)
+    vals = {
+        (x["id"], k): [z["fields"]] * 5 for x in trials for k, z in x["methods"].items()
+    }
+    assert (
+        audit.verify_group(4, list(range(4)), vals, dict(enumerate("aaab")), panel) == 0
+    )
