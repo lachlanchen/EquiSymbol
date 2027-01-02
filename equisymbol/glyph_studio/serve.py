@@ -11,8 +11,10 @@ from equisymbol.studio_ink import server
 
 class Interface(server.Interface):
     def send(self, typ, raw):
-        if typ.startswith("text/javascript") and self.server.desk.digest:
-            raw += b"\n" + Path(__file__).with_name("marks.js").read_bytes()
+        if typ.startswith("text/javascript"):
+            raw += b"\n;\n" + Path(__file__).with_name("inline.js").read_bytes()
+            if self.server.desk.digest:
+                raw += b"\n;\n" + Path(__file__).with_name("marks.js").read_bytes()
         return super().send(typ, raw)
 
 
