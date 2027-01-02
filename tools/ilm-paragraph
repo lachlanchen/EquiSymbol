@@ -1,0 +1,50 @@
+#!/bin/bash
+# One foreground process. The browser never starts a separate inference worker.
+set -euo pipefail
+umask 077
+root="$(dirname "$(dirname "$(readlink -f "$0")")")"
+export ILM_CALLER_DIRECTORY="$PWD"
+# A release linked inside a training checkout must share the same advisory lock.
+case "$root" in
+    */.local/stream-v1/illustrated-port/edition)
+        source_root="${root%/.local/stream-v1/illustrated-port/edition}"
+        if [[ -z "${EQUISYMBOL_ILM_ROOT:-}" ]]; then
+            for path in "$(dirname "$source_root")" "$(dirname "$source_root")/ImagizedLanguageModel"; do
+                if [[ -f "$path/docs/first-imagized-language-model-goal.md" ]]; then
+                    export EQUISYMBOL_ILM_ROOT="$path"
+                    break
+                fi
+            done
+        fi
+        ;;
+esac
+
+export PATH="$HOME/.nvm/versions/node/v22.21.0/bin:$HOME/miniconda3/bin:/usr/local/cuda-13.0/bin:/usr/local/bin:/usr/bin:/bin"
+export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES-0}" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false RAYON_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+unset PYTHONPATH PYTHONHOME WORLD_SIZE LOCAL_RANK
+prefix=()
+if [[ "${1:-}" != "-h" && "${1:-}" != "--help" ]]; then
+    {
+      free -h
+      tmux list-sessions -F '#S' 2>/dev/null | grep -Ei '^(ilm|equisymbol|radial)' || :
+      ps -e -o pid=,comm= | awk '$2 ~ /^(python|lean|Xvfb|x11vnc|websockify|qemu)/ { print $1 }' | while read -r pid; do
+        case "$(readlink "/proc/$pid/cwd" || :)" in
+          "$root"*|"$HOME"/ProjectsLFS/ImagizedLanguageModel*) echo "project $pid $(cat "/proc/$pid/comm" 2>/dev/null || :)" ;;
+        esac
+      done
+      echo "Desktop ports in use $(ss -lntH | awk '{print $4}' | grep -Ec ':(59|60|61)..$' || :)"
+    } >&2
+    prefix=(systemd-run --quiet --user --scope -p MemoryMax=14G -p CPUQuota=100% -p MemorySwapMax=0)
+fi
+driver=()
+if [[ -x "$HOME/.local/bin/with-current-nvidia" ]]; then
+    driver=("$HOME/.local/bin/with-current-nvidia")
+fi
+exec "${prefix[@]}" "${driver[@]}" taskset -c 10 "$HOME/miniconda3/bin/python" -uIB -c 'import site,sys
+sys.path.insert(sys.path.index(site.getsitepackages()[0]),site.getusersitepackages())
+sys.path.insert(0,sys.argv.pop(1))
+sys.argv[0]="ilm-paragraph"
+from equisymbol.mixed_quotes.__main__ import main
+sys.exit(main())' "$root" "$@"
