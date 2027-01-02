@@ -53,12 +53,17 @@ def main(pin):
     issued, quick = installed.load_trial(final["installed"])
     W.mkdir(mode=0o700, exist_ok=True)
     assert not W.stat().st_mode & 0o077
-    root = (W / "edition").resolve()
+    root = Path(W / "edition").absolute()
+    assert root.resolve() == root and not root.is_symlink()
     if root.exists():
         # Never replace an existing edition during a check.
         doc = create.port.verify(root, external=False)
-        for name, row in create.table(create.ROOT, pin).items():
-            assert create.BASE.identify(root / name) == row
+        spec, previous = create.port.inventory(create.READER)
+        assert previous == create.PRIOR
+        extra = create.table(create.ROOT, pin)
+        assert not extra.keys() & spec["files"].keys()
+        spec["files"].update(extra)
+        assert create.port.inventory(root)[0] == spec
     else:
         doc = create.create(root, pin)
     package = isolated(root, doc["sha256"])
