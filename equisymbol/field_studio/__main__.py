@@ -1,4 +1,4 @@
-"""Start the local studio or a single terminal request."""
+"""Start the local studio or process one or more terminal requests."""
 
 from contextlib import contextmanager
 import argparse
@@ -47,6 +47,7 @@ def options(argv, features):
             )
     selected, rest = choices.parse_known_args(argv)
     if "--help" in rest or "-h" in rest:
+        print("Batch mode    --batch JOBS.jsonl --out NEW_DIR    Use - for stdin.")
         print(choices.format_help())
     page, q, base = original.parse(rest)
     action = selected.action
@@ -106,6 +107,10 @@ def display(engine, args):
 
 def main(argv=None, *, features=release.ACTIVE, factory=None):
     args = list(sys.argv[1:] if argv is None else argv)
+    if any(v == "--batch" or v.startswith("--batch=") for v in args):
+        from . import batch
+
+        return batch.main(args, features, factory, opened)
     original, action, page, q, opt = options(args, features)
     with original.workspace(page, q, opt) as (p, query):
         if p is not None and not action:
