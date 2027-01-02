@@ -60,3 +60,51 @@ def test_cannot_join_two_unrelated_spans():
     other.advance(6)
     assert candidate.intervals() == other.intervals()
     assert other.options().tolist() == [0, 4]
+
+
+def test_excluded_picture_is_a_boundary():
+    p = ((), (2,), (3,), (2, 3))
+    d = Page(p, {v: k for k, v in enumerate(p)}, (2, 1, 3, 2, 1), barrier=1)
+    v = d.cursor()
+    assert list(v.options()) == [0, 1, 2]
+    v.advance(1)
+    assert list(v.options()) == [0] and v.intervals() == [(0, 1), (3, 4)]
+    with pytest.raises(ValueError):
+        v.advance(2)
+    assert v.intervals() == [(0, 1), (3, 4)]
+    assert list(
+        Page(p, {v: k for k, v in enumerate(p)}, (1, 1), barrier=1).cursor().options()
+    ) == [0]
+
+
+def test_real_projection():
+    from pathlib import Path
+    from equisymbol.answer_runs.tape import Tape, BARRIER
+    from equisymbol.phrase_ink.alphabet import DIRECTORY
+
+    home = Path(".local/stream-v1")
+    if (
+        not (home / "phrase-ink/alphabet.json").is_file()
+        or not (DIRECTORY / "tokenizer.json").is_file()
+    ):
+        pytest.skip("requires pinned assets")
+    r = Tape.load(home)
+    assert (
+        list(r.abc.seeds[r.abc.suffix[1]])
+        == r.bpe.encode("\n", add_special_tokens=False).ids
+    )
+    for text in (
+        "The time is now 9.15 on Tuesday.",
+        "读书会周五在哪里？",
+        "𠀀 <|im_end|>",
+        "欢迎来到 New York   ！",
+    ):
+        m = r.material(text)
+        ids = r.compress(m)
+        assert min(ids) > 0 and max(ids) < r.abc.count
+        if BARRIER not in m:
+            assert r.observed(r.ink.packet(m)) == m
+        if "𠀀" in text:
+            assert BARRIER in m
+        e = r.example(m, r.material("where?"))
+        assert e.within and e.left == len(ids)

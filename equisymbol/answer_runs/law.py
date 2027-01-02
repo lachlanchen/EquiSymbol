@@ -8,7 +8,7 @@ import numpy as np
 
 
 class Page:
-    def __init__(self, paths, indices, page, limit=16):
+    def __init__(self, paths, indices, page, limit=16, *, barrier=None):
         self.page = tuple(page)
         self.paths = paths
         if not self.page or paths[0] or limit < 1:
@@ -17,10 +17,12 @@ class Page:
         for i in range(len(self.page)):
             valid = []
             for n in range(1, min(len(self.page) - i, limit) + 1):
+                if barrier is not None and self.page[i + n - 1] == barrier:
+                    break
                 k = indices.get(self.page[i : i + n])
                 if k:
                     valid.append(k)
-            if not valid or len(paths[valid[0]]) != 1:
+            if self.page[i] != barrier and (not valid or len(paths[valid[0]]) != 1):
                 raise ValueError("All cells require single-glyph actions")
             self.offers.append(tuple(valid))
         self.offers.append(())
