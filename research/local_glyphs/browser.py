@@ -337,7 +337,16 @@ def main(pin, writer, addon):
                     print(key, checks[key], flush=True)
                     if not mobile:
                         rows = list(held(pg, studio, original, images))
-                    assert not errors and all(x.startswith(url) for x in traffic)
+                    # Newly attached drawings load from in-memory object URLs on this origin.
+                    local_blob = "blob:" + url
+                    assert not errors and all(
+                        x.startswith((url, local_blob)) for x in traffic
+                    )
+                    print(
+                        "Local attachments",
+                        sum(u.startswith(local_blob) for u in traffic),
+                        flush=True,
+                    )
                     context.close()
             finally:
                 client.close()
