@@ -3,7 +3,7 @@
 import sys
 from time import perf_counter
 import torch
-from safetensors.torch import save
+from safetensors.torch import save, load_file
 from research.printed_lines.learning import code
 from research.open_reading import course, study as old, reader as parent
 from research.open_reading.reader import (
@@ -11,26 +11,33 @@ from research.open_reading.reader import (
     HISTORY,
     STEPS,
     Lessons,
-    initialize,
     reload,
     opt,
 )
 from . import study as s
 from .study import c
 from .loss import train
+from . import initial as start
 
 
-def main(pin):
-    assert pin == s.FIT
+def main(pin, *, control=False):
+    tag = "control" if control else "fit"
+    prefix = "control." if control else ""
+    output, history = prefix + WEIGHTS, prefix + HISTORY
     t, b = s.begin(
-        "fit",
+        tag,
         s.R / "fit.py",
+        s.R / "control.py",
+        s.R / "initial.py",
+        s.path("initial"),
+        c.check(s.A / "initialization.md", start.RULE),
         s.R / "loss.py",
         "tests/test_row_choices.py",
-        c.check(old.path("reader"), pin),
+        c.check(old.path("reader"), s.FIT),
         gpu=True,
     )
-    base = old.read("reader", pin)
+    fixed = s.follow("initial", pin)
+    base = old.read("reader", s.FIT)
     c.verify(base["bindings"])
     b.update(base["bindings"])
     b.update(
@@ -52,14 +59,18 @@ def main(pin):
     board = old.energy.energy()
     doc = old.read("course", base["course"])
     lexicon = c.read(old.file(doc, course.TRIE))
-    net, source = initialize(lexicon["lookup"])
+    net = parent.deep(len(lexicon["keys"]))
+    net.load_state_dict(load_file(s.file(fixed, start.FILE)), strict=True)
+    net.cuda().train()
+    source = fixed["source"]
     inv = net.inventory()
     initial = code(net)
     print("initialized", inv, source["similarity"], flush=True)
     trials = Lessons(doc)
     print(trials.description, flush=True)
-    assert initial == base["initial"] and inv == base["inventory"]
+    assert initial == fixed["initial"] and inv == base["inventory"]
     assert trials.description == base["schedule"] and STEPS == 4
+    run = opt.train if control else train
     adam = opt.optimizer(net)
     torch.manual_seed(old.SEED + 5)
     count = len(trials.plan)
@@ -68,7 +79,7 @@ def main(pin):
     outputs = []
     epochs = []
     for i in range(count):
-        row = train(net, adam, trials[i], i + 1, count, 0.0)
+        row = run(net, adam, trials[i], i + 1, count, 0.0)
         block.add_(row)
         if (i + 1) % 512 == 0 or (i + 1) % trials.steps == 0:
             values = block.cpu()
@@ -105,16 +116,20 @@ def main(pin):
         }
     )
     files = {
-        WEIGHTS: c.install(s.W / WEIGHTS, lambda f: f.write(raw)),
-        HISTORY: c.rows(s.W / HISTORY, outputs),
+        output: c.install(s.W / output, lambda f: f.write(raw)),
+        history: c.rows(s.W / history, outputs),
     }
-    replay = reload(net, s.file(dict(files=files), WEIGHTS).read_bytes(), trials[0])
+    replay = reload(net, s.file(dict(files=files), output).read_bytes(), trials[0])
+    assert c.digest(net.book.codes.cpu().numpy().tobytes()) == fixed["codes"]
     s.finish(
-        "fit",
+        tag,
         t,
         b,
         board=board,
-        parent=pin,
+        parent=s.FIT,
+        start=pin,
+        weights=output,
+        codes=fixed["codes"],
         course=base["course"],
         reservation=doc["reservation"],
         files=files,
