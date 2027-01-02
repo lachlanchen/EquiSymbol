@@ -108,3 +108,43 @@ def test_real_projection():
             assert BARRIER in m
         e = r.example(m, r.material("where?"))
         assert e.within and e.left == len(ids)
+
+
+def test_decision_subset_and_ties():
+    from equisymbol.answer_runs.decoder import Writer
+    from types import SimpleNamespace
+    from itertools import product
+    import numpy as np
+
+    paths = ((), (2,), (3,), (4,), (2, 3))
+    doc = Page(paths, {k: i for i, k in enumerate(paths)}, (2, 3, 2))
+    pen = Writer(SimpleNamespace(abc=SimpleNamespace(paths=paths)), None)
+    for r in product((-1, 0, 1), repeat=len(paths)):
+        for room in (1, 2):
+            cur = doc.cursor()
+            a = pen.select(r, room)
+            b = pen.select(r, room, cur)
+            ok = [k for k in cur.options() if len(paths[k]) <= room]
+            w = np.exp(np.array(r, dtype=float))
+            assert b["action"] == max(ok, key=lambda k: r[k])
+            assert b["probability"] == pytest.approx(w[b["action"]] / w[ok].sum())
+            assert (a["action"] == b["action"]) == (a["action"] in ok)
+            if not a["action"]:
+                assert not b["action"]
+
+
+def test_count_no_implicit_refusal():
+    from research.answer_runs.grade import grade_line
+
+    for ans in (None, dict(status="limit", text="")):
+        v = grade_line(ans, [], False, "en", "trained_page")
+        assert not v["ok"] and v["unavailable"]
+    assert grade_line(
+        dict(status="declined", text=""), [], False, "zh", "trained_free"
+    )["ok"]
+    assert grade_line(
+        dict(status="answer", text="blue"), ["the blue"], True, "en", "trained_page"
+    )["ok"]
+    assert not grade_line(
+        dict(status="answer", text="blue"), [], False, "en", "trained_page"
+    )["ok"]
