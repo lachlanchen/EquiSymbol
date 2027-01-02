@@ -54,13 +54,16 @@ def main(previous):
     meter = preflight.earlier.s.earlier.energy.energy()
     started = perf_counter()
     tok = tokenizer()
-    net = Qwen3ForCausalLM.from_pretrained(
-        a.DIRECTORY,
-        local_files_only=True,
-        dtype=torch.bfloat16,
-        device_map={"": "cuda:0"},
-        attn_implementation="sdpa",
-    ).eval()
+    net = (
+        Qwen3ForCausalLM.from_pretrained(
+            a.DIRECTORY,
+            local_files_only=True,
+            dtype=torch.bfloat16,
+            attn_implementation="sdpa",
+        )
+        .cuda()
+        .eval()
+    )
     assert (
         tuple(net.generation_config.eos_token_id) == EOS
         and net.generation_config.pad_token_id == PAD
