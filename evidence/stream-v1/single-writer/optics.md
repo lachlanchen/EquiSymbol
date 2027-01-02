@@ -1,0 +1,7 @@
+# Where did the four changed pictures diverge?
+
+In the [single-writer replay](README.md), all four picture translation files differed at the input to the writer. Three of four typed translations changed at fixed input. Those are separate findings.
+
+Test the optical explanation on the same first four and report the scale on every typeset and screen case from the earlier [ink translation study](../ink-translation/). This is a retrospective diagnostic. Require a fresh read of each original PNG with the earlier base camera to match the archived packet or recorded failure. Require the installed camera to match the single-writer input on each of the four cases. Compare the original crop sequence and the proposed reading, complete paired packet, model input runs, and English visible mark errors against the original typed source. Count failed cases as missing the complete page. Include exact change counts for the first four only and report the two complete collections separately.
+
+Read no target translations and run no language generator. No changes to apparatus, earlier grades or defaults. One CPU, 4 GiB of RAM, no swap, ten minutes and 64 MiB of additional storage with 48 GiB free. Publish aggregate counts and the private record digest. If the input readings really differ, keep that qualification on cross-version comparisons. If identical, trace any change to the packet or call site.
