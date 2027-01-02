@@ -4,6 +4,20 @@ set -euo pipefail
 umask 077
 root="$(dirname "$(dirname "$(readlink -f "$0")")")"
 export ILM_CALLER_DIRECTORY="$PWD"
+# A release linked inside a training checkout must share the same advisory lock.
+case "$root" in
+    */.local/stream-v1/illustrated-port/edition)
+        source_root="${root%/.local/stream-v1/illustrated-port/edition}"
+        if [[ -z "${EQUISYMBOL_ILM_ROOT:-}" ]]; then
+            for path in "$(dirname "$source_root")" "$(dirname "$source_root")/ImagizedLanguageModel"; do
+                if [[ -f "$path/docs/first-imagized-language-model-goal.md" ]]; then
+                    export EQUISYMBOL_ILM_ROOT="$path"
+                    break
+                fi
+            done
+        fi
+        ;;
+esac
 
 export PATH="$HOME/.nvm/versions/node/v22.21.0/bin:$HOME/miniconda3/bin:/usr/local/cuda-13.0/bin:/usr/local/bin:/usr/bin:/bin"
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES-0}" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
@@ -31,6 +45,6 @@ fi
 exec "${prefix[@]}" "${driver[@]}" taskset -c 10 "$HOME/miniconda3/bin/python" -uIB -c 'import site,sys
 sys.path.insert(sys.path.index(site.getsitepackages()[0]),site.getusersitepackages())
 sys.path.insert(0,sys.argv.pop(1))
-sys.argv[0]="ilm-unified"
+sys.argv[0]="ilm-glyph-studio"
 from equisymbol.glyph_studio.__main__ import main
 sys.exit(main())' "$root" "$@"

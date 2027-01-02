@@ -1,6 +1,9 @@
 """One optional launcher for the current set of fitted visual decisions."""
 
 import argparse
+from contextlib import contextmanager
+from pathlib import Path
+import os
 import json
 import sys
 
@@ -30,8 +33,32 @@ def parse(argv):
     return p, q, base
 
 
+@contextmanager
+def workspace(page, question, opt):
+    """Resolve input files for the caller and the fallback GPU lock for the installation."""
+    here = Path.cwd()
+
+    def absolute(value):
+        return here / value if isinstance(value, Path) else value
+
+    p, q = absolute(page), absolute(question)
+    opt.out = absolute(opt.out)
+    if opt.drawing:
+        opt.drawing = [absolute(f) for f in opt.drawing]
+    try:
+        os.chdir(Path(__file__).resolve().parents[2])
+        yield p, q
+    finally:
+        os.chdir(here)
+
+
 def main(argv=None):
     p, q, opt = parse(sys.argv[1:] if argv is None else argv)
+    with workspace(p, q, opt) as (p, q):
+        return run(p, q, opt)
+
+
+def run(p, q, opt):
     try:
         from equisymbol.studio_ink.strip import with_drawings
         from . import session
