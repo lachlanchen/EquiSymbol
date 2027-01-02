@@ -52,6 +52,7 @@ def response(raw, source, signature):
     # only as a local shape. Preserve both readings in the record.
     stats = dict(
         bounds=[a, b],
+        branch="span",
         parameters=signature,
         runs=raw["runs"],
         model_positions=raw["steps"],
