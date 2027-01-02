@@ -185,3 +185,39 @@ def test_field_boundary_escapes_and_count():
         symbols.localize(" ".join("{" + str(i) + "}" for i in range(9)))
     with pytest.raises(ValueError):
         symbols.localize("Q " + symbols.OPAQUE)
+
+
+def test_grouped_teacher_feedback_and_frozen_base(tmp_path):
+    from research.local_glyphs import course, fit
+    from safetensors.torch import save_file
+
+    ink, en, net = system()
+    records = [
+        {"source": "File %s.", "target": "<%s>"},
+        {"source": "Add %s and %d", "target": "%d %s"},
+    ]
+    data = [course.convert(en, ink, r) for r in records]
+    assert data[1].source[-3:] == (en.size + 1, 2, en.size)
+    assert data[1].target == (A + 1, 2, A, 1)
+    seq = list(course.sequence(data, True))
+    assert seq == list(course.sequence(data, True))
+    for epoch in range(3):
+        assert sorted(j for a in seq if a["epoch"] == epoch for j in a["rows"]) == [
+            0,
+            1,
+        ]
+    initial = [x.clone() for x in net.parameters()]
+    for name, tbl in fit.setup(net).items():
+        old = fit.signature(tbl)
+        op = fit.optimizer(tbl)
+        for block in seq:
+            inp = course.batch(data, block, "cpu")
+            values = fit.step(net, tbl, op, inp, 1)
+            assert torch.isfinite(values).all()
+        assert fit.signature(tbl) != old
+        assert all(
+            torch.equal(p, z) for p, z in zip(net.parameters(), initial, strict=True)
+        )
+        f = tmp_path / (name + ".safetensors")
+        save_file(tbl.state_dict(), str(f))
+        assert fit.signature(fit.restore(net, name, f)) == fit.signature(tbl)
