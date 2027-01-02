@@ -246,15 +246,23 @@ def core(pg, doc, extended):
         assert tr["extended"] == e["changed"]
         a = e["reply"]
         same = (a["packet"], a["quote"], a["stop"], a["interval"], a["status"]) == (
-            tr["reply_sha256"],
-            tr["citation_sha256"],
+            w["generated_sha256"],
+            w["source_cut_sha256"],
             w["stop"],
             tr["bounds"],
             tr["status"],
         )
-        assert same and [m["action"] for m in a["decisions"]] == [
+        # Compare the original encoder to the frozen original bytes. The
+        # browser re-encodes unknown photographs after reading both layers.
+        # Repack that received evidence through the original codec as well.
+        assert same and w["matches"] == a["matches"], (group, i, "writer")
+        assert [m["action"] for m in a["decisions"]] == [
             m["action"] for m in w["steps"]
-        ]
+        ], (group, i, "actions")
+        assert a["packet"] == tr["reply_sha256"], (group, i, "answer bytes")
+        data = res["citation"]
+        repacked = c.digest(earlier.opened(data).eqr) if data else None
+        assert a["quote"] == repacked, (group, i, "citation cells")
         yield dict(
             cohort="earlier",
             group=group,
@@ -266,6 +274,7 @@ def core(pg, doc, extended):
             updated=tr["extended"],
             packet=tr["reply_sha256"],
             same=same,
+            citation_wire_changed=tr["citation_sha256"] != a["quote"],
             **geo,
         )
     assert len(chosen) == 15 and set(chosen.values()) == {4}
@@ -333,6 +342,7 @@ def summary(rows):
     return dict(
         total=len(rows),
         partitions=sum(bool(x["parts"]) for x in rows),
+        citation_wire_changed=sum(x.get("citation_wire_changed", False) for x in rows),
         **{field: sum(x[field] for x in rows) for field in fields},
     )
 
