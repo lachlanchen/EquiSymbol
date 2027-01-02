@@ -1,0 +1,3780 @@
+{
+  "bindings": {
+    "equisymbol/column_reading/__init__.py": "abf516c616a7e48d023086a408e001270293b4e502cd14d1ea0c014d64df7078",
+    "equisymbol/column_reading/partition.py": "d7825d12b9900331de9941f3b1512e81644e17fa58d13c12859338c2606f222a",
+    "equisymbol/column_reading/scan.py": "1c9e419313d69abc7bb9671959ff869bcac0ec1a28623c9bdffc3ed683a9d898",
+    "evidence/stream-v1/column-reading/design.md": "9d65580b7667e8fa014b37a4ad4734eb1ed6a60d2e6589520473ae888380471e",
+    "evidence/stream-v1/column-reading/outputs.json": "995d717b3a8805602e2dcf0743346f817e3bbd209e384552b9d06d5eef4a2903",
+    "evidence/stream-v1/column-reading/protocol.md": "0b6f966a012212634aefa5e786c041cca630779c6f039df5b9134b78a0c6e6de",
+    "research/answer_runs/camera.py": "45bb8fcb9cad8b67c9d3c668814365e21b16ea436ba8a46a503bc742c9960cf7",
+    "research/answer_runs/study.py": "faf24b9948792c1e957e88178e2e9c8a0a999bbd78e23681d69c0d62900e845b",
+    "research/column_reading/__init__.py": "1ae3ec4a572ec1a9c57429f1b64bd07363812cf2b51051472d169944f585e739",
+    "research/column_reading/capture.py": "0aa39c027bc8305833742a1034156f8297260159ad7041a836ad15b7986162eb",
+    "research/column_reading/directory.py": "25dd3c3d4463195450983b0563fc149b5024a398c32f26e448b47c20d54f222e",
+    "research/column_reading/emit.py": "ef22c5a3b74558c11890a9d94f8b8fdb63796cbc788ad5bf9a8deef6d65aa2db",
+    "research/column_reading/grade.py": "d66b059c9f65a8d22d5661442230ec075e665f827e9404b678813d8fb82bc9b2",
+    "research/column_reading/observe.py": "e44521391db806490ece295a52a7cab3f3e4330012f0601bfe143690fc335033",
+    "research/column_reading/project.py": "0eab1a996e110ec57611b5dbffbc49c20656d719232b2b94e9624548b543d869",
+    "research/column_reading/study.py": "1713397c4a8103ebe51b91f2634c0abf971102530cd2ec2033b29953c54af649",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a"
+  },
+  "checked": {
+    "nonspace": 23738,
+    "pictures": 144,
+    "quotations": 1575
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 11.879845,
+    "invocation": "ca3bcbcbc4314fe4a9719bed381a48dd",
+    "memory.max": "8589934592",
+    "memory.peak": "740646912",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 971368,
+    "wall_s": 12.019053872674704
+  },
+  "decision": {
+    "checks": {
+      "exchange": true,
+      "improvement": true,
+      "levels": false,
+      "negative": true,
+      "retention": true
+    },
+    "default": false
+  },
+  "effects": {
+    "page": {
+      "exchanged": {
+        "exact": {
+          "ci": [
+            0.1597222222222222,
+            0.2777777777777778
+          ],
+          "districts": 18,
+          "gain": 31,
+          "items": 144,
+          "loss": 0,
+          "mean": 0.2152777777777778
+        },
+        "located": {
+          "ci": [
+            0.1597222222222222,
+            0.2777777777777778
+          ],
+          "districts": 18,
+          "gain": 31,
+          "items": 144,
+          "loss": 0,
+          "mean": 0.2152777777777778
+        },
+        "refused": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "districts": 18,
+          "gain": 0,
+          "items": 36,
+          "loss": 0,
+          "mean": 0.0
+        }
+      },
+      "original": {
+        "exact": {
+          "ci": [
+            0.125,
+            0.25
+          ],
+          "districts": 18,
+          "gain": 27,
+          "items": 144,
+          "loss": 0,
+          "mean": 0.1875
+        },
+        "located": {
+          "ci": [
+            0.125,
+            0.25
+          ],
+          "districts": 18,
+          "gain": 27,
+          "items": 144,
+          "loss": 0,
+          "mean": 0.1875
+        },
+        "refused": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "districts": 18,
+          "gain": 0,
+          "items": 36,
+          "loss": 0,
+          "mean": 0.0
+        }
+      }
+    },
+    "small": {
+      "exchanged": {
+        "exact": {
+          "ci": [
+            0.0,
+            0.05555555555555555
+          ],
+          "districts": 18,
+          "gain": 5,
+          "items": 144,
+          "loss": 1,
+          "mean": 0.027777777777777776
+        },
+        "located": {
+          "ci": [
+            0.0,
+            0.05555555555555555
+          ],
+          "districts": 18,
+          "gain": 5,
+          "items": 144,
+          "loss": 1,
+          "mean": 0.027777777777777776
+        },
+        "refused": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "districts": 18,
+          "gain": 0,
+          "items": 36,
+          "loss": 0,
+          "mean": 0.0
+        }
+      },
+      "original": {
+        "exact": {
+          "ci": [
+            -0.013888888888888888,
+            0.041666666666666664
+          ],
+          "districts": 18,
+          "gain": 8,
+          "items": 144,
+          "loss": 6,
+          "mean": 0.013888888888888888
+        },
+        "located": {
+          "ci": [
+            -0.013888888888888888,
+            0.041666666666666664
+          ],
+          "districts": 18,
+          "gain": 8,
+          "items": 144,
+          "loss": 6,
+          "mean": 0.013888888888888888
+        },
+        "refused": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "districts": 18,
+          "gain": 0,
+          "items": 36,
+          "loss": 0,
+          "mean": 0.0
+        }
+      }
+    },
+    "support": {
+      "exchanged": {
+        "exact": {
+          "ci": [
+            0.013888888888888888,
+            0.06944444444444445
+          ],
+          "districts": 18,
+          "gain": 6,
+          "items": 144,
+          "loss": 0,
+          "mean": 0.041666666666666664
+        },
+        "located": {
+          "ci": [
+            0.013888888888888888,
+            0.06944444444444445
+          ],
+          "districts": 18,
+          "gain": 6,
+          "items": 144,
+          "loss": 0,
+          "mean": 0.041666666666666664
+        },
+        "refused": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "districts": 18,
+          "gain": 0,
+          "items": 36,
+          "loss": 0,
+          "mean": 0.0
+        }
+      },
+      "original": {
+        "exact": {
+          "ci": [
+            0.0,
+            0.05555555555555555
+          ],
+          "districts": 18,
+          "gain": 8,
+          "items": 144,
+          "loss": 4,
+          "mean": 0.027777777777777776
+        },
+        "located": {
+          "ci": [
+            0.0,
+            0.05555555555555555
+          ],
+          "districts": 18,
+          "gain": 8,
+          "items": 144,
+          "loss": 4,
+          "mean": 0.027777777777777776
+        },
+        "refused": {
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "districts": 18,
+          "gain": 0,
+          "items": 36,
+          "loss": 0,
+          "mean": 0.0
+        }
+      }
+    }
+  },
+  "estimates": {
+    "page": {
+      "exchanged_columns": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 29,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 33,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 30,
+              "exchanged_number": 0,
+              "located": 30,
+              "other": 0,
+              "refused": 3,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 34,
+              "exchanged_number": 0,
+              "located": 34,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 36,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 17,
+          "primary": {
+            "available": 144,
+            "complete": 141,
+            "conveyed": 137,
+            "elsewhere": 0,
+            "exact": 118,
+            "exchanged_number": 0,
+            "located": 118,
+            "other": 0,
+            "refused": 3,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 17,
+              "exchanged_number": 0,
+              "located": 17,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 17,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 72,
+            "elsewhere": 0,
+            "exact": 71,
+            "exchanged_number": 0,
+            "located": 71,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 11,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 15,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 12,
+              "exchanged_number": 0,
+              "located": 12,
+              "other": 0,
+              "refused": 3,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 69,
+            "conveyed": 65,
+            "elsewhere": 0,
+            "exact": 47,
+            "exchanged_number": 0,
+            "located": 47,
+            "other": 0,
+            "refused": 3,
+            "size": 72
+          }
+        }
+      },
+      "exchanged_lines": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 35,
+              "conveyed": 9,
+              "elsewhere": 0,
+              "exact": 3,
+              "exchanged_number": 0,
+              "located": 3,
+              "other": 0,
+              "refused": 1,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 20,
+              "conveyed": 25,
+              "elsewhere": 0,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 16,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 32,
+              "exchanged_number": 0,
+              "located": 32,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 36,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 2,
+          "primary": {
+            "available": 144,
+            "complete": 127,
+            "conveyed": 106,
+            "elsewhere": 0,
+            "exact": 87,
+            "exchanged_number": 0,
+            "located": 87,
+            "other": 0,
+            "refused": 17,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 17,
+              "conveyed": 2,
+              "elsewhere": 0,
+              "exact": 2,
+              "exchanged_number": 0,
+              "located": 2,
+              "other": 0,
+              "refused": 1,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 7,
+              "conveyed": 7,
+              "elsewhere": 0,
+              "exact": 7,
+              "exchanged_number": 0,
+              "located": 7,
+              "other": 0,
+              "refused": 11,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 2,
+          "primary": {
+            "available": 72,
+            "complete": 60,
+            "conveyed": 45,
+            "elsewhere": 0,
+            "exact": 45,
+            "exchanged_number": 0,
+            "located": 45,
+            "other": 0,
+            "refused": 12,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 7,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 13,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 9,
+              "exchanged_number": 0,
+              "located": 9,
+              "other": 0,
+              "refused": 5,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 14,
+              "exchanged_number": 0,
+              "located": 14,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 67,
+            "conveyed": 61,
+            "elsewhere": 0,
+            "exact": 42,
+            "exchanged_number": 0,
+            "located": 42,
+            "other": 0,
+            "refused": 5,
+            "size": 72
+          }
+        }
+      },
+      "original_columns": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 23,
+              "elsewhere": 0,
+              "exact": 14,
+              "exchanged_number": 0,
+              "located": 14,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 32,
+              "conveyed": 35,
+              "elsewhere": 6,
+              "exact": 24,
+              "exchanged_number": 0,
+              "located": 24,
+              "other": 0,
+              "refused": 4,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 35,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 29,
+              "exchanged_number": 0,
+              "located": 29,
+              "other": 0,
+              "refused": 1,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 34,
+              "conveyed": 36,
+              "elsewhere": 4,
+              "exact": 29,
+              "exchanged_number": 4,
+              "located": 29,
+              "other": 0,
+              "refused": 2,
+              "size": 36
+            }
+          },
+          "complete_cards": 13,
+          "primary": {
+            "available": 144,
+            "complete": 137,
+            "conveyed": 130,
+            "elsewhere": 10,
+            "exact": 96,
+            "exchanged_number": 4,
+            "located": 96,
+            "other": 0,
+            "refused": 7,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 15,
+              "elsewhere": 0,
+              "exact": 13,
+              "exchanged_number": 0,
+              "located": 13,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 17,
+              "conveyed": 17,
+              "elsewhere": 0,
+              "exact": 17,
+              "exchanged_number": 0,
+              "located": 17,
+              "other": 0,
+              "refused": 1,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 13,
+          "primary": {
+            "available": 72,
+            "complete": 71,
+            "conveyed": 68,
+            "elsewhere": 0,
+            "exact": 64,
+            "exchanged_number": 0,
+            "located": 64,
+            "other": 0,
+            "refused": 1,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 8,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 15,
+              "conveyed": 18,
+              "elsewhere": 6,
+              "exact": 7,
+              "exchanged_number": 0,
+              "located": 7,
+              "other": 0,
+              "refused": 3,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 17,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 13,
+              "exchanged_number": 0,
+              "located": 13,
+              "other": 0,
+              "refused": 1,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 16,
+              "conveyed": 18,
+              "elsewhere": 4,
+              "exact": 11,
+              "exchanged_number": 4,
+              "located": 11,
+              "other": 0,
+              "refused": 2,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 66,
+            "conveyed": 62,
+            "elsewhere": 10,
+            "exact": 32,
+            "exchanged_number": 4,
+            "located": 32,
+            "other": 0,
+            "refused": 6,
+            "size": 72
+          }
+        }
+      },
+      "original_lines": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 10,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 22,
+              "conveyed": 25,
+              "elsewhere": 6,
+              "exact": 14,
+              "exchanged_number": 0,
+              "located": 14,
+              "other": 0,
+              "refused": 14,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 35,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 25,
+              "exchanged_number": 0,
+              "located": 25,
+              "other": 0,
+              "refused": 1,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 34,
+              "conveyed": 36,
+              "elsewhere": 4,
+              "exact": 29,
+              "exchanged_number": 4,
+              "located": 29,
+              "other": 0,
+              "refused": 2,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 127,
+            "conveyed": 107,
+            "elsewhere": 10,
+            "exact": 69,
+            "exchanged_number": 4,
+            "located": 69,
+            "other": 0,
+            "refused": 17,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 2,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 7,
+              "conveyed": 7,
+              "elsewhere": 0,
+              "exact": 7,
+              "exchanged_number": 0,
+              "located": 7,
+              "other": 0,
+              "refused": 11,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 12,
+              "exchanged_number": 0,
+              "located": 12,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 18,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 61,
+            "conveyed": 45,
+            "elsewhere": 0,
+            "exact": 37,
+            "exchanged_number": 0,
+            "located": 37,
+            "other": 0,
+            "refused": 11,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 8,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 15,
+              "conveyed": 18,
+              "elsewhere": 6,
+              "exact": 7,
+              "exchanged_number": 0,
+              "located": 7,
+              "other": 0,
+              "refused": 3,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 17,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 13,
+              "exchanged_number": 0,
+              "located": 13,
+              "other": 0,
+              "refused": 1,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 16,
+              "conveyed": 18,
+              "elsewhere": 4,
+              "exact": 11,
+              "exchanged_number": 4,
+              "located": 11,
+              "other": 0,
+              "refused": 2,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 66,
+            "conveyed": 62,
+            "elsewhere": 10,
+            "exact": 32,
+            "exchanged_number": 4,
+            "located": 32,
+            "other": 0,
+            "refused": 6,
+            "size": 72
+          }
+        }
+      },
+      "typed": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 35,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 35,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 1,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 18,
+          "primary": {
+            "available": 144,
+            "complete": 143,
+            "conveyed": 144,
+            "elsewhere": 0,
+            "exact": 125,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 1,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 17,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 17,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 72,
+            "elsewhere": 0,
+            "exact": 71,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 17,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 17,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 1,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 1,
+          "primary": {
+            "available": 72,
+            "complete": 71,
+            "conveyed": 72,
+            "elsewhere": 0,
+            "exact": 54,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 1,
+            "size": 72
+          }
+        }
+      }
+    },
+    "small": {
+      "exchanged_columns": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 29,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 2,
+              "exact": 4,
+              "exchanged_number": 2,
+              "located": 4,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 1,
+              "exact": 17,
+              "exchanged_number": 0,
+              "located": 17,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 144,
+            "conveyed": 137,
+            "elsewhere": 3,
+            "exact": 22,
+            "exchanged_number": 2,
+            "located": 22,
+            "other": 0,
+            "refused": 0,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 4,
+              "exchanged_number": 2,
+              "located": 4,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 1,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 72,
+            "elsewhere": 3,
+            "exact": 20,
+            "exchanged_number": 2,
+            "located": 20,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 11,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 65,
+            "elsewhere": 0,
+            "exact": 2,
+            "exchanged_number": 0,
+            "located": 2,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      },
+      "exchanged_lines": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 9,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 25,
+              "elsewhere": 1,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 8,
+              "exact": 2,
+              "exchanged_number": 5,
+              "located": 2,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 1,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 144,
+            "conveyed": 106,
+            "elsewhere": 10,
+            "exact": 18,
+            "exchanged_number": 5,
+            "located": 18,
+            "other": 0,
+            "refused": 0,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 2,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 7,
+              "elsewhere": 1,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 6,
+              "exact": 2,
+              "exchanged_number": 5,
+              "located": 2,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 1,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 45,
+            "elsewhere": 8,
+            "exact": 18,
+            "exchanged_number": 5,
+            "located": 18,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 7,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 61,
+            "elsewhere": 2,
+            "exact": 0,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      },
+      "original_columns": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 23,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 35,
+              "elsewhere": 3,
+              "exact": 6,
+              "exchanged_number": 0,
+              "located": 6,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 4,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 2,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 144,
+            "conveyed": 130,
+            "elsewhere": 9,
+            "exact": 23,
+            "exchanged_number": 0,
+            "located": 23,
+            "other": 0,
+            "refused": 0,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 15,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 17,
+              "elsewhere": 1,
+              "exact": 6,
+              "exchanged_number": 0,
+              "located": 6,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 68,
+            "elsewhere": 5,
+            "exact": 23,
+            "exchanged_number": 0,
+            "located": 23,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 8,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 62,
+            "elsewhere": 4,
+            "exact": 0,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      },
+      "original_lines": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 10,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 25,
+              "elsewhere": 5,
+              "exact": 5,
+              "exchanged_number": 0,
+              "located": 5,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 10,
+              "exact": 4,
+              "exchanged_number": 5,
+              "located": 4,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 5,
+              "exact": 12,
+              "exchanged_number": 0,
+              "located": 12,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 144,
+            "conveyed": 107,
+            "elsewhere": 20,
+            "exact": 21,
+            "exchanged_number": 5,
+            "located": 21,
+            "other": 0,
+            "refused": 0,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 2,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 7,
+              "elsewhere": 3,
+              "exact": 5,
+              "exchanged_number": 0,
+              "located": 5,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 8,
+              "exact": 4,
+              "exchanged_number": 5,
+              "located": 4,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 5,
+              "exact": 12,
+              "exchanged_number": 0,
+              "located": 12,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 45,
+            "elsewhere": 16,
+            "exact": 21,
+            "exchanged_number": 5,
+            "located": 21,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 8,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 62,
+            "elsewhere": 4,
+            "exact": 0,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      },
+      "typed": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 3,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 12,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 2,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 20,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 144,
+            "conveyed": 144,
+            "elsewhere": 0,
+            "exact": 37,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 4,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 72,
+            "elsewhere": 0,
+            "exact": 22,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 3,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 8,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 2,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 2,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 72,
+            "elsewhere": 0,
+            "exact": 15,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      }
+    },
+    "support": {
+      "exchanged_columns": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 29,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 34,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 4,
+              "exchanged_number": 0,
+              "located": 4,
+              "other": 0,
+              "refused": 2,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 1,
+              "exact": 17,
+              "exchanged_number": 0,
+              "located": 17,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 142,
+            "conveyed": 137,
+            "elsewhere": 1,
+            "exact": 22,
+            "exchanged_number": 0,
+            "located": 22,
+            "other": 0,
+            "refused": 2,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 16,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 4,
+              "exchanged_number": 0,
+              "located": 4,
+              "other": 0,
+              "refused": 2,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 1,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 70,
+            "conveyed": 72,
+            "elsewhere": 1,
+            "exact": 20,
+            "exchanged_number": 0,
+            "located": 20,
+            "other": 0,
+            "refused": 2,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 11,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 1,
+              "exchanged_number": 0,
+              "located": 1,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 65,
+            "elsewhere": 0,
+            "exact": 2,
+            "exchanged_number": 0,
+            "located": 2,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      },
+      "exchanged_lines": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 9,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 25,
+              "elsewhere": 1,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 19,
+              "conveyed": 36,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 17,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 1,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 127,
+            "conveyed": 106,
+            "elsewhere": 4,
+            "exact": 16,
+            "exchanged_number": 0,
+            "located": 16,
+            "other": 0,
+            "refused": 17,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 2,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 7,
+              "elsewhere": 1,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 1,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 17,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 1,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 55,
+            "conveyed": 45,
+            "elsewhere": 2,
+            "exact": 16,
+            "exchanged_number": 0,
+            "located": 16,
+            "other": 0,
+            "refused": 17,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 7,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 61,
+            "elsewhere": 2,
+            "exact": 0,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      },
+      "original_columns": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 23,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 35,
+              "elsewhere": 3,
+              "exact": 6,
+              "exchanged_number": 0,
+              "located": 6,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 31,
+              "conveyed": 36,
+              "elsewhere": 3,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 5,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 2,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 139,
+            "conveyed": 130,
+            "elsewhere": 8,
+            "exact": 22,
+            "exchanged_number": 0,
+            "located": 22,
+            "other": 0,
+            "refused": 5,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 15,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 17,
+              "elsewhere": 1,
+              "exact": 6,
+              "exchanged_number": 0,
+              "located": 6,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 13,
+              "conveyed": 18,
+              "elsewhere": 1,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 5,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 16,
+              "exchanged_number": 0,
+              "located": 16,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 67,
+            "conveyed": 68,
+            "elsewhere": 4,
+            "exact": 22,
+            "exchanged_number": 0,
+            "located": 22,
+            "other": 0,
+            "refused": 5,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 8,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 62,
+            "elsewhere": 4,
+            "exact": 0,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      },
+      "original_lines": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 10,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 25,
+              "elsewhere": 5,
+              "exact": 5,
+              "exchanged_number": 0,
+              "located": 5,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 26,
+              "conveyed": 36,
+              "elsewhere": 6,
+              "exact": 1,
+              "exchanged_number": 3,
+              "located": 1,
+              "other": 0,
+              "refused": 10,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 5,
+              "exact": 12,
+              "exchanged_number": 0,
+              "located": 12,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 134,
+            "conveyed": 107,
+            "elsewhere": 16,
+            "exact": 18,
+            "exchanged_number": 3,
+            "located": 18,
+            "other": 0,
+            "refused": 10,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 2,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 7,
+              "elsewhere": 3,
+              "exact": 5,
+              "exchanged_number": 0,
+              "located": 5,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 8,
+              "conveyed": 18,
+              "elsewhere": 4,
+              "exact": 1,
+              "exchanged_number": 3,
+              "located": 1,
+              "other": 0,
+              "refused": 10,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 5,
+              "exact": 12,
+              "exchanged_number": 0,
+              "located": 12,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 62,
+            "conveyed": 45,
+            "elsewhere": 12,
+            "exact": 18,
+            "exchanged_number": 3,
+            "located": 18,
+            "other": 0,
+            "refused": 10,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 8,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 2,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 62,
+            "elsewhere": 4,
+            "exact": 0,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      },
+      "typed": {
+        "all": {
+          "by_field": {
+            "address": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 3,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "email": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 12,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            },
+            "fax": {
+              "available": 36,
+              "complete": 32,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 2,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 4,
+              "size": 36
+            },
+            "parking": {
+              "available": 36,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 36,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 36,
+              "size": 36
+            },
+            "phone": {
+              "available": 36,
+              "complete": 36,
+              "conveyed": 36,
+              "elsewhere": 0,
+              "exact": 20,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 36
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 144,
+            "complete": 140,
+            "conveyed": 144,
+            "elsewhere": 0,
+            "exact": 37,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 4,
+            "size": 144
+          }
+        },
+        "en": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 4,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 14,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 0,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 4,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 68,
+            "conveyed": 72,
+            "elsewhere": 0,
+            "exact": 22,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 4,
+            "size": 72
+          }
+        },
+        "tc": {
+          "by_field": {
+            "address": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 3,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "email": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 8,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "fax": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 2,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            },
+            "parking": {
+              "available": 18,
+              "complete": 0,
+              "conveyed": 0,
+              "elsewhere": 0,
+              "exact": 18,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 18,
+              "size": 18
+            },
+            "phone": {
+              "available": 18,
+              "complete": 18,
+              "conveyed": 18,
+              "elsewhere": 0,
+              "exact": 2,
+              "exchanged_number": 0,
+              "located": 0,
+              "other": 0,
+              "refused": 0,
+              "size": 18
+            }
+          },
+          "complete_cards": 0,
+          "primary": {
+            "available": 72,
+            "complete": 72,
+            "conveyed": 72,
+            "elsewhere": 0,
+            "exact": 15,
+            "exchanged_number": 0,
+            "located": 0,
+            "other": 0,
+            "refused": 0,
+            "size": 72
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "credits.jsonl.gz": "d25278bf199aa8c89fbe08af588b8b2bce38d797b8618336c8242069d403f093"
+  },
+  "observations": "ae61fe8a5dbe351b1bb2a399c0ec4a78f85e8cf337224b5058cb77f1208d31fe",
+  "outputs": "995d717b3a8805602e2dcf0743346f817e3bbd209e384552b9d06d5eef4a2903",
+  "projection": "2b176324f9b4b8a5cbccc6578970f2deb496267d987ea6872254df40dbeea15d",
+  "seed": 30270429,
+  "stage": "score",
+  "storage": 22177350,
+  "verified": true
+}
