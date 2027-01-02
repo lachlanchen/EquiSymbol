@@ -1,0 +1,13 @@
+# Ask while the writer is busy
+
+Opening [the installed studio](../illustrated-port/) took 39.3 s before the first browser request. The writer needs an exclusive GPU lease even if the user only wishes to reopen a saved reading. Change the time and place of loading. Keep the installed files and the original command available.
+
+## One window with explicit computation
+
+Load the small reader for a quick quotation on ordinary printed rows or two columns. Return the exact source interval on the original and the interpreted planes, and display the reader's support decision. The quick reader always proposes a span. Warn on low support. Keep reading, inspecting and reopening on the CPU. Load the 4B writer only for an explicit request that needs it. Announce that first load. If the GPU is busy, leave the request unanswered and allow an explicit CPU request in the same form. Never use the quick quote to stand in for a failed 4B call.
+
+## Delivery check
+
+Use the existing isolated edition, with a separate entry point and no change to fitted files. Run with the GPU held off and record the time to the listener and through the first answer. Require a loopback listener in under 15 seconds, no successful 4B calls or silent substitutions when the project lease is unavailable, no CUDA allocation for CPU use and a usable CPU call after a refusal. Test English and Chinese at desktop and phone widths, including an EQR download and reuse. Check the source pixels, intervals and replies on all 48 questions about the [museum screenshots](../museum-screens/) and all 48 exchanged images under the same quick rule. Compare with the earlier [coherent reader](../coherent-reading/), retaining every difference. Require identity of selected intervals, text and physical marks for the same input. The methods may choose different lossless compression. These are repeated page questions.
+
+With the GPU free, use one foreground process. Exercise CPU, then 4B, then CPU. Check against the earlier results of the two illustrated gate questions in English and Chinese, and the first bookshop calculation from the installed command. Require the full issued answer and provenance to match. Check ordinary page questions, the translation and the opening of saved glyphs after switching. No second server, no external browser requests and no resident models after closing. One RTX 4090 D at most, 16 GiB allocator limit, 14 GiB host, one CPU, no swap and at most 30 minutes per check. Keep the previous menu entry unless both checks pass. Retain only hashes and counts for third-party material. These checks test access and repeatability, with no new claim about generalization.
