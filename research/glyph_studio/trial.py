@@ -43,7 +43,7 @@ def validate(geometric, numeric, illustrated):
     return scores, sources
 
 
-def main(spaces, numbers, marks):
+def main(spaces, numbers, marks, keyboard):
     cv2.setNumThreads(1)
     t, b = s.start(
         "trial",
@@ -53,6 +53,9 @@ def main(spaces, numbers, marks):
         c.check(drawings.path("check"), marks),
         s.S / "replay.py",
         s.S / "trial.py",
+        s.APP / "numerals.py",
+        s.S / "keyboard.py",
+        c.check(s.P / "keyboard.json", keyboard),
         s.S / "individual.py",
         "tests/test_studio_shapes.py",
         c.check(
@@ -73,13 +76,20 @@ def main(spaces, numbers, marks):
         "equisymbol/reading_spaces/vision.py",
         gpu=True,
     )
+    entry = c.read(s.P / "keyboard.json", keyboard)
+    assert (
+        entry["verified"]
+        and entry["check"] == numbers
+        and entry["typed"] == entry["token_lists"] == entry["saved"] == 900
+    )
+    c.verify(entry["bindings"])
     decisions, sources = validate(spaces, numbers, marks)
     profile.enable()
     from . import public, replay
     from equisymbol.answer_runs import release
     from equisymbol.letter_parts import desk as latin
     from equisymbol.studio_ink import desk
-    from equisymbol.glyph_studio.illustrated import Studio
+    from equisymbol.glyph_studio.numerals import Studio
     from equisymbol.phrase_ink import desk as original
 
     files = {}
@@ -134,6 +144,7 @@ def main(spaces, numbers, marks):
         authored=sample,
         calculation=work,
         web=web,
+        keyboard=keyboard,
         replay=complete,
         schedule_replay=replay.audit.accepted(private),
         initial_attempt="fa69d461342fb94cc43222f4a77ce83ffee8a0fd6f5bc44259e6a3d8b3167904",
