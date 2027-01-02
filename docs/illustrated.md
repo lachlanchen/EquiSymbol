@@ -12,6 +12,10 @@ Use **Find a quotation · 4B** to request the larger writer. It can decline. It 
 
 [![The two reading buttons and a date with its source](../evidence/stream-v1/ready-studio/en.png)](../evidence/stream-v1/ready-studio/en.png)
 
+## Compare the shared writer
+
+On the training workstation, close the GPU reader and run `ilm-single-writer` for the research version. It uses one fixed learned update across passage questions, translation, answers with steps and answers without steps. The [worked examples](../evidence/stream-v1/single-writer/) include the source files and saved replies. On both of the new arithmetic examples the number alone was wrong. Asking for the steps produced the correct result. Translation changed in three of four typed replays of the earlier batched experiment. The regular launcher retains the stronger task-specific fits.
+
 ## Ask about a whole picture
 
 1. Open [the English gate notice](../evidence/stream-v1/glyph-studio/camera/en-0.png) and save the original PNG. In **Ask a page** drop it in **Passage**. Choose **Find a drawing · Latin print**. Ask *What is the seal at the north gate?*
