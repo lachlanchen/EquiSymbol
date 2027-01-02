@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="key" content="%%REQUEST%%" />
+    <meta name="options" content="%%OPTIONS%%" />
+    <title>EquiSymbol · Glyph Studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/studio.css" />
+    <script src="/studio.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              d="M1 10V2h8M21 2h8v8M1 20v8h8M21 28h8v-8M8 9h14v12H8zM15 5v20M5 15h20"
+            /></svg
+          ><strong>EquiSymbol</strong><span data-t="studio"></span>
+        </div>
+        <div class="tools">
+          <span class="local" data-t="onDevice"></span
+          ><button id="lang" class="plain" type="button" lang="zh">中文</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="tabrow">
+        <nav id="tabs" aria-label="Task"></nav>
+        <button id="sample" class="plain" data-t="sample"></button>
+      </div>
+      <div class="grid">
+        <section class="composer" aria-labelledby="sourceLabel">
+          <div class="sectionhead">
+            <h1 id="sourceLabel" data-t="input"></h1>
+            <button id="clear" class="plain" data-t="clear"></button>
+          </div>
+          <div id="p"></div>
+          <div id="q"></div>
+          <details id="symbols">
+            <summary data-t="drawings"></summary>
+            <div class="mini" data-t="drawingHelp"></div>
+            <input
+              id="draw"
+              type="file"
+              multiple
+              accept="image/png,image/jpeg,image/webp,image/bmp"
+              hidden
+            />
+            <div id="thumbs"></div>
+            <div class="actions">
+              <button id="attach" data-t="attach"></button
+              ><button id="forget" data-t="remove"></button>
+            </div>
+          </details>
+          <label class="row"
+            ><span data-t="layout"></span
+            ><select id="layout"></select
+          ></label>
+          <label class="toggle" id="toggle"
+            ><input type="checkbox" id="temporary" /><span
+              data-t="temporary"
+            ></span
+          ></label>
+          <p id="tip" class="mini"></p>
+          <button id="run" class="go" type="button"></button>
+          <div id="error" class="alert" role="alert" hidden></div>
+        </section>
+        <section id="output" class="output" aria-labelledby="resultLabel">
+          <div class="sectionhead">
+            <h2 id="resultLabel" data-t="output"></h2>
+            <span id="info" class="tag"></span>
+          </div>
+          <div id="result" aria-live="polite"></div>
+          <div id="location"></div>
+          <div id="inspect"></div>
+        </section>
+      </div>
+      <section id="proof" hidden>
+        <div class="sectionhead">
+          <h2 data-t="inspect"></h2>
+          <button id="log" data-t="log" class="plain"></button>
+        </div>
+        <nav id="origins" aria-label="Glyph stream"></nav>
+        <div id="chart"></div>
+        <div id="select" class="range">
+          <label
+            ><span data-t="from"></span
+            ><input type="number" id="from" min="1" step="1" value="1"
+          /></label>
+          <label
+            ><span data-t="to"></span
+            ><input type="number" id="to" min="1" step="1" value="1"
+          /></label>
+          <button id="use" data-t="openSelection"></button
+          ><span data-t="selectHelp" class="mini"></span>
+        </div>
+        <div id="pick"></div>
+        <details id="traceBlock">
+          <summary data-t="showTrace"></summary>
+          <pre id="trace"></pre>
+        </details>
+      </section>
+      <footer><span data-t="note"></span><span data-t="details"></span></footer>
+    </main>
+    <template id="entry">
+      <div class="field">
+        <div class="fieldhead">
+          <label></label>
+          <div class="actions">
+            <button class="plain open" type="button"></button
+            ><button class="plain reset" type="button"></button>
+          </div>
+        </div>
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/bmp,.eqr,.eqg,.json,.txt"
+          hidden
+        />
+        <textarea spellcheck="false" rows="5" dir="auto"></textarea>
+        <div class="file" hidden></div>
+      </div>
+    </template>
+  </body>
+</html>
