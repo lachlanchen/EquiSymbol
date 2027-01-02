@@ -7,7 +7,7 @@ import unicodedata
 import numpy as np
 import regex
 
-from . import study as s, grade, panel, plain, emit, course
+from . import study as s, grade, panel, greedy as plain, emit, course
 from .study import c
 
 PIECES = regex.compile(r"(?V1)\p{Han}|[\p{Letter}--\p{Han}]+|\d+")
@@ -193,7 +193,7 @@ def main(pin):
     d = s.read("grade", pin)
     q = s.read("panel", d["panel"])
     visual = s.read("emit", d["emit"])
-    control = s.read("plain", d["plain"])
+    control = s.read("greedy", d["greedy"])
     ad = s.read("ask", visual["training"])
     training = s.read("course", ad["course"])
     roster = list(s.rows(q, panel.QUESTIONS))

@@ -1,0 +1,5 @@
+# Verification of the text comparison
+
+The protocol specifies greedy text generation. The first text-only run supplied a fresh generation configuration with sampling set to false. The installed library treated that value as a default and restored the model's sampling setting. Its runtime warning recorded sampling, temperature 0.7, top-k 20 and top-p 0.8. The original controller was stopped before scoring. [The first receipt](plain.json) records this additional cost and the hash of the private replies. These replies never enter the scores.
+
+Run only the text condition again on the same inputs with the same model, camera, batching, formatting and budget. Explicitly disable the inheritance of generation defaults and pass greedy decoding and a single beam as runtime arguments. At every generation step record the index of the largest score. For every request compare all decisions, including the first stop, to those maxima. Check padding separately. A single disagreement blocks scoring. Use [the verified run](greedy.json) as the sole text control. Both original visual answer archives and the statistical rule are unchanged.

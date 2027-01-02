@@ -6,7 +6,7 @@ import numpy as np
 
 from equisymbol.direct_questions.forms import VIEWS, tidy
 from research.open_questions import grade as method
-from . import study as s, panel, plain, emit
+from . import study as s, panel, greedy as plain, emit
 from .study import c
 
 CODE = [*plain.CODE, s.R / "grade.py", "research/open_questions/grade.py"]
@@ -216,8 +216,9 @@ def summary(rows):
 
 
 def main(pin):
-    t, b = s.begin("grade", *CODE, c.check(s.path("plain"), pin))
-    doc = s.read("plain", pin)
+    t, b = s.begin("grade", *CODE, c.check(s.path("greedy"), pin))
+    doc = s.read("greedy", pin)
+    assert doc["argmax_verified"] >= doc["issued"] > 0
     records, output = recover(doc)
     # The aliases are only joined once all original text and visual outputs are present.
     bank = join(records, panel.first.records())
@@ -231,7 +232,7 @@ def main(pin):
         t,
         b,
         files=files,
-        plain=pin,
+        greedy=pin,
         emit=doc["emit"],
         reopen=doc["reopen"],
         panel=doc["panel"],
