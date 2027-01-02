@@ -1,0 +1,40 @@
+# Can a reader combine a familiar letter and a familiar accent?
+
+The [10,120-shape page writer](../full-script/) can quote every form in its camera's inventory. Adding a new letter to a table does not teach a camera to recognize it. A wrong mark can still look like a perfectly valid answer in its proposed reading. We test a way of learning the visual parts together, with a comparison on real questions and answers.
+
+## One change in what the camera predicts
+
+Compare two newly initialized line readers. Each reads print directly, without character boxes. Use the same convolutional and sequence network, initial shared weights, drawing sequence, updates and CTC loss. Flat has a separate score for every visible letter. Parts gives each Latin glyph the sum of a base score and a score for its combining marks. A nondecomposing character is its own base. Use the same CTC blank and the same vocabulary in both, and normalize jointly over valid marks and blank on every frame. Each model sees all legal alternatives in the denominator. Give neither network a prototype or pretraining. Report the complete model sizes, including stored tables, and the costs of the shared question reader separately.
+
+Withhold the following lowercase forms from **all** training images, including any calibration or teacher. The list was chosen to exercise acute, diaeresis, grave, hook above, circumflex with acute and horn with dot below. Keep uppercase print as its own base.
+
+| Letter | Base | Combining signs |
+|---|---|---|
+| ó | o | acute |
+| ü | u | diaeresis |
+| à | a | grave |
+| ả | a | hook above |
+| ế | e | circumflex and acute |
+| ợ | o | horn and dot below |
+
+Keep normal spellings of all other letters. Verify use of each component, count the missing letters in the held-out passages and report a separate result for cases with no such letter. An item counts as visual recombination only if both parts occur in training. The statement concerns what the camera saw. A pretrained language model, the renderer and an output atlas can know the letters.
+
+Use only the training files of [German GSD](https://universaldependencies.org/treebanks/de_gsd/), [Spanish GSD](https://universaldependencies.org/treebanks/es_gsd/) and [Vietnamese VTB](https://universaldependencies.org/treebanks/vi_vtb/) in Universal Dependencies 2.16. Credit the original collections under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Preserve final letter identities and the relative order of the remaining runs in each source. Draw windows of the original material, breaking at withheld and unsupported characters. Shapes in the training inventory may also be printed in balanced order for coverage. Report these presentations separately. Exclude complete normalized passage and question matches and shared runs of 47 normalized letters or digits with the new evaluation. No evaluation sentence trains the reader. Verify equal streams and all withheld-letter exclusions before applying either model to the evaluation pages.
+
+Each eye takes 16,384 updates on 64 strips per update. Use the same batches, heights, geometry and noise. Vary type, size, spacing, ink and slant together for each line. Use Noto, FreeFont and DejaVu families. Hold back Liberation Sans and Liberation Serif. Fix the alphabet, component map, loss, seed, optimizer and CPU reentry checks in the source before fitting. Retain both terminal models. No tuning on evaluation answers. Stop on an incomplete fit or mismatch in shared training inputs.
+
+## A question about an unfamiliar page
+
+Use [MLQA](https://aclanthology.org/2020.acl-main.653/) development from the [publisher](https://github.com/facebookresearch/MLQA), German, Spanish and Vietnamese, pairing question and context in the same language. Verify the original archive. Earlier project work has used MLQA, particularly in English and Chinese. Do not claim the articles or pretraining are fresh. Exclude normalized passage, question or 47-character matches with the first 4B quotation course and report the comparison with the continuation course separately. Never use a test member.
+
+In each language take one source pair per normalized nonempty title. Consider nonempty horizontal passages and questions where the passage has at most 850 visible characters, the question at most 150, at most 960 in total and all can be printed in the two test typefaces. Normalize to NFC and single spaces, retaining accents and punctuation. Rank eligible pairs by SHA-256 of language and publisher question ID with a fixed prefix. Take the earliest representative in that order per title, up to 128. No selection by answer or predicted score. Keep failed calls, missing marks and unknown symbols. At least 64 distinct article titles per language are required for a joint decision. Count any shared publisher question IDs across the three languages. Report per-language comparisons separately.
+
+Render each pair in both withheld fonts as continuous proportional print with line wrapping and no crop hints. The actual input to either camera is an unannotated image. Verify every recorded crop against the input pixels. A model proposal may be wrong. Keep the original layer and proposed layer together in an EQR stream so that the answer can be read again. Use the same vocabulary projection on the [fitted 4B page writer](../answer-runs/) for both eyes. Extend it by the ordinary runs and singletons for the declared inventory using the same frozen pretrained rows. No change to the reading update, language prompt, termination or contiguous-source constraint. Compare against the same writer on typed material. Give Parts the next article cyclically with the original question as a displacement control. Digitally keyed input, reading pixels from a page, giving an answer and preserving a drawing are distinct claims.
+
+## Counts and decisions
+
+Freeze the source manifest before training. Freeze both cameras and the answers before joining answer keys. Report all failures. The primary camera measure is the reduction in **character edits per hundred characters**, pooling the passage and question within each view. Use NFC and collapse whitespace. Charge failed inputs the full length. Record exact and changed letters separately for the withheld set using edit alignment. An insertion does not add to the denominator. Exact answer requires an accepted string with internal whitespace collapsed and a natural stop. Keep case and diacritics. Report word F1 separately. For an exact and located answer, also require at least 0.8 intersection over union of the nonspace printed character centres against the same literal reference occurrence. Report forced failures due to unavailable locations, typed exact, displaced exact, length stops and whether the target occurred anywhere in the proposed reading.
+
+Average over both views per article, keeping each language separate. Use 10,000 paired percentile draws of articles per language, PCG64 seed 30270501. For a visual improvement require a positive lower 95% limit on edit reduction in all three languages and positive recovery of held letters among the recombinable forms in each. Report exact and exact with location independently. For an answer improvement require positive lower limits on both over Flat in all three languages. For a useful experimental interface require the visual decision, at least half of all questions answered exactly with verified locations in each language, positive lower limits in exact answers over displacement, no loss above three percentage points in exact against Flat and complete reentry of every returned glyph stream. Otherwise keep the new reader as a research option. Preserve the earlier Chinese and English release.
+
+One CPU, zero swap, up to 14 GiB host memory, at most one RTX 4090 D and less than 22 GiB allocated. No two stages at once. Three hours per fit, two hours per other stage, 4 GiB total new disk use with at least 48 GiB free. Keep all text, imagery and model updates local. Publish source identities, code, hashes and aggregate results. Do not release individual questions, source passages or answers.
