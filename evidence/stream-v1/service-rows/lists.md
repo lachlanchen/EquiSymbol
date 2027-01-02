@@ -1,0 +1,7 @@
+# One reading session, two input lists
+
+The installed reader accepts 500 jobs per input list. On the six published pages we counted 45 rows in each language before invoking the reader. The four comparisons, two questions and the controls require more than 500 jobs. We will therefore feed the two language lists consecutively to the installed batch engine in one open workspace. Each list has its own line numbers and output folder. The model stays in memory. No setting, input limit, selection rule, model interface or evaluation criterion changes.
+
+English runs first, followed by Traditional Chinese. Each list follows the regional pages and venue rows. Each question runs in Quick quote and Ask a page on the screen, followed by the same two modes on the transcription. The missing name query closes each screen and uses only the image. Each submission uses a fresh question, with no earlier response or source annotation supplied. The publisher marks the third page with two regional headers. Islands and the New Territories will form separate blocks. The capture retains the original cell layout throughout, including the absence of line decorations on borderless cells.
+
+The receipt separates jobs from pictures, reports failures and records the fields that were present in the physical reading, even on a wrong reply. The official contact values are used only for scoring. Captures and case-level responses stay local.
