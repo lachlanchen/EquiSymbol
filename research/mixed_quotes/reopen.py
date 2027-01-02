@@ -117,6 +117,10 @@ def writer(book, source, q, rec, plain):
         cells = tuple(k for a in actions if a for k in native.abc.paths[a])
         assert all(frame.example.page[lo:hi] == cells for lo, hi in hits)
         assert mapping["returned"] == sum(k >= book.first for k in cells)
+        assert c.digest(native.ink.packet(cells)) == plain["packet"]
+        # This study's writer names marks through the actual request-local alphabet.
+        # The GUI can additionally suggest a spelling from a larger lexicon.
+        assert "".join(native.ink.names[k] for k in cells) == plain["text"]
 
 
 def replay(source, photo, row, rec, replies, counter):
@@ -138,13 +142,17 @@ def replay(source, photo, row, rec, replies, counter):
         assert b - a == out["glyphs"] == len(reply)
         assert out["status"] == ("limit" if out["stop"] == "limit" else "answer")
         names = [port.meaning(g) for g in reply.reading.cells]
-        assert "".join(w or "\ufffc" for w in names) == out["text"]
-        counter["unknown"] += names.count(None)
+        shown = "".join(w or "\ufffc" for w in names)
+        if shown != out["text"]:
+            assert len(shown) == len(out["text"])
+            assert all(x == y or y == "\ufffc" for x, y in zip(shown, out["text"]))
+            counter["supplemental_display"] += 1
+        counter["unknown"] += out["text"].count("\ufffc")
         counter["marks"] += len(reply)
         j = rec["gates"].get(name, {}).get("index")
         if j is not None:
             assert out["stop"] == "single_selection" and len(reply) == 1 and j >= 0
-            assert names == [None] and row["positions"][j] == a and quote == reply
+            assert out["text"] == "\ufffc" and row["positions"][j] == a and quote == reply
             box = row["cuts"][a]
             fragment = photo.crop(box)
             g = reply.reading.cells[0]
@@ -152,6 +160,7 @@ def replay(source, photo, row, rec, replies, counter):
             counter["direct"] += 1
         else:
             assert out["stop"] in ("eos", "limit")
+            assert out == rec["arms"]["writer"]
 
 
 def review(book, requests, images, records, states, pictures, views, replies):
