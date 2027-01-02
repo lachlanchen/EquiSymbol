@@ -19,12 +19,12 @@ def with_drawings(text, images):
     import re
     from PIL import Image, ImageOps
     from radial.stream_folio import Glyph, Folio
-    from equisymbol.letter_parts import alphabet, marks
+    from .typeset import literal
 
     if not isinstance(text, str) or not 1 <= len(images) <= 8:
         raise ValueError("Attach up to eight drawings to a typed field")
-    line = alphabet.tidy(text)
-    letters = marks.palette().typed(line).original.cells
+    line = text
+    letters = literal(line).original.cells
     figures = []
     for im in images:
         if not isinstance(im, Image.Image) or max(im.size) > 512:

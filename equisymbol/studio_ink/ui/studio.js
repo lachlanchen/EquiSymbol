@@ -147,6 +147,22 @@ const words = {
   reading: ["Model reading", "模型采用的字形"],
   unnamed: ["unnamed", "个未编码"],
   local: ["temporary shapes", "种临时图形"],
+  folded: [
+    "The writing task changed spacing or letter forms. Choose Read only to see the typed forms.",
+    "写作任务对输入的间距或字形做了调整。选择只读可保留键入的字形。",
+  ],
+  typedMarks: [
+    "typed shapes have no name here. Keep the glyph stream to reuse the drawings.",
+    "个输入字形没有对应读法。请保存字形流，以便再次使用原形。",
+  ],
+  typedCodes: [
+    "characters appear as boxed codes. An image can supply the actual shapes.",
+    "个字符显示为带边框的编码。可用图片补充原形。",
+  ],
+  sameInk: [
+    "Some characters have the same printed shape. The model sees them as one.",
+    "有些字符的印刷图形相同，模型视为同一个字形。",
+  ],
   returned: ["returned", "个已写出"],
   noMap: [
     "This picture has no verified page coordinates. You can still check the original crop.",
@@ -727,6 +743,16 @@ function draw() {
     (d.barriers?.question || 0) +
     (d.translation?.unknown_english || 0);
   if (lost) o.append(tag("div", lost + " " + t("gap"), "warn"));
+  for (const [name, detail] of Object.entries(d.typing || {})) {
+    if (!detail) continue;
+    const label = t(name === "page" ? "source" : "question");
+    const note = (msg, cls = "mini") =>
+      o.append(tag("p", label + " · " + msg, cls));
+    if (detail.normalized) note(t("folded"), "warn");
+    if (detail.outlined) note(detail.outlined + " " + t("typedMarks"));
+    if (detail.codes) note(detail.codes + " " + t("typedCodes"), "warn");
+    if (detail.collisions) note(t("sameInk"), "warn");
+  }
   if (d.register)
     o.append(
       tag(

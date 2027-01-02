@@ -12,7 +12,7 @@ from equisymbol.ink_translation.desk import Answer
 from equisymbol.letter_parts import desk as latin, port
 from equisymbol.phrase_ink import cli as model
 from equisymbol.written_numbers import forms
-from . import active, assets, quote
+from . import active, assets, quote, typeset
 
 LATIN = ("letters", "spaces")
 PRINT = ("rows", "columns")
@@ -76,8 +76,19 @@ class Studio:
                 raise ValueError("Unknown camera")
         return self.cameras[name]
 
-    def observe(self, page, layout):
+    def observe(self, page, layout, literal=None):
         k = kind(page)
+        if literal is not None or k in ("paired", "single"):
+            if layout in LATIN:
+                # Install that writer even if its camera is bypassed.
+                self.sensor(layout)
+            if literal is not None:
+                data = typeset.literal(literal).eqr
+                name = "typeset"
+            else:
+                data = port.Port(None, None, None).field(page).packet
+                name = "stream"
+            return Input(port.show_pair(data, name, None), k, None, False, name, None)
         if layout in PRINT:
             seen = self.base.submit(page, "read", layout=layout)
             info = seen.report
@@ -157,12 +168,28 @@ class Studio:
         if operation not in ("read", "answer") and layout not in PRINT:
             raise ValueError("Use standard print for this writer")
         with self.base.lock:
+            ptext = typeset.typed(page)
+            qtext = typeset.typed(question)
             if operation == "translate":
-                return self.base.submit(
+                result = self.base.submit(
                     page, "translate", layout=layout, progress=progress
                 )
-            a = self.observe(page, layout)
-            b = self.observe(question, layout) if question is not None else None
+                result.report["typing"] = dict(
+                    page=typeset.describe(ptext, result.source, False)
+                )
+                result.report["seconds"] = perf_counter() - start
+                return result
+            drawn = operation == "read" or temporary
+            a = self.observe(page, layout, ptext if drawn else None)
+            b = (
+                self.observe(question, layout, qtext if drawn else None)
+                if question is not None
+                else None
+            )
+            forms_read = dict(
+                page=typeset.describe(ptext, a.doc, drawn),
+                question=typeset.describe(qtext, b.doc, drawn) if b else None,
+            )
             observed = perf_counter()
             if operation == "read":
                 result = Answer(
@@ -189,6 +216,7 @@ class Studio:
                 picture_unlocated=a.unlocated,
                 question_picture=b.site if b else None,
                 requested_temporary=temporary,
+                typing=forms_read,
                 input_sha256=stamp,
                 reply_sha256=port.stamp(result.reply.eqr) if result.reply else None,
                 reading_seconds=observed - start + report.get("reading_seconds", 0.0),
