@@ -58,3 +58,15 @@ Each row schedules the first four cases of one kind from the earlier comparison.
 The application loaded a pretrained Qwen3-4B body, the project’s visual input and writing layers and the `f7e5a249b1d04231`… update and no task-specific update. The check watched the five weight files directly. The program compared the update signature during 135 calls. Loading took 40.65 s and the complete check took 127.55 s, with 9.59 GiB peak GPU allocation. These times include validation work. The two browser sizes made 22 local requests and no observed requests off the local origin. [Phone view](examples/phone-notice1.png) · [Translation view](examples/desktop-translate.png).
 
 This entry point uses the workstation files, including the pretrained projection and the terminal weights. It can refuse to load when the GPU is in use. For ordinary questions without the large model, the [CPU reader](../ready-studio/) stays available.
+
+## Which changes reach the language model?
+
+The paired file contains the original cuts and the proposed reading. We ran both cameras again on every original English translation image. The earlier camera reproduced all archived observations. For the first four printed requests the installed camera reproduced the four complete input files used in this application check. The cuts differed on all four. The proposed marks and the runs supplied to the writer matched on all four. The changed cuts alone therefore cannot explain the two changed replies. Running a group together and running it singly still warrants a separate check.
+
+| Collection | Images | Same paired file | Same original cuts | Same proposed reading | Same input runs | Exact earlier | Exact installed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Typeset | 329 | 13 | 13 | 323 | 323 | 319 | 315 |
+| Screen | 43 | 2 | 3 | 27 | 27 | 23 | 23 |
+| Together | 372 | 15 | 16 | 350 | 350 | 342 | 338 |
+
+Exact here measures recovery of the English source marks. Against 35,223 letters, spaces and punctuation marks, the number of edits rose from 112 to 120. Five images improved and thirteen worsened. The installed camera includes a learned correction and automatic tilt handling. This comparison cannot separate their contributions. Preserving the original ink lets a reader inspect the 22 changes in proposed readings without confusing them with the 357 changes of file. The [camera check](optics.md) took 135.4 seconds on one CPU. It used no translation targets or decoder calls. [Counts and software](camera.json).
