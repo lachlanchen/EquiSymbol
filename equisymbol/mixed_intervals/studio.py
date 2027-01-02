@@ -12,7 +12,7 @@ from equisymbol.field_studio import release
 from equisymbol.field_studio.workspace import Workspace
 
 # Terminal state file in the workstation's private model store.
-STATE = None
+STATE = "16b5517e7d611d453835676f5ead7ff4f4bab56dbb21ad84416eadc2efa084d5"
 
 
 def attach(device, signature):
