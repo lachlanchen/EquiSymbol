@@ -77,6 +77,47 @@ def closure(key):
     )
 
 
+def replay_gate(release):
+    """Validate both schedules explicitly and retain the comparison across them."""
+    if not release["verified"] or not release["schedule_replay"]:
+        raise ValueError("A within-schedule replay is missing")
+    arms = release["private"]
+    if release["replay"] != all(p["pass_all"] for p in arms.values()):
+        raise ValueError("Wrong cross-schedule comparison")
+    views = [
+        (arms["spaces"]["shape"], 12),
+        (arms["figures"]["shape"], 16),
+        *((arms["numbers"]["shape"][v], 12) for v in ("number", "work")),
+    ]
+    for stats, n in views:
+        if not (
+            stats["archive"] == stats["single"] == stats["calls"] == n
+            and stats.get("changed_path", 0) + stats.get("identical_path", 0) == n
+            and 0 <= stats["same_across_shapes"] <= n
+        ):
+            raise ValueError("Incomplete verification under corresponding batch shape")
+    a = arms["spaces"]["counts"]
+    if a["picture_same"] != 12 or a["question_same"] != 12:
+        raise ValueError("Changed letters")
+    if set(arms["numbers"]["counts"]) != {"number", "work"} or set(
+        arms["figures"]["counts"]
+    ) != {"two", "four"}:
+        raise ValueError("Missing replay conditions")
+    if any(p["input_same"] != 12 for p in arms["numbers"]["counts"].values()):
+        raise ValueError("Changed calculation")
+    if any(
+        p["picture_same"] != 8 or p["question_same"] != 8 or p["plain_checked"] != 2
+        for p in arms["figures"]["counts"].values()
+    ):
+        raise ValueError("Changed illustration")
+    return dict(
+        scheduled=sum(n for _, n in views),
+        same_across_shapes=sum(p["same_across_shapes"] for p, n in views),
+        same_shape=True,
+        cross_shape=release["replay"],
+    )
+
+
 def main(pin):
     os.umask(0o077)
     t = c.start()
@@ -86,13 +127,17 @@ def main(pin):
         and not ext.MANIFEST.exists()
     )
     current = c.read(TRIAL / "trial.json", pin)
-    assert current["verified"] and current["replay"]
+    comparison = replay_gate(current)
     c.verify(current["bindings"])
     old = ext.base.verify(external=False, expected=OLD)
     b = c.pins(
         [
             c.check(E / "protocol.md", PROTOCOL),
             TRIAL / "trial.json",
+            c.check(
+                TRIAL / "reopening.md",
+                "c82c55bad2ce76d1116c41ee4b66b0d1c7a112868b2daced23c596c3fa93e7d1",
+            ),
             K / "build.py",
             ext.base.MANIFEST,
             "tools/illustrated_port.py",
@@ -120,6 +165,7 @@ def main(pin):
             stage="build",
             bindings=b,
             trial=pin,
+            comparison=comparison,
             manifest=key,
             inventory=inventory,
             cost=cost,

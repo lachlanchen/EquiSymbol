@@ -104,3 +104,46 @@ def test_incomplete_install_never_promoted(tmp_path, monkeypatch):
     with pytest.raises(OSError):
         p.install(tmp_path / "interrupted", root)
     assert set(tmp_path.iterdir()) == {root}
+
+
+def test_replay_gate_distinguishes_shapes():
+    from research.illustrated_port.build import replay_gate
+
+    def info(n):
+        return dict(
+            archive=n, single=n, calls=n, same_across_shapes=n, identical_path=n
+        )
+
+    d = dict(
+        spaces=dict(
+            shape=info(12),
+            counts=dict(picture_same=12, question_same=12),
+            pass_all=True,
+        ),
+        figures=dict(
+            shape=info(16),
+            counts={
+                k: dict(picture_same=8, question_same=8, plain_checked=2)
+                for k in ("two", "four")
+            },
+            pass_all=True,
+        ),
+        numbers=dict(
+            shape={k: info(12) for k in ("work", "number")},
+            counts={k: dict(input_same=12) for k in ("work", "number")},
+            pass_all=True,
+        ),
+    )
+    trial = dict(verified=True, schedule_replay=True, replay=True, private=d)
+    assert replay_gate(trial)["same_across_shapes"] == 52
+    d["spaces"]["shape"].update(
+        identical_path=11, changed_path=1, same_across_shapes=11
+    )
+    d["spaces"]["pass_all"] = False
+    with pytest.raises(ValueError):
+        replay_gate(trial)
+    trial["replay"] = False
+    assert replay_gate(trial)["same_across_shapes"] == 51
+    d["spaces"]["shape"]["archive"] = 11
+    with pytest.raises(ValueError):
+        replay_gate(trial)
