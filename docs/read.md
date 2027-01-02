@@ -8,6 +8,10 @@ The combined version reads English, simplified Chinese and traditional Chinese i
 
 To open the same reader from Python, use `from equisymbol.coherent_reading.reader import Reader` in the examples below, or open the [command-line guide](../evidence/stream-v1/coherent-reading/#local-use).
 
+**Check which number the answer comes from.** On a [real two-phase table caption](../evidence/stream-v1/paper-caption/), the reader got every character right and still picked the first count for both questions. Look at the surrounding clause in the original strip before relying on a number.
+
+**请核对数字对应的是哪一项。** 在一段真实表注中，模型读对了全部文字，但两次都选了第一阶段的数字。请在原始字形中确认数字前后的说明。
+
 ## Original two-language reader
 
 **[Open the reader · 打开阅读器](https://lachlan.lazying.art/EquiSymbol/read.html)**　[See the test and original outputs](../evidence/stream-v1/open-reading/)

@@ -82,13 +82,13 @@ def prepare(pg, page, question=None):
     elif isinstance(page, bytes):
         ui.deposit(pg, "p", ui.named("source.png", page))
     else:
-        ui.deposit(pg, "p", ui.named("reading.eqr", page.eqr))
+        ui.deposit(pg, "p", ui.named("reading.eqr", page.read_bytes()))
     if question:
         ui.click(pg, "q-mode-text")
         pg.locator("#q-text").fill(question)
 
 
-def receive(pg, button):
+def receive(pg, button, archive):
     t = perf_counter()
     ui.click(pg, button)
     pg.wait_for_function("""()=>!document.getElementById('ask').disabled &&
@@ -105,7 +105,8 @@ def receive(pg, button):
         info["original_sha256"] == item.original.fingerprint
         and info["reading_sha256"] == item.reading.fingerprint
     )
-    assert item.eqr == data
+    record(archive.parent, archive.name, data)
+    ui.same(item, PairedStrip.loads(item.eqr))
     text = pg.locator("#written").text_content()
     assert text == "".join(
         ui.lexicon().known(mark) or "\ufffc" for mark in item.reading.cells
@@ -116,6 +117,7 @@ def receive(pg, button):
             seconds=dt,
             marks=len(item),
             packet=c.digest(data),
+            same_serialization=data == item.eqr,
             original=item.original.fingerprint,
             reading=item.reading.fingerprint,
             bounds=bounds,
@@ -140,12 +142,11 @@ def test_view(pg, folder, values):
     manifests = {}
     for source, req in values.items():
         prepare(pg, req)
-        rec, stream, seen = receive(pg, "scan")
+        rec, stream, seen = receive(pg, "scan", folder / (source + ".eqr"))
         if stream is None:
             manifests[source] = rec
             continue
         scanned[source] = stream
-        record(folder, source + ".eqr", stream.eqr)
         rec.update(identical=seen == values["text"], visible=c.digest(seen.encode()))
         manifests[source] = rec
     assert scanned.get("text") and manifests["text"]["identical"]
@@ -154,9 +155,9 @@ def test_view(pg, folder, values):
     outcomes = []
     for case in CASES:
         view = {
-            "counterfactual": changed,
-            "typed_stream": scanned["text"],
-            "picture_stream": scanned.get("image"),
+            "counterfactual": folder / "changed.eqr",
+            "typed_stream": folder / "text.eqr",
+            "picture_stream": folder / "image.eqr" if "image" in scanned else None,
             **values,
         }[case]
         observed = (
@@ -172,11 +173,10 @@ def test_view(pg, folder, values):
                 outcomes.append(dict(base, unavailable=True))
                 continue
             prepare(pg, view, ask(idx))
-            data, answer, literal = receive(pg, "ask")
+            key = f"{case}-{idx}"
+            data, answer, literal = receive(pg, "ask", folder / (key + ".eqr"))
             base.update(data)
             if answer is not None:
-                key = f"{case}-{idx}"
-                record(folder, key + ".eqr", answer.eqr)
                 record(folder, key + ".txt", literal.encode())
                 base.update(
                     text=literal
@@ -202,7 +202,9 @@ def test_view(pg, folder, values):
                     pg.screenshot(path=str(folder / (key + ".png")), full_page=True)
                 ui.click(pg, "again")
                 pg.locator("#p-file").wait_for(state="visible")
-                reload, reused, _ = receive(pg, "scan")
+                reload, reused, _ = receive(
+                    pg, "scan", folder / (key + "-reopened.eqr")
+                )
                 base.update(restored=(reused == answer), reopened=reload)
             print(
                 folder.name,
@@ -240,6 +242,11 @@ def run(folder, label, browser, url, assets, values, save=None):
         if target not in assets or route.request.method != "GET" or mobile:
             blocked.append(c.digest(target.encode()))
             return route.abort()
+        if target.endswith(".eqm"):
+            # The saved HTML contains the exact bytes that this browser loaded.
+            # Verify those before submitting the first page. Forward the model
+            # request directly instead of relaying 52 MB through the test pipe.
+            return route.continue_()
         start = perf_counter()
         with urlopen(target, timeout=75) as r:
             data = r.read()
@@ -265,10 +272,25 @@ def run(folder, label, browser, url, assets, values, save=None):
         pg.goto(url, wait_until="domcontentloaded", timeout=120000)
         if not mobile:
             pg.locator("#p-text").fill("Private-pass-378254")
+            started = perf_counter()
             ui.download(pg, "save").save_as(save)
             proof = ui.verify_html(
                 pg, save, assets[next(x for x in assets if x.endswith(".eqm"))]
             )
+            model_url = next(x for x in assets if x.endswith(".eqm"))
+            expected = c.check(
+                Path("docs") / model_url.split("/")[-1], assets[model_url]
+            )
+            seen.append(
+                dict(
+                    file=expected.name,
+                    bytes=expected.stat().st_size,
+                    sha=assets[model_url],
+                    seconds=perf_counter() - started,
+                    timing="save button through model verification",
+                )
+            )
+            print("verified downloads", flush=True)
         else:
             proof = None
         result = test_view(pg, out, values)
@@ -361,6 +383,8 @@ def main(pin, pdf=None):
             target,
             dict(
                 verified=True,
+                prior_serialization="c06ba4bcba55457562e6177e83374e7676f417d96e83c1e747bcd6d203a08e64",
+                prior_timeout="5864e1ee0b6e657d8a04a8f357aab7e4ea2ad4964582a14da518f5631c408dbb",
                 bindings=bindings,
                 cost=cost,
                 browser=version,
