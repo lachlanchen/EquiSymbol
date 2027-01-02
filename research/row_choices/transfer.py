@@ -7,23 +7,25 @@ import json
 from collections import Counter
 from equisymbol.coherent_reading import reader, restore
 from research.number_binding import study as ny
-from . import study as s, pack
+from . import study as s
 from .study import c
 
 LOG = "numbers.jsonl.gz"
 INK = "numbers.zip"
-ARMS = ("two", "four")
+ARMS = ("two", "twin", "four")
 
 
 def open_arm(arm, model):
     if arm == "two":
         return reader.Reader()
-    assert arm == "four"
-    patch = s.file(model, pack.UPDATE).read_bytes()
+    assert arm in ("four", "twin")
+    patch = s.file(model, model["patch"]).read_bytes()
     change = restore.ordered(
         (patch, model["update"], model["tilt"], model["engine"], None)
     )
-    return reader.Reader(change, release=s.file(model, pack.META), model_dir=s.W)
+    return reader.Reader(
+        change, release=s.file(model, model["filespec"]), model_dir=s.W
+    )
 
 
 def data(pin):
@@ -50,12 +52,13 @@ def get(z, key):
     return raw
 
 
-def main(pin, paired):
+def main(pin, twin, paired):
     t, b = s.begin(
         "transfer",
         s.R / "pack.py",
         s.R / "transfer.py",
         s.path("pack"),
+        s.path("repack"),
         "tools/read_glyphs.py",
         "equisymbol/coherent_reading/reader.py",
         "equisymbol/coherent_reading/restore.py",
@@ -63,6 +66,13 @@ def main(pin, paired):
         "research/number_binding/study.py",
     )
     model = s.follow("pack", pin)
+    other = s.follow("repack", twin)
+    assert (
+        model["start"] == other["start"]
+        and model["lens"] == other["lens"] == s.LENS
+        and model["source"] == "fit"
+        and other["source"] == "control"
+    )
     source, records = data(paired)
     ledger = []
     present = set()
@@ -75,7 +85,7 @@ def main(pin, paired):
         assert len(cases) == 250
         for arm in ARMS:
             start = perf_counter()
-            with open_arm(arm, model) as active:
+            with open_arm(arm, other if arm == "twin" else model) as active:
                 loaded = perf_counter() - start
                 for k, (line, p, q) in enumerate(cases):
                     rec = dict(line=line, p=p, q=q, arm=arm)
@@ -91,7 +101,7 @@ def main(pin, paired):
                     else:
                         key = c.digest(result.eqr)
                         assert result.record["eqr_sha256"] == key
-                        if arm == "four":
+                        if arm != "two":
                             assert result.record["accepted"] is None
                         if key not in present:
                             present.add(key)
@@ -102,13 +112,14 @@ def main(pin, paired):
                     if (k + 1) % 25 == 0:
                         print(arm, k + 1, round(perf_counter() - start, 2), flush=True)
             cost[arm] = dict(open_s=loaded, total_s=perf_counter() - start)
-    assert len(ledger) == 500
+    assert len(ledger) == 250 * len(ARMS)
     files = {LOG: c.rows(s.W / LOG, ledger), INK: c.sha(s.W / INK)}
     s.finish(
         "transfer",
         t,
         b,
         pack=pin,
+        repack=twin,
         quantities=paired,
         files=files,
         requests=len(ledger),

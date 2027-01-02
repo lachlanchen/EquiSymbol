@@ -12,7 +12,12 @@ from research.open_reading import grade, emit, reserve as r, study as base
 from . import transfer, study as s
 from .study import c
 
-BOTH = transfer.ARMS
+BOTH = ("two", "four")
+TESTS = (
+    ("paired", "four", "two"),
+    ("matched", "four", "twin"),
+    ("retrain", "twin", "two"),
+)
 
 
 def contrast(points, groups):
@@ -39,16 +44,18 @@ def contrast(points, groups):
 
 def decisions(rows):
     assert rows and len({x["title"] for x in rows}) == len(rows)
-    counts = {
-        arm: {k: sum(r[arm][k] for r in rows) for k in rows[0][arm]} for arm in BOTH
+    arms = transfer.ARMS if "twin" in rows[0] else BOTH
+    assert all(("twin" in x) == ("twin" in arms) for x in rows)
+    counts = {a: {k: sum(r[a][k] for r in rows) for k in rows[0][a]} for a in arms}
+    effects = {
+        tag: {
+            k: contrast([r[a][k] - r[b][k] for r in rows], [r["title"] for r in rows])
+            for k in ("both", "digit_pair", "all_four")
+        }
+        for tag, a, b in TESTS
+        if a in arms and b in arms
     }
-    comparisons = {
-        k: contrast(
-            [r["four"][k] - r["two"][k] for r in rows], [r["title"] for r in rows]
-        )
-        for k in ("both", "digit_pair", "all_four")
-    }
-    return dict(n=len(rows), counts=counts, paired=comparisons)
+    return dict(n=len(rows), counts=counts, **effects)
 
 
 def physical(record, z, sheets):
@@ -91,7 +98,7 @@ def numbers(applied, ny_score):
         original = list(transfer.inputs(issued, sheets))
         for rec, (arm, line, p, q) in zip(
             s.rows(applied, transfer.LOG),
-            [(a, *x) for a in BOTH for x in original],
+            [(a, *x) for a in transfer.ARMS for x in original],
             strict=True,
         ):
             assert (rec["arm"], rec["line"], rec["p"], rec["q"]) == (arm, line, p, q)
@@ -122,12 +129,12 @@ def numbers(applied, ny_score):
                 ok=ok, answer=rec.get("answer", ""), error="error" in rec
             )
         assert len(seen) == len(answers.namelist()) and seen == set(answers.namelist())
-    assert len(focus) == applied["requests"] == 500
+    assert len(focus) == applied["requests"] == 250 * len(transfer.ARMS)
     pages = [
         dict(
             title=r["title"],
             lang=r["lang"],
-            **{arm: counting.check(r, focus, arm, k) for arm in BOTH},
+            **{arm: counting.check(r, focus, arm, k) for arm in transfer.ARMS},
         )
         for k, r in enumerate(rows)
     ]
@@ -155,7 +162,7 @@ def numbers(applied, ny_score):
     return dict(articles=scores, replay=details, captions=cases), pages
 
 
-def retention(trial):
+def retention(trial, twin):
     original = base.read("outputs", s.ANSWERS)
     totals = base.read("score", s.SCORE)
     assert totals["outputs"] == s.ANSWERS and original["export"] == s.OLD
@@ -164,26 +171,32 @@ def retention(trial):
     names = [emit.address(p, i, m) for p in rows for m in base.FORMS for i in (0, 1)]
     assert (
         len(names) == 1536
-        and original["engine"] == trial["engine"]
-        and trial["reservation"] == original["reservation"]
+        and original["engine"] == trial["engine"] == twin["engine"]
+        and trial["reservation"] == original["reservation"] == twin["reservation"]
     )
     logs = {}
     checks = {}
-    for tag, root, d in (("two", base, original), ("four", s, trial)):
+    for tag, root, d in (
+        ("two", base, original),
+        ("twin", s, twin),
+        ("four", s, trial),
+    ):
         table = {}
         with ZipFile(base.file(panel, r.PAGES)) as images, ZipFile(
-            root.file(d, emit.INK)
+            root.file(d, emit.INK if tag == "two" else d["ink"])
         ) as packets:
             inspector = grade.Ink(panel, images, packets)
             marks = 0
-            for rec, key in zip(root.rows(d, emit.LOG), names, strict=True):
+            for rec, key in zip(
+                root.rows(d, emit.LOG if tag == "two" else d["log"]), names, strict=True
+            ):
                 assert all(v == rec[k] for k, v in key.items())
                 pid, side, arm = key["pid"], key["side"], key["arm"]
                 count, _ = inspector.check(
                     rec, pages[key["seen"]], pages[pid]["items"][side]
                 )
                 marks += count
-                if tag == "four":
+                if tag != "two":
                     other = logs["two"][pid, side, arm]
                     assert all(rec[k] == other[k] for k in ("inputs", "p", "q"))
                 table[pid, side, arm] = rec
@@ -227,7 +240,7 @@ def retention(trial):
             sel = [x for x in data if x["condition"] == cond and x["lang"] == lang]
             assert len(sel) == 128
             local = {}
-            for tag in BOTH:
+            for tag in transfer.ARMS:
                 local[tag] = dict(
                     exact=sum(x[tag]["exact"] for x in sel),
                     both=sum(x[tag]["both"] for x in sel),
@@ -236,25 +249,29 @@ def retention(trial):
             reference = totals["estimates"][lang]["arms"][cond]
             for key, value in local["two"].items():
                 assert abs(value - reference[key]) < 1e-10
-            local["comparisons"] = {
-                key: contrast(
-                    [
-                        (d["four"][key] - d["two"][key]) / (2 if key == "exact" else 1)
-                        for d in sel
-                    ],
-                    [v["group"] for v in sel],
-                )
-                for key in ("exact", "both", "f1")
-            }
+            for label, a, b in TESTS:
+                local["comparisons" if label == "paired" else label] = {
+                    key: contrast(
+                        [
+                            (d[a][key] - d[b][key]) / (2 if key == "exact" else 1)
+                            for d in sel
+                        ],
+                        [v["group"] for v in sel],
+                    )
+                    for key in ("exact", "both", "f1")
+                }
             results[lang][cond] = local
     return dict(splits=results, physical=checks), data
 
 
-def decision(q, keep):
+def decision(q, keep, *, matched=False):
+    label, prior, ref = (
+        ("matched", "matched", "twin") if matched else ("paired", "comparisons", "two")
+    )
     return dict(
-        improved=all(x["paired"]["both"]["lower"] > 0 for x in q["articles"].values()),
+        improved=all(x[label]["both"]["lower"] > 0 for x in q["articles"].values()),
         retained=all(
-            v[k]["comparisons"]["exact"]["delta"] >= -0.02
+            v[k][prior]["exact"]["delta"] >= -0.02
             for v in keep["splits"].values()
             for k in ("print", "typed")
         ),
@@ -262,12 +279,12 @@ def decision(q, keep):
         complete=all(
             q["replay"].get(a + "_verified", 0) == 250
             and keep["physical"][a]["answers"] == 1536
-            for a in BOTH
+            for a in (ref, "four")
         ),
     )
 
 
-def main(quantities, ordinary, other):
+def main(quantities, ordinary, repeated, other):
     t, b = s.begin(
         "score",
         s.R / "score.py",
@@ -275,6 +292,8 @@ def main(quantities, ordinary, other):
         s.R / "reading.py",
         s.path("transfer"),
         s.path("reading"),
+        s.path("reread"),
+        s.path("repack"),
         s.path("pack"),
         base.R / "grade.py",
         base.R / "reserve.py",
@@ -289,12 +308,17 @@ def main(quantities, ordinary, other):
     )
     q = s.follow("transfer", quantities)
     p = s.follow("reading", ordinary)
-    assert q["pack"] == p["export"]
+    twin = s.follow("reread", repeated)
+    assert q["repack"] == twin["export"] and q["pack"] == p["export"]
+    control = s.follow("repack", q["repack"])
+    assert twin["sha"] == control["model"]["sha"]
     model = s.follow("pack", q["pack"])
     assert p["sha"] == model["model"]["sha"]
     typed, papers = numbers(q, other)
-    kept, pages = retention(p)
+    assert model["start"] == control["start"]
+    kept, pages = retention(p, twin)
     gate = decision(typed, kept)
+    matched = decision(typed, kept, matched=True)
     files = {
         "quantity.gz": c.rows(s.W / "quantity.gz", papers),
         "retention.gz": c.rows(s.W / "retention.gz", pages),
@@ -306,13 +330,16 @@ def main(quantities, ordinary, other):
         b,
         transfer=quantities,
         reading=ordinary,
+        reread=repeated,
+        initial=model["start"],
         prior=other,
         files=files,
         seed=s.SEED,
         numbers=typed,
         ordinary=kept,
         criteria=gate,
-        eligible=all(gate.values()),
+        matched=matched,
+        eligible=all(gate.values()) and all(matched.values()),
     )
 
 

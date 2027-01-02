@@ -50,18 +50,23 @@ def session(doc, earlier):
                 child.wait(timeout=30)
 
 
-def main(pin):
+def main(pin, *, control=False):
+    stage, source, prefix = (
+        ("reread", "repack", "control.") if control else ("reading", "pack", "")
+    )
+    ink, log = prefix + emit.INK, prefix + emit.LOG
     t, b = s.begin(
-        "reading",
+        stage,
         s.R / "reading.py",
         s.R / "pack.py",
-        s.path("pack"),
+        s.path(source),
+        s.R / "reread.py",
         old.R / "emit.py",
         old.R / "reserve.py",
         *driver.SOURCES,
         c.check(old.path("export"), s.OLD),
     )
-    model = s.follow("pack", pin)
+    model = s.follow(source, pin)
     earlier = old.read("export", s.OLD)
     panel, rows, pages = emit.plan(earlier)
     counts = Counter()
@@ -69,7 +74,7 @@ def main(pin):
     files = {}
     with session(model, earlier) as (load, ask), ZipFile(
         old.file(panel, r.PAGES)
-    ) as images, ZipFile(s.W / emit.INK, "x") as out:
+    ) as images, ZipFile(s.W / ink, "x") as out:
         tic = perf_counter()
 
         def run():
@@ -97,14 +102,17 @@ def main(pin):
                             )
                         yield rec
 
-        files[emit.LOG] = c.rows(s.W / emit.LOG, run())
+        files[log] = c.rows(s.W / log, run())
     assert counts.total() == len(rows) * 6
-    files[emit.INK] = c.sha(s.W / emit.INK)
+    files[ink] = c.sha(s.W / ink)
     s.finish(
-        "reading",
+        stage,
         t,
         b,
         export=pin,
+        source=source,
+        ink=ink,
+        log=log,
         reservation=earlier["reservation"],
         runtime=load,
         counts=counts,

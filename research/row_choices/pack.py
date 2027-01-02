@@ -83,12 +83,18 @@ def paths(spec):
     return "read-" + spec["sha"][:16] + ".eqm"
 
 
-def main(pin):
+def main(pin, *, control=False):
+    stage, source, prefix = (
+        ("repack", "control", "control.") if control else ("pack", "fit", "")
+    )
+    update_key, meta_key = prefix + UPDATE, prefix + META
     t, b = s.begin(
-        "pack",
+        stage,
         s.R / "pack.py",
         s.R / "fit.py",
-        s.path("fit"),
+        s.path(source),
+        s.R / "repack.py",
+        s.path("initial"),
         base.R / "export.py",
         base.R / "reader.py",
         c.check(base.path("camera"), s.LENS),
@@ -102,11 +108,17 @@ def main(pin):
         "equisymbol/open_reading/pack.py",
         *driver.SOURCES,
     )
-    book = s.follow("fit", pin)
+    book = s.follow(source, pin)
+    state = s.read("initial", book["start"])
+    assert (
+        state["initial"] == book["initial"]
+        and state["codes"] == book["codes"]
+        and state["parent"] == book["parent"] == s.FIT
+    )
     origin = base.read("export", s.OLD)
     reservation, eye, net, grid, trie, _ = export.restore(s.LENS, s.FIT)
     assert reservation == book["reservation"]
-    net.load_state_dict(load_file(s.file(book, reader.WEIGHTS)), strict=True)
+    net.load_state_dict(load_file(s.file(book, book["weights"])), strict=True)
     assert reader.code(net) == book["terminal"]
     meta, weights = pack.encode(eye, net, grid, trie)
     q = base.file(origin, bundle.MODEL).read_bytes()
@@ -117,17 +129,21 @@ def main(pin):
     fname = paths(spec)
     files = {
         fname: c.install(s.W / fname, lambda f: f.write(out)),
-        UPDATE: c.install(s.W / UPDATE, lambda f: f.write(patch)),
-        META: c.save(s.W / META, dict(spec={**spec, "file": fname})),
+        update_key: c.install(s.W / update_key, lambda f: f.write(patch)),
+        meta_key: c.save(s.W / meta_key, dict(spec={**spec, "file": fname})),
     }
-    assert files[fname] == spec["sha"] and files[UPDATE] == update["sha"]
+    assert files[fname] == spec["sha"] and files[update_key] == update["sha"]
     assert base.file(origin, driver.ENGINE).read_bytes() == driver.run(bundle.js())
     print(offset, spec["size"], len(weights), flush=True)
     s.finish(
-        "pack",
+        stage,
         t,
         b,
         fit=pin,
+        start=book["start"],
+        source=source,
+        filespec=meta_key,
+        patch=update_key,
         files=files,
         lens=s.LENS,
         original=s.OLD,
