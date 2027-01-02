@@ -182,6 +182,13 @@ def main(pin):
             "tools/illustrated_port.py",
         ]
     )
+    # Bubblewrap needs a pre-existing mount point inside the read-only model.
+    # This empty directory holds no inputs. The lock itself lives on tmpfs.
+    mount = KIT / ".local/multimodal"
+    if not mount.exists():
+        mount.mkdir(mode=0o700)
+    if mount.is_symlink() or not mount.is_dir() or any(mount.iterdir()):
+        raise ValueError("Expected an empty mount point")
     with TemporaryDirectory(dir=WORK) as d:
         folder = Path(d)
         samples = inputs(folder, trial)
