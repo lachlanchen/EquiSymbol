@@ -148,9 +148,16 @@ def probe(pg, work, form, shapes, out):
             )
             assert PairedStrip.loads(inserted) == PairedStrip.loads(source)
         if key in ("one", "two", "double", "literal"):
-            out[form + "-" + key + "-source.eqr"] = source
-            if answer:
-                out[form + "-" + key + "-answer.eqr"] = answer
+            shown = json.loads(old._wire[-1])
+            for name, raw in (("source", source), ("answer", answer)):
+                if not raw:
+                    continue
+                stem = form + "-" + key + "-" + name
+                assert b64decode(shown[name]["packet"]) == raw
+                out[stem + ".eqr"] = raw
+                out[stem + ".png"] = b64decode(shown[name]["original"])
+                with Image.open(BytesIO(out[stem + ".png"])) as full:
+                    assert full.format == "PNG" and full.width > 0 and full.height > 0
             if key in ("one", "double"):
                 pg.evaluate("window.scrollTo(0,0)")
                 out[form + "-" + key + ".png"] = pg.screenshot(full_page=True)
