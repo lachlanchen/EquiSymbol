@@ -334,3 +334,32 @@ def test_audit_order_and_bootstrap_match():
     assert (
         audit.verify_group(4, list(range(4)), vals, dict(enumerate("aaab")), panel) == 0
     )
+
+
+def test_optional_attachments_keep_pixels_and_refuse_unpaired_photos():
+    from equisymbol.local_glyphs import desk
+
+    ink, en, _ = system()
+    a, b = glyph(21111, 3), glyph(21112, 5)
+    ready = desk.attach(ink, "Run {2} then {1} {2}.", [a.original(), b.original()])
+    msg = m.Message.read(ink, en, ready)
+    assert msg.occurrence == (0, 1, 0)
+    assert msg.objects[0].original.cells == (b,)
+    assert msg.objects[1].original.cells == (a,)
+    with pytest.raises(ValueError):
+        desk.attach(ink, "Run {2}.", [b.original()])
+    with pytest.raises(ValueError):
+        desk.attach(ink, "Run.", [b.original()])
+    with pytest.raises(ValueError):
+        desk.attach(ink, "Run {1}.", [glyph(1, 513).original()])
+
+
+@pytest.mark.parametrize("names", [[], ["quote"], ["page"], ["page", "quote"]])
+def test_menu_coexists_with_historical_lookup(names):
+    from equisymbol.local_glyphs.desk import ui
+    import subprocess
+
+    js = ui(names)
+    assert b"const useLocal" in js and b"keepObjects" in js
+    assert b"__ORDERS_ALLOWED__" not in js
+    subprocess.run(["node", "--check", "-"], input=js, check=True)
