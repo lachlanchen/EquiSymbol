@@ -34,3 +34,11 @@ The one-pass setup applies to the browser, batches and field tasks. Ordinary sin
 ## Workstation replay
 
 Run `tools/ilm-first-pass --no-open` in this checkout for a foreground session. Use the printed loopback address on the same machine and Ctrl+C to close it. The [desktop command](../../../tools/first_edition.py) requires the verified previous installation and checks the staged command before activation. These tests ran serially on one CPU core with no swap.
+
+## Desktop access
+
+The verified [command and menu](active.json) open the new workspace. Choose **EquiSymbol Glyph Studio** or run `~/.local/bin/ilm-glyph-studio` on the training workstation. **Ask a page** loads the writer on demand. **Quick quote** uses only the CPU. When the page is open, **Use as input** moves a saved reading back into the input panel. Check the original ink before relying on the interpretation.
+
+[English desktop](app-en-notice0.png) · [Chinese narrow display](app-zh-notice1.png) · [Reusing ink](../../../docs/linked-pages.md) · [Arithmetic comparison](../ordinary-work/)
+
+The screenshots show repeated notice examples. On [a separate directory task](../service-rows/) the writer often dropped digits. Copying the right information remains a separate problem from preserving the pixels of a selected answer.

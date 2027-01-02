@@ -14,7 +14,7 @@ It quoted **38 of 48** exact answers from [museum website screenshots](evidence/
 
 **[Glyph Studio · 字形工作台](docs/illustrated.md)** · [An entire illustrated line](evidence/stream-v1/glyph-studio/trial/en-0.png) · [Saved answer](evidence/stream-v1/glyph-studio/trial/en-0-answer-0.eqr) · [On the workstation](evidence/stream-v1/illustrated-port/)
 
-[Reuse a saved page or a few selected glyphs](docs/linked-pages.md) · [Compare nine calculations in the app](evidence/stream-v1/field-studio/installed/installed-solutions-en.png)
+[Reuse a saved page or a few selected glyphs](docs/linked-pages.md) · [First answer in 20.65 seconds](evidence/stream-v1/first-pass/) · [Compare nine calculations on 250 pictured problems](evidence/stream-v1/ordinary-work/)
 
 [连续提问或拼接字形](docs/linked-pages.md#批量处理) · [查看九次作答](evidence/stream-v1/field-studio/installed/installed-solutions-zh.png)
 
