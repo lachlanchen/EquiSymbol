@@ -1,0 +1,11 @@
+# What did the two training phases use?
+
+[Source paper, p. 6](https://arxiv.org/pdf/2608.27370v2#page=6) · [Public reader](https://lachlan.lazying.art/EquiSymbol/read-page.html)
+
+This is one chosen case in which the question matters. The caption of Table 1 in Puro-2B reports a different number of GPUs in each of two phases. We know the answers before opening the reader. There is no model selection, estimation of general accuracy or training on the replies.
+
+Use the original, locally archived version 2 PDF (SHA-256 `78fa3d67468a544ef39e56a4d5f1721c6976c9c786996b4f1954fecd4730b3f4`). Select the **complete** four-line caption as one paragraph using its PDF block, including costs and competing numbers. Render the rectangle with a two-point margin at three pixels per point. Also give the full paragraph in text form with line breaks joined by a space. Use the [published model](../coherent-reading/site.json) in the English browser. Opt into ordinary quotation, with the separate rejection check off. For both phases ask “How many GPUs did they use for Phase 1?” or the question with only 1 changed to 2.
+
+Reopen both saved readings and repeat the questions. Interchange the two GPU counts in the paired input from the typed case. Move both the original and the proposed cells, without adjusting the surrounding text. Use this counterfactual **only** to check whether the replies follow the evidence, keeping it separate from the real source. The target is the numeral alone or the numeral followed by its unit. Compare the exact returned strip to its indicated interval in the corresponding reading. Try using each visible reply again and verify both layers. Repeat in the downloaded reader on a phone-sized display without network access. Keep full source materials private. Record every error and abstention.
+
+Open only the public page and its verified model in a fresh desktop context. Prevent the reader from sending content elsewhere. No GPU, no shared browser profile, one CPU with host cap 3 GiB and no swap, 1 GiB private files, ten minutes. Use an isolated web test and close its processes. If the online address is unavailable, note this explicitly and test the earlier offline file separately.
