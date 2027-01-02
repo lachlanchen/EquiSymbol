@@ -12,7 +12,13 @@ It quoted **38 of 48** exact answers from [museum website screenshots](evidence/
 
 [![The morning meeting place in Traditional Chinese, with the original ink, the reading and the location on the page](evidence/stream-v1/coherent-reading/examples/desktop-tc.png)](https://lachlan.lazying.art/EquiSymbol/read-page.html)
 
-**[Glyph Studio · 字形工作台](docs/glyph-studio.md)** · [Download a citation with both layers](evidence/stream-v1/studio-ink/examples/sample-citation.eqr) · [What changes when two drawings trade places](evidence/stream-v1/studio-ink/) · [Private installation](evidence/stream-v1/studio-port/)
+**[Glyph Studio · 字形工作台](docs/illustrated.md)** · [An entire illustrated line](evidence/stream-v1/glyph-studio/trial/en-0.png) · [Saved answer](evidence/stream-v1/glyph-studio/trial/en-0-answer-0.eqr) · [On the workstation](evidence/stream-v1/illustrated-port/)
+
+Run `ilm-glyph-studio` on the training workstation. Drop in a notice and ask which sign marks the north gate. The model finds the drawings in the line and returns the selected ink. Save a glyph as the next input, even if it has no character code. You can also type, translate or ask for the steps of a calculation. The installation uses a local Qwen3 4B language model with trained visual components and task-specific weights. It can misread the page, pick the wrong sign or give a plausible but incorrect calculation. Check the original.
+
+[![Selecting the sign at the north gate in the installed version](evidence/stream-v1/illustrated-port/installed/en.png)](docs/illustrated.md)
+
+**[Earlier edition with built-in example](docs/glyph-studio.md)** · [Download a citation with both layers](evidence/stream-v1/studio-ink/examples/sample-citation.eqr) · [What changes when two drawings trade places](evidence/stream-v1/studio-ink/) · [Private installation](evidence/stream-v1/studio-port/)
 
 On the training workstation run `ilm-unified`. Ask a question about a picture, type directly or give it a saved answer. Mark any part of the stream and use it as a new passage or question. A local sign can be a picture with no character code. The writer can quote that sign by its place in this request. It cannot infer the sign’s history from its temporary address. The 4B edition uses local weights. The web edition above runs without this installation.
 

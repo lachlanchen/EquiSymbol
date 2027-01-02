@@ -1,0 +1,54 @@
+# Read a sign and carry it into the next question
+
+[中文操作](#用整张图片提问) · [Local installation](../evidence/stream-v1/illustrated-port/) · [Printed examples](../evidence/stream-v1/glyph-studio/) · [Words and translation](glyph-studio.md)
+
+Open **EquiSymbol Glyph Studio** on the training workstation or run `ilm-glyph-studio`. With the browser open, switch tasks without reloading the full model. Run `ilm-glyph-studio --no-open` to print a local address instead. Close the terminal with Ctrl+C when finished. The [lighter web reader](https://lachlan.lazying.art/EquiSymbol/read-page.html) runs separately, without the drawing selector or arithmetic writer.
+
+## Ask about a whole picture
+
+1. Open [the English gate notice](../evidence/stream-v1/glyph-studio/camera/en-0.png) and save the original PNG. In **Ask a page** drop it in **Passage**. Choose **Find a drawing · Latin print**. Ask *What is the seal at the north gate?*
+2. Check the selected sign in the line and the returned crop. The detector supplies candidates automatically. There is no need to crop the picture first. Save the answer and the whole reading separately. Their `.eqr` files retain the original marks alongside the proposed reading.
+3. Reopen the whole reading in Passage. Ask about the south gate. Then try [the exchanged notice](../evidence/stream-v1/glyph-studio/camera/en-1.png). Nothing in the surrounding letters changes. Compare which image came back.
+4. Choose **Read only** and open a saved answer by itself. It should still contain the mark. You can also load a native token list, type a line, or use a saved mark as part of a new request.
+
+[![Drawing selection in the local application](../evidence/stream-v1/illustrated-port/installed/en.png)](../evidence/stream-v1/illustrated-port/installed/en.png)
+
+The notice places two historical forms of 樊 in a new sentence. The writing task selects **one occurrence**. Empty proposals give no reply. A single proposal wins regardless of the question. A square in a plain text export can indicate an unnamed shape. Keep the saved stream for the pixels. Reading the notice does not establish the name or age of either form. The drawing detector is intended for small inline marks on horizontal print. It can miss marks and confuse letters with pictures.
+
+## Try the installed commands
+
+Run these from a directory with room for the new output folders. On this workstation the original image is in the checkout.
+
+```bash
+p="$HOME/ProjectsLFS/RadialSpacesLearning/evidence/stream-v1/glyph-studio/camera"
+ilm-glyph-studio --file "$p/en-0.png" --find latin \
+  --question 'What is the seal at the north gate?' --out north
+ilm-glyph-studio --file north/input/reading.eqr --find latin \
+  --question 'What is the seal at the south gate?' --out south
+ilm-glyph-studio --file north/answer/reading.eqr --mode read --out again
+cmp north/answer/reading.eqr north/citation/reading.eqr
+```
+
+On the installed reader the first command returned glyph 31 and the second glyph 64. The two answer files differed. In both cases the answer matched the original cut. A fresh process reopened the first answer in 4.47 seconds. The writer took 35 to 49 seconds to start and answer these requests on this workstation. For several questions, keep the window open between them. [Command checks](../evidence/stream-v1/illustrated-port/terminal.json)
+
+## Ask for the work
+
+Use **Show steps** with an English or Chinese school problem. You can paste the entire question as text. A photograph is optional. **Final number** uses a separate fitted update and omits the equations. Compare the numbers with the problem before relying on the answer. An equation can be arithmetically true while describing the wrong operation.
+
+```bash
+ilm-glyph-studio --mode work --out books \
+  --text 'The bookshop has 12 boxes of 8 books each. It sells 27 books. How many books are left?'
+```
+
+The installed model returned `12*8=96; 96-27=69 | 69` and stopped. This is a question written for the example. In a [larger comparison](../evidence/stream-v1/written-numbers/), 142 of 400 pictured problems with changed numbers still had incorrect final answers with the step writer.
+
+## 用整张图片提问
+
+在训练工作站打开 **EquiSymbol 字形工作台**，或运行 `ilm-glyph-studio`。可以直接输入正文和问题，也能粘贴截图、打开字形流、读入本模型的词元编号。无需上传图片。
+
+1. 选择 **页面问答**，打开[整张中文通知](../evidence/stream-v1/glyph-studio/camera/zh-0.png)。在识读方式里选择 **寻找图形 · 中文**，问「北門的印記是什麼？」。模型会自动寻找行内图形。核对所选位置，再看答案的原图。
+2. 把整页和答案分别保存为字形流。打开整页的 `.eqr` 文件，改问南门。也可以试试[印记互换后的通知](../evidence/stream-v1/glyph-studio/camera/zh-1.png)。选择 **只读** 可以重新查看单独的答案。文字预览有时只能显示方框，字形流会保留真实笔画。
+3. 这个功能每次只选一个图形。若只找到一个候选，换问题也不会改变选择。找不到候选时没有答案。选对图形也不能据此判断古文字的读音、含义或年代。
+4. 算术题选 **列式** 或 **报数**。请先核对识读出的题目和运算关系。结果可能出错，列式和报数也可能不一致。
+
+[中文界面](../evidence/stream-v1/illustrated-port/installed/zh.png) · [对照实验](../evidence/stream-v1/marked-paragraphs/) · [算术实验](../evidence/stream-v1/written-numbers/)

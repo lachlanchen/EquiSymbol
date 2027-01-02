@@ -2,7 +2,7 @@
 
 [读图与输出](#读图与输出) · [Installation and check](../evidence/stream-v1/studio-port/) · [Recorded session](../evidence/stream-v1/studio-ink/) · [CPU web edition](https://lachlan.lazying.art/EquiSymbol/read-page.html)
 
-**On the training workstation**, open **EquiSymbol Glyph Studio** or run `ilm-unified`. It loads one writing model and opens a browser tab. Use `ilm-unified --no-open` to get the loopback address in the terminal. Press Ctrl+C there when finished. If the GPU is busy you can still [read a page in the browser](https://lachlan.lazying.art/EquiSymbol/read-page.html) or use the CPU-only `--mode read` command. The web edition uses its own smaller reader.
+**On the training workstation**, run `ilm-unified` for this version with its built-in example. The **EquiSymbol Glyph Studio** desktop shortcut now opens the [illustrated edition](illustrated.md) with drawing detection and calculation. That edition omits the example button. It loads one writing model and opens a browser tab. Use `ilm-unified --no-open` to get the loopback address in the terminal. Press Ctrl+C there when finished. If the GPU is busy you can still [read a page in the browser](https://lachlan.lazying.art/EquiSymbol/read-page.html) or use the CPU-only `--mode read` command. The web edition uses its own smaller reader.
 
 [![Model reply and its original location on a two-column notice](../evidence/stream-v1/studio-ink/examples/desktop-page.png)](../evidence/stream-v1/studio-ink/examples/desktop-page.png)
 
@@ -61,7 +61,7 @@ The command prints a JSON object. Status `declined` means the first decision was
 
 ## 读图与输出
 
-在训练工作站上打开 **EquiSymbol 字形工作台**，或在终端运行 `ilm-unified`。选择 **页面问答**，直接输入正文和问题就能用。也可以粘贴截图、拖入图片，或打开上一次保存的字形流。正文和问题可以用不同格式。**试读一张双栏通知** 会载入一张双栏图片和一个问题。
+在训练工作站上运行 `ilm-unified` 打开带内置样例的版本。桌面上的 **EquiSymbol 字形工作台** 现已更新为[图文版](illustrated.md#用整张图片提问)，可检测图形或列式计算，未内置样例。选择 **页面问答**，直接输入正文和问题就能用。也可以粘贴截图、拖入图片，或打开上一次保存的字形流。正文和问题可以用不同格式。**试读一张双栏通知** 会载入一张双栏图片和一个问题。
 
 答案下面可以对照原图和模型识读的字形。选中一段，点击 **用作输入** 或 **用作问题**，就能继续读。点击 **保存字形流** 下载 `.eqr` 文件。遇到没有编码的字形，请保留这个文件。复制文字可能丢掉字形。
 
