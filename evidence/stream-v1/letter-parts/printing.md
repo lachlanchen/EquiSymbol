@@ -1,0 +1,21 @@
+# How the page reaches the model
+
+[Comparison](protocol.md) · [Rendering](../../../research/letter_parts/print_pages.py) · [Optical path](../../../equisymbol/letter_parts/camera.py) · [Glyph stream](../../../equisymbol/letter_parts/marks.py)
+
+We print the normalized passage and question separately at 28 pixels in Liberation Sans and Liberation Serif. The type engine shapes each complete line. At the next word that would exceed 1,016 pixels we start a new line, keeping long words intact. Baselines are 46 pixels apart. Both cameras receive the same unmarked grey pictures. No line locations, typeface, transcripts, language tags or reference answers accompany them.
+
+The location ledger is held separately from the model. We use the centre of a printed advance, with each advance measured by the change in the line's shaped width through successive prefixes. For inline right-to-left text we place the advances in display order. The vertical reference is a third of an em above the baseline. A space, format control or character without a positive advance has no separate centre. The character still enters the string comparison. The 384 passages and questions include 277 positions outside the camera's 426-letter inventory, including 99 zero-width spaces and one soft hyphen. All remain in the experiment.
+
+## From pixels to a quote
+
+Each camera infers polarity from image intensity, finds continuous bands of ink, joins detached marks to nearby lines and resizes the lines to the training height. We take the most likely label at each frame, collapse repeats across adjacent identical labels and remove blanks. We trim predicted spaces at the ends of each line and add one space between lines. Each nonblank run supplies a time interval. We project the interval centres back onto the picture and move the cuts between them towards low-ink columns while keeping a positive width for every reading. This partitions a line without any character detector labels.
+
+One track in the paired stream preserves those exact crops. The other carries the camera's reading as images. A separator inserted at a line break has a standard space in both tracks and no crop. Every unclassified frame group retains its original mark on both tracks. The camera can mistake an unfamiliar letter for one it has seen. Preserving the picture permits inspection of the error.
+
+The writer uses the same calibrated reading update as the [page application](../../../docs/read-write.md). We keep all 10,120 earlier marks, add 200 physical addresses for missing Latin and punctuation shapes and extend the frozen language projection by 1,248 actions. The added marks already present in the original optical atlas use those tiles. The remaining 100 use Noto Sans at 26 pixels. Each of the 426 proposed letters survives transmission in the same two-track packet format. Typed input follows the same path from these images to the writer. An address absent from the inventory still breaks an answer span.
+
+## Checking an answer
+
+For the located measure, take the actual interval kept by the writer, including its original choice among multiple possible occurrences. Collect the nonspace centres inside the union of its returned crop rectangles. Compare those source indices with each occurrence of the exact accepted answer on the original page. Credit requires at least 0.8 intersection over union with one such occurrence. A missing location or empty union fails. Check every transmitted crop against its pixels, reopen the proposed reading and require the selected glyph stream to be a slice of the field supplied to the model. An exact string can fail location.
+
+An input failure costs the full character count for the failed field and prevents an answer on that view. The typed control gets a single reply per article. The image controls get both views. Displacement gives the original pictured question and the next pictured passage in the same language and typeface, cycling in the original reservation order. All comparisons keep the original question's references. We save both figures for each letter withheld from camera training, its correct matches and its replacements or deletions under minimum edit alignment. Every threshold remains as specified in the [original protocol](protocol.md).
