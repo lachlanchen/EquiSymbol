@@ -43,8 +43,20 @@ def display(engine, options, trial):
                 )
             except OSError:
                 print("Open this address on the same workstation.", flush=True)
-        while True:
-            signal.pause()
+        try:
+            while True:
+                signal.pause()
+        except KeyboardInterrupt:
+            pass
+    torch = sys.modules.get("torch")
+    active = torch is not None and torch.cuda.is_initialized()
+    print("Studio closed. CUDA initialized:", active, flush=True)
+    if active:
+        print(
+            "Largest allocation in bytes:",
+            torch.cuda.max_memory_allocated(0),
+            flush=True,
+        )
 
 
 def main(args=None, *, trial=True):

@@ -172,6 +172,11 @@ def main(arm, pin, model):
     c.verify(active["bindings"])
     from equisymbol.field_studio.__main__ import opened
     from equisymbol.first_pass.studio import factory as default
+    from equisymbol.glyph_studio import profile
+
+    # Set the same immutable byte and layout profile as the public command before
+    # importing the table workspace, which also imports the general desk.
+    profile.enable()
     from equisymbol.reading_tables.desk import factory as enhanced, FORMS, PROJECTION
     from research.train_stream_corpus import energy
     from research.one_field.metrics import energy as delta
