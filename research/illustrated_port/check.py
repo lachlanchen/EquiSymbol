@@ -172,6 +172,7 @@ def main(pin):
             E / "build.json",
             TRIAL / "trial.json",
             K / "exercise.py",
+            E / "repacking.md",
             K / "check.py",
             K / "build.py",
             ext.MANIFEST,

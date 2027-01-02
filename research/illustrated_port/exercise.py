@@ -26,12 +26,38 @@ def main():
     assert torch.cuda.device_count() == 1 and "4090" in torch.cuda.get_device_name(0)
     records = {}
 
-    def pack(doc):
+    def pack(doc, provided=None):
         if doc is None:
             return None
-        opened = PairedStrip.loads(doc.eqr)
-        assert opened.eqr == doc.eqr and len(opened) == doc.record["count"]
-        return dict(sha=sha256(doc.eqr).hexdigest(), cells=len(opened))
+        # Keep the actual packet for every comparison with an outside digest.
+        # For the input file also check independent re-encoding of its photographs.
+        raw = doc.eqr
+        assert doc.record["eqr_sha256"] == sha256(raw).hexdigest()
+        opened = PairedStrip.loads(raw)
+        assert len(opened) == doc.record["count"]
+        newer = opened.eqr
+        again = PairedStrip.loads(newer)
+        assert again == opened
+        if newer != raw:
+            from radial.stream_exchange import HEADER
+            from equisymbol.paired_stream import parts
+
+            assert provided is not None and raw == provided
+            src, read = parts(raw)
+            second, read_again = parts(newer)
+            size = HEADER.size + HEADER.unpack_from(src)[-2]
+            assert src[:size] == second[:size] and read == read_again
+            assert all(
+                (u.width, u.height, u.rgba) == (v.width, v.height, v.rgba)
+                for u, v in zip(
+                    opened.original.cells, again.original.cells, strict=True
+                )
+            )
+        return dict(
+            sha=sha256(raw).hexdigest(),
+            cells=len(opened),
+            repacked=sha256(newer).hexdigest(),
+        )
 
     def submit(label, page, task="read", question=None, layout="rows"):
         t = perf_counter()
@@ -46,7 +72,7 @@ def main():
             mode=task,
             layout=layout,
             status=data.get("status"),
-            source=pack(result.source),
+            source=pack(result.source, page if isinstance(page, bytes) else None),
             question=pack(result.question),
             answer=pack(result.reply),
             citation=pack(getattr(result, "citation", None)),
