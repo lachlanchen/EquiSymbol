@@ -1,0 +1,29 @@
+# Reading spaces as gaps
+
+The [letter camera](../letter-parts/) read almost every instance of six withheld letters. Its Vietnamese edit rate was nevertheless worse than the whole-letter control. A [retrospective alignment](../letter-parts/spacing.json) attributed 10,238 of 10,980 edits to missing spaces. The same letters often appeared in the right order with no space between words. A new training example can teach spacing without supplying a new vocabulary.
+
+## One change
+
+Freeze the Parts camera. Hold **all nonspace proposals** in their original order. Preserve reported spaces between lines. Within one proposed line let each interval between two successive nonspace decisions carry one binary decision. Keep or insert a space, or join the two letters. A change of spacing may change the cut boxes between marks. Partition the original line into new adjacent crops in reading order. Keep every actual crop and verify it against the supplied photograph. Preserve raw images for anonymous letters. Report explicit failures and changed unknowns. Use no language identifier, reference locations or string repair at runtime.
+
+Compare three choices on the identical underlying decisions.
+
+1. Keep the camera's original spaces.
+2. Fit a threshold to the strongest residual log odds for space against blank between decisions, keeping a present space where this improves recall. Use only the calibration set below. This tests whether a single score adjustment suffices.
+3. Learn a small shared classifier from image gaps, the sequence model's evidence for space and the local print scale. It may use the nonspace time boundaries, not letter identities or the language writer. Fit once to outcomes in the same training sample. Freeze the features, loss, optimizer and stopping rule before the first fit.
+
+Use at most 32,768 proportional lines from the earlier authentic training sample, excluding balanced character drills. Use the same eight training typefaces and exclude all six withheld combinations again. Draw multiple sizes and horizontal scales. Use only neighbouring nonspace letters aligned to adjacent reference nonspace letters for supervision. Obtain the labels from the training text alone. Keep the unalignable fraction. Do not fit to any test or development picture or to letter counts on the test. Include costs, complete model sizes and throughput.
+
+## Fixed evidence
+
+First bind the [original two-view comparison](../letter-parts/check.json), preserving its scores. Report the effect of changing the spaces on those original pages as diagnosis. For independent transfer in this comparison use up to 128 further MLQA titles per language from the publisher's **test** partition. Use only same-language German, Spanish and Vietnamese questions. Exclude all earlier development titles within language and previously selected question identifiers across languages. Apply the existing [eligibility and SHA ranking](../../../research/letter_parts/reserve.py) with the frozen page writer's training and calibration exclusions. Also exclude full normalized field matches or long common passages with the additional training course and either optical training text or the old panel. Use the first 128 distinct eligible titles per language. Retain every chosen question and preserve all unavailable cases. Require 96 titles in each language for the combined decision. This is a new panel for this spacing test. Exposure of related article text during general pretraining is unknown.
+
+Use the same Liberation Sans and Serif fonts, line renderer, type size and full page-plus-question interface on both panels. One fixed pass for each condition. Require a pixel check on the original camera's readings on the earlier images. Output every transcript, glyph packet and crop record before scoring. On the new panel also ask the same 4B writer from the three proposed readings and from typed input, and use the next passage as a control for the learned gap reader. No reference cues, answer alternatives or repeated attempts. Freeze everything before scoring. Reopen the returned answers, original citations, stops, lengths and source locations. Preserve private source wording and individual replies locally. Publish aggregate evidence only.
+
+## Decision
+
+Use the earlier character edits per 100, exact and exactly located answers. Report space insertions and deletions, errors after omitting spaces and all remaining held-letter counts. Use 10,000 draws of complete titles within language, keeping both views together, PCG64 seed 30270512, two-sided 95% percentile intervals. Give equal weight to each article for answer accuracy. Use total edits divided by total characters for reading. Give paired gains and losses against both controls.
+
+For evidence of better spacing require lower error on Vietnamese with a strictly positive lower limit on the reduction against the original, and no point regression over 0.1 edits per 100 compared with the original for German or Spanish. To support the extra geometric classifier, require a positive lower limit against the scalar threshold on Vietnamese. For use as a camera option in addition to the current reader require the visual decision, exact reopening, more exact and located Vietnamese answers than the original, no drop of more than three points in either of the other languages, and a strictly positive lower bound over the displaced control in all three. Reserve a claim of better answers for strictly positive lower limits on the relevant language. Keep the earlier model available either way. Never make a new default on this evidence alone.
+
+Run serially using one CPU core, at most 14 GiB host memory, no swap, at most one RTX 4090 D below 22 GiB allocated, at most three hours per stage and 3 GiB of additional files with at least 48 GiB free. Report any deviations before giving the result.
