@@ -6,7 +6,7 @@ import json
 
 HOME = Path(__file__).resolve().parents[2]
 EVIDENCE = HOME / "evidence/stream-v1/shared-courses"
-CHECK = None
+CHECK = "93f801682ca86b15f3999eed8582506b820583a934ad43b07d622d0d0134df05"
 
 
 def read(name, pin):
