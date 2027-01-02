@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import sys
 
 from research.answer_runs import emit, grade, audit, course
-from . import study as s, reopen, responses
+from . import study as s, reopen, responses, capacity
 from .study import previous as p, c
 
 DETAIL = "outcomes.jsonl.gz"
@@ -32,6 +32,7 @@ def compare(log, previous, known, source):
         assert obj == x[0]["case"] == y[0]["case"] and v["changed"] == extended
         panel = q["panel"]
         probe = counts[panel]
+        probe.update(capacity.counts(x[1].page, y[1].page))
         yes, gold = find(obj)
         assert yes == q["positive"] and panel == grade.panel_id(obj)
         new = v["reply"]
@@ -151,6 +152,15 @@ def main(pin):
         *grade.CODES,
         p.R / "audit.py",
         s.R / "grade.py",
+        s.R / "capacity.py",
+        c.check(
+            s.path("kernel"),
+            "7e4193b7d88e08ce446c00b9d40cf1e69e38cb4f8a74611330ac15c362a6f21b",
+        ),
+        c.check(
+            "research/formal/FullScript.lean",
+            "cbcf62d8277ffac35ceee345f26a3640ef67c8809a25a2af13907f05e6c0b749",
+        ),
         c.check(s.path("verification"), pin),
     )
     known = s.read("verification", pin)
