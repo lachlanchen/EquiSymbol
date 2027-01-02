@@ -1,0 +1,13 @@
+# Recognize a mark before choosing a cell
+
+The [reserved experiment](protocol.md) uses physical cell boundaries inferred from the picture. Long changes of background or rules mark a boundary. When they are absent the reader finds vertical gutters with repeated left edges, then groups occupied baselines by column coverage and leading. On the development pages it can identify the grid dimensions. Boundaries are part of the model. No page markup, fixed list of columns or editor supplies them at inference.
+
+We normalize the local paper contrast to read shaded cells and reversed type. A separate highly coloured strip amid predominantly neutral text is recorded as a possible control. This can discard coloured language. The proposal comes from the original print model applied within each cell. Each original rectangle in the proposed reading is replaced with the exact colour pixels at its location and compared byte for byte. A tab glyph separates adjacent cells and a newline glyph separates rows. A submitted stream must have a rectangular reading. Its two layers survive reloading, including unrecognized marks. Output cells may span several printed lines.
+
+## A visual comparison across faces
+
+The optical adjustment is independent of field selection. Use the existing alphabet's unified Han characters. Render their supported outlines from locally available regular sans and serif faces (Noto CJK, AR PL and Droid), without any directory images. Include all supported unified characters irrespective of which occur on the evaluation pages. Align tight ink, project the centred normalized images and search the prototypes for a shape match. Accept a changed proposal only with high similarity, substantial visible structure and a lead over alternatives. Resolve thresholds on development data only. Leave the observed ink unchanged. Neither label frequency in the test directory nor a list of spelling repairs can affect the decision.
+
+Report dimensions, independent geometry checks at the true centres and transcription with and without the adjustment. Distinguish first recognition of an unseen glyph from replacing an incorrect proposal. Preserve evidence before training the selector. Tune only on the previous directory and the three designated development districts. The [final reservation](panel.json) remains fixed.
+
+The two treatments are parts of one visual model. A better cell reading can make a complete answer representable. A separate learned decision must find the cell, distinguish similarly formatted columns and decline missing entities. An ambiguous grid, unusual type or unsupported page may still require the reader to examine the image.
