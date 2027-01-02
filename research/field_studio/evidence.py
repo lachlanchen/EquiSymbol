@@ -90,7 +90,7 @@ def outputs(app, tasks, host, assets):
             signature=signature(host.standard.net),
         )
         if op == "recall":
-            assert value["parameters"] == value["signature"]
+            check_direct(value, app.enabled)
             value.update(whole=status == "answer" and reply == record["target"])
         if op == "paths":
             table = item.report["extra"]
@@ -104,6 +104,17 @@ def outputs(app, tasks, host, assets):
             value.update(choice=table)
         out[k] = value
     return out
+
+
+def check_direct(value, modes):
+    """The serialized file contains a header. Its digest differs from the tensor signature."""
+    if not (
+        modes.direct
+        and value["parameters"] == modes.direct_file
+        and value["signature"] == modes.direct_state
+        and value["update"] == "ask"
+    ):
+        raise ValueError("Unexpected short-answer checkpoint or loaded state")
 
 
 def prior(host):

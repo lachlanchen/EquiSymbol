@@ -39,3 +39,22 @@ def test_source_and_answer():
     quality = replay.compare(ref, case)
     assert quality["output"] and not quality["source"] and not quality["all_same"]
     assert not replay.compare(ref, dict(ref, stop="eos"))["stop"]
+
+
+def test_verify_the_state_separately_from_the_container():
+    import pytest
+    from equisymbol.field_studio.release import Modes
+    from research.field_studio.evidence import check_direct
+
+    m = Modes("1" * 64, "2" * 64)
+    v = dict(parameters=m.direct_file, signature=m.direct_state, update="ask")
+    check_direct(v, m)
+    for k, wrong in [
+        ("signature", m.direct_file),
+        ("parameters", m.direct_state),
+        ("update", "reader"),
+    ]:
+        with pytest.raises(ValueError):
+            check_direct({**v, k: wrong}, m)
+    with pytest.raises(ValueError):
+        check_direct(v, Modes())
