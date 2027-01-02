@@ -1,0 +1,279 @@
+{
+  "bindings": {
+    "equisymbol/field_studio/__main__.py": "9470ce56cf9ba559d3d7636c18b8c351c23d362f5fe1c36d01da6b7f936a62bc",
+    "equisymbol/full_script/alphabet.py": "c22fcf91d6228c5c4cef2747599468b241078e5e853a6870512b28bc7395925d",
+    "equisymbol/full_script/model.py": "60df25054d344bb229d91eaee0a920eca5fc3ffcff8698b5b63c62c26f70c190",
+    "equisymbol/phrase_ink/restore.py": "e4940584c5d7abf45c1ec34e7fbcabac1e4aa81f1533621d5bb7cd104a45c992",
+    "equisymbol/phrase_ink/runtime.py": "d74a3730b7b9b6f746fed7b297187de3dca21d9fe8a89d863c7cda4a6e4e2524",
+    "evidence/stream-v1/desk-opening/protocol.md": "1d829c40fdefa1679393fac62ad83b264aa62862b703dffdcd349efea1d43b9d",
+    "evidence/stream-v1/field-batches/run.json": "d901efe561d214247447047b427fccd158f6af027fc718057d5e86df0ffae73d",
+    "evidence/stream-v1/single-writer/examples/notice0-ask.png": "9c3e1f5cee21057c328269739ba975099bc6274b85a9dc52674ec27d4fb68fdd",
+    "evidence/stream-v1/single-writer/examples/notice0-page.png": "bdbd9b67a35a60dc5ccf6a3206831eb8cd51117219379298b09c6015be2802e1",
+    "evidence/stream-v1/studio-batch.jsonl": "1ca40456cae3a28212307e1798cc15d77353d0e32f93b7fecb24d3eaf2229852",
+    "research/desk_opening/__init__.py": "dd80764c129a1dcc3f5801c0fa4be33340629b3a5f15d3cb7385520bc31a533d",
+    "research/desk_opening/profile.py": "617c85c3aca058d92ad6261fb7633a0c4458fb9256eadf12bac7bc34cf37c943",
+    "research/field_batches/launch.py": "1c2049afbfbc3cc0aabd16bba40c17e203aafc9c0685ba9fa254fdd81ec8ca54",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "tests/test_desk_opening.py": "974cae7f6d738e27cc0420e2e01ac8a2c6b1273b2ee50afd289ea44e904d8e5e",
+    "tools/ready_studio/runtime.py": "89d6e5a2616ab1319664cebdf1e5ad95123da4451336f161211a055587786bd0"
+  },
+  "components": {
+    "answer": "984b5535beb4b0bc5ac6e3f619eccacef93b6e16174c6f33905a942d9d602196",
+    "citation": "4b50ee0fbdf34d8d787287d1eabcb5bd64fffb06cde8c0e35360224efaa74c5a",
+    "input": "35487a21cf9a6f95e45a605ad41bb5700df549805b2c5060855679d58df0f217",
+    "question": "cdd479f00446265c7ac84a5c81bb9586612ccd20b9b1c236516bbf0e03d0dd45"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 26.295244,
+    "invocation": "f629a97a6cee44858dabd4ec1ed3f193",
+    "memory.max": "10737418240",
+    "memory.peak": "6567092224",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 3374304,
+    "wall_s": 44.770898539572954
+  },
+  "events": [
+    {
+      "cpu": 1.178031812,
+      "i": 0,
+      "name": "import",
+      "parent": null,
+      "seconds": 2.1754075791686773,
+      "self_s": 2.1754075791686773
+    },
+    {
+      "cpu": 25.114217157,
+      "i": 1,
+      "name": "lifetime",
+      "parent": null,
+      "seconds": 42.58523916453123,
+      "self_s": 0.11230527609586716
+    },
+    {
+      "cpu": 24.504888817,
+      "i": 2,
+      "name": "start",
+      "parent": 1,
+      "seconds": 41.42107696272433,
+      "self_s": 1.8641961012035608
+    },
+    {
+      "cpu": 0.8010858549999997,
+      "i": 3,
+      "name": "visual_english",
+      "parent": 2,
+      "seconds": 0.808035958558321,
+      "self_s": 0.808035958558321
+    },
+    {
+      "cpu": 0.6093701390000001,
+      "i": 4,
+      "name": "visual_table",
+      "parent": 2,
+      "seconds": 0.6225426010787487,
+      "self_s": 0.37981467321515083
+    },
+    {
+      "cpu": 0.2361002270000001,
+      "i": 5,
+      "name": "alphabet",
+      "parent": 4,
+      "seconds": 0.24272792786359787,
+      "self_s": 0.24272792786359787
+    },
+    {
+      "cpu": 16.983132347999998,
+      "i": 6,
+      "name": "restore",
+      "parent": 2,
+      "seconds": 29.067574558779597,
+      "self_s": 11.729361157864332
+    },
+    {
+      "cpu": 0.00016275200000004375,
+      "i": 7,
+      "name": "check.config.json",
+      "parent": 6,
+      "seconds": 0.0009456165134906769,
+      "self_s": 0.0009456165134906769
+    },
+    {
+      "cpu": 6.095399999983542e-05,
+      "i": 8,
+      "name": "check.model.safetensors.index.json",
+      "parent": 6,
+      "seconds": 0.0004384368658065796,
+      "self_s": 0.0004384368658065796
+    },
+    {
+      "cpu": 0.7356048880000001,
+      "i": 9,
+      "name": "model",
+      "parent": 6,
+      "seconds": 0.9908885825425386,
+      "self_s": 0.9908885825425386
+    },
+    {
+      "cpu": 3.230799287,
+      "i": 10,
+      "name": "check.model-00001-of-00003.safetensors",
+      "parent": 6,
+      "seconds": 6.731014404445887,
+      "self_s": 6.731014404445887
+    },
+    {
+      "cpu": 3.0336682989999995,
+      "i": 11,
+      "name": "check.model-00002-of-00003.safetensors",
+      "parent": 6,
+      "seconds": 6.692555071786046,
+      "self_s": 6.692555071786046
+    },
+    {
+      "cpu": 0.07077733699999911,
+      "i": 12,
+      "name": "check.model-00003-of-00003.safetensors",
+      "parent": 6,
+      "seconds": 0.18231063336133957,
+      "self_s": 0.18231063336133957
+    },
+    {
+      "cpu": 2.2252869450000006,
+      "i": 13,
+      "name": "projection",
+      "parent": 6,
+      "seconds": 2.740060655400157,
+      "self_s": 2.740060655400157
+    },
+    {
+      "cpu": 0.027041175999997336,
+      "i": 14,
+      "name": "branches",
+      "parent": 2,
+      "seconds": 0.033827830106019974,
+      "self_s": 0.033827830106019974
+    },
+    {
+      "cpu": 0.07952810000000099,
+      "i": 15,
+      "name": "camera",
+      "parent": 2,
+      "seconds": 0.08254067599773407,
+      "self_s": 0.08254067599773407
+    },
+    {
+      "cpu": 0.4350271690000014,
+      "i": 16,
+      "name": "tape",
+      "parent": 2,
+      "seconds": 0.4463126715272665,
+      "self_s": 0.4463126715272665
+    },
+    {
+      "cpu": 0.004305811999998355,
+      "i": 17,
+      "name": "writer",
+      "parent": 2,
+      "seconds": 0.004305107519030571,
+      "self_s": 0.004305107519030571
+    },
+    {
+      "cpu": 1.6612223620000002,
+      "i": 18,
+      "name": "expand",
+      "parent": 2,
+      "seconds": 1.6660162024199963,
+      "self_s": 0.21349642053246498
+    },
+    {
+      "cpu": 0.09783375299999975,
+      "i": 19,
+      "name": "read_letters",
+      "parent": 18,
+      "seconds": 0.09791853651404381,
+      "self_s": 0.09791853651404381
+    },
+    {
+      "cpu": 0.7088696080000005,
+      "i": 20,
+      "name": "palette",
+      "parent": 18,
+      "seconds": 0.7135223355144262,
+      "self_s": 0.7135223355144262
+    },
+    {
+      "cpu": 0.17984305699999936,
+      "i": 21,
+      "name": "new_paths",
+      "parent": 18,
+      "seconds": 0.17984746396541595,
+      "self_s": 0.17984746396541595
+    },
+    {
+      "cpu": 0.46121239400000036,
+      "i": 22,
+      "name": "tape",
+      "parent": 18,
+      "seconds": 0.4612314458936453,
+      "self_s": 0.4612314458936453
+    },
+    {
+      "cpu": 3.1266393559999983,
+      "i": 23,
+      "name": "additional",
+      "parent": 2,
+      "seconds": 6.819165026769042,
+      "self_s": 0.2875506393611431
+    },
+    {
+      "cpu": 0.0001328009999994606,
+      "i": 24,
+      "name": "check.model.safetensors.index.json",
+      "parent": 23,
+      "seconds": 0.00025193579494953156,
+      "self_s": 0.00025193579494953156
+    },
+    {
+      "cpu": 3.0126691060000006,
+      "i": 25,
+      "name": "check.model-00001-of-00003.safetensors",
+      "parent": 23,
+      "seconds": 6.531362451612949,
+      "self_s": 6.531362451612949
+    },
+    {
+      "cpu": 0.0065617109999998036,
+      "i": 26,
+      "name": "writer",
+      "parent": 2,
+      "seconds": 0.006560228765010834,
+      "self_s": 0.006560228765010834
+    },
+    {
+      "cpu": 0.503571302000001,
+      "i": 27,
+      "name": "question",
+      "parent": 1,
+      "seconds": 1.022278530523181,
+      "self_s": 1.022278530523181
+    },
+    {
+      "cpu": 0.029026135999998814,
+      "i": 28,
+      "name": "check",
+      "parent": 1,
+      "seconds": 0.029578395187854767,
+      "self_s": 0.029578395187854767
+    }
+  ],
+  "loading": 41.4116539452225,
+  "peak": 10295173632,
+  "phase": "profile",
+  "previous": "d901efe561d214247447047b427fccd158f6af027fc718057d5e86df0ffae73d",
+  "status": "eos",
+  "verified": true
+}
