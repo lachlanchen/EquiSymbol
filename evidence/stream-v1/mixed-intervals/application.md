@@ -1,0 +1,17 @@
+# Asking for the ink that answers a question
+
+The [old notice demonstration](../mixed-quotes/application.md) worked much better than the same model's test on article paragraphs. It asked a model to choose between an existing writer and a drawing. Here we ask for a single interval of the page, even across the boundary between a word and a drawing. The interface must identify extraction, show the selected location and make clear that an interval can be irrelevant.
+
+## Intended scope
+
+Keep the original application and results. Run this follow-up after the [interval study](protocol.md). Never serve a model selected on these examples. Restore the terminal Read layer, attached to the installed visual paragraph reader, camera and temporary glyphs. A question can be typed or pictured. Do not let a request tell the layer whether to answer in letters or in drawings. Show the top interval's model probability separately from any claim of correctness. Offer an original crop and the reading layer of the exact same interval for reuse. Keep the page and query streams downloadable. Explain that the selection always returns something on legible input, even if the answer is absent.
+
+Take the first **16 camera observations** in the original order from mixed quotes. Ask both questions from the actual page and question streams, in sequence on the same network. Compare returned packets, half-open bounds and stops with the 32 archived Read predictions. Record probability drift. Keep benchmark data private. Replay through the same path as a local input. This test uses existing input streams to isolate the writer.
+
+Reprint the earlier four authored notices with original Chinese sign images. For each of two English and two Chinese pages use both of the identical earlier questions. Count the exact requested physical crop or the exact normalized weekday on the eight requests. Reopening both input streams must preserve both layers, answer interval and stop. For each of the first two questions per language check a photograph of the question as well, and try the original fully typed material with two substitute letters. To expose the missing-answer problem, also ask “When does the east gate open?” or “東門在星期幾開放？” on each page. Count returned spans on this absent subject separately. No example counts as a new controlled study.
+
+## Local test
+
+Use a real desktop and phone-sized local browser. Check visible location, result, download and reuse of the answer as input for each of the first two questions per language. Also check the ordinary quick reader and a previously checked writing task before and after. Check restored weights and charge the full cost of the supporting model. No network service, lookup table of responses or instruction to crop a picture should be necessary. Record a fresh launch, screenshots, time and allocation and close the service. Limit the run to one CPU, zero swap, one RTX 4090 D, 14 GiB host memory, 18 GiB CUDA allocation, 90 minutes per stage and 512 MiB new storage with 48 GiB free.
+
+For ordinary installation require the earlier quantitative decision, 32 identical requests with no omissions, all eight intended notice answers and exact reuse, verified browser and retained controls. Only offer it as an explicitly selected task on answer-bearing pages, with the warning about missing answers. Otherwise keep the everyday edition and describe the new reader as an experimental option. No change to either comparison or the earlier demonstration.
