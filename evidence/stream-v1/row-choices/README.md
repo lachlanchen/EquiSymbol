@@ -8,10 +8,10 @@ The new loss gave both correct quantities on 19 of 30 Chinese articles. The rele
 
 Given two candidate answers and two questions, the earlier paired loss compares the two permutations. The reader can also give one answer twice. Let $m$ and $n$ be the log odds in favour of the correct answer on the respective questions, summing the mass over every licensed location. The two terms, old and new, are
 
-$
+$$
 \log(1+e^{-m-n}) \qquad
 \log(1+e^{-m})+\log(1+e^{-n}).
-$
+$$
 
 If the correct permutation beats the reverse, either individual question can still be wrong. The correct assignment beats **all three** alternative assignments exactly when both log odds are strictly positive. The [formal proof](../../../research/formal/RowChoices.lean) concerns the two candidate answer sets. At prediction time there are also other intervals and a refusal. Both fits retain the original negative log likelihood over the full domain, with the paired term weighted by 0.25.
 
