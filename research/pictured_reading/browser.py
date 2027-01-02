@@ -176,6 +176,18 @@ def demo(pg, kind, assets):
             assert view["additional"] >= 1
         tag = kind + "-" + title
         assets[title + ".png"] = shot
+        for layer in ("source", "question", "answer", "citation"):
+            content = current[layer]
+            if content is None:
+                continue
+            raw = b64decode(content["packet"], validate=True)
+            assert c.digest(raw) == content["sha"]
+            if layer != "answer":
+                assets[tag + "-" + layer + ".eqr"] = raw
+            if content["original"]:
+                assets[tag + "-" + layer + ".png"] = b64decode(
+                    content["original"], validate=True
+                )
         assets[tag + ".png"] = pg.screenshot(full_page=True)
         with pg.expect_download() as download:
             pg.locator("#location button").click()
