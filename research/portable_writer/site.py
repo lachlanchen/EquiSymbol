@@ -50,6 +50,7 @@ def main(pin):
         "site",
         c.check(s.path("audit"), pin),
         s.R / "site.py",
+        s.R / "session.py",
         s.E / "application.py",
         *(p.resolve().relative_to(Path.cwd()) for p in application.FILES),
         *credit,
@@ -58,7 +59,9 @@ def main(pin):
         "research/open_reading/site.py",
     )
     sample = reserve.print_page(NOTE, "en")
-    machine = application.joined(s.scripts(ex), s.spec(ex), ex["cut"])
+    from .session import program
+
+    machine = application.joined(program(ex), s.spec(ex), ex["cut"])
     notices = credits(ex, result["decision"])
     frame = application.header(machine, sample, notices, ex["cut"] is not None)
     eye = s.base(ex)

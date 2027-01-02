@@ -16,6 +16,16 @@ from .study import c
 CLIENT = s.R / "hands.cjs"
 
 
+def program(doc):
+    # JSON evidence sorts object keys. Rebuild the original constructor's
+    # insertion order to recover exactly the bytes signed by the exporter.
+    fields = ("sha", "size", "tape", "labels", "letters")
+    if set(doc["writer"]) != set(fields):
+        raise ValueError("Unexpected writer specification")
+    original = {k: doc["writer"][k] for k in fields}
+    return s.scripts({**doc, "writer": original})
+
+
 class Session:
     def __init__(self, doc, *, enable_probe=False):
         self.doc = doc
@@ -27,7 +37,7 @@ class Session:
         doc = self.doc
         with ExitStack() as stack:
             assert self.owner is None
-            code = s.scripts(doc)
+            code = program(doc)
             path = Path(stack.enter_context(TemporaryDirectory())) / "writer.cjs"
             path.write_bytes(code + b"\n" + CLIENT.read_bytes())
             node = c.check(shutil.which("node"), doc["runtime"]["node"]["sha"])
