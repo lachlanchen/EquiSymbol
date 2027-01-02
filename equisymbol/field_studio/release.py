@@ -37,4 +37,9 @@ class Modes:
         return isinstance(action, str) and self.flags().get(action, False)
 
 
-ACTIVE = Modes()
+ACTIVE = Modes(
+    direct_file="591e9de557e5a9ebb14af9fdfac5d5c70ba946d19a9a26ac1a2d04a6075abfc5",
+    direct_state="ed396429193f7edb9d8301eb0418da4b899eea345c7dde1a1a7f432facc2c036",
+    paths=True,
+    mixed=False,
+)
