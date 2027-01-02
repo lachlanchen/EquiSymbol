@@ -16,6 +16,12 @@ It quoted **38 of 48** exact answers from [museum website screenshots](evidence/
 
 The workstation edition uses one pretrained body with separate updates for answering and translating. On the same pictured questions, learning to quote raised exact answers from 96 to 216 of 256 in English and from 58 to 173 of 256 in Simplified Chinese. A Chinese question on an English page gave the correct English answer in 61 of 96 cases. The reader can decline a question. It still missed 100 of 128 answerable questions on DuReader Checklist.
 
+**[Follow a quotation on the page](evidence/stream-v1/pictured-reading/)** · [Try the two-column example](docs/read-write.md#check-a-quotation-on-the-original-picture) · [Reopen the answer](evidence/stream-v1/pictured-reading/examples/desktop-columns.eqr)
+
+On the workstation, run `ilm-read-write`. Choose **Detect two columns** on a page with two independent columns. Compare the highlighted location with the original picture. If the same words occur twice, step through both matches. On 36 English and Traditional Chinese library screenshots the reader located 69 of 144 requested fields when reading across rows. Column detection recovered 27 more. [Making all 10,120 recognized glyphs available for quotation](evidence/stream-v1/full-script/) added 21 more, for 117 of 144.
+
+[![The model’s answer highlighted in the second column](evidence/stream-v1/pictured-reading/examples/desktop-columns-map.png)](evidence/stream-v1/pictured-reading/examples/desktop-columns.png)
+
 ### What each component contributes
 
 **[Read Traditional Chinese · 讀繁體](https://lachlan.lazying.art/EquiSymbol/read-traditional.html)** · [How the two forms share one key](evidence/stream-v1/script-twins/) · [Phone view](evidence/stream-v1/script-twins/examples/phone-zh.png)
