@@ -1,0 +1,1977 @@
+{
+  "bindings": {
+    "equisymbol/answer_runs/tape.py": "5c139945678ab9626e1d8f06f8e52bfb046df4175cf257e38458b5009acbc345",
+    "equisymbol/ink_translation/addresses.py": "c7611a1beff3c5c164b82d956e877bdbb8b4d265cca7ba43888d3cc55f00918e",
+    "equisymbol/paired_stream.py": "a00b2e2d9265802e73633e4eb2ce204aa0f7b9d592b8ed43e99033541ea6d976",
+    "equisymbol/phrase_ink/alphabet.py": "8bffc7a1210d7665bc9fa3b1ac09dcade144848423d7ec83e53f744816edb089",
+    "equisymbol/phrase_ink/write.py": "18919dce5ca6e237c6b82b8e0c7dafdf99200d807410f70a33958ff238621f94",
+    "equisymbol/written_numbers/__init__.py": "c6af006d8ead64c29120ceab0846e5d7368784e8121bf60ddbb634b2ee3d4a4c",
+    "equisymbol/written_numbers/forms.py": "15e2784429fae3ad5fee0c8b8ac29bdc28c942abbaf6dbdf062afb9615cbba41",
+    "evidence/stream-v1/written-numbers/coverage.md": "4e9d0b124a5dfaa7f126453c9ef3f161385eaebd6d424d21caa15a235859e481",
+    "evidence/stream-v1/written-numbers/protocol.md": "375b45f8cb89cd281f0f6d57bedf74c100d3304f68ffdba9dd896bf1e223c05b",
+    "evidence/stream-v1/written-numbers/reopen.json": "df7c874165fb587d883195a2b9666291c7b7439a545989624dca2adf70c1e7be",
+    "evidence/stream-v1/written-numbers/scoring.md": "6d635df3a1aab4b61125406b486d5dbcc08fc830596bd6c7b93748396a452efc",
+    "evidence/stream-v1/written-numbers/training.md": "a257553fa540fe4759d215de4a38c63b2e593a786e3e098ecc880e3053baab87",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "research/written_numbers/__init__.py": "c6af006d8ead64c29120ceab0846e5d7368784e8121bf60ddbb634b2ee3d4a4c",
+    "research/written_numbers/arithmetic.py": "c229a42deaa22f6295f14ed259fc3028d921a60ed27cc0f833efac6b8b3438c0",
+    "research/written_numbers/emit.py": "7b564e1752e451afc11c7714024817856abf4a567de3f0e1e01aa66b4614b405",
+    "research/written_numbers/grade.py": "af59b42ac502a967380fcb2b1f5e08cb627fefb261201846d709f54a08094485",
+    "research/written_numbers/observe.py": "f3def4844e0873e18b8a869c74c3e49dc46553d525efd4a634828287184a7bc8",
+    "research/written_numbers/panel.py": "14271221629e1f8b45d7c8ff7b3de0ef1e94a49911ff07b3f5d143129f0959d0",
+    "research/written_numbers/reopen.py": "8bebcdc84b298af027b6493201e108bf976abe9f33d6b7ec01c646d4722f1721",
+    "research/written_numbers/sources.py": "2127881c37e5c8332818508fe2cf096420cc468dc2efed02a4c84baf993b9fa0",
+    "research/written_numbers/study.py": "f07a107b00a81c9f4351450e6016fce954a15677f8a8c7960875b11f313c43e9",
+    "tests/test_number_grades.py": "f4213476d73e21dddbe61313c5a43fcb9021352b3c188adb30dff3a135bd4efc"
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 1.868372,
+    "invocation": "3298303159914535b7417ad112c62134",
+    "memory.max": "8589934592",
+    "memory.peak": "1083133952",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1033844,
+    "wall_s": 1.915640840306878
+  },
+  "decision": {
+    "application": true,
+    "intermediate_writing": true,
+    "learning": true,
+    "minimum": true,
+    "replay": true,
+    "transfer": true
+  },
+  "draws": 10000,
+  "files": {
+    "grades.gz": "efb94dfcb8b250739a5440a47ecea0fe103d89fb9a63e58047970380d7cf26ae"
+  },
+  "reopen": "df7c874165fb587d883195a2b9666291c7b7439a545989624dca2adf70c1e7be",
+  "report": {
+    "en": {
+      "arms": {
+        "frozen_number": {
+          "families": {
+            "both": {
+              "complete": 1,
+              "count": 1,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 1,
+              "count": 1,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 1,
+              "count": 1,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0,
+            "less": 0,
+            "low": 0.0,
+            "more": 0,
+            "point": 0.0,
+            "tied": 250
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 66,
+                "capped": 184,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 1,
+                "joint": 0,
+                "last": 67,
+                "last_end": 58,
+                "malformed": 242,
+                "requests": 250,
+                "true_equations": 0,
+                "valid": 8
+              },
+              "source": {
+                "correct_unseen": 1,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 245,
+                "digits_intact_correct": 0,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 5,
+                "no_digits_correct": 1,
+                "quantities": 830,
+                "same": 250,
+                "unseen": 235,
+                "visible": 245
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 68,
+                "capped": 182,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 1,
+                "joint": 0,
+                "last": 69,
+                "last_end": 60,
+                "malformed": 242,
+                "requests": 250,
+                "true_equations": 0,
+                "valid": 8
+              },
+              "source": {
+                "correct_unseen": 1,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 245,
+                "digits_intact_correct": 0,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 5,
+                "no_digits_correct": 1,
+                "quantities": 830,
+                "same": 250,
+                "unseen": 235,
+                "visible": 245
+              }
+            }
+          }
+        },
+        "frozen_work": {
+          "families": {
+            "both": {
+              "complete": 9,
+              "count": 9,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 9,
+              "count": 9,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 9,
+              "count": 9,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0,
+            "less": 0,
+            "low": 0.0,
+            "more": 0,
+            "point": 0.0,
+            "tied": 250
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 247,
+                "capped": 3,
+                "consistent": 13,
+                "empty": 0,
+                "equations": 47,
+                "exact": 9,
+                "joint": 9,
+                "last": 115,
+                "last_end": 115,
+                "malformed": 234,
+                "requests": 250,
+                "true_equations": 44,
+                "valid": 16
+              },
+              "source": {
+                "correct_unseen": 8,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 245,
+                "digits_intact_correct": 9,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 5,
+                "no_digits_correct": 0,
+                "quantities": 830,
+                "same": 250,
+                "unseen": 235,
+                "visible": 245
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 247,
+                "capped": 3,
+                "consistent": 13,
+                "empty": 0,
+                "equations": 47,
+                "exact": 9,
+                "joint": 9,
+                "last": 115,
+                "last_end": 115,
+                "malformed": 234,
+                "requests": 250,
+                "true_equations": 44,
+                "valid": 16
+              },
+              "source": {
+                "correct_unseen": 8,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 245,
+                "digits_intact_correct": 9,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 5,
+                "no_digits_correct": 0,
+                "quantities": 830,
+                "same": 250,
+                "unseen": 235,
+                "visible": 245
+              }
+            }
+          }
+        },
+        "trained_number": {
+          "families": {
+            "both": {
+              "complete": 89,
+              "count": 89,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 89,
+              "count": 89,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 89,
+              "count": 89,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0,
+            "less": 0,
+            "low": 0.0,
+            "more": 0,
+            "point": 0.0,
+            "tied": 250
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 250,
+                "capped": 0,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 89,
+                "joint": 0,
+                "last": 89,
+                "last_end": 89,
+                "malformed": 0,
+                "requests": 250,
+                "true_equations": 0,
+                "valid": 250
+              },
+              "source": {
+                "correct_unseen": 85,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 245,
+                "digits_intact_correct": 88,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 5,
+                "no_digits_correct": 1,
+                "quantities": 830,
+                "same": 250,
+                "unseen": 235,
+                "visible": 245
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 250,
+                "capped": 0,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 89,
+                "joint": 0,
+                "last": 89,
+                "last_end": 89,
+                "malformed": 0,
+                "requests": 250,
+                "true_equations": 0,
+                "valid": 250
+              },
+              "source": {
+                "correct_unseen": 85,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 245,
+                "digits_intact_correct": 88,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 5,
+                "no_digits_correct": 1,
+                "quantities": 830,
+                "same": 250,
+                "unseen": 235,
+                "visible": 245
+              }
+            }
+          }
+        },
+        "trained_work": {
+          "families": {
+            "both": {
+              "complete": 174,
+              "count": 174,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 174,
+              "count": 174,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 174,
+              "count": 174,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0,
+            "less": 0,
+            "low": 0.0,
+            "more": 0,
+            "point": 0.0,
+            "tied": 250
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 248,
+                "capped": 2,
+                "consistent": 233,
+                "empty": 0,
+                "equations": 795,
+                "exact": 174,
+                "joint": 171,
+                "last": 174,
+                "last_end": 174,
+                "malformed": 3,
+                "requests": 250,
+                "true_equations": 776,
+                "valid": 247
+              },
+              "source": {
+                "correct_unseen": 163,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 245,
+                "digits_intact_correct": 172,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 5,
+                "no_digits_correct": 2,
+                "quantities": 830,
+                "same": 250,
+                "unseen": 235,
+                "visible": 245
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 248,
+                "capped": 2,
+                "consistent": 233,
+                "empty": 0,
+                "equations": 795,
+                "exact": 174,
+                "joint": 171,
+                "last": 174,
+                "last_end": 174,
+                "malformed": 3,
+                "requests": 250,
+                "true_equations": 776,
+                "valid": 247
+              },
+              "source": {
+                "correct_unseen": 163,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 245,
+                "digits_intact_correct": 172,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 5,
+                "no_digits_correct": 2,
+                "quantities": 830,
+                "same": 250,
+                "unseen": 235,
+                "visible": 245
+              }
+            }
+          }
+        }
+      },
+      "families": 250,
+      "pairs": {
+        "frozen_work_vs_frozen_number": {
+          "both": {
+            "high": 0.056,
+            "less": 1,
+            "low": 0.008,
+            "more": 9,
+            "point": 0.032,
+            "tied": 240
+          },
+          "entire_both": {
+            "high": 0.056,
+            "less": 1,
+            "low": 0.008,
+            "more": 9,
+            "point": 0.032,
+            "tied": 240
+          },
+          "entire_picture": {
+            "high": 0.056,
+            "less": 1,
+            "low": 0.008,
+            "more": 9,
+            "point": 0.032,
+            "tied": 240
+          },
+          "entire_typed": {
+            "high": 0.056,
+            "less": 1,
+            "low": 0.008,
+            "more": 9,
+            "point": 0.032,
+            "tied": 240
+          },
+          "picture": {
+            "high": 0.056,
+            "less": 1,
+            "low": 0.008,
+            "more": 9,
+            "point": 0.032,
+            "tied": 240
+          },
+          "typed": {
+            "high": 0.056,
+            "less": 1,
+            "low": 0.008,
+            "more": 9,
+            "point": 0.032,
+            "tied": 240
+          }
+        },
+        "trained_number_vs_frozen_number": {
+          "both": {
+            "high": 0.412,
+            "less": 0,
+            "low": 0.296,
+            "more": 88,
+            "point": 0.352,
+            "tied": 162
+          },
+          "entire_both": {
+            "high": 0.412,
+            "less": 0,
+            "low": 0.296,
+            "more": 88,
+            "point": 0.352,
+            "tied": 162
+          },
+          "entire_picture": {
+            "high": 0.412,
+            "less": 0,
+            "low": 0.296,
+            "more": 88,
+            "point": 0.352,
+            "tied": 162
+          },
+          "entire_typed": {
+            "high": 0.412,
+            "less": 0,
+            "low": 0.296,
+            "more": 88,
+            "point": 0.352,
+            "tied": 162
+          },
+          "picture": {
+            "high": 0.412,
+            "less": 0,
+            "low": 0.296,
+            "more": 88,
+            "point": 0.352,
+            "tied": 162
+          },
+          "typed": {
+            "high": 0.412,
+            "less": 0,
+            "low": 0.296,
+            "more": 88,
+            "point": 0.352,
+            "tied": 162
+          }
+        },
+        "trained_work_vs_frozen_number": {
+          "both": {
+            "high": 0.748,
+            "less": 0,
+            "low": 0.636,
+            "more": 173,
+            "point": 0.692,
+            "tied": 77
+          },
+          "entire_both": {
+            "high": 0.748,
+            "less": 0,
+            "low": 0.636,
+            "more": 173,
+            "point": 0.692,
+            "tied": 77
+          },
+          "entire_picture": {
+            "high": 0.748,
+            "less": 0,
+            "low": 0.636,
+            "more": 173,
+            "point": 0.692,
+            "tied": 77
+          },
+          "entire_typed": {
+            "high": 0.748,
+            "less": 0,
+            "low": 0.636,
+            "more": 173,
+            "point": 0.692,
+            "tied": 77
+          },
+          "picture": {
+            "high": 0.748,
+            "less": 0,
+            "low": 0.636,
+            "more": 173,
+            "point": 0.692,
+            "tied": 77
+          },
+          "typed": {
+            "high": 0.748,
+            "less": 0,
+            "low": 0.636,
+            "more": 173,
+            "point": 0.692,
+            "tied": 77
+          }
+        },
+        "trained_work_vs_frozen_work": {
+          "both": {
+            "high": 0.72,
+            "less": 0,
+            "low": 0.6,
+            "more": 165,
+            "point": 0.66,
+            "tied": 85
+          },
+          "entire_both": {
+            "high": 0.72,
+            "less": 0,
+            "low": 0.6,
+            "more": 165,
+            "point": 0.66,
+            "tied": 85
+          },
+          "entire_picture": {
+            "high": 0.72,
+            "less": 0,
+            "low": 0.6,
+            "more": 165,
+            "point": 0.66,
+            "tied": 85
+          },
+          "entire_typed": {
+            "high": 0.72,
+            "less": 0,
+            "low": 0.6,
+            "more": 165,
+            "point": 0.66,
+            "tied": 85
+          },
+          "picture": {
+            "high": 0.72,
+            "less": 0,
+            "low": 0.6,
+            "more": 165,
+            "point": 0.66,
+            "tied": 85
+          },
+          "typed": {
+            "high": 0.72,
+            "less": 0,
+            "low": 0.6,
+            "more": 165,
+            "point": 0.66,
+            "tied": 85
+          }
+        },
+        "trained_work_vs_trained_number": {
+          "both": {
+            "high": 0.412,
+            "less": 14,
+            "low": 0.268,
+            "more": 99,
+            "point": 0.34,
+            "tied": 137
+          },
+          "entire_both": {
+            "high": 0.412,
+            "less": 14,
+            "low": 0.268,
+            "more": 99,
+            "point": 0.34,
+            "tied": 137
+          },
+          "entire_picture": {
+            "high": 0.412,
+            "less": 14,
+            "low": 0.268,
+            "more": 99,
+            "point": 0.34,
+            "tied": 137
+          },
+          "entire_typed": {
+            "high": 0.412,
+            "less": 14,
+            "low": 0.268,
+            "more": 99,
+            "point": 0.34,
+            "tied": 137
+          },
+          "picture": {
+            "high": 0.412,
+            "less": 14,
+            "low": 0.268,
+            "more": 99,
+            "point": 0.34,
+            "tied": 137
+          },
+          "typed": {
+            "high": 0.412,
+            "less": 14,
+            "low": 0.268,
+            "more": 99,
+            "point": 0.34,
+            "tied": 137
+          }
+        }
+      },
+      "variants": 1,
+      "varied": 0
+    },
+    "symbolic": {
+      "arms": {
+        "frozen_number": {
+          "families": {
+            "both": {
+              "complete": 0,
+              "count": 1,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 0,
+              "count": 1,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 0,
+              "count": 1,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0,
+            "less": 0,
+            "low": 0.0,
+            "more": 0,
+            "point": 0.0,
+            "tied": 100
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 86,
+                "capped": 314,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 1,
+                "joint": 0,
+                "last": 80,
+                "last_end": 77,
+                "malformed": 398,
+                "requests": 400,
+                "true_equations": 0,
+                "valid": 2
+              },
+              "source": {
+                "correct_unseen": 0,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 398,
+                "digits_intact_correct": 1,
+                "fallback_correct": 0,
+                "fallback_problems": 15,
+                "no_digits": 2,
+                "no_digits_correct": 0,
+                "quantities": 1517,
+                "same": 400,
+                "unseen": 388,
+                "visible": 398
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 94,
+                "capped": 306,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 1,
+                "joint": 0,
+                "last": 88,
+                "last_end": 84,
+                "malformed": 396,
+                "requests": 400,
+                "true_equations": 0,
+                "valid": 4
+              },
+              "source": {
+                "correct_unseen": 0,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 398,
+                "digits_intact_correct": 1,
+                "fallback_correct": 0,
+                "fallback_problems": 15,
+                "no_digits": 2,
+                "no_digits_correct": 0,
+                "quantities": 1517,
+                "same": 400,
+                "unseen": 388,
+                "visible": 398
+              }
+            }
+          }
+        },
+        "frozen_work": {
+          "families": {
+            "both": {
+              "complete": 0,
+              "count": 6,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 0,
+              "count": 7,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 0,
+              "count": 6,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0,
+            "less": 1,
+            "low": -0.0075,
+            "more": 0,
+            "point": -0.0025,
+            "tied": 99
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 392,
+                "capped": 8,
+                "consistent": 8,
+                "empty": 0,
+                "equations": 33,
+                "exact": 7,
+                "joint": 6,
+                "last": 113,
+                "last_end": 113,
+                "malformed": 390,
+                "requests": 400,
+                "true_equations": 30,
+                "valid": 10
+              },
+              "source": {
+                "correct_unseen": 7,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 398,
+                "digits_intact_correct": 7,
+                "fallback_correct": 0,
+                "fallback_problems": 15,
+                "no_digits": 2,
+                "no_digits_correct": 0,
+                "quantities": 1517,
+                "same": 400,
+                "unseen": 388,
+                "visible": 398
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 390,
+                "capped": 10,
+                "consistent": 7,
+                "empty": 0,
+                "equations": 25,
+                "exact": 6,
+                "joint": 6,
+                "last": 115,
+                "last_end": 115,
+                "malformed": 392,
+                "requests": 400,
+                "true_equations": 24,
+                "valid": 8
+              },
+              "source": {
+                "correct_unseen": 6,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 398,
+                "digits_intact_correct": 6,
+                "fallback_correct": 0,
+                "fallback_problems": 15,
+                "no_digits": 2,
+                "no_digits_correct": 0,
+                "quantities": 1517,
+                "same": 400,
+                "unseen": 388,
+                "visible": 398
+              }
+            }
+          }
+        },
+        "trained_number": {
+          "families": {
+            "both": {
+              "complete": 5,
+              "count": 69,
+              "varied": 5
+            },
+            "picture": {
+              "complete": 5,
+              "count": 69,
+              "varied": 5
+            },
+            "typed": {
+              "complete": 5,
+              "count": 72,
+              "varied": 5
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0175,
+            "less": 0,
+            "low": 0.0,
+            "more": 3,
+            "point": 0.0075,
+            "tied": 97
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 400,
+                "capped": 0,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 69,
+                "joint": 0,
+                "last": 69,
+                "last_end": 69,
+                "malformed": 0,
+                "requests": 400,
+                "true_equations": 0,
+                "valid": 400
+              },
+              "source": {
+                "correct_unseen": 64,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 398,
+                "digits_intact_correct": 69,
+                "fallback_correct": 0,
+                "fallback_problems": 15,
+                "no_digits": 2,
+                "no_digits_correct": 0,
+                "quantities": 1517,
+                "same": 400,
+                "unseen": 388,
+                "visible": 398
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 400,
+                "capped": 0,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 72,
+                "joint": 0,
+                "last": 72,
+                "last_end": 72,
+                "malformed": 0,
+                "requests": 400,
+                "true_equations": 0,
+                "valid": 400
+              },
+              "source": {
+                "correct_unseen": 67,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 398,
+                "digits_intact_correct": 72,
+                "fallback_correct": 0,
+                "fallback_problems": 15,
+                "no_digits": 2,
+                "no_digits_correct": 0,
+                "quantities": 1517,
+                "same": 400,
+                "unseen": 388,
+                "visible": 398
+              }
+            }
+          }
+        },
+        "trained_work": {
+          "families": {
+            "both": {
+              "complete": 52,
+              "count": 257,
+              "varied": 52
+            },
+            "picture": {
+              "complete": 52,
+              "count": 258,
+              "varied": 52
+            },
+            "typed": {
+              "complete": 54,
+              "count": 264,
+              "varied": 54
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0325,
+            "less": 1,
+            "low": 0.0,
+            "more": 6,
+            "point": 0.015,
+            "tied": 93
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 399,
+                "capped": 1,
+                "consistent": 368,
+                "empty": 0,
+                "equations": 1356,
+                "exact": 258,
+                "joint": 257,
+                "last": 258,
+                "last_end": 258,
+                "malformed": 4,
+                "requests": 400,
+                "true_equations": 1326,
+                "valid": 396
+              },
+              "source": {
+                "correct_unseen": 251,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 398,
+                "digits_intact_correct": 258,
+                "fallback_correct": 9,
+                "fallback_problems": 15,
+                "no_digits": 2,
+                "no_digits_correct": 0,
+                "quantities": 1517,
+                "same": 400,
+                "unseen": 388,
+                "visible": 398
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 399,
+                "capped": 1,
+                "consistent": 366,
+                "empty": 0,
+                "equations": 1360,
+                "exact": 264,
+                "joint": 261,
+                "last": 264,
+                "last_end": 264,
+                "malformed": 5,
+                "requests": 400,
+                "true_equations": 1327,
+                "valid": 395
+              },
+              "source": {
+                "correct_unseen": 257,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 398,
+                "digits_intact_correct": 264,
+                "fallback_correct": 9,
+                "fallback_problems": 15,
+                "no_digits": 2,
+                "no_digits_correct": 0,
+                "quantities": 1517,
+                "same": 400,
+                "unseen": 388,
+                "visible": 398
+              }
+            }
+          }
+        }
+      },
+      "families": 100,
+      "pairs": {
+        "frozen_work_vs_frozen_number": {
+          "both": {
+            "high": 0.0275,
+            "less": 1,
+            "low": 0.0,
+            "more": 5,
+            "point": 0.0125,
+            "tied": 94
+          },
+          "entire_both": {
+            "high": 0.0,
+            "less": 0,
+            "low": 0.0,
+            "more": 0,
+            "point": 0.0,
+            "tied": 100
+          },
+          "entire_picture": {
+            "high": 0.0,
+            "less": 0,
+            "low": 0.0,
+            "more": 0,
+            "point": 0.0,
+            "tied": 100
+          },
+          "entire_typed": {
+            "high": 0.0,
+            "less": 0,
+            "low": 0.0,
+            "more": 0,
+            "point": 0.0,
+            "tied": 100
+          },
+          "picture": {
+            "high": 0.0325,
+            "less": 1,
+            "low": 0.0,
+            "more": 5,
+            "point": 0.015,
+            "tied": 94
+          },
+          "typed": {
+            "high": 0.0275,
+            "less": 1,
+            "low": 0.0,
+            "more": 5,
+            "point": 0.0125,
+            "tied": 94
+          }
+        },
+        "trained_number_vs_frozen_number": {
+          "both": {
+            "high": 0.23,
+            "less": 0,
+            "low": 0.115,
+            "more": 32,
+            "point": 0.17,
+            "tied": 68
+          },
+          "entire_both": {
+            "high": 0.1,
+            "less": 0,
+            "low": 0.01,
+            "more": 5,
+            "point": 0.05,
+            "tied": 95
+          },
+          "entire_picture": {
+            "high": 0.1,
+            "less": 0,
+            "low": 0.01,
+            "more": 5,
+            "point": 0.05,
+            "tied": 95
+          },
+          "entire_typed": {
+            "high": 0.1,
+            "less": 0,
+            "low": 0.01,
+            "more": 5,
+            "point": 0.05,
+            "tied": 95
+          },
+          "picture": {
+            "high": 0.23,
+            "less": 0,
+            "low": 0.115,
+            "more": 32,
+            "point": 0.17,
+            "tied": 68
+          },
+          "typed": {
+            "high": 0.2375,
+            "less": 0,
+            "low": 0.1225,
+            "more": 34,
+            "point": 0.1775,
+            "tied": 66
+          }
+        },
+        "trained_work_vs_frozen_number": {
+          "both": {
+            "high": 0.72,
+            "less": 0,
+            "low": 0.5575,
+            "more": 77,
+            "point": 0.64,
+            "tied": 23
+          },
+          "entire_both": {
+            "high": 0.62,
+            "less": 0,
+            "low": 0.42,
+            "more": 52,
+            "point": 0.52,
+            "tied": 48
+          },
+          "entire_picture": {
+            "high": 0.62,
+            "less": 0,
+            "low": 0.42,
+            "more": 52,
+            "point": 0.52,
+            "tied": 48
+          },
+          "entire_typed": {
+            "high": 0.64,
+            "less": 0,
+            "low": 0.44,
+            "more": 54,
+            "point": 0.54,
+            "tied": 46
+          },
+          "picture": {
+            "high": 0.725,
+            "less": 0,
+            "low": 0.56,
+            "more": 77,
+            "point": 0.6425,
+            "tied": 23
+          },
+          "typed": {
+            "high": 0.7375,
+            "less": 0,
+            "low": 0.575,
+            "more": 78,
+            "point": 0.6575,
+            "tied": 22
+          }
+        },
+        "trained_work_vs_frozen_work": {
+          "both": {
+            "high": 0.71,
+            "less": 1,
+            "low": 0.5425,
+            "more": 77,
+            "point": 0.6275,
+            "tied": 22
+          },
+          "entire_both": {
+            "high": 0.62,
+            "less": 0,
+            "low": 0.42,
+            "more": 52,
+            "point": 0.52,
+            "tied": 48
+          },
+          "entire_picture": {
+            "high": 0.62,
+            "less": 0,
+            "low": 0.42,
+            "more": 52,
+            "point": 0.52,
+            "tied": 48
+          },
+          "entire_typed": {
+            "high": 0.64,
+            "less": 0,
+            "low": 0.44,
+            "more": 54,
+            "point": 0.54,
+            "tied": 46
+          },
+          "picture": {
+            "high": 0.7075,
+            "less": 1,
+            "low": 0.5425,
+            "more": 77,
+            "point": 0.6275,
+            "tied": 22
+          },
+          "typed": {
+            "high": 0.725,
+            "less": 1,
+            "low": 0.5625,
+            "more": 78,
+            "point": 0.645,
+            "tied": 21
+          }
+        },
+        "trained_work_vs_trained_number": {
+          "both": {
+            "high": 0.555,
+            "less": 3,
+            "low": 0.385,
+            "more": 67,
+            "point": 0.47,
+            "tied": 30
+          },
+          "entire_both": {
+            "high": 0.57,
+            "less": 1,
+            "low": 0.37,
+            "more": 48,
+            "point": 0.47,
+            "tied": 51
+          },
+          "entire_picture": {
+            "high": 0.57,
+            "less": 1,
+            "low": 0.37,
+            "more": 48,
+            "point": 0.47,
+            "tied": 51
+          },
+          "entire_typed": {
+            "high": 0.59,
+            "less": 1,
+            "low": 0.39,
+            "more": 50,
+            "point": 0.49,
+            "tied": 49
+          },
+          "picture": {
+            "high": 0.5575,
+            "less": 3,
+            "low": 0.3875,
+            "more": 67,
+            "point": 0.4725,
+            "tied": 30
+          },
+          "typed": {
+            "high": 0.565,
+            "less": 4,
+            "low": 0.3925,
+            "more": 69,
+            "point": 0.48,
+            "tied": 27
+          }
+        }
+      },
+      "variants": 4,
+      "varied": 100
+    },
+    "zh": {
+      "arms": {
+        "frozen_number": {
+          "families": {
+            "both": {
+              "complete": 2,
+              "count": 2,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 3,
+              "count": 3,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 2,
+              "count": 2,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.0,
+            "less": 1,
+            "low": -0.012,
+            "more": 0,
+            "point": -0.004,
+            "tied": 249
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 137,
+                "capped": 113,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 3,
+                "joint": 0,
+                "last": 117,
+                "last_end": 110,
+                "malformed": 233,
+                "requests": 250,
+                "true_equations": 0,
+                "valid": 17
+              },
+              "source": {
+                "correct_unseen": 3,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 246,
+                "digits_intact_correct": 2,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 4,
+                "no_digits_correct": 1,
+                "quantities": 875,
+                "same": 250,
+                "unseen": 234,
+                "visible": 246
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 137,
+                "capped": 113,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 2,
+                "joint": 0,
+                "last": 122,
+                "last_end": 114,
+                "malformed": 235,
+                "requests": 250,
+                "true_equations": 0,
+                "valid": 15
+              },
+              "source": {
+                "correct_unseen": 2,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 246,
+                "digits_intact_correct": 1,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 4,
+                "no_digits_correct": 1,
+                "quantities": 875,
+                "same": 250,
+                "unseen": 234,
+                "visible": 246
+              }
+            }
+          }
+        },
+        "frozen_work": {
+          "families": {
+            "both": {
+              "complete": 9,
+              "count": 9,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 12,
+              "count": 12,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 13,
+              "count": 13,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.024,
+            "less": 3,
+            "low": -0.016,
+            "more": 4,
+            "point": 0.004,
+            "tied": 243
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 245,
+                "capped": 5,
+                "consistent": 15,
+                "empty": 0,
+                "equations": 66,
+                "exact": 12,
+                "joint": 11,
+                "last": 97,
+                "last_end": 97,
+                "malformed": 230,
+                "requests": 250,
+                "true_equations": 62,
+                "valid": 20
+              },
+              "source": {
+                "correct_unseen": 11,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 246,
+                "digits_intact_correct": 12,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 4,
+                "no_digits_correct": 0,
+                "quantities": 875,
+                "same": 250,
+                "unseen": 234,
+                "visible": 246
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 248,
+                "capped": 2,
+                "consistent": 18,
+                "empty": 0,
+                "equations": 60,
+                "exact": 13,
+                "joint": 12,
+                "last": 108,
+                "last_end": 108,
+                "malformed": 230,
+                "requests": 250,
+                "true_equations": 60,
+                "valid": 20
+              },
+              "source": {
+                "correct_unseen": 10,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 246,
+                "digits_intact_correct": 13,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 4,
+                "no_digits_correct": 0,
+                "quantities": 875,
+                "same": 250,
+                "unseen": 234,
+                "visible": 246
+              }
+            }
+          }
+        },
+        "trained_number": {
+          "families": {
+            "both": {
+              "complete": 65,
+              "count": 65,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 71,
+              "count": 71,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 69,
+              "count": 69,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.016,
+            "less": 6,
+            "low": -0.032,
+            "more": 4,
+            "point": -0.008,
+            "tied": 240
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 250,
+                "capped": 0,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 71,
+                "joint": 0,
+                "last": 71,
+                "last_end": 71,
+                "malformed": 0,
+                "requests": 250,
+                "true_equations": 0,
+                "valid": 250
+              },
+              "source": {
+                "correct_unseen": 68,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 246,
+                "digits_intact_correct": 70,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 4,
+                "no_digits_correct": 1,
+                "quantities": 875,
+                "same": 250,
+                "unseen": 234,
+                "visible": 246
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 250,
+                "capped": 0,
+                "consistent": 0,
+                "empty": 0,
+                "equations": 0,
+                "exact": 69,
+                "joint": 0,
+                "last": 69,
+                "last_end": 69,
+                "malformed": 0,
+                "requests": 250,
+                "true_equations": 0,
+                "valid": 250
+              },
+              "source": {
+                "correct_unseen": 66,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 246,
+                "digits_intact_correct": 68,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 4,
+                "no_digits_correct": 1,
+                "quantities": 875,
+                "same": 250,
+                "unseen": 234,
+                "visible": 246
+              }
+            }
+          }
+        },
+        "trained_work": {
+          "families": {
+            "both": {
+              "complete": 151,
+              "count": 151,
+              "varied": 0
+            },
+            "picture": {
+              "complete": 157,
+              "count": 157,
+              "varied": 0
+            },
+            "typed": {
+              "complete": 158,
+              "count": 158,
+              "varied": 0
+            }
+          },
+          "typed_minus_pictured": {
+            "high": 0.032,
+            "less": 6,
+            "low": -0.024,
+            "more": 7,
+            "point": 0.004,
+            "tied": 237
+          },
+          "views": {
+            "picture": {
+              "counts": {
+                "absent": 0,
+                "answered": 246,
+                "capped": 4,
+                "consistent": 227,
+                "empty": 0,
+                "equations": 795,
+                "exact": 157,
+                "joint": 153,
+                "last": 157,
+                "last_end": 157,
+                "malformed": 4,
+                "requests": 250,
+                "true_equations": 779,
+                "valid": 246
+              },
+              "source": {
+                "correct_unseen": 148,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 246,
+                "digits_intact_correct": 154,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 4,
+                "no_digits_correct": 3,
+                "quantities": 875,
+                "same": 250,
+                "unseen": 234,
+                "visible": 246
+              }
+            },
+            "typed": {
+              "counts": {
+                "absent": 0,
+                "answered": 248,
+                "capped": 2,
+                "consistent": 230,
+                "empty": 0,
+                "equations": 793,
+                "exact": 158,
+                "joint": 153,
+                "last": 158,
+                "last_end": 158,
+                "malformed": 1,
+                "requests": 250,
+                "true_equations": 775,
+                "valid": 249
+              },
+              "source": {
+                "correct_unseen": 147,
+                "digits_changed": 0,
+                "digits_changed_correct": 0,
+                "digits_intact": 246,
+                "digits_intact_correct": 155,
+                "fallback_correct": 0,
+                "fallback_problems": 0,
+                "no_digits": 4,
+                "no_digits_correct": 3,
+                "quantities": 875,
+                "same": 250,
+                "unseen": 234,
+                "visible": 246
+              }
+            }
+          }
+        }
+      },
+      "families": 250,
+      "pairs": {
+        "frozen_work_vs_frozen_number": {
+          "both": {
+            "high": 0.056,
+            "less": 2,
+            "low": 0.004,
+            "more": 9,
+            "point": 0.028,
+            "tied": 239
+          },
+          "entire_both": {
+            "high": 0.056,
+            "less": 2,
+            "low": 0.004,
+            "more": 9,
+            "point": 0.028,
+            "tied": 239
+          },
+          "entire_picture": {
+            "high": 0.068,
+            "less": 3,
+            "low": 0.008,
+            "more": 12,
+            "point": 0.036,
+            "tied": 235
+          },
+          "entire_typed": {
+            "high": 0.076,
+            "less": 2,
+            "low": 0.016,
+            "more": 13,
+            "point": 0.044,
+            "tied": 235
+          },
+          "picture": {
+            "high": 0.068,
+            "less": 3,
+            "low": 0.008,
+            "more": 12,
+            "point": 0.036,
+            "tied": 235
+          },
+          "typed": {
+            "high": 0.076,
+            "less": 2,
+            "low": 0.016,
+            "more": 13,
+            "point": 0.044,
+            "tied": 235
+          }
+        },
+        "trained_number_vs_frozen_number": {
+          "both": {
+            "high": 0.308,
+            "less": 0,
+            "low": 0.2,
+            "more": 63,
+            "point": 0.252,
+            "tied": 187
+          },
+          "entire_both": {
+            "high": 0.308,
+            "less": 0,
+            "low": 0.2,
+            "more": 63,
+            "point": 0.252,
+            "tied": 187
+          },
+          "entire_picture": {
+            "high": 0.328,
+            "less": 0,
+            "low": 0.22,
+            "more": 68,
+            "point": 0.272,
+            "tied": 182
+          },
+          "entire_typed": {
+            "high": 0.324,
+            "less": 0,
+            "low": 0.216,
+            "more": 67,
+            "point": 0.268,
+            "tied": 183
+          },
+          "picture": {
+            "high": 0.328,
+            "less": 0,
+            "low": 0.22,
+            "more": 68,
+            "point": 0.272,
+            "tied": 182
+          },
+          "typed": {
+            "high": 0.324,
+            "less": 0,
+            "low": 0.216,
+            "more": 67,
+            "point": 0.268,
+            "tied": 183
+          }
+        },
+        "trained_work_vs_frozen_number": {
+          "both": {
+            "high": 0.656,
+            "less": 0,
+            "low": 0.532,
+            "more": 149,
+            "point": 0.596,
+            "tied": 101
+          },
+          "entire_both": {
+            "high": 0.656,
+            "less": 0,
+            "low": 0.532,
+            "more": 149,
+            "point": 0.596,
+            "tied": 101
+          },
+          "entire_picture": {
+            "high": 0.676,
+            "less": 0,
+            "low": 0.556,
+            "more": 154,
+            "point": 0.616,
+            "tied": 96
+          },
+          "entire_typed": {
+            "high": 0.684,
+            "less": 0,
+            "low": 0.564,
+            "more": 156,
+            "point": 0.624,
+            "tied": 94
+          },
+          "picture": {
+            "high": 0.676,
+            "less": 0,
+            "low": 0.556,
+            "more": 154,
+            "point": 0.616,
+            "tied": 96
+          },
+          "typed": {
+            "high": 0.684,
+            "less": 0,
+            "low": 0.564,
+            "more": 156,
+            "point": 0.624,
+            "tied": 94
+          }
+        },
+        "trained_work_vs_frozen_work": {
+          "both": {
+            "high": 0.632,
+            "less": 1,
+            "low": 0.504,
+            "more": 143,
+            "point": 0.568,
+            "tied": 106
+          },
+          "entire_both": {
+            "high": 0.632,
+            "less": 1,
+            "low": 0.504,
+            "more": 143,
+            "point": 0.568,
+            "tied": 106
+          },
+          "entire_picture": {
+            "high": 0.644,
+            "less": 2,
+            "low": 0.516,
+            "more": 147,
+            "point": 0.58,
+            "tied": 101
+          },
+          "entire_typed": {
+            "high": 0.644,
+            "less": 1,
+            "low": 0.516,
+            "more": 146,
+            "point": 0.58,
+            "tied": 103
+          },
+          "picture": {
+            "high": 0.644,
+            "less": 2,
+            "low": 0.516,
+            "more": 147,
+            "point": 0.58,
+            "tied": 101
+          },
+          "typed": {
+            "high": 0.644,
+            "less": 1,
+            "low": 0.516,
+            "more": 146,
+            "point": 0.58,
+            "tied": 103
+          }
+        },
+        "trained_work_vs_trained_number": {
+          "both": {
+            "high": 0.412,
+            "less": 9,
+            "low": 0.276,
+            "more": 95,
+            "point": 0.344,
+            "tied": 146
+          },
+          "entire_both": {
+            "high": 0.412,
+            "less": 9,
+            "low": 0.276,
+            "more": 95,
+            "point": 0.344,
+            "tied": 146
+          },
+          "entire_picture": {
+            "high": 0.412,
+            "less": 11,
+            "low": 0.276,
+            "more": 97,
+            "point": 0.344,
+            "tied": 142
+          },
+          "entire_typed": {
+            "high": 0.424,
+            "less": 9,
+            "low": 0.288,
+            "more": 98,
+            "point": 0.356,
+            "tied": 143
+          },
+          "picture": {
+            "high": 0.412,
+            "less": 11,
+            "low": 0.276,
+            "more": 97,
+            "point": 0.344,
+            "tied": 142
+          },
+          "typed": {
+            "high": 0.424,
+            "less": 9,
+            "low": 0.288,
+            "more": 98,
+            "point": 0.356,
+            "tied": 143
+          }
+        }
+      },
+      "variants": 1,
+      "varied": 0
+    }
+  },
+  "rows": 7200,
+  "seed": 30270511,
+  "stage": "result",
+  "storage": 86530681,
+  "verified": true
+}
