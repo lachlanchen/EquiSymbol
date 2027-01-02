@@ -1,0 +1,636 @@
+{
+  "bindings": {
+    "equisymbol/letter_parts/marks.py": "e36ae4665512ef45962689888dd037de28ae14d7d26a242fab9763ccdd07a34d",
+    "equisymbol/letter_parts/port.py": "d6c345cbb6a1ab822023a3efc4a9d17f13e936428db1526d6f34ff9e17d99686",
+    "equisymbol/open_reading/observations.py": "31549a056455a1f47acab6299372afc2a10faf073ee61f801b1eae447aae6d80",
+    "equisymbol/paired_stream.py": "a00b2e2d9265802e73633e4eb2ce204aa0f7b9d592b8ed43e99033541ea6d976",
+    "equisymbol/phrase_reader.py": "b8dc120149f1490a32e44c95be01f36b218eca6366afdd9534ab9295e7d2d55f",
+    "equisymbol/phrase_runs.cpp": "da54c78c2b30119a50514b85609b76e93a565a5ec342857a07ef3d2736c6bdfb",
+    "equisymbol/phrase_runs.py": "48de297ec0cf463fa4482ba5c08c0445f13adbbb5c7cfd5674f29743b99bacc2",
+    "equisymbol/reading_marks/__init__.py": "d5664aae9f1e61cec51556893f0e1b3b6bce866a3fa580349e75bcc6e80a9e1e",
+    "equisymbol/reading_marks/field.py": "1c55bec1bcd03175f86651ea44245a1cfec3ca95042373825583b0ca145f5a19",
+    "equisymbol/reading_marks/selector.py": "7c4245926a33be7fdcdb1ee2bbd5f6e32ac0e78414dd0afed21bc762c183d991",
+    "equisymbol/visual_grid.py": "7104d8d70368f352d728e8787e6a96087c9f82d9ce56ece1c3eb488e40676617",
+    "evidence/stream-v1/mixed-intervals/check.json": "3be1ba3b3e9a6b8431210d141d50ffb0f39c386df9a59272e9511333522d5b6d",
+    "evidence/stream-v1/mixed-quotes/read.json": "2476e8fcc5db1802500f395c798d7e2634eca28434496bb0bf4ea680b33e0421",
+    "evidence/stream-v1/open-reading/reader.json": "add45a35eb22139913a34bf47b7b1ab1cbd5d5740e3f35adb5ac02c72eb75358",
+    "evidence/stream-v1/reading-marks/protocol.md": "75388c31b4cfc526d87a18d7dbee275ff5d026d8a2b1991250beaf0f112cd383",
+    "evidence/stream-v1/reading-marks/reopen.json": "5ff71468569ee90387f0349848fdf34c2d2d110792c5b6d440ce902dc34288d7",
+    "radial/ilm/tokens.py": "a26235cf933410c0a6d7a3a2e3d8d137ff956631b87b03fc234e3febb0091ee1",
+    "radial/stream_attention_transfer.py": "dfc9b2f18f14a6147d6a8f1d4e251fc04df288c67f9431241aeaff4c84d85603",
+    "radial/stream_folio.py": "53b60fb76f945c7026706750aa91d5fa11d3629bae0357997b538dc781a64cc7",
+    "radial/stream_image_pointer.py": "d6c07d190e28d4e61d59c7fde027bf4fb4e96adae30771621e97b490854bc071",
+    "radial/stream_pointer_vision.py": "6519c3fba3d153f117ec718fe745ee19c7077057beb1f0279db00e5890a09c4d",
+    "radial/stream_selection_input.py": "e4614607e3ec17cc7e3cbe613acf6c365220b25fd5d61f0b75c0a8c883fa0579",
+    "research/marked_paragraphs/capture.py": "fca6aded88bb934982151bc9516ff2301fa415886f90bcc1fc6a07497fda4e49",
+    "research/mixed_intervals/check.py": "72dde23b97eb5de3ae55a8aa10e3e438f38a81d62bb14f939bf788f7076e1734",
+    "research/mixed_intervals/grade.py": "0f7e44aa85ba0ca96a1a2566873acbb841a1a60e3f2278e647d9fc97f4c70427",
+    "research/mixed_quotes/grade.py": "4b905af9966da1ac094bca59818e8349f33e4da3d8978fb17a9b6ef0cda7ddfd",
+    "research/mixed_quotes/read.py": "761f1be40e8dc977bbb448db10bb59bf25100d3d53a677aa8c53cab5c130bd07",
+    "research/open_reading/course.py": "223c17ebd7337c241b0fa3399e7f93521e7ad8478ab39b876d6fc40a0eef80f1",
+    "research/open_reading/reader.py": "683bcdcf5d1f1ba508d79b6227a75fa8991593f9233c8ce5d597aef41f2e9e24",
+    "research/open_reading/reserve.py": "d9584e6191ebe8bf53ee4a39153c3779fa35f914719775a68b79e1e53dfdb110",
+    "research/open_reading/study.py": "0e8005a9ef9433181432896c3bcf9f8d6f12913b44ce72796f1a82ce78182692",
+    "research/printed_lines/learning.py": "1f20760fa24f325c701e57f533bdd4ad2382890388c812f38d10bf080ce2b50a",
+    "research/reading_marks/__init__.py": "d5664aae9f1e61cec51556893f0e1b3b6bce866a3fa580349e75bcc6e80a9e1e",
+    "research/reading_marks/course.py": "f4d4f3286971497aafadc14fa2379cf0e48b697f5369a7dc64efcb91aaa75b76",
+    "research/reading_marks/emit.py": "bbf63af4debad45d9657e6d62c74170f131ee5982e7f58c24eb9ee1ff4b6cbec",
+    "research/reading_marks/fit.py": "a628accb4868ab64ba61a6115a7643fb31a6f090c8fe8d94b6a6274509509978",
+    "research/reading_marks/grade.py": "8be9768a4440fe0a396a5cd43632070a64213b04617a01e531a739dd3032044e",
+    "research/reading_marks/reopen.py": "dd70fe06167100261dcd8d939a4df0b8a01947aecbea3234da94de3a173493ac",
+    "research/reading_marks/study.py": "11badb84cea16910df134cc1433c4c0d5e5575c71754d971d25e840fabd29060",
+    "research/reading_transfer/batches.py": "e9e255bc47c8e680b1a8d755e00fafc4147cec6efe76979b3f1895fe749c4dd8",
+    "research/reading_transfer/interaction.py": "48fa601f35f4ec078a3d9d43450a38f3f5d0a810b2c16157d5ea0175a0fcd8d4",
+    "research/visual_dialogue/common.py": "f5a1ecdfdc196437036bb800181abaae0ea0f31141e71d30862c6bc22b2a2c3a",
+    "research/visual_phrases/initialize.py": "df6bfe55719d476a11d2c6f909fe505941df4b5384d300f01e40cd7e73c1841c",
+    "research/visual_phrases/learning.py": "09cb38da7297714f306bfe89240b42280e56627d65dd014c46cd5e19e67c72bc",
+    "research/visual_phrases/prepare.py": "c21b25f8423b1c54a77ba87673c88d41afa903c04bda00bf5ce78185547b2273",
+    "tests/test_reading_marks_results.py": "4a305a91b977d79f00fcecb07d6d1141e659f8c24fb12c745db6ff48eb3ef07d",
+    "tests/test_reading_marks_select.py": "96ea49fbe30a2e992a76017dfb8a0bf7d245b31f4cd357b5bad854254db3dde7"
+  },
+  "comparisons": {
+    "change": {
+      "all": {
+        "delta": -0.15162721893491124,
+        "gains": 48,
+        "losses": 166,
+        "lower": -0.18208955223880596,
+        "upper": -0.12164179104477611
+      },
+      "all4": {
+        "delta": -0.03254437869822485,
+        "gains": 13,
+        "losses": 24,
+        "lower": -0.06804733727810651,
+        "upper": 0.002932551319648094
+      },
+      "both": {
+        "delta": -0.1242603550295858,
+        "gains": 26,
+        "losses": 102,
+        "lower": -0.15789664378337145,
+        "upper": -0.09009009009009009
+      },
+      "drawing": {
+        "delta": -0.17455621301775148,
+        "gains": 42,
+        "losses": 124,
+        "lower": -0.2195845697329377,
+        "upper": -0.12985074626865672
+      },
+      "words": {
+        "delta": -0.128698224852071,
+        "gains": 33,
+        "losses": 109,
+        "lower": -0.16424418604651161,
+        "upper": -0.0932919807821692
+      }
+    },
+    "prior": {
+      "all": {
+        "delta": 0.2692307692307692,
+        "gains": 243,
+        "losses": 4,
+        "lower": 0.24701492537313433,
+        "upper": 0.2920447700607584
+      },
+      "all4": {
+        "delta": 0.07692307692307693,
+        "gains": 26,
+        "losses": 0,
+        "lower": 0.05014749262536873,
+        "upper": 0.10682492581602374
+      },
+      "both": {
+        "delta": 0.1390532544378698,
+        "gains": 75,
+        "losses": 3,
+        "lower": 0.10786953789214575,
+        "upper": 0.17302052785923755
+      },
+      "drawing": {
+        "delta": 0.5857988165680473,
+        "gains": 261,
+        "losses": 0,
+        "lower": 0.5464037224059344,
+        "upper": 0.6261264684137025
+      },
+      "words": {
+        "delta": -0.047337278106508875,
+        "gains": 10,
+        "losses": 41,
+        "lower": -0.06977097617869513,
+        "upper": -0.025297619047619048
+      }
+    },
+    "read": {
+      "all": {
+        "delta": -0.1301775147928994,
+        "gains": 62,
+        "losses": 154,
+        "lower": -0.16516516516516516,
+        "upper": -0.09575704132318753
+      },
+      "all4": {
+        "delta": -0.026627218934911243,
+        "gains": 13,
+        "losses": 22,
+        "lower": -0.06069364161849711,
+        "upper": 0.00867178048124746
+      },
+      "both": {
+        "delta": -0.10798816568047337,
+        "gains": 30,
+        "losses": 93,
+        "lower": -0.14434602963525833,
+        "upper": -0.07185606792280541
+      },
+      "drawing": {
+        "delta": -0.16715976331360946,
+        "gains": 43,
+        "losses": 122,
+        "lower": -0.2147147147147147,
+        "upper": -0.11933491829167812
+      },
+      "words": {
+        "delta": -0.09319526627218935,
+        "gains": 45,
+        "losses": 95,
+        "lower": -0.1318181818181818,
+        "upper": -0.054093567251461985
+      }
+    },
+    "words": {
+      "all": {
+        "delta": 0.26331360946745563,
+        "gains": 242,
+        "losses": 4,
+        "lower": 0.24188790560471976,
+        "upper": 0.28530259365994237
+      },
+      "all4": {
+        "delta": 0.07396449704142012,
+        "gains": 25,
+        "losses": 0,
+        "lower": 0.04776119402985075,
+        "upper": 0.10324483775811209
+      },
+      "both": {
+        "delta": 0.14201183431952663,
+        "gains": 74,
+        "losses": 1,
+        "lower": 0.11094674556213018,
+        "upper": 0.17536422578184588
+      },
+      "drawing": {
+        "delta": 0.5784023668639053,
+        "gains": 258,
+        "losses": 0,
+        "lower": 0.5383452628839146,
+        "upper": 0.6189759036144579
+      },
+      "words": {
+        "delta": -0.051775147928994084,
+        "gains": 10,
+        "losses": 45,
+        "lower": -0.07253445305770888,
+        "upper": -0.031343177276013094
+      }
+    }
+  },
+  "cost": {
+    "cores": [
+      10
+    ],
+    "cpu_s": 1.067965000000001,
+    "invocation": "c57e07c3e49e4b66bfe8c05a1f0efb95",
+    "memory.max": "6442450944",
+    "memory.peak": "1391984640",
+    "memory.swap.max": "0",
+    "memory.swap.peak": "0",
+    "peak_kib": 1036912,
+    "wall_s": 1.0870498344302177
+  },
+  "criteria": {
+    "change": false,
+    "drawings": true,
+    "prior": true,
+    "retained": false,
+    "verified": true,
+    "words": true,
+    "words_answered": false
+  },
+  "draws": 10000,
+  "eligible": false,
+  "emit": "f857a6cacf7c281a07250dea1597f3bf0833e9cf3590fa35f64e381285af71c5",
+  "files": {
+    "grades.gz": "bd91150dff0983dbcbe2422ce3d268c77c66a164a8c386f837c8605bfeb95c8a"
+  },
+  "previous": "3be1ba3b3e9a6b8431210d141d50ffb0f39c386df9a59272e9511333522d5b6d",
+  "reopen": "5ff71468569ee90387f0349848fdf34c2d2d110792c5b6d440ce902dc34288d7",
+  "sections": {
+    "all": {
+      "arms": {
+        "change": {
+          "all": 782,
+          "all4": 39,
+          "both": 195,
+          "drawing": 545,
+          "literal": {
+            "all": 748,
+            "all4": 27,
+            "both": 166,
+            "drawing": 545,
+            "words": 203
+          },
+          "words": 237
+        },
+        "mixed": {
+          "all": 577,
+          "all4": 28,
+          "both": 111,
+          "drawing": 427,
+          "literal": {
+            "all": 560,
+            "all4": 21,
+            "both": 95,
+            "drawing": 427,
+            "words": 133
+          },
+          "words": 150
+        },
+        "prior": {
+          "all": 213,
+          "all4": 2,
+          "both": 17,
+          "drawing": 31,
+          "literal": {
+            "all": 190,
+            "all4": 0,
+            "both": 12,
+            "drawing": 31,
+            "words": 159
+          },
+          "words": 182
+        },
+        "read": {
+          "all": 753,
+          "all4": 37,
+          "both": 184,
+          "drawing": 540,
+          "literal": {
+            "all": 724,
+            "all4": 27,
+            "both": 158,
+            "drawing": 540,
+            "words": 184
+          },
+          "words": 213
+        },
+        "words": {
+          "all": 221,
+          "all4": 3,
+          "both": 15,
+          "drawing": 36,
+          "literal": {
+            "all": 197,
+            "all4": 0,
+            "both": 10,
+            "drawing": 36,
+            "words": 161
+          },
+          "words": 185
+        }
+      },
+      "linked": 307,
+      "n": 338,
+      "submitted": {
+        "answered": 1182,
+        "overlength": 170
+      }
+    },
+    "de": {
+      "arms": {
+        "change": {
+          "all": 131,
+          "all4": 3,
+          "both": 27,
+          "drawing": 95,
+          "literal": {
+            "all": 126,
+            "all4": 1,
+            "both": 23,
+            "drawing": 95,
+            "words": 31
+          },
+          "words": 36
+        },
+        "mixed": {
+          "all": 73,
+          "all4": 0,
+          "both": 2,
+          "drawing": 69,
+          "literal": {
+            "all": 73,
+            "all4": 0,
+            "both": 2,
+            "drawing": 69,
+            "words": 4
+          },
+          "words": 4
+        },
+        "prior": {
+          "all": 10,
+          "all4": 0,
+          "both": 1,
+          "drawing": 1,
+          "literal": {
+            "all": 9,
+            "all4": 0,
+            "both": 1,
+            "drawing": 1,
+            "words": 8
+          },
+          "words": 9
+        },
+        "read": {
+          "all": 132,
+          "all4": 6,
+          "both": 31,
+          "drawing": 94,
+          "literal": {
+            "all": 125,
+            "all4": 4,
+            "both": 25,
+            "drawing": 94,
+            "words": 31
+          },
+          "words": 38
+        },
+        "words": {
+          "all": 9,
+          "all4": 0,
+          "both": 0,
+          "drawing": 1,
+          "literal": {
+            "all": 7,
+            "all4": 0,
+            "both": 0,
+            "drawing": 1,
+            "words": 6
+          },
+          "words": 8
+        }
+      },
+      "linked": 64,
+      "n": 64,
+      "submitted": {
+        "answered": 216,
+        "overlength": 40
+      }
+    },
+    "en": {
+      "arms": {
+        "change": {
+          "all": 341,
+          "all4": 28,
+          "both": 104,
+          "drawing": 218,
+          "literal": {
+            "all": 320,
+            "all4": 18,
+            "both": 86,
+            "drawing": 218,
+            "words": 102
+          },
+          "words": 123
+        },
+        "mixed": {
+          "all": 264,
+          "all4": 25,
+          "both": 81,
+          "drawing": 162,
+          "literal": {
+            "all": 251,
+            "all4": 18,
+            "both": 68,
+            "drawing": 162,
+            "words": 89
+          },
+          "words": 102
+        },
+        "prior": {
+          "all": 139,
+          "all4": 2,
+          "both": 16,
+          "drawing": 23,
+          "literal": {
+            "all": 121,
+            "all4": 0,
+            "both": 11,
+            "drawing": 23,
+            "words": 98
+          },
+          "words": 116
+        },
+        "read": {
+          "all": 341,
+          "all4": 25,
+          "both": 104,
+          "drawing": 227,
+          "literal": {
+            "all": 324,
+            "all4": 17,
+            "both": 87,
+            "drawing": 227,
+            "words": 97
+          },
+          "words": 114
+        },
+        "words": {
+          "all": 137,
+          "all4": 3,
+          "both": 14,
+          "drawing": 25,
+          "literal": {
+            "all": 120,
+            "all4": 0,
+            "both": 9,
+            "drawing": 25,
+            "words": 95
+          },
+          "words": 112
+        }
+      },
+      "linked": 128,
+      "n": 128,
+      "submitted": {
+        "answered": 408,
+        "overlength": 104
+      }
+    },
+    "es": {
+      "arms": {
+        "change": {
+          "all": 124,
+          "all4": 1,
+          "both": 19,
+          "drawing": 100,
+          "literal": {
+            "all": 121,
+            "all4": 1,
+            "both": 17,
+            "drawing": 100,
+            "words": 21
+          },
+          "words": 24
+        },
+        "mixed": {
+          "all": 93,
+          "all4": 0,
+          "both": 6,
+          "drawing": 84,
+          "literal": {
+            "all": 92,
+            "all4": 0,
+            "both": 5,
+            "drawing": 84,
+            "words": 8
+          },
+          "words": 9
+        },
+        "prior": {
+          "all": 22,
+          "all4": 0,
+          "both": 0,
+          "drawing": 3,
+          "literal": {
+            "all": 21,
+            "all4": 0,
+            "both": 0,
+            "drawing": 3,
+            "words": 18
+          },
+          "words": 19
+        },
+        "read": {
+          "all": 127,
+          "all4": 3,
+          "both": 25,
+          "drawing": 95,
+          "literal": {
+            "all": 125,
+            "all4": 3,
+            "both": 24,
+            "drawing": 95,
+            "words": 30
+          },
+          "words": 32
+        },
+        "words": {
+          "all": 25,
+          "all4": 0,
+          "both": 0,
+          "drawing": 5,
+          "literal": {
+            "all": 24,
+            "all4": 0,
+            "both": 0,
+            "drawing": 5,
+            "words": 19
+          },
+          "words": 20
+        }
+      },
+      "linked": 64,
+      "n": 64,
+      "submitted": {
+        "answered": 230,
+        "overlength": 26
+      }
+    },
+    "zh": {
+      "arms": {
+        "change": {
+          "all": 186,
+          "all4": 7,
+          "both": 45,
+          "drawing": 132,
+          "literal": {
+            "all": 181,
+            "all4": 7,
+            "both": 40,
+            "drawing": 132,
+            "words": 49
+          },
+          "words": 54
+        },
+        "mixed": {
+          "all": 147,
+          "all4": 3,
+          "both": 22,
+          "drawing": 112,
+          "literal": {
+            "all": 144,
+            "all4": 3,
+            "both": 20,
+            "drawing": 112,
+            "words": 32
+          },
+          "words": 35
+        },
+        "prior": {
+          "all": 42,
+          "all4": 0,
+          "both": 0,
+          "drawing": 4,
+          "literal": {
+            "all": 39,
+            "all4": 0,
+            "both": 0,
+            "drawing": 4,
+            "words": 35
+          },
+          "words": 38
+        },
+        "read": {
+          "all": 153,
+          "all4": 3,
+          "both": 24,
+          "drawing": 124,
+          "literal": {
+            "all": 150,
+            "all4": 3,
+            "both": 22,
+            "drawing": 124,
+            "words": 26
+          },
+          "words": 29
+        },
+        "words": {
+          "all": 50,
+          "all4": 0,
+          "both": 1,
+          "drawing": 5,
+          "literal": {
+            "all": 46,
+            "all4": 0,
+            "both": 1,
+            "drawing": 5,
+            "words": 41
+          },
+          "words": 45
+        }
+      },
+      "linked": 82,
+      "n": 82,
+      "submitted": {
+        "answered": 328
+      }
+    }
+  },
+  "seed": 30270634,
+  "stage": "grade",
+  "storage": 221045604,
+  "verified": true
+}
