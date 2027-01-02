@@ -103,6 +103,13 @@ def main(pin):
         calls=calls,
         load=loaded,
         questions=len(rows),
+        first_invocation=dict(
+            stage="first blind interval",
+            packets=0,
+            invocation="9805ee2084a34fccb56fa5426e800910",
+            log_sha256="b41ab040157d740b9b429aedd8a5c2cf39d7ef267da9011cadaf258ff94040f5",
+            reason="int16 indices in inference instead of training int64",
+        ),
         outcomes={
             k: Counter(x["arms"][k]["status"] for x in rows) for k in fit.POLICIES
         },

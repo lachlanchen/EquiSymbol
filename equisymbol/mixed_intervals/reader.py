@@ -37,8 +37,11 @@ def answer(pen, layer, source, question, *, audit=False):
     query = sight.Query.open(book, source, question)
     z, x, j = sight.observe(pen.net, book, [query], verify=audit)[0]
     device = layer.bias.device
-    inp = [torch.as_tensor(a, device=device).unsqueeze(0) for a in (z, x, j)]
-    values, bias = layer(*inp, torch.tensor([len(j)], device=device))
+    # The optical recorder stores run addresses in 16 bits. Match fit.pack
+    # before indexing the expanded run features at individual glyphs.
+    inp = [torch.as_tensor(a, device=device).unsqueeze(0) for a in (z, x)]
+    indices = torch.as_tensor(j, device=device, dtype=torch.long).unsqueeze(0)
+    values, bias = layer(*inp, indices, torch.tensor([len(j)], device=device))
     endpoints = values[0].float().cpu().contiguous().numpy()
     result = choose(endpoints, bias.cpu())
     response, text = sight.render(book, source, result)

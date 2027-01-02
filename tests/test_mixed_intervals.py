@@ -118,3 +118,24 @@ def test_page_control_and_training_order():
     v = fit.schedule([1, 2, 9, 2] * 100, np.random.default_rng(17))
     assert sorted(sum(v, [])) == list(range(400)) and max(map(len, v)) <= 24
     assert fit.eta(10, 200) == 0.002 and fit.eta(200, 200) == pytest.approx(0.0002)
+
+
+def test_real_record_indices_match_training(monkeypatch):
+    from equisymbol.mixed_intervals import reader
+
+    layer = edges.Reader().eval()
+    rng = np.random.default_rng(548)
+    z = rng.integers(-127, 128, (287, edges.HEADS), dtype=np.int8)
+    x = rng.random((312, edges.AUX)).astype("f2")
+    j = np.arange(312, dtype=np.int16) % 287
+    query = SimpleNamespace(ids=[1, 2, 3])
+    monkeypatch.setattr(sight.Query, "open", lambda *a: query)
+    monkeypatch.setattr(sight, "observe", lambda *a, **kw: [(z, x, j)])
+    monkeypatch.setattr(sight, "render", lambda *a: (b"", ""))
+    expected = layer.predict((z, x, j.astype("i8")))
+    for selected in (None, b"question"):
+        out = reader.answer(
+            SimpleNamespace(book=None, net=None), layer, b"page", selected
+        )
+        assert out["interval"] == reader.asdict(expected)
+        assert out["page_marks"] == len(j)
