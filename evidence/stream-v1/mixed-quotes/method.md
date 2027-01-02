@@ -1,0 +1,23 @@
+# Choosing a branch from the ink
+
+[Comparison and primary outcome](protocol.md) · [Source material](../ink-in-context/printing.md)
+
+## Pages
+
+Compose both new renderings in the original test order. Keep the first-order drawing at the first answer and the two distractor drawings. Keep the tight support and value of every ink pixel. Use the same source printer and Unicode grapheme checks. Reconstruct the other printing with the first answer in ordinary print and exactly that drawing in place of the second answer. Record the unaltered questions and whether the literal answer remains elsewhere. The reader sees the two questions in independent calls. It can cache the page. Compute camera and query observations before opening the private evaluation targets. Preserve paired physical glyphs for the sources, questions and replies.
+
+For the training script model use the previously printed 3,472 original training images. Extract row bands and horizontal and vertical run statistics within those bands from the pixels. Include ink density, quantiles of active profiles and transition statistics. Supply neither question nor source metadata. Standardize training features with a floor of 0.001 in the denominator. Predict the stroke camera for Chinese and the letter camera for the rest, by logistic regression on these features. There is one decision for the entire page. No recognition of an individual drawing is involved.
+
+For the question model, select the first or second drawing for replacement by the low bit of the first eight hexadecimal digits of SHA-256 over the UTF-8 string `30270517/<key>`. Keep the training positions of the other distractors. Use typed glyphs and tight source crops of the authentic training drawings. Do not give a name to any of the illustrations. Exclude a training pair as a whole if it falls outside the camera or language limits. Retain all test requests regardless of limits.
+
+## Readout
+
+Let the ordinary writer have score zero. For each candidate occurrence construct the 1,152 scaled rotary products from the attention heads, observed at the end of the question and immediately before it. For the three conditions use the earlier products, the later products, or their difference. Include a learned intercept. Subtract the population mean and divide by the population standard deviation of each coordinate over training occurrences only, clipping that denominator below at 0.1. Give an occurrence the score of this standardized vector under the shared linear functional. No title, label, count of correct answers, index in the pair, supplied text transcript of an image or other metadata enters the score. Include all candidates in a single softmax with the writer. Training uses the mean negative log probability of the target branch per question plus 0.005 times the squared Euclidean norm of the fitted coefficients including intercept. For the optical model use the same objective with 0.001 in place of 0.005. Use double precision L-BFGS from zero with at most 180 iterations. Save the weights and gradient norm, including any non-convergence. No validation scan.
+
+Take the highest scoring branch. Every ordinary writer response is the original deterministic sequence with its own end decision. Every selected occurrence returns that exact source object at the recorded address. A pointer terminates after one glyph. The choice rule need not maximize the probability of a final surface when two routes would give an identical answer. A prefix-only model must make the same branch choice for both questions about the same page. Its ordinary writer can still respond to the question.
+
+## Checks
+
+Store the candidate scores and ordinary responses before scoring. Confirm branch choices, probabilities, preserved ink and cuts independently. For drawings check coordinates, dimensions and all nonwhite values of the tight crop. Require a single returned mark, also when it came from the ordinary writer. For text require a complete named answer from the writer and an exact contiguous match to the proposed reading of its addressed interval. A refusal, width failure or a missing proposal cannot earn drawing credit. Report the number of correct choices of the individual occurrence and of the intended branch separately from credit for the final output.
+
+Cluster family resampling follows the earlier cross-language article linkage. A group sampled twice repeats all its rows twice. Report the number of questions where the decision changed relative to ordinary quotation and separate gains and losses. All four requests count in the article endpoint, even if only one print is usable. Do not use the human preference score of a different task as a successful answer here.
