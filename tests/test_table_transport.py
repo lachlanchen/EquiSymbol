@@ -37,3 +37,20 @@ def test_hidden_labels():
     assert restore.doc.eqr == before.doc.eqr
     assert hidden.doc.text.endswith("·\t·\n" + body)
     assert hidden.doc.eqr == other.doc.eqr
+
+
+def test_moved_label_carries_a_new_target_value():
+    from types import SimpleNamespace
+
+    def answer(column, digits):
+        return SimpleNamespace(
+            reply=SimpleNamespace(text=digits), report={"table": {"index": (1, column)}}
+        )
+
+    a = dict(role="office", field=(1, 4), label="88")
+    b = dict(role="local", field=(1, 5), label="57")
+    assert labels.credited(answer(4, "88"), a)
+    assert labels.credited(answer(5, "57"), b)
+    assert not labels.credited(answer(5, "88"), b)
+    assert not labels.credited(answer(4, "57"), b)
+    assert not labels.credited(answer(4, "88"), b)

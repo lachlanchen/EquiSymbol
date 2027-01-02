@@ -105,6 +105,15 @@ def interventions(input_table):
     return render(swap), render(hide)
 
 
+def credited(out, target):
+    """Both the address and value follow the selected heading's physical column."""
+    return int(
+        out.reply is not None
+        and out.report["table"]["index"] == tuple(target["field"])
+        and grade.good(out.reply.text, target["label"], target["role"])
+    )
+
+
 def signature(out):
     return (
         port.stamp(out.reply.eqr) if out.reply else None,
@@ -215,19 +224,12 @@ def main(pin):
             ):
                 continue
             switch, blind = assigned(direct["streams"]["input"])
-            targets = (tuple(row["field"]), tuple(reference["field"]))
+            targets = (row, reference)
             calls = [
                 current,
                 desk.answer(switch, q, model),
                 desk.answer(blind, q, model),
             ]
-
-            def good(out, target):
-                return (
-                    out.report["table"]["index"] == target
-                    and out.reply
-                    and grade.good(out.reply.text, row["label"], row["role"])
-                )
 
             tallies = Counter(total=1)
             for action, out, target in zip(
@@ -236,7 +238,7 @@ def main(pin):
                 (*targets, *targets),
                 strict=True,
             ):
-                tallies[action] = int(bool(good(out, target)))
+                tallies[action] = credited(out, target)
             tallies["follow"] = tallies["intact"] * tallies["changed"]
             tallies["hidden"] = tallies["hidden_a"] + tallies["hidden_b"]
             assert tallies["hidden"] <= 1
