@@ -30,6 +30,20 @@ Use **Find a quotation · 4B** to request the larger writer. It can decline. It 
 
 [![The two reading buttons and a date with its source](../evidence/stream-v1/ready-studio/en.png)](../evidence/stream-v1/ready-studio/en.png)
 
+## Ask about two numbers in one caption
+
+To repeat the [phase comparison](../evidence/stream-v1/number-binding/), save the complete caption of [Table 1 on page 6](https://arxiv.org/pdf/2608.27370v2#page=6) as a single-column PNG named `phase.png`. We used the four caption lines rendered at 216 dpi. Choose **Find a quotation · 4B** and ask “How many GPUs did they use for Phase 1?” Leave the page in place and ask the same question about Phase 2. The larger writer returned 24 and 96. Quick quote read both numbers correctly on the page but chose 24 twice. The two modes came much closer on 60 other articles.
+
+For the same experiment with a reusable input, put these lines in `phases.jsonl` beside the image and run `ilm-glyph-studio --batch phases.jsonl --out phases` with a new output folder.
+
+```jsonl
+{"mode":"read","page":{"file":"phase.png"}}
+{"mode":"answer","page":{"reply":1},"question":"How many GPUs did they use for Phase 1?"}
+{"mode":"answer","page":{"reply":1},"question":"How many GPUs did they use for Phase 2?"}
+```
+
+Compare `phases/0003/answer/reading.eqr` with `phases/0003/citation/reading.eqr`. The answer contains the writer's glyphs. The citation keeps the image cut alongside its proposed reading. Use the citation file when the precise appearance matters.
+
 ## Ask about a sign or a day on the same page
 
 For the experimental automatic reader on the training workstation, close other GPU sessions and run `tools/ilm-paragraph` from the checkout. In **Ask a page** choose **Paragraph · Experimental**. Save [this notice](../evidence/stream-v1/mixed-quotes/examples/zh-0.png) and drop it into the page field. Ask 北門的印記是什麼？ to see the sign. Leave the image in place and ask 北門在星期幾開放？ to see the day. Try the [second printing](../evidence/stream-v1/mixed-quotes/examples/zh-1.png) with the same two questions.
@@ -81,6 +95,8 @@ ilm-glyph-studio --mode work --out books \
 The installed model returned `12*8=96; 96-27=69 | 69` and stopped. This is a question written for the example. In a [larger comparison](../evidence/stream-v1/written-numbers/), 142 of 400 pictured problems with changed numbers still had incorrect final answers with the step writer.
 
 ## 用整张图片提问
+
+同一页有多个数字时，请分别核对答案和高亮的原文。我们在同一段图注中先问第一阶段用了多少张显卡，再问第二阶段。大模型分别答出 24 和 96，小模型两次都选了 24。要保留原字形，请打开 `citation/reading.eqr`。这里同时保存了原图和模型辨认出的字形。
 
 有原文时选 **页面问答**，可以直接输入或粘贴截图，回答后请核对高亮位置。只有问题时选 **直接提问**，再点 **简短回答**。这种回答没有引文，三种文字的 768 道印刷问题中只有 94 道答对。请另行核实。
 
