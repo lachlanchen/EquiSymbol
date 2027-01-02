@@ -77,6 +77,7 @@ def test_page(pg, tag, assets, items, enabled):
     samples = {}
     for name, item in items.items():
         op = item["operation"]
+        print("browser action", tag, name, op, flush=True)
         pg.click("#clear")
         pg.locator(f'[data-mode="{op}"]').click()
         assert pg.locator(f'[data-mode="{op}"]').get_attribute("aria-pressed") == "true"
@@ -105,7 +106,22 @@ def test_page(pg, tag, assets, items, enabled):
                 "\ufffc", "◻"
             ).replace("\ufffd", "◻")
         if item["citation"]:
-            pg.locator("#location canvas").first.wait_for()
+            # A text entry has a citation image but no source photograph.
+            # Check the actual pixels that the reader sees for both entry methods.
+            view = pg.locator("#inspect .evidence .written img")
+            view.wait_for(timeout=6000)
+            assert view.get_attribute("src") == (
+                "data:image/png;base64," + response["citation"]["original"]
+            )
+            assert view.evaluate(
+                "async im=>{await im.decode();return im.naturalWidth>0 && im.naturalHeight>0}"
+            )
+            if item.get("image"):
+                pg.locator("#location canvas").first.wait_for(timeout=6000)
+            else:
+                assert not pg.locator("#location canvas").count()
+            button = pg.locator('#origins [data-stream="citation"]')
+            assert button.get_attribute("aria-pressed") == "true"
             assert (
                 c.digest(b64decode(response["citation"]["packet"], validate=True))
                 == item["citation"]
