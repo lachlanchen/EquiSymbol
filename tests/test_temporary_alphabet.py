@@ -1,0 +1,187 @@
+from types import SimpleNamespace
+from dataclasses import replace
+import torch
+import pytest
+from equisymbol.ink_translation.addresses import Surface, pixels
+from equisymbol.following_ink import runs, model, write
+from equisymbol.local_glyphs import simplex, symbols, message as m, pen
+from equisymbol.paired_stream import PairedStrip
+from radial.stream_folio import Folio, Glyph
+
+A = runs.ALPHABET
+
+
+def glyph(j, w=1):
+    return Glyph(w, 2, j.to_bytes(4, "little") * (2 * w))
+
+
+def system():
+    ink = Surface.__new__(Surface)
+    ink.picture = [glyph(j) for j in range(A)]
+    ink.names = [chr(i + 30) for i in range(A)]
+    ink.inverse = {pixels(x): i for i, x in enumerate(ink.picture[2:], 2)}
+    ink.ascii = {pixels(ink.mark(i)): i + 30 for i in range(2, 97)}
+    ink.destination = {chr(i + 30): i for i in range(2, 97)}
+    reader = runs.English.__new__(runs.English)
+    reader.size = A + 200
+    reader.lookup = list(range(A, A + 128))
+    reader.prefix = (A + 130,)
+    reader.suffix = (A + 131, A + 132)
+    reader.tokenizer = SimpleNamespace(
+        encode=lambda s, **kw: SimpleNamespace(ids=list(s.encode("ascii")))
+    )
+    reader.spellings = [bytes([j]) for j in range(128)]
+    reader.parts = [(max(0, j - 30),) for j in range(128)]
+    torch.manual_seed(7)
+    net = (
+        model.Writer(model.Shape(reader.size, 24, 32, 2, 4, 2, 8, 12))
+        .eval()
+        .requires_grad_(False)
+    )
+    return ink, reader, net
+
+
+def picture(ink, w):
+    data = Folio(tuple(ink.mark(ord(x) - 30) if isinstance(x, str) else x for x in w))
+    return PairedStrip(data, data)
+
+
+def test_projection():
+    _, _, base = system()
+    tbl = [simplex.Tables.from_writer(base, k) for k in ("free", "frame")]
+    assert [sum(v.numel() for v in a.parameters()) for a in tbl] == [392, 51]
+    for k, rhs in zip(tbl[0](), tbl[1](), strict=True):
+        torch.testing.assert_close(k, rhs, atol=0, rtol=0)
+    frame = tbl[1].frame
+    torch.testing.assert_close(frame @ frame.T, torch.eye(8) - 1 / 8)
+    torch.testing.assert_close(torch.pdist(frame), torch.full((28,), 2**0.5))
+    with pytest.raises(ValueError):
+        simplex.project(torch.ones(8, 20))
+
+
+def test_renaming_commutes_with_both_layers_and_repeats():
+    ink, reader, base = system()
+    a = m.Message.read(ink, reader, m.plain(ink, "Save %s as %d %s").eqr)
+    obj = glyph(30020, 4)
+    b = m.Message.read(
+        ink, reader, picture(ink, [*"Save ", obj, *" as ", glyph(30019), " ", obj]).eqr
+    )
+    assert a.run == b.run and a.occurrence == b.occurrence == (0, 1, 0)
+    assert len(a.objects) == 2
+    assert a.run.keys.count(reader.size) == 2
+    assert b.objects[0].original.cells == (obj,)
+    assert a.objects[0].original.cells != b.objects[0].original.cells
+    inv = symbols.localize("Save %s as %d %s")[-1]
+    assert m.labels(ink, "%d %s {x}", inv) == (A + 1, 2, A, 2, *ink.chinese("{x}"), 1)
+    ext = simplex.Tables.from_writer(base, "free")
+    with torch.no_grad():
+        ext.bias[0] = 250
+        base.weight.bias.fill_(-100)
+    first, second = pen.write(base, ext, ink, [a, b], limit=3)
+    assert first.actions == second.actions == (A,) * 3
+    assert first.lengths == (2,) * 3 and second.lengths == (1,) * 3
+    assert first.stop == second.stop == "limit"
+    assert PairedStrip.loads(second.packet).original.cells == (obj,) * 3
+    with pytest.raises(ValueError):
+        b.reopen(ink, second.packet, (2, 2))
+    changed = pen.write(
+        base,
+        ext,
+        ink,
+        [b],
+        limit=2,
+        replace=lambda i, j, v: b.emit(ink, A + 1) if j == 0 else v,
+    )[0]
+    assert changed.actions == (A + 1, A) and changed.proposed == (A, A)
+
+
+def test_named_fields_without_hidden_cues():
+    ink, en, base = system()
+    msg = m.Message.read(ink, en, m.plain(ink, "No field.").eqr)
+    assert msg.run == en.encode(b"No field.")
+    ext = simplex.Tables.from_writer(base, "frame")
+    actual = pen.write(base, ext, ink, [msg], limit=3)[0]
+    expected = write.write(base, ink, [msg.run], limit=3)[0]
+    assert actual.packet == expected.packet and actual.actions == tuple(
+        expected.actions
+    )
+
+
+def test_mixture_teacher_and_state():
+    ink, en, base = system()
+    x = m.Message.read(ink, en, m.plain(ink, "Keep %d and %s"))
+    y = m.Message.read(ink, en, m.plain(ink, "Keep {x}"))
+    extras = simplex.Tables.from_writer(base, "frame")
+    active = simplex.Active(base, extras, torch.tensor([2, 1]))
+    n = en.size
+    items = [x, y]
+    enc = [msg.run.keys + (n, 4) for msg in items]
+
+    def pad(data):
+        return torch.nn.utils.rnn.pad_sequence(
+            [torch.tensor(a) for a in data], batch_first=True
+        )
+
+    pos = [list(range(len(r) - 3, len(r))) for r in enc]
+    teacher = active.teach(pad(enc), pad(m.run.addresses for m in items), pad(pos))
+    page, result = write.prefills(active, [m.run for m in items])
+    for j in range(3):
+        torch.testing.assert_close(result.masses()[1][:, 0], teacher.masses()[1][:, j])
+        if j < 2:
+            page, result = write.append(active, page, torch.full((2, 1), [n, 4][j]))
+    p = teacher.masses()[1]
+    torch.testing.assert_close(p.sum(-1), torch.ones(2, 3))
+    assert p[1, :, A:].count_nonzero() == 0 and p[0, :, A].min() > 0
+    labels = torch.tensor([[A + 1, 4, 1], [A, 4, 1]])
+    loss = teacher.nll(labels)[0]
+    torch.testing.assert_close(
+        loss, -p.gather(-1, (labels - 1).unsqueeze(-1)).log().mean()
+    )
+    loss.backward()
+    assert all(x.grad is None for x in base.parameters())
+    assert all(
+        torch.isfinite(x.grad).all() and x.grad.abs().sum() > 0
+        for x in extras.parameters()
+    )
+
+
+def test_shared_image_merged_by_visibility():
+    ink, en, base = system()
+    x = m.Message.read(ink, en, picture(ink, ["Q", ink.mark(100)]))
+    same = list(pen.aliases(ink, [x]))
+    assert same == [(0, 99, A - 1)]
+    p = torch.zeros(1, 1, A + 7)
+    p[:, :, 99], p[:, :, A - 1], p[:, :, 10] = 0.26, 0.29, 0.45
+    q = pen.merge(p, same)
+    torch.testing.assert_close(q.sum(), p.sum())
+    assert q.argmax() + 1 == A
+    assert not list(
+        pen.aliases(
+            ink,
+            [
+                replace(
+                    x,
+                    objects=(
+                        PairedStrip(Folio((glyph(100000),)), x.objects[0].reading),
+                    ),
+                )
+            ],
+        )
+    )
+
+
+def test_field_boundary_escapes_and_count():
+    assert symbols.names("%%s %d %2 %3$s %#x %% {} {Value} {dot.me} %%") == [
+        "%d",
+        "%2",
+        "%3$s",
+        "%#x",
+        "{}",
+        "{Value}",
+        "{dot.me}",
+    ]
+    assert symbols.names("%%%% %% %%s") == []
+    with pytest.raises(ValueError):
+        symbols.localize(" ".join("{" + str(i) + "}" for i in range(9)))
+    with pytest.raises(ValueError):
+        symbols.localize("Q " + symbols.OPAQUE)
