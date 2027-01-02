@@ -1,0 +1,17 @@
+# Inspecting the place a quotation came from
+
+The [two-column result](../column-reading/) shows that reading in the wrong order can interleave unrelated strings. A telephone number copied exactly from a fax field can still be the wrong answer. The field may actually be present several times. A bare quotation with a transcript obscures these problems.
+
+## Local application
+
+Keep the measured 4B reader and translation update on one body, with the same raw glyph protocol and small CPU reading option. Carry a source rectangle beside each camera glyph and an explicit empty rectangle for each introduced separator. On images where that mapping can be verified, let the reader follow matches all the way back to the original pixels. Show the whole page with its reading path, mark the quoted cells, and let the user inspect repeated occurrences. Do not infer a location from the answer string. Keep all views on the local machine. If verification is impossible, retain the original reader with its strip citation and omit the page overlay. Do not turn an unattributed proposal into a located answer. Preserve the exact picture stream and allow any answer to be reopened as a page.
+
+Retain the original application for comparison. Offer the geometric pass as a layout choice, using its original criterion and no field labels. The [extended alphabet](../full-script/protocol.md) must pass its original decision before it becomes available, and it may be preselected only if it passes the default criterion. The [continued reading adapter](../authentic-questions/protocol.md) may replace the first update only if it meets its published conditions. No changes to the learned optics, writer, support cut, stops or translation model.
+
+## Checks before adoption
+
+Repeat the first four pictures from each of the 15 earlier application strata with the new interface. For the two-column test use the first two branch pairs in the original private order, both language editions and all five questions, each with and without column processing. In a fixed model condition check both against the archived readings. Check source packets, question packets, every reply, stop and citation interval. Check every displayed answer rectangle against the actual private page and the cited strip. No private image, contact detail or transcript will be published. Report exact replay separately from field accuracy. If a new adapter qualifies, check its same-packet answers against that release on the original repeated panel, with the published adapter retained for the directory replay. Do not transfer a result across differing outputs.
+
+Use real browser requests. Inspect desktop and phone layouts, an authored two-column notice, a repeated answer, a glyph file, typed input, an image, an empty or invalid request, a task change and reopening of saved marks. Check delivery without any external requests. A release needs successful provenance checks, usable layout, retained entry points and all public test fixtures passing. Report packet or behavior differences. This is a software verification, not an independent accuracy sample.
+
+One process on one CPU with at most 14 GiB of RAM and no swap. Reuse the original GPU 0 assets on one RTX 4090 D, under 22 GiB allocated and two hours. Keep at least 48 GiB free. If a check fails, correct the application and rerun the fixed checks before installation. Keep prior research editions and the original launcher available.
