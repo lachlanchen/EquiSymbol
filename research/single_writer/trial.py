@@ -63,6 +63,13 @@ def check_inputs(c, root, parent, receipt):
         *sorted(Path("equisymbol/studio_ink").glob("*.py")),
         *sorted(Path("equisymbol/studio_ink/ui").glob("*")),
         "research/glyph_studio/examples.py",
+        "research/glyph_studio/individual.py",
+        "equisymbol/glyph_studio/numerals.py",
+        "equisymbol/letter_parts/marks.py",
+        c.check(
+            "evidence/stream-v1/glyph-studio/keyboard.json",
+            "7849eafbb204e27dc5541562182e0641bb53d0dbac2ce42473e9541d27c743f7",
+        ),
         "research/studio_ink/browser.py",
         "research/studio_ink/cases.py",
         "research/answer_runs/browser.py",

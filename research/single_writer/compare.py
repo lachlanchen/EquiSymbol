@@ -4,20 +4,21 @@ from collections import Counter
 from hashlib import sha256
 import math
 
-from equisymbol.paired_stream import PairedStrip
+from research.glyph_studio.individual import reopen
 
 
-def key(doc):
+def key(doc, *, photographed=False):
     if doc is None:
         return None
     b = doc.eqr
-    assert PairedStrip.loads(b).eqr == b
+    pair = reopen(b, doc.record["eqr_sha256"], Counter(), source=photographed)
+    assert len(pair) == doc.record["count"]
     return sha256(b).hexdigest()
 
 
 def packet(z, k):
     b = z.read(k + ".eqr")
-    assert sha256(b).hexdigest() == k and PairedStrip.loads(b).eqr == b
+    reopen(b, k, Counter(), source=True)
     return b
 
 
@@ -45,8 +46,8 @@ def measured(out):
         stops = [w["stop"]]
         scores = trace(k, w["steps" if k == "answer" else "trace"])
     return dict(
-        source=key(out.source),
-        question=key(out.question),
+        source=key(out.source, photographed=True),
+        question=key(out.question, photographed=True),
         stop=stops,
         reply=key(out.reply),
         quote=key(getattr(out, "citation", None)),

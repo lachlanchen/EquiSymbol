@@ -26,7 +26,10 @@ def ended(answer):
 
 
 def snapshot(app, assets, name, out):
-    examples.typed_check(out)
+    from collections import Counter
+    from research.glyph_studio.individual import reopen
+
+    log = Counter()
     answer = out.reply
     for part, doc in [
         ("source", out.source),
@@ -35,6 +38,13 @@ def snapshot(app, assets, name, out):
         ("citation", getattr(out, "citation", None)),
     ]:
         if doc:
+            opened = reopen(
+                doc.eqr,
+                doc.record["eqr_sha256"],
+                log,
+                source=part in ("source", "question"),
+            )
+            assert len(opened) == doc.record["count"]
             stem = name + "-" + part
             assert stem + ".eqr" not in assets
             assets[stem + ".eqr"] = doc.eqr
@@ -43,7 +53,8 @@ def snapshot(app, assets, name, out):
         restored = app.submit(answer.eqr, "read")
         assert restored.source.eqr == answer.eqr
     return dict(
-        input=key(out.source),
+        input=key(out.source, photographed=True),
+        packet_checks=dict(log),
         page=out.source.text,
         question=out.question.text if out.question else None,
         answer=key(answer),

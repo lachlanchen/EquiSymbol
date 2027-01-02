@@ -94,7 +94,13 @@ def assemble(eye, digest, base=None):
     body.alphabet = alphabet.manifest(raw, wider)
     if body.alphabet["tiles"] != latin.ordinary.ADDRESS_TABLE:
         raise ValueError("Expanded glyph table changed")
-    return Application(Studio(body), digest)
+    from equisymbol.glyph_studio.numerals import dispatch
+
+    class WithProblems(Studio):
+        def submit(self, page, operation, question=None, **options):
+            return dispatch(super().submit, page, operation, question, **options)
+
+    return Application(WithProblems(body), digest)
 
 
 class Application:
