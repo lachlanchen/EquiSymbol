@@ -11,6 +11,15 @@ class Workspace:
         self.enabled = enabled
         self.paragraph = None
 
+    # A reader and its explanation panel must travel together.
+    # A different reader can reuse this lease and all unrelated tasks.
+    paragraph_panel = None
+
+    def paragraph_reader(self, owner):
+        from equisymbol.mixed_quotes.studio import Paragraph
+
+        return Paragraph(owner)
+
     def submit(
         self,
         page,
@@ -58,9 +67,7 @@ class Workspace:
                     self.paragraph is None
                     or self.paragraph.earlier is not self.ready.app
                 ):
-                    from equisymbol.mixed_quotes.studio import Paragraph
-
-                    self.paragraph = Paragraph(self.ready.app)
+                    self.paragraph = self.paragraph_reader(self.ready.app)
                 section = self.paragraph
                 if not self.ready.large:
                     self.paragraph = None

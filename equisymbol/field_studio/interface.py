@@ -10,7 +10,7 @@ from tools.ready_studio import page
 HERE = Path(__file__).resolve().parent
 
 
-def client(raw, features):
+def client(raw, features, paragraph_panel=None):
     """Mount the registered actions without altering how files or requests travel."""
     if (
         sha256(raw).hexdigest()
@@ -28,7 +28,9 @@ def client(raw, features):
         (fields / "glyph_studio/inline.js").read_bytes(),
         (fields / "glyph_studio/marks.js").read_bytes(),
     ]
-    if features.mixed:
+    if features.mixed and paragraph_panel is not None:
+        additions.append(paragraph_panel.read_bytes())
+    elif features.mixed:
         source = (fields / "mixed_quotes/paragraph.js").read_bytes()
         if source.count(b"SET_DEFAULT") != 1:
             raise RuntimeError("Unknown paragraph client")
@@ -61,7 +63,7 @@ def serve(engine, port=0):
 
         def send(self, typ, raw):
             if typ.startswith("text/javascript"):
-                raw = client(raw, engine.enabled)
+                raw = client(raw, engine.enabled, engine.paragraph_panel)
             elif typ.startswith("text/html"):
                 raw = raw.replace(
                     b'        <button id="sample" class="plain" data-t="sample"></button>\n',

@@ -11,14 +11,14 @@ from . import release
 
 
 @contextmanager
-def opened(features=release.ACTIVE):
+def opened(features=release.ACTIVE, factory=None):
     from equisymbol.glyph_studio import profile, session
 
     profile.enable()
     from tools.ready_studio.runtime import Ready
     from .workspace import Workspace
 
-    engine = Workspace(Ready(session, profile.DRAWINGS), features)
+    engine = (factory or Workspace)(Ready(session, profile.DRAWINGS), features)
     try:
         yield engine
     finally:
@@ -104,14 +104,14 @@ def display(engine, args):
         )
 
 
-def main(argv=None):
+def main(argv=None, *, features=release.ACTIVE, factory=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    original, action, page, q, opt = options(args, release.ACTIVE)
+    original, action, page, q, opt = options(args, features)
     with original.workspace(page, q, opt) as (p, query):
         if p is not None and not action:
             return original.run(p, query, opt)
         try:
-            with opened() as engine:
+            with opened(features, factory) as engine:
                 if p is None:
                     display(engine, opt)
                     return 0

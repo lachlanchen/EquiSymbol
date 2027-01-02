@@ -198,3 +198,13 @@ def test_unexpected_client_rejected():
     assert b"/tour.png" not in interface.client(raw, Modes(paths=True))
     with pytest.raises(ValueError):
         interface.client(raw.replace(b"tour.png", b"other.png"), Modes(paths=True))
+
+
+def test_paragraph_uses_only_the_aligned_panel(tmp_path, monkeypatch):
+    monkeypatch.setattr(interface.page, "script", lambda _: b"")
+    panel = tmp_path / "alternate.js"
+    panel.write_bytes(b"const otherParagraphPanel = true")
+    assert panel.read_bytes() not in interface.client(b"", Modes(), panel)
+    assert b"paragraphTip" in interface.client(b"", Modes(mixed=True))
+    other = interface.client(b"", Modes(mixed=True), panel)
+    assert b"paragraphTip" not in other and panel.read_bytes() in other
