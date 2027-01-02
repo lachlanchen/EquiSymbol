@@ -5,7 +5,7 @@ from pathlib import Path
 import os
 import sys
 
-from tools import illustrated_port as ext
+from tools import illustrated_port as ext, reader_edition as reader
 from research.visual_dialogue import common as c
 
 TRIAL = c.BASE / "glyph-studio"
@@ -53,14 +53,17 @@ def extras(release):
 
 def closure(key):
     rec = ext.verify(KIT, external=False, expected=key)
-    assert rec == ext.verify(external=False, expected=key)
+    links, parts, clean_key = reader.plan(ext.ROOT)
+    assert key == clean_key
     info, _ = ext.base.manifest(KIT)
     patch, _ = ext.inventory(KIT)
     names = [*info["files"], *patch["files"], str(ext.MANIFEST), str(ext.base.MANIFEST)]
     assert sorted(names) == sorted(
         str(f.relative_to(KIT)) for f in KIT.rglob("*") if f.is_file()
     )
-    assert all((KIT / f).samefile(Path(f)) for f in names)
+    assert set(names) == links | parts.keys()
+    assert all((KIT / f).samefile(Path(f)) for f in links)
+    assert all((KIT / f).read_bytes() == v for f, v in parts.items())
     assert not any(k.startswith(("data/", "evidence/", "tests/")) for k in names)
     assert sum((KIT / k).stat().st_size for k in names) == rec["bytes"]
     files = patch["files"]
@@ -73,7 +76,8 @@ def closure(key):
         base=sum(z[0] for z in info["base"].values()),
         fonts=sum(z[0] for z in info["fonts"].values()),
         extension_files=len(files),
-        hardlinks=len(names),
+        hardlinks=len(links),
+        projected=len(parts),
     )
 
 
@@ -121,11 +125,7 @@ def replay_gate(release):
 def main(pin):
     os.umask(0o077)
     t = c.start()
-    assert (
-        not (E / "build.json").exists()
-        and not KIT.exists()
-        and not ext.MANIFEST.exists()
-    )
+    assert not (E / "build.json").exists() and not KIT.exists()
     current = c.read(TRIAL / "trial.json", pin)
     comparison = replay_gate(current)
     c.verify(current["bindings"])
@@ -139,6 +139,9 @@ def main(pin):
                 "c82c55bad2ce76d1116c41ee4b66b0d1c7a112868b2daced23c596c3fa93e7d1",
             ),
             K / "build.py",
+            "tools/reader_edition.py",
+            "tests/test_reader_edition.py",
+            E / "packing.md",
             ext.base.MANIFEST,
             "tools/illustrated_port.py",
             "tests/test_illustrated_port.py",
@@ -149,10 +152,11 @@ def main(pin):
     files = extras(current)
     data = dict(format=ext.VERSION, previous=old["sha256"], trial=pin, files=files)
     raw = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
-    key = c.install(ext.MANIFEST, lambda f: f.write(raw))
-    assert c.sha(ext.MANIFEST) == key
+    if not ext.MANIFEST.exists():
+        c.install(ext.MANIFEST, lambda f: f.write(raw))
+    assert ext.MANIFEST.read_bytes() == raw and c.sha(ext.MANIFEST) == reader.SUPPLIED
     WORK.mkdir(parents=True, exist_ok=True)
-    ext.install(KIT)
+    key = reader.create(KIT)["sha256"]
     inventory = closure(key)
     print(inventory, flush=True)
     c.verify(b)
@@ -167,6 +171,7 @@ def main(pin):
             trial=pin,
             comparison=comparison,
             manifest=key,
+            supplied=reader.SUPPLIED,
             inventory=inventory,
             cost=cost,
         ),
