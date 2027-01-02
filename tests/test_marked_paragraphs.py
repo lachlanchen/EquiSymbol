@@ -190,3 +190,119 @@ def test_bad_design_rejected():
         stack([[(illustration(2, rng), 0), (illustration(2, rng), 0)]], "change")
     with pytest.raises(ValueError):
         stack([[(illustration(2, rng), 0), (illustration(4, rng), 1)]], "before")
+
+
+def test_batch_keeps_questions_together():
+    from dataclasses import asdict
+    from research.marked_paragraphs import observe
+
+    batch = []
+    for i in range(17):
+        q = tuple((5, 12, 13, 9) + (22,) * (150 + i * 25))
+        batch.append(
+            dict(
+                queries=[
+                    asdict(sight.Request(q + (j,), 3, (1, 2), (12, 13))) for j in [3, 4]
+                ]
+            )
+        )
+    batch.append({"queries": [None, None]})
+    batch.append({"queries": [None, batch[1]["queries"][1]]})
+    seen = {}
+    for i, group in enumerate(observe.batches(batch)):
+        assert len(group) <= 12
+        assert (
+            len(group) * max(len(batch[a]["queries"][k]["ids"]) for a, k in group)
+            <= 3072
+        )
+        for a, k in group:
+            seen[a, k] = i
+    assert len(seen) == 35 and all(seen[a, 0] == seen[a, 1] for a in range(17))
+
+
+def test_locations_are_scored_as_ordered_pixel_pairs():
+    from research.marked_paragraphs import grade, capture
+
+    first = [dict(rect=[2, 3, 8, 9], key="a"), dict(rect=[20, 3, 26, 9], key="b")]
+    second = [dict(rect=[2, 3, 8, 9], key="b"), dict(rect=[20, 3, 26, 9], key="a")]
+    assert capture.teach_locations(first, first, [1, 0]) == [1, 0]
+    assert capture.teach_locations(first, second, [1, 0]) is None
+
+    def emit(v):
+        return [dict(stop="one", box=part) for part in v]
+
+    obs = grade.roles(emit(first), emit(first), dict(first=first, second=second))
+    assert obs == [0, 1, -1, -1] and not grade.assess(obs)["all"]
+    correct = grade.roles(emit(first), emit(second), dict(first=first, second=second))
+    assert grade.assess(correct)["all"]
+
+
+def test_grouped_draws_match_independent_frequencies():
+    from research.marked_paragraphs import grade, check
+
+    rng = np.random.default_rng(7356)
+    rows = []
+    replay = []
+    for i in [1, 1, 1, 2, 3, 3, 4, 4, 5, 6, 7, 7, 8]:
+        choice = {}
+        for k, arm in enumerate(grade.MODELS):
+            choice[arm] = (
+                [0, 1, 0, 1]
+                if rng.integers(8) < k
+                else [1, 0, 1, 0]
+                if rng.random() < 0.3
+                else [0, None, 2, -1]
+            )
+        replay.append((i, choice))
+        rows.append(
+            dict(
+                models={k: grade.assess(v) for k, v in choice.items()},
+                cluster=i,
+                plain=False,
+                available=True,
+            )
+        )
+    doc = grade.inference(rows)
+    assert doc["articles"] == 8 and doc["n"] == 13
+    result = check.check(replay, doc)
+    assert result["maximum"] < 1e-14 and result["intervals"] == 24
+
+
+def test_reopen_all_outputs_from_ink(tmp_path):
+    from zipfile import ZipFile
+    from collections import Counter
+    from research.marked_paragraphs import freeze, capture, reopen
+
+    photo, tape, cuts = page_field()
+    generators = np.random.default_rng(493)
+    positions = [1, 4, 7]
+    row = dict(
+        png="photo",
+        fields=len(tape),
+        source=capture.save(None, tape.eqr),
+        positions=positions,
+        cuts=list(map(list, cuts)),
+        boxes=[capture.block(cuts[k], tape.original.cells[k]) for k in positions],
+        role="first",
+        n=1,
+        status="usable",
+        asked=["a", "b"],
+    )
+    devices = {
+        k: m.Measure(k, generators.normal(size=5), generators.uniform(0.1, 2, size=5))
+        for k in m.FITTED
+    }
+    observations = [illustration(3, generators), illustration(3, generators)]
+    handle = tmp_path / "test.zip"
+    counts = {k: Counter() for k in m.ALL}
+    with ZipFile(handle, "w") as z:
+        capture.save(z, tape.eqr)
+        result = freeze.emit(row, observations, z, devices, z, counts, Counter())
+    with ZipFile(handle) as z:
+        for k, items in result["arms"].items():
+            for obs, choice in zip(observations, items, strict=True):
+                assert reopen.check_logits(k, choice, obs, devices) <= 1e-12
+                assert reopen.recover(photo, row, choice, tape, z) == 128
+                with pytest.raises(AssertionError):
+                    bad = dict(choice, index=(choice["index"] + 1) % len(positions))
+                    reopen.check_logits(k, bad, obs, devices)
