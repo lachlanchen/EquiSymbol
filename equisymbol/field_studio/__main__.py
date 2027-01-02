@@ -93,6 +93,15 @@ def display(engine, args):
                 signal.pause()
         except KeyboardInterrupt:
             pass
+    torch = sys.modules.get("torch")
+    active = torch is not None and torch.cuda.is_initialized()
+    print("Studio closed. CUDA initialized:", active, flush=True)
+    if active:
+        print(
+            "Largest allocation in bytes:",
+            torch.cuda.max_memory_allocated(0),
+            flush=True,
+        )
 
 
 def main(argv=None):
