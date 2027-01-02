@@ -4,6 +4,24 @@
 
 Open **EquiSymbol Glyph Studio** on the training workstation or run `ilm-glyph-studio`. With the browser open, switch tasks without reloading the full model. Run `ilm-glyph-studio --no-open` to print a local address instead. Close the terminal with Ctrl+C when finished. The [lighter web reader](https://lachlan.lazying.art/EquiSymbol/read-page.html) runs separately, without the drawing selector or arithmetic writer.
 
+## With or without a source
+
+**Ask a page** uses a supplied passage. Try an English or Chinese notice with two different dates. Ask about the second date, open the highlighted location and compare it with the original. For screenshots, check that the proposed reading preserved the numbers. Use the saved file as the page for a follow-up question.
+
+**Ask directly** takes just a short question. Select **Give a short answer**. The response comes from memory and has no citation. On [questions in three scripts](../evidence/stream-v1/direct-questions/) it produced 94 exact answers in 768 printed requests. Treat the response as a suggestion to check.
+
+**Compare solutions** takes one arithmetic problem. Choose **Compare nine attempts**, then expand **Inspect all nine attempts**. Look at the quantities and operations in the chosen reply. An answer can win [by agreement](../evidence/stream-v1/calculation-paths/) even when the steps describe a different problem.
+
+The installed copy shows the complete calculation it selected. Expand the list to see where the other attempts disagree.
+
+[![The installed application comparing nine solutions to a printed arithmetic question](../evidence/stream-v1/field-studio/installed/installed-solutions-en.png)](../evidence/stream-v1/field-studio/installed/installed-solutions-en.png)
+
+## Keep working with a saved reading
+
+The [batch guide](linked-pages.md) shows how to carry a glyph stream from one request to the next. A file ending in `.eqr` contains the original marks alongside the reading. The related [notice experiment](../evidence/stream-v1/reusing-ink/) changes a digit in a reading and asks the same question again. You can also reuse a shape with no ordinary text equivalent.
+
+See the [workstation comparison](../evidence/stream-v1/field-studio/) for the complete recorded examples, model changes and cold start. Use job lists only from sources you trust. All commands on this page refer to the local installation.
+
 ## Read while the GPU is in use
 
 In **Ask a page** choose **Single column** or the two-column option. Try pasting a paragraph and typing a question. **Quick quote · CPU** returns one interval and the original marks, even when training occupies the GPU. A warning indicates weak support. This reader proposes something even when the answer is missing. In the [workstation check](../evidence/stream-v1/ready-studio/), 11 of 48 questions on exchanged screenshots received no warning. Check the highlighted location before using the answer.
@@ -63,6 +81,12 @@ ilm-glyph-studio --mode work --out books \
 The installed model returned `12*8=96; 96-27=69 | 69` and stopped. This is a question written for the example. In a [larger comparison](../evidence/stream-v1/written-numbers/), 142 of 400 pictured problems with changed numbers still had incorrect final answers with the step writer.
 
 ## 用整张图片提问
+
+有原文时选 **页面问答**，可以直接输入或粘贴截图，回答后请核对高亮位置。只有问题时选 **直接提问**，再点 **简短回答**。这种回答没有引文，三种文字的 768 道印刷问题中只有 94 道答对。请另行核实。
+
+算术题也可以选 **多次列式**，点 **比较九次作答**，展开 **查看九次作答**。入选的是模型写出的一整条答案。多次算出同一数字，仍可能把题意理解错。
+
+想连续处理多页，或把答案的原始笔画放进下一次提问，请看[批量处理](linked-pages.md#批量处理)。
 
 在“页面问答”下选择单栏或双栏，再点**快速摘录 · CPU**。训练占用显卡时也能提问、保存并重新打开字形流。它总会摘取一段话。把页面换成无关截图后，48 道题里有 11 道仍未触发警告，请核对原图。需要较大模型时点**查找引文 · 4B**，首次加载可能要等约一分钟。显卡忙时会保留输入。
 

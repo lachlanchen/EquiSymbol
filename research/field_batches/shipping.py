@@ -50,7 +50,10 @@ def main(pin):
     rec = E / "check.json"
     assert not rec.exists()
     final = c.read(create.FINAL, pin)
-    issued, quick = installed.load_trial(final["installed"])
+    live = c.read(launch.T / "installed.json", final["installed"])
+    assert live["verified"] and live["command"] == final["command"]
+    issued, quick = installed.load_trial(live["trial"])
+    assert live["enabled"] == issued["enabled"]
     W.mkdir(mode=0o700, exist_ok=True)
     assert not W.stat().st_mode & 0o077
     root = Path(W / "edition").absolute()
