@@ -12,6 +12,14 @@ Use **Find a quotation · 4B** to request the larger writer. It can decline. It 
 
 [![The two reading buttons and a date with its source](../evidence/stream-v1/ready-studio/en.png)](../evidence/stream-v1/ready-studio/en.png)
 
+## Ask about a sign or a day on the same page
+
+For the experimental automatic reader on the training workstation, close other GPU sessions and run `tools/ilm-paragraph` from the checkout. In **Ask a page** choose **Paragraph · Experimental**. Save [this notice](../evidence/stream-v1/mixed-quotes/examples/zh-0.png) and drop it into the page field. Ask 北門的印記是什麼？ to see the sign. Leave the image in place and ask 北門在星期幾開放？ to see the day. Try the [second printing](../evidence/stream-v1/mixed-quotes/examples/zh-1.png) with the same two questions.
+
+[![A seal returned as a single picture with its original location](../evidence/stream-v1/mixed-quotes/examples/desktop-zh-0.png)](../evidence/stream-v1/mixed-quotes/)
+
+The reader recovered the requested signs and days on all four English and Chinese demonstration notices. On [676 rendered article pages](../evidence/stream-v1/mixed-quotes/) it returned 545 correct drawings but only 237 correct quotations. Keep the explicit reading options available for ordinary work.
+
 ## Compare the shared writer
 
 On the training workstation, close the GPU reader and run `ilm-single-writer` for the research version. It uses one fixed learned update across passage questions, translation, answers with steps and answers without steps. The [worked examples](../evidence/stream-v1/single-writer/) include the source files and saved replies. On both of the new arithmetic examples the number alone was wrong. Asking for the steps produced the correct result. Translation changed in three of four typed replays of the earlier batched experiment. The regular launcher retains the stronger task-specific fits.
