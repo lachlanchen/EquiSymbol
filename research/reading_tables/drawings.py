@@ -7,7 +7,7 @@ import json
 from equisymbol.paired_stream import PairedStrip
 from research.field_batches import launch
 from .illustrate import crossing
-from .study import c
+from .study import c, A
 
 
 def compare(exe):
@@ -67,4 +67,39 @@ def compare(exe):
                 )
             )
         assert len(texts) == 2 and texts[0] == texts[1]
-        return dict(rows=result, question=c.digest(texts[0]), seconds=clock["wall_s"])
+        private = {}
+        # Only the constructed demonstration belongs in this directory. The real
+        # directory screenshots and lookup responses never enter this process.
+        for filename in ["marks.eqr", "request-0.eqr", "request-1.eqr", "jobs.jsonl"]:
+            private[filename] = (root / filename).read_bytes()
+        for i, entry in enumerate(result):
+            source = base / f"{i+1:04d}"
+            for field in ("input", "question", "answer"):
+                if field not in entry["hashes"]:
+                    continue
+                stem = {
+                    "input": "marks",
+                    "question": f"request-{i}",
+                    "answer": f"reply-{i}",
+                }[field]
+                packet = (source / field / "reading.eqr").read_bytes()
+                assert c.digest(packet) == entry["hashes"][field]
+                files = {stem + ".eqr": packet}
+                for layer in ("original", "reading"):
+                    files[stem + "-" + layer + ".png"] = (
+                        source / field / (layer + ".png")
+                    ).read_bytes()
+                for name, raw in files.items():
+                    assert private.setdefault(name, raw) == raw
+        assets = {}
+        for name, raw in private.items():
+            address = A / "drawings" / name
+            if not address.exists():
+                c.install(address, lambda out: out.write(raw))
+            assets[name] = c.sha(c.check(address, c.digest(raw)))
+        return dict(
+            rows=result,
+            question=c.digest(texts[0]),
+            seconds=clock["wall_s"],
+            files=assets,
+        )
