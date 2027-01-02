@@ -1,0 +1,9 @@
+# Does an answer follow a change to the pictured date?
+
+The [shared writer](../single-writer/) followed an edited digit in a typed notice. Test the ordinary specialist in an isolated application on the two existing **printed** images, then on changes assembled from the reader's saved glyphs. Make no change to the trained weights. This example is a check of control and reversibility, with no claim about a population of questions.
+
+The [job list](../notice-glyphs.jsonl) fixes twelve calls. The question asks when the indoor pool will reopen. First use the original photo reading. Next replace the zero in 30 with the one in 18, taken from the other pool's opening date. Then replace 30 by both digits of 18, keeping July. Restore the original. Check for 30 July, 31 July, 18 July and 30 July in that order, with the same question bytes each time. Pass the first answer to a separate question about the date in the response. Check whether it retains 30 July. Record the unaltered answers and any refusal, with no retries.
+
+For each range verify every source and proposed pixel against the indicated slice of the original, before any use of the surface text. Positions are zero based and the upper endpoint is excluded. Separately insert the [first returned north gate sign](../glyph-studio/trial/en-0-answer-0.eqr) between two letters of the photographed strip. Extract that position from the result. Both complete layers must match their earlier form. This is a check of transport, with no historical attribution inferred by the model.
+
+Use only the isolated application after its installation checks. Verify the saved files, trace and actual input to each question. Keep complete public illustrations for these authored examples. Cost includes process startup and teardown. One CPU per application, one RTX 4090 D, zero swap and 14 GiB host memory, within 20 minutes. Preserve original results even when an answer fails.

@@ -38,6 +38,50 @@ def lines(reader):
             yield number, raw
 
 
+def compose(segments, folder, replies):
+    """Take half-open glyph ranges in order, keeping both sets of pixels."""
+    from equisymbol.paired_stream import PairedStrip
+    from radial.stream_folio import Folio
+
+    if not isinstance(segments, list) or not 1 <= len(segments) <= 32:
+        raise Invalid("Use between 1 and 32 paired glyph ranges")
+    original = []
+    reading = []
+    remaining = 32_000_000
+    for part in segments:
+        if not isinstance(part, dict) or set(part) not in (
+            {"reply", "take"},
+            {"file", "take"},
+        ):
+            raise Invalid("Each part requires take and one paired file or reply")
+        bounds = part["take"]
+        if (
+            not isinstance(bounds, list)
+            or len(bounds) != 2
+            or not all(isinstance(k, int) and not isinstance(k, bool) for k in bounds)
+        ):
+            raise Invalid("Expected two integer glyph positions")
+        lo, hi = bounds
+        if not 0 <= lo < hi <= 4096 or len(original) + hi - lo > 4096:
+            raise Invalid("Use at most 4096 marks and valid intervals")
+        source = field({k: v for k, v in part.items() if k != "take"}, folder, replies)
+        if isinstance(source, Path):
+            if source.suffix.lower() != ".eqr":
+                raise Invalid("Compose only from paired .eqr files or earlier replies")
+            source = source.read_bytes()
+        piece = PairedStrip.loads(source).select(lo, hi)
+        for out, layer in ((original, piece.original), (reading, piece.reading)):
+            remaining -= sum(c.width * c.height for c in layer.cells)
+            if remaining < 0:
+                raise Invalid("Reduce the pixel count of the joined strips")
+            out.extend(layer.cells)
+    combo = PairedStrip(Folio(tuple(original)), Folio(tuple(reading)))
+    saved = combo.eqr
+    if PairedStrip.loads(saved) != combo:
+        raise RuntimeError("Loss of ink during assembly")
+    return saved
+
+
 def field(item, folder, replies):
     if isinstance(item, str):
         if 0 < len(item) <= 81920:
@@ -45,6 +89,8 @@ def field(item, folder, replies):
             return item
     elif isinstance(item, dict) and len(item) == 1:
         key, value = next(iter(item.items()))
+        if key == "parts":
+            return compose(value, folder, replies)
         if key == "tokens" and isinstance(value, list):
             if 0 < len(value) <= 16384 and all(
                 isinstance(k, int) and not isinstance(k, bool) and 0 <= k < 2**24
@@ -77,7 +123,7 @@ def field(item, folder, replies):
             if sha256(data).hexdigest() != digest:
                 raise Invalid("Previous stream changed")
             return data
-    raise Invalid("Expected text, a file, token IDs or an earlier reply")
+    raise Invalid("Expected text, a file, token IDs, paired ranges or an earlier reply")
 
 
 def request(raw, folder, replies, features):
