@@ -142,7 +142,12 @@ def main(pin, control):
     )
     trial = c.read(clean.TRIAL / "trial.json", earlier["trial"])
     c.verify(trial["bindings"])
-    assert trial["replay"] and profile.DRAWINGS == trial["installed"]["positions"]
+    # The installed edition reproduces each schedule separately. Four outputs
+    # differ across batch shapes. Preserve those differences in this record.
+    assert trial["verified"] and trial["schedule_replay"]
+    assert profile.DRAWINGS == trial["installed"]["positions"]
+    assert trial["private"]["figures"]["pass_all"]
+    assert trial["private"]["figures"]["shape"]["same_across_shapes"] == 16
     terminal = s.read("write", scores["write"])
     learned = s.read("fit", terminal["fit"])
     teaching = s.read("teach", learned["teach"])
@@ -195,6 +200,8 @@ def main(pin, control):
         "application",
         t,
         b,
+        prior_schedule=trial["schedule_replay"],
+        prior_cross_shape=trial["replay"],
         board=board,
         check=pin,
         earlier=control,
