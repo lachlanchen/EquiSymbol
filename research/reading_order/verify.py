@@ -201,7 +201,7 @@ def visit(row, rec, grand, images, files, seen, stats, out, ink):
             if result["packet"]:
                 raw = images.read(key + ".png")
                 assert c.digest(raw) == key
-                crop(raw, result, pairs, stats)
+                crop(raw, result, pairs[result["packet"]], stats)
     writing(items["en"], items["writing"], pairs, ink, stats)
     for j in ("0", "1"):
         q = items["q_zh" + j]
