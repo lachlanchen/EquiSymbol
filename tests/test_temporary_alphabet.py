@@ -221,3 +221,60 @@ def test_grouped_teacher_feedback_and_frozen_base(tmp_path):
         f = tmp_path / (name + ".safetensors")
         save_file(tbl.state_dict(), str(f))
         assert fit.signature(fit.restore(net, name, f)) == fit.signature(tbl)
+
+
+def test_five_formats_use_original_drawings_and_stop():
+    from research.local_glyphs import pictures, grade, verify
+
+    ink, en, base = system()
+    names = [glyph(21000 + j) for j in range(16)]
+    keys = {}
+
+    def store(k, pkt):
+        keys[k] = pkt
+        return k
+
+    text = "Give %s and {foo}. %s"
+    ids = pictures.make(text, ink, en, names, store)
+    assert len(set(keys)) == 3
+    target = "{foo} %s"
+    info = grade.terms(text, target, "drawn", [x.digest for x in names])
+    assert info["repeated"] and info["expect"] != info["naive"]
+    expected = [(x.digest, x.digest) for x in [names[1], names[0]]]
+    assert expected == info["expect"]
+    blob = keys[ids["drawn"]]
+    msg = m.Message.read(ink, en, blob)
+    pkt = picture(ink, [names[1], " ", names[0]])
+    line = dict(system="frame", lengths=[1, 1, 1], actions=[A + 1, 2, A])
+    display, unknown = verify.decoded(ink, msg, line, pkt.eqr)
+    row = dict(display=display, hidden=unknown, packet="digest", stop="eos")
+    result = grade.score(row, info, target)
+    assert result["fields"] and result["exact"] and result["order"] == 1
+    row["stop"] = "limit"
+    assert not grade.score(row, info, target)["fields"]
+    row.update(stop="eos", hidden=unknown[::-1])
+    other = grade.score(row, info, target)
+    assert other["multiset"] and not other["fields"] and not other["exact"]
+    with pytest.raises(ValueError):
+        verify.decoded(ink, msg, line, picture(ink, [names[7], " ", names[0]]).eqr)
+
+
+def test_weight_by_sampled_software_families():
+    from research.local_glyphs import grade
+
+    def method(p):
+        return dict.fromkeys(grade.FIELDS, p)
+
+    trial = [
+        dict(
+            family=k,
+            methods=dict(
+                frame=method(1), free=method(1), frozen=method(float(k == "a"))
+            ),
+        )
+        for k in "aaab"
+    ]
+    x = grade.compare(trial)
+    assert x["free"]["fields"]["mean"] == 0
+    v = x["frozen"]["fields"]
+    assert v["mean"] == 0.25 and v["ci"] == [0, 1]
