@@ -18,7 +18,8 @@ T = "translate"
 D = "calculate"
 KEYS = (A, T, D)
 T_MODE = "adapted_run"
-CAMERA = a.s.IDENTITY["camera"]
+# Address the rendered requests, whose bindings in turn authenticate the web reader.
+CAMERA = "85d01b749e8b9f3eae1a1cd06e6955c2f4dd17e68044c6196300b686edca7cb3"
 
 
 def number_sources():

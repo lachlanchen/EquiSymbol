@@ -31,3 +31,12 @@ def test_check_all_prefixes_and_fair_bound():
         assert max(result["peak_batches"]) <= 1.5
         if len(counts) == 4 and len(set(counts)) == 1:
             assert result["peak_batches"] == [0.75, 0.5, 0.5, 0.75]
+
+
+def test_page_file_carries_the_camera_binding():
+    from research.shared_courses import emit
+
+    run = emit.c.read(emit.a.s.path("camera"), emit.CAMERA)
+    assert run["verified"] and run["stage"] == "camera"
+    browser = str(emit.a.s.camera.path("browser"))
+    assert run["bindings"][browser] == emit.a.s.IDENTITY["camera"]
